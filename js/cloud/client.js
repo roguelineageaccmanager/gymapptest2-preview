@@ -9,7 +9,7 @@ export async function requestChatPush(session, action, body) {
     method: action === 'remove' ? 'DELETE' : 'POST', headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
     ...(action === 'remove' ? {} : { body: JSON.stringify(body) }),
   });
-  if (!response.ok) throw new Error('Could not save chat notifications. Try again.');
+  if (!response.ok) throw new Error('Could not save notification settings. Try again.');
 }
 
 export async function requestProgressPhotos(session, method, body, cursor) {

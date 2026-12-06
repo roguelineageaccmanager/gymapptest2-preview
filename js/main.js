@@ -13,6 +13,8 @@ import { renderStats, initStats, onStatsShown } from './ui/stats.js';
 import { renderCrew, initCrew, onCrewShown } from './ui/crew.js';
 import { renderSettings, initSettings, openSettings, onSettingsShown } from './ui/settings.js';
 import { retireChat } from './chat-retirement.js';
+import { initUpdatePush } from './update-push.js';
+import { openAnnouncements } from './ui/announcements.js';
 import { initSharing } from './ui/sharing.js';
 import { initSession, getActive, isOpen, openSession } from './ui/session.js';
 import { openSheet } from './ui/sheet.js';
@@ -178,6 +180,13 @@ if (unfinished && (openSessionKey === unfinished.key || (openSessionKey === null
 initAccount();
 initNative();
 retireChat();
+initUpdatePush();
+// Tapping an update notification on the web opens ?open=updates.
+{ const url = new URL(location.href);
+  if (url.searchParams.get('open') === 'updates') {
+    url.searchParams.delete('open'); history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    setTimeout(() => openAnnouncements('update'), 600);
+  } }
 
 const loadingLabel = document.querySelector('#loadingScreen .loading-status');
 if (loadingLabel) loadingLabel.textContent = 'Opening Today…';

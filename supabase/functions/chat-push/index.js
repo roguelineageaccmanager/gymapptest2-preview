@@ -1,4 +1,4 @@
-import { messagePayload, firebaseAccessToken, invalidDeviceFailure } from './fcm.mjs';
+import { messagePayload, updatePayload, firebaseAccessToken, invalidDeviceFailure } from './fcm.mjs';
 import { avatarLink, avatarIdentity } from './avatar.mjs';
 
 let cachedToken = '', tokenExpires = 0;
@@ -56,6 +56,26 @@ Deno.serve(async request => {
         } catch { retry = true; }
       }
       await database('chat_push_queue?message_id=eq.' + row.message_id, 'PATCH', retry ? { claimed_at: null } : { delivered_at: new Date().toISOString() });
+      if (retry) retries++; else delivered++;
+    }
+    // App update posts go to everyone who kept update notifications on.
+    const updates = await database('rpc/claim_announcement_pushes', 'POST', { batch_size: 5 });
+    for (const row of updates) {
+      let retry = false;
+      for (const device of row.devices || []) {
+        try {
+          const response = await fetch('https://fcm.googleapis.com/v1/projects/' + service.project_id + '/messages:send', {
+            method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+            body: JSON.stringify(updatePayload(row, device.token)), signal: AbortSignal.timeout(15000),
+          });
+          if (response.ok) continue;
+          const failure = await response.json().catch(() => ({}));
+          if (invalidDeviceFailure(failure)) await database('chat_push_devices?id=eq.' + device.id + '&token=eq.' + encodeURIComponent(device.token), 'DELETE');
+          else retry = true;
+        } catch { retry = true; }
+      }
+      // Sent once: a phone that missed it still sees the post and the alert in the app.
+      await database('announcement_push_queue?announcement_id=eq.' + row.announcement_id, 'PATCH', { delivered_at: new Date().toISOString() });
       if (retry) retries++; else delivered++;
     }
     return Response.json({ delivered, retries });

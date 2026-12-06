@@ -4,10 +4,12 @@ import {account} from './cloud/sync.js';
 import {state,saveSettings} from './state.js';
 import {read,listen} from './core/store.js';
 import {webPushBridge} from './web-push.js';
+import {updateAlertsOn} from './update-push.js';
 
 export function retireChat(){
  let cleanedFor=null,pending=false,deviceCleanup=null;
- const disableDevice=()=>deviceCleanup||=(async()=>{
+ // A phone signed up for app update notifications keeps its token; chat stays off.
+ const disableDevice=()=>updateAlertsOn()?null:deviceCleanup||=(async()=>{
   const c=window.Capacitor;
   if(c?.isNativePlatform?.()){
    const push=c.Plugins?.ChatPush||(c.isPluginAvailable?.('ChatPush')?c.registerPlugin('ChatPush'):null);

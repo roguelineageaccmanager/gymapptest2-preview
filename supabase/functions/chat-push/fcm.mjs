@@ -27,3 +27,16 @@ export async function firebaseAccessToken(service, request = fetch, now = Date.n
   if (typeof result.access_token !== 'string') throw new Error('Firebase sender authentication failed');
   return result.access_token;
 }
+
+// An app update post: opens the app on Announcements → Updates.
+export function updatePayload(row, token) {
+  if (!row || !/^[0-9a-f-]{36}$/i.test(row.announcement_id) || typeof token !== 'string') throw new Error('Invalid queued update');
+  const version = /^\d{1,3}(\.\d{1,3}){1,2}$/.test(row.version || '') ? row.version : '';
+  const title = version ? 'Gym Tracker ' + version + ' is out' : 'New Gym Tracker update';
+  const body = String(row.title || 'Tap to see what’s new').slice(0, 120);
+  return { message: { token, notification: { title, body },
+    data: { target: 'updates', announcementId: row.announcement_id },
+    android: { priority: 'NORMAL', ttl: '604800s', collapse_key: 'gym_updates', notification: { channel_id: 'gym_app_updates', tag: 'gym-update', icon: 'ic_workout_notification', visibility: 'PUBLIC' } },
+    webpush: { headers: { TTL: '604800', Urgency: 'normal' }, notification: { tag: 'gym-update', icon: 'https://roguelineageaccmanager.github.io/gymapptest2/icon-192.png' }, fcm_options: { link: 'https://roguelineageaccmanager.github.io/gymapptest2/?open=updates' } },
+  } };
+}
