@@ -1,4 +1,4 @@
-import { warmupProfile, setupWarmupWeight } from '../domain/auto-warmup.js';
+import { warmupProfile, warmupPlan } from '../domain/auto-warmup.js';
 import { baseLift, comparableRows, recordedSetup, setupText, timerElapsed } from '../domain/set-setup.js';
 import { chooseOption } from "./choice.js";
 import { ATTACHMENTS, needsAttachment, attachmentOptions, attachmentFor, gripFor, gripLabel } from '../domain/attachments.js';
@@ -316,7 +316,8 @@ function warmupSuggestion(exercise,profile,index,draftRows) {
   const previous = comparableRows(state.logs,{...exercise,side}).at(-1);
   const kg = draftRows?.[index]?.w || previous?.w;
   const saved = read(warmupPreferenceKey(exercise,side),{});
-  return {w:saved.w ?? setupWarmupWeight(kg,profile,state.settings.weightStep),r:saved.r ?? profile.reps,auto:true};
+  const plan = warmupPlan(kg,{...profile,unilateral:!!exercise.unilateral},state.settings.weightStep);
+  return {w:saved.w ?? plan.w,r:saved.r ?? profile.reps,auto:true,...(saved.w == null && plan.detail ? {load:plan.detail} : {}),...(kg ? {from:Number(kg)} : {})};
 }
 function warmupRows(e, resume) {
   const logged=s.existing?.exercises.find(x=>x.name===e.name)?.warmups;
@@ -335,7 +336,14 @@ function warmupRows(e, resume) {
   if (!count && enabled) return html`<button type="button" class="link-btn" data-offer-warmup>+ Auto warm-up</button>`;
   if(e.unilateral && count%2) count++;
   if(!count) return '';
-  return html`<section class="session-warmups"><h4>${source.some(row=>row?.auto) ? 'Auto warm-up' : 'Warm-up'}</h4>${source.some(row => row?.auto) ? html`<button class="link-btn" type="button" data-skip-warmup>Skip warm-up</button>` : ''}<table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${e.unilateral ? 'kg per side' : 'kg'}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table></section><h4 class="work-set-heading">Working sets</h4>`;
+  const auto = source.some(row=>row?.auto), hint = warmupHint(source.find(row=>row?.auto && !row.done) || source.find(row=>row?.auto));
+  return html`<section class="session-warmups${auto ? ' is-auto' : ''}"><div class="warmup-head"><h4>${auto ? 'Auto warm-up' : 'Warm-up'}</h4>${auto ? html`<button class="link-btn" type="button" data-skip-warmup>Skip</button>` : ''}</div>${auto ? html`<p class="warmup-load" data-warmup-load${hint ? '' : html` hidden`}>${hint}</p>` : ''}<table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${e.unilateral ? 'kg per side' : 'kg'}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table></section><h4 class="work-set-heading">Working sets</h4>`;
+}
+
+// "Load 20 + 20 kg per side · lighter than your 50 kg first set"
+function warmupHint(row) {
+  if (!row || row.w === '' || row.w == null) return '';
+  return [row.load ? 'Load ' + row.load : '', row.from > row.w ? 'lighter than your ' + row.from + ' kg first set' : ''].filter(Boolean).join(' · ');
 }
 
 function setLabel(e, r) {
@@ -347,7 +355,7 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
   const setup = !warmup && (data?.setup || (!s.existing && e.attachment ? {attachment:e.attachment,unilateral:!!e.unilateral,...(e.unilateral ? {side:r%2?'R':'L'} : {})} : null));
 
   const clock = data?.clock;
-  return html`<tr data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}" class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
+  return html`<tr data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
     <td><span class="set-label">${label}</span></td>
     <td><input class="w" type="number" inputmode="decimal" step="any" min="0" value="${w}" placeholder="kg" aria-label="${exerciseDisplayName(e.name)}, set ${label}, weight in kg${e.unilateral ? ' per side' : ''}"></td>
     <td><input class="r" type="number" inputmode="numeric" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
@@ -435,7 +443,7 @@ function collectSets(card, warmup = false) {
     done: tr.querySelector('.d').checked,
     ...(tr.dataset.hasNote ? {note:tr.dataset.note} : {}),
     ...(tr.dataset.setup ? {setup:JSON.parse(tr.dataset.setup)} : {}),
-    ...(tr.dataset.auto ? {auto:true} : {}),
+    ...(tr.dataset.auto ? {auto:true,...(tr.dataset.load ? {load:tr.dataset.load} : {}),...(tr.dataset.from ? {from:+tr.dataset.from} : {})} : {}),
     ...(tr.querySelector('.hold-clock') ? {clock:readClock(tr.querySelector('.hold-clock'))} : {}),
   }));
 }
@@ -1182,6 +1190,7 @@ export function initSession() {
       const field=e.target.matches('.w') ? 'w':'r';
       if (!e.target.value) delete pref[field];
       else if (e.target.validity.valid && (field==='w' || validSetCount(e.target))) pref[field]=e.target.valueAsNumber;
+      if (field==='w') { delete row.dataset.load; const hint=card.querySelector('[data-warmup-load]'); if (hint) hint.hidden=true; }
       write(key,pref);
     }
     if (e.target.matches('.work-sets .w') && !s.retro && !s.preview) {
@@ -1190,7 +1199,12 @@ export function initSession() {
       if (auto && !auto.querySelector('.d').checked && e.target.valueAsNumber>0) {
         const profile=warmupProfile(ex), side=ex.unilateral ? (index%2?'R':'L') : '';
         if (profile && read(warmupPreferenceKey(ex,side),{}).w == null) {
-          auto.querySelector('.w').value=setupWarmupWeight(e.target.valueAsNumber,profile,state.settings.weightStep);
+          const plan=warmupPlan(e.target.valueAsNumber,{...profile,unilateral:!!ex.unilateral},state.settings.weightStep);
+          auto.querySelector('.w').value=plan.w;
+          const hint=card.querySelector('[data-warmup-load]');
+          if (plan.detail) auto.dataset.load=plan.detail; else delete auto.dataset.load;
+          auto.dataset.from=e.target.valueAsNumber;
+          if (hint && index<2) { hint.textContent=warmupHint({w:plan.w,load:plan.detail,from:e.target.valueAsNumber}); hint.hidden=!hint.textContent; }
           saveDraft(card);
         }
       }

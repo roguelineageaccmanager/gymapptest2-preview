@@ -151,8 +151,8 @@ const checklist=()=>read(checklistKey(),[]);
 function checklistPanel(date){
   const items=checklist();
   return html`<section class="card water-log" data-key="checklist-${date}"><header class="card-head"><h2>Daily checklist</h2><small>${items.filter(item=>item.days.includes(date)).length} / ${items.length}</small></header>
-    ${items.map(item=>html`<div class="meal-check-row" data-key="${item.id}"><label><input type="checkbox" data-meal-check="${item.id}" ${item.days.includes(date)?html`checked`:''}><span>${item.label}</span></label>
-      <button class="icon-btn" type="button" data-remove-check="${item.id}" aria-label="Remove ${item.label}">${icons.trash}</button></div>`)}
+    ${items.length ? html`<div class="check-list">${items.map(item=>html`<div class="meal-check-row" data-key="${item.id}"><label><input type="checkbox" data-meal-check="${item.id}" ${item.days.includes(date)?html`checked`:''}><span>${item.label}</span></label>
+      <button class="icon-btn" type="button" data-remove-check="${item.id}" aria-label="Remove ${item.label}">${icons.trash}</button></div>`)}</div>` : ''}
     <form data-add-check><label class="sr-only" for="meal-check-name">Daily checklist item</label><input class="input" id="meal-check-name" name="label" maxlength="100" required placeholder="Add a daily item"><button class="btn btn-soft" type="submit">Add</button></form></section>`;
 }
 

@@ -3,6 +3,7 @@ import { exerciseId } from './exercises.js';
 import { isSecondsTarget } from './measurement.js';
 
 const equipmentByLift = new Map(CATALOG.map(item=>[exerciseId(item.name),item.equipment]));
+const CATALOG_UNI = new Map(CATALOG.map(item=>[exerciseId(item.name),!!item.unilateral]));
 const supported = new Set(['cable','machine','plate-loaded machine','smith machine','barbell','dumbbell','kettlebells']);
 
 export function warmupProfile(exercise) {
@@ -12,7 +13,8 @@ export function warmupProfile(exercise) {
   // One short starting suggestion. A lighter cable accessory needs less load
   // than the first compound lift. Never translate stack kg across machines.
   const fraction = compound ? (equipment === 'cable' ? 0.6 : 0.7) : equipment === 'cable' ? 0.5 : 0.6;
-  return {equipment,compound,fraction,reps:compound ? 3 : 5};
+  const unilateral = exercise.unilateral ?? CATALOG_UNI.get(exerciseId(exercise.name));
+  return {equipment,compound,fraction,reps:compound ? 3 : 5,name:exercise.name,unilateral:!!unilateral};
 }
 export function warmupWeight(load,fraction,step) {
   if (!(load > 0) || !Number.isFinite(Number(load))) return '';
@@ -23,22 +25,87 @@ export function warmupWeight(load,fraction,step) {
   return weight > 0 ? +weight.toFixed(2) : '';
 }
 
-// These are editable gym defaults. Smith loads include the bar, while plate
-// machines use the same total or per-side convention as the working set.
-export function setupWarmupWeight(load, profile, step) {
+// Warm-ups the gym can actually load, below the first working set.
+// - Plate-loaded machines: one or two common plates (20, 10, 5 kg) per loaded
+//   side. A two-sided machine (leg press, chest press) logged as a total loads
+//   both sides evenly; a one-arm/one-leg version loads the working side.
+// - Smith machines: the bar counts (20 kg unless the gym's bar is set), plates
+//   go on both sides evenly. The bar alone is a fine warm-up.
+// - Cable stacks: 2.5 kg steps up to 20 kg, then 5 kg steps.
+// Never the working weight or heavier; nothing at all when no lighter load fits.
+const PLATES = [20, 10, 5];
+const ONE_HORN = /t-bar|belt squat|leg extension|leg curl|preacher|pullover|crunch|triceps dip|lateral raise|rear delt/i;
+const round2 = n => +n.toFixed(2);
+const fmt = n => String(round2(n));
+
+/** Per-side plate loads using at most `max` plates, lightest first. */
+function plateLoads(max = 2) {
+  const out = new Map([[0, []]]);
+  const add = (plates) => { const sum = plates.reduce((a, b) => a + b, 0); if (!out.has(sum) || out.get(sum).length > plates.length) out.set(sum, plates); };
+  for (const a of PLATES) { add([a]); for (const b of PLATES) if (b <= a) add([a, b]); }
+  // Heavy sleds need more than two plates: 20s plus at most one smaller plate.
+  if (max > 2) for (let n = 2; n <= 8; n++) for (const extra of [0, 10, 5]) add([...Array(n).fill(20), ...(extra ? [extra] : [])]);
+  return [...out].sort((a, b) => a[0] - b[0]);
+}
+const platesText = plates => {
+  const twenties = plates.filter(p => p === 20).length, rest = plates.filter(p => p !== 20);
+  return [...(twenties > 2 ? [twenties + ' × 20'] : Array(twenties).fill(20)), ...rest].join(' + ');
+};
+// One or two plates per side first; more only when that would be far too light.
+function platePick(toTotal, target, working) {
+  const pick = max => nearest(plateLoads(max).map(([side, plates]) => ({ total: toTotal(side), side, plates })), target, working);
+  const simple = pick(2);
+  return simple && simple.total >= working * 0.5 ? simple : pick(3) || simple;
+}
+
+/** Picks the candidate nearest the target and below the working load: ties go heavier. */
+function nearest(candidates, target, working) {
+  let best = null;
+  for (const item of candidates) {
+    if (!(item.total > 0) || item.total >= working - 1e-9) continue;
+    const gap = Math.abs(item.total - target);
+    if (!best || gap < best.gap - 1e-9 || (Math.abs(gap - best.gap) < 1e-9 && item.total > best.total)) best = { ...item, gap };
+  }
+  return best;
+}
+
+/**
+ * The suggested warm-up for one working load: { w, detail } where `w` uses the
+ * same convention as the logged set (total, or the working side) and `detail`
+ * says how to load it. Empty `w` means: no lighter load fits, so no suggestion.
+ */
+export function warmupPlan(load, profile, step, setup = {}) {
+  const exercise = profile || {};
   const working = Number(load);
-  if (!(working > 0) || !Number.isFinite(working)) return '';
+  if (!profile || !(working > 0) || !Number.isFinite(working)) return { w: '', detail: '' };
+  const fraction = profile.compound ? 0.7 : 2 / 3;
   if (profile.equipment === 'cable') {
-    const target = working * (profile.compound ? 0.7 : 2 / 3);
-    return warmupWeight(working, target / working, target <= 20 ? 2.5 : 5);
+    const candidates = [];
+    const stack = setup.stack?.length ? setup.stack : null;
+    if (stack) for (const w of stack) candidates.push({ total: w });
+    else { for (let w = 2.5; w <= 20 + 1e-9; w += 2.5) candidates.push({ total: round2(w) }); for (let w = 25; w < working; w += 5) candidates.push({ total: w }); }
+    const pick = nearest(candidates, working * fraction, working);
+    return pick ? { w: pick.total, detail: fmt(pick.total) + ' kg on the stack' } : { w: '', detail: '' };
   }
   if (profile.equipment === 'smith machine') {
-    if (working <= 20) return '';
-    const plates = warmupWeight(working - 20, 2 / 3, 5);
-    return 20 + Number(plates);
+    const bar = setup.bar > 0 ? setup.bar : 20;
+    const total = working; // one-side Smith moves still load the whole bar
+    const pick = platePick(side => bar + side * 2, total * fraction, total);
+    if (!pick) return { w: '', detail: '' };
+    return { w: pick.total, detail: pick.plates.length ? platesText(pick.plates) + ' kg per side + ' + fmt(bar) + ' kg bar' : 'just the ' + fmt(bar) + ' kg bar' };
   }
   if (profile.equipment === 'plate-loaded machine') {
-    return warmupWeight(working, 0.7, working >= 30 ? 10 : 5);
+    const sides = exercise.unilateral || ONE_HORN.test(exercise.name || '') ? 1 : 2;
+    const pick = platePick(side => side * sides, working * fraction, working);
+    if (!pick) return { w: '', detail: '' };
+    const where = exercise.unilateral ? ' on the working side' : sides === 2 ? ' per side' : '';
+    return { w: pick.total, detail: platesText(pick.plates) + ' kg' + where };
   }
-  return warmupWeight(working, profile.fraction, step);
+  const w = warmupWeight(working, profile.fraction, step);
+  return { w, detail: '' };
+}
+
+/** Just the weight, for callers that do not show how to load it. */
+export function setupWarmupWeight(load, profile, step) {
+  return warmupPlan(load, profile, step).w;
 }
