@@ -84,7 +84,8 @@ async function applyWebUpdate() {
   const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
   if (!reg) { location.reload(); return; }
   await reg.update().catch(() => {});
-  const sw = reg.waiting || reg.installing;
+  // Prefer a newer copy still downloading over an older one already waiting.
+  const sw = reg.installing || reg.waiting;
   if (!sw) { location.reload(); return; }
   const activate = () => sw.postMessage('skip-waiting');
   if (sw.state === 'installed') activate();
