@@ -3208,3 +3208,11 @@ html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-
 .ann-tabs button { flex: none; min-height: 40px; border-radius: 0; padding: 0 2px; position: relative; }
 .ann-tabs button[aria-selected="true"] { background: transparent; color: var(--text); }
 .ann-tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+/* Meals: AI scan box, estimate notes, question */
+.diet-ai { display: grid; gap: 10px; margin: 6px 0 10px; }
+.diet-ai-extras { display: flex; gap: 8px; flex-wrap: wrap; }
+.diet-ai-extras .chip { min-height: 38px; }
+.diet-ai-note { margin: -2px 0 6px; color: var(--muted); }
+.diet-ai-ask { display: grid; gap: 8px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.diet-ai-ask p { margin: 0; font-weight: 700; color: var(--text); }
+.diet-missing-actions { margin: 0 0 10px; }

@@ -1,5 +1,5 @@
 const patterns = {
-  kcal:/\bkcal|^\s*calories\b/i, protein:/^\s*(?:prote[ií]n(?:e|es|as)?|eiwei(?:ß|ss))(?=[/\s\d]|$)/i, carbs:/kohlenhydrat|carbohydrat|carboidrati|hidratos de carbono/i,
+  kcal:/\bkcal|^\s*calories\b/i, protein:/^\s*(?:prote[ií]n(?:e|es|as)?|eiwei(?:ß|ss|b|8|3|s|f))(?=[/\s\d=—_.:-]|$)/i, carbs:/kohlenh[yv]drat|carbohydrat|carboidrati|hidratos de carbono/i,
   fat:/^\s*(?:total\s+)?(?:fett|fat|grassi|grasas)(?=[/\s\d])/i,
 };
 

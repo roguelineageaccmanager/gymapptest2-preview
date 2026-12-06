@@ -1,9 +1,9 @@
 // Offline support for the web version: the app shell is cached per version.
 // A new version installs in the background and takes over when the user taps
 // "Install update" in Settings (the page sends 'skip-waiting').
-const VERSION = '5.0.3';
+const VERSION = '5.1.0';
 // Hash of the cached files (tools/sw-hash.mjs), so every change re-caches.
-const BUILD = 'd31daa073e3d-pd595fe';
+const BUILD = '14b252348df0-pd595fe';
 const CACHE = 'tracker-' + VERSION + '-' + BUILD;
 // Chat push delivery is retired in this client.
 
@@ -22,6 +22,7 @@ const FILES = [
   'js/workout-notification.js',
   'js/chat-retirement.js',
   'js/cloud/announcements.js',
+  'js/cloud/food-vision.js',
   'js/cloud/roles.js',
   'js/ui/announcements.js',
   'js/web-push.js',

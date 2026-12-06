@@ -86,13 +86,25 @@ export function normalizeGTIN(value) {
 export function labelProduct(product, code) {
   const label = product.nutriments || {};
   const name = product.product_name_de || product.product_name || product.product_name_en;
-  if (!name || !Number.isFinite(label['energy-kcal_100g'])) throw Error('Incomplete product. Enter its label values.');
+  const kcalFromKj = Number.isFinite(label['energy-kj_100g']) && label['energy-kj_100g'] > 0 ? label['energy-kj_100g'] / 4.184 : null;
+  if (!name || !Number.isFinite(label['energy-kcal_100g']) && kcalFromKj == null) throw Error('Incomplete product. Enter its label values.');
   const perMl = /100\s*ml/i.test(product.nutrition_data_per || '');
   const food = {name:name.slice(0,100), sourceId:'off:'+code, source:'Open Food Facts', updated:product.last_modified_t,
     portions:1, ...(perMl ? {mlPerServing:100} : {gramsPerServing:100})};
   for (const [k, field] of [['kcal','energy-kcal'],['protein','proteins'],['carbs','carbohydrates'],['fat','fat']]) {
     const value = label[field+'_100g'];
     food[k] = Number.isFinite(value) && value >= 0 ? value : null;
+  }
+  // Community data is sometimes wrong (e.g. kcal halved). The kJ figure and the
+  // macros are independent checks: when kcal disagrees with kJ by more than 12 %
+  // and the macros side with kJ, use kJ.
+  if (kcalFromKj != null) {
+    const macros = [food.fat, food.carbs, food.protein].every(Number.isFinite) ? food.fat * 9 + food.carbs * 4 + food.protein * 4 : null;
+    const off = (a, b) => Math.abs(a - b) > Math.max(5, b * 0.12);
+    if (food.kcal == null || off(food.kcal, kcalFromKj) && (macros == null || !off(macros, kcalFromKj) || Math.abs(macros - kcalFromKj) < Math.abs(macros - food.kcal))) {
+      if (food.kcal != null) food.kcalCorrected = food.kcal;
+      food.kcal = Math.round(kcalFromKj);
+    }
   }
   food.gtin=code;
   food.brand=String(product.brands || '').slice(0,120);

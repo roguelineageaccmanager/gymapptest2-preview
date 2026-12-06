@@ -5,9 +5,17 @@ import { openSheet } from './sheet.js';
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
     <section class="release-notes"><h3>v${APP_VERSION}</h3><ul>
+      <li>Gym dates: post Going now or plan a time with the new day and time picker. Friends answer Going, Maybe or Can’t, and check in at the gym.</li>
+      <li>Notifications, on by default: new versions of the app, and when friends plan to train.</li>
+      <li>Announcements have News and Updates tabs with unread dots, and each post shows who wrote it.</li>
+      <li>Auto warm-ups match your equipment: plates per side, the bar on Smith and barbell, and cable stack steps.</li>
+      <li>The calendar shows your rank on each training day. Today previews your workout, meals and water.</li>
+      <li>Messages stack instead of covering each other, and the new app tour walks through every tab.</li>
+      <li>Barcode scans read small and shiny barcodes better. Products missing from the database are saved under their barcode for next time, and wrong calorie values are corrected.</li>
+    </ul></section><details class="release-notes"><summary>v5.0.3</summary><ul>
       <li>Added Plate-Loaded Wide Row, Stack Calf Raise, and Side-Lying Dumbbell External Rotation. The last defaults to 2 sets of 12–20 reps per arm.</li>
       <li>Search also recognizes Straight Plate-Loaded Leg Press, Low-Cable Shrug, and more exercise names from the new split.</li>
-    </ul></section><details class="release-notes"><summary>v5.0.1</summary><ul>
+    </ul></details><details class="release-notes"><summary>v5.0.1</summary><ul>
       <li>Tap a compact Plan row to edit that exercise. Enter weights directly while logging a workout.</li>
       <li>Take a food photo directly in Diet Scan or choose one from your library. Food photos are processed on your device.</li>
       <li>Today’s workout fits in a shorter card. Friends shows the next workout with the day first.</li>

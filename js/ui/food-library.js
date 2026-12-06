@@ -8,7 +8,9 @@ export function libraryFields(barcode=false) {
     <div data-food-hits></div><p class="muted small" data-food-source role="status"></p>`;
 }
 
-export function mountLibrary(sheet, select, valid) {
+// saved(code): a food this person already saved for the barcode; missing(code): called when
+// the barcode is valid but no product is known, so the person can read the label or type it.
+export function mountLibrary(sheet, select, valid, {saved, missing} = {}) {
   const input = sheet.querySelector('[data-food-query]');
   if (!input) return;
   const hits = sheet.querySelector('[data-food-hits]'), status = sheet.querySelector('[data-food-source]');
@@ -42,6 +44,12 @@ export function mountLibrary(sheet, select, valid) {
       status.textContent = found.length ? 'BLS 4.0 · Max Rubner-Institut · CC BY 4.0 · per 100 g' : 'No match. Enter the food below.';
     } catch { if (valid() && current === generation) status.textContent = 'Food catalogue unavailable. Enter the food below.'; }
   };
+  // Enter in the search box looks the barcode up (or does nothing) instead of submitting the half-filled form.
+  input.onkeydown = event => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    sheet.querySelector('[data-barcode]')?.click();
+  };
   on(sheet,'click','[data-food-hit]',(_,btn)=>{
     const [sourceId,name,,kcal,protein,carbs,fat,kJ,fiber] = found[Number(btn.dataset.foodHit)];
     const numeric = v=>typeof v==='number'?v:null;
@@ -51,15 +59,32 @@ export function mountLibrary(sheet, select, valid) {
   on(sheet,'click','[data-barcode]',async ()=>{
     const code = normalizeGTIN(input.value), current=++generation;
     if (!code) return;
+    const own=saved?.(code);
+    if (own) { select(own); render(hits,html``); status.textContent='Your saved food for this barcode.'; return; }
     status.textContent='Looking up product…';
+    let reached=false;
     try {
       const url='https://world.openfoodfacts.org/api/v3/product/'+code+'.json?fields=product_name,product_name_de,product_name_en,nutriments,nutrition_data_per,last_modified_t,brands,countries_tags,product_quantity,product_quantity_unit,serving_quantity,serving_quantity_unit,drained_weight,drained_weight_unit';
       const response=await fetch(url,{signal:AbortSignal.timeout(8000),credentials:'omit'});
-      if (!response.ok) throw Error(response.status===429?'Too many lookups. Try later.':'Product unavailable.');
+      reached=true;
+      // Open Food Facts answers an unknown product with 404.
+      if (response.status===404) throw Object.assign(Error('missing'),{missing:true});
+      if (response.status===429) throw Error('Too many product lookups right now. Try again in a minute, or enter the values below.');
+      if (!response.ok) throw Error('The product database isn’t answering. Try again, or enter the values below.');
       const {product}=await response.json();
-      if (!product) throw Error('Unknown product. Enter its label values.');
-      const row=labelProduct(product,code);
-      if (valid() && current===generation) {select(row);render(hits,html``);status.textContent='Open Food Facts · ODbL · check against the pack.';}
-    } catch(error) {if(valid() && current===generation)status.textContent=error.message+' You can enter the label manually.';}
+      if (!product) throw Object.assign(Error('missing'),{missing:true});
+      let row;
+      try { row=labelProduct(product,code); } catch { throw Object.assign(Error('incomplete'),{missing:true,partial:product}); }
+      if (valid() && current===generation) {select(row);render(hits,html``);status.textContent=(row.kcalCorrected!=null?'Calories corrected from '+row.kcalCorrected+' to '+row.kcal+' kcal: the database entry didn’t match its own kJ value. ':'')+'Open Food Facts · ODbL · check against the pack.';}
+    } catch(error) {
+      if(!valid() || current!==generation)return;
+      if(error.missing){
+        const name=error.partial?.product_name_de||error.partial?.product_name||'';
+        status.textContent=(error.partial?'Barcode '+code+' found, but without nutrition values.':'Barcode '+code+' read, but this product isn’t in Open Food Facts yet.')+' Scan its nutrition label or enter the values. It’s saved for next time.';
+        missing?.(code,name);
+        return;
+      }
+      status.textContent=reached||error.message.startsWith('Too many')?error.message:'No connection to the product database. Check your internet and try again, or enter the values below.';
+    }
   });
 }
