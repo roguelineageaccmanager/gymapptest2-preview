@@ -87,11 +87,11 @@ function hero() {
   const sets = list.reduce((n, e) => n + displaySets(e), 0), minutes = estimateMinutes(list);
   const last = lastDone(name, today);
   const facts = [list.length + (list.length === 1 ? ' exercise' : ' exercises'), sets + (sets === 1 ? ' set' : ' sets'), Number.isFinite(minutes) ? '≈ ' + minutes + ' min' : '', last ? 'last ' + fmtShort(last) : 'first time'].filter(Boolean);
-  const shown = list.slice(0, list.length > 4 ? 3 : 4);
+  const shown = list; // three rows show; the rest scroll inside the list
   return html`<section class="card hero-card workout-ready" data-key="hero">
     <div class="ready-head"><p class="eyebrow">Today’s workout</p><h2 class="hero-title">${name}</h2>
       <p class="ready-facts">${facts.join(' · ')}</p></div>
-    ${shown.length ? html`<ol class="ready-list">${shown.map(e => html`<li><span>${exerciseDisplayName(e.name)}</span><small>${displaySets(e)} × ${e.target || '—'}</small></li>`)}${list.length > shown.length ? html`<li class="ready-more">+${list.length - shown.length} more</li>` : ''}</ol>` : ''}
+    ${shown.length ? html`<ol class="ready-list${shown.length > 3 ? ' scrolls' : ''}"${shown.length > 3 ? html` tabindex="0" aria-label="${shown.length} exercises, scroll for more"` : ''}>${shown.map(e => html`<li><span>${exerciseDisplayName(e.name)}</span><small>${displaySets(e)} × ${e.target || '—'}</small></li>`)}</ol>` : ''}
     <button type="button" class="btn btn-primary btn-block" data-start="${name}" data-key="hero-action" id="startToday"${busyAttr(!list.length)}>View workout ${icons.chevron}</button></section>`;
 }
 

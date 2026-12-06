@@ -2963,3 +2963,37 @@ html:root #toast[data-tone="error"] { border-color: color-mix(in srgb, var(--dan
 .picks::-webkit-scrollbar { width: 4px; }
 .picks::-webkit-scrollbar-thumb { border-radius: 999px; background: color-mix(in srgb, var(--text) 30%, transparent); }
 .picks::-webkit-scrollbar-track { background: transparent; }
+
+/* Exercise editor: no divider bars in the sets stepper. Switches keep a
+   visible track on glass and clear themes, where the field color is nearly the page color. */
+html:root .plan-exercise-detail .stepper output { border-inline: 0; }
+:root:is([data-glass-surfaces],[data-no-backgrounds]) .toggle input:not(:checked) {
+  background: color-mix(in srgb, var(--text) 22%, transparent); border-color: color-mix(in srgb, var(--text) 28%, transparent); }
+:root:is([data-glass-surfaces],[data-no-backgrounds]) .toggle input:not(:checked)::after { background: #fff; box-shadow: 0 1px 3px #0004; }
+.plan-exercise-detail :is(.side-toggle, .warmup-toggle) input { width: 40px; height: 24px; }
+.plan-exercise-detail :is(.side-toggle, .warmup-toggle) input::after { width: 18px; height: 18px; top: 2px; left: 2px; }
+.plan-exercise-detail :is(.side-toggle, .warmup-toggle) input:checked::after { transform: translateX(16px); }
+
+/* Today's workout: three exercises show, the rest scroll inside the list. */
+.ready-list.scrolls { max-height: calc(3 * 37px + 8px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+.ready-list.scrolls::-webkit-scrollbar { display: none; }
+.ready-list.scrolls li { min-height: 37px; box-sizing: border-box; align-items: center; padding: 0; }
+
+/* No-backgrounds mode: the toast still floats on its own solid pill with a
+   filled Undo chip, the checklist drops its fill (lines only), and tab bars keep
+   a faint outline so the selected pill sits inside them instead of at the edge. */
+html:root[data-no-backgrounds] #toast { background: color-mix(in srgb, var(--accent) 6%, var(--surface)) !important;
+  box-shadow: 0 10px 28px #0005 !important; }
+html:root[data-no-backgrounds] #toast .toast-action { background: var(--selected-bg, var(--accent)) !important; color: var(--selected-ink, var(--accent-ink, #fff)) !important; }
+:root[data-no-backgrounds] .check-list { background: transparent; border-block: 1px solid color-mix(in srgb, var(--text) 10%, transparent); border-radius: 0; }
+:root[data-no-backgrounds] .check-list .meal-check-row:has(input:checked) { background: transparent; }
+:root[data-no-backgrounds] :is(.segmented, .section-tabs) { border-color: color-mix(in srgb, var(--text) 14%, transparent) !important; }
+
+/* Saved workout card: the View or edit button is centred against all four lines
+   (label, name, rank, time) now that the rank sits under the name. */
+#page-today .hero-card.done .btn-row { grid-row: 1 / span 4; align-self: center; justify-self: end; }
+
+/* Tour: a hidden button really disappears (Back on the first step). */
+.coach-actions [hidden] { display: none !important; }
+.coach-text { max-height: 40vh; overflow-y: auto; }
