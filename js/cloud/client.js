@@ -159,6 +159,7 @@ export function isMissingSchema(error) {
 export function errorText(error, fallback = 'Something went wrong. Try again.') {
   if (!error) return fallback;
   if (error.message && /Failed to fetch|NetworkError|Load failed|aborted|timed? ?out/i.test(error.message)) return 'No connection. Try again when you are online.';
+  if (error.code === 'user_banned' || /user is banned/i.test(error.message || '')) return 'This account has been suspended by the app owner.';
   if (error.code === '23505') return 'That already exists.';
   if (error.code === '54000') return error.message;
   if (error.code === '22023') return error.message;

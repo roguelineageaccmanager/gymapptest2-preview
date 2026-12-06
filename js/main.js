@@ -21,10 +21,14 @@ import { fmtClock, ymd } from './core/dates.js';
 import { initStreak } from './ui/streak.js';
 import { initTheme, applyTheme } from './ui/theme.js';
 import { initKeyboard } from './ui/keyboard.js';
+import { initSliders } from './ui/sliders.js';
+import { initColorPicker } from './ui/color-picker.js';
 
 loadState();
 initTheme();
 initKeyboard();
+initSliders();
+initColorPicker();
 
 // Bottom navigation
 const NAV_LABELS = { today: 'Today', plan: 'Plan', stats: 'Stats', diet: 'Meals', crew: 'Friends' };

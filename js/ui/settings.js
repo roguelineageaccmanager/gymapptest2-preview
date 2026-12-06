@@ -27,6 +27,8 @@ import { applyTheme, currentTheme, fullVisualEffects, setVisualEffects, usesGlas
 import { androidUpdateLink, updateOffer, installLatestUpdate } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
+import { isAppOwner, loadOwnerRole } from '../cloud/owner.js';
+import { openOwnerTools } from './owner-tools.js';
 
 const MIN_AGE = 14;
 
@@ -369,6 +371,8 @@ export function renderSettings() {
     <header class="top editor-top" data-view="settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button>
       <div class="grow"><h1 class="h1-sm">Settings</h1></div></header>
     <div data-key="account-${account.user ? 'in' : 'out'}">${accountCard()}</div>
+    ${account.user && isAppOwner() ? html`<section class="settings-destinations" aria-labelledby="owner-title" data-key="owner-tools"><h2 id="owner-title">Owner</h2>
+      <button type="button" class="row row-btn" data-owner-tools><span>${icons.users} Manage members</span> ${icons.chevron}</button></section>` : ''}
     <section class="settings-destinations" aria-labelledby="customization-title"><h2 id="customization-title">Customization</h2>
       <button type="button" class="row row-btn" data-customize="appearance"><span>${icons.settings} Customize appearance</span> ${icons.chevron}</button>
       <button type="button" class="row row-btn" data-customize="calendar"><span>${icons.calendar} Calendar &amp; this week</span> ${icons.chevron}</button>
@@ -545,6 +549,7 @@ export function initSettings() {
     applyTheme();
   });
   on(page, 'click', '[data-patch-notes]', showPatchNotes);
+  on(page, 'click', '[data-owner-tools]', () => { void openOwnerTools(); });
   on(page, 'click', '[data-account-settings]', openAccountSettings);
   on(page, 'click', '[data-edit-names]', editNames);
   const useTheme = appearance => { if (applyAppearance(state.settings, appearance)) { saveSettings(); applyTheme(); renderSettings(); } };
@@ -860,6 +865,7 @@ export function initSettings() {
   });
 
   listen('gym:account', () => {
+    if (account.ready) void loadOwnerRole().then(() => { if (currentPage() === 'settings') renderSettings(); }).catch(() => {});
     if (currentPage() === 'settings' && account.ready) loadProfilePictures([]);
     if (currentPage() === 'settings' && account.ready) loadProfileBanners([]);
     if (currentPage() === 'settings') renderSettings();

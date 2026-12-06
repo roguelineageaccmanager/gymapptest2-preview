@@ -247,7 +247,8 @@ export function friendCalendar(member, viewer) {
       const date = new Date(year, m, day), key = ymd(date);
       const count = Number(result?.counts?.get(key)) || 0;
       const planned = schedule.get(mondayIndex(date.getDay()));
-      const tag = count ? (count === 1 ? 'Trained' : count + ' workouts') : planned || '';
+      const names = [...new Set(result?.names?.get(key) || [])];
+      const tag = count ? (names.length === 1 && count === 1 ? names[0] : names.length ? names.join(' + ') : count === 1 ? 'Trained' : count + ' workouts') : planned || '';
       return html`<span class="cal-cell ${count ? 'logged' : planned ? 'planned' : 'rest'}${key === today ? ' today' : ''}" title="${fmtLong(key)}${tag ? ' · ' + tag : ''}"><span class="cal-num">${day}</span><span class="cal-tag">${tag}</span></span>`;
     });
     return html`<section class="friend-month" data-key="friend-month-${key}"${key === ymd(month) ? html` data-current-month` : ''} aria-label="${title}">
@@ -265,9 +266,14 @@ export function friendCalendar(member, viewer) {
     if (loaded.has(key)) return;
     loaded.set(key, {});
     try {
-      const {data, error} = await supabase.rpc('member_calendar', {member, month_start: key});
+      // Newer database: workout names per day; older one: counts only.
+      let {data, error} = await supabase.rpc('member_calendar_days', {member, month_start: key});
+      if (error) ({data, error} = await supabase.rpc('member_calendar', {member, month_start: key}));
       if (error) throw error;
-      loaded.set(key, {counts: new Map((data || []).map(row => [row.workout_date, row.workouts]))});
+      loaded.set(key, {
+        counts: new Map((data || []).map(row => [row.workout_date, row.workouts])),
+        names: new Map((data || []).map(row => [row.workout_date, (Array.isArray(row.names) ? row.names : []).filter(Boolean)])),
+      });
     } catch {
       loaded.set(key, {error: true});
     }

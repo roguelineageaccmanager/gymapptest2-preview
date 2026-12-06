@@ -2494,3 +2494,134 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 [data-key="appearance"] .accent-options > summary::after { content: "+"; color: var(--muted); font-size: 20px; font-weight: 400; }
 [data-key="appearance"] .accent-options[open] > summary::after { content: "\2212"; }
 [data-key="appearance"] .nav-opacity-control { margin: 0; }
+
+/* Sub-page titles sit next to the Back button on the left, not pushed to the right edge. */
+.editor-top { justify-content: flex-start; }
+.editor-top h1 { flex: 1 1 auto; min-width: 0; text-align: left; }
+
+/* Exercise library: calmer list, pill actions, snapping favorites row. */
+.add-ex .library-head h2 { font-size: 18px; letter-spacing: -.01em; }
+.add-ex .library-results-head { justify-content: flex-end; padding: 0 2px 6px; }
+.add-ex .library-recent h3, .add-ex .library-all { margin: 14px 2px 8px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
+.add-ex .library-recent h3:first-child { margin-top: 4px; }
+.library-shortcuts { gap: 8px; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 2px 6px; }
+.library-shortcuts::-webkit-scrollbar { display: none; }
+.library-shortcuts .pick { flex: 0 0 min(72%, 240px); max-width: none; scroll-snap-align: start; }
+.add-ex .catalog-pick { margin-bottom: 6px; }
+.add-ex .pick { min-height: 58px; padding: 10px 10px 10px 14px; }
+.add-ex .pick .row-main { min-width: 0; }
+.add-ex .pick .row-main b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.add-ex .pick .row-main small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }
+.add-ex .pick-tag, .add-ex .catalog-pick .pick-tag {
+  flex: none; min-width: 0; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-text);
+}
+.add-ex .pick.added .pick-tag { background: transparent; color: var(--muted); }
+
+/* Food sheet: even spacing between fields, and the favorite switch on its own row. */
+.food-sheet .sheet-body { display: grid; gap: 14px; align-content: start; }
+.food-sheet .sheet-body > * { margin-block: 0; }
+.food-sheet .sheet-body > .field { margin: 0; }
+.food-sheet .food-favorite-toggle { min-height: 44px; padding: 4px 2px; }
+.food-sheet .food-favorite-toggle span { font-size: 14px; font-weight: 600; color: var(--text); }
+.food-sheet .form-error:empty { display: none; }
+
+/* While typing in a sheet it keeps its normal size and distance from the edges
+   instead of shrinking to the space above the keyboard; the form scrolls instead. */
+.keyboard-open .sheet-backdrop { height: var(--full-height, 100dvh); padding-block: max(14px, var(--safe-t), var(--safe-b)); align-items: center; }
+.keyboard-open .sheet-backdrop .sheet { max-height: min(88dvh, calc(var(--full-height, 100dvh) - 28px)); }
+.keyboard-open .sheet-backdrop .sheet-body { padding-bottom: calc(var(--keyboard-height, 0px) + 12px); }
+
+/* Sliders: thick rounded track that fills with the selected color, and a large thumb. */
+input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; background: transparent; cursor: pointer;
+  --track: color-mix(in srgb, var(--text) 14%, transparent);
+  --fill-color: var(--selected-bg, var(--accent));
+}
+input[type=range]:disabled { opacity: .45; cursor: default; }
+input[type=range]::-webkit-slider-runnable-track {
+  height: 10px; border-radius: 999px;
+  background: linear-gradient(to right, var(--fill-color) 0 var(--fill, 50%), var(--track) var(--fill, 50%) 100%);
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 26px; height: 26px; margin-top: -8px; border-radius: 50%;
+  background: var(--surface); border: 3px solid var(--fill-color); box-shadow: 0 2px 8px #0006;
+  transition: transform .12s var(--ease);
+}
+input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
+input[type=range]::-moz-range-track { height: 10px; border-radius: 999px; background: var(--track); }
+input[type=range]::-moz-range-progress { height: 10px; border-radius: 999px; background: var(--fill-color); }
+input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 3px solid var(--fill-color); box-shadow: 0 2px 8px #0006; }
+input[type=range]:focus-visible { outline: none; }
+input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 3px; }
+.nav-opacity-control { display: grid; gap: 8px; }
+.nav-opacity-control > span { align-items: baseline; font-size: 14px; font-weight: 600; color: var(--text); }
+.nav-opacity-control output { font-size: 13px; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.nav-opacity-control input { min-height: 32px; }
+
+/* Color picker popup */
+.color-picker-sheet .sheet-body { display: grid; gap: 14px; padding-bottom: 4px; }
+.cp-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: end; }
+.cp-compare { display: flex; width: 96px; height: 52px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); }
+.cp-compare span { flex: 1; }
+.cp-hex { display: grid; gap: 6px; margin: 0; }
+.cp-hex > span { font-size: 12px; font-weight: 600; color: var(--muted); }
+.cp-hex .input { min-height: 52px; font: 600 16px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; }
+.cp-area {
+  position: relative; height: min(52vw, 220px); border-radius: 16px; cursor: crosshair; touch-action: none;
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, var(--cp-hue, red));
+  border: 1px solid var(--line-strong);
+}
+.cp-area:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cp-area-dot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #0008, 0 3px 10px #0007; pointer-events: none; }
+.cp-hue-label { display: block; margin: 0; }
+input[type=range].cp-hue { --fill-color: transparent; }
+input[type=range].cp-hue::-webkit-slider-runnable-track { height: 14px; background: linear-gradient(to right, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00); }
+input[type=range].cp-hue::-moz-range-track { height: 14px; background: linear-gradient(to right, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00); }
+input[type=range].cp-hue::-moz-range-progress { background: transparent; }
+input[type=range].cp-hue::-webkit-slider-thumb { margin-top: -6px; border-color: #fff; background: transparent; box-shadow: 0 0 0 1px #0008, 0 2px 8px #0006; }
+.cp-title { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+.cp-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 8px; }
+.cp-swatch { aspect-ratio: 1; min-height: 36px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--text) 20%, transparent); cursor: pointer; padding: 0; }
+.cp-swatch[aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: 2px; }
+/* Nutrient boxes line up even when a label wraps onto two lines. */
+.food-sheet .diet-nutrients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.food-sheet .diet-nutrients .field { margin: 0; display: grid; grid-template-rows: 1fr auto; align-items: end; gap: 6px; }
+.food-sheet .diet-food-fields { display: grid; gap: 12px; }
+.food-sheet .diet-food-fields > .field { margin: 0; }
+
+/* Owner tools */
+.owner-tools-sheet .sheet-body { display: grid; gap: 12px; align-content: start; }
+.owner-list { display: grid; gap: 8px; }
+.owner-member { display: grid; gap: 8px; padding: 12px; border-radius: var(--r-md); background: var(--control-bg, var(--surface-2)); }
+.owner-member .row-main b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+.owner-member .row-main small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+.owner-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.owner-badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent-text); }
+.owner-badge.banned { background: color-mix(in srgb, #ef4444 22%, transparent); color: #f87171; }
+
+/* Compact Meals page: meals as tight cards with a row of small actions. */
+#diet-panel [data-meal] { padding: 12px 14px; margin-bottom: 8px; }
+#diet-panel [data-meal] .card-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 8px; }
+#diet-panel [data-meal] .card-head h2 { margin: 0; font-size: 16px; }
+#diet-panel [data-meal] .card-head small { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+#diet-panel [data-meal] .row-btn { min-height: 44px; padding: 6px 2px; }
+#diet-panel [data-meal] .row-btn + .btn, #diet-panel [data-meal] .row-btn:last-of-type { margin-bottom: 6px; }
+#diet-panel [data-meal] > .btn { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: 999px; margin: 0 6px 0 0; }
+#diet-panel .diet-energy { padding: 12px 14px; }
+
+/* Compact food sheet: smaller fields and tighter spacing so more fits above the keyboard. */
+.food-sheet .sheet-body { gap: 10px; }
+.food-sheet .diet-food-fields { gap: 10px; }
+.food-sheet .diet-food-fields > legend { margin-bottom: 0; }
+.food-sheet .field > span { font-size: 12px; }
+.food-sheet .input, .food-sheet .choice-trigger { min-height: 44px; height: 44px; padding-block: 8px; font-size: 16px; border-radius: 12px; }
+.food-sheet .diet-nutrients { gap: 10px; }
+.food-sheet .diet-nutrients .field { gap: 4px; }
+.food-sheet .food-favorite-toggle { min-height: 40px; padding: 0 2px; }
+.food-sheet .sheet-actions { padding-top: 10px; }
+.food-sheet .sheet-actions .btn { min-height: 46px; }
+.food-sheet .food-methods { gap: 8px; }
+.diet-nutrients-basis { grid-column: 1 / -1; margin: 2px 0 -4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.food-sheet .sheet-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.food-sheet .diet-food-fields > legend { font-size: 12px; }

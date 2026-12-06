@@ -138,7 +138,8 @@ function searchResults(list) {
   const all = addableMovements(query, group, equipment), results = all.slice(0, libraryLimit);
   const recent = !query.trim() && group === 'All' && equipment === 'All equipment'
     ? recentExerciseEntries(state.lastUsed).filter(entry => !variantAlreadyIn(list, entry)) : [];
-  return html`<div class="library-results-head"><p class="muted small picks-count" role="status">${all.length} movements${group === 'All' ? '' : ' · ' + group}${all.length > results.length ? ' · showing ' + results.length : ''}</p>${group!=='All'||equipment!=='All equipment'?html`<button type="button" class="link-btn" data-reset-library>Reset filters</button>`:''}</div>
+  // The count is read out to screen readers only; on screen the list speaks for itself.
+  return html`<p class="sr-only picks-count" role="status">${all.length} movements${group === 'All' ? '' : ' · ' + group}${all.length > results.length ? ' · showing ' + results.length : ''}</p>${group!=='All'||equipment!=='All equipment'?html`<div class="library-results-head"><button type="button" class="link-btn" data-reset-library>Reset filters</button></div>`:''}
     ${recent.length ? html`<div class="library-recent"><h3>Favorites and recent</h3><div class="library-shortcuts">${recent.map(entry => html`<button type="button" class="pick" data-add="${entry.name}" data-add-recent data-key="recent-${entry.name}"><span class="row-main"><b>${exerciseDisplayName(entry.name)}</b><small>${equipmentLabel(entry.equipment, movementFor(entry.name))}</small></span><span class="pick-tag">${icons.plus} Add</span></button>`)}</div></div>` : ''}
     ${recent.length ? html`<h3 class="library-all">All exercises</h3>` : ''}
     ${results.map(x => {

@@ -19,6 +19,9 @@ export function initKeyboard() {
       document.documentElement.style.setProperty('--view-top', top + 'px');
       const keyboard = !!editable() && fullHeight - height > 120 && (!viewport || viewport.scale === 1);
       document.body.classList.toggle('keyboard-open', keyboard);
+      // Sheets keep their full size and place while typing; their content scrolls above the keyboard instead.
+      document.documentElement.style.setProperty('--full-height', fullHeight + 'px');
+      document.documentElement.style.setProperty('--keyboard-height', keyboard ? Math.max(0, fullHeight - height) + 'px' : '0px');
       if (!editable()) return;
       const field = document.activeElement, bounds = field.getBoundingClientRect();
       const container = field.closest('.sheet-body, .session-scroll');

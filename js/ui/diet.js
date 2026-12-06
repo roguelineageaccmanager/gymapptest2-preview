@@ -192,7 +192,12 @@ function foodFields(row={}, removable=false) {
     ${field('food','Name',row.name || '',html`required maxlength="100"`)}
     ${field('portions',row.gramsPerServing ? 'Amount (g)' : row.mlPerServing ? 'Amount (ml)' : 'Servings',row.portions === '' ? '' : (row.portions ?? 1)*(row.gramsPerServing || row.mlPerServing || 1),html`type="number" step="any" min="0.01" max="100000" required`)}
     ${[['Serving',row.servingAmount],['Pack',row.packAmount],['Drained pack',row.drainedAmount]].filter(([,n])=>Number.isFinite(n)&&n>0).map(([label,n])=>html`<button type="button" class="link-btn" data-food-amount="${n}">${label} · ${n} ${row.mlPerServing?'ml':'g'}</button>`)}
-    <div class="diet-nutrients">${nutrients.map(([key,label,unit])=>field(key,label+(row.gramsPerServing?' per 100 g':row.mlPerServing?' per 100 ml':' per serving')+' ('+unit+')',row[key] ?? '',html`type="number" step="any" min="0" max="10000"`))}</div>
+    <div class="diet-nutrients"><p class="diet-nutrients-basis" aria-hidden="true">${row.gramsPerServing?'Per 100 g':row.mlPerServing?'Per 100 ml':'Per serving'}</p>${nutrients.map(([key,label,unit])=>{
+      // Short visible label; the full one ("Energy per serving (kcal)") is still what screen readers hear.
+      const basis=row.gramsPerServing?' per 100 g':row.mlPerServing?' per 100 ml':' per serving';
+      return html`<label class="field"><span>${label}<span class="sr-only">${basis}</span> (${unit})</span>
+  <input class="input" name="${key}" value="${row[key] ?? ''}" type="number" step="any" min="0" max="10000" inputmode="decimal"></label>`;
+    })}</div>
     ${removable ? html`<button type="button" class="link-btn" data-remove-food>Remove food</button>` : ''}</fieldset>`;
 }
 
@@ -218,7 +223,7 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual')
   const lifetime=new AbortController();
   const stopAccount=listen('gym:account',()=>{if(key()!==accountKey)lifetime.abort();});
   const title = {barcode:'Scan barcode',label:'Scan nutrition label',photo:'Scan meal photo',search:'Search foods',saved:'Recent & saved',manual:existing?'Edit food':'Create food'}[mode] || (scan?'Scan food':existing?'Edit food':'Add food');
-  await openSheet({title, settleHistory:true, subtitle:meal, body:html`
+  await openSheet({title, settleHistory:true, subtitle:meal, className:'food-sheet', body:html`
     ${scan ? html`<div class="btn-row"><button type="button" class="btn btn-soft" data-take-meal-photo>${icons.camera} Take photo</button>
       <button type="button" class="btn btn-soft" data-choose-meal-photo>${icons.image} Choose photo</button></div>
       <input type="file" accept="image/*" name="photo" hidden>
@@ -232,7 +237,7 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual')
     ${mode==='saved' && recent.length ? choiceField({label:'Recent foods',value:'Choose food',field:'diet-recent'}) : ''}
     <div data-food-list>${scan || picking ? '' : foodFields(existing || {})}</div>
     ${scan ? html`<button type="button" class="link-btn" data-extra-food>Add another food</button>` : ''}
-    ${!scan ? html`<label class="toggle compact"><input type="checkbox" data-save-favorite>Save to favorite foods</label>` : ''}
+    ${!scan ? html`<label class="toggle compact food-favorite-toggle"><input type="checkbox" data-save-favorite><span>Save to favorite foods</span></label>` : ''}
     <p class="form-error" aria-live="polite"></p>`,
     onMount(sheet) {
       const field = name=>sheet.querySelector('[name="'+name+'"]'), list=sheet.querySelector('[data-food-list]');
