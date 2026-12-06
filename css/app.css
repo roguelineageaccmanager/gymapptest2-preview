@@ -3163,3 +3163,7 @@ html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-
 .gd-pick { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border-radius: 12px; background: color-mix(in srgb, var(--text) 5%, transparent); }
 .gd-who { border: 0; padding: 0; margin: 0; }
 .gd-who legend { margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+/* Gym dates: turn on notifications */
+.gd-notify { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -4px 0 14px; padding: 10px 12px 10px 14px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent); }
+.gd-notify span { font-size: 13px; line-height: 1.35; color: var(--text); }
+.gd-notify .btn { flex: none; min-height: 36px; padding: 0 14px; }

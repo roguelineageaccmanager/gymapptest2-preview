@@ -1,6 +1,6 @@
-// Phone notifications when a new app update is posted (Settings → App update
-// notifications). The phone registers its Firebase token with the server; the
-// sender then notifies it for every post in Announcements → Updates.
+// Phone notifications for new app updates and friends' gym dates (two switches
+// in Settings). The phone registers its Firebase token with the server once
+// either is on; the server keeps one flag per kind (update_alerts, date_alerts).
 import { supabase, requestChatPush } from './cloud/client.js';
 import { account } from './cloud/sync.js';
 import { state, saveSettings } from './state.js';
@@ -9,6 +9,11 @@ import { webPushBridge, webPushState } from './web-push.js';
 
 const INSTALL_KEY = 'gymUpdatePushInstall';
 export const updateAlertsOn = () => state.settings.updateAlerts === true;
+export const dateAlertsOn = () => state.settings.dateAlerts === true;
+const anyAlertsOn = () => updateAlertsOn() || dateAlertsOn();
+const FLAG = { updateAlerts: 'update_alerts', dateAlerts: 'date_alerts' };
+// The server flags as this phone has them: a kind that is off here stays off there.
+const flags = () => ({ update_alerts: updateAlertsOn(), date_alerts: dateAlertsOn() });
 const native = () => !!window.Capacitor?.isNativePlatform?.();
 function nativePlugin(name) {
   const c = window.Capacitor;
@@ -50,42 +55,49 @@ async function deviceToken() {
     webPushBridge.register();
   });
 }
-async function register(owner) {
+async function register(owner, wanted) {
   const token = await deviceToken();
   if (!token) throw new Error('Could not turn on notifications.');
   const s = await session(owner), install = installation();
   await requestChatPush(s, 'register', { device_id: install.id, device_token: token, device_key: install.key });
-  await requestChatPush(s, 'settings', { user_id: owner, update_alerts: true });
+  await requestChatPush(s, 'settings', { user_id: owner, ...wanted });
 }
-/** Turns update notifications on or off. Call straight from the switch's change. Returns an error message or ''. */
-export async function setUpdateAlerts(on) {
+/** Turns one kind of notification on or off. Call straight from the switch's change. Returns an error message or ''. */
+async function setAlerts(kind, on) {
   const owner = account.user?.id;
-  if (!owner || !account.ready) return 'Sign in to get update notifications.';
+  if (!owner || !account.ready) return 'Sign in to get notifications.';
+  const wanted = { ...flags(), [FLAG[kind]]: on };
   try {
     if (on) {
       const support = updateAlertsSupport();
       if (!support.supported) return support.hint;
       if (!await askPermission()) return 'Notifications are blocked. Allow them for Gym Tracker in your phone settings.';
-      await register(owner);
+      await register(owner, wanted);
     } else {
       const s = await session(owner), install = read(INSTALL_KEY, null);
-      await requestChatPush(s, 'settings', { user_id: owner, update_alerts: false });
-      if (/^[0-9a-f-]{36}$/i.test(install?.id || '')) await requestChatPush(s, 'remove', { device_id: install.id });
-      if (native()) await nativePlugin('ChatPush')?.unregister?.().catch(() => {}); else await webPushBridge.unregister().catch(() => {});
+      await requestChatPush(s, 'settings', { user_id: owner, ...wanted });
+      // Only forget this phone when nothing is left on.
+      if (!wanted.update_alerts && !wanted.date_alerts) {
+        if (/^[0-9a-f-]{36}$/i.test(install?.id || '')) await requestChatPush(s, 'remove', { device_id: install.id });
+        if (native()) await nativePlugin('ChatPush')?.unregister?.().catch(() => {}); else await webPushBridge.unregister().catch(() => {});
+      }
     }
-    state.settings.updateAlerts = on; saveSettings();
+    state.settings[kind] = on; saveSettings();
     return '';
   } catch (error) { return error?.message && !/fetch|network/i.test(error.message) ? error.message : 'Could not change notifications. Check your connection.'; }
 }
+export const setUpdateAlerts = on => setAlerts('updateAlerts', on);
+export const setDateAlerts = on => setAlerts('dateAlerts', on);
+export { anyAlertsOn };
 // Tokens can change: refresh this phone's registration once per signed-in start, without prompting.
 let refreshedFor = null;
 async function refresh() {
   const owner = account.user?.id;
-  if (!updateAlertsOn() || !owner || !account.ready || refreshedFor === owner) return;
+  if (!anyAlertsOn() || !owner || !account.ready || refreshedFor === owner) return;
   refreshedFor = owner;
   try {
     if (!native() && (typeof Notification === 'undefined' || Notification.permission !== 'granted')) return;
-    await register(owner);
+    await register(owner, flags());
   } catch { refreshedFor = null; }
 }
 export function initUpdatePush() {

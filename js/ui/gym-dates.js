@@ -12,6 +12,7 @@ import { DURATIONS, phase, canCheckIn, startOf, endOf, quickStartTime, validateD
 import { openSheet, confirmDialog } from './sheet.js';
 import { profileAvatar } from './profile-banner.js';
 import { icons } from './icons.js';
+import { dateAlertsOn, setDateAlerts, updateAlertsSupport } from '../update-push.js';
 
 const GYMS_KEY = 'gymDateGyms';
 let data = null, error = '', loading = false, owner = null, friendsOf = () => [], missing = false;
@@ -74,6 +75,7 @@ export function gymDatesPanel() {
   const sections = groups ? [['live', 'Happening now'], ['today', 'Today'], ['tomorrow', 'Tomorrow'], ['later', 'Coming up']].filter(([k]) => groups[k].length) : [];
   return html`<section class="gd-panel" aria-label="Gym dates">
     <div class="gd-actions"><button type="button" class="btn btn-soft" data-gd-new="0">${icons.clock} Going now</button><button type="button" class="btn btn-primary" data-gd-new="plan">${icons.plus} Plan a gym date</button></div>
+    ${!dateAlertsOn() && updateAlertsSupport().supported ? html`<div class="gd-notify" data-key="gd-notify"><span>Get a notification when a friend plans a gym date.</span><button type="button" class="btn btn-soft btn-sm" data-gd-notify>Turn on</button></div>` : ''}
     ${missing ? html`<div class="notice">Gym dates aren’t available on this server yet.</div>` : ''}
     ${error ? html`<div class="notice error" role="status">${error} <button type="button" class="link-btn inline" data-gd-refresh>Try again</button></div>` : ''}
     ${!data && !error ? html`<div class="card skeleton" aria-busy="true"><p>Loading gym dates…</p></div>` : ''}
@@ -186,6 +188,15 @@ export function initGymDates(root, { friends }) {
   friendsOf = friends;
   on(root, 'click', '[data-gd-new]', (e, b) => openDateSheet(b.dataset.gdNew === '0' ? 0 : 'plan'));
   on(root, 'click', '[data-gd-refresh]', refreshGymDates);
+  on(root, 'click', '[data-gd-notify]', async (e, b) => {
+    const pending = setDateAlerts(true); // the permission prompt must start from the tap
+    b.disabled = true;
+    const problem = await pending;
+    b.disabled = false;
+    if (problem) { toast(problem, { tone: 'error' }); return; }
+    toast('You’ll get a notification when a friend plans a gym date.');
+    emit('gym:dates');
+  });
   on(root, 'click', '[data-gd-reply]', (e, b) => {
     const status = b.dataset.gdReply;
     if (data) { const r = myReply({ id: b.dataset.gdId }); if (r) r.status = status; else data.rsvps.push({ date_id: b.dataset.gdId, user_id: me(), status, user: { username: account.profile?.username } }); changed(); }

@@ -181,11 +181,11 @@ initAccount();
 initNative();
 retireChat();
 initUpdatePush();
-// Tapping an update notification on the web opens ?open=updates.
-{ const url = new URL(location.href);
-  if (url.searchParams.get('open') === 'updates') {
+// Tapping a notification on the web opens ?open=updates or ?open=dates.
+{ const url = new URL(location.href), open = url.searchParams.get('open');
+  if (open === 'updates' || open === 'dates') {
     url.searchParams.delete('open'); history.replaceState(history.state, '', url.pathname + url.search + url.hash);
-    setTimeout(() => openAnnouncements('update'), 600);
+    setTimeout(() => open === 'updates' ? openAnnouncements('update') : emit('gym:open-dates'), 600);
   } }
 
 const loadingLabel = document.querySelector('#loadingScreen .loading-status');
