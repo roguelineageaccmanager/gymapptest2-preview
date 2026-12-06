@@ -587,7 +587,7 @@ export function initSettings() {
     write('publicProfileNotice:' + uid, '1');
     void openSheet({ title: 'Profiles are public now', body: html`<p>Everyone in the app can now see your stats, workouts, calendar and the meals you log. Friends still see your gym dates and online status.</p><p class="muted small">To keep it to friends only, turn off Public profile or Share meals in Settings.</p>`,
       actions: [{ label: 'Open Settings', tone: 'ghost', value: 'settings' }, { label: 'OK', tone: 'primary', value: true }] })
-      .then(choice => { if (choice === 'settings') go('settings'); });
+      .then(choice => { if (choice === 'settings') openSettings(); });
   });
   on(page, 'click', '[data-owner-tools]', () => { void openOwnerTools(); });
   on(page, 'click', '[data-account-settings]', openAccountSettings);
