@@ -2816,3 +2816,7 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .cal-cell.ranked:is([data-rank-step="1"], [data-rank-step="0"]) { background: color-mix(in srgb, var(--rank-color) 21%, var(--surface)); }
 .seg-tabs > .segmented { margin: 4px 0 12px; }
 .cal-cell.ranked[data-rank-step] { color: var(--text); border-color: color-mix(in srgb, var(--rank-color) 30%, var(--line)); }
+.cal-time { font-size: 8.5px; font-weight: 700; line-height: 1; opacity: .75; font-variant-numeric: tabular-nums; }
+.friend-meals-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.friend-meals-nav .btn { min-width: 44px; font-size: 18px; }
+.share-meals-card p { margin: 6px 0 0; }

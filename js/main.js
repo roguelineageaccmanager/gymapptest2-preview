@@ -1,4 +1,5 @@
 // App start-up: load data, wire pages and events, then connect the cloud.
+import { initSharedMeals } from './cloud/shared-meals.js';
 import { $, html, render, on, toast, enableArrowKeys } from './core/dom.js';
 import { listen, emit } from './core/store.js';
 import { registerPage, initNav, go, refresh, currentPage, TABS } from './core/router.js';
@@ -44,6 +45,7 @@ registerPage('settings', { render: renderSettings, shown: onSettingsShown });
 
 initToday();
 initDiet();
+initSharedMeals();
 initPlan();
 initSharing();
 initCalendar();

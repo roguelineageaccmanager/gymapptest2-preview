@@ -55,6 +55,7 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     const badges = [...new Set(names.map(name => workoutBadge(name, state.settings)))].join(' · ');
     // A trained day shows its workout letters under the number (no time); other days keep their tag.
     const tag = logged ? (badges ? '' : short(logs[0].day)) : bypass ? 'Bypass' : planned ? short(planned) : '';
+    const secs = logs.reduce((n, s) => n + (s.duration || 0), 0);
     const rank = logged ? ranks.get(ds) : null, food = ate.has(ds);
     const cls = ['cal-cell', planned ? 'planned' : 'rest', logged ? 'logged' : '', rank ? 'ranked' : '', food ? 'ate' : '', bypass ? 'bypass' : '', ds === today ? 'today' : '', ds > today ? 'future' : ''].filter(Boolean).join(' ');
     const label = fmtLong(ds) + ': ' + (logged ? 'trained ' + names.join(', ') + (rank ? ', rank ' + rank.name : '') : bypass ? 'bypass day' : planned || 'rest day') + (food ? ', food logged' : '');
@@ -62,7 +63,7 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
     const stop = chosen[month] ? ds === chosen[month] : ds === today || (d === 1 && !today.startsWith(month));
-    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${rank ? html`${rankBadge(rank, 'cal')}<span class="cal-rank" aria-hidden="true">${rankShort(rank)}</span>` : ''}<span class="cal-num" aria-hidden="true">${d}</span>${badges ? html`<span class="cal-workout-badge" aria-hidden="true">${badges}</span>` : ''}${tag ? html`<span class="cal-tag" aria-hidden="true">${tag}</span>` : ''}</button>`);
+    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${rank ? html`${rankBadge(rank, 'cal')}<span class="cal-rank" aria-hidden="true">${rankShort(rank)}</span>` : ''}<span class="cal-num" aria-hidden="true">${d}</span>${badges ? html`<span class="cal-workout-badge" aria-hidden="true">${badges}</span>` : ''}${tag ? html`<span class="cal-tag" aria-hidden="true">${tag}</span>` : ''}${logged && secs ? html`<span class="cal-time" aria-hidden="true">${shortTime(secs)}</span>` : ''}</button>`);
   }
   return html`<section class="cal-month" data-month="${y}-${m}" data-key="month-${y}-${m}">
     <header class="cal-month-head"><h2>${MONTHS[m]} ${y}</h2><small>${count ? count + (count === 1 ? ' workout · ' : ' workouts · ') + fmtDuration(seconds) : ''}</small></header>
@@ -73,6 +74,11 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
 // Short rank names that fit a day cell: "Plat 3", "GM", "Gold 1".
 const RANK_SHORT = { platinum: 'Plat', emerald: 'Emrld', diamond: 'Dia', master: 'Master', grandmaster: 'GM', challenger: 'Chall' };
 const rankShort = rank => (RANK_SHORT[rank.id] || rank.tierName || rank.name) + (rank.division ? ' ' + rank.division : '');
+
+function shortTime(sec) {
+  const m = Math.round(sec / 60);
+  return m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : '') : m + 'm';
+}
 
 function short(name) {
   return name === 'Full Body' ? 'Full' : String(name).slice(0, 6);

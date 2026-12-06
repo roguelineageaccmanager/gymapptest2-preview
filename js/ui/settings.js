@@ -1,3 +1,4 @@
+import { sharingMeals, setSharingMeals } from '../cloud/shared-meals.js';
 import { foodBackupControls, bindFoodBackup } from './diet.js';
 // Settings: account, privacy, training options, rest-day image, backup, about.
 import { $, html, raw, render, on, toast, toastLater, busyAttr } from '../core/dom.js';
@@ -379,6 +380,7 @@ export function renderSettings() {
     ${trainingCard()}
     ${account.user ? exerciseLeaderboardsCard() : ''}
     ${backupCard()}
+    ${account.user ? html`<section class="card share-meals-card" data-key="share-meals"><label class="toggle"><input type="checkbox" data-share-meals${sharingMeals() ? raw(' checked') : ''}><span>Share meals with friends</span></label><p class="muted small">Friends can see what you ate on each day from your profile. Turning it off removes your shared meals.</p></section>` : ''}
     ${foodBackupControls()}
     <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${androidUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${androidUpdateLink().url}" target="_blank" rel="noopener">${androidUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div></div>
     <button type="button" class="btn btn-soft btn-block" data-patch-notes data-key="patch-notes">Patch notes ${icons.chevron}</button>
@@ -550,6 +552,14 @@ export function initSettings() {
   });
   on(page, 'click', '[data-patch-notes]', showPatchNotes);
   on(page, 'click', '[data-show-tutorial]', () => openTutorial());
+  on(page, 'change', '[data-share-meals]', async (event, input) => {
+    const on = input.checked;
+    input.disabled = true;
+    const ok = await setSharingMeals(on);
+    input.disabled = false;
+    if (!ok) { input.checked = !on; toast('Could not change meal sharing. Check your connection.', { tone: 'error' }); return; }
+    toast(on ? 'Friends can now see your meals.' : 'Your meals are no longer shared.');
+  });
   on(page, 'click', '[data-owner-tools]', () => { void openOwnerTools(); });
   on(page, 'click', '[data-account-settings]', openAccountSettings);
   on(page, 'click', '[data-edit-names]', editNames);

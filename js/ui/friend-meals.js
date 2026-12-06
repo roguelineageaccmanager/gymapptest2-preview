@@ -1,0 +1,50 @@
+// A friend's shared meals, one day at a time (Meals button on their profile).
+import { html, render } from '../core/dom.js';
+import { supabase } from '../cloud/client.js';
+import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
+
+const dayOf = new Map(), cache = new Map();
+const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+let wired = false;
+
+export const friendMealsMarkup = member => html`<div class="friend-meals" data-friend-meals="${member}"></div>`;
+
+function list(rows) {
+  if (!rows.length) return html`<p class="muted small">Nothing shared for this day. Meals show here when your friend turns on “Share meals with friends” in Settings.</p>`;
+  const kcal = items => Math.round(items.reduce((sum, row) => sum + (row.kcal || 0) * (row.portions || 1), 0));
+  const meals = [...MEALS, ...new Set(rows.map(row => row.meal).filter(meal => !MEALS.includes(meal)))];
+  return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${kcal(rows).toLocaleString()} kcal</small></header>
+    ${meals.filter(meal => rows.some(row => row.meal === meal)).map(meal => { const items = rows.filter(row => row.meal === meal); return html`<div class="day-meal"><div class="day-meal-head"><b>${meal || 'Other'}</b><small>${kcal(items).toLocaleString()} kcal</small></div>
+      <ul>${items.map(row => html`<li><span>${row.name}</span><small>${row.serving ? row.serving + ' · ' : ''}${Math.round((row.kcal || 0) * (row.portions || 1))} kcal</small></li>`)}</ul></div>`; })}</section>`;
+}
+
+async function paint(box) {
+  const member = box.dataset.friendMeals, date = dayOf.get(member) || ymd(), key = member + date;
+  render(box, html`<div class="friend-meals-nav">
+      <button type="button" class="btn btn-soft btn-sm" data-meals-day="-1" aria-label="Previous day">‹</button>
+      <b>${date === ymd() ? 'Today' : fmtLong(date)}</b>
+      <button type="button" class="btn btn-soft btn-sm" data-meals-day="1" aria-label="Next day"${date >= ymd() ? html` disabled` : ''}>›</button></div>
+    <div>${cache.has(key) ? list(cache.get(key)) : html`<p class="muted small">Loading meals…</p>`}</div>`);
+  if (cache.has(key) || !supabase) return;
+  const { data, error } = await supabase.rpc('member_meals', { member, meal_date: date });
+  if (error) { if (box.isConnected) render(box.lastElementChild, html`<p class="muted small">Could not load meals. Try again later.</p>`); return; }
+  cache.set(key, Array.isArray(data) ? data : []);
+  if (box.isConnected && (dayOf.get(member) || ymd()) === date) paint(box);
+}
+
+/** Fills the Meals panel after the profile renders. */
+export function connectFriendMeals(root) {
+  if (!wired) {
+    wired = true;
+    document.addEventListener('click', event => {
+      const step = event.target.closest('[data-meals-day]'), box = step?.closest('[data-friend-meals]');
+      if (!box || step.disabled) return;
+      const next = ymd(addDays(parseYmd(dayOf.get(box.dataset.friendMeals) || ymd()), Number(step.dataset.mealsDay)));
+      if (next > ymd()) return;
+      dayOf.set(box.dataset.friendMeals, next);
+      paint(box);
+    });
+  }
+  const box = root?.querySelector('[data-friend-meals]');
+  if (box) paint(box);
+}

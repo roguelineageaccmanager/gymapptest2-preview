@@ -1,3 +1,4 @@
+import { friendMealsMarkup, connectFriendMeals } from './friend-meals.js';
 import { segTabs } from './seg-tabs.js';
 import { capitalizedWorkoutName, deepPlain, displaySets, emptySchedule, sanitizeWorkout, sanitizeWorkoutName, workoutBadge } from '../domain/plan.js';
 import { CATALOG, categoryLabel } from '../domain/catalog.js';
@@ -62,7 +63,10 @@ function profileBody(row, ranks, activity, split, calendar) {
 
 // Stats and training plan sit behind two buttons instead of one long scroll.
 function profileTabs(userId, stats, plan) {
-  return plan ? segTabs('profile:' + userId, [{ label: 'Stats', body: stats }, { label: 'Training plan', body: plan }]) : stats;
+  const tabs = [{ label: 'Stats', body: stats }];
+  if (plan) tabs.push({ label: 'Training plan', body: plan });
+  if (userId !== account.user?.id) tabs.push({ label: 'Meals', body: friendMealsMarkup(userId) });
+  return tabs.length > 1 ? segTabs('profile:' + userId, tabs) : stats;
 }
 
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -167,6 +171,7 @@ export async function openMemberProfile(userId, { removeFriend } = {}) {
             render(body, row ? profileBody(row, displayedRanks, activityFor(userId), splitToCopy, calendar?.markup(splitToCopy) || '') : html`<p class="muted">This profile is no longer available.</p>`);
             if(!displayedRanks?.exercises.some(e=>rankSetupKey(e)===openLiftName))closeCalculation?.();
             calendar?.connect(body.querySelector('[data-profile-calendar]'));
+            connectFriendMeals(body);
             paintProfileBanners(body);paintStrength(body);
           } catch (error) {
             if (!dismissed && sheet.isConnected && account.user?.id === viewer) render(body, html`<p class="notice error">${error.message}</p><button type="button" class="btn btn-soft" data-retry-profile>Try again</button>`);

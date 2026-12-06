@@ -50,6 +50,8 @@ export function read(key, fallback) {
 export function write(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    // Shared meals re-upload when the food diary changes.
+    if (/^dietDiary:[^:]+$/.test(key)) emit('gym:diary-changed', { key });
     return true;
   } catch (error) {
     console.warn('Could not save', key, error);
