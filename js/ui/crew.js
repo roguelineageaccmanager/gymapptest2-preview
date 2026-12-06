@@ -9,7 +9,7 @@ import { exerciseBest } from '../domain/exercises.js';
 import { $, html, render, on, toast, toastLater, busyAttr } from '../core/dom.js';
 import { listen, emit } from '../core/store.js';
 import { ymd } from '../core/dates.js';
-import { refresh, currentPage, switchSectionTab } from '../core/router.js';
+import { refresh, currentPage, switchSectionTab, go } from '../core/router.js';
 import { state } from '../state.js';
 import { supabase, cloudConfigured } from '../cloud/client.js';
 import { account } from '../cloud/sync.js';
@@ -17,7 +17,7 @@ import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { loadProfileBanners } from '../cloud/profile-banners.js';
 import { memberStatus, paintProfileBanners, profileAvatar, presenceAvatar } from './profile-banner.js';
 import { openMemberProfile } from './profile.js';
-import { announcementsPanel, initAnnouncements, refreshAnnouncements } from './announcements.js';
+import { announcementsPanel, initAnnouncements, refreshAnnouncements, paintAnnouncementDots, unreadAnnouncements } from './announcements.js';
 import * as social from '../cloud/social.js';
 import { openSheet } from './sheet.js';
 import { icons } from './icons.js';
@@ -170,7 +170,7 @@ export function renderCrew() {
   const incoming = crew.friendships?.incoming.length || 0;
   render(page, html`${head('crew')}
     <div class="segmented app-section-tabs" role="tablist" aria-label="Friends sections">
-      ${SECTIONS.map(([id, label]) => html`<button type="button" role="tab" id="crew-tab-${id}" aria-controls="crew-panel" aria-selected="${crew.tab === id ? 'true' : 'false'}" tabindex="${crew.tab === id ? '0' : '-1'}" data-crew-tab="${id}">${label}${id === 'friends' && incoming ? html`<span class="dot-badge" aria-hidden="true">${incoming}</span><span class="sr-only">, ${incoming} new</span>` : ''}</button>`)}
+      ${SECTIONS.map(([id, label]) => html`<button type="button" role="tab" id="crew-tab-${id}" aria-controls="crew-panel" aria-selected="${crew.tab === id ? 'true' : 'false'}" tabindex="${crew.tab === id ? '0' : '-1'}" data-crew-tab="${id}">${label}${id === 'friends' && incoming ? html`<span class="dot-badge" aria-hidden="true">${incoming}</span><span class="sr-only">, ${incoming} new</span>` : ''}${id === 'announcements' && unreadAnnouncements() ? html`<span class="ann-dot" aria-hidden="true"></span><span class="sr-only">, new posts</span>` : ''}</button>`)}
     </div>
     ${crew.error || retrying ? html`<div class="notice error" data-key="crew-error"><span>${crew.error || 'Loading…'}</span> <button type="button" class="link-btn inline" data-retry${busyAttr(retrying)}>${retrying ? 'Trying…' : 'Try again'}</button></div>` : ''}
     <div id="crew-panel" data-key="crew-${crew.tab}" role="tabpanel" aria-labelledby="crew-tab-${crew.tab}">
@@ -429,4 +429,5 @@ listen('gym:pictures', () => { if (currentPage() === 'crew') renderCrew(); });
 
 listen('gym:banners', () => { if (currentPage() === 'crew') renderCrew(); });
 
-listen('gym:announcements',()=>{if(currentPage()==='crew'&&crew.tab==='announcements')renderCrew();});
+listen('gym:announcements',()=>{if(currentPage()==='crew'&&crew.tab==='announcements')renderCrew();paintAnnouncementDots();});
+listen('gym:open-announcements',()=>{crew.tab='announcements';if(currentPage()==='crew')renderCrew();else go('crew');paintAnnouncementDots();});

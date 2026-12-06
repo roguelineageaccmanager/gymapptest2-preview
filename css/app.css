@@ -3030,3 +3030,27 @@ html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-
 .update-banner[data-busy] .update-icon { animation: update-spin 1s linear infinite; }
 @keyframes update-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .update-icon, .update-banner[data-busy] .update-icon { animation: none; } }
+
+/* Announcements: News / Updates tabs, unread dots, and the latest update card. */
+.ann-tabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.ann-tabs button { flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.ann-tabs button[aria-selected="true"] { background: var(--selected-bg, var(--surface)); color: var(--selected-ink, var(--text)); }
+.ann-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+[data-crew-tab] .ann-dot { display: inline-block; margin-left: 6px; vertical-align: middle; }
+.nav-btn[data-page="crew"] { position: relative; }
+.nav-btn[data-page="crew"].has-news::after { content: ''; position: absolute; top: 6px; right: calc(50% - 16px); width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 2px var(--nav-bg, var(--surface)); }
+.ann-version { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-text, var(--text)); font-size: 12px; font-weight: 800; }
+.ann-latest { padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink, #fff); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.announcement-post.is-latest { border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+.ann-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; padding-top: 12px;
+  color: var(--muted); font-size: 13px; font-weight: 600; }
+.ann-status .btn { min-height: 40px; }
+.ann-kind { display: flex; gap: 8px; border: 0; padding: 0; margin: 0; }
+.ann-kind legend { margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+.ann-kind-option { flex: 1; }
+.ann-kind-option input { position: absolute; opacity: 0; }
+.ann-kind-option span { display: grid; place-items: center; min-height: 44px; border-radius: 14px; border: 1px solid var(--line); font-weight: 700; cursor: pointer; }
+.ann-kind-option input:checked + span { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink)); border-color: transparent; }
+.ann-kind-option input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; }
+.announcement-editor:has(input[name=kind][value=news]:checked) .ann-version-field { display: none; }

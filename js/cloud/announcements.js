@@ -29,7 +29,7 @@ export async function loadAnnouncementRole(){
 }
 export async function loadAnnouncements(){
  const owner=account.user?.id,session=await sessionFor(owner);
- const [rows]=await Promise.all([request(session,'announcements?select=id,author_id,title,body,created_at,updated_at&order=created_at.desc,id.desc&limit=100'),loadAnnouncementRole()]);
+ const [rows]=await Promise.all([request(session,'announcements?select=id,author_id,title,body,kind,version,created_at,updated_at&order=created_at.desc,id.desc&limit=100'),loadAnnouncementRole()]);
  if(account.user?.id!==owner)throw new Error('The account changed.');
  return Array.isArray(rows)?rows:[];
 }
@@ -39,8 +39,10 @@ export async function saveAnnouncement(values,id,owner,expectedAt){
  const title=String(values.title||'').trim(),body=String(values.body||'').trim();
  if(!title||title.length>120||!body||body.length>4000)throw new Error('Add a title and message.');
  if(id&&!/^[0-9a-f-]{36}$/i.test(id))throw new Error('Invalid announcement.');
+ const kind=values.kind==='update'?'update':'news',version=kind==='update'&&values.version?String(values.version).trim():null;
+ if(version&&!/^\d{1,3}(\.\d{1,3}){1,2}$/.test(version))throw new Error('Write the version like 1.4.0.');
  const path=id?'announcements?id=eq.'+id+'&author_id=eq.'+owner+(expectedAt?'&updated_at=eq.'+encodeURIComponent(expectedAt):''):'announcements?on_conflict=id';
- const result=await request(session,path,{method:id?'PATCH':'POST',headers:{Prefer:id?'return=representation':'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({...(!id?{id:values.id||crypto.randomUUID(),author_id:owner}:{}),title,body})});
+ const result=await request(session,path,{method:id?'PATCH':'POST',headers:{Prefer:id?'return=representation':'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({...(!id?{id:values.id||crypto.randomUUID(),author_id:owner}:{}),title,body,kind,version})});
  if(id&&(!Array.isArray(result)||result.length!==1))throw new Error('This announcement changed. Reload it and try again.');
 }
 export async function deleteAnnouncement(id,owner){
