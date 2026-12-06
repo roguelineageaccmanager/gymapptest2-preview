@@ -128,21 +128,6 @@ function lastDone(name, today) {
   return Object.keys(state.logs).filter(date => date < today && (state.logs[date] || []).some(s => s.day === name)).sort().at(-1) || null;
 }
 
-/** "3 of 5 workouts done" for the current week (logged days vs. planned days). */
-function weekProgress() {
-  const start = startOfWeek();
-  let planned = 0, done = 0;
-  for (let i = 0; i < 7; i++) {
-    const date = ymd(addDays(start, i));
-    const plan = scheduleOn(state.schedule, state.scheduleHistory, date)[i];
-    if (plan && !state.bypass[date]) planned++;
-    if (loggedOn(date)) done++;
-  }
-  if (!planned && !done) return '';
-  const goal = Math.max(planned, done), pct = Math.round(done / goal * 100);
-  return html`<div class="week-progress" data-key="week-progress"><span><b>${done}</b> of ${goal} workouts this week</span>
-    <progress max="100" value="${pct}" aria-label="Week progress">${pct}%</progress></div>`;
-}
 
 function upcoming() {
   const weeks = new Map(), now = new Date();
@@ -175,7 +160,6 @@ export function renderToday() {
     <header class="top" data-key="top"><div><h1>Today</h1><p class="today-date">${fmtLong(today)}</p></div>
       <div class="top-actions">${streakBadge()}
       <button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
-    ${weekProgress()}
     ${weekStrip()}
     ${hero()}
     ${eveningCheck()}

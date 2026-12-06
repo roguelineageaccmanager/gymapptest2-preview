@@ -294,6 +294,8 @@ function appearanceCard() {
     </section>
     <section class="card theme-section"><h3>Glass and transparency</h3>
     <label class="toggle"><input type="checkbox" data-glass-surfaces${usesGlassSurfaces(state.settings) ? raw(' checked') : ''}><span>Glass surfaces</span></label>
+    <label class="toggle"><input type="checkbox" data-nav-glass${glass ? raw(' checked') : ''}><span>Glass bottom bar</span></label>
+    <label class="field nav-opacity-control"><span>Bottom bar opacity <output>${opacity}%</output></span><input type="range" min="${MIN_NAV_OPACITY}" max="100" step="1" value="${opacity}" data-nav-opacity aria-label="Bottom navigation opacity"${glass ? '' : raw(' disabled')}></label>
     <label class="toggle"><input type="checkbox" data-visual-effects${fullVisualEffects() ? raw(' checked') : ''}><span>Full visual effects on this device</span></label>
     <p class="hint">Show animations and allow glass effects even when your device reduces them.</p>
     <label class="toggle"><input type="checkbox" data-wallpaper-toggle="clearBackgrounds"${state.settings.clearBackgrounds ? raw(' checked') : ''}><span>Clear interface backgrounds</span></label>
@@ -304,10 +306,6 @@ function appearanceCard() {
     <section class="card theme-section"><h3>Colors by element</h3>
 <div class="customize-colors" data-key="customize-colors">
       ${groups.map(([title, colors]) => html`<details class="color-group" data-color-group="${title}"${openColorGroups.has(title) ? raw(' open') : ''}><summary>${title}</summary>
-        ${title === 'Bottom navigation' ? html`<div class="nav-glass-settings">
-          <label class="toggle"><input type="checkbox" data-nav-glass${glass ? raw(' checked') : ''}><span>Glass effect</span></label>
-          <label class="field nav-opacity-control"><span>Opacity <output>${opacity}%</output></span><input type="range" min="${MIN_NAV_OPACITY}" max="100" step="1" value="${opacity}" data-nav-opacity aria-label="Bottom navigation opacity"${glass ? '' : raw(' disabled')}></label>
-        </div>` : ''}
         <div class="background-color-controls">${colors.map(([attribute, key, label, fallback]) => html`<label class="color-pick"><input type="color"${raw(' data-' + attribute)} aria-label="${title === 'Bottom navigation' ? 'Bottom navigation ' + label.toLowerCase() : label === 'Input fields' ? 'Input fields and set controls' : label === 'Workout badges' ? 'Workout letter badges' : label}" value="${state.settings[key] || fallback}"><span>${label}</span><code class="color-hex" aria-hidden="true">${(state.settings[key] || fallback).toUpperCase()}</code></label>`)} </div></details>`)}
       <button type="button" class="btn btn-soft btn-sm reset-colors" data-reset-background>Reset custom colors</button>
     </div>

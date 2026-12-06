@@ -33,7 +33,19 @@ export async function installLatestUpdate() {
 // Found in the background it waits behind an Undo or an error; asked for, it answers at once.
 const announceOffer = () => {
   const banner = $('updateBanner');
-  if (banner) { banner.hidden = false; banner.onclick = () => emit('gym:open-update'); }
+  if (!banner) return;
+  banner.hidden = false;
+  // Tapping the pill installs the update right away; Settings still lists it.
+  banner.onclick = async () => {
+    if (banner.dataset.busy) return;
+    if (!offer) { emit('gym:open-update'); return; }
+    banner.dataset.busy = '1';
+    const text = banner.querySelector('.update-text');
+    if (text) text.textContent = 'Updating…';
+    try { await offer.apply(); }
+    catch { toast('Could not install the update. Try again from Settings.'); }
+    finally { setTimeout(() => { delete banner.dataset.busy; if (text) text.textContent = 'New update available'; }, 8000); }
+  };
 };
 function offerUpdate(title, action, onTap, manual = false, show = toast) {
   const first = !offer;

@@ -2659,7 +2659,6 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .dial-track { stroke: color-mix(in srgb, var(--accent) 18%, transparent); }
 
 /* Calendar: a trained day's edge shows the overall rank after that day, and a dot marks days with food logged. */
-.cal-rank { font-size: 9px; font-weight: 800; line-height: 1; letter-spacing: .02em; text-transform: uppercase; max-width: 100%; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: color-mix(in srgb, var(--rank-color, var(--text)) 80%, var(--text)); }
 .cal-food { position: absolute; bottom: 3px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--live, #34d399); }
 .cal-cell.ate .cal-tag { margin-bottom: 3px; }
 .legend .lg.ate { width: 7px; height: 7px; border-radius: 50%; background: var(--live, #34d399); border: 0; }
@@ -2697,7 +2696,6 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .rank-emblem.cal { width: 17px; height: 19px; margin-bottom: 1px; filter: none; }
 .rank-emblem.cal::after { display: none; }
 .cal-cell.ranked .cal-num { line-height: 1; }
-.cal-rank { text-transform: none; letter-spacing: 0; font-size: 9px; }
 .day-rank { gap: 10px; margin-bottom: 10px; }
 .day-rank > span { display: grid; gap: 1px; font-size: 12px; }
 .day-rank > span b { font-size: 15px; }
@@ -2716,12 +2714,6 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .workout-ready .ready-last { margin: -2px 0 0; font-size: 12px; color: var(--muted); }
 .workout-ready #startToday { min-height: 50px; font-size: 16px; gap: 6px; }
 .workout-ready #startToday .icon { width: 18px; height: 18px; }
-.week-progress { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; margin: -6px 0 10px; font-size: 13px; color: var(--muted); }
-.week-progress b { color: var(--text); font-size: 15px; }
-.week-progress progress { appearance: none; -webkit-appearance: none; width: 100%; height: 6px; border: 0; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--accent) 16%, transparent); }
-.week-progress progress::-webkit-progress-bar { background: color-mix(in srgb, var(--accent) 16%, transparent); }
-.week-progress progress::-webkit-progress-value { background: var(--selected-bg, var(--accent)); border-radius: 99px; }
-.week-progress progress::-moz-progress-bar { background: var(--selected-bg, var(--accent)); border-radius: 99px; }
 .up-row.rest { min-height: 40px; padding-block: 6px; opacity: .7; }
 .up-row.rest .up-name { font-size: 14px; }
 .up-row.rest .up-day b { font-size: 13px; }
@@ -2769,3 +2761,28 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 #session .session-footer:has(#sessionCancel[hidden]) #sessionMain { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
 #page-today .hero-card.done .hero-rank { grid-column: 1; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 700; color: var(--rank-color, var(--text)); }
 #page-today .hero-rank .rank-emblem.cal { width: 18px; height: 20px; margin: 0; }
+
+/* Calendar: rank emblem centered on the day's top edge, rank name under it, then the number and workout letters. */
+.cal-cell.ranked { overflow: visible; padding-top: 6px; }
+.cal-cell.ranked .rank-emblem.cal { position: absolute; top: 0; left: 50%; width: 16px; height: 18px; margin: 0; transform: translate(-50%, -50%); z-index: 2; }
+.cal-grid:has(.ranked) { row-gap: 10px; }
+.cal-rank { font-size: 8px; font-weight: 800; line-height: 1; letter-spacing: 0; text-transform: uppercase; max-width: 100%; padding: 0 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--rank-color, inherit); }
+.cal-cell.ranked .cal-num { line-height: 1.05; }
+.cal-cell.logged .cal-workout-badge { line-height: 1.1; }
+
+/* Today: the week row and the Coming up list sit on cards like the rest of the screen. */
+#page-today .week:not(.week-boxes) { padding: 10px 6px; margin: 0 0 14px; border: 0; border-radius: var(--r-lg); background: var(--surface); }
+#page-today .up-weeks { margin-top: 4px; padding: 4px 12px; border-radius: var(--r-lg); background: var(--surface); }
+#page-today .up-weeks > section + section { border-top-color: color-mix(in srgb, var(--text) 8%, transparent); }
+#page-today > [data-more] { margin-top: 8px; }
+:root[data-no-backgrounds] #page-today :is(.week:not(.week-boxes), .up-weeks) { background: transparent; }
+
+/* "Glass bottom bar" gives the bar the full glass look (sheen and light edge) even without glass surfaces. */
+@media not (prefers-reduced-transparency: reduce) {
+  :root:not([data-nav-solid]) .bottom-nav, :root:not([data-nav-solid]) .preview-nav {
+    background-image: linear-gradient(135deg, color-mix(in srgb, var(--text) 14%, transparent), transparent 55%);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 18%, transparent), 0 8px 24px #0004;
+  }
+}
+/* Calendar emblem glows in its rank color. */
+.cal-cell.ranked .rank-emblem.cal { filter: drop-shadow(0 0 3px var(--rank-color)) drop-shadow(0 0 6px color-mix(in srgb, var(--rank-color) 60%, transparent)); }
