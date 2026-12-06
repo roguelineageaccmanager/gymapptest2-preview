@@ -2455,10 +2455,10 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 /* Customize appearance: each part is its own panel, and every color is a
    full-width row (name left, code and swatch right) like the rest of Settings. */
 [data-key="appearance"] { display: grid; gap: 14px; --divider: color-mix(in srgb, var(--text) 12%, transparent); }
-[data-key="appearance"] > .theme-section {
-  gap: 10px; padding: 14px; border: 1px solid var(--divider); border-radius: var(--r-md);
-  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
-}
+/* The sections are ordinary cards (same background, border and theme rules as the rest
+   of the app); the outer wrapper no longer draws a card of its own. */
+.card[data-key="appearance"] { background: none; border: 0; padding: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-key="appearance"] > .theme-section { gap: 10px; margin: 0; padding: 16px; }
 [data-key="appearance"] > .theme-section > h3 { font-size: 16px; letter-spacing: -.01em; }
 [data-key="appearance"] .toggle { justify-content: space-between; flex-direction: row-reverse; min-height: 44px; font-size: 14px; font-weight: 600; line-height: 1.3; }
 [data-key="appearance"] .toggle > span { flex: 1; }

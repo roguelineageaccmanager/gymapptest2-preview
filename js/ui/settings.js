@@ -276,13 +276,13 @@ function appearanceCard() {
 
   return html`<section class="card" data-key="appearance">
     ${appearancePreview()}
-    <section class="theme-section"><h3>Themes and accent</h3>${themeLibrary()}
+    <section class="card theme-section"><h3>Themes and accent</h3>${themeLibrary()}
     <details class="accent-options"${accentOpen ? raw(' open') : ''}><summary>Accent color</summary><div class="field"><span id="colorLabel" class="sr-only">Accent colors</span>
       <div class="chips wrap" role="radiogroup" aria-labelledby="colorLabel">${PRESETS.map((p, i) => radio(t.preset === p.id, raw(` data-preset="${p.id}"`), p.name, html`<span class="swatch" data-swatch="${p.id}" aria-hidden="true"></span>`, t.preset === p.id || (t.preset === 'custom' && i === 0)))}</div>
       <label class="color-pick"><input type="color" data-custom-color value="${t.preset === 'custom' ? t.color : t.accent}"><span>Your own color${t.preset === 'custom' ? ' (chosen)' : ''}</span><code class="color-hex" aria-hidden="true">${String(t.preset === 'custom' ? t.color : t.accent).toUpperCase()}</code></label>
     </div>
     </details></section>
-    <section class="theme-section"><h3>Wallpaper</h3>
+    <section class="card theme-section"><h3>Wallpaper</h3>
     <label class="toggle"><input type="checkbox" data-wallpaper-toggle="wallpaperGlass"${(state.settings.wallpaperGlass ?? usesGlassSurfaces(state.settings)) ? raw(' checked') : ''}><span>Gradient wallpaper</span></label>
     <div class="wallpaper-palette">
       <label class="color-pick"><input type="color" data-wallpaper-color="backgroundColor" value="${backgroundColor}"><span>Start color</span><code class="color-hex" aria-hidden="true">${backgroundColor.toUpperCase()}</code></label>
@@ -291,7 +291,7 @@ function appearanceCard() {
       ${state.settings.thirdWallpaperColor ? html`<label class="color-pick"><input type="color" data-wallpaper-color="wallpaperEnd" value="${state.settings.wallpaperEnd || t.accent}"><span>End color</span><code class="color-hex" aria-hidden="true">${(state.settings.wallpaperEnd || t.accent).toUpperCase()}</code></label>` : ''}
     </div>
     </section>
-    <section class="theme-section"><h3>Glass and transparency</h3>
+    <section class="card theme-section"><h3>Glass and transparency</h3>
     <label class="toggle"><input type="checkbox" data-glass-surfaces${usesGlassSurfaces(state.settings) ? raw(' checked') : ''}><span>Glass surfaces</span></label>
     <label class="toggle"><input type="checkbox" data-visual-effects${fullVisualEffects() ? raw(' checked') : ''}><span>Full visual effects on this device</span></label>
     <p class="hint">Show animations and allow glass effects even when your device reduces them.</p>
@@ -300,7 +300,7 @@ function appearanceCard() {
     ${[['surfaceAlpha','Surface opacity',77],['outlineAlpha','Button glow',0]].map(([key,label,fallback]) => html`<label class="field nav-opacity-control"><span>${label} <output>${state.settings[key] ?? fallback}%</output></span><input type="range" min="0" max="100" data-alpha="${key}" value="${state.settings[key] ?? fallback}" aria-label="${label}"></label>`)}
 
     </section>
-    <section class="theme-section"><h3>Colors by element</h3>
+    <section class="card theme-section"><h3>Colors by element</h3>
 <div class="customize-colors" data-key="customize-colors">
       ${groups.map(([title, colors]) => html`<details class="color-group" data-color-group="${title}"${openColorGroups.has(title) ? raw(' open') : ''}><summary>${title}</summary>
         ${title === 'Bottom navigation' ? html`<div class="nav-glass-settings">
