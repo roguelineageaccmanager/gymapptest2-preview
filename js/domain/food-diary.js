@@ -1,0 +1,114 @@
+export const macroKeys = ['kcal', 'protein', 'carbs', 'fat'];
+const mealNames = ['Breakfast','Lunch','Dinner','Snacks'];
+
+export function validateDiary(rows) {
+  if (!Array.isArray(rows) || rows.length > 100000) throw Error('Invalid food diary.');
+  const ids = new Set();
+  for (const row of rows) {
+    if (!row || typeof row.id !== 'string' || !row.id || ids.has(row.id) ||
+        typeof row.name !== 'string' || !row.name.trim() || row.name.length > 100 ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(row.date) || !mealNames.includes(row.meal) ||
+        !Number.isFinite(row.portions) || row.portions <= 0 ||
+        [row.gramsPerServing,row.mlPerServing].some(b=>b!=null && (!Number.isFinite(b)||b<=0)) ||
+        (row.gramsPerServing && row.mlPerServing) ||
+        macroKeys.some(key => row[key] != null && (!Number.isFinite(row[key]) || row[key] < 0))) {
+      throw Error('The diary contains an invalid or duplicate entry.');
+    }
+    ids.add(row.id);
+  }
+  return rows;
+}
+
+const csvKeys = ['owner','id','date','meal','name','portions','gramsPerServing','mlPerServing',...macroKeys];
+export function diaryCSV(rows, owner='') {
+  const keys = csvKeys;
+  function quote(value) {
+    let text = String(value ?? '');
+    if (/^\s*[=+@-]|^[\t\r\n]/.test(text)) text = "'" + text;
+    return '"' + text.replaceAll('"','""') + '"';
+  }
+  return [keys, ...rows.map(row => keys.map(k => k==='owner'?owner:row[k]))].map(cols => cols.map(quote).join(',')).join('\r\n');
+}
+
+// Accept the app's quoted, account-bound export. Doubled quotes and embedded
+// newlines belong to the same cell. Reject malformed files before any write.
+export function readDiaryCSV(text, owner) {
+  const records = [];
+  let row=[], i=0;
+  while (i<text.length) {
+    if(text[i++]!=='"')throw Error('Choose a Gym Tracker food CSV.');
+    let cell='', closed=false;
+    while(i<text.length){
+      const ch=text[i++];
+      if(ch!=='"'){cell+=ch;continue;}
+      if(text[i]==='"'){cell+='"';i++;continue;}
+      closed=true;break;
+    }
+    if(!closed)throw Error('Incomplete CSV field.');
+    row.push(cell);
+    if(text[i]===','){i++;continue;}
+    if(i<text.length && text[i]!=='\r' && text[i]!=='\n')throw Error('Invalid CSV separator.');
+    records.push(row);row=[];
+    if(text[i]==='\r')i++;
+    if(text[i]==='\n')i++;
+  }
+  if(records.shift()?.join(',')!==csvKeys.join(','))throw Error('Unrecognized food CSV columns.');
+  return validateDiary(records.map(cells=>{
+    if(cells.length!==csvKeys.length||cells[0]!==owner)throw Error('Choose a complete export from this account.');
+    const record=Object.fromEntries(csvKeys.map((key,index)=>[key,cells[index]]));
+    delete record.owner;
+    record.name=record.name.replace(/^'(?=\s*[=+@-]|[\r\n\t])/,'');
+    for(const key of ['portions','gramsPerServing','mlPerServing',...macroKeys]){
+      record[key]=record[key]===''?null:Number(record[key]);
+    }
+    return record;
+  }));
+}
+
+export function recipeFood(name, ingredients, yieldGrams, servings) {
+  if (!ingredients.length || !(servings > 0) || (yieldGrams != null && !(yieldGrams > 0))) throw Error('Check the recipe yield.');
+  const basis = yieldGrams == null ? 1 / servings : 100 / yieldGrams;
+  const food = {name, portions:1, ...(yieldGrams == null ? {} : {gramsPerServing:100})};
+  for (const key of macroKeys) {
+    food[key] = ingredients.some(row => row[key] == null) ? null :
+      basis * ingredients.reduce((sum,row) => sum + row[key] * row.portions,0);
+  }
+  return food;
+}
+
+export function normalizeGTIN(value) {
+  const code = String(value).trim();
+  if (![8,12,13,14].includes(code.length) || !/^\d+$/.test(code)) return null;
+  const sum = [...code].reverse().reduce((n,c,i) => n + Number(c) * (i % 2 ? 3 : 1),0);
+  return sum % 10 === 0 ? code : null;
+}
+
+export function labelProduct(product, code) {
+  const label = product.nutriments || {};
+  const name = product.product_name_de || product.product_name || product.product_name_en;
+  if (!name || !Number.isFinite(label['energy-kcal_100g'])) throw Error('Incomplete product. Enter its label values.');
+  const perMl = /100\s*ml/i.test(product.nutrition_data_per || '');
+  const food = {name:name.slice(0,100), sourceId:'off:'+code, source:'Open Food Facts', updated:product.last_modified_t,
+    portions:1, ...(perMl ? {mlPerServing:100} : {gramsPerServing:100})};
+  for (const [k, field] of [['kcal','energy-kcal'],['protein','proteins'],['carbs','carbohydrates'],['fat','fat']]) {
+    const value = label[field+'_100g'];
+    food[k] = Number.isFinite(value) && value >= 0 ? value : null;
+  }
+  food.gtin=code;
+  food.brand=String(product.brands || '').slice(0,120);
+  food.markets=(Array.isArray(product.countries_tags)?product.countries_tags:[]).filter(s=>typeof s==='string').slice(0,20);
+  food.carbDefinition='as declared';
+  food.basis=perMl?'100 ml':'100 g';
+  for(const [key,field] of [['kJ','energy-kj'],['fiber','fiber'],['sugar','sugars'],['saltGrams','salt'],['sodiumGrams','sodium']]){
+    const value=label[field+'_100g'];
+    if(Number.isFinite(value)&&value>=0)food[key]=value;
+  }
+  for(const [key,quantity,unit] of [
+    ['packAmount',product.product_quantity,product.product_quantity_unit],
+    ['servingAmount',product.serving_quantity,product.serving_quantity_unit],
+    ['drainedAmount',product.drained_weight,product.drained_weight_unit],
+  ]){
+    if(unit===(perMl?'ml':'g')&&Number.isFinite(Number(quantity))&&Number(quantity)>0)food[key]=Number(quantity);
+  }
+  return food;
+}

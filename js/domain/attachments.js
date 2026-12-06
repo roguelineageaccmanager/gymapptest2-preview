@@ -1,0 +1,100 @@
+import { CATALOG } from './catalog.js';
+import { exerciseId } from './exercises.js';
+
+// Setup metadata, not a new exercise identity or strength multiplier.
+export const ATTACHMENTS={none:'None',handle:'D-handle',handles:'Handles',rope:'Rope',bar:'Straight bar',ezbar:'EZ bar',vbar:'V-bar',cuff:'Wrist cuff',ankle:'Ankle cuff',forearmcuff:'Forearm cuff',upperarmcuff:'Upper-arm cuff',shortrope:'Short rope',longrope:'Long rope',latbar:'Wide lat bar',neutralhandle:'Close-grip neutral handle',widehandle:'Wide neutral handle',strap:'Cable strap',liftingstraps:'Lifting straps'};
+
+// Catalogue movements whose names don't match the common cable families.
+const cableSetups = new Map([
+ ['cable wrist extension', ['handle','bar','ezbar']],
+ ['cable wrist flexion', ['handle','bar','ezbar']],
+ ['seated two-arm palms-up low-pulley wrist curl', ['bar','ezbar']],
+ ['lying close-grip bar curl on high pulley', ['bar','ezbar']],
+ ['single-leg cable rdl', ['handle','bar','rope','liftingstraps']],
+ ['cable deadlifts', ['bar','neutralhandle','liftingstraps']],
+ ['cable shrug', ['bar','handles','liftingstraps']],
+ ['cable pull-through', ['rope','longrope','shortrope']],
+ ['single-arm overhead cable extension', ['handle','cuff','rope','shortrope']],
+ ['single-arm cable kickback', ['handle','cuff','strap']],
+ ['cable crossover', ['handles','cuff']],
+ ['low cable crossover', ['handles','cuff']],
+ ['cable iron cross', ['handles','cuff']],
+ ['cable external rotation', ['handle','cuff']],
+ ['cable internal rotation', ['handle','cuff']],
+ ['bent over low-pulley side lateral', ['handle','cuff','forearmcuff']],
+ ['one-arm high-pulley cable side bends', ['handle','strap']],
+ ['pallof press', ['handle','rope']],
+ ['pallof press with rotation', ['handle','rope']],
+ ['cable judo flip', ['handle','rope']],
+ ['cable russian twists', ['handle','rope']],
+ ['standing cable lift', ['handle','rope']],
+]);
+const cableExercises = new Set(CATALOG.filter(entry=>entry.equipment==='cable').map(entry=>exerciseId(entry.name)));
+export function attachmentOptions(name){
+ const n=String(name).toLowerCase();
+ const setup=cableSetups.get(n);
+ if(setup)return ['none',...setup];
+ const grip=/\brows?\b|deadlift|\brdl\b|shrug|pull[ -]?up|chin[ -]?up|pulldown|rack pull/.test(n);
+ const withGrip=options=>grip?[...options,'liftingstraps']:options;
+ if(!/cable|pulldown|pushdown|rope (?:hammer|crunch)|face pull/.test(n)||/machine|plate.loaded|barbell|dumbbell/.test(n))return cableExercises.has(exerciseId(name))?['none','handle','handles','bar','rope','cuff','ankle']:grip?['none','liftingstraps']:[];
+ if(/rope/.test(n))return withGrip(['none','rope','shortrope','longrope']);
+ if(/v.bar/.test(n))return withGrip(['none','vbar']);
+ if(/straight.bar/.test(n))return withGrip(['none','bar']);
+ if(/hip (?:abduct|adduct)|glute kickback|single.leg cable kickback/.test(n))return ['none','ankle'];
+ if(/lateral raise|rear delt fly|front raise|cable fly/.test(n))return ['none','handle','cuff','forearmcuff','upperarmcuff','strap'];
+ if(/single.arm.*(?:tricep|pushdown)/.test(n))return ['none','handle','cuff','strap','rope','shortrope','longrope'];
+ if(/single.arm.*curl/.test(n))return ['none','handle','handles','cuff','strap','rope','shortrope','longrope','bar','ezbar','vbar'];
+ if(/straight.arm.*pulldown/.test(n))return withGrip(['none','handle','handles','cuff','strap','rope','shortrope','longrope','bar','vbar','latbar','neutralhandle','widehandle']);
+ if(/curl|tricep|pushdown|crunch|face pull/.test(n))return ['none','handle','handles',...(/curl|tricep|pushdown/.test(n)?['cuff']:[]),'strap','rope','shortrope','longrope','bar','ezbar','vbar'];
+ if(/row|pulldown|fly|press|wood chop|woodchop|pullover/.test(n))return withGrip(['none','handle','handles',...(/row|pulldown|fly/.test(n)?['cuff']:[]),'strap','rope','shortrope','longrope','bar','vbar',...(/row|pulldown/.test(n)?['latbar','neutralhandle','widehandle']:[])]);
+ return cableExercises.has(exerciseId(name))?['none','handle','handles','bar','rope','cuff','ankle']:[];
+}
+export function attachmentFor(name,value){return typeof value==='string'&&attachmentOptions(name).includes(value)?value:undefined;}
+export const attachmentLabel=exercise=>ATTACHMENTS[attachmentFor(exercise.name,exercise.attachment)]||'';
+
+export function needsAttachment(exercise) {
+ const options=attachmentOptions(exercise.name);
+ if(!options.some(value=>value!=='none' && value!=='liftingstraps')) return false;
+ const selected=attachmentFor(exercise.name,exercise.attachment);
+ return !selected || selected==='none' || selected==='liftingstraps';
+}
+
+export function attachmentHint(exercise,value){
+ if(value==='liftingstraps')return 'Grip aid wrapped around the handle or bar';
+ if(value==='strap')return 'Strap connected directly to the cable';
+ if(!/cuff/.test(value))return '';
+ return exercise.unilateral?'One cuff on the working arm':'One cuff per working arm';
+}
+
+export const GRIPS = {
+  default: 'Default',
+  high: 'High handles',
+  low: 'Low handles',
+  neutral: 'Neutral',
+  overhand: 'Overhand',
+  angled: 'Angled overhand',
+  wide: 'Wide',
+  wideNeutral: 'Wide neutral',
+  underhand: 'Underhand',
+};
+
+// Fixed-handle machine options are model-dependent. Match known equipment
+// rather than offering a generic grip list for every exercise.
+const gripsByExercise = new Map([
+  ['lying t bar row', ['high', 'low', 'neutral', 'overhand', 'angled', 'wide']],
+  ['t bar row kelso shrug', ['high', 'low', 'neutral', 'wide']],
+  ['plate loaded wide row', ['wide', 'wideNeutral', 'overhand']],
+  ['t bar row', ['neutral', 'overhand', 'wide', 'underhand']],
+  ['plate loaded row', ['neutral', 'overhand']],
+  ['plate loaded low row', ['neutral', 'overhand']],
+  ['iso lateral row machine', ['neutral', 'wideNeutral', 'overhand']],
+]);
+export function gripOptions(name) {
+  const options = gripsByExercise.get(exerciseId(name).replace(/^single arm /, ''));
+  return options ? ['default', ...options] : [];
+}
+export const gripFor = (name, value) => gripOptions(name).includes(value) ? value : undefined;
+export const gripLabel = exercise => {
+  const grip = gripFor(exercise.name, exercise.grip);
+  return grip && grip !== 'default' ? GRIPS[grip] : '';
+};

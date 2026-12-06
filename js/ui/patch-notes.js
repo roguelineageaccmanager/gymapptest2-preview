@@ -1,0 +1,209 @@
+import { html } from '../core/dom.js';
+import { APP_VERSION } from '../version.js';
+import { openSheet } from './sheet.js';
+
+export function showPatchNotes() {
+  return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
+    <section class="release-notes"><h3>v${APP_VERSION}</h3><ul>
+      <li>Added Plate-Loaded Wide Row, Stack Calf Raise, and Side-Lying Dumbbell External Rotation. The last defaults to 2 sets of 12–20 reps per arm.</li>
+      <li>Search also recognizes Straight Plate-Loaded Leg Press, Low-Cable Shrug, and more exercise names from the new split.</li>
+    </ul></section><details class="release-notes"><summary>v5.0.1</summary><ul>
+      <li>Tap a compact Plan row to edit that exercise. Enter weights directly while logging a workout.</li>
+      <li>Take a food photo directly in Diet Scan or choose one from your library. Food photos are processed on your device.</li>
+      <li>Today’s workout fits in a shorter card. Friends shows the next workout with the day first.</li>
+      <li>Rank glints are visible with clear interface backgrounds. Larger LP totals sit at the right, and editors and details animate as they open.</li>
+    </ul></details><details class="release-notes"><summary>v5.0.0</summary><ul>
+      <li>Set calorie and macro goals in Diet, keep a meal diary and scan a food photo on your device.</li>
+      <li>Auto warm-up suggests a weight for your exercise and remembers your edits. Timed sets have a count-up stopwatch.</li>
+      <li>Save exercise notes, change attachments during a workout and compare sets with the same setup.</li>
+    </ul></details><details class="release-notes"><summary>v4.9.11</summary><ul>
+      <li>Sync keeps protected routines and exercises while applying independent schedule edits.</li>
+      <li>Weekly plan changes preserve earlier rest days and streaks. Today and Calendar refresh from your account when opened.</li>
+      <li>Use Sync schedule in Plan to retry a cloud sync and see any errors.</li>
+    </ul></details><details class="release-notes"><summary>v4.9.9</summary><ul>
+      <li>Working and warm-up sets use smaller circles and checkmarks with the same tap area.</li>
+      <li>Unranked muscles and knees are transparent. Ranked muscles keep their colors.</li>
+      <li>Social transitions show Friends between Leaderboard and Announcements.</li>
+      <li>Today shows the next fourteen days by default.</li>
+    </ul></details><details class="release-notes"><summary>v4.9.0</summary><ul>
+      <li>Customize the wallpaper, glass surfaces, navigation and calendar from Settings.</li>
+      <li>The workout header floats above the set list. Working and warm-up sets have transparent fields and round completion controls.</li>
+      <li>Scrollbars use a slim thumb and a clear track.</li>
+      <li>Short swipes work across Stats and Friends, and friend requests can show up while you are on other tabs.</li>
+    </ul></details><details class="release-notes"><summary>v4.8.9</summary><ul>
+      <li>Stats has a glass silhouette behind the muscle colors.</li>
+    </ul></details><details class="release-notes"><summary>v4.8.8</summary><ul>
+      <li>Switching tabs inside Stats and Friends does less rendering work.</li>
+    </ul></details><details class="release-notes"><summary>v4.8.7</summary><ul>
+      <li>Stats and Friends tabs slide more slowly, and rank details open with a short animation.</li>
+      <li>Swipe left from Announcements to return to Friends.</li>
+      <li>Split days and Train anyway use a refreshed routine picker. The Quick workout option has been removed.</li>
+    </ul></details><details class="release-notes"><summary>v4.8.6</summary><ul>
+      <li>Exercise search prioritizes names and aliases, matches partial words, and handles simple typos.</li>
+      <li>T-Bar Row has separate landmine and chest-supported setups. Grip choices save with supported rows and their workout logs.</li>
+      <li>Plate-loaded pulldowns display as Lat Pulldown in a workout. Existing setups keep their history and LP.</li>
+      <li>Page headers use a simpler layout. Buttons respond to taps, and workouts and dialogs close with a short animation.</li>
+      <li>Set entry reuses unchanged exercise rows, and tab slides do less layout work.</li>
+    </ul></details><details class="release-notes"><summary>v4.8.5</summary><ul>
+      <li>The rank calculator opens in a dialog and stays visible during Stats refreshes.</li>
+      <li>Friends, Announcements and Stats tabs keep their size as you switch. Pages scale from small phones to desktop browsers.</li>
+      <li>Sheets and navigation float above the screen edge. Adjust the glass effect under Appearance.</li>
+      <li>Exercise ranks follow the weekly split. Rank details show the scoring set and how each side was counted.</li>
+      <li>The bodygraph groups obliques with abs. Exercise history remains available when your split changes.</li>
+    </ul></details><details class="release-notes"><summary>v4.8.2</summary><ul>
+      <li>Start quick workouts without a weekly plan, and save them as routines.</li>
+      <li>Today shows the last saved workout and its sync status. Timed sets retain their last values, cancelled workouts discard their draft values, and history shows warm-ups separately.</li>
+      <li>Cardio machines track seconds, including Stair Climber, Incline Treadmill Walk, and other conditioning machines.</li>
+      <li>Recent exercises are easier to add. Cable exercises now offer compatible attachments, with None to clear a choice.</li>
+      <li>The leaderboard animates when you open it or switch boards. Friend profiles make shared bodygraphs easier to find, and glutes and abductors share one region.</li>
+      <li>Phone announcements wrap long text. Settings has a compact grid with six new themes.</li>
+      <li>Signup gives clearer duplicate-email and resend feedback. Display names sync to the account dashboard.</li>
+    </ul></details><details class="release-notes"><summary>v4.8.1</summary><ul>
+      <li>Redesigned exercise library with muscle/equipment filters. New custom-exercise creation removed.</li>
+      <li>LP keeps attachment best sets separate and uses reviewed lifting-data references for selected variants.</li>
+      <li>Announcements replaces Chat. App admins can publish posts; members can read them.</li>
+      <li>Simpler profile headings and rounded selection highlights using your saved colors.</li>
+      <li>Choose a movement, then equipment and a supported one-arm or one-leg version.</li>
+      <li>Cuffs, cable straps, lifting straps, handles, ropes and bars save with compatible exercise setups.</li>
+      <li>Ten more single-leg machine versions, including leg-press calf raises.</li>
+      <li>Warm-up sits beside Equipment when there is no side choice. X removal asks for confirmation and keeps Undo.</li>
+      <li>Cleaner confirmation dialogs, update notices and status messages.</li>
+      <li>Friends can share muscle ranks, body graphs and exercise rank calculations.</li>
+      <li>Rounded leaderboard rows fade from the user banner on the left and rank colour on the right.</li>
+      <li>Corrected shared-dumbbell and kettlebell load units, walking-lunge ranks and band exclusions.</li>
+    </ul></details><details class="release-notes"><summary>v4.8.0</summary><ul>
+      <li>Exercises are grouped by movement. Choose one arm/leg or both; changing the version updates its name immediately.</li>
+      <li>Existing workout history stays with its original version. Separate working and warm-up sets are preserved.</li>
+      <li>Exercise descriptions and Details buttons are removed.</li>
+      <li>Plain leaderboard names, a smaller board selector, and a subtle fade just left of the rank icon. No gold podium highlighting, row outline or position circles.</li>
+      <li>Rank emblems evolve through divisions 4 to 1.</li>
+      <li>Rank calculator now lives inside Your rank.</li>
+      <li>Explore a larger bodygraph with distinct traps, mid-back, lats, abs and obliques, six ab sections, segmented quads and labelled forearms. Front/Back controls stay visible.</li>
+      <li>Graphite is the default palette. First-use screens and typography match the current app style.</li>
+    </ul></details><details class="release-notes"><summary>v4.7.0</summary><ul>
+      <li>Leaderboard rank icons appear on the right, with borders matching each member’s strength rank.</li>
+      <li>Rank borders stay consistent when switching leaderboard categories.</li>
+      <li>Workout exercises show their order as 1, 2, 3…; the separate Order button is removed.</li>
+      <li>Drag a numbered handle to reorder, or use Alt + Up/Down with the keyboard.</li>
+    </ul></details><details class="release-notes"><summary>v4.6.0</summary><ul>
+      <li>Streaks count planned rest days after your streak starts.</li>
+      <li>Tap the streak for your current/best streak and a gym/rest-day breakdown.</li>
+      <li>Compact yearly activity calendar in Settings → Appearance → Calendar view.</li>
+      <li>Calendar no longer has a Jump to today button.</li>
+    </ul></details><details class="release-notes"><summary>v4.5.2</summary><ul>
+      <li>Exercise search stays in place when you add a movement.</li>
+      <li>Order controls move exercises without dragging; Add exercises jumps straight to search.</li>
+      <li>Undo a reps/seconds change to restore your previous custom target.</li>
+      <li>Routine recovery preserves rest choices and timed target units.</li>
+    </ul></details><details class="release-notes"><summary>v4.5.1</summary><ul>
+      <li>Themed pickers for rest timers, reps/seconds and equipment, with clear selected choices.</li>
+      <li>Cleaner exercise controls with touch, keyboard and Back support.</li>
+      <li>Custom rest times and targets stay intact when reopening or cancelling a picker.</li>
+    </ul></details><details class="release-notes"><summary>v4.5.0</summary><ul>
+      <li>1,024 exercises with aliases, equipment filters and offline instructions.</li>
+      <li>27 plate-loaded machine options and corrected machine rank calculations.</li>
+      <li>Divisions 4 to 1 and LP from Iron through Diamond.</li>
+      <li>Log dead hangs and holds in seconds, with separate duration history.</li>
+    </ul></details><details class="release-notes"><summary>v4.4.6</summary><ul>
+      <li>Display name and @username together in Settings, with a pencil to edit either.</li>
+      <li>Full-screen Account settings with email and password changes.</li>
+      <li>Email confirmation stays in your inbox; saved passwords stay hidden.</li>
+    </ul></details><details class="release-notes"><summary>v4.4.5</summary><ul>
+      <li>Leaderboard opens first in Friends.</li>
+      <li>Choose a display name for chat in Account settings.</li>
+      <li>Chat notifications show the sender’s profile picture.</li>
+      <li>Smoother page transitions and no automatic Calendar jump.</li>
+    </ul></details><details class="release-notes"><summary>v4.4.4</summary><ul>
+      <li>Remove exercises from Stats and restore them later.</li>
+      <li>Ouroboros notification symbol using the existing GitHub artwork.</li>
+      <li>Neighboring pages appear while swiping between tabs.</li>
+    </ul></details><details class="release-notes"><summary>v4.4.3</summary><ul>
+      <li>Chat swipes no longer drag the whole page or switch tabs.</li>
+    </ul></details><details class="release-notes"><summary>v4.4.2</summary><ul>
+      <li>Original bodygraph restored with corrected back proportions.</li>
+      <li>Improved five-finger hands.</li>
+      <li>Customizable body color and coordinated theme presets; fixed rank colors stay unchanged.</li>
+      <li>Front traps and outer upper arms use their existing Back and Biceps ranks.</li>
+      <li>Only exercises in the current weekly split count toward ranks; old logs stay saved.</li>
+      <li>Smoother moving rank highlights, including the selected ladder tier.</li>
+      <li>Chat reactions, owned-message editing and contained swipe replies.</li>
+      <li>Food and drink controls removed for now.</li>
+    </ul></details><details class="release-notes"><summary>v4.4.1</summary><ul>
+      <li>Compact weekly schedule without the extra heading; warm-up controls above working sets.</li>
+      <li>Repaired the full body silhouette and softened muscle outlines.</li>
+      <li>Moving rank gradients and simpler Stats headers.</li>
+      <li>Strength rank replaces Weight lifted and opens first on the leaderboard.</li>
+      <li>Swipe left on a chat message to reply.</li>
+      <li>Full-width Cancel workout button with clear spacing.</li>
+    </ul></details><details class="release-notes"><summary>v4.4.0</summary><ul>
+      <li>Chat hold animation, cleaner taps and keyboard-safe typing with long histories.</li>
+      <li>Removed Gym Dates and refreshed first-use and account screens.</li>
+      <li>Full emoji picker with search, categories and keyboard emoji support.</li>
+      <li>Friends-only comments on progress pictures.</li>
+      <li>Cleaner weekly plan and exercise controls.</li>
+      <li>Equal leaderboard rows and profile-picture sizes.</li>
+      <li>Cleaner bodygraph outlines with five fingers on each hand.</li>
+    </ul></details>
+    <details class="release-notes"><summary>v4.3.1</summary><ul>
+      <li>Shinier fixed-color gradients on rank cards and badges.</li>
+      <li>Simpler Analytics: body weight and exercise records, without Training analytics.</li>
+      <li>Consecutive chat messages share an avatar and name, with a slimmer themed scrollbar.</li>
+    </ul></details>
+    <details class="release-notes"><summary>v4.3.0</summary><ul>
+      <li>Stats opens on Your rank, with fixed Iron-to-Challenger tiers and brighter badges.</li>
+      <li>Bodygraph has a compact rank-order guide; removed rank color customization.</li>
+      <li>Compact chat rows, a smaller composer and contained scrolling that opens at the latest messages.</li>
+      <li>Automatic score sharing, with sharing controls in Settings.</li>
+      <li>Optional warm-up sets, separate from working sets and strength records.</li>
+      <li>Discord-style reactions on friends-only progress pictures.</li>
+      <li>Fixed square fills escaping the rounded sets controls.</li>
+    </ul></details>
+    <details class="release-notes"><summary>v4.2.1</summary><ul>
+      <li>Saved routines are preserved when upgrading.</li>
+      <li>Unexpected exercise removals stop syncing instead of replacing a fuller plan.</li>
+      <li>Automatic private plan recovery copies before changes.</li>
+      <li>Common exercise name variants share one history and leaderboard result.</li>
+      <li>Corrected calf and rear-delt muscle ranks.</li>
+    </ul></details>
+    <details class="release-notes"><summary>v4.2.0</summary><ul>
+      <li>Stats now matches Friends: shared underline tabs, compact rank rows and neutral cards.</li>
+      <li>Smaller overall rank card and subtler rank colors; saved customization still applies.</li>
+      <li>Nine original rank badges, from Spark to Zenith, with a new color picker.</li>
+      <li>Optional web chat alerts, including installed iPhone and iPad apps on iOS 16.4 or later.</li>
+      <li>Improved offline updates and tighter chat/device cleanup.</li>
+      <li>Stats keeps your place during background updates and pending sign-in confirmation.</li>
+    </ul></details>
+    <details class="release-notes"><summary>v4.1.0</summary><ul>
+      <li>Rebuilt Stats: ranked front/back bodygraph and expandable muscle cards.</li>
+      <li>Nine exercise and muscle ranks, with progress to the next tier.</li>
+      <li>Tap a muscle or lift for completed-set records and estimated 1RM history.</li>
+      <li>Training analytics with volume, sets, strength and period filters.</li>
+      <li>Rank calculator with searchable exercises; previews do not change history.</li>
+      <li>Custom rank colors, metallic/flat finish and a new Crimson theme.</li>
+      <li>Progress pictures stay in their own Stats tab.</li>
+    </ul></details>
+    <details class="release-notes"><summary>v4.0.1</summary><ul>
+      <li>Friends show their next workout and day beside their name.</li>
+      <li>New sound picker with a preview for each sound.</li>
+      <li>Progress pictures in Stats, shared only with accepted friends.</li>
+      <li>Shared routines moved to Plan; shared themes moved to Settings.</li>
+      <li>Simpler workout lists without exercise/set counts.</li>
+      <li>Optional Android chat notifications, including when the app is closed. Enable Chat messages in Settings.</li>
+    </ul></details>
+    <details class="release-notes"><summary>v4.0.0</summary><ul>
+      <li>Chat opens first, with profile pictures and tappable profiles.</li>
+      <li>Hold messages to reply, copy text or delete your own.</li>
+      <li>Cleaner chat bubbles, date separators and smaller timestamps.</li>
+      <li>Account settings opens in its own menu.</li>
+      <li>Rest-ready notifications and next exercise/workout in the ongoing Android notification.</li>
+      <li>Choose a rest sound and vibration in Plan → Rest alert.</li>
+      <li>Popups use your saved button and text colors.</li>
+    </ul></details>
+    <details class="release-notes"><summary>v3.10.0</summary><ul>
+      <li>Profile views with shared stats, pictures and image banners.</li>
+      <li>Separate picture and banner editors.</li>
+      <li>Rest-day pictures moved to Plan.</li>
+      <li>Chat stays above the Android keyboard.</li>
+    </ul></details>`, actions: [{ label: 'Done', value: true }],
+  });
+}

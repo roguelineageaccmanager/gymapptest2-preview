@@ -1,0 +1,41 @@
+// Size overlays to the visible viewport and keep the focused field above the IME.
+export function initKeyboard() {
+  const banner = document.getElementById('updateBanner');
+  if (banner && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--update-banner-stack', banner.hidden ? '0px' : `${banner.offsetHeight + 8}px`);
+    }).observe(banner);
+  }
+  const viewport = window.visualViewport;
+  let fullHeight = window.innerHeight, frame = 0;
+  const editable = () => document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=range]):not([type=button]):not([type=submit]), textarea, [contenteditable=true]');
+  const update = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      // Some Android WebViews resize innerHeight before visualViewport catches up.
+      const height = Math.min(window.innerHeight, viewport?.height || window.innerHeight), top = viewport?.offsetTop || 0;
+      fullHeight = Math.max(fullHeight, height, window.innerHeight);
+      document.documentElement.style.setProperty('--view-height', height + 'px');
+      document.documentElement.style.setProperty('--view-top', top + 'px');
+      const keyboard = !!editable() && fullHeight - height > 120 && (!viewport || viewport.scale === 1);
+      document.body.classList.toggle('keyboard-open', keyboard);
+      if (!editable()) return;
+      const field = document.activeElement, bounds = field.getBoundingClientRect();
+      const container = field.closest('.sheet-body, .session-scroll');
+      const box = container?.getBoundingClientRect();
+      const workout = container?.matches('.session-scroll');
+      const header = document.querySelector(workout ? '.session-top' : '.page.active .editor-top')?.getBoundingClientRect();
+      const upper = Math.max(top + 16, (box?.top ?? 0) + 8, (workout || !box) && header ? header.bottom + 8 : 0);
+      const lower = Math.min(top + height - 20, box ? box.bottom - 8 : Infinity);
+      const delta = bounds.bottom > lower ? bounds.bottom - lower : bounds.top < upper ? bounds.top - upper : 0;
+      if (delta) { if (container) container.scrollTop += delta; else window.scrollBy(0, delta); }
+    });
+  };
+  viewport?.addEventListener('resize', update);
+  viewport?.addEventListener('scroll', update);
+  window.addEventListener('resize', update);
+  window.addEventListener('orientationchange', () => { fullHeight = window.innerHeight; update(); });
+  document.addEventListener('focusin', () => { update(); setTimeout(update, 250); });
+  document.addEventListener('focusout', () => setTimeout(update, 50));
+  update();
+}

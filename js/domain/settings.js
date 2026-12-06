@@ -1,0 +1,86 @@
+import { exerciseId, exerciseName } from './exercises.js';
+import { restSound } from './rest-sounds.js';
+// Account preferences, with per-setting edit times so devices merge independently.
+import { sanitizeTheme, isHex } from './theme.js';
+import { cleanThemePresets, cleanAppearance } from './appearance.js';
+
+const COLORS = ['wallpaperMiddle', 'wallpaperEnd', 'updateColor', 'backgroundColor', 'surfaceColor', 'textColor', 'borderColor', 'buttonTextColor', 'buttonColor', 'selectedColor', 'selectedTextColor', 'inputColor', 'badgeColor', 'streakColor', 'navColor', 'navTextColor', 'bodyColor'];
+export const SETTING_KEYS = ['autoWarmup', 'weighInReminder', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'theme', ...COLORS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'themePresets', 'hiddenStatsExercises'];
+export const DEFAULT_NAV_OPACITY = 91;
+export const MIN_NAV_OPACITY = 75;
+const validNavOpacity = value => Number.isInteger(value) && value >= MIN_NAV_OPACITY && value <= 100;
+export const navOpacity = value => validNavOpacity(value) ? value : DEFAULT_NAV_OPACITY;
+
+export function cleanHiddenStatsExercises(input) {
+  if (!Array.isArray(input)) return [];
+  const seen=new Set();
+  return input.slice(0,200).flatMap(value=>{
+    if(typeof value!=='string'||value.length>100||!value.trim())return [];
+    const name=exerciseName(value),id=exerciseId(name);if(seen.has(id))return [];seen.add(id);return [name];
+  });
+}
+export function cleanSettings(input) {
+  const out = {};
+  if (!input || typeof input !== 'object') return out;
+  for (const key of ['autoWarmup','weighInReminder']) if (typeof input[key] === 'boolean') out[key] = input[key];
+  if (Array.isArray(input.favoriteExercises)) out.favoriteExercises = cleanHiddenStatsExercises(input.favoriteExercises);
+  if (Array.isArray(input.hiddenStatsExercises)) out.hiddenStatsExercises=cleanHiddenStatsExercises(input.hiddenStatsExercises);
+  if (typeof input.restSound === 'string' && restSound(input.restSound).id === input.restSound) out.restSound = input.restSound;
+  if (typeof input.restVibration === 'boolean') out.restVibration = input.restVibration;
+  if (typeof input.shareScores === 'boolean') out.shareScores = input.shareScores;
+  if (typeof input.chatNotifications === 'boolean') out.chatNotifications = input.chatNotifications;
+  if (typeof input.restTimers === 'boolean') out.restTimers = input.restTimers;
+  if (typeof input.clearBadgeBackgrounds === 'boolean') out.clearBadgeBackgrounds = input.clearBadgeBackgrounds;
+  if (typeof input.navGlass === 'boolean') out.navGlass = input.navGlass;
+  const appearance = cleanAppearance(input);
+  for (const key of ['glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha']) {
+    if (appearance && Object.hasOwn(appearance, key)) out[key] = appearance[key];
+  }
+  if (Number.isInteger(input.calendarOutline) && input.calendarOutline >= 0 && input.calendarOutline <= 100) out.calendarOutline = input.calendarOutline;
+  if (validNavOpacity(input.navOpacity)) out.navOpacity = input.navOpacity;
+  if (Array.isArray(input.themePresets)) out.themePresets = cleanThemePresets(input.themePresets);
+  if (['circles', 'boxes'].includes(input.weekStyle)) out.weekStyle = input.weekStyle;
+  if (['months', 'years'].includes(input.calendarView)) out.calendarView = input.calendarView;
+  if (Number.isFinite(input.weightStep) && input.weightStep >= 0 && input.weightStep <= 100) out.weightStep = input.weightStep;
+  if (input.theme && typeof input.theme === 'object') out.theme = sanitizeTheme(input.theme);
+  for (const key of COLORS) if (isHex(input[key])) out[key] = input[key].toLowerCase();
+  if (input.workoutBadges && typeof input.workoutBadges === 'object' && !Array.isArray(input.workoutBadges)) {
+    out.workoutBadges = Object.fromEntries(Object.entries(input.workoutBadges).slice(0, 200)
+      .filter(([key, value]) => key.length <= 100 && typeof value === 'string')
+      .map(([key, value]) => [key, Array.from(value.trim()).slice(0, 3).join('').toUpperCase()]));
+  }
+  if (Array.isArray(input.leaderboardExercises)) out.leaderboardExercises = [...new Set(input.leaderboardExercises.filter(x => typeof x === 'string' && x.length <= 100))].slice(0, 8);
+  return out;
+}
+
+export function cleanPreferences(input) {
+  const values = cleanSettings(input?.values);
+  const times = {};
+  for (const key of SETTING_KEYS) {
+    const time = input?.times?.[key];
+    if (Number.isSafeInteger(time) && time >= 0) times[key] = time;
+    else if (Object.hasOwn(values, key)) times[key] = 0;
+  }
+  return { values, times };
+}
+
+export function editPreferences(previous, settings, now = Date.now()) {
+  const next = cleanPreferences(previous), values = cleanSettings(settings);
+  for (const key of SETTING_KEYS) {
+    if (JSON.stringify(values[key]) !== JSON.stringify(next.values[key])) next.times[key] = Math.max(now, (next.times[key] || 0) + 1);
+  }
+  return { values, times: next.times };
+}
+
+export function mergePreferences(local, remote) {
+  const a = cleanPreferences(local), b = cleanPreferences(remote), values = {}, times = {};
+  for (const key of SETTING_KEYS) {
+    if (!Object.hasOwn(a.times, key) && !Object.hasOwn(b.times, key)) continue;
+    const at = a.times[key] ?? -1, bt = b.times[key] ?? -1;
+    // Deterministic tie resolution makes simultaneous edits converge.
+    const winner = at > bt || (at === bt && JSON.stringify(a.values[key] ?? null) > JSON.stringify(b.values[key] ?? null)) ? a : b;
+    times[key] = winner.times[key];
+    if (Object.hasOwn(winner.values, key)) values[key] = winner.values[key];
+  }
+  return { values, times };
+}
