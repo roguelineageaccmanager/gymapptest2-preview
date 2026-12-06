@@ -2659,11 +2659,9 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .dial-track { stroke: color-mix(in srgb, var(--accent) 18%, transparent); }
 
 /* Calendar: a trained day's edge shows the overall rank after that day, and a dot marks days with food logged. */
-.cal-cell.ranked { border: 2px solid var(--rank-color, var(--accent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rank-color, var(--accent)) 35%, transparent); }
-.cal-cell.ranked.today { box-shadow: inset 0 0 0 1px var(--calendar-edge, var(--text)); }
+.cal-rank { font-size: 9px; font-weight: 800; line-height: 1; letter-spacing: .02em; text-transform: uppercase; max-width: 100%; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: color-mix(in srgb, var(--rank-color, var(--text)) 80%, var(--text)); }
 .cal-food { position: absolute; bottom: 3px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--live, #34d399); }
 .cal-cell.ate .cal-tag { margin-bottom: 3px; }
-.legend .lg.ranked { background: transparent; border: 2px solid #ffd34f; }
 .legend .lg.ate { width: 7px; height: 7px; border-radius: 50%; background: var(--live, #34d399); border: 0; }
 .day-sheet .day-section-title { margin: 6px 0 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .day-rank { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13px; color: var(--muted); }

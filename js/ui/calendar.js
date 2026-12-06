@@ -60,13 +60,17 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
     const stop = chosen[month] ? ds === chosen[month] : ds === today || (d === 1 && !today.startsWith(month));
-    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${badges ? html`<span class="cal-workout-badge" aria-hidden="true">${badges}</span>` : ''}<span class="cal-num" aria-hidden="true">${d}</span><span class="cal-tag" aria-hidden="true">${tag}</span>${food ? html`<i class="cal-food" aria-hidden="true"></i>` : ''}</button>`);
+    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${rank ? html`<span class="cal-rank" aria-hidden="true">${rankShort(rank)}</span>` : badges ? html`<span class="cal-workout-badge" aria-hidden="true">${badges}</span>` : ''}<span class="cal-num" aria-hidden="true">${d}</span><span class="cal-tag" aria-hidden="true">${tag}</span>${food ? html`<i class="cal-food" aria-hidden="true"></i>` : ''}</button>`);
   }
   return html`<section class="cal-month" data-month="${y}-${m}" data-key="month-${y}-${m}">
     <header class="cal-month-head"><h2>${MONTHS[m]} ${y}</h2><small>${count ? count + (count === 1 ? ' workout · ' : ' workouts · ') + fmtDuration(seconds) : ''}</small></header>
     <div class="cal-dow" aria-hidden="true">${DOW_LETTER.map((l) => html`<span>${l}</span>`)}</div>
     <div class="cal-grid" data-grid role="group" aria-label="${MONTHS[m]} ${y}, use the arrow keys to move between days">${cells}</div></section>`;
 }
+
+// Tier name only (no division) so it fits in a day square.
+const RANK_SHORT = { platinum: 'Plat', emerald: 'Emrld', diamond: 'Dia', grandmaster: 'GM', challenger: 'Chall' };
+const rankShort = rank => RANK_SHORT[rank.id] || rank.tierName || rank.name;
 
 function shortTime(sec) {
   const m = Math.round(sec / 60);
@@ -86,7 +90,7 @@ function monthlyCalendar(now, today) {
   const end = now.getFullYear() * 12 + now.getMonth() + MONTHS_AHEAD;
   const months = [], ranks = dayRanks(), ate = foodDays();
   while (y * 12 + m <= end) { months.push(monthGrid(y, m, today, chosen, ranks, ate)); m++; if (m > 11) { m = 0; y++; } }
-  return html`<div class="legend" aria-hidden="true"><span class="lg logged"></span>Trained <span class="lg planned"></span>Planned <span class="lg bypass"></span>Bypass <span class="lg ranked"></span>Rank that day <span class="lg ate"></span>Food logged</div>${months}`;
+  return html`<div class="legend" aria-hidden="true"><span class="lg logged"></span>Trained <span class="lg planned"></span>Planned <span class="lg bypass"></span>Bypass <span class="lg ate"></span>Food logged</div>${months}`;
 }
 
 function compactYear(year, today) {
