@@ -1220,3 +1220,16 @@ Last updated: 2026-10-27 (Europe/Vienna).
 - Test regressions fixed: food search results row no longer collapses (barcode button was hidden); "sheet keeps its size while typing" now applies only to the food sheet so short dialogs keep their button above the keyboard; appearance section panels follow glass/clear modes; Reset custom colors uses --accent-text; friend calendar test mocks member_calendar_days; tab-slide tests describe direct slides and sideways view arrivals; a swipe needs >44px to count as a flick.
 - Profiles: stat tiles, avatar ring over the banner, bigger name, tinted overall-rank strip.
 - Local browser checks can use the Python Playwright install (driver/node.exe + chromium) via small scripts in the scratchpad; Node/npm themselves are not installed.
+
+## Next up (planned 6 Dec 2026, not started)
+Requested by the owner; build after the usage limit resets. Don't run the full CI suite while iterating; check locally with the Python Playwright scripts, push once at the end.
+1. Plan "needs attention" pops (in-app, not phone notifications): a small badge/bubble next to anything unfinished in Plan, e.g.
+   - an exercise that needs an attachment (cable etc.) but has none picked -> bubble on that exercise row and its routine row ("Pick an attachment");
+   - a weekday with nothing chosen -> bubble on that day ("Plan this day").
+   Show a count dot on the Plan tab icon while anything is open. Bubbles use the theme's accent tokens, tap opens the right picker, and disappear once fixed.
+2. Schedule days start as "None" instead of "Rest": a new or cleared day is unset until the person picks a workout or Rest, so they notice they must choose.
+   - Keep existing saved schedules as they are (today null means Rest); store unset days with a separate marker so old data isn't reinterpreted. Check plan sync/merge, scheduleOn/scheduleHistory, Today, calendar and friend split views treat "None" like a rest day for counting but show it as "Not planned".
+   - Day picker gets "Rest" as an explicit choice; "None" days get the Plan bubble from item 1.
+3. Before release: update the tests that assume new days are Rest, then one CI run, then ask the owner before merging/releasing the APK.
+- Release of the current branch (meal sharing, calendar ranks, tabs) to the APK is still waiting on a passing CI run and the owner's OK.
+- Generated files: compute sw.js BUILD and supabase/schema.sql on `git -c core.autocrlf=false archive HEAD` (as CI sees files); commit schema.sql with `git -c core.autocrlf=false add`.

@@ -37,6 +37,7 @@ begin
     ('profile_pictures', 'Owners insert profile pictures'),
     ('profile_pictures', 'Owners update profile pictures'),
     ('profile_pictures', 'Owners remove profile pictures'),
+    ('shared_meals', 'own shared meals'),
     ('profile_banners', 'Owners and friends read profile banners'),
     ('profile_banners', 'Owners insert profile banners'),
     ('profile_banners', 'Owners update profile banners'),
@@ -95,7 +96,7 @@ begin
   where n.nspname = 'public'
     and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute'))
     and regexp_replace(p.oid::regprocedure::text, '^public\.', '') not in ('progress_photo_comments(uuid,timestamp with time zone,uuid)', 'edit_community_message(uuid,text)', 'set_community_reaction(uuid,text,boolean)', 'community_reactions_for(uuid[])', 'progress_photo_reactions_for(uuid[])', 'friend_next_workouts(date)', 'change_username(text)', 'delete_my_account()', 'find_profile(text)', 'friend_summaries()', 'global_rank_board(uuid)', 'friend_activity()', 'touch_activity(text)', 'touch_activity(text,boolean)', 'set_activity_sharing(boolean)', 'member_workout_split(uuid)', 'member_calendar(uuid,date)', 'gym_date_counts(uuid[])', 'my_blocks()', 'save_my_weights(jsonb)',
-      'announcement_admin()', 'app_owner()', 'member_calendar_days(uuid,date)', 'owner_members(text)', 'owner_set_ban(uuid,boolean)', 'owner_remove_member(uuid)', 'change_display_name(text,uuid)', 'change_username(text,uuid)', 'save_my_weights(jsonb,uuid)', 'register_chat_push(uuid,text,text)', 'community_themes()', 'send_chat_reply(uuid,text,uuid)', 'community_chat_v4(timestamp with time zone,uuid)', 'community_members(uuid[])', 'send_community_message(uuid,text)', 'community_chat(timestamp with time zone,uuid)');
+      'announcement_admin()', 'app_owner()', 'member_calendar_days(uuid,date)', 'member_meals(uuid,date)', 'owner_members(text)', 'owner_set_ban(uuid,boolean)', 'owner_remove_member(uuid)', 'change_display_name(text,uuid)', 'change_username(text,uuid)', 'save_my_weights(jsonb,uuid)', 'register_chat_push(uuid,text,text)', 'community_themes()', 'send_chat_reply(uuid,text,uuid)', 'community_chat_v4(timestamp with time zone,uuid)', 'community_members(uuid[])', 'send_community_message(uuid,text)', 'community_chat(timestamp with time zone,uuid)');
   if extra is not null then
     raise exception 'Unexpected functions callable through the API: %', extra;
   end if;

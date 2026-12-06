@@ -2,6 +2,7 @@ import { addableMovements, canAddExercise, chooseMovementVersion, defaultExercis
 import { hasExplicitEquipment, movementFor, pickerMovement, equipmentOptions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
 import { ATTACHMENTS, needsAttachment, attachmentOptions, attachmentFor, attachmentLabel, attachmentHint, GRIPS, gripOptions, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
+import { dayUnset, setRestDay, missingAttachments, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
 import { exerciseFamily, sideLabel, changeExerciseVariant, variantAlreadyIn } from '../domain/exercise-families.js';
 import { baseLift } from '../domain/set-setup.js';
@@ -45,18 +46,18 @@ function weekView() {
       <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <h2 class="section-title" data-key="week-title">Weekly schedule</h2>
     <section class="card list plan-week" data-key="week" aria-label="Weekly schedule">
-      ${DOW.map((day,i)=>html`<button type="button" class="row row-btn week-slot${i===today?' is-today':''}" aria-haspopup="dialog" data-day="${i}" data-key="wd-${i}" aria-label="${day}: ${state.schedule[i]||'Rest'}" aria-current="${i===today?'date':'false'}">
-        <span class="row-day">${day.slice(0,3)}</span><span class="row-main"><b class="${state.schedule[i]?'':'muted'}">${state.schedule[i]||'Rest'}</b></span><span class="chev">${icons.chevron}</span></button>`)}
+      ${DOW.map((day,i)=>{ const unset = dayUnset(i), label = state.schedule[i] || (unset ? 'None' : 'Rest'); return html`<button type="button" class="row row-btn week-slot${i===today?' is-today':''}${unset?' unset':''}" aria-haspopup="dialog" data-day="${i}" data-key="wd-${i}" aria-label="${day}: ${unset ? 'nothing planned yet' : label}" aria-current="${i===today?'date':'false'}">
+        <span class="row-day">${day.slice(0,3)}</span><span class="row-main"><b class="${state.schedule[i]?'':'muted'}">${label}</b></span>${unset ? html`<span class="attn-pop" aria-hidden="true">Plan this day</span>` : ''}<span class="chev">${icons.chevron}</span></button>`; })}
     </section>
     ${account.statusTone === 'error' && account.status ? html`<p class="hint" role="status" data-key="schedule-sync-error">${account.status}</p>` : ''}
     <div class="plan-routines-heading"><h2 class="section-title" data-key="mine">My workouts</h2>
       <button type="button" class="btn btn-primary btn-block" data-new data-key="new">${icons.plus} New workout</button></div>
     ${names.length ? html`<div class="routine-list" data-key="routines">${names.map((n) => {
-      const missing=state.workouts[n].filter(needsAttachment);
+      const missing=missingAttachments(n);
       return html`<button type="button" class="routine" data-edit="${n}" data-key="routine-${n}">
         <span class="routine-mark" aria-hidden="true">${workoutBadge(n, state.settings)}</span>
         <span class="row-main"><b>${n}</b><small>${[workoutSummary(state.workouts[n]), DOW.filter((_,i)=>state.schedule[i]===n).map(d=>d.slice(0,3)).join(', ') || 'Not scheduled'].join(' · ')}</small>${missing.length?html`<small>Choose attachment · ${missing.map(e=>exerciseDisplayName(e.name)).join(', ')}</small>`:''}</span>
-        <span class="chev">${icons.chevron}</span></button>`;
+        ${missing.length ? html`<span class="attn-pop" aria-hidden="true">Pick ${missing.length === 1 ? 'an attachment' : missing.length + ' attachments'}</span>` : ''}<span class="chev">${icons.chevron}</span></button>`;
     })}</div>` : html`<div class="empty-inline" data-key="no-routines"><p>No workouts yet.</p><p class="muted">Create one like Push, Pull, Legs, Upper or Lower.</p></div>`}
     <section class="plan-rest" data-key="rest-controls" aria-label="Rest">
       <button type="button" class="routine rest-day-routine" data-edit-rest-day data-key="rest-day"><img src="${restImage()}" alt=""><span class="row-main"><b>Rest day</b></span><span class="chev">${icons.image}</span></button>
@@ -83,7 +84,7 @@ function exerciseRow(e, index) {
     e.attachment && e.attachment !== 'none' ? attachmentLabel(e) : '', gripLabel(e)].filter(Boolean).join(' · ');
   return html`<li class="ex-edit plan-summary-row" data-ex="${e.name}" data-key="ex-${e.name}">
     <button type="button" class="drag-handle exercise-position" data-drag aria-label="Exercise ${index + 1}: ${e.name}. Drag to reorder or use Alt and arrow up or down." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt + ↑ / ↓"><span data-ex-position>${index + 1}</span>${icons.grip}</button>
-    <button type="button" class="row-btn plan-exercise-open" data-open-exercise aria-label="Edit ${name}"><span class="row-main"><b>${name}</b><small>${summary}</small></span><span class="chev">${icons.chevron}</span></button>
+    <button type="button" class="row-btn plan-exercise-open" data-open-exercise aria-label="Edit ${name}${needsAttachment(e) ? ', attachment not picked' : ''}"><span class="row-main"><b>${name}</b><small>${summary}</small></span>${needsAttachment(e) ? html`<span class="attn-pop" aria-hidden="true">Pick an attachment</span>` : ''}<span class="chev">${icons.chevron}</span></button>
   </li>`;
 }
 
@@ -181,6 +182,8 @@ function editorView() {
 }
 
 export function renderPlan() {
+  initPlanAttention();
+  paintPlanDot();
   const page = $('page-plan');
   if (editing && !Object.hasOwn(state.workouts, editing)) {
     // Deleted on another device or tab: say so, keep focus on the plan, and offer it back.
@@ -297,15 +300,17 @@ async function chooseForDay(i, trigger) {
   const value = await chooseOption({
     trigger,
     title: DOW[i],
-    selected: state.schedule[i] || '',
+    selected: state.schedule[i] || (dayUnset(i) ? null : ''),
     options: [
       { value: '', label: 'Rest day', badge: '–' },
       ...Object.keys(state.workouts).map(name => ({ value: name, label: name, badge: workoutBadge(name, state.settings) })),
     ],
   });
   if (value === null || owner !== account.user?.id || (value && !Object.hasOwn(state.workouts, value))) return;
+  setRestDay(i, !value);
   state.schedule[i] = value || null;
   savePlan({ deliberateRemoval: true });
+  paintPlanDot();
 }
 
 function movedExercise(routine, name, originalIndex, originalNext, message) {
