@@ -1814,7 +1814,7 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--safe-b)); }
     .card, .session-footer, .rest-bar, .toast,
     .segmented, .section-tabs, .progress-post, .ex-card, .ex-edit,
     .strength-lift-list, .muscle-rank-body, .release-notes, .body-explorer-region,
-    .appearance-preview, .announcement-empty, .active-btn, .install-banner,
+    .appearance-preview, .active-btn, .install-banner,
     .cal-cell:where(:not(.empty, .rest, .logged))
   ) {
     background-color: var(--glass-surface);
@@ -3176,7 +3176,7 @@ html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-
 .announcement-post .ann-author-name .role-badge { min-height: 20px; padding: 1px 7px; font-size: 10px; }
 .ann-author-text small { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
 .ann-tabs { background: transparent; padding: 0; }
-.announcement-empty { background: transparent; padding: 36px 20px; }
+.announcement-empty { background: none; box-shadow: none; border: 0; padding: 36px 20px; }
 .announcement-empty > .icon { background: transparent; }
 .announcements-toolbar { justify-content: space-between; align-items: center; }
 /* Gym date picker: day strip, time stepper, time chips */
