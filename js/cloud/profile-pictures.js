@@ -6,10 +6,11 @@ import { emit } from '../core/store.js';
 let owner = null;
 let revision = 0;
 const pictures = new Map();
+const stamps = new Map(); // user id -> updated_at of the picture we hold
 export const validProfilePicture = value => typeof value === 'string' && value.length <= 100000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(value);
 function resetForAccount() {
   const id = account.user?.id || null;
-  if (owner !== id) { owner = id; pictures.clear(); revision++; }
+  if (owner !== id) { owner = id; pictures.clear(); stamps.clear(); revision++; }
   return id;
 }
 export function profilePicture(id) { resetForAccount(); return pictures.get(id) || ''; }
@@ -17,6 +18,7 @@ export function pictureRevision() { resetForAccount(); return revision; }
 export function cacheChatPictures(rows, accountId, started) {
   if (resetForAccount() !== accountId || revision !== started) return;
   for (const row of rows) {
+    stamps.delete(row.user_id); // chat rows carry no time; the next full load checks again
     if (validProfilePicture(row.image_data)) pictures.set(row.user_id, row.image_data);
     else pictures.delete(row.user_id);
   }
@@ -34,11 +36,22 @@ export async function loadProfilePictures(ids) {
   const wanted = [...new Set([id, ...ids])].filter(x => /^[0-9a-f-]{36}$/i.test(x)).slice(0, 300);
   const started = revision;
   try {
-    const rows = await requestProfilePictures(await sessionFor(id), wanted);
+    // Ask only when each picture last changed; download images just for the ones that did.
+    const session = await sessionFor(id);
+    const times = await requestProfilePictures(session, wanted, undefined, 'user_id,updated_at');
     if (account.user?.id !== id || started !== revision) return;
-    wanted.forEach(key => pictures.delete(key));
-    for (const row of rows) if (validProfilePicture(row.image_data)) pictures.set(row.user_id, row.image_data);
-    emit('gym:pictures');
+    const latest = new Map(times.map(row => [row.user_id, row.updated_at]));
+    const changed = wanted.filter(key => latest.has(key) && (!latest.get(key) || !stamps.has(key) || stamps.get(key) !== latest.get(key)));
+    let dirty = false;
+    for (const key of wanted) if (!latest.has(key) && pictures.has(key)) { pictures.delete(key); stamps.delete(key); dirty = true; }
+    if (changed.length) {
+      const rows = await requestProfilePictures(session, changed);
+      if (account.user?.id !== id || started !== revision) return;
+      changed.forEach(key => { pictures.delete(key); stamps.delete(key); });
+      for (const row of rows) if (validProfilePicture(row.image_data)) { pictures.set(row.user_id, row.image_data); stamps.set(row.user_id, row.updated_at); }
+      dirty = true;
+    }
+    if (dirty) emit('gym:pictures');
   } catch { /* Keep initials when offline or on an older server. */ }
 }
 export async function saveProfilePicture(image, expectedUser) {
@@ -49,6 +62,7 @@ export async function saveProfilePicture(image, expectedUser) {
   if (account.user?.id !== id) return;
   revision++;
   if (image) pictures.set(id, image); else pictures.delete(id);
+  stamps.delete(id); // the server's new time is unknown, so the next load re-reads it
   emit('gym:pictures');
 }
 

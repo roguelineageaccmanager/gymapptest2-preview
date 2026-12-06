@@ -6,6 +6,7 @@ import { isHex } from '../domain/theme.js';
 let owner = null;
 let revision = 0;
 const banners = new Map();
+const stamps = new Map(); // user id -> updated_at of the banner we hold
 export const validBannerImage = value => typeof value === 'string' && value.length <= 180000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(value);
 export function cleanBanner(value) {
   return value && isHex(value.color) && (value.image_data == null || validBannerImage(value.image_data))
@@ -14,7 +15,7 @@ export function cleanBanner(value) {
 }
 function reset() {
   const id = account.user?.id || null;
-  if (owner !== id) { owner = id; banners.clear(); revision++; }
+  if (owner !== id) { owner = id; banners.clear(); stamps.clear(); revision++; }
   return id;
 }
 export function profileBanner(id) { reset(); return banners.get(id) || null; }
@@ -29,11 +30,22 @@ export async function loadProfileBanners(ids) {
   const wanted = [...new Set([id, ...ids])].filter(x => /^[0-9a-f-]{36}$/i.test(x)).slice(0, 100);
   const started = revision;
   try {
-    const rows = await requestProfileBanners(await sessionFor(id), wanted);
+    // Ask only when each banner last changed; download images just for the ones that did.
+    const session = await sessionFor(id);
+    const times = await requestProfileBanners(session, wanted, undefined, 'user_id,updated_at');
     if (account.user?.id !== id || started !== revision) return;
-    wanted.forEach(key => banners.delete(key));
-    for (const row of rows) { const banner = cleanBanner(row); if (banner) banners.set(row.user_id, banner); }
-    emit('gym:banners');
+    const latest = new Map(times.map(row => [row.user_id, row.updated_at]));
+    const changed = wanted.filter(key => latest.has(key) && (!latest.get(key) || !stamps.has(key) || stamps.get(key) !== latest.get(key)));
+    let dirty = false;
+    for (const key of wanted) if (!latest.has(key) && banners.has(key)) { banners.delete(key); stamps.delete(key); dirty = true; }
+    if (changed.length) {
+      const rows = await requestProfileBanners(session, changed);
+      if (account.user?.id !== id || started !== revision) return;
+      changed.forEach(key => { banners.delete(key); stamps.delete(key); });
+      for (const row of rows) { const banner = cleanBanner(row); if (banner) { banners.set(row.user_id, banner); stamps.set(row.user_id, row.updated_at); } }
+      dirty = true;
+    }
+    if (dirty) emit('gym:banners');
   } catch { /* Keep the default banner when offline or on an older server. */ }
 }
 export async function saveProfileBanner(banner, expectedUser) {
@@ -43,6 +55,7 @@ export async function saveProfileBanner(banner, expectedUser) {
   if (account.user?.id !== id) return;
   revision++;
   if (safe) banners.set(id, safe); else banners.delete(id);
+  stamps.delete(id); // the server's new time is unknown, so the next load re-reads it
   emit('gym:banners');
 }
 export async function loadMemberProfile(userId) {

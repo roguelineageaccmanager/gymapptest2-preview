@@ -29,8 +29,8 @@ export async function requestProgressPhotos(session, method, body, cursor) {
   return method === 'GET' ? response.json() : null;
 }
 
-export async function requestProfileBanners(session, ids, banner) {
-  const query = ids ? '?select=user_id,color,image_data,avatar_color&user_id=in.(' + ids.join(',') + ')' : '?user_id=eq.' + session.user.id;
+export async function requestProfileBanners(session, ids, banner, columns = 'user_id,color,image_data,avatar_color,updated_at') {
+  const query = ids ? '?select=' + columns + '&user_id=in.(' + ids.join(',') + ')' : '?user_id=eq.' + session.user.id;
   const response = await boundedFetch(cfg.url.replace(/\/$/, '') + '/rest/v1/profile_banners' + query, {
     method: ids ? 'GET' : banner === null ? 'DELETE' : 'POST',
     headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
@@ -95,8 +95,8 @@ export async function requestSharedThemes(session, method, body, id) {
   return method === 'GET' ? r.json() : null;
 }
 
-export async function requestProfilePictures(session, ids, image) {
-  const query = ids ? '?select=user_id,image_data&user_id=in.(' + ids.join(',') + ')' : '?user_id=eq.' + session.user.id;
+export async function requestProfilePictures(session, ids, image, columns = 'user_id,image_data,updated_at') {
+  const query = ids ? '?select=' + columns + '&user_id=in.(' + ids.join(',') + ')' : '?user_id=eq.' + session.user.id;
   const response = await boundedFetch(cfg.url.replace(/\/$/, '') + '/rest/v1/profile_pictures' + query, {
     method: ids ? 'GET' : image === null ? 'DELETE' : 'POST',
     headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },

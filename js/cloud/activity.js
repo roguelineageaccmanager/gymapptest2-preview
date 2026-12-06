@@ -55,10 +55,12 @@ export function initPresence() {
   listen('gym:active-changed', heartbeat);
   document.addEventListener('visibilitychange', heartbeat);
   setInterval(heartbeat, 8000);
+  // "Active now" labels tick every second, but the server is asked only every 5 s.
+  let tick = 0;
   setInterval(() => {
-    if (!readyUser() || !document.querySelector('#page-crew.active [data-member-status], .member-profile-sheet [data-member-avatar]')) return;
+    if (!readyUser() || !document.querySelector('#page-crew.active [data-member-status], .member-profile-sheet [data-member-avatar]')) { tick = 0; return; }
     emit('gym:presence');
-    refreshPresence();
+    if (tick++ % 5 === 0) refreshPresence();
   }, 1000);
 }
 
