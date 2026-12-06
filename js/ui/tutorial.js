@@ -60,6 +60,8 @@ export async function openTutorial() {
       const pad = 6;
       hole.style.setProperty('--x', box.left - pad + 'px'); hole.style.setProperty('--y', box.top - pad + 'px');
       hole.style.setProperty('--w', box.width + pad * 2 + 'px'); hole.style.setProperty('--h', box.height + pad * 2 + 'px');
+      // The spotlight takes the shape of what it shows (pill, card, round button).
+      hole.style.setProperty('--r', Math.min(999, (parseFloat(getComputedStyle(target).borderTopLeftRadius) || 12) + pad) + 'px');
     }
     const cardBox = card.getBoundingClientRect(), gap = 14, margin = 12;
     let top = view.h / 2 - cardBox.height / 2;
@@ -69,21 +71,44 @@ export async function openTutorial() {
     card.dataset.side = box ? (top > box.top ? 'below' : 'above') : 'center';
   };
 
+  // Waits until the spotlighted element stops moving (page slide, smooth scroll).
+  const settle = async (el) => {
+    let last = '', still = 0;
+    const end = performance.now() + 900;
+    while (el && performance.now() < end) {
+      await new Promise(resolve => { requestAnimationFrame(resolve); setTimeout(resolve, 50); }); // rAF pauses in a hidden tab
+      const r = el.getBoundingClientRect(), key = [Math.round(r.top), Math.round(r.left), Math.round(r.width), Math.round(r.height)].join();
+      still = key === last ? still + 1 : 0; last = key;
+      if (still >= 5) break;
+    }
+  };
+  let showing = 0;
   const show = async (index) => {
+    const ticket = ++showing;
     at = Math.max(0, Math.min(STEPS.length - 1, index));
     const step = STEPS[at];
+    // 1. The card fades and sinks a little while the app moves underneath.
+    const first = !root.classList.contains('ready');
     root.classList.add('moving');
-    if (document.querySelector('.page.active')?.id !== 'page-' + step.page) { go(step.page); await wait(420); }
-    if (step.before) { step.before(); await wait(250); }
+    if (!first) await wait(200);
+    if (ticket !== showing) return;
+    if (document.querySelector('.page.active')?.id !== 'page-' + step.page) { go(step.page); await wait(380); }
+    if (step.before) { step.before(); await wait(200); }
+    if (ticket !== showing) return;
     target = step.target ? document.querySelector(step.target) : null;
-    target?.scrollIntoView?.({ block: 'center', behavior: 'instant' });
+    const box = target?.getBoundingClientRect();
+    if (box && (box.top < 70 || box.bottom > (window.visualViewport?.height || innerHeight) - 90)) target.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    await settle(target);
+    if (ticket !== showing) return;
+    // 2. The spotlight glides to the new spot, then the card comes back with the new text.
     count.textContent = `${at + 1} of ${STEPS.length}`;
     title.textContent = step.title; text.textContent = step.text;
     back.hidden = at === 0;
     next.textContent = at === STEPS.length - 1 ? 'Let’s go' : at === 0 ? 'Show me' : 'Next';
     [...dots.children].forEach((dot, i) => dot.classList.toggle('on', i === at));
     place();
-    root.classList.remove('moving');
+    root.classList.add('ready');
+    requestAnimationFrame(() => { if (ticket === showing) root.classList.remove('moving'); });
     next.focus({ preventScroll: true });
   };
 

@@ -10,6 +10,7 @@ import { openSession } from './js/ui/session.js';
 import { openTutorial } from './js/ui/tutorial.js';
 import { setEveningReminder } from './js/ui/diet.js';
 import { go } from './js/core/router.js';
+import { openAnnouncements } from './js/ui/announcements.js';
 
 const signedIn = () => { try { return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.endsWith('-auth-token')); } catch { return false; } };
 const id = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -96,6 +97,39 @@ const ACTIONS = {
     write('restDays:' + 'guest', []); savePlan(); go('plan');
   },
   toast: () => toast('New PR · Bench press · 82.5 kg', { tone: 'accent' }),
+  friendRequest() {
+    const badge = document.querySelector('.nav-btn[data-page="crew"] .badge');
+    if (badge) { badge.textContent = '1'; badge.hidden = false; }
+    toast('Friend request from @alex');
+  },
+  friendDot() { document.querySelector('.nav-btn[data-page="crew"]')?.classList.add('has-news'); toast('The Friends button now shows an unread dot.'); },
+  gymDate: () => toast('@alex invited you to a gym date · Tue 18:00', { action: { label: 'See', onClick: () => go('crew') } }),
+  updatePost: () => toast('Gym Tracker 5.1.0 is out.', { tone: 'accent', ms: 8000, action: { label: 'What’s new', onClick: () => openAnnouncements('update') } }),
+  rankUp: () => toast('Rank up · Barbell Bench Press is now Gold 2', { tone: 'accent' }),
+  restOver() { navigator.vibrate?.([200, 100, 200]); toast('Rest over for Barbell Bench Press'); },
+  longToast: () => toast('This is a long message to check how toasts wrap on a small phone screen without covering the buttons underneath.'),
+  burst() {
+    toast('Set logged.');
+    setTimeout(() => toast('New PR · Squat · 120 kg', { tone: 'accent', background: true }), 300);
+    setTimeout(() => toast('Friend request from @sam', { background: true }), 600);
+  },
+  savedToday() {
+    const routine = state.schedule[mondayIndex(new Date().getDay())] || Object.keys(state.workouts)[0];
+    if (!routine) { toast('Load the demo account first.'); return; }
+    const ds = ymd();
+    state.logs[ds] = [{ id: id(), day: routine, time: new Date().toISOString(), duration: 3720,
+      exercises: (state.workouts[routine] || []).map(e => ({ name: e.name, target: e.reps || '8', sets: Array.from({ length: e.sets || 3 }, () => ({ w: '60', r: '8', done: true })) })) }];
+    saveLogs(); go('today'); toast('Today now has a saved workout.');
+  },
+  warmups() {
+    const ex = [['Single-Arm Plate-Loaded Pulldown', '50', true], ['Plate-Loaded Leg Press', '140'], ['Smith Machine Shoulder Press', '50'], ['Single-Arm Cable Lateral Raises', '7.5', true], ['Barbell Bench Press', '72.5']];
+    state.workouts['Warm-up test'] = ex.map(([name, , unilateral]) => ({ name, sets: 2, reps: '8–12', ...(unilateral ? { unilateral: true } : {}) }));
+    const ds = ymd(addDays(new Date(), -2));
+    state.logs[ds] = [...(state.logs[ds] || []), { id: id(), day: 'Warm-up test', time: ds + 'T12:00:00.000Z', duration: 2400,
+      exercises: ex.map(([name, w, unilateral]) => ({ name, target: '8', ...(unilateral ? { unilateral: true } : {}), sets: (unilateral ? [w, w] : [w]).map(x => ({ w: x, r: '8', done: true })) })) }];
+    savePlan({ silent: true }); saveLogs({ silent: true });
+    openSession('Warm-up test', ymd(), { fresh: true });
+  },
   undo: () => toast('Workout deleted.', { action: { label: 'Undo', onClick: () => toast('Undo pressed.') } }),
   error: () => toast('Could not reach the server. Try again.', { tone: 'error' }),
   effects() {
@@ -110,9 +144,10 @@ const ACTIONS = {
 
 const BUTTONS = [
   ['Data', [['demo', 'Load demo account'], ['clear', 'Clear this phone']]],
-  ['Workout', [['workout', 'Start today’s workout'], ['planNone', 'Plan: all days “None”']]],
+  ['Workout', [['workout', 'Start today’s workout'], ['warmups', 'Warm-up test workout'], ['savedToday', 'Finish today’s workout'], ['planNone', 'Plan: all days “None”']]],
+  ['Friends', [['friendRequest', 'Friend request'], ['friendDot', 'Unread dot on Friends'], ['gymDate', 'Gym date invite']]],
   ['Screens', [['update', 'Show update pill'], ['tour', 'Show app tour'], ['evening', 'Evening check-in now']]],
-  ['Messages', [['toast', 'Toast'], ['undo', 'Toast with Undo'], ['error', 'Error toast']]],
+  ['Messages', [['toast', 'New PR'], ['rankUp', 'Rank up'], ['restOver', 'Rest over'], ['updatePost', 'New update posted'], ['undo', 'Toast with Undo'], ['error', 'Error toast'], ['longToast', 'Long toast'], ['burst', 'Three at once']]],
 ];
 
 function openPanel() {
