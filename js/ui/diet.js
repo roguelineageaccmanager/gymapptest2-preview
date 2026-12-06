@@ -4,7 +4,7 @@ import { libraryFields, mountLibrary } from './food-library.js';
 import { validateDiary, diaryCSV, readDiaryCSV, recipeFood } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons } from './icons.js';
-import { switchSectionTab } from '../core/router.js';
+import { switchSectionTab, animateViewArrival } from '../core/router.js';
 import { $, html, render, on, replaceContent, appendContent, scriptURL, toast } from '../core/dom.js';
 import { read, write, listen } from '../core/store.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
@@ -201,8 +201,8 @@ export function renderDiet() {
   render($('page-diet'),html`<header class="top"><h1>Meals</h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div role="tablist" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name}</button>`)}</div>
     <div role="tabpanel" id="diet-panel" data-key="diet-${section}" aria-labelledby="diet-tab-${section}">
-    <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="Previous day">${icons.back}</button><b>${date === ymd() ? 'Today' : fmtLong(date)}</b><button class="icon-btn" data-diet-action="next" aria-label="Next day">${icons.chevron}</button></div>
-    ${section==='Overview' ? overview(entries,goals) : section==='Water' ? waterPanel(date) : checklistPanel(date)}</div>`);
+    <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="Previous day">${icons.back}</button><b class="diet-day-label" data-key="diet-day-label-${date}">${date === ymd() ? 'Today' : fmtLong(date)}</b><button class="icon-btn" data-diet-action="next" aria-label="Next day">${icons.chevron}</button></div>
+    <div class="diet-day" data-key="diet-day">${section==='Overview' ? overview(entries,goals) : section==='Water' ? waterPanel(date) : checklistPanel(date)}</div></div>`);
 }
 
 const field = (name,label,value,attributes) => html`<label class="field"><span>${label}</span>
@@ -660,7 +660,12 @@ export function initDiet() {
   });
   on(page,'click','[data-diet-action]',async (_,btn)=>{
     const action=btn.dataset.dietAction,meal=btn.closest('[data-meal]')?.dataset.meal,date=selected || ymd();
-    if(action==='prev'||action==='next'){selected=ymd(addDays(parseYmd(date),action==='prev'?-1:1));renderDiet();return;}
+    if(action==='prev'||action==='next'){
+      selected=ymd(addDays(parseYmd(date),action==='prev'?-1:1));renderDiet();
+      // The day's content slides in from the side of the arrow that was tapped.
+      animateViewArrival($('page-diet').querySelector('.diet-day'),action==='prev'?-1:1);
+      return;
+    }
     if(action==='recipe'){await saveRecipe(meal,date);return;}
     if(action==='add'){await chooseFoodMethod(meal);return;}
     if(action!=='repeat'){await editFood(meal,null,action==='scan');return;}

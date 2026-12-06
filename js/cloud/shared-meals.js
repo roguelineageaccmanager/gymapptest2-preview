@@ -1,14 +1,14 @@
-// Opt-in meal sharing: when "Share meals with friends" is on, the last 60 days
-// of the food diary are uploaded (one row per person) so friends can read them
-// through member_meals(). Turning it off deletes the uploaded copy.
+// Meal sharing: the last 60 days of the food diary are uploaded (one row per
+// person) so others can read them through member_meals(), which follows the
+// person's Public profile switch (everyone, or friends only).
 import { supabase } from './client.js';
 import { account } from './sync.js';
-import { read, write, listen } from '../core/store.js';
+import { read, listen } from '../core/store.js';
 import { ymd } from '../core/dates.js';
 
-const prefKey = () => 'shareMeals:' + (account.user?.id || 'guest');
-// On unless the person turned it off (since 6 Dec 2026 meals are shared by default).
-export const sharingMeals = () => !!account.user && read(prefKey(), true) !== false;
+// Meals are always shared for signed-in people (owner's decision, 6 Dec 2026); who sees them
+// follows the Public profile switch (everyone, or friends only).
+export const sharingMeals = () => !!account.user;
 
 const servingText = row => row.gramsPerServing ? Math.round(row.portions * row.gramsPerServing) + ' g'
   : row.mlPerServing ? Math.round(row.portions * row.mlPerServing) + ' ml' : '';
@@ -33,21 +33,6 @@ export async function pushSharedMeals() {
   if (!supabase || !sharingMeals()) return;
   const { error } = await supabase.from('shared_meals').upsert({ user_id: account.user.id, days: sharedDays(), updated_at: new Date().toISOString() });
   if (error) console.warn('Could not share meals', error);
-}
-
-/** Turns sharing on (uploads now) or off (deletes the shared copy). Returns false when it failed. */
-export async function setSharingMeals(on) {
-  if (!supabase || !account.user) return false;
-  if (on) {
-    write(prefKey(), true);
-    const { error } = await supabase.from('shared_meals').upsert({ user_id: account.user.id, days: sharedDays(), updated_at: new Date().toISOString() });
-    if (error) { write(prefKey(), false); return false; }
-    return true;
-  }
-  const { error } = await supabase.from('shared_meals').delete().eq('user_id', account.user.id);
-  if (error) return false;
-  write(prefKey(), false);
-  return true;
 }
 
 export function initSharedMeals() {
