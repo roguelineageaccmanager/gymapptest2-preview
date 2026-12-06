@@ -12,8 +12,24 @@ import { setEveningReminder } from './js/ui/diet.js';
 import { go } from './js/core/router.js';
 import { openAnnouncements } from './js/ui/announcements.js';
 import { previewFriendRequest } from './js/ui/crew.js';
+import { supabase } from './js/cloud/client.js';
 
 const signedIn = () => { try { return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.endsWith('-auth-token')); } catch { return false; } };
+// Buttons that write workouts, plans or weights. They only run signed out:
+// signed in, they would change the real account (this happened on 6 Dec).
+const WRITES = new Set(['workout', 'warmups', 'savedToday', 'planNone']);
+const DEMO_KEY = 'previewDemoData';
+// Demo data on a guest phone would join the account at sign-in, so signing in
+// is refused until the phone is cleared.
+if (supabase?.auth) {
+  for (const name of ['signInWithPassword', 'signInWithOtp', 'signInWithOAuth', 'signInWithIdToken', 'signUp', 'verifyOtp']) {
+    const real = supabase.auth[name]?.bind(supabase.auth);
+    if (!real) continue;
+    supabase.auth[name] = (...args) => read(DEMO_KEY, false)
+      ? Promise.resolve({ data: { user: null, session: null }, error: { message: 'This phone has demo data. Open Test → Clear this phone before signing in.' } })
+      : real(...args);
+  }
+}
 const id = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 const pick = list => list[Math.floor(Math.random() * list.length)];
 const between = (lo, hi) => lo + Math.random() * (hi - lo);
@@ -83,7 +99,7 @@ const ACTIONS = {
   async demo() {
     if (signedIn()) { toast('Sign out first: demo data only goes on a signed-out (guest) phone.', { tone: 'error' }); return; }
     if (!await confirmDialog('This replaces the guest workouts, history, meals, water and weights on this phone with random test data.', { title: 'Load demo account?', ok: 'Load demo' })) return;
-    seedDemo(); location.reload();
+    write(DEMO_KEY, true); seedDemo(); location.reload();
   },
   workout() {
     const routine = state.schedule[mondayIndex(new Date().getDay())] || Object.keys(state.workouts)[0];
@@ -159,13 +175,15 @@ function openPanel() {
     className: 'dev-panel-sheet',
     body: html`${BUTTONS.map(([group, items]) => html`<section class="dev-group"><h3>${group}</h3><div class="dev-buttons">${items.map(([action, label]) => html`<button type="button" class="btn btn-soft btn-sm" data-dev="${action}">${label}</button>`)}</div></section>`)}
       <section class="dev-group"><h3>Display</h3><div class="dev-buttons"><button type="button" class="btn btn-soft btn-sm" data-dev="effects">Full effects: ${effects ? 'on' : 'off'}</button></div></section>
-      <p class="muted small">${signedIn() ? 'You are signed in: demo data is off so your account stays safe. Friends, chat and meal sharing use your real account.' : 'Guest mode: demo data stays on this phone. Sign in from Settings to test friends, chat and meal sharing.'}</p>`,
+      <p class="muted small">${signedIn() ? 'You are signed in: demo data and the workout test buttons are off so your account is never changed. Friends, chat and meal sharing use your real account.' : 'Guest mode: demo data stays on this phone. Sign in from Settings to test friends, chat and meal sharing.'}</p>`,
     onMount(sheet, close) {
       sheet.addEventListener('click', event => {
         const button = event.target.closest('[data-dev]');
         if (!button) return;
         close(null);
-        setTimeout(() => ACTIONS[button.dataset.dev]?.(), 250);
+        const action = button.dataset.dev;
+        if (WRITES.has(action) && signedIn()) { setTimeout(() => toast('Signed in: workout test buttons are off so your account isn’t changed. Sign out to use them.', { tone: 'error' }), 250); return; }
+        setTimeout(() => ACTIONS[action]?.(), 250);
       });
     },
   });
