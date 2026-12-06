@@ -3,6 +3,7 @@ import { segTabs } from './seg-tabs.js';
 import { capitalizedWorkoutName, deepPlain, displaySets, emptySchedule, sanitizeWorkout, sanitizeWorkoutName, workoutBadge } from '../domain/plan.js';
 import { CATALOG, categoryLabel } from '../domain/catalog.js';
 import { icons } from './icons.js';
+import { roleBadge } from '../cloud/roles.js';
 import { supabase } from '../cloud/client.js';
 import { activityFor, activityLabel, refreshPresence } from '../cloud/activity.js';
 import {attachmentLabel, gripLabel} from '../domain/attachments.js';
@@ -48,7 +49,7 @@ function profileBody(row, ranks, activity, split, calendar) {
   ];
   return html`<div class="member-profile">
     ${bannerMarkup(row.user_id, 'profile-hero-banner')}
-    <div class="profile-identity">${presenceAvatar(row.username, 'lg', row.user_id, status)}<h3>${row.username}${row.admin?html`<span class="role-badge">Admin</span>`:''}</h3></div>
+    <div class="profile-identity">${presenceAvatar(row.username, 'lg', row.user_id, status)}<h3>${row.username}${roleBadge(row.user_id)||(row.admin?html`<span class="role-badge is-admin">Admin</span>`:'')}</h3></div>
     ${row.workouts_count == null && !ranks && !row.rank_details_failed ? html`<p class="muted small profile-sharing-note">Scores not shared.</p>` : ''}
     ${profileTabs(row.user_id, html`${ranks ? html`<section class="profile-shared-ranks" aria-label="Shared strength ranks">
       ${ranks.overall ? html`<div class="profile-overall-rank" data-rank-color="${ranks.overall.color}">${rankBadge(ranks.overall)}<b>${rankText(ranks.overall.score)}</b></div>` : html`<p class="muted small">No qualifying ranked sets yet.</p>`}

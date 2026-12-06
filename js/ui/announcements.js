@@ -7,6 +7,8 @@ import {account} from '../cloud/sync.js';
 import {announcementAdmin,loadAnnouncements as fetchAnnouncements,saveAnnouncement,deleteAnnouncement} from '../cloud/announcements.js';
 import {openSheet,confirmDialog} from './sheet.js';
 import {icons} from './icons.js';
+import {roleBadge,roleName,loadRoles} from '../cloud/roles.js';
+import {profileAvatar} from './profile-banner.js';
 
 let owner=null,posts=null,error='',loading=false,tab='news';
 const KINDS=[['news','News'],['update','Updates']];
@@ -27,6 +29,7 @@ export function paintAnnouncementDots(){
  const n=unreadAnnouncements();
  document.querySelector('.nav-btn[data-page="crew"]')?.classList.toggle('has-news',n>0);
 }
+const authorName=post=>post.author_id===account.user?.id?(account.profile?.username||roleName(post.author_id)||'You'):(roleName(post.author_id)||'The team');
 const versionChip=post=>post.version?html`<span class="ann-version">v${post.version}</span>`:'';
 export function announcementsPanel(){
  if(owner!==account.user?.id){owner=account.user?.id;posts=null;error='';}
@@ -35,12 +38,12 @@ export function announcementsPanel(){
  queueMicrotask(()=>{if(posts&&document.querySelector('.announcements-panel'))markSeen(tab);});
  return html`<section class="announcements-panel" aria-label="Announcements">
   <div class="ann-tabs" role="tablist" aria-label="Announcement type">${KINDS.map(([id,label])=>{const n=id===tab?0:unreadAnnouncements(id);return html`<button type="button" role="tab" aria-selected="${id===tab?'true':'false'}" data-ann-tab="${id}">${label}${n?html`<span class="ann-dot" aria-hidden="true"></span><span class="sr-only">, ${n} new</span>`:''}</button>`;})}</div>
-  ${announcementAdmin()?html`<div class="announcements-toolbar"><span class="role-badge">Admin</span><button type="button" class="btn btn-primary" data-new-announcement>${icons.plus} ${tab==='update'?'New update post':'New post'}</button></div>`:''}
+  ${announcementAdmin()?html`<div class="announcements-toolbar">${roleBadge(account.user?.id)||html`<span class="role-badge is-admin">Admin</span>`}<button type="button" class="btn btn-primary" data-new-announcement>${icons.plus} ${tab==='update'?'New update post':'New post'}</button></div>`:''}
   ${error?html`<div class="notice error" role="status">${error} <button type="button" class="link-btn inline" data-refresh-announcements>Try again</button></div>`:''}
   ${posts===null&&!error?html`<p class="muted small" role="status">Loading…</p>`:''}
   ${shown?.length===0?html`<div class="announcement-empty">${icons.announcement}<p>${tab==='update'?'No app updates posted yet.':'No announcements yet.'}</p></div>`:''}
   ${shown?.map(post=>html`<article class="card announcement-post${post===latestUpdate?' is-latest':''}" data-announcement="${post.id}" data-key="announcement-${post.id}">
-   <header><div>${post===latestUpdate?html`<span class="ann-latest">Latest</span>`:html`<span class="role-badge">${tab==='update'?'Update':'Admin'}</span>`}${versionChip(post)}<time datetime="${post.created_at}">${fmtShort(post.created_at.slice(0,10))}</time></div>
+   <header><div class="ann-author">${profileAvatar(authorName(post),'sm',post.author_id)}<span class="ann-author-text"><span class="ann-author-name"><b>${authorName(post)}</b>${roleBadge(post.author_id)}</span><small>${post===latestUpdate?html`<span class="ann-latest">Latest</span>`:''}${versionChip(post)}<time datetime="${post.created_at}">${fmtShort(post.created_at.slice(0,10))}</time></small></span></div>
    ${announcementAdmin()&&post.author_id===account.user?.id?html`<div class="announcement-actions"><button type="button" class="icon-btn sm" data-edit-announcement="${post.id}" aria-label="Edit announcement">${icons.edit}</button><button type="button" class="icon-btn sm" data-delete-announcement="${post.id}" aria-label="Remove announcement">${icons.x}</button></div>`:''}</header>
    <h2>${post.title}</h2><p class="announcement-body">${post.body}</p>
    ${post===latestUpdate?html`<p class="ann-status">${canUpdate?html`You have ${APP_VERSION}. <button type="button" class="btn btn-primary btn-sm" data-install-announced>Update now</button>`:html`You’re on the latest version (${APP_VERSION}).`}</p>`:''}

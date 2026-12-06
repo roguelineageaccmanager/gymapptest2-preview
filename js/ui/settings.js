@@ -1,5 +1,5 @@
 import { sharingMeals, setSharingMeals } from '../cloud/shared-meals.js';
-import { updateAlertsOn, setUpdateAlerts, updateAlertsSupport, dateAlertsOn, setDateAlerts } from '../update-push.js';
+import { updateAlertsOn, setUpdateAlerts, updateAlertsSupport } from '../update-push.js';
 import { foodBackupControls, bindFoodBackup } from './diet.js';
 // Settings: account, privacy, training options, rest-day image, backup, about.
 import { $, html, raw, render, on, toast, toastLater, busyAttr } from '../core/dom.js';
@@ -381,8 +381,7 @@ export function renderSettings() {
     ${trainingCard()}
     ${account.user ? exerciseLeaderboardsCard() : ''}
     ${backupCard()}
-    ${account.user ? html`<section class="card share-meals-card update-alerts-card" data-key="update-alerts"><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>App update notifications</span></label><p class="muted small">${updateAlertsSupport().supported ? 'Get a notification on this phone when a new version of the app is out.' : updateAlertsSupport().hint}</p></section>` : ''}
-    ${account.user ? html`<section class="card share-meals-card date-alerts-card" data-key="date-alerts"><label class="toggle"><input type="checkbox" data-date-alerts${dateAlertsOn() ? raw(' checked') : ''}><span>Gym date notifications</span></label><p class="muted small">${updateAlertsSupport().supported ? 'Get a notification when a friend plans a gym date or invites you.' : updateAlertsSupport().hint}</p></section>` : ''}
+    ${account.user ? html`<section class="card share-meals-card update-alerts-card" data-key="update-alerts"><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>Notifications</span></label><p class="muted small">${updateAlertsSupport().supported ? 'New versions of the app, and when friends plan to train.' : updateAlertsSupport().hint}</p></section>` : ''}
     ${account.user ? html`<section class="card share-meals-card" data-key="share-meals"><label class="toggle"><input type="checkbox" data-share-meals${sharingMeals() ? raw(' checked') : ''}><span>Share meals with friends</span></label><p class="muted small">Friends can see what you ate on each day from your profile. Turning it off removes your shared meals.</p></section>` : ''}
     ${foodBackupControls()}
     <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${androidUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${androidUpdateLink().url}" target="_blank" rel="noopener">${androidUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div></div>
@@ -562,16 +561,7 @@ export function initSettings() {
     const problem = await pending;
     input.disabled = false;
     if (problem) { input.checked = !on; toast(problem, { tone: 'error' }); return; }
-    toast(on ? 'You’ll get a notification when a new version is out.' : 'Update notifications are off.');
-  });
-  on(page, 'change', '[data-date-alerts]', async (event, input) => {
-    const on = input.checked;
-    const pending = setDateAlerts(on); // starts the permission prompt straight from the tap
-    input.disabled = true;
-    const problem = await pending;
-    input.disabled = false;
-    if (problem) { input.checked = !on; toast(problem, { tone: 'error' }); return; }
-    toast(on ? 'You’ll get a notification when a friend plans a gym date.' : 'Gym date notifications are off.');
+    toast(on ? 'Notifications are on.' : 'Notifications are off.');
   });
   on(page, 'change', '[data-share-meals]', async (event, input) => {
     const on = input.checked;

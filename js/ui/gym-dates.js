@@ -4,7 +4,7 @@
 // host can cancel it. A card on Today shows your next date or open invites.
 import { html, on, toast, toastLater, haptic } from '../core/dom.js';
 import { read, write, emit, listen } from '../core/store.js';
-import { fmtTime, relativeDay, toLocalInput } from '../core/dates.js';
+import { fmtTime, relativeDay } from '../core/dates.js';
 import { state } from '../state.js';
 import { account } from '../cloud/sync.js';
 import * as api from '../cloud/gym-dates.js';
@@ -12,7 +12,6 @@ import { DURATIONS, phase, canCheckIn, startOf, endOf, quickStartTime, validateD
 import { openSheet, confirmDialog } from './sheet.js';
 import { profileAvatar } from './profile-banner.js';
 import { icons } from './icons.js';
-import { dateAlertsOn, setDateAlerts, updateAlertsSupport } from '../update-push.js';
 
 const GYMS_KEY = 'gymDateGyms';
 let data = null, error = '', loading = false, owner = null, friendsOf = () => [], missing = false;
@@ -75,7 +74,6 @@ export function gymDatesPanel() {
   const sections = groups ? [['live', 'Happening now'], ['today', 'Today'], ['tomorrow', 'Tomorrow'], ['later', 'Coming up']].filter(([k]) => groups[k].length) : [];
   return html`<section class="gd-panel" aria-label="Gym dates">
     <div class="gd-actions"><button type="button" class="btn btn-soft" data-gd-new="0">${icons.clock} Going now</button><button type="button" class="btn btn-primary" data-gd-new="plan">${icons.plus} Plan a gym date</button></div>
-    ${!dateAlertsOn() && updateAlertsSupport().supported ? html`<div class="gd-notify" data-key="gd-notify"><span>Get a notification when a friend plans a gym date.</span><button type="button" class="btn btn-soft btn-sm" data-gd-notify>Turn on</button></div>` : ''}
     ${missing ? html`<div class="notice">Gym dates aren’t available on this server yet.</div>` : ''}
     ${error ? html`<div class="notice error" role="status">${error} <button type="button" class="link-btn inline" data-gd-refresh>Try again</button></div>` : ''}
     ${!data && !error ? html`<div class="card skeleton" aria-busy="true"><p>Loading gym dates…</p></div>` : ''}
@@ -101,19 +99,27 @@ export function gymDatesTeaser() {
 async function openDateSheet(quick) {
   const gyms = read(GYMS_KEY, []), now = new Date(), friends = friendsOf();
   const today = state.schedule[(now.getDay() + 6) % 7];
-  const tonight = new Date(now); tonight.setHours(18, 0, 0, 0);
-  const tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1); tomorrow.setHours(18, 0, 0, 0);
-  const starts = [['now', 'Now', quickStartTime(0, now)], ['30', 'In 30 min', quickStartTime(30, now)], ['60', 'In 1 h', quickStartTime(60, now)],
-    ...(tonight > quickStartTime(60, now) ? [['tonight', 'Tonight 18:00', tonight]] : []), ['tomorrow', 'Tomorrow 18:00', tomorrow]];
-  let pick = quick === 0 ? 'now' : starts[2][0], duration = 90;
+  // Picker state: a day from the strip and a time of day in minutes (15-minute steps).
+  const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
+  const earliest = () => { const t = quickStartTime(15, new Date()); t.setMinutes(Math.ceil(t.getMinutes() / 15) * 15); return t; };
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  let day = nowMin < 21 * 60 ? 0 : 1, minutes = day ? 18 * 60 : Math.max(18 * 60, Math.ceil((nowMin + 30) / 15) * 15), duration = 90;
+  const TIMES = [[7 * 60, 'Morning'], [12 * 60, 'Noon'], [17 * 60, 'After work'], [19 * 60, 'Evening']];
+  const startAt = () => { const t = new Date(days[day]); t.setMinutes(minutes); return t; };
+  const tooEarly = (d, m) => { if (d) return false; const t = new Date(days[0]); t.setMinutes(m); return t < earliest(); };
+  const dayLabel = (d, i) => i === 0 ? 'Today' : i === 1 ? 'Tmrw' : d.toLocaleDateString(undefined, { weekday: 'short' });
   const chip = (attr, value, label, on) => html`<button type="button" class="chip${on ? ' on' : ''}" ${attr}="${value}" aria-pressed="${on ? 'true' : 'false'}">${label}</button>`;
+  const summary = () => { const s = startAt(), e = new Date(s.getTime() + duration * 60000); return relativeDay(s) + ' · ' + fmtTime(s) + '–' + fmtTime(e); };
   const result = await openSheet({
     title: quick === 0 ? 'Going to the gym now' : 'Plan a gym date',
     subtitle: 'Only your friends can see it.',
     className: 'date-sheet',
     body: html`
-      <div class="field"><span>When</span><div class="chips wrap">${starts.map(([id, label]) => chip('data-gd-start', id, label, id === pick))}</div>
-        <input class="input" type="datetime-local" name="start" value="${toLocalInput(starts.find(s => s[0] === pick)[2])}" aria-label="Start time"></div>
+      ${quick === 0 ? '' : html`<div class="field gd-picker"><span>Day</span>
+        <div class="gd-days" role="group" aria-label="Day">${days.map((d, i) => html`<button type="button" class="gd-day${i === day ? ' on' : ''}" data-gd-day="${i}" aria-pressed="${i === day ? 'true' : 'false'}"><small>${dayLabel(d, i)}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString(undefined, { month: 'short' })}</small></button>`)}</div></div>
+      <div class="field gd-picker"><span>Time</span>
+        <div class="gd-time"><button type="button" class="icon-btn" data-gd-step="-15" aria-label="15 minutes earlier">${icons.minus}</button><output class="gd-time-value" aria-live="polite">${fmtTime(startAt())}</output><button type="button" class="icon-btn" data-gd-step="15" aria-label="15 minutes later">${icons.plus}</button></div>
+        <div class="gd-times">${TIMES.map(([m, label]) => html`<button type="button" class="gd-tchip${m === minutes ? ' on' : ''}" data-gd-time="${m}"${tooEarly(day, m) ? html` disabled` : ''}><small>${label}</small><b>${fmtTime(new Date(2000, 0, 1, 0, m))}</b></button>`)}</div></div>`}
       <div class="field"><span>How long</span><div class="chips wrap">${DURATIONS.map(m => chip('data-gd-duration', m, m < 60 ? m + ' min' : m / 60 + ' h', m === duration))}</div></div>
       <label class="field"><span>Gym</span><input class="input" name="gym" list="gdGyms" maxlength="60" value="${gyms[0] || ''}" placeholder="e.g. FitX Mitte" autocomplete="off">
         <datalist id="gdGyms">${gyms.map(g => html`<option value="${g}"></option>`)}</datalist></label>
@@ -123,23 +129,39 @@ async function openDateSheet(quick) {
         <div class="chips wrap">${chip('data-gd-who', 'all', 'All friends', true)}${chip('data-gd-who', 'some', 'Pick friends', false)}</div>
         <div class="gd-picks" hidden>${friends.map(f => html`<label class="gd-pick"><input type="checkbox" name="invite" value="${f.userId}">${profileAvatar(f.username, 'xs', f.userId)}<span>@${f.username}</span></label>`)}</div></fieldset>`
         : html`<p class="muted small">Add friends first: nobody sees a gym date until you have friends.</p>`}
+      ${quick === 0 ? '' : html`<p class="gd-summary">${icons.clock}<span>${summary()}</span></p>`}
       <p class="form-error" aria-live="polite"></p>`,
     actions: [{ label: 'Cancel', tone: 'ghost', value: null }, { label: quick === 0 ? 'Post: I’m going now' : 'Post gym date', tone: 'primary', onClick: (finish, sheet, button) => submit(finish, sheet, button) }],
     onMount(sheet) {
       const select = (attr, el) => sheet.querySelectorAll(`[${attr}]`).forEach(x => { x.classList.toggle('on', x === el); x.setAttribute('aria-pressed', String(x === el)); });
+      // Repaints the picker after any change; a time already gone today moves to the earliest free slot.
+      const paint = () => {
+        if (quick === 0) return;
+        if (tooEarly(day, minutes)) { const t = earliest(); if (t.getDate() !== days[0].getDate()) { day = 1; } else minutes = t.getHours() * 60 + t.getMinutes(); }
+        sheet.querySelectorAll('[data-gd-day]').forEach(b => { const on = +b.dataset.gdDay === day; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+        sheet.querySelectorAll('[data-gd-time]').forEach(b => { b.classList.toggle('on', +b.dataset.gdTime === minutes); b.disabled = tooEarly(day, +b.dataset.gdTime); });
+        sheet.querySelector('.gd-time-value').textContent = fmtTime(startAt());
+        sheet.querySelector('[data-gd-step="-15"]').disabled = tooEarly(day, minutes - 15) || minutes < 15;
+        sheet.querySelector('[data-gd-step="15"]').disabled = minutes >= 23 * 60 + 45;
+        sheet.querySelector('.gd-summary span').textContent = summary();
+      };
       sheet.addEventListener('click', e => {
-        const s = e.target.closest('[data-gd-start]'), d = e.target.closest('[data-gd-duration]'), w = e.target.closest('[data-gd-who]');
-        if (s) { pick = s.dataset.gdStart; select('data-gd-start', s); sheet.querySelector('[name=start]').value = toLocalInput(starts.find(x => x[0] === pick)[2]); }
+        const dd = e.target.closest('[data-gd-day]'), t = e.target.closest('[data-gd-time]'), st = e.target.closest('[data-gd-step]');
+        const d = e.target.closest('[data-gd-duration]'), w = e.target.closest('[data-gd-who]');
+        if (dd) { day = +dd.dataset.gdDay; dd.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); haptic(8); }
+        if (t && !t.disabled) { minutes = +t.dataset.gdTime; haptic(8); }
+        if (st && !st.disabled) { minutes = Math.min(23 * 60 + 45, Math.max(0, minutes + +st.dataset.gdStep)); haptic(6); }
         if (d) { duration = +d.dataset.gdDuration; select('data-gd-duration', d); }
         if (w) { select('data-gd-who', w); sheet.querySelector('.gd-picks').hidden = w.dataset.gdWho !== 'some'; }
+        if (dd || t || st || d) paint();
       });
-      sheet.querySelector('[name=start]').addEventListener('input', () => { pick = 'custom'; select('data-gd-start', null); });
+      paint();
       if (!gyms[0]) sheet.querySelector('[name=gym]').focus();
     },
   });
   async function submit(finish, sheet, button) {
     const field = n => sheet.querySelector(`[name=${n}]`), err = sheet.querySelector('.form-error');
-    const startsAt = pick === 'now' ? new Date() : new Date(field('start').value);
+    const startsAt = quick === 0 ? new Date() : startAt();
     const draft = { gym: field('gym').value, startsAt, duration, note: field('note').value };
     const some = sheet.querySelector('[data-gd-who="some"]')?.getAttribute('aria-pressed') === 'true';
     const inviteIds = some ? [...sheet.querySelectorAll('[name=invite]:checked')].map(x => x.value) : [];
@@ -188,15 +210,6 @@ export function initGymDates(root, { friends }) {
   friendsOf = friends;
   on(root, 'click', '[data-gd-new]', (e, b) => openDateSheet(b.dataset.gdNew === '0' ? 0 : 'plan'));
   on(root, 'click', '[data-gd-refresh]', refreshGymDates);
-  on(root, 'click', '[data-gd-notify]', async (e, b) => {
-    const pending = setDateAlerts(true); // the permission prompt must start from the tap
-    b.disabled = true;
-    const problem = await pending;
-    b.disabled = false;
-    if (problem) { toast(problem, { tone: 'error' }); return; }
-    toast('You’ll get a notification when a friend plans a gym date.');
-    emit('gym:dates');
-  });
   on(root, 'click', '[data-gd-reply]', (e, b) => {
     const status = b.dataset.gdReply;
     if (data) { const r = myReply({ id: b.dataset.gdId }); if (r) r.status = status; else data.rsvps.push({ date_id: b.dataset.gdId, user_id: me(), status, user: { username: account.profile?.username } }); changed(); }

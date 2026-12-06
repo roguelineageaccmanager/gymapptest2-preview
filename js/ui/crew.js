@@ -22,6 +22,7 @@ import { announcementsPanel, initAnnouncements, refreshAnnouncements, paintAnnou
 import * as social from '../cloud/social.js';
 import { openSheet } from './sheet.js';
 import { icons } from './icons.js';
+import { roleBadge } from '../cloud/roles.js';
 
 const REFRESH_MS = 30000;
 
@@ -216,7 +217,7 @@ function friendsPanel() {
       const status = activityLabel(activityFor(x.userId));
       const score = Array.isArray(crew.leaderboard) && crew.leaderboard.find(row => row.user_id === x.userId);
       return html`
-      <div class="row" data-key="friend-${x.id}"><button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile">${presenceAvatar(x.username, 'md', x.userId, status)}<span class="row-main"><b>${x.username}</b>
+      <div class="row" data-key="friend-${x.id}"><button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile">${presenceAvatar(x.username, 'md', x.userId, status)}<span class="row-main"><b>${x.username}${roleBadge(x.userId)}</b>
         ${memberStatus(x.userId, status, next)}
         ${score?.rank_score != null ? html`<small>${rankText(score.rank_score)}</small>` : ''}</span></button></div>`;
     })}</div>`
@@ -267,7 +268,7 @@ export function leaderboardRow(r, rank, score, board, activity, next) {
   return html`
     <button type="button" class="row leaderboard-row${strengthRank ? ' has-strength-rank' : ''}" data-position="${rank}" data-key="rank-${r.user_id}" data-view-profile="${r.user_id}" data-rank-color="${strengthRank?.color || 'var(--line)'}" aria-label="View ${r.username} profile · ${score == null ? 'Unranked' : scoreText(score, board)}">
       <span class="rank" aria-label="${rank ? 'Rank ' + rank : 'Unranked'}" title="${rank ? 'Rank ' + rank : 'Unranked'}">${rank || '–'}</span>${presenceAvatar(r.username, 'md', r.user_id, status)}
-      <span class="leaderboard-identity"><span class="row-main"><b>${r.username}</b>
+      <span class="leaderboard-identity"><span class="row-main"><b>${r.username}${roleBadge(r.user_id)}</b>
         ${memberStatus(r.user_id, status, next)}</span></span>
       <span class="leaderboard-strength" title="${strengthLabel}">${rankBadge(strengthRank)}<span class="leaderboard-score">${board === 'rank' && strengthRank ? html`<b>${strengthRank.name}</b><small>${strengthRank.lp} LP</small>` : html`<b>${score == null ? '—' : scoreText(score, board)}</b>`}</span></span>
     </button>`;
@@ -450,6 +451,7 @@ listen('gym:pictures', () => { if (currentPage() === 'crew') renderCrew(); });
 listen('gym:banners', () => { if (currentPage() === 'crew') renderCrew(); });
 
 listen('gym:announcements',()=>{if(currentPage()==='crew'&&crew.tab==='announcements')renderCrew();paintAnnouncementDots();});
+listen('gym:roles',()=>{if(currentPage()==='crew')renderCrew();});
 listen('gym:dates',()=>{updateBadge();if(currentPage()==='crew'&&crew.tab==='dates')renderCrew();});
 listen('gym:open-dates',()=>{crew.tab='dates';if(currentPage()==='crew')renderCrew();else go('crew');});
 listen('gym:open-announcements',()=>{crew.tab='announcements';if(currentPage()==='crew')renderCrew();else go('crew');paintAnnouncementDots();});

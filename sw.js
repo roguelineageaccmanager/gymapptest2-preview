@@ -3,7 +3,7 @@
 // "Install update" in Settings (the page sends 'skip-waiting').
 const VERSION = '5.0.3';
 // Hash of the cached files (tools/sw-hash.mjs), so every change re-caches.
-const BUILD = '0c9e248a620d-p0ec51c';
+const BUILD = 'd31daa073e3d-p0ec51c';
 const CACHE = 'tracker-' + VERSION + '-' + BUILD;
 // Chat push delivery is retired in this client.
 
@@ -22,6 +22,7 @@ const FILES = [
   'js/workout-notification.js',
   'js/chat-retirement.js',
   'js/cloud/announcements.js',
+  'js/cloud/roles.js',
   'js/ui/announcements.js',
   'js/web-push.js',
   'js/update-push.js',

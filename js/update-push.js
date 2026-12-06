@@ -7,13 +7,15 @@ import { state, saveSettings } from './state.js';
 import { read, write, listen } from './core/store.js';
 import { webPushBridge, webPushState } from './web-push.js';
 
-const INSTALL_KEY = 'gymUpdatePushInstall';
-export const updateAlertsOn = () => state.settings.updateAlerts === true;
-export const dateAlertsOn = () => state.settings.dateAlerts === true;
+const INSTALL_KEY = 'gymUpdatePushInstall', ASKED_KEY = 'gymPushAsked';
+// On by default: notifications are part of the app unless someone turns them off.
+// On the web a browser still has to allow them, so the switch shows on only once it has.
+export const updateAlertsOn = () => state.settings.updateAlerts !== false && (native() || state.settings.updateAlerts === true || globalThis.Notification?.permission === 'granted');
+// Gym dates follow the same switch (no separate setting).
+export const dateAlertsOn = updateAlertsOn;
 const anyAlertsOn = () => updateAlertsOn() || dateAlertsOn();
-const FLAG = { updateAlerts: 'update_alerts', dateAlerts: 'date_alerts' };
 // The server flags as this phone has them: a kind that is off here stays off there.
-const flags = () => ({ update_alerts: updateAlertsOn(), date_alerts: dateAlertsOn() });
+const flags = () => ({ update_alerts: updateAlertsOn(), date_alerts: updateAlertsOn() });
 const native = () => !!window.Capacitor?.isNativePlatform?.();
 function nativePlugin(name) {
   const c = window.Capacitor;
@@ -66,7 +68,7 @@ async function register(owner, wanted) {
 async function setAlerts(kind, on) {
   const owner = account.user?.id;
   if (!owner || !account.ready) return 'Sign in to get notifications.';
-  const wanted = { ...flags(), [FLAG[kind]]: on };
+  const wanted = { update_alerts: on, date_alerts: on };
   try {
     if (on) {
       const support = updateAlertsSupport();
@@ -87,9 +89,9 @@ async function setAlerts(kind, on) {
   } catch (error) { return error?.message && !/fetch|network/i.test(error.message) ? error.message : 'Could not change notifications. Check your connection.'; }
 }
 export const setUpdateAlerts = on => setAlerts('updateAlerts', on);
-export const setDateAlerts = on => setAlerts('dateAlerts', on);
 export { anyAlertsOn };
-// Tokens can change: refresh this phone's registration once per signed-in start, without prompting.
+// Tokens can change: refresh this phone's registration once per signed-in start.
+// Notifications are on by default, so the app asks Android once for permission.
 let refreshedFor = null;
 async function refresh() {
   const owner = account.user?.id;
@@ -97,6 +99,8 @@ async function refresh() {
   refreshedFor = owner;
   try {
     if (!native() && (typeof Notification === 'undefined' || Notification.permission !== 'granted')) return;
+    if (native() && !nativePlugin('ChatPush')) return; // older APK
+    if (native() && !read(ASKED_KEY, false)) { write(ASKED_KEY, true); await askPermission().catch(() => false); }
     await register(owner, flags());
   } catch { refreshedFor = null; }
 }
