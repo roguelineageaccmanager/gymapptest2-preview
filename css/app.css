@@ -3064,3 +3064,7 @@ html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-
 .coach-text, .coach-title { transition: opacity .2s ease; }
 @media (prefers-reduced-motion: reduce) { .coach-card, .coach-hole { transition: opacity .15s ease; } .coach.moving .coach-card { transform: translateX(-50%); } }
 .coach-hole { border-radius: var(--r, 18px); }
+/* While hidden the card jumps to its new place (no slide across the screen);
+   it only fades and rises when it comes back. */
+.coach.moving .coach-card { transition: opacity .18s ease, transform .2s ease; }
+.coach-card { transition: opacity .24s ease, transform .32s cubic-bezier(.22, 1, .36, 1); }
