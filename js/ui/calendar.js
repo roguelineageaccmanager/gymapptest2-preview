@@ -1,3 +1,4 @@
+import { segTabs, resetSegTabs } from './seg-tabs.js';
 import {setupText} from '../domain/set-setup.js';
 import { supabase } from '../cloud/client.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
@@ -61,7 +62,7 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
     const stop = chosen[month] ? ds === chosen[month] : ds === today || (d === 1 && !today.startsWith(month));
-    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${rank ? html`${rankBadge(rank, 'cal')}<span class="cal-rank" aria-hidden="true">${rankShort(rank)}</span>` : ''}<span class="cal-num" aria-hidden="true">${d}</span>${badges ? html`<span class="cal-workout-badge" aria-hidden="true">${badges}</span>` : ''}${tag ? html`<span class="cal-tag" aria-hidden="true">${tag}</span>` : ''}${food ? html`<i class="cal-food" aria-hidden="true"></i>` : ''}</button>`);
+    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${rank ? html`${rankBadge(rank, 'cal')}<span class="cal-rank" aria-hidden="true">${rankShort(rank)}</span>` : ''}<span class="cal-num" aria-hidden="true">${d}</span>${badges ? html`<span class="cal-workout-badge" aria-hidden="true">${badges}</span>` : ''}${tag ? html`<span class="cal-tag" aria-hidden="true">${tag}</span>` : ''}</button>`);
   }
   return html`<section class="cal-month" data-month="${y}-${m}" data-key="month-${y}-${m}">
     <header class="cal-month-head"><h2>${MONTHS[m]} ${y}</h2><small>${count ? count + (count === 1 ? ' workout · ' : ' workouts · ') + fmtDuration(seconds) : ''}</small></header>
@@ -86,7 +87,7 @@ function monthlyCalendar(now, today) {
   const end = now.getFullYear() * 12 + now.getMonth() + MONTHS_AHEAD;
   const months = [], ranks = dayRanks(), ate = foodDays();
   while (y * 12 + m <= end) { months.push(monthGrid(y, m, today, chosen, ranks, ate)); m++; if (m > 11) { m = 0; y++; } }
-  return html`<div class="legend" aria-hidden="true"><span class="lg logged"></span>Trained <span class="lg planned"></span>Planned <span class="lg bypass"></span>Bypass <span class="lg ate"></span>Food logged</div>${months}`;
+  return html`<div class="legend" aria-hidden="true"><span class="lg logged"></span>Trained <span class="lg planned"></span>Planned <span class="lg bypass"></span>Bypass</div>${months}`;
 }
 
 function compactYear(year, today) {
@@ -158,6 +159,13 @@ const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 const portionText = row => row.gramsPerServing ? Math.round(row.portions * row.gramsPerServing) + ' g' : row.mlPerServing ? Math.round(row.portions * row.mlPerServing) + ' ml' : row.portions + (row.portions === 1 ? ' serving' : ' servings');
 
 /** "Meals eaten" for a day: each meal with its foods and calories. */
+// A day with food shows two buttons: the workout (done or planned) and the meals.
+function dayTabs(food, workout) {
+  if (!food.length) return workout;
+  resetSegTabs('day');
+  return segTabs('day', [{ label: 'Workout', body: workout }, { label: 'Meals', body: mealsEaten(food) }]);
+}
+
 function mealsEaten(food) {
   if (!food.length) return '';
   return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${foodKcal(food).toLocaleString()} kcal</small></header>
@@ -184,7 +192,7 @@ export async function openDay(ds) {
       title: fmtLong(ds),
       subtitle: (logs.length === 1 ? '1 workout logged' : logs.length + ' workouts logged') + (food.length ? ' · ' + foodKcal(food).toLocaleString() + ' kcal eaten' : ''),
       className: 'day-sheet',
-      body: html`${rankLine(ds)}<h3 class="day-section-title">Exercises done</h3>${logs.map((s) => html`
+      body: dayTabs(food, html`${rankLine(ds)}<h3 class="day-section-title">Exercises done</h3>${logs.map((s) => html`
         <section class="log-session">
           <header class="log-head"><h3>${s.day}</h3><small>${s.duration ? fmtClock(s.duration) : ''}</small></header>
 
@@ -195,7 +203,7 @@ export async function openDay(ds) {
             <button type="button" class="btn btn-soft btn-sm" data-edit="${sessionKey(ds, s)}" data-name="${s.day}">${icons.edit} Edit</button>
             <button type="button" class="btn btn-ghost btn-sm danger" data-del="${sessionKey(ds, s)}" data-name="${s.day}">${icons.trash} Delete</button>
           </div>
-        </section>`)}${mealsEaten(food)}`,
+        </section>`)}`),
       actions: ds <= today ? [{ label: 'Log another workout', tone: 'secondary', value: { add: true } }] : [],
       onMount: (sheet, close) => {
         paintDayRank(sheet);
@@ -217,7 +225,7 @@ export async function openDay(ds) {
     if (ds > today) { toast('Rest day'); return; }
     if (food.length) {
       const action = await openSheet({ title: fmtLong(ds), subtitle: 'Rest day · ' + foodKcal(food).toLocaleString() + ' kcal eaten', className: 'day-sheet',
-        body: html`<p class="muted small">No exercises done.</p>${mealsEaten(food)}`,
+        body: dayTabs(food, html`<p class="muted small">No exercises done.</p>`),
         actions: [{ label: 'Log workout', tone: 'secondary', value: 'log' }] });
       if (action !== 'log') return;
     }
@@ -231,7 +239,7 @@ export async function openDay(ds) {
     title: fmtLong(ds),
     subtitle: planned + (isBypass ? ' · bypass day' : '') + (food.length ? ' · ' + foodKcal(food).toLocaleString() + ' kcal eaten' : ''),
     className: 'day-sheet',
-    body: html`${food.length ? html`<h3 class="day-section-title">Planned exercises</h3>` : ''}<div class="list">${list.map((e) => html`<div class="row"><div class="row-main"><b>${exerciseDisplayName(e.name)}${e.attachment && e.attachment!=='none' ? ' · '+attachmentLabel(e) : ''}${gripLabel(e) ? ' · '+gripLabel(e) : ''}</b><small>${categoryLabel(e.cat)}</small></div><span class="row-end muted">${displaySets(e)} sets${e.unilateral ? ' · L/R' : ''}</span></div>`)}</div>${mealsEaten(food)}`,
+    body: dayTabs(food, html`${food.length ? html`<h3 class="day-section-title">Planned exercises</h3>` : ''}<div class="list">${list.map((e) => html`<div class="row"><div class="row-main"><b>${exerciseDisplayName(e.name)}${e.attachment && e.attachment!=='none' ? ' · '+attachmentLabel(e) : ''}${gripLabel(e) ? ' · '+gripLabel(e) : ''}</b><small>${categoryLabel(e.cat)}</small></div><span class="row-end muted">${displaySets(e)} sets${e.unilateral ? ' · L/R' : ''}</span></div>`)}</div>`),
     actions: [
       ...(ds <= today ? [{ label: list.length ? 'Log ' + planned : 'Log workout', tone: 'primary', value: 'start' }] : []),
       { label: isBypass ? 'Remove bypass' : 'Mark as bypass day', tone: 'ghost', value: 'bypass' },

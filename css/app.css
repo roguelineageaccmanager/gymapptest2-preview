@@ -2764,7 +2764,7 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 #page-today .hero-rank .rank-emblem.cal { width: 18px; height: 20px; margin: 0; }
 
 /* Calendar: rank emblem centered on the day's top edge, rank name under it, then the number and workout letters. */
-.cal-cell.ranked { overflow: visible; padding-top: 6px; }
+.cal-cell.ranked { overflow: visible; padding-top: 0; }
 .cal-cell.ranked .rank-emblem.cal { position: absolute; top: 0; left: 50%; width: 16px; height: 18px; margin: 0; transform: translate(-50%, -50%); z-index: 2; }
 .cal-grid:has(.ranked) { row-gap: 10px; }
 .cal-rank { font-size: 8px; font-weight: 800; line-height: 1; letter-spacing: 0; text-transform: uppercase; max-width: 100%; padding: 0 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--rank-color, inherit); }
@@ -2798,7 +2798,21 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .profile-identity .avatar { width: 72px; height: 72px; box-shadow: 0 0 0 4px var(--surface), 0 6px 18px #0005; }
 .profile-identity h3 { margin: 28px 0 0; font-size: 22px; letter-spacing: -.01em; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .member-profile .profile-stats { gap: 8px; margin-top: 12px; }
-.member-profile .profile-stats > div { padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in srgb, var(--text) 6%, transparent); }
 .member-profile .profile-stats dd { margin-top: 4px; font-size: 18px; font-variant-numeric: tabular-nums; }
 .profile-overall-rank { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--r-md); background: color-mix(in srgb, var(--rank-color, var(--accent)) 12%, transparent); }
-:root[data-no-backgrounds] .member-profile .profile-stats > div { background: transparent; border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+
+/* Calendar rank: name sits right under the emblem; the glow grows from division 4
+   (soft) to division 1 (bright), and tiers without divisions glow fully. */
+.cal-cell.ranked { justify-content: flex-start; padding-top: 10px; gap: 0; }
+.cal-cell.ranked .rank-emblem.cal { transform: translate(-50%, -55%); }
+.cal-cell.ranked .cal-rank { margin: 0 0 2px; }
+.cal-cell.ranked[data-rank-step="4"] .rank-emblem.cal { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--rank-color) 40%, transparent)); }
+.cal-cell.ranked[data-rank-step="3"] .rank-emblem.cal { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--rank-color) 60%, transparent)); }
+.cal-cell.ranked[data-rank-step="2"] .rank-emblem.cal { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--rank-color) 80%, transparent)) drop-shadow(0 0 6px color-mix(in srgb, var(--rank-color) 35%, transparent)); }
+.cal-cell.ranked:is([data-rank-step="1"], [data-rank-step="0"]) .rank-emblem.cal { filter: drop-shadow(0 0 3px var(--rank-color)) drop-shadow(0 0 8px color-mix(in srgb, var(--rank-color) 70%, transparent)); }
+.cal-cell.ranked[data-rank-step="4"] { background: color-mix(in srgb, var(--rank-color) 6%, var(--surface)); }
+.cal-cell.ranked[data-rank-step="3"] { background: color-mix(in srgb, var(--rank-color) 10%, var(--surface)); }
+.cal-cell.ranked[data-rank-step="2"] { background: color-mix(in srgb, var(--rank-color) 15%, var(--surface)); }
+.cal-cell.ranked:is([data-rank-step="1"], [data-rank-step="0"]) { background: color-mix(in srgb, var(--rank-color) 21%, var(--surface)); }
+.seg-tabs > .segmented { margin: 4px 0 12px; }
+.cal-cell.ranked[data-rank-step] { color: var(--text); border-color: color-mix(in srgb, var(--rank-color) 30%, var(--line)); }

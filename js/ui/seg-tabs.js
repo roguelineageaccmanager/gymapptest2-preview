@@ -1,0 +1,32 @@
+// Two (or more) buttons that switch between panels, e.g. Workout / Meals.
+// The choice is remembered per key, so a panel that re-renders keeps its tab.
+import { html } from '../core/dom.js';
+
+const chosen = new Map();
+let wired = false;
+
+function wire() {
+  if (wired) return;
+  wired = true;
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-seg-tab]');
+    const box = button?.closest('[data-seg]');
+    if (!box) return;
+    chosen.set(box.dataset.seg, button.dataset.segTab);
+    box.querySelectorAll(':scope > .segmented [data-seg-tab]').forEach(tab => tab.setAttribute('aria-selected', String(tab === button)));
+    box.querySelectorAll(':scope > [data-seg-panel]').forEach(panel => { panel.hidden = panel.dataset.segPanel !== button.dataset.segTab; });
+  });
+}
+
+/** tabs: [{ label, body }]; key: remembers the chosen tab across re-renders. */
+export function segTabs(key, tabs) {
+  wire();
+  const active = String(Math.min(Number(chosen.get(key) || 0), tabs.length - 1));
+  return html`<div class="seg-tabs" data-seg="${key}">
+    <div class="segmented small" role="tablist">${tabs.map((tab, i) => html`<button type="button" role="tab" data-seg-tab="${i}" aria-selected="${String(i) === active ? 'true' : 'false'}">${tab.label}</button>`)}</div>
+    ${tabs.map((tab, i) => html`<div class="seg-panel" role="tabpanel" data-seg-panel="${i}"${String(i) === active ? '' : html` hidden`}>${tab.body}</div>`)}
+  </div>`;
+}
+
+/** Starts the next segTabs with this key on its first tab. */
+export const resetSegTabs = key => chosen.delete(key);
