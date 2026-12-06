@@ -3014,3 +3014,19 @@ html:root .update-banner[hidden] { display: none; }
 html:root .check-list, html:root[data-no-backgrounds] .check-list { border: 0; }
 html:root .check-list .meal-check-row + .meal-check-row { border-top: 0; }
 html:root[data-no-backgrounds] :is(.segmented, .section-tabs) { border-color: transparent !important; }
+
+/* Update pill, redesigned: an accent arrow badge, a two-line message and a
+   clear Update button, on the same frosted pill as the toasts. */
+html:root .update-banner { min-height: 62px; padding: 8px 8px 8px 10px; gap: 12px; text-align: left;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line-strong));
+  background: color-mix(in srgb, var(--accent) 8%, var(--update-bg, var(--control-bg, var(--surface)))); }
+.update-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink, #fff); animation: update-nudge 2.4s ease-in-out infinite; }
+@keyframes update-nudge { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-3px); } 90% { transform: translateY(1px); } }
+.update-copy { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+html:root .update-banner .update-text { font-size: 15px; font-weight: 800; line-height: 1.2; }
+.update-sub { color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-size: 14px; font-weight: 800; }
+.update-banner[data-busy] .update-icon { animation: update-spin 1s linear infinite; }
+@keyframes update-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .update-icon, .update-banner[data-busy] .update-icon { animation: none; } }

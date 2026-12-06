@@ -41,10 +41,12 @@ const announceOffer = () => {
     if (!offer) { emit('gym:open-update'); return; }
     banner.dataset.busy = '1';
     const text = banner.querySelector('.update-text');
+    const sub = banner.querySelector('.update-sub');
     if (text) text.textContent = 'Updating…';
+    if (sub) sub.textContent = 'The app restarts when it’s ready';
     try { await offer.apply(); }
     catch { toast('Could not install the update. Try again from Settings.'); }
-    finally { setTimeout(() => { delete banner.dataset.busy; if (text) text.textContent = 'New update available'; }, 8000); }
+    finally { setTimeout(() => { delete banner.dataset.busy; if (text) text.textContent = 'New update available'; if (sub) sub.textContent = 'Tap to install · takes a few seconds'; }, 8000); }
   };
 };
 function offerUpdate(title, action, onTap, manual = false, show = toast) {
