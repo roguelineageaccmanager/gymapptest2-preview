@@ -18,6 +18,11 @@ const nutrients = [['kcal','Energy','kcal'],['protein','Protein','g'],['carbs','
 let selected, owner;
 const key = () => 'dietDiary:' + (account.user?.id || 'guest');
 const diary = () => read(key(),[]);
+/** Food logged on a day (for the calendar). */
+export const foodOn = date => diary().filter(row=>row.date===date);
+/** Every day that has food logged. */
+export const foodDays = () => new Set(diary().map(row=>row.date));
+export const foodKcal = rows => Math.round(total(rows,'kcal'));
 const amount = value => Math.round(value * 10) / 10;
 const button = (action,label) => html`<button class="btn btn-soft btn-sm" type="button" data-diet-action="${action}">${label}</button>`;
 

@@ -2625,3 +2625,58 @@ input[type=range].cp-hue::-webkit-slider-thumb { margin-top: -6px; border-color:
 .diet-nutrients-basis { grid-column: 1 / -1; margin: 2px 0 -4px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .food-sheet .sheet-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .food-sheet .diet-food-fields > legend { font-size: 12px; }
+
+/* Customize appearance blends into the page: faint panels, see-through tiles and
+   buttons, and no white divider lines (spacing separates the rows instead). */
+[data-key="appearance"] > .theme-section {
+  background: color-mix(in srgb, var(--surface) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text) 5%, transparent);
+  box-shadow: none;
+}
+[data-key="appearance"] :is(.theme-tile, [data-save-theme]) {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  border-color: transparent; box-shadow: none; color: var(--text);
+}
+[data-key="appearance"] .theme-tile[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+}
+[data-key="appearance"] :is(.color-pick, .wallpaper-palette > .toggle, .color-group, .accent-options) { border-top: 0; }
+[data-key="appearance"] .color-group > .background-color-controls { border-left: 0; padding-left: 10px; }
+/* The empty part of every slider is a faint tint of its fill, not a white bar. */
+input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transparent); }
+
+/* Meals: the calorie dial is larger and sits against the left edge of the card. */
+#diet-panel .diet-energy { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4px 12px; }
+#diet-panel .energy-total { justify-self: start; width: 100%; max-width: 215px; margin-left: -6px; }
+#diet-panel .energy-dial { max-width: none; margin: 0; }
+#diet-panel .energy-dial path { stroke-width: 9; }
+#diet-panel .dial-value strong { font-size: clamp(22px, 19cqw, 34px); }
+#diet-panel .dial-value small { font-size: 12px; }
+#diet-panel .energy-summary b { font-size: 14px; }
+/* Empty tracks are a faint tint of the accent instead of grey-white bars. */
+.diet-macros .macro-track, .water-log progress, .water-log progress::-webkit-progress-bar { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.dial-track { stroke: color-mix(in srgb, var(--accent) 18%, transparent); }
+
+/* Calendar: a trained day's edge shows the overall rank after that day, and a dot marks days with food logged. */
+.cal-cell.ranked { border: 2px solid var(--rank-color, var(--accent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rank-color, var(--accent)) 35%, transparent); }
+.cal-cell.ranked.today { box-shadow: inset 0 0 0 1px var(--calendar-edge, var(--text)); }
+.cal-food { position: absolute; bottom: 3px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--live, #34d399); }
+.cal-cell.ate .cal-tag { margin-bottom: 3px; }
+.legend .lg.ranked { background: transparent; border: 2px solid #ffd34f; }
+.legend .lg.ate { width: 7px; height: 7px; border-radius: 50%; background: var(--live, #34d399); border: 0; }
+.day-sheet .day-section-title { margin: 6px 0 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.day-rank { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.day-rank i { width: 12px; height: 12px; border-radius: 4px; border: 2px solid var(--rank-color, var(--accent)); }
+.day-rank b { color: var(--rank-color, var(--text)); }
+.day-section { margin-top: 14px; }
+.day-section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.day-section-head h3 { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.day-section-head small, .day-meal-head small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.day-meal { padding: 8px 0; }
+.day-meal + .day-meal { padding-top: 4px; }
+.day-meal-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+.day-meal ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+.day-meal li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.day-meal li span { min-width: 0; overflow-wrap: anywhere; }
+.day-meal li small { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
