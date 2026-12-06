@@ -67,7 +67,7 @@ function openSettingsSection(section) {
     renderSettings();
     window.scrollTo(0, scroll);
     page.querySelector('[data-customize="' + section + '"]')?.focus({preventScroll:true});
-    animateViewArrival(page);
+    animateViewArrival(page, -1);
   });
   renderSettings();
   window.scrollTo(0, 0);

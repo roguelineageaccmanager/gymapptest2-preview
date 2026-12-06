@@ -104,21 +104,15 @@ function playMotion(element, frames, timing) {
   return animation;
 }
 
-export function animateViewArrival(container) {
+export function animateViewArrival(container, direction = 1) {
   cancelArrival();
   if (!container?.closest('.page.active') || container.closest('.sliding-panels') || !canAnimate(container)) return;
-  const visible = [...container.children].filter(element => {
-    if (element.hidden || element.matches('.sr-only')) return false;
-    const rect = element.getBoundingClientRect();
-    return rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight;
-  }).slice(0, 6);
-  arrival = visible.map(element => {
-    const header = element.matches('.top');
-    return playMotion(element, [
-      { transform: `translateY(${header ? -7 : 9}px)`, opacity: header ? 1 : .65 },
-      { transform: 'none', opacity: 1 },
-    ], { duration: header ? 180 : 220, easing: motionCurve });
-  });
+  // The whole view moves in together, sideways like the tab slides: no part
+  // drops from the top while another rises from the bottom.
+  arrival = [playMotion(container, [
+    { transform: `translate3d(${direction * 28}px, 0, 0)`, opacity: .4 },
+    { transform: 'none', opacity: 1 },
+  ], { duration: 220, easing: motionCurve })];
 }
 
 function slidePanels({ departed, destination, direction, duration, outgoingTop, offsetX = 0, section = false }) {
@@ -264,16 +258,10 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
   if (changed) window.scrollTo(0, 0);
   if (changed) {
     const direction = Math.sign(distance);
-    const duration = 240 + 55 * (Math.abs(distance) - 1);
     if (slide) {
-      const departed = [{ panel: leaving, live: true }];
-      for (let index = fromIndex + direction; index !== toIndex; index += direction) {
-        const between = TABS[index];
-        pages[between].render?.();
-        departed.push({ panel: document.getElementById('page-' + between), live: true });
-      }
-      slidePanels({ departed, destination: document.getElementById('page-' + name), direction, duration, outgoingTop });
-    } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name));
+      // Straight to the chosen tab, like one swipe; the tabs in between are skipped.
+      slidePanels({ departed: [{ panel: leaving, live: true }], destination: document.getElementById('page-' + name), direction, duration: 260, outgoingTop });
+    } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name), toIndex < 0 ? 1 : -1);
   }
   if (focusWasInPage) {
     const h = document.querySelector(`#page-${name} h1`);
@@ -304,6 +292,7 @@ export function initNav() {
 
 function setupSwipe() {
   let startX=0,startY=0,tracking=false,horizontal=false,source=null,preview=null,sourceName='',width=0,settleTimer=0;
+  let samples=[]; // recent [x, time] pairs, for flick speed
   let startTarget = null;
   let section = null, sectionReturn = null, sectionFrame = 0;
   const ignore='input, textarea, select, .no-swipe, .sheet-backdrop, .session, .graph, [data-drag]';
@@ -358,14 +347,14 @@ function setupSwipe() {
   function clearPreview() {
     if(!preview)return;
     const {element,ariaHidden,inert}=preview;
-    element.classList.remove('swipe-preview','swipe-settling');element.style.removeProperty('transform');
+    element.classList.remove('swipe-preview','swipe-settling');element.style.removeProperty('transform');element.style.removeProperty('transition-duration');
     for(const key of ['left','top','width','height'])element.style.removeProperty('--swipe-'+key);
     if(ariaHidden===null)element.removeAttribute('aria-hidden');else element.setAttribute('aria-hidden',ariaHidden);
     element.inert=inert;preview=null;
   }
   function cleanup() {
     clearTimeout(settleTimer);settleTimer=0;clearPreview();
-    if(source){source.classList.remove('swiping-page','swipe-settling');source.style.removeProperty('transform');delete source.dataset.swipeOffset;}
+    if(source){source.classList.remove('swiping-page','swipe-settling');source.style.removeProperty('transform');source.style.removeProperty('transition-duration');delete source.dataset.swipeOffset;}
     cancelAnimationFrame(sectionFrame);
     sectionFrame = 0;
     section?.panel.classList.remove('section-dragging');
@@ -378,7 +367,8 @@ function setupSwipe() {
   cancelNavigationSwipe=cleanup;
   function prepare(dx) {
     const direction=dx<0?1:-1,next=TABS[TABS.indexOf(sourceName)+direction];
-    if(!next){clearPreview();source.style.transform='translateX(0px)';return;}
+    // No tab that way: a little stretch instead of a hard stop.
+    if(!next){clearPreview();source.style.transform='translateX('+Math.sign(dx)*Math.min(48,Math.abs(dx)*.22)+'px)';return;}
     if(preview?.name!==next){
       clearPreview();pages[next]?.render?.();
       const element=document.getElementById('page-'+next),app=document.getElementById('app'),rect=source.getBoundingClientRect();
@@ -394,15 +384,28 @@ function setupSwipe() {
     source.style.transform='translateX('+offset+'px)';preview.element.style.transform='translateX('+(preview.direction*width+offset)+'px)';
   }
   function settle(dx,cancel=false) {
-    const accepted=!cancel&&preview&&Math.abs(dx)>Math.min(96,Math.max(64,width*.2));
+    // Accept a long drag, or a short quick flick in the same direction.
+    const first=samples[0],last=samples[samples.length-1];
+    const speed=first&&last&&last[1]>first[1]?(last[0]-first[0])/(last[1]-first[1]):0; // px per ms
+    const flick=Math.abs(speed)>.35&&Math.sign(speed)===Math.sign(dx)&&Math.abs(dx)>24;
+    const reversed=Math.abs(speed)>.35&&Math.sign(speed)!==Math.sign(dx);
+    const accepted=!cancel&&preview&&!reversed&&(flick||Math.abs(dx)>Math.min(96,Math.max(64,width*.2)));
     const destination=accepted?preview.name:null;
     const finish=()=>{if(source)delete source.dataset.swipeOffset;cleanup();if(destination)go(destination,{fromSwipe:true});};
     tracking=false;
+    if(!preview&&source&&!reducedMotion()){ // spring back from the edge stretch
+      source.style.transitionDuration='180ms';source.classList.add('swipe-settling');source.style.transform='translateX(0px)';
+      settleTimer=setTimeout(finish,190);return;
+    }
     if(!preview||reducedMotion()){finish();return;}
+    // Faster flicks and shorter remaining distances settle quicker.
+    const remaining=accepted?width-Math.abs(dx):Math.abs(dx);
+    const ms=Math.round(Math.max(140,Math.min(260,Math.abs(speed)>.2?remaining/Math.abs(speed)*1.6:remaining*.9)));
+    for(const el of [source,preview.element])el.style.transitionDuration=ms+'ms';
     source.classList.add('swipe-settling');preview.element.classList.add('swipe-settling');
     source.style.transform='translateX('+(accepted?-preview.direction*width:0)+'px)';
     preview.element.style.transform='translateX('+(accepted?0:preview.direction*width)+'px)';
-    settleTimer=setTimeout(finish,270);
+    settleTimer=setTimeout(finish,ms+10);
   }
   document.addEventListener('touchstart',event=>{
     if(settleTimer)return;
@@ -410,12 +413,13 @@ function setupSwipe() {
     tracking=event.touches.length===1&&!event.target.closest(ignore)&&TABS.includes(current)&&(window.visualViewport?.scale||1)===1;
     if(!tracking)return;
     startX=event.touches[0].clientX;startY=event.touches[0].clientY;sourceName=current;
-    startTarget=event.target;
+    startTarget=event.target;samples=[[startX,event.timeStamp]];
   },{passive:true});
   document.addEventListener('touchmove',event=>{
     if(!tracking)return;
     if(event.touches.length!==1||current!==sourceName){cleanup();return;}
     const dx=event.touches[0].clientX-startX,dy=event.touches[0].clientY-startY;
+    samples.push([event.touches[0].clientX,event.timeStamp]);while(samples.length>2&&event.timeStamp-samples[0][1]>90)samples.shift();
     if(!horizontal&&Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){cleanup();return;}
     if(!horizontal&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.4){
       if (inSideScroller(startTarget)) { cleanup(); return; }

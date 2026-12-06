@@ -226,7 +226,7 @@ function openEditor(name) {
     closeEditorLayer = null;
     editing = null;
     renderPlan();
-    animateViewArrival($('page-plan'));
+    animateViewArrival($('page-plan'), -1);
   });
   renderPlan();
   window.scrollTo(0, 0);
@@ -272,7 +272,7 @@ async function closeExerciseEditor({fromBack = false, restore = true} = {}) {
     || rows[Math.min(editor.index, rows.length - 1)]?.querySelector('[data-drag]')
     || page.querySelector('[data-jump-exercises], #exSearch');
   button?.focus({preventScroll:true});
-  animateViewArrival(page);
+  animateViewArrival(page, -1);
 }
 
 function list() { return state.workouts[editing]; }
