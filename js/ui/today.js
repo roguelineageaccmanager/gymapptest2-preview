@@ -10,9 +10,10 @@ import { openSession, getActive } from './session.js';
 import { pickWorkout, openDay, rankOn } from './calendar.js';
 import { rankBadge } from './strength.js';
 import { icons } from './icons.js';
+import { gymDatesTeaser } from './gym-dates.js';
 import { sessionKey, workingSetProgress } from '../domain/logs.js';
 import { refreshCalendarData } from '../cloud/sync.js';
-import { listen } from '../core/store.js';
+import { listen, emit } from '../core/store.js';
 import { todayFuel, showDietSection, eveningReminder, setEveningReminder } from './diet.js';
 import { openSheet } from './sheet.js';
 
@@ -162,6 +163,7 @@ export function renderToday() {
       <button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     ${weekStrip()}
     ${hero()}
+    ${gymDatesTeaser()}
     ${eveningCheck()}
     ${fuel()}
     ${Object.keys(state.workouts).length ? html`<h2 class="sr-only" data-key="up-title">Coming up</h2>${upcoming()}` : ''}`);
@@ -187,6 +189,8 @@ export function initToday() {
     else openDay(date);
   });
   on(page, 'click', '[data-go]', (e, b) => go(b.dataset.go));
+  on(page, 'click', '[data-gd-open]', () => emit('gym:open-dates'));
+  listen('gym:dates', () => { if (page.classList.contains('active')) renderToday(); });
   on(page, 'click', '[data-fuel]', (e, b) => { showDietSection(b.dataset.fuel); go('diet'); });
   on(page, 'click', '[data-evening-time]', async () => {
     let time = eveningReminder() || '20:00';

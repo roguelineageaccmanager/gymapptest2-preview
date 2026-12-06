@@ -3,7 +3,7 @@
 // "Install update" in Settings (the page sends 'skip-waiting').
 const VERSION = '5.0.3';
 // Hash of the cached files (tools/sw-hash.mjs), so every change re-caches.
-const BUILD = '533985950e90-p3d0b59';
+const BUILD = '459611596ebe-p0ec51c';
 const CACHE = 'tracker-' + VERSION + '-' + BUILD;
 // Chat push delivery is retired in this client.
 
@@ -25,6 +25,7 @@ const FILES = [
   'js/ui/announcements.js',
   'js/web-push.js',
   'js/update-push.js',
+  'js/ui/gym-dates.js',
   'js/domain/web-push.js',
   'js/firebase-config.js',
   'firebase-messaging-sw.js',

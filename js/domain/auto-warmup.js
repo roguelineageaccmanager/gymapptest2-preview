@@ -49,7 +49,7 @@ function plateLoads(max = 2) {
 }
 const platesText = plates => {
   const twenties = plates.filter(p => p === 20).length, rest = plates.filter(p => p !== 20);
-  return [...(twenties > 2 ? [twenties + ' × 20'] : Array(twenties).fill(20)), ...rest].join(' + ');
+  return [...(twenties > 2 ? [twenties + '×20'] : Array(twenties).fill(20)), ...rest].join('+');
 };
 // One or two plates per side first; more only when that would be far too light.
 function platePick(toTotal, target, working) {
@@ -75,7 +75,7 @@ function stackPick(working, fraction, where, stack) {
   if (stack?.length) for (const w of stack) candidates.push({ total: w });
   else { for (let w = 2.5; w <= 20 + 1e-9; w += 2.5) candidates.push({ total: round2(w) }); for (let w = 25; w < working; w += 5) candidates.push({ total: w }); }
   const pick = nearest(candidates, working * fraction, working);
-  return pick ? { w: pick.total, detail: fmt(pick.total) + ' kg ' + where } : { w: '', detail: '' };
+  return pick ? { w: pick.total, detail: '' } : { w: '', detail: '' }; // the number itself is the pin
 }
 
 /**
@@ -94,19 +94,18 @@ export function warmupPlan(load, profile, step, setup = {}) {
     const total = working; // one-side Smith moves still load the whole bar
     const pick = platePick(side => bar + side * 2, total * fraction, total);
     if (!pick) return { w: '', detail: '' };
-    return { w: pick.total, detail: pick.plates.length ? platesText(pick.plates) + ' kg per side + ' + fmt(bar) + ' kg bar' : 'just the ' + fmt(bar) + ' kg bar' };
+    return { w: pick.total, detail: pick.plates.length ? platesText(pick.plates) + '/side + bar' : 'bar only' };
   }
   if (profile.equipment === 'plate-loaded machine') {
     const sides = exercise.unilateral || ONE_HORN.test(exercise.name || '') ? 1 : 2;
     const pick = platePick(side => side * sides, working * fraction, working);
     if (!pick) return { w: '', detail: '' };
-    const where = exercise.unilateral ? ' on the working side' : sides === 2 ? ' per side' : '';
-    return { w: pick.total, detail: platesText(pick.plates) + ' kg' + where };
+    return { w: pick.total, detail: platesText(pick.plates) + (sides === 2 && !exercise.unilateral ? '/side' : '') };
   }
   if (profile.equipment === 'machine') return stackPick(working, fraction, 'on the stack');
   if (profile.equipment === 'barbell' && working > 20 && !/ez|curl|skull|preacher|landmine|t-bar|trap bar/i.test(exercise.name || '')) {
     const pick = platePick(side => 20 + side * 2, working * fraction, working);
-    if (pick) return { w: pick.total, detail: pick.plates.length ? platesText(pick.plates) + ' kg per side + 20 kg bar' : 'just the 20 kg bar' };
+    if (pick) return { w: pick.total, detail: pick.plates.length ? platesText(pick.plates) + '/side + bar' : 'bar only' };
   }
   // Dumbbells, kettlebells and odd bars: the nearest common 2.5 kg step below.
   return { w: warmupWeight(working, profile.fraction, step > 0 ? step : 2.5), detail: '' };

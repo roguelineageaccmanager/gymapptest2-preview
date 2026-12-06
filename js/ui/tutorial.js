@@ -6,22 +6,41 @@ import { go } from '../core/router.js';
 
 const SEEN_KEY = 'gym:tutorial-seen';
 
-// Meals opens on the tab used last; the goals step needs Overview.
-const showOverview = () => [...document.querySelectorAll('#page-diet .section-tabs button')].find(b => /overview/i.test(b.textContent))?.click();
+// Some steps open a sub-tab first (Stats → Calendar, Meals → Water, Friends → Gym dates…).
+const clickTab = (selector) => () => document.querySelector(selector)?.click();
+const dietTab = (name) => () => [...document.querySelectorAll('#page-diet .section-tabs button')].find(b => b.textContent.trim() === name)?.click();
+const showOverview = dietTab('Overview');
 
 const STEPS = [
-  { page: 'today', target: null, title: 'Welcome!', text: 'Let’s walk through the app together. It takes about a minute, and you can skip any time.' },
-  { page: 'today', target: '#page-today .week', title: 'Your week', text: 'Each day shows a tick when you trained and the letter of the workout planned for it. Tap a day to see it.' },
-  { page: 'today', target: '#page-today [data-key="hero"]', title: 'Today’s workout', text: 'Tap View workout, then Start. Enter weight and reps, tap the circle when a set is done and the rest timer starts by itself. A warm-up you can actually load is suggested for you.' },
-  { page: 'today', target: '#page-today .top-actions .streak', title: 'Your streak', text: 'Counts the days in a row you followed your plan. Rest days count too, as long as they’re planned.' },
-  { page: 'plan', target: '.nav-btn[data-page="plan"]', title: 'Plan', text: 'This is where you build your training. Everything you set here shows up on Today.' },
-  { page: 'plan', target: '#page-plan [data-new]', title: 'Make a workout', text: 'Tap New workout, name it (Push, Pull, Legs…) and add exercises from the library. Pick equipment, attachment, sets, reps and rest for each one.' },
-  { page: 'plan', target: '#page-plan .plan-week', title: 'Plan your week', text: 'Pick a workout or Rest for every day. Days say “None” with a small ! until you choose, so nothing is forgotten.' },
-  { page: 'stats', target: '#page-stats .stats-tabs', title: 'Stats and ranks', text: 'Every lift earns a rank from Iron to Challenger as you get stronger. The Calendar tab shows each day with its rank, time in the gym and meals.' },
-  { page: 'diet', target: '#page-diet .section-tabs', title: 'How Meals works', text: 'Overview: add food to breakfast, lunch, dinner or snacks, by search, favorites or scanning a package, and watch calories and macros fill up. Water: tap to add a glass. Checklist: daily things like creatine or vitamins.' },
-  { page: 'diet', before: showOverview, target: '#page-diet [data-diet-goals]', title: 'Your goals', text: 'Set your calorie and macro goals here; the Water tab has its own goal. Today shows what you’ve eaten and drunk so far.' },
-  { page: 'crew', target: '.nav-btn[data-page="crew"]', title: 'Friends', text: 'Add friends by username to compare ranks, see each other’s plans and calendars, plan gym dates and share meals if you want.' },
-  { page: 'today', target: '#page-today [data-open-settings]', title: 'Make it yours', text: 'Settings → Appearance changes the whole look: themes, accent and text colors, wallpapers, glass or clear backgrounds. You’ll also find the rest alert, units and this tour again.' },
+  { page: 'today', target: null, title: 'Welcome!', text: 'Let’s walk through the whole app together, tab by tab. It takes about two minutes, and you can skip any time.' },
+  // Today
+  { page: 'today', target: '#page-today .week', title: 'Today · your week', text: 'A tick for every day you trained, the letter of the workout planned for each day. Tap a day to look at it.' },
+  { page: 'today', target: '#page-today [data-key="hero"]', title: 'Today · your workout', text: 'Tap View workout, then Start. Type weight and reps, tap the circle when a set is done, and the rest timer starts by itself. A warm-up you can actually load is suggested for the first lift.' },
+  { page: 'today', target: '#page-today [data-key="fuel"]', title: 'Today · food and water', text: 'What you’ve eaten and drunk today against your goals. Tap either one to log more.' },
+  { page: 'today', target: '#page-today [data-key="up-weeks"]', title: 'Today · coming up', text: 'The next two weeks of your plan. Tap a day to preview its workout.' },
+  { page: 'today', target: '#page-today .top-actions .streak', title: 'Your streak', text: 'Days in a row you followed your plan. Planned rest days count too.' },
+  // Plan
+  { page: 'plan', target: '.nav-btn[data-page="plan"]', title: 'Plan', text: 'Where you build your training. Everything here shows up on Today.' },
+  { page: 'plan', target: '#page-plan [data-new]', title: 'Plan · make a workout', text: 'Tap New workout, name it (Push, Pull, Legs…) and add exercises from the library. For each one pick equipment, attachment, sets, reps and rest.' },
+  { page: 'plan', target: '#page-plan .plan-week', title: 'Plan · your week', text: 'Pick a workout or Rest for every day. Days say “None” with a small ! until you choose.' },
+  { page: 'plan', target: '#page-plan [data-key="rest-controls"]', title: 'Plan · rest day and alert', text: 'Pick a picture for rest days and the sound that tells you your rest is over.' },
+  // Stats
+  { page: 'stats', before: clickTab('#page-stats [data-stats-tab="rank"]'), target: '#page-stats [data-stats-tab="rank"]', title: 'Stats · your rank', text: 'Every lift earns a rank from Iron to Challenger as you get stronger, per muscle and overall.' },
+  { page: 'stats', before: clickTab('#page-stats [data-stats-tab="calendar"]'), target: '#page-stats [data-stats-tab="calendar"]', title: 'Stats · calendar', text: 'Every day with its rank, time in the gym and meals. Tap a day to see the workout and what you ate.' },
+  { page: 'stats', before: clickTab('#page-stats [data-stats-tab="analytics"]'), target: '#page-stats [data-stats-tab="analytics"]', title: 'Stats · analytics', text: 'Charts of your volume and strength over time, per exercise and muscle.' },
+  { page: 'stats', before: clickTab('#page-stats [data-stats-tab="progress"]'), target: '#page-stats [data-stats-tab="progress"]', title: 'Stats · progress', text: 'Your body weight and progress pictures, private unless you share them with friends.' },
+  // Meals
+  { page: 'diet', before: showOverview, target: '#page-diet .section-tabs', title: 'Meals · overview', text: 'Add food to breakfast, lunch, dinner or snacks by search, favorites or scanning a package. Calories and macros fill up as you go.' },
+  { page: 'diet', before: showOverview, target: '#page-diet [data-diet-goals]', title: 'Meals · goals', text: 'Set your calorie and macro goals here. Today shows what’s left for the day.' },
+  { page: 'diet', before: dietTab('Water'), target: '#page-diet .section-tabs', title: 'Meals · water', text: 'Tap to add a glass or bottle, and set your daily water goal.' },
+  { page: 'diet', before: dietTab('Checklist'), target: '#page-diet .section-tabs', title: 'Meals · checklist', text: 'Daily things like creatine or vitamins. Tick them off, they reset every day.' },
+  // Friends
+  { page: 'crew', before: clickTab('#crew-tab-ranking'), target: '#crew-tab-ranking, #page-crew .crew-intro', title: 'Friends · leaderboard', text: 'Compare ranks with your friends. Sign in from Settings to use everything in Friends.' },
+  { page: 'crew', before: clickTab('#crew-tab-friends'), target: '#crew-tab-friends, #page-crew .crew-intro', title: 'Friends · friends', text: 'Add friends by username, accept requests and open their profiles to see their plan, calendar and meals.' },
+  { page: 'crew', before: clickTab('#crew-tab-dates'), target: '#crew-tab-dates, #page-crew .crew-intro', title: 'Friends · gym dates', text: 'Tell friends when you’re going to the gym. They answer Going, Maybe or Can’t, and you check in when you’re there.' },
+  { page: 'crew', before: clickTab('#crew-tab-announcements'), target: '#crew-tab-announcements, #page-crew .crew-intro', title: 'Friends · announcements', text: 'News from the app and every update with what’s new. A dot shows when there’s something unread.' },
+  // Settings
+  { page: 'today', target: '#page-today [data-open-settings]', title: 'Make it yours', text: 'Settings → Appearance changes the whole look: themes, colors, wallpapers, glass or clear backgrounds. You’ll also find your account, notifications and this tour again.' },
   { page: 'today', target: null, title: 'You’re ready', text: 'Start by making your first workout in Plan. Have a great session!' },
 ];
 

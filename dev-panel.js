@@ -3,7 +3,7 @@
 // (signed-out) data only, so a real account is never touched.
 import { state, savePlan, saveLogs, saveBypass, setWeight } from './js/state.js';
 import { html, toast } from './js/core/dom.js';
-import { read, write } from './js/core/store.js';
+import { read, write, emit } from './js/core/store.js';
 import { ymd, addDays, mondayIndex } from './js/core/dates.js';
 import { openSheet, confirmDialog } from './js/ui/sheet.js';
 import { openSession } from './js/ui/session.js';
@@ -104,7 +104,7 @@ const ACTIONS = {
     if (!previewFriendRequest()) setTimeout(() => toast('Sign in to see the request card in Friends; the badge and toast work signed out too.'), 2500);
   },
   friendDot() { document.querySelector('.nav-btn[data-page="crew"]')?.classList.add('has-news'); toast('The Friends button now shows an unread dot.'); },
-  gymDate: () => toast('@alex invited you to a gym date · Tue 18:00', { action: { label: 'See', onClick: () => go('crew') } }),
+  gymDate: () => toast('@alex is going to the gym tomorrow at 18:00', { tone: 'accent', action: { label: 'See', onClick: () => emit('gym:open-dates') } }),
   updatePost: () => toast('Gym Tracker 5.1.0 is out.', { tone: 'accent', ms: 8000, action: { label: 'What’s new', onClick: () => openAnnouncements('update') } }),
   rankUp: () => toast('Rank up · Barbell Bench Press is now Gold 2', { tone: 'accent' }),
   restOver() { navigator.vibrate?.([200, 100, 200]); toast('Rest over for Barbell Bench Press'); },
