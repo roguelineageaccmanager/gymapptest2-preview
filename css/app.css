@@ -2680,3 +2680,18 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .day-meal li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
 .day-meal li span { min-width: 0; overflow-wrap: anywhere; }
 .day-meal li small { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Update notice: a small floating pill like the toasts, centered under the top of the screen. */
+.update-banner {
+  width: max-content; max-width: min(420px, calc(100% - 2 * var(--float-gutter, 16px)));
+  min-height: 44px; margin: 0 auto 12px; padding: 6px 6px 6px 14px; gap: 10px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  box-shadow: 0 8px 26px #0004; font-size: 14px; font-weight: 600;
+  animation: update-pop .32s var(--ease) both;
+}
+.update-banner .update-text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.update-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.update-chip { flex: none; padding: 7px 12px; border-radius: 999px; background: var(--accent); color: var(--accent-ink, #fff); font-size: 12px; font-weight: 700; }
+.update-banner:active { scale: .97; }
+@keyframes update-pop { from { opacity: 0; transform: translateY(-8px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .update-banner { animation: none; } }
