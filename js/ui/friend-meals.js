@@ -3,6 +3,13 @@ import { html, render } from '../core/dom.js';
 import { supabase } from '../cloud/client.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
 
+/** "P 120 g · C 210 g · F 60 g" for a list of rows with per-serving macros and portions. */
+export function macroLine(rows) {
+  const sum = field => rows.some(row => row[field] != null) ? Math.round(rows.reduce((n, row) => n + (Number(row[field]) || 0) * (Number(row.portions) || 1), 0)) : null;
+  const parts = [['Protein', 'protein'], ['Carbs', 'carbs'], ['Fat', 'fat']].map(([label, field]) => [label, sum(field)]).filter(([, value]) => value != null);
+  return parts.length ? html`<p class="day-macros">${parts.map(([label, value]) => html`<span><b>${value} g</b> ${label}</span>`)}</p>` : '';
+}
+
 const dayOf = new Map(), cache = new Map();
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 let wired = false;
@@ -13,7 +20,7 @@ function list(rows) {
   if (!rows.length) return html`<p class="muted small">Nothing shared for this day. Meals show here when your friend turns on “Share meals with friends” in Settings.</p>`;
   const kcal = items => Math.round(items.reduce((sum, row) => sum + (row.kcal || 0) * (row.portions || 1), 0));
   const meals = [...MEALS, ...new Set(rows.map(row => row.meal).filter(meal => !MEALS.includes(meal)))];
-  return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${kcal(rows).toLocaleString()} kcal</small></header>
+  return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${kcal(rows).toLocaleString()} kcal</small></header>${macroLine(rows)}
     ${meals.filter(meal => rows.some(row => row.meal === meal)).map(meal => { const items = rows.filter(row => row.meal === meal); return html`<div class="day-meal"><div class="day-meal-head"><b>${meal || 'Other'}</b><small>${kcal(items).toLocaleString()} kcal</small></div>
       <ul>${items.map(row => html`<li><span>${row.name}</span><small>${row.serving ? row.serving + ' · ' : ''}${Math.round((row.kcal || 0) * (row.portions || 1))} kcal</small></li>`)}</ul></div>`; })}</section>`;
 }

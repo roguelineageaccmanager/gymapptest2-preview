@@ -12,13 +12,16 @@ export const sharingMeals = () => !!account.user && read(prefKey(), false) === t
 const servingText = row => row.gramsPerServing ? Math.round(row.portions * row.gramsPerServing) + ' g'
   : row.mlPerServing ? Math.round(row.portions * row.mlPerServing) + ' ml' : '';
 
+const num = value => value === null || value === undefined || value === '' || !Number.isFinite(+value) ? null : +value;
+
 function sharedDays() {
   const since = ymd(new Date(Date.now() - 60 * 86400000));
   const days = {};
   for (const row of read('dietDiary:' + account.user.id, []) || []) {
     if (!row || typeof row.date !== 'string' || row.date < since) continue;
     (days[row.date] ||= []).push({ meal: String(row.meal || '').slice(0, 20), name: String(row.name || '').slice(0, 80),
-      kcal: Number.isFinite(+row.kcal) ? +row.kcal : 0, portions: Number.isFinite(+row.portions) ? +row.portions : 1, serving: servingText(row) });
+      kcal: Number.isFinite(+row.kcal) ? +row.kcal : 0, portions: Number.isFinite(+row.portions) ? +row.portions : 1, serving: servingText(row),
+      protein: num(row.protein), carbs: num(row.carbs), fat: num(row.fat) });
   }
   return days;
 }

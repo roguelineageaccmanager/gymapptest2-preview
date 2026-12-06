@@ -1,3 +1,4 @@
+import { macroLine } from './friend-meals.js';
 import { segTabs, resetSegTabs } from './seg-tabs.js';
 import {setupText} from '../domain/set-setup.js';
 import { supabase } from '../cloud/client.js';
@@ -174,7 +175,7 @@ function dayTabs(food, workout) {
 
 function mealsEaten(food) {
   if (!food.length) return '';
-  return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${foodKcal(food).toLocaleString()} kcal</small></header>
+  return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${foodKcal(food).toLocaleString()} kcal</small></header>${macroLine(food)}
     ${MEALS.filter(meal => food.some(row => row.meal === meal)).map(meal => { const rows = food.filter(row => row.meal === meal); return html`<div class="day-meal"><div class="day-meal-head"><b>${meal}</b><small>${foodKcal(rows).toLocaleString()} kcal</small></div>
       <ul>${rows.map(row => html`<li><span>${row.name}</span><small>${portionText(row)} · ${Math.round(row.kcal * row.portions)} kcal</small></li>`)}</ul></div>`; })}</section>`;
 }

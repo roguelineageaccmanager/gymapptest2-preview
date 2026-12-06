@@ -2820,3 +2820,5 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .friend-meals-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .friend-meals-nav .btn { min-width: 44px; font-size: 18px; }
 .share-meals-card p { margin: 6px 0 0; }
+.day-macros { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 2px 0 10px; font-size: 12px; color: var(--muted); }
+.day-macros b { color: var(--text); font-variant-numeric: tabular-nums; }
