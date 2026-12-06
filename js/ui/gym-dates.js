@@ -3,17 +3,16 @@
 // be answered (Going / Maybe / Can't), checked into once you're there, and the
 // host can cancel it. A card on Today shows your next date or open invites.
 import { html, on, toast, toastLater, haptic } from '../core/dom.js';
-import { read, write, emit, listen } from '../core/store.js';
+import { emit, listen } from '../core/store.js';
 import { fmtTime, relativeDay } from '../core/dates.js';
 import { state } from '../state.js';
 import { account } from '../cloud/sync.js';
 import * as api from '../cloud/gym-dates.js';
-import { DURATIONS, phase, canCheckIn, startOf, endOf, quickStartTime, validateDraft, groupDates, unanswered, rememberGym } from '../domain/gym-dates.js';
+import { DURATIONS, phase, canCheckIn, startOf, endOf, quickStartTime, validateDraft, groupDates, unanswered } from '../domain/gym-dates.js';
 import { openSheet, confirmDialog } from './sheet.js';
 import { profileAvatar } from './profile-banner.js';
 import { icons } from './icons.js';
 
-const GYMS_KEY = 'gymDateGyms';
 let data = null, error = '', loading = false, owner = null, friendsOf = () => [], missing = false;
 const me = () => account.user?.id;
 const changed = () => emit('gym:dates');
@@ -44,23 +43,30 @@ function myNext() {
   return data.dates.find(d => ['live', 'upcoming'].includes(phase(d)) && (d.host_id === me() || ['going', 'maybe'].includes(myReply(d)?.status))) || null;
 }
 
+// Who answered what, by name. The host sees every answer; others see their friends' answers
+// and a count for the rest (from gym_date_counts).
+function answers(d, c) {
+  const groups = [['going', 'Going'], ['maybe', 'Maybe'], ['no', 'Can’t go']].map(([status, label]) => {
+    const people = data.rsvps.filter(r => r.date_id === d.id && r.status === status);
+    const total = Math.max(people.length, status === 'no' ? 0 : (c[status] || 0));
+    return { status, label, people, others: total - people.length };
+  }).filter(g => g.people.length || g.others);
+  if (!groups.length) return html`<small class="muted">Nobody has answered yet.</small>`;
+  return groups.map(g => html`<div class="gd-answer" data-status="${g.status}"><small class="gd-answer-label">${g.label} · ${g.people.length + g.others}</small>
+    <div class="gd-names">${g.people.map(r => html`<span class="gd-name">${profileAvatar(r.user?.username || '?', 'xs', r.user_id)}<span>${nameOf(r.user_id)}</span>${r.checked_in_at ? html`<span class="gd-there" title="At the gym now">${icons.check}</span>` : ''}</span>`)}${g.others ? html`<span class="gd-name muted">+${g.others} more</span>` : ''}</div></div>`);
+}
+
 function dateCard(d) {
   const p = phase(d), mine = d.host_id === me(), reply = myReply(d), c = data.counts[d.id] || {};
-  const going = data.rsvps.filter(r => r.date_id === d.id && r.status === 'going');
-  const here = going.filter(r => r.checked_in_at);
   const checkIn = canCheckIn(d) && (mine || reply?.status === 'going') && !reply?.checked_in_at;
   return html`<article class="card gd-card${p === 'live' ? ' is-live' : ''}" data-key="gd-${d.id}">
     <header class="gd-head">
       <div class="gd-when"><b>${whenText(d)}</b>${p === 'live' ? html`<span class="gd-live">Live now</span>` : ''}</div>
       ${mine ? html`<button type="button" class="icon-btn sm" data-gd-cancel="${d.id}" aria-label="Cancel this gym date">${icons.x}</button>` : ''}
     </header>
-    <p class="gd-place">${icons.pin}<span>${d.gym}</span></p>
     <div class="gd-host">${profileAvatar(hostName(d).replace(/^@/, ''), 'sm', d.host_id)}<span>${mine ? 'You’re hosting' : hostName(d) + ' is going'}${d.workout ? html` · <b>${d.workout}</b>` : ''}</span></div>
     ${d.note ? html`<p class="gd-note">${d.note}</p>` : ''}
-    <div class="gd-people">
-      <div class="gd-avatars" aria-hidden="true">${going.slice(0, 5).map(r => profileAvatar(r.user?.username || '?', 'xs', r.user_id))}</div>
-      <small>${[(c.going || going.length) ? (c.going || going.length) + ' going' : 'Nobody yet', c.maybe ? c.maybe + ' maybe' : '', here.length ? here.length + ' there now' : ''].filter(Boolean).join(' · ')}${d.invite_only ? ' · invite only' : ''}</small>
-    </div>
+    <div class="gd-answers">${answers(d, c)}${d.invite_only ? html`<small class="muted">Invite only</small>` : ''}</div>
     ${checkIn ? html`<button type="button" class="btn btn-primary btn-block gd-checkin" data-gd-checkin="${d.id}">${icons.check} I’m at the gym</button>` : ''}
     ${reply?.checked_in_at ? html`<p class="gd-here">${icons.check} You checked in at ${fmtTime(new Date(reply.checked_in_at))}</p>` : ''}
     ${mine ? '' : html`<div class="gd-reply" role="group" aria-label="Your answer">${[['going', 'Going'], ['maybe', 'Maybe'], ['no', 'Can’t']].map(([v, l]) => html`<button type="button" data-gd-reply="${v}" data-gd-id="${d.id}" aria-pressed="${reply?.status === v ? 'true' : 'false'}">${l}</button>`)}</div>`}
@@ -78,7 +84,7 @@ export function gymDatesPanel() {
     ${error ? html`<div class="notice error" role="status">${error} <button type="button" class="link-btn inline" data-gd-refresh>Try again</button></div>` : ''}
     ${!data && !error ? html`<div class="card skeleton" aria-busy="true"><p>Loading gym dates…</p></div>` : ''}
     ${data && !sections.length ? html`<div class="card gd-empty"><span class="big-icon">${icons.users}</span><h2>Train together</h2>
-      <ol class="gd-steps"><li><b>Post when you’re going</b> – tap Going now, or plan a time, gym and workout.</li><li><b>Friends answer</b> – Going, Maybe or Can’t. You see who’s coming.</li><li><b>Check in at the gym</b> – everyone sees who’s there now.</li></ol></div>` : ''}
+      <ol class="gd-steps"><li><b>Post when you’re going</b> – tap Going now, or plan a time and workout.</li><li><b>Friends answer</b> – Going, Maybe or Can’t. You see who’s coming.</li><li><b>Check in at the gym</b> – everyone sees who’s there now.</li></ol></div>` : ''}
     ${sections.map(([k, label]) => html`<h2 class="section-title" data-key="gd-t-${k}">${label}</h2>${groups[k].map(dateCard)}`)}
   </section>`;
 }
@@ -90,14 +96,14 @@ export function gymDatesTeaser() {
   if (!next && !open) return '';
   if (next) return html`<button type="button" class="teaser gd-teaser" data-gd-open data-key="gd-teaser">
     <span class="teaser-icon">${icons.users}</span>
-    <span class="teaser-copy"><small>${phase(next) === 'live' ? 'Gym date · live now' : 'Next gym date'}</small><b>${relativeDay(startOf(next))} ${fmtTime(startOf(next))} · ${next.gym}</b>
+    <span class="teaser-copy"><small>${phase(next) === 'live' ? 'Gym date · live now' : 'Next gym date'}</small><b>${relativeDay(startOf(next))} ${fmtTime(startOf(next))}${next.workout ? ' · ' + next.workout : ''}</b>
       <small>${hostName(next)}${(data.counts[next.id]?.going) ? ' · ' + data.counts[next.id].going + ' going' : ''}</small></span><span class="chev">${icons.chevron}</span></button>`;
   return html`<button type="button" class="teaser gd-teaser" data-gd-open data-key="gd-teaser"><span class="teaser-icon">${icons.users}</span>
     <span class="teaser-copy"><small>Gym dates</small><b>${open} invite${open === 1 ? '' : 's'} from friends</b><small>Tap to answer</small></span><span class="chev">${icons.chevron}</span></button>`;
 }
 
 async function openDateSheet(quick) {
-  const gyms = read(GYMS_KEY, []), now = new Date(), friends = friendsOf();
+  const now = new Date(), friends = friendsOf();
   const today = state.schedule[(now.getDay() + 6) % 7];
   // Picker state: a day from the strip and a time of day in minutes (15-minute steps).
   const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
@@ -121,8 +127,6 @@ async function openDateSheet(quick) {
         <div class="gd-time"><button type="button" class="icon-btn" data-gd-step="-15" aria-label="15 minutes earlier">${icons.minus}</button><output class="gd-time-value" aria-live="polite">${fmtTime(startAt())}</output><button type="button" class="icon-btn" data-gd-step="15" aria-label="15 minutes later">${icons.plus}</button></div>
         <div class="gd-times">${TIMES.map(([m, label]) => html`<button type="button" class="gd-tchip${m === minutes ? ' on' : ''}" data-gd-time="${m}"${tooEarly(day, m) ? html` disabled` : ''}><small>${label}</small><b>${fmtTime(new Date(2000, 0, 1, 0, m))}</b></button>`)}</div></div>`}
       <div class="field"><span>How long</span><div class="chips wrap">${DURATIONS.map(m => chip('data-gd-duration', m, m < 60 ? m + ' min' : m / 60 + ' h', m === duration))}</div></div>
-      <label class="field"><span>Gym</span><input class="input" name="gym" list="gdGyms" maxlength="60" value="${gyms[0] || ''}" placeholder="e.g. FitX Mitte" autocomplete="off">
-        <datalist id="gdGyms">${gyms.map(g => html`<option value="${g}"></option>`)}</datalist></label>
       <label class="field"><span>Workout</span><select class="input" name="workout"><option value="">Just training</option>${Object.keys(state.workouts).map(w => html`<option value="${w}"${w === today ? html` selected` : ''}>${w}</option>`)}</select></label>
       <label class="field"><span>Note</span><input class="input" name="note" maxlength="200" placeholder="Meet at the entrance…" autocomplete="off"></label>
       ${friends.length ? html`<fieldset class="field gd-who"><legend>Who can see it</legend>
@@ -156,13 +160,12 @@ async function openDateSheet(quick) {
         if (dd || t || st || d) paint();
       });
       paint();
-      if (!gyms[0]) sheet.querySelector('[name=gym]').focus();
     },
   });
   async function submit(finish, sheet, button) {
     const field = n => sheet.querySelector(`[name=${n}]`), err = sheet.querySelector('.form-error');
     const startsAt = quick === 0 ? new Date() : startAt();
-    const draft = { gym: field('gym').value, startsAt, duration, note: field('note').value };
+    const draft = { startsAt, duration, note: field('note').value };
     const some = sheet.querySelector('[data-gd-who="some"]')?.getAttribute('aria-pressed') === 'true';
     const inviteIds = some ? [...sheet.querySelectorAll('[name=invite]:checked')].map(x => x.value) : [];
     const problem = validateDraft(draft) || (some && !inviteIds.length ? 'Pick at least one friend.' : '');
@@ -174,7 +177,6 @@ async function openDateSheet(quick) {
     button.removeAttribute('aria-disabled'); button.textContent = label;
     if (!sheet.isConnected) { if (!r.error) later('Gym date posted.'); refreshGymDates(); return; }
     if (r.error) { err.textContent = r.error; return; }
-    write(GYMS_KEY, rememberGym(gyms, draft.gym));
     finish(true);
   }
   if (result) { haptic(20); toast(quick === 0 ? 'Posted. Friends can see you’re at the gym.' : 'Gym date posted. Friends can join now.', { tone: 'accent' }); refreshGymDates(); }

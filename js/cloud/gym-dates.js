@@ -67,7 +67,7 @@ export async function createDate({ startsAt, duration, gym, workout, note, invit
     host_id: account.user.id,
     starts_at: startsAt.toISOString(),
     duration_min: duration,
-    gym: gym.trim(),
+    gym: String(gym || '').trim() || null,
     workout: workout ? cut(workout, 40) : null, // the database keeps up to 40 characters
     note: note ? note.trim() : null,
     invite_only: invite,

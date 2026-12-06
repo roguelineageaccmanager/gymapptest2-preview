@@ -3130,8 +3130,13 @@ html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-
 .gd-when b { font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
 .gd-live { padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink, #fff); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; animation: gd-pulse 2s ease-in-out infinite; }
 @keyframes gd-pulse { 50% { opacity: .6; } }
-.gd-place { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 14px; font-weight: 700; }
-.gd-place .icon { width: 16px; height: 16px; color: var(--muted); flex: none; }
+.gd-answers { display: grid; gap: 8px; margin-top: 10px; }
+.gd-answer-label { display: block; color: var(--muted); font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.gd-answer[data-status="going"] .gd-answer-label { color: var(--accent); }
+.gd-names { display: flex; flex-wrap: wrap; gap: 6px; }
+.gd-name { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 999px; background: var(--control-bg, var(--surface-2)); color: var(--button-text, var(--control-ink, var(--text))); font-size: 13px; font-weight: 600; }
+.gd-name.muted { padding: 3px 10px; color: var(--muted); }
+.gd-there .icon { width: 14px; height: 14px; color: var(--accent); }
 .gd-host { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--muted); }
 .gd-host b { color: var(--text); }
 .gd-card .avatar-sm, .gd-card .avatar-xs, .gd-picks .avatar-xs { display: inline-grid; place-items: center; border-radius: 50%; overflow: hidden; font-weight: 800; flex: none; }
@@ -3139,11 +3144,6 @@ html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-
 .gd-card .avatar-xs, .gd-picks .avatar-xs { width: 24px; height: 24px; font-size: 11px; }
 .gd-card .avatar img, .gd-picks .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .gd-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--text) 5%, transparent); font-size: 13px; }
-.gd-people { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-.gd-avatars { display: flex; }
-.gd-avatars .profile-avatar + .profile-avatar { margin-left: -8px; }
-.gd-avatars .avatar { box-shadow: 0 0 0 2px var(--surface); }
-.gd-people small { color: var(--muted); font-size: 12px; font-weight: 600; }
 .gd-checkin { margin-top: 12px; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .gd-here { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; color: var(--accent-text, var(--text)); font-size: 13px; font-weight: 700; }
 .gd-here .icon { width: 16px; height: 16px; }

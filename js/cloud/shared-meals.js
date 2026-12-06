@@ -7,7 +7,8 @@ import { read, write, listen } from '../core/store.js';
 import { ymd } from '../core/dates.js';
 
 const prefKey = () => 'shareMeals:' + (account.user?.id || 'guest');
-export const sharingMeals = () => !!account.user && read(prefKey(), false) === true;
+// On unless the person turned it off (since 6 Dec 2026 meals are shared by default).
+export const sharingMeals = () => !!account.user && read(prefKey(), true) !== false;
 
 const servingText = row => row.gramsPerServing ? Math.round(row.portions * row.gramsPerServing) + ' g'
   : row.mlPerServing ? Math.round(row.portions * row.mlPerServing) + ' ml' : '';

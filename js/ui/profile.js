@@ -65,7 +65,7 @@ function profileBody(row, ranks, activity, split, calendar) {
 // Stats and training plan sit behind two buttons instead of one long scroll.
 function profileTabs(userId, stats, plan) {
   const tabs = [{ label: 'Stats', body: stats }];
-  if (plan) tabs.push({ label: 'Training plan', body: plan });
+  if (plan) tabs.push({ label: 'Plan', body: plan });
   if (userId !== account.user?.id) tabs.push({ label: 'Meals', body: friendMealsMarkup(userId) });
   return tabs.length > 1 ? segTabs('profile:' + userId, tabs) : stats;
 }
@@ -137,7 +137,8 @@ async function copySplit(split, viewer, profile) {
   toast('Split copied to Plan.');
 }
 
-export async function openMemberProfile(userId, { removeFriend } = {}) {
+// friendAction: for someone who isn't a friend, { label, run } (Add friend / Accept request / Request sent).
+export async function openMemberProfile(userId, { removeFriend, friendAction } = {}) {
   const viewer = account.user?.id;
   if (!viewer || !account.ready || !/^[0-9a-f-]{36}$/i.test(userId)) return;
   const removers = [];
@@ -152,6 +153,12 @@ export async function openMemberProfile(userId, { removeFriend } = {}) {
       actions: removeFriend ? [{ label: 'Remove friend', tone: 'ghost', onClick: close => {
         if (account.user?.id !== viewer) { close(); return; }
         close(); removeFriend();
+      } }] : friendAction ? [{ label: friendAction.label, tone: friendAction.tone || 'primary', onClick: async (close, sheet, button) => {
+        if (account.user?.id !== viewer || !friendAction.run) { close(); return; }
+        button.disabled = true;
+        const ok = await friendAction.run();
+        if (!sheet.isConnected) return;
+        if (ok && friendAction.done) { button.textContent = friendAction.done; } else button.disabled = false;
       } }] : [],
       onMount: (sheet, close) => {
         const body = sheet.querySelector('.sheet-body');

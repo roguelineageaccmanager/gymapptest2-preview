@@ -264,9 +264,10 @@ export function leaderboardRow(r, rank, score, board, activity, next) {
   const strengthScore = scoreFor(r, 'rank');
   const strengthRank = strengthScore == null ? null : rankFromScore(strengthScore);
   const strengthLabel = strengthRank ? rankText(strengthScore) : 'Unranked';
-  if(r.globalOnly)return html`<div class="row leaderboard-row global-rank-row"><span class="rank">${rank||'–'}</span><b>${r.username}</b><span class="leaderboard-strength">${rankBadge(strengthRank)}<span class="leaderboard-score">${strengthRank?strengthRank.name:'Unranked'}${strengthRank?html`<small>${strengthRank.lp} LP</small>`:''}</span></span></div>`;
+  // A private profile of someone who isn't a friend: a tap offers a friend request instead.
+  if(r.globalOnly)return html`<button type="button" class="row leaderboard-row global-rank-row" data-key="rank-${r.user_id}" data-stranger="${r.user_id}" data-name="${r.username}" aria-label="${r.username}: add friend"><span class="rank">${rank||'–'}</span><b>${r.username}${roleBadge(r.user_id)}</b><span class="leaderboard-strength">${rankBadge(strengthRank)}<span class="leaderboard-score">${strengthRank?strengthRank.name:'Unranked'}${strengthRank?html`<small>${strengthRank.lp} LP</small>`:''}</span></span></button>`;
   return html`
-    <button type="button" class="row leaderboard-row${strengthRank ? ' has-strength-rank' : ''}" data-position="${rank}" data-key="rank-${r.user_id}" data-view-profile="${r.user_id}" data-rank-color="${strengthRank?.color || 'var(--line)'}" aria-label="View ${r.username} profile · ${score == null ? 'Unranked' : scoreText(score, board)}">
+    <button type="button" class="row leaderboard-row${strengthRank ? ' has-strength-rank' : ''}" data-position="${rank}" data-key="rank-${r.user_id}" data-view-profile="${r.user_id}" data-name="${r.username}" data-rank-color="${strengthRank?.color || 'var(--line)'}" aria-label="View ${r.username} profile · ${score == null ? 'Unranked' : scoreText(score, board)}">
       <span class="rank" aria-label="${rank ? 'Rank ' + rank : 'Unranked'}" title="${rank ? 'Rank ' + rank : 'Unranked'}">${rank || '–'}</span>${presenceAvatar(r.username, 'md', r.user_id, status)}
       <span class="leaderboard-identity"><span class="row-main"><b>${r.username}${roleBadge(r.user_id)}</b>
         ${memberStatus(r.user_id, status, next)}</span></span>
@@ -337,11 +338,39 @@ export function initCrew() {
   initGymDates(page, { friends: () => crew.friendships?.friends || [] });
   on(page, 'click', '[data-view-profile]', (e, button) => {
     const userId = button.dataset.viewProfile;
-    const friend = crew.friendships?.friends.find(f => f.userId === userId);
-    openMemberProfile(userId, { removeFriend: friend ? () => {
-      const current = crew.friendships?.friends.find(f => f.userId === userId);
+    const f = crew.friendships || { friends: [], incoming: [], outgoing: [] };
+    const friend = f.friends.find(x => x.userId === userId);
+    const name = button.dataset.name || button.querySelector('b')?.firstChild?.textContent?.trim() || '';
+    // Not a friend yet (public profile): offer the request from the profile itself.
+    const incoming = f.incoming.find(x => x.userId === userId), outgoing = f.outgoing.find(x => x.userId === userId);
+    const friendAction = friend || userId === account.user?.id ? null
+      : incoming ? { label: 'Accept friend request', done: 'Friends', run: async () => { const ok = await act(incoming.id, () => social.acceptRequest(incoming.id), 'You are now friends.'); if (ok) refreshCrew(); return ok; } }
+      : outgoing ? { label: 'Friend request sent', tone: 'ghost' }
+      : name ? { label: 'Add friend', done: 'Request sent', run: async () => { const ok = await act('add', () => social.sendFriendRequest(name), 'Friend request sent to @' + name + '.'); if (ok) refreshCrew(); return ok; } } : null;
+    openMemberProfile(userId, { friendAction, removeFriend: friend ? () => {
+      const current = crew.friendships?.friends.find(x => x.userId === userId);
       if (current) return removeOrBlock(current.id, current.userId, current.username, 'friend');
     } : null });
+  });
+  // Someone on the leaderboard who isn't a friend yet: show who it is and offer a request.
+  on(page, 'click', '[data-stranger]', async (e, button) => {
+    const userId = button.dataset.stranger, name = button.dataset.name, uid = account.user?.id;
+    if (!uid) return;
+    const f = crew.friendships || { friends: [], incoming: [], outgoing: [] };
+    if (f.friends.some(x => x.userId === userId)) { openMemberProfile(userId); return; }
+    const incoming = f.incoming.find(x => x.userId === userId), outgoing = f.outgoing.find(x => x.userId === userId);
+    const text = incoming ? '@' + name + ' sent you a friend request. Accept it to see each other’s profiles, workouts and gym dates.'
+      : outgoing ? 'Your friend request to @' + name + ' is waiting for an answer.'
+      : '@' + name + ' keeps their profile private. Send a friend request to see each other’s profiles, workouts and gym dates.';
+    const action = incoming ? { label: 'Accept request', run: () => act(incoming.id, () => social.acceptRequest(incoming.id), 'You are now friends with @' + name + '.') }
+      : outgoing ? { label: 'Cancel request', tone: 'ghost', run: () => act(outgoing.id, () => social.removeFriendship(outgoing.id), 'Request cancelled.') }
+      : { label: 'Add friend', run: () => act('add', () => social.sendFriendRequest(name), 'Friend request sent to @' + name + '.') };
+    await openSheet({ title: '@' + name, className: 'stranger-sheet', body: html`<p class="muted">${text}</p>`,
+      actions: [{ label: action.label, tone: action.tone || 'primary', onClick: async close => {
+        close();
+        if (account.user?.id !== uid) return;
+        if (await action.run()) refreshCrew();
+      } }] });
   });
   on(page, 'click', '[data-crew-tab]', (e, b) => {
     if(!SECTIONS.some(([id])=>id===b.dataset.crewTab))return;

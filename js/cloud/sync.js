@@ -255,7 +255,7 @@ async function finishStart(user) {
 }
 
 async function readProfile(uid) {
-  const columns = ['id,username,display_name,share_weight,share_scores', 'id,username,share_weight,share_scores', 'id,username'];
+  const columns = ['id,username,display_name,share_weight,share_scores,public_profile', 'id,username,display_name,share_weight,share_scores', 'id,username,share_weight,share_scores', 'id,username'];
   for (const fields of columns) {
     const result = await supabase.from('profiles').select(fields).eq('id', uid).maybeSingle();
     if (!isMissingSchema(result.error) || fields === columns.at(-1)) return result;
@@ -949,6 +949,18 @@ export async function setShareWeight(on) {
   if (account.user?.id !== uid) return 'The account changed. Try again.';
   if (r.error) return isMissingSchema(r.error) ? 'This needs the latest database update.' : errorText(r.error);
   account.profile = { ...account.profile, share_weight: !!on };
+  emit('gym:account');
+  return '';
+}
+
+/** Public profile on: everyone signed in sees your stats, workouts, calendar and shared meals. Off: friends only. */
+export async function setPublicProfile(on) {
+  const uid = account.user?.id;
+  if (!uid) return 'Sign in first.';
+  const r = await supabase.from('profiles').update({ public_profile: !!on }).eq('id', uid);
+  if (account.user?.id !== uid) return 'The account changed. Try again.';
+  if (r.error) return isMissingSchema(r.error) ? 'This needs the latest database update.' : errorText(r.error);
+  account.profile = { ...account.profile, public_profile: !!on };
   emit('gym:account');
   return '';
 }

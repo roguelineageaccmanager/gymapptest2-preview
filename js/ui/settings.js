@@ -16,7 +16,7 @@ import { sessionKey, exerciseNames } from '../domain/logs.js';
 import { cloudConfigured } from '../cloud/client.js';
 import {
   account, signIn, signUp, resendConfirmation, resetPassword, verifyRecoveryCode, updatePassword, signOut, changeUsername, changeDisplayName, changeEmail,
-  deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData,
+  deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData, setPublicProfile,
 } from '../cloud/sync.js';
 import { shareTheme } from '../cloud/themes.js';
 import { THEME_SETS, cleanAppearance, cleanThemePresets, applyAppearance } from '../domain/appearance.js';
@@ -382,7 +382,8 @@ export function renderSettings() {
     ${account.user ? exerciseLeaderboardsCard() : ''}
     ${backupCard()}
     ${account.user ? html`<section class="card share-meals-card update-alerts-card" data-key="update-alerts"><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>Notifications</span></label><p class="muted small">${updateAlertsSupport().supported ? 'New versions of the app, and when friends plan to train.' : updateAlertsSupport().hint}</p></section>` : ''}
-    ${account.user ? html`<section class="card share-meals-card" data-key="share-meals"><label class="toggle"><input type="checkbox" data-share-meals${sharingMeals() ? raw(' checked') : ''}><span>Share meals with friends</span></label><p class="muted small">Friends can see what you ate on each day from your profile. Turning it off removes your shared meals.</p></section>` : ''}
+    ${account.user ? html`<section class="card share-meals-card" data-key="public-profile"><label class="toggle"><input type="checkbox" data-public-profile${account.profile?.public_profile !== false ? raw(' checked') : ''}><span>Public profile</span></label><p class="muted small">${account.profile?.public_profile !== false ? 'Everyone in the app can see your stats, workouts, calendar and shared meals.' : 'Only your friends can see your stats, workouts, calendar and shared meals.'}</p></section>` : ''}
+    ${account.user ? html`<section class="card share-meals-card" data-key="share-meals"><label class="toggle"><input type="checkbox" data-share-meals${sharingMeals() ? raw(' checked') : ''}><span>Share meals</span></label><p class="muted small">People who can see your profile can see what you ate each day. Turning it off removes your shared meals.</p></section>` : ''}
     ${foodBackupControls()}
     <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${androidUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${androidUpdateLink().url}" target="_blank" rel="noopener">${androidUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div></div>
     <button type="button" class="btn btn-soft btn-block" data-patch-notes data-key="patch-notes">Patch notes ${icons.chevron}</button>
@@ -569,7 +570,24 @@ export function initSettings() {
     const ok = await setSharingMeals(on);
     input.disabled = false;
     if (!ok) { input.checked = !on; toast('Could not change meal sharing. Check your connection.', { tone: 'error' }); return; }
-    toast(on ? 'Friends can now see your meals.' : 'Your meals are no longer shared.');
+    toast(on ? 'Your meals are shared on your profile.' : 'Your meals are no longer shared.');
+  });
+  on(page, 'change', '[data-public-profile]', async (event, input) => {
+    const on = input.checked;
+    input.disabled = true;
+    const problem = await setPublicProfile(on);
+    input.disabled = false;
+    if (problem) { input.checked = !on; toast(problem, { tone: 'error' }); return; }
+    toast(on ? 'Your profile is public.' : 'Only friends can see your profile now.');
+  });
+  // Tell each account once that profiles and meals became public (6 Dec 2026), with the way back.
+  listen('gym:account', () => {
+    const uid = account.user?.id;
+    if (!uid || !account.ready || !account.profile || readText('publicProfileNotice:' + uid)) return;
+    write('publicProfileNotice:' + uid, '1');
+    void openSheet({ title: 'Profiles are public now', body: html`<p>Everyone in the app can now see your stats, workouts, calendar and the meals you log. Friends still see your gym dates and online status.</p><p class="muted small">To keep it to friends only, turn off Public profile or Share meals in Settings.</p>`,
+      actions: [{ label: 'Open Settings', tone: 'ghost', value: 'settings' }, { label: 'OK', tone: 'primary', value: true }] })
+      .then(choice => { if (choice === 'settings') go('settings'); });
   });
   on(page, 'click', '[data-owner-tools]', () => { void openOwnerTools(); });
   on(page, 'click', '[data-account-settings]', openAccountSettings);

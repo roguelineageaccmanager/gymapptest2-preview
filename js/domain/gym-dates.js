@@ -36,9 +36,8 @@ export function quickStartTime(minutes, now = new Date()) {
 
 /** Returns an error message, or '' when the draft is valid. */
 export function validateDraft({ gym, startsAt, duration, note }, now = new Date()) {
-  const place = String(gym || '').trim();
-  if (!place) return 'Add the gym you are going to.';
-  if (place.length > 60) return 'Keep the gym name under 60 characters.';
+  // The gym's name is optional (everyone trains at the same place); old dates may have one.
+  if (String(gym || '').trim().length > 60) return 'Keep the gym name under 60 characters.';
   if (!(startsAt instanceof Date) || Number.isNaN(startsAt.getTime())) return 'Pick a start time.';
   if (startsAt < new Date(now.getTime() - 10 * 60000)) return 'That time has already passed.';
   if (startsAt > new Date(now.getTime() + MAX_DAYS_AHEAD * 86400000)) return 'Plan at most 60 days ahead.';
