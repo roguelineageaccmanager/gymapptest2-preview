@@ -2487,7 +2487,7 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 [data-key="appearance"] .customize-colors > .color-group:first-child { border-top: 0; }
 [data-key="appearance"] .color-group > summary { min-height: 50px; padding: 10px 0; font-size: 15px; }
 [data-key="appearance"] .color-group > .background-color-controls { padding: 0 0 8px 12px; border-left: 2px solid var(--divider); margin-bottom: 10px; }
-[data-key="appearance"] .reset-colors { justify-self: start; margin-top: 10px; }
+[data-key="appearance"] .reset-colors { justify-self: start; margin-top: 10px; color: var(--accent-text); }
 [data-key="appearance"] .accent-options { margin: 4px 0 0; border-top: 1px solid var(--divider); }
 [data-key="appearance"] .accent-options > summary { display: flex; justify-content: space-between; align-items: center; list-style: none; font-size: 15px; }
 [data-key="appearance"] .accent-options > summary::-webkit-details-marker { display: none; }
@@ -2528,9 +2528,10 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 
 /* While typing in a sheet it keeps its normal size and distance from the edges
    instead of shrinking to the space above the keyboard; the form scrolls instead. */
-.keyboard-open .sheet-backdrop { height: var(--full-height, 100dvh); padding-block: max(14px, var(--safe-t), var(--safe-b)); align-items: center; }
-.keyboard-open .sheet-backdrop .sheet { max-height: min(88dvh, calc(var(--full-height, 100dvh) - 28px)); }
-.keyboard-open .sheet-backdrop .sheet-body { padding-bottom: calc(var(--keyboard-height, 0px) + 12px); }
+/* Only the long food form does this; short dialogs move above the keyboard so their button stays visible. */
+.keyboard-open .sheet-backdrop:has(.food-sheet) { height: var(--full-height, 100dvh); padding-block: max(14px, var(--safe-t), var(--safe-b)); align-items: center; }
+.keyboard-open .sheet-backdrop .food-sheet { max-height: min(88dvh, calc(var(--full-height, 100dvh) - 28px)); }
+.keyboard-open .sheet-backdrop .food-sheet .sheet-body { padding-bottom: calc(var(--keyboard-height, 0px) + 12px); }
 
 /* Sliders: thick rounded track that fills with the selected color, and a large thumb. */
 input[type=range] {
@@ -2628,7 +2629,7 @@ input[type=range].cp-hue::-webkit-slider-thumb { margin-top: -6px; border-color:
 
 /* Customize appearance blends into the page: faint panels, see-through tiles and
    buttons, and no white divider lines (spacing separates the rows instead). */
-[data-key="appearance"] > .theme-section {
+:root:not([data-no-backgrounds]):not([data-glass-surfaces]) [data-key="appearance"] > .theme-section {
   background: color-mix(in srgb, var(--surface) 38%, transparent);
   border: 1px solid color-mix(in srgb, var(--text) 5%, transparent);
   box-shadow: none;
@@ -2786,3 +2787,6 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 }
 /* Calendar emblem glows in its rank color. */
 .cal-cell.ranked .rank-emblem.cal { filter: drop-shadow(0 0 3px var(--rank-color)) drop-shadow(0 0 6px color-mix(in srgb, var(--rank-color) 60%, transparent)); }
+/* Rows in the food sheet keep their own height when the form is taller than the sheet
+   (a scroll box such as the search results would otherwise shrink to nothing). */
+.food-sheet .sheet-body { grid-auto-rows: max-content; align-content: start; }

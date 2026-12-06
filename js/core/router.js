@@ -387,7 +387,7 @@ function setupSwipe() {
     // Accept a long drag, or a short quick flick in the same direction.
     const first=samples[0],last=samples[samples.length-1];
     const speed=first&&last&&last[1]>first[1]?(last[0]-first[0])/(last[1]-first[1]):0; // px per ms
-    const flick=Math.abs(speed)>.35&&Math.sign(speed)===Math.sign(dx)&&Math.abs(dx)>24;
+    const flick=Math.abs(speed)>.35&&Math.sign(speed)===Math.sign(dx)&&Math.abs(dx)>44; // a nudge under ~44px never changes tabs
     const reversed=Math.abs(speed)>.35&&Math.sign(speed)!==Math.sign(dx);
     const accepted=!cancel&&preview&&!reversed&&(flick||Math.abs(dx)>Math.min(96,Math.max(64,width*.2)));
     const destination=accepted?preview.name:null;

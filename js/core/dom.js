@@ -363,6 +363,8 @@ export function toast(message, options = {}) {
     toastLayoutObserver ||= new ResizeObserver(positionTopToast);
     document.querySelectorAll('#updateBanner, #session .session-top').forEach(element => toastLayoutObserver.observe(element));
   }
+  // The update pill pops in from slightly higher; measure again once it has settled.
+  $('updateBanner')?.addEventListener('animationend', positionTopToast, { once: true });
   shown++;
   const duration = tone === 'error' ? Math.max(ms, 6000) : action ? Math.max(ms, 10000) : ms;
   if (tone === 'error') errorUntil = Date.now() + duration;
