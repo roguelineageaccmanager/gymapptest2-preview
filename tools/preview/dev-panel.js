@@ -176,3 +176,29 @@ fab.type = 'button'; fab.className = 'dev-fab'; fab.textContent = 'Test';
 fab.setAttribute('aria-label', 'Preview tools');
 fab.addEventListener('click', openPanel);
 document.body.append(fab);
+
+// The preview keeps the same app version between publishes, so the app's own
+// update pill never appears for it. Here a new preview build is offered as
+// soon as it has downloaded, and "Load it" switches to it right away.
+(async () => {
+  const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
+  if (!reg) return;
+  let offered = false;
+  const offer = (sw) => {
+    if (!sw || offered || !navigator.serviceWorker.controller) return;
+    offered = true;
+    toast('A newer preview is ready.', { tone: 'accent', ms: 15000, action: { label: 'Load it', onClick: () => {
+      navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+      sw.postMessage('skip-waiting');
+      setTimeout(() => location.reload(), 3000);
+    } } });
+  };
+  const watch = (sw) => sw?.addEventListener('statechange', () => { if (sw.state === 'installed') offer(sw); });
+  if (reg.waiting) offer(reg.waiting);
+  watch(reg.installing);
+  reg.addEventListener('updatefound', () => watch(reg.installing));
+  const check = () => reg.update().catch(() => {});
+  check();
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+})();
