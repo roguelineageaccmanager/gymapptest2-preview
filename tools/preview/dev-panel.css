@@ -1,0 +1,10 @@
+/* Preview-only test tools (see dev-panel.js). */
+.dev-fab { position: fixed; left: 10px; bottom: calc(96px + var(--safe-b, 0px)); z-index: 60; padding: 6px 12px; border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 70%, transparent); background: color-mix(in srgb, var(--surface) 85%, transparent);
+  color: var(--accent-text, var(--accent)); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  box-shadow: 0 6px 18px #0005; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dev-panel-sheet .sheet-body { display: grid; gap: 14px; }
+.dev-group h3 { margin: 0 0 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.dev-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.dev-buttons .btn { min-height: 40px; }
+body.session-open .dev-fab { display: none; }
