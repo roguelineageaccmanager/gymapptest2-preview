@@ -92,7 +92,9 @@ export async function openTutorial() {
     root.classList.add('moving');
     if (!first) await wait(200);
     if (ticket !== showing) return;
-    if (document.querySelector('.page.active')?.id !== 'page-' + step.page) { go(step.page); await wait(380); }
+    // Changing tab: a soft dark blur covers the screen so the page slide underneath isn't seen.
+    const switching = document.querySelector('.page.active')?.id !== 'page-' + step.page;
+    if (switching) { root.classList.add('switching'); await wait(220); if (ticket !== showing) return; go(step.page); await wait(400); }
     if (step.before) { step.before(); await wait(200); }
     if (ticket !== showing) return;
     target = step.target ? document.querySelector(step.target) : null;
@@ -108,7 +110,7 @@ export async function openTutorial() {
     [...dots.children].forEach((dot, i) => dot.classList.toggle('on', i === at));
     place();
     root.classList.add('ready');
-    requestAnimationFrame(() => { if (ticket === showing) root.classList.remove('moving'); });
+    requestAnimationFrame(() => { if (ticket === showing) root.classList.remove('moving', 'switching'); });
     next.focus({ preventScroll: true });
   };
 

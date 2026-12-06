@@ -70,7 +70,9 @@ function refreshCrew() {
     if (!f.error) {
       const known = new Set(crew.friendships?.incoming.map(request => request.id));
       const incoming = f.data.incoming.filter(request => !known.has(request.id));
+      const test = crew.friendships?.incoming.find(r => r.id === 'preview-request'); // preview test tools
       crew.friendships = f.data;
+      if (test && !f.data.incoming.some(r => r.id === test.id)) f.data.incoming.unshift(test);
       if (incoming.length === 1) toast('Friend request from @' + incoming[0].username);
       else if (incoming.length > 1) toast(incoming.length + ' new friend requests');
     }
@@ -123,6 +125,15 @@ function clearCrew() {
   leaderboardOwner = null;
   Object.assign(crew, { tab: 'ranking', friendships: null, nextWorkouts: [], leaderboard: null, shared: null, sharedThemes: null, error: '', loadedFor: null });
   updateBadge();
+}
+
+/** Preview test tools only: shows a pretend friend request (nothing is sent). */
+export function previewFriendRequest() {
+  crew.friendships ||= { incoming: [], outgoing: [], friends: [] };
+  if (!crew.friendships.incoming.some(r => r.id === 'preview-request')) crew.friendships.incoming.unshift({ id: 'preview-request', username: 'alex', userId: '' });
+  updateBadge();
+  toast('Friend request from @alex', { action: { label: 'See', onClick: () => { crew.tab = 'friends'; if (currentPage() === 'crew') renderCrew(); else go('crew'); } } });
+  return !!account.user;
 }
 
 function updateBadge() {
@@ -389,6 +400,12 @@ export function initCrew() {
     if (pending.has('add')) toast('@' + key + ' is sent next, after the request on its way.');
     const uid = account.user?.id, later = toastLater();
     addQueue = addQueue.then(() => sendRequest(name, uid, later)).catch(() => {});
+  });
+  // A pretend request from the preview test tools is handled here, never sent.
+  on(page, 'click', '[data-accept="preview-request"], [data-decline="preview-request"]', (e, b) => {
+    e.stopImmediatePropagation();
+    crew.friendships.incoming = crew.friendships.incoming.filter(r => r.id !== 'preview-request');
+    updateBadge(); renderCrew(); toast(b.dataset.accept ? 'You are now friends. (Test request, nothing was sent.)' : 'Request declined. (Test request.)');
   });
   on(page, 'click', '[data-accept]', async (e, b) => { if (await act(b.dataset.accept, () => social.acceptRequest(b.dataset.accept), 'You are now friends.')) refreshCrew(); });
   on(page, 'click', '[data-decline]', (e, b) => removeOrBlock(b.dataset.decline, b.dataset.user, b.dataset.name, 'request'));

@@ -3068,3 +3068,10 @@ html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-
    it only fades and rises when it comes back. */
 .coach.moving .coach-card { transition: opacity .18s ease, transform .2s ease; }
 .coach-card { transition: opacity .24s ease, transform .32s cubic-bezier(.22, 1, .36, 1); }
+
+/* Tour changing tabs: a soft dark blur hides the page sliding underneath. */
+.coach::before { content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: opacity .22s ease; }
+.coach.switching::before { opacity: 1; }
+.coach-card { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .coach::before { transition: none; } }

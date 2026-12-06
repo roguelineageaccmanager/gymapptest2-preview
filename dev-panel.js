@@ -11,6 +11,7 @@ import { openTutorial } from './js/ui/tutorial.js';
 import { setEveningReminder } from './js/ui/diet.js';
 import { go } from './js/core/router.js';
 import { openAnnouncements } from './js/ui/announcements.js';
+import { previewFriendRequest } from './js/ui/crew.js';
 
 const signedIn = () => { try { return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.endsWith('-auth-token')); } catch { return false; } };
 const id = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -97,10 +98,10 @@ const ACTIONS = {
     write('restDays:' + 'guest', []); savePlan(); go('plan');
   },
   toast: () => toast('New PR · Bench press · 82.5 kg', { tone: 'accent' }),
+  // A pretend request from @alex: badge on Friends, the toast, and (signed in) the
+  // request card with Accept / Decline in Friends → Friends. Nothing is sent.
   friendRequest() {
-    const badge = document.querySelector('.nav-btn[data-page="crew"] .badge');
-    if (badge) { badge.textContent = '1'; badge.hidden = false; }
-    toast('Friend request from @alex');
+    if (!previewFriendRequest()) setTimeout(() => toast('Sign in to see the request card in Friends; the badge and toast work signed out too.'), 2500);
   },
   friendDot() { document.querySelector('.nav-btn[data-page="crew"]')?.classList.add('has-news'); toast('The Friends button now shows an unread dot.'); },
   gymDate: () => toast('@alex invited you to a gym date · Tue 18:00', { action: { label: 'See', onClick: () => go('crew') } }),
