@@ -2926,7 +2926,7 @@ html:root #toast.has-action { padding-right: 8px; }
 html:root #toast.show { transform: translate(-50%, 0) scale(1); transition: opacity .16s ease, transform .26s cubic-bezier(.2, 1.2, .4, 1); }
 #toast .toast-symbol, #toast[data-tone] .toast-symbol { flex: 0 0 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 900;
   background: var(--accent); color: var(--accent-ink, #fff); box-shadow: none; }
-#toast .toast-symbol::before, #toast[data-tone] .toast-symbol::before { content: "✓"; }
+#toast .toast-symbol::before, #toast[data-tone] .toast-symbol::before { content: "◆"; }
 #toast[data-tone="error"] .toast-symbol { background: var(--danger); color: #fff; }
 #toast[data-tone="error"] .toast-symbol::before { content: "!"; }
 html:root #toast[data-tone="error"] { border-color: color-mix(in srgb, var(--danger) 35%, var(--line-strong)); background: color-mix(in srgb, var(--danger) 6%, var(--surface)); }
