@@ -2997,3 +2997,15 @@ html:root[data-no-backgrounds] #toast .toast-action { background: var(--selected
 /* Tour: a hidden button really disappears (Back on the first step). */
 .coach-actions [hidden] { display: none !important; }
 .coach-text { max-height: 40vh; overflow-y: auto; }
+
+/* Appearance settings sit straight on the sheet: no second panel behind them. */
+html:root [data-key="appearance"] > .theme-section { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 4px 0; }
+
+/* Update pill: floats at the very top like a toast and stays above it (toasts
+   line up underneath). A little taller than before. */
+html:root .update-banner { position: fixed; top: calc(var(--view-top, 0px) + var(--safe-t, 0px) + 12px); left: 50%; translate: -50% 0; z-index: 95;
+  width: max-content; max-width: min(440px, calc(100% - 2 * var(--float-gutter, 16px))); min-height: 58px; margin: 0;
+  padding: 8px 8px 8px 18px; gap: 12px; border-radius: 999px; font-size: 15px;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 28px #0005; }
+html:root .update-banner .update-chip { display: grid; place-items: center; min-height: 42px; padding: 0 16px; font-size: 14px; }
+html:root .update-banner[hidden] { display: none; }
