@@ -2823,17 +2823,14 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .day-macros { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 2px 0 10px; font-size: 12px; color: var(--muted); }
 .day-macros b { color: var(--text); font-variant-numeric: tabular-nums; }
 
-/* Plan: small pop-out bubbles on anything that still needs a choice, and a dot on the Plan tab. */
-:is(.week-slot, .routine, .plan-exercise-open):has(> .attn-pop) { position: relative; overflow: visible; }
-.attn-pop { position: absolute; top: 0; right: 10px; z-index: 2; transform: translateY(-50%); padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 750; line-height: 1.2; white-space: nowrap; pointer-events: none;
-  background: var(--accent); color: var(--accent-ink, #fff); box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 40%, transparent);
-  animation: attn-pop .5s var(--ease) both; }
-.plan-week:has(.attn-pop), .routine-list:has(.attn-pop) { overflow: visible; }
+/* Plan: a small "!" dot next to anything that still needs a choice, and a dot on the Plan tab. */
+.attn-pop { flex: none; align-self: center; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink, #fff); font-size: 11px; font-weight: 900; line-height: 1;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); animation: attn-pop .5s var(--ease) both; }
+@keyframes attn-pop { 0% { opacity: 0; transform: scale(.4); } 60% { transform: scale(1.15); } 100% { opacity: 1; transform: none; } }
+.attn-pop + .chev { margin-left: 8px; }
 .week-slot.unset b.muted { color: var(--accent-text, var(--accent)); opacity: 1; }
-@keyframes attn-pop { 0% { opacity: 0; transform: translateY(-50%) scale(.6); } 60% { transform: translateY(-50%) scale(1.08); } 100% { opacity: 1; transform: translateY(-50%); } }
-.week-slot.unset .row-day { color: var(--accent-text, var(--accent)); }
 .nav-btn.needs-attention { position: relative; }
-.nav-btn.needs-attention::after { content: ''; position: absolute; top: 6px; right: calc(50% - 16px); width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 2px var(--nav-bg, var(--surface)); }
+.nav-btn.needs-attention::after { content: ''; position: absolute; top: 5px; left: calc(50% + 7px); width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.nav-btn.needs-attention.active::after { background: var(--accent-ink, #fff); }
 @media (prefers-reduced-motion: reduce) { .attn-pop { animation: none; } }
-.plan-week:has(.attn-pop) { padding-top: 16px; }
