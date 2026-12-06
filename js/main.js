@@ -23,6 +23,7 @@ import { initTheme, applyTheme } from './ui/theme.js';
 import { initKeyboard } from './ui/keyboard.js';
 import { initSliders } from './ui/sliders.js';
 import { initColorPicker } from './ui/color-picker.js';
+import { maybeShowTutorial } from './ui/tutorial.js';
 
 loadState();
 initTheme();
@@ -184,4 +185,5 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   if (!ls) return;
   ls.classList.add('gone');
   setTimeout(() => ls.remove(), 400);
+  maybeShowTutorial();
 }));

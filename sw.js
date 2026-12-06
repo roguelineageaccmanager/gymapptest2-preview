@@ -3,7 +3,7 @@
 // "Install update" in Settings (the page sends 'skip-waiting').
 const VERSION = '5.0.3';
 // Hash of the cached files (tools/sw-hash.mjs), so every change re-caches.
-const BUILD = 'ad1a45861b15';
+const BUILD = '6fb4207f8327';
 const CACHE = 'tracker-' + VERSION + '-' + BUILD;
 // Chat push delivery is retired in this client.
 
@@ -112,6 +112,7 @@ const FILES = [
   'js/ui/keyboard.js',
   'js/ui/sliders.js',
   'js/ui/color-picker.js',
+  'js/ui/tutorial.js',
   'js/ui/owner-tools.js',
   'js/cloud/owner.js',
   'js/ui/sheet.js',

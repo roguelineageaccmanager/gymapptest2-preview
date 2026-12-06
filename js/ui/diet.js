@@ -173,6 +173,21 @@ export function foodBackupControls() {
     <div class="btn-row">${button('json','Export JSON')} ${button('csv','Export CSV')} ${button('import','Import diary')}</div>
     <input type="file" accept=".json,.csv,application/json,text/csv" data-diet-import hidden></details>`;
 }
+/** Today's calories and water against their goals, for the Today screen. */
+export function todayFuel() {
+  const date = ymd(), rows = diary().filter(row => row.date === date);
+  const water = waterEntries().filter(entry => entry.date === date).reduce((sum, entry) => sum + entry.ml, 0);
+  const open = checklist().filter(item => !item.days.includes(date));
+  return { kcal: Math.round(total(rows, 'kcal')), kcalGoal: (read(goalKey(), {}) || {}).kcal || 0, water, waterGoal: waterGoal(),
+    checklistOpen: open.map(item => item.label), checklistTotal: checklist().length, tracksWater: waterEntries().length > 0 };
+}
+const reminderKey = () => key() + ':evening-reminder';
+/** Time ("HH:MM") after which Today shows the evening check-in, or '' when turned off. Default 20:00. */
+export const eveningReminder = () => { const v = read(reminderKey(), '20:00'); return v === '' || /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : '20:00'; };
+export const setEveningReminder = value => write(reminderKey(), value);
+/** Opens Meals on today's date at the given section the next time it renders. */
+export function showDietSection(name) { if (sections.includes(name)) { owner = key(); section = name; selected = null; } }
+
 export function renderDiet() {
   if (owner !== key()) { owner=key();selected=null;section='Overview'; }
   if(read(key()+':schema',0)!==2){

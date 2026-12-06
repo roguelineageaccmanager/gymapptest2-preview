@@ -16,6 +16,7 @@ import { openSession } from './session.js';
 import { openSheet, confirmDialog, promptDialog } from './sheet.js';
 import { icons } from './icons.js';
 import { chooseOption } from './choice.js';
+import { rankBadge } from './strength.js';
 import { foodOn, foodDays, foodKcal } from './diet.js';
 import { strengthStats, rankFromScore } from '../domain/ranks.js';
 
@@ -60,7 +61,7 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
     const stop = chosen[month] ? ds === chosen[month] : ds === today || (d === 1 && !today.startsWith(month));
-    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${rank ? html`<span class="cal-rank" aria-hidden="true">${rankShort(rank)}</span>` : badges ? html`<span class="cal-workout-badge" aria-hidden="true">${badges}</span>` : ''}<span class="cal-num" aria-hidden="true">${d}</span><span class="cal-tag" aria-hidden="true">${tag}</span>${food ? html`<i class="cal-food" aria-hidden="true"></i>` : ''}</button>`);
+    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${rank ? rankBadge(rank, 'cal') : badges ? html`<span class="cal-workout-badge" aria-hidden="true">${badges}</span>` : ''}<span class="cal-num" aria-hidden="true">${d}</span>${rank ? html`<span class="cal-rank" aria-hidden="true">${rankShort(rank)}</span>` : html`<span class="cal-tag" aria-hidden="true">${tag}</span>`}${food ? html`<i class="cal-food" aria-hidden="true"></i>` : ''}</button>`);
   }
   return html`<section class="cal-month" data-month="${y}-${m}" data-key="month-${y}-${m}">
     <header class="cal-month-head"><h2>${MONTHS[m]} ${y}</h2><small>${count ? count + (count === 1 ? ' workout · ' : ' workouts · ') + fmtDuration(seconds) : ''}</small></header>
@@ -69,8 +70,8 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
 }
 
 // Tier name only (no division) so it fits in a day square.
-const RANK_SHORT = { platinum: 'Plat', emerald: 'Emrld', diamond: 'Dia', grandmaster: 'GM', challenger: 'Chall' };
-const rankShort = rank => RANK_SHORT[rank.id] || rank.tierName || rank.name;
+const RANK_SHORT = { platinum: 'Plat', grandmaster: 'GM', challenger: 'Chall' };
+const rankShort = rank => (RANK_SHORT[rank.id] || rank.tierName || rank.name) + (rank.division ? ' ' + rank.division : '');
 
 function shortTime(sec) {
   const m = Math.round(sec / 60);
@@ -120,7 +121,7 @@ export function calendarPanel() {
 }
 
 export function paintCalendar(root) {
-  root.querySelectorAll('.cal-cell[data-rank-color]').forEach(cell => cell.style.setProperty('--rank-color', cell.dataset.rankColor));
+  root.querySelectorAll('[data-calendar-panel] [data-rank-color]').forEach(cell => cell.style.setProperty('--rank-color', cell.dataset.rankColor));
   root.querySelectorAll('[data-year-weeks]').forEach(row => {
     const columns = Number(row.dataset.yearWeeks);
     row.style.setProperty('--year-weeks', columns);
@@ -171,7 +172,7 @@ function mealsEaten(food) {
 
 function rankLine(ds) {
   const rank = dayRanks().get(ds);
-  return rank ? html`<p class="day-rank" data-rank-color="${rank.color}"><i aria-hidden="true"></i>Rank after this day: <b>${rank.name}</b></p>` : '';
+  return rank ? html`<p class="day-rank" data-rank-color="${rank.color}">${rankBadge(rank, 'mini')}<span>Rank after this day<b>${rank.name}</b></span></p>` : '';
 }
 const paintDayRank = sheet => sheet.querySelectorAll('[data-rank-color]').forEach(node => node.style.setProperty('--rank-color', node.dataset.rankColor));
 

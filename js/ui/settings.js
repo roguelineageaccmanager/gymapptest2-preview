@@ -27,6 +27,7 @@ import { applyTheme, currentTheme, fullVisualEffects, setVisualEffects, usesGlas
 import { androidUpdateLink, updateOffer, installLatestUpdate } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
+import { openTutorial } from './tutorial.js';
 import { isAppOwner, loadOwnerRole } from '../cloud/owner.js';
 import { openOwnerTools } from './owner-tools.js';
 
@@ -382,7 +383,8 @@ export function renderSettings() {
     ${backupCard()}
     ${foodBackupControls()}
     <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${androidUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${androidUpdateLink().url}" target="_blank" rel="noopener">${androidUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div></div>
-    <button type="button" class="btn btn-soft btn-block" data-patch-notes data-key="patch-notes">Patch notes ${icons.chevron}</button>`);
+    <button type="button" class="btn btn-soft btn-block" data-patch-notes data-key="patch-notes">Patch notes ${icons.chevron}</button>
+    <button type="button" class="btn btn-ghost btn-block" data-show-tutorial data-key="tutorial">Show the app tour</button>`);
   // Color dots as they are shown in this theme (set through the CSS object model; inline styles are blocked).
   const shown = currentTheme().shown;
   $('page-settings').querySelectorAll('[data-swatch]').forEach((el) => { el.style.setProperty('background', themeColors({ preset: el.dataset.swatch }, shown).accent); });
@@ -549,6 +551,7 @@ export function initSettings() {
     applyTheme();
   });
   on(page, 'click', '[data-patch-notes]', showPatchNotes);
+  on(page, 'click', '[data-show-tutorial]', () => openTutorial());
   on(page, 'click', '[data-owner-tools]', () => { void openOwnerTools(); });
   on(page, 'click', '[data-account-settings]', openAccountSettings);
   on(page, 'click', '[data-edit-names]', editNames);
