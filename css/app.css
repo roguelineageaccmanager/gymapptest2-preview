@@ -2763,3 +2763,9 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .evening-card li button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 4px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
 .evening-card li + li { border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
 .evening-card li .icon { width: 16px; height: 16px; color: var(--muted); flex: none; }
+
+/* Before a workout starts, "Start workout" is a filled accent button so it stands out from the exercises behind it. */
+#session .session-footer:has(#sessionCancel[hidden]) { background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: 0 8px 26px #0005; }
+#session .session-footer:has(#sessionCancel[hidden]) #sessionMain { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
+#page-today .hero-card.done .hero-rank { grid-column: 1; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 700; color: var(--rank-color, var(--text)); }
+#page-today .hero-rank .rank-emblem.cal { width: 18px; height: 20px; margin: 0; }

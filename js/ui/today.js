@@ -7,7 +7,8 @@ import { state, restImage } from '../state.js';
 import { workoutSummary, workoutBadge, scheduleOn, displaySets, estimateMinutes } from '../domain/plan.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import { openSession, getActive } from './session.js';
-import { pickWorkout, openDay } from './calendar.js';
+import { pickWorkout, openDay, rankOn } from './calendar.js';
+import { rankBadge } from './strength.js';
 import { icons } from './icons.js';
 import { sessionKey, workingSetProgress } from '../domain/logs.js';
 import { refreshCalendarData } from '../cloud/sync.js';
@@ -65,6 +66,7 @@ function hero() {
     return html`<section class="card hero-card done" data-key="hero">
       <p class="eyebrow">${icons.check} Workout saved</p>
       <h2 class="hero-title">${session.day}</h2>
+      ${rankOn(today) ? html`<p class="hero-rank" data-rank-color="${rankOn(today).color}">${rankBadge(rankOn(today), 'cal')}<span>${rankOn(today).name}</span></p>` : ''}
       <p class="hero-meta">${[session.duration ? fmtClock(session.duration) : '', exercises + (exercises === 1 ? ' exercise' : ' exercises'), sets + (sets === 1 ? ' completed set' : ' completed sets'), partial ? partial + ' one-sided' : ''].filter(Boolean).join(' · ')}</p>
       <div class="btn-row"><button type="button" class="btn btn-soft" data-start="${session.day}" data-session-key="${sessionKey(today, session)}" data-key="hero-action">View or edit</button>
         ${name && name !== session.day && state.workouts[name]?.length ? html`<button type="button" class="btn btn-primary" id="startToday" data-start="${name}">View ${name}</button>` : ''}</div></section>`;
@@ -179,6 +181,7 @@ export function renderToday() {
     ${eveningCheck()}
     ${fuel()}
     ${Object.keys(state.workouts).length ? html`<h2 class="sr-only" data-key="up-title">Coming up</h2>${upcoming()}` : ''}`);
+  $('page-today').querySelectorAll('.hero-rank [data-rank-color], .hero-rank[data-rank-color]').forEach(node => node.style.setProperty('--rank-color', node.dataset.rankColor));
 }
 
 export function initToday() {

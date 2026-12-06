@@ -170,6 +170,9 @@ function mealsEaten(food) {
       <ul>${rows.map(row => html`<li><span>${row.name}</span><small>${portionText(row)} · ${Math.round(row.kcal * row.portions)} kcal</small></li>`)}</ul></div>`; })}</section>`;
 }
 
+/** Overall rank after a trained day, or null. */
+export const rankOn = ds => dayRanks().get(ds) || null;
+
 function rankLine(ds) {
   const rank = dayRanks().get(ds);
   return rank ? html`<p class="day-rank" data-rank-color="${rank.color}">${rankBadge(rank, 'mini')}<span>Rank after this day<b>${rank.name}</b></span></p>` : '';
