@@ -1,6 +1,6 @@
 import { addableMovements, canAddExercise, chooseMovementVersion, defaultExerciseSetup, recentExerciseEntries } from './exercise-picker.js';
 import { hasExplicitEquipment, movementFor, pickerMovement, equipmentOptions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
-import { ATTACHMENTS, needsAttachment, attachmentOptions, attachmentFor, attachmentLabel, attachmentHint, GRIPS, gripOptions, gripFor, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentArms, needsAttachment, attachmentOptions, attachmentFor, attachmentLabel, attachmentHint, GRIPS, gripOptions, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
 import { dayUnset, setRestDay, missingAttachments, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
@@ -64,6 +64,13 @@ function weekView() {
       <button type="button" class="routine rest-alert-option" data-edit-rest-sound data-key="rest-sound"><span class="row-main"><b>Rest alert</b><small>${restSound(state.settings.restSound).name}</small></span><span class="chev">${icons.chevron}</span></button>
     </section>
     ${sharedRoutinesPanel()}`;
+}
+
+// A one-arm exercise can't keep a bar, and a two-arm one can't keep a single
+// handle or cuff: clear it so the Plan reminder asks for a fitting one.
+function dropMismatchedAttachment(ex) {
+  const arms = ex.attachment ? attachmentArms(ex.name, ex.attachment) : null;
+  if ((arms === 'one' && !ex.unilateral) || (arms === 'two' && ex.unilateral) || (ex.attachment && !attachmentFor(ex.name, ex.attachment))) delete ex.attachment;
 }
 
 function executionControl(e) {
@@ -405,6 +412,14 @@ function enableDragReorder(page) {
 }
 
 export function initPlan() {
+  // Mouse wheels scroll the sideways Favorites and recent row (touch already swipes it).
+  document.addEventListener('wheel', (event) => {
+    const row = event.target.closest?.('.library-shortcuts');
+    if (!row || Math.abs(event.deltaX) > Math.abs(event.deltaY) || row.scrollWidth <= row.clientWidth) return;
+    const before = row.scrollLeft;
+    row.scrollBy({ left: event.deltaY, behavior: 'auto' });
+    if (row.scrollLeft !== before) event.preventDefault();
+  }, { passive: false });
   listen('gym:edit-running-plan', ({detail: name}) => {
     go('plan');
     if (name && Object.hasOwn(state.workouts, name)) openEditor(name);
@@ -539,16 +554,19 @@ export function initPlan() {
         const value=await chooseOption({trigger:button,title:'Attachment',selected:ex.attachment||'none',options:attachmentOptions(ex.name).map(value=>({value,label:ATTACHMENTS[value],description:attachmentHint(ex,value)}))});
         if(!value)return;
         const family = exerciseFamily(ex.name);
-        if (family?.name === 'Cable Curl' && ['handle','bar','handles','ezbar'].includes(value)){
-          const one=value==='handle';
+        // One-hand attachments (D-handle, cuffs, cable strap) mean the one-arm version;
+        // bars and double handles mean both arms.
+        const arms = attachmentArms(ex.name, value), wantOne = arms ? arms === 'one' : !!ex.unilateral;
+        if (family?.name === 'Cable Curl' && arms){
+          const one=wantOne;
           result={exercise:{...ex,name:'Cable Curl',unilateral:one,sides:one?'both':undefined,sets:displaySets(ex)*(one?2:1),attachment:value}};
           if(ex.warmupSets)result.exercise.warmupSets=Math.ceil(ex.warmupSets/(ex.unilateral?2:1))*(one?2:1);
           if(l.some(item=>item!==ex && item.name==='Cable Curl')){toast('Cable Curl is already in this routine.');return;}
         }else{
-        const single = value === 'handle' && !ex.unilateral && family?.variants.find(v => v.unilateral && family.limb === 'arm');
-        result = single ? changeExerciseVariant(ex, single.name, l) : {exercise: {...ex}};
-        if (!single && (value === 'handle' || (/^(Cable Wrist (Flexion|Extension)|Reverse Cable Bicep Curls)$/i.test(ex.name) && ['bar','ezbar'].includes(value)))) {
-          const oneArm = value === 'handle';
+        const variant = wantOne !== !!ex.unilateral && family?.variants.find(v => !!v.unilateral === wantOne);
+        result = variant ? changeExerciseVariant(ex, variant.name, l) : {exercise: {...ex}};
+        if (!variant && arms) {
+          const oneArm = wantOne;
           const multiplier = oneArm ? 2 : 1;
           if (oneArm !== !!ex.unilateral) {
             result.exercise.unilateral = oneArm;
@@ -595,6 +613,7 @@ export function initPlan() {
       if (current.i < 0 || JSON.stringify(current.l[current.i]) !== snapshot) { toast('Exercise changed. Choose its version again.'); return; }
       const result = changeExerciseVariant(current.l[current.i], chosen, current.l);
       if(result.exercise && family.name==='Cable Curl')result.exercise.name=ex.name;
+      if(result.exercise)dropMismatchedAttachment(result.exercise);
       if (result.error) { toast(result.error); return; }
       const top = button.getBoundingClientRect().top;
       current.l[current.i] = result.exercise;
@@ -662,6 +681,7 @@ export function initPlan() {
       if (ex.warmupSets) ex.warmupSets = input.checked ? Math.min(12,ex.warmupSets * 2) : Math.max(1,Math.round(ex.warmupSets / 2));
       ex.unilateral = input.checked;
       if (input.checked) ex.sides = 'both'; else delete ex.sides;
+      dropMismatchedAttachment(ex);
     } else if (field === 'target') ex.target = withUnit(input.value, measurement(ex));
     else if (field === 'warmup') ex.warmupSets = input.checked ? (ex.unilateral ? 2 : 1) : 0;
     else ex[field] = input.value.trim().slice(0, field === 'note' ? 200 : 20);

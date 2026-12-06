@@ -30,7 +30,35 @@ const cableSetups = new Map([
  ['standing cable lift', ['handle','rope']],
 ]);
 const cableExercises = new Set(CATALOG.filter(entry=>entry.equipment==='cable').map(entry=>exerciseId(entry.name)));
+// How many hands an attachment means. One-hand attachments (a single D-handle,
+// wrist/forearm/upper-arm cuff, cable strap) make a one-arm exercise; bars, double
+// handles and lat/neutral bars need both hands. Movements that use two cables at
+// once (flyes, crossovers, raises) or hold one attachment with both hands (Pallof,
+// chops, crunches, pull-throughs) don't change with the attachment.
+const ONE_HAND=new Set(['handle','cuff','strap','forearmcuff','upperarmcuff']);
+const TWO_HAND=new Set(['handles','bar','ezbar','vbar','latbar','neutralhandle','widehandle']);
+const unilateralIds=new Set(CATALOG.filter(entry=>entry.unilateral).map(entry=>exerciseId(entry.name)));
+const singleLimb=name=>unilateralIds.has(exerciseId(name))||/\b(?:single|one)[- ]?(?:arm|leg)\b|shotgun row/i.test(name);
+const twoCables=name=>/crossover|iron cross|\bfly|flye|lateral raise|rear.delt|side lateral|y.raise/i.test(name);
+const bothHandsOnOne=name=>/pallof|judo flip|russian twist|cable lift|wood ?chop|crunch|side bend|pull.through|deadlift|shrug|\brdl\b/i.test(name);
+const legMovement=name=>/kickback|hip|abduct|adduct|\bleg\b|glute/i.test(name);
+
+/** 'one' (one arm), 'two' (both arms) or null when the attachment doesn't decide it. */
+export function attachmentArms(name,value){
+ if(bothHandsOnOne(name))return null;
+ if(TWO_HAND.has(value))return 'two';
+ if(ONE_HAND.has(value)&&!twoCables(name))return 'one';
+ return null;
+}
+
 export function attachmentOptions(name){
+ let options=baseAttachmentOptions(name);
+ if(!legMovement(name))options=options.filter(value=>value!=='ankle');
+ if(singleLimb(name))options=options.filter(value=>!TWO_HAND.has(value));
+ return options;
+}
+
+function baseAttachmentOptions(name){
  const n=String(name).toLowerCase();
  const setup=cableSetups.get(n);
  if(setup)return ['none',...setup];
@@ -60,6 +88,9 @@ export function needsAttachment(exercise) {
 }
 
 export function attachmentHint(exercise,value){
+ const arms=attachmentArms(exercise.name,value);
+ if(arms==='one'&&!exercise.unilateral)return 'One arm at a time: switches to the one-arm version';
+ if(arms==='two'&&exercise.unilateral)return 'Both hands: switches to the two-arm version';
  if(value==='liftingstraps')return 'Grip aid wrapped around the handle or bar';
  if(value==='strap')return 'Strap connected directly to the cable';
  if(!/cuff/.test(value))return '';

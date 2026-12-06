@@ -18,7 +18,7 @@ const between = (lo, hi) => lo + Math.random() * (hi - lo);
 const round = (value, step = 2.5) => Math.round(value / step) * step;
 
 const ROUTINES = {
-  Push: [['Barbell Bench Press', 60, 3, '8'], ['Incline Dumbbell Press', 22, 3, '10'], ['Cable Triceps Pushdown', 25, 3, '12']],
+  Push: [['Barbell Bench Press', 60, 3, '8'], ['Incline Dumbbell Press', 22, 3, '10'], ['Triceps Pushdown', 25, 3, '12']],
   Pull: [['Barbell Row', 55, 3, '8'], ['Pull-up', 0, 3, '8'], ['Cable Curl', 20, 3, '12']],
   Legs: [['Barbell Back Squat', 80, 3, '6'], ['Romanian Deadlift', 70, 3, '8'], ['Leg Press', 140, 3, '10']],
 };
