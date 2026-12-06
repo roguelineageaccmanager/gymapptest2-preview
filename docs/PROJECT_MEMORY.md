@@ -1212,3 +1212,11 @@ Last updated: 2026-10-27 (Europe/Vienna).
 - Plan: routine rows show sets and scheduled days; rest days dimmed. Session: "Start workout" is accent-filled before the workout starts.
 - Networking: friend banners/pictures are fetched with a cheap user_id,updated_at request first and images only for changed rows; presence RPC runs every 5 s instead of every second.
 - Update notice is a toast-style pill. Appearance panels are fainter, without divider lines; slider/progress tracks are tinted instead of grey.
+
+## Claude batch 4 (6 Dec 2026, branch claude/easy-fixes)
+- Calendar day cell: rank emblem centered on the cell's top edge (glow in rank color), short rank name in capitals under it ("GOLD 1", "PLAT 2"), then the day number, then the workout letters. Trained days no longer show gym time.
+- Update pill installs the update on tap (Settings still has "Install update"). Toast re-measures after the pill's pop-in animation so it sits 10px below it.
+- Today: week strip and Coming up sit on surface cards; the weekly progress bar was removed. Glass bottom bar toggle + opacity live under Glass and transparency.
+- Test regressions fixed: food search results row no longer collapses (barcode button was hidden); "sheet keeps its size while typing" now applies only to the food sheet so short dialogs keep their button above the keyboard; appearance section panels follow glass/clear modes; Reset custom colors uses --accent-text; friend calendar test mocks member_calendar_days; tab-slide tests describe direct slides and sideways view arrivals; a swipe needs >44px to count as a flick.
+- Profiles: stat tiles, avatar ring over the banner, bigger name, tinted overall-rank strip.
+- Local browser checks can use the Python Playwright install (driver/node.exe + chromium) via small scripts in the scratchpad; Node/npm themselves are not installed.
