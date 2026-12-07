@@ -3349,3 +3349,38 @@ html:root .sheet .diet-food-card > legend { position: absolute; width: 1px; heig
 html:root .sheet .diet-food-card > :not(.field:nth-of-type(-n+2)) { grid-column: 1 / -1; }
 html:root .sheet .diet-food-card > .field { margin: 0; }
 html:root .sheet .diet-food-card > .field .input { background: var(--surface); }
+
+/* Scan sheets (barcode, label): a clear photo card on top, then the food details
+   as one card with visible boxes in every theme. */
+.scan-hero { display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: center; margin: 0 0 12px; padding: 14px; border-radius: 18px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line)); }
+.scan-hero-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
+.scan-hero-icon svg { width: 22px; height: 22px; }
+.scan-hero-text { display: grid; gap: 2px; min-width: 0; }
+.scan-hero-text b { font-size: 16px; }
+.scan-hero-text small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.scan-hero-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.scan-hero-actions .btn { min-height: 46px; gap: 6px; }
+.scan-hero-actions svg { width: 18px; height: 18px; }
+/* Once a photo is chosen the card shrinks to its two buttons. */
+.scan-hero:has(~ [data-package-preview]:not([hidden])) { padding: 8px; }
+.scan-hero:has(~ [data-package-preview]:not([hidden])) :is(.scan-hero-icon, .scan-hero-text) { display: none; }
+[data-package-preview] { display: grid; gap: 8px; margin-bottom: 10px; }
+[data-package-preview] .package-crop-photo { width: 100%; border-radius: 14px; }
+[data-package-preview] > .btn-row { display: flex; gap: 16px; }
+[data-package-preview] > .btn { min-height: 46px; }
+[data-package-status]:not(:empty) { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--control-bg, var(--surface-2, var(--surface))); font-size: 14px; }
+html:root .food-sheet .diet-food-fields:not(.diet-food-card) { display: grid; gap: 10px; margin: 0 0 12px; padding: 12px 14px 14px; border-radius: 18px;
+  background: var(--control-bg, var(--surface-2, var(--surface))); border: 1px solid var(--line); }
+html:root .food-sheet .diet-food-fields:not(.diet-food-card) > legend { float: left; width: 100%; margin: 0 0 2px; padding: 0; font-size: 16px; font-weight: 800; }
+html:root .food-sheet .diet-food-fields:not(.diet-food-card) > legend + * { clear: both; }
+html:root .food-sheet .diet-food-fields .field > span { font-size: 13px; font-weight: 700; color: var(--muted); }
+html:root .food-sheet .diet-food-fields .input { min-height: 46px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); border-radius: 12px; }
+html:root .food-sheet .diet-food-fields .input:focus-visible { border-color: var(--accent); }
+html:root .food-sheet .diet-nutrients { gap: 10px; }
+html:root .food-sheet .diet-nutrients-basis { grid-column: 1 / -1; margin: 4px 0 0; font-size: 13px; font-weight: 800; }
+/* With the AI, a photo is read by itself: no rotate/crop or scan buttons (they stay
+   for the on-device reader when signed out or offline). Choose photo → Replace retries. */
+.package-preview.ai-scan > .btn-row, .package-preview.ai-scan > [data-crop-hint], .package-preview.ai-scan > [data-read-package], .package-preview.ai-scan > [data-read-local] { display: none !important; }
+html:root .scan-hero-actions .btn { display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; padding-inline: 10px; font-size: 15px; }
+html:root .scan-hero-actions .btn svg { flex: none; }
