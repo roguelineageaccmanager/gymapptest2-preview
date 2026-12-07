@@ -3586,3 +3586,13 @@ html:root #page-plan .plan-deload { margin: 0 0 12px; padding: 14px 16px; border
 html:root .routine-item { position: relative; gap: 0; }
 html:root .routine-item > .routine-drag { position: absolute; left: 4px; top: 0; bottom: 0; z-index: 2; width: 32px; height: auto; min-height: 0; margin: 0; display: flex; align-items: center; justify-content: center; background: none; border: 0; box-shadow: none; }
 html:root #page-plan .routine-list .routine-item:has(.routine-drag) > .routine { padding-left: 42px; }
+
+/* Workout-wide switches in the workout editor. */
+html:root .routine-settings { display: grid; gap: 4px; padding: 8px 16px; }
+html:root .routine-settings .routine-toggle { flex-direction: row-reverse; justify-content: space-between; gap: 14px; min-height: 56px; padding: 6px 0; }
+html:root .routine-settings .routine-toggle + .routine-toggle { border-top: 1px solid var(--line); }
+html:root .routine-settings .routine-toggle > span { flex: 1; min-width: 0; }
+html:root .routine-settings .routine-toggle b { display: block; font-size: 15px; font-weight: 700; color: var(--text); }
+html:root .routine-settings .routine-toggle small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+html:root .routine-settings .routine-step { min-height: 44px; padding: 4px 0; border-top: 1px solid var(--line); background: none; }
+html:root .routine-settings .routine-step-value { font-weight: 700; color: var(--text); }

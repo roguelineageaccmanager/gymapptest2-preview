@@ -142,8 +142,7 @@ function planExtras(e) {
     : hint.ready ? `Last time every set reached ${hint.top} reps at ${hint.last} kg. Next: ${hint.next} kg.`
     : `Stay at ${hint.last} kg until every set reaches ${hint.top} reps, then add ${hint.step} kg.`;
   return html`<div class="plan-extras" data-key="plan-extras">
-    ${seconds ? '' : html`<div class="plan-progress">${choiceField({ label: 'Weight increase', value: progressLabel(e.progressKg), field: 'progress', context: e.name })}
-      ${advice ? html`<p class="hint progress-hint ${hint?.ready ? 'ready' : ''}" data-key="progress-hint">${advice}</p>` : html`<p class="hint progress-hint" data-key="progress-hint">Off. Pick an amount and the app tells you when to go heavier: once every set reaches the top of the rep range, it suggests last time’s weight plus that amount.</p>`}</div>`}
+    ${advice ? html`<div class="plan-progress"><p class="hint progress-hint ${hint?.ready ? 'ready' : ''}" data-key="progress-hint">${advice}</p></div>` : ''}
     ${next ? html`<label class="toggle compact side-toggle superset-toggle"><input type="checkbox" data-field="superset" aria-label="Superset ${e.name} with ${next.name}"${e.supersetNext ? raw(' checked') : ''}><span>Superset with ${exerciseDisplayName(next.name)}</span></label>` : ''}
   </div>`;
 }
@@ -216,6 +215,19 @@ function searchResults(list) {
     ${!results.length?html`<div class="library-empty">${icons.search}<b>No matching exercises</b><p>Try another name or change the filters.</p></div>`:''}`;
 }
 
+// Workout-wide switches: each one sets every exercise of the workout at once.
+const weighted = list => list.filter(e => measurement(e) !== 'seconds');
+const routineStep = list => weighted(list).find(e => e.progressKg > 0)?.progressKg || 2.5;
+function routineSettings(list) {
+  if (!list.length) return '';
+  const warm = list.every(e => e.warmupSets > 0), lifts = weighted(list), grow = lifts.length > 0 && lifts.every(e => e.progressKg > 0);
+  return html`<section class="card routine-settings" data-key="routine-settings" aria-label="Workout settings">
+    <label class="toggle routine-toggle"><input type="checkbox" data-routine-toggle="warmup"${warm ? raw(' checked') : ''}><span><b>Warm-up sets</b><small>A warm-up set before every exercise in this workout.</small></span></label>
+    ${lifts.length ? html`<label class="toggle routine-toggle"><input type="checkbox" data-routine-toggle="progress"${grow ? raw(' checked') : ''}><span><b>Weight increase</b><small>When every set of an exercise reaches the top of its rep range, the app suggests going heavier next time.</small></span></label>
+    ${grow ? html`<button type="button" class="row row-btn routine-step" data-routine-step><span class="row-main"><b>Increase by</b></span><span class="routine-step-value">${progressLabel(routineStep(list))}</span><span class="chev">${icons.chevron}</span></button>` : ''}` : ''}
+  </section>`;
+}
+
 function editorView() {
   const name = editing, list = state.workouts[name];
   editorCopy = { name, list: JSON.parse(JSON.stringify(list)) };
@@ -231,6 +243,7 @@ function editorView() {
       <label class="field"><span>Workout badge</span><input class="input" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}" aria-describedby="badgeHint"></label>
       <p class="hint" id="badgeHint">Up to 3 letters shown on your week calendar.</p>
     </section>
+    ${routineSettings(list)}
     ${list.some(needsAttachment) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Exercises marked <b>!</b> need an attachment. Open one and pick it under Attachment.</span></p>` : ''}
     ${list.length ? html`<button type="button" class="btn btn-soft btn-block jump-add" data-jump-exercises data-key="jump-add">${icons.plus} Add exercises</button><ol class="ex-edit-list" data-key="ex-list">${(links => list.map((e, i) => exerciseRow(e, i, links[i])))(supersetLinks(list))}</ol>`
       : html`<div class="empty-inline" data-key="ex-empty"><p>Start with one exercise.</p><p class="muted">Search the library below.</p></div>`}
@@ -771,21 +784,6 @@ export function initPlan() {
       return;
     }
 
-    if (button.dataset.choice === 'progress') {
-      const { l, i } = exerciseOf(button), routine = editing, owner = account.user?.id || null;
-      if (!l || i < 0) return;
-      const name = l[i].name;
-      const value = await chooseOption({ trigger: button, title: 'Weight increase', subtitle: 'When every set reaches the top of the rep range, the app suggests going up by this much next time.',
-        selected: l[i].progressKg || 0,
-        options: [{ value: 0, label: 'Off', description: 'No weight suggestion' }, ...PROGRESS_STEPS.map(kg => ({ value: kg, label: progressLabel(kg), description: 'Suggest ' + kg + ' kg more than last time' }))] });
-      if (value === null || editing !== routine || (account.user?.id || null) !== owner || !button.isConnected) return;
-      const current = state.workouts[routine]?.find(ex => ex.name === name);
-      if (!current || (current.progressKg || 0) === value) return;
-      current.progressKg = value;
-      savePlan();
-      renderPlan();
-      return;
-    }
     const field = button.dataset.choice;
     if (field === 'equipment'||field==='muscle') {
       const routine=editing,owner=account.user?.id||null;
@@ -829,6 +827,27 @@ export function initPlan() {
     savePlan();
     renderPlan();
     if (undo) toast(`${value === 'seconds' ? 'Seconds' : 'Reps'} now: ${name}.`, { action: { label: 'Undo', onClick: undo } });
+  });
+  on(page, 'change', '[data-routine-toggle]', (e, input) => {
+    const l = list();
+    if (!l) return;
+    const kind = input.dataset.routineToggle, step = routineStep(l);
+    for (const ex of l) {
+      if (kind === 'warmup') ex.warmupSets = input.checked ? (ex.warmupSets > 0 ? ex.warmupSets : ex.unilateral ? 2 : 1) : 0;
+      else if (measurement(ex) !== 'seconds') ex.progressKg = input.checked ? step : 0;
+    }
+    savePlan();
+    renderPlan();
+  });
+  on(page, 'click', '[data-routine-step]', async (e, button) => {
+    const routine = editing, owner = account.user?.id || null, l = list();
+    if (!l) return;
+    const value = await chooseOption({ trigger: button, title: 'Increase by', subtitle: 'How much heavier the app suggests once every set reaches the top of the rep range.',
+      selected: routineStep(l), options: PROGRESS_STEPS.map(kg => ({ value: kg, label: progressLabel(kg), description: 'Suggest ' + kg + ' kg more than last time' })) });
+    if (value === null || editing !== routine || (account.user?.id || null) !== owner) return;
+    for (const ex of state.workouts[routine] || []) if (measurement(ex) !== 'seconds' && ex.progressKg > 0) ex.progressKg = value;
+    savePlan();
+    renderPlan();
   });
   on(page, 'change', '[data-field]', (e, input) => {
     const { l, i } = exerciseOf(input);
@@ -874,7 +893,11 @@ export function initPlan() {
     const l = list();
     if (!l) return;
     if (l.some((x) => sameExercise(x.name, name))) return;
-    l.push(defaultExerciseSetup(entry));
+    const warm = l.length > 0 && l.every(e => e.warmupSets > 0), lifts = weighted(l), grow = lifts.length > 0 && lifts.every(e => e.progressKg > 0);
+    const setup = defaultExerciseSetup(entry);
+    if (warm && !(setup.warmupSets > 0)) setup.warmupSets = setup.unilateral ? 2 : 1;
+    if (grow && measurement(setup) !== 'seconds') setup.progressKg = routineStep(l);
+    l.push(setup);
     savePlan();
     toast(exerciseDisplayName(name) + ' added.');
   };
