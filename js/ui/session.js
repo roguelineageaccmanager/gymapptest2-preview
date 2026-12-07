@@ -366,18 +366,6 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
   </tr>`;
 }
 
-function lastText(e) {
-  const previous = previousUse(e);
-  const sets = (previous?.sets || []).filter((x) => x.w !== '' || x.r !== '');
-  if (!sets.length) return 'No prior set for this setup';
-  const top = sets.at(-1);
-  if (isSecondsTarget(e.target)) {
-    if (isTimedCardioExercise(e.name)) return 'Last ' + fmtClock(Number(top.r));
-    return 'Last ' + top.r + ' s' + (Number(top.w) > 0 ? ' · ' + top.w + ' kg added' : '');
-  }
-  return 'Last ' + (top.w || '–') + ' kg × ' + (top.r || '–') + ' reps';
-}
-
 // What "Change setup" can offer: another version (equipment), the attachment,
 // the grip, and one or both arms. Exercises with none of these get no button.
 const sameVersion = (v, e) => sameExercise(v.name, e.name) || !!exerciseFamily(v.name)?.members.includes(exerciseId(e.name));
@@ -417,11 +405,11 @@ function swapSessionExercise(index, name, draft, routine) {
   toast('Swapped to ' + exerciseDisplayName(next.name) + '.');
 }
 
-// One quiet line: setup and target, then the last result in bold.
+// One quiet line: setup and target.
 function exerciseMeta(e, setup, target) {
   const kit = [setup, e.attachment ? setupText(recordedSetup(e)) : gripLabel(e)].filter(Boolean).join(' · ');
   const reps = target ? (isSecondsTarget(target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
-  return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}${kit || reps ? ' · ' : ''}<b class="ex-last">${lastText(e)}</b><span class="ex-saved" aria-hidden="true">Draft saved</span></p>`;
+  return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}<span class="ex-saved" aria-hidden="true">Draft saved</span></p>`;
 }
 
 function renderSession(resume) {

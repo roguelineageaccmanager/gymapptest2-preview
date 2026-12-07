@@ -3250,8 +3250,8 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 
 /* Exercise header in the workout: rest beside the muscle, one meta line with the
    last result in bold. */
+#session .ex-cat { display: flex; align-items: center; gap: 5px; line-height: 14px; }
 #session .ex-rest { display: inline-flex; align-items: center; gap: 3px; }
-#session .ex-rest svg { width: 11px; height: 11px; }
-#session .ex-meta .ex-last { font-weight: 700; color: var(--text); white-space: nowrap; }
+#session .ex-rest svg { width: 11px; height: 11px; flex: none; }
 /* "Change setup" keeps its words on one line; the set buttons share the rest. */
 .ex-actions [data-session-setup] { flex: 1.6; white-space: nowrap; }

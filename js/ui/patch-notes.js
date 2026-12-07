@@ -9,7 +9,7 @@ export function showPatchNotes() {
       <li>Change setup is on every exercise that has other setups: pick another version (like Smith or chest press JM Press), the attachment, the grip, or one or both arms. A swap replaces the exercise; sets you already ticked stay.</li>
       <li>A swap made in a routine now also replaces the exercise in a workout you had already opened.</li>
       <li>New exercises rest 3:00 by default.</li>
-      <li>The exercise header is tidier: rest next to the muscle, and your last result in bold.</li>
+      <li>The exercise header is tidier: rest time next to the muscle, then setup and target on one line.</li>
       <li>Meals: a past day keeps the goal it had, so changing your goal (like for a bulk) does not change how earlier days compare.</li>
       <li>Messages stay on screen: long ones (like moving or removing an exercise with a long name) show two lines and lead with what changed, and older messages no longer slide off the edge.</li>
       <li>Long exercise names scroll without the big scrollbar.</li>
