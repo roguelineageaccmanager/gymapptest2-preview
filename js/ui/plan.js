@@ -77,18 +77,18 @@ function weekView() {
         <span class="row-day">${day.slice(0,3)}</span><span class="row-main"><b class="${state.schedule[i]?'':'muted'}">${label}</b>${state.schedule[i] ? html`<small class="week-slot-summary">${daySummary(state.schedule[i])}</small>` : ''}</span>${unset ? html`<span class="attn-pop" aria-hidden="true" title="Plan this day">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>`; })}
     </section>
     ${account.statusTone === 'error' && account.status ? html`<p class="hint" role="status" data-key="schedule-sync-error">${account.status}</p>` : ''}
-    ${muscleSetsCard()}
-    <label class="toggle plan-deload" data-key="deload"><input type="checkbox" data-deload aria-describedby="deloadHint"${state.settings.deloadWeek ? raw(' checked') : ''}><span><b>Deload week</b><small id="deloadHint">${state.settings.deloadWeek ? 'On: Today suggests about 60% of your sets. Routines stay as saved.' : 'Today suggests about 60% of your sets. Routines stay as saved.'}</small></span></label>
     <div class="plan-routines-heading"><h2 class="section-title" data-key="mine">My workouts</h2>
       <button type="button" class="btn btn-primary btn-block" data-new data-key="new">${icons.plus} New workout</button></div>
     ${names.length ? html`<div class="routine-list${names.length > 1 ? ' reorderable' : ''}" data-key="routines">${names.map((n, index) => {
       const missing=missingAttachments(n);
-      return html`<div class="routine-item" data-key="routine-${n}"><button type="button" class="routine" data-edit="${n}">
+      return html`<div class="routine-item" data-key="routine-${n}" data-routine="${n}">${names.length > 1 ? html`<button type="button" class="drag-handle routine-drag" data-drag-workout aria-label="${n}: position ${index + 1}. Drag to reorder or use Alt and arrow up or down." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${icons.grip}</button>` : ''}<button type="button" class="routine" data-edit="${n}">
         <span class="routine-mark" aria-hidden="true">${workoutBadge(n, state.settings)}</span>
         <span class="row-main"><b>${n}</b><small>${[workoutSummary(state.workouts[n]), DOW.filter((_,i)=>state.schedule[i]===n).map(d=>d.slice(0,3)).join(', ') || 'Not scheduled'].join(' · ')}</small>${missing.length?html`<small>Choose attachment · ${missing.map(e=>exerciseDisplayName(e.name)).join(', ')}</small>`:''}</span>
         ${missing.length ? html`<span class="attn-pop" aria-hidden="true" title="Pick ${missing.length === 1 ? 'an attachment' : missing.length + ' attachments'}">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>
-        ${names.length > 1 ? html`<span class="routine-move"><button type="button" class="icon-btn" data-move-workout="${n}" data-step="-1" aria-label="Move ${n} up"${busyAttr(index === 0)}>${icons.up}</button><button type="button" class="icon-btn" data-move-workout="${n}" data-step="1" aria-label="Move ${n} down"${busyAttr(index === names.length - 1)}>${icons.down}</button></span>` : ''}</div>`;
+        </div>`;
     })}</div>` : html`<div class="empty-inline" data-key="no-routines"><p>No workouts yet.</p><p class="muted">Create one like Push, Pull, Legs, Upper or Lower.</p></div>`}
+    ${muscleSetsCard()}
+    <label class="toggle plan-deload" data-key="deload"><input type="checkbox" data-deload aria-describedby="deloadHint"${state.settings.deloadWeek ? raw(' checked') : ''}><span><b>Deload week</b><small id="deloadHint">${state.settings.deloadWeek ? 'On: Today suggests about 60% of your sets. Routines stay as saved.' : 'Today suggests about 60% of your sets. Routines stay as saved.'}</small></span></label>
     <section class="plan-rest" data-key="rest-controls" aria-label="Rest">
       <button type="button" class="routine rest-day-routine" data-edit-rest-day data-key="rest-day"><img src="${restImage()}" alt=""><span class="row-main"><b>Rest day</b></span><span class="chev">${icons.image}</span></button>
       <button type="button" class="routine rest-alert-option" data-edit-rest-sound data-key="rest-sound"><span class="row-main"><b>Rest alert</b><small>${restSound(state.settings.restSound).name}</small></span><span class="chev">${icons.chevron}</span></button>
@@ -467,6 +467,63 @@ function enableDragReorder(page) {
   });
 }
 
+// Hold the grip of a routine in My workouts and drag it to a new place.
+function enableWorkoutDrag(page) {
+  page.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest('[data-drag-workout]');
+    if (!handle || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const row = handle.closest('[data-routine]'), listEl = row?.parentElement;
+    if (!row || !listEl) return;
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    const rows = [...listEl.children], name = row.dataset.routine, startY = e.clientY, startScroll = window.scrollY;
+    const owner = account.user?.id || null;
+    let before = null, pointerY = e.clientY, raf = 0, moved = false;
+    row.classList.add('dragging');
+    const update = () => {
+      row.style.transform = `translateY(${pointerY - startY + window.scrollY - startScroll}px)`;
+      const others = rows.filter((r) => r !== row && r.isConnected);
+      const above = others.filter((r) => r.getBoundingClientRect().top + r.offsetHeight / 2 < pointerY).length;
+      before = others[above] || null;
+      rows.forEach((r) => r.classList.toggle('drop-before', r === before));
+    };
+    const autoScroll = () => {
+      if (!row.isConnected) { end({ type: 'pointercancel' }); return; }
+      const top = 110, bottom = window.innerHeight - 130;
+      const speed = !moved ? 0 : pointerY < top ? -(4 + 20 * Math.min(1, (top - pointerY) / top))
+        : pointerY > bottom ? 4 + 20 * Math.min(1, (pointerY - bottom) / 110) : 0;
+      if (speed) { const was = window.scrollY; window.scrollBy(0, Math.round(speed)); if (window.scrollY !== was) update(); }
+      raf = requestAnimationFrame(autoScroll);
+    };
+    const move = (ev) => { pointerY = ev.clientY; if (!moved && Math.abs(pointerY - startY) < 8) return; moved = true; update(); };
+    const end = (ev) => {
+      cancelAnimationFrame(raf);
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', end);
+      handle.removeEventListener('pointercancel', end);
+      row.classList.remove('dragging');
+      row.style.transform = '';
+      rows.forEach((r) => r.classList.remove('drop-before'));
+      if (ev.type === 'pointercancel' || !moved || (account.user?.id || null) !== owner || !Object.hasOwn(state.workouts, name)) return;
+      const order = Object.keys(state.workouts).filter((n) => n !== name);
+      const target = before?.dataset.routine;
+      const at = target && order.includes(target) ? order.indexOf(target) : order.length;
+      order.splice(at, 0, name);
+      if (order.join('\n') === Object.keys(state.workouts).join('\n')) return;
+      // Step by step with moveWorkout, so anything it keeps in step with the order stays right.
+      let workouts = state.workouts;
+      for (let from = Object.keys(workouts).indexOf(name); from !== at; from += from < at ? 1 : -1) workouts = moveWorkout(workouts, name, from < at ? 1 : -1);
+      state.workouts = workouts;
+      savePlan();
+      renderPlan();
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+    raf = requestAnimationFrame(autoScroll);
+  });
+}
+
 export function initPlan() {
   // The Plan tab's "!" shows from start-up, once the account (or guest) is known.
   listen('gym:account', initPlanAttention);
@@ -511,19 +568,17 @@ export function initPlan() {
     renderPlan();
     toast(input.checked ? 'Deload week on. Today suggests fewer sets.' : 'Deload week off.');
   });
-  // Up/down buttons reorder My workouts; the order is this phone's and survives sync.
-  on(page, 'click', '[data-move-workout]', (e, button) => {
-    if (button.getAttribute('aria-disabled') === 'true') return;
-    const name = button.dataset.moveWorkout, step = +button.dataset.step;
-    if (!Object.hasOwn(state.workouts, name)) return;
-    const top = button.getBoundingClientRect().top;
-    state.workouts = moveWorkout(state.workouts, name, step);
-    savePlan();
-    renderPlan();
-    // Keep the moved routine's button under the finger so repeated taps keep moving it.
-    const moved = [...page.querySelectorAll('[data-move-workout]')].find(b => b.dataset.moveWorkout === name && b.dataset.step === String(step));
-    const target = moved?.getAttribute('aria-disabled') === 'true' ? [...page.querySelectorAll('[data-move-workout]')].find(b => b.dataset.moveWorkout === name && b !== moved) : moved;
-    if (target) { window.scrollBy(0, target.getBoundingClientRect().top - top); target.focus({ preventScroll: true }); }
+  // My workouts reorder by dragging the grip on the left (Alt + arrows from the keyboard).
+  // The order is this phone's and survives sync.
+  enableWorkoutDrag(page);
+  on(page, 'keydown', '[data-drag-workout]', (e, handle) => {
+    if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault();
+    const name = handle.closest('[data-routine]')?.dataset.routine;
+    if (!name || !Object.hasOwn(state.workouts, name)) return;
+    state.workouts = moveWorkout(state.workouts, name, e.key === 'ArrowUp' ? -1 : 1);
+    savePlan(); renderPlan();
+    [...page.querySelectorAll('[data-routine]')].find(r => r.dataset.routine === name)?.querySelector('[data-drag-workout]')?.focus();
   });
   on(page, 'click', '[data-duplicate]', async () => {
     const from = editing, owner = account.user?.id || null;

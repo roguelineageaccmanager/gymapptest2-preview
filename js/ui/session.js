@@ -974,6 +974,7 @@ export function initSession() {
       <header class="session-top">
         <div class="session-top-row">
           <div class="session-heading">
+            <button type="button" class="icon-btn session-back" id="sessionBack" aria-label="Back">${icons.back}</button>
             <div class="session-heading-text">
               <p class="eyebrow" id="sessionDate"></p>
               <h2 id="sessionTitle" tabindex="-1"></h2>
@@ -1040,6 +1041,7 @@ export function initSession() {
     s.finished = null;
     renderRest();
   };
+  $('sessionBack').addEventListener('click', () => { if (s) closeSession(false); });
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s && !document.querySelector('.sheet-backdrop')) closeSession(false); });
 
   const list = $('sessionList');

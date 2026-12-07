@@ -5,13 +5,13 @@ import { listen } from '../core/store.js';
 import { currentPage, go, switchSectionTab } from '../core/router.js';
 // Stats: totals, body weight and per-exercise progress.
 import { $, html, render, on, toast } from '../core/dom.js';
-import { ymd, fmtShort, fmtDuration, MONTHS_SHORT } from '../core/dates.js';
+import { ymd, fmtShort, fmtDuration } from '../core/dates.js';
 import { state, setWeight, deleteWeight, streaks } from '../state.js';
 import { totals } from '../domain/logs.js';
 import { strengthStats, rankSetupKey } from '../domain/ranks.js';
 import { paintStrength, yourRankPanel, openRankCalculator, exerciseRankingList, openStrengthLift, showRankInfo, showHiddenStatsExercises, revealMuscleCard } from './strength.js';
 import { weightTrend } from '../domain/weights.js';
-import { weeklyVolume, monthComparison, personalRecords, e1rmHistory, weightAverage } from '../domain/stats-insights.js';
+import { personalRecords, weightAverage } from '../domain/stats-insights.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import { lineChart } from './graph.js';
 import { icons } from './icons.js';
@@ -21,7 +21,7 @@ const MIN_KG = 20, MAX_KG = 350;
 let statsTab = 'rank', statsOwner;
 let showEntries = false;
 let liftQuery = '';
-let volumeMode = 'sets', e1rmLift = '', showAllPrs = false, showAllRankUps = false;
+let showAllPrs = false, showAllRankUps = false;
 let rankCache;
 for (const event of ['gym:logs-updated','gym:plan-updated','gym:account']) listen(event,()=>{rankCache=null;});
 const statsData = () => {
@@ -64,73 +64,13 @@ function weightChart(list, points) {
     ${average ? html`<p class="chart-legend" data-weight-average><span class="legend-key legend-daily" aria-hidden="true"></span>Entries<span class="legend-key legend-trend" aria-hidden="true"></span>7-day average <b>${average.at(-1).w} kg</b></p>` : ''}`;
 }
 
-const fmtVolume = kg => kg >= 10000 ? (Math.round(kg / 100) / 10).toLocaleString() + ' t' : Math.round(kg).toLocaleString() + ' kg';
-const signed = (diff, format) => (diff > 0 ? '+' : diff < 0 ? '−' : '±') + format(Math.abs(diff));
-
-function monthCard() {
-  const { current, previous } = monthComparison(state.logs, ymd());
-  const month = key => MONTHS_SHORT[Number(key.slice(5, 7)) - 1];
-  const row = (label, field, format) => {
-    const diff = current[field] - previous[field];
-    return html`<div class="month-compare-row" data-month-metric="${field}"><span>${label}</span><b>${format(current[field])}</b><b>${format(previous[field])}</b><small class="${diff > 0 ? 'month-up' : diff < 0 ? 'month-down' : ''}">${signed(diff, format)}</small></div>`;
-  };
-  const count = value => String(value);
-  return html`<section class="card month-compare" id="monthCard"><header class="strength-section-head"><h2>This month vs last month</h2></header>
-    <div class="month-compare-grid">
-      <div class="month-compare-row month-compare-head"><span></span><span>${month(current.month)}<small> so far</small></span><span>${month(previous.month)}</span><span>Change</span></div>
-      ${row('Workouts', 'workouts', count)}${row('Working sets', 'sets', count)}${row('Volume', 'volume', fmtVolume)}
-    </div></section>`;
-}
-
-function volumeBars(weeks, field) {
-  const W = 320, H = 140, L = 36, R = 6, T = 12, B = 22, slot = (W - L - R) / weeks.length, barW = slot * 0.62;
-  const values = weeks.map(week => week[field]);
-  const top = Math.max(...values, field === 'sets' ? 4 : 1000);
-  const step = 10 ** Math.floor(Math.log10(top / 2)), max = Math.ceil(top / 2 / step) * step * 2;
-  const Y = value => T + (1 - value / max) * (H - T - B);
-  const tick = value => field === 'sets' ? String(value) : value >= 1000 ? (value / 1000).toLocaleString() + 't' : String(value);
-  const unit = field === 'sets' ? 'working sets' : 'kg volume';
-  const grid = [0, max / 2, max].map(value => html`<line class="g-grid" x1="${L}" x2="${W - R}" y1="${Y(value).toFixed(1)}" y2="${Y(value).toFixed(1)}"/><text class="g-tick" x="${L - 6}" y="${(Y(value) + 3).toFixed(1)}" text-anchor="end">${tick(value)}</text>`);
-  const last = weeks.length - 1;
-  const bars = weeks.map((week, i) => {
-    const x = L + slot * i + (slot - barW) / 2, y = Y(week[field]), label = (i === last ? 'This week' : 'Week of ' + fmtShort(week.start)) + ': ' + week[field].toLocaleString() + ' ' + unit;
-    return week[field] ? html`<rect class="g-bar ${i === last ? 'current' : ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${(H - B - y).toFixed(1)}" rx="3"><title>${label}</title></rect>` : '';
-  });
-  const labels = weeks.map((week, i) => i === last ? html`<text class="g-tick" x="${W - R}" y="${H - 6}" text-anchor="end">Now</text>` : i % 4 === 0 ? html`<text class="g-tick" x="${(L + slot * i + slot / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${fmtShort(week.start)}</text>` : '');
-  return html`<svg class="chart volume-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${field === 'sets' ? 'Working sets' : 'Volume'} per week for the last ${weeks.length} weeks">${grid}${bars}${labels}</svg>`;
-}
-
-function volumeCard() {
-  const weeks = weeklyVolume(state.logs, ymd(), 12), field = volumeMode === 'volume' ? 'volume' : 'sets';
-  const format = field === 'sets' ? value => value.toLocaleString() + ' sets' : fmtVolume;
-  const past = weeks.slice(0, -1), average = past.reduce((sum, week) => sum + week[field], 0) / past.length;
-  const modes = [['sets', 'Sets'], ['volume', 'Tonnage']];
-  return html`<section class="card volume-card" id="volumeCard"><header class="strength-section-head"><h2>Weekly volume</h2><div class="segmented small volume-mode" role="tablist" aria-label="Volume measure">${modes.map(([id, label]) => html`<button type="button" role="tab" data-volume-mode="${id}" aria-selected="${field === id ? 'true' : 'false'}" aria-controls="volumeCard">${label}</button>`)}</div></header>
-    ${weeks.some(week => week.workouts) ? html`<div class="volume-summary"><div><b data-volume-this-week>${format(weeks.at(-1)[field])}</b><span>This week</span></div><div><b>${format(Math.round(average))}</b><span>Average of the 11 weeks before</span></div></div>${volumeBars(weeks, field)}<p class="muted small">${field === 'sets' ? 'Completed working sets, Monday to Sunday.' : 'Weight × reps of completed working sets, Monday to Sunday.'} Warm-ups and timed sets are left out.</p>`
-      : html`<p class="muted small">Log workouts to see your sets and tonnage per week.</p>`}
-  </section>`;
-}
-
 const recordLoad = record => record.w + (record.perSide ? ' kg/side' : ' kg') + ' × ' + record.r;
 const PRS_SHOWN = 8;
-
-function e1rmCard(records) {
-  const choices = [...records].sort((a, b) => b.sets - a.sets || a.name.localeCompare(b.name));
-  if (!choices.length) return html`<section class="card" id="e1rmCard"><header class="strength-section-head"><h2>Estimated 1RM</h2></header><p class="muted small">Log a completed set with weight and reps to chart your estimated one-rep max.</p></section>`;
-  const chosen = choices.find(record => record.name === e1rmLift) || choices[0];
-  const points = e1rmHistory(state.logs, chosen.name).slice(-60), latest = points.at(-1);
-  return html`<section class="card" id="e1rmCard"><header class="card-head"><h2>Estimated 1RM</h2>
-      <div class="big-num"><span data-chart-value>${latest.w}</span><small> kg</small><span class="chart-current-date" data-chart-date>${fmtShort(latest.date)}</span><span class="delta">Best ${chosen.e1rm} kg</span></div></header>
-    <label class="field e1rm-pick"><span class="sr-only">Exercise</span><select class="input" id="e1rmPick" data-e1rm-pick>${choices.map(record => html`<option value="${record.name}" ${record === chosen ? 'selected' : ''}>${exerciseDisplayName(record.name)}</option>`)}</select></label>
-    ${points.length > 1 ? lineChart(points, { label: exerciseDisplayName(chosen.name) + ' estimated 1RM', summaryInHeader: true }) : html`<p class="muted small">Log this exercise on another day to see a trend.</p>`}
-    <p class="muted small">Epley estimate from your best completed set each day: weight × (1 + reps ÷ 30).</p>
-  </section>`;
-}
 
 function recordsCard(records) {
   const shown = showAllPrs ? records : records.slice(0, PRS_SHOWN);
   return html`<section class="card records-card" id="recordsCard"><header class="strength-section-head"><h2>Personal records</h2><small>${records.length}</small></header>
-    ${records.length ? html`<ol class="record-list">${shown.map(record => html`<li><button type="button" data-e1rm-show="${record.name}" aria-label="${exerciseDisplayName(record.name)}: ${recordLoad(record)} on ${fmtShort(record.date)}. Show estimated 1RM chart"><span><b>${exerciseDisplayName(record.name)}</b><small>${recordLoad(record)} · <time datetime="${record.date}">${fmtShort(record.date)}${record.date.slice(0, 4) === ymd().slice(0, 4) ? '' : ' ' + record.date.slice(0, 4)}</time></small></span><span class="record-e1rm"><b>${record.e1rm}</b><small>kg e1RM</small></span></button></li>`)}</ol>
+    ${records.length ? html`<ol class="record-list">${shown.map(record => html`<li data-record="${record.name}"><span class="record-row"><span><b>${exerciseDisplayName(record.name)}</b><small>${recordLoad(record)} · <time datetime="${record.date}">${fmtShort(record.date)}${record.date.slice(0, 4) === ymd().slice(0, 4) ? '' : ' ' + record.date.slice(0, 4)}</time></small></span><span class="record-e1rm"><b>${record.e1rm}</b><small>kg e1RM</small></span></span></li>`)}</ol>
       ${records.length > PRS_SHOWN ? html`<button type="button" class="link-btn" data-prs-all aria-expanded="${showAllPrs ? 'true' : 'false'}">${showAllPrs ? 'Show fewer' : 'Show all ' + records.length}</button>` : ''}`
       : html`<p class="muted small">Your best set for each exercise appears here.</p>`}
   </section>`;
@@ -138,7 +78,7 @@ function recordsCard(records) {
 
 function analyticsPanel(stats) {
   const records = personalRecords(state.logs, state.settings.hiddenStatsExercises || []);
-  return html`${tiles()}${monthCard()}${volumeCard()}${weightCard()}${e1rmCard(records)}${recordsCard(records)}
+  return html`${tiles()}${weightCard()}${recordsCard(records)}
     <section class="strength-exercises"><header class="strength-section-head"><h2>Your exercises</h2><div class="stats-exercise-tools">${state.settings.hiddenStatsExercises?.length?html`<button type="button" class="btn btn-soft stats-hidden-button" data-hidden-stats aria-label="Hidden exercises (${state.settings.hiddenStatsExercises.length})"><span>Hidden</span><span class="stats-hidden-count">${state.settings.hiddenStatsExercises.length}</span></button>`:''}<small>${stats.exercises.length}</small></div></header><label class="sr-only" for="strengthSearch">Search your exercises</label><input class="input" id="strengthSearch" type="search" placeholder="Search exercises" value="${liftQuery}" autocomplete="off"><div id="strengthExerciseResults">${exerciseRankingList(stats, liftQuery)}</div></section>`;
 }
 
@@ -162,7 +102,7 @@ function renderIntermediateStats(button) {
 export function renderStats() {
   // An ownership question in another window must not remove a focused field.
   // Reset account-specific views only once that sign-in is confirmed (or on logout).
-  if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; e1rmLift = ''; showAllPrs = false; showAllRankUps = false; }
+  if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; showAllPrs = false; showAllRankUps = false; }
   const tabs = [['rank', 'Your rank'], ['calendar', 'Calendar'], ['analytics', 'Analytics'], ['progress', 'Progress']];
   render($('page-stats'), html`<header class="top"><h1>Stats</h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div class="section-tabs app-section-tabs stats-tabs" role="tablist" aria-label="Stats sections">${tabs.map(([id, label]) => html`<button type="button" role="tab" data-stats-tab="${id}" id="stats-tab-${id}" aria-controls="stats-panel" aria-selected="${statsTab === id ? 'true' : 'false'}" tabindex="${statsTab === id ? '0' : '-1'}">${label}</button>`)}</div>
@@ -201,12 +141,6 @@ export function initStats() {
   on(page, 'click', '[data-muscle]', (event, button) => revealMuscleCard(page, button.dataset.muscle));
   on(page, 'keydown', '[data-muscle]', (event, button) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); button.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
   on(page,'click','[data-hidden-stats]',showHiddenStatsExercises);
-  on(page, 'click', '[data-volume-mode]', (event, button) => { volumeMode = button.dataset.volumeMode; renderStats(); });
-  on(page, 'change', '[data-e1rm-pick]', (event, select) => { e1rmLift = select.value; renderStats(); });
-  on(page, 'click', '[data-e1rm-show]', (event, button) => {
-    e1rmLift = button.dataset.e1rmShow; renderStats();
-    $('e1rmCard')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-  });
   on(page, 'click', '[data-prs-all]', () => { showAllPrs = !showAllPrs; renderStats(); });
   on(page, 'click', '[data-rank-ups-all]', () => { showAllRankUps = !showAllRankUps; renderStats(); });
   on(page, 'click', '[data-strength-lift]', (event, button) => {

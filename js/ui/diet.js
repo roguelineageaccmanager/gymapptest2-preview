@@ -164,6 +164,14 @@ const validWaterAmount = value => Number.isInteger(value) && value>0 && value<=1
 
 const checklistKey=()=>key()+':checklist';
 const checklist=()=>read(checklistKey(),[]);
+/** Today's checklist items, for the Today tab. */
+export const checklistToday = () => { const date = ymd(); return checklist().map(item => ({ id: item.id, label: item.label, done: item.days.includes(date) })); };
+/** Ticks or unticks an item for today; false when nothing was saved. */
+export function tickChecklist(id, checked) {
+  const date = ymd(), items = checklist();
+  if (!items.some(item => item.id === id)) return false;
+  return write(checklistKey(), items.map(item => item.id === id ? { ...item, days: checked ? [...new Set([...item.days, date])] : item.days.filter(day => day !== date) } : item));
+}
 
 function checklistPanel(date){
   const items=checklist();

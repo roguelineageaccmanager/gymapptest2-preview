@@ -15,7 +15,7 @@ import { gymDatesTeaser } from './gym-dates.js';
 import { sessionKey, workingSetProgress, bestCompletedWeight } from '../domain/logs.js';
 import { refreshCalendarData } from '../cloud/sync.js';
 import { listen, emit, read, KEYS } from '../core/store.js';
-import { todayFuel, showDietSection, eveningReminder, setEveningReminder } from './diet.js';
+import { todayFuel, showDietSection, eveningReminder, setEveningReminder, checklistToday, tickChecklist } from './diet.js';
 import { openSheet } from './sheet.js';
 
 // Coming up starts with one week; each "Show more days" doubles it (7 → 14 → 28 → 56).
@@ -58,27 +58,6 @@ function boxWeek(start, today) {
     const name = (state.logs[date] || []).at(-1)?.day || planned;
     return html`<li><button type="button" class="${cls}" data-week-day="${date}" aria-label="${day + ': ' + label}"${date === today ? html` aria-current="date"` : ''}><span class="wd-letter" aria-hidden="true">${day.slice(0, 3)}</span><span class="wd-num" aria-hidden="true">${d.getDate()}</span><span class="wd-workout${name ? '' : ' wd-rest'}" aria-hidden="true">${name ? workoutBadge(name, state.settings) : '–'}</span></button></li>`;
   })}</ol></section>`;
-}
-
-/** "Trained X of Y planned days this week" as a small ring, with a key for the week strip. */
-function weekGoal() {
-  const start = startOfWeek(), today = ymd();
-  let planned = 0, trained = 0, left = 0;
-  for (let i = 0; i < 7; i++) {
-    const date = ymd(addDays(start, i)), p = scheduleOn(state.schedule, state.scheduleHistory, date)[i], done = loggedOn(date);
-    if (p) planned++;
-    if (done) trained++;
-    if (p && !done && !state.bypass[date] && date >= today) left++;
-  }
-  if (!planned && !trained) return '';
-  const pct = planned ? Math.min(100, Math.round(trained / planned * 100)) : 100;
-  const reached = planned && trained >= planned;
-  const title = planned ? `Trained ${trained} of ${plural(planned, 'planned day')}` : `Trained ${plural(trained, 'day')}`;
-  const note = reached ? 'Week goal reached' : planned ? (left ? plural(left, 'planned day') + ' left this week' : 'This week') : 'Nothing planned this week';
-  return html`<section class="week-goal${reached ? ' reached' : ''}" data-key="week-goal" aria-label="Weekly goal">
-    <span class="wg-ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="wg-track" cx="18" cy="18" r="15" pathLength="100"></circle><circle class="wg-fill" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="${pct} 100" transform="rotate(-90 18 18)"></circle></svg><b>${trained}/${planned || trained}</b></span>
-    <span class="wg-text"><b>${title}</b><small>${note}</small></span>
-    <span class="wg-key" aria-hidden="true"><i class="wg-done"></i>Done<i class="wg-planned"></i>Planned<i class="wg-missed"></i>Missed</span></section>`;
 }
 
 /** The best completed set of an exercise in the latest workout that logged it, as text. */
@@ -152,7 +131,6 @@ function doneHero(today, logs, session, name) {
       <li class="${bests.length ? 'post-pr' : ''}"><b>${bests.length}</b> <small>${bests.length === 1 ? 'new best' : 'new bests'}</small></li>
       ${change ? html`<li class="${change.lp > 0 ? 'post-up' : ''}"><b>${change.moved ? (change.lp > 0 ? 'Rank up' : 'Rank down') : (change.lp > 0 ? '+' : '') + change.lp + ' LP'}</b> <small>${changeText}</small></li>` : ''}
     </ul>
-    ${bests.length ? html`<p class="post-bests">${bests.map(([lift, kg]) => lift + ' ' + kg + ' kg').join(' · ')}</p>` : ''}
     <div class="btn-row"><button type="button" class="btn btn-soft" data-start="${session.day}" data-session-key="${sessionKey(today, session)}" data-key="hero-action">View or edit</button>
       ${name && name !== session.day && state.workouts[name]?.length ? html`<button type="button" class="btn btn-primary" id="startToday" data-start="${name}">View ${name}</button>` : ''}</div></section>`;
 }
@@ -264,6 +242,16 @@ function eveningCheck() {
       ${open.length ? html`<li><button type="button" data-fuel="Checklist"><span>${open.length === 1 ? open[0] : open.length + ' checklist items open'}</span>${icons.chevron}</button></li>` : ''}</ul></section>`;
 }
 
+/** The daily checklist from Meals: tick items here, the arrow opens the full list. */
+function checklistCard() {
+  const items = checklistToday();
+  if (!items.length) return '';
+  const done = items.filter(item => item.done).length;
+  return html`<section class="card today-checklist" data-key="checklist" aria-label="Daily checklist">
+    <button type="button" class="today-checklist-head" data-fuel="Checklist" aria-label="Daily checklist, ${done} of ${items.length} done. Open checklist"><b>Daily checklist</b><small>${done} / ${items.length}</small><span class="chev">${icons.chevron}</span></button>
+    <ul class="today-check-list">${items.map(item => html`<li data-key="check-${item.id}"><label class="today-check${item.done ? ' done' : ''}"><input type="checkbox" data-today-check="${item.id}" ${item.done ? html`checked` : ''}><span>${item.label}</span></label></li>`)}</ul></section>`;
+}
+
 /** Calories and water so far today; each opens its Meals section. */
 function fuel() {
   const f = todayFuel();
@@ -322,12 +310,12 @@ export function renderToday() {
       <div class="top-actions">${streakBadge()}
       <button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     ${weekStrip()}
-    ${weekGoal()}
     ${resumeBanner()}
     ${hero()}
     ${gymDatesTeaser()}
     ${eveningCheck()}
     ${fuel()}
+    ${checklistCard()}
     ${Object.keys(state.workouts).length ? html`<h2 class="sr-only" data-key="up-title">Coming up</h2>${upcoming()}` : ''}`);
   $('page-today').querySelectorAll('.hero-rank [data-rank-color], .hero-rank[data-rank-color]').forEach(node => node.style.setProperty('--rank-color', node.dataset.rankColor));
 }
@@ -364,6 +352,7 @@ export function initToday() {
   on(page, 'click', '[data-gd-open]', () => emit('gym:open-dates'));
   listen('gym:dates', () => { if (page.classList.contains('active')) renderToday(); });
   on(page, 'click', '[data-fuel]', (e, b) => { showDietSection(b.dataset.fuel); go('diet'); });
+  on(page, 'change', '[data-today-check]', (e, input) => { if (tickChecklist(input.dataset.todayCheck, input.checked)) renderToday(); });
   on(page, 'click', '[data-evening-time]', async () => {
     let time = eveningReminder() || '20:00';
     const choice = await openSheet({

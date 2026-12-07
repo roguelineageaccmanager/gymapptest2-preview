@@ -3561,3 +3561,24 @@ html:root #page-today .ready-start { background: var(--selected-bg, var(--accent
 #page-today .up-row.rest { min-height: 36px; }
 #page-today .up-row.rest .up-name { font-size: 14px; }
 #page-today .up-row.rest .up-name small { color: var(--dim); }
+
+/* Cleanup (Dec 2026): Today checklist, session back arrow, routine drag grip, Stats summary card. */
+.today-checklist { padding: 6px 14px 10px; }
+.today-checklist-head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 4px 0; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.today-checklist-head b { flex: 1; font-size: 15px; }
+.today-checklist-head small { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.today-checklist-head .chev { display: inline-flex; color: var(--muted); }
+.today-check-list { list-style: none; margin: 0; padding: 0; }
+.today-check { display: flex; align-items: center; gap: 12px; min-height: 44px; border-top: 1px solid var(--line); cursor: pointer; }
+.today-check input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.today-check.done span { color: var(--muted); text-decoration: line-through; }
+html:root .session-heading #sessionBack { order: -1; flex: none; margin-left: -10px; width: 40px; height: 40px; }
+.routine-item { display: flex; align-items: stretch; gap: 4px; }
+.routine-item > .routine { flex: 1; min-width: 0; }
+.routine-drag { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; padding: 0; background: none; border: 0; color: var(--muted); cursor: grab; touch-action: none; }
+.routine-item.dragging { position: relative; z-index: 5; opacity: .92; }
+.routine-item.dragging > .routine { box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.routine-item.drop-before { box-shadow: 0 -3px 0 var(--accent); }
+.routine-move { display: none !important; }
+html:root :is(#page-stats, [data-slide-page="page-stats"]) .tiles { padding: 6px 4px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.record-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
