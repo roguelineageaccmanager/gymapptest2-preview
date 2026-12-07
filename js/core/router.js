@@ -311,6 +311,18 @@ export function initNav() {
   window.addEventListener('pointerdown', cancelArrival, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) settleMotion(); });
   setupSwipe();
+  // Safety net: with no sheet and no workout screen open, a tap must reach the page.
+  // If anything left it locked (inert, or a swipe preview that never settled), unlock it.
+  window.addEventListener('pointerdown', () => {
+    if (document.querySelector('#sheetRoot > .sheet-backdrop:not(.closing)')) return;
+    const session = document.getElementById('session');
+    if (session && !session.hidden) return;
+    for (const id of ['app', 'bottomNav', 'activeBar']) { const el = document.getElementById(id); if (el?.inert) el.inert = false; }
+    const page = document.querySelector('.page.active');
+    if (!page) return;
+    if (page.inert) page.inert = false;
+    if (page.classList.contains('swipe-preview')) { page.classList.remove('swipe-preview', 'swipe-settling'); page.style.removeProperty('transform'); page.removeAttribute('aria-hidden'); }
+  }, { capture: true, passive: true });
 }
 
 function setupSwipe() {

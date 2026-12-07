@@ -361,6 +361,9 @@ for (const x of CURATED_EXERCISES) {
 }
 const known = new Set(base.map(x => exerciseId(x.name)));
 const extraSearchAliases = new Map([
+  ['Reverse Chest Fly Machine', ['reverse fly', 'reverse fly machine', 'pec deck reverse fly', 'reverse pec deck', 'reverse pec deck fly', 'rear delt machine', 'rear delt fly machine']],
+  ['Reverse Pec Deck', ['reverse fly', 'reverse fly machine', 'pec deck reverse fly', 'reverse pec deck fly', 'rear delt machine', 'rear delt fly machine']],
+  ['Cable Rear Delt Fly', ['cable reverse fly', 'reverse fly']],
   ['Chest Press Machine', ['machine chest press']],
   ['Cable Shrug', ['standing cable shrug', 'low cable shrug']],
   ['Cable Curl', ['cable biceps curl']],

@@ -116,7 +116,7 @@ cp -r "$ROOT/tools/android/res/." "$RES/"
 PKG_DIR="android/app/src/main/java/$(echo "$APP_ID" | tr . /)"
 test -f "$PKG_DIR/MainActivity.java" || { echo "ERROR: MainActivity.java not found in $PKG_DIR" >&2; exit 1; }
 cp "$ROOT/tools/android/WorkoutStatusPlugin.java" "$ROOT/tools/android/WorkoutStatusService.java" "$PKG_DIR/"
-cp "$ROOT/tools/android/KeyboardLayout.java" "$ROOT/tools/android/ProgressPhotoPlugin.java" "$ROOT/tools/android/ChatPushPlugin.java" "$PKG_DIR/"
+cp "$ROOT/tools/android/KeyboardLayout.java" "$ROOT/tools/android/ProgressPhotoPlugin.java" "$ROOT/tools/android/ChatPushPlugin.java" "$ROOT/tools/android/ChecklistReminderReceiver.java" "$PKG_DIR/"
 mkdir -p "$RES/drawable" "$RES/raw"
 cp "$ROOT"/js/audio/rest_*.wav "$RES/raw/"
 # Monochrome ouroboros notification glyphs come from tools/android/res/drawable-*.
@@ -167,7 +167,8 @@ xml = xml.replace('</application>', `<meta-data android:name="firebase_messaging
     <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
     <service android:name=".WorkoutStatusService" android:exported="false" android:foregroundServiceType="specialUse">
         <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started workout stopwatch, set progress and rest countdown while using other apps" />
-    </service></application>`);
+    </service>
+    <receiver android:name=".ChecklistReminderReceiver" android:exported="false" /></application>`);
 fs.writeFileSync(file, xml);
 NODE
 if grep -q 'android:windowSoftInputMode=' "$MANIFEST"; then

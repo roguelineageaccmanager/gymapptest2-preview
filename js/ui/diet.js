@@ -13,6 +13,7 @@ import { choiceField, chooseOption } from './choice.js';
 import { openSheet } from './sheet.js';
 import { newSessionId } from '../domain/logs.js';
 import { analyzeFood, describeFood, foodVisionReady } from '../cloud/food-vision.js';
+import { scheduleChecklistReminder } from '../workout-notification.js';
 
 const meals = ['Breakfast','Lunch','Dinner','Snacks'];
 const nutrients = [['kcal','Energy','kcal'],['protein','Protein','g'],['carbs','Carbs','g'],['fat','Fat','g']];
@@ -91,14 +92,28 @@ async function takeFoodPhoto(mode) {
   try {
     return await openSheet({
       title: 'Food camera',
-      body: html`<video class="food-camera-preview" aria-label="Camera preview" autoplay muted playsinline hidden></video>
-        <p data-camera-status class="muted small" role="status">Opening camera…</p>
-        <button type="button" class="btn btn-primary btn-block" data-capture-food disabled>Take photo</button>`,
+      className: 'food-camera-sheet',
+      body: html`<div class="food-camera-frame ${mode === 'barcode' ? 'barcode' : mode === 'label' ? 'label' : 'meal'}"><video class="food-camera-preview" aria-label="Camera preview" autoplay muted playsinline hidden></video><span class="food-camera-guide" aria-hidden="true"></span></div>
+        <p data-camera-status class="muted small food-camera-status" role="status">Opening camera…</p>
+        <div class="food-camera-controls"><button type="button" class="icon-btn food-camera-torch" data-camera-torch aria-label="Flashlight" aria-pressed="false" hidden>${icons.bolt}</button>
+          <button type="button" class="food-camera-shutter" data-capture-food aria-label="Take photo" disabled><span aria-hidden="true"></span></button><span class="food-camera-spacer" aria-hidden="true"></span></div>`,
       actions: [{ label: 'Cancel' }],
       onMount(sheet, close) {
         const video = sheet.querySelector('video');
         const status = sheet.querySelector('[data-camera-status]');
         const shutter = sheet.querySelector('[data-capture-food]');
+        const torch = sheet.querySelector('[data-camera-torch]');
+        let torchOn = false;
+        torch.onclick = async () => {
+          const track = stream?.getVideoTracks()[0];
+          if (!track) return;
+          try {
+            await track.applyConstraints({ advanced: [{ torch: !torchOn }] });
+            torchOn = !torchOn;
+            torch.setAttribute('aria-pressed', String(torchOn));
+            torch.classList.toggle('on', torchOn);
+          } catch { torch.hidden = true; status.textContent = 'This phone does not allow the flashlight here.'; }
+        };
         const isOpen = () => !signal.aborted && !sheet.closest('.sheet-backdrop')?.inert;
         const closeCamera = () => { stop(); close(); };
         stopWatchingAccount = listen('gym:account', closeCamera);
@@ -141,6 +156,8 @@ async function takeFoodPhoto(mode) {
             await video.play();
             if (!isOpen()) return;
             video.hidden = false;
+            // The flashlight button shows only on phones whose camera reports one (most Android phones).
+            try { torch.hidden = !stream.getVideoTracks()[0]?.getCapabilities?.().torch; } catch { torch.hidden = true; }
             status.textContent = mode==='barcode' ? 'Frame the entire barcode with space at both ends.' : mode==='label' ? 'Fill the frame with the nutrition table. Tilt the pack to reduce glare.' : 'Frame one food, then take the photo.';
             shutter.disabled = false;
           } catch {
@@ -164,14 +181,7 @@ const validWaterAmount = value => Number.isInteger(value) && value>0 && value<=1
 
 const checklistKey=()=>key()+':checklist';
 const checklist=()=>read(checklistKey(),[]);
-/** Today's checklist items, for the Today tab. */
-export const checklistToday = () => { const date = ymd(); return checklist().map(item => ({ id: item.id, label: item.label, done: item.days.includes(date) })); };
-/** Ticks or unticks an item for today; false when nothing was saved. */
-export function tickChecklist(id, checked) {
-  const date = ymd(), items = checklist();
-  if (!items.some(item => item.id === id)) return false;
-  return write(checklistKey(), items.map(item => item.id === id ? { ...item, days: checked ? [...new Set([...item.days, date])] : item.days.filter(day => day !== date) } : item));
-}
+
 
 function checklistPanel(date){
   const items=checklist();
@@ -199,6 +209,27 @@ export function foodBackupControls() {
     <input type="file" accept=".json,.csv,application/json,text/csv" data-diet-import hidden></details>`;
 }
 /** Today's calories and water against their goals, for the Today screen. */
+// The Android evening notification: today at the reminder time while something is still
+// open, otherwise tomorrow at that time with the whole list. Off when the reminder is off.
+let lastReminder = '';
+export function syncEveningReminder() {
+  const time = eveningReminder(), items = checklist();
+  let plan = null;
+  if (time && items.length) {
+    const [h, m] = time.split(':').map(Number), now = new Date(), at = new Date(now);
+    at.setHours(h, m, 0, 0);
+    const today = ymd(), open = items.filter(item => !item.days.includes(today));
+    const waterLeft = waterEntries().length ? Math.max(0, waterGoal() - waterEntries().filter(e => e.date === today).reduce((s, e) => s + e.ml, 0)) : 0;
+    const list = labels => labels.length === 1 ? labels[0] + ' is still open.' : labels.slice(0, 4).join(', ') + (labels.length > 4 ? ' and ' + (labels.length - 4) + ' more' : '') + ' are still open.';
+    if (at > now && (open.length || waterLeft)) plan = [at.getTime(), open.length ? list(open.map(item => item.label)) : waterLeft.toLocaleString() + ' ml water left today.'];
+    else if (at <= now) { at.setDate(at.getDate() + 1); plan = [at.getTime(), list(items.map(item => item.label))]; }
+  }
+  const value = plan ? plan.join('|') : '';
+  if (value === lastReminder) return;
+  lastReminder = value;
+  scheduleChecklistReminder(plan?.[0] ?? null, 'Evening check-in', plan?.[1] ?? '');
+}
+
 export function todayFuel() {
   const date = ymd(), rows = diary().filter(row => row.date === date);
   const water = waterEntries().filter(entry => entry.date === date).reduce((sum, entry) => sum + entry.ml, 0);
@@ -227,6 +258,7 @@ export function renderDiet() {
     <div role="tabpanel" id="diet-panel" data-key="diet-${section}" aria-labelledby="diet-tab-${section}">
     <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="Previous day">${icons.back}</button><b class="diet-day-label" data-key="diet-day-label-${date}">${date === ymd() ? 'Today' : fmtLong(date)}</b><button class="icon-btn" data-diet-action="next" aria-label="Next day">${icons.chevron}</button></div>
     <div class="diet-day" data-key="diet-day">${section==='Overview' ? overview(entries,goals,date<ymd(),date) : checklistPanel(date)}</div></div>`);
+  syncEveningReminder();
 }
 
 const field = (name,label,value,attributes) => html`<label class="field"><span>${label}</span>
@@ -354,17 +386,18 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
   let photoUrl, worker;
   const lifetime=new AbortController();
   const stopAccount=listen('gym:account',()=>{if(key()!==accountKey)lifetime.abort();});
-  const title = {describe:'Describe your meal',barcode:'Scan barcode',label:'Scan nutrition label',photo:'Scan meal photo',search:'Search foods',saved:'Recent & saved',manual:existing?'Edit food':'Create food'}[mode] || (scan?'Scan food':existing?'Edit food':'Add food');
+  const title = {describe:'Describe your meal',barcode:'Scan barcode',label:foodVisionReady()?'AI scan':'Scan nutrition label',photo:'Scan meal photo',search:'Search foods',saved:'Recent & saved',manual:existing?'Edit food':'Create food'}[mode] || (scan?'Scan food':existing?'Edit food':'Add food');
   await openSheet({title, settleHistory:true, subtitle:meal, className:'food-sheet', body:html`
-    ${scan ? html`<div class="btn-row"><button type="button" class="btn btn-soft" data-take-meal-photo>${icons.camera} Take photo</button>
-      <button type="button" class="btn btn-soft" data-choose-meal-photo>${icons.image} Choose photo</button></div>
+    ${scan ? html`<div class="scan-hero"><span class="scan-hero-icon" aria-hidden="true">${icons.camera}</span>
+      <div class="scan-hero-text"><b>${foodVisionReady()?'AI meal scan':'Photograph one food'}</b><small>${foodVisionReady()?'Snap your plate. The AI lists each food for you to check.':'The scan runs on this device.'}</small></div>
+      <div class="scan-hero-actions"><button type="button" class="btn btn-primary" data-take-meal-photo>${icons.camera} Take photo</button><button type="button" class="btn btn-soft" data-choose-meal-photo>Choose photo</button></div></div>
       <input type="file" accept="image/*" name="photo" hidden>
-      <img hidden alt="Selected meal" class="diet-photo"><p class="muted small">${foodVisionReady()?'Take a photo of your plate. The AI lists each food; you check them before logging.':'Choose a photo of one food. The scan runs on this device.'}</p><p data-scan-status role="status" class="muted small"></p>
+      <img hidden alt="Selected meal" class="diet-photo"><p data-scan-status role="status" class="muted small"></p>
       <div class="diet-ai" data-ai-box hidden><button type="button" class="btn btn-primary btn-block" data-ai-meal>Estimate again</button>
         <div data-ai-question></div><p class="muted small" data-ai-status role="status"></p>
         <div class="diet-ai-extras" data-ai-extras hidden><button type="button" class="chip" data-add-oil>+ Oil, 1 tbsp</button><button type="button" class="chip" data-add-sauce>+ Sauce</button></div></div>` : ''}
     ${mode==='barcode'||mode==='label' ? html`<div class="scan-hero"><span class="scan-hero-icon" aria-hidden="true">${mode==='barcode'?icons.barcode:icons.label}</span>
-      <div class="scan-hero-text"><b>${mode==='barcode'?'Photograph the barcode':'Photograph the nutrition table'}</b><small>${mode==='barcode'?'Straight on, with the numbers under the bars in the picture.':'Fill the photo with the table. Tilt the pack to avoid glare.'}${foodVisionReady()?' Read by Gemini AI.':''}</small></div>
+      <div class="scan-hero-text"><b>${mode==='barcode'?(foodVisionReady()?'AI barcode scan':'Photograph the barcode'):(foodVisionReady()?'AI scan':'Photograph the nutrition table')}</b><small>${mode==='barcode'?'Snap the barcode with its numbers.':foodVisionReady()?'Snap the nutrition table. The AI fills in the rest.':'Fill the photo with the table. Tilt the pack to avoid glare.'}</small></div>
       <div class="scan-hero-actions"><button type="button" class="btn btn-primary" data-package-camera>${icons.camera} Take photo</button><button type="button" class="btn btn-soft" data-package-choose>Choose photo</button></div></div><input hidden type="file" accept="image/*" data-package-file>
       <div data-package-preview hidden class="${foodVisionReady()?'package-preview ai-scan':'package-preview'}"><canvas class="package-crop-photo" aria-label="Selected package photo"></canvas><div class="btn-row"><button class="link-btn" type="button" data-rotate-package>Rotate</button><button class="link-btn" type="button" data-crop-package>Crop</button></div><p data-crop-hint hidden></p>
       <button type="button" class="btn btn-primary" data-read-package>${mode==='barcode'?'Read barcode':'Scan label'}</button>${mode==='label'&&foodVisionReady()?html`<button type="button" class="btn btn-soft" data-read-local>Read on this device</button>`:''}</div><p role="status" data-package-status></p>${mode==='label' ? html`<details data-label-transcript hidden><summary>Detected label text</summary><pre></pre></details>` : ''}` : ''}
@@ -476,6 +509,11 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
         if(!packageFile)return;
         // Labels: the AI reads them far better than on-device text recognition; it falls back here on failure.
         let fellBack=false;
+        if(kind==='barcode'&&!local&&foodVisionReady()){
+          recognition?.abort();recognition=new AbortController();
+          if(await aiBarcode(trigger))return;
+          fellBack=true;
+        }
         if(kind==='label'&&!local&&foodVisionReady()&&await aiConsent('The label photo is sent to read the values.')){
           const outcome=await aiLabel(trigger);
           if(outcome!=='fallback')return;
@@ -511,7 +549,7 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
           status.textContent='Check the values, enter the product name and confirm your amount.';
         }catch(error){
           if(!active()||error?.name==='AbortError')return;
-          if(kind==='barcode'&&!local&&foodVisionReady()&&await aiBarcode(trigger))return;
+          if(kind==='barcode'&&!local&&!fellBack&&foodVisionReady()&&await aiBarcode(trigger))return;
           if(active())status.textContent=error.message;
         }
       }
@@ -802,21 +840,24 @@ export function initDiet() {
   });
   on(page,'click','[data-diet-goals]',async()=>{
     const ownerKey=key(), goals=read(goalKey(),{});
-    await openSheet({title:'Daily goals',body:html`<div class="diet-goals">${nutrients.map(([id,label,unit])=>field(id,label+' ('+unit+')',goals[id]??'',html`type="number" step="1" min="1" max="10000" placeholder="Optional" inputmode="numeric"`))}
-      ${field('water','Water (ml)',waterGoal(),html`type="number" step="1" min="1" max="10000" inputmode="numeric" required`)}</div>`,
+    await openSheet({title:'Daily goals',body:html`<div class="diet-goals">${nutrients.map(([id,label,unit])=>field(id,label+' ('+unit+')',goals[id]??'',html`type="number" step="any" min="0" max="10000" placeholder="Optional" inputmode="numeric"`))}
+      ${field('water','Water (ml)',waterGoal(),html`type="number" step="any" min="0" max="10000" inputmode="numeric"`)}</div>`,
       actions:[{label:'Cancel'},{label:'Save goals',tone:'primary',submit:true,onClick:(close,sheet)=>{
         if(key()!==ownerKey)return close();
-        const water=sheet.querySelector('[name="water"]');
-        if(!water.reportValidity() || !validWaterAmount(water.valueAsNumber))return;
+        // Whole numbers; an empty or 0 field means no goal. Never fail silently: say what's wrong.
+        const number=input=>input.value.trim()==='' ? 0 : Math.round(Number(input.value.replace(',','.')));
+        const bad=[...sheet.querySelectorAll('.diet-goals input')].find(input=>{const n=number(input);return !Number.isFinite(n) || n<0 || n>10000;});
+        if(bad){bad.focus();toast('Enter a number from 0 to 10000.',{tone:'error'});return;}
+        const water=number(sheet.querySelector('[name="water"]'));
         const updated={};
         for(const [id] of nutrients){
-          const input=sheet.querySelector('[name="'+id+'"]');
-          if(!input.reportValidity())return;
-          if(input.value)updated[id]=input.valueAsNumber;
+          const value=number(sheet.querySelector('[name="'+id+'"]'));
+          if(value>0)updated[id]=value;
         }
         // Days before today keep the goal they had; the new one applies from today.
         const history=recordGoalChange(read(goalKey()+':history',null), read(goalKey(),{}) || {}, updated, ymd());
-        if(write(goalKey()+':history',history) && write(goalKey(),updated) && write(waterKey()+':goal',water.valueAsNumber))close();
+        if(write(goalKey()+':history',history) && write(goalKey(),updated) && (!water || write(waterKey()+':goal',water)))close();
+        else toast('Could not save goals. Try again.',{tone:'error'});
       }}]});
     renderDiet();
   });

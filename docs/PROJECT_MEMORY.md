@@ -1282,3 +1282,5 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - Rest-day card: daily recovery tip and the next planned workout.
 - Resume banner (`.resume-banner`) for an unsaved new-session draft edited in the last 24 h (not the running one).
 - Updated e2e tests: mobile-refresh "compact week" and v441 "Coming up groups days". Checked locally with Python Playwright at 375x812 (dark, light, boxes); full CI not run.
+
+- Friends polish (7 Dec 2026, branch polish-friends): add-friend, Requests, Friends, Sent and leaderboard rows sit on cards (CSS block "Friends polish (Dec 2026)"), section tabs no longer break words, friend rows show a rank emblem and chevron, letter avatars are two-tone. A running workout keeps "In workout" while the app is hidden (activity.js sends fast=false on hide) and gym dates get a "Later" answer (`late`, "Coming later"; falls back to Going on 23514). Both need migration 20261207120000_friends_presence_and_late_reply.sql, written but NOT applied.

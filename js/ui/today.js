@@ -15,7 +15,7 @@ import { gymDatesTeaser } from './gym-dates.js';
 import { sessionKey, workingSetProgress, bestCompletedWeight } from '../domain/logs.js';
 import { refreshCalendarData } from '../cloud/sync.js';
 import { listen, emit, read, KEYS } from '../core/store.js';
-import { todayFuel, showDietSection, eveningReminder, setEveningReminder, checklistToday, tickChecklist } from './diet.js';
+import { todayFuel, showDietSection, eveningReminder, setEveningReminder, syncEveningReminder } from './diet.js';
 import { openSheet } from './sheet.js';
 
 // Coming up starts with one week; each "Show more days" doubles it (7 → 14 → 28 → 56).
@@ -242,16 +242,6 @@ function eveningCheck() {
       ${open.length ? html`<li><button type="button" data-fuel="Checklist"><span>${open.length === 1 ? open[0] : open.length + ' checklist items open'}</span>${icons.chevron}</button></li>` : ''}</ul></section>`;
 }
 
-/** The daily checklist from Meals: tick items here, the arrow opens the full list. */
-function checklistCard() {
-  const items = checklistToday();
-  if (!items.length) return '';
-  const done = items.filter(item => item.done).length;
-  return html`<section class="card today-checklist" data-key="checklist" aria-label="Daily checklist">
-    <button type="button" class="today-checklist-head" data-fuel="Checklist" aria-label="Daily checklist, ${done} of ${items.length} done. Open checklist"><b>Daily checklist</b><small>${done} / ${items.length}</small><span class="chev">${icons.chevron}</span></button>
-    <div class="check-list">${items.map(item => html`<div class="meal-check-row" data-key="check-${item.id}"><label><input type="checkbox" data-today-check="${item.id}" ${item.done ? html`checked` : ''}><span>${item.label}</span></label></div>`)}</div></section>`;
-}
-
 /** Calories and water so far today; each opens its Meals section. */
 function fuel() {
   const f = todayFuel();
@@ -315,8 +305,8 @@ export function renderToday() {
     ${gymDatesTeaser()}
     ${eveningCheck()}
     ${fuel()}
-    ${checklistCard()}
     ${Object.keys(state.workouts).length ? html`<h2 class="sr-only" data-key="up-title">Coming up</h2>${upcoming()}` : ''}`);
+  syncEveningReminder();
   $('page-today').querySelectorAll('.hero-rank [data-rank-color], .hero-rank[data-rank-color]').forEach(node => node.style.setProperty('--rank-color', node.dataset.rankColor));
 }
 
@@ -352,7 +342,6 @@ export function initToday() {
   on(page, 'click', '[data-gd-open]', () => emit('gym:open-dates'));
   listen('gym:dates', () => { if (page.classList.contains('active')) renderToday(); });
   on(page, 'click', '[data-fuel]', (e, b) => { showDietSection(b.dataset.fuel); go('diet'); });
-  on(page, 'change', '[data-today-check]', (e, input) => { if (tickChecklist(input.dataset.todayCheck, input.checked)) renderToday(); });
   on(page, 'click', '[data-evening-time]', async () => {
     let time = eveningReminder() || '20:00';
     const choice = await openSheet({

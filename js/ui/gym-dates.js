@@ -1,6 +1,6 @@
 // Gym dates: tell your friends when you're going to the gym so they can join.
 // Friends → Gym dates lists live, today, tomorrow and later dates; each one can
-// be answered (Going / Maybe / Can't), checked into once you're there, and the
+// be answered (Going / Later / Maybe / Can't), checked into once you're there, and the
 // host can cancel it. A card on Today shows your next date or open invites.
 import { html, on, toast, toastLater, haptic } from '../core/dom.js';
 import { emit, listen } from '../core/store.js';
@@ -40,13 +40,13 @@ const whenText = d => `${relativeDay(startOf(d))} · ${fmtTime(startOf(d))}–${
 export function openInvites() { return data && me() ? unanswered(data.dates, data.rsvps, me()).length : 0; }
 function myNext() {
   if (!data || !me()) return null;
-  return data.dates.find(d => ['live', 'upcoming'].includes(phase(d)) && (d.host_id === me() || ['going', 'maybe'].includes(myReply(d)?.status))) || null;
+  return data.dates.find(d => ['live', 'upcoming'].includes(phase(d)) && (d.host_id === me() || ['going', 'late', 'maybe'].includes(myReply(d)?.status))) || null;
 }
 
 // Who answered what, by name. The host sees every answer; others see their friends' answers
-// and a count for the rest (from gym_date_counts).
+// and a count for the rest (from gym_date_counts; "late" is counted only by servers that know it).
 function answers(d, c) {
-  const groups = [['going', 'Going'], ['maybe', 'Maybe'], ['no', 'Can’t go']].map(([status, label]) => {
+  const groups = [['going', 'Going'], ['late', 'Coming later'], ['maybe', 'Maybe'], ['no', 'Can’t go']].map(([status, label]) => {
     const people = data.rsvps.filter(r => r.date_id === d.id && r.status === status);
     const total = Math.max(people.length, status === 'no' ? 0 : (c[status] || 0));
     return { status, label, people, others: total - people.length };
@@ -56,9 +56,12 @@ function answers(d, c) {
     <div class="gd-names">${g.people.map(r => html`<span class="gd-name">${profileAvatar(r.user?.username || '?', 'xs', r.user_id)}<span>${nameOf(r.user_id)}</span>${r.checked_in_at ? html`<span class="gd-there" title="At the gym now">${icons.check}</span>` : ''}</span>`)}${g.others ? html`<span class="gd-name muted">+${g.others} more</span>` : ''}</div></div>`);
 }
 
+// Value, button text, spoken label. "Later": going, but arriving after the others.
+const REPLIES = [['going', 'Going', 'Going'], ['late', 'Later', 'Coming later'], ['maybe', 'Maybe', 'Maybe'], ['no', 'Can’t', 'Can’t go']];
+
 function dateCard(d) {
   const p = phase(d), mine = d.host_id === me(), reply = myReply(d), c = data.counts[d.id] || {};
-  const checkIn = canCheckIn(d) && (mine || reply?.status === 'going') && !reply?.checked_in_at;
+  const checkIn = canCheckIn(d) && (mine || ['going', 'late'].includes(reply?.status)) && !reply?.checked_in_at;
   return html`<article class="card gd-card${p === 'live' ? ' is-live' : ''}" data-key="gd-${d.id}">
     <header class="gd-head">
       <div class="gd-when"><b>${whenText(d)}</b>${p === 'live' ? html`<span class="gd-live">Live now</span>` : ''}</div>
@@ -69,7 +72,7 @@ function dateCard(d) {
     <div class="gd-answers">${answers(d, c)}${d.invite_only ? html`<small class="muted">Invite only</small>` : ''}</div>
     ${checkIn ? html`<button type="button" class="btn btn-primary btn-block gd-checkin" data-gd-checkin="${d.id}">${icons.check} I’m at the gym</button>` : ''}
     ${reply?.checked_in_at ? html`<p class="gd-here">${icons.check} You checked in at ${fmtTime(new Date(reply.checked_in_at))}</p>` : ''}
-    ${mine ? '' : html`<div class="gd-reply" role="group" aria-label="Your answer">${[['going', 'Going'], ['maybe', 'Maybe'], ['no', 'Can’t']].map(([v, l]) => html`<button type="button" data-gd-reply="${v}" data-gd-id="${d.id}" aria-pressed="${reply?.status === v ? 'true' : 'false'}">${l}</button>`)}</div>`}
+    ${mine ? '' : html`<div class="gd-reply" role="group" aria-label="Your answer">${REPLIES.map(([v, l, full]) => html`<button type="button" data-gd-reply="${v}" data-gd-id="${d.id}" aria-label="${full}" aria-pressed="${reply?.status === v ? 'true' : 'false'}">${l}</button>`)}</div>`}
   </article>`;
 }
 
@@ -84,7 +87,7 @@ export function gymDatesPanel() {
     ${error ? html`<div class="notice error" role="status">${error} <button type="button" class="link-btn inline" data-gd-refresh>Try again</button></div>` : ''}
     ${!data && !error ? html`<div class="card skeleton" aria-busy="true"><p>Loading gym dates…</p></div>` : ''}
     ${data && !sections.length ? html`<div class="card gd-empty"><span class="big-icon">${icons.users}</span><h2>Train together</h2>
-      <ol class="gd-steps"><li><b>Post when you’re going</b> – tap Going now, or plan a time and workout.</li><li><b>Friends answer</b> – Going, Maybe or Can’t. You see who’s coming.</li><li><b>Check in at the gym</b> – everyone sees who’s there now.</li></ol></div>` : ''}
+      <ol class="gd-steps"><li><b>Post when you’re going</b> – tap Going now, or plan a time and workout.</li><li><b>Friends answer</b> – Going, Later, Maybe or Can’t. You see who’s coming and who’s coming later.</li><li><b>Check in at the gym</b> – everyone sees who’s there now.</li></ol></div>` : ''}
     ${sections.map(([k, label]) => html`<h2 class="section-title" data-key="gd-t-${k}">${label}</h2>${groups[k].map(dateCard)}`)}
   </section>`;
 }
@@ -215,7 +218,13 @@ export function initGymDates(root, { friends }) {
   on(root, 'click', '[data-gd-reply]', (e, b) => {
     const status = b.dataset.gdReply;
     if (data) { const r = myReply({ id: b.dataset.gdId }); if (r) r.status = status; else data.rsvps.push({ date_id: b.dataset.gdId, user_id: me(), status, user: { username: account.profile?.username } }); changed(); }
-    run(b, () => api.reply(b.dataset.gdId, status), status === 'going' ? 'See you there.' : '');
+    run(b, async () => {
+      const r = await api.reply(b.dataset.gdId, status);
+      // A server without the "late" answer stores Going instead (see cloud/gym-dates.js).
+      if (r.fallback) { const mine = myReply({ id: b.dataset.gdId }); if (mine) mine.status = r.fallback; changed(); toast('Saved as Going. Later isn’t available on the server yet.'); }
+      else if (!r.error && status === 'late') toast('Friends will know you’re coming later.');
+      return r;
+    }, status === 'going' ? 'See you there.' : '');
   });
   on(root, 'click', '[data-gd-checkin]', (e, b) => { haptic(20); run(b, () => api.checkIn(b.dataset.gdCheckin), 'Checked in. Friends can see you’re there.'); });
   on(root, 'click', '[data-gd-cancel]', async (e, b) => {

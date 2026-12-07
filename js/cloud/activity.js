@@ -8,6 +8,7 @@ let lastSeen = new Map();
 let owner;
 let reading;
 let writing;
+let again = false; // a heartbeat was asked for while one was being sent
 
 function readyUser() {
   return !document.hidden && account.ready ? account.user?.id : undefined;
@@ -34,17 +35,26 @@ export async function refreshPresence() {
   }
 }
 
+// While a workout runs, leaving the app (a video, music, a message) must not
+// make friends see you as gone. On the way out the app sends one last heartbeat
+// with fast=false: the server (migration 20261207120000) then keeps "In workout"
+// for up to three hours, or until the next heartbeat. Saving or discarding the
+// workout sends a normal heartbeat without a workout, which ends that hold.
+// Older servers keep it for 90 s instead of 18 s, so this is safe either way.
 async function heartbeat() {
-  const user = readyUser();
-  if (!user || writing === user) return;
+  const hidden = document.hidden, workout = getActive()?.day || null;
+  const user = account.ready ? account.user?.id : undefined;
+  if (!user || (hidden && !workout)) return;
+  if (writing === user) { again = true; return; } // e.g. the app was hidden mid-request
   writing = user;
   try {
-    await supabase.rpc('touch_activity', { workout_name: getActive()?.day || null, fast: true });
+    await supabase.rpc('touch_activity', { workout_name: workout, fast: !hidden });
   } catch {
     // The next heartbeat retries.
   } finally {
     if (writing === user) writing = undefined;
   }
+  if (again) { again = false; heartbeat(); }
 }
 
 export function initPresence() {
@@ -54,6 +64,7 @@ export function initPresence() {
   });
   listen('gym:active-changed', heartbeat);
   document.addEventListener('visibilitychange', heartbeat);
+  window.addEventListener('pagehide', heartbeat);
   setInterval(heartbeat, 8000);
   // "Active now" labels tick every second, but the server is asked only every 5 s.
   let tick = 0;

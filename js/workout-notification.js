@@ -14,6 +14,16 @@ function plugin() {
   return bridge ||= c.Plugins?.WorkoutStatus || c.registerPlugin?.('WorkoutStatus');
 }
 
+/** Evening check-in notification at `at` (ms), or none when `at` is null. Older APKs ignore it. */
+export function scheduleChecklistReminder(at, title, body) {
+  const p = plugin();
+  if (!p) return;
+  try {
+    const call = at ? p.scheduleChecklistReminder?.({ at, title, body }) : p.cancelChecklistReminder?.();
+    call?.catch?.(() => {});
+  } catch { /* Older APK without the reminder. */ }
+}
+
 export function initWorkoutStatus(onOpen) {
   try { plugin()?.addListener('openWorkout', onOpen)?.catch?.(() => {}); } catch { /* Older APK. */ }
 }

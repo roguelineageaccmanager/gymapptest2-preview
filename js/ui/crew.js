@@ -205,7 +205,7 @@ function friendsPanel() {
   if (!f) return loadingCard('Loading friends…');
   return html`
     <form class="card add-friend" id="addFriendForm" data-key="add-friend">
-      <label class="sr-only" for="friendName">Add a friend by username</label>
+      <label class="add-friend-label" for="friendName"><span class="add-friend-icon" aria-hidden="true">${icons.plus}</span>Add a friend by username</label>
       <div class="input-row"><span class="input-prefix" aria-hidden="true">@</span><input class="input" id="friendName" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21" placeholder="username" enterkeyhint="send"><button class="btn btn-primary" type="submit"${busyAttr(pending.has('add'))}>Add</button></div>
     </form>
     ${f.incoming.length ? html`<h2 class="section-title" data-key="req-title">Requests</h2><div class="card list" data-key="req-list">${f.incoming.map((x) => html`
@@ -217,12 +217,14 @@ function friendsPanel() {
       const next = crew.nextWorkouts.find(w => w.user_id === x.userId);
       const status = activityLabel(activityFor(x.userId));
       const score = Array.isArray(crew.leaderboard) && crew.leaderboard.find(row => row.user_id === x.userId);
+      const rank = score?.rank_score != null ? rankFromScore(score.rank_score) : null;
       return html`
-      <div class="row" data-key="friend-${x.id}"><button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile">${presenceAvatar(x.username, 'md', x.userId, status)}<span class="row-main"><b>${x.username}${roleBadge(x.userId)}</b>
+      <div class="row friend-row" data-key="friend-${x.id}"><button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile">${presenceAvatar(x.username, 'md', x.userId, status)}<span class="row-main"><b>${x.username}${roleBadge(x.userId)}</b>
         ${memberStatus(x.userId, status, next)}
-        ${score?.rank_score != null ? html`<small>${rankText(score.rank_score)}</small>` : ''}</span></button></div>`;
+        ${rank ? html`<small class="friend-rank-text">${rankText(score.rank_score)}</small>` : ''}</span>
+        ${rank ? html`<span class="friend-rank" title="${rank.name}">${rankBadge(rank)}</span>` : ''}<span class="chev" aria-hidden="true">${icons.chevron}</span></button></div>`;
     })}</div>`
-      : html`<div class="empty-inline" data-key="no-friends"><p>No friends yet.</p></div>`}
+      : html`<div class="card empty-inline friends-empty" data-key="no-friends"><span class="big-icon">${icons.users}</span><p>No friends yet.</p><p>Add someone by their username above. They see your request under Friends.</p></div>`}
     ${f.outgoing.length ? html`<h2 class="section-title" data-key="sent-title">Sent</h2><div class="card list" data-key="sent-list">${f.outgoing.map((x) => html`
       <div class="row" data-key="out-${x.id}">${profileAvatar(x.username, 'md', x.userId)}<div class="row-main"><b>@${x.username}</b><small>waiting for an answer</small></div>
         <button type="button" class="btn btn-ghost btn-sm" data-cancel-request="${x.id}"${busyAttr(pending.has(x.id))} aria-label="Cancel request to ${x.username}">Cancel</button></div>`)}</div>` : ''}

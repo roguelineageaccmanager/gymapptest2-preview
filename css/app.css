@@ -3563,11 +3563,6 @@ html:root #page-today .ready-start { background: var(--selected-bg, var(--accent
 #page-today .up-row.rest .up-name small { color: var(--dim); }
 
 /* Cleanup (Dec 2026): Today checklist, session back arrow, routine drag grip, Stats summary card. */
-.today-checklist { padding: 6px 14px 10px; }
-.today-checklist-head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 4px 0; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.today-checklist-head b { flex: 1; font-size: 15px; }
-.today-checklist-head small { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
-.today-checklist-head .chev { display: inline-flex; color: var(--muted); }
 html:root .session-heading #sessionBack { order: -1; flex: none; margin-left: -10px; width: 40px; height: 40px; }
 .routine-item { display: flex; align-items: stretch; gap: 4px; }
 .routine-item > .routine { flex: 1; min-width: 0; }
@@ -3580,8 +3575,6 @@ html:root :is(#page-stats, [data-slide-page="page-stats"]) .tiles { padding: 6px
 .record-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
 
 /* Today checklist uses the Meals checklist look; deload sits on its own card. */
-html:root .today-checklist { padding: 6px 12px 12px; }
-html:root .today-checklist .check-list { margin: 4px 0 0; }
 html:root #page-plan .plan-deload { margin: 0 0 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 html:root .routine-item { position: relative; gap: 0; }
 html:root .routine-item > .routine-drag { position: absolute; left: 4px; top: 0; bottom: 0; z-index: 2; width: 32px; height: auto; min-height: 0; margin: 0; display: flex; align-items: center; justify-content: center; background: none; border: 0; box-shadow: none; }
@@ -3596,3 +3589,102 @@ html:root .routine-settings .routine-toggle b { display: block; font-size: 15px;
 html:root .routine-settings .routine-toggle small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
 html:root .routine-settings .routine-step { min-height: 44px; padding: 4px 0; border-top: 1px solid var(--line); background: none; }
 html:root .routine-settings .routine-step-value { font-weight: 700; color: var(--text); }
+
+/* Meals spacing (Dec 2026): one even gap between cards, centered meal headers, softer strike-through. */
+html:root #diet-panel .diet-day { display: grid; gap: 12px; }
+html:root #diet-panel .diet-day > * { margin-top: 0; margin-bottom: 0; }
+html:root #diet-panel .meal-card { padding: 14px 16px; }
+html:root #diet-panel .meal-card > .card-head { margin: 0; min-height: 48px; align-items: center; }
+html:root #diet-panel .meal-card > .card-head + * { margin-top: 10px; }
+html:root .meal-title { align-content: center; }
+html:root .meal-check-row input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--muted) 80%, transparent); }
+html:root .check-list .meal-check-row:has(input:checked) { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+html:root .water-log .card-head small { align-self: center; }
+/* Friends polish (Dec 2026) */
+/* Section tabs: whole words, never "Leaderboar / d". */
+:is(#page-crew, [data-slide-page="page-crew"]) .app-section-tabs button { flex: 1 1 auto; padding-inline: 3px; overflow-wrap: normal; word-break: normal; hyphens: none; white-space: nowrap; font-size: clamp(10.5px, 3vw, 13px); letter-spacing: -.01em; }
+:is(#page-crew, [data-slide-page="page-crew"]) .app-section-tabs .dot-badge { min-width: 16px; height: 16px; margin-left: 4px; padding: 0 4px; font-size: 11px; vertical-align: 1px; }
+
+/* Cards for the add-friend row, the lists and the leaderboard rows. Same tokens as .card,
+   so Appearance colors, see-through surfaces and "no backgrounds" still apply. */
+html:root :is(#page-crew, [data-slide-page="page-crew"]) :is(.add-friend, .card.list, .friends-empty) {
+  margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg);
+  background-color: color-mix(in srgb, var(--surface) var(--surface-alpha, 100%), transparent);
+}
+html:root :is(#page-crew, [data-slide-page="page-crew"]) .card.list { padding: 2px 14px; }
+html:root :is(#page-crew, [data-slide-page="page-crew"]) .card.list:not(.ranking) > .row { padding: 12px 0; border: 0; border-top: 1px solid var(--line); }
+html:root :is(#page-crew, [data-slide-page="page-crew"]) .card.list:not(.ranking) > .row:first-child { border-top: 0; }
+:is(#page-crew, [data-slide-page="page-crew"]) .section-title { margin: 20px 4px 8px; }
+:is(#page-crew, [data-slide-page="page-crew"]) .section-title .muted { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent-soft); color: var(--text); font-size: 12px; font-weight: 800; }
+
+/* Add a friend */
+.add-friend-label { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--text); font-size: 14px; font-weight: 700; }
+.add-friend-icon { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-text, var(--text)); }
+.add-friend-icon .icon { width: 16px; height: 16px; }
+.add-friend .input-row { gap: 6px; }
+.add-friend .input-prefix { padding: 0 4px 0 2px; }
+/* Buttons inside these cards: the chosen button color, else a step off the card so they don't melt into it. */
+html:root :is(#page-crew, [data-slide-page="page-crew"]) :is(.add-friend, .card.list) .btn { background-color: var(--control-bg, var(--surface-2)); }
+
+/* Friend rows: name, status, next workout, rank text; emblem and chevron on the right. */
+.friend-row .friend-profile-link { gap: 12px; color: var(--text); }
+.friend-profile-link .row-main { gap: 2px; }
+.friend-profile-link .row-main b { font-size: 15px; font-weight: 700; }
+.friend-profile-link .row-main small { margin: 0; font-size: 12.5px; line-height: 1.35; }
+.friend-profile-link .member-presence { color: var(--accent-text, var(--text)); font-weight: 600; }
+.friend-profile-link .friend-rank-text { color: var(--muted); }
+.friend-rank { display: inline-flex; align-self: center; flex: none; }
+.friend-rank .rank-emblem { width: 28px; height: 33px; }
+.friend-profile-link > .chev { align-self: center; color: var(--muted); }
+.friend-profile-link > .chev .icon { width: 18px; height: 18px; }
+.row-request .row-main small, .card.list .row .row-main small { color: var(--muted); }
+
+/* No friends yet */
+html:root :is(#page-crew, [data-slide-page="page-crew"]) .friends-empty { padding: 22px 18px; text-align: center; }
+.friends-empty .big-icon { margin: 0 auto 10px; }
+.friends-empty p { margin: 0; color: var(--muted); font-size: 13px; }
+.friends-empty p:first-of-type { margin-bottom: 4px; color: var(--text); font-size: 15px; font-weight: 700; }
+
+/* Letter avatars: a soft two-tone disc instead of a flat circle (pictures unchanged). */
+.avatar:not(:has(img)) {
+  background: radial-gradient(circle at 30% 25%, hsl(var(--hue) 55% 42%), hsl(var(--hue) 50% 26%) 72%);
+  box-shadow: inset 0 0 0 1px hsl(var(--hue) 70% 70% / .22);
+  text-shadow: 0 1px 2px hsl(var(--hue) 60% 12% / .5);
+}
+:root[data-theme="light"] .avatar:not(:has(img)) {
+  background: radial-gradient(circle at 30% 25%, hsl(var(--hue) 70% 90%), hsl(var(--hue) 55% 78%) 75%);
+  color: hsl(var(--hue) 60% 24%);
+  box-shadow: inset 0 0 0 1px hsl(var(--hue) 50% 40% / .18);
+  text-shadow: none;
+}
+.presence-avatar[data-status="training"] .profile-avatar { box-shadow: 0 0 0 2px var(--accent); }
+
+/* Leaderboard: every row on its own card; the rank tint stays on top of it. */
+html:root :is(#page-crew, [data-slide-page="page-crew"]) .ranking .leaderboard-row {
+  border: 1px solid var(--line); border-radius: var(--r-lg);
+  background-color: color-mix(in srgb, var(--surface) var(--surface-alpha, 100%), transparent);
+}
+html:root :is(#page-crew, [data-slide-page="page-crew"]) .leaderboard-controls { margin-bottom: 10px; padding: 0 2px 4px; border: 0; }
+
+/* Gym dates: four answers fit one line at 375 px. */
+.gd-reply { grid-template-columns: repeat(4, 1fr); }
+.gd-reply button { min-width: 0; padding: 0 2px; font-size: 13px; white-space: nowrap; }
+.gd-answer[data-status="late"] .gd-answer-label { color: var(--accent-text, var(--text)); }
+:is(#page-crew, [data-slide-page="page-crew"]) .gd-actions { margin-bottom: 4px; }
+
+/* One camera screen for meal, label and barcode photos (Dec 2026). */
+html:root .food-camera-frame { position: relative; overflow: hidden; border-radius: 20px; background: #000; aspect-ratio: 3 / 4; max-height: min(58dvh, 520px); margin: 0 auto; width: 100%; }
+html:root .food-camera-frame .food-camera-preview { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; background: #000; display: block; }
+html:root .food-camera-frame .food-camera-preview[hidden] { display: none; }
+.food-camera-guide { position: absolute; inset: 12% 10%; border: 2px solid rgba(255,255,255,.85); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0,0,0,.28); pointer-events: none; }
+.food-camera-frame.barcode .food-camera-guide { inset: 36% 8%; border-radius: 12px; }
+.food-camera-frame.meal .food-camera-guide { inset: 10%; border-radius: 50%; }
+.food-camera-status { margin: 10px 2px 4px; text-align: center; }
+.food-camera-controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 6px; }
+.food-camera-controls .food-camera-torch { justify-self: start; width: 48px; height: 48px; }
+.food-camera-controls .food-camera-torch.on { background: #ffd34f; color: #1a1a1a; border-color: #ffd34f; }
+.food-camera-shutter { justify-self: center; display: grid; place-items: center; width: 74px; height: 74px; padding: 0; border-radius: 50%; border: 4px solid var(--text); background: transparent; cursor: pointer; }
+.food-camera-shutter span { width: 58px; height: 58px; border-radius: 50%; background: var(--text); transition: transform .12s var(--ease); }
+.food-camera-shutter:active span { transform: scale(.9); }
+.food-camera-shutter:disabled { opacity: .4; }
+html:root .food-camera-controls .food-camera-torch[hidden] { display: none; }

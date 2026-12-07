@@ -5,14 +5,12 @@ import { listen } from '../core/store.js';
 import { currentPage, go, switchSectionTab } from '../core/router.js';
 // Stats: totals, body weight and per-exercise progress.
 import { $, html, render, on, toast } from '../core/dom.js';
-import { ymd, fmtShort, fmtDuration } from '../core/dates.js';
+import { ymd, fmtShort } from '../core/dates.js';
 import { state, setWeight, deleteWeight, streaks } from '../state.js';
 import { totals } from '../domain/logs.js';
 import { strengthStats, rankSetupKey } from '../domain/ranks.js';
 import { paintStrength, yourRankPanel, openRankCalculator, exerciseRankingList, openStrengthLift, showRankInfo, showHiddenStatsExercises, revealMuscleCard } from './strength.js';
 import { weightTrend } from '../domain/weights.js';
-import { personalRecords, weightAverage } from '../domain/stats-insights.js';
-import { exerciseDisplayName } from '../domain/exercises.js';
 import { lineChart } from './graph.js';
 import { icons } from './icons.js';
 import { calendarPanel, paintCalendar } from './calendar.js';
@@ -21,7 +19,7 @@ const MIN_KG = 20, MAX_KG = 350;
 let statsTab = 'rank', statsOwner;
 let showEntries = false;
 let liftQuery = '';
-let showAllPrs = false, showAllRankUps = false;
+let showAllRankUps = false;
 let rankCache;
 for (const event of ['gym:logs-updated','gym:plan-updated','gym:account']) listen(event,()=>{rankCache=null;});
 const statsData = () => {
@@ -34,7 +32,7 @@ function tiles() {
   const t = totals(state.logs, ymd().slice(0, 7));
   const { current: st, best } = streaks();
   const tile = (value, label) => html`<div class="tile"><b>${value}</b><span>${label}</span></div>`;
-  return html`<div class="tiles">${tile(t.workouts, 'Workouts')}${tile(t.month, 'This month')}${tile(t.seconds ? fmtDuration(t.seconds) : '–', 'Total time')}${tile(st + (best > st ? ' / ' + best : ''), best > st ? 'Streak / best' : 'Streak')}</div>`;
+  return html`<div class="tiles">${tile(t.workouts, 'Workouts')}${tile(t.month, 'This month')}${tile(t.seconds ? (t.seconds >= 3600 ? Math.round(t.seconds / 3600) + 'h' : Math.max(1, Math.round(t.seconds / 60)) + 'm') : '–', 'Total time')}${tile(st + (best > st ? ' / ' + best : ''), best > st ? 'Streak / best' : 'Streak')}</div>`;
 }
 
 function weightCard() {
@@ -44,7 +42,7 @@ function weightCard() {
   return html`<section class="card" id="weightCard">
     <header class="card-head"><h2>Body weight</h2>
       ${trend ? html`<div class="big-num"><span data-chart-value>${trend.latest.weight}</span><small> kg</small><span class="chart-current-date" data-chart-date>${fmtShort(trend.latest.date)}</span>${trend.change ? html`<span class="delta">${trend.change > 0 ? '+' : ''}${trend.change} kg / 30 d</span>` : ''}</div>` : ''}</header>
-    ${points.length > 1 ? weightChart(list, points) : ''}
+    ${points.length > 1 ? lineChart(points, { label: 'Body weight over time', summaryInHeader: true }) : ''}
     <form class="input-row" id="weightForm">
       <label class="sr-only" for="weightInput">Body weight in kg</label>
       <input class="input" id="weightInput" type="number" inputmode="decimal" step="0.1" min="${MIN_KG}" max="${MAX_KG}" placeholder="Today’s weight in kg">
@@ -57,28 +55,8 @@ function weightCard() {
   </section>`;
 }
 
-// Daily entries plus a trailing 7-day average once there are enough points to smooth.
-function weightChart(list, points) {
-  const average = list.length >= 3 ? weightAverage(list).slice(-points.length) : null;
-  return html`${lineChart(points, { label: 'Body weight over time', summaryInHeader: true, trend: average })}
-    ${average ? html`<p class="chart-legend" data-weight-average><span class="legend-key legend-daily" aria-hidden="true"></span>Entries<span class="legend-key legend-trend" aria-hidden="true"></span>7-day average <b>${average.at(-1).w} kg</b></p>` : ''}`;
-}
-
-const recordLoad = record => record.w + (record.perSide ? ' kg/side' : ' kg') + ' × ' + record.r;
-const PRS_SHOWN = 8;
-
-function recordsCard(records) {
-  const shown = showAllPrs ? records : records.slice(0, PRS_SHOWN);
-  return html`<section class="card records-card" id="recordsCard"><header class="strength-section-head"><h2>Personal records</h2><small>${records.length}</small></header>
-    ${records.length ? html`<ol class="record-list">${shown.map(record => html`<li data-record="${record.name}"><span class="record-row"><span><b>${exerciseDisplayName(record.name)}</b><small>${recordLoad(record)} · <time datetime="${record.date}">${fmtShort(record.date)}${record.date.slice(0, 4) === ymd().slice(0, 4) ? '' : ' ' + record.date.slice(0, 4)}</time></small></span><span class="record-e1rm"><b>${record.e1rm}</b><small>kg e1RM</small></span></span></li>`)}</ol>
-      ${records.length > PRS_SHOWN ? html`<button type="button" class="link-btn" data-prs-all aria-expanded="${showAllPrs ? 'true' : 'false'}">${showAllPrs ? 'Show fewer' : 'Show all ' + records.length}</button>` : ''}`
-      : html`<p class="muted small">Your best set for each exercise appears here.</p>`}
-  </section>`;
-}
-
 function analyticsPanel(stats) {
-  const records = personalRecords(state.logs, state.settings.hiddenStatsExercises || []);
-  return html`${tiles()}${weightCard()}${recordsCard(records)}
+  return html`${tiles()}${weightCard()}
     <section class="strength-exercises"><header class="strength-section-head"><h2>Your exercises</h2><div class="stats-exercise-tools">${state.settings.hiddenStatsExercises?.length?html`<button type="button" class="btn btn-soft stats-hidden-button" data-hidden-stats aria-label="Hidden exercises (${state.settings.hiddenStatsExercises.length})"><span>Hidden</span><span class="stats-hidden-count">${state.settings.hiddenStatsExercises.length}</span></button>`:''}<small>${stats.exercises.length}</small></div></header><label class="sr-only" for="strengthSearch">Search your exercises</label><input class="input" id="strengthSearch" type="search" placeholder="Search exercises" value="${liftQuery}" autocomplete="off"><div id="strengthExerciseResults">${exerciseRankingList(stats, liftQuery)}</div></section>`;
 }
 
@@ -102,7 +80,7 @@ function renderIntermediateStats(button) {
 export function renderStats() {
   // An ownership question in another window must not remove a focused field.
   // Reset account-specific views only once that sign-in is confirmed (or on logout).
-  if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; showAllPrs = false; showAllRankUps = false; }
+  if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; showAllRankUps = false; }
   const tabs = [['rank', 'Your rank'], ['calendar', 'Calendar'], ['analytics', 'Analytics'], ['progress', 'Progress']];
   render($('page-stats'), html`<header class="top"><h1>Stats</h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div class="section-tabs app-section-tabs stats-tabs" role="tablist" aria-label="Stats sections">${tabs.map(([id, label]) => html`<button type="button" role="tab" data-stats-tab="${id}" id="stats-tab-${id}" aria-controls="stats-panel" aria-selected="${statsTab === id ? 'true' : 'false'}" tabindex="${statsTab === id ? '0' : '-1'}">${label}</button>`)}</div>
@@ -141,7 +119,6 @@ export function initStats() {
   on(page, 'click', '[data-muscle]', (event, button) => revealMuscleCard(page, button.dataset.muscle));
   on(page, 'keydown', '[data-muscle]', (event, button) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); button.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
   on(page,'click','[data-hidden-stats]',showHiddenStatsExercises);
-  on(page, 'click', '[data-prs-all]', () => { showAllPrs = !showAllPrs; renderStats(); });
   on(page, 'click', '[data-rank-ups-all]', () => { showAllRankUps = !showAllRankUps; renderStats(); });
   on(page, 'click', '[data-strength-lift]', (event, button) => {
     const lift = statsData().exercises.find(entry => rankSetupKey(entry) === button.dataset.strengthKey);

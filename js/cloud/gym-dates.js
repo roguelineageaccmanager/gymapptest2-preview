@@ -25,7 +25,7 @@ export async function loadDates() {
   // Dates the user said they'd go to are always there too, however many come before them.
   const replies = await supabase.from('gym_date_rsvps')
     .select('date_id,gym_dates!inner(starts_at,host_id,cancelled_at)')
-    .eq('user_id', account.user.id).in('status', ['going', 'maybe'])
+    .eq('user_id', account.user.id).in('status', ['going', 'late', 'maybe'])
     .is('gym_dates.cancelled_at', null).neq('gym_dates.host_id', account.user.id)
     .gte('gym_dates.starts_at', new Date(Date.now() - 6 * 3600 * 1000 - 360 * 60000).toISOString())
     .limit(200);
@@ -85,7 +85,14 @@ export async function createDate({ startsAt, duration, gym, workout, note, invit
 }
 
 export async function reply(dateId, status) {
-  const r = await supabase.from('gym_date_rsvps').upsert({ date_id: dateId, user_id: account.user.id, status }, { onConflict: 'date_id,user_id' });
+  const save = (value) => supabase.from('gym_date_rsvps').upsert({ date_id: dateId, user_id: account.user.id, status: value }, { onConflict: 'date_id,user_id' });
+  const r = await save(status);
+  // "late" needs migration 20261207120000; an older server's check constraint (23514)
+  // refuses it, so the answer is kept as Going rather than lost.
+  if (r.error?.code === '23514' && status === 'late') {
+    const going = await save('going');
+    return going.error ? fail(going.error) : { data: true, error: '', fallback: 'going' };
+  }
   return r.error ? fail(r.error) : { data: true, error: '' };
 }
 
