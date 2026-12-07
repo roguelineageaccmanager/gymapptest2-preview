@@ -3255,3 +3255,15 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 #session .ex-rest svg { width: 11px; height: 11px; flex: none; }
 /* "Change setup" keeps its words on one line; the set buttons share the rest. */
 .ex-actions [data-session-setup] { flex: 1.6; white-space: nowrap; }
+
+/* Choices still to make in Plan: a pulsing "!" on the field, and a note above the
+   list saying what the "!" marks mean. */
+.attn-pulse { animation: attn-pop .5s var(--ease) both, attn-pulse 1.6s ease-in-out .5s infinite; }
+@keyframes attn-pulse { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent), 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); } }
+.field.needs-pick > span { display: flex; align-items: center; gap: 6px; }
+.field.needs-pick > span .attn-pop { margin-left: 0; width: 16px; height: 16px; font-size: 11px; }
+.field.needs-pick .pick-hint { margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--accent-text, var(--accent)); }
+.field.needs-pick .choice-trigger { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.attn-note { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); font-size: 13px; line-height: 1.35; }
+.attn-note .attn-pop { margin: 1px 0 0; }
+@media (prefers-reduced-motion: reduce) { .attn-pulse { animation: none; } }

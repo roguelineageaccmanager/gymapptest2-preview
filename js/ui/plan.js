@@ -38,12 +38,21 @@ let equipment = 'All equipment';
 const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
 
 
+// Says what the "!" marks in Plan mean (a friend asked "why are there !").
+function planAttentionNote() {
+  const days = DOW.filter((_, i) => dayUnset(i)).length;
+  const attachments = Object.keys(state.workouts).reduce((n, name) => n + missingAttachments(name).length, 0);
+  const parts = [attachments ? `pick an attachment for ${attachments} ${attachments === 1 ? 'exercise' : 'exercises'}` : '', days ? `choose a workout or Rest for ${days} ${days === 1 ? 'day' : 'days'}` : ''].filter(Boolean);
+  return parts.length ? html`<p class="attn-note" data-key="plan-attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>To finish your plan, ${parts.join(' and ')}. Tap the rows marked <b>!</b>.</span></p>` : '';
+}
+
 function weekView() {
   const names = Object.keys(state.workouts);
   const today = mondayIndex(new Date().getDay());
   return html`
     <header class="top" data-view="week"><h1>Plan</h1>
       <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
+    ${planAttentionNote()}
     <h2 class="section-title" data-key="week-title">Weekly schedule</h2>
     <section class="card list plan-week" data-key="week" aria-label="Weekly schedule">
       ${DOW.map((day,i)=>{ const unset = dayUnset(i), label = state.schedule[i] || (unset ? 'None' : 'Rest'); return html`<button type="button" class="row row-btn week-slot${i===today?' is-today':''}${unset?' unset':''}" aria-haspopup="dialog" data-day="${i}" data-key="wd-${i}" aria-label="${day}: ${unset ? 'nothing planned yet' : label}" aria-current="${i===today?'date':'false'}">
@@ -103,7 +112,7 @@ function exerciseEditorView(e) {
   const warmup=html`<label class="toggle compact side-toggle warmup-toggle"><input type="checkbox" data-field="warmup" aria-label="Warm-up sets for ${e.name}"${e.warmupSets>0?' checked':''}><span>Warm-up</span></label>`;
   const grip = gripOptions(e.name).length
     ? choiceField({ label: 'Grip', value: gripLabel(e) || GRIPS.default, field: 'grip', context: name }) : '';
-  const attachment=attachmentOptions(e.name).length?choiceField({label:'Attachment',value:attachmentLabel(e)||ATTACHMENTS.none,field:'attachment',context:e.name}):'';
+  const attachment=attachmentOptions(e.name).length?choiceField({label:'Attachment',value:needsAttachment(e)?'Choose…':attachmentLabel(e)||ATTACHMENTS.none,field:'attachment',context:e.name,attention:needsAttachment(e)?'Pick the one you use':''}):'';
   const equipment = entry ? choiceField({ label: 'Equipment', value: equipmentLabel(entry.equipment, movementFor(e.name)), field: 'exercise-equipment', context: name }) : '';
   const setupFields = [equipment];
   if (!sideChoice) setupFields.push(warmup);
@@ -176,6 +185,7 @@ function editorView() {
       <label class="field"><span>Workout badge</span><input class="input" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}" aria-describedby="badgeHint"></label>
       <p class="hint" id="badgeHint">Up to 3 letters shown on your week calendar.</p>
     </section>
+    ${list.some(needsAttachment) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Exercises marked <b>!</b> need an attachment. Open one and pick it under Attachment.</span></p>` : ''}
     ${list.length ? html`<button type="button" class="btn btn-soft btn-block jump-add" data-jump-exercises data-key="jump-add">${icons.plus} Add exercises</button><ol class="ex-edit-list" data-key="ex-list">${list.map((e, i) => exerciseRow(e, i))}</ol>`
       : html`<div class="empty-inline" data-key="ex-empty"><p>Start with one exercise.</p><p class="muted">Search the library below.</p></div>`}
     <section class="card add-ex" data-key="add-ex">

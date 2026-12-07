@@ -23,7 +23,9 @@ export default defineConfig({
   expect: { timeout: 8000 },
   // Lets CI split the suite into even shards by test, not by file (no test depends on another).
   fullyParallel: true,
-  workers: 1,
+  // CI runners have 4 cores: three tests at a time per shard. Tests that use the
+  // local database each create their own account, so they do not collide.
+  workers: process.env.CI ? 3 : 1,
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [['list']],

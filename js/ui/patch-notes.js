@@ -5,6 +5,7 @@ import { openSheet } from './sheet.js';
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
     <section class="release-notes"><h3>v${APP_VERSION}</h3><ul>
+      <li>Plan explains its “!” marks: a note above your week and above each workout says what to pick, and the Attachment field pulses until you choose one.</li>
       <li>Warm-up sets line up with your working sets: same columns for the weight, reps and check. Everything in a warm-up row sits on one line, and “Skip warm-up” sits next to the exercise note.</li>
       <li>Change setup is on every exercise that has other setups: pick another version (like Smith or chest press JM Press), the attachment, the grip, or one or both arms. A swap replaces the exercise; sets you already ticked stay.</li>
       <li>A swap made in a routine now also replaces the exercise in a workout you had already opened.</li>
