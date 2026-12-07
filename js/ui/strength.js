@@ -156,7 +156,17 @@ function scoreChart(stats, workouts) {
     const left = MIN_SCORE_WORKOUTS - workouts;
     return html`<div class="score-chart-wait" data-score-chart-wait><p>Your strength score chart appears after ${MIN_SCORE_WORKOUTS} workouts.</p><p class="muted small">It plots your overall score after each training day, so you can see it climb. ${countLabel(left, 'more workout')} to go.</p></div>`;
   }
-  return stats.lifetimeHistory.length ? lineChart(stats.lifetimeHistory, { unit: 'score', label: 'Overall strength score over time' }) : html`<p class="muted small">Complete ranked sets to start your strength history.</p>`;
+  return stats.lifetimeHistory.length ? lineChart(stats.lifetimeHistory, { unit: 'score', label: 'Overall strength score over time', summaryInHeader: true }) : html`<p class="muted small">Complete ranked sets to start your strength history.</p>`;
+}
+// Latest score in the header like Body weight, with the change over the last 30 days.
+function scoreHead(stats, workouts) {
+  const list = stats.lifetimeHistory;
+  if (workouts < MIN_SCORE_WORKOUTS || !list.length) return '';
+  const latest = list.at(-1), since = new Date(latest.date); since.setDate(since.getDate() - 30);
+  const cut = since.toISOString().slice(0, 10);
+  const base = [...list].reverse().find(point => point.date <= cut) || list[0];
+  const change = latest.w - base.w;
+  return html`<div class="big-num"><span data-chart-value>${latest.w.toLocaleString()}</span><span class="chart-current-date" data-chart-date>${fmtShort(latest.date)}</span>${change && base !== latest ? html`<span class="delta${change > 0 ? ' up' : ''}">${change > 0 ? '+' : ''}${change} / 30 d</span>` : ''}</div>`;
 }
 const RANK_UPS_SHOWN = 6;
 function rankUpHistory(stats, showAll) {
@@ -174,12 +184,12 @@ export function yourRankPanel(stats, { workouts = Infinity, allRankUps = false }
     .reduce((top, region) => !top || region.confirmedRank.score > top.confirmedRank.score ? region : top, null);
   return html`<div class="rank-overview">${rankHero(stats)}</div>
     ${bodygraphPanel(stats)}
-    <div class="strength-metrics rank-coverage">
-      <div><b>${ranked.length}<small> / ${regions.length}</small></b><span>Ranked muscles</span></div>
-      <div><b>${stats.exercises.filter(liftDisplayRank).length}</b><span>Ranked exercises</span></div>
-      <div><b>${best?.name || '—'}</b><span>Strongest muscle</span></div>
+    <div class="tiles rank-coverage">
+      <div class="tile"><b>${ranked.length}<small> / ${regions.length}</small></b><span>Ranked muscles</span></div>
+      <div class="tile"><b>${stats.exercises.filter(liftDisplayRank).length}</b><span>Ranked exercises</span></div>
+      <div class="tile"><b>${best?.name || "–"}</b><span>Strongest muscle</span></div>
     </div>
-    <section class="card"><header class="strength-section-head"><h2>Lifetime strength score</h2></header>${scoreChart(stats, workouts)}</section>
+    <section class="card score-card"><header class="card-head"><h2>Strength score</h2>${scoreHead(stats, workouts)}</header>${scoreChart(stats, workouts)}</section>
     ${rankUpHistory(stats, allRankUps)}
     <button type="button" class="rank-calculator-launch card" data-open-calculator aria-haspopup="dialog">Rank calculator<span>Preview a lift ${icons.chevron}</span></button>`;
 }

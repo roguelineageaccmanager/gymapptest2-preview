@@ -40,7 +40,7 @@ export async function loadDates() {
     .filter((d) => new Date(new Date(d.starts_at).getTime() + d.duration_min * 60000).toISOString() >= since)
     .sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
   const ids = dates.map((d) => d.id);
-  if (!ids.length) return { data: { dates: [], rsvps: [], counts: {}, invites: [] }, error: '' };
+  if (!ids.length) return { data: { dates: [], rsvps: [], counts: {}, invites: [], comments: [] }, error: '' };
   // Ids go into the request URL: ask in chunks, or a long list is refused (HTTP 414).
   const chunks = [];
   for (let i = 0; i < ids.length; i += 60) chunks.push(ids.slice(i, i + 60));
@@ -49,16 +49,22 @@ export async function loadDates() {
     const bad = parts.find((p) => p.error);
     return bad || { data: parts.flatMap((p) => p.data || []), error: null };
   };
-  const [rsvps, counts, invites] = await Promise.all([
+  const [rsvps, counts, invites, comments] = await Promise.all([
     inChunks((c) => supabase.from('gym_date_rsvps').select('date_id,user_id,status,checked_in_at,user:profiles!gym_date_rsvps_user_id_fkey(username)').in('date_id', c)),
     supabase.rpc('gym_date_counts', { ids }),
     inChunks((c) => supabase.from('gym_date_invites').select('date_id,user_id').in('date_id', c)),
+    // Newest first so a busy chat keeps its latest lines; shown oldest first (sorted below).
+    inChunks((c) => supabase.from('gym_date_comments').select(COMMENT_COLUMNS).in('date_id', c).order('created_at', { ascending: false }).limit(1000)),
   ]);
   const err = rsvps.error || counts.error || invites.error;
   if (err) return fail(err);
   const countMap = {};
   (counts.data || []).forEach((c) => { countMap[c.date_id] = c; });
-  return { data: { dates, rsvps: rsvps.data || [], counts: countMap, invites: invites.data || [] }, error: '' };
+  // Comments need migration 20261207130000: without the table (PGRST205 / 42P01
+  // or HTTP 404) the section is hidden; any other failure keeps the comments already shown.
+  const commentState = !comments.error ? 'ok' : isMissingSchema(comments.error) || comments.status === 404 ? 'missing' : 'error';
+  return { data: { dates, rsvps: rsvps.data || [], counts: countMap, invites: invites.data || [],
+    comments: commentState === 'ok' ? (comments.data || []).sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at)) : null, commentState }, error: '' };
 }
 
 export async function createDate({ startsAt, duration, gym, workout, note, inviteIds }) {
@@ -93,6 +99,23 @@ export async function reply(dateId, status) {
     const going = await save('going');
     return going.error ? fail(going.error) : { data: true, error: '', fallback: 'going' };
   }
+  return r.error ? fail(r.error) : { data: true, error: '' };
+}
+
+const COMMENT_COLUMNS = 'id,date_id,user_id,body,created_at,user:profiles!gym_date_comments_user_id_fkey(username)';
+export const COMMENT_MAX = 300;
+
+/** Posts a comment under a date. The server sets the author and the time. */
+export async function postComment(dateId, text) {
+  const body = String(text || '').trim().slice(0, COMMENT_MAX);
+  if (!body) return { data: null, error: 'Write something first.' };
+  const r = await supabase.from('gym_date_comments').insert({ date_id: dateId, body }).select(COMMENT_COLUMNS).single();
+  return r.error ? fail(r.error) : { data: r.data, error: '' };
+}
+
+/** Removes one of my own comments. */
+export async function deleteComment(id) {
+  const r = await supabase.from('gym_date_comments').delete().eq('id', id).eq('user_id', account.user.id);
   return r.error ? fail(r.error) : { data: true, error: '' };
 }
 

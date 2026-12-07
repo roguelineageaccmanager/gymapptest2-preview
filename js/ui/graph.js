@@ -21,7 +21,7 @@ export function lineChart(points, { unit = 'kg', label = 'History', summaryInHea
   let grid = '';
   for (let i = 0; i < 3; i++) {
     const v = min + ((max - min) * i) / 2, y = Y(v);
-    grid += `<line class="g-grid" x1="${L}" x2="${W - R}" y1="${f(y)}" y2="${f(y)}"/><text class="g-tick" x="${L - 6}" y="${f(y + 3)}" text-anchor="end">${Math.round(v * 10) / 10}</text>`;
+    grid += `<line class="g-grid" x1="${L}" x2="${W - R}" y1="${f(y)}" y2="${f(y)}"/><text class="g-tick" x="${L - 6}" y="${f(y + 3)}" text-anchor="end">${unit === 'score' ? Math.round(v) : Math.round(v * 10) / 10}</text>`;
   }
   const line = points.map((p, i) => f(X(ts[i])) + ',' + f(Y(p.w))).join(' ');
   const area = `${f(X(ts[0]))},${H - B} ${line} ${f(X(ts[ts.length - 1]))},${H - B}`;

@@ -3784,10 +3784,14 @@ html:root[data-keep-outlines] :is(#page-today .ready-start, #diet-panel .meal-ad
 @keyframes star-fall-b { from { transform: translateY(0); } to { transform: translateY(281px); } }
 
 /* Settings: every group sits on its own card (Owner, Customization, appearance sections). */
-html:root #page-settings .settings-destinations { gap: 0; padding: 6px 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+html:root:not([data-no-backgrounds]) #page-settings .settings-destinations { background: var(--surface); }
+html:root #page-settings .settings-destinations { gap: 0; padding: 6px 16px; border: 1px solid var(--line); border-radius: 20px; }
+:root[data-keep-outlines] #page-settings .settings-destinations { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 html:root #page-settings .settings-destinations h2 { padding: 10px 0 4px; }
 html:root #page-settings .settings-destinations button + button { border-top: 1px solid var(--line); border-radius: 0; }
-html:root [data-key="appearance"] > .theme-section { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: 20px; padding: 16px !important; min-width: 0; }
+html:root:not([data-no-backgrounds]) [data-key="appearance"] > .theme-section { background: var(--surface) !important; }
+html:root [data-key="appearance"] > .theme-section { border: 1px solid var(--line) !important; border-radius: 20px; padding: 16px !important; min-width: 0; }
+:root[data-keep-outlines] [data-key="appearance"] > .theme-section:not(:focus-visible) { outline: 1px solid var(--keep-outline) !important; outline-offset: -1px; }
 html:root [data-key="appearance"] .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 html:root [data-key="appearance"] .theme-tile { min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
 /* The leaderboard header sits flush on the page: no square frame around it. */
@@ -3813,3 +3817,78 @@ html:root [data-key="appearance"] .theme-tile { min-width: 0; overflow: hidden; 
 :root:is([data-keep-outlines], [data-star-background]) .appearance-preview .preview-screen { background: transparent; }
 :root:is([data-keep-outlines], [data-star-background]) .appearance-preview { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 :root[data-keep-outlines] .appearance-preview:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+
+/* Plan with clear backgrounds: deload is a card like the others (clear + outline), with
+   the same gap; Rest day and Rest alert share one card instead of two framed rows. */
+html:root #page-plan .plan-deload { margin: 12px 0; }
+:root[data-no-backgrounds] #page-plan .plan-deload { background: transparent !important; }
+:root[data-keep-outlines] #page-plan .plan-deload:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+html:root #page-plan .plan-muscles { margin-bottom: 0; }
+html:root #page-plan .plan-rest { display: grid; gap: 0; padding: 4px 14px; border: 1px solid var(--line); border-radius: 18px; }
+html:root:not([data-no-backgrounds]) #page-plan .plan-rest { background: var(--surface); }
+:root[data-keep-outlines] #page-plan .plan-rest:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+html:root #page-plan .plan-rest > .routine { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0; padding-inline: 0; outline: 0; }
+html:root #page-plan .plan-rest > .routine + .routine { border-top: 1px solid var(--keep-outline, var(--line)) !important; }
+
+/* Stats > Rank: summary row as tiles in one box (like the analytics tiles); the strength
+   score card shows the latest score and its 30-day change in the header like Body weight. */
+html:root .tiles.rank-coverage { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 16px; }
+html:root .rank-coverage .tile { min-width: 0; padding: 10px 4px; }
+html:root .rank-coverage .tile + .tile { border-left: 1px solid var(--keep-outline, var(--line)); border-radius: 0; }
+html:root .rank-coverage .tile b { font-size: 20px; overflow-wrap: anywhere; }
+html:root .rank-coverage .tile b small { font: 600 12px var(--font); color: var(--muted); }
+html:root .rank-coverage .tile:last-child b { font-size: 16px; line-height: 1.25; }
+:root[data-no-backgrounds] :is(#page-stats, [data-slide-page="page-stats"]) .tiles { background: transparent; }
+:root[data-keep-outlines] :is(#page-stats, [data-slide-page="page-stats"]) .tiles { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+.score-card .card-head { align-items: flex-start; }
+.score-card .delta.up { color: var(--good, var(--accent)); }
+html:root .tiles.rank-coverage { margin-top: 14px; }
+:root[data-keep-outlines] .rank-coverage .tile { outline: 0 !important; box-shadow: none !important; }
+html:root :is(#page-stats, [data-slide-page="page-stats"]) .rank-coverage .tile { border-radius: 0 !important; border: 0 !important; background: transparent !important; }
+html:root :is(#page-stats, [data-slide-page="page-stats"]) .rank-coverage .tile + .tile { border-left: 1px solid var(--keep-outline, var(--line)) !important; }
+html:root :is(#page-stats, [data-slide-page="page-stats"]) .rank-coverage .tile + .tile { border-left: 0 !important; }
+/* Friends cards and date comments (Dec 2026) */
+/* Requests, Friends and Sent: every person on a card of their own, the same card
+   as a leaderboard row (radius, padding, surface, 8px gap, rank tint). */
+html:root :is(#page-crew, [data-slide-page="page-crew"]) .friend-cards {
+  display: grid; gap: 8px; margin: 0 0 12px; padding: 0; border: 0; border-radius: 0; background: transparent;
+}
+html:root :is(#page-crew, [data-slide-page="page-crew"]) .friend-cards > .friend-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  width: 100%; min-height: 56px; margin: 0; padding: 6px 10px;
+  border: 1px solid var(--line); border-radius: var(--r-lg);
+  background-color: color-mix(in srgb, var(--surface) var(--surface-alpha, 100%), transparent);
+}
+.friend-cards > .has-strength-rank::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 42%, color-mix(in srgb, var(--rank-color) 34%, transparent));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .friend-cards > .has-strength-rank::before { animation: leaderboard-rank-arrive 240ms ease-out; }
+}
+.friend-cards .row .row-main small { color: var(--muted); }
+html:root :is(#page-crew, [data-slide-page="page-crew"]) .friend-cards .btn { background-color: var(--control-bg, var(--surface-2)); }
+:root[data-clear-fill] .friend-card { background-image: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+:root[data-no-backgrounds] .friend-card { background-color: transparent !important; background-image: none !important; box-shadow: none !important; }
+:root[data-keep-outlines] .friend-card:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+
+/* Gym date comments: a short thread under the answers, then one line to write. */
+.gd-chat { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
+.gd-chat-more { justify-self: start; min-height: 32px; padding: 4px 0; font-size: 13px; }
+.gd-comments { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.gd-comment { display: flex; align-items: flex-start; gap: 8px; }
+.gd-comment > .profile-avatar { flex: none; margin-top: 1px; }
+.gd-comment-main { flex: 1; min-width: 0; }
+.gd-comment-meta { display: flex; align-items: baseline; gap: 6px; min-width: 0; margin: 0; }
+.gd-comment-meta b { min-width: 0; overflow: hidden; color: var(--text); font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.gd-comment-meta time { flex: none; color: var(--muted); font-size: 12px; }
+.gd-comment-text { margin: 2px 0 0; color: var(--text); font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-wrap; }
+.gd-card .gd-comment-delete { flex: none; width: 36px; height: 36px; margin: -6px -8px -6px 0; border: 0; background: transparent; color: var(--muted); }
+.gd-card .gd-comment-delete .icon { width: 15px; height: 15px; }
+.gd-chat-form { gap: 6px; }
+.gd-chat-form .input { min-height: 42px; padding: 8px 12px; }
+.gd-chat-form .btn { min-height: 42px; }
