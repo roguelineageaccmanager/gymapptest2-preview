@@ -3892,3 +3892,10 @@ html:root :is(#page-crew, [data-slide-page="page-crew"]) .friend-cards .btn { ba
 .gd-chat-form { gap: 6px; }
 .gd-chat-form .input { min-height: 42px; padding: 8px 12px; }
 .gd-chat-form .btn { min-height: 42px; }
+
+/* Friend cards show the rank like a leaderboard row: badge + name + LP on the right. */
+.friend-card .friend-strength { display: grid; grid-template-columns: auto auto; align-items: center; align-self: center; gap: 6px; width: auto; max-width: 128px; margin-left: auto; font-size: 13px; text-align: end; }
+.friend-card .friend-strength .rank-emblem { width: 25px; height: 30px; }
+.friend-row .friend-profile-link { display: flex; align-items: center; width: 100%; }
+.friend-row .friend-profile-link .row-main { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 380px) { .friend-card .friend-strength { display: flex; flex-direction: column; gap: 2px; max-width: 84px; } }

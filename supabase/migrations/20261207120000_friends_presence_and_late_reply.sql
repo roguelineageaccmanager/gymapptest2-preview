@@ -1,4 +1,4 @@
--- Friends polish (7 Dec 2026). NOT applied yet: run it on the project when the owner says so.
+-- Friends polish (7 Dec 2026). Applied to the project on 7 Dec 2026.
 --
 -- 1. Presence: a running workout keeps "In workout" while the app is in the
 --    background. The app sends fast=false with the workout name when it is

@@ -3555,7 +3555,7 @@ end $$;
 notify pgrst, 'reload schema';
 
 -- ===== 20261207120000_friends_presence_and_late_reply.sql =====
--- Friends polish (7 Dec 2026). NOT applied yet: run it on the project when the owner says so.
+-- Friends polish (7 Dec 2026). Applied to the project on 7 Dec 2026.
 --
 -- 1. Presence: a running workout keeps "In workout" while the app is in the
 --    background. The app sends fast=false with the workout name when it is
@@ -3614,7 +3614,7 @@ grant execute on function public.gym_date_counts(uuid[]) to authenticated;
 notify pgrst, 'reload schema';
 
 -- ===== 20261207130000_gym_date_comments.sql =====
--- Gym date comments (7 Dec 2026). NOT applied yet: run it on the project when the owner says so.
+-- Gym date comments (7 Dec 2026). Applied to the project on 7 Dec 2026.
 -- A short chat under each gym date ("I'll come 30 min later", "which gym?").
 -- Whoever can see a date (private.gym_date_visible: the host, and the host's
 -- friends unless it is invite-only) reads and writes its comments; people

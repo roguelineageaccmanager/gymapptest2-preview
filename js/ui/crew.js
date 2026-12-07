@@ -221,8 +221,8 @@ function friendsPanel() {
       return html`
       <div class="row friend-row friend-card${rank ? ' has-strength-rank' : ''}" data-key="friend-${x.id}"${rank ? html` data-rank-color="${rank.color}"` : ''}><button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile">${presenceAvatar(x.username, 'md', x.userId, status)}<span class="row-main"><b>${x.username}${roleBadge(x.userId)}</b>
         ${memberStatus(x.userId, status, next)}
-        ${rank ? html`<small class="friend-rank-text">${rankText(score.rank_score)}</small>` : ''}</span>
-        ${rank ? html`<span class="friend-rank" title="${rank.name}">${rankBadge(rank)}</span>` : ''}<span class="chev" aria-hidden="true">${icons.chevron}</span></button></div>`;
+        </span>
+        <span class="leaderboard-strength friend-strength" title="${rank ? rankText(score.rank_score) : 'Unranked'}">${rankBadge(rank)}<span class="leaderboard-score">${rank ? html`<b>${rank.name}</b><small>${rank.lp} LP</small>` : html`<b>—</b>`}</span></span></button></div>`;
     })}</div>`
       : html`<div class="card empty-inline friends-empty" data-key="no-friends"><span class="big-icon">${icons.users}</span><p>No friends yet.</p><p>Add someone by their username above. They see your request under Friends.</p></div>`}
     ${f.outgoing.length ? html`<h2 class="section-title" data-key="sent-title">Sent</h2><div class="list friend-cards" data-key="sent-list">${f.outgoing.map((x) => html`

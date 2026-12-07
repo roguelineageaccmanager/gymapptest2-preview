@@ -1,4 +1,4 @@
--- Gym date comments (7 Dec 2026). NOT applied yet: run it on the project when the owner says so.
+-- Gym date comments (7 Dec 2026). Applied to the project on 7 Dec 2026.
 -- A short chat under each gym date ("I'll come 30 min later", "which gym?").
 -- Whoever can see a date (private.gym_date_visible: the host, and the host's
 -- friends unless it is invite-only) reads and writes its comments; people
