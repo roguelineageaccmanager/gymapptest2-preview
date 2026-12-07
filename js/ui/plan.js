@@ -142,8 +142,8 @@ function planExtras(e) {
     : hint.ready ? `Last time every set reached ${hint.top} reps at ${hint.last} kg. Next: ${hint.next} kg.`
     : `Stay at ${hint.last} kg until every set reaches ${hint.top} reps, then add ${hint.step} kg.`;
   return html`<div class="plan-extras" data-key="plan-extras">
-    ${seconds ? '' : html`<div class="plan-progress">${choiceField({ label: 'Progression', value: progressLabel(e.progressKg), field: 'progress', context: e.name })}
-      ${advice ? html`<p class="hint progress-hint ${hint?.ready ? 'ready' : ''}" data-key="progress-hint">${advice}</p>` : html`<p class="hint progress-hint" data-key="progress-hint">Optional: add weight after you hit the top of the rep range in all sets.</p>`}</div>`}
+    ${seconds ? '' : html`<div class="plan-progress">${choiceField({ label: 'Weight increase', value: progressLabel(e.progressKg), field: 'progress', context: e.name })}
+      ${advice ? html`<p class="hint progress-hint ${hint?.ready ? 'ready' : ''}" data-key="progress-hint">${advice}</p>` : html`<p class="hint progress-hint" data-key="progress-hint">Off. Pick an amount and the app tells you when to go heavier: once every set reaches the top of the rep range, it suggests last time’s weight plus that amount.</p>`}</div>`}
     ${next ? html`<label class="toggle compact side-toggle superset-toggle"><input type="checkbox" data-field="superset" aria-label="Superset ${e.name} with ${next.name}"${e.supersetNext ? raw(' checked') : ''}><span>Superset with ${exerciseDisplayName(next.name)}</span></label>` : ''}
   </div>`;
 }
@@ -775,9 +775,9 @@ export function initPlan() {
       const { l, i } = exerciseOf(button), routine = editing, owner = account.user?.id || null;
       if (!l || i < 0) return;
       const name = l[i].name;
-      const value = await chooseOption({ trigger: button, title: 'Progression', subtitle: 'Add weight after every set reaches the top of the rep range.',
+      const value = await chooseOption({ trigger: button, title: 'Weight increase', subtitle: 'When every set reaches the top of the rep range, the app suggests going up by this much next time.',
         selected: l[i].progressKg || 0,
-        options: [{ value: 0, label: 'Off', description: 'No suggestion' }, ...PROGRESS_STEPS.map(kg => ({ value: kg, label: progressLabel(kg), description: 'Added to last time’s weight' }))] });
+        options: [{ value: 0, label: 'Off', description: 'No weight suggestion' }, ...PROGRESS_STEPS.map(kg => ({ value: kg, label: progressLabel(kg), description: 'Suggest ' + kg + ' kg more than last time' }))] });
       if (value === null || editing !== routine || (account.user?.id || null) !== owner || !button.isConnected) return;
       const current = state.workouts[routine]?.find(ex => ex.name === name);
       if (!current || (current.progressKg || 0) === value) return;

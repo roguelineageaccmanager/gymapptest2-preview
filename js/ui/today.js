@@ -249,7 +249,7 @@ function checklistCard() {
   const done = items.filter(item => item.done).length;
   return html`<section class="card today-checklist" data-key="checklist" aria-label="Daily checklist">
     <button type="button" class="today-checklist-head" data-fuel="Checklist" aria-label="Daily checklist, ${done} of ${items.length} done. Open checklist"><b>Daily checklist</b><small>${done} / ${items.length}</small><span class="chev">${icons.chevron}</span></button>
-    <ul class="today-check-list">${items.map(item => html`<li data-key="check-${item.id}"><label class="today-check${item.done ? ' done' : ''}"><input type="checkbox" data-today-check="${item.id}" ${item.done ? html`checked` : ''}><span>${item.label}</span></label></li>`)}</ul></section>`;
+    <div class="check-list">${items.map(item => html`<div class="meal-check-row" data-key="check-${item.id}"><label><input type="checkbox" data-today-check="${item.id}" ${item.done ? html`checked` : ''}><span>${item.label}</span></label></div>`)}</div></section>`;
 }
 
 /** Calories and water so far today; each opens its Meals section. */

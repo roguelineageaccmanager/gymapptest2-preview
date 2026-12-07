@@ -3568,10 +3568,6 @@ html:root #page-today .ready-start { background: var(--selected-bg, var(--accent
 .today-checklist-head b { flex: 1; font-size: 15px; }
 .today-checklist-head small { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
 .today-checklist-head .chev { display: inline-flex; color: var(--muted); }
-.today-check-list { list-style: none; margin: 0; padding: 0; }
-.today-check { display: flex; align-items: center; gap: 12px; min-height: 44px; border-top: 1px solid var(--line); cursor: pointer; }
-.today-check input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
-.today-check.done span { color: var(--muted); text-decoration: line-through; }
 html:root .session-heading #sessionBack { order: -1; flex: none; margin-left: -10px; width: 40px; height: 40px; }
 .routine-item { display: flex; align-items: stretch; gap: 4px; }
 .routine-item > .routine { flex: 1; min-width: 0; }
@@ -3582,3 +3578,11 @@ html:root .session-heading #sessionBack { order: -1; flex: none; margin-left: -1
 .routine-move { display: none !important; }
 html:root :is(#page-stats, [data-slide-page="page-stats"]) .tiles { padding: 6px 4px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .record-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+
+/* Today checklist uses the Meals checklist look; deload sits on its own card. */
+html:root .today-checklist { padding: 6px 12px 12px; }
+html:root .today-checklist .check-list { margin: 4px 0 0; }
+html:root #page-plan .plan-deload { margin: 0 0 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+html:root .routine-item { position: relative; gap: 0; }
+html:root .routine-item > .routine-drag { position: absolute; left: 4px; top: 0; bottom: 0; z-index: 2; width: 32px; height: auto; min-height: 0; margin: 0; display: flex; align-items: center; justify-content: center; background: none; border: 0; box-shadow: none; }
+html:root #page-plan .routine-list .routine-item:has(.routine-drag) > .routine { padding-left: 42px; }
