@@ -16,9 +16,16 @@
 const env = name => Deno.env.get(name) || '';
 // The free tier's limits are shared by everyone using the app, so keep each person's share small.
 const DAILY_LIMIT = 40;
-// Tried in order. Any failure (busy, unknown model, a request a model rejects)
+// Tried in order. Any failure (busy, unknown model, slow, a request a model rejects)
 // moves on to the next one; the "-latest" aliases keep working as Google renames models.
-const MODELS = [...new Set([env('GEMINI_MODEL'), 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash'].filter(Boolean))];
+// Reading a label or barcode and splitting typed text are easy: the fast lite models go
+// first. A meal photo needs judgement: the full model first.
+const FAST = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
+const FULL = ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash'];
+const modelsFor = mode => [...new Set([env('GEMINI_MODEL'), ...(mode === 'meal' ? FULL : FAST)].filter(Boolean))];
+// The whole answer within 25 s, and no single try longer than 12 s: a model that is
+// slow under load is skipped instead of making the person wait.
+const TOTAL_MS = 25000, TRY_MS = 12000;
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
@@ -35,7 +42,8 @@ const ITEMS = { type: 'array', items: { type: 'object',
     assumption: { type: 'string' } } } };
 const MEAL_SCHEMA = { type: 'object', required: ['items'],
   properties: { items: ITEMS, question: { type: 'string' }, question_options: { type: 'array', items: { type: 'string' } }, note: { type: 'string' }, meal_name: { type: 'string' } } };
-const LABEL_SCHEMA = { type: 'object', required: ['readable', 'basis'],
+// Every value is required (the model otherwise skips some): -1 means "not readable".
+const LABEL_SCHEMA = { type: 'object', required: ['readable', 'name', 'basis', 'serving_amount', 'kcal', 'protein', 'carbs', 'fat', 'sugar', 'saturated_fat', 'fiber', 'salt', 'barcode'],
   properties: { readable: { type: 'boolean' }, name: { type: 'string' },
     basis: { type: 'string', enum: ['100g', '100ml', 'serving'] }, serving_amount: num,
     kcal: num, protein: num, carbs: num, fat: num, sugar: num, saturated_fat: num, fiber: num, salt: num, barcode: { type: 'string' } } };
@@ -65,18 +73,19 @@ Also give the product name in "name" if it is printed.`,
   label: `Read the nutrition facts table in this photo for a calorie tracker. Copy the printed numbers exactly; never estimate.
 Use the per 100 g (or 100 ml) column when there is one; otherwise per serving, with the serving size in serving_amount (grams or ml).
 Energy in kcal (not kJ). Keep fat separate from saturated fat and carbohydrates separate from sugars. Decimal commas are decimal points.
-A value that is printed as 0 is 0; leave out a value you cannot read. If no nutrition table is readable, set readable to false.
-Also give the product name if printed, and the barcode digits if a barcode number is legible.`,
+Give every field. A value that is printed as 0 is 0. Use -1 only for a value that is really not printed or not readable; protein, carbohydrates and fat are on almost every label, so look again before giving -1. serving_amount is -1 when the column is per 100 g or 100 ml.
+If no nutrition table is readable, set readable to false.
+"name": the product name as printed on the pack (brand and product, for example "Schärdinger Landfrischkäse leicht"), or "" if none is visible. "barcode": the digits if a barcode number is legible, otherwise "".`,
 };
 
 // One generateContent request. Returns { ok, status, text, error }.
-async function ask(model, mode, media, image, note, context, schema = true) {
+async function ask(model, mode, media, image, note, context, schema = true, timeout = TRY_MS) {
   const parts = [];
   if (context && (mode === 'meal' || mode === 'describe')) parts.push({ text: 'Foods I logged before (name: amount I ate, values):\n' + context });
   if (image) parts.push({ inline_data: { mime_type: media, data: image } });
   parts.push({ text: mode === 'describe' ? 'What I ate: ' + note : note ? 'Note from the person: ' + note : mode === 'label' ? 'Read the label.' : mode === 'barcode' ? 'Read the barcode.' : 'What is in this meal?' });
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: 'POST', signal: AbortSignal.timeout(40000),
+    method: 'POST', signal: AbortSignal.timeout(timeout),
     headers: { 'x-goog-api-key': env('GEMINI_API_KEY'), 'Content-Type': 'application/json' },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: PROMPTS[mode] }] },
@@ -98,17 +107,20 @@ const parse = text => { try { return JSON.parse(text); } catch { const m = /\{[\
 
 // Every model in turn; a model that rejects the schema is asked again without it.
 async function analyze(mode, media, image, note, context) {
-  const tried = [];
-  for (const model of MODELS) {
+  const tried = [], deadline = Date.now() + TOTAL_MS;
+  for (const model of modelsFor(mode)) {
     for (const schema of [true, false]) {
-      const r = await ask(model, mode, media, image, note, context, schema);
+      const left = deadline - Date.now();
+      if (left < 3000) return { result: null, tried: [...tried, { status: 'timeout' }] };
+      const started = Date.now();
+      const r = await ask(model, mode, media, image, note, context, schema, Math.min(TRY_MS, left));
       if (r.ok) {
         const result = parse(r.text);
         if (result) return { result, model, tried };
         tried.push({ model, schema, status: 'bad_json' });
         continue;
       }
-      tried.push({ model, schema, status: r.status, error: r.error.slice(0, 200) });
+      tried.push({ model, schema, status: r.status, ms: Date.now() - started, error: r.error.slice(0, 200) });
       // Only a rejected request (400) is worth retrying on the same model without the schema.
       if (r.status !== 400) break;
     }
@@ -142,7 +154,9 @@ Deno.serve(async request => {
   if ((await quota.json()) !== true) return reply({ error: 'limit', limit: DAILY_LIMIT }, 429);
 
   try {
+    const started = Date.now();
     const { result, model, tried } = await analyze(mode, media, image, note, context);
+    console.log('food-vision', mode, model || 'none', (Date.now() - started) + ' ms');
     if (tried.length) console.error('food-vision fallbacks', mode, JSON.stringify(tried));
     if (!result) return reply({ error: tried.some(t => t.status === 429 || t.status === 503) ? 'busy' : 'ai_error' }, 502);
     return reply({ mode, model, result });

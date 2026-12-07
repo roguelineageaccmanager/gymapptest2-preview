@@ -533,8 +533,11 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
         const active=()=>request===scanNumber && file===packageFile && sheet.isConnected && key()===accountKey;
         btn.disabled=true;status.textContent='Reading the label…';
         try{
-          const r=await analyzeFood(file,'label','',recognition.signal);
+          const raw=await analyzeFood(file,'label','',recognition.signal);
           if(!active())return 'stale';
+          // -1 (or a missing value) means the AI couldn't read it: leave that field empty.
+          const r={...raw};
+          for(const k of ['kcal','protein','carbs','fat','sugar','saturated_fat','fiber','salt','serving_amount'])if(!(typeof r[k]==='number'&&r[k]>=0))r[k]=null;
           if(!r.readable||r.kcal==null){status.textContent='The AI couldn’t find a nutrition table here. Crop closer, or enter the values.';return 'done';}
           const keep=list.querySelector('fieldset')?.foodSnapshot||{};
           const basis=r.basis==='100ml'?{mlPerServing:100}:r.basis==='100g'?{gramsPerServing:100}:{};
