@@ -3688,3 +3688,84 @@ html:root .food-camera-frame .food-camera-preview[hidden] { display: none; }
 .food-camera-shutter:active span { transform: scale(.9); }
 .food-camera-shutter:disabled { opacity: .4; }
 html:root .food-camera-controls .food-camera-torch[hidden] { display: none; }
+/* Outline theme experiment (Dec 2026) */
+/* Glass surfaces + clear backgrounds only (theme.js sets the attributes).
+   --line is transparent in this app, so the outline is a faint mix of the
+   saved text color. outline + negative offset follows each element's radius
+   without changing layout, and focus rings still win. */
+:root[data-keep-outlines] { --keep-outline: color-mix(in srgb, var(--text) 17%, transparent); }
+/* :where keeps the list at a flat (0,3,0) so the exceptions below can win. */
+:root[data-keep-outlines] :where(
+  .card, .notice, .stepper, .rest-bar, .section-tabs, .segmented, .muscle-rank-card, .strength-hero,
+  .leaderboard-row, .ex-edit, .ex-card, .progress-post, .preview-card, .theme-tile, .routine,
+  .active-btn, .btn, .install-banner, .release-notes, .input,
+  .chip:not(.on, [aria-checked=true], [aria-pressed=true])
+):not(:focus-visible),
+:root[data-keep-outlines] #diet-panel .meal-add:not(:focus-visible) {
+  outline: 1px solid var(--keep-outline);
+  outline-offset: -1px;
+}
+/* No second frame inside an outlined card; text-style buttons, tabs and the
+   appearance groups (which sit flush on the page) stay unframed. */
+:root[data-keep-outlines] :where(.card, .ex-card, .muscle-rank-card) :where(.card, .routine):not(:focus-visible),
+:root[data-keep-outlines] :where(.btn-ghost, .link-btn, .nav-btn, .section-tabs button, .segmented button):not(:focus-visible),
+:root[data-keep-outlines] :is([data-key="appearance"], [data-key="appearance"] > .theme-section):not(:focus-visible) {
+  outline: 0;
+}
+/* Primary actions lose their filled accent; keep their label readable. */
+:root[data-keep-outlines] .btn-primary,
+html:root[data-keep-outlines] :is(#page-today .ready-start, #diet-panel .meal-add) { color: var(--text); }
+
+/* Animated stars: two fixed dot layers behind the page, twinkling with
+   opacity only (composited, no repaint). Static with reduced motion. */
+:root[data-star-background] { --star: #fff; }
+:root[data-star-background][data-theme=light] { --star: color-mix(in srgb, var(--text) 55%, transparent); }
+:root[data-star-background] body::before,
+:root[data-star-background] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+:root[data-star-background] body::before {
+  background-image:
+    radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 131px 17px, var(--star) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 87px 152px, var(--star) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 168px 109px, var(--star) 0 .7px, transparent 1.3px),
+    radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px);
+  background-size: 197px 211px;
+  opacity: .55;
+}
+:root[data-star-background] body::after {
+  background-image:
+    radial-gradient(circle at 61px 73px, var(--star) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 211px 29px, var(--star) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 149px 231px, var(--star) 0 .9px, transparent 1.5px),
+    radial-gradient(circle at 17px 247px, var(--star) 0 .7px, transparent 1.3px);
+  background-size: 263px 281px;
+  background-position: 31px 47px;
+  opacity: .35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-star-background] body::before { animation: star-twinkle 6.5s ease-in-out infinite alternate; }
+  :root[data-star-background] body::after { animation: star-twinkle 9.7s ease-in-out -4s infinite alternate-reverse; }
+  /* Nothing to see behind a workout screen. */
+  :root[data-star-background] body.session-open::before,
+  :root[data-star-background] body.session-open::after { animation-play-state: paused; }
+}
+@keyframes star-twinkle {
+  from { opacity: .12; }
+  to { opacity: .75; }
+}
+
+/* Open sheets blur the page behind them instead of only darkening it. */
+@media not (prefers-reduced-transparency: reduce) {
+  :root:is([data-keep-outlines], [data-star-background]) .sheet-backdrop:not(.closing) {
+    background-color: rgb(0 0 0 / 30%);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+  }
+}

@@ -24,7 +24,7 @@ import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
 import { APP_VERSION } from '../version.js';
 import { PRESETS, sanitizeTheme, themeColors, inkFor } from '../domain/theme.js';
-import { applyTheme, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces } from './theme.js';
+import { applyTheme, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces, glassWithoutBackgrounds } from './theme.js';
 import { storeUpdateLink, updateOffer, installLatestUpdate } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
@@ -300,6 +300,11 @@ function appearanceCard() {
     <label class="toggle"><input type="checkbox" data-visual-effects${fullVisualEffects() ? raw(' checked') : ''}><span>Full visual effects on this device</span></label>
     <p class="hint">Show animations and allow glass effects even when your device reduces them.</p>
     <label class="toggle"><input type="checkbox" data-wallpaper-toggle="clearBackgrounds"${state.settings.clearBackgrounds ? raw(' checked') : ''}><span>Clear interface backgrounds</span></label>
+    <div class="clear-glass-options" data-clear-glass-options${glassWithoutBackgrounds(state.settings) ? '' : raw(' hidden')}>
+      <label class="toggle"><input type="checkbox" data-wallpaper-toggle="keepOutlines"${state.settings.keepOutlines === true ? raw(' checked') : ''}><span>Keep outlines</span></label>
+      <label class="toggle"><input type="checkbox" data-wallpaper-toggle="starBackground"${state.settings.starBackground === true ? raw(' checked') : ''}><span>Animated stars</span></label>
+      <p class="hint">Experimental. Thin outlines, a slow star field behind the app and a blurred page behind open sheets.</p>
+    </div>
     <label class="toggle"><input type="checkbox" data-wallpaper-toggle="clearBadgeBackgrounds"${state.settings.clearBadgeBackgrounds !== false ? raw(' checked') : ''}><span>Clear Plan and leaderboard icon backgrounds</span></label>
     ${[['surfaceAlpha','Surface opacity',77],['outlineAlpha','Button glow',0]].map(([key,label,fallback]) => html`<label class="field nav-opacity-control"><span>${label} <output>${state.settings[key] ?? fallback}%</output></span><input type="range" min="0" max="100" data-alpha="${key}" value="${state.settings[key] ?? fallback}" aria-label="${label}"></label>`)}
 
@@ -608,6 +613,7 @@ export function initSettings() {
       state.settings.clearBackgrounds = true;
       page.querySelector('[data-wallpaper-toggle="clearBackgrounds"]').checked = true;
     }
+    page.querySelector('[data-clear-glass-options]').hidden = !glassWithoutBackgrounds(state.settings);
     saveSettings();
     applyTheme();
   });
