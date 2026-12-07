@@ -10,7 +10,7 @@ export function showPatchNotes() {
       <li>Long exercise names scroll without the big scrollbar.</li>
       <li>JM Press has two versions to pick: Smith machine and chest press machine.</li>
       <li>Friends shows a small dot for requests, like Plan, with a cleaner icon.</li>
-      <li>The “Lying Hamstring” stretch is now labeled as a stretch, and searching “lying hamstring” also finds Lying Leg Curl (which has a rank).</li>
+      <li>The “Lying Hamstring” stretch is now labeled as a stretch, and searching “lying hamstring” also finds Lying Leg Curl (which has a rank). Workouts where the stretch was logged with weight count as Lying Leg Curl.</li>
       <li>Jumping between tabs slides past every tab in between, and the slide is smoother.</li>
       <li>Calendar days are all the same size, also next to days with a rank and workout time.</li>
     </ul></section><details class="release-notes"><summary>v5.1.1</summary><ul>
