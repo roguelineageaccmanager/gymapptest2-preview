@@ -4,6 +4,8 @@
 //   meal:     the foods on a plate (one row each, with a portion estimate)
 //   label:    the values printed on a nutrition label
 //   describe: the foods in a typed description ("2 eggs and toast with butter")
+// Optional "context": the person's own earlier foods (amount eaten, values kept),
+// so the AI uses their real portions and corrected values.
 // Nothing is saved here: the app shows the result for review and logs only what
 // the person confirms.
 // Needs the secret GEMINI_API_KEY (free tier from Google AI Studio). Without it
@@ -41,7 +43,10 @@ const ROWS = `List each separately visible or named food as its own row (chicken
 For each row give your best portion in grams with a plausible low/high range, and typical nutrition per 100 g for that food as prepared (cooked rice, grilled chicken, and so on). Drinks: grams = ml.
 Mention in "assumption" only what changes the calories a lot (fried vs grilled, sauce, skin on, oil, sugar).
 If one short question would change the estimate a lot (for example "Was it cooked in oil?"), put it in "question" with 2-4 short answer options; otherwise leave both out.
-Give "meal_name": a short name for the whole meal (for example "Chicken rice bowl").`;
+Give "meal_name": a short name for the whole meal (for example "Chicken rice bowl").
+Packaged products: when the person names a product (a brand or product name such as "Landfrischkäse leicht", "Skyr", "Monster Ultra") without an amount, assume they ate or drank the whole package. Use the usual package size of that product (for example 200 g for a tub of Landfrischkäse, 500 ml for a can) and say the size in "assumption". Ask "Whole package?" only when the usual package size is unclear.
+Amounts like "half", "a bite", "a bit of" or a number of pieces always win over the whole-package rule.
+The person's own foods: you may get a list of foods they logged before, with the amount they really ate and the values per 100 g they kept. When they mention one of those foods, use their amount (unless they say otherwise) and their values: those are corrected by the person and beat your own guess.`;
 const PROMPTS = {
   meal: `You estimate what is in a meal photo for a calorie tracker. The person reviews and corrects every row before anything is logged.
 ${ROWS}
@@ -58,8 +63,9 @@ Also give the product name if printed, and the barcode digits if a barcode numbe
 };
 
 // One generateContent request. Returns { ok, status, text, error }.
-async function ask(model, mode, media, image, note, schema = true) {
+async function ask(model, mode, media, image, note, context, schema = true) {
   const parts = [];
+  if (context && mode !== 'label') parts.push({ text: 'Foods I logged before (name: amount I ate, values):\n' + context });
   if (image) parts.push({ inline_data: { mime_type: media, data: image } });
   parts.push({ text: mode === 'describe' ? 'What I ate: ' + note : note ? 'Note from the person: ' + note : mode === 'label' ? 'Read the label.' : 'What is in this meal?' });
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
@@ -84,11 +90,11 @@ async function ask(model, mode, media, image, note, schema = true) {
 const parse = text => { try { return JSON.parse(text); } catch { const m = /\{[\s\S]*\}/.exec(text); return m ? JSON.parse(m[0]) : null; } };
 
 // Every model in turn; a model that rejects the schema is asked again without it.
-async function analyze(mode, media, image, note) {
+async function analyze(mode, media, image, note, context) {
   const tried = [];
   for (const model of MODELS) {
     for (const schema of [true, false]) {
-      const r = await ask(model, mode, media, image, note, schema);
+      const r = await ask(model, mode, media, image, note, context, schema);
       if (r.ok) {
         const result = parse(r.text);
         if (result) return { result, model, tried };
@@ -113,6 +119,7 @@ Deno.serve(async request => {
   const image = mode === 'describe' ? '' : typeof body?.image === 'string' ? body.image : '';
   const media = ['image/jpeg', 'image/png', 'image/webp'].includes(body?.media_type) ? body.media_type : '';
   const note = String(body?.note || '').slice(0, mode === 'describe' ? 600 : 300);
+  const context = String(body?.context || '').slice(0, 2000);
   if (mode === 'describe' ? !note.trim() : !media || !/^[A-Za-z0-9+/]+=*$/.test(image) || image.length > 7_000_000) return reply({ error: 'bad_image' }, 400);
 
   // Who is asking: the person's own session token.
@@ -128,7 +135,7 @@ Deno.serve(async request => {
   if ((await quota.json()) !== true) return reply({ error: 'limit', limit: DAILY_LIMIT }, 429);
 
   try {
-    const { result, model, tried } = await analyze(mode, media, image, note);
+    const { result, model, tried } = await analyze(mode, media, image, note, context);
     if (tried.length) console.error('food-vision fallbacks', mode, JSON.stringify(tried));
     if (!result) return reply({ error: tried.some(t => t.status === 429 || t.status === 503) ? 'busy' : 'ai_error' }, 502);
     return reply({ mode, model, result });

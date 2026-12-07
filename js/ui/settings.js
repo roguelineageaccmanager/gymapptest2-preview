@@ -570,17 +570,6 @@ export function initSettings() {
     if (problem) { input.checked = !on; toast(problem, { tone: 'error' }); return; }
     toast(on ? 'Your profile is public.' : 'Only friends can see your profile now.');
   });
-  // Tell each account once that profiles and meals became public (6 Dec 2026), with the way back.
-  // Accounts made after the change start public and never saw it any other way, so they skip this.
-  listen('gym:account', () => {
-    const uid = account.user?.id;
-    if (!uid || !account.ready || !account.profile || readText('publicProfileNotice:' + uid)) return;
-    if (!(Date.parse(account.user.created_at) < Date.parse('2026-12-06T12:00:00Z'))) return;
-    write('publicProfileNotice:' + uid, '1');
-    void openSheet({ title: 'Profiles are public now', body: html`<p>Everyone in the app can now see your stats, workouts, calendar and the meals you log. Friends still see your gym dates and online status.</p><p class="muted small">To keep it to friends only, turn off Public profile in Settings.</p>`,
-      actions: [{ label: 'Open Settings', tone: 'ghost', value: 'settings' }, { label: 'OK', tone: 'primary', value: true }] })
-      .then(choice => { if (choice === 'settings') openSettings(); });
-  });
   on(page, 'click', '[data-owner-tools]', () => { void openOwnerTools(); });
   on(page, 'click', '[data-account-settings]', openAccountSettings);
   on(page, 'click', '[data-edit-names]', editNames);

@@ -113,7 +113,6 @@ function eveningCheck() {
 /** Calories and water so far today; each opens its Meals section. */
 function fuel() {
   const f = todayFuel();
-  if (!f.kcal && !f.water && !f.kcalGoal) return ''; // hidden for people who don't track food
   const meter = (section, label, value, goal, unit) => {
     const pct = goal ? Math.min(100, Math.round(value / goal * 100)) : 0;
     return html`<button type="button" class="fuel-item" data-fuel="${section}" aria-label="${label}: ${value.toLocaleString()} ${goal ? 'of ' + goal.toLocaleString() + ' ' : ''}${unit}. Open ${section}">

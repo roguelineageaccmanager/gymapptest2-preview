@@ -6,23 +6,30 @@ import { go } from '../core/router.js';
 
 const SEEN_KEY = 'gym:tutorial-seen';
 
-// Some steps open a sub-tab first (Stats → Calendar, Meals → Water, Friends → Gym dates…).
+// Some steps open a sub-tab first (Stats → Calendar, Meals → Checklist, Friends → Gym dates…).
 const clickTab = (selector) => () => document.querySelector(selector)?.click();
 const dietTab = (name) => () => [...document.querySelectorAll('#page-diet .section-tabs button')].find(b => b.textContent.trim() === name)?.click();
 const showOverview = dietTab('Overview');
 
-const STEPS = [
-  { page: 'today', target: null, title: 'Welcome!', text: 'Let’s walk through the whole app together, tab by tab. It takes about two minutes, and you can skip any time.' },
+// Signed out: the first steps show how to make an account (it backs everything up and unlocks Friends).
+const signedOut = () => { try { return !Object.keys(localStorage).some(key => key.startsWith('sb-') && key.endsWith('-auth-token')); } catch { return true; } };
+const showSignup = () => document.querySelector('#page-settings [data-auth-mode="signup"]')?.click();
+
+const ALL_STEPS = [
+  { page: 'today', target: null, title: 'Welcome to Gym Tracker!', text: 'Plan your training, log every set, get ranked from Iron to Challenger, track your food and train with friends. Let’s set you up and walk through the app. Skip any time.' },
+  // Account (only when signed out)
+  { account: true, page: 'today', target: '#page-today [data-open-settings]', title: 'First: your account', text: 'Your account backs up your workouts, meals and ranks, and lets you add friends. It’s free. You make it in Settings, behind this gear.' },
+  { account: true, page: 'settings', before: showSignup, target: '#page-settings #authForm', title: 'Create your account', text: 'Fill in your email, a password of at least 8 characters and a username (that’s how friends find you). Tick the age box and tap Create account. Then open the email we send and tap the link to confirm.' },
+  { account: true, page: 'settings', before: () => document.querySelector('#page-settings [data-auth-mode="signin"]')?.click(), target: '#page-settings #authForm', title: 'Already have one?', text: 'Tap Sign in instead. Everything you did on this phone before signing in is kept and moves into your account.' },
   // Today
   { page: 'today', target: '#page-today .week', title: 'Today · your week', text: 'A tick for every day you trained, the letter of the workout planned for each day. Tap a day to look at it.' },
-  { page: 'today', target: '#page-today [data-key="hero"]', title: 'Today · your workout', text: 'Tap View workout, then Start. Type weight and reps, tap the circle when a set is done, and the rest timer starts by itself. A warm-up you can actually load is suggested for the first lift.' },
-  { page: 'today', target: '#page-today [data-key="fuel"]', title: 'Today · food and water', text: 'What you’ve eaten and drunk today against your goals. Tap either one to log more.' },
-  { page: 'today', target: '#page-today [data-key="up-weeks"]', title: 'Today · coming up', text: 'The next two weeks of your plan. Tap a day to preview its workout.' },
+  { page: 'today', target: '#page-today [data-key="hero"]', title: 'Today · your workout', text: 'Your workout for today. Tap Start: type weight and reps, tick the circle when a set is done and the rest timer starts by itself. Use Change setup to switch machine, attachment or grip, and Skip warm-up if you’re already warm.' },
+  { page: 'today', target: '#page-today [data-key="fuel"]', title: 'Today · food and water', text: 'Calories eaten and water drunk today against your goals. Tap either one to open Meals.' },
   { page: 'today', target: '#page-today .top-actions .streak', title: 'Your streak', text: 'Days in a row you followed your plan. Planned rest days count too.' },
   // Plan
   { page: 'plan', target: '.nav-btn[data-page="plan"]', title: 'Plan', text: 'Where you build your training. Everything here shows up on Today.' },
-  { page: 'plan', target: '#page-plan [data-new]', title: 'Plan · make a workout', text: 'Tap New workout, name it (Push, Pull, Legs…) and add exercises from the library. For each one pick equipment, attachment, sets, reps and rest.' },
-  { page: 'plan', target: '#page-plan .plan-week', title: 'Plan · your week', text: 'Pick a workout or Rest for every day. Days say “None” with a small ! until you choose.' },
+  { page: 'plan', target: '#page-plan [data-new]', title: 'Plan · make a workout', text: 'Tap New workout, name it (Push, Pull, Legs…) and add exercises from the library. For each one pick the machine, attachment, grip, sets, reps and rest. A pulsing ! means something still needs picking.' },
+  { page: 'plan', target: '#page-plan .plan-week', title: 'Plan · your week', text: 'Pick a workout or Rest for every day of the week.' },
   { page: 'plan', target: '#page-plan [data-key="rest-controls"]', title: 'Plan · rest day and alert', text: 'Pick a picture for rest days and the sound that tells you your rest is over.' },
   // Stats
   { page: 'stats', before: clickTab('#page-stats [data-stats-tab="rank"]'), target: '#page-stats [data-stats-tab="rank"]', title: 'Stats · your rank', text: 'Every lift earns a rank from Iron to Challenger as you get stronger, per muscle and overall.' },
@@ -30,12 +37,12 @@ const STEPS = [
   { page: 'stats', before: clickTab('#page-stats [data-stats-tab="analytics"]'), target: '#page-stats [data-stats-tab="analytics"]', title: 'Stats · analytics', text: 'Charts of your volume and strength over time, per exercise and muscle.' },
   { page: 'stats', before: clickTab('#page-stats [data-stats-tab="progress"]'), target: '#page-stats [data-stats-tab="progress"]', title: 'Stats · progress', text: 'Your body weight and progress pictures, private unless you share them with friends.' },
   // Meals
-  { page: 'diet', before: showOverview, target: '#page-diet .section-tabs', title: 'Meals · overview', text: 'Add food to breakfast, lunch, dinner or snacks by search, favorites or scanning a package. Calories and macros fill up as you go.' },
-  { page: 'diet', before: showOverview, target: '#page-diet [data-diet-goals]', title: 'Meals · goals', text: 'Set your calorie and macro goals here. Today shows what’s left for the day.' },
-  { page: 'diet', before: dietTab('Water'), target: '#page-diet .section-tabs', title: 'Meals · water', text: 'Tap to add a glass or bottle, and set your daily water goal.' },
+  { page: 'diet', before: showOverview, target: '#page-diet .diet-energy', title: 'Meals · calories', text: 'Calories left for the day, with protein, carbs and fat. Set your goals with Set goal or Edit goal.' },
+  { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add', title: 'Meals · add food', text: 'Tap + on a meal. Type what you ate (“2 eggs and toast”) and the AI works out each food, or take a photo of your plate, scan a barcode or nutrition label, or search. Foods you had before come back with one tap.' },
+  { page: 'diet', before: showOverview, target: '#page-diet .meals-water', title: 'Meals · water', text: 'Tap +250, +500 or +750 ml as you drink, or enter any amount.' },
   { page: 'diet', before: dietTab('Checklist'), target: '#page-diet .section-tabs', title: 'Meals · checklist', text: 'Daily things like creatine or vitamins. Tick them off, they reset every day.' },
   // Friends
-  { page: 'crew', before: clickTab('#crew-tab-ranking'), target: '#crew-tab-ranking, #page-crew .crew-intro', title: 'Friends · leaderboard', text: 'Compare ranks with your friends. Sign in from Settings to use everything in Friends.' },
+  { page: 'crew', before: clickTab('#crew-tab-ranking'), target: '#crew-tab-ranking, #page-crew .crew-intro', title: 'Friends · leaderboard', text: 'Compare ranks with your friends and everyone in the app.' },
   { page: 'crew', before: clickTab('#crew-tab-friends'), target: '#crew-tab-friends, #page-crew .crew-intro', title: 'Friends · friends', text: 'Add friends by username, accept requests and open their profiles to see their plan, calendar and meals.' },
   { page: 'crew', before: clickTab('#crew-tab-dates'), target: '#crew-tab-dates, #page-crew .crew-intro', title: 'Friends · gym dates', text: 'Tell friends when you’re going to the gym. They answer Going, Maybe or Can’t, and you check in when you’re there.' },
   { page: 'crew', before: clickTab('#crew-tab-announcements'), target: '#crew-tab-announcements, #page-crew .crew-intro', title: 'Friends · announcements', text: 'News from the app and every update with what’s new. A dot shows when there’s something unread.' },
@@ -43,6 +50,7 @@ const STEPS = [
   { page: 'today', target: '#page-today [data-open-settings]', title: 'Make it yours', text: 'Settings → Appearance changes the whole look: themes, colors, wallpapers, glass or clear backgrounds. You’ll also find your account, notifications and this tour again.' },
   { page: 'today', target: null, title: 'You’re ready', text: 'Start by making your first workout in Plan. Have a great session!' },
 ];
+let STEPS = ALL_STEPS;
 
 let seenMemory = false;
 const seen = () => { try { return seenMemory || localStorage.getItem(SEEN_KEY) === '1'; } catch { return seenMemory; } };
@@ -56,6 +64,7 @@ let running = null;
 export async function openTutorial() {
   if (running) return;
   markSeen();
+  STEPS = ALL_STEPS.filter(step => !step.account || signedOut());
   const root = el('div', 'coach'), hole = el('div', 'coach-hole'), card = el('section', 'coach-card');
   card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'coachTitle');
   const count = el('small', 'coach-count'), title = el('h3', 'coach-title'), text = el('p', 'coach-text');

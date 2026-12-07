@@ -9,7 +9,9 @@ export function initKeyboard() {
   const viewport = window.visualViewport;
   let fullHeight = window.innerHeight, frame = 0;
   const editable = () => document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=range]):not([type=button]):not([type=submit]), textarea, [contenteditable=true]');
-  const update = () => {
+  // follow=false (the visible area scrolled): only sizes change; the field isn't pulled
+  // back into view, or it would fight the person's own scrolling.
+  const update = (follow = true) => {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       // Some Android WebViews resize innerHeight before visualViewport catches up.
@@ -23,7 +25,7 @@ export function initKeyboard() {
       // Sheets keep their full size and place while typing; their content scrolls above the keyboard instead.
       document.documentElement.style.setProperty('--full-height', fullHeight + 'px');
       document.documentElement.style.setProperty('--keyboard-height', keyboard ? Math.max(0, fullHeight - height) + 'px' : '0px');
-      if (!editable()) return;
+      if (!editable() || !follow) return;
       const field = document.activeElement, bounds = field.getBoundingClientRect();
       const container = field.closest('.sheet-body, .session-scroll');
       const box = container?.getBoundingClientRect();
@@ -35,9 +37,9 @@ export function initKeyboard() {
       if (delta) { if (container) container.scrollTop += delta; else window.scrollBy(0, delta); }
     });
   };
-  viewport?.addEventListener('resize', update);
-  viewport?.addEventListener('scroll', update);
-  window.addEventListener('resize', update);
+  viewport?.addEventListener('resize', () => update());
+  viewport?.addEventListener('scroll', () => update(false));
+  window.addEventListener('resize', () => update());
   window.addEventListener('orientationchange', () => { fullHeight = window.innerHeight; update(); });
   document.addEventListener('focusin', () => { update(); setTimeout(update, 250); });
   document.addEventListener('focusout', () => setTimeout(update, 50));

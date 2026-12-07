@@ -2528,12 +2528,11 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 .food-sheet .food-favorite-toggle span { font-size: 14px; font-weight: 600; color: var(--text); }
 .food-sheet .form-error:empty { display: none; }
 
-/* While typing in a sheet it keeps its normal size and distance from the edges
-   instead of shrinking to the space above the keyboard; the form scrolls instead. */
-/* Only the long food form does this; short dialogs move above the keyboard so their button stays visible. */
-.keyboard-open .sheet-backdrop:has(.food-sheet) { height: var(--full-height, 100dvh); padding-block: max(14px, var(--safe-t), var(--safe-b)); align-items: center; }
-.keyboard-open .sheet-backdrop .food-sheet { max-height: min(88dvh, calc(var(--full-height, 100dvh) - 28px)); }
-.keyboard-open .sheet-backdrop .food-sheet .sheet-body { padding-bottom: calc(var(--keyboard-height, 0px) + 12px); }
+/* While typing, food sheets fit above the keyboard like every other sheet (keeping
+   them full height behind it made the page scroll without end). */
+
+
+
 
 /* Sliders: thick rounded track that fills with the selected color, and a large thumb. */
 input[type=range] {
@@ -3278,12 +3277,6 @@ html:root body.session-open .update-banner { display: none; }
 #diet-panel .meals-summary.over .dial-value strong { color: var(--danger); }
 #diet-panel .meals-summary .energy-summary .btn { margin-top: 6px; }
 #diet-panel .macro-line span small { color: var(--muted); font-weight: 600; }
-.meals-water { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 6px; }
-.meals-water-text { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 2px 8px; }
-.meals-water-text small { color: var(--muted); text-align: right; }
-.meals-water-text progress { grid-column: 1 / -1; width: 100%; height: 6px; accent-color: var(--accent); }
-.meals-water-add { display: flex; gap: 6px; flex: none; }
-.meals-water-add .chip { min-height: 36px; padding: 0 10px; font-weight: 700; }
 #diet-panel .meal-card { padding: 12px 14px; }
 #diet-panel .meal-card .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .meal-title { min-width: 0; display: grid; gap: 1px; }
@@ -3315,3 +3308,44 @@ html:root body.session-open .update-banner { display: none; }
 #diet-panel .meals-summary .macro-line span { white-space: nowrap; font-size: 13px; }
 #diet-panel .meals-summary .macro-line span small { display: inline; font-size: 11px; }
 #diet-panel .meal-actions:last-child { margin-bottom: -4px; }
+
+/* Water card on Overview (the Water tab is gone). */
+#diet-panel .meals-water { display: grid; gap: 10px; padding: 12px 14px; margin-bottom: 6px; }
+#diet-panel .meals-water .card-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0; }
+#diet-panel .meals-water .card-head h2 { margin: 0; font-size: 17px; }
+#diet-panel .meals-water .water-total { margin: 0; color: var(--muted); font-size: 14px; }
+#diet-panel .meals-water .water-total strong { color: var(--text); font-size: 18px; }
+#diet-panel .meals-water progress { width: 100%; height: 8px; accent-color: var(--accent); }
+#diet-panel .meals-water .water-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; }
+#diet-panel .meals-water .water-quick .chip { min-height: 40px; justify-content: center; font-weight: 700; }
+#diet-panel .meals-water .water-custom { display: flex; gap: 6px; margin: 0; }
+#diet-panel .meals-water .water-custom .input { flex: 1 1 auto; min-width: 0; }
+#diet-panel .meals-water .water-links { display: flex; justify-content: space-between; gap: 10px; }
+#diet-panel .meals-water .link-btn { min-height: 36px; font-size: 13px; }
+
+/* Describe-your-meal sheet: the text on top, a running meal total, then one
+   compact card per food (name, amount, its kcal) with the values folded away. */
+.describe-head { gap: 8px; margin-bottom: 10px; }
+.describe-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.describe-row p { margin: 0; flex: 1 1 auto; min-width: 0; }
+.describe-row .btn { flex: none; }
+.diet-food-total { position: sticky; top: -1px; z-index: 2; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 10px; margin: 0 0 10px; padding: 10px 14px; border-radius: 16px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.diet-food-total[hidden] { display: none; }
+.diet-food-total span { color: var(--muted); font-size: 13px; font-weight: 700; }
+.diet-food-total b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.diet-food-total small { grid-column: 1 / -1; color: var(--muted); }
+.diet-food-card { display: grid; gap: 8px; margin: 0 0 10px; padding: 12px; border-radius: 16px; background: var(--control-bg, var(--surface-2, var(--surface))); border: 1px solid var(--line); }
+.diet-food-card .field { margin: 0; }
+.diet-row-total { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.diet-food-card .diet-ai-note { margin: -4px 0 0; }
+.diet-values summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; color: var(--muted); font-size: 13px; font-weight: 700; }
+.diet-values .diet-nutrients { margin-top: 6px; }
+.diet-values .diet-nutrients-basis { display: none; }
+.diet-food-card [data-remove-food] { justify-self: start; min-height: 36px; font-size: 13px; }
+html:root .sheet .diet-food-fields.diet-food-card { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 8px 10px; margin: 0 0 10px; padding: 12px; border-radius: 16px;
+  background: var(--control-bg, var(--surface-2, var(--surface))); border: 1px solid var(--line); }
+html:root .sheet .diet-food-card > legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
+html:root .sheet .diet-food-card > :not(.field:nth-of-type(-n+2)) { grid-column: 1 / -1; }
+html:root .sheet .diet-food-card > .field { margin: 0; }
+html:root .sheet .diet-food-card > .field .input { background: var(--surface); }

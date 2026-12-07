@@ -39,9 +39,9 @@ const MESSAGES = {
  * result object or throws an Error with a readable message.
  */
 /** Estimates the foods in a typed description, e.g. "2 eggs and toast with butter". */
-export const describeFood = (text, signal) => analyzeFood(null, 'describe', text, signal);
+export const describeFood = (text, signal, context = '') => analyzeFood(null, 'describe', text, signal, context);
 
-export async function analyzeFood(file, mode, note = '', signal) {
+export async function analyzeFood(file, mode, note = '', signal, context = '') {
   if (!foodVisionReady()) throw Error(navigator.onLine === false ? 'You’re offline. Use the on-device scan or enter the food yourself.' : MESSAGES.not_configured);
   const { data } = await supabase.auth.getSession();
   if (!data.session) throw Error(MESSAGES.sign_in);
@@ -51,7 +51,7 @@ export async function analyzeFood(file, mode, note = '', signal) {
     response = await fetch(cfg.url.replace(/\/$/, '') + '/functions/v1/food-vision', {
       method: 'POST', signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(60000)]) : AbortSignal.timeout(60000),
       headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + data.session.access_token, 'Content-Type': 'application/json' },
-      body: JSON.stringify(mode === 'describe' ? { mode, note: String(note).slice(0, 600) } : { mode, image, media_type: 'image/jpeg', note: String(note).slice(0, 300) }),
+      body: JSON.stringify({ ...(mode === 'describe' ? { mode, note: String(note).slice(0, 600) } : { mode, image, media_type: 'image/jpeg', note: String(note).slice(0, 300) }), context: String(context).slice(0, 2000) }),
     });
   } catch (error) {
     if (error?.name === 'AbortError' && signal?.aborted) throw error;
