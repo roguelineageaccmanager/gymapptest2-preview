@@ -174,6 +174,7 @@ export async function openMemberProfile(userId, { removeFriend, friendAction } =
             await Promise.all([loadProfilePictures([userId]), loadProfileBanners([userId])]);
             if (dismissed || !sheet.isConnected || account.user?.id !== viewer) return;
             displayedRanks = sharedRankStats(row?.rank_details);
+            calendar?.ranks(row?.rank_details);
             const split = row ? await supabase.rpc('member_workout_split', {member:userId}) : {};
             if (dismissed || account.user?.id !== viewer) return;
             splitToCopy = sharedRoutines(split.data);

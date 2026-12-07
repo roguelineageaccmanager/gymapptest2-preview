@@ -21,6 +21,7 @@ import { chooseOption } from './choice.js';
 import { rankBadge } from './strength.js';
 import { foodOn, foodDays, foodKcal } from './diet.js';
 import { strengthStats, rankFromScore } from '../domain/ranks.js';
+import { sharedRankDays } from '../domain/shared-ranks.js';
 
 const MONTHS_AHEAD = 6;
 
@@ -291,8 +292,9 @@ export function initCalendar() {
 export function friendCalendar(member, viewer) {
   const now = new Date();
   let month = new Date(now.getFullYear(), now.getMonth(), 1);
-  let schedule = new Map();
+  let schedule = new Map(), days = new Map();
   let panel, rail, idle;
+  const paint = () => rail?.querySelectorAll('[data-rank-color]').forEach(cell => cell.style.setProperty('--rank-color', cell.dataset.rankColor));
   const loaded = new Map();
   const shift = offset => new Date(month.getFullYear(), month.getMonth() + offset, 1);
 
@@ -311,7 +313,8 @@ export function friendCalendar(member, viewer) {
       const planned = schedule.get(mondayIndex(date.getDay()));
       const names = [...new Set(result?.names?.get(key) || [])];
       const tag = count ? (names.length === 1 && count === 1 ? names[0] : names.length ? names.join(' + ') : count === 1 ? 'Trained' : count + ' workouts') : planned || '';
-      return html`<span class="cal-cell ${count ? 'logged' : planned ? 'planned' : 'rest'}${key === today ? ' today' : ''}" title="${fmtLong(key)}${tag ? ' · ' + tag : ''}"><span class="cal-num">${day}</span><span class="cal-tag">${tag}</span></span>`;
+      const rank = count && days.has(key) ? rankFromScore(days.get(key)) : null;
+      return html`<span class="cal-cell ${count ? 'logged' : planned ? 'planned' : 'rest'}${rank ? ' ranked' : ''}${key === today ? ' today' : ''}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} title="${fmtLong(key)}${tag ? ' · ' + tag : ''}${rank ? ' · ' + rank.name : ''}">${rank ? html`${rankBadge(rank, 'cal')}<span class="cal-rank" aria-hidden="true">${rankShort(rank)}</span>` : ''}<span class="cal-num">${day}</span><span class="cal-tag">${tag}</span></span>`;
     });
     return html`<section class="friend-month" data-key="friend-month-${key}"${key === ymd(month) ? html` data-current-month` : ''} aria-label="${title}">
       <h4>${title}</h4>
@@ -340,18 +343,23 @@ export function friendCalendar(member, viewer) {
       loaded.set(key, {error: true});
     }
     if (loaded.size > 12) loaded.delete(loaded.keys().next().value);
-    if (rail?.isConnected && account.user?.id === viewer) render(rail, html`${months()}`);
+    if (rail?.isConnected && account.user?.id === viewer) { render(rail, html`${months()}`); paint(); }
   }
 
   function move(offset) {
     if (!rail?.clientWidth) return;
     month = shift(offset);
-    render(rail, html`${months()}`);
+    render(rail, html`${months()}`); paint();
     rail.scrollLeft = rail.clientWidth;
     load();
   }
 
   return {
+    /** The friend's shared rank snapshot: its days show the rank they had then. */
+    ranks(details) {
+      days = sharedRankDays(details);
+      if (rail?.isConnected) { render(rail, html`${months()}`); paint(); }
+    },
     markup(split) {
       schedule = new Map(split.flatMap(routine => routine.days.map(day => [day, routine.name])));
       return html`<section class="profile-calendar" data-profile-calendar data-key="profile-calendar">
@@ -365,6 +373,7 @@ export function friendCalendar(member, viewer) {
       if (!root || root === panel) return;
       panel = root;
       rail = root.querySelector('.friend-month-rail');
+      paint();
       rail.scrollLeft = rail.clientWidth;
       load();
       rail.addEventListener('scroll', () => {

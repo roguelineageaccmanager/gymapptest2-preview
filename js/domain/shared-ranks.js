@@ -8,7 +8,9 @@ export function sharedRankSnapshot(stats){
    max:r.max, fixedReferenceKg:r.fixedReferenceKg,
    ...(r.standardBodyLoadKg ? {standardBodyLoadKg:r.standardBodyLoadKg} : {}),
    ...(r.mode==='bodyweight'?{factor:model.factor}:{} )};
- })};
+ }),
+ // Overall rank after each trained day, for friends' calendars (newest 1500 days).
+ days:Object.fromEntries((stats.history||[]).slice(-1500).map(point=>[point.date,point.w]))};
  // Leave room for PostgreSQL JSON formatting under the existing 1 MiB limit.
  const size = value => new TextEncoder().encode(JSON.stringify(value)).length;
  let remainingDetailBytes = 800000 - size(snapshot);
@@ -24,6 +26,11 @@ export function sharedRankSnapshot(stats){
  return snapshot;
 }
 const finite=(n,min,max)=>typeof n==='number'&&Number.isFinite(n)&&n>=min&&n<=max;
+/** Date -> overall rank score from a friend's shared snapshot (older apps share none). */
+export function sharedRankDays(payload){
+ const days=payload?.version===1&&payload.days&&typeof payload.days==='object'&&!Array.isArray(payload.days)?payload.days:{};
+ return new Map(Object.entries(days).filter(([date,score])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&finite(score,0,999)));
+}
 export function sharedRankStats(payload){
  if(!payload||payload.version!==1||!Array.isArray(payload.exercises))return null;
  const groups=new Map(),seen=new Set();
