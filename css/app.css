@@ -1956,8 +1956,8 @@ html[data-clear-fill] .preview-card { background: transparent; }
 
 /* Keep the same rhythm in each appearance section, even with text zoom. */
 [data-key="appearance"] { display: grid; gap: 20px; }
-[data-key="appearance"] > .theme-section { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; }
-[data-key="appearance"] > .theme-section > h3 { margin: 0; }
+:is([data-key="appearance"], .customize-panel) > .theme-section { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; }
+:is([data-key="appearance"], .customize-panel) > .theme-section > h3 { margin: 0; }
 [data-key="appearance"] .theme-family h4 { margin-top: 0; }
 [data-key="appearance"] .wallpaper-palette { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); }
 [data-key="appearance"] .preview-slot { padding: 0; }
@@ -2460,8 +2460,8 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 /* The sections are ordinary cards (same background, border and theme rules as the rest
    of the app); the outer wrapper no longer draws a card of its own. */
 .card[data-key="appearance"] { background: none; border: 0; padding: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-[data-key="appearance"] > .theme-section { gap: 10px; margin: 0; padding: 16px; }
-[data-key="appearance"] > .theme-section > h3 { font-size: 16px; letter-spacing: -.01em; }
+:is([data-key="appearance"], .customize-panel) > .theme-section { gap: 10px; margin: 0; padding: 16px; }
+:is([data-key="appearance"], .customize-panel) > .theme-section > h3 { font-size: 16px; letter-spacing: -.01em; }
 [data-key="appearance"] .toggle { justify-content: space-between; flex-direction: row-reverse; min-height: 44px; font-size: 14px; font-weight: 600; line-height: 1.3; }
 [data-key="appearance"] .toggle > span { flex: 1; }
 [data-key="appearance"] .theme-section > .hint { margin: -6px 0 0; font-size: 12px; }
@@ -2630,7 +2630,7 @@ input[type=range].cp-hue::-webkit-slider-thumb { margin-top: -6px; border-color:
 
 /* Customize appearance blends into the page: faint panels, see-through tiles and
    buttons, and no white divider lines (spacing separates the rows instead). */
-:root:not([data-no-backgrounds]):not([data-glass-surfaces]) [data-key="appearance"] > .theme-section {
+:root:not([data-no-backgrounds]):not([data-glass-surfaces]) :is([data-key="appearance"], .customize-panel) > .theme-section {
   background: color-mix(in srgb, var(--surface) 38%, transparent);
   border: 1px solid color-mix(in srgb, var(--text) 5%, transparent);
   box-shadow: none;
@@ -2998,7 +2998,7 @@ html:root[data-no-backgrounds] #toast .toast-action { background: var(--selected
 .coach-text { max-height: 40vh; overflow-y: auto; }
 
 /* Appearance settings sit straight on the sheet: no second panel behind them. */
-html:root [data-key="appearance"] > .theme-section { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 4px 0; }
+html:root :is([data-key="appearance"], .customize-panel) > .theme-section { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 4px 0; }
 
 /* Reserve a row above the header when the floating update pill is present. */
 #app:has(> #updateBanner:not([hidden]))::before { content: ''; display: block; height: 74px; }
@@ -3709,7 +3709,7 @@ html:root .food-camera-controls .food-camera-torch[hidden] { display: none; }
    appearance groups (which sit flush on the page) stay unframed. */
 :root[data-keep-outlines] :where(.card, .ex-card, .muscle-rank-card) :where(.card, .routine):not(:focus-visible),
 :root[data-keep-outlines] :where(.btn-ghost, .link-btn, .nav-btn, .section-tabs button, .segmented button):not(:focus-visible),
-:root[data-keep-outlines] :is([data-key="appearance"], [data-key="appearance"] > .theme-section):not(:focus-visible) {
+:root[data-keep-outlines] :is([data-key="appearance"], :is([data-key="appearance"], .customize-panel) > .theme-section):not(:focus-visible) {
   outline: 0;
 }
 /* Primary actions lose their filled accent; keep their label readable. */
@@ -3789,9 +3789,9 @@ html:root #page-settings .settings-destinations { gap: 0; padding: 6px 16px; bor
 :root[data-keep-outlines] #page-settings .settings-destinations { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 html:root #page-settings .settings-destinations h2 { padding: 10px 0 4px; }
 html:root #page-settings .settings-destinations button + button { border-top: 1px solid var(--line); border-radius: 0; }
-html:root:not([data-no-backgrounds]) [data-key="appearance"] > .theme-section { background: var(--surface) !important; }
-html:root [data-key="appearance"] > .theme-section { border: 1px solid var(--line) !important; border-radius: 20px; padding: 16px !important; min-width: 0; }
-:root[data-keep-outlines] [data-key="appearance"] > .theme-section:not(:focus-visible) { outline: 1px solid var(--keep-outline) !important; outline-offset: -1px; }
+html:root:not([data-no-backgrounds]) :is([data-key="appearance"], .customize-panel) > .theme-section { background: var(--surface) !important; }
+html:root :is([data-key="appearance"], .customize-panel) > .theme-section { border: 1px solid var(--line) !important; border-radius: 20px; padding: 16px !important; min-width: 0; }
+:root[data-keep-outlines] :is([data-key="appearance"], .customize-panel) > .theme-section:not(:focus-visible) { outline: 1px solid var(--keep-outline) !important; outline-offset: -1px; }
 html:root [data-key="appearance"] .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 html:root [data-key="appearance"] .theme-tile { min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
 /* The leaderboard header sits flush on the page: no square frame around it. */
@@ -3899,3 +3899,45 @@ html:root :is(#page-crew, [data-slide-page="page-crew"]) .friend-cards .btn { ba
 .friend-row .friend-profile-link { display: flex; align-items: center; width: 100%; }
 .friend-row .friend-profile-link .row-main { flex: 1 1 auto; min-width: 0; }
 @media (max-width: 380px) { .friend-card .friend-strength { display: flex; flex-direction: column; gap: 2px; max-width: 84px; } }
+/* Customize tabs and what's new (Dec 2026) */
+/* Settings row: title with a one-line summary under it. */
+#page-settings .customize-row-text { display: grid; gap: 2px; text-align: left; }
+#page-settings .customize-row-text b { font-size: 15px; font-weight: 600; }
+#page-settings .customize-row-text small { color: var(--muted); font-size: 12px; font-weight: 500; }
+/* Tab bar under the Customize header, full width like Meals. */
+#page-settings .customize-tabs { width: 100%; gap: 0; padding: 3px; margin: 2px 0 14px; }
+#page-settings .customize-tabs button { padding-inline: 2px; font-size: clamp(11.5px, 3.3vw, 14px); white-space: nowrap; overflow-wrap: normal; }
+/* One panel per tab; only the chosen one shows. */
+.customize-panel { display: grid; gap: 14px; min-width: 0; }
+.customize-panel[hidden], .clear-glass-options[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .customize-panel:not([hidden]) { animation: customize-panel-in .22s ease-out; }
+}
+@keyframes customize-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.clear-glass-options { display: grid; gap: 0; }
+.customize-panel .theme-section > .hint { margin: -6px 0 2px; line-height: 1.4; }
+.clear-glass-options > .hint, .customize-unlock { margin: 4px 0 0; line-height: 1.4; }
+/* The locked stars hint reads as a pointer to the two switches above it. */
+.customize-unlock { padding: 8px 10px; border-radius: 12px; color: var(--text); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+/* Accent color is a group whose title opens it. */
+[data-key="appearance"] .accent-options.theme-section > summary { min-height: 24px; padding: 0; font-size: 16px; letter-spacing: -.01em; }
+[data-key="appearance"] .accent-options.theme-section:not([open]) > .hint { display: none; }
+[data-key="appearance"] .accent-options.theme-section[open] > summary { margin-bottom: 4px; }
+[data-key="appearance"] .customize-colors > .color-group:first-child > summary { padding-top: 4px; }
+[data-key="appearance"] [data-customize-group="reset"] .reset-colors { margin-top: 0; }
+/* Saved themes: the list sits above its Save button. */
+[data-key="appearance"] [data-customize-group="saved"] .theme-presets { display: grid; gap: 8px; }
+[data-key="appearance"] [data-customize-group="saved"] [data-save-theme] { justify-self: start; }
+/* Shared themes heading (signed in) lines up with the groups. */
+.customize-panel > .section-title { margin: 6px 4px 0; }
+/* Clear backgrounds: the tab bar keeps a faint frame so it still reads as tabs. */
+html:root[data-no-backgrounds] #page-settings .customize-tabs { border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+:root[data-keep-outlines] #page-settings .customize-tabs:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; border-color: transparent; }
+
+/* Tour: a step can offer a button to try the feature on the spot. */
+.coach-try { margin: 0 0 12px; min-height: 42px; font-weight: 700; color: var(--accent-text, var(--accent)); }
+.coach-try[hidden] { display: none; }
+.coach-try:disabled { opacity: 1; color: var(--muted); }
+/* A lighter dim so the stars behind the page stay visible. */
+.coach.coach-light .coach-hole { box-shadow: 0 0 0 9999px rgba(0, 0, 0, .42), 0 0 0 3px var(--accent), 0 0 24px 6px color-mix(in srgb, var(--accent) 45%, transparent); animation-name: coach-pulse-light; }
+@keyframes coach-pulse-light { 50% { box-shadow: 0 0 0 9999px rgba(0, 0, 0, .42), 0 0 0 5px var(--accent), 0 0 34px 10px color-mix(in srgb, var(--accent) 55%, transparent); } }

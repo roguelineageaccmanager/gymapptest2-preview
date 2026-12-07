@@ -60,6 +60,8 @@ export function openSettings() {
 
 function openSettingsSection(section) {
   if (settingsSection) return;
+  // Calendar & this week now lives in Customize, on its own tab.
+  if (section === 'calendar') { customizeTab = 'calendar'; section = 'appearance'; }
   const page = $('page-settings');
   const scroll = window.scrollY;
   settingsSection = section;
@@ -231,13 +233,23 @@ function previewColor(input) {
 
 const radio = (on, attrs, label, swatch = '', stop = on) => html`<button type="button" class="chip${on ? ' on' : ''}" role="radio" aria-checked="${on ? 'true' : 'false'}" tabindex="${stop ? '0' : '-1'}"${attrs}>${swatch}${label}</button>`;
 
-function calendarSettings() {
+// Settings → Customize: one page, four tabs. Every panel stays in the page
+// (only the chosen one is shown), so its controls keep their state.
+const CUSTOMIZE_TABS = [['theme', 'Theme'], ['background', 'Background'], ['colors', 'Colors'], ['calendar', 'Calendar']];
+let customizeTab = 'theme';
+
+// A titled group with a one-line hint (the cards inside each tab).
+const customizeGroup = (key, title, hint, body) => html`<section class="card theme-section" data-customize-group="${key}"><h3>${title}</h3>${hint ? html`<p class="hint">${hint}</p>` : ''}${body}</section>`;
+
+function customizeTabs() {
+  return html`<div class="section-tabs app-section-tabs customize-tabs" role="tablist" aria-label="Customize sections">${CUSTOMIZE_TABS.map(([id, label]) => html`<button type="button" role="tab" id="customize-tab-${id}" data-customize-tab="${id}" aria-controls="customize-panel-${id}" aria-selected="${customizeTab === id ? 'true' : 'false'}" tabindex="${customizeTab === id ? '0' : '-1'}">${label}</button>`)}</div>`;
+}
+
+function calendarPanel() {
   const opacity = state.settings.calendarOutline ?? 65;
-  return html`<section class="card calendar-settings">
-    <label class="field nav-opacity-control"><span>Day outlines <output>${opacity}%</output></span><input type="range" data-alpha="calendarOutline" min="0" max="100" value="${opacity}" aria-label="Calendar outline opacity"></label>
-    <div class="field"><span id="weekStyleLabel">This week style</span><div class="chips wrap" role="radiogroup" aria-labelledby="weekStyleLabel">${[['circles', 'Circles and dashes'], ['boxes', 'Boxes']].map(([value, label]) => radio((state.settings.weekStyle === 'boxes' ? 'boxes' : 'circles') === value, raw(` data-week-style="${value}"`), label))}</div></div>
-    <div class="field"><span id="calendarViewLabel">Calendar view</span><div class="chips wrap" role="radiogroup" aria-labelledby="calendarViewLabel">${[['months', 'Monthly'], ['years', 'Compact years']].map(([value, label]) => radio((state.settings.calendarView === 'years' ? 'years' : 'months') === value, raw(` data-calendar-view="${value}"`), label))}</div></div>
-  </section>`;
+  return html`${customizeGroup('week', 'This week', 'The week strip at the top of Today.', html`<div class="field"><span id="weekStyleLabel" class="sr-only">This week style</span><div class="chips wrap" role="radiogroup" aria-labelledby="weekStyleLabel">${[['circles', 'Circles and dashes'], ['boxes', 'Boxes']].map(([value, label]) => radio((state.settings.weekStyle === 'boxes' ? 'boxes' : 'circles') === value, raw(` data-week-style="${value}"`), label))}</div></div>`)}
+    ${customizeGroup('calendar', 'Calendar', 'How your training calendar shows the days.', html`<div class="field"><span id="calendarViewLabel" class="sr-only">Calendar view</span><div class="chips wrap" role="radiogroup" aria-labelledby="calendarViewLabel">${[['months', 'Monthly'], ['years', 'Compact years']].map(([value, label]) => radio((state.settings.calendarView === 'years' ? 'years' : 'months') === value, raw(` data-calendar-view="${value}"`), label))}</div></div>
+      <label class="field nav-opacity-control"><span>Day outlines <output>${opacity}%</output></span><input type="range" data-alpha="calendarOutline" min="0" max="100" value="${opacity}" aria-label="Calendar outline opacity"></label>`)}`;
 }
 
 function appearanceCard() {
@@ -276,55 +288,72 @@ function appearanceCard() {
     ]],
   ];
 
-  return html`<section class="card" data-key="appearance">
-    ${appearancePreview()}
-    <section class="card theme-section"><h3>Themes and accent</h3>${themeLibrary()}
-    <details class="accent-options"${accentOpen ? raw(' open') : ''}><summary>Accent color</summary><div class="field"><span id="colorLabel" class="sr-only">Accent colors</span>
+  const clearGlass = glassWithoutBackgrounds(state.settings);
+  const pick = (attrs, label, value) => html`<label class="color-pick"><input type="color"${raw(attrs)} value="${value}"><span>${label}</span><code class="color-hex" aria-hidden="true">${value.toUpperCase()}</code></label>`;
+  const toggle = (attrs, label, on) => html`<label class="toggle"><input type="checkbox"${raw(attrs)}${on ? raw(' checked') : ''}><span>${label}</span></label>`;
+  const slider = (key, label, fallback) => html`<label class="field nav-opacity-control"><span>${label} <output>${state.settings[key] ?? fallback}%</output></span><input type="range" min="0" max="100" data-alpha="${key}" value="${state.settings[key] ?? fallback}" aria-label="${label}"></label>`;
+  const panel = (id, body) => html`<div class="customize-panel" role="tabpanel" id="customize-panel-${id}" data-customize-panel="${id}" aria-labelledby="customize-tab-${id}"${customizeTab === id ? '' : raw(' hidden')}>${body}</div>`;
+
+  const themePanel = html`${customizeGroup('themes', 'Themes', 'Tap a theme to use it. Glass themes have see-through cards.', themeFamilies())}
+    ${customizeGroup('saved', 'Your themes', 'Save the look you have now and switch back to it any time.', savedThemes())}
+    <details class="card theme-section accent-options" data-customize-group="accent"${accentOpen ? raw(' open') : ''}><summary>Accent color</summary>
+      <p class="hint">Buttons, highlights and selected tabs.</p>
+      <div class="field"><span id="colorLabel" class="sr-only">Accent colors</span>
       <div class="chips wrap" role="radiogroup" aria-labelledby="colorLabel">${PRESETS.map((p, i) => radio(t.preset === p.id, raw(` data-preset="${p.id}"`), p.name, html`<span class="swatch" data-swatch="${p.id}" aria-hidden="true"></span>`, t.preset === p.id || (t.preset === 'custom' && i === 0)))}</div>
       <label class="color-pick"><input type="color" data-custom-color value="${t.preset === 'custom' ? t.color : t.accent}"><span>Your own color${t.preset === 'custom' ? ' (chosen)' : ''}</span><code class="color-hex" aria-hidden="true">${String(t.preset === 'custom' ? t.color : t.accent).toUpperCase()}</code></label>
-    </div>
-    </details></section>
-    <section class="card theme-section"><h3>Wallpaper</h3>
-    <label class="toggle"><input type="checkbox" data-wallpaper-toggle="wallpaperGlass"${(state.settings.wallpaperGlass ?? usesGlassSurfaces(state.settings)) ? raw(' checked') : ''}><span>Gradient wallpaper</span></label>
-    <div class="wallpaper-palette">
-      <label class="color-pick"><input type="color" data-wallpaper-color="backgroundColor" value="${backgroundColor}"><span>Start color</span><code class="color-hex" aria-hidden="true">${backgroundColor.toUpperCase()}</code></label>
-      <label class="color-pick"><input type="color" data-wallpaper-color="wallpaperMiddle" value="${state.settings.wallpaperMiddle || surfaceColor}"><span>Second color</span><code class="color-hex" aria-hidden="true">${(state.settings.wallpaperMiddle || surfaceColor).toUpperCase()}</code></label>
-      <label class="toggle"><input type="checkbox" data-wallpaper-toggle="thirdWallpaperColor"${state.settings.thirdWallpaperColor ? raw(' checked') : ''}><span>Third color</span></label>
-      ${state.settings.thirdWallpaperColor ? html`<label class="color-pick"><input type="color" data-wallpaper-color="wallpaperEnd" value="${state.settings.wallpaperEnd || t.accent}"><span>End color</span><code class="color-hex" aria-hidden="true">${(state.settings.wallpaperEnd || t.accent).toUpperCase()}</code></label>` : ''}
-    </div>
-    </section>
-    <section class="card theme-section"><h3>Glass and transparency</h3>
-    <label class="toggle"><input type="checkbox" data-glass-surfaces${usesGlassSurfaces(state.settings) ? raw(' checked') : ''}><span>Glass surfaces</span></label>
-    <label class="toggle"><input type="checkbox" data-nav-glass${glass ? raw(' checked') : ''}><span>Glass bottom bar</span></label>
-    <label class="field nav-opacity-control"><span>Bottom bar opacity <output>${opacity}%</output></span><input type="range" min="${MIN_NAV_OPACITY}" max="100" step="1" value="${opacity}" data-nav-opacity aria-label="Bottom navigation opacity"${glass ? '' : raw(' disabled')}></label>
-    <label class="toggle"><input type="checkbox" data-visual-effects${fullVisualEffects() ? raw(' checked') : ''}><span>Full visual effects on this device</span></label>
-    <p class="hint">Show animations and allow glass effects even when your device reduces them.</p>
-    <label class="toggle"><input type="checkbox" data-wallpaper-toggle="clearBackgrounds"${state.settings.clearBackgrounds ? raw(' checked') : ''}><span>Clear interface backgrounds</span></label>
-    <div class="clear-glass-options" data-clear-glass-options${glassWithoutBackgrounds(state.settings) ? '' : raw(' hidden')}>
-      <label class="toggle"><input type="checkbox" data-wallpaper-toggle="keepOutlines"${state.settings.keepOutlines === true ? raw(' checked') : ''}><span>Keep outlines</span></label>
-      <label class="toggle"><input type="checkbox" data-wallpaper-toggle="starBackground"${state.settings.starBackground === true ? raw(' checked') : ''}><span>Animated stars</span></label>
-      <p class="hint">Experimental. Thin outlines, a slow star field behind the app and a blurred page behind open sheets.</p>
-    </div>
-    <label class="toggle"><input type="checkbox" data-wallpaper-toggle="clearBadgeBackgrounds"${state.settings.clearBadgeBackgrounds !== false ? raw(' checked') : ''}><span>Clear Plan and leaderboard icon backgrounds</span></label>
-    ${[['surfaceAlpha','Surface opacity',77],['outlineAlpha','Button glow',0]].map(([key,label,fallback]) => html`<label class="field nav-opacity-control"><span>${label} <output>${state.settings[key] ?? fallback}%</output></span><input type="range" min="0" max="100" data-alpha="${key}" value="${state.settings[key] ?? fallback}" aria-label="${label}"></label>`)}
+    </div></details>
+    ${sharedThemesPanel()}`;
 
-    </section>
-    <section class="card theme-section"><h3>Colors by element</h3>
-<div class="customize-colors" data-key="customize-colors">
+  const backgroundPanel = html`${customizeGroup('glass', 'Glass, outlines and stars', 'See-through cards over your wallpaper.', html`
+      ${toggle(' data-glass-surfaces', 'Glass surfaces', usesGlassSurfaces(state.settings))}
+      ${toggle(' data-wallpaper-toggle="clearBackgrounds"', 'Clear interface backgrounds', state.settings.clearBackgrounds)}
+      <div class="clear-glass-options" data-clear-glass-options${clearGlass ? '' : raw(' hidden')}>
+        ${toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', state.settings.keepOutlines === true)}
+        ${toggle(' data-wallpaper-toggle="starBackground"', 'Animated stars', state.settings.starBackground === true)}
+        <p class="hint">Thin outlines around cards, and a slow star field behind the app.</p>
+      </div>
+      ${clearGlass ? '' : html`<p class="hint customize-unlock" data-clear-glass-locked>Turn on Glass surfaces and Clear interface backgrounds to get Keep outlines and Animated stars.</p>`}`)}
+    ${customizeGroup('wallpaper', 'Wallpaper', 'A color gradient behind every page.', html`
+      ${toggle(' data-wallpaper-toggle="wallpaperGlass"', 'Gradient wallpaper', state.settings.wallpaperGlass ?? usesGlassSurfaces(state.settings))}
+      <div class="wallpaper-palette">
+        ${pick(' data-wallpaper-color="backgroundColor"', 'Start color', backgroundColor)}
+        ${pick(' data-wallpaper-color="wallpaperMiddle"', 'Second color', state.settings.wallpaperMiddle || surfaceColor)}
+        ${toggle(' data-wallpaper-toggle="thirdWallpaperColor"', 'Third color', state.settings.thirdWallpaperColor)}
+        ${state.settings.thirdWallpaperColor ? pick(' data-wallpaper-color="wallpaperEnd"', 'End color', state.settings.wallpaperEnd || t.accent) : ''}
+      </div>`)}
+    ${customizeGroup('opacity', 'Opacity and glow', 'How much of the wallpaper shows through.', html`
+      ${slider('surfaceAlpha', 'Surface opacity', 77)}
+      ${slider('outlineAlpha', 'Button glow', 0)}
+      ${toggle(' data-wallpaper-toggle="clearBadgeBackgrounds"', 'Clear Plan and leaderboard icon backgrounds', state.settings.clearBadgeBackgrounds !== false)}`)}
+    ${customizeGroup('nav', 'Bottom bar', 'The tab bar at the bottom of the screen.', html`
+      ${toggle(' data-nav-glass', 'Glass bottom bar', glass)}
+      <label class="field nav-opacity-control"><span>Bottom bar opacity <output>${opacity}%</output></span><input type="range" min="${MIN_NAV_OPACITY}" max="100" step="1" value="${opacity}" data-nav-opacity aria-label="Bottom navigation opacity"${glass ? '' : raw(' disabled')}></label>`)}
+    ${customizeGroup('device', 'This device', 'Show animations and glass even when your device asks for less motion.', toggle(' data-visual-effects', 'Full visual effects on this device', fullVisualEffects()))}`;
+
+  const colorsPanel = html`${customizeGroup('colors', 'Colors by element', 'Open a group and tap a circle. The preview shows the change.', html`<div class="customize-colors" data-key="customize-colors">
       ${groups.map(([title, colors]) => html`<details class="color-group" data-color-group="${title}"${openColorGroups.has(title) ? raw(' open') : ''}><summary>${title}</summary>
         <div class="background-color-controls">${colors.map(([attribute, key, label, fallback]) => html`<label class="color-pick"><input type="color"${raw(' data-' + attribute)} aria-label="${title === 'Bottom navigation' ? 'Bottom navigation ' + label.toLowerCase() : label === 'Input fields' ? 'Input fields and set controls' : label === 'Workout badges' ? 'Workout letter badges' : label}" value="${state.settings[key] || fallback}"><span>${label}</span><code class="color-hex" aria-hidden="true">${(state.settings[key] || fallback).toUpperCase()}</code></label>`)} </div></details>`)}
-      <button type="button" class="btn btn-soft btn-sm reset-colors" data-reset-background>Reset custom colors</button>
-    </div>
-    </section>
+    </div>`)}
+    ${customizeGroup('reset', 'Start over', 'Back to the theme’s own colors, wallpaper and opacity.', html`<button type="button" class="btn btn-soft btn-sm reset-colors" data-reset-background>Reset custom colors</button>`)}`;
+
+  return html`<section class="card" data-key="appearance">
+    ${customizeTab === 'calendar' ? '' : appearancePreview()}
+    ${panel('theme', themePanel)}
+    ${panel('background', backgroundPanel)}
+    ${panel('colors', colorsPanel)}
+    ${panel('calendar', calendarPanel())}
   </section>`;
 }
 
-function themeLibrary() {
+function themeFamilies() {
   const activeAppearance = JSON.stringify(cleanAppearance(state.settings));
-  const presets = cleanThemePresets(state.settings.themePresets);
   const tiles = presets => html`<div class="theme-grid">${presets.map(p => html`<button type="button" class="theme-tile" data-theme-set="${p.id}" aria-pressed="${activeAppearance === JSON.stringify(cleanAppearance(p.appearance)) ? 'true' : 'false'}"><span class="theme-palette" aria-hidden="true">${['backgroundColor', 'buttonColor', 'selectedColor'].map(key => html`<i data-theme-swatch="${p.id}" data-theme-tone="${key}"></i>`)}</span><b>${p.name}</b></button>`)}</div>`;
-  return html`${['Classic', 'Glass'].map((name, index) => html`<section class="theme-family"><h4>${name}</h4>${tiles(THEME_SETS.filter(p => Number(p.appearance.glassSurfaces) === index))}</section>`)}
-    <div class="theme-presets">${presets.map(p => html`<div class="theme-preset-row" data-key="preset-${p.id}"><button type="button" class="btn btn-soft theme-preset-name" data-use-theme="${p.id}">${p.name}</button>${account.user ? html`<button type="button" class="icon-btn" data-share-theme="${p.id}" aria-label="Share ${p.name}">${icons.share}</button>` : ''}<button type="button" class="icon-btn" data-delete-theme="${p.id}" aria-label="Delete preset ${p.name}">${icons.trash}</button></div>`)}</div>
+  return html`${['Classic', 'Glass'].map((name, index) => html`<section class="theme-family"><h4>${name}</h4>${tiles(THEME_SETS.filter(p => Number(p.appearance.glassSurfaces) === index))}</section>`)}`;
+}
+
+function savedThemes() {
+  const presets = cleanThemePresets(state.settings.themePresets);
+  return html`${presets.length ? html`<div class="theme-presets">${presets.map(p => html`<div class="theme-preset-row" data-key="preset-${p.id}"><button type="button" class="btn btn-soft theme-preset-name" data-use-theme="${p.id}">${p.name}</button>${account.user ? html`<button type="button" class="icon-btn" data-share-theme="${p.id}" aria-label="Share ${p.name}">${icons.share}</button>` : ''}<button type="button" class="icon-btn" data-delete-theme="${p.id}" aria-label="Delete preset ${p.name}">${icons.trash}</button></div>`)}</div>` : ''}
     <button type="button" class="btn btn-soft btn-sm" data-save-theme>${icons.plus} Save current theme</button>`;
 }
 
@@ -370,8 +399,9 @@ export function renderSettings() {
   if (accentDetails) accentOpen = accentDetails.open;
   const accountKey = document.activeElement?.closest?.('#page-settings [data-key^="account-"], #page-settings [data-key="danger"]')?.dataset.key;
   render($('page-settings'), settingsSection ? html`
-    <header class="top editor-top" data-view="${settingsSection}"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 tabindex="-1">${settingsSection === 'calendar' ? 'Calendar & this week' : 'Customize appearance'}</h1></header>
-    ${settingsSection === 'calendar' ? calendarSettings() : html`${appearanceCard()}${sharedThemesPanel()}`}
+    <header class="top editor-top" data-view="customize"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 tabindex="-1">Customize</h1></header>
+    ${customizeTabs()}
+    ${appearanceCard()}
   ` : html`
     <header class="top editor-top" data-view="settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button>
       <div class="grow"><h1 class="h1-sm">Settings</h1></div></header>
@@ -379,8 +409,7 @@ export function renderSettings() {
     ${account.user && isAppOwner() ? html`<section class="settings-destinations" aria-labelledby="owner-title" data-key="owner-tools"><h2 id="owner-title">Owner</h2>
       <button type="button" class="row row-btn" data-owner-tools><span>${icons.users} Manage members</span> ${icons.chevron}</button></section>` : ''}
     <section class="settings-destinations" aria-labelledby="customization-title"><h2 id="customization-title">Customization</h2>
-      <button type="button" class="row row-btn" data-customize="appearance"><span>${icons.settings} Customize appearance</span> ${icons.chevron}</button>
-      <button type="button" class="row row-btn" data-customize="calendar"><span>${icons.calendar} Calendar &amp; this week</span> ${icons.chevron}</button>
+      <button type="button" class="row row-btn customize-row" data-customize="appearance"><span>${icons.settings}<span class="customize-row-text"><b>Customize</b><small>Theme, background, colors and calendar</small></span></span> ${icons.chevron}</button>
     </section>
     ${trainingCard()}
     ${account.user ? exerciseLeaderboardsCard() : ''}
@@ -539,6 +568,21 @@ export function initSettings() {
   bindFoodBackup(page);
   on(page,'click','[data-settings-back]',()=>history.back());
   on(page, 'click', '[data-customize]', (event, button) => openSettingsSection(button.dataset.customize));
+  // The chosen tab is kept while the app is open (Back and return lands on it again).
+  on(page, 'click', '[data-customize-tab]', (event, button) => {
+    if (customizeTab === button.dataset.customizeTab) return;
+    customizeTab = button.dataset.customizeTab;
+    renderSettings();
+  });
+  // The what's-new tour shows a Customize tab without opening a history layer;
+  // without a tab it puts Settings back on its main page.
+  listen('gym:show-customize', (event) => {
+    if (accountView || closeSectionLayer) return;
+    const tab = event.detail;
+    if (CUSTOMIZE_TABS.some(([id]) => id === tab)) { settingsSection = 'appearance'; customizeTab = tab; }
+    else settingsSection = '';
+    if (currentPage() === 'settings') { renderSettings(); window.scrollTo(0, 0); }
+  });
   on(page, 'change', '[data-wallpaper-toggle], [data-wallpaper-color]', (event, input) => {
     if (input.dataset.wallpaperToggle) state.settings[input.dataset.wallpaperToggle] = input.checked;
     else state.settings[input.dataset.wallpaperColor] = input.value;
@@ -609,13 +653,10 @@ export function initSettings() {
   on(page, 'change', '[data-glass-surfaces]', (event, input) => {
     state.settings.wallpaperGlass ??= usesGlassSurfaces(state.settings);
     state.settings.glassSurfaces = input.checked;
-    if (input.checked) {
-      state.settings.clearBackgrounds = true;
-      page.querySelector('[data-wallpaper-toggle="clearBackgrounds"]').checked = true;
-    }
-    page.querySelector('[data-clear-glass-options]').hidden = !glassWithoutBackgrounds(state.settings);
+    if (input.checked) state.settings.clearBackgrounds = true;
     saveSettings();
     applyTheme();
+    renderSettings(); // shows or hides Keep outlines and Animated stars
   });
   on(page, 'change', '[data-nav-glass]', (event, input) => {
     state.settings.navGlass = input.checked;

@@ -1,11 +1,19 @@
 import { html } from '../core/dom.js';
-import { APP_VERSION } from '../version.js';
 import { openSheet } from './sheet.js';
+import { openWhatsNew } from './tutorial.js';
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v${APP_VERSION}</h3><ul>
+    <section class="release-notes"><h3>v5.2.0</h3><ul>
+      <li>Animated stars: a slow star field behind the app, with thin outlines around every card. Turn them on in Settings → Customize → Background (with Glass surfaces and Clear interface backgrounds), or tap Try the stars in the update tour.</li>
+      <li>Customize is one page with four tabs: Theme, Background, Colors and Calendar. Calendar and This week moved in there, and every group explains itself in one line.</li>
+      <li>A short tour of what’s new shows once after this update. Replay it from Patch notes.</li>
+      <li>Meals: the AI reads nutrition labels and barcodes, and the new camera screen has a frame, a round shutter and a flashlight.</li>
+      <li>Plan: weekly sets per muscle, a deload week switch, drag workouts into a new order, and one switch for warm-up sets or weight increases on a whole workout.</li>
       <li>Plan explains its “!” marks: a note above your week and above each workout says what to pick, and the Attachment field pulses until you choose one.</li>
+      <li>Friends: answer Later on a gym date when you’re coming after the others, and comment under a date.</li>
+      <li>Today: an evening check-in reminds you of water and checklist items still open. Tap its time to change it or turn it off.</li>
+    </ul></section><details class="release-notes"><summary>v5.1.2</summary><ul>
       <li>Warm-up sets line up with your working sets: same columns for the weight, reps and check. Everything in a warm-up row sits on one line, and “Skip warm-up” sits next to the exercise note.</li>
       <li>Change setup is on every exercise that has other setups: pick another version (like Smith or chest press JM Press), the attachment, the grip, or one or both arms. A swap replaces the exercise; sets you already ticked stay.</li>
       <li>A swap made in a routine now also replaces the exercise in a workout you had already opened.</li>
@@ -21,7 +29,7 @@ export function showPatchNotes() {
       <li>“Lying Hamstring” in routines and workouts is now Lying Leg Curl, so it has a rank. The partner stretch that had that name is now called Lying Hamstring Stretch. This rename no longer stops your plan from syncing.</li>
       <li>Jumping between tabs slides past every tab in between, and the slide is smoother. While signed in, syncing no longer cuts the slide off.</li>
       <li>Calendar days are all the same size, also next to days with a rank and workout time.</li>
-    </ul></section><details class="release-notes"><summary>v5.1.1</summary><ul>
+    </ul></details><details class="release-notes"><summary>v5.1.1</summary><ul>
       <li>Update in the app again: tap Update and Android asks to install. No trip to GitHub. (Once more from GitHub for this version, then it’s automatic.)</li>
       <li>Meals show on every profile, your own included. Someone’s meals appear once they log food in an up-to-date app.</li>
       <li>More cable fly versions: seated, decline bench, and one-arm low-to-high and high-to-low.</li>
@@ -236,6 +244,6 @@ export function showPatchNotes() {
       <li>Separate picture and banner editors.</li>
       <li>Rest-day pictures moved to Plan.</li>
       <li>Chat stays above the Android keyboard.</li>
-    </ul></details>`, actions: [{ label: 'Done', value: true }],
-  });
+    </ul></details>`, actions: [{ label: 'Tour of this update', value: 'tour', tone: 'secondary' }, { label: 'Done', value: true }],
+  }).then((choice) => { if (choice === 'tour') void openWhatsNew(); return choice; });
 }
