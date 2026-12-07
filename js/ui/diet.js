@@ -609,7 +609,6 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
           group.foodSnapshot={source:food.source};group.dataset.ai='';
           if(caption){const note=document.createElement('p');note.className='muted small diet-ai-note';note.textContent=caption;group.querySelector('legend').after(note);}
         };
-        const round=(value,step=1)=>value==null||!Number.isFinite(value)?null:Math.round(value/step)*step;
         // True when the AI answered (even with no foods); false when it failed and the on-device scan should run.
         async function runMealAI(note='',asked=false){
           if(!mealFile)return false;
