@@ -36,7 +36,6 @@ export function warmupWeight(load,fraction,step) {
 const PLATES = [20, 10, 5];
 const ONE_HORN = /t-bar|belt squat|leg extension|leg curl|preacher|pullover|crunch|triceps dip|lateral raise|rear delt/i;
 const round2 = n => +n.toFixed(2);
-const fmt = n => String(round2(n));
 
 /** Per-side plate loads using at most `max` plates, lightest first. */
 function plateLoads(max = 2) {
@@ -103,7 +102,7 @@ export function warmupPlan(load, profile, step, setup = {}) {
     return { w: pick.total, detail: platesText(pick.plates) + (sides === 2 && !exercise.unilateral ? '/side' : '') };
   }
   if (profile.equipment === 'machine') return stackPick(working, fraction, 'on the stack');
-  if (profile.equipment === 'barbell' && working > 20 && !/ez|curl|skull|preacher|landmine|t-bar|trap bar/i.test(exercise.name || '')) {
+  if (profile.equipment === 'barbell' && working > 20 && !/\bez\b|curl|skull|preacher|landmine|t-bar|trap bar/i.test(exercise.name || '')) {
     const pick = platePick(side => 20 + side * 2, working * fraction, working);
     if (pick) return { w: pick.total, detail: pick.plates.length ? platesText(pick.plates) + '/side + bar' : 'bar only' };
   }

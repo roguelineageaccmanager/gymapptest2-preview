@@ -1,6 +1,8 @@
 // A friend's shared meals, one day at a time (Meals button on their profile).
 import { html, render } from '../core/dom.js';
 import { supabase } from '../cloud/client.js';
+import { account } from '../cloud/sync.js';
+import { myMealsOn } from '../cloud/shared-meals.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
 
 /** "P 120 g · C 210 g · F 60 g" for a list of rows with per-serving macros and portions. */
@@ -16,8 +18,8 @@ let wired = false;
 
 export const friendMealsMarkup = member => html`<div class="friend-meals" data-friend-meals="${member}"></div>`;
 
-function list(rows) {
-  if (!rows.length) return html`<p class="muted small">Nothing shared for this day. Meals show here when your friend turns on “Share meals with friends” in Settings.</p>`;
+function list(rows, own) {
+  if (!rows.length) return html`<p class="muted small">${own ? 'Nothing logged for this day.' : 'Nothing logged for this day. Meals show here once they log food in an up-to-date app.'}</p>`;
   const kcal = items => Math.round(items.reduce((sum, row) => sum + (row.kcal || 0) * (row.portions || 1), 0));
   const meals = [...MEALS, ...new Set(rows.map(row => row.meal).filter(meal => !MEALS.includes(meal)))];
   return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${kcal(rows).toLocaleString()} kcal</small></header>${macroLine(rows)}
@@ -27,12 +29,16 @@ function list(rows) {
 
 async function paint(box) {
   const member = box.dataset.friendMeals, date = dayOf.get(member) || ymd(), key = member + date;
+  // Your own profile reads this phone's diary, so it is always current.
+  const own = member === account.user?.id;
+  if (own) cache.set(key, myMealsOn(date));
   render(box, html`<div class="friend-meals-nav">
       <button type="button" class="btn btn-soft btn-sm" data-meals-day="-1" aria-label="Previous day">‹</button>
       <b>${date === ymd() ? 'Today' : fmtLong(date)}</b>
       <button type="button" class="btn btn-soft btn-sm" data-meals-day="1" aria-label="Next day"${date >= ymd() ? html` disabled` : ''}>›</button></div>
-    <div>${cache.has(key) ? list(cache.get(key)) : html`<p class="muted small">Loading meals…</p>`}</div>`);
-  if (cache.has(key) || !supabase) return;
+    <div>${cache.has(key) ? list(cache.get(key), own) : html`<p class="muted small">Loading meals…</p>`}</div>`);
+  if (own) cache.delete(key);
+  if (own || cache.has(key) || !supabase) return;
   const { data, error } = await supabase.rpc('member_meals', { member, meal_date: date });
   if (error) { if (box.isConnected) render(box.lastElementChild, html`<p class="muted small">Could not load meals. Try again later.</p>`); return; }
   cache.set(key, Array.isArray(data) ? data : []);

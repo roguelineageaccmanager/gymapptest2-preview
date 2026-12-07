@@ -36,8 +36,10 @@ console.log('cloud-config.js ->', url);
 NODE
 fi
 
-# Play handles its own updates. Direct builds can check the public release metadata.
-case "${ANDROID_DISTRIBUTION:-github}" in
+# Play handles its own updates. Direct builds check the public release metadata and
+# install the new APK in the app (one tap on Update, then Android's Install).
+DISTRIBUTION="${ANDROID_DISTRIBUTION:-github}"
+case "$DISTRIBUTION" in
   github) sed -i "s|connect-src 'self'|connect-src 'self' https://api.github.com|" "$OUT/www/index.html" ;;
   play) sed -i 's|</head>|<meta name="android-distribution" content="play"></head>|' "$OUT/www/index.html" ;;
   *) echo "Unknown ANDROID_DISTRIBUTION" >&2; exit 1 ;;
@@ -140,6 +142,13 @@ public class MainActivity extends BridgeActivity {
 }
 JAVA
 
+# In-app updater (GitHub builds only; Google Play doesn't allow apps to install APKs).
+if [ "$DISTRIBUTION" = github ]; then
+  cp "$ROOT/tools/android/ApkUpdaterPlugin.java" "$PKG_DIR/"
+  sed -i '/registerPlugin(WorkoutStatusPlugin.class);/i\        registerPlugin(ApkUpdaterPlugin.class);' "$PKG_DIR/MainActivity.java"
+  grep -q 'registerPlugin(ApkUpdaterPlugin.class)' "$PKG_DIR/MainActivity.java" || { echo "ERROR: updater plugin not registered" >&2; exit 1; }
+fi
+
 # Camera capture shares only its dedicated cache directory.
 MANIFEST="android/app/src/main/AndroidManifest.xml"
 node - "$MANIFEST" <<'NODE'
@@ -168,10 +177,18 @@ else
 fi
 grep -q 'android:windowSoftInputMode="adjustResize"' "$MANIFEST" || { echo "ERROR: keyboard resize mode missing"; exit 1; }
 grep -q "fileprovider" "$MANIFEST" || { echo "ERROR: manifest has no fileprovider" >&2; exit 1; }
+UPDATE_PATH=''
+if [ "$DISTRIBUTION" = github ]; then
+  # The installer intent needs this permission, and the file provider shares only the update folder.
+  grep -q "REQUEST_INSTALL_PACKAGES" "$MANIFEST" || sed -i '0,/<application/s##<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application#' "$MANIFEST"
+  grep -q "REQUEST_INSTALL_PACKAGES" "$MANIFEST" || { echo "ERROR: could not add REQUEST_INSTALL_PACKAGES to the manifest" >&2; exit 1; }
+  UPDATE_PATH='    <cache-path name="updates" path="updates/" />'
+fi
 mkdir -p "$RES/xml"
-cat > "$RES/xml/file_paths.xml" <<'XML'
+cat > "$RES/xml/file_paths.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
+$UPDATE_PATH
     <cache-path name="progress-camera" path="progress-camera/" />
 </paths>
 XML
@@ -226,8 +243,13 @@ fi
 if [ "$RELEASE" = 1 ]; then
   AAPT="$(find "${ANDROID_HOME:?}/build-tools" -type f -name aapt | sort -V | tail -1)"
   permissions="$("$AAPT" dump permissions "$OUT/rat-tracker-unsigned.apk")"
-  if grep -Eq 'android.permission.(REQUEST_INSTALL_PACKAGES|READ_MEDIA_IMAGES|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE)' <<<"$permissions"; then
-    echo "Unexpected installer or broad media permission in merged APK" >&2
+  if grep -Eq 'android.permission.(READ_MEDIA_IMAGES|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE)' <<<"$permissions"; then
+    echo "Unexpected broad media permission in merged APK" >&2
+    exit 1
+  fi
+  # Only the GitHub build installs its own updates; a Play build must never ask for that.
+  if [ "$DISTRIBUTION" = play ] && grep -q 'android.permission.REQUEST_INSTALL_PACKAGES' <<<"$permissions"; then
+    echo "Unexpected installer permission in the Play build" >&2
     exit 1
   fi
 fi

@@ -292,11 +292,26 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual')
         saved:code=>{const row=savedForCode(code);return row&&{...row,id:undefined,date:undefined,meal:undefined};},
         missing(code,name){
           // New product: the barcode goes with the food, and saving it makes the next scan instant.
-          selectFood({name,gtin:code,sourceId:'own:'+code,source:'Own entry',gramsPerServing:100,portions:1});
-          const favorite=sheet.querySelector('[data-save-favorite]');if(favorite)favorite.checked=true;
-          list.insertAdjacentElement('afterbegin',Object.assign(document.createElement('div'),{className:'btn-row diet-missing-actions'}));
-          const row=list.querySelector('.diet-missing-actions');
-          row.innerHTML='';const b=document.createElement('button');b.type='button';b.className='btn btn-soft';b.dataset.barcodeLabel='';b.textContent=packageFile?'Read the nutrition label from this photo':'Scan the nutrition label';row.append(b);
+          const product = {gtin:code,sourceId:'own:'+code,source:'Own entry'};
+          const group = list.querySelector('fieldset');
+          if (group) {
+            group.foodSnapshot = {...group.foodSnapshot,...product};
+            const input = group.querySelector('[name=food]');
+            if (!input.value.trim() && name) input.value = name;
+          } else selectFood({name,...product,gramsPerServing:100,portions:1});
+          const favorite = sheet.querySelector('[data-save-favorite]');
+          if (favorite) favorite.checked = true;
+          list.querySelector('.diet-missing-actions')?.remove();
+          const action = packageFile ? 'Read the nutrition label from this photo' : 'Scan the nutrition label';
+          const row = document.createElement('div');
+          row.className = 'btn-row diet-missing-actions';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn btn-soft';
+          button.dataset.barcodeLabel = '';
+          button.textContent = action;
+          row.append(button);
+          list.prepend(row);
           list.querySelector('[name=food]')?.focus({preventScroll:true});
         },
       });

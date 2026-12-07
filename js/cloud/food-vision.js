@@ -46,7 +46,7 @@ export async function analyzeFood(file, mode, note = '', signal) {
     });
   } catch (error) {
     if (error?.name === 'AbortError' && signal?.aborted) throw error;
-    throw Error('Couldn’t reach the AI. Check your connection, or use the on-device scan.');
+    throw Error('Couldn’t reach the AI. Check your connection, or use the on-device scan.', { cause: error });
   }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw Error(MESSAGES[body.error] || 'The AI scan didn’t work this time. Try again, or enter the food yourself.');

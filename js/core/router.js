@@ -259,8 +259,15 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
   if (changed) {
     const direction = Math.sign(distance);
     if (slide) {
-      // Straight to the chosen tab, like one swipe; the tabs in between are skipped.
-      slidePanels({ departed: [{ panel: leaving, live: true }], destination: document.getElementById('page-' + name), direction, duration: 260, outgoingTop });
+      // The slide passes every tab in between (copies of how they last looked), so a jump
+      // from Today to Friends shows Plan, Stats and Meals going by (owner's request, 7 Dec 2026).
+      const departed = [{ panel: leaving, live: true }];
+      for (let index = fromIndex + direction; index !== toIndex; index += direction) {
+        const page = document.getElementById('page-' + TABS[index]);
+        if (page && !page.childElementCount) pages[TABS[index]]?.render?.(); // never opened yet
+        if (page?.childElementCount) departed.push({ panel: page.cloneNode(true) });
+      }
+      slidePanels({ departed, destination: document.getElementById('page-' + name), direction, duration: 260 + 50 * (departed.length - 1), outgoingTop });
     } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name), toIndex < 0 ? 1 : -1);
   }
   if (focusWasInPage) {

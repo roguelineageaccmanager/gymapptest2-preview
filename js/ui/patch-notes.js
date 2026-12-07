@@ -5,6 +5,18 @@ import { openSheet } from './sheet.js';
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
     <section class="release-notes"><h3>v${APP_VERSION}</h3><ul>
+      <li>Warm-up sets line up with your working sets: same columns for the weight, reps and check. Everything in a warm-up row sits on one line, and Skip sits above the checks.</li>
+      <li>Messages stay on screen: long ones (like moving or removing an exercise with a long name) show two lines and lead with what changed, and older messages no longer slide off the edge.</li>
+      <li>Long exercise names scroll without the big scrollbar.</li>
+      <li>JM Press has versions to pick: barbell, chest press machine, plate-loaded and dumbbell.</li>
+      <li>Jumping between tabs slides past every tab in between, and the slide is smoother.</li>
+      <li>Calendar days are all the same size, also next to days with a rank and workout time.</li>
+    </ul></section><details class="release-notes"><summary>v5.1.1</summary><ul>
+      <li>Update in the app again: tap Update and Android asks to install. No trip to GitHub. (Once more from GitHub for this version, then it’s automatic.)</li>
+      <li>Meals show on every profile, your own included. Someone’s meals appear once they log food in an up-to-date app.</li>
+      <li>More cable fly versions: seated, decline bench, and one-arm low-to-high and high-to-low.</li>
+      <li>Single-Arm Bayesian Cable Curl added. Search also finds Smith Incline Chest Press, Plate-Loaded Dip Machine, Chest Press JM Press, Recline Curl and Side-Lying Rotations.</li>
+    </ul></details><details class="release-notes"><summary>v5.1.0</summary><ul>
       <li>Profiles are public: tap anyone on the leaderboard to see their stats, plan and meals, and add them as a friend. Turn off Public profile in Settings to keep yours to friends.</li>
       <li>Gym dates: plan a day and time with the new picker. Each date shows who’s going, who said maybe and who can’t.</li>
       <li>Notifications, on by default: new versions of the app, and when friends plan to train.</li>
@@ -14,7 +26,7 @@ export function showPatchNotes() {
       <li>Messages stack instead of covering each other, and the new app tour walks through every tab.</li>
       <li>AI reads nutrition labels and meal photos, and you check every value before logging. Changing days in Meals slides smoothly.</li>
       <li>Barcode scans read small and shiny barcodes better. Products missing from the database are saved under their barcode for next time, and wrong calorie values are corrected.</li>
-    </ul></section><details class="release-notes"><summary>v5.0.3</summary><ul>
+    </ul></details><details class="release-notes"><summary>v5.0.3</summary><ul>
       <li>Added Plate-Loaded Wide Row, Stack Calf Raise, and Side-Lying Dumbbell External Rotation. The last defaults to 2 sets of 12–20 reps per arm.</li>
       <li>Search also recognizes Straight Plate-Loaded Leg Press, Low-Cable Shrug, and more exercise names from the new split.</li>
     </ul></details><details class="release-notes"><summary>v5.0.1</summary><ul>

@@ -66,7 +66,8 @@ function profileBody(row, ranks, activity, split, calendar) {
 function profileTabs(userId, stats, plan) {
   const tabs = [{ label: 'Stats', body: stats }];
   if (plan) tabs.push({ label: 'Plan', body: plan });
-  if (userId !== account.user?.id) tabs.push({ label: 'Meals', body: friendMealsMarkup(userId) });
+  // Everyone's meals show on their profile, your own included (owner's request, 7 Dec 2026).
+  tabs.push({ label: 'Meals', body: friendMealsMarkup(userId) });
   return tabs.length > 1 ? segTabs('profile:' + userId, tabs) : stats;
 }
 

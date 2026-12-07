@@ -7,7 +7,7 @@ import {account} from '../cloud/sync.js';
 import {announcementAdmin,loadAnnouncements as fetchAnnouncements,saveAnnouncement,deleteAnnouncement} from '../cloud/announcements.js';
 import {openSheet,confirmDialog} from './sheet.js';
 import {icons} from './icons.js';
-import {roleBadge,roleName,loadRoles} from '../cloud/roles.js';
+import {roleBadge,roleName} from '../cloud/roles.js';
 import {profileAvatar} from './profile-banner.js';
 
 let owner=null,posts=null,error='',loading=false,tab='news';

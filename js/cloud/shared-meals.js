@@ -15,6 +15,9 @@ const servingText = row => row.gramsPerServing ? Math.round(row.portions * row.g
 
 const num = value => value === null || value === undefined || value === '' || !Number.isFinite(+value) ? null : +value;
 
+/** Your own meals for one day, straight from this phone's diary (same shape as member_meals). */
+export const myMealsOn = date => account.user ? (sharedDays()[date] || []) : [];
+
 function sharedDays() {
   const since = ymd(new Date(Date.now() - 60 * 86400000));
   const days = {};

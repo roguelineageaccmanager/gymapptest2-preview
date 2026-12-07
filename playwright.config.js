@@ -21,7 +21,8 @@ export default defineConfig({
   globalSetup: './tests/global-setup.js',
   timeout: 45000,
   expect: { timeout: 8000 },
-  fullyParallel: false,
+  // Lets CI split the suite into even shards by test, not by file (no test depends on another).
+  fullyParallel: true,
   workers: 1,
   forbidOnly: !!process.env.CI,
   retries: 0,

@@ -30,6 +30,12 @@ export async function requestProgressPhotos(session, method, body, cursor) {
 }
 
 export async function requestProfileBanners(session, ids, banner, columns = 'user_id,color,image_data,avatar_color,updated_at') {
+  // Same batching as pictures: a long id list would make the URL too long.
+  if (ids && ids.length > 40) {
+    const rows = [];
+    for (let i = 0; i < ids.length; i += 40) rows.push(...await requestProfileBanners(session, ids.slice(i, i + 40), banner, columns));
+    return rows;
+  }
   const query = ids ? '?select=' + columns + '&user_id=in.(' + ids.join(',') + ')' : '?user_id=eq.' + session.user.id;
   const response = await boundedFetch(cfg.url.replace(/\/$/, '') + '/rest/v1/profile_banners' + query, {
     method: ids ? 'GET' : banner === null ? 'DELETE' : 'POST',
@@ -96,6 +102,12 @@ export async function requestSharedThemes(session, method, body, id) {
 }
 
 export async function requestProfilePictures(session, ids, image, columns = 'user_id,image_data,updated_at') {
+  // Public profiles can put everyone on one list; long id lists go in batches so the URL stays short.
+  if (ids && ids.length > 40) {
+    const rows = [];
+    for (let i = 0; i < ids.length; i += 40) rows.push(...await requestProfilePictures(session, ids.slice(i, i + 40), image, columns));
+    return rows;
+  }
   const query = ids ? '?select=' + columns + '&user_id=in.(' + ids.join(',') + ')' : '?user_id=eq.' + session.user.id;
   const response = await boundedFetch(cfg.url.replace(/\/$/, '') + '/rest/v1/profile_pictures' + query, {
     method: ids ? 'GET' : image === null ? 'DELETE' : 'POST',

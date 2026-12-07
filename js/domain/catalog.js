@@ -369,7 +369,12 @@ const extraSearchAliases = new Map([
   ['Reverse Cable Bicep Curls', ['reverse cable curl']],
   ['Cable Wrist Flexion', ['supported cable wrist flexion']],
   ['Cable Wrist Extension', ['supported cable wrist extension']],
-  ['JM Press', ['JM bench press', 'JM triceps press', 'smith jm press', 'smith machine jm press']],
+  ['Smith Machine Incline Bench Press', ['smith incline chest press', 'smith incline press']],
+  ['Smith Machine Shoulder Press', ['smith shoulder press']],
+  ['Plate-Loaded Triceps Dip', ['plate loaded dip machine', 'plate loaded dip']],
+  ['Single-Arm Cable Lateral Raises', ['single arm cable lateral raise']],
+  ['Incline Dumbbell Curl', ['recline curl', 'reclined curl']],
+  ['JM Press', ['barbell jm press', 'JM bench press', 'JM triceps press', 'smith jm press', 'smith machine jm press']],
   ['Lying T-Bar Row', ['chest supported t bar row', 'wide grip chest supported t bar row', 'plate loaded t bar row']],
 ]);
 for (const x of [...IMPORTED_EXERCISES, ...CURATED_EXERCISES]) {

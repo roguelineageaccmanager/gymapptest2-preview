@@ -7,10 +7,13 @@ import { APP_VERSION } from './version.js';
 import { isNewer, parseRelease, releaseIsNewer } from './domain/release.js';
 
 const APK_REPO = 'roguelineageaccmanager/gymapptest2';
+const APK_URL = `https://github.com/${APK_REPO}/releases/download/latest/rat-tracker.apk`;
 const playBuild = document.querySelector('meta[name=android-distribution]')?.content === 'play';
 export const androidUpdateLink = () => isNativeApp() ? (playBuild
   ? {title:'Open Google Play', url:'https://play.google.com/store/apps/details?id=com.roguelineage.rattracker'}
   : {title:'Open release page', url:`https://github.com/${APK_REPO}/releases/tag/latest`}) : null;
+// Only the Play build sends people elsewhere to update; the GitHub build installs in the app.
+export const storeUpdateLink = () => playBuild ? androidUpdateLink() : null;
 
 function plugin(name) {
   const C = window.Capacitor;
@@ -63,6 +66,26 @@ async function installedBuild() {
   } catch { return { version: APP_VERSION, build: null }; }
 }
 
+// GitHub builds update in the app: download the new APK and hand it to Android's installer.
+// Builds without the updater plugin fall back to the release page.
+function installUpdate() {
+  const P = plugin('ApkUpdater');
+  if (!P) { window.open(androidUpdateLink().url, '_blank', 'noopener'); return Promise.resolve(); }
+  toast('Downloading update…');
+  const later = toastLater(); // the download takes a while; the user may be elsewhere by then
+  return P.install({ url: APK_URL })
+    .then(() => later('Tap Install when Android asks.'))
+    .catch((e) => {
+      if (e && e.code === 'SIGNATURE_MISMATCH') {
+        // Installed from a build signed with another key: Android only allows a fresh install.
+        later('This update needs a one-time reinstall. Opening the download page.', { tone: 'error' });
+        window.open(androidUpdateLink().url, '_blank', 'noopener');
+        return;
+      }
+      later('Update failed: ' + ((e && e.message) || e), { tone: 'error' });
+    });
+}
+
 let lastApkCheck = 0;
 async function checkApk(manual) {
   if (!manual && Date.now() - lastApkCheck < 10 * 60 * 1000) return;
@@ -73,7 +96,7 @@ async function checkApk(manual) {
     const r = await fetch(`https://api.github.com/repos/${APK_REPO}/releases/tags/latest`, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
     const rel = r.ok ? parseRelease((await r.json()).name) : null;
     if (rel && releaseIsNewer(rel, await installedBuild())) {
-      offerUpdate('New update available', 'Open release page', () => window.open(androidUpdateLink().url,'_blank','noopener'), manual, toast);
+      offerUpdate('New update available', 'Install update', installUpdate, manual, toast);
     } else if (manual) { if (offer) announceOffer(true, toast); else toast('You have the latest version.'); }
   } catch { if (manual) toast('Could not check for updates. Are you online?'); }
 }

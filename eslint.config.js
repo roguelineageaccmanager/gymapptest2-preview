@@ -21,7 +21,7 @@ export default [
     languageOptions: { sourceType: 'script', globals: { ...globals.browser } },
   },
   {
-    files: ['tools/**/*.mjs', 'tests/**/*.js', '*.config.js'],
+    files: ['tools/**/*.mjs', 'tools/**/*.js', 'tests/**/*.js', '*.config.js'],
     languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: { ...globals.node, ...globals.browser } },
   },
 ];

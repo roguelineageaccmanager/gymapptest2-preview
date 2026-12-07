@@ -402,7 +402,7 @@ function enableDragReorder(page) {
       if (place === at) { l.splice(at, 0, item); return; }
       l.splice(place, 0, item);
       savePlan();
-      movedExercise(routine,item.name,at,originalNext,`${item.name} moved to position ${place + 1}.`);
+      movedExercise(routine,item.name,at,originalNext,`Moved to position ${place + 1}: ${item.name}.`);
     };
     handle.addEventListener('pointermove', move);
     handle.addEventListener('pointerup', end);
@@ -503,7 +503,7 @@ export function initPlan() {
     const returningToRoutine=closeExerciseEditor();
     savePlan({deliberateRemoval:true});
     await returningToRoutine;
-    toast(removed.name+' removed.',{action:{label:'Undo',onClick:()=>{
+    toast('Removed '+removed.name+'.',{action:{label:'Undo',onClick:()=>{
       if((account.user?.id||null)!==owner)return;
       const r=state.workouts[routine];if(!r||r.some(e=>sameExercise(e.name,removed.name)))return;
       r.splice(Math.min(index,r.length),0,removed);savePlan();
@@ -541,7 +541,7 @@ export function initPlan() {
     l.splice(i + step, 0, l.splice(i, 1)[0]);
     savePlan();
     if (button.isConnected) window.scrollTo(0, window.scrollY + button.getBoundingClientRect().top - top);
-    movedExercise(editing,name,i,originalNext,`${name} moved ${step < 0 ? 'up' : 'down'}.`);
+    movedExercise(editing,name,i,originalNext,`Moved ${step < 0 ? 'up' : 'down'}: ${name}.`);
   });
   on(page, 'click', '[data-choice]', async (event, button) => {
     if (['exercise-equipment','attachment','grip'].includes(button.dataset.choice)) {
@@ -668,7 +668,7 @@ export function initPlan() {
     else return; // Re-selecting the current unit preserves its custom target.
     savePlan();
     renderPlan();
-    if (undo) toast(`${name} now uses ${value}.`, { action: { label: 'Undo', onClick: undo } });
+    if (undo) toast(`${value === 'seconds' ? 'Seconds' : 'Reps'} now: ${name}.`, { action: { label: 'Undo', onClick: undo } });
   });
   on(page, 'change', '[data-field]', (e, input) => {
     const { l, i } = exerciseOf(input);
