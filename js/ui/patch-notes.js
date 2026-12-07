@@ -18,7 +18,7 @@ export function showPatchNotes() {
       <li>JM Press has two versions to pick: Smith machine and chest press machine.</li>
       <li>Friends shows a small dot for requests, like Plan, with a cleaner icon.</li>
       <li>“Lying Hamstring” in routines and workouts is now Lying Leg Curl, so it has a rank. The partner stretch that had that name is now called Lying Hamstring Stretch.</li>
-      <li>Jumping between tabs slides past every tab in between, and the slide is smoother.</li>
+      <li>Jumping between tabs slides past every tab in between, and the slide is smoother. While signed in, syncing no longer cuts the slide off.</li>
       <li>Calendar days are all the same size, also next to days with a rank and workout time.</li>
     </ul></section><details class="release-notes"><summary>v5.1.1</summary><ul>
       <li>Update in the app again: tap Update and Android asks to install. No trip to GitHub. (Once more from GitHub for this version, then it’s automatic.)</li>

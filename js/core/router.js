@@ -298,7 +298,16 @@ export function refresh(name) {
 export function initNav() {
   document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => go(b.dataset.page)));
   const settleMotion = () => { cancelSlide(); cancelArrival(); };
-  for (const event of ['resize', 'blur', 'gym:account']) window.addEventListener(event, settleMotion);
+  for (const event of ['resize', 'blur']) window.addEventListener(event, settleMotion);
+  // Only a different account stops a slide: sync status updates (sent on every
+  // sync while signed in) used to cut the tab slide off after its first frame.
+  let accountId = null;
+  window.addEventListener('gym:account', () => {
+    import('../cloud/sync.js').then(({ account }) => {
+      const id = account.user?.id || null;
+      if (id !== accountId) { accountId = id; settleMotion(); }
+    }).catch(() => {});
+  });
   window.addEventListener('pointerdown', cancelArrival, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) settleMotion(); });
   setupSwipe();
