@@ -3,7 +3,7 @@ import { attachmentFor, gripFor } from './attachments.js';
 import { looksUnilateral } from './catalog.js';
 import { rankModelEntry } from './rank-models.js';
 import { isSecondsTarget } from './measurement.js';
-import { sameExercise, exerciseName, exerciseId } from './exercises.js';
+import { sameExercise, exerciseName, exerciseId, storedExerciseName } from './exercises.js';
 // Workout history: { "YYYY-MM-DD": [ { day, exercises: [{ name, target, sets: [{ w, r, done }] }], time, duration } ] }
 // Pure functions, no DOM or storage.
 import { mondayIndex, addDays, ymd, parseYmd } from '../core/dates.js';
@@ -113,12 +113,8 @@ function countProgress(exercise){
   return {done, total: Math.ceil(sets.length / 2), partial};
 }
 
-// "Lying Hamstring" is a partner stretch; logged with weight it was the lying leg curl
-// machine picked by mistake (owner's 5 Dec 2026 workout). Those count as Lying Leg Curl.
-const loggedAs = e => exerciseId(e.name) === 'lying hamstring' && Array.isArray(e.sets) && e.sets.some(row => parseFloat(row?.w) > 0) ? 'Lying Leg Curl' : e.name;
-
 function cleanExercise(e) {
-  e = { ...e, name: loggedAs(e) };
+  e = { ...e, name: storedExerciseName(e.name) };
   const sideRows = usesSideRows(e);
   // Empty side slots have meaning. Compacting them pairs different rounds together.
   const cleanRows = rows => Array.from(rows, row => cleanSet(row) || (sideRows ? {w:'',r:'',done:false} : null)).filter(Boolean);

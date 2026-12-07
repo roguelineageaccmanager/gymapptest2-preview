@@ -21,12 +21,13 @@ const displayNames = new Map([
   ['hip abduction', 'Hip Abduction Machine'],
   ['hip adduction', 'Hip Adduction Machine'],
   ['jm press', 'Smith JM Press'],
-  // A partner stretch, easy to mistake for the lying leg curl machine (7 Dec 2026).
-  ['lying hamstring', 'Lying Hamstring Stretch'],
   ['seated lumbar extension machine', 'Lower Back Machine'],
   ['plate loaded pulldown', 'Plate-Loaded Lat Pulldown'],
   ['single arm plate loaded pulldown', 'Single-Arm Plate-Loaded Lat Pulldown'],
 ]);
+// "Lying Hamstring" was the catalog's name for a partner stretch (now "Lying Hamstring
+// Stretch"); in plans and logs it always meant the lying leg curl machine (7 Dec 2026).
+export const storedExerciseName = name => normalizedExerciseName(name) === 'lying hamstring' ? 'Lying Leg Curl' : name;
 export const exerciseDisplayName = name => displayNames.get(exerciseId(name)) ?? name;
 export const isTBarRow = name => ['t bar row', 'lying t bar row'].includes(exerciseId(name));
 export const isPlateLatPulldown = name => /^(single arm )?plate loaded pulldown$/.test(exerciseId(name));
