@@ -17,7 +17,7 @@ export function showPatchNotes() {
       <li>Long exercise names scroll without the big scrollbar.</li>
       <li>JM Press has two versions to pick: Smith machine and chest press machine.</li>
       <li>Friends shows a small dot for requests, like Plan, with a cleaner icon.</li>
-      <li>“Lying Hamstring” in routines and workouts is now Lying Leg Curl, so it has a rank. The partner stretch that had that name is now called Lying Hamstring Stretch.</li>
+      <li>“Lying Hamstring” in routines and workouts is now Lying Leg Curl, so it has a rank. The partner stretch that had that name is now called Lying Hamstring Stretch. This rename no longer stops your plan from syncing.</li>
       <li>Jumping between tabs slides past every tab in between, and the slide is smoother. While signed in, syncing no longer cuts the slide off.</li>
       <li>Calendar days are all the same size, also next to days with a rank and workout time.</li>
     </ul></section><details class="release-notes"><summary>v5.1.1</summary><ul>

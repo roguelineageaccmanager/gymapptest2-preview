@@ -472,7 +472,7 @@ const SYNC = {
         { plan: local, approval: combinePlanLoss(r.data?.approved_removals, intent?.loss) },
       ];
       const hasUnapprovedLoss = (plan) => sources.some(source =>
-        !coversPlanLoss(source.approval, planLosses(source.plan, plan)));
+        !coversPlanLoss(source.approval, planLosses(source.plan, plan, { ignoreRenames: true })));
       if (hasUnapprovedLoss(merged)) {
         preservePlanCopy(local, 'Plan protected during sync');
         if (r.data?.plan) preservePlanCopy(r.data.plan, 'Account plan protected during sync');

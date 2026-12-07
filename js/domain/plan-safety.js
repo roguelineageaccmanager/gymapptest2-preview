@@ -1,13 +1,18 @@
 import { sanitizeWorkout, SCHEDULE_BASELINE } from './plan.js';
+import { storedExerciseName } from './exercises.js';
 
 // Raw stored names are intentional here: history is never silently renamed.
 const lists = plan => plan?.workouts && typeof plan.workouts === 'object' ? plan.workouts : {};
 const names = list => new Set((Array.isArray(list) ? list : []).map(e => e?.name).filter(n => typeof n === 'string'));
-export function planLosses(before, after) {
+// With ignoreRenames, an exercise the app renamed on load (like "Lying Hamstring"
+// to Lying Leg Curl) is not a loss when its new name is still there. The server
+// compares exact names, so the upload's own proof is built without this.
+export function planLosses(before, after, { ignoreRenames = false } = {}) {
   const previous = lists(before), next = lists(after), losses = { routines: [], exercises: {}, days: [] };
   for (const [name, list] of Object.entries(previous)) {
     if (!Object.hasOwn(next, name)) { losses.routines.push(name); continue; }
-    const remaining = names(next[name]), removed = [...names(list)].filter(n => !remaining.has(n));
+    const remaining = names(next[name]);
+    const removed = [...names(list)].filter(n => !remaining.has(n) && !(ignoreRenames && storedExerciseName(n) !== n && remaining.has(storedExerciseName(n))));
     if (removed.length) losses.exercises[name] = removed;
   }
   for (let i=0;i<7;i++) if (before?.schedule?.[i] && !after?.schedule?.[i]) losses.days.push(String(i));
