@@ -366,6 +366,7 @@ const extraSearchAliases = new Map([
   ['Cable Curl', ['cable biceps curl']],
   ['Single-Arm Tricep Pushdowns', ['single arm cable triceps pushdown']],
   ['Seated Lumbar Extension Machine', ['seated back extension']],
+  ['Lying Leg Curl', ['lying hamstring curl', 'lying hamstring machine', 'lying hamstring']],
   ['Reverse Cable Bicep Curls', ['reverse cable curl']],
   ['Cable Wrist Flexion', ['supported cable wrist flexion']],
   ['Cable Wrist Extension', ['supported cable wrist extension']],

@@ -21,6 +21,8 @@ const displayNames = new Map([
   ['hip abduction', 'Hip Abduction Machine'],
   ['hip adduction', 'Hip Adduction Machine'],
   ['jm press', 'Smith JM Press'],
+  // A partner stretch, easy to mistake for the lying leg curl machine (7 Dec 2026).
+  ['lying hamstring', 'Lying Hamstring Stretch'],
   ['seated lumbar extension machine', 'Lower Back Machine'],
   ['plate loaded pulldown', 'Plate-Loaded Lat Pulldown'],
   ['single arm plate loaded pulldown', 'Single-Arm Plate-Loaded Lat Pulldown'],
