@@ -2214,7 +2214,7 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 .friend-month { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding: 5px 3px; }
 .friend-month h4 { margin: 0 0 6px; text-align: center; }
 
-#toast { touch-action:pan-x; }
+#toast, .toast-ghost { touch-action: none; }
 .hold-clock { font-size:.82rem; }
 .hold-clock button { min-height:44px; min-width:44px; cursor:pointer; color:inherit; background:var(--surface); border:0; border-radius:.6rem; }
 .copy-last, .hold-clock output { display:block; font-size:.8rem; }
@@ -2229,31 +2229,14 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 #session .session-footer #sessionMain { min-height:54px; padding:10px 16px; font:700 16px/1.3 var(--display); }
 .exercise-note { text-align:start; overflow-wrap:anywhere; color:var(--muted); padding:6px 0; }
 .copy-last { margin-inline:auto; color:var(--muted); padding:2px 6px; }
-.setup-sheet fieldset { border:0; margin:0 0 18px; padding:0; min-width:0; }
-.setup-sheet fieldset[hidden] { display:none; }
-.setup-sheet legend { margin-bottom:8px; padding:0; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-.setup-choices { display:grid; gap:6px; }
-.setup-choices label { position:relative; cursor:pointer; min-width:0; }
-.setup-choices input { position:absolute; opacity:0; pointer-events:none; }
-.setup-choices span { display:grid; place-items:center; min-height:46px; padding:6px 12px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); text-align:center; transition:background-color .15s, border-color .15s; }
-.setup-choices b { font-weight:700; font-size:14px; line-height:1.2; overflow-wrap:anywhere; }
-.setup-choices small { display:block; font-size:12px; color:var(--muted); }
-.setup-choices input:checked + span { border-color:var(--accent); background:color-mix(in srgb, var(--accent) 16%, var(--surface-2)); }
-.setup-choices input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }
-/* Attachments and grips: an even two-column grid. */
-.setup-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-/* Versions: one row each, name over equipment, a check on the chosen one. */
-.setup-list span { grid-template-columns:minmax(0,1fr) 24px; grid-template-rows:auto auto; place-items:center start; column-gap:10px; padding:10px 14px; text-align:left; }
-.setup-list b { grid-column:1; }
-.setup-list small { grid-column:1; }
-.setup-list .setup-check { grid-column:2; grid-row:1 / span 2; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1.5px solid var(--line-strong); color:transparent; }
-.setup-list .setup-check svg { width:14px; height:14px; }
-.setup-list input:checked + span .setup-check { border-color:var(--accent); background:var(--accent); color:var(--accent-ink, #111); }
-/* One or both arms: a two-part switch. */
-.setup-segment { grid-template-columns:1fr 1fr; gap:0; padding:3px; border-radius:16px; background:var(--surface-2); border:1px solid var(--line); }
-.setup-segment span { min-height:40px; border:0; border-radius:12px; background:transparent; }
-.setup-segment input:checked + span { background:var(--accent); color:var(--accent-ink, #111); }
-.setup-sheet .toggle { margin-top:2px; }
+.setup-sheet fieldset { border:0; margin:0; padding:0; }
+.setup-sheet legend { margin-bottom:6px; font-weight:700; }
+.setup-choices { display:flex; flex-wrap:wrap; gap:4px; }
+.setup-choices label { position:relative; cursor:pointer; }
+.setup-choices input { position:absolute; opacity:0; }
+.setup-choices span { display:grid; place-items:center; min-height:40px; padding-inline:12px; border-radius:12px; background:var(--surface-2); }
+.setup-choices input:checked + span { background:var(--accent); color:var(--on-accent,#111); }
+.setup-choices input:focus-visible + span { outline:2px solid currentColor; }
 .setup-sheet .sheet-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 
 .diet-energy .card-head,.diet-goals h2 { margin-bottom:1rem; }
@@ -3283,3 +3266,52 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 .attn-note { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); font-size: 13px; line-height: 1.35; }
 .attn-note .attn-pop { margin: 1px 0 0; }
 @media (prefers-reduced-motion: reduce) { .attn-pulse { animation: none; } }
+
+/* The update pill waits while a workout is open, so it never covers the exercise
+   list; it shows again when the workout closes (Settings still lists the update). */
+html:root body.session-open .update-banner { display: none; }
+
+/* Meals, redesigned (Dec 2026): the energy card leads with what's left, water sits
+   under it, and each meal is one card with a single + and compact food rows. */
+.food-sheet [hidden], .food-add-sheet [hidden] { display: none !important; }
+#diet-panel .meals-summary .dial-value strong { font-size: clamp(24px, 7vw, 32px); }
+#diet-panel .meals-summary.over .dial-value strong { color: var(--danger); }
+#diet-panel .meals-summary .energy-summary .btn { margin-top: 6px; }
+#diet-panel .macro-line span small { color: var(--muted); font-weight: 600; }
+.meals-water { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 6px; }
+.meals-water-text { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 2px 8px; }
+.meals-water-text small { color: var(--muted); text-align: right; }
+.meals-water-text progress { grid-column: 1 / -1; width: 100%; height: 6px; accent-color: var(--accent); }
+.meals-water-add { display: flex; gap: 6px; flex: none; }
+.meals-water-add .chip { min-height: 36px; padding: 0 10px; font-weight: 700; }
+#diet-panel .meal-card { padding: 12px 14px; }
+#diet-panel .meal-card .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.meal-title { min-width: 0; display: grid; gap: 1px; }
+.meal-title h2 { margin: 0; font-size: 17px; }
+.meal-title small { color: var(--muted); font-size: 13px; }
+#diet-panel .meal-add { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); border: 0; }
+#diet-panel .meal-add svg { width: 20px; height: 20px; }
+.meal-rows { display: grid; margin-top: 8px; }
+.meal-rows .meal-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; min-height: 48px; border-top: 1px solid var(--line); border-radius: 0; background: transparent; text-align: left; }
+.meal-row .row-main { flex: 1 1 auto; min-width: 0; }
+.meal-row .row-main b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meal-row .row-main small { color: var(--muted); }
+.meal-row-kcal, .food-hit-kcal { flex: none; display: grid; justify-items: end; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.meal-row-kcal small, .food-hit-kcal small { color: var(--muted); font-size: 11px; font-weight: 600; }
+.meal-actions { display: flex; gap: 16px; margin-top: 6px; }
+.meal-actions .link-btn { min-height: 36px; font-size: 13px; }
+[data-food-hits] .row-btn { display: flex; align-items: center; gap: 10px; text-align: left; }
+[data-food-hits] .row-main { flex: 1 1 auto; min-width: 0; }
+.food-describe { display: grid; gap: 8px; margin-bottom: 14px; }
+.food-describe textarea { min-height: 64px; resize: vertical; font: inherit; }
+.food-quick-title { margin: 16px 0 4px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.food-quick { display: grid; }
+.food-quick .row-btn { display: flex; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid var(--line); text-align: left; }
+.food-quick .row-main { flex: 1 1 auto; min-width: 0; }
+.food-quick .row-main small { color: var(--muted); }
+.food-quick-plus { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--control-bg, var(--surface-3)); }
+.food-quick-plus svg { width: 16px; height: 16px; }
+#diet-panel .meals-summary .macro-line { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+#diet-panel .meals-summary .macro-line span { white-space: nowrap; font-size: 13px; }
+#diet-panel .meals-summary .macro-line span small { display: inline; font-size: 11px; }
+#diet-panel .meal-actions:last-child { margin-bottom: -4px; }

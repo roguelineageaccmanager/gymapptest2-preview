@@ -316,6 +316,7 @@ function pushDownCurrent(el) {
   ghost.removeAttribute('id'); ghost.removeAttribute('aria-hidden'); ghost.className = 'toast toast-ghost';
   const action = current.options?.action, button = ghost.querySelector('.toast-action');
   if (button) { button.removeAttribute('aria-keyshortcuts'); button.onclick = () => { ghost.remove(); action?.onClick?.(); }; }
+  swipeAway(ghost, () => ghost, () => ghost.remove());
   stack.prepend(ghost);
   while (stack.children.length > 2) stack.lastElementChild.remove();
   setTimeout(() => { ghost.classList.add('leaving'); setTimeout(() => ghost.remove(), 220); }, Math.min(left, 10000));
@@ -471,21 +472,53 @@ function scheduleHide(el, ms) {
   toastTimer = setTimeout(() => hideToast(el), ms);
 }
 
+/**
+ * Lets a toast be flicked away: it follows the finger left, right or up, and a
+ * drag past ~56px (or a quick flick) dismisses it; a short drag springs back.
+ * `token` guards against the toast being replaced mid-swipe.
+ */
+function swipeAway(el, token, dismiss) {
+  let start = null;
+  const reset = () => { el.style.translate = ''; el.style.opacity = ''; el.style.transition = ''; };
+  el.addEventListener('touchstart', event => {
+    const touch = event.touches[0];
+    start = event.touches.length === 1 && { x: touch.clientX, y: touch.clientY, t: Date.now(), token: token(), dx: 0, dy: 0 };
+  }, { passive: true });
+  el.addEventListener('touchmove', event => {
+    if (!start) return;
+    const touch = event.touches[0];
+    const dx = touch.clientX - start.x, dy = Math.min(0, touch.clientY - start.y);
+    if (!start.moved && Math.hypot(dx, dy) < 8) return;
+    start.moved = true;
+    const horizontal = Math.abs(dx) > Math.abs(dy);
+    start.dx = horizontal ? dx : 0; start.dy = horizontal ? 0 : dy;
+    el.style.transition = 'none';
+    el.style.translate = `${start.dx}px ${start.dy}px`;
+    el.style.opacity = String(Math.max(.25, 1 - Math.hypot(start.dx, start.dy) / 160));
+  }, { passive: true });
+  el.addEventListener('touchcancel', () => { start = null; reset(); });
+  el.addEventListener('touchend', () => {
+    const s = start; start = null;
+    if (!s?.moved) return;
+    const distance = Math.hypot(s.dx, s.dy), fast = distance > 24 && Date.now() - s.t < 220;
+    if (s.token === token() && (distance >= 56 || fast)) {
+      el.style.transition = 'translate .16s ease-out, opacity .16s ease-out';
+      el.style.translate = s.dx ? `${Math.sign(s.dx) * 140}%` + ' 0' : `0 ${Math.min(s.dy, 0) - 60}px`;
+      el.style.opacity = '0';
+      setTimeout(() => { dismiss(); setTimeout(reset, 200); }, 150);
+    } else {
+      el.style.transition = 'translate .2s ease, opacity .2s ease';
+      el.style.translate = ''; el.style.opacity = '';
+      setTimeout(() => { el.style.transition = ''; }, 220);
+    }
+  }, { passive: true });
+}
+
 function wireToast(el) {
   if (el.dataset.wired) return;
   el.dataset.wired = '1';
-  let swipe;
-  el.addEventListener('touchstart', event => {
-    const touch = event.touches[0];
-    swipe = event.touches.length === 1 && {x:touch.clientX,y:touch.clientY,message:current};
-  }, {passive:true});
-  el.addEventListener('touchcancel', () => { swipe = null; });
-  el.addEventListener('touchend', event => {
-    const touch = event.changedTouches[0];
-    if (swipe && swipe.message === current && swipe.y - touch.clientY >= 32 &&
-        swipe.y - touch.clientY > Math.abs(swipe.x - touch.clientX)) hideToast(el);
-    swipe = null;
-  }, {passive:true});
+  // Swipe it away: it follows the finger sideways or up and goes past a short distance.
+  swipeAway(el, () => current, () => hideToast(el));
   window.addEventListener('scroll', positionTopToast, { passive: true });
   const hold = () => clearTimeout(toastTimer);
   const resume = () => { if (el.classList.contains('show') && !el.classList.contains('under-sheet')) scheduleHide(el, TOAST_RESUME_MS); };

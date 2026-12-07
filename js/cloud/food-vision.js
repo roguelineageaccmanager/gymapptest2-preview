@@ -27,26 +27,35 @@ const MESSAGES = {
   not_configured: 'AI scanning isn’t switched on yet.',
   sign_in: 'Sign in to use AI scanning.',
   limit: 'You’ve used today’s AI scans. Try again tomorrow or enter the food yourself.',
-  declined: 'The AI couldn’t analyze this photo. Enter the food yourself.',
+  declined: 'The AI couldn’t analyze this. Enter the food yourself.',
+  ai_error: 'The AI couldn’t answer right now. Try again in a moment, or enter the food yourself.',
+  unavailable: 'The AI isn’t reachable right now. Try again in a moment.',
   busy: 'The free AI is busy or used up for now. Try again later, or enter the food yourself.',
 };
 
-/** Sends one photo for analysis. mode: 'meal' | 'label'. Returns the result object or throws an Error with a readable message. */
+/**
+ * Sends one photo for analysis, or (mode 'describe', file null) a typed
+ * description of a meal. mode: 'meal' | 'label' | 'describe'. Returns the
+ * result object or throws an Error with a readable message.
+ */
+/** Estimates the foods in a typed description, e.g. "2 eggs and toast with butter". */
+export const describeFood = (text, signal) => analyzeFood(null, 'describe', text, signal);
+
 export async function analyzeFood(file, mode, note = '', signal) {
   if (!foodVisionReady()) throw Error(navigator.onLine === false ? 'You’re offline. Use the on-device scan or enter the food yourself.' : MESSAGES.not_configured);
   const { data } = await supabase.auth.getSession();
   if (!data.session) throw Error(MESSAGES.sign_in);
-  const image = await photoData(file);
+  const image = mode === 'describe' ? '' : await photoData(file);
   let response;
   try {
     response = await fetch(cfg.url.replace(/\/$/, '') + '/functions/v1/food-vision', {
       method: 'POST', signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(60000)]) : AbortSignal.timeout(60000),
       headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + data.session.access_token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode, image, media_type: 'image/jpeg', note: String(note).slice(0, 300) }),
+      body: JSON.stringify(mode === 'describe' ? { mode, note: String(note).slice(0, 600) } : { mode, image, media_type: 'image/jpeg', note: String(note).slice(0, 300) }),
     });
   } catch (error) {
     if (error?.name === 'AbortError' && signal?.aborted) throw error;
-    throw Error('Couldn’t reach the AI. Check your connection, or use the on-device scan.', { cause: error });
+    throw Error(mode === 'describe' ? 'Couldn’t reach the AI. Check your connection and try again.' : 'Couldn’t reach the AI. Check your connection, or use the on-device scan.', { cause: error });
   }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw Error(MESSAGES[body.error] || 'The AI scan didn’t work this time. Try again, or enter the food yourself.');

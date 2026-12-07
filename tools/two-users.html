@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-user test</title>
+<link rel="stylesheet" href="two-users.css">
+</head>
+<body>
+<!-- Local testing only: two copies of the app side by side, each with its own sign-in.
+     They run on different addresses (localhost and 127.0.0.1), so the browser keeps
+     their storage apart. Sign in to a TEST account in each, never the owner's account. -->
+<header>
+  <h1>Two-user test</h1>
+  <p>Sign in to a different <b>test</b> account on each phone, add each other as friends, then try gym dates.</p>
+  <button type="button" id="reload">Reload both</button>
+</header>
+<main>
+  <section><h2>Tester A</h2><iframe id="a" title="Tester A"></iframe></section>
+  <section><h2>Tester B</h2><iframe id="b" title="Tester B"></iframe></section>
+</main>
+<script src="two-users.js"></script>
+</body>
+</html>

@@ -66,13 +66,10 @@ function syncWorkoutStatus({ requestPermission = false } = {}) {
   let status = a.status || { done: 0, total: 0, exercise: '', restUntil: 0 };
   if (here) {
     const e = s.exercises.find(x => x.name === s.selected);
-    const restUntil = state.settings.restTimers !== false && e && s.anyAt ? Math.max(
-      (s.doneAt[muscleGroup(e.cat)] || 0) + e.rest * 1000,
-      s.anyAt + 30000,
-    ) : 0;
+    const restUntil = state.settings.restTimers !== false && e && s.anyAt ? Date.now() + restState(e, s.doneAt, s.anyAt, Date.now(), s.finished).remaining * 1000 : 0;
     status = { done: s.progress.done, total: s.progress.total,
       exercise: e ? workoutExerciseTitle(e.name, e.unilateral) : '', restUntil: restUntil > Date.now() ? restUntil : 0 };
-    a.rest = { doneAt: s.doneAt, anyAt: s.anyAt, selected: s.selected };
+    a.rest = { doneAt: s.doneAt, anyAt: s.anyAt, selected: s.selected, finished: s.finished };
   }
   if (state.settings.restTimers === false) { status = { ...status, restUntil: 0 }; delete a.rest; }
   let nextWorkout = '';
@@ -224,7 +221,7 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
     updatesLastUsed: !existing && date === today,
     doneAt: started ? activeHere.rest?.doneAt || {} : {},
     anyAt: started ? activeHere.rest?.anyAt || 0 : 0,
-    selected: started ? activeHere.rest?.selected || null : null, wasWaiting: false, prs: new Map(),
+    selected: started ? activeHere.rest?.selected || null : null, finished: started ? activeHere.rest?.finished || null : null, wasWaiting: false, prs: new Map(),
     // Food and drink before and after (kept with the draft and saved with the workout).
     // A draft records food only for the sides changed in it (a removed entry
     // too), so nothing removed comes back and nothing added elsewhere is hidden.
@@ -252,7 +249,7 @@ function openFuturePreview(day, date) {
   const exercises = sanitizeWorkout(state.workouts[day] || []).map(e=>({...e,target:measurement(e)==='seconds' && !isSecondsTarget(e.target)?defaultTarget(e.name):e.target}));
   if (!exercises.length) { toast('This routine has no exercises yet.'); return; }
   s = { day, date, exercises, preview: true, existing: null, started: false, startedAt: 0,
-    retro: false, updatesLastUsed: false, doneAt: {}, anyAt: 0, selected: null, wasWaiting: false, prs: {}, nutrition: {}, foodChanged: [] };
+    retro: false, updatesLastUsed: false, doneAt: {}, anyAt: 0, selected: null, finished: null, wasWaiting: false, prs: {}, nutrition: {}, foodChanged: [] };
   returnFocus = document.activeElement;
   renderSession(null);
   $('session').inert = false;
@@ -294,7 +291,9 @@ function applyRunningPlan(previous, routine, draft) {
     if (draft.attachments) draft.attachments[next.name] = next.attachment;
     return next;
   });
-  return [...merged, ...previous.filter(old => completed(old) && !merged.some(next => next.name === old.name))];
+  // A removed exercise stays only if a working set of it was logged; ticked warm-ups alone don't keep it.
+  const worked = e => (draft.ex[e.name] || []).some(row => row.done);
+  return [...merged, ...previous.filter(old => worked(old) && !merged.some(next => next.name === old.name))];
 }
 
 function rowsFor(e, resume) {
@@ -569,7 +568,7 @@ function select(card) {
   if (!card) return;
   const e = s.exercises[+card.dataset.index];
   if (s.selected === e.name && card.classList.contains('active')) return;
-  if (s.selected !== e.name) { s.selected = e.name; s.wasWaiting = restState(e, s.doneAt, s.anyAt).remaining > 0; }
+  if (s.selected !== e.name) { s.selected = e.name; s.wasWaiting = restState(e, s.doneAt, s.anyAt, Date.now(), s.finished).remaining > 0; }
   cards().forEach((c) => c.classList.toggle('active', c === card));
   renderRest();
 }
@@ -580,12 +579,12 @@ function renderRest() {
   if (state.settings.restTimers === false || !s?.started) { bar.hidden = true; if (s) s.wasWaiting = false; return; }
   const e = s && s.selected && s.exercises.find((x) => x.name === s.selected);
   if (!e || !s.anyAt) { bar.hidden = true; return; }
-  const r = restState(e, s.doneAt, s.anyAt);
+  const r = restState(e, s.doneAt, s.anyAt, Date.now(), s.finished);
   bar.hidden = false;
   bar.classList.toggle('ready', r.ready);
   $('restEx').textContent = workoutExerciseTitle(e.name, e.unilateral);
   $('restTime').textContent = r.ready ? 'GO' : fmtClock(r.remaining);
-  $('restSub').textContent = r.ready ? 'Rested. You are good to go.' : r.reason === 'same' ? 'Same muscle, full ' + fmtClock(e.rest) + ' rest' : 'Different muscle, short break';
+  $('restSub').textContent = r.ready ? 'Rested. You are good to go.' : r.reason === 'next' ? 'Full ' + fmtClock(s.finished.rest) + ' rest before the next exercise' : r.reason === 'same' ? 'Same muscle, full ' + fmtClock(e.rest) + ' rest' : 'Different muscle, short break';
   if (s.wasWaiting && r.ready) { if (!nativeRestAlerts() && state.settings.restVibration !== false) haptic([200, 100, 200]); beep(); $('restAnnounce').textContent = 'Rest over for ' + workoutExerciseTitle(e.name, e.unilateral); }
   s.wasWaiting = !r.ready;
 }
@@ -1035,6 +1034,7 @@ export function initSession() {
     // Like the original app: skip the rest for this muscle group only.
     s.doneAt[muscleGroup(e.cat)] = 0;
     s.anyAt = 0;
+    s.finished = null;
     renderRest();
   };
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s && !document.querySelector('.sheet-backdrop')) closeSession(false); });
@@ -1092,13 +1092,12 @@ export function initSession() {
     const {movement, versions, family, attachments, grips} = setupChoices(exercise);
     const here = versions.find(v => sameVersion(v, exercise))?.name;
     const limb = family?.limb === 'leg' ? 'leg' : 'arm';
-    // layout: 'list' (versions: name, equipment, check), 'grid' (attachments, grips) or 'segment' (arms).
-    const choices = (name, items, selected, layout = 'grid') => html`<div class="setup-choices setup-${layout}">${items.map(([value, label, note]) => html`<label><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}><span><b>${label}</b>${note ? html`<small>${note}</small>` : ''}${layout === 'list' ? html`<i class="setup-check" aria-hidden="true">${icons.check}</i>` : ''}</span></label>`)}</div>`;
+    const choices = (name, items, selected) => html`<div class="setup-choices">${items.map(([value, label, note]) => html`<label><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}><span>${label}${note ? html`<small>${note}</small>` : ''}</span></label>`)}</div>`;
     const result = await openSheet({ title:'Change setup', className:'setup-sheet',
-      body:html`${versions.length > 1 ? html`<fieldset><legend>Version</legend>${choices('version', versions.map(v => [v.name, exerciseFamily(v.name)?.name || exerciseDisplayName(v.name), new Set(versions.map(x => x.equipment)).size > 1 ? equipmentLabel(v.equipment, movement) : '']), here, 'list')}</fieldset>` : ''}
+      body:html`${versions.length > 1 ? html`<fieldset><legend>Version</legend>${choices('version', versions.map(v => [v.name, exerciseFamily(v.name)?.name || exerciseDisplayName(v.name), equipmentLabel(v.equipment, movement)]), here)}</fieldset>` : ''}
         ${attachments.length ? html`<fieldset data-this-version><legend>Attachment</legend>${choices('attachment', attachments.map(key => [key, ATTACHMENTS[key]]), exercise.attachment || 'none')}</fieldset>` : ''}
         ${grips.length ? html`<fieldset data-this-version><legend>Grip</legend>${choices('grip', grips.map(key => [key, GRIPS[key]]), exercise.grip || 'default')}</fieldset>` : ''}
-        ${attachments.length || family ? html`<fieldset><legend>${limb === 'leg' ? 'Leg mode' : 'Arm mode'}</legend>${choices('mode', [['both', limb === 'leg' ? 'Both legs' : 'Both arms'], ['single', limb === 'leg' ? 'Single leg' : 'Single arm']], exercise.unilateral ? 'single' : 'both', 'segment')}</fieldset>` : ''}
+        ${attachments.length || family ? html`<fieldset><legend>${limb === 'leg' ? 'Leg mode' : 'Arm mode'}</legend>${choices('mode', [['both', limb === 'leg' ? 'Both legs' : 'Both arms'], ['single', limb === 'leg' ? 'Single leg' : 'Single arm']], exercise.unilateral ? 'single' : 'both')}</fieldset>` : ''}
         ${routine ? html`<label class="toggle"><input type="checkbox" name="routine"><span>Save as routine default</span></label>` : ''}`,
       onMount(sheet) { sheet.addEventListener('change', ({target}) => {
         if (target.name === 'attachment' && ['handle','handles','bar','ezbar'].includes(target.value)) {
@@ -1283,7 +1282,6 @@ export function initSession() {
       }
       row.classList.toggle('done', e.target.checked);
       if(row.hasAttribute('data-warmup')) { saveDraft(card); return; }
-      const priorRest = {doneAt:{...s.doneAt},anyAt:s.anyAt,selected:s.selected,wasWaiting:s.wasWaiting};
       const wasComplete = card.classList.contains('complete');
       updateProgress(card);
       if (e.target.checked) {
@@ -1299,6 +1297,7 @@ export function initSession() {
         s.anyAt = Date.now();
         s.selected = ex.name;
         s.wasWaiting = true;
+        s.finished = card.classList.contains('complete') && ex.rest ? { at: s.anyAt, rest: ex.rest } : null;
         if (!wasComplete && card.classList.contains('complete')) {
           const session = s;
           const next = card.nextElementSibling;
@@ -1313,13 +1312,8 @@ export function initSession() {
       }
       const record = refreshPersonalRecord(ex, card);
       if(e.target.checked) {
-        const session=s,loggedAt=s.anyAt;
-        toast(record || 'Set logged.',{tone:record ? 'accent' : 'default',action:{label:'Undo',onClick:()=>{
-          if(s!==session || !row.isConnected || !row.querySelector('.d').checked)return;
-          row.querySelector('.d').checked=false;row.classList.remove('done');
-          if(s.anyAt===loggedAt)Object.assign(s,priorRest);
-          updateProgress(card);saveDraft(card);renderRest();
-        }}});
+        // No Undo here: unticking the set is the undo, and the toast only confirms.
+        toast(record || 'Set logged.',{tone:record ? 'accent' : 'default'});
       }
     } else if (e.target.matches('.work-sets .w, .work-sets .r')) {
       const row = e.target.closest('tr');
