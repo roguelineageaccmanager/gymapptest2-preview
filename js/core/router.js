@@ -169,6 +169,12 @@ function slidePanels({ departed, destination, direction, duration, outgoingTop, 
   const timing = { duration, easing: departed.length > 1 ? 'cubic-bezier(.55,0,.25,1)' : motionCurve };
   const incoming = playMotion(destination, [translation(distance + offsetX), translation(0)], timing);
   const outgoing = playMotion(strip, [translation(offsetX), translation(-distance)], { ...timing, fill: 'forwards' });
+  // Tab copies take a phone a moment to draw: hold the first frame until they are
+  // painted, so the slide does not jump ahead and skip the tabs in between.
+  if (!section && departed.length > 1) {
+    incoming.pause(); outgoing.pause();
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (stage.isConnected) { incoming.play(); outgoing.play(); } }));
+  }
   const scrollY = window.scrollY;
   const settle = () => { if (stage.isConnected) cancelSlide(); };
   const onScroll = () => { if (window.scrollY !== scrollY) settle(); };
@@ -216,7 +222,7 @@ export function switchSectionTab(next, update, panelId, renderIntermediate) {
       departed.push({ panel: renderIntermediate(tabs[index]) });
     }
   }
-  const duration = sectionSwipe ? 230 : 265 + 170 * Math.max(0, departed.length - 1);
+  const duration = sectionSwipe ? 230 : 245 + 70 * Math.max(0, departed.length - 1);
   const destination = document.getElementById(panelId);
   if (!outgoing || !destination) return;
   // Keep form IDs on the live panel and retain SVG IDs that have no live match.
