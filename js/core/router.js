@@ -165,7 +165,8 @@ function slidePanels({ departed, destination, direction, duration, outgoingTop, 
   tiles.forEach(({ content }, index) => {
     if (offsets[index]) content.style.transform = `translateY(${offsets[index]}px)`;
   });
-  const timing = { duration, easing: motionCurve };
+  // Past several tabs: ease in as well as out, so the tabs in between can be seen.
+  const timing = { duration, easing: departed.length > 1 ? 'cubic-bezier(.55,0,.25,1)' : motionCurve };
   const incoming = playMotion(destination, [translation(distance + offsetX), translation(0)], timing);
   const outgoing = playMotion(strip, [translation(offsetX), translation(-distance)], { ...timing, fill: 'forwards' });
   const scrollY = window.scrollY;
@@ -215,7 +216,7 @@ export function switchSectionTab(next, update, panelId, renderIntermediate) {
       departed.push({ panel: renderIntermediate(tabs[index]) });
     }
   }
-  const duration = sectionSwipe ? 230 : 245 + 60 * Math.max(0, departed.length - 1);
+  const duration = sectionSwipe ? 230 : 265 + 170 * Math.max(0, departed.length - 1);
   const destination = document.getElementById(panelId);
   if (!outgoing || !destination) return;
   // Keep form IDs on the live panel and retain SVG IDs that have no live match.
@@ -267,7 +268,7 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
         if (page && !page.childElementCount) pages[TABS[index]]?.render?.(); // never opened yet
         if (page?.childElementCount) departed.push({ panel: page.cloneNode(true) });
       }
-      slidePanels({ departed, destination: document.getElementById('page-' + name), direction, duration: 260 + 50 * (departed.length - 1), outgoingTop });
+      slidePanels({ departed, destination: document.getElementById('page-' + name), direction, duration: 280 + 170 * (departed.length - 1), outgoingTop });
     } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name), toIndex < 0 ? 1 : -1);
   }
   if (focusWasInPage) {
