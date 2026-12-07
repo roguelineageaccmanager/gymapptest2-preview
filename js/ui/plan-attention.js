@@ -1,6 +1,6 @@
 // Things in Plan that still need a choice: weekdays with nothing picked
 // ("None" until the person chooses a workout or Rest) and exercises that need
-// an attachment. Plan shows a small bubble next to each, and the Plan tab gets a dot.
+// an attachment. Plan shows a small bubble next to each, and the Plan tab gets a pulsing "!".
 import { read, write, listen } from '../core/store.js';
 import { state } from '../state.js';
 import { account } from '../cloud/sync.js';
@@ -39,12 +39,23 @@ export function attentionCount() {
   return days + exercises;
 }
 
-/** Dot on the Plan tab while anything in Plan still needs a choice. */
+/** Pulsing "!" on the Plan tab (like the field marks) while anything in Plan still needs a choice. */
 export function paintPlanDot() {
   const count = attentionCount();
   document.querySelectorAll('.nav-btn[data-page="plan"]').forEach(button => {
     button.classList.toggle('needs-attention', count > 0);
     if (count) button.dataset.attention = String(count); else delete button.dataset.attention;
+    let mark = button.querySelector('.nav-attn');
+    if (!mark && count) {
+      mark = document.createElement('span');
+      mark.className = 'attn-pop attn-pulse nav-attn';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.textContent = '!';
+      button.append(mark);
+    }
+    if (mark) mark.hidden = !count;
+    // The mark is decorative, so the tab's name says it for screen readers.
+    if (count) button.setAttribute('aria-label', `Plan, ${count} ${count === 1 ? 'choice' : 'choices'} to make`); else button.removeAttribute('aria-label');
   });
 }
 

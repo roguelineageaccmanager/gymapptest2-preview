@@ -182,7 +182,7 @@ function waterPanel(date) {
     <progress aria-label="Daily water goal" value="${Math.min(consumed,goal)}" max="${goal}"></progress>
     <div class="water-quick">${[250,500,750].map(ml=>html`<button class="chip" type="button" data-water-add="${ml}">+ ${ml} ml</button>`)}</div>
     <form data-custom-water class="water-custom"><label class="sr-only" for="custom-water">Custom amount in ml</label><input id="custom-water" name="ml" class="input" type="number" inputmode="numeric" min="1" max="10000" step="1" required placeholder="Other amount (ml)"><button class="btn btn-soft" type="submit">Add</button></form>
-    <div class="water-links">${drinks.length?html`<button type="button" class="link-btn" data-remove-water="${drinks.at(-1).id}">Undo last drink · ${drinks.at(-1).ml} ml</button>`:html`<span></span>`}<button type="button" class="link-btn" data-edit-water-goal>Edit goal</button></div></section>`;
+    <div class="water-links">${drinks.length?html`<button type="button" class="link-btn" data-remove-water="${drinks.at(-1).id}">Undo last drink · ${drinks.at(-1).ml} ml</button>`:html`<span></span>`}</div></section>`;
 }
 
 export function foodBackupControls() {
@@ -792,17 +792,14 @@ export function initDiet() {
   on(page,'click','[data-remove-water]',(_,button)=>{
     if(write(waterKey(),waterEntries().filter(entry=>entry.id!==button.dataset.removeWater)))renderDiet();
   });
-  on(page,'click','[data-edit-water-goal]',async()=>{
-    const ownerKey=key();
-    const goal=await openSheet({title:'Daily water goal',body:field('ml','Goal (ml)',waterGoal(),html`type="number" inputmode="numeric" min="1" max="10000" step="1" required`),
-      actions:[{label:'Cancel'},{label:'Save',tone:'primary',submit:true,onClick:(close,sheet)=>{const input=sheet.querySelector('[name=ml]');if(input.reportValidity())close(input.valueAsNumber);}}]});
-    if(ownerKey===key() && validWaterAmount(goal) && write(waterKey()+':goal',goal))renderDiet();
-  });
   on(page,'click','[data-diet-goals]',async()=>{
     const ownerKey=key(), goals=read(goalKey(),{});
-    await openSheet({title:'Daily goals',body:html`<div class="diet-goals">${nutrients.map(([id,label,unit])=>field(id,label+' ('+unit+')',goals[id]??'',html`type="number" step="1" min="1" max="10000" placeholder="Optional" inputmode="numeric"`))}</div>`,
+    await openSheet({title:'Daily goals',body:html`<div class="diet-goals">${nutrients.map(([id,label,unit])=>field(id,label+' ('+unit+')',goals[id]??'',html`type="number" step="1" min="1" max="10000" placeholder="Optional" inputmode="numeric"`))}
+      ${field('water','Water (ml)',waterGoal(),html`type="number" step="1" min="1" max="10000" inputmode="numeric" required`)}</div>`,
       actions:[{label:'Cancel'},{label:'Save goals',tone:'primary',submit:true,onClick:(close,sheet)=>{
         if(key()!==ownerKey)return close();
+        const water=sheet.querySelector('[name="water"]');
+        if(!water.reportValidity() || !validWaterAmount(water.valueAsNumber))return;
         const updated={};
         for(const [id] of nutrients){
           const input=sheet.querySelector('[name="'+id+'"]');
@@ -811,7 +808,7 @@ export function initDiet() {
         }
         // Days before today keep the goal they had; the new one applies from today.
         const history=recordGoalChange(read(goalKey()+':history',null), read(goalKey(),{}) || {}, updated, ymd());
-        if(write(goalKey()+':history',history) && write(goalKey(),updated))close();
+        if(write(goalKey()+':history',history) && write(goalKey(),updated) && write(waterKey()+':goal',water.valueAsNumber))close();
       }}]});
     renderDiet();
   });

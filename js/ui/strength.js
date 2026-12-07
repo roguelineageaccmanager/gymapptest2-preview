@@ -18,6 +18,7 @@ import { BODY_GEOMETRY, BACK_ANCHORS } from './body-geometry.js';
 import { openSheet } from './sheet.js';
 import { lineChart } from './graph.js';
 import { icons } from './icons.js';
+import { rankUps } from '../domain/stats-insights.js';
 
 let rankObserver;
 const observedRanks = new Set();
@@ -126,11 +127,47 @@ function exerciseRow(lift) {
 export function bodygraphPanel(stats, {groupSetups=true} = {}) {
   stats = { ...stats, muscles: bodyRegions(stats) };
   const rankedMuscles = [...stats.muscles].sort((a, b) => (b.rank?.score ?? -1) - (a.rank?.score ?? -1));
+  const body = muscle => html`<div class="muscle-rank-body">${muscle.rank ? html`${rankMeter(muscle.rank)}<div class="rank-next"><span>${lpLabel(muscle.rank, muscle)}</span><span>${muscle.rank.next?.name || 'Maximum rank'}</span></div>` : ''}${muscle.exercises.length ? (groupSetups ? strongestSetups(muscle.exercises) : muscle.exercises).map(exerciseRow) : html`<p class="muted small">No completed ${muscle.name.toLowerCase()} sets yet.</p>`}</div>`;
+  const ranked = rankedMuscles.filter(muscle => muscle.rank), unranked = rankedMuscles.filter(muscle => !muscle.rank);
+  // Unranked muscles fold into one line; each stays a card the bodygraph can open.
+  const fold = unranked.length ? html`<details class="muscle-unranked-fold" data-unranked-fold data-key="muscle-unranked"><summary><span class="muscle-unranked-label">Unranked <small>${unranked.length}</small></span><span class="muscle-unranked-names">${unranked.map(muscle => muscle.name).join(', ')}</span>${icons.chevron}</summary><div class="muscle-unranked-list">${unranked.map(muscle => html`<details class="muscle-rank-card muscle-unranked-chip" data-key="muscle-${muscle.id}" data-rank-muscle="${muscle.id}" data-rank-color="${color(null)}"><summary><span class="muscle-rank-name"><b>${muscle.name}</b><strong class="sr-only">Unranked</strong></span></summary>${body(muscle)}</details>`)}</div></details>` : '';
   return html`<section class="bodygraph-panel" aria-label="Bodygraph"><div class="bodygraph-figures">${bodyFigure('front', stats)}${bodyFigure('back', stats)}</div></section>
-    <header class="strength-section-head"><h2>Muscle rankings</h2><small>${stats.muscles.filter(m => m.rank).length} / ${stats.muscles.length}</small></header>
-    <div class="muscle-rankings">${rankedMuscles.map(muscle => html`<details class="muscle-rank-card " data-key="muscle-${muscle.id}" data-rank-muscle="${muscle.id}" data-rank-color="${color(muscle.rank)}"><summary>${rankBadge(muscle.rank)}<span class="muscle-rank-name"><b>${muscle.name}</b><strong>${muscle.rank?.name || 'Unranked'}</strong></span><span class="muscle-rank-score">${muscle.rank ? lpLabel(muscle.rank, muscle) : '—'}</span>${icons.chevron}</summary><div class="muscle-rank-body">${muscle.rank ? html`${rankMeter(muscle.rank)}<div class="rank-next"><span>${lpLabel(muscle.rank, muscle)}</span><span>${muscle.rank.next?.name || 'Maximum rank'}</span></div>` : ''}${muscle.exercises.length ? (groupSetups ? strongestSetups(muscle.exercises) : muscle.exercises).map(exerciseRow) : html`<p class="muted small">No completed ${muscle.name.toLowerCase()} sets yet.</p>`}</div></details>`)}</div>`;
+    <header class="strength-section-head"><h2>Muscle rankings</h2><small>${ranked.length} / ${stats.muscles.length}</small></header>
+    <div class="muscle-rankings">${ranked.map(muscle => html`<details class="muscle-rank-card " data-key="muscle-${muscle.id}" data-rank-muscle="${muscle.id}" data-rank-color="${color(muscle.rank)}"><summary>${rankBadge(muscle.rank)}<span class="muscle-rank-name"><b>${muscle.name}</b><strong>${muscle.rank.name}</strong></span><span class="muscle-rank-score">${lpLabel(muscle.rank, muscle)}</span>${icons.chevron}</summary>${body(muscle)}</details>`)}${fold}</div>`;
 }
-export function yourRankPanel(stats) {
+/** Opens a muscle's card (unfolding the unranked line if needed), scrolls to it and marks it briefly. */
+export function revealMuscleCard(root, id, block = 'center') {
+  const card = [...root.querySelectorAll('[data-rank-muscle]')].find(node => node.dataset.rankMuscle === id);
+  if (!card) return null;
+  const fold = card.closest('[data-unranked-fold]');
+  if (fold) fold.open = true;
+  card.open = true;
+  card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block });
+  card.querySelector('summary').focus({ preventScroll: true });
+  card.classList.remove('muscle-card-flash');
+  void card.offsetWidth;
+  card.classList.add('muscle-card-flash');
+  return card;
+}
+const MIN_SCORE_WORKOUTS = 3;
+const historyDate = date => fmtShort(date) + (date.slice(0, 4) === String(new Date().getFullYear()) ? '' : ' ' + date.slice(0, 4));
+function scoreChart(stats, workouts) {
+  if (workouts < MIN_SCORE_WORKOUTS) {
+    const left = MIN_SCORE_WORKOUTS - workouts;
+    return html`<div class="score-chart-wait" data-score-chart-wait><p>Your strength score chart appears after ${MIN_SCORE_WORKOUTS} workouts.</p><p class="muted small">It plots your overall score after each training day, so you can see it climb. ${countLabel(left, 'more workout')} to go.</p></div>`;
+  }
+  return stats.lifetimeHistory.length ? lineChart(stats.lifetimeHistory, { unit: 'score', label: 'Overall strength score over time' }) : html`<p class="muted small">Complete ranked sets to start your strength history.</p>`;
+}
+const RANK_UPS_SHOWN = 6;
+function rankUpHistory(stats, showAll) {
+  const ups = rankUps(stats.history), shown = showAll ? ups : ups.slice(0, RANK_UPS_SHOWN);
+  return html`<section class="card rank-up-history" data-rank-ups><header class="strength-section-head"><h2>Rank-ups</h2><small>${ups.length}</small></header>
+    ${ups.length ? html`<ol class="rank-up-list">${shown.map(up => html`<li data-rank-color="${up.rank.color}">${rankBadge(up.rank, 'mini')}<span><b>${up.rank.name}</b><small>${up.first ? 'First rank' : 'Ranked up'}</small></span><time datetime="${up.date}">${historyDate(up.date)}</time></li>`)}</ol>
+      ${ups.length > RANK_UPS_SHOWN ? html`<button type="button" class="link-btn" data-rank-ups-all aria-expanded="${showAll ? 'true' : 'false'}">${showAll ? 'Show fewer' : 'Show all ' + ups.length}</button>` : ''}`
+      : html`<p class="muted small">Each time your overall rank rises, the day appears here.</p>`}
+  </section>`;
+}
+export function yourRankPanel(stats, { workouts = Infinity, allRankUps = false } = {}) {
   const regions = bodyRegions(stats);
   const ranked = regions.filter(region => region.rank);
   const best = ranked.filter(region => region.confirmedRank)
@@ -142,7 +179,8 @@ export function yourRankPanel(stats) {
       <div><b>${stats.exercises.filter(liftDisplayRank).length}</b><span>Ranked exercises</span></div>
       <div><b>${best?.name || '—'}</b><span>Strongest muscle</span></div>
     </div>
-    <section class="card"><header class="strength-section-head"><h2>Lifetime strength score</h2></header>${stats.lifetimeHistory.length ? lineChart(stats.lifetimeHistory, { unit: 'score', label: 'Overall strength score over time' }) : html`<p class="muted small">Complete ranked sets to start your strength history.</p>`}</section>
+    <section class="card"><header class="strength-section-head"><h2>Lifetime strength score</h2></header>${scoreChart(stats, workouts)}</section>
+    ${rankUpHistory(stats, allRankUps)}
     <button type="button" class="rank-calculator-launch card" data-open-calculator aria-haspopup="dialog">Rank calculator<span>Preview a lift ${icons.chevron}</span></button>`;
 }
 export function exerciseRankingList(stats, query = '') {

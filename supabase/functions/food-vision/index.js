@@ -72,7 +72,7 @@ Give its digits in "digits", with no spaces: use the number printed under the ba
 Also give the product name in "name" if it is printed.`,
   label: `Read the nutrition facts table in this photo for a calorie tracker. Copy the printed numbers exactly; never estimate.
 Use the per 100 g (or 100 ml) column when there is one; otherwise per serving, with the serving size in serving_amount (grams or ml).
-Energy in kcal (not kJ). Keep fat separate from saturated fat and carbohydrates separate from sugars. Decimal commas are decimal points.
+Energy in kcal (not kJ). Keep fat separate from saturated fat and carbohydrates separate from sugars. "sugar" is the total sugars line, not "added sugars". "salt" in grams: when only sodium is printed, salt = sodium x 2.5 (mg to g). Decimal commas are decimal points.
 Give every field. A value that is printed as 0 is 0. Use -1 only for a value that is really not printed or not readable; protein, carbohydrates and fat are on almost every label, so look again before giving -1. serving_amount is -1 when the column is per 100 g or 100 ml.
 If no nutrition table is readable, set readable to false.
 "name": the product name as printed on the pack (brand and product, for example "Schärdinger Landfrischkäse leicht"), or "" if none is visible. "barcode": the digits if a barcode number is legible, otherwise "".`,

@@ -1262,3 +1262,23 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - 5.1.0 release checks: keep the manual food draft when Open Food Facts has no product, keep the update pill above the header controls, and check the four Friends tabs at mobile widths. The first-exercise scroll test now taps the measured row directly because Playwright's locator tap could scroll it a second time before dispatching the touch.
 
 - 5.1.1 (7 Dec 2026): the in-app APK updater is back for the GitHub build only (tools/android/ApkUpdaterPlugin.java, REQUEST_INSTALL_PACKAGES, registered by tools/build-apk.sh when ANDROID_DISTRIBUTION=github). Play builds never get it and still link to Google Play. Owner wants one-tap updates. Own profile shows a Meals tab from the local diary.
+
+## Plan ideas (branch ideas-plan, 2026-12-07)
+- Plan tab shows a pulsing "!" (`.attn-pop.attn-pulse.nav-attn`, js/ui/plan-attention.js) instead of the dot, from start-up (painted on the first gym:account event); the tab gets an aria-label with the count.
+- Weekday rows show "N exercises · M sets" in a `<small>` (the `<b>` still holds only the routine name; e2e relies on it).
+- Weekly sets per muscle card (`weeklyMuscleSets` in js/domain/plan.js, body-region labels, per side for one-sided moves) lists groups at 0 sets.
+- My workouts: up/down buttons (`data-move-workout`, `moveWorkout`); key order is this phone's and mergePlans keeps it.
+- Duplicate workout: copy icon in the editor header (`data-duplicate`, default name from `copyName`).
+- Exercise fields `progressKg` (0–20, 0 = off) and `supersetNext` (boolean, false = off) survive sanitizeExercise and mergePlans' older-client preservation; plan-safety only compares names. Shared routines (server whitelist) do not carry them yet: needs a migration, skipped.
+- Progression hint: `progressionHint(exercise, comparableRows(...))`; shown in the row summary ("next X kg") and in the exercise editor.
+- Deload week: `settings.deloadWeek` (account preference); Today hero and new sessions use `deloadWorkout` (~60% of sets, min 1), saved routines unchanged.
+- Stats ideas (7 Dec 2026, branch ideas-stats): Your rank folds unranked muscles into one "Unranked" line (each still a `[data-rank-muscle]` card; tapping the body opens the fold and the card via `revealMuscleCard`, also used by profiles); the lifetime score chart waits for 3 workouts; a Rank-ups timeline uses the same daily rank history as the calendar badges. Analytics adds this month vs last month, weekly volume (sets/tonnage, 12 weeks), body weight with a 7-day average line, an Epley e1RM chart with exercise picker and a personal-records list. Pure logic in js/domain/stats-insights.js (unit tests in tests/unit/stats-insights.test.js); rank/LP maths unchanged. Checked with Python Playwright on a 375 px phone (dark and light themes); vitest/eslint/e2e not run (no node_modules).
+## Today tab ideas (Dec 2026, branch ideas-today)
+
+- Coming up shows 7 days by default (Show more doubles: 14, 28, 56); consecutive rest days in a week share one row (`.up-rest-group`); rows are single-line.
+- Week strip marks past planned days without a log or bypass as `missed` (dashed, struck-through dot); a weekly goal ring (`.week-goal`) shows "Trained X of Y planned days" with a Done/Planned/Missed key.
+- Today's workout card: `[data-start-now]` Start workout (opens the session with `autoStart`, which now skips the plain "Start workout?" confirm; the "another workout is running" confirm stays) beside `#startToday` View workout; each exercise shows its last best set.
+- Saved workout card: time in gym, completed sets, new bests (heavier completed weight than any earlier day) and rank movement versus the last earlier ranked day.
+- Rest-day card: daily recovery tip and the next planned workout.
+- Resume banner (`.resume-banner`) for an unsaved new-session draft edited in the last 24 h (not the running one).
+- Updated e2e tests: mobile-refresh "compact week" and v441 "Coming up groups days". Checked locally with Python Playwright at 375x812 (dark, light, boxes); full CI not run.

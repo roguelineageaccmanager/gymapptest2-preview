@@ -14,7 +14,7 @@ import { KEYS, read, write, remove, emit, listen } from '../core/store.js';
 import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core/dates.js';
 import { pushLayer } from '../core/router.js';
 import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan } from '../state.js';
-import { sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang } from '../domain/plan.js';
+import { sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang, deloadWorkout } from '../domain/plan.js';
 import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, workingSetProgress, sessionKey, newSessionId } from '../domain/logs.js';
 import { restState, muscleGroup } from '../domain/rest-timer.js';
 import { categoryLabel, CATALOG } from '../domain/catalog.js';
@@ -172,6 +172,8 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
   const quick = !existing && !!(resume?.quick || (sessionRef === activeHere?.key && activeHere.quick));
 
   const routine = state.workouts[day] ? sanitizeWorkout(state.workouts[day]) : null;
+  // Deload week (Plan): suggest about 60% of the sets without touching the saved routine.
+  const planned = routine && state.settings.deloadWeek ? deloadWorkout(routine) : routine;
   // What the routine says about an exercise, or a sensible guess if it is not in it.
   const meta = (name, target = '') => routine?.find((e) => e.name === name) ||
     { name, cat: CATALOG.find((c) => c.name === name)?.cat || 'other', sets: 1, target, rest: REST_DEFAULTS[name] ?? DEFAULT_REST, note: '' };
@@ -186,12 +188,12 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
     // Keep started rows stable, and append newly planned exercises in plan order.
     exercises = sanitizeWorkout(resume.sessionExercises);
     if (routine) {
-      const merged = applyRunningPlan(exercises, routine, resume);
+      const merged = applyRunningPlan(exercises, planned, resume);
       addedFromPlan = JSON.stringify(merged) !== JSON.stringify(exercises);
       exercises = merged;
     }
   } else if (routine) {
-    exercises = routine;
+    exercises = planned;
   } else {
     // The routine was deleted or renamed: rebuild from the draft.
     const names = resume ? Object.keys(resume.ex) : [];
@@ -241,7 +243,8 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
   else renderRest();
   if (addedFromPlan) saveDraft();
   $('sessionTitle').focus({ preventScroll: true });
-  if (autoStart && !s.started && !s.retro) start({ quiet: true });
+  // Today's one-tap Start already asked to start: skip the plain confirmation.
+  if (autoStart && !s.started && !s.retro) start({ quiet: true, confirmed: true });
   emit('gym:active-changed');
 }
 
@@ -670,7 +673,7 @@ function closeSession(fromBack) {
   returnFocus = null;
 }
 
-async function start({ quiet = false } = {}) {
+async function start({ quiet = false, confirmed = false } = {}) {
   if (!s || s.preview || s.started || starting) return false;
   const current = s;
   starting = true;
@@ -688,7 +691,7 @@ async function start({ quiet = false } = {}) {
       const mins = Math.round((Date.now() - other.startedAt) / 60000);
       const ok = await confirmDialog(`${other.day} has been running for ${mins} min. Its sets stay saved as a draft, but its timer stops.`, { title: 'Start this workout instead?', ok: 'Start this one', cancel: 'Keep the other' });
       if (!ok || s !== current) return false;
-    } else {
+    } else if (!confirmed) {
       const ok = await confirmDialog('', { title: 'Start workout?', ok: 'Start workout' });
       if (!ok || s !== current) return false;
     }

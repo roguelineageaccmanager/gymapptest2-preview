@@ -2,10 +2,12 @@
 import { attachmentFor, gripFor } from './attachments.js';
 import { addDays, isYmd, mondayIndex, parseYmd, ymd } from '../core/dates.js';
 import { cut } from '../core/text.js';
-import { UNILATERAL_PATTERN } from './catalog.js';
+import { UNILATERAL_PATTERN, catalogueRegionLabels } from './catalog.js';
+import { BODY_REGION_GROUPS } from './body-regions.js';
 import { storedExerciseName } from './exercises.js';
 
 export const MAX_SETS = 20;
+export const MAX_PROGRESS_KG = 20;
 
 // Historical fingerprints retained for compatibility and regression tests only.
 // Saved routines must never be removed automatically, including bundled defaults.
@@ -113,6 +115,10 @@ export function sanitizeExercise(e) {
     out.warmupSets = clampInt(e.warmupSets, 0, 12, 0);
     if (out.unilateral && out.warmupSets % 2) out.warmupSets++;
   }
+  // Optional plan extras (Dec 2026). Off is stored as 0/false, not removed, so
+  // mergePlans can tell "turned off" from "an older app dropped the field".
+  if (Number.isFinite(e.progressKg) && e.progressKg >= 0 && e.progressKg <= MAX_PROGRESS_KG) out.progressKg = Math.round(e.progressKg * 100) / 100;
+  if (e.supersetNext === true || e.supersetNext === false) out.supersetNext = e.supersetNext;
   return out;
 }
 
@@ -309,7 +315,7 @@ export function mergePlans(remote, local, base = null) {
     // zero is the explicit instruction to turn warm-ups off.
     if (Array.isArray(r.value)) r.value = r.value.map(e => {
       const out={...e};
-      for(const field of ['warmupSets','attachment','grip']){
+      for(const field of ['warmupSets','attachment','grip','progressKg','supersetNext']){
         if(Object.hasOwn(e,field))continue;
         const known=[...(R.workouts[n]||[]),...(L.workouts[n]||[])].find(x=>x.name===e.name&&Object.hasOwn(x,field));
         if(known)out[field]=known[field];
@@ -396,6 +402,74 @@ export function renameInSchedule(schedule, from, to) {
 export function scheduledDays(schedule, name) {
   return Object.keys(schedule).filter((k) => schedule[k] === name).length;
 }
+/** Name for a copy of a routine that no existing routine uses: "Push copy", "Push copy 2"… */
+export function copyName(name, workouts) {
+  const base = cut(String(name).trim() + ' copy', 40);
+  let candidate = base;
+  for (let n = 2; Object.hasOwn(workouts || {}, candidate); n++) candidate = cut(String(name).trim(), 40 - String(n).length - 6) + ' copy ' + n;
+  return candidate;
+}
+
+/** The same routines with `name` moved one place up (step -1) or down (+1); keys keep their order otherwise. */
+export function moveWorkout(workouts, name, step) {
+  const names = Object.keys(workouts), from = names.indexOf(name), to = from + step;
+  if (from < 0 || to < 0 || to >= names.length) return workouts;
+  names.splice(to, 0, names.splice(from, 1)[0]);
+  return Object.fromEntries(names.map(n => [n, workouts[n]]));
+}
+
+// Deload week: Today suggests about 60% of the planned working sets, never fewer than one.
+export const DELOAD_FACTOR = 0.6;
+export function deloadSets(e) {
+  const perSide = Math.max(1, Math.round(displaySets(e) * DELOAD_FACTOR));
+  return e.unilateral ? perSide * 2 : perSide;
+}
+/** Copy of a routine with deload set counts; the saved routine is not changed. */
+export const deloadWorkout = list => (list || []).map(e => ({ ...e, sets: deloadSets(e) }));
+
+/** Highest rep count in a target like "8–12 reps" (12), or 0 when there is none. */
+export function topReps(target) {
+  const numbers = String(target || '').match(/\d+(?:[.,]\d+)?/g);
+  return numbers ? parseFloat(numbers.at(-1).replace(',', '.')) : 0;
+}
+
+/**
+ * Progression rule: add `progressKg` after every working set last time reached
+ * the top of the rep range. `rows` are the last session's done sets ({w, r}).
+ * Returns null when the rule is off; `next` is null without a usable last session.
+ */
+export function progressionHint(e, rows) {
+  const step = e?.progressKg;
+  if (!(step > 0)) return null;
+  const top = topReps(e.target);
+  const done = (rows || []).filter(row => Number(row?.r) > 0 && Number(row?.w) > 0);
+  if (!top || !done.length) return { step, top, last: null, next: null, ready: false };
+  const last = Math.max(...done.map(row => Number(row.w)));
+  const ready = done.every(row => Number(row.r) >= top);
+  return { step, top, last, next: ready ? Math.round((last + step) * 100) / 100 : last, ready };
+}
+
+/** Superset marks for each row: `out` pairs it with the next exercise, `in` with the previous one. */
+export function supersetLinks(list) {
+  return (list || []).map((e, i) => ({ out: !!e.supersetNext && i < list.length - 1, in: i > 0 && !!list[i - 1].supersetNext }));
+}
+
+/**
+ * Working sets per muscle group in one week of the schedule (per side for
+ * one-sided moves). Every group is listed, so the ones at 0 can be flagged.
+ */
+export function weeklyMuscleSets(workouts, schedule) {
+  const counts = new Map(BODY_REGION_GROUPS.map(([, label]) => [label, 0]));
+  for (let i = 0; i < 7; i++) {
+    const list = schedule?.[i] ? workouts?.[schedule[i]] : null;
+    if (!Array.isArray(list)) continue;
+    for (const e of list) {
+      for (const label of new Set(catalogueRegionLabels(e))) if (counts.has(label)) counts.set(label, counts.get(label) + displaySets(e));
+    }
+  }
+  return [...counts].map(([muscle, sets]) => ({ muscle, sets }));
+}
+
 /** Device appearance preference; defaults to the first letter of the routine. */
 export function workoutBadge(name, settings = {}) {
   const value = settings.workoutBadges?.[name];

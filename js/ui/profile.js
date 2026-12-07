@@ -11,7 +11,7 @@ import {exerciseDisplayName, workoutExerciseTitle} from '../domain/exercises.js'
 import {rankSetupKey} from '../domain/ranks.js';
 import {announcementAdmin,loadAnnouncementRole} from '../cloud/announcements.js';
 import {sharedRankSnapshot,sharedRankStats} from '../domain/shared-ranks.js';
-import {bodygraphPanel,openStrengthLift,liftRankHeading,rankBadge,paintStrength} from './strength.js';
+import {bodygraphPanel,openStrengthLift,liftRankHeading,rankBadge,paintStrength,revealMuscleCard} from './strength.js';
 import { strengthStats, rankText } from '../domain/ranks.js';
 import { toast, html, render } from '../core/dom.js';
 import { listen } from '../core/store.js';
@@ -197,10 +197,7 @@ export async function openMemberProfile(userId, { removeFriend, friendAction } =
           if (event.target.closest('[data-copy-split]') && userId !== viewer && viewer === account.user?.id && splitToCopy.length) copySplit(splitToCopy, viewer, sheet);
           if(event.target.closest('[data-retry-profile]'))refresh();
           const muscle=event.target.closest('[data-muscle]');
-          if(muscle){
-            const card=[...body.querySelectorAll('[data-rank-muscle]')].find(c=>c.dataset.rankMuscle===muscle.dataset.muscle);
-            if(card){card.open=true;card.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});card.querySelector('summary').focus({preventScroll:true});}
-          }
+          if(muscle)revealMuscleCard(body,muscle.dataset.muscle,'nearest');
           const button=event.target.closest('[data-strength-lift]');
           if(button&&account.user?.id===viewer){const lift=displayedRanks?.exercises.find(e=>rankSetupKey(e)===button.dataset.strengthKey);if(lift)openSharedCalculation(lift,viewer,close=>{closeCalculation=close;openLiftName=rankSetupKey(lift);});}
         });

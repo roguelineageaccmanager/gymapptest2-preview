@@ -2824,7 +2824,7 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .day-macros { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 2px 0 10px; font-size: 12px; color: var(--muted); }
 .day-macros b { color: var(--text); font-variant-numeric: tabular-nums; }
 
-/* Plan: a small "!" dot next to anything that still needs a choice, and a dot on the Plan tab. */
+/* Plan: a small "!" dot next to anything that still needs a choice (the Plan tab's "!" is under Plan ideas below). */
 .attn-pop { flex: none; align-self: center; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px; border-radius: 50%;
   background: var(--accent); color: var(--accent-ink, #fff); font-size: 11px; font-weight: 900; line-height: 1;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); animation: attn-pop .5s var(--ease) both; }
@@ -2832,8 +2832,6 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .attn-pop + .chev { margin-left: 8px; }
 .week-slot.unset b.muted { color: var(--accent-text, var(--accent)); opacity: 1; }
 .nav-btn.needs-attention { position: relative; }
-.nav-btn.needs-attention::after { content: ''; position: absolute; top: 5px; left: calc(50% + 7px); width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.nav-btn.needs-attention.active::after { background: var(--accent-ink, #fff); }
 @media (prefers-reduced-motion: reduce) { .attn-pop { animation: none; } }
 
 /* Exercise editor: the sets stepper is one even control (no darker middle block),
@@ -3384,3 +3382,182 @@ html:root .food-sheet .diet-nutrients-basis { grid-column: 1 / -1; margin: 4px 0
 .package-preview.ai-scan > .btn-row, .package-preview.ai-scan > [data-crop-hint], .package-preview.ai-scan > [data-read-package], .package-preview.ai-scan > [data-read-local] { display: none !important; }
 html:root .scan-hero-actions .btn { display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; padding-inline: 10px; font-size: 15px; }
 html:root .scan-hero-actions .btn svg { flex: none; }
+
+/* Plan ideas (Dec 2026) */
+/* Plan tab: the same pulsing "!" as the field marks, in place of the old dot. */
+.nav-btn .nav-attn { position: absolute; top: 1px; left: calc(50% + 6px); width: 16px; height: 16px; margin: 0; font-size: 10px; pointer-events: none; }
+.nav-btn .nav-attn[hidden] { display: none; }
+.nav-btn.active .nav-attn { background: var(--nav-selected-ink, var(--selected-ink, var(--accent-ink))); color: var(--nav-selected-bg, var(--selected-bg, var(--accent))); }
+/* Weekday summary: "6 exercises · 18 sets". */
+#page-plan .week-slot .week-slot-summary { font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+/* Weekly sets per muscle. */
+#page-plan .plan-muscles { padding: 12px 14px; margin: 8px 0 10px; }
+#page-plan .plan-muscles h3 { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.muscle-sets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.muscle-sets li { display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 9px; border-radius: 999px; background: var(--control-bg, var(--surface-2)); border: 1px solid var(--line); color: var(--button-text, var(--control-ink, var(--text))); font-size: 12px; }
+.muscle-sets b { font-variant-numeric: tabular-nums; font-weight: 800; }
+.muscle-sets-warn { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-size: 12px; line-height: 1.4; color: var(--text); }
+.muscle-sets-warn .attn-pop { width: 16px; height: 16px; margin: 0; font-size: 10px; }
+/* Deload week switch. */
+#page-plan .plan-deload { flex-direction: row-reverse; justify-content: space-between; gap: 12px; margin: 0 0 4px; padding: 10px 14px; border-radius: 18px; color: var(--text); }
+#page-plan .plan-deload > span { flex: 1; min-width: 0; }
+#page-plan .plan-deload b { display: block; font-size: 14px; font-weight: 600; }
+#page-plan .plan-deload small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+/* My workouts: move up/down beside each routine. */
+#page-plan .routine-item { display: flex; align-items: center; gap: 4px; min-width: 0; }
+#page-plan .routine-item > .routine { flex: 1; min-width: 0; }
+.routine-move { display: flex; flex-direction: column; gap: 4px; flex: none; }
+.routine-move .icon-btn { width: 36px; height: 34px; border-radius: 10px; }
+.routine-move .icon-btn .icon { width: 18px; height: 18px; }
+.routine-move .icon-btn[aria-disabled="true"] { opacity: .35; }
+/* Supersets: paired rows share one tinted block with an accent edge. */
+#page-plan .plan-summary-row.ss-out, #page-plan .plan-summary-row.ss-in { background: color-mix(in srgb, var(--accent) 9%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+#page-plan .plan-summary-row.ss-out { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+#page-plan .plan-summary-row.ss-in { margin-top: -6px; border-top-left-radius: 0; border-top-right-radius: 0; }
+.ss-tag { display: inline-block; margin: 0 0 2px; padding: 1px 6px; border-radius: 6px; background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink)); font-size: 10px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+/* Exercise editor: progression rule and superset switch. */
+.plan-extras { display: grid; gap: 10px; margin-block: 4px 14px; }
+.plan-extras .progress-hint { margin: 6px 2px 0; font-size: 12px; color: var(--muted); }
+.plan-extras .progress-hint.ready { color: var(--accent-text, var(--text)); font-weight: 600; }
+#page-plan .plan-extras .superset-toggle { justify-self: start; justify-content: flex-start; width: auto; margin: 0; }
+.plan-extras .superset-toggle span { overflow-wrap: anywhere; }
+/* Stats ideas (Dec 2026) */
+/* Unranked muscles fold into one line; each opens to its own card. */
+.muscle-unranked-fold { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--control-bg, var(--surface)); color: var(--button-text, var(--text)); }
+.muscle-unranked-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; cursor: pointer; list-style: none; }
+.muscle-unranked-fold > summary::-webkit-details-marker { display: none; }
+.muscle-unranked-label { flex: none; font-weight: 700; font-size: 14px; }
+.muscle-unranked-label small { margin-left: 4px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.muscle-unranked-names { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: 12px; }
+.muscle-unranked-fold > summary > svg { flex: none; width: 16px; transform: rotate(90deg); transition: transform .2s; }
+.muscle-unranked-fold[open] > summary > svg { transform: rotate(-90deg); }
+.muscle-unranked-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px; }
+.muscle-rank-card.muscle-unranked-chip { flex: 0 1 auto; min-width: 0; border-color: var(--line-strong, var(--line)); border-radius: 999px; background: var(--control-bg, var(--surface)); }
+.muscle-rank-card.muscle-unranked-chip > summary { min-height: 36px; padding: 6px 12px; gap: 0; background: none; box-shadow: none; }
+.muscle-rank-card.muscle-unranked-chip > summary::before { content: none; }
+.muscle-unranked-chip .muscle-rank-name b { margin: 0; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.muscle-rank-card.muscle-unranked-chip[open] { flex-basis: 100%; border-radius: var(--r-md); }
+.muscle-rank-card.muscle-unranked-chip[open] > summary { background: var(--selected-bg, var(--control-bg, var(--surface))); color: var(--selected-ink, var(--text)); }
+@keyframes muscle-card-flash { from { box-shadow: 0 0 0 3px var(--accent); } to { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: no-preference) { .muscle-card-flash { animation: muscle-card-flash 1.2s var(--ease) both; } }
+@media (prefers-reduced-motion: reduce) { .muscle-card-flash { outline: 2px solid var(--accent); outline-offset: 1px; } .muscle-unranked-fold > summary > svg { transition: none; } }
+
+/* Score chart placeholder and rank-up timeline. */
+.score-chart-wait { padding: 12px 14px; border: 1px dashed var(--line); border-radius: var(--r-md); background: var(--control-bg, var(--surface)); color: var(--text); }
+.score-chart-wait p { margin: 0; }
+.score-chart-wait p + p { margin-top: 6px; }
+.rank-up-list { list-style: none; margin: 0; padding: 0 0 0 4px; }
+.rank-up-list li { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 0 8px 14px; border-left: 2px solid color-mix(in srgb, var(--rank-color, var(--accent)) 55%, var(--line)); }
+.rank-up-list li::before { content: ''; position: absolute; left: -6px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--rank-color, var(--accent)); border: 2px solid var(--surface); }
+.rank-up-list li > span:not(.rank-emblem) { flex: 1; min-width: 0; }
+.rank-up-list b { display: block; font-size: 14px; color: var(--text); }
+.rank-up-list small { display: block; font-size: 12px; color: var(--muted); }
+.rank-up-list time { flex: none; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank-up-list .rank-emblem { flex: none; }
+
+/* Month comparison, weekly volume, records and e1RM. */
+.month-compare-grid { display: grid; gap: 0; }
+.month-compare-row { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); align-items: baseline; gap: 6px; padding: 9px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.month-compare-row > :not(:first-child) { text-align: right; }
+.month-compare-row > span { color: var(--muted); font-size: 13px; }
+.month-compare-row > b { color: var(--text); font-size: 16px; }
+.month-compare-row > b + b { color: var(--muted); font-weight: 600; }
+.month-compare-row > small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.month-compare-row > small.month-up { color: var(--accent-text); }
+.month-compare-head { border-top: 0; padding-top: 0; }
+.month-compare-head > span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.month-compare-head small { text-transform: none; font-weight: 500; letter-spacing: 0; }
+.volume-card .strength-section-head { flex-wrap: wrap; }
+.segmented.volume-mode { margin: 0; padding: 3px; }
+.segmented.volume-mode button { min-height: 36px; padding: 0 12px; font-size: 13px; }
+.segmented.volume-mode button[aria-selected=true] { box-shadow: inset 0 0 0 2px var(--accent); }
+.volume-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px; }
+.volume-summary b { display: block; font: 800 20px/1.1 var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
+.volume-summary span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+.g-bar { fill: color-mix(in srgb, var(--accent) 45%, transparent); }
+.g-bar.current { fill: var(--accent); }
+.volume-card p.small { margin: 6px 0 0; }
+.g-trend { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 4 3; stroke-linecap: round; opacity: .75; pointer-events: none; }
+.chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 2px 0 10px; font-size: 12px; color: var(--muted); }
+.chart-legend b { color: var(--text); font-variant-numeric: tabular-nums; }
+.legend-key { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--accent); }
+.legend-key.legend-trend { margin-left: 8px; border-top: 2px dashed var(--text); }
+.e1rm-pick { display: block; margin: 4px 0 6px; }
+#e1rmCard .card-head h2 { min-width: 0; }
+#e1rmCard .big-num { min-width: 0; font-size: clamp(20px, 6vw, 26px); }
+#e1rmCard p.small { margin: 6px 0 0; }
+.record-list { list-style: none; margin: 0; padding: 0; }
+.record-list li + li { border-top: 1px solid var(--line); }
+.record-list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 2px; border: 0; background: none; color: var(--text); text-align: left; font: inherit; }
+.record-list button > span:first-child { flex: 1; min-width: 0; }
+.record-list b { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.record-list small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.record-e1rm { flex: none; text-align: right; }
+.record-e1rm b { font-size: 16px; font-variant-numeric: tabular-nums; }
+/* Today ideas (Dec 2026) */
+/* Week strip: a planned day that passed without a log is dashed and struck through. */
+#page-today .week:not(.week-boxes) .week-day.missed .wd-dot { border: 1.5px dashed var(--muted); background: linear-gradient(135deg, transparent calc(50% - 1px), var(--muted) calc(50% - 1px), var(--muted) calc(50% + 1px), transparent calc(50% + 1px)); }
+#page-today .week-day.missed .wd-initial { color: var(--muted); text-decoration: line-through; }
+#page-today .week-boxes .week-day.missed { border: 1px dashed var(--muted); }
+#page-today .week-boxes .week-day.missed .wd-num { color: var(--muted); text-decoration: line-through; }
+/* Weekly goal ring under the week strip. */
+.week-goal { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 2px 12px; margin: -6px 0 14px; padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface); color: var(--text); }
+.wg-ring { grid-row: 1 / span 2; position: relative; width: 40px; height: 40px; }
+.wg-ring svg { display: block; width: 40px; height: 40px; }
+.wg-ring circle { fill: none; stroke-width: 4; }
+.wg-ring .wg-track { stroke: color-mix(in srgb, var(--text) 14%, transparent); }
+.wg-ring .wg-fill { stroke: var(--selected-bg, var(--accent)); stroke-linecap: round; }
+.wg-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wg-text { display: grid; min-width: 0; }
+.wg-text b { font-size: 14px; font-weight: 750; }
+.wg-text small { font-size: 12px; color: var(--muted); }
+.week-goal.reached .wg-text small { color: var(--accent-text); }
+.wg-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
+.wg-key i { display: inline-block; width: 10px; height: 10px; margin-left: 6px; border-radius: 50%; }
+.wg-key i:first-child { margin-left: 0; }
+.wg-key .wg-done { background: var(--selected-bg, var(--accent)); }
+.wg-key .wg-planned { border: 1.5px solid var(--muted); }
+#page-today .week:not(.week-boxes) .week-day.planned:not(.done):not(.missed):not(.today):not(.bypass) .wd-dot { border-color: var(--muted); }
+.wg-key .wg-missed { border: 1.5px dashed var(--muted); background: linear-gradient(135deg, transparent calc(50% - 1px), var(--muted) calc(50% - 1px), var(--muted) calc(50% + 1px), transparent calc(50% + 1px)); }
+:root[data-no-backgrounds] .week-goal { background: transparent; }
+/* Resume banner for an unsaved workout draft. */
+.resume-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; padding: 10px 12px 10px 14px; border-radius: var(--r-md); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); color: var(--text); }
+.resume-text { display: grid; min-width: 0; }
+.resume-text b { font-size: 14px; overflow-wrap: anywhere; }
+.resume-text small { font-size: 12px; color: var(--muted); }
+.resume-banner .btn { flex: none; min-height: 44px; padding: 0 18px; }
+/* Today's workout: last best set under each exercise, Start beside View. */
+.ready-list li { align-items: center; }
+.ready-list .ready-name { display: grid; min-width: 0; }
+.ready-list .ready-top { display: block; font-style: normal; font-size: 11px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ready-list.scrolls { max-height: calc(3 * 46px + 8px); }
+.ready-list.scrolls li { min-height: 46px; }
+.workout-ready .ready-actions { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: 2px; }
+.workout-ready .ready-actions .btn { min-height: 48px; padding: 0 14px; white-space: nowrap; }
+html:root #page-today .ready-start { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink)); border-color: transparent; }
+.ready-start .icon { width: 16px; height: 16px; fill: currentColor; }
+/* Saved workout: summary tiles under the name, button beside the first two lines. */
+#page-today .hero-card.done .btn-row { grid-row: 1 / span 2; }
+#page-today .hero-card.done .post-stats { grid-column: 1 / -1; list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.post-stats li { min-width: 0; padding: 8px 10px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--text) 5%, transparent); }
+.post-stats b { display: block; font-size: 17px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.post-stats small { font-size: 12px; color: var(--muted); }
+.post-stats .post-pr b, .post-stats .post-up b { color: var(--accent-text); }
+#page-today .hero-card.done .post-bests { grid-column: 1 / -1; margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+/* Rest day: a recovery tip and the next workout. */
+#page-today .hero-card.rest .rest-footer { padding-bottom: 8px; }
+.rest-extra { display: grid; gap: 8px; padding: 0 16px 16px; }
+#page-today .rest-extra p { margin: 0; font-size: 13px; color: var(--muted); }
+.rest-tip b { display: block; margin-bottom: 2px; font-size: 12px; color: var(--text); }
+.rest-next { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); background: color-mix(in srgb, var(--text) 5%, transparent); }
+.rest-next b { flex: none; color: var(--text); }
+.rest-next span { min-width: 0; text-align: right; overflow-wrap: anywhere; }
+/* Coming up: tighter rows; a run of rest days is one quiet row. */
+#page-today .up-row { min-height: 44px; padding: 6px 2px; gap: 12px; }
+#page-today .up-day { display: flex; align-items: baseline; gap: 6px; width: auto; min-width: 92px; white-space: nowrap; }
+#page-today .up-day b { display: inline; font-size: 14px; }
+#page-today .up-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; font-size: 15px; }
+#page-today .up-name small { display: inline; font-size: 12px; }
+#page-today .up-row.rest { min-height: 36px; }
+#page-today .up-row.rest .up-name { font-size: 14px; }
+#page-today .up-row.rest .up-name small { color: var(--dim); }
