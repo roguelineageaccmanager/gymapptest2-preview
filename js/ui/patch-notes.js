@@ -11,6 +11,7 @@ export function showPatchNotes() {
       <li>New exercises rest 3:00 by default.</li>
       <li>The exercise header is tidier: rest time next to the muscle, then setup and target on one line.</li>
       <li>Friends’ calendars show the rank they had on each workout day, like your own calendar (once they have this version).</li>
+      <li>Your own profile shows your workout calendar too, like other people see it.</li>
       <li>Meals: a past day keeps the goal it had, so changing your goal (like for a bulk) does not change how earlier days compare.</li>
       <li>Messages stay on screen: long ones (like moving or removing an exercise with a long name) show two lines and lead with what changed, and older messages no longer slide off the edge.</li>
       <li>Long exercise names scroll without the big scrollbar.</li>

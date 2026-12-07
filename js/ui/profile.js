@@ -143,7 +143,7 @@ export async function openMemberProfile(userId, { removeFriend, friendAction } =
   const viewer = account.user?.id;
   if (!viewer || !account.ready || !/^[0-9a-f-]{36}$/i.test(userId)) return;
   const removers = [];
-  const calendar = userId !== viewer ? friendCalendar(userId, viewer) : null;
+  const calendar = friendCalendar(userId, viewer);
   let splitToCopy = [];
   let loading = false;
   let dismissed = false;

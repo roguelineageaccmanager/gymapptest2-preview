@@ -331,6 +331,13 @@ export function friendCalendar(member, viewer) {
     if (loaded.has(key)) return;
     loaded.set(key, {});
     try {
+      // Your own profile reads this phone's workouts, so unsynced ones show too.
+      if (member === viewer) {
+        const days = Object.entries(state.logs).filter(([date, list]) => date.startsWith(key.slice(0, 7)) && list?.length);
+        loaded.set(key, { counts: new Map(days.map(([date, list]) => [date, list.length])), names: new Map(days.map(([date, list]) => [date, list.map(session => String(session.day || '').slice(0, 40)).filter(Boolean)])) });
+        if (rail?.isConnected && account.user?.id === viewer) { render(rail, html`${months()}`); paint(); }
+        return;
+      }
       // Newer database: workout names per day; older one: counts only.
       let {data, error} = await supabase.rpc('member_calendar_days', {member, month_start: key});
       if (error) ({data, error} = await supabase.rpc('member_calendar', {member, month_start: key}));
