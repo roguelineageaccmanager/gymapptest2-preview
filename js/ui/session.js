@@ -1,10 +1,11 @@
 import { warmupProfile, warmupPlan } from '../domain/auto-warmup.js';
 import { baseLift, comparableRows, recordedSetup, setupText, timerElapsed } from '../domain/set-setup.js';
 import { chooseOption } from "./choice.js";
-import { ATTACHMENTS, needsAttachment, attachmentOptions, attachmentFor, gripFor, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, GRIPS, needsAttachment, attachmentOptions, gripOptions, attachmentFor, gripFor, gripLabel } from '../domain/attachments.js';
+import { exerciseFamily } from '../domain/exercise-families.js';
 import { measurement, isSecondsTarget, isTimedCardioExercise, defaultTarget, withUnit } from '../domain/measurement.js';
 import { exerciseDisplayName, exerciseId, isTBarRow, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
-import { equipmentLabel, movementFor } from '../domain/movement-groups.js';
+import { equipmentLabel, movementFor, movementVersions, changeMovement } from '../domain/movement-groups.js';
 // The workout screen: log sets, smart rest timer, autosave, start/finish.
 // Every opened session has its own draft, so editing an old workout never
 // touches the one that is running.
@@ -187,7 +188,7 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
   } else if (Array.isArray(resume?.sessionExercises)) {
     // Keep started rows stable, and append newly planned exercises in plan order.
     exercises = sanitizeWorkout(resume.sessionExercises);
-    if (routine && (activeHere?.key === sessionRef || !resume.startedAt)) {
+    if (routine) {
       const merged = applyRunningPlan(exercises, routine, resume);
       addedFromPlan = JSON.stringify(merged) !== JSON.stringify(exercises);
       exercises = merged;
@@ -213,6 +214,7 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
   s = {
     day, date, key: sessionRef, draftId: id, exercises, existing, quick, owner: account.user?.id ?? null,
     sessionSetupChanges:resume?.sessionSetupChanges || [],
+    sessionSwaps:resume?.sessionSwaps || {},
     skippedWarmups:resume?.skippedWarmups || [],
     existingText: existing ? JSON.stringify(existing.exercises) : '', // to see a sync change it meanwhile
     started,
@@ -274,6 +276,9 @@ function previousUse(e) {
 function applyRunningPlan(previous, routine, draft) {
   const completed = e => [...(draft.ex[e.name] || []), ...(draft.warmups?.[e.name] || [])].some(row => row.done);
   const merged = routine.map(next => {
+    // Swapped in this workout only: the routine still has the old one.
+    const swapped = draft.sessionSwaps?.[next.name] && previous.find(e => e.name === draft.sessionSwaps[next.name]);
+    if (swapped) return swapped;
     const old = previous.find(e => e.name === next.name);
     if (!old) return next;
     if (draft.sessionSetupChanges?.includes(old.name)) return old;
@@ -289,7 +294,7 @@ function applyRunningPlan(previous, routine, draft) {
     if (draft.attachments) draft.attachments[next.name] = next.attachment;
     return next;
   });
-  return [...merged, ...previous.filter(old => completed(old) && !routine.some(next => next.name === old.name))];
+  return [...merged, ...previous.filter(old => completed(old) && !merged.some(next => next.name === old.name))];
 }
 
 function rowsFor(e, resume) {
@@ -338,8 +343,8 @@ function warmupRows(e, resume) {
   if(!count) return '';
   const auto = source.some(row=>row?.auto);
   // Warm-up rows sit right above the working sets: a tinted group with a W label,
-  // the plates to load under the weight, and a small × to skip it.
-  return html`<section class="session-warmups${auto ? ' is-auto' : ''}" aria-label="${auto ? 'Auto warm-up' : 'Warm-up'}">${auto ? html`<button class="wu-skip" type="button" data-skip-warmup aria-label="Skip warm-up" title="Skip warm-up">${icons.x}</button>` : ''}<table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${e.unilateral ? 'kg per side' : 'kg'}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table></section>`;
+  // the plates to load under the weight; "Skip warm-up" sits on the note line.
+  return html`${auto ? html`<button class="link-btn wu-skip" type="button" data-skip-warmup>Skip warm-up</button>` : ''}<section class="session-warmups${auto ? ' is-auto' : ''}" aria-label="${auto ? 'Auto warm-up' : 'Warm-up'}"><table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${e.unilateral ? 'kg per side' : 'kg'}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table></section>`;
 }
 
 function setLabel(e, r) {
@@ -373,6 +378,52 @@ function lastText(e) {
   return 'Last ' + (top.w || '–') + ' kg × ' + (top.r || '–') + ' reps';
 }
 
+// What "Change setup" can offer: another version (equipment), the attachment,
+// the grip, and one or both arms. Exercises with none of these get no button.
+const sameVersion = (v, e) => sameExercise(v.name, e.name) || !!exerciseFamily(v.name)?.members.includes(exerciseId(e.name));
+function setupChoices(e) {
+  const movement = movementFor(e.name);
+  const versions = movement ? movementVersions(movement).filter(v => sameVersion(v, e) || !s.exercises.some(x => x !== e && sameVersion(v, x))) : [];
+  const pair = exerciseFamily(e.name);
+  const family = pair && new Set(pair.variants.map(v => !!v.unilateral)).size > 1 ? pair : null;
+  return { movement, versions, family, attachments: attachmentOptions(e.name), grips: gripOptions(e.name) };
+}
+const canChangeSetup = e => { const c = setupChoices(e); return c.versions.length > 1 || !!c.family || c.attachments.length > 0 || c.grips.length > 0; };
+
+// The swap replaces the exercise. Sets already ticked stay under the old name,
+// as their own exercise, so finished work is never lost.
+function swapSessionExercise(index, name, draft, routine) {
+  const old = s.exercises[index];
+  const changed = changeMovement(old, name, s.exercises);
+  if (changed.error) { toast(changed.error); return; }
+  const next = changed.exercise, done = row => row.done;
+  if ((draft.ex[old.name] || []).some(done) || (draft.warmups[old.name] || []).some(done)) {
+    draft.ex[old.name] = (draft.ex[old.name] || []).filter(done);
+    draft.warmups[old.name] = (draft.warmups[old.name] || []).filter(done);
+    s.exercises.splice(index + 1, 0, next);
+  } else {
+    s.exercises.splice(index, 1, next);
+    delete draft.ex[old.name]; delete draft.warmups[old.name];
+  }
+  delete draft.ex[next.name]; delete draft.warmups[next.name];
+  s.sessionSwaps = { ...s.sessionSwaps, [old.name]: next.name };
+  const list = state.workouts[s.day];
+  if (routine && list?.includes(routine)) {
+    const saved = changeMovement(routine, name, list);
+    if (!saved.error) { list[list.indexOf(routine)] = saved.exercise; savePlan(); delete s.sessionSwaps[old.name]; }
+  }
+  if (s.selected === old.name) s.selected = next.name;
+  renderSession(draft); saveDraft();
+  toast('Swapped to ' + exerciseDisplayName(next.name) + '.');
+}
+
+// One quiet line: setup and target, then the last result in bold.
+function exerciseMeta(e, setup, target) {
+  const kit = [setup, e.attachment ? setupText(recordedSetup(e)) : gripLabel(e)].filter(Boolean).join(' · ');
+  const reps = target ? (isSecondsTarget(target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
+  return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}${kit || reps ? ' · ' : ''}<b class="ex-last">${lastText(e)}</b><span class="ex-saved" aria-hidden="true">Draft saved</span></p>`;
+}
+
 function renderSession(resume) {
   $('session').classList.toggle('session-preview', !!s.preview);
   $('sessionMain').closest('footer').hidden = !!s.preview;
@@ -392,9 +443,9 @@ function renderSession(resume) {
       <article class="ex-card" data-index="${i}" ${setup ? html`aria-label="${exerciseDisplayName(e.name)}"` : html`aria-labelledby="ex-title-${i}"`}>
         <div class="ex-head">
           <div class="ex-title">
-            <p class="ex-cat">${categoryLabel(e.cat)}${e.rest ? ' · ' + fmtClock(e.rest) + ' rest' : ''}${e.unilateral ? ' · left/right' : ''}</p>
+            <p class="ex-cat">${categoryLabel(e.cat)}${e.rest ? html` · <span class="ex-rest">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</p>
             <h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3>
-            <p class="ex-meta">${[setup, e.attachment ? setupText(recordedSetup(e)) : gripLabel(e), target ? 'Target ' + target : '', lastText(e)].filter(Boolean).join(' · ')}<span class="ex-saved" aria-hidden="true">Draft saved</span></p>
+            ${exerciseMeta(e, setup, target)}
           </div>
           <span class="ex-count"><span aria-hidden="true">0/0</span><span class="sr-only"></span></span>
         </div>
@@ -406,7 +457,7 @@ function renderSession(resume) {
         </table>
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}
         <div class="ex-actions">
-          ${!s.preview && !s.existing && attachmentOptions(e.name).length ? html`<button type="button" class="btn btn-soft btn-sm" data-session-setup>Change setup</button>` : ''}
+          ${!s.preview && !s.existing && canChangeSetup(e) ? html`<button type="button" class="btn btn-soft btn-sm" data-session-setup>Change setup</button>` : ''}
           ${s.existing && attachmentOptions(e.name).length ? html`<button type="button" class="btn btn-soft btn-sm" data-edit-attachment aria-haspopup="dialog">Edit attachment</button>` : ''}
           <button type="button" class="btn btn-soft btn-sm" data-add aria-label="Add a set to ${e.name}">${icons.plus} Set</button>
           <button type="button" class="btn btn-ghost btn-sm" data-remove aria-label="Remove the last set of ${e.name}">${icons.minus} Set</button>
@@ -510,7 +561,7 @@ function saveDraft(changedCard) {
     warmups[exercise.name] = rows.warmups;
     targets[exercise.name] = exercise.target;
   }
-  const draft = { exerciseNotes:Object.fromEntries(s.exercises.map(e => [e.name,e.note || ''])), sessionSetupChanges:s.sessionSetupChanges || [], skippedWarmups:s.skippedWarmups || [], day: s.day, date: s.date, key: s.key, startedAt: s.startedAt, active: Date.now(), ex, warmups, targets,
+  const draft = { exerciseNotes:Object.fromEntries(s.exercises.map(e => [e.name,e.note || ''])), sessionSetupChanges:s.sessionSetupChanges || [], sessionSwaps:s.sessionSwaps || {}, skippedWarmups:s.skippedWarmups || [], day: s.day, date: s.date, key: s.key, startedAt: s.startedAt, active: Date.now(), ex, warmups, targets,
     sideModes: Object.fromEntries(s.exercises.map(e => [e.name, !!e.unilateral])),
     attachments: Object.fromEntries(s.exercises.map(e => [e.name, e.attachment || 'none'])),
     ...(s.quick ? { quick: true, quickExercises: s.exercises } : s.existing ? {} : {sessionExercises:s.exercises}),
@@ -1050,38 +1101,59 @@ export function initSession() {
   on(list,'click','[data-session-setup]',async (_,button) => {
     const card = button.closest('.ex-card'), index = +card.dataset.index, exercise = s.exercises[index];
     const current = s, routine = state.workouts[s.day]?.find(item => item.name === exercise.name);
+    const {movement, versions, family, attachments, grips} = setupChoices(exercise);
+    const here = versions.find(v => sameVersion(v, exercise))?.name;
+    const limb = family?.limb === 'leg' ? 'leg' : 'arm';
+    const choices = (name, items, selected) => html`<div class="setup-choices">${items.map(([value, label, note]) => html`<label><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}><span>${label}${note ? html`<small>${note}</small>` : ''}</span></label>`)}</div>`;
     const result = await openSheet({ title:'Change setup', className:'setup-sheet',
-      body:html`<fieldset><legend>Attachment</legend><div class="setup-choices">
-        ${attachmentOptions(exercise.name).map(key=>html`<label><input type="radio" name="attachment" value="${key}"${(exercise.attachment || 'none') === key ? ' checked' : ''}><span>${ATTACHMENTS[key]}</span></label>`)}
-        </div></fieldset><fieldset><legend>Arm mode</legend><div class="setup-choices">
-        ${['both','single'].map(mode=>html`<label><input type="radio" name="mode" value="${mode}"${(exercise.unilateral ? 'single' : 'both') === mode ? ' checked' : ''}><span>${mode === 'single' ? 'Single arm' : 'Both arms'}</span></label>`)}
-        </div></fieldset>
+      body:html`${versions.length > 1 ? html`<fieldset><legend>Version</legend>${choices('version', versions.map(v => [v.name, exerciseFamily(v.name)?.name || exerciseDisplayName(v.name), equipmentLabel(v.equipment, movement)]), here)}</fieldset>` : ''}
+        ${attachments.length ? html`<fieldset data-this-version><legend>Attachment</legend>${choices('attachment', attachments.map(key => [key, ATTACHMENTS[key]]), exercise.attachment || 'none')}</fieldset>` : ''}
+        ${grips.length ? html`<fieldset data-this-version><legend>Grip</legend>${choices('grip', grips.map(key => [key, GRIPS[key]]), exercise.grip || 'default')}</fieldset>` : ''}
+        ${attachments.length || family ? html`<fieldset><legend>${limb === 'leg' ? 'Leg mode' : 'Arm mode'}</legend>${choices('mode', [['both', limb === 'leg' ? 'Both legs' : 'Both arms'], ['single', limb === 'leg' ? 'Single leg' : 'Single arm']], exercise.unilateral ? 'single' : 'both')}</fieldset>` : ''}
         ${routine ? html`<label class="toggle"><input type="checkbox" name="routine"><span>Save as routine default</span></label>` : ''}`,
       onMount(sheet) { sheet.addEventListener('change', ({target}) => {
         if (target.name === 'attachment' && ['handle','handles','bar','ezbar'].includes(target.value)) {
           sheet.querySelector(target.value === 'handle' ? '[name=mode][value=single]' : '[name=mode][value=both]').checked = true;
         }
+        // Attachment and grip belong to the current version: picking another hides them.
+        if (target.name === 'version') sheet.querySelectorAll('[data-this-version]').forEach(set => { set.hidden = target.value !== here; });
       }); },
-      actions:[{label:'Cancel'},{label:'Apply',tone:'primary',onClick:(close,sheet)=>close({attachment:sheet.querySelector('[name=attachment]:checked')?.value,
+      actions:[{label:'Cancel'},{label:'Apply',tone:'primary',onClick:(close,sheet)=>close({version:sheet.querySelector('[name=version]:checked')?.value,
+        attachment:sheet.querySelector('[name=attachment]:checked')?.value, grip:sheet.querySelector('[name=grip]:checked')?.value,
         unilateral:sheet.querySelector('[name=mode]:checked')?.value === 'single',routine:!!sheet.querySelector('[name=routine]')?.checked})}]});
-    if (!result?.attachment || s !== current || !button.isConnected) return;
+    if (!result || s !== current || !button.isConnected) return;
     const draft = saveDraft();
-    const rows = draft.ex[exercise.name];
-    const fixed = rows.findLastIndex(row=>row.done || row.note || row.clock?.since || row.clock?.elapsed)+1;
-    const remaining = Math.max(1,Math.ceil((rows.length-fixed)/(exercise.unilateral ? 2 : 1)));
-    const newSetup = {attachment:result.attachment,unilateral:result.unilateral};
-    const updated = rows.slice(0,fixed).map((row,i)=>({...row,setup:row.setup || {attachment:exercise.attachment || '',unilateral:!!exercise.unilateral,...(exercise.unilateral ? {side:i%2?'R':'L'}:{})}}));
-    for(let i=0;i<remaining*(result.unilateral?2:1);i++) updated.push({w:'',r:'',done:false,setup:{...newSetup,...(result.unilateral?{side:i%2?'R':'L'}:{})}});
-    if(result.routine && state.workouts[s.day]?.includes(routine)){
-      const scale=(result.unilateral?2:1)/(routine.unilateral?2:1);
-      Object.assign(routine,newSetup,{sides:result.unilateral?'both':undefined,sets:Math.ceil(routine.sets*scale)});
-      if(routine.warmupSets) routine.warmupSets=Math.ceil(routine.warmupSets*scale);
-      savePlan();
+    // Another version, or the other side of a one-/two-arm pair, is another exercise: swap it.
+    let name = result.version && result.version !== here ? result.version : exercise.name;
+    const pair = exerciseFamily(name);
+    if ((name !== exercise.name || !attachments.length) && pair?.variants.length > 1 && pair.name !== 'Cable Curl') {
+      name = (pair.variants.find(v => !!v.unilateral === result.unilateral) || pair.variants.find(v => v.name === name) || pair.variants[0]).name;
     }
-    if (!s.sessionSetupChanges.includes(exercise.name))s.sessionSetupChanges.push(exercise.name);
-    if (draft.warmups[exercise.name]?.every(row=>row.auto && !row.done)) draft.warmups[exercise.name]=[];
-    Object.assign(exercise,newSetup,{sides:result.unilateral?'both':undefined});
-    draft.ex[exercise.name]=updated;
+    if (name !== exercise.name) { swapSessionExercise(index, name, draft, result.routine && routine); return; }
+    const remember = () => { if (!s.sessionSetupChanges.includes(exercise.name)) s.sessionSetupChanges.push(exercise.name); };
+    if (grips.length && result.grip && result.grip !== (exercise.grip || 'default')) {
+      exercise.grip = gripFor(exercise.name, result.grip);
+      if (result.routine && state.workouts[s.day]?.includes(routine)) { routine.grip = exercise.grip; savePlan(); }
+      remember();
+    }
+    if (attachments.length && result.attachment && (result.attachment !== (exercise.attachment || 'none') || result.unilateral !== !!exercise.unilateral)) {
+      const rows = draft.ex[exercise.name];
+      const fixed = rows.findLastIndex(row=>row.done || row.note || row.clock?.since || row.clock?.elapsed)+1;
+      const remaining = Math.max(1,Math.ceil((rows.length-fixed)/(exercise.unilateral ? 2 : 1)));
+      const newSetup = {attachment:result.attachment,unilateral:result.unilateral};
+      const updated = rows.slice(0,fixed).map((row,i)=>({...row,setup:row.setup || {attachment:exercise.attachment || '',unilateral:!!exercise.unilateral,...(exercise.unilateral ? {side:i%2?'R':'L'}:{})}}));
+      for(let i=0;i<remaining*(result.unilateral?2:1);i++) updated.push({w:'',r:'',done:false,setup:{...newSetup,...(result.unilateral?{side:i%2?'R':'L'}:{})}});
+      if(result.routine && state.workouts[s.day]?.includes(routine)){
+        const scale=(result.unilateral?2:1)/(routine.unilateral?2:1);
+        Object.assign(routine,newSetup,{sides:result.unilateral?'both':undefined,sets:Math.ceil(routine.sets*scale)});
+        if(routine.warmupSets) routine.warmupSets=Math.ceil(routine.warmupSets*scale);
+        savePlan();
+      }
+      remember();
+      if (draft.warmups[exercise.name]?.every(row=>row.auto && !row.done)) draft.warmups[exercise.name]=[];
+      Object.assign(exercise,newSetup,{sides:result.unilateral?'both':undefined});
+      draft.ex[exercise.name]=updated;
+    }
     renderSession(draft);saveDraft();
   });
   on(list, 'click', '[data-edit-attachment]', async (_, button) => {

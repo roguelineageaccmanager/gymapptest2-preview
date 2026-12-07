@@ -21,7 +21,7 @@ export const REST_DEFAULTS = {
   'Leg Press': 180, 'Seated Leg Curl': 120, 'Leg Extensions': 120,
   'Hip Abduction Machine': 75, 'Hip Adduction Machine': 75, 'Standing Calf Raises': 60,
 };
-export const DEFAULT_REST = 90;
+export const DEFAULT_REST = 180;
 export const DEFAULT_TARGET = '8–12';
 export const DEFAULT_SETS = 2; // per side for one-sided moves
 

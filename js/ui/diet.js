@@ -1,7 +1,7 @@
 import {packageCanvas,scanPackage} from './package-scan.js';
 import {labelColumns,parseLabel} from '../domain/food-label.js';
 import { libraryFields, mountLibrary } from './food-library.js';
-import { validateDiary, diaryCSV, readDiaryCSV, recipeFood } from '../domain/food-diary.js';
+import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons } from './icons.js';
 import { switchSectionTab, animateViewArrival } from '../core/router.js';
@@ -38,11 +38,11 @@ function gauge(progress) {
     ${progress>0?html`<path class="dial-fill" d="${arc}" pathLength="100" stroke-dasharray="${Math.min(progress,1)*100} 101"/>`:''}</svg>`;
 }
 
-function overview(entries,goals) {
+function overview(entries,goals,past) {
   const calories = Math.round(total(entries,'kcal'));
   const goal = goals.kcal, fraction = goal ? Math.min(calories/goal,1) : 0;
   return html`<section class="card diet-energy"><header class="card-head"><h2>Daily energy</h2>
-    <button class="link-btn" data-diet-goals>${goal ? 'Edit goal' : 'Set goal'}</button></header>
+    ${past ? '' : html`<button class="link-btn" data-diet-goals>${goal ? 'Edit goal' : 'Set goal'}</button>`}</header>
     <div class="energy-total">
       <div class="energy-dial">${gauge(fraction)}<div class="dial-value"><strong>${calories.toLocaleString()}</strong><small>kcal eaten</small></div></div>
       <div class="energy-summary">
@@ -197,12 +197,12 @@ export function renderDiet() {
     else try{validateDiary(raw);if(write(key(),raw.map(row=>({...row,schemaVersion:2}))))write(key()+':schema',2);}catch{/* Keep unreadable legacy data for backup. */}
   }
   const date = selected || ymd(), entries = diary().filter(row=>row.date === date);
-  const goals=read(goalKey(),{}) || {};
+  const goals=goalsOn(read(goalKey()+':history',null), read(goalKey(),{}) || {}, date, ymd());
   render($('page-diet'),html`<header class="top"><h1>Meals</h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div role="tablist" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name}</button>`)}</div>
     <div role="tabpanel" id="diet-panel" data-key="diet-${section}" aria-labelledby="diet-tab-${section}">
     <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="Previous day">${icons.back}</button><b class="diet-day-label" data-key="diet-day-label-${date}">${date === ymd() ? 'Today' : fmtLong(date)}</b><button class="icon-btn" data-diet-action="next" aria-label="Next day">${icons.chevron}</button></div>
-    <div class="diet-day" data-key="diet-day">${section==='Overview' ? overview(entries,goals) : section==='Water' ? waterPanel(date) : checklistPanel(date)}</div></div>`);
+    <div class="diet-day" data-key="diet-day">${section==='Overview' ? overview(entries,goals,date<ymd()) : section==='Water' ? waterPanel(date) : checklistPanel(date)}</div></div>`);
 }
 
 const field = (name,label,value,attributes) => html`<label class="field"><span>${label}</span>
@@ -664,7 +664,9 @@ export function initDiet() {
           if(!input.reportValidity())return;
           if(input.value)updated[id]=input.valueAsNumber;
         }
-        if(write(goalKey(),updated))close();
+        // Days before today keep the goal they had; the new one applies from today.
+        const history=recordGoalChange(read(goalKey()+':history',null), read(goalKey(),{}) || {}, updated, ymd());
+        if(write(goalKey()+':history',history) && write(goalKey(),updated))close();
       }}]});
     renderDiet();
   });

@@ -124,3 +124,19 @@ export function labelProduct(product, code) {
   }
   return food;
 }
+
+// Goals by day: a past day keeps the goal it had then, so a bulk that raises the
+// goal does not rewrite how earlier days compare. `history` maps the date a goal
+// started to that goal; '0000-00-00' holds the goal from before history began.
+const isGoalSet = goals => goals && typeof goals === 'object' && !Array.isArray(goals);
+export function goalsOn(history, current, date, today) {
+  if (date >= today || !isGoalSet(history)) return current || {};
+  const start = Object.keys(history).filter(day => day <= date).sort().at(-1);
+  return start && isGoalSet(history[start]) ? history[start] : current || {};
+}
+export function recordGoalChange(history, previous, next, today) {
+  const out = isGoalSet(history) ? { ...history } : {};
+  if (!Object.keys(out).some(day => day < today)) out['0000-00-00'] = previous || {};
+  out[today] = next;
+  return out;
+}

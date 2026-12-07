@@ -3114,10 +3114,7 @@ html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-
 .warmup-sets tbody td { vertical-align: top; }
 .warmup-sets tbody td:first-child { padding-top: 11px; }
 /* Skip sits in the empty header cell above the check column, inside the group. */
-.wu-skip { position: absolute; top: 2px; right: 17px; z-index: 1; display: grid; place-items: center; width: 22px; height: 22px; padding: 0;
-  border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); }
-.wu-skip::before { content: ''; position: absolute; inset: -11px; }
-.wu-skip svg { width: 12px; height: 12px; }
+.wu-skip { margin-inline-start: 6px; color: var(--muted); }
 .session-warmups + .work-sets { margin-top: 0; }
 
 /* Friends badge: a clear red count with a ring, sitting on the icon's corner. */
@@ -3250,3 +3247,11 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 .nav-btn .badge, .nav-btn[data-page="crew"].has-news::after { top: 5px; left: calc(50% + 7px); right: auto; width: 7px; min-width: 0; height: 7px; padding: 0;
   border-radius: 50%; background: var(--accent); box-shadow: none; font-size: 0; line-height: 0; color: transparent; }
 .nav-btn.active .badge, .nav-btn[data-page="crew"].active.has-news::after { background: var(--accent-ink, #fff); }
+
+/* Exercise header in the workout: rest beside the muscle, one meta line with the
+   last result in bold. */
+#session .ex-rest { display: inline-flex; align-items: center; gap: 3px; }
+#session .ex-rest svg { width: 11px; height: 11px; }
+#session .ex-meta .ex-last { font-weight: 700; color: var(--text); white-space: nowrap; }
+/* "Change setup" keeps its words on one line; the set buttons share the rest. */
+.ex-actions [data-session-setup] { flex: 1.6; white-space: nowrap; }

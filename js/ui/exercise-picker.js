@@ -4,7 +4,7 @@ import {exerciseId,exerciseDisplayName,matchesExerciseName} from '../domain/exer
 import {exerciseFamily,sideLabel,variantAlreadyIn} from '../domain/exercise-families.js';
 import {equipmentOptions,equipmentLabel,movementVersions,searchMovements,hasExplicitEquipment,movementFor,pickerMovement} from '../domain/movement-groups.js';
 import {defaultTarget,isTimedCardioExercise} from '../domain/measurement.js';
-import {DEFAULT_REST,DEFAULT_SETS,REST_DEFAULTS} from '../domain/plan.js';
+import {DEFAULT_REST,DEFAULT_SETS} from '../domain/plan.js';
 import {CATALOG} from '../domain/catalog.js';
 import {html,render} from '../core/dom.js';
 import {chooseOption} from './choice.js';
@@ -14,7 +14,7 @@ export function defaultExerciseSetup(entry) {
   const {name, cat, unilateral} = entry;
   return {
     name, cat, sets: unilateral ? DEFAULT_SETS * 2 : DEFAULT_SETS,
-    target: entry.defaultTarget ?? defaultTarget(name), rest: isTimedCardioExercise(name) ? 0 : REST_DEFAULTS[name] ?? REST_DEFAULTS[exerciseFamily(name)?.name] ?? DEFAULT_REST,
+    target: entry.defaultTarget ?? defaultTarget(name), rest: isTimedCardioExercise(name) ? 0 : DEFAULT_REST,
     note: '', ...(unilateral ? {unilateral: true, sides: 'both'} : {}),
   };
 }
