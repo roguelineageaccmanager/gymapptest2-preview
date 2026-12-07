@@ -374,7 +374,7 @@ const extraSearchAliases = new Map([
   ['Plate-Loaded Triceps Dip', ['plate loaded dip machine', 'plate loaded dip']],
   ['Single-Arm Cable Lateral Raises', ['single arm cable lateral raise']],
   ['Incline Dumbbell Curl', ['recline curl', 'reclined curl']],
-  ['JM Press', ['barbell jm press', 'JM bench press', 'JM triceps press', 'smith jm press', 'smith machine jm press']],
+  ['JM Press', ['JM bench press', 'JM triceps press', 'smith jm press', 'smith machine jm press']],
   ['Lying T-Bar Row', ['chest supported t bar row', 'wide grip chest supported t bar row', 'plate loaded t bar row']],
 ]);
 for (const x of [...IMPORTED_EXERCISES, ...CURATED_EXERCISES]) {
@@ -383,7 +383,8 @@ for (const x of [...IMPORTED_EXERCISES, ...CURATED_EXERCISES]) {
 }
 export const CATALOG = base.map(x => {
   const detail = details.get(exerciseId(x.name));
-  const equipment = x.name === 'Lying T-Bar Row' ? 'plate-loaded machine' : detail?.equipment || x.equipment;
+  // JM Press is the Smith machine version (the chest press one is its own exercise).
+  const equipment = x.name === 'Lying T-Bar Row' ? 'plate-loaded machine' : x.name === 'JM Press' ? 'smith machine' : detail?.equipment || x.equipment;
   return { ...detail, ...x, equipment: isTimedCardioExercise(x.name) ? 'machine' : equipment,
     aliases: [...(detail?.aliases || []), ...(detail?.sourceName ? [detail.sourceName] : []), ...(CARDIO_MACHINE_ALIASES[x.name] || []), ...(extraSearchAliases.get(x.name) || [])],
     instructions: detail?.instructions || [], images: detail?.images || [],

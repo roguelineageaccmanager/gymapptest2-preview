@@ -20,7 +20,7 @@ export const sameExercise = (a, b) => exerciseId(a) === exerciseId(b);
 const displayNames = new Map([
   ['hip abduction', 'Hip Abduction Machine'],
   ['hip adduction', 'Hip Adduction Machine'],
-  ['jm press', 'JM Press'],
+  ['jm press', 'Smith JM Press'],
   ['seated lumbar extension machine', 'Lower Back Machine'],
   ['plate loaded pulldown', 'Plate-Loaded Lat Pulldown'],
   ['single arm plate loaded pulldown', 'Single-Arm Plate-Loaded Lat Pulldown'],

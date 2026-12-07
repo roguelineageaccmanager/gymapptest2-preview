@@ -141,7 +141,8 @@ export function previewFriendRequest() {
 
 function updateBadge() {
   const n=(crew.friendships?.incoming.length||0)+openInvites(),badge=document.querySelector('.nav-btn[data-page="crew"] .badge');
-  if(badge){badge.textContent=n?String(n):'';badge.hidden=!n;}
+  // A dot like Plan's; the count is in the button's label for screen readers.
+  if(badge){badge.textContent='';badge.hidden=!n;}
   document.querySelector('.nav-btn[data-page="crew"]')?.setAttribute('aria-label',n?`Friends, ${n} new friend request${n===1?'':'s'}`:'Friends');
 }
 

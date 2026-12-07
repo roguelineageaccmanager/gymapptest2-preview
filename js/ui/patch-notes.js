@@ -8,7 +8,7 @@ export function showPatchNotes() {
       <li>Warm-up sets line up with your working sets: same columns for the weight, reps and check. Everything in a warm-up row sits on one line, and Skip sits above the checks.</li>
       <li>Messages stay on screen: long ones (like moving or removing an exercise with a long name) show two lines and lead with what changed, and older messages no longer slide off the edge.</li>
       <li>Long exercise names scroll without the big scrollbar.</li>
-      <li>JM Press has versions to pick: barbell, chest press machine, plate-loaded and dumbbell.</li>
+      <li>JM Press has two versions to pick: Smith machine and chest press machine.</li>
       <li>Jumping between tabs slides past every tab in between, and the slide is smoother.</li>
       <li>Calendar days are all the same size, also next to days with a rank and workout time.</li>
     </ul></section><details class="release-notes"><summary>v5.1.1</summary><ul>

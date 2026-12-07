@@ -42,5 +42,6 @@ export const navIcons = {
   calendar: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/>'),
   diet: svg('<path d="M4 3.5v5a3 3 0 0 0 6 0v-5M7 3.5v17M19.5 20.5V3.5c-3.5 1.7-5 5.2-5 9h5"/>'),
   stats: svg('<path d="M5 20V12M12 20V5M19 20v-9"/>'),
-  crew: icons.users,
+  // Two friends side by side: the front one whole, the one behind peeking out (owner's request, 7 Dec 2026).
+  crew: svg('<circle cx="9.5" cy="8.5" r="3.5"/><path d="M3 20c.4-3.4 3.1-5.8 6.5-5.8s6.1 2.4 6.5 5.8"/><path d="M15.4 5.3a3.4 3.4 0 0 1 0 6.4"/><path d="M17.4 14.7c2 .8 3.3 2.7 3.6 5.3"/>'),
 };

@@ -3246,3 +3246,7 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
    e.g. one with a rank, workout time and meals), and each day fills its row. */
 .cal-grid { container-type: inline-size; grid-auto-rows: minmax(calc((100cqw - 30px) / 7), 1fr); }
 .cal-grid > .cal-cell { aspect-ratio: auto; min-width: 0; align-self: stretch; }
+/* Friends requests and news use the same small dot as Plan (no red number bubble). */
+.nav-btn .badge, .nav-btn[data-page="crew"].has-news::after { top: 5px; left: calc(50% + 7px); right: auto; width: 7px; min-width: 0; height: 7px; padding: 0;
+  border-radius: 50%; background: var(--accent); box-shadow: none; font-size: 0; line-height: 0; color: transparent; }
+.nav-btn.active .badge, .nav-btn[data-page="crew"].active.has-news::after { background: var(--accent-ink, #fff); }

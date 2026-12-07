@@ -17,7 +17,7 @@ const definitions = [
  ['Incline chest press',['Incline Barbell Press','Incline Dumbbell Press','Smith Machine Incline Bench Press','Machine Incline Chest Press','Plate-Loaded Incline Chest Press','Incline Cable Chest Press','Neutral-Grip Incline Dumbbell Bench Press']],
  ['Decline chest press',['Decline Barbell Bench Press','Decline Dumbbell Press','Smith Machine Decline Press','Machine Decline Chest Press','Plate-Loaded Decline Chest Press','Wide-Grip Decline Barbell Bench Press']],
  ['Floor press',['Dumbbell Floor Press','Alternating Floor Press','Barbell Floor Press','One Arm Floor Press','One-Arm Kettlebell Floor Press','Leg-Over Floor Press','Extended Range One-Arm Kettlebell Floor Press','Floor Press with Chains']],
- ['JM press',['JM Press','Machine JM Press','Plate-Loaded JM Press','Dumbbell JM Press']],
+ ['JM press',['JM Press','Chest Press JM Press']],
  ['Chest fly',['Cable Fly','Dumbbell Fly','Pec Deck','Cable Crossover','Flat Bench Cable Flyes','Low-to-High Cable Fly','High-to-Low Cable Fly','Seated Cable Fly','Decline Bench Cable Fly','Low Cable Crossover','Incline Dumbbell Fly','Incline Dumbbell Flyes','Incline Cable Flye','Decline Dumbbell Fly','Bodyweight Flyes']],
  ['Push-up',['Push-up','Deficit Push-up','Incline Push-up','Decline Push-up','Diamond Push-up','Wide Push-up','Weighted Push-up','Close-Grip Push-up','Suspended Push-Up']],
  ['Dip',['Dips','Triceps Dip','Parallel Bar Dip','Assisted Dip','Assisted Triceps Dip','Ring Dip','Bench Dip','Weighted Bench Dip','Seated Triceps Dip Machine','Plate-Loaded Triceps Dip']],
@@ -104,6 +104,7 @@ export function pickerMovement(name, query, matches) {
 export const equipmentLabel=(value,movement)=>{
  if(movement?.id==='t bar row')return value==='barbell'?'Barbell / landmine':value==='plate-loaded machine'?'Chest-supported machine':value;
  if(value==='machine' && ['hip abduction','hip adduction'].includes(movement?.id))return 'Weight stack';
+ if(value==='machine' && movement?.id==='jm press')return 'Chest press machine';
  return ({'body only':'Bodyweight','plate-loaded machine':'Plate-loaded machine','smith machine':'Smith machine',kettlebells:'Kettlebell',dumbbell:'Dumbbell',barbell:'Barbell',cable:'Cable',machine:'Machine',bands:'Resistance band',other:'Other equipment'}[value]||value);
 };
 export const equipmentOptions=movement=>[...new Set(movement.variants.map(e=>e.equipment))];
