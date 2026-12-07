@@ -112,7 +112,7 @@ function exerciseEditorView(e) {
   const warmup=html`<label class="toggle compact side-toggle warmup-toggle"><input type="checkbox" data-field="warmup" aria-label="Warm-up sets for ${e.name}"${e.warmupSets>0?' checked':''}><span>Warm-up</span></label>`;
   const grip = gripOptions(e.name).length
     ? choiceField({ label: 'Grip', value: gripLabel(e) || GRIPS.default, field: 'grip', context: name }) : '';
-  const attachment=attachmentOptions(e.name).length?choiceField({label:'Attachment',value:needsAttachment(e)?'Choose…':attachmentLabel(e)||ATTACHMENTS.none,field:'attachment',context:e.name,attention:needsAttachment(e)?'Pick the one you use':''}):'';
+  const attachment=attachmentOptions(e.name).length?choiceField({label:'Attachment',value:needsAttachment(e)&&!e.attachment?'Choose…':attachmentLabel(e)||ATTACHMENTS.none,field:'attachment',context:e.name,attention:needsAttachment(e)?'Pick the one you use':''}):'';
   const equipment = entry ? choiceField({ label: 'Equipment', value: equipmentLabel(entry.equipment, movementFor(e.name)), field: 'exercise-equipment', context: name }) : '';
   const setupFields = [equipment];
   if (!sideChoice) setupFields.push(warmup);

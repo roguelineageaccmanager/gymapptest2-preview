@@ -5,7 +5,7 @@ import { icons } from './icons.js';
 
 // attention: a choice still to make (like an attachment): the field pulses with a "!".
 export function choiceField({ label, value, field, context = '', id = '', attention = '' }) {
-  return html`<div class="field compact${attention ? ' needs-pick' : ''}"><span>${label}${attention ? html`<span class="attn-pop attn-pulse" aria-hidden="true">!</span><small class="pick-hint">${attention}</small>` : ''}</span>
+  return html`<div class="field compact${attention ? ' needs-pick' : ''}"><span>${label}${attention ? html`<span class="attn-pop attn-pulse" aria-hidden="true" title="${attention}">!</span>` : ''}</span>
     <button type="button" class="input choice-trigger"${id ? html` id="${id}"` : ''} data-choice="${field}" data-field="${field}" aria-label="${label}${context ? ' for ' + context : ''}: ${value}" aria-haspopup="dialog" aria-expanded="false">
       <span>${value}</span><span class="choice-chevron" aria-hidden="true">${icons.chevron}</span>
     </button></div>`;
