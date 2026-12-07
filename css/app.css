@@ -3792,3 +3792,24 @@ html:root [data-key="appearance"] .theme-grid { grid-template-columns: repeat(3,
 html:root [data-key="appearance"] .theme-tile { min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
 /* The leaderboard header sits flush on the page: no square frame around it. */
 :root[data-keep-outlines] .leaderboard-controls:not(:focus-visible) { outline: 0; }
+
+/* Stars inside sheets too, behind the sheet's content. */
+:root[data-star-background] .sheet { position: relative; isolation: isolate; }
+:root[data-star-background] .sheet::before {
+  content: ''; position: absolute; inset: -211px 0 0 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 131px 17px, var(--star) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 87px 152px, var(--star) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 168px 109px, var(--star) 0 .7px, transparent 1.3px),
+    radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px);
+  background-size: 197px 211px; background-repeat: repeat; opacity: .5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-star-background] .sheet::before { animation: star-fall-a 38s linear infinite, star-twinkle 7.3s ease-in-out -2s infinite alternate; }
+}
+/* The appearance preview shows the clear look: no solid screen behind it, so the
+   stars and wallpaper show through like on the real pages. Pinned, it blurs what scrolls under it. */
+:root:is([data-keep-outlines], [data-star-background]) .appearance-preview .preview-screen { background: transparent; }
+:root:is([data-keep-outlines], [data-star-background]) .appearance-preview { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+:root[data-keep-outlines] .appearance-preview:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
