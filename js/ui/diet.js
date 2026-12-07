@@ -225,7 +225,7 @@ const field = (name,label,value,attributes) => html`<label class="field"><span>$
   <input class="input" name="${name}" value="${value}" ${attributes}></label>`;
 
 function foodFields(row={}, removable=false, compact=false) {
-  return html`<fieldset class="diet-food-fields${compact ? ' diet-food-card' : ''}" data-grams="${row.gramsPerServing || ''}" data-ml="${row.mlPerServing || ''}"><legend${compact ? ' class="sr-only"' : ''}>Food</legend>
+  return html`<fieldset class="diet-food-fields${compact ? ' diet-food-card' : ''}" data-grams="${row.gramsPerServing || ''}" data-ml="${row.mlPerServing || ''}"><legend>Food</legend>
     ${field('food','Name',row.name || '',html`required maxlength="100"`)}
     ${field('portions',row.gramsPerServing ? 'Amount (g)' : row.mlPerServing ? 'Amount (ml)' : 'Servings',row.portions === '' ? '' : (row.portions ?? 1)*(row.gramsPerServing || row.mlPerServing || 1),html`type="number" step="any" min="0.01" max="100000" required`)}
     ${[['Serving',row.servingAmount],['Pack',row.packAmount],['Drained pack',row.drainedAmount]].filter(([,n])=>Number.isFinite(n)&&n>0).map(([label,n])=>html`<button type="button" class="link-btn" data-food-amount="${n}">${label} · ${n} ${row.mlPerServing?'ml':'g'}</button>`)}
@@ -499,7 +499,30 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
           const keep=list.querySelector('fieldset')?.foodSnapshot||{};
           selectFood({...keep,name:field('food')?.value||keep.name||'',...values,portions:1,gramsPerServing:undefined,mlPerServing:undefined,...(basis==='100g'?{gramsPerServing:100}:basis==='100ml'?{mlPerServing:100}:{}),source:keep.gtin?'Own entry':'Private label'});
           status.textContent='Check the values, enter the product name and confirm your amount.';
-        }catch(error){if(active())status.textContent=error.message;}
+        }catch(error){
+          if(!active()||error?.name==='AbortError')return;
+          if(kind==='barcode'&&!local&&foodVisionReady()&&await aiBarcode(trigger))return;
+          if(active())status.textContent=error.message;
+        }
+      }
+      // Gemini reads the barcode digits from the photo when the phone's decoder can't. True when it found them.
+      async function aiBarcode(btn){
+        const request=++scanNumber, file=packageFile;
+        const active=()=>request===scanNumber && file===packageFile && sheet.isConnected && key()===accountKey;
+        btn.disabled=true;status.textContent='Reading the barcode with AI…';
+        try{
+          const r=await analyzeFood(file,'barcode','',recognition.signal);
+          if(!active())return true;
+          const digits=String(r?.digits||'').replace(/\D/g,'');
+          if(!/^\d{8,14}$/.test(digits)){status.textContent='No barcode found in this photo. Take it closer and straight on, or type the number below.';return true;}
+          const input=sheet.querySelector('[data-food-query]');input.value=digits;input.dispatchEvent(new Event('input'));
+          status.textContent='Read '+digits+'.';
+          sheet.querySelector('[data-barcode]')?.click();
+          return true;
+        }catch(error){
+          if(error?.name==='AbortError'||!active())return true;
+          return false;
+        }finally{btn.disabled=false;}
       }
       on(sheet,'click','[data-read-package]',(_,btn)=>reviewPackage(btn));
       on(sheet,'click','[data-read-local]',(_,btn)=>reviewPackage(btn,'label',true));

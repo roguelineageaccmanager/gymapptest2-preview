@@ -4,6 +4,7 @@
 //   meal:     the foods on a plate (one row each, with a portion estimate)
 //   label:    the values printed on a nutrition label
 //   describe: the foods in a typed description ("2 eggs and toast with butter")
+//   barcode:  the digits of a product barcode the phone's own decoder couldn't read
 // Optional "context": the person's own earlier foods (amount eaten, values kept),
 // so the AI uses their real portions and corrected values.
 // Nothing is saved here: the app shows the result for review and logs only what
@@ -39,6 +40,9 @@ const LABEL_SCHEMA = { type: 'object', required: ['readable', 'basis'],
     basis: { type: 'string', enum: ['100g', '100ml', 'serving'] }, serving_amount: num,
     kcal: num, protein: num, carbs: num, fat: num, sugar: num, saturated_fat: num, fiber: num, salt: num, barcode: { type: 'string' } } };
 
+const BARCODE_SCHEMA = { type: 'object', required: ['found'],
+  properties: { found: { type: 'boolean' }, digits: { type: 'string' }, name: { type: 'string' } } };
+
 const ROWS = `List each separately visible or named food as its own row (chicken, rice and vegetables are three rows). Use common names in the language of the person's note, or English.
 For each row give your best portion in grams with a plausible low/high range, and typical nutrition per 100 g for that food as prepared (cooked rice, grilled chicken, and so on). Drinks: grams = ml.
 Mention in "assumption" only what changes the calories a lot (fried vs grilled, sauce, skin on, oil, sugar).
@@ -55,6 +59,9 @@ Judge size from plate, cutlery, hands and packaging. If there is no food in the 
 ${ROWS}
 Use the amounts they give (pieces, cups, spoons, grams, "a plate of"); otherwise assume a normal adult portion. Brand names: use that product's typical values.
 If the text is not about food or drink, return no items and say so in "note".`,
+  barcode: `Read the product barcode (EAN-13, EAN-8, UPC-A or UPC-E) in this photo for a calorie tracker.
+Give its digits in "digits", with no spaces: use the number printed under the bars, and decode the bars where the print is unclear. Never guess a digit you cannot see: then set found to false.
+Also give the product name in "name" if it is printed.`,
   label: `Read the nutrition facts table in this photo for a calorie tracker. Copy the printed numbers exactly; never estimate.
 Use the per 100 g (or 100 ml) column when there is one; otherwise per serving, with the serving size in serving_amount (grams or ml).
 Energy in kcal (not kJ). Keep fat separate from saturated fat and carbohydrates separate from sugars. Decimal commas are decimal points.
@@ -65,17 +72,17 @@ Also give the product name if printed, and the barcode digits if a barcode numbe
 // One generateContent request. Returns { ok, status, text, error }.
 async function ask(model, mode, media, image, note, context, schema = true) {
   const parts = [];
-  if (context && mode !== 'label') parts.push({ text: 'Foods I logged before (name: amount I ate, values):\n' + context });
+  if (context && (mode === 'meal' || mode === 'describe')) parts.push({ text: 'Foods I logged before (name: amount I ate, values):\n' + context });
   if (image) parts.push({ inline_data: { mime_type: media, data: image } });
-  parts.push({ text: mode === 'describe' ? 'What I ate: ' + note : note ? 'Note from the person: ' + note : mode === 'label' ? 'Read the label.' : 'What is in this meal?' });
+  parts.push({ text: mode === 'describe' ? 'What I ate: ' + note : note ? 'Note from the person: ' + note : mode === 'label' ? 'Read the label.' : mode === 'barcode' ? 'Read the barcode.' : 'What is in this meal?' });
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST', signal: AbortSignal.timeout(40000),
     headers: { 'x-goog-api-key': env('GEMINI_API_KEY'), 'Content-Type': 'application/json' },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: PROMPTS[mode] }] },
       contents: [{ role: 'user', parts }],
-      generationConfig: { temperature: mode === 'label' ? 0 : 0.2, maxOutputTokens: 4096, responseMimeType: 'application/json',
-        ...(schema ? { responseJsonSchema: mode === 'label' ? LABEL_SCHEMA : MEAL_SCHEMA } : {}) },
+      generationConfig: { temperature: mode === 'label' || mode === 'barcode' ? 0 : 0.2, maxOutputTokens: 4096, responseMimeType: 'application/json',
+        ...(schema ? { responseJsonSchema: mode === 'label' ? LABEL_SCHEMA : mode === 'barcode' ? BARCODE_SCHEMA : MEAL_SCHEMA } : {}) },
     }),
   }).catch(error => ({ status: 0, json: async () => ({ error: { message: String(error) } }) }));
   const body = await response.json().catch(() => ({}));
@@ -115,7 +122,7 @@ Deno.serve(async request => {
   if (!env('GEMINI_API_KEY')) return reply({ error: 'not_configured' }, 503);
   let body;
   try { body = await request.json(); } catch { return reply({ error: 'bad_request' }, 400); }
-  const mode = ['label', 'describe'].includes(body?.mode) ? body.mode : 'meal';
+  const mode = ['label', 'describe', 'barcode'].includes(body?.mode) ? body.mode : 'meal';
   const image = mode === 'describe' ? '' : typeof body?.image === 'string' ? body.image : '';
   const media = ['image/jpeg', 'image/png', 'image/webp'].includes(body?.media_type) ? body.media_type : '';
   const note = String(body?.note || '').slice(0, mode === 'describe' ? 600 : 300);
