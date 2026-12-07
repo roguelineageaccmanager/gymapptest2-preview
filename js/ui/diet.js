@@ -296,7 +296,11 @@ function updateFoodTotals(sheet){
   if(total){total.hidden=!count;total.querySelector('b').textContent=kcalText(kcal)+' kcal';total.querySelector('small').textContent=(protein?gramText(protein)+' g protein · ':'')+count+(count===1?' food':' foods');}
 }
 
+// Backing out of a scan or form (say Barcode instead of Label) returns to this menu.
 async function chooseFoodMethod(meal) {
+  while (await chooseFoodMethodOnce(meal)) { /* show the menu again */ }
+}
+async function chooseFoodMethodOnce(meal) {
   const owner=key();
   const methods=[
     ['barcode','Barcode',icons.barcode],['label','Nutrition label',icons.label],
@@ -328,17 +332,17 @@ async function chooseFoodMethod(meal) {
       describe?.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();estimate();}});
     },
     actions:[{label:'Cancel'}]});
-  if(!choice || owner!==key())return;
+  if(!choice || owner!==key())return false;
   if(choice.quick){
     const row={...choice.quick,id:newSessionId(),date:selected||ymd(),meal};
     if(write(owner,[...diary(),row])){
       renderDiet();
       toast('Added '+row.name+'.',{action:{label:'Undo',onClick:()=>{if(key()===owner&&write(owner,diary().filter(r=>r.id!==row.id)))renderDiet();}}});
     }
-    return;
+    return false;
   }
-  if(choice.describe){await editFood(meal,null,false,null,'describe',choice.describe);return;}
-  await editFood(meal,null,choice==='photo',null,choice);
+  const saved=choice.describe ? await editFood(meal,null,false,null,'describe',choice.describe) : await editFood(meal,null,choice==='photo',null,choice);
+  return !saved && owner===key();
 }
 
 // What the AI learns from: the foods this person logged before, with the amount
@@ -387,7 +391,7 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
   const lifetime=new AbortController();
   const stopAccount=listen('gym:account',()=>{if(key()!==accountKey)lifetime.abort();});
   const title = {describe:'Describe your meal',barcode:'Scan barcode',label:foodVisionReady()?'AI scan':'Scan nutrition label',photo:'Scan meal photo',search:'Search foods',saved:'Recent & saved',manual:existing?'Edit food':'Create food'}[mode] || (scan?'Scan food':existing?'Edit food':'Add food');
-  await openSheet({title, settleHistory:true, subtitle:meal, className:'food-sheet', body:html`
+  const saved=await openSheet({title, settleHistory:true, subtitle:meal, className:'food-sheet', body:html`
     ${scan ? html`<div class="scan-hero"><span class="scan-hero-icon" aria-hidden="true">${icons.camera}</span>
       <div class="scan-hero-text"><b>${foodVisionReady()?'AI meal scan':'Photograph one food'}</b><small>${foodVisionReady()?'Snap your plate. The AI lists each food for you to check.':'The scan runs on this device.'}</small></div>
       <div class="scan-hero-actions"><button type="button" class="btn btn-primary" data-take-meal-photo>${icons.camera} Take photo</button><button type="button" class="btn btn-soft" data-choose-meal-photo>Choose photo</button></div></div>
@@ -783,6 +787,7 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
   lifetime.abort();stopAccount();worker?.terminate();
   if(photoUrl)URL.revokeObjectURL(photoUrl);
   renderDiet();
+  return saved===true;
 }
 
 // Choice lists of foods read A to Z (accents and case ignored, numbers in order).
