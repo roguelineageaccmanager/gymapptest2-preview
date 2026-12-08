@@ -4271,7 +4271,7 @@ html:root[data-no-backgrounds] body :is(
 ) { background: transparent !important; }
 html:root[data-no-backgrounds][data-keep-outlines] body :is(
   .setup-sheet .setup-choices, .setup-sheet .toggle, .session-edit-plan, .ready-list, .check-list,
-  .ann-tabs, .gd-note, .gd-reply, .gd-pick, .post-stats li, .rest-next,
+  .gd-note, .gd-reply, .gd-pick, .post-stats li, .rest-next,
   .confirmation-sheet .sheet-actions .btn-ghost, .attach-needed-sheet [data-fix-routine],
   .member-profile .profile-stats > div, .equip-tag, .setup-sheet .setup-version small
 ) { outline: 1px solid var(--keep-outline) !important; outline-offset: -1px; }
@@ -4343,3 +4343,6 @@ html:root body #page-plan .plan-week .week-slot .row-main b { display: block; fo
 html:root body #page-plan .plan-week .week-slot .attn-pop { position: static; flex: none; margin: 0; }
 html:root body #page-plan .plan-week .week-slot .chev { flex: none; margin-left: auto; width: 16px; opacity: .45; }
 html:root body #page-plan .plan-week .week-slot .attn-pop + .chev { margin-left: 0; }
+/* Settings → About: Install APK row (its own classes, so the update box stays the only .update-row). */
+.install-apk-notice { padding: 16px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--update-bg, var(--surface)); }
+.install-apk-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
