@@ -365,7 +365,7 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
   const clock = data?.clock;
   return html`<tr data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
     <td><span class="set-label">${label}</span></td>
-    <td><input class="w" type="number" inputmode="decimal" step="any" min="0" value="${w}" placeholder="kg" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, weight in kg${e.unilateral ? ' per side' : perHand(e) ? ' per dumbbell' : ''}">${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}${perHand(e) ? html`<small class="pair-total" aria-hidden="true">${+w > 0 ? `both: ${+(w * 2).toFixed(2)} kg` : 'one dumbbell'}</small>` : ''}</td>
+    <td><input class="w" type="number" inputmode="decimal" step="any" min="0" value="${w}" placeholder="kg" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, weight in kg${e.unilateral ? ' per side' : perHand(e) ? ' per dumbbell' : ''}">${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
     <td><input class="r" type="number" inputmode="numeric" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
     ${!warmup && !s.preview && !s.retro && isSecondsTarget(e.target) ? html`<div class="hold-clock" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
       <output>${fmtClock(Math.floor(timerElapsed(clock)/1000))}</output><button type="button" data-clock-toggle>${clock?.since ? 'Pause' : clock?.elapsed ? 'Resume' : 'Start'}</button><button type="button" data-clock-reset>Reset</button></div>` : ''}</td>
@@ -1231,8 +1231,6 @@ export function initSession() {
   });
   list.addEventListener('input', (e) => {
     if (!s) return;
-    const pair = e.target.matches('.w') && e.target.parentElement.querySelector('.pair-total');
-    if (pair) pair.textContent = +e.target.value > 0 ? `both: ${+(e.target.value * 2).toFixed(2)} kg` : 'one dumbbell';
     const card = e.target.closest('.ex-card');
     if (!card) return;
     if (e.target.matches('.r') && !validSetCount(e.target)) {

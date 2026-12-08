@@ -5,7 +5,7 @@ import { openWhatsNew } from './tutorial.js';
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
     <section class="release-notes"><h3>v5.4.1</h3><ul>
-      <li>Dumbbell exercises: enter the weight of one dumbbell. Under each weight the app shows both together (18 kg shows both: 36 kg).</li>
+      <li>Dumbbell exercises say kg, 1 dumbbell: enter the weight of one dumbbell.</li>
       <li>The News and Updates tabs no longer get a box around them with outlines on.</li>
     </ul></section><details class="release-notes"><summary>v5.4.0</summary><ul>
       <li>Plan by week: in Plan, choose By week and pick a workout or Rest for each day. Step ahead with the arrows to plan the coming weeks, and copy the week before in one tap.</li>
