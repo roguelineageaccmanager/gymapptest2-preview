@@ -3982,8 +3982,6 @@ html:root[data-no-backgrounds] #page-settings .customize-tabs { border: 1px soli
 @media (prefers-reduced-motion: reduce) { .coach-hole::after { animation: none; } }
 html:has(.coach) body::before, html:has(.coach) body::after { animation-play-state: paused !important; }
 .coach::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, .6); }
-/* Workout: exercise cards keep a light glass card in clear mode, like the workout header. */
-:root[data-no-backgrounds] #session .ex-card { background-color: color-mix(in srgb, var(--surface) 55%, transparent) !important; }
 /* Clear backgrounds (Dec 2026 follow-up): a lighter bottom bar, a glass tour card, and a
    workout footer whose Start button stays readable. */
 @media not (prefers-reduced-transparency: reduce) {
@@ -3998,3 +3996,36 @@ html:root[data-no-backgrounds] #session .session-footer { background: color-mix(
 html:root[data-no-backgrounds]:not([data-keep-outlines]) #session #sessionMain { background: var(--selected-bg, var(--accent)) !important; color: var(--selected-ink, var(--accent-ink, #fff)) !important; }
 html:root[data-keep-outlines] #session #sessionMain { background: transparent !important; color: var(--text) !important; outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 :root[data-no-backgrounds] .warmup-sets tbody td { background: color-mix(in srgb, var(--text) 4%, transparent); }
+/* Workout screen follows the clear look: the page background (or wallpaper) without the
+   accent glow, and the same falling stars as the pages behind it. */
+html:root[data-no-backgrounds] #session { background: var(--wallpaper, var(--page-bg, var(--bg))) !important; background-size: cover !important; }
+:root[data-star-background] #session::before,
+:root[data-star-background] #session::after { content: ''; position: absolute; inset: -281px 0 0 0; z-index: -1; pointer-events: none; background-repeat: repeat; }
+:root[data-star-background] #session::before {
+  background-image:
+    radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 131px 17px, var(--star) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 87px 152px, var(--star) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 168px 109px, var(--star) 0 .7px, transparent 1.3px),
+    radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px);
+  background-size: 197px 211px; opacity: .55;
+}
+:root[data-star-background] #session::after {
+  background-image:
+    radial-gradient(circle at 61px 73px, var(--star) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 211px 29px, var(--star) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 149px 231px, var(--star) 0 .9px, transparent 1.5px),
+    radial-gradient(circle at 17px 247px, var(--star) 0 .7px, transparent 1.3px);
+  background-size: 263px 281px; background-position: 31px 47px; opacity: .35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-star-background] #session::before { animation: star-fall-a 38s linear infinite, star-twinkle 6.5s ease-in-out infinite alternate; }
+  :root[data-star-background] #session::after { animation: star-fall-b 22s linear infinite, star-twinkle 9.7s ease-in-out -4s infinite alternate-reverse; }
+}
+/* Smaller "!" on the Plan tab. */
+.nav-btn .nav-attn { width: 13px; height: 13px; font-size: 8px; top: 3px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+/* Clear mode: the workout header is clear like the cards, outlined with Keep outlines. */
+html:root[data-no-backgrounds] #session .session-top { background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root[data-keep-outlines] #session .session-top { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+:root[data-no-backgrounds] .warmup-sets tbody td { background: transparent; }
+:root[data-keep-outlines] #session .session-heading :not(.icon-btn):not(:focus-visible) { outline: 0; }
