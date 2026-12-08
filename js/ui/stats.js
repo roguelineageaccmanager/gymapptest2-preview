@@ -68,15 +68,6 @@ function statsPanel(tab) {
   return yourRankPanel(stats, { workouts: totals(state.logs, '').workouts, allRankUps: showAllRankUps });
 }
 
-function renderIntermediateStats(button) {
-  const panel = document.createElement('div');
-  panel.dataset.statsPanel = button.dataset.statsTab;
-  render(panel, statsPanel(panel.dataset.statsPanel));
-  if (panel.dataset.statsPanel === 'calendar') paintCalendar(panel);
-  else paintStrength(panel, { animate: false });
-  return panel;
-}
-
 export function renderStats() {
   // An ownership question in another window must not remove a focused field.
   // Reset account-specific views only once that sign-in is confirmed (or on logout).
@@ -127,7 +118,7 @@ export function initStats() {
   on(page, 'input', '#strengthSearch', (event, input) => { liftQuery = input.value; render($('strengthExerciseResults'), exerciseRankingList(statsData(), liftQuery)); paintStrength($('strengthExerciseResults')); });
   on(page, 'click', '[data-stats-tab]', (event, button) => {
     if (button.dataset.statsTab === 'calendar') window.scrollTo(0, 0);
-    switchSectionTab(button, () => { statsTab = button.dataset.statsTab; renderStats(); }, 'stats-panel', renderIntermediateStats);
+    switchSectionTab(button, () => { statsTab = button.dataset.statsTab; renderStats(); }, 'stats-panel');
     onStatsShown();
   });
   document.addEventListener('visibilitychange', () => {

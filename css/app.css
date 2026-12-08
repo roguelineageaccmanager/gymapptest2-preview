@@ -4129,3 +4129,65 @@ html:root body #toast[data-tone="error"] .toast-symbol::before { content: "!"; f
 html:root body #toast .toast-message { padding-right: 6px; }
 html:root body #toast .toast-action, html:root body #toast-stack .toast-ghost .toast-action { min-height: 34px; padding: 0 14px; border: 0; border-radius: 11px; font-size: 13px; font-weight: 800; background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
 html:root body #toast.show { transform: translate(-50%, 0); }
+/* Compact UI (5.3): smaller headings, tighter cards, shorter rows and buttons.
+   Tap targets stay at least 40px tall. */
+html:root body h1 { font-size: 26px; }
+html:root body .top { padding-block: 6px 4px; }
+html:root body .card { padding: 14px; margin-bottom: 10px; }
+html:root body .section-title { margin: 18px 2px 8px; }
+html:root body .btn { min-height: 42px; font-size: 14px; }
+html:root body .btn-sm { min-height: 34px; }
+html:root body .input { min-height: 42px; padding-block: 8px; }
+html:root body .section-tabs.app-section-tabs { padding: 3px; }
+html:root body .section-tabs.app-section-tabs button { min-height: 38px; padding-block: 4px; }
+/* Today */
+html:root body #page-today .week { padding-block: 4px; }
+html:root body #page-today .hero-card { padding: 14px; }
+html:root body #page-today .ready-list li { padding-block: 5px; }
+html:root body #page-today .fuel-item { padding: 8px 12px; }
+html:root body #page-today .up-row { min-height: 40px; padding-block: 4px; }
+/* Plan */
+html:root body #page-plan .row-btn { min-height: 42px; padding-block: 4px; }
+html:root body #page-plan .routine-list .routine { min-height: 52px; padding-block: 10px; }
+html:root body #page-plan .plan-rest .routine { min-height: 52px; padding-block: 10px; }
+html:root body #page-plan .plan-deload { padding: 10px 14px; }
+html:root body #page-plan .plan-routines-heading { gap: 8px; }
+/* Stats */
+html:root body #page-stats .strength-hero { padding: 12px 14px; }
+html:root body #page-stats .bodygraph-figures { padding-block: 4px 6px; }
+html:root body #page-stats .rank-calculator-launch { padding: 12px 14px; }
+/* Meals */
+html:root body #page-diet .meal-card { padding: 10px 14px; }
+html:root body #page-diet .meal-card .card-head { min-height: 40px; }
+html:root body #page-diet .water-quick .btn, html:root body #page-diet .water-quick button { min-height: 38px; }
+html:root body #page-diet .diet-energy, html:root body #page-diet .water-log { padding: 10px 14px; }
+/* Lists inside sheets: the profile split and similar routine lists get room between cards. */
+html:root body .profile-workouts .routine-list { gap: 8px; }
+html:root body .profile-workouts .routine { min-height: 58px; padding: 10px 14px; }
+html:root body .sheet .routine-list .routine:not(:last-child) { border-bottom: 0; }
+/* A second, fainter star layer in sheets so the field matches the page. */
+:root[data-star-background] .sheet::after {
+  content: ''; position: absolute; inset: -281px 0 0 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 61px 73px, var(--star) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 211px 29px, var(--star) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 149px 231px, var(--star) 0 .9px, transparent 1.5px),
+    radial-gradient(circle at 17px 247px, var(--star) 0 .7px, transparent 1.3px);
+  background-size: 263px 281px; background-position: 31px 47px; background-repeat: repeat; opacity: .4;
+}
+html:root[data-star-background] .sheet::before { opacity: .65; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-star-background] .sheet::after { animation: star-fall-b 52s linear infinite, star-twinkle 9s ease-in-out -4s infinite alternate; }
+}
+/* Performance (5.3): no live blur over moving stars. A blur over an animated
+   background is redrawn every frame, which made sheets and the Stats tab lag on phones. */
+html:root body .sheet-backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(0, 0, 0, .72) !important; }
+html:root body .sheet-backdrop .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:root[data-star-background] body .sheet-backdrop .sheet { background: color-mix(in srgb, var(--surface) 86%, #000 9%) !important; }
+/* The page's stars stop while a sheet covers it; the sheet has its own. */
+html:root.sheet-open[data-star-background] body::before,
+html:root.sheet-open[data-star-background] body::after,
+html:root.sheet-open[data-star-background] body #page-stats .rank-in-view::before,
+html:root.sheet-open[data-star-background] body #page-stats .rank-in-view::after { animation-play-state: paused !important; }
+/* A hidden toast keeps no blur layer. */
+html:root body #toast:not(.show) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }

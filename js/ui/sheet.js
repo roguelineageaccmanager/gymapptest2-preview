@@ -66,6 +66,7 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
       const resolveClosed = () => settleHistory && value != null ? Promise.resolve(historyClosed).then(resolveValue) : resolveValue();
       backdrop.classList.remove('open');
       backdrop.classList.add('closing');
+      document.documentElement.classList.toggle('sheet-open', open.length > 0);
       // The exit animation is visual only; dismissed choices must stop being
       // interactive/exposed even when another picker opens immediately.
       backdrop.inert = true;
@@ -126,6 +127,7 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (done) return;
       backdrop.classList.add('open');
+      document.documentElement.classList.add('sheet-open');
       if (open.at(-1) === entry) (sheet.querySelector('[autofocus]') || sheet).focus({ preventScroll: true });
     }));
   });

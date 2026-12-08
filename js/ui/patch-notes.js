@@ -9,6 +9,9 @@ export function showPatchNotes() {
       <li>Announcements moved to the megaphone at the top of Friends.</li>
       <li>Friends are sorted by strength rank, and a green dot shows who trained today.</li>
       <li>Invite a friend to a gym date straight from their profile.</li>
+      <li>Stats tabs switch much faster, and exercise details open and scroll smoothly.</li>
+      <li>A more compact layout: smaller headings, tighter cards and shorter rows.</li>
+      <li>The toast is a small glass card, and with stars on, glass surfaces let the stars through.</li>
       <li>Pull down at the top of Friends to refresh.</li>
       <li>Settings is sorted into groups: Account, Customization, Training, Privacy and notifications, Backup and About.</li>
       <li>Gym date comments have a limit so nobody can flood a date.</li>
