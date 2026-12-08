@@ -1,7 +1,7 @@
 // Platform glue: Android back button, Android release links, the web update check,
 // the "get the app" banner and the offline service worker.
 import { $, toast, toastLater, scriptURL } from './core/dom.js';
-import { emit } from './core/store.js';
+import { emit, listen, read, KEYS } from './core/store.js';
 import { handleNativeBack } from './core/router.js';
 import { APP_VERSION } from './version.js';
 import { isNewer, parseRelease, releaseIsNewer } from './domain/release.js';
@@ -34,10 +34,12 @@ export async function installLatestUpdate() {
   if (offer) await offer.apply();
 }
 // Found in the background it waits behind an Undo or an error; asked for, it answers at once.
+// No update pill during a workout: installing restarts the app mid-set. It appears once the workout ends.
+const workoutRunning = () => { const a = read(KEYS.active, null); return !!a && typeof a === 'object'; };
 const announceOffer = () => {
   const banner = $('updateBanner');
   if (!banner) return;
-  banner.hidden = false;
+  banner.hidden = workoutRunning();
   // Tapping the pill installs the update right away; Settings still lists it.
   banner.onclick = async () => {
     if (banner.dataset.busy) return;
@@ -135,6 +137,7 @@ export function initNative() {
   if (App && App.addListener) App.addListener('backButton', () => handleNativeBack(() => App.exitApp && App.exitApp()));
 
   const check = (manual) => (native ? checkApk(manual) : checkWeb(manual));
+  listen('gym:active-changed', () => { const banner = $('updateBanner'); if (offer && banner) banner.hidden = workoutRunning(); });
   window.addEventListener('gym:check-update', (e) => check(!!(e.detail && e.detail.manual)));
   setTimeout(() => check(false), 3000);
   if (!native) setInterval(() => check(false), 30 * 60 * 1000);

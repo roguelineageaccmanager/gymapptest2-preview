@@ -4279,3 +4279,7 @@ html:root[data-no-backgrounds][data-keep-outlines] body :is(
   .member-profile .profile-stats > div, .equip-tag, .setup-sheet .setup-version small
 ) { outline: 1px solid var(--keep-outline) !important; outline-offset: -1px; }
 html:root[data-no-backgrounds] body #session #sessionList .check input:not(:checked) + span { background: transparent; }
+/* The workout header, rest bar and footer reach 6px past the cards on each side, so their
+   outlines never sit on top of the card edges. Still centered. */
+html:root body #session .session-top { margin-inline: max(6px, calc((100% - 620px) / 2)); }
+html:root body #session .session-dock > :is(.session-footer, .rest-bar) { margin-inline: -6px; width: auto !important; max-width: none; justify-self: stretch; }
