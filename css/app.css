@@ -4196,3 +4196,36 @@ html:root body #page-today .hero-card.rest, html:root body .card.hero-card.rest 
 /* Workout editor exercise rows keep room for the name and details. */
 html:root body #page-plan .plan-exercise-open { padding-block: 10px; }
 html:root body #page-plan .plan-exercise-open .row-main small { margin-top: 3px; }
+/* One glass for the workout header, the Start button and the bottom nav (5.3):
+   the header's light tint and thin outline, no gradient or shadow. With stars on,
+   each surface carries its own falling star layer above the blur, so the stars
+   read straight through the glass. */
+html:root[data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain, .bottom-nav) {
+  background-color: color-mix(in srgb, var(--text) 7%, transparent) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 17%, transparent)) !important;
+  outline-offset: -1px;
+  -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important;
+}
+html:root[data-glass-surfaces][data-glass-surfaces] body #session .session-footer { background: transparent !important; background-image: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+html:root[data-glass-surfaces][data-glass-surfaces] body #session #sessionMain { border-radius: 22px; color: var(--text); }
+html:root[data-glass-surfaces][data-glass-surfaces] body #session #sessionMain:disabled { opacity: 1; color: color-mix(in srgb, var(--text) 55%, transparent); }
+html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain) { position: relative; }
+html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain, .bottom-nav) { isolation: isolate; overflow: hidden; }
+html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain, .bottom-nav)::after {
+  content: ''; position: absolute; inset: -211px 0 0 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background-image:
+    radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 131px 17px, var(--star) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 87px 152px, var(--star) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 168px 109px, var(--star) 0 .7px, transparent 1.3px),
+    radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 61px 73px, var(--star) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 149px 200px, var(--star) 0 .9px, transparent 1.5px);
+  background-size: 197px 211px; background-repeat: repeat; opacity: .6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain, .bottom-nav)::after { animation: star-fall-a 38s linear infinite, star-twinkle 6.5s ease-in-out infinite alternate; }
+}
