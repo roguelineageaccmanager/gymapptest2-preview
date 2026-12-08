@@ -8,6 +8,7 @@ import { initAccount, onAccountSwitch, account, answeredElsewhere, refreshCalend
 import { renderToday, initToday } from './ui/today.js';
 import { renderPlan, initPlan, onPlanUpdated, leavePlan, onPlanShown } from './ui/plan.js';
 import { initRotation } from './ui/rotation.js';
+import { initWeekPlan } from './ui/week-plan.js';
 import { initCalendar } from './ui/calendar.js';
 import { renderDiet, initDiet } from './ui/diet.js';
 import { renderStats, initStats, onStatsShown } from './ui/stats.js';
@@ -51,6 +52,7 @@ initDiet();
 initSharedMeals();
 initPlan();
 initRotation();
+initWeekPlan();
 initSharing();
 initCalendar();
 initStats();

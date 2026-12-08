@@ -5,6 +5,7 @@ import { read, write, listen } from '../core/store.js';
 import { state } from '../state.js';
 import { account } from '../cloud/sync.js';
 import { needsAttachment } from '../domain/attachments.js';
+import { weekDayUnset } from '../domain/week-plan.js';
 
 const DAYS = [0, 1, 2, 3, 4, 5, 6];
 const restKey = () => 'restDays:' + (account.user?.id || 'guest');
@@ -22,7 +23,9 @@ function restDays() {
 }
 
 /** True when nothing (not even Rest) has been chosen for this weekday. */
-export const dayUnset = i => state.settings?.rotation?.on !== true && !state.schedule?.[i] && !restDays().includes(i);
+export const dayUnset = i => (state.settings?.weekPlan?.on === true
+  ? weekDayUnset(state.settings.weekPlan, i, state.workouts)
+  : state.settings?.rotation?.on !== true && !state.schedule?.[i] && !restDays().includes(i));
 
 /** Remembers the choice for a weekday: Rest (true) or a workout (false). */
 export function setRestDay(i, rest) {
@@ -63,6 +66,6 @@ let wired = false;
 export function initPlanAttention() {
   if (wired) return;
   wired = true;
-  for (const name of ['gym:plan-updated', 'gym:plan-changed', 'gym:account']) listen(name, paintPlanDot);
+  for (const name of ['gym:plan-updated', 'gym:plan-changed', 'gym:account', 'gym:settings-changed']) listen(name, paintPlanDot);
   paintPlanDot();
 }

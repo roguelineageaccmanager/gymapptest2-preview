@@ -3,7 +3,7 @@
 // "Install update" in Settings (the page sends 'skip-waiting').
 const VERSION = '5.3.1';
 // Hash of the cached files (tools/sw-hash.mjs), so every change re-caches.
-const BUILD = '852e30298ac7-p6550e0';
+const BUILD = 'bdc277deb096-p6550e0';
 const CACHE = 'tracker-' + VERSION + '-' + BUILD;
 // Chat push delivery is retired in this client.
 
@@ -72,6 +72,7 @@ const FILES = [
   'js/domain/theme.js',
   'js/domain/settings.js',
   'js/domain/rotation.js',
+  'js/domain/week-plan.js',
   'js/domain/appearance.js',
   'js/domain/weights.js',
   'js/domain/stats-insights.js',
@@ -122,6 +123,7 @@ const FILES = [
   'js/ui/seg-tabs.js',
   'js/ui/plan-attention.js',
   'js/ui/rotation.js',
+  'js/ui/week-plan.js',
   'js/ui/friend-meals.js',
   'js/cloud/shared-meals.js',
   'js/ui/owner-tools.js',
