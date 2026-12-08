@@ -4200,7 +4200,7 @@ html:root body #page-plan .plan-exercise-open .row-main small { margin-top: 3px;
    the header's light tint and thin outline, no gradient or shadow. With stars on,
    each surface carries its own falling star layer above the blur, so the stars
    read straight through the glass. */
-html:root[data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain, .bottom-nav) {
+html:root[data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain, .bottom-nav, #activeBar .active-btn) {
   background-color: color-mix(in srgb, var(--text) 7%, transparent) !important;
   background-image: none !important;
   box-shadow: none !important;
@@ -4286,3 +4286,6 @@ html:root body #session .session-dock > :is(.session-footer, .rest-bar) { margin
 /* The running-workout bar and the bottom nav reach 6px past the page cards on each side,
    like the workout header, so their outlines never sit on the card edges. */
 html:root body :is(#activeBar, .bottom-nav) { inset-inline: max(calc(var(--float-gutter) - 6px), 2px); max-width: 472px; }
+/* Friend profile calendar: rows as tall as the day cells, no extra gap between weeks. */
+html:root body .member-profile .friend-month-grid { grid-auto-rows: 38px; grid-template-rows: none; row-gap: 6px; align-content: start; }
+html:root body .cal-cell.empty { outline: 0 !important; border-color: transparent !important; background: transparent !important; box-shadow: none !important; }

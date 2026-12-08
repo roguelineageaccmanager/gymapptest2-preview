@@ -26,6 +26,9 @@ const modelsFor = mode => [...new Set([env('GEMINI_MODEL'), ...(mode === 'meal' 
 // The whole answer within 25 s, and no single try longer than 12 s: a model that is
 // slow under load is skipped instead of making the person wait.
 const TOTAL_MS = 25000, TRY_MS = 12000;
+// Meal photos: the full model can stall under load. If it has not answered after
+// HEDGE_MS, the lite model starts too and the first good answer wins.
+const HEDGE_MS = 6000, MEAL_TRY_MS = 20000;
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
@@ -105,8 +108,51 @@ async function ask(model, mode, media, image, note, context, schema = true, time
 // The JSON object in the answer, even if the model wrapped it in a code fence.
 const parse = text => { try { return JSON.parse(text); } catch { const m = /\{[\s\S]*\}/.exec(text); return m ? JSON.parse(m[0]) : null; } };
 
+// One model, with the schema and (if the request is rejected) without it.
+async function tryModel(model, mode, media, image, note, context, deadline, tried, cap = TRY_MS) {
+  for (const schema of [true, false]) {
+    const left = deadline - Date.now();
+    if (left < 3000) return null;
+    const started = Date.now();
+    const r = await ask(model, mode, media, image, note, context, schema, Math.min(cap, left));
+    if (r.ok) {
+      const result = parse(r.text);
+      if (result) return { result, model };
+      tried.push({ model, schema, status: 'bad_json' });
+      continue;
+    }
+    tried.push({ model, schema, status: r.status, ms: Date.now() - started, error: r.error.slice(0, 200) });
+    if (r.status !== 400) return null;
+  }
+  return null;
+}
+
+// Meal photos: full model first; the lite model joins after HEDGE_MS. First good answer wins,
+// and if both fail the remaining models are tried in turn.
+async function analyzeMeal(media, image, note, context) {
+  const tried = [], deadline = Date.now() + TOTAL_MS;
+  const [first, second, ...rest] = modelsFor('meal');
+  const lite = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest'].find(m => m !== first) || second;
+  const run = model => tryModel(model, 'meal', media, image, note, context, deadline, tried, MEAL_TRY_MS);
+  let done = false;
+  const main = run(first);
+  const hedge = new Promise(resolve => setTimeout(resolve, HEDGE_MS)).then(() => done ? null : run(lite));
+  const win = await new Promise(resolve => {
+    let pending = 2;
+    const settle = r => { if (r) { done = true; resolve(r); } else if (--pending === 0) { done = true; resolve(null); } };
+    main.then(settle, () => settle(null)); hedge.then(settle, () => settle(null));
+  });
+  if (win) return { ...win, tried };
+  for (const model of [second, ...rest].filter(m => m && m !== lite)) {
+    const r = await run(model);
+    if (r) return { ...r, tried };
+  }
+  return { result: null, tried: [...tried, { status: 'timeout' }] };
+}
+
 // Every model in turn; a model that rejects the schema is asked again without it.
 async function analyze(mode, media, image, note, context) {
+  if (mode === 'meal') return analyzeMeal(media, image, note, context);
   const tried = [], deadline = Date.now() + TOTAL_MS;
   for (const model of modelsFor(mode)) {
     for (const schema of [true, false]) {
