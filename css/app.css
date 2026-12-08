@@ -4283,3 +4283,6 @@ html:root[data-no-backgrounds] body #session #sessionList .check input:not(:chec
    outlines never sit on top of the card edges. Still centered. */
 html:root body #session .session-top { margin-inline: max(6px, calc((100% - 620px) / 2)); }
 html:root body #session .session-dock > :is(.session-footer, .rest-bar) { margin-inline: -6px; width: auto !important; max-width: none; justify-self: stretch; }
+/* The running-workout bar and the bottom nav reach 6px past the page cards on each side,
+   like the workout header, so their outlines never sit on the card edges. */
+html:root body :is(#activeBar, .bottom-nav) { inset-inline: max(calc(var(--float-gutter) - 6px), 2px); max-width: 472px; }
