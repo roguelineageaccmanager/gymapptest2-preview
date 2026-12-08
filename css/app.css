@@ -3984,3 +3984,17 @@ html:has(.coach) body::before, html:has(.coach) body::after { animation-play-sta
 .coach::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, .6); }
 /* Workout: exercise cards keep a light glass card in clear mode, like the workout header. */
 :root[data-no-backgrounds] #session .ex-card { background-color: color-mix(in srgb, var(--surface) 55%, transparent) !important; }
+/* Clear backgrounds (Dec 2026 follow-up): a lighter bottom bar, a glass tour card, and a
+   workout footer whose Start button stays readable. */
+@media not (prefers-reduced-transparency: reduce) {
+  :root[data-no-backgrounds]:not([data-nav-solid]) :is(.bottom-nav, .preview-nav) { background: color-mix(in srgb, var(--text) calc(var(--nav-tint) * .45), transparent); }
+}
+:root[data-keep-outlines]:not([data-nav-solid]) .bottom-nav { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+:root[data-no-backgrounds] .coach-card { background: color-mix(in srgb, var(--surface) 62%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 14px 40px #0008; }
+:root[data-no-backgrounds] .coach-card::before { background: color-mix(in srgb, var(--surface) 62%, transparent); }
+:root[data-keep-outlines] .coach-card, :root[data-keep-outlines] .coach-card::before { border-color: var(--keep-outline); }
+:root[data-keep-outlines] .coach-card .btn:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; background: transparent; color: var(--text); }
+html:root[data-no-backgrounds] #session .session-footer { background: color-mix(in srgb, var(--bg) 45%, transparent) !important; border-color: transparent; box-shadow: none !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html:root[data-no-backgrounds]:not([data-keep-outlines]) #session #sessionMain { background: var(--selected-bg, var(--accent)) !important; color: var(--selected-ink, var(--accent-ink, #fff)) !important; }
+html:root[data-keep-outlines] #session #sessionMain { background: transparent !important; color: var(--text) !important; outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+:root[data-no-backgrounds] .warmup-sets tbody td { background: color-mix(in srgb, var(--text) 4%, transparent); }
