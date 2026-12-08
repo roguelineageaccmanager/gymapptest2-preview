@@ -1,9 +1,9 @@
 // Offline support for the web version: the app shell is cached per version.
 // A new version installs in the background and takes over when the user taps
 // "Install update" in Settings (the page sends 'skip-waiting').
-const VERSION = '5.3.0';
+const VERSION = '5.3.1';
 // Hash of the cached files (tools/sw-hash.mjs), so every change re-caches.
-const BUILD = 'b25dcb373088-p6550e0';
+const BUILD = '852e30298ac7-p6550e0';
 const CACHE = 'tracker-' + VERSION + '-' + BUILD;
 // Chat push delivery is retired in this client.
 
@@ -71,6 +71,7 @@ const FILES = [
   'js/audio/rest_bell.wav',
   'js/domain/theme.js',
   'js/domain/settings.js',
+  'js/domain/rotation.js',
   'js/domain/appearance.js',
   'js/domain/weights.js',
   'js/domain/stats-insights.js',
@@ -120,6 +121,7 @@ const FILES = [
   'js/ui/tutorial.js',
   'js/ui/seg-tabs.js',
   'js/ui/plan-attention.js',
+  'js/ui/rotation.js',
   'js/ui/friend-meals.js',
   'js/cloud/shared-meals.js',
   'js/ui/owner-tools.js',

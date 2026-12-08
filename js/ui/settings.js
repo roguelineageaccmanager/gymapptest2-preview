@@ -25,7 +25,7 @@ import { icons, navIcons } from './icons.js';
 import { APP_VERSION } from '../version.js';
 import { PRESETS, sanitizeTheme, themeColors, inkFor } from '../domain/theme.js';
 import { applyTheme, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces, glassWithoutBackgrounds } from './theme.js';
-import { storeUpdateLink, updateOffer, installLatestUpdate } from '../native.js';
+import { storeUpdateLink, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
 import { openTutorial } from './tutorial.js';
@@ -420,6 +420,7 @@ export function renderSettings() {
     ${foodBackupControls()}
     <h2 class="settings-group-title" data-key="group-about">About</h2>
     <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${storeUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${storeUpdateLink().url}" target="_blank" rel="noopener">${storeUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div></div>
+    ${isNativeApp() ? '' : html`<div class="notice update-notice install-apk-notice" data-key="install-apk"><div class="update-row"><span class="install-apk-copy"><b>Android app</b><small class="muted">Install Gym Tracker on an Android phone. It updates itself.</small></span><a class="btn btn-primary btn-sm" data-install-apk href="${APK_URL}" rel="noopener">Install APK</a></div></div>`}
     <button type="button" class="btn btn-soft btn-block" data-patch-notes data-key="patch-notes">Patch notes ${icons.chevron}</button>
     <button type="button" class="btn btn-ghost btn-block" data-show-tutorial data-key="tutorial">Show the app tour</button>`);
   // Color dots as they are shown in this theme (set through the CSS object model; inline styles are blocked).

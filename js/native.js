@@ -7,7 +7,7 @@ import { APP_VERSION } from './version.js';
 import { isNewer, parseRelease, releaseIsNewer } from './domain/release.js';
 
 const APK_REPO = 'roguelineageaccmanager/gymapptest2';
-const APK_URL = `https://github.com/${APK_REPO}/releases/download/latest/rat-tracker.apk`;
+export const APK_URL = `https://github.com/${APK_REPO}/releases/download/latest/rat-tracker.apk`;
 const playBuild = document.querySelector('meta[name=android-distribution]')?.content === 'play';
 export const androidUpdateLink = () => isNativeApp() ? (playBuild
   ? {title:'Open Google Play', url:'https://play.google.com/store/apps/details?id=com.roguelineage.rattracker'}
