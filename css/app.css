@@ -4064,3 +4064,17 @@ html:root .confirmation-sheet .sheet-actions { padding-top: 22px; }
 html:root .confirmation-sheet .sheet-actions .btn-ghost { background: color-mix(in srgb, var(--text) 7%, transparent); }
 html:root .confirmation-danger .sheet-actions .btn-danger { background: var(--danger) !important; color: #fff !important; border-color: transparent !important; outline: 0 !important; }
 :root[data-keep-outlines] .confirmation-sheet .sheet-actions .btn-ghost:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; background: transparent; }
+/* Exercise picker: search with an icon, rows as tidy list items with equipment tags. */
+.quick-exercise-sheet .picker-search { position: relative; }
+.quick-exercise-sheet .picker-search > svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); pointer-events: none; fill: none; stroke: currentColor; stroke-width: 2; }
+.quick-exercise-sheet .picker-search .input { padding-left: 42px; min-height: 48px; border-radius: 14px; }
+.quick-exercise-sheet [data-quick-results] { gap: 0; }
+.quick-exercise-sheet [data-quick-results] .row-btn { display: flex; align-items: center; gap: 10px; padding: 12px 4px; border-radius: 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent); background: transparent; }
+.quick-exercise-sheet [data-quick-results] .row-btn:last-of-type { border-bottom: 0; }
+.quick-exercise-sheet [data-quick-results] .row-main { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.quick-exercise-sheet [data-quick-results] .chev { color: var(--muted); flex: none; }
+.equip-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.equip-tag { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--text) 7%, transparent); white-space: nowrap; }
+.equip-tag.more { color: var(--text); }
+:root[data-keep-outlines] .quick-exercise-sheet [data-quick-results] .row-btn:not(:focus-visible) { outline: 0; }
+.quick-exercise-sheet .picks-count { margin: 12px 4px 2px; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 700; }

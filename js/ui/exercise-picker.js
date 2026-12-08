@@ -1,4 +1,5 @@
 import {state} from '../state.js';
+import { icons } from './icons.js';
 import {ATTACHMENTS,attachmentOptions} from '../domain/attachments.js';
 import {exerciseId,exerciseDisplayName,matchesExerciseName} from '../domain/exercises.js';
 import {exerciseFamily,sideLabel,variantAlreadyIn} from '../domain/exercise-families.js';
@@ -46,7 +47,9 @@ export function recentExerciseEntries(lastUsed) {
 export function pickWorkoutExercise(exercises, lastUsed) {
   const allowed = entry => canAddExercise(entry) && !variantAlreadyIn(exercises, entry);
   const button = (entry, label, description, exact = false) => html`<button type="button" class="row row-btn" data-quick-pick="${entry.name}"${exact ? html` data-quick-exact` : ''}>
-    <span class="row-main"><b>${label}</b><small>${description}</small></span></button>`;
+    <span class="row-main"><b>${label}</b><small class="equip-tags">${tags(description)}</small></span><span class="chev" aria-hidden="true">${icons.chevron}</span></button>`;
+  // Equipment as small tags: the first three, then "+N more".
+  const tags = list => { const all = [].concat(list).filter(Boolean).sort((a, b) => (a === 'Other equipment') - (b === 'Other equipment')); return html`${all.slice(0, 3).map(t => html`<span class="equip-tag">${t}</span>`)}${all.length > 3 ? html`<span class="equip-tag more">+${all.length - 3}</span>` : ''}`; };
   const pageSize = 24;
   let limit = pageSize;
   const options = query => {
@@ -57,12 +60,12 @@ export function pickWorkoutExercise(exercises, lastUsed) {
       <p class="picks-count muted small" role="status">${matches.length} movements</p>
       ${results.length ? results.map(entry => matchesExerciseName(entry.name,query)
         ? button(entry, exerciseDisplayName(entry.name), equipmentLabel(entry.equipment))
-        : button(entry, entry.displayName, equipmentOptions(entry.movement).map(value=>equipmentLabel(value,entry.movement)).join(' / '))) : html`<p class="muted">No matching exercises.</p>`}
+        : button(entry, entry.displayName, equipmentOptions(entry.movement).map(value=>equipmentLabel(value,entry.movement)))) : html`<p class="muted">No matching exercises.</p>`}
       ${matches.length > limit ? html`<button type="button" class="btn btn-soft library-more" data-quick-more>Show ${Math.min(pageSize, matches.length - limit)} more</button>` : ''}`;
   };
   return openSheet({
     title: 'Add exercise', className: 'quick-exercise-sheet', settleHistory: true,
-    body: html`<label class="field"><span>Search exercises</span><input class="input" type="search" autocomplete="off"></label><div class="list" data-quick-results>${options('')}</div>`,
+    body: html`<label class="field picker-search"><span class="sr-only">Search exercises</span>${icons.search}<input class="input" type="search" autocomplete="off" placeholder="Search exercises"></label><div class="list" data-quick-results>${options('')}</div>`,
     onMount(sheet, close) {
       const search = sheet.querySelector('input'), results = sheet.querySelector('[data-quick-results]');
       search.addEventListener('input', () => {
