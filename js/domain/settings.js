@@ -3,9 +3,10 @@ import { restSound } from './rest-sounds.js';
 // Account preferences, with per-setting edit times so devices merge independently.
 import { sanitizeTheme, isHex } from './theme.js';
 import { cleanThemePresets, cleanAppearance } from './appearance.js';
+import { cleanRotation } from './rotation.js';
 
 const COLORS = ['wallpaperMiddle', 'wallpaperEnd', 'updateColor', 'backgroundColor', 'surfaceColor', 'textColor', 'borderColor', 'buttonTextColor', 'buttonColor', 'selectedColor', 'selectedTextColor', 'inputColor', 'badgeColor', 'streakColor', 'navColor', 'navTextColor', 'bodyColor'];
-export const SETTING_KEYS = ['autoWarmup', 'weighInReminder', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises'];
+export const SETTING_KEYS = ['autoWarmup', 'weighInReminder', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation'];
 export const DEFAULT_NAV_OPACITY = 91;
 export const MIN_NAV_OPACITY = 75;
 const validNavOpacity = value => Number.isInteger(value) && value >= MIN_NAV_OPACITY && value <= 100;
@@ -31,6 +32,8 @@ export function cleanSettings(input) {
   if (typeof input.chatNotifications === 'boolean') out.chatNotifications = input.chatNotifications;
   if (typeof input.restTimers === 'boolean') out.restTimers = input.restTimers;
   if (typeof input.deloadWeek === 'boolean') out.deloadWeek = input.deloadWeek;
+  const rotation = cleanRotation(input.rotation);
+  if (rotation) out.rotation = rotation;
   if (typeof input.clearBadgeBackgrounds === 'boolean') out.clearBadgeBackgrounds = input.clearBadgeBackgrounds;
   // Experimental glass extras (only used with glass surfaces and clear backgrounds).
   for (const key of ['keepOutlines', 'starBackground']) if (typeof input[key] === 'boolean') out[key] = input[key];

@@ -22,7 +22,7 @@ function restDays() {
 }
 
 /** True when nothing (not even Rest) has been chosen for this weekday. */
-export const dayUnset = i => !state.schedule?.[i] && !restDays().includes(i);
+export const dayUnset = i => state.settings?.rotation?.on !== true && !state.schedule?.[i] && !restDays().includes(i);
 
 /** Remembers the choice for a weekday: Rest (true) or a workout (false). */
 export function setRestDay(i, rest) {

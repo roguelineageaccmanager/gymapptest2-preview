@@ -6,7 +6,8 @@ import { registerPage, initNav, go, refresh, currentPage, TABS } from './core/ro
 import { loadState, state } from './state.js';
 import { initAccount, onAccountSwitch, account, answeredElsewhere, refreshCalendarData } from './cloud/sync.js';
 import { renderToday, initToday } from './ui/today.js';
-import { renderPlan, initPlan, onPlanUpdated, leavePlan, onPlanShown } from './ui/plan.js';
+import { renderPlan, initPlan, onPlanUpdated, leavePlan, onPlanShown } from './ui/plan.js';
+import { initRotation } from './ui/rotation.js';
 import { initCalendar } from './ui/calendar.js';
 import { renderDiet, initDiet } from './ui/diet.js';
 import { renderStats, initStats, onStatsShown } from './ui/stats.js';
@@ -49,6 +50,7 @@ initToday();
 initDiet();
 initSharedMeals();
 initPlan();
+initRotation();
 initSharing();
 initCalendar();
 initStats();

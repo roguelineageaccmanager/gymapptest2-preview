@@ -183,7 +183,7 @@ h1 { font: 800 32px/1.05 var(--display); letter-spacing: -0.02em; }
 .banner-note { font-size: 13px; color: var(--muted); background: var(--surface-2); border-radius: var(--r-md); padding: 10px 12px; margin-bottom: 12px; }
 
 /* ---------- buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: var(--r-md); border: 1px solid transparent; font-weight: 700; font-size: 15px; transition: transform .1s ease, background .15s ease, opacity .15s ease; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--r-md); border: 1px solid transparent; font-weight: 700; font-size: 15px; transition: transform .1s ease, background .15s ease, opacity .15s ease; text-decoration: none; }
 
 .btn:disabled { opacity: .45; }
 .btn-primary { background: var(--control-bg, var(--surface)); color: var(--button-text, var(--control-ink, var(--text))); border-color: var(--line); }
@@ -4135,11 +4135,9 @@ html:root body #toast.show { transform: translate(-50%, 0); }
 :where(html:root body) .top { padding-block: 6px 4px; }
 :where(html:root body) .card { padding: 14px; margin-bottom: 10px; }
 :where(html:root body) .section-title { margin: 18px 2px 8px; }
-:where(html:root body) .btn { min-height: 42px; font-size: 14px; }
-:where(html:root body) .btn-sm { min-height: 34px; }
-:where(html:root body) .input { min-height: 42px; padding-block: 8px; }
+:where(html:root body) .input { min-height: 44px; padding-block: 8px; }
 html:root body .section-tabs.app-section-tabs { padding: 3px; }
-html:root body .section-tabs.app-section-tabs button { min-height: 38px; padding-block: 4px; }
+html:root body .section-tabs.app-section-tabs button { min-height: 44px; padding-block: 4px; }
 /* Today */
 html:root body #page-today .week { padding-block: 4px; }
 html:root body #page-today .hero-card { padding: 14px; }
@@ -4159,7 +4157,6 @@ html:root body #page-stats .rank-calculator-launch { padding: 12px 14px; }
 /* Meals */
 html:root body #page-diet .meal-card { padding: 10px 14px; }
 html:root body #page-diet .meal-card .card-head { min-height: 40px; }
-html:root body #page-diet .water-quick .btn, html:root body #page-diet .water-quick button { min-height: 38px; }
 html:root body #page-diet .diet-energy, html:root body #page-diet .water-log { padding: 10px 14px; }
 /* Lists inside sheets: the profile split and similar routine lists get room between cards. */
 html:root body .profile-workouts .routine-list { gap: 8px; }
@@ -4235,7 +4232,7 @@ html:root body .update-banner:not([hidden]) { z-index: 210; }
 #session, #session * { scrollbar-width: none; }
 #session::-webkit-scrollbar, #session *::-webkit-scrollbar { display: none; width: 0; height: 0; }
 /* Set checkmarks (5.3): a soft ring when open, a filled circle with a bold tick when done. */
-html:root body #session #sessionList .check span { width: 28px; height: 28px; border: 1.5px solid color-mix(in srgb, var(--text) 32%, transparent); background: color-mix(in srgb, var(--text) 4%, transparent); color: transparent; transition: background .18s ease, border-color .18s ease, transform .18s var(--ease, ease); }
+html:root body #session #sessionList .check span { width: 28px; height: 28px; border: 2px solid color-mix(in srgb, var(--text) 32%, transparent); background: transparent; color: transparent; transition: background .18s ease, border-color .18s ease, transform .18s var(--ease, ease); }
 html:root body #session #sessionList .check:hover span { border-color: color-mix(in srgb, var(--text) 55%, transparent); }
 html:root body #session #sessionList .check input:checked + span { background: var(--selected-bg, var(--accent)) !important; border-color: transparent !important; color: var(--selected-ink, var(--accent-ink, #111)) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--selected-bg, var(--accent)) 18%, transparent); }
 html:root body #session #sessionList .check input:disabled + span { opacity: .45; }
@@ -4289,3 +4286,29 @@ html:root body :is(#activeBar, .bottom-nav) { inset-inline: max(calc(var(--float
 /* Friend profile calendar: rows as tall as the day cells, no extra gap between weeks. */
 html:root body .member-profile .friend-month-grid { grid-auto-rows: 38px; grid-template-rows: none; row-gap: 6px; align-content: start; }
 html:root body .cal-cell.empty { outline: 0 !important; border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
+/* Rotation plans (5.3.1): Weekdays / Rotation switch, the cycle as numbered steps, and its editor. */
+html:root body .plan-week-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 2px 8px; }
+html:root body .plan-week-heading .section-title { margin: 0; }
+html:root body .plan-mode { flex: none; margin: 0; padding: 3px; gap: 2px; }
+html:root body .plan-mode button { min-height: 36px; padding: 0 12px; font-size: 13px; box-shadow: none; }
+html:root body .plan-mode button[aria-pressed="true"] { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #111)); }
+html:root body .plan-rotation { display: grid; gap: 10px; }
+html:root body .plan-rotation .hint { margin: 0; font-size: 12px; color: var(--muted); }
+.rotation-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rotation-steps li { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 4px; border-radius: 999px; font-size: 13px; font-weight: 700; outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 16%, transparent)); outline-offset: -1px; }
+.rotation-steps li span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 11px; background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #111)); }
+.rotation-steps li.rest { color: var(--muted); }
+.rotation-steps li.rest span { background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); }
+.plan-week.follows-rotation .week-slot .chev { opacity: .35; }
+.rotation-edit { display: grid; gap: 4px; margin: 0 0 14px; padding: 0; list-style: none; }
+.rotation-edit li { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 4px 4px 10px; border-radius: 14px; outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 14%, transparent)); outline-offset: -1px; }
+.rotation-edit b { flex: 1 1 auto; min-width: 0; font-size: 15px; }
+.rotation-edit b.muted { color: var(--muted); }
+.rotation-num { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; font-size: 12px; font-weight: 800; background: color-mix(in srgb, var(--text) 10%, transparent); }
+.rotation-edit .icon-btn { width: 38px; height: 38px; background: transparent; border: 0; box-shadow: none; }
+.rotation-edit .icon-btn:disabled { opacity: .3; }
+.rotation-add-label { margin: 0 2px 8px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rotation-add { display: flex; flex-wrap: wrap; gap: 6px; }
+.rotation-add .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.rotation-add .chip .icon { width: 14px; height: 14px; }
+.rotation-sheet .sheet-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

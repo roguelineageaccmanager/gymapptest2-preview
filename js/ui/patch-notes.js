@@ -4,7 +4,9 @@ import { openWhatsNew } from './tutorial.js';
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.3.0</h3><ul>
+    <section class="release-notes"><h3>v5.3.1</h3><ul>
+      <li>Rotation plans: in Plan, switch Weekly schedule to Rotation and list your workouts in order (for example Push, Pull, Rest). It repeats from your last logged workout, so training on a rest day or skipping one moves the rest of the week with you.</li>
+    </ul></section><details class="release-notes"><summary>v5.3.0</summary><ul>
       <li>Friends has a new home: who is training right now, friend requests and your next gym date sit above the leaderboard, with your own place next to its title.</li>
       <li>Announcements moved to the megaphone at the top of Friends.</li>
       <li>Friends are sorted by strength rank, and a green dot shows who trained today.</li>
@@ -27,7 +29,7 @@ export function showPatchNotes() {
       <li>New look for Add exercise (search icon, equipment tags), Add food (big tiles), confirm dialogs (red delete button) and friend profiles (Invite to gym date next to Remove).</li>
       <li>Starting a workout that still needs an attachment shows one clear message instead of two.</li>
       <li>Smaller "!" on the Plan tab, lighter bottom bar in clear mode, and the muscle chips in Weekly sets per muscle have no fill.</li>
-    </ul></section><details class="release-notes"><summary>v5.2.0</summary><ul>
+    </ul></details><details class="release-notes"><summary>v5.2.0</summary><ul>
       <li>Animated stars: a slow star field behind the app, with thin outlines around every card. Turn them on in Settings → Customize → Background (with Glass surfaces and Clear interface backgrounds), or tap Try the stars in the update tour.</li>
       <li>Customize is one page with four tabs: Theme, Background, Colors and Calendar. Calendar and This week moved in there, and every group explains itself in one line.</li>
       <li>A short tour of what’s new shows once after this update. Replay it from Patch notes.</li>

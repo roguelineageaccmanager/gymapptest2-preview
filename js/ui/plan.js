@@ -21,7 +21,9 @@ import { baseLift, comparableRows } from '../domain/set-setup.js';
 import { catalogueRegionLabels, CATALOG, GROUP_FILTERS, EQUIPMENT_FILTERS } from '../domain/catalog.js';
 import { account } from '../cloud/sync.js';
 import { shareWorkout } from '../cloud/social.js';
-import { confirmDialog, promptDialog } from './sheet.js';
+import { confirmDialog, promptDialog, openSheet } from './sheet.js';
+import { rotationOn, saveRotation } from './rotation.js';
+import { MAX_ROTATION } from '../domain/rotation.js';
 import { renameRunningWorkout } from './session.js';
 import { icons } from './icons.js';
 import { choiceField, chooseOption } from './choice.js';
@@ -58,6 +60,53 @@ function muscleSetsCard() {
   </section>`;
 }
 
+// Rotation: the cycle as numbered steps, plus a note on how it moves.
+function rotationCard() {
+  const cycle = state.settings.rotation?.cycle || [];
+  return html`<section class="card plan-rotation" data-key="rotation" aria-label="Rotation">
+    <ol class="rotation-steps">${cycle.map((name, i) => html`<li class="${name && state.workouts[name] ? '' : 'rest'}"><span>${i + 1}</span>${name && state.workouts[name] ? name : 'Rest'}</li>`)}</ol>
+    <p class="hint">The days below follow this cycle from your last logged workout. Train on a rest day or skip one and the rest moves with you.</p>
+    <button type="button" class="btn btn-soft btn-block" data-edit-rotation>${icons.edit} Edit rotation</button></section>`;
+}
+
+// Default cycle: the workouts in this week's order, then one rest day.
+function startingCycle() {
+  const seen = [];
+  for (let i = 0; i < 7; i++) { const name = state.schedule[i]; if (name && state.workouts[name] && !seen.includes(name)) seen.push(name); }
+  if (!seen.length) seen.push(...Object.keys(state.workouts).slice(0, 3));
+  return [...seen, null];
+}
+
+async function editRotation() {
+  const names = Object.keys(state.workouts);
+  let cycle = [...(state.settings.rotation?.cycle?.length ? state.settings.rotation.cycle : startingCycle())].map(n => (n && state.workouts[n] ? n : null));
+  const body = () => html`<ol class="rotation-edit">${cycle.map((name, i) => html`<li><span class="rotation-num">${i + 1}</span><b class="${name ? '' : 'muted'}">${name || 'Rest'}</b>
+      <button type="button" class="icon-btn sm" data-rot-move="${i}" data-dir="-1" aria-label="Move ${name || 'Rest'} up"${i === 0 ? raw(' disabled') : ''}>${icons.up}</button>
+      <button type="button" class="icon-btn sm" data-rot-move="${i}" data-dir="1" aria-label="Move ${name || 'Rest'} down"${i === cycle.length - 1 ? raw(' disabled') : ''}>${icons.down}</button>
+      <button type="button" class="icon-btn sm" data-rot-remove="${i}" aria-label="Remove step ${i + 1}">${icons.x}</button></li>`)}</ol>
+    ${cycle.length ? '' : html`<p class="hint">Add your workouts in the order you do them, with Rest where you take a day off.</p>`}
+    <p class="rotation-add-label">Add a step</p>
+    <div class="rotation-add">${names.map(n => html`<button type="button" class="chip" data-rot-add="${n}"${cycle.length >= MAX_ROTATION ? raw(' disabled') : ''}>${icons.plus} ${n}</button>`)}<button type="button" class="chip" data-rot-add=""${cycle.length >= MAX_ROTATION ? raw(' disabled') : ''}>${icons.plus} Rest</button></div>`;
+  const result = await openSheet({ title: 'Rotation', subtitle: 'Your workouts in order. It repeats when it reaches the end.', className: 'rotation-sheet', body: body(),
+    onMount(sheet) {
+      const paint = () => render(sheet.querySelector('.sheet-body'), body());
+      sheet.addEventListener('click', ({ target }) => {
+        const add = target.closest('[data-rot-add]'), move = target.closest('[data-rot-move]'), drop = target.closest('[data-rot-remove]');
+        if (add && cycle.length < MAX_ROTATION) cycle.push(add.dataset.rotAdd || null);
+        else if (move) { const i = +move.dataset.rotMove, j = i + +move.dataset.dir; if (j >= 0 && j < cycle.length) [cycle[i], cycle[j]] = [cycle[j], cycle[i]]; }
+        else if (drop) cycle.splice(+drop.dataset.rotRemove, 1);
+        else return;
+        paint();
+      });
+    },
+    actions: [{ label: 'Cancel' }, { label: 'Save', tone: 'primary', onClick: close => close(cycle.some(Boolean) ? [...cycle] : null) }] });
+  if (!result) return false;
+  saveRotation({ on: true, cycle: result });
+  renderPlan();
+  toast('Rotation saved. Your week follows it now.');
+  return true;
+}
+
 function weekView() {
   const names = Object.keys(state.workouts);
   const today = mondayIndex(new Date().getDay());
@@ -65,8 +114,10 @@ function weekView() {
     <header class="top" data-view="week"><h1>Plan</h1>
       <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     ${planAttentionNote()}
-    <h2 class="section-title" data-key="week-title">Weekly schedule</h2>
-    <section class="card list plan-week" data-key="week" aria-label="Weekly schedule">
+    <div class="plan-week-heading" data-key="week-title"><h2 class="section-title">Weekly schedule</h2>
+      <div class="segmented plan-mode" role="group" aria-label="Schedule type">${[['week','Weekdays'],['rotation','Rotation']].map(([id,label])=>html`<button type="button" data-plan-mode="${id}" aria-pressed="${(id==='rotation')===rotationOn()?'true':'false'}">${label}</button>`)}</div></div>
+    ${rotationOn() ? rotationCard() : ''}
+    <section class="card list plan-week${rotationOn() ? ' follows-rotation' : ''}" data-key="week" aria-label="Weekly schedule">
       ${DOW.map((day,i)=>{ const unset = dayUnset(i), label = state.schedule[i] || (unset ? 'None' : 'Rest'); return html`<button type="button" class="row row-btn week-slot${i===today?' is-today':''}${unset?' unset':''}" aria-haspopup="dialog" data-day="${i}" data-key="wd-${i}" aria-label="${day}: ${unset ? 'nothing planned yet' : label}" aria-current="${i===today?'date':'false'}">
         <span class="row-day">${day.slice(0,3)}</span><span class="row-main"><b class="${state.schedule[i]?'':'muted'}">${label}</b></span>${unset ? html`<span class="attn-pop" aria-hidden="true" title="Plan this day">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>`; })}
     </section>
@@ -558,7 +609,15 @@ export function initPlan() {
     saveSettings();
     renderPlan();
   });
-  on(page, 'click', '[data-day]', (e, b) => chooseForDay(+b.dataset.day, b));
+  on(page, 'click', '[data-day]', (e, b) => { if (rotationOn()) editRotation(); else chooseForDay(+b.dataset.day, b); });
+  on(page, 'click', '[data-edit-rotation]', () => editRotation());
+  on(page, 'click', '[data-plan-mode]', async (e, b) => {
+    const rotation = b.dataset.planMode === 'rotation';
+    if (rotation === rotationOn()) return;
+    if (!rotation) { saveRotation({ ...state.settings.rotation, on: false }); renderPlan(); toast('Back to fixed weekdays. Pick a workout for each day.'); return; }
+    if (state.settings.rotation?.cycle?.some(Boolean)) { saveRotation({ ...state.settings.rotation, on: true }); renderPlan(); return; }
+    await editRotation();
+  });
   on(page, 'click', '[data-open-exercise]', (_, button) => openExerciseEditor(button.closest('[data-ex]').dataset.ex));
   on(page,'click','[data-routine-back]',()=>history.back());
   on(page, 'click', '[data-close-exercise]', () => closeExerciseEditor());
@@ -617,6 +676,7 @@ export function initPlan() {
     Object.keys(state.workouts).forEach((k) => { next[k === from ? name : k] = state.workouts[k]; });
     state.workouts = next;
     renameInSchedule(state.schedule, from, name);
+    if (state.settings.rotation?.cycle?.includes(from)) { state.settings.rotation = { ...state.settings.rotation, cycle: state.settings.rotation.cycle.map(n => n === from ? name : n) }; saveSettings(); }
     const { deleted, restored } = planTombstones();
     setPlanTombstones([...new Set([...deleted, from])].filter((n) => n !== name), [...new Set([...restored.filter((n) => n !== from), ...(deleted.includes(name) ? [name] : [])])]);
     editing = name;
