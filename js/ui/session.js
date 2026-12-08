@@ -30,7 +30,7 @@ import { rankModel } from '../domain/rank-models.js';
 
 // Dumbbell and kettlebell pairs are logged per weight held in one hand.
 const perHand = e => !e.unilateral && /per (dumbbell|kettlebell)/.test(rankModel(e.name).unit || '');
-const kgLabel = e => (e.unilateral ? 'kg per side' : perHand(e) ? 'kg each' : 'kg');
+const kgLabel = e => (e.unilateral ? 'kg per side' : perHand(e) ? 'kg per hand' : 'kg');
 
 const DRAFT_STALE_MS = 4 * 3600 * 1000;
 const DRAFT_MAX_AGE_MS = 7 * 86400 * 1000;
@@ -444,7 +444,7 @@ function renderSession(resume) {
           <span class="ex-count"><span aria-hidden="true">0/0</span><span class="sr-only"></span></span>
         </div>
         ${s.preview ? (e.note ? html`<p class="ex-note">${e.note}</p>` : '') : html`<button type="button" class="link-btn exercise-note" data-exercise-note>${e.note || '+ Exercise note'}</button>`}
-        ${perHand(e) ? html`<p class="per-hand-hint">One ${/kettlebell/.test(rankModel(e.name).unit) ? 'kettlebell' : 'dumbbell'}'s weight: two 18 kg dumbbells, log 18.</p>` : ''}
+        ${perHand(e) ? html`<p class="per-hand-hint">Holding 18 kg in each hand? Enter 18, not 36.</p>` : ''}
         ${warmupRows(e,resume)}
         <table class="sets work-sets">
           <thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${cardio ? 'Time (sec)' : isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead>
