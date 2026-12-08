@@ -4352,3 +4352,6 @@ html:root body #page-plan .plan-week .week-slot .attn-pop + .chev { margin-left:
 html:root body .plan-week-heading .plan-mode { padding: 3px; gap: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text) 6%, transparent); }
 html:root body .plan-week-heading .plan-mode button { min-height: 34px; border: 0; border-radius: 999px; font-size: 13px; }
 html:root body .plan-week-heading .plan-mode button:not([aria-pressed="true"]) { background: transparent !important; color: var(--muted); }
+/* Dumbbell pairs: the total of both dumbbells under the weight you type. */
+#session .sets td:has(.pair-total) { position: relative; }
+#session .pair-total { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.1; color: var(--muted); text-align: center; white-space: nowrap; }

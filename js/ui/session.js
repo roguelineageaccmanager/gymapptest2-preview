@@ -30,7 +30,7 @@ import { rankModel } from '../domain/rank-models.js';
 
 // Dumbbell and kettlebell pairs are logged per weight held in one hand.
 const perHand = e => !e.unilateral && /per (dumbbell|kettlebell)/.test(rankModel(e.name).unit || '');
-const kgLabel = e => (e.unilateral ? 'kg per side' : perHand(e) ? 'kg per hand' : 'kg');
+const kgLabel = e => (e.unilateral ? 'kg per side' : perHand(e) ? 'kg, 1 dumbbell' : 'kg');
 
 const DRAFT_STALE_MS = 4 * 3600 * 1000;
 const DRAFT_MAX_AGE_MS = 7 * 86400 * 1000;
@@ -365,7 +365,7 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
   const clock = data?.clock;
   return html`<tr data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
     <td><span class="set-label">${label}</span></td>
-    <td><input class="w" type="number" inputmode="decimal" step="any" min="0" value="${w}" placeholder="kg" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, weight in kg${e.unilateral ? ' per side' : perHand(e) ? ' per dumbbell' : ''}">${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
+    <td><input class="w" type="number" inputmode="decimal" step="any" min="0" value="${w}" placeholder="kg" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, weight in kg${e.unilateral ? ' per side' : perHand(e) ? ' per dumbbell' : ''}">${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}${perHand(e) ? html`<small class="pair-total" aria-hidden="true">${+w > 0 ? `both: ${+(w * 2).toFixed(2)} kg` : 'one dumbbell'}</small>` : ''}</td>
     <td><input class="r" type="number" inputmode="numeric" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
     ${!warmup && !s.preview && !s.retro && isSecondsTarget(e.target) ? html`<div class="hold-clock" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
       <output>${fmtClock(Math.floor(timerElapsed(clock)/1000))}</output><button type="button" data-clock-toggle>${clock?.since ? 'Pause' : clock?.elapsed ? 'Resume' : 'Start'}</button><button type="button" data-clock-reset>Reset</button></div>` : ''}</td>
@@ -444,7 +444,6 @@ function renderSession(resume) {
           <span class="ex-count"><span aria-hidden="true">0/0</span><span class="sr-only"></span></span>
         </div>
         ${s.preview ? (e.note ? html`<p class="ex-note">${e.note}</p>` : '') : html`<button type="button" class="link-btn exercise-note" data-exercise-note>${e.note || '+ Exercise note'}</button>`}
-        ${perHand(e) ? html`<p class="per-hand-hint">Holding 18 kg in each hand? Enter 18, not 36.</p>` : ''}
         ${warmupRows(e,resume)}
         <table class="sets work-sets">
           <thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${cardio ? 'Time (sec)' : isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead>
@@ -1232,6 +1231,8 @@ export function initSession() {
   });
   list.addEventListener('input', (e) => {
     if (!s) return;
+    const pair = e.target.matches('.w') && e.target.parentElement.querySelector('.pair-total');
+    if (pair) pair.textContent = +e.target.value > 0 ? `both: ${+(e.target.value * 2).toFixed(2)} kg` : 'one dumbbell';
     const card = e.target.closest('.ex-card');
     if (!card) return;
     if (e.target.matches('.r') && !validSetCount(e.target)) {
