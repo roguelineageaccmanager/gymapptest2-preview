@@ -14,7 +14,12 @@ export function showPatchNotes() {
       <li>Gym date comments have a limit so nobody can flood a date.</li>
       <li>Messages that arrive on their own wait their turn instead of piling up. The update tour replaces the "new version" message.</li>
       <li>The update tour is faster and smoother.</li>
-      <li>In clear mode, exercise cards in a workout keep a light glass card, and the muscle chips in Weekly sets per muscle have no fill.</li>
+      <li>The workout screen follows your theme: clear cards with outlines, falling stars, and a frosted header.</li>
+      <li>The rest time sits next to each exercise name. On one-arm exercises the rest starts after both sides, not after the first.</li>
+      <li>Toasts are frosted glass and stack neatly: an older one tucks behind the new one.</li>
+      <li>New look for Add exercise (search icon, equipment tags), Add food (big tiles), confirm dialogs (red delete button) and friend profiles (Invite to gym date next to Remove).</li>
+      <li>Starting a workout that still needs an attachment shows one clear message instead of two.</li>
+      <li>Smaller "!" on the Plan tab, lighter bottom bar in clear mode, and the muscle chips in Weekly sets per muscle have no fill.</li>
     </ul></section><details class="release-notes"><summary>v5.2.0</summary><ul>
       <li>Animated stars: a slow star field behind the app, with thin outlines around every card. Turn them on in Settings → Customize → Background (with Glass surfaces and Clear interface backgrounds), or tap Try the stars in the update tour.</li>
       <li>Customize is one page with four tabs: Theme, Background, Colors and Calendar. Calendar and This week moved in there, and every group explains itself in one line.</li>

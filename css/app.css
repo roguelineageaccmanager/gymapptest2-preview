@@ -4088,3 +4088,9 @@ html:root .food-add-sheet .food-methods :is([data-food-method="search"], [data-f
 html:root .food-add-sheet .food-methods [data-food-method="search"] { order: -1; }
 html:root .food-add-sheet .food-methods [data-food-method="saved"] { order: 9; }
 html:root .food-add-sheet .food-methods :is([data-food-method="search"], [data-food-method="saved"]) { justify-content: flex-start; }
+/* Friend profile: Remove friend and Invite to gym date side by side, Invite as the main action. */
+html:root .member-profile-sheet .sheet-actions:has(> :nth-child(2)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; }
+html:root .member-profile-sheet .sheet-actions .btn-ghost { color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, transparent); }
+html:root .member-profile-sheet .sheet-actions .btn-primary { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
+:root[data-keep-outlines] .member-profile-sheet .sheet-actions .btn-primary { background: var(--selected-bg, var(--accent)) !important; color: var(--selected-ink, var(--accent-ink, #fff)) !important; }
+html:root .member-profile-sheet .sheet-actions .btn { white-space: nowrap; font-size: 14px; padding-inline: 10px; }
