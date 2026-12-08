@@ -4147,7 +4147,7 @@ html:root body #page-today .ready-list li { padding-block: 5px; }
 html:root body #page-today .fuel-item { padding: 8px 12px; }
 html:root body #page-today .up-row { min-height: 40px; padding-block: 4px; }
 /* Plan */
-html:root body #page-plan .row-btn { min-height: 42px; padding-block: 4px; }
+html:root body #page-plan .plan-week .week-slot { min-height: 42px; padding-block: 4px; }
 html:root body #page-plan .routine-list .routine { min-height: 52px; padding-block: 10px; }
 html:root body #page-plan .plan-rest .routine { min-height: 52px; padding-block: 10px; }
 html:root body #page-plan .plan-deload { padding: 10px 14px; }
@@ -4193,3 +4193,6 @@ html:root.sheet-open[data-star-background] body #page-stats .rank-in-view::after
 html:root body #toast:not(.show) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 /* Compact pass exceptions: cards whose image or content runs edge to edge keep zero padding. */
 html:root body #page-today .hero-card.rest, html:root body .card.hero-card.rest { padding: 0; }
+/* Workout editor exercise rows keep room for the name and details. */
+html:root body #page-plan .plan-exercise-open { padding-block: 10px; }
+html:root body #page-plan .plan-exercise-open .row-main small { margin-top: 3px; }
