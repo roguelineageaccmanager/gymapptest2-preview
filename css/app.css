@@ -4094,3 +4094,18 @@ html:root .member-profile-sheet .sheet-actions .btn-ghost { color: var(--danger)
 html:root .member-profile-sheet .sheet-actions .btn-primary { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
 :root[data-keep-outlines] .member-profile-sheet .sheet-actions .btn-primary { background: var(--selected-bg, var(--accent)) !important; color: var(--selected-ink, var(--accent-ink, #fff)) !important; }
 html:root .member-profile-sheet .sheet-actions .btn { white-space: nowrap; font-size: 14px; padding-inline: 10px; }
+/* Friend profile (Dec 2026): a coloured banner when none is set, a bigger name, compact
+   calendar days and stats as tiles. */
+html:root .member-profile .profile-hero-banner:not([style*="background-image"]) { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 45%, transparent), color-mix(in srgb, var(--accent) 8%, transparent) 70%), var(--surface); }
+html:root .member-profile .profile-identity h3 { font-size: 22px; letter-spacing: -.02em; }
+html:root .member-profile .profile-sharing-note { margin: 4px 0 10px; }
+html:root .member-profile .seg-tabs > .segmented { margin-bottom: 12px; }
+html:root .member-profile .profile-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+html:root .member-profile .profile-stats > div { padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--text) 5%, transparent); }
+html:root .member-profile .profile-stats dt { font-size: 11px; color: var(--muted); }
+html:root .member-profile .profile-stats dd { margin: 2px 0 0; font-weight: 800; font-size: 16px; }
+:root[data-keep-outlines] .member-profile .profile-stats > div { outline: 1px solid var(--keep-outline); outline-offset: -1px; background: transparent; }
+html:root .member-profile .cal-cell { aspect-ratio: auto; height: 38px; min-height: 0; border-radius: 10px; border-color: color-mix(in srgb, var(--text) 9%, transparent); }
+html:root .member-profile .cal-cell .cal-num { font-size: 13px; }
+html:root .member-profile :has(> .cal-cell) { gap: 6px !important; row-gap: 6px !important; }
+html:root .member-profile .seg-tabs > .segmented button:is([aria-selected="true"], [aria-pressed="true"], .on, .active) { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
