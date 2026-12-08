@@ -4131,13 +4131,13 @@ html:root body #toast .toast-action, html:root body #toast-stack .toast-ghost .t
 html:root body #toast.show { transform: translate(-50%, 0); }
 /* Compact UI (5.3): smaller headings, tighter cards, shorter rows and buttons.
    Tap targets stay at least 40px tall. */
-html:root body h1 { font-size: 26px; }
-html:root body .top { padding-block: 6px 4px; }
-html:root body .card { padding: 14px; margin-bottom: 10px; }
-html:root body .section-title { margin: 18px 2px 8px; }
-html:root body .btn { min-height: 42px; font-size: 14px; }
-html:root body .btn-sm { min-height: 34px; }
-html:root body .input { min-height: 42px; padding-block: 8px; }
+:where(html:root body) h1 { font-size: 26px; }
+:where(html:root body) .top { padding-block: 6px 4px; }
+:where(html:root body) .card { padding: 14px; margin-bottom: 10px; }
+:where(html:root body) .section-title { margin: 18px 2px 8px; }
+:where(html:root body) .btn { min-height: 42px; font-size: 14px; }
+:where(html:root body) .btn-sm { min-height: 34px; }
+:where(html:root body) .input { min-height: 42px; padding-block: 8px; }
 html:root body .section-tabs.app-section-tabs { padding: 3px; }
 html:root body .section-tabs.app-section-tabs button { min-height: 38px; padding-block: 4px; }
 /* Today */
@@ -4191,3 +4191,5 @@ html:root.sheet-open[data-star-background] body #page-stats .rank-in-view::befor
 html:root.sheet-open[data-star-background] body #page-stats .rank-in-view::after { animation-play-state: paused !important; }
 /* A hidden toast keeps no blur layer. */
 html:root body #toast:not(.show) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* Compact pass exceptions: cards whose image or content runs edge to edge keep zero padding. */
+html:root body #page-today .hero-card.rest, html:root body .card.hero-card.rest { padding: 0; }
