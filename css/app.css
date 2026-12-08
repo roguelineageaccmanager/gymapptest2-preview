@@ -4080,3 +4080,11 @@ html:root .confirmation-danger .sheet-actions .btn-danger { background: var(--da
 .quick-exercise-sheet .picks-count { margin: 12px 4px 2px; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 700; }
 .attach-needed-sheet [data-fix-routine] { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 6%, transparent); }
 .attach-needed-sheet [data-fix-routine] small { color: var(--muted); }
+/* Add food: search across the top, the ways to add as icon tiles, saved foods full width. */
+html:root .food-add-sheet .food-methods { gap: 8px; }
+html:root .food-add-sheet .food-methods .btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 78px; padding: 12px 14px; border-radius: 16px; text-align: start; }
+html:root .food-add-sheet .food-methods .icon { width: 22px; height: 22px; }
+html:root .food-add-sheet .food-methods :is([data-food-method="search"], [data-food-method="saved"]) { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 52px; }
+html:root .food-add-sheet .food-methods [data-food-method="search"] { order: -1; }
+html:root .food-add-sheet .food-methods [data-food-method="saved"] { order: 9; }
+html:root .food-add-sheet .food-methods :is([data-food-method="search"], [data-food-method="saved"]) { justify-content: flex-start; }
