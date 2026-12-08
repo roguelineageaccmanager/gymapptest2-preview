@@ -4229,3 +4229,5 @@ html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :
 @media (prefers-reduced-motion: no-preference) {
   html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain, .bottom-nav)::after { animation: star-fall-a 38s linear infinite, star-twinkle 6.5s ease-in-out infinite alternate; }
 }
+/* The update banner stays tappable above the app tour (.coach is z-index 200). */
+html:root body .update-banner:not([hidden]) { z-index: 210; }
