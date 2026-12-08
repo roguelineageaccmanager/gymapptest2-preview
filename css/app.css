@@ -4054,3 +4054,13 @@ html:root[data-no-backgrounds] #session .session-top {
 #session .ex-name-row h3 { min-width: 0; flex: 0 1 auto; }
 #session .ex-rest { flex: none; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); font-variant-numeric: tabular-nums; }
 #session .ex-rest .icon { width: 12px; height: 12px; }
+/* Confirm dialogs (Dec 2026): icon on top, centered text, a clear red action for deletes. */
+html:root .confirmation-sheet .sheet-body { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 12px; padding-top: 4px; }
+html:root .confirmation-sheet .confirmation-symbol { width: 52px; height: 52px; border-radius: 50%; }
+html:root .confirmation-sheet .confirmation-symbol svg { width: 24px; height: 24px; }
+html:root .confirmation-danger .confirmation-symbol { box-shadow: 0 0 0 6px color-mix(in srgb, var(--danger) 10%, transparent); }
+html:root .confirmation-sheet .sheet-text { color: var(--muted); font-size: 15px; max-width: 30ch; padding: 0; }
+html:root .confirmation-sheet .sheet-actions { padding-top: 22px; }
+html:root .confirmation-sheet .sheet-actions .btn-ghost { background: color-mix(in srgb, var(--text) 7%, transparent); }
+html:root .confirmation-danger .sheet-actions .btn-danger { background: var(--danger) !important; color: #fff !important; border-color: transparent !important; outline: 0 !important; }
+:root[data-keep-outlines] .confirmation-sheet .sheet-actions .btn-ghost:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; background: transparent; }
