@@ -4,11 +4,14 @@ import { openWhatsNew } from './tutorial.js';
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.4.0</h3><ul>
+    <section class="release-notes"><h3>v5.4.1</h3><ul>
+      <li>Dumbbell exercises say kg each: log the weight of one dumbbell (two 18 kg dumbbells, log 18). Ranks already count both.</li>
+      <li>The News and Updates tabs no longer get a box around them with outlines on.</li>
+    </ul></section><details class="release-notes"><summary>v5.4.0</summary><ul>
       <li>Plan by week: in Plan, choose By week and pick a workout or Rest for each day. Step ahead with the arrows to plan the coming weeks, and copy the week before in one tap.</li>
       <li>The week in Plan is lined up neatly, with the date inside each day in By week.</li>
       <li>Settings → About has an Install APK button in the browser version.</li>
-    </ul></section><details class="release-notes"><summary>v5.3.1</summary><ul>
+    </ul></details><details class="release-notes"><summary>v5.3.1</summary><ul>
       <li>Rotation plans: in Plan, switch Weekly schedule to Rotation and list your workouts in order (for example Push, Pull, Rest). It repeats from your last logged workout, so training on a rest day or skipping one moves the rest of the week with you.</li>
     </ul></details><details class="release-notes"><summary>v5.3.0</summary><ul>
       <li>Friends has a new home: who is training right now, friend requests and your next gym date sit above the leaderboard, with your own place next to its title.</li>

@@ -26,6 +26,11 @@ import { playRestSound, unlockRestAudio } from './rest-sound-editor.js';
 import { initWorkoutStatus, publishWorkoutStatus, nativeRestAlerts } from '../workout-notification.js';
 import { account } from '../cloud/sync.js';
 import { strengthStats, rankSetupKey, rankText } from '../domain/ranks.js';
+import { rankModel } from '../domain/rank-models.js';
+
+// Dumbbell and kettlebell pairs are logged per weight held in one hand.
+const perHand = e => !e.unilateral && /per (dumbbell|kettlebell)/.test(rankModel(e.name).unit || '');
+const kgLabel = e => (e.unilateral ? 'kg per side' : perHand(e) ? 'kg each' : 'kg');
 
 const DRAFT_STALE_MS = 4 * 3600 * 1000;
 const DRAFT_MAX_AGE_MS = 7 * 86400 * 1000;
@@ -346,7 +351,7 @@ function warmupRows(e, resume) {
   const auto = source.some(row=>row?.auto);
   // Warm-up rows sit right above the working sets: a tinted group with a W label,
   // the plates to load under the weight; "Skip warm-up" sits on the note line.
-  return html`${auto ? html`<button class="link-btn wu-skip" type="button" data-skip-warmup>Skip warm-up</button>` : ''}<section class="session-warmups${auto ? ' is-auto' : ''}" aria-label="${auto ? 'Auto warm-up' : 'Warm-up'}"><table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${e.unilateral ? 'kg per side' : 'kg'}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table></section>`;
+  return html`${auto ? html`<button class="link-btn wu-skip" type="button" data-skip-warmup>Skip warm-up</button>` : ''}<section class="session-warmups${auto ? ' is-auto' : ''}" aria-label="${auto ? 'Auto warm-up' : 'Warm-up'}"><table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table></section>`;
 }
 
 function setLabel(e, r) {
@@ -360,7 +365,7 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
   const clock = data?.clock;
   return html`<tr data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
     <td><span class="set-label">${label}</span></td>
-    <td><input class="w" type="number" inputmode="decimal" step="any" min="0" value="${w}" placeholder="kg" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, weight in kg${e.unilateral ? ' per side' : ''}">${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
+    <td><input class="w" type="number" inputmode="decimal" step="any" min="0" value="${w}" placeholder="kg" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, weight in kg${e.unilateral ? ' per side' : perHand(e) ? ' per dumbbell' : ''}">${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
     <td><input class="r" type="number" inputmode="numeric" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
     ${!warmup && !s.preview && !s.retro && isSecondsTarget(e.target) ? html`<div class="hold-clock" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
       <output>${fmtClock(Math.floor(timerElapsed(clock)/1000))}</output><button type="button" data-clock-toggle>${clock?.since ? 'Pause' : clock?.elapsed ? 'Resume' : 'Start'}</button><button type="button" data-clock-reset>Reset</button></div>` : ''}</td>
@@ -439,9 +444,10 @@ function renderSession(resume) {
           <span class="ex-count"><span aria-hidden="true">0/0</span><span class="sr-only"></span></span>
         </div>
         ${s.preview ? (e.note ? html`<p class="ex-note">${e.note}</p>` : '') : html`<button type="button" class="link-btn exercise-note" data-exercise-note>${e.note || '+ Exercise note'}</button>`}
+        ${perHand(e) ? html`<p class="per-hand-hint">One ${/kettlebell/.test(rankModel(e.name).unit) ? 'kettlebell' : 'dumbbell'}'s weight: two 18 kg dumbbells, log 18.</p>` : ''}
         ${warmupRows(e,resume)}
         <table class="sets work-sets">
-          <thead><tr><th scope="col">Set</th><th scope="col">${e.unilateral ? 'kg per side' : 'kg'}</th><th scope="col">${cardio ? 'Time (sec)' : isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead>
+          <thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${cardio ? 'Time (sec)' : isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead>
           <tbody>${rowsFor(e, resume)}</tbody>
         </table>
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}

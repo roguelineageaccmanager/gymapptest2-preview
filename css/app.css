@@ -4346,3 +4346,5 @@ html:root body #page-plan .plan-week .week-slot .attn-pop + .chev { margin-left:
 /* Settings → About: Install APK row (its own classes, so the update box stays the only .update-row). */
 .install-apk-notice { padding: 16px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--update-bg, var(--surface)); }
 .install-apk-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+/* Dumbbell pairs: one short line saying the weight is per dumbbell. */
+#session .per-hand-hint { margin: 2px 2px 6px; font-size: 12px; color: var(--muted); }
