@@ -25,7 +25,7 @@ import { confirmDialog, promptDialog, openSheet } from './sheet.js';
 import { rotationOn, saveRotation } from './rotation.js';
 import { MAX_ROTATION } from '../domain/rotation.js';
 import { weekPlanOn, saveWeekPlan } from './week-plan.js';
-import { pickWeekDay, copyLastWeek, weekPicks, lastWeekPicks, weekKey, renameInWeekPlan } from '../domain/week-plan.js';
+import { pickWeekDay, copyLastWeek, weekPicks, lastWeekPicks, weekKey, renameInWeekPlan, MAX_WEEKS_AHEAD } from '../domain/week-plan.js';
 import { renameRunningWorkout } from './session.js';
 import { icons } from './icons.js';
 import { choiceField, chooseOption } from './choice.js';
@@ -67,25 +67,30 @@ function rotationCard() {
   const cycle = state.settings.rotation?.cycle || [];
   return html`<section class="card plan-rotation" data-key="rotation" aria-label="Rotation">
     <ol class="rotation-steps">${cycle.map((name, i) => html`<li class="${name && state.workouts[name] ? '' : 'rest'}"><span>${i + 1}</span>${name && state.workouts[name] ? name : 'Rest'}</li>`)}</ol>
-    <p class="hint">The days below follow this cycle from your last logged workout. Train on a rest day or skip one and the rest moves with you.</p>
     <button type="button" class="btn btn-soft btn-block" data-edit-rotation>${icons.edit} Edit rotation</button></section>`;
 }
 
 const planMode = () => (weekPlanOn() ? 'this-week' : rotationOn() ? 'rotation' : 'week');
-const weekDate = i => addDays(parseYmd(weekKey()), i);
+// Which week the By week view shows: 0 = this week, 1 = next week, ...
+let weekOffset = 0;
+const viewDate = () => addDays(new Date(), 7 * weekOffset);
+const weekDate = i => addDays(parseYmd(weekKey(viewDate())), i);
+const weekTitle = () => (weekOffset === 0 ? 'This week' : weekOffset === 1 ? 'Next week' : `In ${weekOffset} weeks`);
 const shortDate = d => `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`;
 
-// This week: the dates it covers, how it works and a one-tap copy of last week.
+// By week: step between weeks, plus a one-tap copy of the week before.
 function thisWeekCard() {
-  const plan = state.settings.weekPlan, picks = weekPicks(plan), last = lastWeekPicks(plan);
+  const plan = state.settings.weekPlan, picks = weekPicks(plan, viewDate()), last = lastWeekPicks(plan, viewDate());
   const canCopy = Object.keys(last).some(i => !Object.hasOwn(picks, i) && (last[i] === null || state.workouts[last[i]]));
-  return html`<section class="card plan-this-week" data-key="this-week" aria-label="This week">
-    <div class="plan-this-week-head"><b>${shortDate(weekDate(0))} – ${shortDate(weekDate(6))}</b>${canCopy ? html`<button type="button" class="btn btn-soft btn-sm" data-copy-last-week>${icons.copy} Copy last week</button>` : ''}</div>
-    <p class="hint">Pick what you'll train on each day of this week. Next week starts empty, so you can plan it around whatever comes up.</p></section>`;
+  return html`<section class="card plan-this-week" data-key="this-week" aria-label="Week">
+    <div class="plan-this-week-head"><button type="button" class="icon-btn" data-week-step="-1" aria-label="Previous week"${weekOffset <= 0 ? raw(' disabled') : ''}>${icons.back}</button>
+      <span class="plan-this-week-title" aria-live="polite"><b>${weekTitle()}</b><small>${shortDate(weekDate(0))} – ${shortDate(weekDate(6))}</small></span>
+      <button type="button" class="icon-btn" data-week-step="1" aria-label="Next week"${weekOffset >= MAX_WEEKS_AHEAD ? raw(' disabled') : ''}>${icons.chevron}</button></div>
+    ${canCopy ? html`<button type="button" class="btn btn-soft btn-sm btn-block" data-copy-last-week>${icons.copy} Copy the week before</button>` : ''}</section>`;
 }
 
 async function chooseForWeekDay(i, trigger) {
-  const owner = account.user?.id, picks = weekPicks(state.settings.weekPlan);
+  const owner = account.user?.id, when = viewDate(), picks = weekPicks(state.settings.weekPlan, when);
   const value = await chooseOption({
     trigger,
     title: `${DOW[i]} ${shortDate(weekDate(i))}`,
@@ -96,7 +101,7 @@ async function chooseForWeekDay(i, trigger) {
     ],
   });
   if (value === null || owner !== account.user?.id || (value && !Object.hasOwn(state.workouts, value))) return;
-  saveWeekPlan(pickWeekDay(state.settings.weekPlan, i, value || null));
+  saveWeekPlan(pickWeekDay(state.settings.weekPlan, i, value || null, when));
   renderPlan();
   paintPlanDot();
 }
@@ -147,11 +152,11 @@ function weekView() {
       <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     ${planAttentionNote()}
     <div class="plan-week-heading" data-key="week-title"><h2 class="section-title">Weekly schedule</h2>
-      <div class="segmented plan-mode" role="group" aria-label="Schedule type">${[['week','Weekdays'],['rotation','Rotation'],['this-week','This week']].map(([id,label])=>html`<button type="button" data-plan-mode="${id}" aria-pressed="${id===planMode()?'true':'false'}">${label}</button>`)}</div></div>
+      <div class="segmented plan-mode" role="group" aria-label="Schedule type">${[['week','Weekdays'],['rotation','Rotation'],['this-week','By week']].map(([id,label])=>html`<button type="button" data-plan-mode="${id}" aria-pressed="${id===planMode()?'true':'false'}">${label}</button>`)}</div></div>
     ${planMode() === 'rotation' ? rotationCard() : planMode() === 'this-week' ? thisWeekCard() : ''}
-    <section class="card list plan-week${planMode() === 'rotation' ? ' follows-rotation' : ''}${planMode() === 'this-week' ? ' this-week' : ''}" data-key="week" aria-label="${planMode() === 'this-week' ? 'This week' : 'Weekly schedule'}">
-      ${DOW.map((day,i)=>{ const unset = dayUnset(i), dated = planMode() === 'this-week', open = dated && !state.schedule[i] && !Object.hasOwn(weekPicks(state.settings.weekPlan), i), label = state.schedule[i] || (unset ? 'None' : open ? 'No plan' : 'Rest'); return html`<button type="button" class="row row-btn week-slot${i===today?' is-today':''}${unset?' unset':''}" aria-haspopup="dialog" data-day="${i}" data-key="wd-${i}" aria-label="${day}: ${unset ? 'nothing planned yet' : label}" aria-current="${i===today?'date':'false'}">
-        <span class="row-day">${day.slice(0,3)}</span><span class="row-main"><b class="${state.schedule[i]?'':'muted'}">${label}</b>${dated ? html`<small>${shortDate(weekDate(i))}</small>` : ''}</span>${unset ? html`<span class="attn-pop" aria-hidden="true" title="Plan this day">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>`; })}
+    <section class="card list plan-week${planMode() === 'rotation' ? ' follows-rotation' : ''}${planMode() === 'this-week' ? ' this-week' : ''}" data-key="week" aria-label="${planMode() === 'this-week' ? weekTitle() : 'Weekly schedule'}">
+      ${DOW.map((day,i)=>{ const dated = planMode() === 'this-week', ahead = dated && weekOffset > 0, picks = dated ? weekPicks(state.settings.weekPlan, viewDate()) : {}, name = ahead ? (picks[i] && state.workouts[picks[i]] ? picks[i] : null) : state.schedule[i], unset = ahead ? !Object.hasOwn(picks, i) : dayUnset(i), open = dated && !name && !Object.hasOwn(picks, i), label = name || (unset ? 'None' : open ? 'No plan' : 'Rest'), isToday = i === today && !ahead; return html`<button type="button" class="row row-btn week-slot${isToday?' is-today':''}${unset && !ahead?' unset':''}" aria-haspopup="dialog" data-day="${i}" data-key="wd-${i}" aria-label="${day}: ${unset ? 'nothing planned yet' : label}" aria-current="${isToday?'date':'false'}">
+        <span class="row-day">${day.slice(0,3)}</span><span class="row-main"><b class="${name?'':'muted'}">${label}</b>${dated ? html`<small>${shortDate(weekDate(i))}</small>` : ''}</span>${unset && !ahead ? html`<span class="attn-pop" aria-hidden="true" title="Plan this day">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>`; })}
     </section>
     ${account.statusTone === 'error' && account.status ? html`<p class="hint" role="status" data-key="schedule-sync-error">${account.status}</p>` : ''}
     <div class="plan-routines-heading"><h2 class="section-title" data-key="mine">My workouts</h2>
@@ -642,7 +647,8 @@ export function initPlan() {
     renderPlan();
   });
   on(page, 'click', '[data-day]', (e, b) => { const mode = planMode(); if (mode === 'rotation') editRotation(); else if (mode === 'this-week') chooseForWeekDay(+b.dataset.day, b); else chooseForDay(+b.dataset.day, b); });
-  on(page, 'click', '[data-copy-last-week]', () => { saveWeekPlan(copyLastWeek(state.settings.weekPlan)); renderPlan(); paintPlanDot(); toast('Copied last week. Tap a day to change it.'); });
+  on(page, 'click', '[data-copy-last-week]', () => { saveWeekPlan(copyLastWeek(state.settings.weekPlan, viewDate())); renderPlan(); paintPlanDot(); toast('Copied.'); });
+  on(page, 'click', '[data-week-step]', (e, b) => { weekOffset = Math.min(MAX_WEEKS_AHEAD, Math.max(0, weekOffset + Number(b.dataset.weekStep))); renderPlan(); });
   on(page, 'click', '[data-edit-rotation]', () => editRotation());
   on(page, 'click', '[data-plan-mode]', async (e, b) => {
     const mode = b.dataset.planMode, was = planMode();
@@ -651,7 +657,7 @@ export function initPlan() {
     if (mode === 'this-week') {
       // Remember the weekday plan so switching back restores it.
       saveWeekPlan({ ...weekPlan, on: true, fixed: was === 'week' ? { ...state.schedule } : weekPlan?.fixed });
-      renderPlan(); paintPlanDot(); toast('Tap a day to plan it. Each new week starts empty.'); return;
+      weekOffset = 0; renderPlan(); paintPlanDot(); return;
     }
     if (was === 'this-week') {
       saveWeekPlan({ ...weekPlan, on: false });

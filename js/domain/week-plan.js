@@ -5,7 +5,8 @@
 // the schedule history keeps what past weeks looked like.
 import { addDays, mondayIndex, parseYmd, ymd, isYmd } from '../core/dates.js';
 
-export const KEEP_WEEKS = 6;
+export const KEEP_WEEKS = 16;
+export const MAX_WEEKS_AHEAD = 11;
 const DAYS = [0, 1, 2, 3, 4, 5, 6];
 const okName = v => typeof v === 'string' && v.trim() !== '' && v.length <= 60;
 

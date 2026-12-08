@@ -4,9 +4,12 @@ import { openWhatsNew } from './tutorial.js';
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.3.1</h3><ul>
+    <section class="release-notes"><h3>v5.4.0</h3><ul>
+      <li>Plan by week: in Plan, choose By week and pick a workout or Rest for each day. Step ahead with the arrows to plan the coming weeks, and copy the week before in one tap.</li>
+      <li>Settings → About has an Install APK button in the browser version.</li>
+    </ul></section><details class="release-notes"><summary>v5.3.1</summary><ul>
       <li>Rotation plans: in Plan, switch Weekly schedule to Rotation and list your workouts in order (for example Push, Pull, Rest). It repeats from your last logged workout, so training on a rest day or skipping one moves the rest of the week with you.</li>
-    </ul></section><details class="release-notes"><summary>v5.3.0</summary><ul>
+    </ul></details><details class="release-notes"><summary>v5.3.0</summary><ul>
       <li>Friends has a new home: who is training right now, friend requests and your next gym date sit above the leaderboard, with your own place next to its title.</li>
       <li>Announcements moved to the megaphone at the top of Friends.</li>
       <li>Friends are sorted by strength rank, and a green dot shows who trained today.</li>

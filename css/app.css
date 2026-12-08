@@ -4327,3 +4327,8 @@ html:root body .plan-mode button { padding-inline: 10px; }
 html:root body .plan-week-heading { flex-wrap: wrap; }
 html:root body .plan-week-heading .plan-mode { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
 html:root body .plan-week-heading .plan-mode button { padding-inline: 6px; white-space: nowrap; }
+/* By week: previous / week title / next. */
+html:root body .plan-this-week-head .plan-this-week-title { flex: 1; display: grid; justify-items: center; gap: 1px; text-align: center; }
+html:root body .plan-this-week-title small { font-size: 12px; color: var(--muted); }
+html:root body .plan-this-week-head .icon-btn { flex: none; width: 40px; height: 40px; }
+html:root body .plan-this-week-head .icon-btn:disabled { opacity: .3; }
