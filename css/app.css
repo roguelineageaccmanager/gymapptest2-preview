@@ -3718,8 +3718,8 @@ html:root[data-keep-outlines] :is(#page-today .ready-start, #diet-panel .meal-ad
 
 /* Animated stars: two fixed dot layers behind the page, twinkling with
    opacity only (composited, no repaint). Static with reduced motion. */
-:root[data-star-background] { --star: #fff; }
-:root[data-star-background][data-theme=light] { --star: color-mix(in srgb, var(--text) 55%, transparent); }
+:root[data-star-background] { --star: var(--text, #fff); }
+:root[data-star-background][data-theme=light] { --star: color-mix(in srgb, var(--text) 80%, transparent); --twinkle-low: .55; --twinkle-high: 1; }
 :root[data-star-background] body::before,
 :root[data-star-background] body::after {
   content: '';
@@ -3757,8 +3757,8 @@ html:root[data-keep-outlines] :is(#page-today .ready-start, #diet-panel .meal-ad
   :root[data-star-background] body.session-open::after { animation-play-state: paused; }
 }
 @keyframes star-twinkle {
-  from { opacity: .12; }
-  to { opacity: .75; }
+  from { opacity: var(--twinkle-low, .12); }
+  to { opacity: var(--twinkle-high, .75); }
 }
 
 /* Open sheets blur the page behind them instead of only darkening it. */
@@ -4231,3 +4231,36 @@ html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :
 }
 /* The update banner stays tappable above the app tour (.coach is z-index 200). */
 html:root body .update-banner:not([hidden]) { z-index: 210; }
+/* Workout screen: no scrollbar in the list, so the cards line up with the header and buttons. */
+#session, #session * { scrollbar-width: none; }
+#session::-webkit-scrollbar, #session *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+/* Set checkmarks (5.3): a soft ring when open, a filled circle with a bold tick when done. */
+html:root body #session #sessionList .check span { width: 28px; height: 28px; border: 1.5px solid color-mix(in srgb, var(--text) 32%, transparent); background: color-mix(in srgb, var(--text) 4%, transparent); color: transparent; transition: background .18s ease, border-color .18s ease, transform .18s var(--ease, ease); }
+html:root body #session #sessionList .check:hover span { border-color: color-mix(in srgb, var(--text) 55%, transparent); }
+html:root body #session #sessionList .check input:checked + span { background: var(--selected-bg, var(--accent)) !important; border-color: transparent !important; color: var(--selected-ink, var(--accent-ink, #111)) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--selected-bg, var(--accent)) 18%, transparent); }
+html:root body #session #sessionList .check input:disabled + span { opacity: .45; }
+html:root body #session #sessionList .check .icon { width: 15px; height: 15px; stroke-width: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  html:root body #session #sessionList .check input:checked + span { animation: check-pop .24s var(--ease, ease); }
+}
+@keyframes check-pop { 0% { transform: scale(.8); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+/* Edit plan: a small pill with a pencil, matching the header glass. */
+html:root body .session-edit-plan { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 10px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--text) 9%, transparent); outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 14%, transparent)); outline-offset: -1px; color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+html:root body .session-edit-plan[hidden] { display: none; }
+html:root body .session-edit-plan .icon { width: 15px; height: 15px; }
+html:root body .session-edit-plan:active { scale: .96; }
+/* Change setup (5.3): grouped lists instead of loose chips. */
+html:root body .setup-sheet fieldset + fieldset, html:root body .setup-sheet fieldset + .toggle { margin-top: 18px; }
+html:root body .setup-sheet legend { margin: 0 0 8px 2px; padding: 0; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+html:root body .setup-sheet .setup-choices { display: grid; gap: 4px; padding: 4px; border-radius: 16px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+html:root body .setup-sheet .setup-choices:not(.setup-version) { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+html:root body .setup-sheet .setup-choices span { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 6px 12px; border-radius: 12px; background: transparent; color: var(--text); text-align: center; transition: background .15s ease; }
+html:root body .setup-sheet .setup-choices b { font-size: 14px; font-weight: 600; line-height: 1.25; }
+html:root body .setup-sheet .setup-choices input:checked + span { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #111)); }
+html:root body .setup-sheet .setup-choices input:checked + span b { font-weight: 800; }
+/* Versions: one row each, name left, equipment as a small tag on the right. */
+html:root body .setup-sheet .setup-version { grid-template-columns: minmax(0, 1fr); max-height: min(300px, 42vh); overflow-y: auto; }
+html:root body .setup-sheet .setup-version span { justify-content: space-between; min-height: 48px; padding: 8px 12px 8px 14px; text-align: left; }
+html:root body .setup-sheet .setup-version b { flex: 1 1 auto; min-width: 0; }
+html:root body .setup-sheet .setup-version small { flex: none; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-size: 11px; font-weight: 700; opacity: .85; }
+html:root body .setup-sheet .toggle { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--text) 6%, transparent); }

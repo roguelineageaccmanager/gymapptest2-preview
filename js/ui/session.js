@@ -244,7 +244,7 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
   if (addedFromPlan) saveDraft();
   $('sessionTitle').focus({ preventScroll: true });
   // Today's one-tap Start already asked to start: skip the plain confirmation.
-  if (autoStart && !s.started && !s.retro) start({ quiet: true, confirmed: true });
+  if (autoStart && !s.started && !s.retro) start({ quiet: true });
   emit('gym:active-changed');
 }
 
@@ -989,7 +989,7 @@ export function initSession() {
                 <image class="session-emblem-spin" href="snake-loading.gif" width="140" height="140" filter="url(#session-emblem-tint)"/>
               </svg>
           </div>
-          <button type="button" class="btn btn-soft btn-sm" id="sessionEditPlan" hidden>Edit plan</button>
+          <button type="button" class="session-edit-plan" id="sessionEditPlan" aria-label="Edit plan" hidden>${icons.edit}<span>Plan</span></button>
           <div class="session-clock"><span id="sessionClock">0:00</span><small id="sessionClockLabel">Not started</small></div>
         </div>
 
@@ -1095,7 +1095,7 @@ export function initSession() {
     const {movement, versions, family, attachments, grips} = setupChoices(exercise);
     const here = versions.find(v => sameVersion(v, exercise))?.name;
     const limb = family?.limb === 'leg' ? 'leg' : 'arm';
-    const choices = (name, items, selected) => html`<div class="setup-choices">${items.map(([value, label, note]) => html`<label><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}><span>${label}${note ? html`<small>${note}</small>` : ''}</span></label>`)}</div>`;
+    const choices = (name, items, selected) => html`<div class="setup-choices setup-${name}">${items.map(([value, label, note]) => html`<label><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}><span><b>${label}</b>${note ? html`<small>${note}</small>` : ''}</span></label>`)}</div>`;
     const result = await openSheet({ title:'Change setup', className:'setup-sheet',
       body:html`${versions.length > 1 ? html`<fieldset><legend>Version</legend>${choices('version', versions.map(v => [v.name, exerciseFamily(v.name)?.name || exerciseDisplayName(v.name), equipmentLabel(v.equipment, movement)]), here)}</fieldset>` : ''}
         ${attachments.length ? html`<fieldset data-this-version><legend>Attachment</legend>${choices('attachment', attachments.map(key => [key, ATTACHMENTS[key]]), exercise.attachment || 'none')}</fieldset>` : ''}

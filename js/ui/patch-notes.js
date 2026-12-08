@@ -11,6 +11,10 @@ export function showPatchNotes() {
       <li>Invite a friend to a gym date straight from their profile.</li>
       <li>Stats tabs switch much faster, and exercise details open and scroll smoothly.</li>
       <li>A more compact layout: smaller headings, tighter cards and shorter rows.</li>
+      <li>Start workout on Today asks once before the timer starts, so it is never started by accident.</li>
+      <li>Change setup is redesigned: versions in one list with their equipment, attachment and arm mode as clear toggles.</li>
+      <li>Done sets show a filled check, and Edit plan is a small pencil button in the workout header.</li>
+      <li>Stars show on light themes too.</li>
       <li>The toast is a small glass card, and with stars on, glass surfaces let the stars through.</li>
       <li>Pull down at the top of Friends to refresh.</li>
       <li>Settings is sorted into groups: Account, Customization, Training, Privacy and notifications, Backup and About.</li>
