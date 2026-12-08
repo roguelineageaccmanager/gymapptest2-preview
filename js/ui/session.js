@@ -17,7 +17,7 @@ import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setW
 import { sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang, deloadWorkout } from '../domain/plan.js';
 import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, workingSetProgress, sessionKey, newSessionId } from '../domain/logs.js';
 import { restState, muscleGroup } from '../domain/rest-timer.js';
-import { categoryLabel, CATALOG } from '../domain/catalog.js';
+import { CATALOG } from '../domain/catalog.js';
 import { confirmDialog, openSheet, promptDialog } from './sheet.js';
 import { defaultExerciseSetup, pickWorkoutExercise } from './exercise-picker.js';
 import { ITEMS, TIMES, NOTE_MAX, sanitizeEntry, sanitizeNutrition, entrySummary } from '../domain/nutrition.js';
@@ -433,8 +433,7 @@ function renderSession(resume) {
       <article class="ex-card" data-index="${i}" ${setup ? html`aria-label="${exerciseDisplayName(e.name)}"` : html`aria-labelledby="ex-title-${i}"`}>
         <div class="ex-head">
           <div class="ex-title">
-            <p class="ex-cat">${categoryLabel(e.cat)}${e.rest ? html` · <span class="ex-rest">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</p>
-            <h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3>
+            <div class="ex-name-row"><h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3>${e.rest ? html`<span class="ex-rest" title="Rest between sets">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
             ${exerciseMeta(e, setup, target)}
           </div>
           <span class="ex-count"><span aria-hidden="true">0/0</span><span class="sr-only"></span></span>
@@ -1297,12 +1296,16 @@ export function initSession() {
           );
         }
         haptic(15);
-        // Starting the timer is an explicit, confirmed action.
-        s.doneAt[muscleGroup(ex.cat)] = Date.now();
-        s.anyAt = Date.now();
+        // Starting the timer is an explicit, confirmed action. One arm at a time: the
+        // first side goes straight into the other side, so the rest starts after both.
         s.selected = ex.name;
-        s.wasWaiting = true;
-        s.finished = card.classList.contains('complete') && ex.rest ? { at: s.anyAt, rest: ex.rest } : null;
+        const otherSideNext = ex.unilateral && row.sectionRowIndex % 2 === 0 && !card.classList.contains('complete');
+        if (!otherSideNext) {
+          s.doneAt[muscleGroup(ex.cat)] = Date.now();
+          s.anyAt = Date.now();
+          s.wasWaiting = true;
+          s.finished = card.classList.contains('complete') && ex.rest ? { at: s.anyAt, rest: ex.rest } : null;
+        }
         if (!wasComplete && card.classList.contains('complete')) {
           const session = s;
           const next = card.nextElementSibling;

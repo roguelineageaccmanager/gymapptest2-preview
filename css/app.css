@@ -4029,3 +4029,28 @@ html:root[data-no-backgrounds] #session .session-top { background: transparent !
 :root[data-keep-outlines] #session .session-top { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 :root[data-no-backgrounds] .warmup-sets tbody td { background: transparent; }
 :root[data-keep-outlines] #session .session-heading :not(.icon-btn):not(:focus-visible) { outline: 0; }
+/* Toasts (Dec 2026): always frosted glass so the text stays readable over any page, also in
+   clear mode; an older message without a button tucks behind the new one like a stacked card. */
+html:root .toast, html:root .toast-stack .toast-ghost {
+  background: color-mix(in srgb, var(--surface) 72%, transparent) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  box-shadow: 0 10px 30px #0006 !important;
+}
+:root[data-keep-outlines] :is(.toast, .toast-stack .toast-ghost) { border-color: var(--keep-outline); outline: 0 !important; }
+.toast-stack:has(> .toast-ghost:not(.has-action):only-child) { top: var(--peek-top, 70px); z-index: 89; }
+.toast-stack > .toast-ghost:not(.has-action):only-child { transform: scale(.92); opacity: .7; transform-origin: 50% 100%; pointer-events: none; }
+.toast-stack > .toast-ghost:not(.has-action):only-child > * { visibility: hidden; }
+.toast-stack > .toast-ghost { transition: opacity .2s ease, transform .25s cubic-bezier(.22, 1, .36, 1); }
+#toast { z-index: 90; }
+/* Workout header: frosted glass, so cards scrolling under it don't clash with it. */
+html:root[data-no-backgrounds] #session .session-top {
+  background: color-mix(in srgb, var(--page-bg, var(--bg)) 50%, transparent) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2) !important; backdrop-filter: blur(16px) saturate(1.2) !important;
+}
+.toast-stack > .toast-ghost:not(.has-action):only-child { width: var(--peek-w, auto); min-height: 56px; height: 56px; opacity: .85; background: color-mix(in srgb, var(--surface) 90%, var(--text) 6%) !important; }
+/* Workout: rest time sits next to the exercise name; the muscle label is gone. */
+#session .ex-name-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#session .ex-name-row h3 { min-width: 0; flex: 0 1 auto; }
+#session .ex-rest { flex: none; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); font-variant-numeric: tabular-nums; }
+#session .ex-rest .icon { width: 12px; height: 12px; }

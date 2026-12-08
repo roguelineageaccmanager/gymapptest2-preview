@@ -306,6 +306,8 @@ function placeToastStack() {
   if (!stack || !el) return;
   const box = el.classList.contains('show') ? el.getBoundingClientRect() : null;
   stack.style.setProperty('--stack-top', (box ? box.bottom + 8 : parseFloat(getComputedStyle(el).top) || 12) + 'px');
+  // An older message without a button tucks behind the new one, showing only its lower edge.
+  stack.style.setProperty('--peek-top', (box ? box.bottom - 44 : 12) + 'px'); if (box) stack.style.setProperty('--peek-w', Math.round(box.width) + 'px');
 }
 function pushDownCurrent(el) {
   if (!current || !el.classList.contains('show') || el.classList.contains('under-sheet')) return;
