@@ -3364,7 +3364,7 @@ html:root .sheet .diet-food-card > .field .input { background: var(--surface); }
 .scan-hero:has(~ [data-package-preview]:not([hidden])) { padding: 8px; }
 .scan-hero:has(~ [data-package-preview]:not([hidden])) :is(.scan-hero-icon, .scan-hero-text) { display: none; }
 [data-package-preview] { display: grid; gap: 8px; margin-bottom: 10px; }
-[data-package-preview] .package-crop-photo { width: 100%; border-radius: 14px; }
+[data-package-preview] .package-crop-photo { width: 100%; border-radius: 4px; }
 [data-package-preview] > .btn-row { display: flex; gap: 16px; }
 [data-package-preview] > .btn { min-height: 46px; }
 [data-package-status]:not(:empty) { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--control-bg, var(--surface-2, var(--surface))); font-size: 14px; }
@@ -3941,3 +3941,26 @@ html:root[data-no-backgrounds] #page-settings .customize-tabs { border: 1px soli
 /* A lighter dim so the stars behind the page stay visible. */
 .coach.coach-light .coach-hole { box-shadow: 0 0 0 9999px rgba(0, 0, 0, .42), 0 0 0 3px var(--accent), 0 0 24px 6px color-mix(in srgb, var(--accent) 45%, transparent); animation-name: coach-pulse-light; }
 @keyframes coach-pulse-light { 50% { box-shadow: 0 0 0 9999px rgba(0, 0, 0, .42), 0 0 0 5px var(--accent), 0 0 34px 10px color-mix(in srgb, var(--accent) 55%, transparent); } }
+
+/* Friends remake (Dec 2026): add-friend and announcements in the header, a "today" strip
+   above the leaderboard, your position next to the Leaderboard title. */
+#page-crew .top-actions { gap: 6px; }
+.crew-bell { position: relative; }
+.crew-bell[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text, var(--text)); }
+.crew-bell .ann-dot { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+.crew-today { display: grid; gap: 8px; margin: 0 0 14px; }
+.crew-today .teaser { margin: 0; padding: 10px 14px; min-height: 56px; }
+.crew-today .teaser-copy b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crew-today .teaser-copy small { color: var(--muted); font-size: 12px; }
+.crew-live-avatars { display: flex; flex: none; }
+.crew-live-avatars > * + * { margin-left: -10px; }
+.crew-live-avatars > * { box-shadow: 0 0 0 2px var(--surface); border-radius: 50%; }
+.crew-requests .teaser-icon, .crew-today .gd-teaser .teaser-icon { width: 34px; height: 34px; border-radius: 12px; }
+.leaderboard-controls h2 { display: flex; flex-direction: column; gap: 2px; }
+.leaderboard-you { font: 600 12px var(--font); color: var(--muted); letter-spacing: 0; }
+:root[data-no-backgrounds] .crew-today .teaser { background: transparent; }
+:root[data-keep-outlines] .crew-today .teaser:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+/* Clear backgrounds: muscle chips in Weekly sets per muscle have no fill (outline only with Keep outlines). */
+:root[data-no-backgrounds] #page-plan .muscle-sets li { background: transparent !important; box-shadow: none !important; }
+:root[data-keep-outlines] #page-plan .muscle-sets li { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+#page-settings .settings-group-title { margin: 22px 0 8px; padding: 0 2px; font-size: 1.1rem; }

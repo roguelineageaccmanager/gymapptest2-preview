@@ -46,11 +46,6 @@ function planAttentionNote() {
   return parts.length ? html`<p class="attn-note" data-key="plan-attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>To finish your plan, ${parts.join(' and ')}. Tap the rows marked <b>!</b>.</span></p>` : '';
 }
 
-function daySummary(name) {
-  const routine = state.workouts[name] || [];
-  return routine.length ? workoutSummary(routine) : 'No exercises yet';
-}
-
 // Working sets per muscle group for one week of the schedule; groups at 0 are named.
 function muscleSetsCard() {
   if (!DOW.some((_, i) => state.schedule[i] && state.workouts[state.schedule[i]]?.length)) return '';
