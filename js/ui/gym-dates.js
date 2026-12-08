@@ -135,7 +135,10 @@ export function gymDatesTeaser() {
     <span class="teaser-copy"><small>Gym dates</small><b>${open} invite${open === 1 ? '' : 's'} from friends</b><small>Tap to answer</small></span><span class="chev">${icons.chevron}</span></button>`;
 }
 
-async function openDateSheet(quick) {
+/** Plan a gym date with one friend already picked (from their profile). */
+export function inviteToGymDate(userId) { return openDateSheet('plan', userId); }
+
+async function openDateSheet(quick, inviteId = '') {
   const now = new Date(), friends = friendsOf();
   const today = state.schedule[(now.getDay() + 6) % 7];
   // Picker state: a day from the strip and a time of day in minutes (15-minute steps).
@@ -192,6 +195,8 @@ async function openDateSheet(quick) {
         if (w) { select('data-gd-who', w); sheet.querySelector('.gd-picks').hidden = w.dataset.gdWho !== 'some'; }
         if (dd || t || st || d) paint();
       });
+      const invite = inviteId && sheet.querySelector(`[name=invite][value="${CSS.escape(inviteId)}"]`);
+      if (invite) { invite.checked = true; const some = sheet.querySelector('[data-gd-who="some"]'); if (some) { select('data-gd-who', some); sheet.querySelector('.gd-picks').hidden = false; } }
       paint();
     },
   });

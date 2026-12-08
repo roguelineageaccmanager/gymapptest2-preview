@@ -3964,3 +3964,10 @@ html:root[data-no-backgrounds] #page-settings .customize-tabs { border: 1px soli
 :root[data-no-backgrounds] #page-plan .muscle-sets li { background: transparent !important; box-shadow: none !important; }
 :root[data-keep-outlines] #page-plan .muscle-sets li { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 #page-settings .settings-group-title { margin: 22px 0 8px; padding: 0 2px; font-size: 1.1rem; }
+.trained-today { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--live, #3ddc84); box-shadow: 0 0 0 2px color-mix(in srgb, var(--live, #3ddc84) 25%, transparent); vertical-align: middle; }
+/* Pull-to-refresh on Friends. */
+.crew-pull { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 30; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--text) 18%, transparent); border-top-color: var(--accent); background: var(--surface); transform: translateY(calc(var(--pull, 0px) * .6)) rotate(calc(var(--pull, 0px) * 3deg)); opacity: .85; pointer-events: none; }
+.crew-pull.ready { opacity: 1; }
+.crew-pull.loading { animation: crew-pull-spin .8s linear infinite; transform: translateY(54px); }
+@keyframes crew-pull-spin { to { transform: translateY(54px) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .crew-pull.loading { animation: none; } }

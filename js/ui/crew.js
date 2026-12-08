@@ -147,6 +147,8 @@ function updateBadge() {
 }
 
 // ---------- rendering ----------
+/** Small green check after the name when the person saved a workout today. */
+const trainedMark = row => row?.last_workout_on === ymd() ? html`<span class="trained-today" title="Trained today"><span class="sr-only">, trained today</span></span>` : '';
 const SECTIONS = [['ranking', 'Leaderboard'], ['friends', 'Friends'], ['dates', 'Gym dates'], ['announcements', 'Announcements']];
 
 function crewPanel(tab) {
@@ -222,7 +224,7 @@ function friendsPanel() {
       const score = Array.isArray(crew.leaderboard) && crew.leaderboard.find(row => row.user_id === x.userId);
       const rank = score?.rank_score != null ? rankFromScore(score.rank_score) : null;
       return html`
-      <div class="row friend-row friend-card${rank ? ' has-strength-rank' : ''}" data-key="friend-${x.id}"${rank ? html` data-rank-color="${rank.color}"` : ''}><button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile">${presenceAvatar(x.username, 'md', x.userId, status)}<span class="row-main"><b>${x.username}${roleBadge(x.userId)}</b>
+      <div class="row friend-row friend-card${rank ? ' has-strength-rank' : ''}" data-key="friend-${x.id}"${rank ? html` data-rank-color="${rank.color}"` : ''}><button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile">${presenceAvatar(x.username, 'md', x.userId, status)}<span class="row-main"><b>${x.username}${roleBadge(x.userId)}${trainedMark(score)}</b>
         ${memberStatus(x.userId, status, next)}
         </span>
         <span class="leaderboard-strength friend-strength" title="${rank ? rankText(score.rank_score) : 'Unranked'}">${rankBadge(rank)}<span class="leaderboard-score">${rank ? html`<b>${rank.name}</b><small>${rank.lp} LP</small>` : html`<b>—</b>`}</span></span></button></div>`;
@@ -275,7 +277,7 @@ export function leaderboardRow(r, rank, score, board, activity, next) {
   return html`
     <button type="button" class="row leaderboard-row${strengthRank ? ' has-strength-rank' : ''}" data-position="${rank}" data-key="rank-${r.user_id}" data-view-profile="${r.user_id}" data-name="${r.username}" data-rank-color="${strengthRank?.color || 'var(--line)'}" aria-label="View ${r.username} profile · ${score == null ? 'Unranked' : scoreText(score, board)}">
       <span class="rank" aria-label="${rank ? 'Rank ' + rank : 'Unranked'}" title="${rank ? 'Rank ' + rank : 'Unranked'}">${rank || '–'}</span>${presenceAvatar(r.username, 'md', r.user_id, status)}
-      <span class="leaderboard-identity"><span class="row-main"><b>${r.username}${roleBadge(r.user_id)}</b>
+      <span class="leaderboard-identity"><span class="row-main"><b>${r.username}${roleBadge(r.user_id)}${trainedMark(r)}</b>
         ${memberStatus(r.user_id, status, next)}</span></span>
       <span class="leaderboard-strength" title="${strengthLabel}">${rankBadge(strengthRank)}<span class="leaderboard-score">${board === 'rank' && strengthRank ? html`<b>${strengthRank.name}</b><small>${strengthRank.lp} LP</small>` : html`<b>${score == null ? '—' : scoreText(score, board)}</b>`}</span></span>
     </button>`;
@@ -358,6 +360,24 @@ async function removeOrBlock(id, _userId, name, kind) {
 
 export function initCrew() {
   const page = $('page-crew');
+  // Pull down at the top of Friends to reload friends, the leaderboard and gym dates.
+  let pullStart = null, pulled = 0, pull = null;
+  const atTop = () => (document.scrollingElement?.scrollTop || 0) <= 0 && page.scrollTop <= 0;
+  page.addEventListener('touchstart', e => { pullStart = account.user && atTop() && !document.querySelector('#sheetRoot .sheet-backdrop') ? e.touches[0].clientY : null; pulled = 0; }, { passive: true });
+  page.addEventListener('touchmove', e => {
+    if (pullStart == null) return;
+    pulled = Math.max(0, Math.min(110, e.touches[0].clientY - pullStart));
+    if (!pull && pulled > 12) { pull = document.createElement('div'); pull.className = 'crew-pull'; pull.setAttribute('aria-hidden', 'true'); page.prepend(pull); }
+    if (pull) { pull.style.setProperty('--pull', pulled + 'px'); pull.classList.toggle('ready', pulled >= 80); }
+  }, { passive: true });
+  page.addEventListener('touchend', async () => {
+    const go = pulled >= 80 && pull; pullStart = null; pulled = 0;
+    if (!pull) return;
+    const el = pull; pull = null;
+    if (!go) { el.remove(); return; }
+    el.classList.add('loading');
+    try { await Promise.all([refreshCrew(), loadTabData()]); } finally { el.remove(); }
+  });
   initAnnouncements(page);
   initGymDates(page, { friends: () => crew.friendships?.friends || [] });
   on(page, 'click', '[data-view-profile]', (e, button) => {

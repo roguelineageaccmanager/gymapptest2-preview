@@ -1,4 +1,5 @@
 import { friendMealsMarkup, connectFriendMeals } from './friend-meals.js';
+import { inviteToGymDate } from './gym-dates.js';
 import { segTabs } from './seg-tabs.js';
 import { capitalizedWorkoutName, deepPlain, displaySets, emptySchedule, sanitizeWorkout, sanitizeWorkoutName, workoutBadge } from '../domain/plan.js';
 import { CATALOG, categoryLabel } from '../domain/catalog.js';
@@ -154,6 +155,8 @@ export async function openMemberProfile(userId, { removeFriend, friendAction } =
       actions: removeFriend ? [{ label: 'Remove friend', tone: 'ghost', onClick: close => {
         if (account.user?.id !== viewer) { close(); return; }
         close(); removeFriend();
+      } }, { label: 'Invite to gym date', tone: 'primary', onClick: close => {
+        close(); if (account.user?.id === viewer) setTimeout(() => inviteToGymDate(userId), 250);
       } }] : friendAction ? [{ label: friendAction.label, tone: friendAction.tone || 'primary', onClick: async (close, sheet, button) => {
         if (account.user?.id !== viewer || !friendAction.run) { close(); return; }
         button.disabled = true;
