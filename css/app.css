@@ -4264,3 +4264,18 @@ html:root body .setup-sheet .setup-version span { justify-content: space-between
 html:root body .setup-sheet .setup-version b { flex: 1 1 auto; min-width: 0; }
 html:root body .setup-sheet .setup-version small { flex: none; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-size: 11px; font-weight: 700; opacity: .85; }
 html:root body .setup-sheet .toggle { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+/* Backgrounds off (5.3): grouped panels and tags drop their grey fill. With outlines on they
+   get the thin outline instead; selected options keep their highlight. */
+html:root[data-no-backgrounds] body :is(
+  .setup-sheet .setup-choices, .setup-sheet .toggle, .session-edit-plan, .ready-list, .check-list,
+  .meal-check-row:not(:has(input:checked)), .ann-tabs, .gd-note, .gd-reply, .gd-pick, .post-stats li, .rest-next,
+  .confirmation-sheet .sheet-actions .btn-ghost, .attach-needed-sheet [data-fix-routine],
+  .member-profile .profile-stats > div, .equip-tag, .setup-sheet .setup-version small
+) { background: transparent !important; }
+html:root[data-no-backgrounds][data-keep-outlines] body :is(
+  .setup-sheet .setup-choices, .setup-sheet .toggle, .session-edit-plan, .ready-list, .check-list,
+  .ann-tabs, .gd-note, .gd-reply, .gd-pick, .post-stats li, .rest-next,
+  .confirmation-sheet .sheet-actions .btn-ghost, .attach-needed-sheet [data-fix-routine],
+  .member-profile .profile-stats > div, .equip-tag, .setup-sheet .setup-version small
+) { outline: 1px solid var(--keep-outline) !important; outline-offset: -1px; }
+html:root[data-no-backgrounds] body #session #sessionList .check input:not(:checked) + span { background: transparent; }
