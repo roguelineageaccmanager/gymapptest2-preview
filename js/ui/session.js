@@ -678,10 +678,9 @@ async function start({ quiet = false, confirmed = false } = {}) {
   starting = true;
   try {
     if (!s.quick && !s.existing && s.exercises.some(needsAttachment)) {
-      toast('Choose an attachment in Plan before starting.');
       const incomplete=Object.entries(state.workouts).map(([name,items])=>[name,items.filter(needsAttachment)]).filter(([,items])=>items.length);
-      const edit=await openSheet({title:'Choose attachments',body:html`${incomplete.map(([name,items])=>html`<button type="button" class="row row-btn" data-fix-routine="${name}"><span class="row-main"><b>${name}</b><small>${items.map(e=>exerciseDisplayName(e.name)).join(', ')}</small></span>${icons.chevron}</button>`)}`,
-        onMount(sheet,close){on(sheet,'click','[data-fix-routine]',(_,button)=>close(button.dataset.fixRoutine));},actions:[{label:'Cancel'}],settleHistory:true});
+      const edit=await openSheet({title:'Choose attachments',subtitle:'Pick the attachment for these exercises in Plan, then start.',className:'attach-needed-sheet',body:html`${incomplete.map(([name,items])=>html`<button type="button" class="row row-btn" data-fix-routine="${name}"><span class="row-main"><b>${name}</b><small>${items.map(e=>exerciseDisplayName(e.name)).join(', ')}</small></span>${icons.chevron}</button>`)}`,
+        onMount(sheet,close){on(sheet,'click','[data-fix-routine]',(_,button)=>close(button.dataset.fixRoutine));},actions:[{label:'Not now',tone:'ghost'}],settleHistory:true});
       if(edit && s===current){closeSession(false);emit('gym:edit-running-plan',edit);}
       return false;
     }

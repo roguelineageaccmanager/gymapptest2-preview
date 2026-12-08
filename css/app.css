@@ -4078,3 +4078,5 @@ html:root .confirmation-danger .sheet-actions .btn-danger { background: var(--da
 .equip-tag.more { color: var(--text); }
 :root[data-keep-outlines] .quick-exercise-sheet [data-quick-results] .row-btn:not(:focus-visible) { outline: 0; }
 .quick-exercise-sheet .picks-count { margin: 12px 4px 2px; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 700; }
+.attach-needed-sheet [data-fix-routine] { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.attach-needed-sheet [data-fix-routine] small { color: var(--muted); }
