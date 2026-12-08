@@ -4348,3 +4348,7 @@ html:root body #page-plan .plan-week .week-slot .attn-pop + .chev { margin-left:
 .install-apk-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
 /* Dumbbell pairs: one short line saying the weight is per dumbbell. */
 #session .per-hand-hint { margin: 2px 2px 6px; font-size: 12px; color: var(--muted); }
+/* Schedule type switch: only the chosen option is filled; the others sit flat in the track. */
+html:root body .plan-week-heading .plan-mode { padding: 3px; gap: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+html:root body .plan-week-heading .plan-mode button { min-height: 34px; border: 0; border-radius: 999px; font-size: 13px; }
+html:root body .plan-week-heading .plan-mode button:not([aria-pressed="true"]) { background: transparent !important; color: var(--muted); }
