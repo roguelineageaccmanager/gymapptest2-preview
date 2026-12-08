@@ -2,14 +2,13 @@
 // spotlighted, and a small card says what it does and what to tap next. It moves
 // between tabs by itself. Skip any time; replay it from Settings.
 // The same spotlight tour shows "What's new" once to people who update.
-import { state, saveSettings } from '../state.js';
+import { state } from '../state.js';
 import { go } from '../core/router.js';
 import { emit } from '../core/store.js';
-import { applyTheme, usesGlassSurfaces, glassWithoutBackgrounds } from './theme.js';
 
 const SEEN_KEY = 'gym:tutorial-seen';
 // One key per update tour, stored on this device.
-const WHATS_NEW_KEY = 'whatsNew:dec2026';
+const WHATS_NEW_KEY = 'whatsNew:5.3.0';
 
 // Some steps open a sub-tab first (Stats → Calendar, Meals → Checklist, Friends → Gym dates…).
 const clickTab = (selector) => () => document.querySelector(selector)?.click();
@@ -57,24 +56,15 @@ const ALL_STEPS = [
 ];
 let STEPS = ALL_STEPS;
 
-// "Try the stars": everything the star field needs, switched on in one tap.
-const starsOn = () => glassWithoutBackgrounds(state.settings) && state.settings.starBackground === true && state.settings.keepOutlines === true;
-function turnOnStars() {
-  state.settings.wallpaperGlass ??= usesGlassSurfaces(state.settings); // keeps the wallpaper as it looks now
-  Object.assign(state.settings, { glassSurfaces: true, clearBackgrounds: true, keepOutlines: true, starBackground: true });
-  saveSettings();
-  applyTheme();
-  emit('gym:theme-changed');
-}
 const showCustomize = (tab) => () => emit('gym:show-customize', tab);
 
 const WHATS_NEW = [
-  { page: 'today', target: null, title: 'What’s new', text: 'Animated stars, a tidier Customize page, AI food scans and new tools in Plan, Friends and Today. A quick look, skip any time.' },
-  { page: 'settings', before: showCustomize('background'), target: '#page-settings [data-customize-group="glass"]', light: true, title: 'Animated stars and outlines', text: 'Thin outlines around every card and a slow star field behind the app. Find them in Settings → Customize → Background. They need Glass surfaces and Clear interface backgrounds on.', action: { label: 'Try the stars', done: 'Stars are on', on: starsOn, run: turnOnStars } },
-  { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add', title: 'Meals · AI scan', text: 'Tap + on a meal and photograph a nutrition label or barcode: the AI reads it for you. The new camera screen has a flashlight for dark kitchens.' },
-  { page: 'plan', target: ['#page-plan [data-key="muscle-sets"]', '#page-plan [data-key="deload"]', '.nav-btn[data-page="plan"]'], title: 'Plan · smarter weeks', text: 'See your weekly sets per muscle, switch on a deload week and drag workouts into a new order. Inside a workout, one switch adds warm-up sets or weight increases to every exercise.' },
-  { page: 'crew', before: clickTab('#crew-tab-dates'), target: ['#crew-tab-dates', '#page-crew .crew-intro'], title: 'Friends · gym dates', text: 'Coming, but after the others? Answer Later. You can also comment under a date to sort out the details.' },
-  { page: 'today', target: ['#page-today [data-key="evening"]', '#page-today [data-key="fuel"]'], title: 'Today · evening check-in', text: 'In the evening Today reminds you of the water and checklist items still open. Tap the time on the card to change it or turn it off.' },
+  { page: 'today', target: null, title: 'What’s new in 5.3', text: 'Friends got a new home screen and Settings is sorted into groups. A quick look, skip any time.' },
+  { page: 'crew', before: clickTab('#crew-tab-ranking'), target: ['#page-crew [data-key="crew-today"]', '#page-crew [data-key="leaderboard-controls"]'], title: 'Friends at a glance', text: 'Above the leaderboard: who is training right now, friend requests and your next gym date. Next to the title you see your own place.' },
+  { page: 'crew', target: '#crew-tab-announcements', title: 'Announcements', text: 'News and updates moved to the megaphone at the top. A dot shows when something new is posted.' },
+  { page: 'crew', before: clickTab('#crew-tab-friends'), target: ['#page-crew [data-key="friends-list"]', '#crew-tab-friends'], title: 'Friends by rank', text: 'Your friends are sorted by strength rank. A green dot means they trained today. Tap a friend and choose Invite to gym date.' },
+  { page: 'crew', target: '#page-crew .top h1', title: 'Pull to refresh', text: 'Pull down at the top of Friends to load the latest leaderboard, friends and gym dates.' },
+  { page: 'settings', target: ['#page-settings [data-key="training"]', '#page-settings h1'], title: 'Settings in groups', text: 'Account, Customization, Training, Privacy and notifications, Backup and About, each in its own place.' },
 ];
 
 const flag = (key, memory) => ({
@@ -140,12 +130,12 @@ export async function openTutorial(tour = null) {
   // Waits until the spotlighted element stops moving (page slide, smooth scroll).
   const settle = async (el) => {
     let last = '', still = 0;
-    const end = performance.now() + 900;
+    const end = performance.now() + 500;
     while (el && performance.now() < end) {
       await new Promise(resolve => { requestAnimationFrame(resolve); setTimeout(resolve, 50); }); // rAF pauses in a hidden tab
       const r = el.getBoundingClientRect(), key = [Math.round(r.top), Math.round(r.left), Math.round(r.width), Math.round(r.height)].join();
       still = key === last ? still + 1 : 0; last = key;
-      if (still >= 5) break;
+      if (still >= 2) break;
     }
   };
   let showing = 0;
@@ -156,12 +146,12 @@ export async function openTutorial(tour = null) {
     // 1. The card fades and sinks a little while the app moves underneath.
     const first = !root.classList.contains('ready');
     root.classList.add('moving');
-    if (!first) await wait(200);
+    if (!first) await wait(90);
     if (ticket !== showing) return;
     // Changing tab: a soft dark blur covers the screen so the page slide underneath isn't seen.
     const switching = document.querySelector('.page.active')?.id !== 'page-' + step.page;
-    if (switching) { root.classList.add('switching'); await wait(220); if (ticket !== showing) return; go(step.page); await wait(400); }
-    if (step.before) { step.before(); await wait(200); }
+    if (switching) { root.classList.add('switching'); await wait(120); if (ticket !== showing) return; go(step.page); await wait(160); }
+    if (step.before) { step.before(); await wait(80); }
     if (ticket !== showing) return;
     target = step.target ? findTarget(step.target) : null;
     const box = target?.getBoundingClientRect();
@@ -249,5 +239,5 @@ export function maybeShowTutorial() {
       return;
     }
   }
-  if (!whatsNewSeen.get()) setTimeout(() => { if (!whatsNewSeen.get() && quiet()) void openWhatsNew(); }, 1200);
+  if (!whatsNewSeen.get()) setTimeout(() => { if (!whatsNewSeen.get() && quiet()) void openWhatsNew(); }, 700);
 }

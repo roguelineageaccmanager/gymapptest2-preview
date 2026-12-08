@@ -4,7 +4,18 @@ import { openWhatsNew } from './tutorial.js';
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.2.0</h3><ul>
+    <section class="release-notes"><h3>v5.3.0</h3><ul>
+      <li>Friends has a new home: who is training right now, friend requests and your next gym date sit above the leaderboard, with your own place next to its title.</li>
+      <li>Announcements moved to the megaphone at the top of Friends.</li>
+      <li>Friends are sorted by strength rank, and a green dot shows who trained today.</li>
+      <li>Invite a friend to a gym date straight from their profile.</li>
+      <li>Pull down at the top of Friends to refresh.</li>
+      <li>Settings is sorted into groups: Account, Customization, Training, Privacy and notifications, Backup and About.</li>
+      <li>Gym date comments have a limit so nobody can flood a date.</li>
+      <li>Messages that arrive on their own wait their turn instead of piling up. The update tour replaces the "new version" message.</li>
+      <li>The update tour is faster and smoother.</li>
+      <li>In clear mode, exercise cards in a workout keep a light glass card, and the muscle chips in Weekly sets per muscle have no fill.</li>
+    </ul></section><details class="release-notes"><summary>v5.2.0</summary><ul>
       <li>Animated stars: a slow star field behind the app, with thin outlines around every card. Turn them on in Settings → Customize → Background (with Glass surfaces and Clear interface backgrounds), or tap Try the stars in the update tour.</li>
       <li>Customize is one page with four tabs: Theme, Background, Colors and Calendar. Calendar and This week moved in there, and every group explains itself in one line.</li>
       <li>A short tour of what’s new shows once after this update. Replay it from Patch notes.</li>
@@ -13,7 +24,7 @@ export function showPatchNotes() {
       <li>Plan explains its “!” marks: a note above your week and above each workout says what to pick, and the Attachment field pulses until you choose one.</li>
       <li>Friends: answer Later on a gym date when you’re coming after the others, and comment under a date.</li>
       <li>Today: an evening check-in reminds you of water and checklist items still open. Tap its time to change it or turn it off.</li>
-    </ul></section><details class="release-notes"><summary>v5.1.2</summary><ul>
+    </ul></details><details class="release-notes"><summary>v5.1.2</summary><ul>
       <li>Warm-up sets line up with your working sets: same columns for the weight, reps and check. Everything in a warm-up row sits on one line, and “Skip warm-up” sits next to the exercise note.</li>
       <li>Change setup is on every exercise that has other setups: pick another version (like Smith or chest press JM Press), the attachment, the grip, or one or both arms. A swap replaces the exercise; sets you already ticked stay.</li>
       <li>A swap made in a routine now also replaces the exercise in a workout you had already opened.</li>

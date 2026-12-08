@@ -3971,3 +3971,16 @@ html:root[data-no-backgrounds] #page-settings .customize-tabs { border: 1px soli
 .crew-pull.loading { animation: crew-pull-spin .8s linear infinite; transform: translateY(54px); }
 @keyframes crew-pull-spin { to { transform: translateY(54px) rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .crew-pull.loading { animation: none; } }
+/* Tour speed: the spotlight's ring glows with an opacity pulse on its own layer instead of
+   repainting a screen-sized shadow every frame; star animations pause while the tour is open. */
+.coach-hole { animation: none !important; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .72), 0 0 0 3px var(--accent); will-change: left, top, width, height; }
+.coach.coach-light .coach-hole { box-shadow: 0 0 0 9999px rgba(0, 0, 0, .42), 0 0 0 3px var(--accent); }
+.coach.no-target .coach-hole { box-shadow: 0 0 0 9999px rgba(0, 0, 0, .72); }
+.coach-hole::after { content: ''; position: absolute; inset: -6px; border-radius: inherit; box-shadow: 0 0 22px 6px color-mix(in srgb, var(--accent) 50%, transparent); opacity: .3; animation: coach-glow 1.6s ease-in-out infinite; will-change: opacity; pointer-events: none; }
+.coach.no-target .coach-hole::after, .coach.moving .coach-hole::after { display: none; }
+@keyframes coach-glow { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .coach-hole::after { animation: none; } }
+html:has(.coach) body::before, html:has(.coach) body::after { animation-play-state: paused !important; }
+.coach::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, .6); }
+/* Workout: exercise cards keep a light glass card in clear mode, like the workout header. */
+:root[data-no-backgrounds] #session .ex-card { background-color: color-mix(in srgb, var(--surface) 55%, transparent) !important; }

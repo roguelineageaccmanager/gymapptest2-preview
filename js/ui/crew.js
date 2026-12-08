@@ -147,6 +147,11 @@ function updateBadge() {
 }
 
 // ---------- rendering ----------
+/** Friends ordered like the leaderboard: highest strength score first, unranked last by name. */
+function byRank(friends) {
+  const score = x => (Array.isArray(crew.leaderboard) && crew.leaderboard.find(row => row.user_id === x.userId))?.rank_score ?? -1;
+  return [...friends].sort((a, b) => score(b) - score(a) || String(a.username).localeCompare(String(b.username)));
+}
 /** Small green check after the name when the person saved a workout today. */
 const trainedMark = row => row?.last_workout_on === ymd() ? html`<span class="trained-today" title="Trained today"><span class="sr-only">, trained today</span></span>` : '';
 const SECTIONS = [['ranking', 'Leaderboard'], ['friends', 'Friends'], ['dates', 'Gym dates'], ['announcements', 'Announcements']];
@@ -169,7 +174,7 @@ export function renderCrew() {
   page.classList.remove('chat-view');
   const unread = account.user && unreadAnnouncements();
   // Signed in: add a friend and announcements sit in the header instead of taking a tab.
-  const extra = (view) => view === 'crew' ? html`<button type="button" class="icon-btn" data-add-friend-open aria-label="Add a friend">${icons.plus}</button><button type="button" class="icon-btn crew-bell" id="crew-tab-announcements" data-crew-tab="announcements" aria-pressed="${crew.tab === 'announcements' ? 'true' : 'false'}" aria-label="Announcements${unread ? ', new posts' : ''}">${icons.announcement}${unread ? html`<span class="ann-dot" aria-hidden="true"></span>` : ''}</button>` : '';
+  const extra = (view) => view === 'crew' ? html`<button type="button" class="icon-btn crew-bell" id="crew-tab-announcements" data-crew-tab="announcements" aria-pressed="${crew.tab === 'announcements' ? 'true' : 'false'}" aria-label="Announcements${unread ? ', new posts' : ''}">${icons.announcement}${unread ? html`<span class="ann-dot" aria-hidden="true"></span>` : ''}</button>` : '';
   const head = (view) => html`<header class="top" data-view="${view}"><h1>Friends</h1>
     <div class="top-actions">${extra(view)}${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>`;
   if (!cloudConfigured()) {
@@ -218,7 +223,7 @@ function friendsPanel() {
         <button type="button" class="btn btn-primary btn-sm" data-accept="${x.id}"${busyAttr(pending.has(x.id))} aria-label="Accept request from ${x.username}">Accept</button>
         <button type="button" class="btn btn-ghost btn-sm" data-decline="${x.id}" data-user="${x.userId}" data-name="${x.username}"${busyAttr(pending.has(x.id))} aria-label="Decline request from ${x.username}">Decline</button></div>`)}</div>` : ''}
     <h2 class="section-title" data-key="friends-title">Friends ${f.friends.length ? html`<span class="muted">${f.friends.length}</span>` : ''}</h2>
-    ${f.friends.length ? html`<div class="list friend-cards" data-key="friends-list">${f.friends.map((x) => {
+    ${f.friends.length ? html`<div class="list friend-cards" data-key="friends-list">${byRank(f.friends).map((x) => {
       const next = crew.nextWorkouts.find(w => w.user_id === x.userId);
       const status = activityLabel(activityFor(x.userId));
       const score = Array.isArray(crew.leaderboard) && crew.leaderboard.find(row => row.user_id === x.userId);

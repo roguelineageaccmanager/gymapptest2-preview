@@ -61,7 +61,7 @@ function alertNewUpdate(){
  const told=read(seenKey()+':told',''),key=post?.id;
  if(!post||told===key)return;
  write(seenKey()+':told',key);
- toast(post.version?`Gym Tracker ${post.version} is out.`:'New app update posted.',{tone:'accent',background:true,ms:8000,action:{label:'What’s new',onClick:()=>openAnnouncements('update')}});
+ // No toast: the update tour shows what's new once the new version is installed.
 }
 /** Opens Friends → Announcements on the given tab. */
 export function openAnnouncements(kind='news'){tab=kind==='update'?'update':'news';emit('gym:open-announcements');}
