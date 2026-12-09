@@ -54,28 +54,25 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     logs.forEach((s) => { count++; seconds += s.duration || 0; });
     const logged = logs.length > 0, bypass = !logged && !!state.bypass[ds];
     const names = [...new Set(logs.map(session => session.day))];
-    const badges = [...new Set(names.map(name => workoutBadge(name, state.settings)))].join(' · ');
-    // A trained day shows its workout letters under the number (no time); other days keep their tag.
+    const marks = [...new Set(names.map(name => workoutBadge(name,state.settings)))];
+    const badges = marks.length > 1 ? marks[0] + '+' + (marks.length - 1) : marks[0] || '';
+    // Keep the day number readable. Details remain available by opening the date.
     const tag = logged ? (badges ? '' : short(logs[0].day)) : bypass ? 'Bypass' : planned ? short(planned) : '';
     const secs = logs.reduce((n, s) => n + (s.duration || 0), 0);
     const rank = logged ? ranks.get(ds) : null, food = ate.has(ds);
     const cls = ['cal-cell', planned ? 'planned' : 'rest', logged ? 'logged' : '', rank ? 'ranked' : '', food ? 'ate' : '', bypass ? 'bypass' : '', ds === today ? 'today' : '', ds > today ? 'future' : ''].filter(Boolean).join(' ');
-    const label = fmtLong(ds) + ': ' + (logged ? 'trained ' + names.join(', ') + (rank ? ', rank ' + rank.name : '') : bypass ? 'bypass day' : planned || 'rest day') + (food ? ', food logged' : '');
+    const label = fmtLong(ds) + ': ' + (logged ? 'trained ' + names.join(', ') + (rank ? ', rank ' + rank.name : '') : bypass ? 'bypass day' : planned || 'rest day') + (secs ? ', ' + fmtDuration(secs) : '') + (food ? ', food logged' : '');
     // One tab stop per month (today, else the 1st); arrow keys move between days.
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
     const stop = chosen[month] ? ds === chosen[month] : ds === today || (d === 1 && !today.startsWith(month));
-    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${rank ? html`${rankBadge(rank, 'cal')}<span class="cal-rank" aria-hidden="true">${rankShort(rank)}</span>` : ''}<span class="cal-num" aria-hidden="true">${d}</span>${badges ? html`<span class="cal-workout-badge" aria-hidden="true">${badges}</span>` : ''}${tag ? html`<span class="cal-tag" aria-hidden="true">${tag}</span>` : ''}${logged && secs ? html`<span class="cal-time" aria-hidden="true">${shortTime(secs)}</span>` : ''}</button>`);
+    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span><span class="cal-day-top" aria-hidden="true"><span class="cal-num">${d}</span>${rank ? rankBadge(rank,'cal') : ''}</span><span class="cal-day-summary" aria-hidden="true">${badges ? html`<span class="cal-workout-badge">${badges}</span>` : tag ? html`<span class="cal-tag">${tag}</span>` : ''}${logged && secs ? html`<span class="cal-time">${shortTime(secs)}</span>` : ''}</span>${food ? html`<span class="cal-food" aria-hidden="true"></span>` : ''}</button>`);
   }
   return html`<section class="cal-month" data-month="${y}-${m}" data-key="month-${y}-${m}">
     <header class="cal-month-head"><h2>${MONTHS[m]} ${y}</h2><small>${count ? count + (count === 1 ? ' workout · ' : ' workouts · ') + fmtDuration(seconds) : ''}</small></header>
     <div class="cal-dow" aria-hidden="true">${DOW_LETTER.map((l) => html`<span>${l}</span>`)}</div>
-    <div class="cal-grid" data-grid role="group" aria-label="${MONTHS[m]} ${y}, use the arrow keys to move between days">${cells}</div></section>`;
+    <div class="cal-grid cal-compact" data-grid role="group" aria-label="${MONTHS[m]} ${y}, use the arrow keys to move between days">${cells}</div></section>`;
 }
-
-// Short rank names that fit a day cell: "Plat 3", "GM", "Gold 1".
-const RANK_SHORT = { platinum: 'Plat', emerald: 'Emrld', diamond: 'Dia', master: 'Master', grandmaster: 'GM', challenger: 'Chall' };
-const rankShort = rank => (RANK_SHORT[rank.id] || rank.tierName || rank.name) + (rank.division ? ' ' + rank.division : '');
 
 function shortTime(sec) {
   const m = Math.round(sec / 60);
@@ -297,7 +294,7 @@ export function initCalendar() {
   });
 }
 
-export function friendCalendar(member, viewer) {
+export function friendCalendar(member, viewer, { readMonth } = {}) {
   const now = new Date();
   let month = new Date(now.getFullYear(), now.getMonth(), 1);
   let schedule = new Map(), days = new Map();
@@ -322,12 +319,12 @@ export function friendCalendar(member, viewer) {
       const names = [...new Set(result?.names?.get(key) || [])];
       const tag = count ? (names.length === 1 && count === 1 ? names[0] : names.length ? names.join(' + ') : count === 1 ? 'Trained' : count + ' workouts') : planned || '';
       const rank = count && days.has(key) ? rankFromScore(days.get(key)) : null;
-      return html`<span class="cal-cell ${count ? 'logged' : planned ? 'planned' : 'rest'}${rank ? ' ranked' : ''}${key === today ? ' today' : ''}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} title="${fmtLong(key)}${tag ? ' · ' + tag : ''}${rank ? ' · ' + rank.name : ''}">${rank ? html`${rankBadge(rank, 'cal')}<span class="cal-rank" aria-hidden="true">${rankShort(rank)}</span>` : ''}<span class="cal-num">${day}</span><span class="cal-tag">${tag}</span></span>`;
+      return html`<span class="cal-cell ${count ? 'logged' : planned ? 'planned' : 'rest'}${rank ? ' ranked' : ''}${key === today ? ' today' : ''}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} title="${fmtLong(key)}${tag ? ' · ' + tag : ''}${rank ? ' · ' + rank.name : ''}"><span class="cal-day-top"><span class="cal-num">${day}</span>${rank ? rankBadge(rank,'cal') : ''}</span><span class="cal-day-summary"><span class="cal-tag">${tag}</span></span></span>`;
     });
     return html`<section class="friend-month" data-key="friend-month-${key}"${key === ymd(month) ? html` data-current-month` : ''} aria-label="${title}">
       <h4>${title}</h4>
       <div class="cal-dow" aria-hidden="true">${DOW_LETTER.map(d => html`<span>${d}</span>`)}</div>
-      <div class="cal-grid friend-month-grid">${cells}</div>
+      <div class="cal-grid cal-compact friend-month-grid">${cells}</div>
       ${result?.error ? html`<button type="button" class="link-btn" data-retry-month="${key}">Could not load workouts. Try again</button>` : ''}
     </section>`;
   }
@@ -339,21 +336,24 @@ export function friendCalendar(member, viewer) {
     if (loaded.has(key)) return;
     loaded.set(key, {});
     try {
-      // Your own profile reads this phone's workouts, so unsynced ones show too.
-      if (member === viewer) {
+      if (readMonth) {
+        loaded.set(key,await readMonth(key));
+      } else if (member === viewer) {
+        // Your own profile reads this phone's workouts, so unsynced ones show too.
         const days = Object.entries(state.logs).filter(([date, list]) => date.startsWith(key.slice(0, 7)) && list?.length);
         loaded.set(key, { counts: new Map(days.map(([date, list]) => [date, list.length])), names: new Map(days.map(([date, list]) => [date, list.map(session => String(session.day || '').slice(0, 40)).filter(Boolean)])) });
         if (rail?.isConnected && account.user?.id === viewer) { render(rail, html`${months()}`); paint(); }
         return;
+      } else {
+        // Newer database: workout names per day; older one: counts only.
+        let {data, error} = await supabase.rpc('member_calendar_days', {member, month_start: key});
+        if (error) ({data, error} = await supabase.rpc('member_calendar', {member, month_start: key}));
+        if (error) throw error;
+        loaded.set(key, {
+          counts: new Map((data || []).map(row => [row.workout_date, row.workouts])),
+          names: new Map((data || []).map(row => [row.workout_date, (Array.isArray(row.names) ? row.names : []).filter(Boolean)])),
+        });
       }
-      // Newer database: workout names per day; older one: counts only.
-      let {data, error} = await supabase.rpc('member_calendar_days', {member, month_start: key});
-      if (error) ({data, error} = await supabase.rpc('member_calendar', {member, month_start: key}));
-      if (error) throw error;
-      loaded.set(key, {
-        counts: new Map((data || []).map(row => [row.workout_date, row.workouts])),
-        names: new Map((data || []).map(row => [row.workout_date, (Array.isArray(row.names) ? row.names : []).filter(Boolean)])),
-      });
     } catch {
       loaded.set(key, {error: true});
     }

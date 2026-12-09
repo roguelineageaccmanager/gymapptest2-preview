@@ -994,7 +994,7 @@ body:has(.sheet-backdrop:not(.closing)) #app .rank-in-view::after { animation-pl
 }
 
 /* ---------- loading ---------- */
-#loadingScreen { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--page-bg,var(--bg)); transition: opacity .35s ease; }
+#loadingScreen { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--page-bg,var(--boot-bg,var(--bg))); transition: opacity .35s ease; }
 #loadingScreen.gone { opacity: 0; pointer-events: none; }
 #loadingScreen img { width: 140px; height: 140px; }
 :is(.loading-label, .loading-status) {
@@ -3330,7 +3330,7 @@ html:root body.session-open .update-banner { display: none; }
 .meal-title { min-width: 0; display: grid; gap: 1px; }
 .meal-title h2 { margin: 0; font-size: 17px; }
 .meal-title small { color: var(--muted); font-size: 13px; }
-#diet-panel .meal-add { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); border: 0; }
+#diet-panel .meal-add { flex: none; width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--selected-bg, var(--accent)) 18%, var(--surface)); color: var(--text); border: 1px solid color-mix(in srgb, var(--text) 20%, transparent); }
 #diet-panel .meal-add svg { width: 20px; height: 20px; }
 .meal-rows { display: grid; margin-top: 8px; }
 .meal-rows .meal-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; min-height: 48px; border-top: 1px solid var(--line); border-radius: 0; background: transparent; text-align: left; }
@@ -3748,9 +3748,10 @@ html:root .food-camera-controls .food-camera-torch[hidden] { display: none; }
 ):not(:focus-visible),
 :root[data-keep-outlines] #diet-panel .meal-add:not(:focus-visible) {
   outline: 1px solid var(--keep-outline);
-  outline-offset: -1px;
+ outline-offset: -1px;
 }
-/* No second frame inside an outlined card; text-style buttons, tabs and the
+:root[data-keep-outlines] #diet-panel .meal-add:not(:focus-visible) { border-color: transparent; }
+ /* No second frame inside an outlined card; text-style buttons, tabs and the
    appearance groups (which sit flush on the page) stay unframed. */
 :root[data-keep-outlines] :where(.card, .ex-card, .muscle-rank-card) :where(.card, .routine):not(:focus-visible),
 :root[data-keep-outlines] :where(.btn-ghost, .link-btn, .nav-btn, .section-tabs button, .segmented button):not(:focus-visible),
@@ -3954,14 +3955,13 @@ html:root :is(#page-crew, [data-slide-page="page-crew"]) .friend-cards .btn { ba
 #page-settings .customize-tabs button { padding-inline: 2px; font-size: clamp(11.5px, 3.3vw, 14px); white-space: nowrap; overflow-wrap: normal; }
 /* One panel per tab; only the chosen one shows. */
 .customize-panel { display: grid; gap: 14px; min-width: 0; }
-.customize-panel[hidden], .clear-glass-options[hidden] { display: none; }
+.customize-panel[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .customize-panel:not([hidden]) { animation: customize-panel-in .22s ease-out; }
 }
 @keyframes customize-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.clear-glass-options { display: grid; gap: 0; }
 .customize-panel .theme-section > .hint { margin: -6px 0 2px; line-height: 1.4; }
-.clear-glass-options > .hint, .customize-unlock { margin: 4px 0 0; line-height: 1.4; }
+.customize-unlock { margin: 4px 0 0; line-height: 1.4; }
 /* The locked stars hint reads as a pointer to the two switches above it. */
 .customize-unlock { padding: 8px 10px; border-radius: 12px; color: var(--text); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 /* Accent color is a group whose title opens it. */
@@ -3997,6 +3997,10 @@ html:root[data-no-backgrounds] #page-settings .customize-tabs { border: 1px soli
 .crew-today .teaser { margin: 0; padding: 10px 14px; min-height: 56px; }
 .crew-today .teaser-copy b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .crew-today .teaser-copy small { color: var(--muted); font-size: 12px; }
+.crew-today .crew-live { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.crew-live-summary { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.crew-live-summary b { min-width: 0; }
+.crew-live-more { flex: none; font-size: 11px; font-weight: 700; color: var(--muted); }
 .crew-live-avatars { display: flex; flex: none; }
 .crew-live-avatars > * + * { margin-left: -10px; }
 .crew-live-avatars > * { box-shadow: 0 0 0 2px var(--surface); border-radius: 50%; }
@@ -4042,11 +4046,10 @@ html:root[data-no-backgrounds]:not([data-keep-outlines]) #session #sessionMain {
 html:root[data-keep-outlines] #session #sessionMain { background: transparent !important; color: var(--text) !important; outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 :root[data-no-backgrounds] .warmup-sets tbody td { background: color-mix(in srgb, var(--text) 4%, transparent); }
 /* Workout screen follows the clear look: the page background (or wallpaper) without the
-   accent glow, and the same falling stars as the pages behind it. */
+   accent glow. One composited layer moves without live blur or twinkling. */
 html:root[data-no-backgrounds] #session { background: var(--wallpaper, var(--page-bg, var(--bg))) !important; background-size: cover !important; }
-:root[data-star-background] #session::before,
-:root[data-star-background] #session::after { content: ''; position: absolute; inset: -281px 0 0 0; z-index: -1; pointer-events: none; background-repeat: repeat; }
 :root[data-star-background] #session::before {
+  content: ''; position: absolute; inset: -211px 0 0 0; z-index: -1; pointer-events: none; background-repeat: repeat;
   background-image:
     radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
     radial-gradient(circle at 131px 17px, var(--star) 0 .8px, transparent 1.4px),
@@ -4055,18 +4058,10 @@ html:root[data-no-backgrounds] #session { background: var(--wallpaper, var(--pag
     radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px);
   background-size: 197px 211px; opacity: .55;
 }
-:root[data-star-background] #session::after {
-  background-image:
-    radial-gradient(circle at 61px 73px, var(--star) 0 1.2px, transparent 1.9px),
-    radial-gradient(circle at 211px 29px, var(--star) 0 .8px, transparent 1.4px),
-    radial-gradient(circle at 149px 231px, var(--star) 0 .9px, transparent 1.5px),
-    radial-gradient(circle at 17px 247px, var(--star) 0 .7px, transparent 1.3px);
-  background-size: 263px 281px; background-position: 31px 47px; opacity: .35;
-}
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-star-background] #session::before { animation: star-fall-a 38s linear infinite, star-twinkle 6.5s ease-in-out infinite alternate; }
-  :root[data-star-background] #session::after { animation: star-fall-b 22s linear infinite, star-twinkle 9.7s ease-in-out -4s infinite alternate-reverse; }
+  :root[data-star-background] #session:not([hidden])::before { animation: star-fall-a 42s linear infinite; }
 }
+:root.sheet-open[data-star-background] #session:not([hidden])::before { animation-play-state: paused; }
 /* Smaller "!" on the Plan tab. */
 .nav-btn .nav-attn { width: 13px; height: 13px; font-size: 8px; top: 3px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
 /* Clear mode: the workout header is clear like the cards, outlined with Keep outlines. */
@@ -4127,8 +4122,13 @@ html:root .confirmation-danger .sheet-actions .btn-danger { background: var(--da
 .attach-needed-sheet [data-fix-routine] small { color: var(--muted); }
 /* Add food: search across the top, the ways to add as icon tiles, saved foods full width. */
 html:root .food-add-sheet .food-methods { gap: 8px; }
-html:root .food-add-sheet .food-methods .btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 78px; padding: 12px 14px; border-radius: 16px; text-align: start; }
-html:root .food-add-sheet .food-methods .icon { width: 22px; height: 22px; }
+html:root .food-add-sheet .food-methods .btn { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; min-height: 48px; padding: 8px 10px; border-radius: 12px; text-align: start; }
+html:root .food-add-sheet .food-methods .icon { width: 19px; height: 19px; flex: none; }
+html:root .food-add-sheet .food-describe { margin-bottom: 8px; }
+html:root .food-add-sheet .food-describe textarea { min-height: 54px; }
+html:root[data-star-background] body .sheet-backdrop :is(.food-add-sheet,.dev-panel-sheet,.member-profile-sheet) {
+  background: var(--surface) !important;
+}
 html:root .food-add-sheet .food-methods :is([data-food-method="search"], [data-food-method="saved"]) { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 52px; }
 html:root .food-add-sheet .food-methods [data-food-method="search"] { order: -1; }
 html:root .food-add-sheet .food-methods [data-food-method="saved"] { order: 9; }
@@ -4255,9 +4255,8 @@ html:root[data-glass-surfaces][data-glass-surfaces] body :is(#session .session-t
 html:root[data-glass-surfaces][data-glass-surfaces] body #session .session-footer { background: transparent !important; background-image: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
 html:root[data-glass-surfaces][data-glass-surfaces] body #session #sessionMain { border-radius: 22px; color: var(--text); }
 html:root[data-glass-surfaces][data-glass-surfaces] body #session #sessionMain:disabled { opacity: 1; color: color-mix(in srgb, var(--text) 55%, transparent); }
-html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain) { position: relative; }
-html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain, .bottom-nav) { isolation: isolate; overflow: hidden; }
-html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain, .bottom-nav)::after {
+html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body .bottom-nav { isolation: isolate; overflow: hidden; }
+html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body .bottom-nav::after {
   content: ''; position: absolute; inset: -211px 0 0 0; z-index: -1; pointer-events: none; border-radius: inherit;
   background-image:
     radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
@@ -4270,7 +4269,7 @@ html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :
   background-size: 197px 211px; background-repeat: repeat; opacity: .6;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body :is(#session .session-top, #session #sessionMain, .bottom-nav)::after { animation: star-fall-a 38s linear infinite, star-twinkle 6.5s ease-in-out infinite alternate; }
+  html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body .bottom-nav::after { animation: star-fall-a 38s linear infinite, star-twinkle 6.5s ease-in-out infinite alternate; }
 }
 /* The update banner stays tappable above the app tour (.coach is z-index 200). */
 html:root body .update-banner:not([hidden]) { z-index: 210; }
@@ -4330,7 +4329,23 @@ html:root body #session .session-dock > :is(.session-footer, .rest-bar) { margin
    like the workout header, so their outlines never sit on the card edges. */
 html:root body :is(#activeBar, .bottom-nav) { inset-inline: max(calc(var(--float-gutter) - 6px), 2px); max-width: 472px; }
 /* Friend profile calendar: rows as tall as the day cells, no extra gap between weeks. */
-html:root body .member-profile .friend-month-grid { grid-auto-rows: 38px; grid-template-rows: none; row-gap: 6px; align-content: start; }
+html:root body .member-profile .friend-month-grid { grid-auto-rows: 43px; grid-template-rows: none; row-gap: 5px; align-content: start; }
+html:root .member-profile .friend-month-grid.cal-compact .cal-cell { height: 43px; }
+.cal-grid.cal-compact { row-gap: 5px; }
+.cal-compact .cal-cell:not(.empty) { display: grid; grid-template-rows: auto auto; align-content: center; justify-content: stretch; gap: 3px; padding: 4px 3px; overflow: hidden; min-height: 42px; }
+.cal-compact .cal-day-top, .cal-compact .cal-day-summary { display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 0; }
+.cal-compact .cal-day-top .cal-num { line-height: 1; }
+.cal-compact .cal-day-summary { font-size: 9px; line-height: 1.1; min-height: 10px; }
+.cal-compact .cal-day-summary :is(.cal-workout-badge,.cal-tag,.cal-time) { padding: 0; margin: 0; font-size: inherit; line-height: inherit; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.cal-compact .cal-day-summary .cal-time { color: var(--muted); }
+.cal-compact .cal-cell.ranked .rank-emblem.cal { position: static; transform: none; width: 12px; height: 13px; flex: none; filter: none; }
+.cal-compact .cal-cell .cal-food { inset: auto 3px 3px auto; width: 3px; height: 3px; }
+@media (max-width: 350px) { .cal-compact .cal-day-summary .cal-time { display: none; } }
+html:root[data-star-background] body #session :is(.session-top,.rest-bar,.session-footer) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: color-mix(in srgb, var(--page-bg, var(--bg)) 92%, transparent) !important;
+}
 html:root body .cal-cell.empty { outline: 0 !important; border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
 /* Rotation plans (5.3.1): Weekdays / Rotation switch, the cycle as numbered steps, and its editor. */
 html:root body .plan-week-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 2px 8px; }

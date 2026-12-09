@@ -11,7 +11,7 @@ const root = resolve('.');
 const port = Number(process.env.PORT || 4173);
 const basePath = process.env.BASE_PATH || '/';
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.gif': 'image/gif', '.woff': 'font/woff', '.svg': 'image/svg+xml', '': 'application/json' };
-const shipped = /^(index\.html|sw\.js|firebase-messaging-sw\.js|manifest\.json|Version|cloud-config\.js|[\w-]+\.(png|gif)|(css|js|vendor|fonts)\/[\w./-]+)$/;
+const shipped = /^(index\.html|phone\.html|dev-panel\.(?:css|js)|sw\.js|firebase-messaging-sw\.js|manifest\.json|Version|cloud-config\.js|[\w-]+\.(png|gif)|(css|js|vendor|fonts)\/[\w./-]+)$/;
 const hosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
 
 createServer(async (req, res) => {

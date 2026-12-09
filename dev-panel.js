@@ -7,17 +7,24 @@ import { read, write, emit } from './js/core/store.js';
 import { ymd, addDays, mondayIndex } from './js/core/dates.js';
 import { openSheet, confirmDialog } from './js/ui/sheet.js';
 import { openSession } from './js/ui/session.js';
-import { openTutorial } from './js/ui/tutorial.js';
-import { setEveningReminder } from './js/ui/diet.js';
+import { openTutorial, openWhatsNew } from './js/ui/tutorial.js';
+import { chooseFoodMethod, setEveningReminder } from './js/ui/diet.js';
 import { go } from './js/core/router.js';
-import { openAnnouncements } from './js/ui/announcements.js';
-import { previewFriendRequest } from './js/ui/crew.js';
+import { previewFriendRequest, trainingNowCard } from './js/ui/crew.js';
 import { supabase } from './js/cloud/client.js';
+import { account } from './js/cloud/sync.js';
+import { friendCalendar } from './js/ui/calendar.js';
+import { openStatsCalendar } from './js/ui/stats.js';
+import { openRankCalculator } from './js/ui/strength.js';
+import { segTabs } from './js/ui/seg-tabs.js';
+import { APP_VERSION } from './js/version.js';
+import { LATEST_UPDATE_NOTES } from './js/ui/patch-notes.js';
+import { applyTheme, fullVisualEffects, setVisualEffects } from './js/ui/theme.js';
 
-const signedIn = () => { try { return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.endsWith('-auth-token')); } catch { return false; } };
+const signedIn = () => { if (account.user) return true; try { return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.endsWith('-auth-token')); } catch { return false; } };
 // Buttons that write workouts, plans or weights. They only run signed out:
 // signed in, they would change the real account (this happened on 6 Dec).
-const WRITES = new Set(['workout', 'warmups', 'savedToday', 'planNone']);
+const WRITES = new Set(['workout','warmups','savedToday','planNone','layoutWorkout','evening']);
 const DEMO_KEY = 'previewDemoData';
 // Demo data on a guest phone would join the account at sign-in, so signing in
 // is refused until the phone is cleared.
@@ -95,6 +102,31 @@ function showUpdate() {
   window.dispatchEvent(new CustomEvent('gym:check-update', { detail: { manual: false } }));
 }
 
+function crowdedFriends() {
+  const people = ['WeekendWarriorWithALongName','TheEarlyMorningLifter',
+    ...Array.from({length:10},(_,i)=>'Teammate '+(i+1))].map(username=>({username}));
+  return openSheet({
+    title:'Training now',
+    className:'dev-crowd-sheet',
+    body:html`<section class="crew-today">${trainingNowCard(people)}</section>`,
+    onMount(sheet,close) { sheet.querySelector('.crew-live').onclick = () => close(true); },
+  }).then(opened=>{if(opened)go('crew');});
+}
+
+function profileCalendarSample() {
+  const viewer = account.user?.id, prefix = ymd().slice(0,7);
+  const calendar = friendCalendar(viewer,viewer,{readMonth(date) {
+    const key = date.slice(0,7), days = ['01','03','05','08','12','16','20','23','26'];
+    return {counts:new Map(days.map(day=>[key+'-'+day,day==='08'?2:1])),
+      names:new Map(days.map(day=>[key+'-'+day,day==='08'?['Push','Long workout name']:['Legs']]))};
+  }});
+  calendar.ranks({version:1,days:{[prefix+'-05']:310,[prefix+'-08']:245,[prefix+'-12']:270}});
+  return openSheet({title:'Profile calendar',className:'member-profile-sheet',
+    body:html`<div class="member-profile">${calendar.markup([{name:'Push',days:[0,3]},{name:'Pull',days:[1,4]},{name:'Legs',days:[2,5]}])}</div>`,
+    onMount(sheet) { calendar.connect(sheet.querySelector('[data-profile-calendar]')); },
+  }).finally(()=>calendar.close());
+}
+
 const ACTIONS = {
   async demo() {
     if (signedIn()) { toast('Sign out first: demo data only goes on a signed-out (guest) phone.', { tone: 'error' }); return; }
@@ -108,6 +140,31 @@ const ACTIONS = {
   },
   update: showUpdate,
   tour: () => openTutorial(),
+  updateTour: () => openWhatsNew(),
+  calendar: () => openStatsCalendar(),
+  profileCalendar: profileCalendarSample,
+  crowd: crowdedFriends,
+  reload: () => location.reload(),
+  meal() { go('diet'); void chooseFoodMethod('Breakfast'); },
+  rankCalculator: () => openRankCalculator(),
+  blackStars() {
+    applyTheme({...state.settings,theme:{base:'dark',preset:'custom',color:'#d6e1eb'},backgroundColor:'#000000',
+      surfaceColor:'#111111',textColor:'#f0f3f7',glassSurfaces:false,wallpaperGlass:false,
+      clearBackgrounds:true,starBackground:true});
+    return openSheet({title:'Stars on pure black',body:html`<p>Preview of clear backgrounds with Glass off.</p>`})
+      .finally(()=>applyTheme());
+  },
+  layoutWorkout() {
+    const name = 'Preview workout';
+    write(DEMO_KEY,true);
+    state.workouts[name]=[
+      {name:'Incline Dumbbell Curl',cat:'biceps',target:'8–12 reps',sets:3,rest:45},
+      {name:'Lat Pulldown',cat:'back',target:'8–12 reps',sets:3,rest:45,attachment:'latbar',grip:'wide'},
+      {name:'Side Plank',cat:'abs',target:'30 s',sets:2,rest:20},
+    ];
+    savePlan({silent:true});
+    openSession(name,ymd(),{fresh:true});
+  },
   evening() { setEveningReminder('00:00'); go('today'); toast('Evening check-in is on the Today screen now.'); },
   planNone() {
     for (let i = 0; i < 7; i++) state.schedule[i] = null;
@@ -121,7 +178,10 @@ const ACTIONS = {
   },
   friendDot() { document.querySelector('.nav-btn[data-page="crew"]')?.classList.add('has-news'); toast('The Friends button now shows an unread dot.'); },
   gymDate: () => toast('@alex is going to the gym tomorrow at 18:00', { tone: 'accent', action: { label: 'See', onClick: () => emit('gym:open-dates') } }),
-  updatePost: () => toast('Gym Tracker 5.1.0 is out.', { tone: 'accent', ms: 8000, action: { label: 'What’s new', onClick: () => openAnnouncements('update') } }),
+  updatePost: () => openSheet({title:'Gym Tracker v'+APP_VERSION,subtitle:'Announcement preview',
+    body:html`<ul class="dev-release-notes">${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul>`,
+    actions:[{label:'Update tour',value:'tour',tone:'primary'},{label:'Done'}],
+  }).then(action=>{if(action==='tour')void openWhatsNew();}),
   rankUp: () => toast('Rank up · Barbell Bench Press is now Gold 2', { tone: 'accent' }),
   restOver() { navigator.vibrate?.([200, 100, 200]); toast('Rest over for Barbell Bench Press'); },
   longToast: () => toast('This is a long message to check how toasts wrap on a small phone screen without covering the buttons underneath.'),
@@ -149,10 +209,7 @@ const ACTIONS = {
   },
   undo: () => toast('Workout deleted.', { action: { label: 'Undo', onClick: () => toast('Undo pressed.') } }),
   error: () => toast('Could not reach the server. Try again.', { tone: 'error' }),
-  effects() {
-    const on = read('gymFullVisualEffects', true) !== false;
-    write('gymFullVisualEffects', !on); location.reload();
-  },
+  effects() { setVisualEffects(!fullVisualEffects()); },
   async clear() {
     if (!await confirmDialog('Removes everything this preview saved on this phone (guest data, settings, appearance). Your real account in the cloud is not touched.', { title: 'Clear this phone?', ok: 'Clear', danger: true })) return;
     localStorage.clear(); sessionStorage.clear(); location.reload();
@@ -160,30 +217,34 @@ const ACTIONS = {
 };
 
 const BUTTONS = [
-  ['Data', [['demo', 'Load demo account'], ['clear', 'Clear this phone']]],
-  ['Workout', [['workout', 'Start today’s workout'], ['warmups', 'Warm-up test workout'], ['savedToday', 'Finish today’s workout'], ['planNone', 'Plan: all days “None”']]],
-  ['Friends', [['friendRequest', 'Friend request'], ['friendDot', 'Unread dot on Friends'], ['gymDate', 'Gym date invite']]],
-  ['Screens', [['update', 'Show update pill'], ['tour', 'Show app tour'], ['evening', 'Evening check-in now']]],
-  ['Messages', [['toast', 'New PR'], ['rankUp', 'Rank up'], ['restOver', 'Rest over'], ['updatePost', 'New update posted'], ['undo', 'Toast with Undo'], ['error', 'Error toast'], ['longToast', 'Long toast'], ['burst', 'Three at once']]],
+  ['Screens', [['updateTour','Update tour'],['updatePost','Update announcement'],['calendar','My calendar'],['profileCalendar','Profile calendar sample'],['meal','Add meal'],['rankCalculator','Rank calculator'],['blackStars','Pure black stars'],['reload','Reload preview']]],
+  ['Scenarios', [['layoutWorkout','Workout layout'],['workout','Today’s workout'],['warmups','Warm-up test'],['savedToday','Finish workout'],['crowd','12 friends training'],['evening','Evening check-in'],['planNone','Empty week']]],
+  ['Alerts', [['update','Update pill'],['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendDot','Unread friends dot'],['gymDate','Gym date invite'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
+  ['Setup', [['effects','Full effects'],['tour','App tour'],['demo','Load demo account'],['clear','Clear this phone']]],
 ];
 
 function openPanel() {
-  const effects = read('gymFullVisualEffects', true) !== false;
+  const member = signedIn();
   openSheet({
     title: 'Preview tools',
-    subtitle: 'Unreleased preview · only on this test site',
     className: 'dev-panel-sheet',
-    body: html`${BUTTONS.map(([group, items]) => html`<section class="dev-group"><h3>${group}</h3><div class="dev-buttons">${items.map(([action, label]) => html`<button type="button" class="btn btn-soft btn-sm" data-dev="${action}">${label}</button>`)}</div></section>`)}
-      <section class="dev-group"><h3>Display</h3><div class="dev-buttons"><button type="button" class="btn btn-soft btn-sm" data-dev="effects">Full effects: ${effects ? 'on' : 'off'}</button></div></section>
-      <p class="muted small">${signedIn() ? 'You are signed in: demo data and the workout test buttons are off so your account is never changed. Friends, chat and meal sharing use your real account.' : 'Guest mode: demo data stays on this phone. Sign in from Settings to test friends, chat and meal sharing.'}</p>`,
+    body: html`${segTabs('preview-tools',BUTTONS.map(([label, items])=>({label,
+      body:html`<div class="dev-buttons">${items.map(([action, name])=>html`
+        <button type="button" class="btn btn-soft btn-sm" data-dev="${action}"${member && (WRITES.has(action)||action==='demo') ? ' disabled' : ''}>
+          ${action==='effects' ? name+' · '+(fullVisualEffects()?'On':'Off') : name}
+        </button>`)}</div>` })))}
+      <p class="muted small dev-status">${member ? 'Signed in · guest workout and data scenarios are off.' : 'Guest mode · demo data stays on this device.'}</p>`,
     onMount(sheet, close) {
       sheet.addEventListener('click', event => {
         const button = event.target.closest('[data-dev]');
         if (!button) return;
         close(null);
         const action = button.dataset.dev;
-        if (WRITES.has(action) && signedIn()) { setTimeout(() => toast('Signed in: workout test buttons are off so your account isn’t changed. Sign out to use them.', { tone: 'error' }), 250); return; }
-        setTimeout(() => ACTIONS[action]?.(), 250);
+        setTimeout(() => {
+          if (WRITES.has(action) && signedIn()) { toast('Sign out to run this guest scenario.', {tone:'error'}); return; }
+          if (['warmups','savedToday','planNone'].includes(action)) write(DEMO_KEY,true);
+          ACTIONS[action]?.();
+        }, 200);
       });
     },
   });

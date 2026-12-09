@@ -9,7 +9,7 @@ export default [
     languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: { ...globals.browser, Deno: 'readonly' } },
   },
   {
-    files: ['js/**/*.js'],
+    files: ['js/**/*.js', 'dev-panel.js'],
     languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: { ...globals.browser } },
   },
   {

@@ -9,8 +9,9 @@
     if (isColor(t.color)) root.style.setProperty('--accent', t.color);
     if (light) root.setAttribute('data-theme', 'light');
     var background = isColor(settings.backgroundColor) ? settings.backgroundColor : '';
+    if (background || light) root.style.setProperty('--boot-bg', background || '#f5f6f8');
     if (background) root.style.setProperty('--page-bg', background);
-    if (settings.wallpaperGlass === true || (typeof settings.wallpaperGlass !== 'boolean' && settings.glassSurfaces !== false)) {
+    if (settings.wallpaperGlass === true || (typeof settings.wallpaperGlass !== 'boolean' && settings.glassSurfaces === true)) {
       root.setAttribute('data-wallpaper', '');
       var defaultMiddle = light ? '#ffffff' : !t.preset || t.preset === 'graphite' ? '#181b1f' : '#16181b';
       var surface = isColor(settings.surfaceColor) ? settings.surfaceColor : defaultMiddle;

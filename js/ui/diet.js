@@ -305,7 +305,7 @@ function updateFoodTotals(sheet){
 }
 
 // Backing out of a scan or form (say Barcode instead of Label) returns to this menu.
-async function chooseFoodMethod(meal) {
+export async function chooseFoodMethod(meal) {
   while (await chooseFoodMethodOnce(meal)) { /* show the menu again */ }
 }
 async function chooseFoodMethodOnce(meal) {

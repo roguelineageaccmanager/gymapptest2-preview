@@ -5,7 +5,7 @@ import { bodyLoadMode, bodyWeightOn, effectiveLoadKg, loggingHint, loggingWeight
 import { dailySummaries, leaderboardStats, loggedWorkingSets, mergeLogs, sanitizeLogs,
   workingSetProgress } from '../../js/domain/logs.js';
 import { comparableRows } from '../../js/domain/set-setup.js';
-import { strengthStats } from '../../js/domain/ranks.js';
+import { rankSet, strengthStats } from '../../js/domain/ranks.js';
 import { attachmentFor, gripFor, setupShortcut } from '../../js/domain/attachments.js';
 import { movementFor, movementVersions, pickerMovement } from '../../js/domain/movement-groups.js';
 import { variantAlreadyIn } from '../../js/domain/exercise-families.js';
@@ -78,6 +78,15 @@ describe('exercise setup shortcuts', () => {
     const saved = sanitizeLogs(logs(exercise));
     expect(comparableRows(saved,{...exercise,grip:'wide'})).toEqual([wide]);
     expect(comparableRows(saved,exercise)).toEqual([neutral]);
+  });
+});
+
+describe('rank calculator', () => {
+  it('rejects rep counts outside its estimate range', () => {
+    expect(rankSet('Pull-up',0,12)).not.toBeNull();
+    expect(rankSet('Pull-up',0,13)).toBeNull();
+    expect(rankSet('Pull-up',0,1000)).toBeNull();
+    expect(rankSet('Pull-up',0,3.5)).toBeNull();
   });
 });
 

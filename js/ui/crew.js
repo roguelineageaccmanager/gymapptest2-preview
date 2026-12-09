@@ -328,6 +328,18 @@ function rankingPanel() {
     </div>`;
 }
 
+export function trainingNowCard(training) {
+  if (!training.length) return '';
+  const shown = training.slice(0,2);
+  return html`<button type="button" class="teaser crew-live" data-crew-jump="friends" data-key="crew-live"
+    aria-label="Training now, ${training.length} ${training.length === 1 ? 'friend' : 'friends'}">
+    <span class="crew-live-avatars" aria-hidden="true">${shown.map(f=>profileAvatar(f.username,'sm',f.userId))}</span>
+    <span class="teaser-copy"><small>Training now</small><span class="crew-live-summary"><b>${shown.map(f=>f.username).join(', ')}</b>
+      ${training.length > shown.length ? html`<span class="crew-live-more" aria-hidden="true">+${training.length-shown.length}</span>` : ''}</span></span>
+    <span class="chev">${icons.chevron}</span>
+  </button>`;
+}
+
 // Above the leaderboard: who is training now, friend requests and the next gym date.
 function todayStrip() {
   const friends = crew.friendships?.friends || [];
@@ -336,8 +348,7 @@ function todayStrip() {
   const date = gymDatesTeaser();
   if (!training.length && !incoming && !date) return '';
   return html`<section class="crew-today" data-key="crew-today" aria-label="Today with friends">
-    ${training.length ? html`<button type="button" class="teaser crew-live" data-crew-jump="friends" data-key="crew-live"><span class="crew-live-avatars" aria-hidden="true">${training.slice(0, 3).map(f => profileAvatar(f.username, 'sm', f.userId))}</span>
-      <span class="teaser-copy"><small>Training now</small><b>${training.slice(0, 2).map(f => f.username).join(', ')}${training.length > 2 ? ' +' + (training.length - 2) : ''}</b></span><span class="chev">${icons.chevron}</span></button>` : ''}
+    ${trainingNowCard(training)}
     ${incoming ? html`<button type="button" class="teaser crew-requests" data-crew-jump="friends" data-key="crew-requests"><span class="teaser-icon">${icons.users}</span>
       <span class="teaser-copy"><small>Friend requests</small><b>${incoming} waiting for you</b></span><span class="chev">${icons.chevron}</span></button>` : ''}
     ${date}

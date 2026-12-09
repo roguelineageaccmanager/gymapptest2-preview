@@ -1327,3 +1327,9 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 - Changing attachments or grips in an open workout reloads the previous completed weights and reps for the same setup into the remaining slots. Completed rows keep their original setup. Reviewed legacy attachment names and side versions can supply suggestions without rewriting their saved identities.
 - Today no longer shows a separate unfinished-workout banner. Starting or viewing the scheduled workout continues through the existing draft path.
+
+## Preview v5.4.3
+
+- Calendar rank emblems fit inside date tiles in both Stats and profiles. The Training now card keeps a fixed avatar stack and a visible count for additional friends. Add food uses tighter controls and an opaque themed surface.
+- Clear backgrounds can show animated stars with Glass off. A visible workout runs one moving layer, with expensive header/footer blur disabled and background animation paused under dialogs. Startup uses the saved theme in the app and phone frame.
+- The rank calculator uses 1–12 reps and labels bodyweight exercise input as added load. Verified preview scenarios can replay the update, test crowded cards, browse a sample profile calendar, and open the rank and meal screens.

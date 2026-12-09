@@ -37,7 +37,7 @@ export function applyTheme(appearance = state.settings) {
   // Experimental extras for glass surfaces without backgrounds.
   const clearGlass = glassWithoutBackgrounds(settings);
   root.toggleAttribute('data-keep-outlines', clearGlass && settings.keepOutlines === true);
-  root.toggleAttribute('data-star-background', clearGlass && settings.starBackground === true);
+  root.toggleAttribute('data-star-background', settings.clearBackgrounds === true && settings.starBackground === true);
   root.style.setProperty('--calendar-outline', (settings.calendarOutline ?? 65) + '%');
   root.toggleAttribute('data-wallpaper', settings.wallpaperGlass ?? glass);
   root.toggleAttribute('data-third-stop', settings.thirdWallpaperColor === true);

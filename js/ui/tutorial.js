@@ -3,6 +3,7 @@
 // between tabs by itself. Skip any time; replay it from Settings.
 // The same spotlight tour shows "What's new" once to people who update.
 import { state } from '../state.js';
+import { APP_VERSION } from '../version.js';
 import { go } from '../core/router.js';
 import { emit } from '../core/store.js';
 import { applyTheme } from './theme.js';
@@ -10,7 +11,7 @@ import { applyAppearance, THEME_SETS } from '../domain/appearance.js';
 
 const SEEN_KEY = 'gym:tutorial-seen';
 // One key per update tour, stored on this device.
-const WHATS_NEW_KEY = 'whatsNew:5.4.2';
+const WHATS_NEW_KEY = 'whatsNew:' + APP_VERSION;
 
 // Some steps open a sub-tab first (Stats → Calendar, Meals → Checklist, Friends → Gym dates…).
 const clickTab = (selector) => () => document.querySelector(selector)?.click();
@@ -67,12 +68,15 @@ let STEPS = ALL_STEPS;
 const showCustomize = (tab) => () => emit('gym:show-customize', tab);
 
 const WHATS_NEW = [
-  { page: 'today', target: null, title: 'What’s new in 5.4.2', text: 'Try the new left/right set logger, see what to enter for bodyweight exercises, and preview Glass. The examples below use sample data.' },
-  { page: 'today', target: null, title: 'One dumbbell at a time', text: 'Our sample starts with a Standing Dumbbell Curl. If you hold two 12 kg dumbbells, enter 12 kg per side. The next step swaps the sample to an incline bench so you can practice on Recline Curl.' },
-  pairedDemo,
-  { page: 'today', target: null, title: 'Pull-ups, chin-ups and dips', text: 'Enter reps and only the extra weight you added. An 80 kg weigh-in and a 5 kg plate give 85 kg per completed rep. On an assisted machine, enter the assistance. With 20 kg of assistance, the same weigh-in gives an estimated 60 kg per rep.' },
-  { page: 'today', target: null, title: 'Planks and timed holds', text: 'Start the timer or enter your seconds. Add the weight of a plate if you used one. History shows your most recent weigh-in from on or before that date. Your hold is tracked in seconds.' },
-  { page: 'settings', before: showCustomize('background'), target: null, glass: true, title: 'Glass with stars and outlines', text: 'You’re previewing Borealis Glass. Pick a Glass theme in Customize to turn on animated stars and outlines. Both switches are in the Background tab. Your saved theme will resume when you leave this step.' },
+  { page: 'today', target: null, title: 'What’s new in ' + APP_VERSION, text: 'A cleaner calendar, quicker meal controls and smoother workouts. Here’s where to find the changes.' },
+  { page: 'stats', before: clickTab('#page-stats [data-stats-tab="calendar"]'), target: ['#page-stats .cal-grid','#page-stats [data-stats-tab="calendar"]'],
+    title: 'Calendar at a glance', text: 'Day numbers and rank icons sit inside each tile. Tap a date for the full workout details.' },
+  { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add',
+    title: 'Quicker meal entry', text: 'Tap the plus beside a meal. Barcode scans, meal photos and food search are in the compact Add food menu.' },
+  { page: 'settings', before: showCustomize('background'), target: null, stars: true,
+    title: 'Stars on pure black', text: 'This is a temporary black preview. In Customize → Background, use Clear interface backgrounds and Animated stars. Turn off Gradient wallpaper for a solid color.' },
+  { page: 'today', target: '#page-today [data-key="hero"]',
+    title: 'Stars keep moving in workouts', text: 'The workout now uses one moving star layer. You can also use the Rank calculator with 1–12 reps and enter only added weight for pull-ups.' },
 ];
 
 const flag = (key, memory) => ({
@@ -122,7 +126,7 @@ export async function openTutorial(tour = null) {
   root.append(hole, card);
   document.body.append(root);
   const returnFocus = document.activeElement;
-  let at = 0, target = null, demoComplete = false, previewingGlass = false;
+  let at = 0, target = null, demoComplete = false, previewingStars = false;
 
   const place = () => {
     const box = target?.getBoundingClientRect();
@@ -169,14 +173,14 @@ export async function openTutorial(tour = null) {
     if (switching) { root.classList.add('switching'); await wait(120); if (ticket !== showing) return; go(step.page); await wait(160); }
     if (step.before) { step.before(); await wait(80); }
     if (ticket !== showing) return;
-    if (step.glass) {
+    if (step.stars) {
       const settings = { ...state.settings };
-      applyAppearance(settings, THEME_SETS.find(preset => preset.id === 'borealis').appearance);
-      applyTheme(settings);
-      previewingGlass = true;
-    } else if (previewingGlass) {
+      applyAppearance(settings, THEME_SETS.find(preset => preset.id === 'ultra-dark').appearance);
+      applyTheme({...settings,clearBackgrounds:true,starBackground:true});
+      previewingStars = true;
+    } else if (previewingStars) {
       applyTheme();
-      previewingGlass = false;
+      previewingStars = false;
     }
     target = step.target ? findTarget(step.target) : null;
     const box = target?.getBoundingClientRect();
@@ -203,7 +207,7 @@ export async function openTutorial(tour = null) {
 
   const close = () => {
     showing++;
-    if (previewingGlass) applyTheme();
+    if (previewingStars) applyTheme();
     window.removeEventListener('resize', place); window.visualViewport?.removeEventListener('resize', place);
     document.removeEventListener('keydown', keys, true);
     root.classList.add('closing');

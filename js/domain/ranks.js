@@ -57,11 +57,12 @@ export function movement(name, workouts = {}, unilateral) {
   }
   return base;
 }
+export const MAX_STRENGTH_REPS = 12;
 export function estimatedMax(weight, reps) {
-  if (!Number.isFinite(weight) || weight <= 0 || !Number.isInteger(reps) || reps < 1 || reps > 12) return null;
+  if (!Number.isFinite(weight) || weight <= 0 || !Number.isInteger(reps) || reps < 1 || reps > MAX_STRENGTH_REPS) return null;
   return reps === 1 ? weight : weight * (1 + reps / 30);
 }
-export const benchmarkReps = reps => Number.isSafeInteger(reps) ? Math.min(reps, 12) : 0;
+export const benchmarkReps = reps => Number.isSafeInteger(reps) ? Math.min(reps, MAX_STRENGTH_REPS) : 0;
 // Divisions are a display layer over the existing 0–999 strength score.
 // Four divisions share each existing tier; no stored/shared scores are rescaled.
 function rankLevel(score) {
@@ -86,6 +87,7 @@ export function rankText(value) {
 
 // The old bodyweight argument remains in the position existing callers use.
 export function rankSet(name, weight, reps, _bodyweight, workouts = {}, unilateral) {
+  if (!Number.isSafeInteger(reps) || reps < 1 || reps > MAX_STRENGTH_REPS) return null;
   const model = movement(name, workouts, unilateral);
   return scoreMax(model, equivalentMax(model, weight, reps));
 }

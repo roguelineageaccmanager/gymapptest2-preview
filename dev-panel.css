@@ -3,8 +3,12 @@
   border: 1px dashed color-mix(in srgb, var(--accent) 70%, transparent); background: color-mix(in srgb, var(--surface) 85%, transparent);
   color: var(--accent-text, var(--accent)); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
   box-shadow: 0 6px 18px #0005; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.dev-panel-sheet .sheet-body { display: grid; gap: 14px; }
-.dev-group h3 { margin: 0 0 8px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.dev-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-.dev-buttons .btn { min-height: 40px; }
+.dev-panel-sheet .sheet-body { display: grid; gap: 8px; }
+.dev-panel-sheet .segmented { margin-bottom: 8px; }
+.dev-panel-sheet [role=tab] { min-width: 0; min-height: 38px; padding-inline: 5px; font-size: 12px; }
+.dev-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.dev-buttons .btn { min-height: 44px; padding: 6px 8px; font-size: 12px; line-height: 1.15; }
+.dev-status { margin: 4px 0; }
+.dev-release-notes { margin-block: 4px; padding-inline-start: 20px; }
+.dev-release-notes li + li { margin-top: 6px; }
 body.session-open .dev-fab { display: none; }

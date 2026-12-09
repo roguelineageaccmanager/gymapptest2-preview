@@ -307,12 +307,9 @@ function appearanceCard() {
   const backgroundPanel = html`${customizeGroup('glass', 'Glass, outlines and stars', 'See-through cards over your wallpaper.', html`
       ${toggle(' data-glass-surfaces', 'Glass surfaces', usesGlassSurfaces(state.settings))}
       ${toggle(' data-wallpaper-toggle="clearBackgrounds"', 'Clear interface backgrounds', state.settings.clearBackgrounds)}
-      <div class="clear-glass-options" data-clear-glass-options${clearGlass ? '' : raw(' hidden')}>
-        ${toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', state.settings.keepOutlines === true)}
-        ${toggle(' data-wallpaper-toggle="starBackground"', 'Animated stars', state.settings.starBackground === true)}
-        <p class="hint">Thin outlines around cards, and a slow star field behind the app.</p>
-      </div>
-      ${clearGlass ? '' : html`<p class="hint customize-unlock" data-clear-glass-locked>Turn on Glass surfaces and Clear interface backgrounds to get Keep outlines and Animated stars.</p>`}`)}
+      ${clearGlass ? toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', state.settings.keepOutlines === true) : ''}
+      ${state.settings.clearBackgrounds ? toggle(' data-wallpaper-toggle="starBackground"', 'Animated stars', state.settings.starBackground === true)
+        : html`<p class="hint customize-unlock">Turn on Clear interface backgrounds to use stars.</p>`}`)}
     ${customizeGroup('wallpaper', 'Wallpaper', 'A color gradient behind every page.', html`
       ${toggle(' data-wallpaper-toggle="wallpaperGlass"', 'Gradient wallpaper', state.settings.wallpaperGlass ?? usesGlassSurfaces(state.settings))}
       <div class="wallpaper-palette">

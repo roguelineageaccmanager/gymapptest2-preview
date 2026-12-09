@@ -10,7 +10,7 @@ import { cleanHiddenStatsExercises } from '../domain/settings.js';
 import { exerciseDisplayName, exerciseId, matchesExerciseName } from '../domain/exercises.js';
 import { state, saveSettings } from '../state.js';
 import { account } from '../cloud/sync.js';
-import { RANKS, movement, rankSet, rankSetupKey } from '../domain/ranks.js';
+import { MAX_STRENGTH_REPS, RANKS, movement, rankSet, rankSetupKey } from '../domain/ranks.js';
 import { isTimedCardioExercise } from '../domain/measurement.js';
 import { searchMovements, pickerMovement, hasExplicitEquipment } from '../domain/movement-groups.js';
 import { chooseMovementVersion } from './exercise-picker.js';
@@ -332,9 +332,9 @@ export function openRankCalculator() {
   return openSheet({
     title: 'Rank calculator',
     className: 'rank-calculator',
-    body: html`<label for="rankMovementName">Exercise</label><input type="hidden" name="exercise" value="Barbell Bench Press"><button type="button" id="rankMovementName" class="rank-movement-picker input" data-pick-rank-exercise><span>Barbell Bench Press</span>${icons.chevron}</button><div class="rank-calculator-fields"><label>Weight <span data-rank-unit>kg total</span><input class="input" type="number" name="weight" inputmode="decimal" min="0" max="2000" step="0.1" placeholder="0" required></label><label>Reps<input class="input" type="number" name="reps" inputmode="numeric" min="1" step="1" value="1" required></label></div><div id="rankCalculatorResult" aria-live="polite"></div>`,
+    body: html`<label for="rankMovementName">Exercise</label><input type="hidden" name="exercise" value="Barbell Bench Press"><button type="button" id="rankMovementName" class="rank-movement-picker input" data-pick-rank-exercise><span>Barbell Bench Press</span>${icons.chevron}</button><div class="rank-calculator-fields"><label><span data-rank-weight-label>Weight</span> <span data-rank-unit>kg total</span><input class="input" type="number" name="weight" inputmode="decimal" min="0" max="2000" step="0.1" placeholder="0" required></label><label>Reps<input class="input" type="number" name="reps" inputmode="numeric" min="1" max="${MAX_STRENGTH_REPS}" step="1" value="1" required></label></div><p class="muted small" data-rank-help>Use 1–${MAX_STRENGTH_REPS} reps for the strength estimate.</p><div id="rankCalculatorResult" aria-live="polite"></div>`,
     actions: [{ label: 'Calculate rank', tone: 'primary', submit: true, onClick: (_, form) => {
-      if (form.reportValidity()) calculateRank(form);
+      if (form.elements.reps.validity.rangeOverflow || form.reportValidity()) calculateRank(form);
     } }],
     onMount(form, close) {
       form.id = 'rankCalculator';
@@ -364,14 +364,22 @@ export async function pickRankExercise(form) {
   }
   form.querySelector('[name=exercise]').value = name;
   const model = movement(name, state.workouts);
-  form.querySelector('[data-rank-unit]').textContent = model.unit;
+  const bodyweight = model.mode === 'bodyweight';
+  const load = form.elements.weight;
+  load.required = !bodyweight;
+  load.value = '';
+  form.querySelector('[data-rank-weight-label]').textContent = bodyweight ? 'Added weight' : 'Weight';
+  form.querySelector('[data-rank-unit]').textContent = bodyweight ? 'kg' : model.unit;
+  form.querySelector('[data-rank-help]').textContent = (bodyweight ? 'Leave added weight blank for a bodyweight set. Ranks use a standard body load. ' : '') +
+    `Use 1–${MAX_STRENGTH_REPS} reps.`;
   form.querySelector('[data-pick-rank-exercise] span').textContent = exerciseDisplayName(name);
   render(form.querySelector('#rankCalculatorResult'), '');
 }
 export function calculateRank(form) {
   const values = new FormData(form), name = String(values.get('exercise'));
-  const rank = rankSet(name, Number(values.get('weight')), Number(values.get('reps')), undefined, state.workouts);
+  const reps = Number(values.get('reps'));
+  const rank = rankSet(name, Number(values.get('weight')), reps, undefined, state.workouts);
   const result = form.querySelector('#rankCalculatorResult');
-  render(result, rank ? html`<div class="calculator-result" data-rank-color="${color(rank)}">${rankBadge(rank, 'large')}<h3>${rank.name}</h3><b>${rank.lp} LP</b>${rankMeter(rank)}<p>${rank.max} kg equivalent 1RM · ${rank.fixedReferenceKg} kg fixed reference</p></div>` : html`<p class="form-error">Use a supported exercise with a valid load and at least one rep.</p>`);
+  render(result, rank ? html`<div class="calculator-result" data-rank-color="${color(rank)}">${rankBadge(rank, 'large')}<h3>${rank.name}</h3><b>${rank.lp} LP</b>${rankMeter(rank)}<p>${rank.max} kg equivalent 1RM · ${rank.fixedReferenceKg} kg fixed reference</p></div>` : html`<p class="form-error">${reps > MAX_STRENGTH_REPS ? `Enter 1–${MAX_STRENGTH_REPS} reps to calculate a rank.` : 'Use a supported exercise with a valid load and rep count.'}</p>`);
   paintStrength(result);
 }
