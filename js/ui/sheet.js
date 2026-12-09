@@ -6,6 +6,13 @@ import { icons } from './icons.js';
 const open = []; // stack of open sheets; only the top one reacts to Escape
 let counter = 0;
 
+export function discardAccountSheets() {
+  [...open].reverse().forEach(entry => {
+    // Let an intentional sign-out finish its own confirmation and feedback.
+    if (!entry.backdrop.querySelector('.signout-sheet[data-busy]')) entry.discard();
+  });
+}
+
 /**
  * Opens a dialog. Resolves with the value of the action pressed, or with
  * whatever `close(value)` was called with; null when dismissed.
@@ -47,12 +54,12 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
     const sheet = backdrop.querySelector('.sheet');
     // Everything behind the sheet (the page, the workout screen, older sheets) is inert.
     const previousFocus = document.activeElement;
-    const behind = [...document.querySelectorAll('#app, #bottomNav, #activeBar, #session, #sheetRoot > .sheet-backdrop')].filter((el) => el !== backdrop && !el.inert);
+    const behind = [...document.querySelectorAll('#app, #accountGate, #bottomNav, #activeBar, #session, #sheetRoot > .sheet-backdrop')].filter((el) => el !== backdrop && !el.inert);
     behind.forEach((el) => { el.inert = true; });
     let done = false;
     // While it saves (prompt submit), the sheet can't be closed: the result must be seen.
     const closable = () => dismissible && !sheet.dataset.busy;
-    const entry = { close: () => { if (closable()) finish(null); }, backdrop, behind, previousFocus };
+    const entry = { close: () => { if (closable()) finish(null); }, discard: () => finish(null), backdrop, behind, previousFocus };
     open.push(entry);
 
     const finish = (value, fromBack) => {

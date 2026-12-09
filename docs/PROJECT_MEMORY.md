@@ -1353,3 +1353,8 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - Talk with Gemini opens a meal conversation with a greeting. A turn accepts text, a photo, or both. Follow-ups include the recent conversation, latest photo and edited draft. A failed reply leaves the draft and outgoing message available to retry. Log meal is the only action that writes the reviewed estimate.
 - Add food keeps Create food, barcode and label tools. Photos live in the chat. Favorites have their own list with adjusted portions, removal and undo. Food IDs use product codes when available, with normalized names for manual foods.
 - The Edge Function adds a chat mode with structured replies and uses the existing signed-in 40-request quota. The preview client can use the deployed photo and text estimate modes for follow-ups until the updated function is deployed. Supabase Management API access was unavailable in this session.
+## Preview v5.4.7
+
+- The Add food sheet highlights Talk with Gemini as its full-width primary action. Chat and manual-entry inputs have visible boundaries even in clear mode. Favorites show the saved count, support name search and keep selected servings editable.
+- Account-ready sign-in gates the app and Test tools. First-time accounts open Meals, which links directly to the weight logger. Guest meals and favorites can be transferred with consent and existing guest weigh-ins use weight sync.
+- Full diary backup uses the owner-only `private_food_diaries` table with compare-and-save revisions. It includes meals, favorites, recipes, water, checklists and nutrition goals. It needs `20261209180000_private_food_diary.sql` on hosted Supabase. Until then, Meals reports that the diary is saved on the device.

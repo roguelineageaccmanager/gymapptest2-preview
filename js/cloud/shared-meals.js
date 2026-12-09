@@ -3,12 +3,13 @@
 // person's Public profile switch (everyone, or friends only).
 import { supabase } from './client.js';
 import { account } from './sync.js';
+import { foodBackupStatus } from './food-diary.js';
 import { read, listen } from '../core/store.js';
 import { ymd } from '../core/dates.js';
 
 // Meals are always shared for signed-in people (owner's decision, 6 Dec 2026); who sees them
 // follows the Public profile switch (everyone, or friends only).
-export const sharingMeals = () => !!account.user;
+export const sharingMeals = () => !!account.user && account.ready;
 
 const servingText = row => row.gramsPerServing ? Math.round(row.portions * row.gramsPerServing) + ' g'
   : row.mlPerServing ? Math.round(row.portions * row.mlPerServing) + ' ml' : '';
@@ -39,6 +40,14 @@ export async function pushSharedMeals() {
 }
 
 export function initSharedMeals() {
-  listen('gym:diary-changed', () => { if (sharingMeals()) { clearTimeout(timer); timer = setTimeout(pushSharedMeals, 4000); } });
-  listen('gym:account', () => { if (sharingMeals()) pushSharedMeals(); });
+  listen('gym:diary-changed', ({ detail }) => {
+    const uid = account.user?.id;
+    if (!sharingMeals() || detail.key !== 'dietDiary:' + uid) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (account.user?.id === uid) pushSharedMeals(); }, 4000);
+  });
+  listen('gym:food-backup-status', ({ detail }) => {
+    if (sharingMeals() && account.user.id === detail.uid && foodBackupStatus(detail.uid) === 'synced' &&
+        Object.keys(sharedDays()).length) pushSharedMeals();
+  });
 }

@@ -15,6 +15,10 @@
 </style>
 </head>
 <body>
-<iframe src="index.html" title="Gym Tracker at phone size" allow="camera; clipboard-write"></iframe>
+<iframe title="Gym Tracker at phone size" allow="camera; clipboard-write"></iframe>
+<script>
+  document.querySelector('iframe').src = 'index.html' + location.search + location.hash;
+  if (location.search || location.hash) history.replaceState(history.state, '', location.pathname);
+</script>
 </body>
 </html>

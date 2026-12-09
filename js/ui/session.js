@@ -730,7 +730,7 @@ function setBackgroundInert(on) {
   ['app', 'bottomNav', 'activeBar'].forEach((id) => { const el = $(id); if (el) el.inert = on; });
 }
 
-function closeSession(fromBack) {
+export function closeSession(fromBack) {
   if (!s) return;
   sessionStorage.setItem('gymOpenSession','');
   s = null;

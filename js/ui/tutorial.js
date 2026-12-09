@@ -15,10 +15,6 @@ const clickTab = (selector) => () => document.querySelector(selector)?.click();
 const dietTab = (name) => () => [...document.querySelectorAll('#page-diet .section-tabs button')].find(b => b.textContent.trim() === name)?.click();
 const showOverview = dietTab('Overview');
 
-// Signed out: the first steps show how to make an account (it backs everything up and unlocks Friends).
-const signedOut = () => { try { return !Object.keys(localStorage).some(key => key.startsWith('sb-') && key.endsWith('-auth-token')); } catch { return true; } };
-const showSignup = () => document.querySelector('#page-settings [data-auth-mode="signup"]')?.click();
-
 const pairedDemo = {
   page: 'today', target: null, demo: true, title: 'Finish a paired set',
   text: 'We switched the sample curl to Recline Curl. L1 and R1 are both part of Set 1. The left arm did 10 reps with a 12 kg dumbbell. Tap Match to log the same work for the right arm. In a real workout, enter each side separately if they differ.',
@@ -26,10 +22,6 @@ const pairedDemo = {
 
 const ALL_STEPS = [
   { page: 'today', target: null, title: 'Welcome to Gym Tracker!', text: 'Plan your training, log every set, get ranked from Iron to Challenger, track your food and train with friends. Let’s set you up and walk through the app. Skip any time.' },
-  // Account (only when signed out)
-  { account: true, page: 'today', target: '#page-today [data-open-settings]', title: 'First: your account', text: 'Your account backs up your workouts, meals and ranks, and lets you add friends. It’s free. You make it in Settings, behind this gear.' },
-  { account: true, page: 'settings', before: showSignup, target: '#page-settings #authForm', title: 'Create your account', text: 'Fill in your email, a password of at least 8 characters and a username (that’s how friends find you). Tick the age box and tap Create account. Then open the email we send and tap the link to confirm.' },
-  { account: true, page: 'settings', before: () => document.querySelector('#page-settings [data-auth-mode="signin"]')?.click(), target: '#page-settings #authForm', title: 'Already have one?', text: 'Tap Sign in instead. Everything you did on this phone before signing in is kept and moves into your account.' },
   // Today
   { page: 'today', target: '#page-today .week', title: 'Today · your week', text: 'A tick for every day you trained, the letter of the workout planned for each day. Tap a day to look at it.' },
   { page: 'today', target: '#page-today [data-key="hero"]', title: 'Today · your workout', text: 'Your workout for today. Tap Start: type weight and reps, tick the circle when a set is done and the rest timer starts by itself. Use Change setup to switch machine, attachment or grip, and Skip warm-up if you’re already warm.' },
@@ -63,9 +55,9 @@ const ALL_STEPS = [
 let STEPS = ALL_STEPS;
 
 const WHATS_NEW = [
-  { page: 'today', target: null, title: 'What’s new in ' + APP_VERSION, text: 'Talk with Gemini about a meal and keep your usual foods close at hand.' },
+  { page: 'diet', before: showOverview, target: '#page-diet [data-log-body-weight]', title: 'What’s new in ' + APP_VERSION, text: 'Sign in to keep using Gym Tracker. Track meals here and tap Log weight to add a weigh-in.' },
   { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add',
-    title: 'Talk with Gemini', text: 'Open Add food, then Talk with Gemini. You can send a message, attach a photo, or send both together. Check the portions before you log the meal.' },
+    title: 'Talk with Gemini', text: 'Talk with Gemini is the first action in Add food. Send a message, a photo, or both. Review the portions before you log the meal.' },
   { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add',
     title: 'Find favorite foods', text: 'Tick Save as favorite when you log a food. Open Favorite foods in Add food to use it again, adjust its portion, or remove it from favorites.' },
 ];
@@ -90,9 +82,9 @@ const findTarget = (selector) => (Array.isArray(selector) ? selector : [selector
 /** Opens the guided tour (from Settings, or once for a new person). Pass a tour
  *  ({ steps, onClose }) to show other steps in the same spotlight style. */
 export async function openTutorial(tour = null) {
-  if (running) return;
+  if (running || document.documentElement.hasAttribute('data-account-required')) return;
   if (!tour) markSeen();
-  STEPS = tour ? tour.steps : ALL_STEPS.filter(step => !step.account || signedOut());
+  STEPS = tour ? tour.steps : ALL_STEPS;
   const root = el('div', 'coach'), hole = el('div', 'coach-hole'), card = el('section', 'coach-card');
   card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'coachTitle');
   const count = el('small', 'coach-count'), title = el('h3', 'coach-title'), text = el('p', 'coach-text');
@@ -232,7 +224,9 @@ export async function openTutorial(tour = null) {
   await show(0);
 }
 
-/** The guided exercise update tour. Shown once per device; replay with Settings → Patch notes. */
+export function dismissTutorial() { running?.close(); }
+
+/** Shown once per device; replay with Settings → Patch notes. */
 export function openWhatsNew() {
   whatsNewSeen.set();
   return openTutorial({ steps: WHATS_NEW });
@@ -243,7 +237,7 @@ export function openWhatsNew() {
 export function maybeShowTutorial() {
   // Automated browser tests start every run as a "new person"; they skip the tour.
   if (navigator.webdriver) return;
-  const quiet = () => !running && !document.querySelector('#sheetRoot .sheet-backdrop, #session:not([hidden])');
+  const quiet = () => !document.documentElement.hasAttribute('data-account-required') && !running && !document.querySelector('#sheetRoot .sheet-backdrop, #session:not([hidden])');
   if (!seen()) {
     // Anyone with workouts, history or a signed-in account already knows the app.
     let signedIn = false;

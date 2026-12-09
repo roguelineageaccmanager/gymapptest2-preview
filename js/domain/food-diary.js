@@ -1,6 +1,11 @@
 export const macroKeys = ['kcal', 'protein', 'carbs', 'fat'];
 const mealNames = ['Breakfast','Lunch','Dinner','Snacks'];
 
+export function favoriteKey(row) {
+  return row.gtin ? 'barcode:' + row.gtin : row.sourceId ? 'source:' + row.sourceId :
+    'name:' + String(row.name).normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
 export function validateDiary(rows) {
   if (!Array.isArray(rows) || rows.length > 100000) throw Error('Invalid food diary.');
   const ids = new Set();

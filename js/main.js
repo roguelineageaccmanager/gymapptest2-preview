@@ -6,20 +6,20 @@ import { registerPage, initNav, go, refresh, currentPage, TABS } from './core/ro
 import { loadState, state } from './state.js';
 import { initAccount, onAccountSwitch, account, answeredElsewhere, refreshCalendarData } from './cloud/sync.js';
 import { renderToday, initToday } from './ui/today.js';
-import { renderPlan, initPlan, onPlanUpdated, leavePlan, onPlanShown } from './ui/plan.js';
+import { renderPlan, initPlan, onPlanUpdated, leavePlan, onPlanShown } from './ui/plan.js';
 import { initRotation } from './ui/rotation.js';
 import { initWeekPlan } from './ui/week-plan.js';
 import { initCalendar } from './ui/calendar.js';
 import { renderDiet, initDiet } from './ui/diet.js';
-import { renderStats, initStats, onStatsShown } from './ui/stats.js';
+import { renderStats, initStats, onStatsShown, openWeightLog } from './ui/stats.js';
 import { renderCrew, initCrew, onCrewShown, onCrewHidden } from './ui/crew.js';
-import { renderSettings, initSettings, openSettings, onSettingsShown } from './ui/settings.js';
+import { renderSettings, initSettings, openSettings, onSettingsShown, renderAccountGate } from './ui/settings.js';
 import { retireChat } from './chat-retirement.js';
 import { initUpdatePush } from './update-push.js';
 import { openAnnouncements } from './ui/announcements.js';
 import { initSharing } from './ui/sharing.js';
-import { initSession, getActive, isOpen, openSession } from './ui/session.js';
-import { openSheet } from './ui/sheet.js';
+import { initSession, getActive, isOpen, openSession, closeSession } from './ui/session.js';
+import { openSheet, discardAccountSheets } from './ui/sheet.js';
 import { navIcons } from './ui/icons.js';
 import { initNative, isNativeApp } from './native.js';
 import { fmtClock, ymd } from './core/dates.js';
@@ -28,7 +28,7 @@ import { initTheme, applyTheme } from './ui/theme.js';
 import { initKeyboard } from './ui/keyboard.js';
 import { initSliders } from './ui/sliders.js';
 import { initColorPicker } from './ui/color-picker.js';
-import { maybeShowTutorial } from './ui/tutorial.js';
+import { dismissTutorial, maybeShowTutorial } from './ui/tutorial.js';
 
 loadState();
 initTheme();
@@ -63,6 +63,7 @@ initSession();
 initNav();
 
 on(document.body, 'click', '[data-open-settings]', openSettings);
+on($('page-diet'), 'click', '[data-log-body-weight]', openWeightLog);
 enableArrowKeys();
 
 // Date-based views and streaks update even if the app stays open overnight.
@@ -133,20 +134,21 @@ window.addEventListener('storage', (e) => {
 // An account this phone's data did not come from signed in: nothing joins it
 // without asking, and the question names the account.
 let accountQuestion = null; // closes the open account question
-onAccountSwitch(({ email, first, deleted }) => openSheet(first ? {
+onAccountSwitch(({ email, first, guestFoodOnly, hasGuestFood, deleted }) => openSheet(first ? {
   dismissible: false,
   onMount: (sheet, finish) => { accountQuestion = finish; },
-  title: 'Add this phone’s workouts to this account?',
-  body: html`<p class="sheet-text">You are signed in as <b>${email}</b>. The workouts, plan and weigh-ins on this phone will be saved in that account. If you did not sign in yourself, sign out.</p>`,
+  title: 'Bring over your saved progress?',
+  body: html`<p class="sheet-text">Signed in as <b>${email}</b>. ${guestFoodOnly ? 'Add the meals and favorites saved before sign-in.' : 'Add the meals, favorites, weigh-ins and any other progress saved here before sign-in.'} ${hasGuestFood ? 'Recent meals follow your profile’s sharing settings.' : ''}</p>`,
   actions: [
-    { label: 'Add them to this account', value: 'merge', tone: 'primary' },
+    { label: 'Add to my account', value: 'merge', tone: 'primary' },
+    ...(guestFoodOnly ? [{ label: 'Keep my meals on this device for now', value: 'keep', tone: 'secondary' }] : []),
     { label: 'Sign out', value: 'cancel', tone: 'ghost' },
   ],
 } : deleted ? {
   dismissible: false,
   onMount: (sheet, finish) => { accountQuestion = finish; },
-  title: 'Keep the workouts from the deleted account?',
-  body: html`<p class="sheet-text">You are signed in as <b>${email}</b>. This phone still has the workouts of an account that was deleted. Add them to this account, or start fresh (a backup file of them is kept in Settings).</p>`,
+  title: 'Keep progress from the deleted account?',
+  body: html`<p class="sheet-text">You are signed in as <b>${email}</b>. This device still has progress from an account that was deleted. Add them to this account, or start fresh (a backup file of them is kept in Settings).</p>`,
   actions: [
     { label: 'Add them to this account', value: 'merge', tone: 'primary' },
     { label: 'Start fresh', value: 'replace', tone: 'secondary' },
@@ -156,7 +158,7 @@ onAccountSwitch(({ email, first, deleted }) => openSheet(first ? {
   dismissible: false,
   onMount: (sheet, finish) => { accountQuestion = finish; },
   title: 'Someone else used this phone',
-  body: html`<p class="sheet-text">You are signed in as <b>${email}</b>, but this phone has workouts from another account. Replace them with your account’s data (a backup file of them is kept in Settings), or add them to your account?</p>`,
+  body: html`<p class="sheet-text">You are signed in as <b>${email}</b>, but this device has progress from another account. Replace them with your account’s data (a backup file of them is kept in Settings), or add them to your account?</p>`,
   actions: [
     { label: 'Replace with my account’s data', value: 'replace', tone: 'secondary' },
     { label: 'Add them to my account', value: 'merge', tone: 'secondary' },
@@ -174,31 +176,65 @@ const unfinished = getActive();
 const openSessionKey = sessionStorage.getItem('gymOpenSession');
 if (unfinished && (openSessionKey === unfinished.key || (openSessionKey === null && isNativeApp()))) {
   const restore = () => {
-    if (state.sync.accountId && (!account.ready || state.sync.accountId !== account.user?.id)) return;
+    if (!account.ready || state.sync.accountId !== account.user?.id) return;
     stopListening();
     if (!isOpen() && getActive()?.key === unfinished.key) openSession(unfinished.day, unfinished.date, {key:unfinished.key});
   };
   const stopListening = listen('gym:account', restore);
   restore();
 }
+const root = document.documentElement;
+const url = new URL(location.href);
+let pendingOpen = url.searchParams.get('open');
+if (pendingOpen === 'updates' || pendingOpen === 'dates') {
+  url.searchParams.delete('open');
+  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+} else pendingOpen = null;
+
+const hadAccountOnThisDevice = Boolean(state.sync.accountId);
+let activeAccount = null;
+let sessionAccount = null;
+let opened = false;
+function updateAccountGate() {
+  const id = account.ready ? account.user?.id : null;
+  const previous = activeAccount;
+  const nextSessionAccount = account.user?.id || null;
+  if (sessionAccount && sessionAccount !== nextSessionAccount) accountQuestion?.('cancel');
+  sessionAccount = nextSessionAccount;
+  activeAccount = id;
+  root.toggleAttribute('data-account-required', !id);
+  if (previous && previous !== id) {
+    dismissTutorial();
+    discardAccountSheets();
+    closeSession(false);
+    go('today');
+    if (!document.querySelector('#sheetRoot .sheet-backdrop:not(.closing)')) $('accountGateTitle').focus({ preventScroll: true });
+  }
+  renderAccountGate();
+  if (!id || id === previous) return;
+  if (!opened && !hadAccountOnThisDevice && !isOpen()) go('diet');
+  else refresh();
+  if (pendingOpen) {
+    const open = pendingOpen;
+    pendingOpen = null;
+    setTimeout(() => {
+      if (activeAccount === id) { if (open === 'updates') openAnnouncements('update'); else emit('gym:open-dates'); }
+    }, 600);
+  } else if (opened || hadAccountOnThisDevice) {
+    maybeShowTutorial();
+  }
+  opened = true;
+}
+
+listen('gym:account', updateAccountGate);
 initAccount();
 initNative();
 retireChat();
 initUpdatePush();
-// Tapping a notification on the web opens ?open=updates or ?open=dates.
-{ const url = new URL(location.href), open = url.searchParams.get('open');
-  if (open === 'updates' || open === 'dates') {
-    url.searchParams.delete('open'); history.replaceState(history.state, '', url.pathname + url.search + url.hash);
-    setTimeout(() => open === 'updates' ? openAnnouncements('update') : emit('gym:open-dates'), 600);
-  } }
-
-const loadingLabel = document.querySelector('#loadingScreen .loading-status');
-if (loadingLabel) loadingLabel.textContent = 'Opening Today…';
 // Hide the loading screen once the first page has painted.
 requestAnimationFrame(() => requestAnimationFrame(() => {
   const ls = $('loadingScreen');
   if (!ls) return;
   ls.classList.add('gone');
   setTimeout(() => ls.remove(), 400);
-  maybeShowTutorial();
 }));

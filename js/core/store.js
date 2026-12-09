@@ -47,11 +47,13 @@ export function read(key, fallback) {
   }
 }
 
-export function write(key, value) {
+export function write(key, value, { silent = false } = {}) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
-    // Shared meals re-upload when the food diary changes.
-    if (/^dietDiary:[^:]+$/.test(key)) emit('gym:diary-changed', { key });
+    if (!silent && /^dietDiary:[^:]+(?::(?:favorites|recipes|water|water:goal|checklist|goals|goals:history))?$/.test(key)) {
+      emit('gym:food-local-change', { key });
+      if (/^dietDiary:[^:]+$/.test(key)) emit('gym:diary-changed', { key });
+    }
     return true;
   } catch (error) {
     console.warn('Could not save', key, error);

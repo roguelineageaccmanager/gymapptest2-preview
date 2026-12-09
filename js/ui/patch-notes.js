@@ -3,14 +3,18 @@ import { openSheet } from './sheet.js';
 import { openWhatsNew } from './tutorial.js';
 
 export const LATEST_UPDATE_NOTES = [
-  'Talk with Gemini about a meal using text, a photo, or both.',
-  'Review the estimate and adjust portions before logging.',
-  'Find and manage favorite foods directly from Add food.',
+  'Sign in to log meals and weigh-ins.',
+  'Log weight directly from Meals.',
+  'Made Gemini easier to find and favorites easier to search.',
 ];
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.4.6</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <section class="release-notes"><h3>v5.4.7</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <details class="release-notes"><summary>v5.4.6</summary><ul>
+      <li>Talk with Gemini using text, a photo, or both.</li>
+      <li>Review portions before logging and save foods as favorites.</li>
+    </ul></details>
     <details class="release-notes"><summary>v5.4.5</summary><ul>
       <li>Rebuilt the exercise library and simplified choosing versions.</li>
       <li>Search finds standard lifts, gym shorthand and common nicknames.</li>

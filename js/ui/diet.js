@@ -1,14 +1,15 @@
 import {packageCanvas,scanPackage} from './package-scan.js';
 import {labelColumns,parseLabel} from '../domain/food-label.js';
 import { libraryFields, mountLibrary } from './food-library.js';
-import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange } from '../domain/food-diary.js';
+import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons } from './icons.js';
 import { switchSectionTab, animateViewArrival } from '../core/router.js';
 import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
 import { read, write, listen } from '../core/store.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
-import { account } from '../cloud/sync.js';
+import { account, retryFoodBackup } from '../cloud/sync.js';
+import { foodBackupStatus, hasDeferredGuestFood, setGuestFoodDecision } from '../cloud/food-diary.js';
 import { choiceField, chooseOption } from './choice.js';
 import { openSheet } from './sheet.js';
 import { newSessionId } from '../domain/logs.js';
@@ -252,6 +253,14 @@ export const setEveningReminder = value => write(reminderKey(), value);
 /** Opens Meals on today's date at the given section the next time it renders. */
 export function showDietSection(name) { if (name === 'Water') name = 'Overview'; if (sections.includes(name)) { owner = key(); section = name; selected = null; } }
 
+function dietBackupText() {
+  const status = foodBackupStatus(account.user?.id);
+  if (status === 'synced') return 'Diary synced';
+  if (status === 'unavailable') return 'Cloud backup unavailable · saved here';
+  if (status === 'error') return html`Saved on this device <button class="link-btn" type="button" data-retry-diary>Retry backup</button>`;
+  return status === 'pending' ? 'Waiting to sync diary…' : 'Checking diary backup…';
+}
+
 export function renderDiet() {
   if (owner !== key()) { owner=key();selected=null;section='Overview'; }
   if(read(key()+':schema',0)!==2){
@@ -262,6 +271,8 @@ export function renderDiet() {
   const date = selected || ymd(), entries = diary().filter(row=>row.date === date);
   const goals=goalsOn(read(goalKey()+':history',null), read(goalKey(),{}) || {}, date, ymd());
   render($('page-diet'),html`<header class="top"><h1>Meals</h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
+    <div class="meals-progress-links"><div class="small muted" data-diary-backup role="status">${dietBackupText()}</div><button class="link-btn" type="button" data-log-body-weight>Log weight</button></div>
+    ${hasDeferredGuestFood(account.user?.id) ? html`<button class="link-btn" type="button" data-import-device-meals>Bring over meals saved on this device</button>` : ''}
     <div role="tablist" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name}</button>`)}</div>
     <div role="tabpanel" id="diet-panel" data-key="diet-${section}" aria-labelledby="diet-tab-${section}">
     <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="Previous day">${icons.back}</button><b class="diet-day-label" data-key="diet-day-label-${date}">${date === ymd() ? 'Today' : fmtLong(date)}</b><button class="icon-btn" data-diet-action="next" aria-label="Next day">${icons.chevron}</button></div>
@@ -274,7 +285,7 @@ const field = (name,label,value,attributes) => html`<label class="field"><span>$
 
 function foodFields(row={}, removable=false, compact=false) {
   return html`<fieldset class="diet-food-fields${compact ? ' diet-food-card' : ''}" data-grams="${row.gramsPerServing || ''}" data-ml="${row.mlPerServing || ''}"><legend>Food</legend>
-    ${field('food','Name',row.name || '',html`required maxlength="100"`)}
+    ${field('food','Name',row.name || '',html`required maxlength="100" placeholder="e.g. oats"`)}
     ${field('portions',row.gramsPerServing ? 'Amount (g)' : row.mlPerServing ? 'Amount (ml)' : 'Servings',row.portions === '' ? '' : (row.portions ?? 1)*(row.gramsPerServing || row.mlPerServing || 1),html`type="number" step="any" min="0.01" max="100000" required`)}
     ${[['Serving',row.servingAmount],['Pack',row.packAmount],['Drained pack',row.drainedAmount]].filter(([,n])=>Number.isFinite(n)&&n>0).map(([label,n])=>html`<button type="button" class="link-btn" data-food-amount="${n}">${label} · ${n} ${row.mlPerServing?'ml':'g'}</button>`)}
     ${compact ? html`<p class="diet-row-total" data-row-total aria-live="polite"></p>` : ''}
@@ -283,7 +294,7 @@ function foodFields(row={}, removable=false, compact=false) {
       // Short visible label; the full one ("Energy per serving (kcal)") is still what screen readers hear.
       const basis=row.gramsPerServing?' per 100 g':row.mlPerServing?' per 100 ml':' per serving';
       return html`<label class="field"><span>${label}<span class="sr-only">${basis}</span> (${unit})</span>
-  <input class="input" name="${key}" value="${row[key] ?? ''}" type="number" step="any" min="0" max="10000" inputmode="decimal"></label>`;
+  <input class="input" name="${key}" value="${row[key] ?? ''}" type="number" step="any" min="0" max="10000" inputmode="decimal" placeholder="${key === 'kcal' ? '0' : 'Optional'}"></label>`;
     })}</div>${compact ? html`</details>` : ''}
     ${removable ? html`<button type="button" class="link-btn" data-remove-food>Remove food</button>` : ''}</fieldset>`;
 }
@@ -338,15 +349,16 @@ async function chooseFoodMethodOnce(meal) {
     seen.add(row.name.toLowerCase());quick.push(row);
     if(quick.length===5)break;
   }
-  const ai=foodVisionStatus();
+  const ai=foodVisionStatus(), favoriteCount=favorites().length;
   const unavailable={disabled:'Gemini is unavailable in this build.', offline:'Go online to talk with Gemini.',
     signedOut:'Sign in to talk with Gemini.', connecting:'Finish signing in to talk with Gemini.'};
   const choice=await openSheet({title:'Add food',subtitle:meal,settleHistory:true,className:'food-add-sheet',
-    body:html`<button type="button" class="btn btn-primary btn-block food-talk" data-food-method="chat"${ai !== 'ready' ? html` disabled` : ''}>Talk with Gemini</button>
+    body:html`<button type="button" class="btn btn-primary btn-block food-talk" data-food-method="chat"${ai !== 'ready' ? html` disabled` : ''} aria-label="Talk with Gemini">
+        <span class="food-talk-icon">${icons.sparkle}</span><span class="food-talk-copy"><strong>Talk with Gemini</strong><small>Describe your meal or add a photo</small></span>${icons.chevron}</button>
       ${ai !== 'ready' ? html`<p class="muted small">${unavailable[ai]}</p>` : ''}
       <div class="food-methods">${methods.map(([id,label,icon])=>html`<button type="button" class="btn btn-soft" data-food-method="${id}">${icon}<span>${label}</span></button>`)}</div>
-      <div class="food-saved-links"><button type="button" class="link-btn" data-food-method="favorite">Favorite foods${favorites().length ? ' · ' + favorites().length : ''}</button>
-        ${diary().length || recipes().length ? html`<button type="button" class="link-btn" data-food-method="saved">Recent &amp; recipes</button>` : ''}</div>
+      <div class="food-saved-links"><button type="button" class="food-library-link" data-food-method="favorite">${icons.star}<b>Favorite foods</b>${favoriteCount ? html`<small>${favoriteCount} saved</small>` : ''}${icons.chevron}</button>
+        ${diary().length || recipes().length ? html`<button type="button" class="food-library-link" data-food-method="saved">${icons.clock}<b>Recent &amp; recipes</b>${icons.chevron}</button>` : ''}</div>
       ${quick.length ? html`<h3 class="food-quick-title">Quick add</h3><div class="food-quick">${quick.map((row,i)=>html`<button type="button" class="row row-btn" data-quick-food="${i}" aria-label="Add ${row.name}, ${rowAmount(row)}"><span class="row-main"><b>${row.name}</b><small>${rowAmount(row)} · ${kcalText(row.kcal*row.portions)} kcal</small></span><span class="food-quick-plus" aria-hidden="true">${icons.plus}</span></button>`)}</div>` : ''}`,
     onMount(sheet,close){
       on(sheet,'click','[data-food-method]',(_,button)=>close(button.dataset.foodMethod));
@@ -419,8 +431,10 @@ function mountMealChat(sheet, list, owner, signal) {
   };
   const updateActions = () => {
     send.disabled = pending || !(box.value.trim() || file);
-    submit.disabled = pending || !list.querySelector('fieldset');
-    add.hidden = !list.querySelector('fieldset');
+    const hasFood = !!list.querySelector('fieldset');
+    submit.hidden = !hasFood;
+    submit.disabled = pending || !hasFood;
+    add.hidden = !hasFood;
     box.readOnly = pending;
     sheet.querySelector('[data-chat-pick-photo]').disabled = pending;
     sheet.querySelector('[data-chat-remove-photo]').disabled = pending;
@@ -517,7 +531,7 @@ async function editFood(meal, existing, mode='manual') {
   const lifetime=new AbortController();
   const stopAccount=listen('gym:account',()=>{if(key()!==accountKey)lifetime.abort();});
   const title = {chat:'Talk with Gemini',barcode:'Scan barcode',label:foodVisionReady()?'AI scan':'Scan nutrition label',favorite:'Favorite foods',saved:'Recent & recipes',manual:existing?'Edit food':'Create food'}[mode];
-  const saved=await openSheet({title, settleHistory:true, subtitle:meal, className:'food-sheet'+(chat?' meal-chat-sheet':''), body:html`
+  const saved=await openSheet({title, settleHistory:true, subtitle:meal, className:'food-sheet'+(chat?' meal-chat-sheet':mode==='favorite'?' food-favorites-sheet':mode==='manual'?' food-manual-sheet':''), body:html`
     ${mode==='barcode'||mode==='label' ? html`<div class="scan-hero"><span class="scan-hero-icon" aria-hidden="true">${mode==='barcode'?icons.barcode:icons.label}</span>
       <div class="scan-hero-text"><b>${mode==='barcode'?(foodVisionReady()?'AI barcode scan':'Photograph the barcode'):(foodVisionReady()?'AI scan':'Photograph the nutrition table')}</b><small>${mode==='barcode'?'Snap the barcode with its numbers.':foodVisionReady()?'Snap the nutrition table. The AI fills in the rest.':'Fill the photo with the table. Tilt the pack to avoid glare.'}</small></div>
       <div class="scan-hero-actions"><button type="button" class="btn btn-primary" data-package-camera>${icons.camera} Take photo</button><button type="button" class="btn btn-soft" data-package-choose>Choose photo</button></div></div><input hidden type="file" accept="image/*" data-package-file>
@@ -529,7 +543,7 @@ async function editFood(meal, existing, mode='manual') {
       </ol>
       <div class="meal-chat-composer">
         <label class="sr-only" for="mealChatMessage">Message Gemini</label>
-        <textarea id="mealChatMessage" class="input" rows="2" maxlength="600" placeholder="${nextMealExample()}"></textarea>
+        <textarea id="mealChatMessage" class="input" rows="3" maxlength="600" placeholder="${nextMealExample()}"></textarea>
         <div class="meal-chat-attachment" data-chat-attachment hidden><img alt="" data-chat-preview><span>Meal photo attached</span><button type="button" class="link-btn" data-chat-remove-photo>Remove</button></div>
         <input type="file" accept="image/*" data-chat-file hidden>
         <div class="meal-chat-actions"><button type="button" class="btn btn-soft" data-chat-pick-photo>${icons.camera} Add photo</button>
@@ -538,14 +552,17 @@ async function editFood(meal, existing, mode='manual') {
       </div>
     </div><div class="diet-food-total" data-food-total hidden><span>Meal estimate</span><b></b><small></small></div>` : ''}
     ${mode==='barcode' ? libraryFields() : ''}
-    ${mode==='favorite' ? html`<div data-food-favorites>${favoriteList()}</div>` : ''}
+    ${mode==='favorite' ? html`<div class="favorite-search"${favorites().length ? '' : html` hidden`}>${icons.search}
+      <label class="sr-only" for="favoriteFoodSearch">Search favorite foods</label>
+      <input id="favoriteFoodSearch" class="input" type="search" placeholder="Search favorite foods" autocomplete="off"></div>
+      <div data-food-favorites>${favoriteList()}</div>` : ''}
     ${mode==='saved' && recipes().length ? choiceField({label:'Saved meals',value:'Choose recipe',field:'diet-recipe'}) : ''}
     ${mode==='saved' && recent.length ? choiceField({label:'Recent foods',value:'Choose food',field:'diet-recent'}) : ''}
     <div data-food-list>${chat || picking ? '' : foodFields(existing || {})}</div>
     ${chat ? html`<button type="button" class="link-btn" data-extra-food hidden>Add another food</button>` : ''}
     ${!chat ? favoriteCheckbox(existing) : ''}
     <p class="form-error" aria-live="polite"></p>`,
-    onMount(sheet) {
+    onMount(sheet, close) {
       const field = name=>sheet.querySelector('[name="'+name+'"]'), list=sheet.querySelector('[data-food-list]');
       on(sheet,'click','[data-food-amount]',(_,btn)=>{btn.closest('fieldset').querySelector('[name=portions]').value=btn.dataset.foodAmount;updateFoodTotals(sheet);});
       sheet.addEventListener('input',()=>updateFoodTotals(sheet));
@@ -740,15 +757,26 @@ async function editFood(meal, existing, mode='manual') {
       on(sheet,'click','[data-package-camera]',async()=>{const file=await takeFoodPhoto(mode);if(file && key()===accountKey)await selectPackage(file);});
       on(sheet,'change','[data-package-file]',(_,input)=>{const file=input.files[0];input.value='';void selectPackage(file);});
       const favoritesPanel = sheet.querySelector('[data-food-favorites]');
-      let removedFavorite;
+      const favoriteSearch = sheet.querySelector('#favoriteFoodSearch');
+      let removedFavorite, selectedFavorite;
       const refreshFavorites = () => {
-        if (favoritesPanel?.isConnected && key()===accountKey) render(favoritesPanel,html`${favoriteList()}
+        if (!favoritesPanel?.isConnected || key()!==accountKey) return;
+        const showSearch = favorites().length > 0;
+        favoriteSearch.closest('.favorite-search').hidden = !showSearch;
+        if (!showSearch) favoriteSearch.value = '';
+        render(favoritesPanel,html`${favoriteList(favoriteSearch.value,selectedFavorite)}
           ${removedFavorite ? html`<p class="favorite-undo" role="status"><span>Removed ${removedFavorite.name}.</span><button type="button" class="link-btn" data-undo-favorite>Undo</button></p>` : ''}`);
       };
+      favoriteSearch?.addEventListener('input',refreshFavorites);
+      on(sheet,'click','[data-create-favorite]',async () => {
+        if(key()===accountKey && await editFood(meal,null) && sheet.isConnected && key()===accountKey)close(true);
+      });
       on(sheet,'click','[data-use-favorite]',(_,button)=>{
         const selected = favorites().find(item => favoriteKey(item)===button.dataset.useFavorite);
-        if (selected) {
+        if (selected && key()===accountKey) {
+          selectedFavorite=favoriteKey(selected);
           selectFood(selected);
+          refreshFavorites();
           list.querySelector('[name=portions]')?.focus();
         }
       });
@@ -787,7 +815,7 @@ async function editFood(meal, existing, mode='manual') {
       });
       if (chat) mountMealChat(sheet, list, accountKey, lifetime.signal);
     },
-    actions:[{label:'Cancel'},...(existing ? [{label:'Remove',tone:'ghost',onClick:close=>{
+    actions:[...(!chat ? [{label:'Cancel'}] : []),...(existing ? [{label:'Remove',tone:'ghost',onClick:close=>{
       if(accountKey===key() && write(accountKey,diary().filter(row=>row.id!==existing.id))){
         close(true);
         toast('Food removed.',{action:{label:'Undo',onClick:()=>{if(key()===accountKey && !diary().some(r=>r.id===existing.id)){write(accountKey,[...diary(),existing]);renderDiet();}}}});
@@ -828,23 +856,24 @@ async function editFood(meal, existing, mode='manual') {
 
 // Choice lists of foods read A to Z (accents and case ignored, numbers in order).
 const byLabel = (a,b) => a.label.localeCompare(b.label, undefined, {sensitivity:'base', numeric:true});
-function favoriteKey(row) {
-  return row.gtin ? 'barcode:'+row.gtin : row.sourceId ? 'source:'+row.sourceId :
-    'name:'+String(row.name).normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
-}
 const favorites = () => [...new Map(read(key()+':favorites',[]).map(row=>[favoriteKey(row),row])).values()];
 
 function favoriteCheckbox(row,pinned) {
   const checked = row && (pinned?.get(favoriteKey(row)) ?? favorites().some(item=>favoriteKey(item)===favoriteKey(row)));
-  return html`<label class="toggle compact food-favorite-toggle"><input type="checkbox" data-save-favorite${checked ? html` checked` : ''}><span>Save as favorite</span></label>`;
+  return html`<label class="toggle compact food-favorite-toggle"><span>${icons.star} Save as favorite</span><input type="checkbox" aria-label="Save as favorite" data-save-favorite${checked ? html` checked` : ''}></label>`;
 }
 
-function favoriteList() {
-  const foods = favorites().map(row=>({row,label:row.name})).sort(byLabel);
-  return foods.length ? html`<div class="food-favorite-list">${foods.map(({row})=>html`<div class="food-favorite-row">
-    <button type="button" class="row row-btn" data-use-favorite="${favoriteKey(row)}"><span class="row-main"><b>${row.name}</b><small>${rowAmount(row)} · ${kcalText(row.kcal*row.portions)} kcal</small></span><span class="chev">${icons.chevron}</span></button>
+function favoriteList(query = '', selectedFavorite) {
+  const foods = favorites();
+  const normalize = value => String(value).normalize('NFKD').replace(/\p{M}+/gu,'').trim().toLowerCase();
+  const needle=normalize(query);
+  const matches = foods.filter(row=>normalize(row.name).includes(needle)).map(row=>({row,label:row.name})).sort(byLabel);
+  if (!foods.length) return html`<div class="favorite-empty">${icons.star}<b>No favorite foods yet</b><p>Save a food as a favorite when you log it.</p><button type="button" class="btn btn-soft" data-create-favorite>${icons.plus} Create food</button></div>`;
+  if (!matches.length) return html`<p class="muted small favorite-no-results" role="status">No favorite foods match that search.</p>`;
+  return html`<div class="food-favorite-list">${matches.map(({row})=>html`<div class="food-favorite-row">
+    <button type="button" class="row row-btn" data-use-favorite="${favoriteKey(row)}" aria-pressed="${selectedFavorite===favoriteKey(row) ? 'true' : 'false'}"><span class="row-main"><b>${row.name}</b><small>${rowAmount(row)} · ${kcalText(row.kcal*row.portions)} kcal</small></span><span class="chev">${selectedFavorite===favoriteKey(row) ? icons.check : icons.chevron}</span></button>
     <button type="button" class="icon-btn" data-remove-favorite="${favoriteKey(row)}" aria-label="Remove ${row.name} from favorites">${icons.x}</button>
-  </div>`)}</div>` : html`<p class="muted small">Save a food as a favorite when you log it. It will show up here with its portion and nutrition.</p>`;
+  </div>`)}</div>`;
 }
 const recipes = () => read(key()+':recipes',[]);
 async function saveRecipe(meal,date) {
@@ -920,6 +949,27 @@ export function initDiet() {
     renderDiet();
   });
   listen('gym:account',()=>{if(page.classList.contains('active'))renderDiet();});
+  listen('gym:food-restored', ({ detail }) => { if (account.user?.id === detail.uid && page.classList.contains('active')) renderDiet(); });
+  listen('gym:food-backup-status', ({ detail }) => {
+    const label = page.querySelector('[data-diary-backup]');
+    if (account.user?.id === detail.uid && label) render(label, dietBackupText());
+  });
+  on(page, 'click', '[data-retry-diary]', retryFoodBackup);
+  on(page, 'click', '[data-import-device-meals]', async () => {
+    const uid = account.user?.id;
+    const confirmed = await openSheet({
+      title: 'Bring over meals saved on this device?',
+      body: html`<p class="sheet-text">Meals and favorites you saved before sign-in will be added to this account. Recent meals follow your profile’s sharing settings.</p>`,
+      actions: [{ label: 'Add to my account', value: true, tone: 'primary' }, { label: 'Cancel' }],
+    });
+    if (confirmed && account.ready && account.user?.id === uid && hasDeferredGuestFood(uid) && setGuestFoodDecision(uid, true)) {
+      renderDiet();
+      void retryFoodBackup();
+    }
+  });
+  window.addEventListener('storage', ({ key: changed }) => {
+    if (changed?.startsWith('dietDiary:') && changed.split(':')[1] === account.user?.id && page.classList.contains('active')) renderDiet();
+  });
   on(page,'click','[data-edit-food]',(_,btn)=>{
     const row=diary().find(item=>item.id===btn.dataset.editFood);
     if(row)editFood(row.meal,row);
@@ -952,7 +1002,7 @@ export function bindFoodBackup(page){
       const data=/\.csv$/i.test(file.name)
         ? {version:2,owner:accountKey,entries:readDiaryCSV(contents,accountKey),recipes:[],goals:{}}
         : JSON.parse(contents);
-      if(data.version!==2 || data.owner!==accountKey || key()!==accountKey)throw Error('Choose a backup from this account.');
+      if(data.version!==2 || (data.owner!==accountKey && data.owner!=='dietDiary:guest') || key()!==accountKey)throw Error('Choose a backup from this account or from your guest diary.');
       validateDiary(data.entries);validateDiary(data.favorites || []);
       if(!Array.isArray(data.recipes) || !data.goals || typeof data.goals!=='object')throw Error('Invalid food backup.');
       for(const r of data.recipes){

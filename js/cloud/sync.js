@@ -16,10 +16,12 @@ import { strengthStats } from '../domain/ranks.js';
 import { mergeWeights } from '../domain/weights.js';
 import { emit, listen, writeText, readText, read, write, remove, KEYS } from '../core/store.js';
 import { makeBackup } from '../domain/backup.js';
+import { wantsGuestFoodDecision, setGuestFoodDecision, migrateGuestFood, removeFoodCopy, syncFoodDiary, markFoodBackupPending } from './food-diary.js';
 import { ymd, addDays } from '../core/dates.js';
 
 export const account = {
   user: null,
+  checked: false,
   // False until this phone's data is known to belong to the signed-in account
   // (the "someone else used this phone" question is answered). Nothing syncs before.
   ready: false,
@@ -53,7 +55,7 @@ function setStatus(text, tone = 'default', area = null) {
 }
 
 export function initAccount() {
-  if (!supabase) { emit('gym:account'); return; }
+  if (!supabase) { account.checked = true; emit('gym:account'); return; }
   supabase.auth.onAuthStateChange((event, session) => {
     // supabase-js advises against awaiting other client calls inside this callback.
     setTimeout(() => handleAuth(event, session), 0);
@@ -69,6 +71,11 @@ export function initAccount() {
   // Last-used values change on every keystroke during a workout: upload them calmly.
   listen('gym:progress-changed', () => queue('data', 10000));
   listen('gym:weight-changed', () => queue('weights'));
+  listen('gym:food-local-change', ({ detail }) => {
+    if (!account.ready || detail.key.split(':')[1] !== account.user?.id) return;
+    markFoodBackupPending(account.user.id);
+    queue('food');
+  });
   listen('gym:settings-changed', () => queue('settings'));
   listen('gym:day-changed', () => queue('scores'));
   window.addEventListener('online', () => { if (account.user && account.ready) syncAll(); });
@@ -102,6 +109,7 @@ let starting = null;
 function beginSession(user) {
   retire();
   account.ready = false;
+  setStatus('');
   starting = startSession(user).finally(() => {
     starting = null;
     // Another account signed in while this one was starting (e.g. during its question): start that one now.
@@ -110,6 +118,7 @@ function beginSession(user) {
 }
 
 async function handleAuth(event, session) {
+  account.checked = true;
   if (event === 'PASSWORD_RECOVERY') emit('gym:password-recovery');
   const user = session?.user || null;
   if (!user) {
@@ -127,6 +136,10 @@ async function handleAuth(event, session) {
   }
   const changed = !account.user || account.user.id !== user.id;
   account.user = user;
+  if (changed) {
+    account.ready = false;
+    if (starting) retire();
+  }
   // Only a new sign-in (or app start with a saved session) triggers a full sync;
   // hourly token refreshes do not.
   if (changed && !starting) beginSession(user);
@@ -168,12 +181,21 @@ async function startSession(user) {
   // Re-read: another tab may already have answered for this account.
   const owner = (read(KEYS.sync, {}) || {}).accountId ?? state.sync.accountId;
   const formAt = Number(readText(KEYS.formSignIn)) || 0;
-  if (!owner && hasLocalData() && Date.now() - formAt > FORM_SIGN_IN_MS) {
-    // Signed in some other way (e.g. a link): ask before the data goes to that account.
-    const choice = await accountSwitchHandler({ email: user.email || '', first: true });
+  const hasGuestFood = wantsGuestFoodDecision(user.id);
+  const confirmGuestProgress = !owner && hasLocalData() && Date.now() - formAt > FORM_SIGN_IN_MS;
+  if (hasGuestFood || confirmGuestProgress) {
+    // Tabs sharing a sign-in wait for the tab that owns its confirmation.
+    if (Date.now() - formAt < FORM_SIGN_IN_MS && Date.now() - signedInHere > FORM_SIGN_IN_MS && otherTabAsking()) {
+      setStatus('Finish signing in in the other window.');
+      const answered = await waitForOtherTab(user);
+      if (account.user?.id !== user.id) return;
+      if (answered) return finishStart(user);
+    }
+    const choice = await accountSwitchHandler({ email: user.email || '', first: true, guestFoodOnly: !!owner, hasGuestFood });
     if (account.user?.id !== user.id) return;
-    if (answeredElsewhere(user)) return finishStart(user);
-    if (choice !== 'merge') { await endSession(); return; }
+    if ((!owner || owner !== user.id) && answeredElsewhere(user)) return finishStart(user);
+    if (choice !== 'merge' && choice !== 'keep') { await endSession(); return; }
+    if (hasGuestFood && !setGuestFoodDecision(user.id, choice === 'merge')) { await endSession(); return; }
   }
   if (!owner && hasLocalData()) {
     markUntrusted(); // data no account owned joins this one
@@ -247,7 +269,9 @@ async function finishStart(user) {
   activateAccountSettings(user.id);
   state.sync.accountId = user.id;
   saveSync();
+  migrateGuestFood(user.id);
   account.ready = true;
+  emit('gym:account');
   await loadProfile(user);
   if (account.user?.id !== user.id) return;
   emit('gym:account');
@@ -429,7 +453,10 @@ function maxMetrics(...sources) {
   return out;
 }
 
+export function retryFoodBackup() { return run('food'); }
+
 const SYNC = {
+  food: stale => syncFoodDiary(account.user.id, stale),
   async settings(stale) {
     const uid = account.user.id;
     const { data, error } = await supabase.auth.getSession();
@@ -746,11 +773,12 @@ export async function syncAll() {
   // Use the existing owner-scoped API; a failed update is retried next sync.
   const sharingError = account.profile?.share_weight === false ? await setShareWeight(true) : '';
   if (account.user?.id !== uid || !account.ready) return false;
-  const results = await Promise.all([run('settings'), run('plan')]);
+  const weightSync = run('weights');
+  const results = await Promise.all([run('settings'), run('plan'), run('food')]);
   if (account.user?.id !== uid || !account.ready) return false;
   results.push(await run('data'));
   if (account.user?.id !== uid || !account.ready) return false;
-  results.push(await run('weights'));
+  results.push(await weightSync);
   if (account.user?.id !== uid || !account.ready) return false;
   results.push(await run('scores'));
   if (account.user?.id !== uid || !account.ready) return false;
@@ -854,9 +882,13 @@ export async function signOut({ removeLocalData = false, force = false, everywhe
   if (removeLocalData && !synced && !force) return 'not-synced';
   account.ready = false;
   retire(); // a sync still in flight must not write the account's data back
+  const uid = account.user?.id;
   const ended = await endSession(everywhere);
   if (everywhere && !ended) return 'everywhere-failed';
-  if (removeLocalData) clearLocalData({ forgetPreferences: true });
+  if (removeLocalData) {
+    if (uid) removeFoodCopy(uid);
+    clearLocalData({ forgetPreferences: true });
+  }
   else {
     // Whatever is added to this phone from now on may be someone else's:
     // at the next sign-in, what changed since now and is new to the account gets defused.
@@ -974,8 +1006,12 @@ export async function deleteAccount({ removeLocalData = false } = {}) {
   retire();
   state.sync = { ...state.sync, accountId: 'deleted:' + account.user.id, syncedWeightDates: [], pendingWeightDeletes: {}, dirtyWeightDates: [] };
   saveSync();
+  const uid = account.user.id;
   await endSession();
-  if (removeLocalData) clearLocalData({ forgetPreferences: true });
+  if (removeLocalData) {
+    removeFoodCopy(uid);
+    clearLocalData({ forgetPreferences: true });
+  }
   return '';
 }
 

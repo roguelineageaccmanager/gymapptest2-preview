@@ -8,7 +8,7 @@ import { editProfileAppearance } from './profile-editors.js';
 import { bannerMarkup, paintProfileBanners, profileAvatar } from './profile-banner.js';
 import { openMemberProfile } from './profile.js';
 import { listen, readText, write, KEYS } from '../core/store.js';
-import { animateViewArrival, pushLayer, go, currentPage, switchSectionTab } from '../core/router.js';
+import { animateViewArrival, pushLayer, go, currentPage } from '../core/router.js';
 import { state, saveSettings, loadState, planTombstones, setPlanTombstones, localPlan, approvePlanLoss, preservePlanCopy } from '../state.js';
 import { makeBackup, parseBackup, BACKUP_KEYS } from '../domain/backup.js';
 import { sessionKey, exerciseNames } from '../domain/logs.js';
@@ -44,7 +44,8 @@ let previousPage = 'today';
 let accountView=false, accountViewOwner=null, closeAccountLayer=null, settingsScroll=0;
 let busy = false;
 let signingOut = false;
-let authError = ''; // kept in state so a background re-render does not wipe it
+let authError = '';
+let confirmationEmail = '';
 let deleting = false;
 let applyingUpdate = false;
 let exerciseBoardDraft = '';
@@ -122,27 +123,39 @@ async function editNames() {
   </div>`,onMount(sheet,close){sheet.addEventListener('click',event=>{if(event.target.closest('[data-change-display-name],[data-change-username]'))close();});off=listen('gym:account',()=>{if(account.user?.id!==owner)close();});}}).finally(()=>off?.());
 }
 
-function accountCard() {
-  if (!cloudConfigured()) return html`<section class="card"><h2>Account</h2><p class="muted">Accounts are not available in this version of the app.</p></section>`;
-  if (!account.user) {
-    const signup = authMode === 'signup';
-    return html`<form class="card auth" id="authForm" novalidate><header class="auth-welcome"><span class="setup-symbol" aria-hidden="true">${icons.dumbbell}</span><h2>${signup ? 'Create your account' : 'Welcome back'}</h2></header>
+export function renderAccountGate() {
+  const panel = $('accountGateForm');
+  if (account.user && account.ready) { render(panel, ''); return; }
+  if (!account.checked || account.user) {
+    render(panel, html`<p class="account-gate-status" role="status">${account.status || (account.user ? 'Opening your account…' : 'Checking your sign-in…')}</p>`);
+    return;
+  }
+  if (!cloudConfigured()) {
+    render(panel, html`<p class="account-gate-status" role="alert">Sign-in is unavailable in this build.</p>`);
+    return;
+  }
+  const signup = authMode === 'signup';
+  render(panel, html`<form class="auth account-entry" id="authForm" novalidate>
       <div class="segmented small app-section-tabs" role="tablist" aria-label="Account">
         <button type="button" role="tab" id="auth-tab-signin" aria-controls="authPanel" aria-selected="${!signup ? 'true' : 'false'}" tabindex="${!signup ? '0' : '-1'}" data-auth-mode="signin">Sign in</button>
         <button type="button" role="tab" id="auth-tab-signup" aria-controls="authPanel" aria-selected="${signup ? 'true' : 'false'}" tabindex="${signup ? '0' : '-1'}" data-auth-mode="signup">Create account</button>
       </div>
       <div id="authPanel" role="tabpanel" aria-labelledby="auth-tab-${authMode}">
+      ${confirmationEmail && !signup ? html`<p class="account-entry-note" role="status"><b>Check your email.</b> We sent a confirmation link to ${confirmationEmail}. Confirm your account, then sign in here to bring over data on this device.</p>` : ''}
       <label class="field"><span>Email</span><input class="input" name="email" type="email" autocomplete="email" inputmode="email" required></label>
       <label class="field"><span>Password</span><input class="input" name="password" type="password" minlength="8" autocomplete="${signup ? 'new-password' : 'current-password'}" ${signup ? html` placeholder="At least 8 characters"` : ''} required></label>
       ${signup ? html`<div class="field"><label for="authUsername">Username</label><div class="input-row"><span class="input-prefix" aria-hidden="true">@</span><input class="input" id="authUsername" name="username" autocomplete="nickname" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="3–20 letters, numbers or _"></div></div>
         <label class="check-row consent"><input type="checkbox" name="consent"> <span>I am ${MIN_AGE} or older, or a parent or guardian agreed.</span></label>` : ''}
       <p class="form-error" aria-live="polite">${authError}</p>
       <button class="btn btn-primary btn-block" type="submit"${busyAttr(busy)}>${busy ? (signOutFinishing() ? 'Finishing the last sign-out…' : 'Please wait…') : signup ? 'Create account' : 'Sign in'}</button>
-      ${signup ? '' : html`<button type="button" class="link-btn" data-forgot>Forgot password?</button>
-        <button type="button" class="link-btn" data-resend-confirmation>Resend confirmation</button>`}
+      ${signup ? html`<p class="account-entry-sharing">Friends can see recent meals and your latest weigh-in. A public profile is visible to signed-in members.</p>` : html`<div class="account-entry-links"><button type="button" class="link-btn" data-forgot>Forgot password?</button>
+        <button type="button" class="link-btn" data-resend-confirmation>Resend confirmation</button></div>`}
       </div>
-    </form>`;
-  }
+    </form>`);
+}
+
+function accountCard() {
+  if (!account.user) return '';
   const p = account.profile;
   return html`<section class="card">
     ${bannerMarkup(account.user.id, 'account-banner-preview')}
@@ -385,7 +398,7 @@ function dangerCard() {
 
 function setAuthError(message) {
   authError = message;
-  renderSettings();
+  renderAccountGate();
 }
 
 export function renderSettings() {
@@ -549,18 +562,23 @@ async function submitAccountForm(event) {
   const notify = toastLater();
   authError = '';
   busy = true;
-  renderSettings();
+  renderAccountGate();
   const result = await (signup ? signUp(email, password, username) : signIn(email, password));
   busy = false;
   if (result === 'confirm-email') {
-    notify('Check your email to confirm your signup. If you already have an account, sign in.', { ms: 6000 });
+    confirmationEmail = email;
     authMode = 'signin';
   } else if (result) {
     return setAuthError(result);
   } else {
-    notify(signup ? 'Welcome! Your account is ready.' : 'Signed in. Syncing your workouts…');
+    confirmationEmail = '';
+    notify('Signed in.', { ms: 1800 });
   }
-  renderSettings();
+  renderAccountGate();
+  if (result === 'confirm-email') {
+    const form = $('authForm');
+    if (form) { form.email.value = email; form.password.value = ''; form.password.focus(); }
+  }
 }
 
 export function initSettings() {
@@ -704,18 +722,17 @@ export function initSettings() {
     renderSettings();
     toast(name + ' leaderboard removed.');
   });
-  on(page, 'click', '[data-auth-mode]', (e, button) => {
+  const gate = $('accountGate');
+  on(gate, 'click', '[data-auth-mode]', (_, button) => {
     if (busy) return;
-    switchSectionTab(button, () => {
-      authMode = button.dataset.authMode;
-      authError = '';
-      renderSettings();
-    }, 'authPanel');
+    authMode = button.dataset.authMode;
+    authError = '';
+    renderAccountGate();
     $('auth-tab-' + authMode)?.focus({ preventScroll: true });
   });
-  on(page, 'submit', '#authForm', submitAccountForm);
-  on(page, 'click', '[data-forgot]', forgotPassword);
-  on(page, 'click', '[data-resend-confirmation]', requestConfirmation);
+  on(gate, 'submit', '#authForm', submitAccountForm);
+  on(gate, 'click', '[data-forgot]', forgotPassword);
+  on(gate, 'click', '[data-resend-confirmation]', requestConfirmation);
   // Each choice signs out inside the sheet ("Syncing…"), so its result and the
   // "Not synced yet" question come while the user is still in it, never later.
   const signOutStep = (choice) => async (finish, sheet, button) => {
@@ -728,7 +745,7 @@ export function initSettings() {
       done(); done = null;
       const next = await openSheet({
         title: 'Not synced yet',
-        body: html`<p class="sheet-text">Some workouts on this phone have not reached your account yet (no connection?). If you remove the data now, they are lost.</p>`,
+        body: html`<p class="sheet-text">Some data on this device has not reached your account yet. Keep the local copy until it finishes syncing.</p>`,
         actions: [
           { label: 'Sign out, keep data here', value: 'keep', tone: 'primary' },
           { label: 'Remove anyway', value: 'remove', tone: 'danger' },
@@ -748,7 +765,8 @@ export function initSettings() {
     if (signingOut) return;
     const result = await openSheet({
       title: 'Sign out?',
-      body: html`<p class="sheet-text">If someone else uses this phone, remove your workouts from it. They stay in your account. Signing out here keeps your other devices signed in; if one was lost or shared, sign out everywhere.</p>`,
+      className: 'signout-sheet',
+      body: html`<p class="sheet-text">If this is a shared device, you can remove your local data after syncing. If a device was lost or shared, choose to sign out everywhere.</p>`,
       actions: [
         { label: 'Sign out, keep data here', tone: 'secondary', onClick: signOutStep('keep') },
         { label: 'Sign out and remove my data', tone: 'danger', onClick: signOutStep('remove') },
