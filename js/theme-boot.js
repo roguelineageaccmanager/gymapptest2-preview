@@ -1,17 +1,26 @@
-// Restore the saved wallpaper before the stylesheet paints.
+// Restore the saved appearance before the stylesheet paints.
 (function () {
   try {
     var settings = JSON.parse(localStorage.getItem('gymSettings') || '{}') || {};
     var t = settings.theme || {};
     var light = t.base === 'light' || (t.base === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
     var root = document.documentElement;
+    var glass = typeof settings.glassSurfaces === 'boolean' ? settings.glassSurfaces : settings.wallpaperGlass === true;
+    var clear = settings.clearBackgrounds === true;
+    root.toggleAttribute('data-glass-surfaces', glass);
+    root.toggleAttribute('data-no-backgrounds', clear);
+    root.toggleAttribute('data-keep-outlines', glass && clear && settings.keepOutlines === true);
+    root.toggleAttribute('data-star-background', clear && settings.starBackground === true);
+    try {
+      root.toggleAttribute('data-full-visual-effects', JSON.parse(localStorage.getItem('gymFullVisualEffects') || 'true') === true);
+    } catch { root.setAttribute('data-full-visual-effects', ''); }
     var isColor = function (value) { return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value); };
     if (isColor(t.color)) root.style.setProperty('--accent', t.color);
     if (light) root.setAttribute('data-theme', 'light');
     var background = isColor(settings.backgroundColor) ? settings.backgroundColor : '';
-    if (background || light) root.style.setProperty('--boot-bg', background || '#f5f6f8');
+    root.style.setProperty('--boot-bg', background || (light ? '#f5f6f8' : '#0d0e10'));
     if (background) root.style.setProperty('--page-bg', background);
-    if (settings.wallpaperGlass === true || (typeof settings.wallpaperGlass !== 'boolean' && settings.glassSurfaces === true)) {
+    if (settings.wallpaperGlass === true || (typeof settings.wallpaperGlass !== 'boolean' && glass)) {
       root.setAttribute('data-wallpaper', '');
       var defaultMiddle = light ? '#ffffff' : !t.preset || t.preset === 'graphite' ? '#181b1f' : '#16181b';
       var surface = isColor(settings.surfaceColor) ? settings.surfaceColor : defaultMiddle;

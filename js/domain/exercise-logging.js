@@ -112,11 +112,15 @@ export function loggingHint(exercise, bodyWeightKg, inferUnit = true) {
     return `Enter the weight of one dumbbell. Two 12 kg dumbbells are logged as 12 kg.${timed ? ' Log seconds held.' : ''}${sides}${pairing}`;
   }
   if (!unilateral && usesKettlebellPair(name)) return 'Enter the weight of one kettlebell and the reps you completed.';
-  if (unilateral) return `Enter the load and ${count} for each side.${pairing}`;
-  if (timed) return 'Log seconds. Enter resistance in kg if the exercise uses weights.';
+  if (timed) return `Log seconds. Enter resistance in kg if the exercise uses weights.${pairing}`;
   const equipment = entries.get(exerciseId(name))?.equipment;
-  if (equipment === 'plate-loaded machine') return 'Enter the total plates used on the working side or sides, excluding the machine’s starting resistance.';
-  if (equipment === 'machine' || equipment === 'cable') return 'Enter the load shown on the stack or machine and the reps you completed.';
+  if (equipment === 'plate-loaded machine') return unilateral
+    ? `Enter the added plates for the working side. Leave out the machine’s starting resistance.${pairing}`
+    : 'Enter the total plates used on the working side or sides, excluding the machine’s starting resistance.';
+  if (equipment === 'machine' || equipment === 'cable') return unilateral
+    ? `Enter the displayed load and reps for the working side.${pairing}`
+    : 'Enter the load shown on the stack or machine and the reps you completed.';
+  if (unilateral) return `Enter the load and ${count} for each side.${pairing}`;
   if (equipment === 'barbell' || equipment === 'e-z curl bar') return 'Enter the combined weight of the bar and all plates, then your reps.';
   if (equipment === 'bands') return 'Log reps and put the band used in the set note.';
   return 'Enter the weight used and the reps you completed.';

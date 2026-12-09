@@ -68,13 +68,13 @@ let STEPS = ALL_STEPS;
 const showCustomize = (tab) => () => emit('gym:show-customize', tab);
 
 const WHATS_NEW = [
-  { page: 'today', target: null, title: 'What’s new in ' + APP_VERSION, text: 'A cleaner calendar, quicker meal controls and smoother workouts. Here’s where to find the changes.' },
+  { page: 'today', target: null, title: 'What’s new in ' + APP_VERSION, text: 'New machine exercises, tighter calendars and a loading screen that follows your theme.' },
   { page: 'stats', before: clickTab('#page-stats [data-stats-tab="calendar"]'), target: ['#page-stats .cal-grid','#page-stats [data-stats-tab="calendar"]'],
     title: 'Calendar at a glance', text: 'Rank badges and names sit above each ranked date, with the workout underneath. Tap a date for the full workout details.' },
-  { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add',
-    title: 'Quicker meal entry', text: 'Tap the plus beside a meal. Barcode scans, meal photos and food search are in the compact Add food menu.' },
+  { page: 'plan', target: '#page-plan [data-new]',
+    title: 'Find the machine you use', text: 'Edit a workout and search for Low Row, Vertical Traction or Multi Hip. For plate-loaded exercises, enter the plates you added. For weight stacks, enter the displayed load.' },
   { page: 'settings', before: showCustomize('background'), target: null, stars: true,
-    title: 'Stars on pure black', text: 'This is a temporary black preview. In Customize → Background, use Clear interface backgrounds and Animated stars. Turn off Gradient wallpaper for a solid color.' },
+    title: 'Stars on pure black', text: 'In Customize → Background, turn on Clear interface backgrounds and Animated stars. Turn off Gradient wallpaper for solid black. The loading screen and dialogs follow your saved color.' },
   { page: 'today', target: '#page-today [data-key="hero"]',
     title: 'Stars keep moving in workouts', text: 'The workout now uses one moving star layer. For pull-ups, enter only added weight. The Rank calculator shows strength for 1–12 reps and endurance for longer sets.' },
 ];

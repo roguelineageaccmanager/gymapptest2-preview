@@ -10,7 +10,7 @@ export function liftBodyRegion(lift) {
   const n = lift.name.toLowerCase();
   if (lift.muscle === 'back') {
     if (/shrug|trap raise/.test(n)) return 'traps';
-    if (/pulldown|pull.down|pull.up|chin.up|pullover/.test(n)) return 'lats';
+    if (/pulldown|pull.down|pull.up|chin.up|pullover|vertical traction/.test(n)) return 'lats';
     return 'midback';
   }
   if (lift.muscle === 'hips' && /adduct|inner.thigh/.test(n) && !/abduct/.test(n)) return 'adductors';

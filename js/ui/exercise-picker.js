@@ -121,7 +121,7 @@ export async function chooseMovementVersion(trigger,movement,preferred,chooseEqu
  const knownFamily=exerciseFamily(entry.name),family=knownFamily?{...knownFamily,variants:knownFamily.variants.filter(allowed)}:null;
  if(knownFamily?.name==='Cable Curl')return family.variants.find(v=>v.name==='Cable Curl') || entry;
  if(knownFamily?.variants.length>1){
-  const selected=await chooseOption({trigger,title:family.name,subtitle:equipmentLabel(entry.equipment),selected:family.variants.find(v=>v.name===preferred.name)?.name||entry.name,options:family.variants.map(v=>({value:v.name,label:sideLabel(v,family),description:v.unilateral&&v.equipment==='plate-loaded machine'?(family.limb==='leg'?'Machine must support single-leg use':'Independent arms required'):''}))});
+  const selected=await chooseOption({trigger,title:family.name,subtitle:equipmentLabel(entry.equipment),selected:family.variants.find(v=>v.name===preferred.name)?.name||entry.name,options:family.variants.map(v=>({value:v.name,label:sideLabel(v,family),description:v.unilateral&&['machine','plate-loaded machine'].includes(v.equipment)?(family.limb==='leg'?'Machine must support single-leg use':'Independent arms required'):''}))});
   if(!selected)return null;
   entry=family.variants.find(v=>v.name===selected);
  }else if(family?.variants.length===1)entry=family.variants[0];

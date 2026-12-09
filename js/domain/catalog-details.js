@@ -1,4 +1,5 @@
 import { PLATE_LOADED_EXERCISES } from './plate-loaded-exercises.js';
+import { MACHINE_EXERCISES } from './machine-exercises.js';
 import { FREE_EXERCISES, SOURCE_COMMIT } from '../../vendor/free-exercise-db.js';
 
 const muscles = { abdominals: 'abs', quadriceps: 'quads', adductors: 'hips', abductors: 'hips', glutes: 'hips', 'middle back': 'back', lats: 'back', traps: 'back', 'lower back': 'lowerback', neck: 'other' };
@@ -88,6 +89,7 @@ export const CURATED_EXERCISES = [
   { name: 'Single-Arm Tricep Pushdowns', cat: 'triceps', equipment: 'cable', unilateral: true, aliases: ['single arm cable triceps extension', 'single arm cable triceps extension elbow by ribs', 'arm at side triceps extension', 'upper arm beside ribs', 'one arm pushdown'], instructions: ['Attach a single handle to a high pulley. Keep the working upper arm against your ribs and your torso still.', 'Extend your elbow to bring the hand toward your hip. Do not lift the upper arm overhead or move the shoulder.', 'Return slowly to a bent elbow, then repeat on the other arm.'] },
   { name: '45-Degree Back Extension', cat: 'lowerback', equipment: 'other', aliases: ['45° back extension', '45 degree hyperextension', 'roman chair'], instructions: ['Set the 45-degree bench pad below your hip crease and secure your feet.', 'Brace your trunk and hinge forward at the hips through a comfortable range.', 'Raise your torso until it aligns with your legs. Do not swing or arch past that line.'] },
   ...PLATE_LOADED_EXERCISES,
+  ...MACHINE_EXERCISES,
   // Cable fly angles and setups (owner's request, 7 Dec 2026). Each is its own exercise, so ranks and history stay apart.
   { name: 'Seated Cable Fly', cat: 'chest', equipment: 'cable', aliases: ['seated cable chest fly', 'seated cable crossover', 'bench cable fly seated'], instructions: ['Set both pulleys at about chest height and place an upright bench between them.', 'Sit with your back on the pad, soft bend in the elbows, and bring the handles together in front of your chest.', 'Open your arms slowly until you feel a stretch across the chest, keeping your shoulders down on the pad.'] },
   { name: 'Decline Bench Cable Fly', cat: 'chest', equipment: 'cable', aliases: ['decline cable fly', 'decline cable flye', 'lower chest cable fly'], instructions: ['Set both pulleys low and place a decline bench between them.', 'Lie back with a soft bend in the elbows and press the handles together above your lower chest.', 'Lower the handles out to the sides under control, then squeeze them back together.'] },

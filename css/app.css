@@ -565,17 +565,20 @@ button.up-row { border-radius: var(--r-md); }
 .cal-month-head small { color: var(--muted); font-size: 12px; }
 .cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
 .cal-grid { grid-auto-rows: minmax(44px, 1fr); align-content: start; }
-.cal-grid:has(.ranked) { grid-auto-rows: minmax(58px, 1fr); padding-top: 9px; row-gap: 11px; }
-.friend-month-grid:has(.ranked) { grid-auto-rows: minmax(52px, 1fr); }
-@media (max-width: 350px) { :is(.cal-dow,.cal-grid) { column-gap: 4px; } }
+.cal-grid:has(.ranked) { grid-auto-rows: minmax(54px, 1fr); padding-top: 9px; row-gap: 10px; }
+.friend-month-grid:has(.ranked) { grid-auto-rows: minmax(48px, 1fr); }
 .cal-dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--dim); margin-bottom: 6px; }
 .cal-cell { position: relative; display: grid; align-items: center; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 5px 1px; min-width: 0; }
-.cal-day-content { display: grid; justify-items: center; gap: 2px; min-width: 0; }
-.cal-cell.ranked { padding-top: 11px; }
-.cal-day-rank { display: grid; justify-items: center; width: 100%; min-width: 0; margin-bottom: 2px; }
+.cal-day-content { display: grid; justify-items: center; gap: 1px; min-width: 0; }
+.cal-cell.ranked { padding-block: 9px 3px; align-items: start; }
+.cal-day-rank { display: grid; justify-items: center; width: 100%; min-width: 0; }
 .cal-day-rank .rank-emblem.cal { position: absolute; top: 0; left: 50%; width: 16px; height: 18px; margin: 0; transform: translate(-50%, -50%); }
-.cal-rank { font-size: 8px; font-weight: 750; line-height: 1.15; letter-spacing: -.015em; color: color-mix(in srgb, var(--rank-color) 76%, var(--text)); }
+.cal-rank { font-size: 8px; font-weight: 750; line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; color: color-mix(in srgb, var(--rank-color) 76%, var(--text)); }
 [data-theme=light] .cal-rank { color: color-mix(in srgb, var(--rank-color) 35%, var(--text)); }
+@media (max-width: 350px) {
+  :is(.cal-dow,.cal-grid) { column-gap: 4px; }
+  .cal-rank { font-size: 7.25px; }
+}
 .cal-cell.empty { background: none; border-color: transparent; }
 .cal-num { font-weight: 750; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
 .cal-day-content :is(.cal-rank,.cal-workout-badge,.cal-tag,.cal-time) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1004,7 +1007,7 @@ body:has(.sheet-backdrop:not(.closing)) #app .rank-in-view::after { animation-pl
 }
 
 /* ---------- loading ---------- */
-#loadingScreen { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--page-bg,var(--boot-bg,var(--bg))); transition: opacity .35s ease; }
+#loadingScreen { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--page-bg,var(--bg)); isolation: isolate; overflow: hidden; transition: opacity .35s ease; }
 #loadingScreen.gone { opacity: 0; pointer-events: none; }
 #loadingScreen img { width: 140px; height: 140px; }
 :is(.loading-label, .loading-status) {
@@ -1018,7 +1021,6 @@ body:has(.sheet-backdrop:not(.closing)) #app .rank-in-view::after { animation-pl
   text-transform: uppercase;
 }
 .loading-label { margin-top: 20px; font-size: clamp(18px, 5.5vw, 25px); color: var(--text); }
-.loading-status { margin-top: 8px; font-size: clamp(10px, 3vw, 12px); color: var(--muted); }
 .loading-status { margin-top: 8px; font-size: clamp(10px, 3vw, 12px); color: var(--muted); }
 .noscript { padding: 40px; text-align: center; }
 .card-head > div { min-width: 0; }
@@ -1970,7 +1972,7 @@ html[data-wallpaper], html[data-wallpaper] #loadingScreen { background-size: 100
   background-image: none !important;
   box-shadow: none !important;
 }
-:root[data-no-backgrounds] :is(.btn,.streak,.icon-btn,.cal-cell:not(.logged),.choice-option,.theme-tile) { color: var(--text); }
+:root[data-no-backgrounds] :is(.btn,.streak,.icon-btn,.cal-cell:not(.logged),.choice-option:not([aria-selected=true]),.theme-tile) { color: var(--text); }
 :root[data-no-backgrounds] :is(.top-actions .streak, .top-actions [data-open-settings], .preview-streak) {
   background: transparent;
   -webkit-backdrop-filter: none;
@@ -2468,7 +2470,6 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 :root:is([data-no-backgrounds],[data-clear-fill]) :is(.strength-lift-list,.rank-exercise,.lift-rank-heading,.muscle-rank-card summary,#page-plan .routine) {
   background:transparent !important; box-shadow:none !important; border-color:transparent;
 }
-:root[data-no-backgrounds]:not([data-glass-surfaces]) .sheet { background:var(--bg); backdrop-filter:none; }
 .sheet[data-busy] .sheet-close { display:none; }
 
 .sheet-head .sheet-close:last-child { margin-inline-start:auto; }
@@ -3760,7 +3761,15 @@ html:root[data-keep-outlines] :is(#page-today .ready-start, #diet-panel .meal-ad
 
 /* Animated stars: two fixed dot layers behind the page, twinkling with
    opacity only (composited, no repaint). Static with reduced motion. */
-:root[data-star-background] { --star: var(--text, #fff); }
+:root[data-star-background] {
+  --star: var(--text, #fff);
+  --star-pattern:
+    radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 131px 17px, var(--star) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 87px 152px, var(--star) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 168px 109px, var(--star) 0 .7px, transparent 1.3px),
+    radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px);
+}
 :root[data-star-background][data-theme=light] { --star: color-mix(in srgb, var(--text) 80%, transparent); --twinkle-low: .55; --twinkle-high: 1; }
 :root[data-star-background] body::before,
 :root[data-star-background] body::after {
@@ -3772,12 +3781,7 @@ html:root[data-keep-outlines] :is(#page-today .ready-start, #diet-panel .meal-ad
   background-repeat: repeat;
 }
 :root[data-star-background] body::before {
-  background-image:
-    radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 131px 17px, var(--star) 0 .8px, transparent 1.4px),
-    radial-gradient(circle at 87px 152px, var(--star) 0 1.1px, transparent 1.7px),
-    radial-gradient(circle at 168px 109px, var(--star) 0 .7px, transparent 1.3px),
-    radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px);
+  background-image: var(--star-pattern);
   background-size: 197px 211px;
   opacity: .55;
 }
@@ -4044,19 +4048,19 @@ html:root[data-keep-outlines] #session #sessionMain { background: transparent !i
 /* Workout screen follows the clear look: the page background (or wallpaper) without the
    accent glow. One composited layer moves without live blur or twinkling. */
 html:root[data-no-backgrounds] #session { background: var(--wallpaper, var(--page-bg, var(--bg))) !important; background-size: cover !important; }
-:root[data-star-background] #session::before {
-  content: ''; position: absolute; inset: -211px 0 0 0; z-index: -1; pointer-events: none; background-repeat: repeat;
-  background-image:
-    radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 131px 17px, var(--star) 0 .8px, transparent 1.4px),
-    radial-gradient(circle at 87px 152px, var(--star) 0 1.1px, transparent 1.7px),
-    radial-gradient(circle at 168px 109px, var(--star) 0 .7px, transparent 1.3px),
-    radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px);
-  background-size: 197px 211px; opacity: .55;
+:root[data-star-background] :is(#loadingScreen,#session)::before {
+  content: ''; position: absolute; inset: -211px 0 0 0; z-index: -1; pointer-events: none;
+  background: var(--star-pattern) 0 0 / 197px 211px repeat;
+  opacity: .55;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-star-background] #session:not([hidden])::before { animation: star-fall-a 42s linear infinite; }
+  :root[data-star-background] :is(#loadingScreen,#session:not([hidden]))::before { animation: star-fall-a 42s linear infinite; }
 }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-star-background][data-full-visual-effects] #loadingScreen::before { animation: star-fall-a 42s linear infinite !important; }
+}
+:root[data-star-background] body:has(#loadingScreen:not(.gone))::before,
+:root[data-star-background] body:has(#loadingScreen:not(.gone))::after { animation-play-state: paused; }
 :root.sheet-open[data-star-background] #session:not([hidden])::before { animation-play-state: paused; }
 /* Smaller "!" on the Plan tab. */
 .nav-btn .nav-attn { width: 13px; height: 13px; font-size: 8px; top: 3px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -4154,7 +4158,6 @@ html:root .member-profile .seg-tabs > .segmented button:is([aria-selected="true"
   html:root[data-star-background][data-no-backgrounds] #session .session-top { background: color-mix(in srgb, var(--page-bg, var(--bg)) 22%, transparent) !important; -webkit-backdrop-filter: blur(5px) !important; backdrop-filter: blur(5px) !important; }
   html:root[data-star-background][data-no-backgrounds] #session .session-footer { background: color-mix(in srgb, var(--page-bg, var(--bg)) 20%, transparent) !important; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
   html:root[data-star-background]:not([data-nav-solid]) .bottom-nav { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
-  html:root[data-star-background][data-no-backgrounds] .sheet { background: color-mix(in srgb, var(--surface) 55%, transparent) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   html:root[data-star-background][data-no-backgrounds] .coach-card { background: color-mix(in srgb, var(--surface) 45%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 }
 /* Toast redesign: a compact rounded card, a small tinted icon, clear text, slim action. */
@@ -4220,7 +4223,7 @@ html:root[data-star-background] .sheet::before { opacity: .65; }
 html:root body .sheet-backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: transparent !important; }
 html:root body .sheet-backdrop.open:not(.closing) { background-color: rgba(0, 0, 0, .72) !important; }
 html:root body .sheet-backdrop .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html:root[data-star-background] body .sheet-backdrop .sheet { background: color-mix(in srgb, var(--surface) 86%, #000 9%) !important; }
+html:root[data-no-backgrounds] body .sheet-backdrop .sheet { background: var(--page-bg, var(--bg)) !important; }
 /* The page's stars stop while a sheet covers it; the sheet has its own. */
 html:root.sheet-open[data-star-background] body::before,
 html:root.sheet-open[data-star-background] body::after,

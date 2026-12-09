@@ -5,13 +5,13 @@ import { bodyLoadMode, bodyWeightOn, effectiveLoadKg, loggingHint, loggingWeight
 import { dailySummaries, leaderboardStats, loggedWorkingSets, mergeLogs, sanitizeLogs,
   workingSetProgress } from '../../js/domain/logs.js';
 import { comparableRows } from '../../js/domain/set-setup.js';
-import { calculatorSet, rankSet, strengthStats } from '../../js/domain/ranks.js';
+import { calculatorSet, movement, rankSet, strengthStats } from '../../js/domain/ranks.js';
 import { attachmentFor, gripFor, setupShortcut } from '../../js/domain/attachments.js';
 import { movementFor, movementVersions, pickerMovement } from '../../js/domain/movement-groups.js';
 import { variantAlreadyIn } from '../../js/domain/exercise-families.js';
 import { preferredWarmup, warmupPlan, warmupProfile } from '../../js/domain/auto-warmup.js';
 import { monthComparison, personalRecords, weeklyVolume } from '../../js/domain/stats-insights.js';
-import { defaultTarget } from '../../js/domain/measurement.js';
+import { defaultTarget, measurement } from '../../js/domain/measurement.js';
 
 const row = (w, r, done = true) => ({w:String(w), r:String(r), done});
 const date = '2026-12-09';
@@ -78,6 +78,34 @@ describe('exercise setup shortcuts', () => {
     const saved = sanitizeLogs(logs(exercise));
     expect(comparableRows(saved,{...exercise,grip:'wide'})).toEqual([wide]);
     expect(comparableRows(saved,exercise)).toEqual([neutral]);
+  });
+});
+
+describe('machine exercises', () => {
+  it('finds the equipment names without combining different machine setups', () => {
+    expect(searchCatalog('low row machine').map(exercise => exercise.name)).toEqual(expect.arrayContaining(['Machine Low Row', 'Plate-Loaded Low Row']));
+    expect(searchCatalog('low row machine', 'All', 'machine')[0].name).toBe('Machine Low Row');
+    expect(searchCatalog('low row machine', 'All', 'plate-loaded machine')[0].name).toBe('Plate-Loaded Low Row');
+    expect(searchCatalog('lat machine')[0].name).toBe('Lat Pulldown');
+    expect(searchCatalog('vertical traction')[0].name).toBe('Vertical Traction Machine');
+    expect(searchCatalog('plate loaded wide chest press')[0].name).toBe('Plate-Loaded Decline Chest Press');
+    expect(attachmentFor('Machine Lat Pulldown', 'bar')).toBeUndefined();
+    expect(comparableRows(logs(lift('Plate-Loaded Low Row', [row(40,8)])), lift('Machine Low Row', []))).toEqual([]);
+  });
+
+  it('keeps one-sided resistance and duration logging consistent with each machine', () => {
+    const rearKick = CATALOG.find(entry => entry.name === 'Plate-Loaded Rear Kick');
+    expect(rearKick.unilateral).toBe(true);
+    expect(loggingHint(rearKick)).toContain('added plates for the working side');
+    expect(warmupProfile(rearKick).equipment).toBe('plate-loaded machine');
+    const oneArm = CATALOG.find(entry => entry.name === 'Single-Arm Vertical Traction Machine');
+    expect(loggingWeightLabel(oneArm)).toBe('kg / side');
+    expect(movement(oneArm.name).unit).toBe('kg per side');
+    for (const name of ['Recumbent Bike', 'Upper Body Ergometer', 'Variable-Stride Elliptical', 'Curved Treadmill Run']) {
+      expect(defaultTarget(name)).toBe('600 s');
+      expect(measurement({ name })).toBe('seconds');
+      expect(measurement({ name, target:'8' }, false)).toBe('reps');
+    }
   });
 });
 

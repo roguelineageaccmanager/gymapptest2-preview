@@ -1,4 +1,4 @@
-import { PLATE_SIDE_BASES, LEG_SIDE_BASES, SIDE_VARIANTS } from './side-variants.js';
+import { ARM_SIDE_BASES, LEG_SIDE_BASES, SIDE_VARIANTS } from './side-variants.js';
 import { BODY_REGION_GROUPS, liftBodyRegions } from './body-regions.js';
 import { IMPORTED_EXERCISES, CURATED_EXERCISES } from './catalog-details.js';
 import { exerciseDisplayName, exerciseId, exerciseName } from './exercises.js';
@@ -380,6 +380,21 @@ const extraSearchAliases = new Map([
   ['Incline Dumbbell Curl', ['recline curl', 'reclined curl']],
   ['JM Press', ['JM bench press', 'JM triceps press', 'smith jm press', 'smith machine jm press']],
   ['Lying T-Bar Row', ['chest supported t bar row', 'wide grip chest supported t bar row', 'plate loaded t bar row']],
+  ['Leg Press', ['horizontal leg press', 'weight stack leg press']],
+  ['Hip Abduction', ['seated abductor machine', 'seated outer thigh machine']],
+  ['Hip Adduction', ['seated adductor machine', 'seated inner thigh machine']],
+  ['Lat Pulldown', ['lat machine', 'cable lat machine']],
+  ['Seated Cable Row', ['low pulley row', 'seated pulley row']],
+  ['Pec Deck', ['pectoral machine', 'dual pectoral reverse fly']],
+  ['Reverse Pec Deck', ['reverse fly machine', 'dual pectoral reverse fly']],
+  ['Machine Biceps Curl', ['arm curl machine', 'selectorized arm curl']],
+  ['Machine Triceps Extension', ['arm extension machine', 'selectorized arm extension']],
+  ['Lying Leg Curl', ['prone leg curl', 'prone hamstring curl']],
+  ['Plate-Loaded Decline Chest Press', ['plate loaded wide chest press', 'decline path wide chest press']],
+  ['Plate-Loaded Preacher Curl', ['plate loaded biceps machine']],
+  ['Plate-Loaded Standing Calf Raise', ['plate loaded calf machine']],
+  ['Chest Press Machine', ['selectorized chest press']],
+  ['Machine Shoulder Press', ['selectorized shoulder press']],
 ]);
 for (const x of [...IMPORTED_EXERCISES, ...CURATED_EXERCISES]) {
   const id = exerciseId(x.name);
@@ -395,13 +410,13 @@ export const CATALOG = base.map(x => {
     primaryMuscles: detail?.primaryMuscles || [x.cat], secondaryMuscles: detail?.secondaryMuscles || [],
   };
 });
-// These versions are for independent-arm machines; no borrowed two-arm media.
-for (const name of PLATE_SIDE_BASES) {
+// These versions are for independent-arm machines. Keep bilateral images out of the side-specific entries.
+for (const name of ARM_SIDE_BASES) {
   const source = CATALOG.find(x => x.name === name);
   CATALOG.push({ name: 'Single-Arm ' + name, modeVariantOf: name, cat: source.cat, equipment: source.equipment,
     unilateral: true, aliases: ['one arm ' + name, 'independent arm ' + name],
     primaryMuscles: [...source.primaryMuscles], secondaryMuscles: [...source.secondaryMuscles],
-    images: [], instructions: [],
+    images: [], instructions: ['Use a machine with independently moving arms. Record both arms separately.', ...source.instructions],
   });
 }
 // Curated execution variants use their own IDs; do not borrow bilateral media.

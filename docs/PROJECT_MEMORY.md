@@ -1330,6 +1330,12 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 ## Preview v5.4.3
 
-- Calendar rank emblems fit inside date tiles in both Stats and profiles. The Training now card keeps a fixed avatar stack and a visible count for additional friends. Add food uses tighter controls and an opaque themed surface.
-- Clear backgrounds can show animated stars with Glass off. A visible workout runs one moving layer, with expensive header/footer blur disabled and background animation paused under dialogs. Startup uses the saved theme in the app and phone frame.
+- The Training now card keeps a fixed avatar stack and a visible count for additional friends. Add food uses tighter controls and an opaque themed surface.
+- Clear backgrounds can show animated stars with Glass off. A visible workout runs one moving layer, with expensive header/footer blur disabled and background animation paused under dialogs.
 - The rank calculator estimates strength at 1–12 reps and displays endurance, reps and set volume for longer sets. Pull-ups and other ranked bodyweight exercises take only added weight. Set volume uses the latest saved weigh-in when available, while rank uses the game’s fixed body-load reference. Verified preview scenarios can replay the update, test crowded cards, browse a sample profile calendar, and open the rank and meal screens.
+
+## Preview v5.4.4
+
+- The rank badge overlaps the date tile’s top edge. Uppercase tier labels, even week rows and smaller Stats duration text leave enough space for the date and workout.
+- The loading screen draws a lightweight star layer over the saved background before the app starts. Clear-background dialogs use the page color while keeping their own visible star layer and selected-control contrast.
+- Expanded the catalogue with stack rows and pulldowns, rear-delt and core machines, multi-hip exercises, additional plate-loaded machines and timed cardio. Generic search aliases link familiar machine labels to the existing equivalent. Distinct machine paths and resistance types keep separate histories.

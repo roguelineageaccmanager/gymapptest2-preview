@@ -10,6 +10,10 @@ export const CARDIO_MACHINE_ALIASES = {
   'Ski Erg': ['skierg', 'ski machine'],
   'Air Bike': ['fan bike'],
   'Assault Bike': [],
+  'Recumbent Bike': ['recumbent exercise bike', 'recline bike'],
+  'Curved Treadmill Run': ['manual treadmill', 'non motorized treadmill', 'curved treadmill'],
+  'Variable-Stride Elliptical': ['variable stride cross trainer', 'variable stride machine'],
+  'Upper Body Ergometer': ['arm bike', 'upper body bike', 'arm crank ergometer'],
 };
 const otherTimedCardioIds = new Set(['Outdoor Run'].map(exerciseId));
 const cardioMachineIds = new Set(Object.keys(CARDIO_MACHINE_ALIASES).map(exerciseId));

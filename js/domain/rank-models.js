@@ -27,6 +27,7 @@ export function catalogueRankModel(entry) {
   const unilateral = !!entry.unilateral;
   const equipment = entry.equipment;
   if (name === 'side lying dumbbell external rotation') return unranked(muscle, 'rotator-cuff-reference-unavailable', unilateral);
+  if (name === 'standing hip flexion machine') return unranked(muscle, 'hip-flexion-reference-unavailable', unilateral);
   if (!references[muscle]) return unranked(muscle, 'conditioning-or-unsupported-muscle', unilateral);
   if (['stretching','cardio','plyometrics'].includes(entry.kind)) return unranked(muscle, entry.kind, unilateral);
   if (/assisted/.test(name)) return unranked(muscle, 'assistance-is-not-positive-load', unilateral);
@@ -44,7 +45,7 @@ export function catalogueRankModel(entry) {
   if (muscle === 'quads' && /leg press/.test(name)) use(2.5, 'leg-press');
   else if (/leg extension/.test(name)) use(1, 'knee-extension');
   else if (/leg curl/.test(name)) use(.65, 'knee-flexion');
-  else if (muscle === 'hips' && /adduct|abduct|kickback/.test(name)) use(.65, 'hip-isolation');
+  else if (muscle === 'hips' && /adduct|abduct|kickback|rear kick|glute press|standing hip extension/.test(name)) use(.65, 'hip-isolation');
   if (/(?:lateral|front) raises?\b|reverse fly|rear delt fly|rear lateral|pec deck/.test(name) && muscle === 'shoulders') use(.2, 'shoulder-isolation');
   else if (muscle === 'chest' && /fly|flye|pec deck|crossover/.test(name)) use(.5, 'chest-isolation');
   else if (/face pull|rear delt row/.test(name)) use(.4, 'rear-shoulder-pull');

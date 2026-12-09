@@ -1,9 +1,10 @@
 // Reviewed movement pairs: equipment, angle and movement must actually match.
 // This is not a rule that strips “single arm” from arbitrary exercise names.
-export const PLATE_SIDE_BASES = [
+export const ARM_SIDE_BASES = [
   'Plate-Loaded Row', 'Plate-Loaded Low Row', 'Plate-Loaded Pulldown',
   'Machine High Row', 'Iso-Lateral Row Machine', 'Plate-Loaded Chest Press',
   'Plate-Loaded Incline Chest Press', 'Plate-Loaded Decline Chest Press',
+  'Machine Low Row', 'Machine Lat Pulldown', 'Vertical Traction Machine',
   'Plate-Loaded Shoulder Press',
 ];
 // Stable-footplate/support machine versions reviewed for one-leg execution.
@@ -61,5 +62,5 @@ export const SIDE_VARIANTS = [
   ['Dumbbell Curl', 'Dumbbell Alternate Bicep Curl', 'arm', ['Dumbbell Bicep Curl']],
   ['Open Palm Kettlebell Clean', 'One-Arm Open Palm Kettlebell Clean'],
   ...LEG_SIDE_BASES.map(name=>[name,'Single-Leg '+name,'leg']),
-  ...PLATE_SIDE_BASES.map(name => [name, 'Single-Arm ' + name]),
+  ...ARM_SIDE_BASES.map(name => [name, 'Single-Arm ' + name]),
 ];

@@ -3,15 +3,20 @@ import { openSheet } from './sheet.js';
 import { openWhatsNew } from './tutorial.js';
 
 export const LATEST_UPDATE_NOTES = [
-  'Cleaner workout calendars and meal controls.',
-  'Stars without Glass and smoother star animation during workouts.',
-  'Fixed startup colors and crowded friend cards.',
-  'Rank calculator now shows endurance for high-rep sets.',
+  'Added machine and cardio exercises.',
+  'Fixed loading stars and pure-black dialogs.',
+  'Tighter calendars with rank badges on the top edge.',
 ];
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.4.3</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <section class="release-notes"><h3>v5.4.4</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <details class="release-notes"><summary>v5.4.3</summary><ul>
+      <li>Cleaner workout calendars and meal controls.</li>
+      <li>Stars without Glass and smoother star animation during workouts.</li>
+      <li>Fixed startup colors and crowded friend cards.</li>
+      <li>Rank calculator now shows endurance for high-rep sets.</li>
+    </ul></details>
     <details class="release-notes"><summary>v5.4.2</summary><ul>
       <li>Pick a Glass theme to start with animated stars and outlines. Both can be turned off in Customize → Background.</li>
       <li>Paired sets show a round number between the smaller L and R labels. Check both sides to finish the round and start your rest timer. Use Match to copy the weight and reps only if both sides did the same work.</li>
