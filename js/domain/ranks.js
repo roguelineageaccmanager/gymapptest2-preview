@@ -1,4 +1,4 @@
-import { needsLoggingSides, workingRowVolume, withLoggingSides } from './exercise-logging.js';
+import { cleanBodyWeight, needsLoggingSides, workingRowVolume, withLoggingSides } from './exercise-logging.js';
 // Gym Tracker game scale v2. These are explicit app reference targets, not population percentiles.
 import { setupRuns,baseLift } from './set-setup.js';
 import { measurement } from './measurement.js';
@@ -58,6 +58,7 @@ export function movement(name, workouts = {}, unilateral) {
   return base;
 }
 export const MAX_STRENGTH_REPS = 12;
+export const MAX_CALCULATOR_LOAD = 2000;
 export function estimatedMax(weight, reps) {
   if (!Number.isFinite(weight) || weight <= 0 || !Number.isInteger(reps) || reps < 1 || reps > MAX_STRENGTH_REPS) return null;
   return reps === 1 ? weight : weight * (1 + reps / 30);
@@ -91,10 +92,30 @@ export function rankSet(name, weight, reps, _bodyweight, workouts = {}, unilater
   const model = movement(name, workouts, unilateral);
   return scoreMax(model, equivalentMax(model, weight, reps));
 }
+
+// A calculator entry represents one set. High reps can describe endurance
+// without estimating a one-rep max or assigning league points.
+export function calculatorSet(name, weight, reps, { bodyWeightKg, workouts = {} } = {}) {
+  if (!Number.isSafeInteger(reps) || reps < 1 || !Number.isFinite(weight) || weight < 0 || weight > MAX_CALCULATOR_LOAD) return null;
+  const model = movement(name, workouts);
+  const usesBodyWeight = model.mode === 'bodyweight';
+  if (!model.reference || (!usesBodyWeight && weight === 0)) return null;
+  const weighIn = usesBodyWeight ? cleanBodyWeight(bodyWeightKg) : null;
+  const load = usesBodyWeight && weighIn === null ? null : totalSetLoad(model, weight, weighIn);
+  return {
+    rank: reps <= MAX_STRENGTH_REPS ? scoreMax(model, equivalentMax(model, weight, reps)) : null,
+    reps, weight, usesBodyWeight, weighIn, load, perSide: model.unilateral,
+    volume: load === null ? null : load * reps,
+  };
+}
+
 function equivalentMax(model, weight, reps) {
   if (!Number.isFinite(weight) || weight < 0) return null;
-  const bodyLoad = model.mode === 'bodyweight' ? RANK_REFERENCE_BODYWEIGHT * model.factor : 0;
-  return estimatedMax((bodyLoad + weight) * model.multiplier, benchmarkReps(reps));
+  return estimatedMax(totalSetLoad(model, weight, RANK_REFERENCE_BODYWEIGHT), benchmarkReps(reps));
+}
+function totalSetLoad(model, weight, bodyWeightKg) {
+  const bodyLoad = model.mode === 'bodyweight' ? bodyWeightKg * model.factor : 0;
+  return (bodyLoad + weight) * model.multiplier;
 }
 function scoreMax(model, max) {
   const fixedReferenceKg = model.fixedReferenceKg;

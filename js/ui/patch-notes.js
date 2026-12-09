@@ -5,7 +5,8 @@ import { openWhatsNew } from './tutorial.js';
 export const LATEST_UPDATE_NOTES = [
   'Cleaner workout calendars and meal controls.',
   'Stars without Glass and smoother star animation during workouts.',
-  'Fixed startup colors, crowded friend cards and invalid rank estimates.',
+  'Fixed startup colors and crowded friend cards.',
+  'Rank calculator now shows endurance for high-rep sets.',
 ];
 
 export function showPatchNotes() {

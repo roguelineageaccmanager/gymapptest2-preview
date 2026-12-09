@@ -76,7 +76,7 @@ const WHATS_NEW = [
   { page: 'settings', before: showCustomize('background'), target: null, stars: true,
     title: 'Stars on pure black', text: 'This is a temporary black preview. In Customize → Background, use Clear interface backgrounds and Animated stars. Turn off Gradient wallpaper for a solid color.' },
   { page: 'today', target: '#page-today [data-key="hero"]',
-    title: 'Stars keep moving in workouts', text: 'The workout now uses one moving star layer. You can also use the Rank calculator with 1–12 reps and enter only added weight for pull-ups.' },
+    title: 'Stars keep moving in workouts', text: 'The workout now uses one moving star layer. For pull-ups, enter only added weight. The Rank calculator shows strength for 1–12 reps and endurance for longer sets.' },
 ];
 
 const flag = (key, memory) => ({

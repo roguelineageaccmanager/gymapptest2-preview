@@ -1,16 +1,16 @@
-import { needsLoggingSides } from '../domain/exercise-logging.js';
+import { bodyWeightOn, needsLoggingSides } from '../domain/exercise-logging.js';
 import {baseLift,liftTimeline,setupText} from '../domain/set-setup.js';
 import {attachmentLabel} from '../domain/attachments.js';
 import { bodyRegions } from '../domain/body-regions.js';
 import { html, render, toast } from '../core/dom.js';
-import { fmtShort } from '../core/dates.js';
+import { fmtShort, ymd } from '../core/dates.js';
 import { refresh } from '../core/router.js';
 import { listen } from '../core/store.js';
 import { cleanHiddenStatsExercises } from '../domain/settings.js';
 import { exerciseDisplayName, exerciseId, matchesExerciseName } from '../domain/exercises.js';
 import { state, saveSettings } from '../state.js';
 import { account } from '../cloud/sync.js';
-import { MAX_STRENGTH_REPS, RANKS, movement, rankSet, rankSetupKey } from '../domain/ranks.js';
+import { MAX_CALCULATOR_LOAD, MAX_STRENGTH_REPS, RANKS, calculatorSet, movement, rankSetupKey } from '../domain/ranks.js';
 import { isTimedCardioExercise } from '../domain/measurement.js';
 import { searchMovements, pickerMovement, hasExplicitEquipment } from '../domain/movement-groups.js';
 import { chooseMovementVersion } from './exercise-picker.js';
@@ -332,9 +332,9 @@ export function openRankCalculator() {
   return openSheet({
     title: 'Rank calculator',
     className: 'rank-calculator',
-    body: html`<label for="rankMovementName">Exercise</label><input type="hidden" name="exercise" value="Barbell Bench Press"><button type="button" id="rankMovementName" class="rank-movement-picker input" data-pick-rank-exercise><span>Barbell Bench Press</span>${icons.chevron}</button><div class="rank-calculator-fields"><label><span data-rank-weight-label>Weight</span> <span data-rank-unit>kg total</span><input class="input" type="number" name="weight" inputmode="decimal" min="0" max="2000" step="0.1" placeholder="0" required></label><label>Reps<input class="input" type="number" name="reps" inputmode="numeric" min="1" max="${MAX_STRENGTH_REPS}" step="1" value="1" required></label></div><p class="muted small" data-rank-help>Use 1–${MAX_STRENGTH_REPS} reps for the strength estimate.</p><div id="rankCalculatorResult" aria-live="polite"></div>`,
-    actions: [{ label: 'Calculate rank', tone: 'primary', submit: true, onClick: (_, form) => {
-      if (form.elements.reps.validity.rangeOverflow || form.reportValidity()) calculateRank(form);
+    body: html`<label for="rankMovementName">Exercise</label><input type="hidden" name="exercise" value="Barbell Bench Press"><button type="button" id="rankMovementName" class="rank-movement-picker input" data-pick-rank-exercise><span>Barbell Bench Press</span>${icons.chevron}</button><div class="rank-calculator-fields"><label><span data-rank-weight-label>Weight</span> <span data-rank-unit>kg total</span><input class="input" type="number" name="weight" inputmode="decimal" min="0" max="${MAX_CALCULATOR_LOAD}" step="any" placeholder="0" required></label><label>Reps in one set<input class="input" type="number" name="reps" inputmode="numeric" min="1" step="1" value="1" required aria-describedby="rankCalculatorHelp"></label></div><p class="muted small" data-rank-weight-help hidden>Leave added weight blank for a bodyweight set.</p><p class="muted small" id="rankCalculatorHelp">1–${MAX_STRENGTH_REPS} reps estimate strength. Higher reps show endurance and set volume.</p><div id="rankCalculatorResult" aria-live="polite"></div>`,
+    actions: [{ label: 'Calculate', tone: 'primary', submit: true, onClick: (_, form) => {
+      if (form.reportValidity()) calculateRank(form);
     } }],
     onMount(form, close) {
       form.id = 'rankCalculator';
@@ -370,16 +370,38 @@ export async function pickRankExercise(form) {
   load.value = '';
   form.querySelector('[data-rank-weight-label]').textContent = bodyweight ? 'Added weight' : 'Weight';
   form.querySelector('[data-rank-unit]').textContent = bodyweight ? 'kg' : model.unit;
-  form.querySelector('[data-rank-help]').textContent = (bodyweight ? 'Leave added weight blank for a bodyweight set. Ranks use a standard body load. ' : '') +
-    `Use 1–${MAX_STRENGTH_REPS} reps.`;
+  form.querySelector('[data-rank-weight-help]').hidden = !bodyweight;
   form.querySelector('[data-pick-rank-exercise] span').textContent = exerciseDisplayName(name);
   render(form.querySelector('#rankCalculatorResult'), '');
 }
 export function calculateRank(form) {
   const values = new FormData(form), name = String(values.get('exercise'));
-  const reps = Number(values.get('reps'));
-  const rank = rankSet(name, Number(values.get('weight')), reps, undefined, state.workouts);
+  const set = calculatorSet(name, Number(values.get('weight')), Number(values.get('reps')), {
+    bodyWeightKg: bodyWeightOn(state.weights, ymd()), workouts: state.workouts,
+  });
   const result = form.querySelector('#rankCalculatorResult');
-  render(result, rank ? html`<div class="calculator-result" data-rank-color="${color(rank)}">${rankBadge(rank, 'large')}<h3>${rank.name}</h3><b>${rank.lp} LP</b>${rankMeter(rank)}<p>${rank.max} kg equivalent 1RM · ${rank.fixedReferenceKg} kg fixed reference</p></div>` : html`<p class="form-error">${reps > MAX_STRENGTH_REPS ? `Enter 1–${MAX_STRENGTH_REPS} reps to calculate a rank.` : 'Use a supported exercise with a valid load and rep count.'}</p>`);
-  paintStrength(result);
+  if (!set) {
+    render(result, html`<p class="form-error">Enter a positive load and a whole number of reps. For bodyweight sets, added weight can be blank.</p>`);
+    return;
+  }
+  const { rank, reps, weight, usesBodyWeight, weighIn, load, volume, perSide } = set;
+  const format = value => value.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  const details = load === null
+    ? html`<p>${weight ? format(weight) + ' kg added. ' : 'Bodyweight only. '}Log a weigh-in to see estimated set volume.</p>`
+    : html`<dl class="calculator-metrics">
+        <div><dt>${usesBodyWeight ? 'Estimated load per rep' : 'Load per rep'}</dt><dd>${format(load)} kg${perSide ? ' / side' : ''}</dd></div>
+        <div><dt>${usesBodyWeight ? 'Estimated set volume' : 'Set volume'}</dt><dd>${format(volume)} kg${perSide ? ' / side' : ''}</dd></div>
+      </dl>${usesBodyWeight ? html`<p>Uses your latest weigh-in of ${format(weighIn)} kg${weight ? ' and ' + format(weight) + ' kg added' : ''}.</p>` : ''}`;
+  render(result, rank
+    ? html`<div class="calculator-result" data-rank-color="${color(rank)}">
+        ${rankBadge(rank, 'large')}<h3>${rank.name}</h3><b>${rank.lp} LP</b>${rankMeter(rank)}
+        <p>${rank.max} kg estimated 1RM · ${rank.fixedReferenceKg} kg game benchmark</p>
+        ${usesBodyWeight ? html`<p>The strength rank uses ${rank.standardBodyLoadKg} kg standard body load.</p>` : ''}
+        ${details}
+      </div>`
+    : html`<div class="calculator-result calculator-endurance">
+        <small>Endurance result</small><h3>${format(reps)} reps</h3>${details}
+        <p>Strength ranks use a hard set of 1–${MAX_STRENGTH_REPS} reps.</p>
+      </div>`);
+  if (rank) paintStrength(result);
 }

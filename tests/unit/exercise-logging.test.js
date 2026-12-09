@@ -5,7 +5,7 @@ import { bodyLoadMode, bodyWeightOn, effectiveLoadKg, loggingHint, loggingWeight
 import { dailySummaries, leaderboardStats, loggedWorkingSets, mergeLogs, sanitizeLogs,
   workingSetProgress } from '../../js/domain/logs.js';
 import { comparableRows } from '../../js/domain/set-setup.js';
-import { rankSet, strengthStats } from '../../js/domain/ranks.js';
+import { calculatorSet, rankSet, strengthStats } from '../../js/domain/ranks.js';
 import { attachmentFor, gripFor, setupShortcut } from '../../js/domain/attachments.js';
 import { movementFor, movementVersions, pickerMovement } from '../../js/domain/movement-groups.js';
 import { variantAlreadyIn } from '../../js/domain/exercise-families.js';
@@ -87,6 +87,21 @@ describe('rank calculator', () => {
     expect(rankSet('Pull-up',0,13)).toBeNull();
     expect(rankSet('Pull-up',0,1000)).toBeNull();
     expect(rankSet('Pull-up',0,3.5)).toBeNull();
+  });
+
+  it('uses the weigh-in for volume and keeps strength ranks on the game reference', () => {
+    const strength = calculatorSet('Pull-up', 5, 12, { bodyWeightKg: 90 });
+    expect(strength).toMatchObject({ load: 95, volume: 1140, weighIn: 90 });
+    expect(strength.rank).toEqual(rankSet('Pull-up', 5, 12));
+    expect(calculatorSet('Pull-up', 0, 50, { bodyWeightKg: 80 })).toMatchObject({
+      rank: null, reps: 50, load: 80, volume: 4000,
+    });
+    expect(calculatorSet('Pull-up', 0, 1000)).toMatchObject({ rank: null, reps: 1000, load: null, volume: null });
+    expect(calculatorSet('Pull-up', 0, 3.5)).toBeNull();
+    expect(calculatorSet('Barbell Bench Press', 0, 15)).toBeNull();
+    expect(calculatorSet('Flat Dumbbell Bench Press', 20, 15)).toMatchObject({
+      rank: null, reps: 15, load: 40, volume: 600, perSide: false,
+    });
   });
 });
 
