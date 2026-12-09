@@ -6,6 +6,7 @@ export const LATEST_UPDATE_NOTES = [
   'Added machine and cardio exercises.',
   'Fixed loading stars and pure-black dialogs.',
   'Tighter calendars with rank badges on the top edge.',
+  'Simplified the Add food menu.',
 ];
 
 export function showPatchNotes() {

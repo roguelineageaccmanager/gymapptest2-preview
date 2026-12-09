@@ -313,7 +313,6 @@ async function chooseFoodMethodOnce(meal) {
   const methods=[
     ['barcode','Barcode',icons.barcode],['label','Nutrition label',icons.label],
     ['photo','Meal photo',icons.camera],['manual','Create food',icons.edit],
-    ['search','Search foods',icons.search],
   ];
   if(diary().length || favorites().length || recipes().length)methods.push(['saved','Recent & saved',icons.clock]);
   // One tap logs the same food and amount again: this meal's usual foods first, then the rest.
@@ -396,11 +395,11 @@ const aiConsent=async()=>true;
 
 async function editFood(meal, existing, scan=false, initialPhoto, mode='manual', describeText='') {
   const accountKey=key(), date=selected || ymd(), recent=[...new Set(diary().slice().reverse().map(row=>row.name))].slice(0,8);
-  const picking=mode==='search' || mode==='saved';
+  const picking=mode==='saved';
   let photoUrl, worker;
   const lifetime=new AbortController();
   const stopAccount=listen('gym:account',()=>{if(key()!==accountKey)lifetime.abort();});
-  const title = {describe:'Describe your meal',barcode:'Scan barcode',label:foodVisionReady()?'AI scan':'Scan nutrition label',photo:'Scan meal photo',search:'Search foods',saved:'Recent & saved',manual:existing?'Edit food':'Create food'}[mode] || (scan?'Scan food':existing?'Edit food':'Add food');
+  const title = {describe:'Describe your meal',barcode:'Scan barcode',label:foodVisionReady()?'AI scan':'Scan nutrition label',photo:'Scan meal photo',saved:'Recent & saved',manual:existing?'Edit food':'Create food'}[mode] || (scan?'Scan food':existing?'Edit food':'Add food');
   const saved=await openSheet({title, settleHistory:true, subtitle:meal, className:'food-sheet', body:html`
     ${scan ? html`<div class="scan-hero"><span class="scan-hero-icon" aria-hidden="true">${icons.camera}</span>
       <div class="scan-hero-text"><b>${foodVisionReady()?'AI meal scan':'Photograph one food'}</b><small>${foodVisionReady()?'Snap your plate. The AI lists each food for you to check.':'The scan runs on this device.'}</small></div>
@@ -419,7 +418,7 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
       <div class="describe-row"><p class="muted small" data-describe-status role="status"></p><button type="button" class="btn btn-soft btn-sm" data-describe-run>Estimate again</button></div>
       <div data-describe-question></div></div>` : ''}
     ${mode==='describe' || scan ? html`<div class="diet-food-total" data-food-total hidden><span>Meal total</span><b></b><small></small></div>` : ''}
-    ${mode==='search' || mode==='barcode' ? libraryFields(mode==='barcode') : ''}
+    ${mode==='barcode' ? libraryFields() : ''}
     ${mode==='saved' && favorites().length ? choiceField({label:'Favorites',value:'Choose food',field:'diet-favorite'}) : ''}
     ${mode==='saved' && recipes().length ? choiceField({label:'Saved meals',value:'Choose recipe',field:'diet-recipe'}) : ''}
     ${mode==='saved' && recent.length ? choiceField({label:'Recent foods',value:'Choose food',field:'diet-recent'}) : ''}

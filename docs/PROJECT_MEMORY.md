@@ -1339,3 +1339,4 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - The rank badge overlaps the date tile’s top edge. Uppercase tier labels, even week rows and smaller Stats duration text leave enough space for the date and workout.
 - The loading screen draws a lightweight star layer over the saved background before the app starts. Clear-background dialogs use the page color while keeping their own visible star layer and selected-control contrast.
 - Expanded the catalogue with stack rows and pulldowns, rear-delt and core machines, multi-hip exercises, additional plate-loaded machines and timed cardio. Generic search aliases link familiar machine labels to the existing equivalent. Distinct machine paths and resistance types keep separate histories.
+- The Add food menu removes the standalone search button. The barcode form still handles product lookup and saved foods keep their picker.
