@@ -1316,3 +1316,9 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 - Warm-up suggestions follow the first matching working load per side and reuse remembered weights only while lighter. A manual entry remains editable. Skipping keeps logged warm-ups, current workout drafts retain their setup, and Smith plate hints require a known starting load.
 - Weekly/monthly analytics use the same volume calculation as history and leaderboard. Assistance no longer counts as a weight record. Reviewed two-kettlebell loads count both implements, and single-implement presses use left/right logging.
+
+## Preview interface review (2026-12-09)
+
+- Announcements has its own view with Back, keyboard-operable News/Updates tabs and a stable card header on narrow screens. The Settings banner fits the compact card padding.
+- Dialog dimming now fades with the sheet. Page stars pause before the first frame and resume when the last sheet leaves.
+- Meals camera dialogs offer a file picker when capture is unavailable. Failed AI retries can use the on-device scan. Stats, Calendar and the self-profile share one invalidated strength calculation.

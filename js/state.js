@@ -1,7 +1,8 @@
 // In-memory app state, loaded from and saved to localStorage. UI modules read
 // `state` and call the save functions; cloud sync listens for the events.
-import { KEYS, read, write, readText, writeText, remove, emit } from './core/store.js';
+import { KEYS, read, write, readText, writeText, remove, emit, listen } from './core/store.js';
 import { ymd } from './core/dates.js';
+import { strengthStats } from './domain/ranks.js';
 import { sanitizeWorkouts, sanitizeSchedule, upgradeExercises, emptySchedule, planHashes, isSafeImage, sanitizeWorkoutName, defang, sanitizeWorkout, stableStringify, stringsOf, defangUnknown, hashOf, mergeScheduleHistory, SCHEDULE_BASELINE } from './domain/plan.js';
 import { planLosses, hasPlanLoss, combinePlanLoss, prunePlanLoss } from './domain/plan-safety.js';
 import { sanitizeLogs, upgradeLastUsed, sessionKey, newSessionId, mergeProgress, normalizeBypass, activeBypass, streakSummary } from './domain/logs.js';
@@ -63,6 +64,20 @@ function persistPlan() {
 }
 
 // Hashes of the plan as last saved, to find which routines/days an edit touched.
+let strengthCache;
+for (const event of ['gym:logs-updated','gym:plan-updated','gym:account']) {
+  listen(event, () => { strengthCache = null; });
+}
+
+export function currentStrengthStats() {
+  const today = ymd();
+  const key = [state.logs,state.workouts,state.schedule,state.settings.hiddenStatsExercises,today];
+  if (!strengthCache || !key.every((value,index) => value === strengthCache.key[index])) {
+    strengthCache = {key,value:strengthStats(state.logs,[],state.workouts,today,state.schedule,state.settings.hiddenStatsExercises || [])};
+  }
+  return strengthCache.value;
+}
+
 let savedHashes = null;
 let savedPlan = null;
 

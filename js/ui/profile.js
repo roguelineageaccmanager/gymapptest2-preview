@@ -13,14 +13,14 @@ import {rankSetupKey} from '../domain/ranks.js';
 import {announcementAdmin,loadAnnouncementRole} from '../cloud/announcements.js';
 import {sharedRankSnapshot,sharedRankStats} from '../domain/shared-ranks.js';
 import {bodygraphPanel,openStrengthLift,liftRankHeading,rankBadge,paintStrength,revealMuscleCard} from './strength.js';
-import { strengthStats, rankText } from '../domain/ranks.js';
+import { rankText } from '../domain/ranks.js';
 import { toast, html, render } from '../core/dom.js';
 import { listen } from '../core/store.js';
-import { fmtClock, fmtShort, ymd } from '../core/dates.js';
+import { fmtClock, fmtShort } from '../core/dates.js';
 import { account } from '../cloud/sync.js';
 import { loadMemberProfile, loadProfileBanners } from '../cloud/profile-banners.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
-import { addPlanRoutines, state, streaks } from '../state.js';
+import { addPlanRoutines, state, streaks, currentStrengthStats } from '../state.js';
 import { leaderboardStats } from '../domain/logs.js';
 import { openSheet } from './sheet.js';
 import { friendCalendar } from './calendar.js';
@@ -34,7 +34,7 @@ function duration(value) {
 }
 function ownSummary(id) {
   const st = streaks(), weight = state.weights.at(-1);
-  const strength=strengthStats(state.logs,state.weights,state.workouts,ymd(),state.schedule,state.settings.hiddenStatsExercises||[]);
+  const strength=currentStrengthStats();
   return { user_id: id, username: account.profile?.username || 'you', ...leaderboardStats(state.logs),rank_score:strength.overall?.score??null,rank_details:sharedRankSnapshot(strength),
     current_streak: st.current, best_streak: st.best, weight_kg: weight?.weight, weight_date: weight?.date,
     admin:announcementAdmin(),routines: Object.keys(state.workouts).length, exercises: Object.values(state.workouts).reduce((n, list) => n + list.length, 0) };

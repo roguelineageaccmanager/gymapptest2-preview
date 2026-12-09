@@ -39,6 +39,7 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
         ${actions.length ? html`<div class="sheet-actions">${actions.map((a, i) => html`<button type="${a.submit ? 'submit' : 'button'}" class="btn btn-${a.tone || 'secondary'}" data-sheet-action="${i}">${a.label}</button>`)}</div>` : ''}
       </form>`);
     root.appendChild(backdrop);
+    document.documentElement.classList.add('sheet-open');
     updateToastReach();
     // Described by its first sentence of text, not the whole body.
     const lead = backdrop.querySelector('.sheet-body .sheet-text');
@@ -66,13 +67,15 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
       const resolveClosed = () => settleHistory && value != null ? Promise.resolve(historyClosed).then(resolveValue) : resolveValue();
       backdrop.classList.remove('open');
       backdrop.classList.add('closing');
-      document.documentElement.classList.toggle('sheet-open', open.length > 0);
       // The exit animation is visual only; dismissed choices must stop being
       // interactive/exposed even when another picker opens immediately.
       backdrop.inert = true;
       backdrop.setAttribute('aria-hidden', 'true');
       updateToastReach();
-      setTimeout(() => backdrop.remove(), 180);
+      setTimeout(() => {
+        backdrop.remove();
+        if (!root.querySelector('.sheet-backdrop')) document.documentElement.classList.remove('sheet-open');
+      }, 180);
       const above = open[at];
       if (above) {
         // A sheet above this one is still open: it keeps the page inert and
@@ -127,7 +130,6 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (done) return;
       backdrop.classList.add('open');
-      document.documentElement.classList.add('sheet-open');
       if (open.at(-1) === entry) (sheet.querySelector('[autofocus]') || sheet).focus({ preventScroll: true });
     }));
   });

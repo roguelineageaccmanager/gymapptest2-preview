@@ -95,10 +95,17 @@ async function takeFoodPhoto(mode) {
       className: 'food-camera-sheet',
       body: html`<div class="food-camera-frame ${mode === 'barcode' ? 'barcode' : mode === 'label' ? 'label' : 'meal'}"><video class="food-camera-preview" aria-label="Camera preview" autoplay muted playsinline hidden></video><span class="food-camera-guide" aria-hidden="true"></span></div>
         <p data-camera-status class="muted small food-camera-status" role="status">Opening camera…</p>
+        <input type="file" accept="image/*" data-camera-file hidden>
         <div class="food-camera-controls"><button type="button" class="icon-btn food-camera-torch" data-camera-torch aria-label="Flashlight" aria-pressed="false" hidden>${icons.bolt}</button>
           <button type="button" class="food-camera-shutter" data-capture-food aria-label="Take photo" disabled><span aria-hidden="true"></span></button><span class="food-camera-spacer" aria-hidden="true"></span></div>`,
-      actions: [{ label: 'Cancel' }],
+      actions: [{label:'Choose photo',tone:'secondary',onClick:(_,sheet)=>sheet.querySelector('[data-camera-file]').click()},
+        {label:'Cancel',tone:'ghost'}],
       onMount(sheet, close) {
+        const fileInput = sheet.querySelector('[data-camera-file]');
+        fileInput.addEventListener('change', () => {
+          const photo = fileInput.files[0];
+          if (photo) { stop(); close(photo); }
+        });
         const video = sheet.querySelector('video');
         const status = sheet.querySelector('[data-camera-status]');
         const shutter = sheet.querySelector('[data-capture-food]');
@@ -131,6 +138,7 @@ async function takeFoodPhoto(mode) {
           const frame = canvas.getContext('2d');
           if (!frame) {
             status.textContent = 'Could not take a photo. Choose one from your library.';
+            shutter.disabled = false;
             return;
           }
           frame.drawImage(video, 0, 0, canvas.width, canvas.height);
@@ -162,7 +170,7 @@ async function takeFoodPhoto(mode) {
             shutter.disabled = false;
           } catch {
             stop();
-            if (isOpen()) status.textContent = 'Camera unavailable. Check camera access or choose a food photo.';
+            if (isOpen()) status.textContent = 'Camera unavailable. Choose a photo from your device.';
           }
         }
         void startCamera();
@@ -667,7 +675,7 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
           const url = photoUrl = URL.createObjectURL(file);
           mealFile=file; sheet.querySelector('[data-ai-box]').hidden=!foodVisionReady();
           sheet.querySelector('[data-ai-question]').replaceChildren(); sheet.querySelector('[data-ai-status]').textContent='';
-          const img=sheet.querySelector('img'), status=sheet.querySelector('[data-scan-status]');
+          const img=sheet.querySelector('.diet-photo');
           const current = () => sheet.isConnected && photoUrl === url && key() === accountKey;
           img.src=url; img.hidden=false;
           if (foodVisionReady() && await aiConsent('The meal photo is sent to estimate each food and amount.')) {
@@ -675,6 +683,13 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
             if (await runMealAI('',true)) return;
           }
           if (!current()) return;
+          await scanOnDevice();
+        };
+        async function scanOnDevice() {
+          if (!photoUrl) return;
+          const url = photoUrl, img = sheet.querySelector('.diet-photo'), status = sheet.querySelector('[data-scan-status]');
+          const current = () => sheet.isConnected && photoUrl === url && key() === accountKey;
+          worker?.terminate();
           status.textContent='Scanning on this device…';
           try {
             await img.decode();
@@ -702,7 +717,7 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
           } catch {
             if (current()) status.textContent='Could not scan this image. Try another photo or add the food manually.';
           }
-        };
+        }
         let mealFile, aiRun;
         const aiStatus=sheet.querySelector('[data-ai-status]'), aiQuestion=sheet.querySelector('[data-ai-question]');
         // One editable row per food; the caption says it is an estimate and why.
@@ -716,12 +731,13 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
         async function runMealAI(note='',asked=false){
           if(!mealFile)return false;
           if(!asked&&!await aiConsent('The meal photo is sent to estimate each food and amount.'))return false;
-          aiRun?.abort();aiRun=new AbortController();
+          aiRun?.abort();
+          const request=aiRun=new AbortController();
           const file=mealFile, button=sheet.querySelector('[data-ai-meal]');
-          const current=()=>file===mealFile&&sheet.isConnected&&key()===accountKey;
+          const current=()=>request===aiRun&&file===mealFile&&sheet.isConnected&&key()===accountKey;
           button.disabled=true;aiStatus.textContent='Looking at your meal…';aiQuestion.replaceChildren();
           try{
-            const r=await analyzeFood(file,'meal',note,aiRun.signal,aiContext(note));
+            const r=await analyzeFood(file,'meal',note,request.signal,aiContext(note));
             if(!current())return true;
             replaceContent(list,html``);
             for(const item of r.items||[])aiRow(list,item);
@@ -733,12 +749,15 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
             return true;
           }catch(error){
             if(error?.name==='AbortError'||!current())return true;
-            aiStatus.textContent=error.message+' Using the on-device scan instead.';
+            aiStatus.textContent=error.message;
             return false;
           }
-          finally{button.disabled=false;}
+          finally{if(request===aiRun)button.disabled=false;}
         }
-        on(sheet,'click','[data-ai-meal]',()=>runMealAI());
+        on(sheet,'click','[data-ai-meal]',async()=>{
+          const file=mealFile;
+          if (!await runMealAI() && file===mealFile && !list.childElementCount) await scanOnDevice();
+        });
         on(sheet,'click','[data-add-oil]',()=>addRow({name:'Olive oil',gramsPerServing:100,portions:.1,kcal:884,protein:0,carbs:0,fat:100,source:'Added'},'1 tablespoon ≈ 10 g'));
         on(sheet,'click','[data-add-sauce]',()=>{addRow({name:'Sauce',gramsPerServing:100,portions:.3,source:'Added'},'Enter the sauce’s values per 100 g');list.lastElementChild.querySelector('[name=kcal]')?.focus();});
         const photo = field('photo');

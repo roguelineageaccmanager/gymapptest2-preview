@@ -33,11 +33,14 @@ const authorName=post=>post.author_id===account.user?.id?(account.profile?.usern
 const versionChip=post=>post.version?html`<span class="ann-version">v${post.version}</span>`:'';
 export function announcementsPanel(){
  if(owner!==account.user?.id){owner=account.user?.id;posts=null;error='';}
- const shown=posts?.filter(p=>kindOf(p)===tab)||null,latestUpdate=tab==='update'?shown?.find(p=>p.version):null;
+ const shownTab=tab,shown=posts?.filter(p=>kindOf(p)===shownTab)||null;
+ const latestUpdate=shownTab==='update'?shown?.reduce((latest,post)=>
+  post.version&&(!latest||isNewer(post.version,latest.version))?post:latest,null):null;
  const canUpdate=latestUpdate&&isNewer(latestUpdate.version,APP_VERSION);
- queueMicrotask(()=>{if(posts&&document.querySelector('.announcements-panel'))markSeen(tab);});
+ queueMicrotask(()=>{if(posts&&tab===shownTab&&document.querySelector('#page-crew.active .announcements-panel'))markSeen(shownTab);});
  return html`<section class="announcements-panel" aria-label="Announcements">
-  <div class="ann-tabs" role="tablist" aria-label="Announcement type">${KINDS.map(([id,label])=>{const n=id===tab?0:unreadAnnouncements(id);return html`<button type="button" role="tab" aria-selected="${id===tab?'true':'false'}" data-ann-tab="${id}">${label}${n?html`<span class="ann-dot" aria-hidden="true"></span><span class="sr-only">, ${n} new</span>`:''}</button>`;})}</div>
+  <div class="ann-tabs" role="tablist" aria-label="Announcement type">${KINDS.map(([id,label])=>{const n=id===tab?0:unreadAnnouncements(id);return html`<button type="button" role="tab" id="ann-tab-${id}" aria-controls="ann-panel" aria-selected="${id===tab?'true':'false'}" tabindex="${id===tab?'0':'-1'}" data-ann-tab="${id}">${label}${n?html`<span class="ann-dot" aria-hidden="true"></span><span class="sr-only">, ${n} new</span>`:''}</button>`;})}</div>
+  <div id="ann-panel" role="tabpanel" aria-labelledby="ann-tab-${tab}">
   ${announcementAdmin()?html`<div class="announcements-toolbar">${roleBadge(account.user?.id)||html`<span class="role-badge is-admin">Admin</span>`}<button type="button" class="btn btn-primary" data-new-announcement>${icons.plus} ${tab==='update'?'New update post':'New post'}</button></div>`:''}
   ${error?html`<div class="notice error" role="status">${error} <button type="button" class="link-btn inline" data-refresh-announcements>Try again</button></div>`:''}
   ${posts===null&&!error?html`<p class="muted small" role="status">Loading…</p>`:''}
@@ -48,6 +51,7 @@ export function announcementsPanel(){
    <h2>${post.title}</h2><p class="announcement-body">${post.body}</p>
    ${post===latestUpdate?html`<p class="ann-status">${canUpdate?html`You have ${APP_VERSION}. <button type="button" class="btn btn-primary btn-sm" data-install-announced>Update now</button>`:html`You’re on the latest version (${APP_VERSION}).`}</p>`:''}
   </article>`)}
+  </div>
  </section>`;
 }
 // Tells someone once, inside the app, that a new version was announced.
@@ -57,7 +61,7 @@ function alertNewUpdate(){
   const week=new Date(Date.now()-7*864e5).toISOString(),latest=k=>posts.find(p=>kindOf(p)===k)?.created_at||'';
   write(seenKey(),{news:latest('news'),update:latest('update')>week?'':latest('update')});
  }
- const post=posts.find(p=>kindOf(p)==='update'&&p.created_at>(seen()[kindOf(p)]||''));
+ const post=posts.find(p=>kindOf(p)==='update'&&p.created_at>((seen()||{}).update||''));
  const told=read(seenKey()+':told',''),key=post?.id;
  if(!post||told===key)return;
  write(seenKey()+':told',key);
@@ -71,7 +75,7 @@ export async function refreshAnnouncements(){
  loading=true;
  try{const rows=await fetchAnnouncements();if(account.user?.id!==user)return;posts=rows.filter(p=>typeof p.title==='string'&&(p.version==null||/^\d{1,3}(\.\d{1,3}){1,2}$/.test(p.version))&&typeof p.body==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(p.created_at||''));error='';}
  catch(e){if(account.user?.id===user)error=e.message;}
- finally{loading=false;if(account.user?.id===user){emit('gym:announcements');if(posts&&!error){alertNewUpdate();paintAnnouncementDots();}}else if(account.ready&&account.user)refreshAnnouncements();}
+ finally{loading=false;if(account.user?.id===user){if(posts&&!error)alertNewUpdate();emit('gym:announcements');}else if(account.ready&&account.user)refreshAnnouncements();}
 }
 async function editPost(post){
  const user=account.user?.id;if(!user||!announcementAdmin())return;
@@ -92,7 +96,18 @@ async function editPost(post){
 }
 export function initAnnouncements(page){
  on(page,'click','[data-new-announcement]',()=>editPost());
- on(page,'click','[data-ann-tab]',(_e,b)=>{tab=b.dataset.annTab==='update'?'update':'news';emit('gym:announcements');});
+ const selectTab = (next,focus=false) => {
+  tab=next;
+  emit('gym:announcements');
+  if(focus)page.querySelector('[data-ann-tab="'+next+'"]')?.focus({preventScroll:true});
+ };
+ on(page,'click','[data-ann-tab]',(_e,b)=>selectTab(b.dataset.annTab));
+ on(page,'keydown','[data-ann-tab]',(event,b)=>{
+  const keys=['ArrowLeft','ArrowRight','Home','End'];
+  if(!keys.includes(event.key))return;
+  event.preventDefault();
+  selectTab(event.key==='Home'?'news':event.key==='End'?'update':b.dataset.annTab==='news'?'update':'news',true);
+ });
  on(page,'click','[data-install-announced]',async(_e,b)=>{b.disabled=true;b.textContent='Updating…';try{const {installLatestUpdate}=await import('../native.js');await installLatestUpdate();}catch{toast('Could not install the update. Try again from Settings.',{tone:'error'});}finally{if(b.isConnected){b.disabled=false;b.textContent='Update now';}}});
  on(page,'click','[data-edit-announcement]',(_e,b)=>editPost(posts?.find(p=>p.id===b.dataset.editAnnouncement)));
  on(page,'click','[data-refresh-announcements]',refreshAnnouncements);

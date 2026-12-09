@@ -10,7 +10,7 @@ import { attachmentLabel, gripLabel } from '../domain/attachments.js';
 import { isSecondsTarget } from '../domain/measurement.js';
 import { $, html, render, on, toast } from '../core/dom.js';
 import { ymd, parseYmd, fmtLong, mondayIndex, MONTHS, DOW_LETTER, fmtDuration, fmtClock } from '../core/dates.js';
-import { state, setBypass, deleteSession, restoreSession } from '../state.js';
+import { state, setBypass, deleteSession, restoreSession, currentStrengthStats } from '../state.js';
 import { account } from '../cloud/sync.js';
 import { sessionKey, canonicalLogDate, usesSideRows } from '../domain/logs.js';
 import { activityYears, yearActivity } from '../domain/calendar.js';
@@ -22,7 +22,7 @@ import { icons } from './icons.js';
 import { chooseOption } from './choice.js';
 import { rankBadge } from './strength.js';
 import { foodOn, foodDays, foodKcal } from './diet.js';
-import { strengthStats, rankFromScore } from '../domain/ranks.js';
+import { rankFromScore } from '../domain/ranks.js';
 import { sharedRankDays } from '../domain/shared-ranks.js';
 
 const MONTHS_AHEAD = 6;
@@ -33,15 +33,13 @@ let shownYears = 10, calendarOwner, rankCache;
 
 /** Overall rank on each day that was trained: the strength rank as it stood after that day. */
 function dayRanks() {
-  const key = [state.logs, state.workouts, state.schedule, state.settings.hiddenStatsExercises];
-  if (!rankCache || !key.every((value, i) => value === rankCache.key[i])) {
-    const ranks = new Map();
-    try {
-      for (const point of strengthStats(state.logs, [], state.workouts, ymd(), state.schedule, state.settings.hiddenStatsExercises || []).history) ranks.set(point.date, rankFromScore(point.w));
-    } catch { /* ranks are a bonus; the calendar still works without them */ }
-    rankCache = { key, ranks };
-  }
-  return rankCache.ranks;
+  try {
+    const {history} = currentStrengthStats();
+    if (rankCache?.history !== history) {
+      rankCache = {history,ranks:new Map(history.map(point=>[point.date,rankFromScore(point.w)]))};
+    }
+    return rankCache.ranks;
+  } catch { return new Map(); }
 }
 
 function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {

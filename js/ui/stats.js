@@ -6,9 +6,9 @@ import { currentPage, go, switchSectionTab } from '../core/router.js';
 // Stats: totals, body weight and per-exercise progress.
 import { $, html, render, on, toast } from '../core/dom.js';
 import { ymd, fmtShort } from '../core/dates.js';
-import { state, setWeight, deleteWeight, streaks } from '../state.js';
+import { state, setWeight, deleteWeight, streaks, currentStrengthStats as statsData } from '../state.js';
 import { totals } from '../domain/logs.js';
-import { strengthStats, rankSetupKey } from '../domain/ranks.js';
+import { rankSetupKey } from '../domain/ranks.js';
 import { paintStrength, yourRankPanel, openRankCalculator, exerciseRankingList, openStrengthLift, showRankInfo, showHiddenStatsExercises, revealMuscleCard } from './strength.js';
 import { weightTrend } from '../domain/weights.js';
 import { lineChart } from './graph.js';
@@ -20,13 +20,6 @@ let statsTab = 'rank', statsOwner;
 let showEntries = false;
 let liftQuery = '';
 let showAllRankUps = false;
-let rankCache;
-for (const event of ['gym:logs-updated','gym:plan-updated','gym:account']) listen(event,()=>{rankCache=null;});
-const statsData = () => {
-  const key=[state.logs,state.workouts,state.schedule,ymd(),account.user?.id,state.settings.hiddenStatsExercises];
-  if (!rankCache || !key.every((value,i)=>value===rankCache.key[i])) rankCache={key,value:strengthStats(state.logs,[],state.workouts,key[3],state.schedule,state.settings.hiddenStatsExercises||[])};
-  return rankCache.value;
-};
 
 function tiles() {
   const t = totals(state.logs, ymd().slice(0, 7));

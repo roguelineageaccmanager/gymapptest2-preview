@@ -12,7 +12,7 @@ import { initWeekPlan } from './ui/week-plan.js';
 import { initCalendar } from './ui/calendar.js';
 import { renderDiet, initDiet } from './ui/diet.js';
 import { renderStats, initStats, onStatsShown } from './ui/stats.js';
-import { renderCrew, initCrew, onCrewShown } from './ui/crew.js';
+import { renderCrew, initCrew, onCrewShown, onCrewHidden } from './ui/crew.js';
 import { renderSettings, initSettings, openSettings, onSettingsShown } from './ui/settings.js';
 import { retireChat } from './chat-retirement.js';
 import { initUpdatePush } from './update-push.js';
@@ -44,7 +44,7 @@ registerPage('today', { render: renderToday, shown: () => refreshCalendarData() 
 registerPage('plan', { render: renderPlan, leave: leavePlan, shown: onPlanShown });
 registerPage('diet', {render:renderDiet});
 registerPage('stats', { render: renderStats, shown: onStatsShown });
-registerPage('crew', { render: renderCrew, shown: onCrewShown });
+registerPage('crew', { render: renderCrew, shown: onCrewShown, leave: onCrewHidden });
 registerPage('settings', { render: renderSettings, shown: onSettingsShown });
 
 initToday();
