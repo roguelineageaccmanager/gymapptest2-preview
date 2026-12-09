@@ -12,7 +12,7 @@ import { account } from '../cloud/sync.js';
 import { choiceField, chooseOption } from './choice.js';
 import { openSheet } from './sheet.js';
 import { newSessionId } from '../domain/logs.js';
-import { analyzeFood, describeFood, foodVisionReady } from '../cloud/food-vision.js';
+import { analyzeFood, describeFood, foodVisionReady, foodVisionStatus } from '../cloud/food-vision.js';
 import { scheduleChecklistReminder } from '../workout-notification.js';
 
 const meals = ['Breakfast','Lunch','Dinner','Snacks'];
@@ -323,11 +323,13 @@ async function chooseFoodMethodOnce(meal) {
     seen.add(row.name.toLowerCase());quick.push(row);
     if(quick.length===5)break;
   }
-  const ai=foodVisionReady();
+  const ai=foodVisionStatus();
+  const unavailable={disabled:'AI estimates are unavailable in this build.', offline:'Go online to use AI estimates.',
+    signedOut:'Sign in to use AI estimates.', connecting:'Finish signing in to use AI estimates.'};
   const choice=await openSheet({title:'Add food',subtitle:meal,settleHistory:true,className:'food-add-sheet',
-    body:html`${ai ? html`<div class="food-describe"><label class="field"><span>Describe what you ate</span>
+    body:html`${ai === 'ready' ? html`<div class="food-describe"><label class="field"><span>Describe what you ate</span>
         <textarea class="input" name="describe" rows="2" maxlength="600" placeholder="2 eggs, toast with butter, coffee with milk"></textarea></label>
-        <button type="button" class="btn btn-primary btn-block" data-describe>Estimate with AI</button></div>` : ''}
+        <button type="button" class="btn btn-primary btn-block" data-describe>Estimate with AI</button></div>` : html`<p class="muted small">${unavailable[ai]}</p>`}
       <div class="food-methods">${methods.map(([id,label,icon])=>html`<button type="button" class="btn btn-soft" data-food-method="${id}">${icon}<span>${label}</span></button>`)}</div>
       ${quick.length ? html`<h3 class="food-quick-title">Quick add</h3><div class="food-quick">${quick.map((row,i)=>html`<button type="button" class="row row-btn" data-quick-food="${i}" aria-label="Add ${row.name}, ${rowAmount(row)}"><span class="row-main"><b>${row.name}</b><small>${rowAmount(row)} · ${kcalText(row.kcal*row.portions)} kcal</small></span><span class="food-quick-plus" aria-hidden="true">${icons.plus}</span></button>`)}</div>` : ''}`,
     onMount(sheet,close){

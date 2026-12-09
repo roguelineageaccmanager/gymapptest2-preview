@@ -5,7 +5,13 @@ import { supabase } from './client.js';
 import { account } from './sync.js';
 
 const cfg = window.GYM_CLOUD_CONFIG || {};
-export const foodVisionReady = () => cfg.foodVision === true && !!cfg.url && !!account.user && account.ready && navigator.onLine !== false;
+export function foodVisionStatus() {
+  if (cfg.foodVision !== true || !cfg.url) return 'disabled';
+  if (navigator.onLine === false) return 'offline';
+  if (!account.user) return 'signedOut';
+  return account.ready ? 'ready' : 'connecting';
+}
+export const foodVisionReady = () => foodVisionStatus() === 'ready';
 
 // Long edge 1568 px is what the model looks at anyway; smaller uploads are faster.
 async function photoData(file) {
