@@ -8,13 +8,35 @@ let wired = false;
 function wire() {
   if (wired) return;
   wired = true;
+  const select = (box, button) => {
+    chosen.set(box.dataset.seg, button.dataset.segTab);
+    box.querySelectorAll(':scope > .segmented [data-seg-tab]').forEach(tab => {
+      tab.setAttribute('aria-selected', String(tab === button));
+      tab.tabIndex = tab === button ? 0 : -1;
+    });
+    box.querySelectorAll(':scope > [data-seg-panel]').forEach(panel => {
+      panel.hidden = panel.dataset.segPanel !== button.dataset.segTab;
+    });
+  };
   document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-seg-tab]');
     const box = button?.closest('[data-seg]');
+    if (box) select(box,button);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    const button = event.target.closest('[data-seg-tab]');
+    const box = button?.closest('[data-seg]');
     if (!box) return;
-    chosen.set(box.dataset.seg, button.dataset.segTab);
-    box.querySelectorAll(':scope > .segmented [data-seg-tab]').forEach(tab => tab.setAttribute('aria-selected', String(tab === button)));
-    box.querySelectorAll(':scope > [data-seg-panel]').forEach(panel => { panel.hidden = panel.dataset.segPanel !== button.dataset.segTab; });
+    const tabs = [...box.querySelectorAll(':scope > .segmented [data-seg-tab]')];
+    const index = tabs.indexOf(button), last = tabs.length - 1;
+    const direction = getComputedStyle(box).direction === 'rtl' ? -1 : 1;
+    const offset = event.key === 'ArrowLeft' ? -direction : direction;
+    const next = tabs[event.key === 'Home' ? 0 : event.key === 'End' ? last : (index + offset + tabs.length) % tabs.length];
+    if (!next) return;
+    event.preventDefault();
+    select(box,next);
+    next.focus({preventScroll:true});
   });
 }
 
@@ -23,8 +45,8 @@ export function segTabs(key, tabs) {
   wire();
   const active = String(Math.min(Number(chosen.get(key) || 0), tabs.length - 1));
   return html`<div class="seg-tabs" data-seg="${key}">
-    <div class="segmented small" role="tablist">${tabs.map((tab, i) => html`<button type="button" role="tab" data-seg-tab="${i}" aria-selected="${String(i) === active ? 'true' : 'false'}">${tab.label}</button>`)}</div>
-    ${tabs.map((tab, i) => html`<div class="seg-panel" role="tabpanel" data-seg-panel="${i}"${String(i) === active ? '' : html` hidden`}>${tab.body}</div>`)}
+    <div class="segmented small" role="tablist">${tabs.map((tab, i) => html`<button type="button" role="tab" data-seg-tab="${i}" aria-selected="${String(i) === active ? 'true' : 'false'}" tabindex="${String(i) === active ? '0' : '-1'}">${tab.label}</button>`)}</div>
+    ${tabs.map((tab, i) => html`<div class="seg-panel" role="tabpanel" aria-label="${tab.label}" data-seg-panel="${i}"${String(i) === active ? '' : html` hidden`}>${tab.body}</div>`)}
   </div>`;
 }
 

@@ -75,7 +75,7 @@ function mealDiary(entries,date) {
     const rows=entries.filter(row=>row.meal===meal), kcal=total(rows,'kcal'), protein=total(rows,'protein');
     return html`<section class="card meal-card" data-meal="${meal}"><header class="card-head"><div class="meal-title"><h2>${meal}</h2>
         <small>${rows.length ? html`${kcalText(kcal)} kcal${protein ? html` · ${gramText(protein)} g protein` : ''}` : 'Nothing yet'}</small></div>
-        <button class="icon-btn meal-add" type="button" data-diet-action="add" aria-label="Add food">${icons.plus}</button></header>
+        <button class="icon-btn meal-add" type="button" data-diet-action="add" aria-label="Add food to ${meal}">${icons.plus}</button></header>
       ${rows.length ? html`<div class="meal-rows">${rows.map(row=>html`<button type="button" class="row row-btn meal-row" data-edit-food="${row.id}"><span class="row-main"><b>${row.name}</b><small>${rowAmount(row)}${row.protein!=null ? html` · P ${gramText(row.protein*row.portions)} g` : ''}${row.source==='AI estimate' ? ' · AI estimate' : ''}</small></span><span class="meal-row-kcal">${kcalText(row.kcal*row.portions)}<small>kcal</small></span></button>`)}</div>` : ''}
       ${rows.length || earlier(meal) ? html`<div class="meal-actions">${earlier(meal) ? html`<button class="link-btn" type="button" data-diet-action="repeat">Repeat meal</button>` : ''}${rows.length ? html`<button class="link-btn" type="button" data-diet-action="recipe">Save as recipe</button>` : ''}</div>` : ''}</section>`;
   });
@@ -669,9 +669,14 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
       }
       if(scan) {
         const scanPhoto=async file => {
-          worker?.terminate();
           if (!file) return;
-          if (file.size>12*1024*1024){sheet.querySelector('[data-scan-status]').textContent='Choose an image smaller than 12 MB.';return;}
+          if (file.size>12*1024*1024){
+            sheet.querySelector('[data-scan-status]').textContent=photoUrl
+              ? 'The new photo is over 12 MB. The previous photo is still shown.'
+              : 'Choose an image smaller than 12 MB.';
+            return;
+          }
+          worker?.terminate();
           replaceContent(list,html``);
           if (photoUrl) URL.revokeObjectURL(photoUrl);
           const url = photoUrl = URL.createObjectURL(file);
@@ -803,7 +808,8 @@ async function editFood(meal, existing, scan=false, initialPhoto, mode='manual',
       if(sheet.querySelector('[data-save-favorite]')?.checked && !write(accountKey+':favorites',[...favorites().filter(r=>r.name!==rows[0].name),rows[0]])){
         sheet.querySelector('.form-error').textContent='Could not save favorite.';return;
       }
-      if(write(accountKey,[...diary().filter(item=>item.id!==existing?.id),...rows]))close(true);
+      if(write(accountKey,[...diary().filter(item=>item.id!==existing?.id),...rows])) close(true);
+      else sheet.querySelector('.form-error').textContent='Could not save this meal on this device. Your entries are still here.';
     }}]});
   lifetime.abort();stopAccount();worker?.terminate();
   if(photoUrl)URL.revokeObjectURL(photoUrl);
