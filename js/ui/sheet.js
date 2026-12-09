@@ -22,10 +22,11 @@ export function discardAccountSheets() {
  * - onMount(sheet, close): wire up custom controls
  * - dismissible: false for a question that must be answered (no close button;
  *   Escape, the backdrop, dragging and Back do not close it)
+ * - navigation: use a consistent 'back' or 'close' button across a multi-step flow
  * - settleHistory: wait for native Back scroll restoration before returning a
  *   picker result that changes layout; ordinary save/auth results stay immediate
  */
-export function openSheet({ title, subtitle = '', body = '', actions = [], onMount, className = '', dismissible = true, settleHistory = false }) {
+export function openSheet({ title, subtitle = '', body = '', actions = [], onMount, className = '', dismissible = true, settleHistory = false, navigation = 'auto' }) {
   return new Promise((resolve) => {
     const id = 'sheet-title-' + ++counter;
     const root = document.getElementById('sheetRoot');
@@ -35,12 +36,12 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
       <form class="sheet ${className}" role="${dismissible ? 'dialog' : 'alertdialog'}" aria-modal="true" aria-labelledby="${id}" tabindex="-1" novalidate>
         <div class="sheet-handle" aria-hidden="true"></div>
         <header class="sheet-head">
-
+          ${dismissible && navigation === 'back' ? html`<button type="button" class="icon-btn sheet-close" data-sheet-close aria-label="Back">${icons.back}</button>` : ''}
           <div>
             <h2 id="${id}">${title}</h2>
             ${subtitle ? html`<p class="sheet-sub">${subtitle}</p>` : ''}
           </div>
-          ${dismissible ? html`<button type="button" class="icon-btn sheet-close" data-sheet-close aria-label="Close">${icons.x}</button>` : ''}
+          ${dismissible && navigation !== 'back' ? html`<button type="button" class="icon-btn sheet-close" data-sheet-close aria-label="Close">${icons.x}</button>` : ''}
         </header>
         <div class="sheet-body" id="${id}-body">${body}<p class="form-status" aria-live="polite"></p></div>
         ${actions.length ? html`<div class="sheet-actions">${actions.map((a, i) => html`<button type="${a.submit ? 'submit' : 'button'}" class="btn btn-${a.tone || 'secondary'}" data-sheet-action="${i}">${a.label}</button>`)}</div>` : ''}
@@ -128,7 +129,7 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
     if (dismissible) enableDragToClose(sheet, () => { if (closable()) finish(null); });
     onMount?.(sheet, finish);
     const nav = sheet.querySelector('[data-sheet-close]');
-    if(nav && sheet.offsetHeight >= backdrop.clientHeight * 0.75){
+    if(nav && navigation === 'auto' && sheet.offsetHeight >= backdrop.clientHeight * 0.75){
       nav.setAttribute('aria-label','Back');
       replaceContent(nav,icons.back);
       nav.parentElement.prepend(nav);

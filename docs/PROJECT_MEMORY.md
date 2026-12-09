@@ -1363,3 +1363,8 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 - Removed the backup and weight shortcuts from the Meals header. Weigh-ins are in Stats → Analytics. Gemini chat now uses more of the phone screen with larger messages and composer controls. The estimate uses the same editable fields and theme colors, including clear mode.
 - Long Plan exercise headings fade at the edges where more text is available. The heading scrolls to reveal the full name.
+
+## Preview v5.4.9
+
+- Matched the Add food screens with a shared Back button, form panels and primary action styling. Barcode lookup, scanner controls and editable nutrition values use the same appearance tokens.
+- Fixed Add friend and other primary member-profile actions in clear themes, including when outlines are disabled.

@@ -3393,43 +3393,39 @@ html:root body.session-open .update-banner { display: none; }
 
 /* Scan sheets (barcode, label): a clear photo card on top, then the food details
    as one card with visible boxes in every theme. */
-.scan-hero { display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: center; margin: 0 0 12px; padding: 14px; border-radius: 18px;
-  background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line)); }
-.scan-hero-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
-.scan-hero-icon svg { width: 22px; height: 22px; }
-.scan-hero-text { display: grid; gap: 2px; min-width: 0; }
-.scan-hero-text b { font-size: 16px; }
-.scan-hero-text small { color: var(--muted); font-size: 13px; line-height: 1.35; }
-.scan-hero-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.scan-hero-actions .btn { min-height: 46px; gap: 6px; }
-.scan-hero-actions svg { width: 18px; height: 18px; }
-/* Once a photo is chosen the card shrinks to its two buttons. */
-.scan-hero:has(~ [data-package-preview]:not([hidden])) { padding: 8px; }
-.scan-hero:has(~ [data-package-preview]:not([hidden])) :is(.scan-hero-icon, .scan-hero-text) { display: none; }
-[data-package-preview] { display: grid; gap: 8px; margin-bottom: 10px; }
-[data-package-preview] .package-crop-photo { width: 100%; border-radius: 4px; }
+html:root .food-sheet :is(.food-scan-panel,.food-barcode-lookup,.diet-food-fields) {
+  display: grid; gap: 10px; margin: 0; padding: 12px; border-radius: 14px;
+  background: var(--food-panel); border: 1px solid var(--food-line); min-width: 0;
+}
+html:root .food-sheet .diet-food-fields { grid-template-columns: minmax(0,1fr) minmax(76px,.54fr); }
+.food-scan-prompt { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+.food-scan-prompt .icon { color: var(--accent-text,var(--text)); }
+.food-scan-panel:has([data-package-preview]:not([hidden])) .food-scan-prompt { display: none; }
+.food-scan-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.food-scan-actions .btn { min-height: 44px; gap: 6px; font-size: 14px; padding-inline: 5px; }
+.food-scan-actions .icon { width: 17px; height: 17px; }
+.food-barcode-lookup .field { margin: 0; }
+.food-sheet :is([data-package-status],[data-food-hits],[data-food-source]):empty { display: none; }
+[data-package-preview] { display: grid; gap: 8px; }
+[data-package-preview] .package-crop-photo { justify-self: center; width: auto; max-width: 100%; max-height: 32dvh; border-radius: 8px; }
 [data-package-preview] > .btn-row { display: flex; gap: 16px; }
-[data-package-preview] > .btn { min-height: 46px; }
-[data-package-status]:not(:empty) { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--control-bg, var(--surface-2, var(--surface))); font-size: 14px; }
-html:root .food-sheet .diet-food-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(76px,.54fr); gap: 10px; margin: 0; padding: 12px; border-radius: 16px;
-  background: color-mix(in srgb,var(--text) 4%,var(--page-bg,var(--bg))); border: 1px solid color-mix(in srgb,var(--text) 14%,transparent); }
+[data-package-preview] > .btn { min-height: 44px; }
+[data-label-transcript] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 html:root .food-sheet .diet-food-fields > legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 html:root .food-sheet .diet-food-fields > :not(.field) { grid-column: 1 / -1; }
 html:root .food-sheet .diet-food-fields .field { min-width: 0; }
 html:root .food-sheet .diet-food-fields .field > span { font-size: 12px; font-weight: 680; color: var(--text); }
-html:root .food-sheet :is(.diet-food-fields,.meal-chat-composer,.favorite-search) .input {
+html:root .food-sheet :is(.diet-food-fields,.meal-chat-composer,.favorite-search,.food-barcode-lookup) .input {
   min-height: 44px; padding-inline: 10px; border: 1px solid color-mix(in srgb,var(--text) 29%,transparent);
   background-color: var(--field-bg,color-mix(in srgb,var(--text) 6%,var(--page-bg,var(--bg)))) !important; color: var(--text); border-radius: 10px;
 }
-html:root .food-sheet :is(.diet-food-fields,.meal-chat-composer,.favorite-search) .input:focus-visible { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: -1px; }
-html:root .food-sheet :is(.diet-food-fields,.meal-chat-composer,.favorite-search) .input::placeholder { color: var(--muted); opacity: .8; }
+html:root .food-sheet :is(.diet-food-fields,.meal-chat-composer,.favorite-search,.food-barcode-lookup) .input:focus-visible { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: -1px; }
+html:root .food-sheet :is(.diet-food-fields,.meal-chat-composer,.favorite-search,.food-barcode-lookup) .input::placeholder { color: var(--muted); opacity: .8; }
 html:root .food-sheet .diet-nutrients { gap: 9px; }
 html:root .food-sheet .diet-nutrients-basis { grid-column: 1 / -1; margin: 3px 0 0; color: var(--muted); font-size: 12px; font-weight: 650; }
 /* With the AI, a photo is read by itself: no rotate/crop or scan buttons (they stay
    for the on-device reader when signed out or offline). Choose photo → Replace retries. */
 .package-preview.ai-scan > .btn-row, .package-preview.ai-scan > [data-crop-hint], .package-preview.ai-scan > [data-read-package], .package-preview.ai-scan > [data-read-local] { display: none !important; }
-html:root .scan-hero-actions .btn { display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; padding-inline: 10px; font-size: 15px; }
-html:root .scan-hero-actions .btn svg { flex: none; }
 
 /* Plan ideas (Dec 2026) */
 /* Plan tab: the same pulsing "!" as the field marks, in place of the old dot. */
@@ -4152,8 +4148,19 @@ html:root .food-sheet .favorite-search .input { padding-inline-start: 36px; }
 .food-sheet .food-favorite-toggle span .icon { width: 15px; height: 15px; color: var(--accent-text,var(--accent)); }
 .favorite-undo { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0; color: var(--muted); font-size: 12px; }
 .favorite-undo .link-btn { min-height: 36px; }
-.sheet-backdrop:has(> .meal-chat-sheet) { padding-inline: max(8px, env(safe-area-inset-left), env(safe-area-inset-right)); }
-.meal-chat-sheet { height: min(91dvh,760px,100%); max-height: 100%; max-width: 600px; }
+.sheet-backdrop:has(> :is(.food-sheet,.food-add-sheet)) { padding-inline: max(8px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+:is(.food-sheet,.food-add-sheet) {
+  --food-panel: var(--surface);
+  --food-line: color-mix(in srgb,var(--text) 18%,transparent);
+  max-width: 600px; max-height: min(91dvh,100%);
+}
+:root[data-no-backgrounds] :is(.food-sheet,.food-add-sheet) { --food-panel: var(--page-bg,var(--bg)); }
+:is(.food-sheet,.food-add-sheet) .sheet-head { align-items: center; gap: 8px; }
+:is(.food-sheet,.food-add-sheet) .sheet-head > div { flex: 1; }
+:is(.food-sheet,.food-add-sheet) .sheet-close { flex: none; }
+.food-sheet input[type=number] { appearance: textfield; }
+.food-sheet input[type=number]::-webkit-inner-spin-button { appearance: none; }
+.meal-chat-sheet { height: min(91dvh,760px,100%); }
 .meal-chat-sheet .sheet-body:not(:has([data-food-total]:not([hidden]))) { display: flex; flex-direction: column; }
 .meal-chat-sheet .diet-food-total { position: static; margin: 0; }
 .meal-chat-sheet [data-food-list] { display: grid; gap: 10px; }
@@ -4176,9 +4183,13 @@ html:root .food-sheet .meal-chat-composer textarea.input { min-height: 100px; he
 html:root .keyboard-open .food-sheet .meal-chat-composer textarea.input { min-height: 66px; height: 66px; }
 .meal-chat-actions { display: grid; grid-template-columns: 1fr minmax(84px,.75fr); align-items: center; gap: 8px; }
 .meal-chat-actions .btn { min-height: 46px; padding-inline: 9px; font-size: 14px; border: 1px solid color-mix(in srgb,var(--text) 18%,transparent); }
-html:root .meal-chat-sheet :is([data-chat-send],.sheet-actions .btn-primary), html:root .food-manual-sheet .sheet-actions .btn-primary, html:root .food-favorites-sheet .sheet-actions .btn-primary {
+html:root .food-sheet :is([data-chat-send],.food-scan-panel .btn-primary,.sheet-actions .btn-primary) {
   background-color: var(--selected-bg,var(--accent)) !important; color: var(--selected-ink,var(--accent-ink));
 }
+html:root .food-sheet :is(.food-scan-panel .btn-soft,.food-barcode-lookup [data-barcode],.sheet-actions .btn-secondary) {
+  min-height: 44px; border: 1px solid var(--food-line);
+}
+.food-sheet .sheet-actions:not(:has(> button:not([hidden]) ~ button:not([hidden]))) { grid-template-columns: minmax(0,1fr); }
 html:root .meal-chat-sheet [data-chat-send]:disabled { opacity: 1; background-color: color-mix(in srgb,var(--text) 9%,transparent) !important; color: var(--muted); }
 .meal-chat-attachment { display: grid; grid-template-columns: 35px minmax(0,1fr) auto; align-items: center; gap: 8px; font-size: 12px; }
 .meal-chat-attachment img { width: 35px; height: 35px; border-radius: 6px; object-fit: cover; }
@@ -4189,8 +4200,12 @@ html:root[data-star-background] body .sheet-backdrop :is(.food-add-sheet,.dev-pa
 /* Friend profile: Remove friend and Invite to gym date side by side, Invite as the main action. */
 html:root .member-profile-sheet .sheet-actions:has(> :nth-child(2)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; }
 html:root .member-profile-sheet .sheet-actions .btn-ghost { color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, transparent); }
-html:root .member-profile-sheet .sheet-actions .btn-primary { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
-:root[data-keep-outlines] .member-profile-sheet .sheet-actions .btn-primary { background: var(--selected-bg, var(--accent)) !important; color: var(--selected-ink, var(--accent-ink, #fff)) !important; }
+html:root body .member-profile-sheet .sheet-actions .btn-primary {
+  background-color: var(--selected-bg,var(--accent)) !important;
+  color: var(--selected-ink,var(--accent-ink)) !important;
+  min-height: 44px;
+}
+.member-profile-sheet .sheet-actions { padding-top: 10px; }
 html:root .member-profile-sheet .sheet-actions .btn { white-space: nowrap; font-size: 14px; padding-inline: 10px; }
 /* Friend profile (Dec 2026): a coloured banner when none is set, a bigger name, compact
    calendar days and stats as tiles. */

@@ -352,7 +352,7 @@ async function chooseFoodMethodOnce(meal) {
   const ai=foodVisionStatus(), favoriteCount=favorites().length;
   const unavailable={disabled:'Gemini is unavailable in this build.', offline:'Go online to talk with Gemini.',
     signedOut:'Sign in to talk with Gemini.', connecting:'Finish signing in to talk with Gemini.'};
-  const choice=await openSheet({title:'Add food',subtitle:meal,settleHistory:true,className:'food-add-sheet',
+  const choice=await openSheet({title:'Add food',subtitle:meal,settleHistory:true,className:'food-add-sheet',navigation:'close',
     body:html`<button type="button" class="btn btn-primary btn-block food-talk" data-food-method="chat"${ai !== 'ready' ? html` disabled` : ''} aria-label="Talk with Gemini">
         <span class="food-talk-icon">${icons.sparkle}</span><span class="food-talk-copy"><strong>Talk with Gemini</strong><small>Describe your meal or add a photo</small></span>${icons.chevron}</button>
       ${ai !== 'ready' ? html`<p class="muted small">${unavailable[ai]}</p>` : ''}
@@ -526,18 +526,42 @@ function mountMealChat(sheet, list, owner, signal) {
 // No consent popup (the owner's call, 7 Dec 2026): the sheets say the AI is Google's Gemini instead.
 const aiConsent=async()=>true;
 
+function packageScanFields(kind, ai) {
+  const barcode = kind === 'barcode';
+  return html`<section class="food-scan-panel" aria-label="Package photo">
+    <p class="food-scan-prompt">${icons[barcode ? 'barcode' : 'label']}
+      <span>${barcode ? 'Keep the barcode and its numbers in frame.' : 'Keep the full nutrition table in frame and tilt the pack to avoid glare.'}</span>
+    </p>
+    <div class="food-scan-actions">
+      <button type="button" class="btn btn-primary" data-package-camera>${icons.camera} Take photo</button>
+      <button type="button" class="btn btn-soft" data-package-choose>Choose photo</button>
+    </div>
+    <input hidden type="file" accept="image/*" data-package-file>
+    <div class="package-preview${ai ? ' ai-scan' : ''}" data-package-preview hidden>
+      <canvas class="package-crop-photo" aria-label="Selected package photo"></canvas>
+      <div class="btn-row">
+        <button type="button" class="link-btn" data-rotate-package>Rotate</button>
+        <button type="button" class="link-btn" data-crop-package>Crop</button>
+      </div>
+      <p data-crop-hint hidden></p>
+      <button type="button" class="btn btn-primary" data-read-package>${barcode ? 'Read barcode' : 'Scan label'}</button>
+      ${!barcode && ai ? html`<button type="button" class="btn btn-soft" data-read-local>Read on this device</button>` : ''}
+    </div>
+    <p class="muted small" role="status" data-package-status></p>
+    ${!barcode ? html`<details data-label-transcript hidden><summary>Detected label text</summary><pre></pre></details>` : ''}
+  </section>`;
+}
+
 async function editFood(meal, existing, mode='manual') {
   const accountKey=key(), date=selected || ymd(), recent=[...new Set(diary().slice().reverse().map(row=>row.name))].slice(0,8);
-  const chat = mode === 'chat', picking = mode === 'saved' || mode === 'favorite';
+  const chat = mode === 'chat', scanning = mode === 'barcode' || mode === 'label';
+  const picking = mode === 'saved' || mode === 'favorite';
   const lifetime=new AbortController();
   const stopAccount=listen('gym:account',()=>{if(key()!==accountKey)lifetime.abort();});
-  const title = {chat:'Talk with Gemini',barcode:'Scan barcode',label:foodVisionReady()?'AI scan':'Scan nutrition label',favorite:'Favorite foods',saved:'Recent & recipes',manual:existing?'Edit food':'Create food'}[mode];
-  const saved=await openSheet({title, settleHistory:true, subtitle:meal, className:'food-sheet'+(chat?' meal-chat-sheet':mode==='favorite'?' food-favorites-sheet':mode==='manual'?' food-manual-sheet':''), body:html`
-    ${mode==='barcode'||mode==='label' ? html`<div class="scan-hero"><span class="scan-hero-icon" aria-hidden="true">${mode==='barcode'?icons.barcode:icons.label}</span>
-      <div class="scan-hero-text"><b>${mode==='barcode'?(foodVisionReady()?'AI barcode scan':'Photograph the barcode'):(foodVisionReady()?'AI scan':'Photograph the nutrition table')}</b><small>${mode==='barcode'?'Snap the barcode with its numbers.':foodVisionReady()?'Snap the nutrition table. The AI fills in the rest.':'Fill the photo with the table. Tilt the pack to avoid glare.'}</small></div>
-      <div class="scan-hero-actions"><button type="button" class="btn btn-primary" data-package-camera>${icons.camera} Take photo</button><button type="button" class="btn btn-soft" data-package-choose>Choose photo</button></div></div><input hidden type="file" accept="image/*" data-package-file>
-      <div data-package-preview hidden class="${foodVisionReady()?'package-preview ai-scan':'package-preview'}"><canvas class="package-crop-photo" aria-label="Selected package photo"></canvas><div class="btn-row"><button class="link-btn" type="button" data-rotate-package>Rotate</button><button class="link-btn" type="button" data-crop-package>Crop</button></div><p data-crop-hint hidden></p>
-      <button type="button" class="btn btn-primary" data-read-package>${mode==='barcode'?'Read barcode':'Scan label'}</button>${mode==='label'&&foodVisionReady()?html`<button type="button" class="btn btn-soft" data-read-local>Read on this device</button>`:''}</div><p role="status" data-package-status></p>${mode==='label' ? html`<details data-label-transcript hidden><summary>Detected label text</summary><pre></pre></details>` : ''}` : ''}
+  const title = {chat:'Talk with Gemini',barcode:'Scan barcode',label:'Scan nutrition label',favorite:'Favorite foods',saved:'Recent & recipes',manual:existing?'Edit food':'Create food'}[mode];
+  const saved=await openSheet({title, settleHistory:true, subtitle:meal, navigation:'back',
+    className:'food-sheet'+(chat?' meal-chat-sheet':''), body:html`
+    ${scanning ? packageScanFields(mode, foodVisionReady()) : ''}
     ${chat ? html`<div class="meal-chat">
       <ol class="meal-chat-messages" data-chat-log role="log" aria-label="Meal conversation" aria-live="polite">
         <li class="meal-chat-gemini"><b>Gemini</b><p>alright, what did you eat? send me a photo, type it out, or both.</p></li>
@@ -631,7 +655,7 @@ async function editFood(meal, existing, mode='manual') {
         try{
           await showPreview();
           if(file!==packageFile||lifetime.signal.aborted)return;
-          sheet.querySelector('[data-package-choose]').textContent='Replace';
+          sheet.querySelector('[data-package-choose]').textContent='Replace photo';
           if(mode==='barcode'||mode==='label'&&foodVisionReady())await reviewPackage(preview.querySelector('[data-read-package]'));
         }catch(error){status.textContent=error.message;}
       }
