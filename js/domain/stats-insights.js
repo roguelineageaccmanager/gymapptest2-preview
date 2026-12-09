@@ -4,11 +4,12 @@
 import { addDays, parseYmd, startOfWeek, ymd } from '../core/dates.js';
 import { isSecondsTarget } from './measurement.js';
 import { exerciseId, exerciseName } from './exercises.js';
-import { eachSession, usesSideRows, workingSetProgress } from './logs.js';
+import { eachSession, usesSideRows, workingSetProgress, workoutVolume } from './logs.js';
 import { rankFromScore } from './ranks.js';
+import { hasComparableWeight } from './exercise-logging.js';
 
 const num = value => parseFloat(value) || 0;
-const loadExercises = session => (session.exercises || []).filter(exercise => exercise && !isSecondsTarget(exercise.target));
+const loadExercises = session => (session.exercises || []).filter(exercise => exercise && !isSecondsTarget(exercise.target) && hasComparableWeight(exercise.name));
 const doneSets = exercise => (exercise.sets || []).filter(set => set?.done && num(set.r) > 0);
 
 /** Epley estimate; a single rep is the lift itself. */
@@ -21,12 +22,8 @@ const round1 = value => Math.round(value * 10) / 10;
 
 /** Working sets and tonnage (kg × reps) of one session. */
 function sessionLoad(session) {
-  let sets = 0, volume = 0;
-  for (const exercise of loadExercises(session)) {
-    sets += workingSetProgress(exercise).done;
-    for (const set of doneSets(exercise)) volume += num(set.w) * num(set.r);
-  }
-  return { sets, volume };
+  const sets = (session.exercises || []).reduce((total, exercise) => total + workingSetProgress(exercise).done, 0);
+  return { sets, volume: workoutVolume(session) };
 }
 
 /** Last `weeks` Monday-based weeks, oldest first: [{ start, sets, volume, workouts }]. */

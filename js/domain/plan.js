@@ -5,6 +5,7 @@ import { cut } from '../core/text.js';
 import { UNILATERAL_PATTERN, catalogueRegionLabels } from './catalog.js';
 import { BODY_REGION_GROUPS } from './body-regions.js';
 import { storedExerciseName } from './exercises.js';
+import { hasComparableWeight } from './exercise-logging.js';
 
 export const MAX_SETS = 20;
 export const MAX_PROGRESS_KG = 20;
@@ -440,7 +441,7 @@ export function topReps(target) {
  */
 export function progressionHint(e, rows) {
   const step = e?.progressKg;
-  if (!(step > 0)) return null;
+  if (!(step > 0) || !hasComparableWeight(e.name)) return null;
   const top = topReps(e.target);
   const done = (rows || []).filter(row => Number(row?.r) > 0 && Number(row?.w) > 0);
   if (!top || !done.length) return { step, top, last: null, next: null, ready: false };

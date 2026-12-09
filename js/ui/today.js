@@ -1,4 +1,5 @@
 import { streakBadge } from './streak.js';
+import { bodyLoadMode } from '../domain/exercise-logging.js';
 // Today: this week, today's workout and what is coming up.
 import { $, html, render, on, busyAttr } from '../core/dom.js';
 import { ymd, fmtLong, fmtShort, mondayIndex, addDays, startOfWeek, DOW, MONTHS, fmtClock, relativeDay } from '../core/dates.js';
@@ -70,11 +71,20 @@ function lastTopSet(name) {
         const sets = (entry.sets || []).filter(set => set?.done && parseFloat(set.r) > 0);
         if (!sets.length) continue;
         if (isSecondsTarget(entry.target)) return Math.max(...sets.map(set => parseFloat(set.r))) + ' s';
+        const body = bodyLoadMode(entry.name);
+        if (body === 'band') return plural(Math.max(...sets.map(set => Number(set.r))), 'rep');
+        if (body === 'assisted') {
+          const tracked = sets.filter(set => set.w !== '' && Number.isFinite(Number(set.w)) && Number(set.w) >= 0);
+          if (!tracked.length) return plural(Math.max(...sets.map(set => Number(set.r))), 'rep');
+          const assist = Math.min(...tracked.map(set => Number(set.w)));
+          const reps = Math.max(...tracked.filter(set => Number(set.w) === assist).map(set => Number(set.r)));
+          return `${assist} kg assistance × ${reps}`;
+        }
         const top = sets.reduce((best, set) => {
           const w = parseFloat(set.w) || 0, r = parseFloat(set.r);
           return w > best.w || (w === best.w && r > best.r) ? { w, r } : best;
         }, { w: -1, r: 0 });
-        return top.w > 0 ? `${top.w} kg × ${top.r}` : plural(top.r, 'rep');
+        return top.w > 0 ? `${top.w} kg${body ? ' added' : ''} × ${top.r}` : plural(top.r, 'rep');
       }
     }
   }

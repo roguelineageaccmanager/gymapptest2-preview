@@ -1,4 +1,4 @@
-import { cleanBodyWeight, workingRowVolume } from './exercise-logging.js';
+import { cleanBodyWeight, hasComparableWeight, workingRowVolume } from './exercise-logging.js';
 import { setupRuns } from './set-setup.js';
 import { attachmentFor, gripFor } from './attachments.js';
 import { looksUnilateral } from './catalog.js';
@@ -225,7 +225,7 @@ export function mergeLogs(remote, local, { deleted = [], deletedDates = {} } = {
   return merged;
 }
 
-function workoutVolume(session) {
+export function workoutVolume(session) {
   return (session.exercises || []).reduce((total, exercise) => {
     const lift = { ...exercise, unilateral: usesSideRows(exercise) };
     return total + (exercise.sets || []).reduce((volume, row) => volume + workingRowVolume(lift, row), 0);
@@ -266,6 +266,7 @@ const num = (v) => parseFloat(v) || 0;
 
 /** Heaviest logged weight per session, oldest first. */
 export function liftPoints(logs, name) {
+  if (!hasComparableWeight(name)) return [];
   const out = [];
   eachSession(logs, (s, date) => (s.exercises || []).forEach((e) => {
     if (!sameExercise(e.name, name) || isSecondsTarget(e.target)) return;
@@ -283,6 +284,7 @@ export function bestWeight(logs, name) {
 
 /** Completed working weights for the same execution and attachment. */
 export function bestCompletedWeight(logs, exercise) {
+  if (!hasComparableWeight(exercise.name)) return 0;
   const attachment = attachmentFor(exercise.name, exercise.attachment) || 'none';
   const unilateral = usesSideRows(exercise);
   let best = 0;
@@ -302,7 +304,7 @@ export function bestCompletedWeight(logs, exercise) {
 
 export function exerciseNames(logs) {
   const names = new Map();
-  eachSession(logs, (s) => (s.exercises || []).forEach((e) => { if (!isSecondsTarget(e.target) && (e.sets || []).some((x) => x?.done && num(x.r) > 0 && num(x.w) > 0)) names.set(exerciseId(e.name), exerciseName(e.name)); }));
+  eachSession(logs, (s) => (s.exercises || []).forEach((e) => { if (hasComparableWeight(e.name) && !isSecondsTarget(e.target) && (e.sets || []).some((x) => x?.done && num(x.r) > 0 && num(x.w) > 0)) names.set(exerciseId(e.name), exerciseName(e.name)); }));
   return [...names.values()].sort((a, b) => a.localeCompare(b));
 }
 
@@ -381,7 +383,7 @@ export const bestStreak = (logs, bypass, schedule, today = new Date()) => streak
 
 /** Keep empty unilateral positions so R1 can never be saved as L1 or L2. */
 export function loggedWorkingSets(sets, unilateral = false) {
-  const filled = set => set.w !== '' || set.r !== '' || set.done;
+  const filled = set => set.w !== '' || set.r !== '' || set.done || !!set.note;
   if (!unilateral && !sets.some(set => set.setup?.unilateral)) return sets.filter(filled);
   let last = sets.length - 1;
   while (last >= 0 && !filled(sets[last])) last--;

@@ -1311,3 +1311,8 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 - New selections consolidate wide plate-loaded row, attachment-named pushdowns, and reviewed lat pulldown variants as setup shortcuts. Preserve prior exercise identities and keep row machines with different pull paths distinct.
 - Grip changes preserve completed set setup and last-used comparisons respect grip. Attachment choices use the same hand-count metadata in the plan and session. Editing a logged attachment keeps the stored side layout.
+
+## Preview warm-up and analytics review (2026-12-09)
+
+- Warm-up suggestions follow the first matching working load per side and reuse remembered weights only while lighter. A manual entry remains editable. Skipping keeps logged warm-ups, current workout drafts retain their setup, and Smith plate hints require a known starting load.
+- Weekly/monthly analytics use the same volume calculation as history and leaderboard. Assistance no longer counts as a weight record. Reviewed two-kettlebell loads count both implements, and single-implement presses use left/right logging.

@@ -1,6 +1,7 @@
 import { CATALOG } from './catalog.js';
 import { exerciseId } from './exercises.js';
-import { isSecondsTarget } from './measurement.js';
+import { measurement } from './measurement.js';
+import { bodyLoadMode } from './exercise-logging.js';
 
 const equipmentByLift = new Map(CATALOG.map(item=>[exerciseId(item.name),item.equipment]));
 const CATALOG_UNI = new Map(CATALOG.map(item=>[exerciseId(item.name),!!item.unilateral]));
@@ -8,8 +9,8 @@ const supported = new Set(['cable','machine','plate-loaded machine','smith machi
 
 export function warmupProfile(exercise) {
   const equipment = equipmentByLift.get(exerciseId(exercise.name));
-  if (isSecondsTarget(exercise.target) || !supported.has(equipment)) return null;
-  const compound = /press|squat|deadlift|pulldown|bench|row|lunge/i.test(exercise.name) && !/pressdown/i.test(exercise.name);
+  if (measurement(exercise) === 'seconds' || bodyLoadMode(exercise.name) || !supported.has(equipment)) return null;
+  const compound = /press|squat|deadlift|pulldown|bench|row|lunge/i.test(exercise.name) && !/pressdown|pushdown|curl|fly|raise|extension|kickback/i.test(exercise.name);
   // One short starting suggestion. A lighter cable accessory needs less load
   // than the first compound lift. Never translate stack kg across machines.
   const fraction = compound ? (equipment === 'cable' ? 0.6 : 0.7) : equipment === 'cable' ? 0.5 : 0.6;
@@ -29,13 +30,12 @@ export function warmupWeight(load,fraction,step) {
 // - Plate-loaded machines: one or two common plates (20, 10, 5 kg) per loaded
 //   side. A two-sided machine (leg press, chest press) logged as a total loads
 //   both sides evenly; a one-arm/one-leg version loads the working side.
-// - Smith machines: the bar counts (20 kg unless the gym's bar is set), plates
-//   go on both sides evenly. The bar alone is a fine warm-up.
+// - Smith machines: use plate arithmetic only if the bar's starting load is known.
+//   Counterbalanced machines can have very different starting loads.
 // - Cable stacks: 2.5 kg steps up to 20 kg, then 5 kg steps.
 // Never the working weight or heavier; nothing at all when no lighter load fits.
 const PLATES = [20, 10, 5];
 const ONE_HORN = /t-bar|belt squat|leg extension|leg curl|preacher|pullover|crunch|triceps dip|lateral raise|rear delt/i;
-const round2 = n => +n.toFixed(2);
 
 /** Per-side plate loads using at most `max` plates, lightest first. */
 function plateLoads(max = 2) {
@@ -69,12 +69,12 @@ function nearest(candidates, target, working) {
 }
 
 /** Weight stacks: 2.5 kg steps up to 20 kg, then 5 kg steps (or the gym's own stack). */
-function stackPick(working, fraction, where, stack) {
-  const candidates = [];
-  if (stack?.length) for (const w of stack) candidates.push({ total: w });
-  else { for (let w = 2.5; w <= 20 + 1e-9; w += 2.5) candidates.push({ total: round2(w) }); for (let w = 25; w < working; w += 5) candidates.push({ total: w }); }
-  const pick = nearest(candidates, working * fraction, working);
-  return pick ? { w: pick.total, detail: '' } : { w: '', detail: '' }; // the number itself is the pin
+function stackPick(working, fraction, stack) {
+  const target = working * fraction;
+  const lower = Math.max(25, Math.floor(target / 5) * 5);
+  const weights = stack?.length ? stack : [2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, lower, lower + 5];
+  const pick = nearest(weights.filter(Number.isFinite).map(total => ({total})), target, working);
+  return { w: pick?.total ?? '', detail: '' };
 }
 
 /**
@@ -86,10 +86,11 @@ export function warmupPlan(load, profile, step, setup = {}) {
   const exercise = profile || {};
   const working = Number(load);
   if (!profile || !(working > 0) || !Number.isFinite(working)) return { w: '', detail: '' };
-  const fraction = profile.compound ? 0.7 : 2 / 3;
-  if (profile.equipment === 'cable') return stackPick(working, fraction, 'on the stack', setup.stack);
+  const fraction = profile.fraction ?? (profile.compound ? 0.7 : 0.6);
+  if (profile.equipment === 'cable') return stackPick(working, fraction, setup.stack);
   if (profile.equipment === 'smith machine') {
-    const bar = setup.bar > 0 ? setup.bar : 20;
+    if (!Number.isFinite(setup.bar) || setup.bar < 0) return {w:warmupWeight(working, fraction, step || 2.5),detail:''};
+    const bar = setup.bar;
     const total = working; // one-side Smith moves still load the whole bar
     const pick = platePick(side => bar + side * 2, total * fraction, total);
     if (!pick) return { w: '', detail: '' };
@@ -101,13 +102,21 @@ export function warmupPlan(load, profile, step, setup = {}) {
     if (!pick) return { w: '', detail: '' };
     return { w: pick.total, detail: platesText(pick.plates) + (sides === 2 && !exercise.unilateral ? '/side' : '') };
   }
-  if (profile.equipment === 'machine') return stackPick(working, fraction, 'on the stack');
+  if (profile.equipment === 'machine') return stackPick(working, fraction, setup.stack);
   if (profile.equipment === 'barbell' && working > 20 && !/\bez\b|curl|skull|preacher|landmine|t-bar|trap bar/i.test(exercise.name || '')) {
     const pick = platePick(side => 20 + side * 2, working * fraction, working);
     if (pick) return { w: pick.total, detail: pick.plates.length ? platesText(pick.plates) + '/side + bar' : 'bar only' };
   }
   // Dumbbells, kettlebells and odd bars: the nearest common 2.5 kg step below.
-  return { w: warmupWeight(working, profile.fraction, step > 0 ? step : 2.5), detail: '' };
+  return { w: warmupWeight(working, fraction, step > 0 ? step : 2.5), detail: '' };
+}
+
+/** Treat saved warm-up weights as suggestions, never as overrides of a lighter session. */
+export function preferredWarmup(load, profile, step, preference = {}) {
+  const working = Number(load);
+  const saved = preference.w;
+  if (Number.isFinite(saved) && saved >= 0 && saved < working) return {w:saved, detail:''};
+  return warmupPlan(load,profile,step);
 }
 
 /** Just the weight, for callers that do not show how to load it. */

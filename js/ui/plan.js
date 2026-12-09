@@ -1,4 +1,4 @@
-import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
+import { hasComparableWeight, loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
 import { addableMovements, canAddExercise, chooseMovementVersion, defaultExerciseSetup, recentExerciseEntries } from './exercise-picker.js';
 import { hasExplicitEquipment, movementFor, pickerMovement, equipmentOptions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
 import { ATTACHMENTS, attachmentArms, needsAttachment, attachmentOptions, attachmentFor, attachmentLabel, attachmentHint, GRIPS, gripOptions, gripFor, gripLabel } from '../domain/attachments.js';
@@ -300,7 +300,7 @@ function searchResults(list) {
 }
 
 // Workout-wide switches: each one sets every exercise of the workout at once.
-const weighted = list => list.filter(e => measurement(e) !== 'seconds');
+const weighted = list => list.filter(e => measurement(e) !== 'seconds' && hasComparableWeight(e.name));
 const routineStep = list => weighted(list).find(e => e.progressKg > 0)?.progressKg || 2.5;
 function routineSettings(list) {
   if (!list.length) return '';

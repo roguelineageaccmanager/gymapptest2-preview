@@ -4,7 +4,7 @@ import { CATALOG } from './catalog.js';
 import { exerciseId, exerciseName, normalizedExerciseName } from './exercises.js';
 import { SIDE_VARIANTS } from './side-variants.js';
 import { RANK_BENCHMARKS } from './rank-benchmarks.js';
-import { bodyLoadMode, dumbbellLoad } from './exercise-logging.js';
+import { bodyLoadMode, dumbbellLoad, usesKettlebellPair } from './exercise-logging.js';
 
 export const RANK_REFERENCE_BODYWEIGHT = 80;
 
@@ -15,9 +15,6 @@ const bases = new Map(SIDE_VARIANTS.flatMap(([both, one, , aliases = []]) =>
   [both, one, ...aliases].map(n => [exerciseId(n), both])));
 const references = { chest:1, back:1, shoulders:.6, biceps:.4, triceps:.5,
   forearms:.25, quads:1.5, hamstrings:1, calves:1, hips:1.5, abs:.4, lowerback:.8 };
-// Per-implement logging does not change legacy one-row versus L/R tracking.
-const perKettlebell = new Set(['Kettlebell Arnold Press','Kettlebell Seated Press',
-  'Leg-Over Floor Press','Front Squats With Two Kettlebells'].map(exerciseId));
 const unranked = (muscle, reason, unilateral = false) => ({ muscle, mode:'unrated', reference:null, multiplier:1, unilateral, reason, unit:'kg' });
 
 export function catalogueRankModel(entry) {
@@ -57,7 +54,7 @@ export function catalogueRankModel(entry) {
 
   // A pair of dumbbells is logged per dumbbell. Goblet and shared overhead
   // implements are one load; one-arm versions of those use per-side load.
-  const handHeld = !!dumbbellLoad(entry.name) || (equipment === 'kettlebells' && (/two arm|double|alternat/.test(name) || perKettlebell.has(name)));
+  const handHeld = !!dumbbellLoad(entry.name) || usesKettlebellPair(entry.name);
   const shared = dumbbellLoad(entry.name) === 'shared';
   const multiplier = unilateral ? 2 : handHeld && !shared ? 2 : 1;
   const benchmark=RANK_BENCHMARKS.get(name);

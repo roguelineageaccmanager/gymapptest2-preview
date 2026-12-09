@@ -9,12 +9,35 @@ import { strengthStats } from '../../js/domain/ranks.js';
 import { attachmentFor, gripFor, setupShortcut } from '../../js/domain/attachments.js';
 import { movementFor, movementVersions, pickerMovement } from '../../js/domain/movement-groups.js';
 import { variantAlreadyIn } from '../../js/domain/exercise-families.js';
+import { preferredWarmup, warmupPlan, warmupProfile } from '../../js/domain/auto-warmup.js';
+import { monthComparison, personalRecords, weeklyVolume } from '../../js/domain/stats-insights.js';
 import { defaultTarget } from '../../js/domain/measurement.js';
 
 const row = (w, r, done = true) => ({w:String(w), r:String(r), done});
 const date = '2026-12-09';
 const lift = (name, sets, opts) => ({name, target:'8–12 reps', sets, ...opts});
 const logs = (...exercises) => ({[date]: [{day:'Test', id:'workout', time:date + 'T12:00:00Z', exercises}]});
+
+describe('warm-up suggestions', () => {
+  it('uses working load and rejects a remembered weight that is no longer lighter', () => {
+    const profile = warmupProfile({name:'Seated Cable Row',target:'10 reps'});
+    expect(preferredWarmup(50,profile,2.5,{w:20}).w).toBe(20);
+    expect(preferredWarmup(20,profile,2.5,{w:20}).w).toBe(12.5);
+    expect(preferredWarmup(0,profile,2.5,{w:20}).w).toBe('');
+    expect(warmupPlan(2.5,profile,2.5).w).toBe('');
+    expect(warmupPlan(1e20,profile,2.5).w).toBeLessThan(1e20);
+  });
+
+  it('avoids guessed Smith bar loads and honors known starting loads and stack pins', () => {
+    const smith = warmupProfile({name:'Smith Machine Squat',target:'10 reps'});
+    expect(warmupPlan(35,smith,2.5)).toEqual({w:25,detail:''});
+    expect(warmupPlan(35,smith,2.5,{bar:15})).toEqual({w:25,detail:'5/side + bar'});
+    const machine = warmupProfile({name:'Leg Extension',target:'10 reps'});
+    expect(warmupPlan(40,machine,2.5,{stack:[8,16,24,32,40]}).w).toBe(24);
+    expect(warmupProfile({name:'Assisted Pull-Up',target:'10 reps'})).toBeNull();
+    expect(warmupProfile({name:'Weighted Plank',target:'30 s'})).toBeNull();
+  });
+});
 
 describe('exercise setup shortcuts', () => {
   it('collapses grip-only row variants and keeps different machine paths selectable', () => {
@@ -112,9 +135,14 @@ describe('exercise logging', () => {
     expect(workingRowVolume(plank,plank.sets[0])).toBe(0);
     expect(workingRowVolume(lift('Dumbbell Goblet Squat',[]),row(12,10))).toBe(120);
     expect(workingRowVolume(lift('Dumbbell Romanian Deadlift',[]),row(12,10))).toBe(240);
+    expect(workingRowVolume(lift('Two-Arm Kettlebell Row',[]),row(12,10))).toBe(240);
+    expect(withLoggingSides({name:'Kettlebell Arnold Press',sets:2})).toMatchObject({sets:4,unilateral:true});
     const total = 85 * 8 + 60 * 10 + 12 * 10 + 10 * 8;
     expect(dailySummaries(history)[date].volume_kg_reps).toBe(total);
     expect(leaderboardStats(history).volume_kg_reps).toBe(total);
     expect(strengthStats(history, []).volume).toBe(total);
+    expect(weeklyVolume(history,date,1)[0].volume).toBe(total);
+    expect(monthComparison(history,date).current).toMatchObject({volume:total,sets:4});
+    expect(personalRecords(history).some(record=>record.name==='Assisted Dip')).toBe(false);
   });
 });

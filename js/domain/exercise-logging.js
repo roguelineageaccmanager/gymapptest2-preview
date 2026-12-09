@@ -14,7 +14,18 @@ const oneDumbbellPerSide = ids(['Dumbbell Seated One-Leg Calf Raise', 'Dumbbell 
   'Dumbbell Lying Pronation', 'Dumbbell Lying Supination', 'Standing Concentration Curl', 'Single-Leg Dumbbell RDL']);
 const twoDumbbellsPerSide = ids(['Dumbbell Lunges', 'Dumbbell Reverse Lunge', 'Dumbbell Step Ups',
   'Split Squat with Dumbbells', 'Spell Caster']);
-const extraSideExercises = ids(['Side Plank', 'Side Plank with Hip Lift', 'Single-Arm Dead Hang']);
+const extraSideExercises = ids([
+  'Side Plank', 'Side Plank with Hip Lift', 'Single-Arm Dead Hang',
+  'Kettlebell Arnold Press', 'Kettlebell Seated Press', 'Leg-Over Floor Press',
+]);
+
+// These names explicitly identify two implements. Alternating versions use
+// per-side rows and count the load of the working side.
+export function usesKettlebellPair(name) {
+  const id = exerciseId(name);
+  return entries.get(id)?.equipment === 'kettlebells' &&
+    /\btwo arm\b|\bdouble kettlebell\b|\btwo kettlebells\b/.test(id);
+}
 
 export function dumbbellLoad(name) {
   const id = exerciseId(name), entry = entries.get(id);
@@ -54,6 +65,10 @@ export function bodyLoadMode(name) {
   return equipment === 'body only' || /\bbodyweight\b/.test(id) ? 'context' : '';
 }
 
+export function hasComparableWeight(name) {
+  return !['assisted','band'].includes(bodyLoadMode(name));
+}
+
 export function cleanBodyWeight(value) {
   return typeof value === 'number' && value >= 0.01 && value < 1000 ? Math.round(value * 100) / 100 : null;
 }
@@ -71,7 +86,7 @@ export function loggingWeightLabel(exercise, modelUnit = '') {
   if (body) return 'Added kg';
   const dumbbell = dumbbellLoad(exercise.name);
   if (dumbbell && dumbbell !== 'shared') return 'kg / dumbbell';
-  if (modelUnit === 'kg per kettlebell') return 'kg / kettlebell';
+  if (modelUnit === 'kg per kettlebell' || !exercise.unilateral && usesKettlebellPair(exercise.name)) return 'kg / kettlebell';
   return exercise.unilateral ? 'kg / side' : 'kg';
 }
 
@@ -96,6 +111,7 @@ export function loggingHint(exercise, bodyWeightKg, inferUnit = true) {
     const sides = unilateral ? dumbbell === 'pair-per-side' || /\b(?:one|single) leg\b/.test(exerciseId(name)) ? ' Log each side separately.' : ' Enter the reps each side performed, even if both arms moved together.' : '';
     return `Enter the weight of one dumbbell. Two 12 kg dumbbells are logged as 12 kg.${timed ? ' Log seconds held.' : ''}${sides}${pairing}`;
   }
+  if (!unilateral && usesKettlebellPair(name)) return 'Enter the weight of one kettlebell and the reps you completed.';
   if (unilateral) return `Enter the load and ${count} for each side.${pairing}`;
   if (timed) return 'Log seconds. Enter resistance in kg if the exercise uses weights.';
   const equipment = entries.get(exerciseId(name))?.equipment;
@@ -117,6 +133,7 @@ export function effectiveLoadKg(exercise, enteredKg) {
   if (mode === 'full' && body != null) return body + weight;
   const dumbbell = dumbbellLoad(exercise.name);
   const doubled = dumbbell === 'pair-per-side' || dumbbell === 'pair' ||
+    (!exercise.unilateral && usesKettlebellPair(exercise.name)) ||
     (dumbbell === 'one-per-side' && !exercise.unilateral && !oneDumbbellPerSide.has(exerciseId(exercise.name)));
   return doubled ? weight * 2 : weight;
 }
