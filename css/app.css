@@ -3408,6 +3408,7 @@ html:root .food-sheet .diet-food-fields { grid-template-columns: minmax(0,1fr) m
 .food-sheet :is([data-package-status],[data-food-hits],[data-food-source]):empty { display: none; }
 [data-package-preview] { display: grid; gap: 8px; }
 [data-package-preview] .package-crop-photo { justify-self: center; width: auto; max-width: 100%; max-height: 32dvh; border-radius: 8px; }
+[data-package-preview]:has([data-crop-hint]:not([hidden])) .package-crop-photo { border-radius: 0; }
 [data-package-preview] > .btn-row { display: flex; gap: 16px; }
 [data-package-preview] > .btn { min-height: 44px; }
 [data-label-transcript] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
