@@ -48,7 +48,7 @@ const ALL_STEPS = [
   { page: 'stats', before: clickTab('#page-stats [data-stats-tab="progress"]'), target: '#page-stats [data-stats-tab="progress"]', title: 'Stats · progress', text: 'Your body weight and progress pictures, private unless you share them with friends.' },
   // Meals
   { page: 'diet', before: showOverview, target: '#page-diet .diet-energy', title: 'Meals · calories', text: 'Calories left for the day, with protein, carbs and fat. Set your goals with Set goal or Edit goal.' },
-  { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add', title: 'Meals · add food', text: 'Tap + on a meal. Type what you ate for an AI estimate, take a photo of your plate, or scan a barcode or nutrition label. Foods you had before come back with one tap.' },
+  { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add', title: 'Meals · add food', text: 'Tap + on a meal. Talk with Gemini by typing, attaching a photo, or sending both. You can also scan a barcode or nutrition label. Foods you had before come back with one tap.' },
   { page: 'diet', before: showOverview, target: '#page-diet .meals-water', title: 'Meals · water', text: 'Tap +250, +500 or +750 ml as you drink, or enter any amount.' },
   { page: 'diet', before: dietTab('Checklist'), target: '#page-diet .section-tabs', title: 'Meals · checklist', text: 'Daily things like creatine or vitamins. Tick them off, they reset every day.' },
   // Friends
@@ -63,11 +63,11 @@ const ALL_STEPS = [
 let STEPS = ALL_STEPS;
 
 const WHATS_NEW = [
-  { page: 'today', target: null, title: 'What’s new in ' + APP_VERSION, text: 'The exercise library now puts familiar lifts up front and understands more of the names people use at the gym.' },
-  { page: 'plan', target: ['#page-plan [data-edit]','#page-plan [data-new]'],
-    title: 'Find the exercise you mean', text: 'Open a workout and try bench press, RDL, or meow curl. Tap the result to add it. Use Other versions to see equipment or setup variations.' },
-  { page: 'stats', before: clickTab('#page-stats [data-stats-tab="rank"]'), target: null,
-    title: 'Same search in the Rank calculator', text: 'Search for a lift by its usual name or nickname in the calculator too. Your existing workout history stays linked to the exercise you logged.' },
+  { page: 'today', target: null, title: 'What’s new in ' + APP_VERSION, text: 'Talk with Gemini about a meal and keep your usual foods close at hand.' },
+  { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add',
+    title: 'Talk with Gemini', text: 'Open Add food, then Talk with Gemini. You can send a message, attach a photo, or send both together. Check the portions before you log the meal.' },
+  { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add',
+    title: 'Find favorite foods', text: 'Tick Save as favorite when you log a food. Open Favorite foods in Add food to use it again, adjust its portion, or remove it from favorites.' },
 ];
 
 const flag = (key, memory) => ({

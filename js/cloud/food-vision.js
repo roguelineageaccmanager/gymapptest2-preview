@@ -44,26 +44,68 @@ const MESSAGES = {
  * description of a meal. mode: 'meal' | 'label' | 'describe'. Returns the
  * result object or throws an Error with a readable message.
  */
-/** Estimates the foods in a typed description, e.g. "2 eggs and toast with butter". */
-export const describeFood = (text, signal, context = '') => analyzeFood(null, 'describe', text, signal, context);
-
-export async function analyzeFood(file, mode, note = '', signal, context = '') {
+async function requestFoodVision(body, signal) {
   if (!foodVisionReady()) throw Error(navigator.onLine === false ? 'You’re offline. Use the on-device scan or enter the food yourself.' : MESSAGES.not_configured);
   const { data } = await supabase.auth.getSession();
   if (!data.session) throw Error(MESSAGES.sign_in);
-  const image = mode === 'describe' ? '' : await photoData(file);
   let response;
   try {
     response = await fetch(cfg.url.replace(/\/$/, '') + '/functions/v1/food-vision', {
       method: 'POST', signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(60000)]) : AbortSignal.timeout(60000),
       headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + data.session.access_token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...(mode === 'describe' ? { mode, note: String(note).slice(0, 600) } : { mode, image, media_type: 'image/jpeg', note: String(note).slice(0, 300) }), context: String(context).slice(0, 2000) }),
+      body: JSON.stringify(body),
     });
   } catch (error) {
     if (error?.name === 'AbortError' && signal?.aborted) throw error;
-    throw Error(mode === 'describe' ? 'Couldn’t reach the AI. Check your connection and try again.' : 'Couldn’t reach the AI. Check your connection, or use the on-device scan.', { cause: error });
+    throw Error('Couldn’t reach Gemini. Check your connection and try again.', { cause: error });
   }
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw Error(MESSAGES[body.error] || 'The AI scan didn’t work this time. Try again, or enter the food yourself.');
-  return body.result;
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw Object.assign(Error(MESSAGES[payload.error] || 'Gemini couldn’t answer. Try again or enter the food yourself.'), {code: payload.error});
+  return payload.result;
+}
+
+export async function analyzeFood(file, mode, note = '', signal, context = '') {
+  const image = await photoData(file);
+  return requestFoodVision({mode, image, media_type:'image/jpeg', note: String(note).slice(0, 300), context: String(context).slice(0, 2000)}, signal);
+}
+
+let chatEndpointSupported = true;
+const encodedPhotos = new WeakMap();
+
+export async function talkToGemini(turns, file, photoAt, draft, signal, context = '') {
+  const limit = 11;
+  const recent = turns.slice(-limit);
+  const position = photoAt - (turns.length - recent.length);
+  if (file && !encodedPhotos.has(file)) encodedPhotos.set(file, photoData(file).catch(error => {
+    encodedPhotos.delete(file);
+    throw error;
+  }));
+  const image = file ? await encodedPhotos.get(file) : '';
+  if (signal?.aborted) throw signal.reason;
+  const priorFood = String(context).slice(0, 2000);
+  if (chatEndpointSupported) {
+    try {
+      return await requestFoodVision({mode:'chat', turns:recent, image, image_turn:position,
+        media_type:'image/jpeg', context:priorFood, draft:String(draft).slice(0, 2000)}, signal);
+    } catch (error) {
+      // The former endpoint treats unknown modes as invalid meal-photo requests.
+      if (error.code !== 'bad_image') throw error;
+      chatEndpointSupported = false;
+    }
+  }
+
+  // Older deployments can still refine the same meal with the existing text or
+  // image estimator. Send the recent corrections and the last edited estimate.
+  const text = recent.at(-1)?.text || '';
+  const history = recent.slice(0, -1).map(turn => (turn.role === 'user' ? 'I said: ' : 'Gemini: ') + turn.text).join('\n');
+  const prompt = [draft && 'Current meal draft: ' + draft, history && 'Previous turns:\n' + history, priorFood].filter(Boolean).join('\n\n');
+  const payload = file
+    ? {mode:'meal', image, media_type:'image/jpeg', note:text.slice(0, 300), context:prompt.slice(0, 2000)}
+    : {mode:'describe', note:text.slice(0, 600), context:prompt.slice(0, 2000)};
+  const result = await requestFoodVision(payload, signal);
+  return {
+    ...result,
+    reply: result.question || result.note || (result.items?.length ? 'Here’s the updated estimate. You can correct anything here.' : 'Tell me a little more about what you ate.'),
+    update_estimate: !!result.items?.length,
+  };
 }

@@ -4085,15 +4085,37 @@ html:root .confirmation-danger .sheet-actions .btn-danger { background: var(--da
 .attach-needed-sheet [data-fix-routine] { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 6%, transparent); }
 .attach-needed-sheet [data-fix-routine] small { color: var(--muted); }
 /* Add food: search across the top, the ways to add as icon tiles, saved foods full width. */
-html:root .food-add-sheet .food-methods { gap: 8px; }
-html:root .food-add-sheet .food-methods .btn { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; min-height: 48px; padding: 8px 10px; border-radius: 12px; text-align: start; }
-html:root .food-add-sheet .food-methods .icon { width: 19px; height: 19px; flex: none; }
-html:root .food-add-sheet .food-describe { margin-bottom: 8px; }
-html:root .food-add-sheet .food-describe textarea { min-height: 54px; }
+html:root .food-add-sheet .food-methods { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin-block: 10px 6px; }
+html:root .food-add-sheet .food-methods .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 64px; padding: 6px 3px; border: 1px solid color-mix(in srgb,var(--text) 14%,transparent); border-radius: 12px; text-align: center; font-size: 11px; }
+html:root .food-add-sheet .food-methods .icon { width: 18px; height: 18px; flex: none; }
+html:root .food-add-sheet .food-talk { min-height: 48px; background: var(--selected-bg,var(--accent)); color: var(--selected-ink,var(--accent-ink)); }
+.food-saved-links { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; }
+.food-saved-links .link-btn { min-height: 40px; padding-inline: 3px; }
+.food-favorite-list { display: grid; gap: 4px; }
+.food-favorite-row { display: grid; grid-template-columns:minmax(0,1fr) 40px; align-items: center; gap: 4px; border-bottom: 1px solid color-mix(in srgb,var(--text) 12%,transparent); }
+.food-favorite-row .row-btn { padding: 8px 4px; min-width: 0; }
+.food-favorite-row .row-main { min-width: 0; overflow-wrap: anywhere; }
+.food-favorite-row .icon-btn { width: 40px; min-height: 40px; }
+.favorite-undo { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0; color: var(--muted); font-size: 12px; }
+.favorite-undo .link-btn { min-height: 36px; }
+.meal-chat { display: grid; gap: 10px; }
+.meal-chat-messages { display: flex; flex-direction: column; gap: 8px; max-height: min(32dvh,248px); min-height: 80px; margin: 0; padding: 0 3px 4px 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.meal-chat-messages li { max-width: 90%; padding: 8px 11px; border-radius: 12px; border: 1px solid color-mix(in srgb,var(--text) 13%,transparent); overflow-wrap: anywhere; }
+.meal-chat-gemini { align-self: flex-start; background: color-mix(in srgb,var(--text) 5%,transparent); }
+.meal-chat-user { align-self: flex-end; background: color-mix(in srgb,var(--accent) 15%,transparent); }
+.meal-chat-messages b, .meal-chat-messages small { display: block; font-size: 10px; color: var(--muted); }
+.meal-chat-messages p { margin: 3px 0 0; white-space: pre-wrap; font-size: 13px; line-height: 1.35; }
+.meal-chat-composer { display: grid; gap: 6px; }
+.meal-chat-composer textarea { min-height: 58px; resize: vertical; }
+.meal-chat-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.meal-chat-actions .btn { min-height: 40px; padding-inline: 12px; }
+.meal-chat-actions [data-chat-send] { min-width: 84px; background: var(--selected-bg,var(--accent)); color: var(--selected-ink,var(--accent-ink)); }
+.meal-chat-attachment { display: grid; grid-template-columns: 35px minmax(0,1fr) auto; align-items: center; gap: 8px; font-size: 12px; }
+.meal-chat-attachment img { width: 35px; height: 35px; border-radius: 6px; object-fit: cover; }
+.meal-chat-composer [data-chat-status] { margin: 0; }
 html:root[data-star-background] body .sheet-backdrop :is(.food-add-sheet,.dev-panel-sheet,.member-profile-sheet) {
   background: var(--surface) !important;
 }
-html:root .food-add-sheet .food-methods [data-food-method="saved"] { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; min-height: 52px; }
 /* Friend profile: Remove friend and Invite to gym date side by side, Invite as the main action. */
 html:root .member-profile-sheet .sheet-actions:has(> :nth-child(2)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; }
 html:root .member-profile-sheet .sheet-actions .btn-ghost { color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, transparent); }

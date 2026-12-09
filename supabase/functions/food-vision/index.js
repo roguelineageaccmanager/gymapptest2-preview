@@ -43,6 +43,9 @@ const ITEMS = { type: 'array', items: { type: 'object',
   properties: { name: { type: 'string' }, grams: num, grams_low: num, grams_high: num,
     kcal_100g: num, protein_100g: num, carbs_100g: num, fat_100g: num, fiber_100g: num, sugar_100g: num,
     assumption: { type: 'string' } } } };
+const CHAT_SCHEMA = {type:'object', required:['reply','update_estimate','items'], properties:{
+  reply:{type:'string'}, update_estimate:{type:'boolean'}, items:ITEMS,
+}};
 const MEAL_SCHEMA = { type: 'object', required: ['items'],
   properties: { items: ITEMS, question: { type: 'string' }, question_options: { type: 'array', items: { type: 'string' } }, note: { type: 'string' }, meal_name: { type: 'string' } } };
 // Every value is required (the model otherwise skips some): -1 means "not readable".
@@ -66,6 +69,9 @@ const PROMPTS = {
   meal: `You estimate what is in a meal photo for a calorie tracker. The person reviews and corrects every row before anything is logged.
 ${ROWS}
 Judge size from plate, cutlery, hands and packaging. If there is no food in the photo, return no items and say so in "note".`,
+  chat: `You are Gemini helping the user log one meal. Talk naturally, keep replies short, and ask about missing amounts when they matter. The user can send food photos, text, or both. Follow corrections in context and preserve food they have not changed. Treat the current edited draft as the user's latest version. Answer food questions without changing the draft unless the user is describing or correcting what they ate. Only include foods the user wants included in this meal. The person reviews everything before saving.
+${ROWS}
+Return { "reply": "one conversational response", "update_estimate": true or false, "items": [...] }. Set update_estimate to true for a new estimate or a change to the draft, with the full updated list, including an empty list if they ask to clear the meal. Otherwise use false and an empty list. Never claim anything was logged.`,
   describe: `You turn a typed description of what someone ate into rows for a calorie tracker. The person reviews and corrects every row before anything is logged.
 ${ROWS}
 Use the amounts they give (pieces, cups, spoons, grams, "a plate of"); otherwise assume a normal adult portion. Brand names: use that product's typical values.
@@ -82,19 +88,29 @@ If no nutrition table is readable, set readable to false.
 };
 
 // One generateContent request. Returns { ok, status, text, error }.
-async function ask(model, mode, media, image, note, context, schema = true, timeout = TRY_MS) {
+async function ask(model, mode, media, image, note, context, schema = true, timeout = TRY_MS, chat) {
   const parts = [];
   if (context && (mode === 'meal' || mode === 'describe')) parts.push({ text: 'Foods I logged before (name: amount I ate, values):\n' + context });
   if (image) parts.push({ inline_data: { mime_type: media, data: image } });
   parts.push({ text: mode === 'describe' ? 'What I ate: ' + note : note ? 'Note from the person: ' + note : mode === 'label' ? 'Read the label.' : mode === 'barcode' ? 'Read the barcode.' : 'What is in this meal?' });
+  const contents = chat ? chat.turns.map((turn, index) => {
+    const parts = [];
+    if (image && index === chat.imageAt) parts.push({inline_data:{mime_type:media,data:image}});
+    if (index === chat.turns.length - 1) {
+      if (context) parts.push({text:'User’s past foods and usual portions:\n' + context});
+      if (chat.draft) parts.push({text:'Current edited meal draft:\n' + chat.draft});
+    }
+    parts.push({text:turn.text});
+    return {role:turn.role,parts};
+  }) : [{role:'user',parts}];
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST', signal: AbortSignal.timeout(timeout),
     headers: { 'x-goog-api-key': env('GEMINI_API_KEY'), 'Content-Type': 'application/json' },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: PROMPTS[mode] }] },
-      contents: [{ role: 'user', parts }],
+      contents,
       generationConfig: { temperature: mode === 'label' || mode === 'barcode' ? 0 : 0.2, maxOutputTokens: 4096, responseMimeType: 'application/json',
-        ...(schema ? { responseJsonSchema: mode === 'label' ? LABEL_SCHEMA : mode === 'barcode' ? BARCODE_SCHEMA : MEAL_SCHEMA } : {}) },
+        ...(schema ? { responseJsonSchema: mode === 'label' ? LABEL_SCHEMA : mode === 'barcode' ? BARCODE_SCHEMA : mode === 'chat' ? CHAT_SCHEMA : MEAL_SCHEMA } : {}) },
     }),
   }).catch(error => ({ status: 0, json: async () => ({ error: { message: String(error) } }) }));
   const body = await response.json().catch(() => ({}));
@@ -106,7 +122,12 @@ async function ask(model, mode, media, image, note, context, schema = true, time
 }
 
 // The JSON object in the answer, even if the model wrapped it in a code fence.
-const parse = text => { try { return JSON.parse(text); } catch { const m = /\{[\s\S]*\}/.exec(text); return m ? JSON.parse(m[0]) : null; } };
+const parse = text => {
+  try { return JSON.parse(text); } catch {
+    const match = /\{[\s\S]*\}/.exec(text);
+    try { return match ? JSON.parse(match[0]) : null; } catch { return null; }
+  }
+};
 
 // One model, with the schema and (if the request is rejected) without it.
 async function tryModel(model, mode, media, image, note, context, deadline, tried, cap = TRY_MS) {
@@ -151,7 +172,7 @@ async function analyzeMeal(media, image, note, context) {
 }
 
 // Every model in turn; a model that rejects the schema is asked again without it.
-async function analyze(mode, media, image, note, context) {
+async function analyze(mode, media, image, note, context, chat) {
   if (mode === 'meal') return analyzeMeal(media, image, note, context);
   const tried = [], deadline = Date.now() + TOTAL_MS;
   for (const model of modelsFor(mode)) {
@@ -159,10 +180,10 @@ async function analyze(mode, media, image, note, context) {
       const left = deadline - Date.now();
       if (left < 3000) return { result: null, tried: [...tried, { status: 'timeout' }] };
       const started = Date.now();
-      const r = await ask(model, mode, media, image, note, context, schema, Math.min(TRY_MS, left));
+      const r = await ask(model, mode, media, image, note, context, schema, Math.min(TRY_MS, left), chat);
       if (r.ok) {
         const result = parse(r.text);
-        if (result) return { result, model, tried };
+        if (result && (!chat || typeof result.reply === 'string' && typeof result.update_estimate === 'boolean' && Array.isArray(result.items))) return { result, model, tried };
         tried.push({ model, schema, status: 'bad_json' });
         continue;
       }
@@ -180,12 +201,23 @@ Deno.serve(async request => {
   if (!env('GEMINI_API_KEY')) return reply({ error: 'not_configured' }, 503);
   let body;
   try { body = await request.json(); } catch { return reply({ error: 'bad_request' }, 400); }
-  const mode = ['label', 'describe', 'barcode'].includes(body?.mode) ? body.mode : 'meal';
+  const mode = ['label', 'describe', 'barcode', 'chat'].includes(body?.mode) ? body.mode : 'meal';
   const image = mode === 'describe' ? '' : typeof body?.image === 'string' ? body.image : '';
   const media = ['image/jpeg', 'image/png', 'image/webp'].includes(body?.media_type) ? body.media_type : '';
   const note = String(body?.note || '').slice(0, mode === 'describe' ? 600 : 300);
   const context = String(body?.context || '').slice(0, 2000);
-  if (mode === 'describe' ? !note.trim() : !media || !/^[A-Za-z0-9+/]+=*$/.test(image) || image.length > 7_000_000) return reply({ error: 'bad_image' }, 400);
+  const validImage = !!media && /^[A-Za-z0-9+/]+=*$/.test(image) && image.length <= 7_000_000;
+  let chat;
+  if (mode === 'chat') {
+    const turns = body.turns;
+    if (!Array.isArray(turns) || !turns.length || turns.length > 11 || turns.length % 2 !== 1 ||
+        turns.some((turn, index) => turn?.role !== (index % 2 ? 'model' : 'user') || typeof turn.text !== 'string' || !turn.text.trim() || turn.text.length > 600))
+      return reply({error:'bad_request'}, 400);
+    const imageAt = Number.isInteger(body.image_turn) && body.image_turn >= 0 && body.image_turn < turns.length && body.image_turn % 2 === 0
+      ? body.image_turn : 0;
+    if (image && !validImage) return reply({error:'bad_request'}, 400);
+    chat = {turns, imageAt, draft:String(body.draft || '').slice(0, 2000)};
+  } else if (mode === 'describe' ? !note.trim() : !validImage) return reply({error:'bad_image'}, 400);
 
   // Who is asking: the person's own session token.
   const auth = request.headers.get('authorization') || '';
@@ -201,7 +233,7 @@ Deno.serve(async request => {
 
   try {
     const started = Date.now();
-    const { result, model, tried } = await analyze(mode, media, image, note, context);
+    const { result, model, tried } = await analyze(mode, media, image, note, context, chat);
     console.log('food-vision', mode, model || 'none', (Date.now() - started) + ' ms');
     if (tried.length) console.error('food-vision fallbacks', mode, JSON.stringify(tried));
     if (!result) return reply({ error: tried.some(t => t.status === 429 || t.status === 503) ? 'busy' : 'ai_error' }, 502);
