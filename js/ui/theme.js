@@ -8,8 +8,8 @@ import { navOpacity } from '../domain/settings.js';
 const light = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: light)') : null;
 
 /** The theme as shown now: { base, accent, ink, soft, adjusted } plus the stored choice. */
-export function currentTheme() {
-  const theme = sanitizeTheme(state.settings.theme);
+export function currentTheme(settings = state.settings) {
+  const theme = sanitizeTheme(settings.theme);
   const base = resolveBase(theme.base, !!light?.matches);
   return { ...theme, shown: base, ...themeColors(theme, base) };
 }
@@ -17,16 +17,16 @@ export function currentTheme() {
 export const usesGlassSurfaces = settings => settings.glassSurfaces ?? (settings.wallpaperGlass === true);
 export const glassWithoutBackgrounds = settings => usesGlassSurfaces(settings) && settings.clearBackgrounds === true;
 
-export function applyTheme() {
-  const t = currentTheme();
+export function applyTheme(appearance = state.settings) {
+  const t = currentTheme(appearance);
   // Baseline surfaces follow Graphite. Dependent controls must keep their CSS
   // fallbacks so custom button/selected colors also reach badges, nav and previews.
   const graphite = THEME_SETS.find(p => p.id === 'graphite').appearance;
   const defaults = t.preset === 'graphite' && t.shown === 'dark'
     ? Object.fromEntries(['backgroundColor','surfaceColor','textColor','borderColor','bodyColor','buttonColor'].map(key => [key,graphite[key]])) : {};
-  const settings = { ...defaults, ...state.settings };
+  const settings = { ...defaults, ...appearance };
   for (const [fill, ink] of [['selectedColor','selectedTextColor'],['navColor','navTextColor'],['buttonColor','buttonTextColor']]) {
-    if (state.settings[fill] && !state.settings[ink]) delete settings[ink];
+    if (appearance[fill] && !appearance[ink]) delete settings[ink];
   }
   const root = document.documentElement;
   if (t.shown === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
@@ -65,7 +65,7 @@ export function applyTheme() {
   if (text) root.style.setProperty('--text', text);
   else root.style.removeProperty('--text');
   for (const variable of ['--muted', '--dim']) {
-    if (state.settings.textColor) root.style.setProperty(variable, text); else root.style.removeProperty(variable);
+    if (appearance.textColor) root.style.setProperty(variable, text); else root.style.removeProperty(variable);
   }
   root.style.setProperty('--accent', t.accent);
   root.style.setProperty('--accent-ink', t.ink);
@@ -128,5 +128,5 @@ export function initTheme() {
   if (fullVisualEffects()) applyVisualEffects(true);
   light?.addEventListener?.('change', () => { if (sanitizeTheme(state.settings.theme).base === 'system') { applyTheme(); emit('gym:theme-changed'); } });
   // Settings removed at sign-out, or another account's on this phone: the page follows.
-  listen('gym:account', applyTheme);
+  listen('gym:account', () => applyTheme());
 }

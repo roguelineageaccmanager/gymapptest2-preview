@@ -1300,3 +1300,9 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - Working rounds complete after both sides. Retain the position of partial rounds across save, history, previous-use suggestions, and setup changes. Unchecked rows do not contribute to volume or lift bests.
 - Save the latest weigh-in on or before the workout date with applicable new logs. Pull-up, chin-up and dip volume uses that snapshot with added load or machine assistance. Holds retain seconds and a weigh-in for context. Workout data already syncs as JSON, so the snapshot needs no database schema change.
 - Recline Curl resolves to the existing Incline Dumbbell Curl identity. Added eight equipment or execution variants. Six focused regression cases passed in Node, and the offline shell hash was regenerated and checked against the preview assets. Browser and live Supabase tests were unavailable in this session.
+
+## Preview v5.4.2 (2026-12-09)
+
+- Glass presets start with animated stars and outlines. The Glass switch supplies defaults for unset toggles and keeps explicit preferences.
+- Replaced the update tour with an exercise-logging walkthrough and a sample Recline Curl round. The sample and temporary Borealis preview use no saved workout or settings writes.
+- Paired working rows show smaller side labels and the round number vertically centered between them.

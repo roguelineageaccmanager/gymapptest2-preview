@@ -784,6 +784,24 @@ button.up-row { border-radius: var(--r-md); }
 .sets td { padding: 0 3px; text-align: center; }
 .set-label { font-weight: 800; color: var(--dim); font-variant-numeric: tabular-nums; }
 .set-row.done .set-label { color: var(--accent-text); }
+.work-sets :is(.first-side, .second-side) td:first-child { position: relative; }
+.work-sets :is(.first-side, .second-side) .set-label {
+  display: inline-block;
+  margin-inline-start: 12px;
+  font-size: 10px;
+}
+.set-round-number {
+  position: absolute;
+  inset-inline-start: 2px;
+  top: calc(100% + 3px);
+  transform: translateY(-50%);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  pointer-events: none;
+}
 .sets input[type=number] { width: 100%; min-height: 50px; padding: 0 4px; border-radius: 12px; border: 1px solid transparent; background: transparent; text-align: center; font: 800 18px var(--display); font-variant-numeric: tabular-nums; color: var(--text); appearance: textfield; -moz-appearance: textfield; }
 .sets input::-webkit-inner-spin-button, .sets input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .sets input::placeholder { font: 400 13px var(--font); color: var(--muted); }
@@ -2903,6 +2921,28 @@ html:root #toast { border-radius: 999px; min-height: 48px; padding: 6px 14px 6px
 .coach-card[data-side="below"]::before { top: -8px; border-right: 0; border-bottom: 0; }
 .coach-card[data-side="above"]::before { bottom: -8px; border-left: 0; border-top: 0; }
 .coach-card[data-side="center"]::before { display: none; }
+.coach-example {
+  margin-block: 10px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
+  border-radius: 12px;
+}
+.coach-example-set {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 3px 6px;
+  margin-block: 5px;
+  font-size: 13px;
+}
+.coach-example-number {
+  grid-row: span 2;
+  align-self: center;
+  font-weight: 800;
+}
+.coach-card:has(.coach-example:not([hidden])) {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
 .coach-count { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text, var(--accent)); }
 .coach-title { margin: 0 0 6px; font-size: 19px; }
 .coach-text { margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: color-mix(in srgb, var(--text) 85%, transparent); }

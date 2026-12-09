@@ -656,7 +656,11 @@ export function initSettings() {
   on(page, 'change', '[data-glass-surfaces]', (event, input) => {
     state.settings.wallpaperGlass ??= usesGlassSurfaces(state.settings);
     state.settings.glassSurfaces = input.checked;
-    if (input.checked) state.settings.clearBackgrounds = true;
+    if (input.checked) {
+      state.settings.clearBackgrounds = true;
+      state.settings.keepOutlines ??= true;
+      state.settings.starBackground ??= true;
+    }
     saveSettings();
     applyTheme();
     renderSettings(); // shows or hides Keep outlines and Animated stars

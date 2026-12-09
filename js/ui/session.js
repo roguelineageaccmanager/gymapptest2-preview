@@ -1,5 +1,5 @@
 import { warmupProfile, warmupPlan } from '../domain/auto-warmup.js';
-import { baseLift, comparableRows, recordedSetup, setupText, timerElapsed } from '../domain/set-setup.js';
+import { baseLift, comparableRows, recordedSetup, setupKey, setupText, timerElapsed } from '../domain/set-setup.js';
 import { chooseOption } from "./choice.js";
 import { ATTACHMENTS, GRIPS, needsAttachment, attachmentOptions, gripOptions, attachmentFor, gripFor, gripLabel } from '../domain/attachments.js';
 import { exerciseFamily } from '../domain/exercise-families.js';
@@ -369,7 +369,7 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
 
   const clock = data?.clock;
   return html`<tr data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
-    <td><span class="set-label">${label}</span></td>
+    <td><span class="set-label">${label}</span>${warmup ? '' : html`<span class="set-round-number" aria-hidden="true" hidden></span>`}</td>
     <td><input class="w" type="number" inputmode="decimal" step="any" min="0" value="${w}" placeholder="${noLoad ? '–' : 'kg'}" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(e)}"${noLoad ? ' readonly' : ''}>${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
     <td><input class="r" type="number" inputmode="numeric" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
     ${!warmup && !s.preview && !s.retro && isSecondsTarget(e.target) ? html`<div class="hold-clock" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
@@ -498,12 +498,37 @@ function collectSets(card, warmup = false) {
   }));
 }
 
+function labelWorkingRounds(card, exercise, sets) {
+  const rows = card.querySelector('.work-sets tbody').rows;
+  let round = 0;
+  let pending = null;
+  sets.forEach((set, index) => {
+    const row = rows[index];
+    const isSide = set.setup?.unilateral ?? exercise.unilateral;
+    const side = isSide ? set.setup?.side || (index % 2 ? 'R' : 'L') : '';
+    const setup = setupKey(recordedSetup(exercise, set));
+    const paired = side === 'R' && pending?.setup === setup;
+    row.classList.remove('first-side', 'second-side');
+    row.querySelector('.set-round-number').hidden = true;
+    if (paired) {
+      pending.row.classList.add('first-side');
+      row.classList.add('second-side');
+      const badge = pending.row.querySelector('.set-round-number');
+      badge.hidden = false;
+      badge.textContent = round;
+    } else round++;
+    row.querySelector('.set-label').textContent = side + round;
+    pending = side === 'L' ? {row, setup} : null;
+  });
+}
+
 function updateProgress(changedCard) {
   if (!changedCard) s.progressByExercise = [];
   for (const card of changedCard ? [changedCard] : cards()) {
     const index = Number(card.dataset.index);
     const exercise = s.exercises[index];
     const sets = collectSets(card);
+    labelWorkingRounds(card, exercise, sets);
     const progress = workingSetProgress({...exercise, sets});
     s.progressByExercise[index] = {...progress, hasUnchecked: sets.some(set => !set.done)};
     const count = card.querySelector('.ex-count');

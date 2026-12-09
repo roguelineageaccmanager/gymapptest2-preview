@@ -5,7 +5,7 @@ export function cleanAppearance(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
   const out = { theme: sanitizeTheme(input.theme) };
   for (const key of APPEARANCE_COLORS) if (isHex(input[key])) out[key] = input[key].toLowerCase();
-  for (const key of ['wallpaperGlass', 'glassSurfaces', 'thirdWallpaperColor', 'clearBackgrounds']) {
+  for (const key of ['wallpaperGlass', 'glassSurfaces', 'thirdWallpaperColor', 'clearBackgrounds', 'keepOutlines', 'starBackground']) {
     if (typeof input[key] === 'boolean') out[key] = input[key];
   }
   for (const key of ['surfaceAlpha', 'outlineAlpha']) {
@@ -63,12 +63,12 @@ const glassPalettes = [
 ];
 for (const [name, start, middle, end, accent] of glassPalettes) {
   const preset = palette(name.toLowerCase().replaceAll(' ', '-'), name, 'dark', accent, start, middle, '#f2f3f5', middle, accent, middle);
-  Object.assign(preset.appearance, {wallpaperGlass: true, glassSurfaces: true, clearBackgrounds: true,
+  Object.assign(preset.appearance, {wallpaperGlass: true, glassSurfaces: true, clearBackgrounds: true, keepOutlines: true, starBackground: true,
     thirdWallpaperColor: true, wallpaperMiddle: middle, wallpaperEnd: end, surfaceAlpha: 62, outlineAlpha: 24});
   THEME_SETS.push(preset);
 }
 
 const whiteGlass = palette('ultra-white-glass','Ultra White Glass','light','#ccdae8','#ffffff','#fafcff','#16212b','#eff4fa','#cdd5dc','#bcc8d4');
-Object.assign(whiteGlass.appearance,{wallpaperGlass:true,glassSurfaces:true,clearBackgrounds:true,
+Object.assign(whiteGlass.appearance,{wallpaperGlass:true,glassSurfaces:true,clearBackgrounds:true,keepOutlines:true,starBackground:true,
   thirdWallpaperColor:true,wallpaperMiddle:'#edf3f9',wallpaperEnd:'#ffffff',surfaceAlpha:65,outlineAlpha:24});
 THEME_SETS.push(whiteGlass);
