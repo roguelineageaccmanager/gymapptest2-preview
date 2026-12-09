@@ -12,9 +12,9 @@ import {chooseOption} from './choice.js';
 import {openSheet} from './sheet.js';
 
 export function defaultExerciseSetup(entry) {
-  const {name, cat, unilateral} = entry;
+  const {name, cat, unilateral, defaultSets = DEFAULT_SETS} = entry;
   return {
-    name, cat, sets: unilateral ? DEFAULT_SETS * 2 : DEFAULT_SETS,
+    name, cat, sets: unilateral ? defaultSets * 2 : defaultSets,
     target: entry.defaultTarget ?? defaultTarget(name), rest: isTimedCardioExercise(name) ? 0 : DEFAULT_REST,
     note: '', ...(unilateral ? {unilateral: true, sides: 'both'} : {}),
   };

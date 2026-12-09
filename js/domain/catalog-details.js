@@ -23,7 +23,7 @@ export const IMPORTED_EXERCISES = FREE_EXERCISES.map(x => ({
 // Explicit equipment/angle variants. Search aliases never change saved identities.
 export const CURATED_EXERCISES = [
   { name: 'Plate-Loaded Row', cat: 'back', equipment: 'plate-loaded machine', aliases: ['plate loaded row', 'lever row'], instructions: ['Set the seat so the handles align with the middle of your torso. Keep your chest against the pad.', 'Pull the handles back with elbows moving behind you, without lifting your chest or shrugging.', 'Return slowly until your arms extend comfortably. This horizontal row is separate from a low row or pulldown.'] },
-  { name: 'Plate-Loaded Low Row', cat: 'back', equipment: 'plate-loaded machine', aliases: ['low row machine', 'plate loaded low row'], instructions: ['Adjust the seat and chest pad so you can reach the low handles without rounding your back.', 'Keep your chest supported and pull the handles toward your hips with elbows close to your sides.', 'Pause, then return slowly along the machine’s path. Do not replace this with a cable row.'] },
+  { name: 'Plate-Loaded Low Row', cat: 'back', equipment: 'plate-loaded machine', aliases: ['low row machine', 'plate loaded low row', 'low row machine low handle'], instructions: ['Adjust the seat and chest pad so you can reach the low handles without rounding your back.', 'Keep your chest supported and pull the handles toward your hips with elbows close to your sides.', 'Pause, then return slowly along the machine’s path. Do not replace this with a cable row.'] },
   {
     name: 'Plate-Loaded Wide Row', cat: 'back', equipment: 'plate-loaded machine',
     aliases: ['plate loaded wide grip row', 'wide grip lever row', 'wide row machine'],
@@ -59,6 +59,26 @@ export const CURATED_EXERCISES = [
       'Set up on a chest-supported T-bar row machine with your arms extended and your chest against the pad.',
       'Keep your elbows nearly straight and squeeze your shoulder blades together to move the handles.',
       'Let your shoulder blades move forward slowly before starting the next rep.',
+    ],
+  },
+  {
+    name: 'Wide Row Machine Kelso Shrug', cat: 'back', equipment: 'plate-loaded machine',
+    defaultSets: 1, defaultTarget: '12–15',
+    aliases: ['kelso shrugs on the wide row machine', 'wide row kelso shrug', 'plate loaded wide row shrug'],
+    instructions: [
+      'Set the chest pad so you can reach the wide row handles with your arms extended.',
+      'Keep your chest supported and your elbows nearly straight. Draw your shoulder blades together to move the handles.',
+      'Let your shoulder blades move forward under control before the next rep.',
+    ],
+  },
+  {
+    name: 'Behind-the-Back Single-Arm Cable Lateral Raise', cat: 'shoulders', equipment: 'cable',
+    unilateral: true,
+    aliases: ['behind the body cable lateral raise', 'behind the back cable lateral raise', 'single arm behind the back lateral raise'],
+    instructions: [
+      'Stand side-on to a low pulley with the cable passing behind you. Hold the handle in the hand farthest from the pulley.',
+      'With a soft elbow bend and your torso steady, raise your arm out to the side through a comfortable range.',
+      'Lower under control, then repeat on the other side.',
     ],
   },
   {
