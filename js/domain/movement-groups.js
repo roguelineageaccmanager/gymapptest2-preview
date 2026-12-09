@@ -3,7 +3,7 @@
 import { CATALOG, searchCatalog, matchesCataloguePhrase } from './catalog.js';
 import { exerciseId, exerciseDisplayName, matchesExerciseName } from './exercises.js';
 import { exerciseFamily, changeExerciseVariant, variantAlreadyIn } from './exercise-families.js';
-import { attachmentFor, gripFor } from './attachments.js';
+import { attachmentFor, gripFor, setupExerciseId, setupShortcut } from './attachments.js';
 
 const definitions = [
  ['Lateral raise',['Dumbbell Lateral Raise','Cable Lateral Raise','Machine Lateral Raise','Plate-Loaded Lateral Raise','Lean-Away Lateral Raise','Cable Seated Lateral Raise','Seated Side Lateral Raise','Lateral Raise - With Bands']],
@@ -110,8 +110,12 @@ export const equipmentLabel=(value,movement)=>{
 export const equipmentOptions=movement=>[...new Set(movement.variants.map(e=>e.equipment))];
 export function movementVersions(movement,equipment){
  const seen=new Set();
- return movement.variants.filter(e=>!equipment||e.equipment===equipment).filter(e=>{
-  const id=exerciseFamily(e.name)?.id||exerciseId(e.name);
+ const eligible=movement.variants.filter(e=>!equipment||e.equipment===equipment);
+ const main=new Set(eligible.filter(e=>!setupShortcut(e.name)).map(e=>exerciseId(e.name)));
+ return eligible.filter(e=>{
+  const shortcut=setupShortcut(e.name);
+  if(shortcut && main.has(exerciseId(shortcut.name)))return false;
+  const id=exerciseFamily(e.name)?.id||setupExerciseId(e.name);
   if(seen.has(id))return false;
   seen.add(id);return true;
  });

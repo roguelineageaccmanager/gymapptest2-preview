@@ -73,13 +73,14 @@ export function canonicalLogDate(raw, session) {
   return null;
 }
 
-function cleanSet(s) {
+function cleanSet(s, name) {
   if (!s || typeof s !== 'object') return null;
   const row = {w:cut(s.w,12), r:cut(s.r,12), done:!!s.done};
   if (typeof s.note === 'string') row.note = cut(s.note,240);
   if (s.setup && typeof s.setup.attachment === 'string' && typeof s.setup.unilateral === 'boolean') {
     row.setup = {attachment:cut(s.setup.attachment,32), unilateral:s.setup.unilateral};
     if (['L','R'].includes(s.setup.side)) row.setup.side = s.setup.side;
+    if (s.setup.grip === 'default' || gripFor(name, s.setup.grip)) row.setup.grip = s.setup.grip;
   }
   return row;
 }
@@ -118,7 +119,7 @@ function cleanExercise(e) {
   e = { ...e, name: storedExerciseName(e.name) };
   const sideRows = usesSideRows(e);
   // Empty side slots have meaning. Compacting them pairs different rounds together.
-  const cleanRows = rows => Array.from(rows, row => cleanSet(row) || (sideRows ? {w:'',r:'',done:false} : null)).filter(Boolean);
+  const cleanRows = rows => Array.from(rows, row => cleanSet(row, e.name) || (sideRows ? {w:'',r:'',done:false} : null)).filter(Boolean);
   const out = { name: cut(e.name, 80), target: cut(e.target, 20), sets: cleanRows(Array.isArray(e.sets) ? e.sets : []) };
   const bodyWeightKg = cleanBodyWeight(e.bodyWeightKg);
   if (bodyWeightKg != null) out.bodyWeightKg = bodyWeightKg;
@@ -209,7 +210,11 @@ export function mergeLogs(remote, local, { deleted = [], deletedDates = {} } = {
           if(known && known.sets.length===e.sets.length)out.sets=e.sets.map((row,i)=>{
             const old=known.sets[i];
             if(row.w!==old.w || row.r!==old.r || row.done!==old.done)return row;
-            return {...(old.setup ? {setup:old.setup} : {}),...(old.note!==undefined ? {note:old.note} : {}),...row};
+            const merged={...(old.setup ? {setup:old.setup} : {}),...(old.note!==undefined ? {note:old.note} : {}),...row};
+            if (row.setup && old.setup?.grip !== undefined && row.setup.grip === undefined &&
+                row.setup.attachment === old.setup.attachment && row.setup.unilateral === old.setup.unilateral &&
+                row.setup.side === old.setup.side) merged.setup = {...row.setup,grip:old.setup.grip};
+            return merged;
           });
           return out;
         }),
@@ -284,6 +289,7 @@ export function bestCompletedWeight(logs, exercise) {
   eachSession(logs, session => {
     for (const entry of (session.exercises || []).flatMap(setupRuns)) {
       if (!sameExercise(entry.name, exercise.name) || isSecondsTarget(entry.target)
+          || (gripFor(entry.name, entry.grip) || 'default') !== (gripFor(exercise.name, exercise.grip) || 'default')
           || usesSideRows(entry) !== unilateral
           || (attachmentFor(entry.name, entry.attachment) || 'none') !== attachment) continue;
       for (const set of entry.sets || []) {

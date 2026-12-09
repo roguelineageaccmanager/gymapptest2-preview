@@ -6,12 +6,45 @@ import { dailySummaries, leaderboardStats, loggedWorkingSets, mergeLogs, sanitiz
   workingSetProgress } from '../../js/domain/logs.js';
 import { comparableRows } from '../../js/domain/set-setup.js';
 import { strengthStats } from '../../js/domain/ranks.js';
+import { attachmentFor, gripFor, setupShortcut } from '../../js/domain/attachments.js';
+import { movementFor, movementVersions, pickerMovement } from '../../js/domain/movement-groups.js';
+import { variantAlreadyIn } from '../../js/domain/exercise-families.js';
 import { defaultTarget } from '../../js/domain/measurement.js';
 
 const row = (w, r, done = true) => ({w:String(w), r:String(r), done});
 const date = '2026-12-09';
 const lift = (name, sets, opts) => ({name, target:'8–12 reps', sets, ...opts});
 const logs = (...exercises) => ({[date]: [{day:'Test', id:'workout', time:date + 'T12:00:00Z', exercises}]});
+
+describe('exercise setup shortcuts', () => {
+  it('collapses grip-only row variants and keeps different machine paths selectable', () => {
+    const versions = movementVersions(movementFor('Plate-Loaded Row'), 'plate-loaded machine').map(entry => entry.name);
+    expect(versions).toContain('Plate-Loaded Row');
+    expect(versions).toContain('Plate-Loaded Low Row');
+    expect(versions).toContain('Machine High Row');
+    expect(versions).not.toContain('Plate-Loaded Wide Row');
+    const exact = movementVersions(pickerMovement('Plate-Loaded Wide Row', 'wide row machine'), 'plate-loaded machine')[0];
+    const shortcut = setupShortcut(exact.name);
+    expect(shortcut).toEqual({name:'Plate-Loaded Row',grip:'wide'});
+    expect(gripFor(shortcut.name, shortcut.grip)).toBe('wide');
+    expect(variantAlreadyIn([{name:exact.name}], shortcut)).toBe(true);
+  });
+
+  it('offers compatible attachments and keeps saved grips distinct', () => {
+    expect(attachmentFor('Single-Leg Cable RDL','bar')).toBe('bar');
+    expect(attachmentFor('Single-Arm Lat Pulldown','latbar')).toBeUndefined();
+    for (const name of ['Rope Triceps Pushdown','Straight-Bar Triceps Pushdown','V-Bar Pulldown','Wide-Grip Lat Pulldown']) {
+      const shortcut = setupShortcut(name);
+      expect(attachmentFor(shortcut.name,shortcut.attachment)).toBe(shortcut.attachment);
+    }
+    const wide = {...row(40,8),setup:{attachment:'',unilateral:false,grip:'wide'}};
+    const neutral = {...row(50,8),setup:{attachment:'',unilateral:false,grip:'neutral'}};
+    const exercise = lift('Plate-Loaded Row',[wide,neutral],{grip:'neutral'});
+    const saved = sanitizeLogs(logs(exercise));
+    expect(comparableRows(saved,{...exercise,grip:'wide'})).toEqual([wide]);
+    expect(comparableRows(saved,exercise)).toEqual([neutral]);
+  });
+});
 
 describe('exercise logging', () => {
   it('gives every catalog entry a logging label and instructions', () => {

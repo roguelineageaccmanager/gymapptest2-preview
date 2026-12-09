@@ -1306,3 +1306,8 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - Glass presets start with animated stars and outlines. The Glass switch supplies defaults for unset toggles and keeps explicit preferences.
 - Replaced the update tour with an exercise-logging walkthrough and a sample Recline Curl round. The sample and temporary Borealis preview use no saved workout or settings writes.
 - Paired working rows show smaller side labels and the round number vertically centered between them.
+
+## Preview exercise setups (2026-12-09)
+
+- New selections consolidate wide plate-loaded row, attachment-named pushdowns, and reviewed lat pulldown variants as setup shortcuts. Preserve prior exercise identities and keep row machines with different pull paths distinct.
+- Grip changes preserve completed set setup and last-used comparisons respect grip. Attachment choices use the same hand-count metadata in the plan and session. Editing a logged attachment keeps the stored side layout.

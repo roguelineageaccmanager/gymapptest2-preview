@@ -4,6 +4,19 @@ import { exerciseId } from './exercises.js';
 // Setup metadata, not a new exercise identity or strength multiplier.
 export const ATTACHMENTS={none:'None',handle:'D-handle',handles:'Handles',rope:'Rope',bar:'Straight bar',ezbar:'EZ bar',vbar:'Close-grip V-bar',cuff:'Wrist cuff',ankle:'Ankle cuff',forearmcuff:'Forearm cuff',upperarmcuff:'Upper-arm cuff',shortrope:'Short rope',longrope:'Long rope',latbar:'Wide lat bar',neutralhandle:'Close-grip neutral handle',mediumhandle:'Medium neutral handle',widehandle:'Wide neutral handle',strap:'Cable strap',liftingstraps:'Lifting straps'};
 
+// Picker shortcuts for the same equipment and movement. Keep legacy IDs readable.
+const setupShortcuts = new Map([
+  ['plate loaded wide row', {name:'Plate-Loaded Row', grip:'wide'}],
+  ['rope triceps pushdown', {name:'Triceps Pushdown', attachment:'rope'}],
+  ['straight bar triceps pushdown', {name:'Triceps Pushdown', attachment:'bar'}],
+  ['v bar triceps pushdown', {name:'Triceps Pushdown', attachment:'vbar'}],
+  ['wide grip lat pulldown', {name:'Lat Pulldown', attachment:'latbar', grip:'wide'}],
+  ['underhand lat pulldown', {name:'Lat Pulldown', attachment:'latbar', grip:'underhand'}],
+  ['v bar pulldown', {name:'Lat Pulldown', attachment:'vbar'}],
+]);
+export const setupShortcut = name => setupShortcuts.get(exerciseId(name));
+export const setupExerciseId = name => exerciseId(setupShortcut(name)?.name ?? name);
+
 // Catalogue movements whose names don't match the common cable families.
 const cableSetups = new Map([
  ['cable wrist extension', ['handle','bar','ezbar']],
@@ -28,7 +41,7 @@ const cableSetups = new Map([
  ['cable judo flip', ['handle','rope']],
  ['cable russian twists', ['handle','rope']],
  ['standing cable lift', ['handle','rope']],
-]);
+].map(([name, options]) => [exerciseId(name), options]));
 const cableExercises = new Set(CATALOG.filter(entry=>entry.equipment==='cable').map(entry=>exerciseId(entry.name)));
 // How many hands an attachment means. One-hand attachments (a single D-handle,
 // wrist/forearm/upper-arm cuff, cable strap) make a one-arm exercise; bars, double
@@ -38,7 +51,8 @@ const cableExercises = new Set(CATALOG.filter(entry=>entry.equipment==='cable').
 const ONE_HAND=new Set(['handle','cuff','strap','forearmcuff','upperarmcuff']);
 const TWO_HAND=new Set(['handles','bar','ezbar','vbar','latbar','neutralhandle','mediumhandle','widehandle']);
 const unilateralIds=new Set(CATALOG.filter(entry=>entry.unilateral).map(entry=>exerciseId(entry.name)));
-const singleLimb=name=>unilateralIds.has(exerciseId(name))||/\b(?:single|one)[- ]?(?:arm|leg)\b|shotgun row/i.test(name);
+const singleArm=name=>!/\b(?:single|one)[- ]leg\b/i.test(name) &&
+ (unilateralIds.has(exerciseId(name))||/\b(?:single|one)[- ]?arm\b|shotgun row/i.test(name));
 const twoCables=name=>/crossover|iron cross|\bfly|flye|lateral raise|rear.delt|side lateral|y.raise/i.test(name);
 const bothHandsOnOne=name=>/pallof|judo flip|russian twist|cable lift|wood ?chop|crunch|side bend|pull.through|deadlift|shrug|\brdl\b/i.test(name);
 const legMovement=name=>/kickback|hip|abduct|adduct|\bleg\b|glute/i.test(name);
@@ -54,12 +68,12 @@ export function attachmentArms(name,value){
 export function attachmentOptions(name){
  let options=baseAttachmentOptions(name);
  if(!legMovement(name))options=options.filter(value=>value!=='ankle');
- if(singleLimb(name))options=options.filter(value=>!TWO_HAND.has(value));
+ if(singleArm(name))options=options.filter(value=>!TWO_HAND.has(value));
  return options;
 }
 
 function baseAttachmentOptions(name){
- const n=String(name).toLowerCase();
+ const n=exerciseId(name);
  const setup=cableSetups.get(n);
  if(setup)return ['none',...setup];
  const grip=/\brows?\b|deadlift|\brdl\b|shrug|pull[ -]?up|chin[ -]?up|pulldown|rack pull/.test(n);
@@ -116,7 +130,8 @@ const gripsByExercise = new Map([
   ['t bar row kelso shrug', ['high', 'low', 'neutral', 'wide']],
   ['plate loaded wide row', ['wide', 'wideNeutral', 'overhand']],
   ['t bar row', ['neutral', 'overhand', 'wide', 'underhand']],
-  ['plate loaded row', ['neutral', 'overhand']],
+  ['plate loaded row', ['neutral', 'overhand', 'wide', 'wideNeutral']],
+  ['lat pulldown', ['neutral', 'overhand', 'wide', 'underhand']],
   ['plate loaded low row', ['neutral', 'overhand']],
   ['iso lateral row machine', ['neutral', 'wideNeutral', 'overhand']],
 ]);

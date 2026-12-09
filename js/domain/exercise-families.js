@@ -1,4 +1,4 @@
-import { attachmentFor, gripFor } from './attachments.js';
+import { attachmentFor, gripFor, setupExerciseId } from './attachments.js';
 import { CATALOG, searchCatalog } from './catalog.js';
 import { exerciseId, sameExercise } from './exercises.js';
 import { MAX_SETS } from './plan.js';
@@ -29,7 +29,7 @@ const families = new Map(EXERCISE_FAMILIES.flatMap(f => f.members.map(id => [id,
 export const exerciseFamily = name => families.get(exerciseId(name));
 export function variantAlreadyIn(routine, variant, except) {
   const family = exerciseFamily(variant.name);
-  return routine.some(item => item !== except && (sameExercise(item.name, variant.name) ||
+  return routine.some(item => item !== except && (setupExerciseId(item.name) === setupExerciseId(variant.name) ||
     (family && family === exerciseFamily(item.name) && !family.variants.some(v => sameExercise(v.name, item.name)) && !!entries.get(exerciseId(item.name))?.unilateral === !!variant.unilateral)));
 }
 export const sideLabel = (entry, family) => entry.unilateral ? `One ${family.limb}` : `Both ${family.limb === 'leg' ? 'legs' : 'arms'}`;

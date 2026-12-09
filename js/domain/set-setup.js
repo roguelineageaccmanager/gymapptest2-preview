@@ -11,7 +11,7 @@ export function recordedSetup(exercise, row = {}) {
   const attachment = row.setup?.attachment ?? exercise.attachment ?? '';
   const unilateral = row.setup?.unilateral ?? exercise.unilateral ??
     (exercise.sides === 'both' || /^single.arm /i.test(exercise.name) ? true : undefined);
-  return {attachment, unilateral, grip: (row.setup?.grip ?? exercise.grip) || ''};
+  return {attachment, unilateral, grip: (row.setup?.grip ?? exercise.grip) || 'default'};
 }
 export function setupText(setup) {
   return [ATTACHMENTS[setup.attachment], setup.grip && setup.grip !== 'default' ? GRIPS[setup.grip] : '', setup.unilateral === undefined ? '' : setup.unilateral ? 'Single arm' : 'Both arms'].filter(Boolean).join(' · ') || 'Setup unknown';

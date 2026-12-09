@@ -1,6 +1,6 @@
 import {state} from '../state.js';
 import { icons } from './icons.js';
-import {ATTACHMENTS,attachmentOptions} from '../domain/attachments.js';
+import {ATTACHMENTS,attachmentOptions,setupShortcut} from '../domain/attachments.js';
 import {exerciseId,exerciseDisplayName,matchesExerciseName} from '../domain/exercises.js';
 import {exerciseFamily,sideLabel,variantAlreadyIn} from '../domain/exercise-families.js';
 import {equipmentOptions,equipmentLabel,movementVersions,searchMovements,hasExplicitEquipment,movementFor,pickerMovement} from '../domain/movement-groups.js';
@@ -12,9 +12,10 @@ import {chooseOption} from './choice.js';
 import {openSheet} from './sheet.js';
 
 export function defaultExerciseSetup(entry) {
+  const shortcut = setupShortcut(entry.name);
   const {name, cat, unilateral} = entry;
   return {
-    name, cat, sets: unilateral ? DEFAULT_SETS * 2 : DEFAULT_SETS,
+    name, cat, ...shortcut, sets: unilateral ? DEFAULT_SETS * 2 : DEFAULT_SETS,
     target: entry.defaultTarget ?? defaultTarget(name), rest: isTimedCardioExercise(name) ? 0 : DEFAULT_REST,
     note: '', ...(unilateral ? {unilateral: true, sides: 'both'} : {}),
   };
