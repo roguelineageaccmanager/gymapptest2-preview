@@ -15,7 +15,7 @@ import { icons } from './icons.js';
 import { gymDatesTeaser } from './gym-dates.js';
 import { sessionKey, workingSetProgress, bestCompletedWeight } from '../domain/logs.js';
 import { refreshCalendarData } from '../cloud/sync.js';
-import { listen, emit, read, KEYS } from '../core/store.js';
+import { listen, emit } from '../core/store.js';
 import { todayFuel, showDietSection, eveningReminder, setEveningReminder, syncEveningReminder } from './diet.js';
 import { openSheet } from './sheet.js';
 
@@ -214,30 +214,6 @@ function hero() {
       <button type="button" class="btn btn-soft" data-start="${name}" data-key="hero-action" id="startToday"${busyAttr(!list.length)}>View workout</button></div></section>`;
 }
 
-/** Unsaved sets from a workout left open (not the running one): offer to pick it up again. */
-function resumeDrafts() {
-  const drafts = read(KEYS.drafts, {}) || {}, active = getActive(), today = ymd();
-  return Object.entries(drafts).map(([id, draft]) => ({ id, draft })).filter(({ draft }) => {
-    if (!draft || typeof draft !== 'object' || !draft.ex || !draft.day || !draft.date || draft.date > today) return false;
-    if (!String(draft.key || '').startsWith('new:') || Date.now() - (draft.active || 0) > DAY_MS) return false;
-    if (active && active.key === draft.key && active.date === draft.date) return false;
-    if (!draft.quick && !state.workouts[draft.day]) return false;
-    return Object.values(draft.ex).flat().some(row => row && (row.done || String(row.w ?? '') !== '' || String(row.r ?? '') !== ''));
-  }).sort((a, b) => (b.draft.active || 0) - (a.draft.active || 0));
-}
-
-function resumeBanner() {
-  const [first] = resumeDrafts();
-  if (!first) return '';
-  const { id, draft } = first;
-  const done = Object.values(draft.ex).flat().filter(row => row?.done).length;
-  const today = ymd(), yesterday = ymd(addDays(new Date(), -1));
-  const when = draft.date === today ? 'today' : draft.date === yesterday ? 'yesterday' : 'for ' + fmtShort(draft.date);
-  return html`<section class="resume-banner" data-key="resume" aria-label="Unfinished workout">
-    <span class="resume-text"><b>Unfinished: ${draft.day}</b><small>${done ? plural(done, 'set') + ' logged' : 'Sets entered'} ${when} · not saved</small></span>
-    <button type="button" class="btn btn-primary" data-resume-draft="${id}">Resume</button></section>`;
-}
-
 /** After the reminder time (8 PM by default), a nudge for water and checklist items still open today. */
 function eveningCheck() {
   const time = eveningReminder();
@@ -310,7 +286,6 @@ export function renderToday() {
       <div class="top-actions">${streakBadge()}
       <button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     ${weekStrip()}
-    ${resumeBanner()}
     ${hero()}
     ${gymDatesTeaser()}
     ${eveningCheck()}
@@ -328,11 +303,6 @@ export function initToday() {
   on(page, 'click', '[data-start-now]', (e, b) => {
     if (b.getAttribute('aria-disabled') === 'true') return;
     openSession(b.dataset.startNow, ymd(), { autoStart: true });
-  });
-  on(page, 'click', '[data-resume-draft]', (e, b) => {
-    const draft = (read(KEYS.drafts, {}) || {})[b.dataset.resumeDraft];
-    if (draft?.day && draft.date) openSession(draft.day, draft.date, { key: draft.key });
-    else renderToday();
   });
   listen('gym:workouts-synced', () => { if (page.classList.contains('active')) renderToday(); });
   listen('gym:account', () => { if (page.classList.contains('active')) renderToday(); });

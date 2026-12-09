@@ -1322,3 +1322,8 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - Announcements has its own view with Back, keyboard-operable News/Updates tabs and a stable card header on narrow screens. The Settings banner fits the compact card padding.
 - Dialog dimming now fades with the sheet. Page stars pause before the first frame and resume when the last sheet leaves.
 - Meals camera dialogs offer a file picker when capture is unavailable. Failed AI retries can use the on-device scan. Stats, Calendar and the self-profile share one invalidated strength calculation.
+
+## Preview attachment history and Today
+
+- Changing attachments or grips in an open workout reloads the previous completed weights and reps for the same setup into the remaining slots. Completed rows keep their original setup. Reviewed legacy attachment names and side versions can supply suggestions without rewriting their saved identities.
+- Today no longer shows a separate unfinished-workout banner. Starting or viewing the scheduled workout continues through the existing draft path.

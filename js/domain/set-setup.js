@@ -1,36 +1,52 @@
 import { exerciseId } from './exercises.js';
-import { ATTACHMENTS, GRIPS, attachmentOptions } from './attachments.js';
+import { ATTACHMENTS, GRIPS, attachmentOptions, setupExerciseId, setupShortcut } from './attachments.js';
 import { isSecondsTarget } from './measurement.js';
+import { SIDE_VARIANTS } from './side-variants.js';
+import { rankModelEntry } from './rank-models.js';
 
 // Display grouping only. Original catalogue IDs and rows remain in the log.
 const curlNames = ['cable curl', 'single arm cable curl'];
 export const baseLift = name => curlNames.includes(exerciseId(name)) ? 'Cable Curl' : name;
 export const sameLift = (a,b) => exerciseId(baseLift(a)) === exerciseId(baseLift(b));
 
+const hasAttachments = name => attachmentOptions(name).some(value => !['none','liftingstraps'].includes(value));
+const comparisonFamilies = new Map(SIDE_VARIANTS.filter(names => names.slice(0,2).some(hasAttachments))
+  .flatMap(([base,side,,aliases=[]]) => [base,side,...aliases].map(name => [setupExerciseId(name),setupExerciseId(base)])));
+function comparisonId(name) {
+  const id = setupExerciseId(baseLift(name));
+  return comparisonFamilies.get(id) || id;
+}
+
 export function recordedSetup(exercise, row = {}) {
-  const attachment = row.setup?.attachment ?? exercise.attachment ?? '';
+  const shortcut = setupShortcut(exercise.name);
+  const selected = row.setup?.attachment ?? exercise.attachment;
+  const attachment = selected && selected !== 'none' ? selected : shortcut?.attachment ?? selected ?? '';
   const unilateral = row.setup?.unilateral ?? exercise.unilateral ??
     (exercise.sides === 'both' || /^single.arm /i.test(exercise.name) ? true : undefined);
-  return {attachment, unilateral, grip: (row.setup?.grip ?? exercise.grip) || 'default'};
+  const grip = row.setup?.grip ?? exercise.grip;
+  return {attachment, unilateral, grip: grip && grip !== 'default' ? grip : shortcut?.grip ?? 'default'};
 }
 export function setupText(setup) {
   return [ATTACHMENTS[setup.attachment], setup.grip && setup.grip !== 'default' ? GRIPS[setup.grip] : '', setup.unilateral === undefined ? '' : setup.unilateral ? 'Single arm' : 'Both arms'].filter(Boolean).join(' · ') || 'Setup unknown';
 }
 export const setupKey = setup => JSON.stringify([setup.attachment || '', setup.unilateral ?? null, setup.grip || '']);
-export function comparableRows(logs, exercise) {
+function comparisonSetup(exercise) {
   const setup = recordedSetup(exercise);
-  const configurable = attachmentOptions(exercise.name).some(a => !['none','liftingstraps'].includes(a));
-  if (configurable && (!setup.attachment || setup.attachment === 'none' || setup.unilateral === undefined)) return [];
+  return {...setup,unilateral:setup.unilateral ?? !!rankModelEntry(exercise.name)?.unilateral};
+}
+
+export function comparableRows(logs, exercise) {
+  const setup = comparisonSetup(exercise);
+  const id = comparisonId(exercise.name);
+  if (hasAttachments(exercise.name) && (!setup.attachment || setup.attachment === 'none')) return [];
   for (const date of Object.keys(logs).sort().reverse()) {
     for (const session of [...logs[date]].reverse()) {
       for (const lift of session.exercises || []) {
-        if (!sameLift(lift.name,exercise.name) || isSecondsTarget(lift.target) !== isSecondsTarget(exercise.target)) continue;
+        if (comparisonId(lift.name) !== id || isSecondsTarget(lift.target) !== isSecondsTarget(exercise.target)) continue;
         const rows = setupRuns(lift).flatMap(run => {
-          const prior = recordedSetup(run);
-          if (prior.grip !== setup.grip ||
-              (configurable ? setupKey(prior) !== setupKey(setup) :
-                (prior.unilateral ?? false) !== (setup.unilateral ?? false) ||
-                (prior.attachment || 'none') !== (setup.attachment || 'none'))) return [];
+          const prior = comparisonSetup(run);
+          if ((prior.attachment || 'none') !== (setup.attachment || 'none') ||
+              prior.grip !== setup.grip || prior.unilateral !== setup.unilateral) return [];
           const done = row => row?.done && +row.r > 0;
           if (!run.sets.some(done)) return [];
           if (!setup.unilateral) return run.sets.filter(done);

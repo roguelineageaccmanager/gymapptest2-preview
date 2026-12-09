@@ -40,6 +40,18 @@ describe('warm-up suggestions', () => {
 });
 
 describe('exercise setup shortcuts', () => {
+  it('finds previous working sets for the exact attachment across legacy names', () => {
+    const rope = lift('Rope Triceps Pushdown',[row(25,11)]);
+    const straight = lift('Triceps Pushdown',[row(42,8)],{attachment:'bar'});
+    const oneArm = lift('Single-Arm Lat Pulldown',[row(18,9),row(16,8)],{attachment:'handle',unilateral:true});
+    const history = sanitizeLogs(logs(rope,straight,oneArm));
+    expect(comparableRows(history,lift('Triceps Pushdown',[],{attachment:'rope'}))).toEqual([row(25,11)]);
+    expect(comparableRows(history,lift('Triceps Pushdown',[],{attachment:'bar'}))).toEqual([row(42,8)]);
+    expect(comparableRows(history,lift('Triceps Pushdown',[],{attachment:'vbar'}))).toEqual([]);
+    expect(comparableRows(history,lift('Lat Pulldown',[],{attachment:'handle',unilateral:true}))).toEqual(oneArm.sets);
+    expect(comparableRows(history,lift('Lat Pulldown',[],{attachment:'handle',unilateral:false}))).toEqual([]);
+  });
+
   it('collapses grip-only row variants and keeps different machine paths selectable', () => {
     const versions = movementVersions(movementFor('Plate-Loaded Row'), 'plate-loaded machine').map(entry => entry.name);
     expect(versions).toContain('Plate-Loaded Row');
