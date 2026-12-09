@@ -73,14 +73,6 @@ export function renderStats() {
   else paintStrength($('page-stats'));
 }
 
-export function openWeightLog() {
-  if (currentPage() !== 'stats') go('stats');
-  statsTab = 'analytics';
-  renderStats();
-  $('weightCard').scrollIntoView({ block: 'center' });
-  $('weightInput').focus({ preventScroll: true });
-}
-
 export function openStatsCalendar() {
   if (currentPage() !== 'stats') go('stats');
   statsTab = 'calendar';

@@ -55,7 +55,7 @@ const ALL_STEPS = [
 let STEPS = ALL_STEPS;
 
 const WHATS_NEW = [
-  { page: 'diet', before: showOverview, target: '#page-diet [data-log-body-weight]', title: 'What’s new in ' + APP_VERSION, text: 'Sign in to keep using Gym Tracker. Track meals here and tap Log weight to add a weigh-in.' },
+  { page: 'diet', before: showOverview, target: '#page-diet .diet-energy', title: 'What’s new in ' + APP_VERSION, text: 'Sign in to track meals and workouts. Log weigh-ins under Stats → Analytics.' },
   { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add',
     title: 'Talk with Gemini', text: 'Talk with Gemini is the first action in Add food. Send a message, a photo, or both. Review the portions before you log the meal.' },
   { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add',

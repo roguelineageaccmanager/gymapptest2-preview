@@ -35,6 +35,9 @@ let editing = null; // routine name open in the editor
 let editorCopy = null; // what the editor last showed, to offer it back if the routine is deleted elsewhere
 let closeEditorLayer = null;
 let exerciseEditor = null;
+let observedExerciseHeading = null;
+const exerciseHeadingResize = typeof ResizeObserver === 'function'
+  ? new ResizeObserver(() => updateExerciseHeadingFade(observedExerciseHeading)) : null;
 const libraryPageSize = 24;
 let libraryLimit = libraryPageSize;
 let libraryRows = new Map();
@@ -248,7 +251,7 @@ function exerciseEditorView(e) {
 
   return html`<header class="top editor-top plan-exercise-top" data-view="exercise"><button type="button" class="icon-btn" data-close-exercise aria-label="Back to ${editing}">${icons.back}</button><div class="grow">
       <small>${editing}</small>
-      <h1 class="h1-sm" tabindex="-1">${name}</h1>
+      <h1 class="h1-sm" tabindex="-1" title="${name}"><span>${name}</span></h1>
     </div></header>
     <section class="ex-edit plan-exercise-detail" data-ex="${e.name}" data-key="exercise-detail">
     <div class="plan-exercise-detail-head">
@@ -368,6 +371,26 @@ function editorView() {
     <p class="sr-only" role="status" id="planStatus"></p>`;
 }
 
+function updateExerciseHeadingFade(heading) {
+  if (!heading) return;
+  const maxScroll = heading.scrollWidth - heading.clientWidth;
+  heading.toggleAttribute('data-fade-start', heading.scrollLeft > 1);
+  heading.toggleAttribute('data-fade-end', maxScroll - heading.scrollLeft > 1);
+  heading.tabIndex = maxScroll > 1 ? 0 : -1;
+}
+
+function watchExerciseHeading(heading) {
+  if (heading !== observedExerciseHeading) {
+    exerciseHeadingResize?.disconnect();
+    observedExerciseHeading = heading;
+    if (heading) {
+      exerciseHeadingResize?.observe(heading);
+      exerciseHeadingResize?.observe(heading.firstElementChild);
+    }
+  }
+  updateExerciseHeadingFade(heading);
+}
+
 export function renderPlan() {
   initPlanAttention();
   paintPlanDot();
@@ -385,6 +408,7 @@ export function renderPlan() {
       }
     }
     closeEditor();
+    watchExerciseHeading(null);
     render(page, weekView());
     const h = page.querySelector('[data-key="mine"]');
     if (hadFocus && h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
@@ -400,10 +424,12 @@ export function renderPlan() {
     if (exercise) {
       editorCopy = { name: editing, list: structuredClone(list()) };
       render(page, exerciseEditorView(exercise));
+      watchExerciseHeading(page.querySelector('.plan-exercise-top h1'));
       return;
     }
     void closeExerciseEditor();
   }
+  watchExerciseHeading(null);
   render(page, editing ? editorView() : weekView());
 }
 
@@ -425,6 +451,7 @@ function openEditor(name) {
 
 /** Called when the user switches tabs: the editor's back entry must not linger. */
 export function leavePlan() {
+  watchExerciseHeading(null);
   if (editing) closeEditor();
 }
 
@@ -667,6 +694,9 @@ export function initPlan() {
     heading?.focus({ preventScroll: true });
   });
   const page = $('page-plan');
+  page.addEventListener('scroll', event => {
+    if (event.target === observedExerciseHeading) updateExerciseHeadingFade(observedExerciseHeading);
+  }, { capture: true, passive: true });
   on(page, 'click', '[data-edit-rest-sound]', async () => { await editRestSound(); renderPlan(); });
   enableDragReorder(page);
   on(page, 'change', '[data-workout-badge]', (e, input) => {

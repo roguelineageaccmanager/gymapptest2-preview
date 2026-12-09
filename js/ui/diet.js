@@ -213,7 +213,8 @@ function waterPanel(date) {
 }
 
 export function foodBackupControls() {
-  return html`<details class="card"><summary>Food backup</summary>
+  return html`<details class="card" data-key="food-backup"><summary>Food backup</summary>
+    <p class="muted small" data-diary-backup role="status">${dietBackupText()}</p>
     <div class="btn-row">${button('json','Export JSON')} ${button('csv','Export CSV')} ${button('import','Import diary')}</div>
     <input type="file" accept=".json,.csv,application/json,text/csv" data-diet-import hidden></details>`;
 }
@@ -256,7 +257,7 @@ export function showDietSection(name) { if (name === 'Water') name = 'Overview';
 function dietBackupText() {
   const status = foodBackupStatus(account.user?.id);
   if (status === 'synced') return 'Diary synced';
-  if (status === 'unavailable') return 'Cloud backup unavailable · saved here';
+  if (status === 'unavailable') return 'This diary is saved on this device. Cloud backup is unavailable.';
   if (status === 'error') return html`Saved on this device <button class="link-btn" type="button" data-retry-diary>Retry backup</button>`;
   return status === 'pending' ? 'Waiting to sync diary…' : 'Checking diary backup…';
 }
@@ -271,7 +272,6 @@ export function renderDiet() {
   const date = selected || ymd(), entries = diary().filter(row=>row.date === date);
   const goals=goalsOn(read(goalKey()+':history',null), read(goalKey(),{}) || {}, date, ymd());
   render($('page-diet'),html`<header class="top"><h1>Meals</h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
-    <div class="meals-progress-links"><div class="small muted" data-diary-backup role="status">${dietBackupText()}</div><button class="link-btn" type="button" data-log-body-weight>Log weight</button></div>
     ${hasDeferredGuestFood(account.user?.id) ? html`<button class="link-btn" type="button" data-import-device-meals>Bring over meals saved on this device</button>` : ''}
     <div role="tablist" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name}</button>`)}</div>
     <div role="tabpanel" id="diet-panel" data-key="diet-${section}" aria-labelledby="diet-tab-${section}">
@@ -289,7 +289,7 @@ function foodFields(row={}, removable=false, compact=false) {
     ${field('portions',row.gramsPerServing ? 'Amount (g)' : row.mlPerServing ? 'Amount (ml)' : 'Servings',row.portions === '' ? '' : (row.portions ?? 1)*(row.gramsPerServing || row.mlPerServing || 1),html`type="number" step="any" min="0.01" max="100000" required`)}
     ${[['Serving',row.servingAmount],['Pack',row.packAmount],['Drained pack',row.drainedAmount]].filter(([,n])=>Number.isFinite(n)&&n>0).map(([label,n])=>html`<button type="button" class="link-btn" data-food-amount="${n}">${label} · ${n} ${row.mlPerServing?'ml':'g'}</button>`)}
     ${compact ? html`<p class="diet-row-total" data-row-total aria-live="polite"></p>` : ''}
-    ${compact ? html`<details class="diet-values"><summary>Values ${row.gramsPerServing?'per 100 g':row.mlPerServing?'per 100 ml':'per serving'}</summary>` : ''}
+    ${compact ? html`<details class="diet-values"><summary>Values ${row.gramsPerServing?'per 100 g':row.mlPerServing?'per 100 ml':'per serving'}${icons.chevron}</summary>` : ''}
     <div class="diet-nutrients"><p class="diet-nutrients-basis" aria-hidden="true">${row.gramsPerServing?'Per 100 g':row.mlPerServing?'Per 100 ml':'Per serving'}</p>${nutrients.map(([key,label,unit])=>{
       // Short visible label; the full one ("Energy per serving (kcal)") is still what screen readers hear.
       const basis=row.gramsPerServing?' per 100 g':row.mlPerServing?' per 100 ml':' per serving';
@@ -487,6 +487,7 @@ function mountMealChat(sheet, list, owner, signal) {
         pending = false;
         updateFoodTotals(sheet);
         updateActions();
+        log.scrollTop = log.scrollHeight;
       }
     }
   }
@@ -950,11 +951,6 @@ export function initDiet() {
   });
   listen('gym:account',()=>{if(page.classList.contains('active'))renderDiet();});
   listen('gym:food-restored', ({ detail }) => { if (account.user?.id === detail.uid && page.classList.contains('active')) renderDiet(); });
-  listen('gym:food-backup-status', ({ detail }) => {
-    const label = page.querySelector('[data-diary-backup]');
-    if (account.user?.id === detail.uid && label) render(label, dietBackupText());
-  });
-  on(page, 'click', '[data-retry-diary]', retryFoodBackup);
   on(page, 'click', '[data-import-device-meals]', async () => {
     const uid = account.user?.id;
     const confirmed = await openSheet({
@@ -994,6 +990,11 @@ export function initDiet() {
 }
 
 export function bindFoodBackup(page){
+  listen('gym:food-backup-status', ({ detail }) => {
+    const label = page.querySelector('[data-diary-backup]');
+    if (account.user?.id === detail.uid && label) render(label, dietBackupText());
+  });
+  on(page, 'click', '[data-retry-diary]', retryFoodBackup);
   on(page,'change','[data-diet-import]',async (_,input)=>{
     const accountKey=key(), file=input.files[0];input.value='';if(!file)return;
     try {

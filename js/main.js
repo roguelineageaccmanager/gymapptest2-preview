@@ -11,7 +11,7 @@ import { initRotation } from './ui/rotation.js';
 import { initWeekPlan } from './ui/week-plan.js';
 import { initCalendar } from './ui/calendar.js';
 import { renderDiet, initDiet } from './ui/diet.js';
-import { renderStats, initStats, onStatsShown, openWeightLog } from './ui/stats.js';
+import { renderStats, initStats, onStatsShown } from './ui/stats.js';
 import { renderCrew, initCrew, onCrewShown, onCrewHidden } from './ui/crew.js';
 import { renderSettings, initSettings, openSettings, onSettingsShown, renderAccountGate } from './ui/settings.js';
 import { retireChat } from './chat-retirement.js';
@@ -63,7 +63,6 @@ initSession();
 initNav();
 
 on(document.body, 'click', '[data-open-settings]', openSettings);
-on($('page-diet'), 'click', '[data-log-body-weight]', openWeightLog);
 enableArrowKeys();
 
 // Date-based views and streaks update even if the app stays open overnight.

@@ -3,14 +3,18 @@ import { openSheet } from './sheet.js';
 import { openWhatsNew } from './tutorial.js';
 
 export const LATEST_UPDATE_NOTES = [
-  'Sign in to log meals and weigh-ins.',
-  'Log weight directly from Meals.',
-  'Made Gemini easier to find and favorites easier to search.',
+  'Bigger Gemini chat and cleaner meal estimates.',
+  'Simplified the Meals header.',
+  'Long exercise titles fade where they overflow.',
 ];
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.4.7</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <section class="release-notes"><h3>v5.4.8</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <details class="release-notes"><summary>v5.4.7</summary><ul>
+      <li>Sign in to log meals and weigh-ins.</li>
+      <li>Made Gemini easier to find and favorites easier to search.</li>
+    </ul></details>
     <details class="release-notes"><summary>v5.4.6</summary><ul>
       <li>Talk with Gemini using text, a photo, or both.</li>
       <li>Review portions before logging and save foods as favorites.</li>

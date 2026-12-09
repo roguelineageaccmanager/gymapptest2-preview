@@ -1357,4 +1357,9 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 - The Add food sheet highlights Talk with Gemini as its full-width primary action. Chat and manual-entry inputs have visible boundaries even in clear mode. Favorites show the saved count, support name search and keep selected servings editable.
 - Account-ready sign-in gates the app and Test tools. First-time accounts open Meals, which links directly to the weight logger. Guest meals and favorites can be transferred with consent and existing guest weigh-ins use weight sync.
-- Full diary backup uses the owner-only `private_food_diaries` table with compare-and-save revisions. It includes meals, favorites, recipes, water, checklists and nutrition goals. It needs `20261209180000_private_food_diary.sql` on hosted Supabase. Until then, Meals reports that the diary is saved on the device.
+- Full diary backup uses the owner-only `private_food_diaries` table with compare-and-save revisions. It includes meals, favorites, recipes, water, checklists and nutrition goals. It needs `20261209180000_private_food_diary.sql` on hosted Supabase. Until then, Settings → Food backup reports that the diary is saved on the device.
+
+## Preview v5.4.8
+
+- Removed the backup and weight shortcuts from the Meals header. Weigh-ins are in Stats → Analytics. Gemini chat now uses more of the phone screen with larger messages and composer controls. The estimate uses the same editable fields and theme colors, including clear mode.
+- Long Plan exercise headings fade at the edges where more text is available. The heading scrolls to reveal the full name.
