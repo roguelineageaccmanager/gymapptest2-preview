@@ -365,6 +365,7 @@ const extraSearchAliases = new Map([
   ['Reverse Pec Deck', ['reverse fly', 'reverse fly machine', 'pec deck reverse fly', 'reverse pec deck fly', 'rear delt machine', 'rear delt fly machine']],
   ['Cable Rear Delt Fly', ['cable reverse fly', 'reverse fly']],
   ['Chest Press Machine', ['machine chest press']],
+  ['Machine Incline Chest Press', ['incline chest press machine']],
   ['Cable Shrug', ['standing cable shrug', 'low cable shrug']],
   ['Cable Curl', ['cable biceps curl']],
   ['Single-Arm Tricep Pushdowns', ['single arm cable triceps pushdown']],

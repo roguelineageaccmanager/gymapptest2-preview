@@ -115,9 +115,10 @@ const gripsByExercise = new Map([
   ['lying t bar row', ['high', 'low', 'neutral', 'overhand', 'angled', 'wide']],
   ['t bar row kelso shrug', ['high', 'low', 'neutral', 'wide']],
   ['plate loaded wide row', ['wide', 'wideNeutral', 'overhand']],
+  ['wide row machine kelso shrug', ['wide', 'wideNeutral', 'overhand']],
   ['t bar row', ['neutral', 'overhand', 'wide', 'underhand']],
   ['plate loaded row', ['neutral', 'overhand']],
-  ['plate loaded low row', ['neutral', 'overhand']],
+  ['plate loaded low row', ['low', 'neutral', 'overhand']],
   ['iso lateral row machine', ['neutral', 'wideNeutral', 'overhand']],
 ]);
 export function gripOptions(name) {

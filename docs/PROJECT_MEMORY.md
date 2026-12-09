@@ -1292,3 +1292,9 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - Gym dates: a comment thread under each date (`.gd-chat`, latest 5, "Show all N comments", one-line input, 300 chars, delete own). Loaded with the dates in one `date_id=in.(...)` query (cloud/gym-dates.js `loadDates`, `postComment`, `deleteComment`). Hidden silently while the table is missing (PGRST205/42P01/404).
 - Needs migration 20261207130000_gym_date_comments.sql (table `gym_date_comments`, visibility = `private.gym_date_visible`, insert grant only on date_id/body, touches the date for live updates). Written, NOT applied. user_id references profiles(id) (= auth.users id) so the username can be embedded.
 - CSS block "Friends cards and date comments (Dec 2026)" at the end of css/app.css. Checked with Python Playwright at 390x844 (dark and light); vitest/eslint/e2e not run; sw hash not bumped.
+
+## PPLUL exercise library update (9 Dec 2026)
+
+- Added Wide Row Machine Kelso Shrug with 1 × 12–15 as the library default and Behind-the-Back Single-Arm Cable Lateral Raise with 2 working sets per arm. Both keep exercise identities separate from their existing variants.
+- Low Row Machine can use Low handles, and Incline Chest Press Machine resolves to the existing machine exercise. Griedly Rotations and Recline Curl already resolve to the existing external rotation and incline dumbbell curl.
+- Verified all 30 distinct split exercise searches in Chromium at phone width, plus adding both new variants to a simulated routine with the live account disabled. Per-day set counts and the weekly split belong to the user's routines.
