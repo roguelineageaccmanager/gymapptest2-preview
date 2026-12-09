@@ -1340,3 +1340,9 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - The loading screen draws a lightweight star layer over the saved background before the app starts. Clear-background dialogs use the page color while keeping their own visible star layer and selected-control contrast.
 - Expanded the catalogue with stack rows and pulldowns, rear-delt and core machines, multi-hip exercises, additional plate-loaded machines and timed cardio. Generic search aliases link familiar machine labels to the existing equivalent. Distinct machine paths and resistance types keep separate histories.
 - The Add food menu removes the standalone search button. The barcode form still handles product lookup and saved foods keep their picker.
+- The AI meal description shows a random lowercase example as placeholder text. Clicking the field picks a different example and preserves the draft.
+
+## Meal chat backlog
+
+- A future Add food chat can reuse the authenticated food-vision Edge Function and Gemini integration. Send recent turns with each request so Gemini can ask follow-ups and apply corrections like “half the fries”. Keep the initial conversation local to the open meal and use the existing account quota.
+- Show a structured, editable food and portion estimate alongside the chat. The person reviews it and taps Log meal to save it.

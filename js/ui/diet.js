@@ -304,6 +304,23 @@ function updateFoodTotals(sheet){
   if(total){total.hidden=!count;total.querySelector('b').textContent=kcalText(kcal)+' kcal';total.querySelector('small').textContent=(protein?gramText(protein)+' g protein · ':'')+count+(count===1?' food':' foods');}
 }
 
+const MEAL_EXAMPLES = [
+  'yes i eat 1 big donner with everything its very yummy i yes hungry',
+  'abhandumilah i want eat horse how much calorie does horse have',
+  'i had 2 eggs and toast with a suspicious amount of butter',
+  'i ate a mountain of rice and like 6 chicken nuggets',
+  'one big bowl of cereal and a banana that looked at me funny',
+  'i ate 2 slices of pizza and the second one was basically all cheese',
+  'i had fries and then i ate three bites of someone elses burger',
+  'i drank a whole iced coffee and forgot to eat breakfast',
+];
+let mealExampleIndex = Math.floor(Math.random() * MEAL_EXAMPLES.length);
+function nextMealExample() {
+  const offset = 1 + Math.floor(Math.random() * (MEAL_EXAMPLES.length - 1));
+  mealExampleIndex = (mealExampleIndex + offset) % MEAL_EXAMPLES.length;
+  return MEAL_EXAMPLES[mealExampleIndex];
+}
+
 // Backing out of a scan or form (say Barcode instead of Label) returns to this menu.
 export async function chooseFoodMethod(meal) {
   while (await chooseFoodMethodOnce(meal)) { /* show the menu again */ }
@@ -327,7 +344,7 @@ async function chooseFoodMethodOnce(meal) {
     signedOut:'Sign in to use AI estimates.', connecting:'Finish signing in to use AI estimates.'};
   const choice=await openSheet({title:'Add food',subtitle:meal,settleHistory:true,className:'food-add-sheet',
     body:html`${ai === 'ready' ? html`<div class="food-describe"><label class="field"><span>Describe what you ate</span>
-        <textarea class="input" name="describe" rows="2" maxlength="600" placeholder="2 eggs, toast with butter, coffee with milk"></textarea></label>
+        <textarea class="input" name="describe" rows="2" maxlength="600" placeholder="${nextMealExample()}"></textarea></label>
         <button type="button" class="btn btn-primary btn-block" data-describe>Estimate with AI</button></div>` : html`<p class="muted small">${unavailable[ai]}</p>`}
       <div class="food-methods">${methods.map(([id,label,icon])=>html`<button type="button" class="btn btn-soft" data-food-method="${id}">${icon}<span>${label}</span></button>`)}</div>
       ${quick.length ? html`<h3 class="food-quick-title">Quick add</h3><div class="food-quick">${quick.map((row,i)=>html`<button type="button" class="row row-btn" data-quick-food="${i}" aria-label="Add ${row.name}, ${rowAmount(row)}"><span class="row-main"><b>${row.name}</b><small>${rowAmount(row)} · ${kcalText(row.kcal*row.portions)} kcal</small></span><span class="food-quick-plus" aria-hidden="true">${icons.plus}</span></button>`)}</div>` : ''}`,
@@ -335,6 +352,7 @@ async function chooseFoodMethodOnce(meal) {
       on(sheet,'click','[data-food-method]',(_,button)=>close(button.dataset.foodMethod));
       on(sheet,'click','[data-quick-food]',(_,button)=>close({quick:quick[+button.dataset.quickFood]}));
       const describe=sheet.querySelector('[name=describe]');
+      describe?.addEventListener('click', () => { describe.placeholder = nextMealExample(); });
       const estimate=()=>{const text=describe.value.trim();if(text)close({describe:text});else describe.focus();};
       on(sheet,'click','[data-describe]',estimate);
       // Enter estimates (Shift+Enter still starts a new line).
