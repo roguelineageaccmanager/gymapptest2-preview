@@ -27,7 +27,7 @@ import { initWorkoutStatus, publishWorkoutStatus, nativeRestAlerts } from '../wo
 import { account } from '../cloud/sync.js';
 import { strengthStats, rankSetupKey, rankText } from '../domain/ranks.js';
 import { rankModel, rankModelEntry } from '../domain/rank-models.js';
-import { bodyLoadMode, bodyWeightOn, cleanBodyWeight, loggingHint, loggingWeightLabel, needsLoggingSides, withLoggingSides } from '../domain/exercise-logging.js';
+import { bodyLoadMode, bodyWeightOn, cleanBodyWeight, loggingWeightLabel, needsLoggingSides, withLoggingSides } from '../domain/exercise-logging.js';
 
 const kgLabel = e => loggingWeightLabel(e, rankModel(e.name).unit);
 const loggedBodyWeight = (e, date) => bodyLoadMode(e.name) ? bodyWeightOn(state.weights, date) : null;
@@ -450,7 +450,6 @@ function renderSession(resume) {
           <span class="ex-count"><span aria-hidden="true">0/0</span><span class="sr-only"></span></span>
         </div>
         ${s.preview ? (e.note ? html`<p class="ex-note">${e.note}</p>` : '') : html`<button type="button" class="link-btn exercise-note" data-exercise-note>${e.note || '+ Exercise note'}</button>`}
-        <p class="muted small">${loggingHint(e, s.preview ? undefined : s.existing ? (e.bodyWeightKg ?? null) : loggedBodyWeight(e, s.date), false)}</p>
         ${warmupRows(e,resume)}
         <table class="sets work-sets">
           <thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${cardio ? 'Time (sec)' : isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead>
