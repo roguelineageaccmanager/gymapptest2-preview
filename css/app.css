@@ -784,8 +784,8 @@ button.up-row { border-radius: var(--r-md); }
 .sets td { padding: 0 3px; text-align: center; }
 .set-label { font-weight: 800; color: var(--dim); font-variant-numeric: tabular-nums; }
 .set-row.done .set-label { color: var(--accent-text); }
-.work-sets :is(.first-side, .second-side) td:first-child { position: relative; }
-.work-sets :is(.first-side, .second-side) .set-label {
+.sets :is(.first-side, .second-side) td:first-child { position: relative; }
+.sets :is(.first-side, .second-side) .set-label {
   display: inline-block;
   margin-inline-start: 12px;
   font-size: 10px;
@@ -3136,22 +3136,28 @@ html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-
 /* Warm-up rows: one header for the whole table (the working sets' header hides),
    the warm-up rows are tinted with a small W pill, the plates to load sit under
    the weight, and a small × in the corner skips them. No extra text. */
-.session-warmups, .session-warmups.is-auto { position: relative; margin: 4px 0 0; padding: 0; border: 0; background: none; }
+.session-warmups { margin: 6px 0 10px; padding: 0 0 5px; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 14%, transparent); background: none; }
 .session-warmups + .work-sets thead, .session-warmups ~ .work-set-heading { display: none; }
-.warmup-sets tbody td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
-.warmup-sets tbody td:first-child { border-radius: 14px 0 0 14px; }
-.warmup-sets tbody td:last-child { border-radius: 0 14px 14px 0; }
-.warmup-sets tbody tr + tr td { border-top: 2px solid transparent; background-clip: padding-box; }
-.warmup-sets .set-label { display: inline-grid; place-items: center; min-width: 30px; padding: 3px 8px; border-radius: 999px;
+.warmup-sets { margin-top: 0; border-spacing: 0 2px; }
+.warmup-sets tbody td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.warmup-sets tbody td:first-child { border-radius: 10px 0 0 10px; }
+.warmup-sets tbody td:last-child { border-radius: 0 10px 10px 0; }
+.warmup-sets .set-label { display: inline-grid; place-items: center; min-width: 20px; padding: 2px 4px; border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent-text, var(--text)); font-size: 11px; font-weight: 800; letter-spacing: .02em; }
 .warmup-sets .w { margin-bottom: 0; }
 .wu-load { display: block; margin-top: -4px; padding-bottom: 4px; color: var(--muted); font-size: 11px; font-weight: 700; text-align: center; white-space: nowrap; }
 .wu-load[hidden] { display: none; }
 /* Everything in a warm-up row sits on the weight's line; the plate hint hangs below it. */
-.warmup-sets tbody td { vertical-align: top; }
-.warmup-sets tbody td:first-child { padding-top: 11px; }
+.warmup-sets tbody td { vertical-align: middle; }
+.warmup-sets input[type=number], .warmup-sets .check { min-height: 44px; height: 44px; }
+.warmup-sets input[type=number] { font-size: 15px; }
+.warmup-sets .check span { width: 23px; height: 23px; }
+.warmup-sets .set-round-number { top: calc(100% + 1px); }
+.warmup-sets :is(.first-side, .second-side) .set-label {
+  background: none;
+  padding: 0;
+}
 /* Skip sits in the empty header cell above the check column, inside the group. */
-.wu-skip { margin-inline-start: 6px; color: var(--muted); }
 .session-warmups + .work-sets { margin-top: 0; }
 
 /* Friends badge: a clear red count with a ring, sitting on the icon's corner. */

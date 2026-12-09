@@ -357,9 +357,12 @@ function warmupRows(e, resume) {
   if(e.unilateral && count%2) count++;
   if(!count) return '';
   const auto = source.some(row=>row?.auto && !row.done);
-  // Warm-up rows sit right above the working sets: a tinted group with a W label,
-  // the plates to load under the weight; "Skip warm-up" sits on the note line.
-  return html`${auto ? html`<button class="link-btn wu-skip" type="button" data-skip-warmup>Skip warm-up</button>` : ''}<section class="session-warmups${auto ? ' is-auto' : ''}" aria-label="${auto ? 'Auto warm-up' : 'Warm-up'}"><table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table></section>`;
+  return html`<section class="session-warmups" aria-label="Warm-up">
+    <div class="warmup-head"><h4>Warm-up</h4>
+      ${auto && !s.preview ? html`<button class="link-btn" type="button" aria-label="Skip warm-up" data-skip-warmup>Skip</button>` : ''}
+    </div>
+    <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table>
+  </section>`;
 }
 
 function setLabel(e, r) {
@@ -376,7 +379,7 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
 
   const clock = data?.clock;
   return html`<tr data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.manualWeight ? html` data-manual-weight="1"` : ''}${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
-    <td><span class="set-label">${label}</span>${warmup ? '' : html`<span class="set-round-number" aria-hidden="true" hidden></span>`}</td>
+    <td><span class="set-label">${label}</span><span class="set-round-number" aria-hidden="true" hidden></span></td>
     <td><input class="w" type="number" inputmode="decimal" step="any" min="0" value="${w}" placeholder="${noLoad ? '–' : 'kg'}" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(e)}"${noLoad ? ' readonly' : ''}>${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
     <td><input class="r" type="number" inputmode="numeric" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
     ${!warmup && !s.preview && !s.retro && isSecondsTarget(e.target) ? html`<div class="hold-clock" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
@@ -504,8 +507,7 @@ function collectSets(card, warmup = false) {
   }));
 }
 
-function labelWorkingRounds(card, exercise, sets) {
-  const rows = card.querySelector('.work-sets tbody').rows;
+function labelSetRounds(rows, exercise, sets, warmup = false) {
   let round = 0;
   let pending = null;
   sets.forEach((set, index) => {
@@ -522,8 +524,9 @@ function labelWorkingRounds(card, exercise, sets) {
       const badge = pending.row.querySelector('.set-round-number');
       badge.hidden = false;
       badge.textContent = round;
+      if (warmup) pending.row.querySelector('.set-label').textContent = 'L';
     } else round++;
-    row.querySelector('.set-label').textContent = side + round;
+    row.querySelector('.set-label').textContent = warmup && paired ? side : side + round;
     pending = side === 'L' ? {row, setup} : null;
   });
 }
@@ -534,7 +537,9 @@ function updateProgress(changedCard) {
     const index = Number(card.dataset.index);
     const exercise = s.exercises[index];
     const sets = collectSets(card);
-    labelWorkingRounds(card, exercise, sets);
+    labelSetRounds(card.querySelector('.work-sets tbody').rows, exercise, sets);
+    const warmups = card.querySelector('.warmup-sets tbody');
+    if (warmups) labelSetRounds(warmups.rows, exercise, collectSets(card,true), true);
     const progress = workingSetProgress({...exercise, sets});
     s.progressByExercise[index] = {...progress, hasUnchecked: sets.some(set => !set.done)};
     const count = card.querySelector('.ex-count');
