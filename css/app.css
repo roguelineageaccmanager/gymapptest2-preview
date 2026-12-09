@@ -563,14 +563,24 @@ button.up-row { border-radius: var(--r-md); }
 .cal-month-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 8px; }
 .cal-month-head h2 { font-size: 16px; font-weight: 800; }
 .cal-month-head small { color: var(--muted); font-size: 12px; }
-.cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.cal-grid { grid-auto-rows: minmax(44px, 1fr); align-content: start; }
+.cal-grid:has(.ranked) { grid-auto-rows: minmax(58px, 1fr); padding-top: 9px; row-gap: 11px; }
+.friend-month-grid:has(.ranked) { grid-auto-rows: minmax(52px, 1fr); }
+@media (max-width: 350px) { :is(.cal-dow,.cal-grid) { column-gap: 4px; } }
 .cal-dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--dim); margin-bottom: 6px; }
-.cal-cell { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 0; min-width: 0; }
+.cal-cell { position: relative; display: grid; align-items: center; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 5px 1px; min-width: 0; }
+.cal-day-content { display: grid; justify-items: center; gap: 2px; min-width: 0; }
+.cal-cell.ranked { padding-top: 11px; }
+.cal-day-rank { display: grid; justify-items: center; width: 100%; min-width: 0; margin-bottom: 2px; }
+.cal-day-rank .rank-emblem.cal { position: absolute; top: 0; left: 50%; width: 16px; height: 18px; margin: 0; transform: translate(-50%, -50%); }
+.cal-rank { font-size: 8px; font-weight: 750; line-height: 1.15; letter-spacing: -.015em; color: color-mix(in srgb, var(--rank-color) 76%, var(--text)); }
+[data-theme=light] .cal-rank { color: color-mix(in srgb, var(--rank-color) 35%, var(--text)); }
 .cal-cell.empty { background: none; border-color: transparent; }
-.cal-num { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
-.cal-workout-badge { font-size: 10px; font-weight: 750; line-height: 1; max-width: 100%; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cal-cell.logged :is(.cal-num, .cal-tag) { line-height: 1.05; }
-.cal-tag { font-size: 10px; font-weight: 600; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
+.cal-num { font-weight: 750; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
+.cal-day-content :is(.cal-rank,.cal-workout-badge,.cal-tag,.cal-time) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-workout-badge { font-size: 10px; font-weight: 750; line-height: 1.1; }
+.cal-tag { font-size: 10px; font-weight: 600; line-height: 1.1; color: var(--muted); }
 .cal-cell.rest { background: transparent; color: var(--dim); }
 .cal-cell.logged { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .cal-cell.logged .cal-tag { color: var(--accent-ink); }
@@ -2229,13 +2239,12 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 .profile-calendar { min-width: 0; margin-block: 16px; }
 .friend-month-nav { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 4px; }
 .friend-month-nav h3 { margin: 0; }
-.friend-month-grid .cal-tag { overflow: hidden; text-overflow: ellipsis; max-width: 100%; white-space: nowrap; }
 
 .shared-workout-preview .ex-card { margin-bottom: 10px; }
 
 .friend-month-rail { display: flex; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: inline mandatory; scrollbar-width: none; }
 .friend-month-rail::-webkit-scrollbar { display: none; }
-.friend-month { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding: 5px 3px; }
+.friend-month { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding-block: 5px; }
 .friend-month h4 { margin: 0 0 6px; text-align: center; }
 
 #toast, .toast-ghost { touch-action: none; }
@@ -2685,8 +2694,7 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .dial-track { stroke: color-mix(in srgb, var(--accent) 18%, transparent); }
 
 /* Calendar: a trained day's edge shows the overall rank after that day, and a dot marks days with food logged. */
-.cal-food { position: absolute; bottom: 3px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--live, #34d399); }
-.cal-cell.ate .cal-tag { margin-bottom: 3px; }
+.cal-food { position: absolute; bottom: 3px; right: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--live, #34d399); }
 .legend .lg.ate { width: 7px; height: 7px; border-radius: 50%; background: var(--live, #34d399); border: 0; }
 .day-sheet .day-section-title { margin: 6px 0 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .day-rank { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13px; color: var(--muted); }
@@ -2721,7 +2729,6 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 /* Calendar rank: small emblem above the day number, "Gold 1" under it. */
 .rank-emblem.cal { width: 17px; height: 19px; margin-bottom: 1px; filter: none; }
 .rank-emblem.cal::after { display: none; }
-.cal-cell.ranked .cal-num { line-height: 1; }
 .day-rank { gap: 10px; margin-bottom: 10px; }
 .day-rank > span { display: grid; gap: 1px; font-size: 12px; }
 .day-rank > span b { font-size: 15px; }
@@ -2788,14 +2795,6 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 #page-today .hero-card.done .hero-rank { grid-column: 1; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 700; color: var(--rank-color, var(--text)); }
 #page-today .hero-rank .rank-emblem.cal { width: 18px; height: 20px; margin: 0; }
 
-/* Calendar: rank emblem centered on the day's top edge, rank name under it, then the number and workout letters. */
-.cal-cell.ranked { overflow: visible; padding-top: 0; }
-.cal-cell.ranked .rank-emblem.cal { position: absolute; top: 0; left: 50%; width: 16px; height: 18px; margin: 0; transform: translate(-50%, -50%); z-index: 2; }
-.cal-grid:has(.ranked) { row-gap: 10px; }
-.cal-rank { font-size: 8px; font-weight: 800; line-height: 1; letter-spacing: 0; text-transform: uppercase; max-width: 100%; padding: 0 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--rank-color, inherit); }
-.cal-cell.ranked .cal-num { line-height: 1.05; }
-.cal-cell.logged .cal-workout-badge { line-height: 1.1; }
-
 /* Today: the week row and the Coming up list sit on cards like the rest of the screen. */
 #page-today .week:not(.week-boxes) { padding: 10px 6px; margin: 0 0 14px; border: 0; border-radius: var(--r-lg); background: var(--surface); }
 #page-today .up-weeks { margin-top: 4px; padding: 4px 12px; border-radius: var(--r-lg); background: var(--surface); }
@@ -2810,8 +2809,6 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 18%, transparent), 0 8px 24px #0004;
   }
 }
-/* Calendar emblem glows in its rank color. */
-.cal-cell.ranked .rank-emblem.cal { filter: drop-shadow(0 0 3px var(--rank-color)) drop-shadow(0 0 6px color-mix(in srgb, var(--rank-color) 60%, transparent)); }
 /* Rows in the food sheet keep their own height when the form is taller than the sheet
    (a scroll box such as the search results would otherwise shrink to nothing). */
 .food-sheet .sheet-body { grid-auto-rows: max-content; align-content: start; }
@@ -2828,9 +2825,6 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 
 /* Calendar rank: name sits right under the emblem; the glow grows from division 4
    (soft) to division 1 (bright), and tiers without divisions glow fully. */
-.cal-cell.ranked { justify-content: flex-start; padding-top: 10px; gap: 0; }
-.cal-cell.ranked .rank-emblem.cal { transform: translate(-50%, -55%); }
-.cal-cell.ranked .cal-rank { margin: 0 0 2px; }
 .cal-cell.ranked[data-rank-step="4"] .rank-emblem.cal { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--rank-color) 40%, transparent)); }
 .cal-cell.ranked[data-rank-step="3"] .rank-emblem.cal { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--rank-color) 60%, transparent)); }
 .cal-cell.ranked[data-rank-step="2"] .rank-emblem.cal { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--rank-color) 80%, transparent)) drop-shadow(0 0 6px color-mix(in srgb, var(--rank-color) 35%, transparent)); }
@@ -2841,7 +2835,7 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .cal-cell.ranked:is([data-rank-step="1"], [data-rank-step="0"]) { background: color-mix(in srgb, var(--rank-color) 21%, var(--surface)); }
 .seg-tabs > .segmented { margin: 4px 0 12px; }
 .cal-cell.ranked[data-rank-step] { color: var(--text); border-color: color-mix(in srgb, var(--rank-color) 30%, var(--line)); }
-.cal-time { font-size: 8.5px; font-weight: 700; line-height: 1; opacity: .75; font-variant-numeric: tabular-nums; }
+.cal-time { font-size: 7.5px; font-weight: 700; line-height: 1; opacity: .75; font-variant-numeric: tabular-nums; }
 .friend-meals-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .friend-meals-nav .btn { min-width: 44px; font-size: 18px; }
 .share-meals-card p { margin: 6px 0 0; }
@@ -3292,10 +3286,6 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 .tab-slide-stage > div { will-change: transform; }
 .tab-slide-tile { contain: layout paint; }
 .tab-slide-stage * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; animation: none !important; }
-/* Every day in a month is the same size: rows share one height (the tallest day's,
-   e.g. one with a rank, workout time and meals), and each day fills its row. */
-.cal-grid { container-type: inline-size; grid-auto-rows: minmax(calc((100cqw - 30px) / 7), 1fr); }
-.cal-grid > .cal-cell { aspect-ratio: auto; min-width: 0; align-self: stretch; }
 /* Friends requests and news use the same small dot as Plan (no red number bubble). */
 .nav-btn .badge, .nav-btn[data-page="crew"].has-news::after { top: 5px; left: calc(50% + 7px); right: auto; width: 7px; min-width: 0; height: 7px; padding: 0;
   border-radius: 50%; background: var(--accent); box-shadow: none; font-size: 0; line-height: 0; color: transparent; }
@@ -4156,9 +4146,7 @@ html:root .member-profile .profile-stats > div { padding: 10px 12px; border-radi
 html:root .member-profile .profile-stats dt { font-size: 11px; color: var(--muted); }
 html:root .member-profile .profile-stats dd { margin: 2px 0 0; font-weight: 800; font-size: 16px; }
 :root[data-keep-outlines] .member-profile .profile-stats > div { outline: 1px solid var(--keep-outline); outline-offset: -1px; background: transparent; }
-html:root .member-profile .cal-cell { aspect-ratio: auto; height: 38px; min-height: 0; border-radius: 10px; border-color: color-mix(in srgb, var(--text) 9%, transparent); }
-html:root .member-profile .cal-cell .cal-num { font-size: 13px; }
-html:root .member-profile :has(> .cal-cell) { gap: 6px !important; row-gap: 6px !important; }
+.member-profile .cal-cell:not(.ranked) { border-color: color-mix(in srgb, var(--text) 9%, transparent); }
 html:root .member-profile .seg-tabs > .segmented button:is([aria-selected="true"], [aria-pressed="true"], .on, .active) { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
 /* Stars through glass (Dec 2026): with the star field on, frosted surfaces are thinner and
    blur less, so the stars still show through the header, bars, sheets and toasts. */
@@ -4334,19 +4322,6 @@ html:root body #session .session-dock > :is(.session-footer, .rest-bar) { margin
 /* The running-workout bar and the bottom nav reach 6px past the page cards on each side,
    like the workout header, so their outlines never sit on the card edges. */
 html:root body :is(#activeBar, .bottom-nav) { inset-inline: max(calc(var(--float-gutter) - 6px), 2px); max-width: 472px; }
-/* Friend profile calendar: rows as tall as the day cells, no extra gap between weeks. */
-html:root body .member-profile .friend-month-grid { grid-auto-rows: 43px; grid-template-rows: none; row-gap: 5px; align-content: start; }
-html:root .member-profile .friend-month-grid.cal-compact .cal-cell { height: 43px; }
-.cal-grid.cal-compact { row-gap: 5px; }
-.cal-compact .cal-cell:not(.empty) { display: grid; grid-template-rows: auto auto; align-content: center; justify-content: stretch; gap: 3px; padding: 4px 3px; overflow: hidden; min-height: 42px; }
-.cal-compact .cal-day-top, .cal-compact .cal-day-summary { display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 0; }
-.cal-compact .cal-day-top .cal-num { line-height: 1; }
-.cal-compact .cal-day-summary { font-size: 9px; line-height: 1.1; min-height: 10px; }
-.cal-compact .cal-day-summary :is(.cal-workout-badge,.cal-tag,.cal-time) { padding: 0; margin: 0; font-size: inherit; line-height: inherit; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
-.cal-compact .cal-day-summary .cal-time { color: var(--muted); }
-.cal-compact .cal-cell.ranked .rank-emblem.cal { position: static; transform: none; width: 12px; height: 13px; flex: none; filter: none; }
-.cal-compact .cal-cell .cal-food { inset: auto 3px 3px auto; width: 3px; height: 3px; }
-@media (max-width: 350px) { .cal-compact .cal-day-summary .cal-time { display: none; } }
 html:root[data-star-background] body #session :is(.session-top,.rest-bar,.session-footer) {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;

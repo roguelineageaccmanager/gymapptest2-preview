@@ -42,6 +42,15 @@ function dayRanks() {
   } catch { return new Map(); }
 }
 
+const SHORT_RANKS = { platinum: 'Plat', emerald: 'Emrld', diamond: 'Dia', grandmaster: 'GM', challenger: 'Chall' };
+function dayContent(day, rank, summary) {
+  const tier = rank && (SHORT_RANKS[rank.id] || rank.tierName);
+  return html`<span class="cal-day-content" aria-hidden="true">
+    ${rank ? html`<span class="cal-day-rank">${rankBadge(rank, 'cal')}<span class="cal-rank">${tier}${rank.division ? ' ' + rank.division : ''}</span></span>` : ''}
+    <span class="cal-num">${day}</span>${summary}
+  </span>`;
+}
+
 function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
   const days = new Date(y, m + 1, 0).getDate(), first = mondayIndex(new Date(y, m, 1).getDay());
   let count = 0, seconds = 0;
@@ -66,12 +75,14 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
     const stop = chosen[month] ? ds === chosen[month] : ds === today || (d === 1 && !today.startsWith(month));
-    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span><span class="cal-day-top" aria-hidden="true"><span class="cal-num">${d}</span>${rank ? rankBadge(rank,'cal') : ''}</span><span class="cal-day-summary" aria-hidden="true">${badges ? html`<span class="cal-workout-badge">${badges}</span>` : tag ? html`<span class="cal-tag">${tag}</span>` : ''}${logged && secs ? html`<span class="cal-time">${shortTime(secs)}</span>` : ''}</span>${food ? html`<span class="cal-food" aria-hidden="true"></span>` : ''}</button>`);
+    const summary = html`${badges ? html`<span class="cal-workout-badge">${badges}</span>` : tag ? html`<span class="cal-tag">${tag}</span>` : ''}
+      ${logged && secs ? html`<span class="cal-time">${shortTime(secs)}</span>` : ''}`;
+    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${dayContent(d, rank, summary)}${food ? html`<span class="cal-food" aria-hidden="true"></span>` : ''}</button>`);
   }
   return html`<section class="cal-month" data-month="${y}-${m}" data-key="month-${y}-${m}">
     <header class="cal-month-head"><h2>${MONTHS[m]} ${y}</h2><small>${count ? count + (count === 1 ? ' workout · ' : ' workouts · ') + fmtDuration(seconds) : ''}</small></header>
     <div class="cal-dow" aria-hidden="true">${DOW_LETTER.map((l) => html`<span>${l}</span>`)}</div>
-    <div class="cal-grid cal-compact" data-grid role="group" aria-label="${MONTHS[m]} ${y}, use the arrow keys to move between days">${cells}</div></section>`;
+    <div class="cal-grid" data-grid role="group" aria-label="${MONTHS[m]} ${y}, use the arrow keys to move between days">${cells}</div></section>`;
 }
 
 function shortTime(sec) {
@@ -317,14 +328,16 @@ export function friendCalendar(member, viewer, { readMonth } = {}) {
       const count = Number(result?.counts?.get(key)) || 0;
       const planned = schedule.get(mondayIndex(date.getDay()));
       const names = [...new Set(result?.names?.get(key) || [])];
-      const tag = count ? (names.length === 1 && count === 1 ? names[0] : names.length ? names.join(' + ') : count === 1 ? 'Trained' : count + ' workouts') : planned || '';
+      const tag = count ? (names.length ? names.join(' + ') : count === 1 ? 'Trained' : count + ' workouts') : planned || '';
+      const visibleTag = names.length > 1 ? workoutBadge(names[0], state.settings) + '+' + (names.length - 1) : tag;
       const rank = count && days.has(key) ? rankFromScore(days.get(key)) : null;
-      return html`<span class="cal-cell ${count ? 'logged' : planned ? 'planned' : 'rest'}${rank ? ' ranked' : ''}${key === today ? ' today' : ''}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} title="${fmtLong(key)}${tag ? ' · ' + tag : ''}${rank ? ' · ' + rank.name : ''}"><span class="cal-day-top"><span class="cal-num">${day}</span>${rank ? rankBadge(rank,'cal') : ''}</span><span class="cal-day-summary"><span class="cal-tag">${tag}</span></span></span>`;
+      const description = fmtLong(key) + (tag ? ' · ' + tag : '') + (rank ? ' · ' + rank.name : '');
+      return html`<span class="cal-cell ${count ? 'logged' : planned ? 'planned' : 'rest'}${rank ? ' ranked' : ''}${key === today ? ' today' : ''}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} title="${description}"><span class="sr-only">${description}</span>${dayContent(day, rank, visibleTag ? html`<span class="cal-tag">${visibleTag}</span>` : '')}</span>`;
     });
     return html`<section class="friend-month" data-key="friend-month-${key}"${key === ymd(month) ? html` data-current-month` : ''} aria-label="${title}">
       <h4>${title}</h4>
       <div class="cal-dow" aria-hidden="true">${DOW_LETTER.map(d => html`<span>${d}</span>`)}</div>
-      <div class="cal-grid cal-compact friend-month-grid">${cells}</div>
+      <div class="cal-grid friend-month-grid">${cells}</div>
       ${result?.error ? html`<button type="button" class="link-btn" data-retry-month="${key}">Could not load workouts. Try again</button>` : ''}
     </section>`;
   }

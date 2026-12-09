@@ -70,7 +70,7 @@ const showCustomize = (tab) => () => emit('gym:show-customize', tab);
 const WHATS_NEW = [
   { page: 'today', target: null, title: 'What’s new in ' + APP_VERSION, text: 'A cleaner calendar, quicker meal controls and smoother workouts. Here’s where to find the changes.' },
   { page: 'stats', before: clickTab('#page-stats [data-stats-tab="calendar"]'), target: ['#page-stats .cal-grid','#page-stats [data-stats-tab="calendar"]'],
-    title: 'Calendar at a glance', text: 'Day numbers and rank icons sit inside each tile. Tap a date for the full workout details.' },
+    title: 'Calendar at a glance', text: 'Rank badges and names sit above each ranked date, with the workout underneath. Tap a date for the full workout details.' },
   { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add',
     title: 'Quicker meal entry', text: 'Tap the plus beside a meal. Barcode scans, meal photos and food search are in the compact Add food menu.' },
   { page: 'settings', before: showCustomize('background'), target: null, stars: true,
