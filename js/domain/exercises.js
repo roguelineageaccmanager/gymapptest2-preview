@@ -22,7 +22,16 @@ export const exerciseName = name => canonical.get(normalizedExerciseName(name)) 
 export const exerciseId = name => normalizedExerciseName(exerciseName(name));
 export const sameExercise = (a, b) => exerciseId(a) === exerciseId(b);
 const displayNames = new Map([
-  ['incline dumbbell curl', 'Incline Dumbbell Curl (Recline Curl)'],
+  ['barbell bench press', 'Bench Press'],
+  ['bench press powerlifting', 'Competition Bench Press'],
+  ['incline barbell press', 'Incline Barbell Bench Press'],
+  ['close grip bench press', 'Close-Grip Bench Press'],
+  ['overhead triceps', 'Partner Overhead Triceps Stretch'],
+  ['split squats', 'Alternating Split Squat Jump'],
+  ['meow curls', 'High-Pulley Cable Wrist Extension'],
+  ['lu raise', 'Overhead Plate Lateral Raise'],
+  ['kroc dumbbell row', 'High-Rep One-Arm Dumbbell Row'],
+  ['single arm cross body overhead cable extension', 'Single-Arm Cross-Body Cable Triceps Extension'],
   ['hip abduction', 'Hip Abduction Machine'],
   ['hip adduction', 'Hip Adduction Machine'],
   ['jm press', 'Smith JM Press'],

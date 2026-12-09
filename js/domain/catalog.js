@@ -3,6 +3,7 @@ import { BODY_REGION_GROUPS, liftBodyRegions } from './body-regions.js';
 import { IMPORTED_EXERCISES, CURATED_EXERCISES } from './catalog-details.js';
 import { exerciseDisplayName, exerciseId, exerciseName } from './exercises.js';
 import { CARDIO_MACHINE_ALIASES, isTimedCardioExercise } from './measurement.js';
+import { EXERCISE_SEARCH_ALIASES } from './exercise-aliases.js';
 // Original exercise identities plus the pinned offline catalogue expansion.
 
 export const CATEGORIES = {
@@ -447,41 +448,70 @@ const canonicalEntries = new Map(CATALOG.map(x => [x.name, x]));
 const searchText = value => String(value || '').normalize('NFKD').toLowerCase()
   .replace(/\p{M}+/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ')
   .replace(/\b(t) (bar)\b|\b(pull|push|chin) (ups?|downs?)\b/g, part => part.replace(' ', ''))
+  .replace(/\b(db|d b|dumbells?)\b/g, 'dumbbell')
+  .replace(/\b(bb|b b)\b/g, 'barbell')
+  .replace(/\b(tricep|bicep)\b/g, '$1s')
   .trim();
 
 const termsOf = phrases => [...new Set(phrases.filter(Boolean).flatMap(phrase => phrase.split(' ')))];
 const searchIndex = CATALOG.map(entry => {
   const title = searchText(entry.name);
-  const groups = [...catalogueRegionLabels(entry), MUSCLE_GROUPS[entry.cat]];
+  const broadGroup = MUSCLE_GROUPS[entry.cat];
+  const groups = catalogueRegionLabels(entry);
+  if (broadGroup && !GROUP_FILTERS.includes(broadGroup)) groups.push(broadGroup);
   const tags = [entry.kind, ...groups, ...[entry.cat, ...entry.primaryMuscles, ...entry.secondaryMuscles]
     .flatMap(muscle => [muscle, categoryLabel(muscle), MUSCLE_GROUPS[muscle]])].map(searchText);
-  const aliases = [...new Set([exerciseDisplayName(entry.name), ...entry.aliases].map(searchText))]
-    .filter(alias => alias && alias !== title && !tags.includes(alias));
-  const names = termsOf([title, ...aliases]);
-  return { entry, id: exerciseId(entry.name), groups, title, aliases, names, terms: termsOf([...names, searchText(entry.equipment), ...tags]) };
+  const display = searchText(exerciseDisplayName(entry.name));
+  const preferred = (EXERCISE_SEARCH_ALIASES.get(entry.name) || []).map(searchText);
+  const aliases = [...new Set(entry.aliases.map(searchText))].filter(alias => alias && alias !== title && !tags.includes(alias));
+  const phrases = [...new Set([title, display, ...preferred, ...aliases])];
+  const names = termsOf(phrases);
+  return { entry, id: exerciseId(entry.name), groups, title, display, preferred, aliases, phrases, names, terms: termsOf([...names, searchText(entry.equipment), ...tags]) };
 });
-const searchNames = new Map(searchIndex.map(({ entry, title, aliases }) => [entry.name, [title, ...aliases]]));
+const searchEntries = new Map(searchIndex.map(item => [item.entry.name, item]));
+
+function exactScore(item, text) {
+  if (!item || !text) return 0;
+  if (item.preferred.includes(text)) return 110;
+  if (item.title === text || item.display === text) return 100;
+  if (item.aliases.includes(text)) return 90;
+  return 0;
+}
+
+function equipmentPhrase(query, equipment) {
+  return equipment && equipment !== 'All equipment' ? searchText(equipment) + ' ' + query : '';
+}
+
+export function matchesCatalogueName(name, query, equipment) {
+  const item = searchEntries.get(name), text = searchText(query);
+  return !!text && (exactScore(item, text) > 0 || exactScore(item, equipmentPhrase(text, equipment)) > 0);
+}
+
+export function matchesCatalogueSpelling(name, query) {
+  const item = searchEntries.get(name), text = searchText(query);
+  return !!item && text.length >= 5 && [item.title, item.display, ...item.preferred].some(phrase => oneEdit(phrase, text));
+}
 
 export function matchesCataloguePhrase(name, query) {
   const phrase = searchText(query);
-  return phrase.includes(' ') && (searchNames.get(name) || []).some(title => (' ' + title).includes(' ' + phrase));
+  return phrase.includes(' ') && !!searchEntries.get(name)?.phrases.some(label => (' ' + label + ' ').includes(' ' + phrase + ' '));
 }
 
 function matchesTerm(term, word) {
-  return term.startsWith(word) || (word.length > 4 && word.endsWith('s') && term === word.slice(0, -1));
+  return term.startsWith(word) || (word.length > 3 && word.endsWith('s') && term === word.slice(0, -1));
 }
 
-function searchScore(item, query, words) {
-  if (item.title === query) return 10;
-  if (item.title === query + 's' || query === item.title + 's') return 9;
-  if (item.aliases.includes(query)) return 8;
-  if (item.title.startsWith(query + ' ')) return 7;
-  if ((' ' + item.title + ' ').includes(' ' + query + ' ')) return 6;
-  if (item.title.startsWith(query)) return 5;
-  if ((' ' + item.title).includes(' ' + query)) return 4;
-  if (item.aliases.some(alias => (' ' + alias).includes(' ' + query))) return 3;
-  if (words.every(word => item.names.some(term => matchesTerm(term, word)))) return 2;
-  if (words.every(word => item.terms.some(term => matchesTerm(term, word)))) return 1;
+function searchScore(item, query, words, qualified) {
+  const exact = exactScore(item, query);
+  if (exact) return exact;
+  if (exactScore(item, qualified)) return 88;
+  if (item.title === query + 's' || query === item.title + 's') return 85;
+  if (item.preferred.some(phrase => phrase.startsWith(query + ' '))) return 74;
+  if (item.title.startsWith(query + ' ') || item.display.startsWith(query + ' ')) return 70;
+  if (item.phrases.some(phrase => (' ' + phrase + ' ').includes(' ' + query + ' '))) return 60;
+  if (item.phrases.some(phrase => phrase.startsWith(query))) return 50;
+  if (words.every(word => item.names.some(term => matchesTerm(term, word)))) return 20;
+  if (words.every(word => item.terms.some(term => matchesTerm(term, word)))) return 10;
   return 0;
 }
 
@@ -499,18 +529,25 @@ function oneEdit(term, word) {
 export function searchCatalog(query, group = 'All', equipment = 'All equipment') {
   const text = searchText(query);
   const words = text ? text.split(' ') : [];
+  const qualified = equipmentPhrase(text, equipment);
   const eligible = searchIndex.filter(item =>
     (group === 'All' || item.groups.includes(group)) &&
     (equipment === 'All equipment' || item.entry.equipment === equipment));
   let matches = eligible;
   if (words.length) {
-    matches = eligible.map(item => ({ item, score: searchScore(item, text, words) }))
-      .filter(hit => hit.score > 0).sort((a, b) => b.score - a.score).map(hit => hit.item);
+    const ranked = eligible.map(item => ({ item, score: searchScore(item, text, words, qualified) }));
+    const floor = words.length > 1 && ranked.some(hit => hit.score >= 85) ? 50 : 1;
+    matches = ranked.filter(hit => hit.score >= floor)
+      .sort((a, b) => b.score - a.score || a.item.display.length - b.item.display.length)
+      .map(hit => hit.item);
     if (!matches.length && words.some(word => word.length >= 4)) {
-      matches = eligible.filter(item => {
-        const missing = words.filter(word => !item.terms.some(term => matchesTerm(term, word)));
-        return missing.length === 1 && missing[0].length >= 4 && item.names.some(term => oneEdit(term, missing[0]));
-      });
+      matches = eligible.flatMap(item => {
+        const missing = words.filter(word => !item.names.some(term => matchesTerm(term, word)));
+        if (missing.length !== 1 || missing[0].length < 4 || !item.names.some(term => oneEdit(term, missing[0]))) return [];
+        const closePhrase = [item.title, item.display, ...item.preferred].some(phrase => oneEdit(phrase, text));
+        return [{item, closePhrase}];
+      }).sort((a, b) => Number(b.closePhrase) - Number(a.closePhrase) || a.item.display.length - b.item.display.length)
+        .map(hit => hit.item);
     }
   }
   const seen = new Set();

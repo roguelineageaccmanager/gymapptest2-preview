@@ -7,13 +7,12 @@ import { fmtShort, ymd } from '../core/dates.js';
 import { refresh } from '../core/router.js';
 import { listen } from '../core/store.js';
 import { cleanHiddenStatsExercises } from '../domain/settings.js';
-import { exerciseDisplayName, exerciseId, matchesExerciseName } from '../domain/exercises.js';
+import { exerciseDisplayName, exerciseId } from '../domain/exercises.js';
 import { state, saveSettings } from '../state.js';
 import { account } from '../cloud/sync.js';
 import { MAX_CALCULATOR_LOAD, MAX_STRENGTH_REPS, RANKS, calculatorSet, movement, rankSetupKey } from '../domain/ranks.js';
 import { isTimedCardioExercise } from '../domain/measurement.js';
-import { searchMovements, pickerMovement, hasExplicitEquipment } from '../domain/movement-groups.js';
-import { chooseMovementVersion } from './exercise-picker.js';
+import { chooseLibraryExercise, libraryMatches } from './exercise-picker.js';
 import { rankModelEntry } from '../domain/rank-models.js';
 import { BODY_GEOMETRY, BACK_ANCHORS } from './body-geometry.js';
 import { openSheet } from './sheet.js';
@@ -332,7 +331,7 @@ export function openRankCalculator() {
   return openSheet({
     title: 'Rank calculator',
     className: 'rank-calculator',
-    body: html`<label for="rankMovementName">Exercise</label><input type="hidden" name="exercise" value="Barbell Bench Press"><button type="button" id="rankMovementName" class="rank-movement-picker input" data-pick-rank-exercise><span>Barbell Bench Press</span>${icons.chevron}</button><div class="rank-calculator-fields"><label><span data-rank-weight-label>Weight</span> <span data-rank-unit>kg total</span><input class="input" type="number" name="weight" inputmode="decimal" min="0" max="${MAX_CALCULATOR_LOAD}" step="any" placeholder="0" required></label><label>Reps in one set<input class="input" type="number" name="reps" inputmode="numeric" min="1" step="1" value="1" required aria-describedby="rankCalculatorHelp"></label></div><p class="muted small" data-rank-weight-help hidden>Leave added weight blank for a bodyweight set.</p><p class="muted small" id="rankCalculatorHelp">1–${MAX_STRENGTH_REPS} reps estimate strength. Higher reps show endurance and set volume.</p><div id="rankCalculatorResult" aria-live="polite"></div>`,
+    body: html`<label for="rankMovementName">Exercise</label><input type="hidden" name="exercise" value="Barbell Bench Press"><button type="button" id="rankMovementName" class="rank-movement-picker input" data-pick-rank-exercise><span>${exerciseDisplayName('Barbell Bench Press')}</span>${icons.chevron}</button><div class="rank-calculator-fields"><label><span data-rank-weight-label>Weight</span> <span data-rank-unit>kg total</span><input class="input" type="number" name="weight" inputmode="decimal" min="0" max="${MAX_CALCULATOR_LOAD}" step="any" placeholder="0" required></label><label>Reps in one set<input class="input" type="number" name="reps" inputmode="numeric" min="1" step="1" value="1" required aria-describedby="rankCalculatorHelp"></label></div><p class="muted small" data-rank-weight-help hidden>Leave added weight blank for a bodyweight set.</p><p class="muted small" id="rankCalculatorHelp">1–${MAX_STRENGTH_REPS} reps estimate strength. Higher reps show endurance and set volume.</p><div id="rankCalculatorResult" aria-live="polite"></div>`,
     actions: [{ label: 'Calculate', tone: 'primary', submit: true, onClick: (_, form) => {
       if (form.reportValidity()) calculateRank(form);
     } }],
@@ -347,20 +346,24 @@ export function openRankCalculator() {
 export async function pickRankExercise(form) {
   const owner = account.user?.id;
   const customs = [...new Set(Object.values(state.workouts).flatMap(list=>list.map(e=>e.name)))].filter(name=>!rankModelEntry(name) && movement(name,state.workouts).reference);
-  let query='';
-  const options = query => html`${searchMovements(query).filter(item => item.movement.variants.some(v => movement(v.name).reference)).slice(0,60).map(item => html`<button type="button" data-rank-choice="${item.name}">${item.displayName}${icons.chevron}</button>`)}${customs.filter(name=>name.toLowerCase().includes(query.toLowerCase())).slice(0,20).map(name=>html`<button type="button" data-rank-choice="${name}">${name}${icons.chevron}</button>`)}`;
-  let name = await openSheet({ title: 'Choose exercise', className: 'rank-exercise-picker', body: html`<label class="sr-only" for="rankExerciseSearch">Search exercises</label><input id="rankExerciseSearch" class="input" type="search" placeholder="Search exercises" autocomplete="off"><div class="rank-pick-list">${options('')}</div>`, onMount: (sheet, finish) => {
-    sheet.querySelector('input').addEventListener('input', event => render(sheet.querySelector('.rank-pick-list'), options(query=event.target.value)));
+  const allowed = entry => !!movement(entry.name).reference;
+  let rows = new Map();
+  const options = query => {
+    const matches = libraryMatches(query, 'All', 'All equipment', allowed).slice(0, 60);
+    rows = new Map(matches.map(item => [item.name, item]));
+    return html`${matches.map(item => html`<button type="button" data-rank-choice="${item.name}">${item.displayName}${icons.chevron}</button>`)}
+      ${customs.filter(name => name.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 20).map(name => html`<button type="button" data-rank-choice="${name}">${name}${icons.chevron}</button>`)}`;
+  };
+  let name = await openSheet({ title: 'Choose exercise', className: 'rank-exercise-picker', body: html`<label class="sr-only" for="rankExerciseSearch">Search exercises</label><input id="rankExerciseSearch" class="input" type="search" placeholder="Bench press, RDL, pull-up" autocomplete="off"><div class="rank-pick-list">${options('')}</div>`, onMount: (sheet, finish) => {
+    sheet.querySelector('input').addEventListener('input', event => render(sheet.querySelector('.rank-pick-list'), options(event.target.value)));
     sheet.addEventListener('click', event => { const button = event.target.closest('[data-rank-choice]'); if (button) finish(button.dataset.rankChoice); });
   } });
   if (!name || account.user?.id !== owner || !form.isConnected) return;
-  const group=pickerMovement(name,query);
-  if(group){
-    const preferred=group.variants.find(e=>e.name===name)||group.variants[0];
-    const exact=matchesExerciseName(preferred.name,query);
-    const picked=await chooseMovementVersion(form.querySelector('[data-pick-rank-exercise]'),group,preferred,!exact&&!hasExplicitEquipment(query,preferred),'All equipment',e=>!!movement(e.name).reference);
-    if(!picked||account.user?.id!==owner||!form.isConnected)return;
-    name=picked.name;
+  const result = rows.get(name);
+  if (result) {
+    const picked = await chooseLibraryExercise(form.querySelector('[data-pick-rank-exercise]'), result, allowed);
+    if (!picked || account.user?.id !== owner || !form.isConnected) return;
+    name = picked.name;
   }
   form.querySelector('[name=exercise]').value = name;
   const model = movement(name, state.workouts);

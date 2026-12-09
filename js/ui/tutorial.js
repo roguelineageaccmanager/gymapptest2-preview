@@ -5,9 +5,6 @@
 import { state } from '../state.js';
 import { APP_VERSION } from '../version.js';
 import { go } from '../core/router.js';
-import { emit } from '../core/store.js';
-import { applyTheme } from './theme.js';
-import { applyAppearance, THEME_SETS } from '../domain/appearance.js';
 
 const SEEN_KEY = 'gym:tutorial-seen';
 // One key per update tour, stored on this device.
@@ -51,7 +48,7 @@ const ALL_STEPS = [
   { page: 'stats', before: clickTab('#page-stats [data-stats-tab="progress"]'), target: '#page-stats [data-stats-tab="progress"]', title: 'Stats · progress', text: 'Your body weight and progress pictures, private unless you share them with friends.' },
   // Meals
   { page: 'diet', before: showOverview, target: '#page-diet .diet-energy', title: 'Meals · calories', text: 'Calories left for the day, with protein, carbs and fat. Set your goals with Set goal or Edit goal.' },
-  { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add', title: 'Meals · add food', text: 'Tap + on a meal. Type what you ate (“2 eggs and toast”) and the AI works out each food, or take a photo of your plate, scan a barcode or nutrition label, or search. Foods you had before come back with one tap.' },
+  { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add', title: 'Meals · add food', text: 'Tap + on a meal. Type what you ate for an AI estimate, take a photo of your plate, or scan a barcode or nutrition label. Foods you had before come back with one tap.' },
   { page: 'diet', before: showOverview, target: '#page-diet .meals-water', title: 'Meals · water', text: 'Tap +250, +500 or +750 ml as you drink, or enter any amount.' },
   { page: 'diet', before: dietTab('Checklist'), target: '#page-diet .section-tabs', title: 'Meals · checklist', text: 'Daily things like creatine or vitamins. Tick them off, they reset every day.' },
   // Friends
@@ -65,18 +62,12 @@ const ALL_STEPS = [
 ];
 let STEPS = ALL_STEPS;
 
-const showCustomize = (tab) => () => emit('gym:show-customize', tab);
-
 const WHATS_NEW = [
-  { page: 'today', target: null, title: 'What’s new in ' + APP_VERSION, text: 'New machine exercises, tighter calendars and a loading screen that follows your theme.' },
-  { page: 'stats', before: clickTab('#page-stats [data-stats-tab="calendar"]'), target: ['#page-stats .cal-grid','#page-stats [data-stats-tab="calendar"]'],
-    title: 'Calendar at a glance', text: 'Rank badges and names sit above each ranked date, with the workout underneath. Tap a date for the full workout details.' },
-  { page: 'plan', target: '#page-plan [data-new]',
-    title: 'Find the machine you use', text: 'Edit a workout and search for Low Row, Vertical Traction or Multi Hip. For plate-loaded exercises, enter the plates you added. For weight stacks, enter the displayed load.' },
-  { page: 'settings', before: showCustomize('background'), target: null, stars: true,
-    title: 'Stars on pure black', text: 'In Customize → Background, turn on Clear interface backgrounds and Animated stars. Turn off Gradient wallpaper for solid black. The loading screen and dialogs follow your saved color.' },
-  { page: 'today', target: '#page-today [data-key="hero"]',
-    title: 'Stars keep moving in workouts', text: 'The workout now uses one moving star layer. For pull-ups, enter only added weight. The Rank calculator shows strength for 1–12 reps and endurance for longer sets.' },
+  { page: 'today', target: null, title: 'What’s new in ' + APP_VERSION, text: 'The exercise library now puts familiar lifts up front and understands more of the names people use at the gym.' },
+  { page: 'plan', target: ['#page-plan [data-edit]','#page-plan [data-new]'],
+    title: 'Find the exercise you mean', text: 'Open a workout and try bench press, RDL, or meow curl. Tap the result to add it. Use Other versions to see equipment or setup variations.' },
+  { page: 'stats', before: clickTab('#page-stats [data-stats-tab="rank"]'), target: null,
+    title: 'Same search in the Rank calculator', text: 'Search for a lift by its usual name or nickname in the calculator too. Your existing workout history stays linked to the exercise you logged.' },
 ];
 
 const flag = (key, memory) => ({
@@ -126,7 +117,7 @@ export async function openTutorial(tour = null) {
   root.append(hole, card);
   document.body.append(root);
   const returnFocus = document.activeElement;
-  let at = 0, target = null, demoComplete = false, previewingStars = false;
+  let at = 0, target = null, demoComplete = false;
 
   const place = () => {
     const box = target?.getBoundingClientRect();
@@ -173,15 +164,6 @@ export async function openTutorial(tour = null) {
     if (switching) { root.classList.add('switching'); await wait(120); if (ticket !== showing) return; go(step.page); await wait(160); }
     if (step.before) { step.before(); await wait(80); }
     if (ticket !== showing) return;
-    if (step.stars) {
-      const settings = { ...state.settings };
-      applyAppearance(settings, THEME_SETS.find(preset => preset.id === 'ultra-dark').appearance);
-      applyTheme({...settings,clearBackgrounds:true,starBackground:true});
-      previewingStars = true;
-    } else if (previewingStars) {
-      applyTheme();
-      previewingStars = false;
-    }
     target = step.target ? findTarget(step.target) : null;
     const box = target?.getBoundingClientRect();
     if (box && (box.top < 70 || box.bottom > (window.visualViewport?.height || innerHeight) - 90)) target.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
@@ -207,7 +189,6 @@ export async function openTutorial(tour = null) {
 
   const close = () => {
     showing++;
-    if (previewingStars) applyTheme();
     window.removeEventListener('resize', place); window.visualViewport?.removeEventListener('resize', place);
     document.removeEventListener('keydown', keys, true);
     root.classList.add('closing');
@@ -254,7 +235,7 @@ export async function openTutorial(tour = null) {
 /** The guided exercise update tour. Shown once per device; replay with Settings → Patch notes. */
 export function openWhatsNew() {
   whatsNewSeen.set();
-  return openTutorial({ steps: WHATS_NEW, onClose: showCustomize(null) });
+  return openTutorial({ steps: WHATS_NEW });
 }
 
 /** Shows the tour once for someone opening the app for the first time, or

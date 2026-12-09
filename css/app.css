@@ -1113,7 +1113,6 @@ body:has(.sheet-backdrop:not(.closing)) #app .rank-in-view::after { animation-pl
 .theme-palette { display: flex; gap: 3px; margin-bottom: 3px; }
 .theme-palette i { display: block; width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--line); }
 .theme-tile b { display: block; font-size: 12px; line-height: 1; }
-.library-recent > .pick + .pick { margin-top: 4px; }
 .quick-exercise-add { margin-top: 10px; }
 .log-warmups { margin-top: 4px; }
 .onboarding [data-quick-start] { margin-top: 12px; }
@@ -1572,9 +1571,6 @@ body.account-settings-open:has(#activeBar:not([hidden])) #app { padding-bottom: 
 body.account-settings-open #activeBar { bottom: calc(12px + var(--safe-b)); }
 
 /* Catalogue details share the user's surface, text and border tokens. */
-.catalog-pick { display: flex; align-items: center; border-top: 1px solid var(--line); }
-.catalog-pick .pick { flex: 1; min-width: 0; border: 0; }
-.catalog-pick .row-main { min-width: 0; overflow-wrap: anywhere; }
 .exercise-instructions { padding-left: 24px; }
 .exercise-instructions li { margin-bottom: 12px; }
 .exercise-media { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -1801,37 +1797,47 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--safe-b)); }
 .announcement-editor .input { border-radius: 14px; }
 
 /* Library controls stay visible without a long row of muscle chips. */
-.add-ex { border: 0; border-radius: 20px; padding: 16px; }
-.library-head { margin-bottom: 10px; }
-.library-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
-.add-ex > .field { margin-bottom: 12px; }
-.add-ex #exSearch { min-height: 48px; border-radius: 14px; font-size: 14px; }
-.library-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 10px; }
-.library-filters .field > span { position: absolute; clip-path: inset(50%); }
-.library-filters .field { min-width: 0; margin: 0; }
-.library-filters .choice-trigger { height: 46px; min-height: 46px; border-radius: 12px; font-size: 13px; }
-.library-results-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; padding: 8px 2px 10px; background: var(--surface); }
-.library-results-head .picks-count { margin: 0; font-size: 11px; line-height: 1.5; }
-.library-results-head .link-btn { padding: 2px 0; min-height: 32px; font-size: 11px; }
-.add-ex .picks { margin: 0; padding: 0 2px 4px; max-height: min(48dvh,420px); scroll-padding-top: 50px; }
-.add-ex .catalog-pick { margin-bottom: 6px; border: 0; }
-.add-ex .pick { min-height: 52px; padding: 8px 12px; gap: 10px; border: 0; border-radius: 14px; background: var(--control-bg,var(--surface-2)); color: var(--button-text,var(--control-ink,var(--text))); }
-.add-ex .pick .row-main b { font-size: 14px; font-weight: 600; }
-.add-ex .pick .row-main small { font-size: 11px; line-height: 1.4; margin-top: 5px; color: inherit; opacity: .75; }
-.add-ex .pick-tag { min-width: 40px; justify-content: flex-end; font-size: 11px; font-weight: 600; color: inherit; }
-
+.exercise-library { padding: clamp(10px, 3.4vw, 18px); }
+.exercise-library-head h2 { margin: 0 0 12px; font-size: 19px; letter-spacing: -.025em; }
+.exercise-library-controls { display: grid; gap: 8px; margin-bottom: 12px; }
+.exercise-library-search { position: relative; }
+.exercise-library-search > svg { position: absolute; inset: 50% auto auto 13px; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; fill: none; stroke: currentColor; stroke-width: 2; }
+.exercise-library-search .input { min-height: 48px; padding-inline: 40px 42px; border: 1px solid color-mix(in srgb, var(--text) 20%, transparent); border-radius: 12px; font-size: 15px; }
+.exercise-library-search .input:placeholder-shown { padding-inline-end: 10px; }
+.exercise-library-search .input::-webkit-search-cancel-button { display: none; }
+.exercise-library-search .input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exercise-library-clear { position: absolute; inset: 50% 4px auto auto; transform: translateY(-50%); width: 40px; height: 40px; min-height: 40px; padding: 8px; }
+.exercise-library-clear[hidden] { display: none; }
+.exercise-library-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.exercise-library-filters .field { min-width: 0; margin: 0; }
+.exercise-library-filters .field > span { position: absolute; clip-path: inset(50%); }
+.exercise-library-filters .choice-trigger { min-height: 42px; padding-inline: 8px; gap: 4px; font-size: 13px; }
+.exercise-library-filters .choice-chevron { flex: 0 0 16px; }
+.exercise-library-filters .choice-trigger > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exercise-library-results-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; padding-inline: 3px; font-size: 12px; color: var(--muted); }
+.exercise-library-results-head:has(span:empty):not(:has(button)) { display: none; }
+.exercise-library-results-head .link-btn { font-size: 12px; }
+.exercise-library-list { display: grid; gap: 4px; min-width: 0; }
+.exercise-library-section { margin: 14px 2px 6px; font-size: 13px; font-weight: 750; color: var(--text); }
+.exercise-library-recent { padding: 0 5px 4px; border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+.exercise-library-recent summary { padding: 10px 0; font-size: 13px; font-weight: 700; cursor: pointer; }
+.exercise-library-popular { display: grid; gap: 4px; }
+.exercise-library-result { min-width: 0; border-radius: 12px; }
+.exercise-library-result.best-match { box-shadow: inset 2px 0 var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.exercise-library-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 8px 10px 8px 12px; text-align: left; border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); border-radius: 12px; background: transparent; color: var(--text); }
+.exercise-library-name { min-width: 0; display: grid; gap: 2px; }
+.exercise-library-name b { font-size: 14px; font-weight: 720; line-height: 1.18; overflow-wrap: anywhere; }
+.exercise-library-name small { color: var(--muted); font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
+.exercise-library-action { display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 54px; min-height: 28px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); font-size: 11px; font-weight: 680; }
+.exercise-library-action .icon { width: 14px; height: 14px; }
+.exercise-library-row.added .exercise-library-action { color: var(--muted); background: transparent; }
+.exercise-library-versions { margin-left: 10px; min-height: 30px; padding: 0 0 6px; font-size: 11px; text-align: left; }
+.exercise-library-empty { padding: 18px 4px; font-size: 14px; }
+.exercise-library-empty p { font-size: 12px; margin: 4px 0 0; }
+@media (hover: hover) { .exercise-library-row:not(.added):hover { background: color-mix(in srgb, var(--text) 7%, transparent); } }
+html:root[data-keep-outlines] .exercise-library-row:not(:focus-visible) { outline: 0; }
 .library-more { width: 100%; min-height: 44px; margin-top: 4px; }
-.quick-exercise-sheet [data-quick-results] { display: grid; gap: 4px; }
-.quick-exercise-sheet [data-quick-pick] { min-height: 48px; padding: 7px 12px; border: 0; border-radius: 12px; background: var(--control-bg,var(--surface-2)); }
-.quick-exercise-sheet .picks-count { margin: 8px 2px 4px; }
-.library-empty { display: grid; justify-items: center; gap: 10px; padding: 32px 12px; text-align: center; color: var(--muted); }
-.library-empty .icon { width: 28px; height: 28px; }
-.library-empty b { font-size: 14px; color: var(--text); }
-.library-empty p { margin: 0; font-size: 12px; line-height: 1.5; }
-@media (hover:hover) { .add-ex .pick:hover { background: var(--field-bg,var(--surface-2)); } }
-.library-search { position: relative; }
-.library-search > .icon { position: absolute; left: 14px; bottom: 15px; width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
-.library-search #exSearch { padding-left: 42px; }
+
 
 /* A common glass finish. Blur is reserved for layers with moving content beneath them. */
 @media not (prefers-reduced-transparency: reduce) {
@@ -1887,7 +1893,7 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--safe-b)); }
     background-color: color-mix(in srgb, var(--control-bg, var(--surface)) 46%, transparent);
     background-image: var(--glass-sheen);
   }
-  :root[data-glass-surfaces] :is(.btn, .icon-btn, .choice-option, .chip, .theme-tile, .add-ex .pick) {
+  :root[data-glass-surfaces] :is(.btn, .icon-btn, .choice-option, .chip, .theme-tile) {
     background-image: var(--glass-sheen);
   }
   :root[data-glass-surfaces] :is(.input, .stepper) {
@@ -2421,13 +2427,6 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 #page-plan .plan-routines-heading [data-new] { min-height:50px; width:100%; }
 :root:not([data-no-backgrounds]) #page-plan :is(.routine-list .routine,.plan-rest,.plan-week) { background:var(--surface); }
 #page-plan .routine-list .routine { min-height:58px; }
-.add-ex .library-head { margin:0 0 10px; }
-.add-ex .library-recent h3,.library-all { font-size:12px; color:var(--muted); margin:10px 0 6px; }
-.library-shortcuts { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; }
-.library-shortcuts .pick { flex:0 0 auto; max-width:80%; }
-.library-shortcuts .pick-tag { min-width:0; }
-.add-ex .catalog-pick { margin-bottom:3px; }
-.add-ex .catalog-pick .pick-tag { padding:5px 8px; border-radius:var(--r-md); color:var(--accent-text); }
 #diet-panel .diet-energy { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:4px 14px; }
 #diet-panel .diet-energy .card-head { grid-column:1/-1; margin:0; }
 #diet-panel .energy-total { text-align:center; }
@@ -2474,7 +2473,7 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 
 .sheet-head .sheet-close:last-child { margin-inline-start:auto; }
 .ex-title,.plan-exercise-top .grow,.rank-exercise > span:nth-child(2) { min-width:0; }
-.ex-title h3,.plan-exercise-top h1,.plan-exercise-open .row-main b,.catalog-pick .row-main b,.strength-detail .sheet-head h2,.rank-exercise > span:nth-child(2) > b {
+.ex-title h3,.plan-exercise-top h1,.plan-exercise-open .row-main b,.strength-detail .sheet-head h2,.rank-exercise > span:nth-child(2) > b {
   display:block; white-space:nowrap; overflow-x:auto; overflow-y:hidden; text-overflow:clip; scrollbar-width:thin; scrollbar-color:var(--scroll-thumb) transparent;
 }
 .strength-detail .sheet-head > div { flex:1; }
@@ -2536,23 +2535,6 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 .editor-top h1 { flex: 1 1 auto; min-width: 0; text-align: left; }
 
 /* Exercise library: calmer list, pill actions, snapping favorites row. */
-.add-ex .library-head h2 { font-size: 18px; letter-spacing: -.01em; }
-.add-ex .library-results-head { justify-content: flex-end; padding: 0 2px 6px; }
-.add-ex .library-recent h3, .add-ex .library-all { margin: 14px 2px 8px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
-.add-ex .library-recent h3:first-child { margin-top: 4px; }
-.library-shortcuts { gap: 8px; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 2px 6px; }
-.library-shortcuts::-webkit-scrollbar { display: none; }
-.library-shortcuts .pick { flex: 0 0 min(72%, 240px); max-width: none; scroll-snap-align: start; }
-.add-ex .catalog-pick { margin-bottom: 6px; }
-.add-ex .pick { min-height: 58px; padding: 10px 10px 10px 14px; }
-.add-ex .pick .row-main { min-width: 0; }
-.add-ex .pick .row-main b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
-.add-ex .pick .row-main small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }
-.add-ex .pick-tag, .add-ex .catalog-pick .pick-tag {
-  flex: none; min-width: 0; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-  background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-text);
-}
-.add-ex .pick.added .pick-tag { background: transparent; color: var(--muted); }
 
 /* Food sheet: even spacing between fields, and the favorite switch on its own row. */
 .food-sheet .sheet-body { display: grid; gap: 14px; align-content: start; }
@@ -2879,11 +2861,6 @@ html:root #toast { border-radius: 999px; min-height: 48px; padding: 6px 14px 6px
 #toast .toast-action::before { content: ''; position: absolute; inset: -4px -2px; } /* keeps a 44px tap area */
 
 /* With a mouse, the Favorites and recent row shows a thin scrollbar (and the wheel scrolls it). */
-@media (hover: hover) and (pointer: fine) {
-  .library-shortcuts { scroll-snap-type: none; padding-bottom: 10px; }
-  .library-shortcuts::-webkit-scrollbar { display: block; height: 6px; }
-  .library-shortcuts::-webkit-scrollbar-thumb { border-radius: 999px; background: color-mix(in srgb, var(--accent) 60%, transparent); }
-}
 
 /* Daily checklist: each item is a soft tile with a large round check that fills
    with the accent color; done items are crossed out and the delete button is quieter. */
@@ -2993,10 +2970,6 @@ html:root #toast[data-tone="error"] { border-color: color-mix(in srgb, var(--dan
 .warmup-load[hidden] { display: none; }
 
 /* Favorites and recent: a thin mouse scrollbar instead of the big one. */
-@media (hover: hover) and (pointer: fine) {
-  .library-shortcuts { padding-bottom: 4px; }
-  .library-shortcuts::-webkit-scrollbar { height: 3px; }
-}
 
 /* The exercise name list gets a slim scrollbar instead of the wide default one. */
 @supports not selector(::-webkit-scrollbar) { .picks { scrollbar-width: thin; } }
@@ -3280,8 +3253,8 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 .toast-stack .toast-ghost { min-width: 0; max-width: 100%; }
 /* Long exercise names still scroll sideways with a swipe, but without a scrollbar:
    phones draw a thick overlay bar here that ignores sizing. */
-:is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .catalog-pick .row-main b, .strength-detail .sheet-head h2, .rank-exercise > span:nth-child(2) > b) { scrollbar-width: none; }
-:is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .catalog-pick .row-main b, .strength-detail .sheet-head h2, .rank-exercise > span:nth-child(2) > b)::-webkit-scrollbar { display: none; }
+:is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .strength-detail .sheet-head h2, .rank-exercise > span:nth-child(2) > b) { scrollbar-width: none; }
+:is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .strength-detail .sheet-head h2, .rank-exercise > span:nth-child(2) > b)::-webkit-scrollbar { display: none; }
 /* Tab slides stay smooth: the moving strip gets its own layer, and the pages sliding
    out skip the expensive glass blur and looping animations while they move. */
 .tab-slide-stage > div { will-change: transform; }
@@ -4105,19 +4078,10 @@ html:root .confirmation-sheet .sheet-actions .btn-ghost { background: color-mix(
 html:root .confirmation-danger .sheet-actions .btn-danger { background: var(--danger) !important; color: #fff !important; border-color: transparent !important; outline: 0 !important; }
 :root[data-keep-outlines] .confirmation-sheet .sheet-actions .btn-ghost:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; background: transparent; }
 /* Exercise picker: search with an icon, rows as tidy list items with equipment tags. */
-.quick-exercise-sheet .picker-search { position: relative; }
-.quick-exercise-sheet .picker-search > svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); pointer-events: none; fill: none; stroke: currentColor; stroke-width: 2; }
-.quick-exercise-sheet .picker-search .input { padding-left: 42px; min-height: 48px; border-radius: 14px; }
-.quick-exercise-sheet [data-quick-results] { gap: 0; }
-.quick-exercise-sheet [data-quick-results] .row-btn { display: flex; align-items: center; gap: 10px; padding: 12px 4px; border-radius: 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent); background: transparent; }
-.quick-exercise-sheet [data-quick-results] .row-btn:last-of-type { border-bottom: 0; }
-.quick-exercise-sheet [data-quick-results] .row-main { flex: 1; min-width: 0; display: grid; gap: 6px; }
-.quick-exercise-sheet [data-quick-results] .chev { color: var(--muted); flex: none; }
+.quick-exercise-sheet .exercise-library-search { margin-bottom: 8px; }
 .equip-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .equip-tag { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--text) 7%, transparent); white-space: nowrap; }
 .equip-tag.more { color: var(--text); }
-:root[data-keep-outlines] .quick-exercise-sheet [data-quick-results] .row-btn:not(:focus-visible) { outline: 0; }
-.quick-exercise-sheet .picks-count { margin: 12px 4px 2px; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 700; }
 .attach-needed-sheet [data-fix-routine] { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 6%, transparent); }
 .attach-needed-sheet [data-fix-routine] small { color: var(--muted); }
 /* Add food: search across the top, the ways to add as icon tiles, saved foods full width. */

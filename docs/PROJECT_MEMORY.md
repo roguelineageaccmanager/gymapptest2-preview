@@ -1342,7 +1342,14 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - The Add food menu removes the standalone search button. The barcode form still handles product lookup and saved foods keep their picker.
 - The AI meal description shows a random lowercase example as placeholder text. Clicking the field picks a different example and preserves the draft.
 
+## Preview v5.4.5
+
+- Rebuilt Plan’s exercise library and the workout picker around common lifts, favorites, clearable filters and readable search results. The Rank calculator uses the same lookup. A plain bench search adds the flat barbell lift. Competition, close-grip and other variations remain selectable.
+- Added 350 reviewed search phrases including shorthand, training nicknames and German input aliases. Display labels are English and saved identities stay stable. The owner uses “meow curls” for high-pulley cable wrist extension. Behind-the-back cable wrist curls sit in Wrist Flexion and use a different setup.
+- TikTok blocked direct browsing. Cross-checked movement and name differences with [NASM’s flat bench guide](https://www.nasm.org/resource-center/exercise-library/barbell-bench-press), [behind-the-back wrist curl instructions](https://www.muscleandstrength.com/exercises/standing-cable-wrist-curl-(behind-back).html), [a katana-extension demonstration](https://www.youtube.com/watch?v=hrG-Wqwqo_Q) and [the Lu raise demonstration](https://www.youtube.com/watch?v=J7zEP4WujbQ). Continued with [Larsen press](https://barbend.com/larsen-press/), [Spoto press](https://www.aegirlab.com/exercises/spoto-press.html), [Helms row](https://www.setforset.com/blogs/news/chest-supported-rows) and [Egyptian lateral raise](https://www.youtube.com/watch?v=fjqnDGmlKOg) to check which names describe a distinct setup.
+
 ## Meal chat backlog
 
 - A future Add food chat can reuse the authenticated food-vision Edge Function and Gemini integration. Send recent turns with each request so Gemini can ask follow-ups and apply corrections like “half the fries”. Keep the initial conversation local to the open meal and use the existing account quota.
-- Show a structured, editable food and portion estimate alongside the chat. The person reviews it and taps Log meal to save it.
+- Proposed first version, pending owner review. Keep the existing meal-description field as the first message and open a text-only conversation after Estimate with AI. Allow follow-up questions and portion edits. Keep the latest editable food estimate above Log meal, and save only what the person confirms.
+- Reuse the current signed-in Edge Function, server-side Gemini key and 40-request daily account quota for a first preview. Keep message history scoped to the open meal and retain the draft estimate if a follow-up fails. Decide with the owner whether to replace the one-shot screen or give chat a separate entry point.

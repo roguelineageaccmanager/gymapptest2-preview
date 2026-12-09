@@ -1,78 +1,151 @@
-import {state} from '../state.js';
+import { state } from '../state.js';
 import { icons } from './icons.js';
-import {ATTACHMENTS,attachmentOptions,setupShortcut} from '../domain/attachments.js';
-import {exerciseId,exerciseDisplayName,matchesExerciseName} from '../domain/exercises.js';
-import {exerciseFamily,sideLabel,variantAlreadyIn} from '../domain/exercise-families.js';
-import {equipmentOptions,equipmentLabel,movementVersions,searchMovements,hasExplicitEquipment,movementFor,pickerMovement} from '../domain/movement-groups.js';
-import {defaultTarget,isTimedCardioExercise} from '../domain/measurement.js';
-import {DEFAULT_REST,DEFAULT_SETS} from '../domain/plan.js';
-import {CATALOG} from '../domain/catalog.js';
-import {html,render} from '../core/dom.js';
-import {chooseOption} from './choice.js';
-import {openSheet} from './sheet.js';
+import { ATTACHMENTS, attachmentArms, attachmentFor, setupShortcut } from '../domain/attachments.js';
+import { exerciseId, exerciseDisplayName, exerciseName } from '../domain/exercises.js';
+import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-families.js';
+import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
+import { defaultTarget, isTimedCardioExercise } from '../domain/measurement.js';
+import { DEFAULT_REST, DEFAULT_SETS } from '../domain/plan.js';
+import { CATALOG, catalogueRegionLabels } from '../domain/catalog.js';
+import { POPULAR_EXERCISES } from '../domain/exercise-aliases.js';
+import { html, render } from '../core/dom.js';
+import { chooseOption } from './choice.js';
+import { openSheet } from './sheet.js';
+
+const entries = new Map(CATALOG.filter(entry => exerciseName(entry.name) === entry.name)
+  .map(entry => [exerciseId(entry.name), entry]));
+export const libraryEntry = name => entries.get(exerciseId(name));
 
 export function defaultExerciseSetup(entry) {
   const shortcut = setupShortcut(entry.name);
   const {name, cat, unilateral} = entry;
+  const attachment = attachmentFor(shortcut?.name || name, entry.attachment ?? shortcut?.attachment ?? entry.defaultAttachment);
   return {
-    name, cat, ...shortcut, sets: unilateral ? DEFAULT_SETS * 2 : DEFAULT_SETS,
+    name, cat, ...shortcut, ...(attachment ? {attachment} : {}), sets: unilateral ? DEFAULT_SETS * 2 : DEFAULT_SETS,
     target: entry.defaultTarget ?? defaultTarget(name), rest: isTimedCardioExercise(name) ? 0 : DEFAULT_REST,
     note: '', ...(unilateral ? {unilateral: true, sides: 'both'} : {}),
   };
 }
 
-// Keep historical identities addressable while removing a confusing setup
-// from the list of exercises that can be added to new sessions or routines.
-export const canAddExercise = (entry) => entry.name !== 'Dumbbell External Rotation'
+// Keep historical identities addressable while removing confusing setups from new workouts.
+export const canAddExercise = entry => entry.name !== 'Dumbbell External Rotation'
   && !(entry.equipment === 'smith machine' && movementFor(entry.name)?.id === 'leg press');
 
-export function addableMovements(query, group, equipment) {
-  const direct=searchMovements(query, group, equipment, canAddExercise);
-  const text=(query || '').trim().toLowerCase().replace(/-/g,' ');
-  const match=Object.entries(ATTACHMENTS).find(([key,name])=>key!=='none' && text.includes(name.toLowerCase().replace(/-/g,' ')));
-  if(!match)return direct;
-  const rest=text.replace(match[1].toLowerCase().replace(/-/g,' '),'').trim();
-  const candidates=searchMovements(rest,group,equipment,entry=>canAddExercise(entry) && attachmentOptions(entry.name).includes(match[0]));
-  const byId=new Map([...direct,...candidates].map(item=>[item.movement.id,item]));
-  return [...byId.values()];
+const attachmentTerms = Object.entries(ATTACHMENTS).filter(([id]) => id !== 'none')
+  .map(([id, label]) => [id, label.toLowerCase().replaceAll('-', ' ')])
+  .sort((a, b) => b[1].length - a[1].length);
+
+export function addableMovements(query, group, equipment, allowed = canAddExercise) {
+  const direct = searchMovements(query, group, equipment, allowed);
+  const text = ' ' + (query || '').trim().toLowerCase().replaceAll('-', ' ').replace(/\s+/g,' ') + ' ';
+  const match = attachmentTerms.find(([, phrase]) => text.includes(' ' + phrase + ' '));
+  if (!match) return direct;
+  const [attachment, phrase] = match;
+  const rest = text.replace(' ' + phrase + ' ', ' ').replace(/\b(with|using|attachment)\b/g, ' ').trim();
+  if (!rest) return direct;
+  const compatible = entry => {
+    if (!allowed(entry) || !attachmentFor(entry.name, attachment)) return false;
+    const arms = attachmentArms(entry.name, attachment);
+    return arms === null || (arms === 'one') === !!entry.unilateral;
+  };
+  const attached = searchMovements(rest, group, equipment, compatible).map(item => ({...item, attachment}));
+  const exact = direct.filter(item => item.exact).map(item => compatible(item) ? {...item, attachment} : item);
+  const ordered = [...exact, ...attached, ...direct];
+  const seen = new Set();
+  return ordered.filter(item => !seen.has(item.movement.id) && seen.add(item.movement.id));
 }
 
 export function recentExerciseEntries(lastUsed) {
-  const entries = new Map(CATALOG.map(entry => [exerciseId(entry.name), entry]));
-  const favorites=(state.settings?.favoriteExercises || []).map(name=>entries.get(exerciseId(name))).filter(Boolean);
-  const recent=Object.entries(lastUsed).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0))
-    .map(([name]) => entries.get(exerciseId(name))).filter(entry => entry && canAddExercise(entry)).slice(0, 5);
-  return [...new Set([...favorites,...recent])];
+  const favorites = (state.settings?.favoriteExercises || []).map(libraryEntry).filter(entry => entry && canAddExercise(entry));
+  const recent = Object.entries(lastUsed).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0))
+    .map(([name]) => libraryEntry(name)).filter(entry => entry && canAddExercise(entry)).slice(0, 5);
+  return [...new Set([...favorites, ...recent])];
+}
+
+const exactEntry = entry => ({...entry, displayName: exerciseDisplayName(entry.name), movement: {...movementFor(entry.name), variants: [entry]}, exact: true});
+export const popularExerciseEntries = allowed => POPULAR_EXERCISES.map(libraryEntry).filter(entry => entry && allowed(entry)).map(exactEntry);
+
+export function libraryMatches(query, group, equipment, allowed) {
+  const hits = addableMovements(query, group, equipment, allowed);
+  return query.trim() ? hits : hits.sort((a, b) => a.displayName.localeCompare(b.displayName));
+}
+
+export function libraryRowDetail(item) {
+  const versions = movementVersions(item.movement);
+  const gear = versions.length <= 1 || item.exact ? equipmentLabel(item.equipment, item.movement)
+    : equipmentOptions(item.movement).length > 1 ? equipmentOptions(item.movement).length + ' equipment types'
+      : equipmentLabel(item.equipment, item.movement) + ' · ' + versions.length + ' versions';
+  return [catalogueRegionLabels(item).join(' / '), gear, ATTACHMENTS[item.attachment]].filter(Boolean).join(' · ');
+}
+
+export function libraryNeedsChoice(item) {
+  if (!item.exact && movementVersions(item.movement).length > 1) return true;
+  const family = exerciseFamily(item.name);
+  return !item.attachment && !(item.exact && item.unilateral) && family?.name !== 'Cable Curl' && family?.variants.length > 1;
+}
+
+// Resolve the exact result shown in the library. One version list keeps the
+// equipment and angle visible together when a search has several matches.
+export async function chooseLibraryExercise(trigger, item, allowed = canAddExercise) {
+  const selected = item.exact && allowed(item) ? item : undefined;
+  const choices = selected ? [selected] : movementVersions({...item.movement, variants: item.movement.variants.filter(allowed)});
+  if (!choices.length) return null;
+  let entry = choices.find(e => e.name === item.name) || choices[0];
+  if (choices.length > 1) {
+    const name = await chooseOption({trigger, title: item.movement.name, selected: entry.name, options: choices.map(version => ({
+      value: version.name, label: exerciseDisplayName(version.name), description: equipmentLabel(version.equipment, item.movement),
+    }))});
+    if (!name || !trigger.isConnected) return null;
+    entry = choices.find(version => version.name === name);
+  }
+  if (item.attachment && attachmentFor(entry.name, item.attachment)) return {...entry, attachment: item.attachment};
+  if (item.exact && entry.unilateral) return entry;
+  return chooseSides(trigger, entry, entry, allowed);
 }
 
 export function pickWorkoutExercise(exercises, lastUsed) {
   const allowed = entry => canAddExercise(entry) && !variantAlreadyIn(exercises, entry);
-  const button = (entry, label, description, exact = false) => html`<button type="button" class="row row-btn" data-quick-pick="${entry.name}"${exact ? html` data-quick-exact` : ''}>
-    <span class="row-main"><b>${label}</b><small class="equip-tags">${tags(description)}</small></span><span class="chev" aria-hidden="true">${icons.chevron}</span></button>`;
-  // Equipment as small tags: the first three, then "+N more".
-  const tags = list => { const all = [].concat(list).filter(Boolean).sort((a, b) => (a === 'Other equipment') - (b === 'Other equipment')); return html`${all.slice(0, 3).map(t => html`<span class="equip-tag">${t}</span>`)}${all.length > 3 ? html`<span class="equip-tag more">+${all.length - 3}</span>` : ''}`; };
   const pageSize = 24;
-  let limit = pageSize;
+  let limit = pageSize, shown = new Map();
   const options = query => {
-    const recent = query.trim() ? [] : recentExerciseEntries(lastUsed).filter(allowed);
-    const matches = addableMovements(query).filter(item => matchesExerciseName(item.name,query) ? allowed(item) : item.movement.variants.some(allowed));
-    const results = matches.slice(0, limit);
-    return html`${recent.length ? html`<p class="muted small">Favorites and recent</p>${recent.map(entry => button(entry, exerciseDisplayName(entry.name), equipmentLabel(entry.equipment), true))}` : ''}
-      <p class="picks-count muted small" role="status">${matches.length} movements</p>
-      ${results.length ? results.map(entry => matchesExerciseName(entry.name,query)
-        ? button(entry, exerciseDisplayName(entry.name), equipmentLabel(entry.equipment))
-        : button(entry, entry.displayName, equipmentOptions(entry.movement).map(value=>equipmentLabel(value,entry.movement)))) : html`<p class="muted">No matching exercises.</p>`}
-      ${matches.length > limit ? html`<button type="button" class="btn btn-soft library-more" data-quick-more>Show ${Math.min(pageSize, matches.length - limit)} more</button>` : ''}`;
+    const searching = !!query.trim();
+    const recent = searching ? [] : recentExerciseEntries(lastUsed).filter(allowed);
+    const popular = searching ? [] : popularExerciseEntries(allowed).slice(0, 5);
+    const popularGroups = new Set(popular.map(item => item.movement.id));
+    const matches = libraryMatches(query, 'All', 'All equipment', allowed).filter(item => !popularGroups.has(item.movement.id));
+    shown = new Map();
+    const row = (item, key) => {
+      shown.set(key, item);
+      return html`<button type="button" class="exercise-library-row" data-quick-pick="${key}">
+        <span class="exercise-library-name"><b>${item.displayName}</b><small>${libraryRowDetail(item)}</small></span>
+        <span class="exercise-library-action" aria-hidden="true">${libraryNeedsChoice(item) ? 'Choose' : html`${icons.plus} Add`}</span>
+      </button>`;
+    };
+    return html`<p class="sr-only" role="status">${matches.length} exercises</p>
+      ${recent.length ? html`<details class="exercise-library-recent"><summary>Favorites &amp; recent</summary>${recent.map(entry => row(exactEntry(entry), 'recent-' + entry.name))}</details>` : ''}
+      ${popular.length ? html`<h3 class="exercise-library-section">Popular exercises</h3>${popular.map(item => row(item, 'popular-' + item.name))}` : ''}
+      ${!searching && matches.length ? html`<h3 class="exercise-library-section">All exercises</h3>` : ''}
+      ${matches.slice(0, limit).map(item => row(item, item.movement.id))}
+      ${matches.length > limit ? html`<button type="button" class="btn btn-soft library-more" data-quick-more>Show more exercises</button>` : ''}
+      ${!matches.length && !popular.length ? html`<p class="exercise-library-empty muted">No matching exercises. Try another name.</p>` : ''}`;
   };
   return openSheet({
     title: 'Add exercise', className: 'quick-exercise-sheet', settleHistory: true,
-    body: html`<label class="field picker-search"><span class="sr-only">Search exercises</span>${icons.search}<input class="input" type="search" autocomplete="off" placeholder="Search exercises"></label><div class="list" data-quick-results>${options('')}</div>`,
+    body: html`<div class="exercise-library-search">${icons.search}
+      <label for="quickExerciseSearch" class="sr-only">Search exercises</label>
+      <input id="quickExerciseSearch" class="input" type="search" autocomplete="off" placeholder="Bench press, RDL, meow curl">
+      <button type="button" class="icon-btn exercise-library-clear" aria-label="Clear exercise search" data-quick-clear hidden>${icons.x}</button>
+    </div><div class="exercise-library-list" data-quick-results>${options('')}</div>`,
     onMount(sheet, close) {
       const search = sheet.querySelector('input'), results = sheet.querySelector('[data-quick-results]');
-      search.addEventListener('input', () => {
+      const clear = sheet.querySelector('[data-quick-clear]');
+      const update = () => {
         limit = pageSize;
+        clear.hidden = !search.value;
         render(results, options(search.value));
-      });
+      };
+      search.addEventListener('input', update);
+      clear.addEventListener('click', () => { search.value = ''; update(); search.focus(); });
       results.addEventListener('click', async event => {
         if (event.target.closest('[data-quick-more]')) {
           const firstNew = results.querySelectorAll('[data-quick-pick]').length;
@@ -82,12 +155,9 @@ export function pickWorkoutExercise(exercises, lastUsed) {
           return;
         }
         const trigger = event.target.closest('[data-quick-pick]');
-        if (!trigger) return;
-        const entry = CATALOG.find(item => item.name === trigger.dataset.quickPick);
-        if (trigger.hasAttribute('data-quick-exact')) { close(entry); return; }
-        const movement = pickerMovement(entry.name, search.value);
-        const exact = matchesExerciseName(entry.name, search.value);
-        const choice = await chooseMovementVersion(trigger, movement, entry, !exact && !hasExplicitEquipment(search.value, entry), undefined, allowed);
+        const item = trigger && shown.get(trigger.dataset.quickPick);
+        if (!item) return;
+        const choice = await chooseLibraryExercise(trigger, item, allowed);
         if (choice && trigger.isConnected) close(choice);
       });
     },
@@ -118,6 +188,10 @@ export async function chooseMovementVersion(trigger,movement,preferred,chooseEqu
   if(!name||!trigger.isConnected)return null;
   entry=versions.find(v=>v.name===name);
  }
+ return chooseSides(trigger, entry, preferred, allowed);
+}
+
+async function chooseSides(trigger, entry, preferred, allowed) {
  const knownFamily=exerciseFamily(entry.name),family=knownFamily?{...knownFamily,variants:knownFamily.variants.filter(allowed)}:null;
  if(knownFamily?.name==='Cable Curl')return family.variants.find(v=>v.name==='Cable Curl') || entry;
  if(knownFamily?.variants.length>1){

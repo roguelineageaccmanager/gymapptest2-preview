@@ -3,15 +3,20 @@ import { openSheet } from './sheet.js';
 import { openWhatsNew } from './tutorial.js';
 
 export const LATEST_UPDATE_NOTES = [
-  'Added machine and cardio exercises.',
-  'Fixed loading stars and pure-black dialogs.',
-  'Tighter calendars with rank badges on the top edge.',
-  'Simplified the Add food menu.',
+  'Rebuilt the exercise library and simplified choosing versions.',
+  'Search finds standard lifts, gym shorthand and common nicknames.',
+  'Added wrist, cable and dumbbell variations with clearer names.',
 ];
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.4.4</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <section class="release-notes"><h3>v5.4.5</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <details class="release-notes"><summary>v5.4.4</summary><ul>
+      <li>Added machine and cardio exercises.</li>
+      <li>Fixed loading stars and pure-black dialogs.</li>
+      <li>Tighter calendars with rank badges on the top edge.</li>
+      <li>Simplified the Add food menu.</li>
+    </ul></details>
     <details class="release-notes"><summary>v5.4.3</summary><ul>
       <li>Cleaner workout calendars and meal controls.</li>
       <li>Stars without Glass and smoother star animation during workouts.</li>

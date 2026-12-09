@@ -1,12 +1,12 @@
 import { hasComparableWeight, loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
-import { addableMovements, canAddExercise, chooseMovementVersion, defaultExerciseSetup, recentExerciseEntries } from './exercise-picker.js';
-import { hasExplicitEquipment, movementFor, pickerMovement, equipmentOptions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
+import { canAddExercise, chooseLibraryExercise, chooseMovementVersion, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
+import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
 import { ATTACHMENTS, attachmentArms, needsAttachment, attachmentOptions, attachmentFor, attachmentLabel, attachmentHint, GRIPS, gripOptions, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
 import { dayUnset, setRestDay, missingAttachments, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
 import { exerciseFamily, sideLabel, changeExerciseVariant, variantAlreadyIn } from '../domain/exercise-families.js';
-import { exerciseDisplayName, matchesExerciseName, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
+import { exerciseDisplayName, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
 // Plan: weekly schedule, routine library and the routine editor.
 import { sharedRoutinesPanel, loadSharing } from './sharing.js';
 import { $, html, raw, render, on, toast, busyAttr } from '../core/dom.js';
@@ -35,8 +35,9 @@ let editing = null; // routine name open in the editor
 let editorCopy = null; // what the editor last showed, to offer it back if the routine is deleted elsewhere
 let closeEditorLayer = null;
 let exerciseEditor = null;
-const libraryPageSize = 40;
+const libraryPageSize = 24;
 let libraryLimit = libraryPageSize;
+let libraryRows = new Map();
 let query = '';
 let group = 'All';
 let equipment = 'All equipment';
@@ -280,23 +281,44 @@ function updateLibraryFilters(){
 }
 
 function searchResults(list) {
-  const all = addableMovements(query, group, equipment), results = all.slice(0, libraryLimit);
-  const recent = !query.trim() && group === 'All' && equipment === 'All equipment'
-    ? recentExerciseEntries(state.lastUsed).filter(entry => !variantAlreadyIn(list, entry)) : [];
-  // The count is read out to screen readers only; on screen the list speaks for itself.
-  return html`<p class="sr-only picks-count" role="status">${all.length} movements${group === 'All' ? '' : ' · ' + group}${all.length > results.length ? ' · showing ' + results.length : ''}</p>${group!=='All'||equipment!=='All equipment'?html`<div class="library-results-head"><button type="button" class="link-btn" data-reset-library>Reset filters</button></div>`:''}
-    ${recent.length ? html`<div class="library-recent"><h3>Favorites and recent</h3><div class="library-shortcuts">${recent.map(entry => html`<button type="button" class="pick" data-add="${entry.name}" data-add-recent data-key="recent-${entry.name}"><span class="row-main"><b>${exerciseDisplayName(entry.name)}</b><small>${equipmentLabel(entry.equipment, movementFor(entry.name))}</small></span><span class="pick-tag">${icons.plus} Add</span></button>`)}</div></div>` : ''}
-    ${recent.length ? html`<h3 class="library-all">All exercises</h3>` : ''}
-    ${results.map(x => {
-      const available = x.movement.variants;
-      const exact = matchesExerciseName(x.name, query) || x.movement.id === 't bar row' && available.length === 1;
-      const complete = exact ? variantAlreadyIn(list, x) : available.every(v => variantAlreadyIn(list, v));
-      return html`<div class="catalog-pick"><button type="button" class="pick${complete ? ' added' : ''}" data-add="${x.name}" data-movement="${x.movement.id}" data-key="pick-${x.movement.id}"${busyAttr(complete)}>
-        <span class="row-main"><b>${x.displayName}</b><small>${catalogueRegionLabels(x).join(' / ')} · ${exact ? equipmentLabel(x.equipment,x.movement) : equipmentOptions(x.movement).length>3 ? equipmentOptions(x.movement).length+' equipment options' : equipmentOptions(x.movement).map(value=>equipmentLabel(value,x.movement)).join(' / ')}</small></span>
-        <span class="pick-tag">${complete ? 'Added' : !exact && x.movement.variants.length > 1 ? 'Choose' : html`${icons.plus} Add`}</span></button></div>`;
-    })}
-    ${all.length > results.length ? html`<button type="button" class="btn btn-soft library-more" data-library-more>Show ${Math.min(libraryPageSize, all.length - results.length)} more</button>` : ''}
-    ${!results.length?html`<div class="library-empty">${icons.search}<b>No matching exercises</b><p>Try another name or change the filters.</p></div>`:''}`;
+  const searching = !!query.trim();
+  const filtered = group !== 'All' || equipment !== 'All equipment';
+  const recent = !searching && !filtered ? recentExerciseEntries(state.lastUsed) : [];
+  const popular = !searching && !filtered ? popularExerciseEntries(canAddExercise) : [];
+  const hits = libraryMatches(query, group, equipment, canAddExercise);
+  const popularGroups = new Set(popular.map(item => item.movement.id));
+  const results = hits.filter(item => !popularGroups.has(item.movement.id));
+  libraryRows = new Map();
+
+  const row = (item, key, showVersions = false) => {
+    libraryRows.set(key, item);
+    const complete = item.exact ? variantAlreadyIn(list, item) : item.movement.variants.every(entry => variantAlreadyIn(list, entry));
+    const choice = !complete && libraryNeedsChoice(item);
+    const variants = showVersions && item.exact ? movementVersions(movementFor(item.name), equipment === 'All equipment' ? undefined : equipment)
+      .filter(entry => canAddExercise(entry) && entry.name !== item.name && !variantAlreadyIn(list, entry)) : [];
+    return html`<div class="exercise-library-result${showVersions && item === results[0] && item.exact ? ' best-match' : ''}" data-key="${key}">
+      <button type="button" class="exercise-library-row${complete ? ' added' : ''}" data-add="${item.name}" data-library-key="${key}"${busyAttr(complete)}>
+        <span class="exercise-library-name"><b>${item.displayName}</b><small>${libraryRowDetail(item)}</small></span>
+        <span class="exercise-library-action"${complete ? '' : html` aria-hidden="true"`}>${complete ? 'Added' : choice ? 'Choose' : html`${icons.plus} Add`}</span>
+      </button>
+      ${variants.length ? html`<button type="button" class="link-btn exercise-library-versions" data-library-versions="${key}">Other versions<span class="sr-only"> of ${item.displayName}</span></button>` : ''}
+    </div>`;
+  };
+
+  return html`<div class="exercise-library-results-head">
+      <span role="status">${searching || filtered ? hits.length + (hits.length === 1 ? ' match' : ' matches') : ''}</span>
+      ${filtered ? html`<button type="button" class="link-btn" data-reset-library>Reset filters</button>` : ''}
+    </div>
+    ${recent.length ? html`<details class="exercise-library-recent" data-key="exercise-recents"><summary>Favorites &amp; recent</summary>
+      ${recent.map(entry => row({ ...entry, displayName: exerciseDisplayName(entry.name), movement: {...movementFor(entry.name), variants: [entry]}, exact: true }, 'recent-' + entry.name))}
+    </details>` : ''}
+    ${popular.length ? html`<h3 class="exercise-library-section">Popular exercises</h3><div class="exercise-library-popular">
+      ${popular.map(item => row(item, 'popular-' + item.name))}
+    </div>` : ''}
+    ${!searching && !filtered && results.length ? html`<h3 class="exercise-library-section">All exercises</h3>` : ''}
+    ${results.slice(0, libraryLimit).map(item => row(item, item.movement.id, searching))}
+    ${results.length > libraryLimit ? html`<button type="button" class="btn btn-soft library-more" data-library-more>Show more exercises</button>` : ''}
+    ${!hits.length ? html`<div class="exercise-library-empty"><b>No matching exercises</b><p class="muted">${filtered ? 'Reset the filters to search the full library.' : 'Try a shorter name or the equipment you use.'}</p></div>` : ''}`;
 }
 
 // Workout-wide switches: each one sets every exercise of the workout at once.
@@ -331,12 +353,17 @@ function editorView() {
     ${list.some(needsAttachment) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Exercises marked <b>!</b> need an attachment. Open one and pick it under Attachment.</span></p>` : ''}
     ${list.length ? html`<button type="button" class="btn btn-soft btn-block jump-add" data-jump-exercises data-key="jump-add">${icons.plus} Add exercises</button><ol class="ex-edit-list" data-key="ex-list">${(links => list.map((e, i) => exerciseRow(e, i, links[i])))(supersetLinks(list))}</ol>`
       : html`<div class="empty-inline" data-key="ex-empty"><p>Start with one exercise.</p><p class="muted">Search the library below.</p></div>`}
-    <section class="card add-ex" data-key="add-ex">
-      <header class="library-head"><h2>Exercise library</h2></header>
-      <label class="field library-search"><span class="sr-only">Search the exercise library</span>${icons.search}
-        <input class="input" id="exSearch" type="search" value="${query}" placeholder="Search by name, alias or muscle" autocomplete="off" enterkeyhint="search"></label>
-      <div class="library-filters">${choiceField({label:'Muscle',value:group==='All'?'All muscles':group,field:'muscle',id:'exMuscle'})}${choiceField({ label: 'Equipment', value: equipmentLabel(equipment), field: 'equipment', id: 'exEquipment' })}</div>
-      <div class="picks no-swipe" id="exResults">${searchResults(list)}</div>
+    <section class="card add-ex exercise-library" data-key="add-ex">
+      <header class="exercise-library-head"><h2>Exercise library</h2></header>
+      <div class="exercise-library-controls">
+        <div class="exercise-library-search">${icons.search}
+          <label for="exSearch" class="sr-only">Search the exercise library</label>
+          <input class="input" id="exSearch" type="search" value="${query}" placeholder="Bench press, RDL, meow curl" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="icon-btn exercise-library-clear" aria-label="Clear exercise search" data-clear-ex-search${query ? '' : html` hidden`}>${icons.x}</button>
+        </div>
+        <div class="exercise-library-filters">${choiceField({label:'Muscle',value:group==='All'?'All muscles':group,field:'muscle',id:'exMuscle'})}${choiceField({ label: 'Equipment', value: equipmentLabel(equipment), field: 'equipment', id: 'exEquipment' })}</div>
+      </div>
+      <div class="exercise-library-list" id="exResults">${searchResults(list)}</div>
     </section>
     <p class="sr-only" role="status" id="planStatus"></p>`;
 }
@@ -980,20 +1007,27 @@ export function initPlan() {
     state.settings.favoriteExercises=[...list];saveSettings();renderPlan();
   });
   on(page,'click','[data-library-more]',()=>{
-    const firstNew = libraryLimit;
-    libraryLimit += libraryPageSize;
     const results = $('exResults');
+    const firstNew = results.querySelectorAll('[data-library-key]').length;
+    libraryLimit += libraryPageSize;
     render(results, searchResults(list()));
-    results.querySelectorAll('.catalog-pick button')[firstNew]?.focus();
+    results.querySelectorAll('[data-library-key]')[firstNew]?.focus();
   });
   on(page,'click','[data-reset-library]',()=>{
     libraryLimit = libraryPageSize;
     group='All';equipment='All equipment';updateLibraryFilters();render($('exResults'),searchResults(list()));$('exSearch')?.focus({preventScroll:true});
   });
-  on(page, 'input', '#exSearch', (e, input) => {
+  on(page, 'input', '#exSearch', (_event, input) => {
     libraryLimit = libraryPageSize;
     query = input.value;
+    page.querySelector('[data-clear-ex-search]').hidden = !query;
     render($('exResults'), searchResults(list()));
+  });
+  on(page, 'click', '[data-clear-ex-search]', () => {
+    const input = $('exSearch');
+    input.value = '';
+    input.dispatchEvent(new Event('input', {bubbles: true}));
+    input.focus();
   });
   const add = (entry) => {
     const {name} = entry;
@@ -1009,18 +1043,18 @@ export function initPlan() {
     toast(exerciseDisplayName(name) + ' added.');
   };
 
-  on(page, 'click', '[data-add]', async (e, b) => {
-    let x = CATALOG.find(c => c.name === b.dataset.add);
-    if (!x || !canAddExercise(x)) return;
-    if (b.hasAttribute('data-add-recent')) { if (!variantAlreadyIn(list() || [], x)) add(x); return; }
-    const routine=editing,owner=account.user?.id||null,movement=pickerMovement(x.name,query);
-    const explicitEquipment=hasExplicitEquipment(query,x);
-    const exact=matchesExerciseName(x.name,query);
-    if (exact && variantAlreadyIn(list() || [], x)) return;
-    const needsVersion = !exact && !explicitEquipment;
-    x=await chooseMovementVersion(b,movement,x,needsVersion && equipment==='All equipment',equipment,v=>canAddExercise(v)&&!variantAlreadyIn(list()||[],v),needsVersion);
-    if(!x||editing!==routine||(account.user?.id||null)!==owner||!b.isConnected)return;
-    if (x && !variantAlreadyIn(list() || [], x)) add(x);
+  on(page, 'click', '[data-add], [data-library-versions]', async (_event, button) => {
+    const more = button.dataset.libraryVersions;
+    const result = libraryRows.get(more || button.dataset.libraryKey);
+    if (!result || (!more && button.getAttribute('aria-disabled') === 'true')) return;
+    const routine = editing, owner = account.user?.id || null;
+    const allowed = entry => canAddExercise(entry) && !variantAlreadyIn(list() || [], entry);
+    const base = movementFor(result.name);
+    const item = more ? {...result, exact: false, attachment: undefined, movement: {...base, variants: base.variants.filter(entry =>
+      entry.name !== result.name && (equipment === 'All equipment' || entry.equipment === equipment))}} : result;
+    const selected = await chooseLibraryExercise(button, item, allowed);
+    if (!selected || editing !== routine || (account.user?.id || null) !== owner || !button.isConnected) return;
+    if (allowed(selected)) add(selected);
   });
 }
 

@@ -1,9 +1,9 @@
 // Offline support for the web version: the app shell is cached per version.
 // A new version installs in the background and takes over when the user taps
 // "Install update" in Settings (the page sends 'skip-waiting').
-const VERSION = '5.4.4';
+const VERSION = '5.4.5';
 // Hash of the cached files (tools/sw-hash.mjs), so every change re-caches.
-const BUILD = '17b71a7b779e-p6550e0';
+const BUILD = '1d48c79f78e2-p6550e0';
 const CACHE = 'tracker-' + VERSION + '-' + BUILD;
 // Chat push delivery is retired in this client.
 
@@ -45,6 +45,7 @@ const FILES = [
   'js/core/text.js',
   'js/domain/backup.js',
   'js/domain/catalog.js',
+  'js/domain/exercise-aliases.js',
   'js/domain/exercise-families.js',
   'js/domain/movement-groups.js',
   'js/domain/attachments.js',

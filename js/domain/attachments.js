@@ -19,6 +19,11 @@ export const setupExerciseId = name => exerciseId(setupShortcut(name)?.name ?? n
 
 // Catalogue movements whose names don't match the common cable families.
 const cableSetups = new Map([
+ ['meow curls', ['bar','ezbar']],
+ ['behind the back cable wrist curl', ['bar','ezbar']],
+ ['single arm cross body overhead cable extension', ['handle','cuff']],
+ ['cable y raise', ['handles','forearmcuff']],
+ ['lean away cable lateral raise', ['handle','cuff','forearmcuff']],
  ['cable wrist extension', ['handle','bar','ezbar']],
  ['cable wrist flexion', ['handle','bar','ezbar']],
  ['seated two-arm palms-up low-pulley wrist curl', ['bar','ezbar']],
@@ -43,6 +48,8 @@ const cableSetups = new Map([
  ['standing cable lift', ['handle','rope']],
 ].map(([name, options]) => [exerciseId(name), options]));
 const cableExercises = new Set(CATALOG.filter(entry=>entry.equipment==='cable').map(entry=>exerciseId(entry.name)));
+const defaultAttachments = new Map(CATALOG.filter(entry => entry.defaultAttachment)
+  .map(entry => [exerciseId(entry.name), entry.defaultAttachment]));
 // How many hands an attachment means. One-hand attachments (a single D-handle,
 // wrist/forearm/upper-arm cuff, cable strap) make a one-arm exercise; bars, double
 // handles and lat/neutral bars need both hands. Movements that use two cables at
@@ -91,7 +98,9 @@ function baseAttachmentOptions(name){
  if(/row|pulldown|fly|press|wood chop|woodchop|pullover/.test(n))return withGrip(['none','handle','handles',...(/row|pulldown|fly/.test(n)?['cuff']:[]),'strap','rope','shortrope','longrope','bar','vbar',...(/row|pulldown/.test(n)?['latbar','neutralhandle','mediumhandle','widehandle']:[])]);
  return cableExercises.has(exerciseId(name))?['none','handle','handles','bar','rope','cuff','ankle']:[];
 }
-export function attachmentFor(name,value){return typeof value==='string'&&attachmentOptions(name).includes(value)?value:undefined;}
+export function attachmentFor(name, value = defaultAttachments.get(exerciseId(name))) {
+ return typeof value === 'string' && attachmentOptions(name).includes(value) ? value : undefined;
+}
 export const attachmentLabel=exercise=>ATTACHMENTS[attachmentFor(exercise.name,exercise.attachment)]||'';
 
 export function needsAttachment(exercise) {

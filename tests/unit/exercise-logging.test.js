@@ -1,17 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { CATALOG, searchCatalog } from '../../js/domain/catalog.js';
+import { CATALOG, EQUIPMENT_FILTERS, GROUP_FILTERS, catalogueRegionLabels, searchCatalog } from '../../js/domain/catalog.js';
 import { bodyLoadMode, bodyWeightOn, effectiveLoadKg, loggingHint, loggingWeightLabel,
   withLoggingSides, workingRowVolume } from '../../js/domain/exercise-logging.js';
 import { dailySummaries, leaderboardStats, loggedWorkingSets, mergeLogs, sanitizeLogs,
   workingSetProgress } from '../../js/domain/logs.js';
 import { comparableRows } from '../../js/domain/set-setup.js';
 import { calculatorSet, movement, rankSet, strengthStats } from '../../js/domain/ranks.js';
-import { attachmentFor, gripFor, setupShortcut } from '../../js/domain/attachments.js';
-import { movementFor, movementVersions, pickerMovement } from '../../js/domain/movement-groups.js';
+import { attachmentFor, gripFor, needsAttachment, setupShortcut } from '../../js/domain/attachments.js';
+import { movementFor, movementVersions, pickerMovement, searchMovements } from '../../js/domain/movement-groups.js';
 import { variantAlreadyIn } from '../../js/domain/exercise-families.js';
 import { preferredWarmup, warmupPlan, warmupProfile } from '../../js/domain/auto-warmup.js';
 import { monthComparison, personalRecords, weeklyVolume } from '../../js/domain/stats-insights.js';
 import { defaultTarget, measurement } from '../../js/domain/measurement.js';
+import { EXERCISE_SEARCH_ALIASES } from '../../js/domain/exercise-aliases.js';
+import { exerciseDisplayName, exerciseId } from '../../js/domain/exercises.js';
 
 const row = (w, r, done = true) => ({w:String(w), r:String(r), done});
 const date = '2026-12-09';
@@ -78,6 +80,47 @@ describe('exercise setup shortcuts', () => {
     const saved = sanitizeLogs(logs(exercise));
     expect(comparableRows(saved,{...exercise,grip:'wide'})).toEqual([wide]);
     expect(comparableRows(saved,exercise)).toEqual([neutral]);
+  });
+});
+
+describe('exercise library search', () => {
+  it('resolves every reviewed alias to its intended exercise first', () => {
+    const misses = [...EXERCISE_SEARCH_ALIASES].flatMap(([name, aliases]) => aliases.filter(alias =>
+      exerciseId(searchCatalog(alias)[0]?.name) !== exerciseId(name)).map(alias => [alias, name]));
+    expect(misses).toEqual([]);
+  });
+
+  it('keeps normal bench, competition bench and equipment choices distinct', () => {
+    for (const query of ['bench press', 'normal bench', 'bench pres', 'bnech press', 'bankdrücken']) {
+      const first = searchMovements(query)[0];
+      expect(first).toMatchObject({name:'Barbell Bench Press', displayName:'Bench Press', exact:true});
+      expect(movementVersions(first.movement).map(entry => entry.name)).toEqual(['Barbell Bench Press']);
+    }
+    expect(searchMovements('bench press','All','dumbbell')[0]).toMatchObject({name:'Flat Dumbbell Bench Press', exact:true});
+    expect(searchMovements('bench press','All','smith machine')[0]).toMatchObject({name:'Smith Machine Bench Press',exact:true});
+    expect(searchMovements('bench press powerlifting')[0]).toMatchObject({name:'Bench Press - Powerlifting',exact:true});
+    expect(movementVersions(movementFor('Barbell Bench Press')).map(entry => entry.name)).toContain('Bench Press - Powerlifting');
+  });
+
+  it('keeps exercise variants inside their active muscle and equipment filters', () => {
+    for (const group of GROUP_FILTERS.slice(1)) {
+      expect(searchMovements('',group).every(result => result.movement.variants.every(entry => catalogueRegionLabels(entry).includes(group)))).toBe(true);
+    }
+    for (const equipment of EQUIPMENT_FILTERS.slice(1)) {
+      expect(searchMovements('','All',equipment).every(result => result.movement.variants.every(entry => entry.equipment === equipment))).toBe(true);
+    }
+  });
+
+  it('keeps wrist flexion, extension and the old wrist log identities distinct', () => {
+    const behind = searchCatalog('cable behind the back wrist curl')[0], meow = searchCatalog('meow curl')[0];
+    expect(behind.name).toBe('Behind-the-Back Cable Wrist Curl');
+    expect(meow.name).toBe('Meow Curls');
+    expect(exerciseDisplayName(meow.name)).toBe('High-Pulley Cable Wrist Extension');
+    expect(movementFor(behind.name).name).toBe('Wrist Flexion');
+    expect(movementFor(meow.name).name).toBe('Wrist Extension');
+    expect(needsAttachment(meow)).toBe(false);
+    expect(comparableRows(logs(lift('Meow Curls', [row(12,15)])), lift('Meow Curls', [], {attachment:'bar'}))).toEqual([row(12,15)]);
+    expect(comparableRows(logs(lift(behind.name, [row(20,12)])), lift('Cable Wrist Flexion', [], {attachment:'bar'}))).toEqual([]);
   });
 });
 

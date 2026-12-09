@@ -114,6 +114,7 @@ export function loggingHint(exercise, bodyWeightKg, inferUnit = true) {
   if (!unilateral && usesKettlebellPair(name)) return 'Enter the weight of one kettlebell and the reps you completed.';
   if (timed) return `Log seconds. Enter resistance in kg if the exercise uses weights.${pairing}`;
   const equipment = entries.get(exerciseId(name))?.equipment;
+  if (equipment === 'weight plate') return 'Enter the total plate weight and the reps you completed.';
   if (equipment === 'plate-loaded machine') return unilateral
     ? `Enter the added plates for the working side. Leave out the machine’s starting resistance.${pairing}`
     : 'Enter the total plates used on the working side or sides, excluding the machine’s starting resistance.';

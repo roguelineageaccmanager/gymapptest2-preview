@@ -23,6 +23,51 @@ export const IMPORTED_EXERCISES = FREE_EXERCISES.map(x => ({
 
 // Explicit equipment/angle variants. Search aliases never change saved identities.
 export const CURATED_EXERCISES = [
+  {
+    name: 'Meow Curls', cat: 'forearms', equipment: 'cable', defaultAttachment: 'bar', defaultTarget: '12–20',
+    instructions: ['Use a high pulley and set your stance so the cable pulls the wrists toward flexion at the start.', 'Keep your elbows still. Bring the backs of your hands toward your forearms against the cable, then return slowly through a comfortable range.'],
+  },
+  {
+    name: 'Behind-the-Back Cable Wrist Curl', cat: 'forearms', equipment: 'cable', defaultAttachment: 'bar', defaultTarget: '12–20',
+    instructions: ['Attach a straight bar to a low pulley. Face away and hold it behind your hips with your arms still.', 'Curl the bar up using your wrists, then lower it slowly. Keep the movement at the wrist throughout.'],
+  },
+  {
+    name: 'Single-Arm Cross-Body Overhead Cable Extension', cat: 'triceps', equipment: 'cable', unilateral: true, defaultAttachment: 'handle',
+    instructions: ['Take a low or mid cable handle across your body to the opposite shoulder and step forward. Set your upper arm beside your head.', 'Straighten your elbow along the line of the cable, then bend it slowly. Finish the set and switch sides.'],
+  },
+  {
+    name: 'Cable Y-Raise', cat: 'shoulders', equipment: 'cable', defaultAttachment: 'handles', secondaryMuscles: ['back'],
+    instructions: ['From two low pulleys, take the opposite handle in each hand. Stand centered with both elbows softly bent.', 'Raise your hands diagonally to form a Y, then lower under control with your torso still.'],
+  },
+  {
+    name: 'Kroc Dumbbell Row', cat: 'back', equipment: 'dumbbell', unilateral: true, defaultTarget: '12–20',
+    instructions: ['Brace your free hand on a bench or rack and let the dumbbell hang beneath your shoulder.', 'Row toward your lower ribs for a higher-rep set and lower under control. Repeat on the other side.'],
+  },
+  {
+    name: 'Lu Raise', cat: 'shoulders', equipment: 'weight plate', defaultTarget: '12–20',
+    instructions: ['Hold a light plate in each hand with soft elbows. Raise your arms out to the sides and continue overhead through a comfortable range.', 'Move smoothly and keep your ribs down. Enter the combined weight of the two plates.'],
+  },
+  {
+    name: 'Bodyweight Split Squat', cat: 'quads', equipment: 'body only', unilateral: true,
+    instructions: ['Take a staggered stance with both feet on the floor and keep your front foot flat.', 'Bend both knees to lower, then stand through your front leg. Complete the same sets with your other leg forward.'],
+  },
+  {
+    name: 'Feet-Off Barbell Bench Press', cat: 'chest', equipment: 'barbell',
+    instructions: ['Set a spotter or safeties and lie flat on the bench. Extend your legs with your feet held just off the floor.', 'Keep your upper back and hips supported while lowering the bar to your chest and pressing it back up.'],
+  },
+  {
+    name: 'Hover-Pause Barbell Bench Press', cat: 'chest', equipment: 'barbell',
+    instructions: ['Set a spotter or safeties as for a flat bench press. Lower the bar until it is just above your chest.', 'Pause without touching down, then press back up while keeping your upper back braced.'],
+  },
+  {
+    name: 'Bench-Edge Chest-Supported Dumbbell Row', cat: 'back', equipment: 'dumbbell',
+    instructions: ['Set the bench so the top end supports your chest while your feet stay planted. Hold a dumbbell in each hand.', 'Pull your elbows toward your hips while keeping your chest supported, then lower under control.'],
+  },
+  {
+    name: 'Lean-Away Cable Lateral Raise', cat: 'shoulders', equipment: 'cable', unilateral: true, defaultAttachment: 'handle',
+    instructions: ['Take a low cable handle in your far hand, hold the upright with your other hand and lean outward slightly.', 'Raise the working arm out to the side from that position. Lower smoothly, then repeat on the other side.'],
+  },
+  { name: 'Z Press', cat: 'shoulders', equipment: 'barbell', instructions: ['Sit upright on the floor with your legs forward. Press the bar overhead while keeping your torso stable, then lower to shoulder height.'] },
   { name: 'Weighted Chin-Up', cat: 'back', equipment: 'body only', aliases: ['weighted chinup'] },
   { name: 'Weighted Dip', cat: 'chest', equipment: 'body only', aliases: ['weighted dips', 'weighted parallel-bar dip'] },
   { name: 'Weighted Plank', cat: 'abs', equipment: 'body only', aliases: ['weighted forearm plank'] },

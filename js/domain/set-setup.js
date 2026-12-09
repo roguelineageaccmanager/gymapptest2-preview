@@ -1,5 +1,5 @@
 import { exerciseId } from './exercises.js';
-import { ATTACHMENTS, GRIPS, attachmentOptions, setupExerciseId, setupShortcut } from './attachments.js';
+import { ATTACHMENTS, GRIPS, attachmentFor, attachmentOptions, setupExerciseId, setupShortcut } from './attachments.js';
 import { isSecondsTarget } from './measurement.js';
 import { SIDE_VARIANTS } from './side-variants.js';
 import { rankModelEntry } from './rank-models.js';
@@ -20,7 +20,7 @@ function comparisonId(name) {
 export function recordedSetup(exercise, row = {}) {
   const shortcut = setupShortcut(exercise.name);
   const selected = row.setup?.attachment ?? exercise.attachment;
-  const attachment = selected && selected !== 'none' ? selected : shortcut?.attachment ?? selected ?? '';
+  const attachment = selected && selected !== 'none' ? selected : shortcut?.attachment ?? selected ?? attachmentFor(exercise.name) ?? '';
   const unilateral = row.setup?.unilateral ?? exercise.unilateral ??
     (exercise.sides === 'both' || /^single.arm /i.test(exercise.name) ? true : undefined);
   const grip = row.setup?.grip ?? exercise.grip;
