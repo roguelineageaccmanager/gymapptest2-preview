@@ -1,3 +1,4 @@
+import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
 import { addableMovements, canAddExercise, chooseMovementVersion, defaultExerciseSetup, recentExerciseEntries } from './exercise-picker.js';
 import { hasExplicitEquipment, movementFor, pickerMovement, equipmentOptions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
 import { ATTACHMENTS, attachmentArms, needsAttachment, attachmentOptions, attachmentFor, attachmentLabel, attachmentHint, GRIPS, gripOptions, gripFor, gripLabel } from '../domain/attachments.js';
@@ -195,7 +196,7 @@ function executionControl(e) {
 }
 
 function lastRows(e) {
-  return comparableRows(state.logs, e);
+  return comparableRows(state.logs, withLoggingSides(e));
 }
 
 function exerciseRow(e, index, link = {}) {
@@ -264,6 +265,7 @@ function exerciseEditorView(e) {
       ${choiceField({ label: 'Rest', value: e.rest ? fmtClock(e.rest) : 'None', field: 'rest', context: e.name })}
     </div>
 
+    <p class="hint">${loggingHint(withLoggingSides(e))}</p>
     ${planExtras(e)}
     <label class="field compact"><span>Exercise note</span><input class="input input-note" data-field="note" value="${e.note}" maxlength="200" placeholder="Seat height, grip…"></label>
     <button type="button" class="btn btn-ghost btn-sm plan-remove-exercise" data-remove aria-label="Remove ${e.name}">${icons.trash} Remove exercise</button>

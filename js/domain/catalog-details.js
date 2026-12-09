@@ -22,6 +22,14 @@ export const IMPORTED_EXERCISES = FREE_EXERCISES.map(x => ({
 
 // Explicit equipment/angle variants. Search aliases never change saved identities.
 export const CURATED_EXERCISES = [
+  { name: 'Weighted Chin-Up', cat: 'back', equipment: 'body only', aliases: ['weighted chinup'] },
+  { name: 'Weighted Dip', cat: 'chest', equipment: 'body only', aliases: ['weighted dips', 'weighted parallel-bar dip'] },
+  { name: 'Weighted Plank', cat: 'abs', equipment: 'body only', aliases: ['weighted forearm plank'] },
+  { name: 'Side Plank with Hip Lift', cat: 'abs', equipment: 'body only', unilateral: true, aliases: ['side plank hip dips'] },
+  { name: 'Dumbbell Goblet Squat', cat: 'quads', equipment: 'dumbbell', aliases: ['goblet squat with dumbbell'] },
+  { name: 'Dumbbell Kelso Shrug', cat: 'back', equipment: 'dumbbell', aliases: ['incline dumbbell kelso shrug'] },
+  { name: 'Single-Arm Dumbbell Zottman Curl', cat: 'biceps', equipment: 'dumbbell', unilateral: true, aliases: ['one arm zottman curl'] },
+  { name: 'Incline Dumbbell Triceps Extension', cat: 'triceps', equipment: 'dumbbell', aliases: ['incline dumbbell skull crusher'] },
   { name: 'Plate-Loaded Row', cat: 'back', equipment: 'plate-loaded machine', aliases: ['plate loaded row', 'lever row'], instructions: ['Set the seat so the handles align with the middle of your torso. Keep your chest against the pad.', 'Pull the handles back with elbows moving behind you, without lifting your chest or shrugging.', 'Return slowly until your arms extend comfortably. This horizontal row is separate from a low row or pulldown.'] },
   { name: 'Plate-Loaded Low Row', cat: 'back', equipment: 'plate-loaded machine', aliases: ['low row machine', 'plate loaded low row'], instructions: ['Adjust the seat and chest pad so you can reach the low handles without rounding your back.', 'Keep your chest supported and pull the handles toward your hips with elbows close to your sides.', 'Pause, then return slowly along the machine’s path. Do not replace this with a cable row.'] },
   {

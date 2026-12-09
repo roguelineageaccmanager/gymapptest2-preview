@@ -4,6 +4,7 @@ import { CATALOG } from './catalog.js';
 import { exerciseId, exerciseName, normalizedExerciseName } from './exercises.js';
 import { SIDE_VARIANTS } from './side-variants.js';
 import { RANK_BENCHMARKS } from './rank-benchmarks.js';
+import { bodyLoadMode, dumbbellLoad } from './exercise-logging.js';
 
 export const RANK_REFERENCE_BODYWEIGHT = 80;
 
@@ -14,10 +15,6 @@ const bases = new Map(SIDE_VARIANTS.flatMap(([both, one, , aliases = []]) =>
   [both, one, ...aliases].map(n => [exerciseId(n), both])));
 const references = { chest:1, back:1, shoulders:.6, biceps:.4, triceps:.5,
   forearms:.25, quads:1.5, hamstrings:1, calves:1, hips:1.5, abs:.4, lowerback:.8 };
-// Verified single shared implement in the catalogue instructions/demonstrations.
-const sharedDumbbells = new Set(['Dumbbell Pullover','Straight-Arm Dumbbell Pullover',
-  'Bent-Arm Dumbbell Pullover','Seated Triceps Press','Close-Grip Dumbbell Press',
-  'Plie Dumbbell Squat'].map(exerciseId));
 // Per-implement logging does not change legacy one-row versus L/R tracking.
 const perKettlebell = new Set(['Kettlebell Arnold Press','Kettlebell Seated Press',
   'Leg-Over Floor Press','Front Squats With Two Kettlebells'].map(exerciseId));
@@ -39,7 +36,7 @@ export function catalogueRankModel(entry) {
   if (/plank|dead hang|hanging|hang$|carry|running|cycling|pinch|hold|isometric|wrist roller|sled|sprint|jump|bound|throw|slam/.test(name) || (/walk/.test(name) && !/lunge/.test(name))) return unranked(muscle, 'time-distance-or-power', unilateral);
   if (equipment === 'bands' || /\bbands?\b/.test(name)) return unranked(muscle, 'band-resistance-not-kilograms', unilateral);
   const machine = ['machine','plate-loaded machine','smith machine','cable'].includes(equipment) || /machine|plate loaded|leverage/.test(name);
-  const bodyweight = /pull up|chin up|push up|\bdips?\b/.test(name) && !machine;
+  const bodyweight = !machine && (bodyLoadMode(entry.name) === 'full' || /\bpush up\b/.test(name));
   if ((equipment === 'body only' || /bodyweight|suspension|\btrx\b|inverted row|nordic|glute bridge/.test(name)) && !bodyweight) return unranked(muscle, 'bodyweight-leverage-not-calibrated', unilateral);
   if (/swing|windmill|get up|thruster|halo|figure 8/.test(name)) return unranked(muscle, 'power-or-complex-movement', unilateral);
 
@@ -60,8 +57,8 @@ export function catalogueRankModel(entry) {
 
   // A pair of dumbbells is logged per dumbbell. Goblet and shared overhead
   // implements are one load; one-arm versions of those use per-side load.
-  const handHeld = equipment === 'dumbbell' || /dumbbell/.test(name) || (equipment === 'kettlebells' && (/two arm|double|alternat/.test(name) || perKettlebell.has(name)));
-  const shared = sharedDumbbells.has(name) || /goblet|single dumbbell|dumbbell overhead triceps extension/.test(name);
+  const handHeld = !!dumbbellLoad(entry.name) || (equipment === 'kettlebells' && (/two arm|double|alternat/.test(name) || perKettlebell.has(name)));
+  const shared = dumbbellLoad(entry.name) === 'shared';
   const multiplier = unilateral ? 2 : handHeld && !shared ? 2 : 1;
   const benchmark=RANK_BENCHMARKS.get(name);
   if(benchmark)use(benchmark.reference,'observed-relative-reference');

@@ -1292,3 +1292,11 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - Gym dates: a comment thread under each date (`.gd-chat`, latest 5, "Show all N comments", one-line input, 300 chars, delete own). Loaded with the dates in one `date_id=in.(...)` query (cloud/gym-dates.js `loadDates`, `postComment`, `deleteComment`). Hidden silently while the table is missing (PGRST205/42P01/404).
 - Needs migration 20261207130000_gym_date_comments.sql (table `gym_date_comments`, visibility = `private.gym_date_visible`, insert grant only on date_id/body, touches the date for live updates). Written, NOT applied. user_id references profiles(id) (= auth.users id) so the username can be embedded.
 - CSS block "Friends cards and date comments (Dec 2026)" at the end of css/app.css. Checked with Python Playwright at 390x844 (dark and light); vitest/eslint/e2e not run; sw hash not bumped.
+
+## Preview exercise logging audit (2026-12-09)
+
+- Preview repo only. Reviewed logging behavior across the catalog, session, plan editor, history, volume, and rank calculations. Audited all 1,066 catalog entries against the logging-label and guidance rules.
+- Fresh dumbbell sessions pair left/right where the movement has distinct sides. Enter one implement’s kg. Shared implements and simultaneous lower-body movements keep a single row. Previous sessions and in-flight drafts retain their saved row layout.
+- Working rounds complete after both sides. Retain the position of partial rounds across save, history, previous-use suggestions, and setup changes. Unchecked rows do not contribute to volume or lift bests.
+- Save the latest weigh-in on or before the workout date with applicable new logs. Pull-up, chin-up and dip volume uses that snapshot with added load or machine assistance. Holds retain seconds and a weigh-in for context. Workout data already syncs as JSON, so the snapshot needs no database schema change.
+- Recline Curl resolves to the existing Incline Dumbbell Curl identity. Added eight equipment or execution variants. Six focused regression cases passed in Node, and the offline shell hash was regenerated and checked against the preview assets. Browser and live Supabase tests were unavailable in this session.

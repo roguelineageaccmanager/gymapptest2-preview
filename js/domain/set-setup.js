@@ -25,12 +25,18 @@ export function comparableRows(logs, exercise) {
     for (const session of [...logs[date]].reverse()) {
       for (const lift of session.exercises || []) {
         if (!sameLift(lift.name,exercise.name) || isSecondsTarget(lift.target) !== isSecondsTarget(exercise.target)) continue;
-        const rows = lift.sets.filter((row,index) => {
-          const prior = recordedSetup(lift,row);
-          if (exercise.side && prior.unilateral && (row.setup?.side || (index % 2 ? 'R' : 'L')) !== exercise.side) return false;
-          return row.done && +row.r > 0 && prior.grip === setup.grip &&
-            (configurable ? setupKey(prior) === setupKey(setup) :
-              (prior.unilateral ?? false) === (setup.unilateral ?? false) && (prior.attachment || 'none') === (setup.attachment || 'none'));
+        const rows = setupRuns(lift).flatMap(run => {
+          const prior = recordedSetup(run);
+          if (prior.grip !== setup.grip ||
+              (configurable ? setupKey(prior) !== setupKey(setup) :
+                (prior.unilateral ?? false) !== (setup.unilateral ?? false) ||
+                (prior.attachment || 'none') !== (setup.attachment || 'none'))) return [];
+          const done = row => row?.done && +row.r > 0;
+          if (!run.sets.some(done)) return [];
+          if (!setup.unilateral) return run.sets.filter(done);
+          if (exercise.side) return run.sets.filter((row,index) => done(row) && (index % 2 ? 'R' : 'L') === exercise.side);
+          const length = Math.ceil((run.sets.findLastIndex(done) + 1) / 2) * 2;
+          return Array.from({length}, (_,i) => done(run.sets[i]) ? run.sets[i] : {w:'',r:'',done:false});
         });
         if (rows.length) return rows;
       }
@@ -50,8 +56,13 @@ export function setupRuns(exercise) {
   const runs = [];
   let previous;
   for (const row of exercise.sets) {
-    const setup = recordedSetup(exercise,row), key = setupKey(setup);
     let run = runs.at(-1);
+    // A blank legacy row can be the unperformed partner of the preceding side.
+    if (!row?.setup && !row?.done && !row?.w && !row?.r && run?.unilateral && run.sets.length % 2) {
+      run.sets.push(row);
+      continue;
+    }
+    const setup = recordedSetup(exercise,row), key = setupKey(setup);
     if (!run || key !== previous) {
       run = {...exercise,...setup,sets:[]};
       runs.push(run);previous=key;

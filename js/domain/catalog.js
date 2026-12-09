@@ -389,7 +389,7 @@ export const CATALOG = base.map(x => {
   const detail = details.get(exerciseId(x.name));
   // JM Press is the Smith machine version (the chest press one is its own exercise).
   const equipment = x.name === 'Lying T-Bar Row' ? 'plate-loaded machine' : x.name === 'JM Press' ? 'smith machine' : detail?.equipment || x.equipment;
-  return { ...detail, ...x, equipment: isTimedCardioExercise(x.name) ? 'machine' : equipment,
+  return { ...detail, ...x, equipment: isTimedCardioExercise(x.name) && x.name !== 'Outdoor Run' ? 'machine' : equipment,
     aliases: [...(detail?.aliases || []), ...(detail?.sourceName ? [detail.sourceName] : []), ...(CARDIO_MACHINE_ALIASES[x.name] || []), ...(extraSearchAliases.get(x.name) || [])],
     instructions: detail?.instructions || [], images: detail?.images || [],
     primaryMuscles: detail?.primaryMuscles || [x.cat], secondaryMuscles: detail?.secondaryMuscles || [],

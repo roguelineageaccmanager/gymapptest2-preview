@@ -445,7 +445,7 @@ export function progressionHint(e, rows) {
   const done = (rows || []).filter(row => Number(row?.r) > 0 && Number(row?.w) > 0);
   if (!top || !done.length) return { step, top, last: null, next: null, ready: false };
   const last = Math.max(...done.map(row => Number(row.w)));
-  const ready = done.every(row => Number(row.r) >= top);
+  const ready = done.length === rows.length && done.every(row => Number(row.r) >= top && Number(row.w) === last);
   return { step, top, last, next: ready ? Math.round((last + step) * 100) / 100 : last, ready };
 }
 

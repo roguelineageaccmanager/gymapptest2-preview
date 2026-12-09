@@ -1,3 +1,4 @@
+import { needsLoggingSides, workingRowVolume, withLoggingSides } from './exercise-logging.js';
 // Gym Tracker game scale v2. These are explicit app reference targets, not population percentiles.
 import { setupRuns,baseLift } from './set-setup.js';
 import { measurement } from './measurement.js';
@@ -15,7 +16,8 @@ const recordedSideMode = exercise => exercise.unilateral ?? (exercise.sides === 
 // Match that record to the same one-arm setup without changing the saved log.
 function rankedSetup(exercise, unilateral) {
   if(baseLift(exercise.name)==='Cable Curl' && unilateral===false)return {...exercise,name:'Cable Curl'};
-  const name = unilateral ? singleSideNames.get(exerciseId(exercise.name)) : undefined;
+  // Left/right logging for a two-dumbbell movement does not change its execution variant.
+  const name = unilateral && !needsLoggingSides(exercise.name) ? singleSideNames.get(exerciseId(exercise.name)) : undefined;
   if (!name) return exercise;
   const attachment = rankAttachment(exercise);
   if (attachment && attachmentFor(name, attachment) !== attachment) return exercise;
@@ -150,7 +152,14 @@ export function strengthStats(logs, _weights, workouts = null, today = '9999-12-
   const plannedLifts = new Map();
   for (const [routine, exercises] of Object.entries(workouts || {})) {
     if ((assigned && !assigned.has(routine)) || !Array.isArray(exercises)) continue;
-    for (const planned of exercises) {
+    for (const saved of exercises) {
+      const planned = withLoggingSides(saved);
+      const oldMode = recordedSideMode(saved);
+      if (planned !== saved) {
+        const legacy = rankedSetup(saved, oldMode);
+        const model = movement(legacy.name, workouts, oldMode);
+        active.add(eligibilityKey(rankSetupKey(legacy), model.unilateral, measurement(legacy)));
+      }
       const unilateral = recordedSideMode(planned);
       const exercise = rankedSetup(planned, unilateral);
       if (hidden.has(normalize(planned.name)) || hidden.has(normalize(exercise.name))) continue;
@@ -183,18 +192,19 @@ export function strengthStats(logs, _weights, workouts = null, today = '9999-12-
           const completed = completedRound(working, start, rowsPerRound);
           if (!completed.length) continue;
           if (!lift) { lift = trackedLift(exercise, model); lifts.set(key, lift); }
-          sets += completed.length;
+          const finished = completed.length === rowsPerRound ? 1 : 0;
+          sets += finished;
           lift.sets += completed.length;
           if (model.unilateral) {
             if (completed.length === 2) lift.pairedSets++;
             else lift.unpairedSets++;
           }
-          if (inSplit && lift.lastTrainingDay !== date) {
-            lift.active = true;
+          if (inSplit) lift.active = true;
+          if (inSplit && finished && lift.lastTrainingDay !== date) {
             lift.lastTrainingDay = date;
             lift.trainingDays++;
           }
-          for (const {w,r} of completed) {
+          for (const {w,r,side} of completed) {
             if (timed) {
               lift.timedSets++;
               lift.bestSeconds = Math.max(lift.bestSeconds, r);
@@ -204,7 +214,7 @@ export function strengthStats(logs, _weights, workouts = null, today = '9999-12-
               else lift.timedPoints.push({date,w:r});
             } else {
               reps += r;
-              volume += w * r;
+              volume += workingRowVolume({ ...recorded, unilateral: model.unilateral }, working[start + (side === 'right' ? 1 : 0)]);
               lift.best = Math.max(lift.best, w);
             }
           }

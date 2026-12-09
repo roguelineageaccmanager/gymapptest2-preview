@@ -1,3 +1,4 @@
+import { needsLoggingSides } from '../domain/exercise-logging.js';
 import {baseLift,liftTimeline,setupText} from '../domain/set-setup.js';
 import {attachmentLabel} from '../domain/attachments.js';
 import { bodyRegions } from '../domain/body-regions.js';
@@ -105,7 +106,7 @@ function bodyFigure(side, stats, scope = 'original-body') {
 const liftDisplayRank = lift => lift.estimatedRank || lift.rank || lift.trainingRank;
 const lpLabel = (rank, {training, estimated}) => rank.lp + (training ? ' Training LP' : estimated ? ' Est. LP' : ' LP');
 const liftRankType = lift => ({ training: !!lift.trainingRank, estimated: !!lift.estimatedRank });
-const workingRounds = lift => lift.sets - (lift.pairedSets || 0);
+const workingRounds = lift => lift.sets - (lift.pairedSets || 0) - (lift.unpairedSets || 0);
 const countLabel = (count, label) => count + ' ' + label + (count === 1 ? '' : 's');
 function strongestSetups(lifts) {
   const best=new Map();
@@ -122,7 +123,7 @@ function exerciseRow(lift) {
   const count = countLabel(workingRounds(lift), 'working set');
   const summary = best ? `${best.w} ${side ? 'kg/side' : 'kg'} × ${best.r} · ${side || fmtShort(best.date)}`
     : lift.timedSets ? `${lift.bestSeconds} s best · ${count}` : lift.sets ? count : 'Ready to train';
-  return html`<button type="button" class="rank-exercise" data-key="${rankSetupKey(lift)}" data-strength-key="${rankSetupKey(lift)}" data-strength-lift="${lift.name}" data-strength-setup="${lift.attachment||''}" data-rank-color="${color(rank)}">${rankBadge(rank, 'mini')}<span><b>${exerciseDisplayName(lift.name)}${lift.attachment?' · '+attachmentLabel(lift):''}</b><small>${summary}</small></span><span class="rank-exercise-result"><b>${rank?.name || 'History only'}</b><small>${rank ? lpLabel(rank, liftRankType(lift)) : 'View history'}</small></span>${icons.chevron}</button>`;
+  return html`<button type="button" class="rank-exercise" data-key="${rankSetupKey(lift)}" data-strength-key="${rankSetupKey(lift)}" data-strength-lift="${lift.name}" data-strength-setup="${lift.attachment||''}" data-rank-color="${color(rank)}">${rankBadge(rank, 'mini')}<span><b>${exerciseDisplayName(lift.name)}${lift.unilateral && needsLoggingSides(lift.name) ? ' · L/R' : ''}${lift.attachment?' · '+attachmentLabel(lift):''}</b><small>${summary}</small></span><span class="rank-exercise-result"><b>${rank?.name || 'History only'}</b><small>${rank ? lpLabel(rank, liftRankType(lift)) : 'View history'}</small></span>${icons.chevron}</button>`;
 }
 export function bodygraphPanel(stats, {groupSetups=true} = {}) {
   stats = { ...stats, muscles: bodyRegions(stats) };

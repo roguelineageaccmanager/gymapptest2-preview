@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import { CATALOG, searchCatalog } from '../../js/domain/catalog.js';
+import { bodyLoadMode, bodyWeightOn, effectiveLoadKg, loggingHint, loggingWeightLabel,
+  withLoggingSides, workingRowVolume } from '../../js/domain/exercise-logging.js';
+import { dailySummaries, leaderboardStats, loggedWorkingSets, mergeLogs, sanitizeLogs,
+  workingSetProgress } from '../../js/domain/logs.js';
+import { comparableRows } from '../../js/domain/set-setup.js';
+import { strengthStats } from '../../js/domain/ranks.js';
+import { defaultTarget } from '../../js/domain/measurement.js';
+
+const row = (w, r, done = true) => ({w:String(w), r:String(r), done});
+const date = '2026-12-09';
+const lift = (name, sets, opts) => ({name, target:'8–12 reps', sets, ...opts});
+const logs = (...exercises) => ({[date]: [{day:'Test', id:'workout', time:date + 'T12:00:00Z', exercises}]});
+
+describe('exercise logging', () => {
+  it('gives every catalog entry a logging label and instructions', () => {
+    for (const entry of CATALOG) {
+      const exercise = withLoggingSides({...entry, sets:entry.unilateral ? 6 : 3, target:defaultTarget(entry.name)});
+      expect(loggingWeightLabel(exercise)).toBeTruthy();
+      expect(loggingHint(exercise)).toBeTruthy();
+      expect(exercise.sets / (exercise.unilateral ? 2 : 1)).toBe(3);
+    }
+    expect(searchCatalog('recline curls')[0]?.name).toBe('Incline Dumbbell Curl');
+  });
+
+  it('pairs dumbbell sides without changing the saved round count or splitting a shared dumbbell', () => {
+    const plan = {name:'Incline Dumbbell Curl', sets:3, warmupSets:1};
+    const paired = withLoggingSides(plan);
+    expect(paired).toMatchObject({sets:6, warmupSets:2, unilateral:true});
+    expect(withLoggingSides(paired)).toBe(paired);
+    expect(plan.sets).toBe(3);
+    expect(withLoggingSides({name:'Dumbbell Pullover', sets:3}).sets).toBe(3);
+    expect(withLoggingSides({name:'Dumbbell Romanian Deadlift', sets:3}).sets).toBe(3);
+  });
+
+  it('keeps a right-only set in its original round and does not complete the pair', () => {
+    const empty = row('', '', false);
+    const sets = loggedWorkingSets([empty, row(12, 9), row(12, 8), empty, empty, empty], true);
+    const exercise = lift('Incline Dumbbell Curl', sets, {unilateral:true});
+    expect(workingSetProgress(exercise)).toEqual({done:0,total:2,partial:2});
+    const history = sanitizeLogs(logs(exercise));
+    expect(comparableRows(history, exercise)).toEqual(sets);
+    expect(comparableRows(history, {...exercise,side:'R'})).toEqual([sets[1]]);
+    expect(strengthStats(history, []).sets).toBe(0);
+    sets[0] = row(12, 10);
+    expect(workingSetProgress(exercise)).toEqual({done:1,total:2,partial:1});
+  });
+
+  it('preserves a partial round when a later row uses a different attachment or mode', () => {
+    const left = {...row(12, 8), setup:{attachment:'handle',unilateral:true,side:'L'}};
+    const right = {...row(13, 9), setup:{attachment:'handle',unilateral:true,side:'R'}};
+    const bar = {...row(25, 10), setup:{attachment:'bar',unilateral:false}};
+    const sets = loggedWorkingSets([left, row('', '', false), left, right, bar], false);
+    expect(workingSetProgress(lift('Cable Curl',sets))).toEqual({done:2,total:3,partial:1});
+  });
+
+  it('uses the latest eligible weigh-in and preserves a saved snapshot through sync', () => {
+    const weighIns = [{date:'2026-12-10',weight:85}, {date:'2026-12-08',weight:80}];
+    expect(bodyWeightOn(weighIns,date)).toBe(80);
+    expect(bodyWeightOn(weighIns,'2026-12-07')).toBeNull();
+    const recorded = logs(lift('Pull-up',[row(5,8)],{bodyWeightKg:80}));
+    const olderClient = logs(lift('Pull-up',[row(5,8)]));
+    olderClient[date][0].time = date + 'T13:00:00Z';
+    expect(mergeLogs(olderClient,recorded)[date][0].exercises[0].bodyWeightKg).toBe(80);
+  });
+
+  it('keeps resistance and duration separate and calculates supported bodyweight volume', () => {
+    const pullUp = lift('Weighted Pull-Up',[row(5,8),row(100,10,false)],{bodyWeightKg:80});
+    const assisted = lift('Assisted Dip',[row(20,10)],{bodyWeightKg:80});
+    const plank = lift('Weighted Plank',[row(10,30)],{target:'30 s',bodyWeightKg:80});
+    const curl = lift('Incline Dumbbell Curl',[row(12,10),row(10,8)],{unilateral:true});
+    const history = logs(pullUp, assisted, plank, curl);
+    expect(bodyLoadMode('Plate-Loaded Triceps Dip')).toBe('');
+    expect(effectiveLoadKg(assisted, 100)).toBe(0);
+    expect(effectiveLoadKg(pullUp, '')).toBe(80);
+    expect(effectiveLoadKg({...assisted,bodyWeightKg:null}, 20)).toBe(0);
+    expect(workingRowVolume(assisted,row('',10))).toBe(0);
+    expect(workingRowVolume(plank,plank.sets[0])).toBe(0);
+    expect(workingRowVolume(lift('Dumbbell Goblet Squat',[]),row(12,10))).toBe(120);
+    expect(workingRowVolume(lift('Dumbbell Romanian Deadlift',[]),row(12,10))).toBe(240);
+    const total = 85 * 8 + 60 * 10 + 12 * 10 + 10 * 8;
+    expect(dailySummaries(history)[date].volume_kg_reps).toBe(total);
+    expect(leaderboardStats(history).volume_kg_reps).toBe(total);
+    expect(strengthStats(history, []).volume).toBe(total);
+  });
+});

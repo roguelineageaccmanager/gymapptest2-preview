@@ -1,6 +1,10 @@
 // Explicit aliases only. Distinct equipment, angles and assistance stay distinct.
 export const normalizedExerciseName = name => String(name || '').normalize('NFKC').toLowerCase().replace(/[–—_-]/g, ' ').replace(/\s+/g, ' ').trim();
 const aliases = {
+  'recline curl': 'Incline Dumbbell Curl',
+  'recline curls': 'Incline Dumbbell Curl',
+  'reclined curl': 'Incline Dumbbell Curl',
+  'reclined curls': 'Incline Dumbbell Curl',
   'preacher curls': 'Preacher Curl',
   'leg extensions': 'Leg Extension',
   'standing calf raises': 'Standing Calf Raise',
@@ -18,6 +22,7 @@ export const exerciseName = name => canonical.get(normalizedExerciseName(name)) 
 export const exerciseId = name => normalizedExerciseName(exerciseName(name));
 export const sameExercise = (a, b) => exerciseId(a) === exerciseId(b);
 const displayNames = new Map([
+  ['incline dumbbell curl', 'Incline Dumbbell Curl (Recline Curl)'],
   ['hip abduction', 'Hip Abduction Machine'],
   ['hip adduction', 'Hip Adduction Machine'],
   ['jm press', 'Smith JM Press'],

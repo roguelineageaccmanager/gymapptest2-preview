@@ -1,3 +1,5 @@
+import { bodyLoadMode, effectiveLoadKg, loggingWeightLabel } from '../domain/exercise-logging.js';
+import { rankModel } from '../domain/rank-models.js';
 import { macroLine } from './friend-meals.js';
 import { segTabs, resetSegTabs } from './seg-tabs.js';
 import {setupText} from '../domain/set-setup.js';
@@ -155,9 +157,16 @@ function historySets(exercise, sets) {
   const perSide = usesSideRows(exercise);
   return html`<ol class="log-sets">${sets.map((set, index) => {
     const side = set.setup ? (set.setup.side ? set.setup.side+' · ' : '') : perSide ? (index % 2 ? 'R' : 'L') + (Math.floor(index / 2) + 1) + ' · ' : '';
-    let result = timed
-      ? (set.r || '–') + ' s' + (Number(set.w) > 0 ? ' · ' + set.w + ' kg added' : '')
-      : (set.w || '–') + ' kg × ' + (set.r || '–') + ' reps';
+    const mode = bodyLoadMode(exercise.name);
+    const unit = loggingWeightLabel({...exercise,unilateral:set.setup?.unilateral ?? perSide}, rankModel(exercise.name).unit).replaceAll(' / ', '/');
+    const load = effectiveLoadKg(exercise, set.w);
+    const added = set.w === '' ? '' : `${set.w} ${unit}`;
+    const weight = mode === 'assisted' ? (set.w === '' ? '' : `${set.w} kg assistance`)
+      : mode === 'full' || mode === 'context' ? (Number(set.w) > 0 ? `${set.w} kg added` : '')
+      : mode === 'band' ? '' : added;
+    const estimate = !timed && set.done && exercise.bodyWeightKg != null && load > 0 &&
+      (mode === 'assisted' || mode === 'full') ? ` · ${+load.toFixed(2)} kg effective load` : '';
+    let result = `${set.r || '–'} ${timed ? 's' : 'reps'}${weight ? ' · ' + weight : ''}${estimate}`;
     if (perSide && set.w === '' && set.r === '' && !set.done) result = 'No entry';
     return html`<li><span>${side}${result}${set.setup ? ' · '+setupText(set.setup) : ''}${set.note ? html`<small>${set.note}</small>` : ''}</span>${set.done ? html`<i aria-label="done">${icons.check}</i>` : ''}</li>`;
   })}</ol>`;
@@ -205,6 +214,7 @@ export async function openDay(ds) {
           <header class="log-head"><h3>${s.day}</h3><small>${s.duration ? fmtClock(s.duration) : ''}</small></header>
 
           ${s.exercises.map((e) => html`<div class="log-ex"><b>${exerciseDisplayName(e.name)}${e.attachment && e.attachment!=='none' ? ' · '+attachmentLabel(e) : ''}${gripLabel(e) ? ' · '+gripLabel(e) : ''}</b>
+            ${e.bodyWeightKg != null ? html`<p class="muted small">Body weight ${e.bodyWeightKg} kg</p>` : ''}
             ${e.warmups?.length ? html`<section class="log-warmups" aria-label="Warm-ups"><small class="muted">Warm-ups</small>${historySets(e, e.warmups)}</section>` : ''}
             ${e.sets.length ? html`${e.warmups?.length ? html`<small class="muted">Working sets</small>` : ''}${historySets(e, e.sets)}` : ''}</div>`)}
           <div class="btn-row">

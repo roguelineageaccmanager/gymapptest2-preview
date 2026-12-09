@@ -1,3 +1,4 @@
+import { cleanBodyWeight, workingRowVolume } from './exercise-logging.js';
 import { setupRuns } from './set-setup.js';
 import { attachmentFor, gripFor } from './attachments.js';
 import { looksUnilateral } from './catalog.js';
@@ -119,6 +120,8 @@ function cleanExercise(e) {
   // Empty side slots have meaning. Compacting them pairs different rounds together.
   const cleanRows = rows => Array.from(rows, row => cleanSet(row) || (sideRows ? {w:'',r:'',done:false} : null)).filter(Boolean);
   const out = { name: cut(e.name, 80), target: cut(e.target, 20), sets: cleanRows(Array.isArray(e.sets) ? e.sets : []) };
+  const bodyWeightKg = cleanBodyWeight(e.bodyWeightKg);
+  if (bodyWeightKg != null) out.bodyWeightKg = bodyWeightKg;
   if (typeof e.note === 'string') out.note = cut(e.note,200);
   const attachment = attachmentFor(e.name, e.attachment);
   if (attachment !== undefined) out.attachment = attachment;
@@ -202,7 +205,7 @@ export function mergeLogs(remote, local, { deleted = [], deletedDates = {} } = {
         exercises:current.exercises.map(e=>{
           const known=previous.exercises.find(x=>x.name===e.name);
           const out={...e};
-          for(const field of ['warmups','attachment','unilateral','grip','note'])if(!Object.hasOwn(e,field)&&known&&Object.hasOwn(known,field))out[field]=known[field];
+          for(const field of ['warmups','attachment','unilateral','grip','note','bodyWeightKg'])if(!Object.hasOwn(e,field)&&known&&Object.hasOwn(known,field))out[field]=known[field];
           if(known && known.sets.length===e.sets.length)out.sets=e.sets.map((row,i)=>{
             const old=known.sets[i];
             if(row.w!==old.w || row.r!==old.r || row.done!==old.done)return row;
@@ -217,6 +220,13 @@ export function mergeLogs(remote, local, { deleted = [], deletedDates = {} } = {
   return merged;
 }
 
+function workoutVolume(session) {
+  return (session.exercises || []).reduce((total, exercise) => {
+    const lift = { ...exercise, unilateral: usesSideRows(exercise) };
+    return total + (exercise.sets || []).reduce((volume, row) => volume + workingRowVolume(lift, row), 0);
+  }, 0);
+}
+
 /** Per-day totals, written to the cloud for the original app's calendar. */
 export function dailySummaries(logs) {
   const days = {};
@@ -226,7 +236,7 @@ export function dailySummaries(logs) {
     const d = days[date] = { workouts: sessions.length, total_seconds: 0, volume_kg_reps: 0 };
     sessions.forEach((s) => {
       d.total_seconds += Math.max(0, Number(s.duration) || 0);
-      (s.exercises || []).filter(e => !isSecondsTarget(e.target)).forEach((e) => (e.sets || []).forEach((x) => { d.volume_kg_reps += (parseFloat(x.w) || 0) * (parseFloat(x.r) || 0); }));
+      d.volume_kg_reps += workoutVolume(s);
     });
     d.volume_kg_reps = Math.round(d.volume_kg_reps);
   });
@@ -254,8 +264,9 @@ export function liftPoints(logs, name) {
   const out = [];
   eachSession(logs, (s, date) => (s.exercises || []).forEach((e) => {
     if (!sameExercise(e.name, name) || isSecondsTarget(e.target)) return;
-    const best = (e.sets || []).reduce((m, x) => Math.max(m, num(x.w)), 0);
-    const reps = (e.sets || []).filter((x) => num(x.w) === best).reduce((m, x) => Math.max(m, num(x.r)), 0);
+    const completed = (e.sets || []).filter(x => x?.done && num(x.r) > 0);
+    const best = completed.reduce((m, x) => Math.max(m, num(x.w)), 0);
+    const reps = completed.filter((x) => num(x.w) === best).reduce((m, x) => Math.max(m, num(x.r)), 0);
     if (best > 0) out.push({ date, w: best, r: reps });
   }));
   return out;
@@ -285,7 +296,7 @@ export function bestCompletedWeight(logs, exercise) {
 
 export function exerciseNames(logs) {
   const names = new Map();
-  eachSession(logs, (s) => (s.exercises || []).forEach((e) => { if (!isSecondsTarget(e.target) && (e.sets || []).some((x) => num(x.w) > 0)) names.set(exerciseId(e.name), exerciseName(e.name)); }));
+  eachSession(logs, (s) => (s.exercises || []).forEach((e) => { if (!isSecondsTarget(e.target) && (e.sets || []).some((x) => x?.done && num(x.r) > 0 && num(x.w) > 0)) names.set(exerciseId(e.name), exerciseName(e.name)); }));
   return [...names.values()].sort((a, b) => a.localeCompare(b));
 }
 
@@ -295,7 +306,7 @@ export function leaderboardStats(logs) {
   eachSession(logs, (s) => {
     workouts++;
     seconds += Math.max(0, Number(s.duration) || 0);
-    (s.exercises || []).filter(e => !isSecondsTarget(e.target)).forEach((e) => (e.sets || []).forEach((x) => { volume += num(x.w) * num(x.r); }));
+    volume += workoutVolume(s);
   });
   return { workouts_count: workouts, volume_kg_reps: Math.round(volume), total_seconds: seconds };
 }
@@ -365,9 +376,10 @@ export const bestStreak = (logs, bypass, schedule, today = new Date()) => streak
 /** Keep empty unilateral positions so R1 can never be saved as L1 or L2. */
 export function loggedWorkingSets(sets, unilateral = false) {
   const filled = set => set.w !== '' || set.r !== '' || set.done;
-  if (!unilateral) return sets.filter(filled);
+  if (!unilateral && !sets.some(set => set.setup?.unilateral)) return sets.filter(filled);
   let last = sets.length - 1;
   while (last >= 0 && !filled(sets[last])) last--;
+  if (sets.some(set => set.setup)) return sets.slice(0, last + 1);
   return sets.slice(0, Math.ceil((last + 1) / 2) * 2);
 }
 

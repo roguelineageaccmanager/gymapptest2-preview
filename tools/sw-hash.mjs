@@ -9,11 +9,13 @@ const files = [...sw.matchAll(/^\s+'([^']+)',$/gm)].map((m) => m[1]).filter((f) 
 const hash = createHash('sha256');
 files.forEach((f) => { hash.update(f + '\0'); hash.update(readFileSync(f)); });
 const build = hash.digest('hex').slice(0, 12);
-const line = `const BUILD = '${build}';`;
-const current = /^const BUILD = '[0-9a-f]*';$/m.exec(sw)?.[0];
+const buildLine = /^const BUILD = '[0-9a-f]+(-p[0-9a-f]+)?';$/m;
+const previous = buildLine.exec(sw);
+const line = `const BUILD = '${build}${previous?.[1] || ''}';`;
+const current = previous?.[0];
 if (process.argv.includes('--check')) {
   if (current !== line) { console.error(`sw.js BUILD is out of date: run npm run sw-hash (want ${build})`); process.exit(1); }
 } else {
-  writeFileSync('sw.js', sw.replace(/^const BUILD = '[0-9a-f]*';$/m, line));
+  writeFileSync('sw.js', sw.replace(buildLine, line));
   console.log('sw.js BUILD', build);
 }
