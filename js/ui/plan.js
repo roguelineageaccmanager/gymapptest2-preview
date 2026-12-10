@@ -825,7 +825,7 @@ export function initPlan() {
     const returningToRoutine=closeExerciseEditor();
     savePlan({deliberateRemoval:true});
     await returningToRoutine;
-    toast('Removed '+removed.name+'.',{action:{label:'Undo',onClick:()=>{
+    toast('Removed '+exerciseDisplayName(removed.name)+'.',{placement:'top',action:{label:'Undo',onClick:()=>{
       if((account.user?.id||null)!==owner)return;
       const r=state.workouts[routine];if(!r||r.some(e=>sameExercise(e.name,removed.name)))return;
       r.splice(Math.min(index,r.length),0,removed);savePlan();

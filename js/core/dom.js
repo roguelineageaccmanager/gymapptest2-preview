@@ -278,6 +278,10 @@ let toastLayoutObserver;
 function positionTopToast() {
   const el = $('toast');
   if (!el.classList.contains('show')) return;
+  if (current?.options.placement === 'top') {
+    el.style.removeProperty('--toast-anchor-bottom');
+    return;
+  }
   const anchor = document.body.classList.contains('session-open')
     ? document.querySelector('#session .session-top')
     : document.querySelector('.page.active .editor-top') || $('updateBanner');
@@ -441,6 +445,8 @@ export function updateToastReach() {
       hideToast(el);
     }
   } else if (shown) {
+    positionTopToast();
+    requestAnimationFrame(placeToastStack);
     el.replaceChildren(...el.childNodes); // read again by screen readers
     scheduleHide(el, undo ? 6000 : TOAST_RESUME_MS);
   } else {

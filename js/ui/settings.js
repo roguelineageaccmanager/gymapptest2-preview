@@ -255,7 +255,7 @@ let customizeTab = 'theme';
 const customizeGroup = (key, title, hint, body) => html`<section class="card theme-section" data-customize-group="${key}"><h3>${title}</h3>${hint ? html`<p class="hint">${hint}</p>` : ''}${body}</section>`;
 
 function customizeTabs() {
-  return html`<div class="section-tabs app-section-tabs customize-tabs" role="tablist" aria-label="Customize sections">${CUSTOMIZE_TABS.map(([id, label]) => html`<button type="button" role="tab" id="customize-tab-${id}" data-customize-tab="${id}" aria-controls="customize-panel-${id}" aria-selected="${customizeTab === id ? 'true' : 'false'}" tabindex="${customizeTab === id ? '0' : '-1'}">${label}</button>`)}</div>`;
+  return html`<div class="section-tabs app-section-tabs customize-tabs" role="tablist" aria-label="Customize sections">${CUSTOMIZE_TABS.map(([id, label]) => html`<button type="button" role="tab" id="customize-tab-${id}" data-key="customize-tab-${id}" data-customize-tab="${id}" aria-controls="customize-panel-${id}" aria-selected="${customizeTab === id ? 'true' : 'false'}" tabindex="${customizeTab === id ? '0' : '-1'}">${label}</button>`)}</div>`;
 }
 
 function calendarPanel() {

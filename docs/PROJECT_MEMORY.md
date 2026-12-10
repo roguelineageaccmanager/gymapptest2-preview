@@ -1396,3 +1396,6 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 ## Release numbering
 
 Publish patch releases through `MAJOR.MINOR.10`. The next release increments the minor version and resets the patch to zero, for example `5.5.10` → `5.6.0`.
+
+- Exercise removals in Stats and Plan pin their Undo notice to the top safe area after the dialog closes. Other notices still avoid the focused control.
+- Automatic tours wait while Customize or Settings is open. The preview sample and hidden tour layers pass taps through.
