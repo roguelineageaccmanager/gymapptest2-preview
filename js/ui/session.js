@@ -415,6 +415,7 @@ function setLabel(e, r) {
 function setRow(e, r, w, reps, done, warmup = false, data = {}) {
   const body = bodyLoadMode(e.name);
   const noLoad = body === 'band' || isTimedCardioExercise(e.name) && isSecondsTarget(e.target);
+  const pickWeight = !noLoad && !s.preview && state.settings.weightPicker === true;
   const label = (warmup ? 'W' : '') + (data?.setup?.side ? data.setup.side + (Math.floor(r/2)+1) : setLabel(e,r));
   const setup = data?.setup || (!warmup && !s.existing && (e.attachment || e.grip)
     ? {attachment:e.attachment || '', grip:e.grip || 'default', unilateral:!!e.unilateral,...(e.unilateral ? {side:r%2?'R':'L'} : {})}
@@ -423,7 +424,9 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
   const clock = data?.clock;
   return html`<tr data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.manualWeight ? html` data-manual-weight="1"` : ''}${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
     <td>${s.preview ? html`<span class="set-label">${label}</span>` : html`<button type="button" class="set-label set-adjust" data-adjust-set aria-label="Adjust set ${label}">${label}</button>`}<span class="set-round-number" aria-hidden="true" hidden></span></td>
-    <td><input class="w" type="number" inputmode="decimal" enterkeyhint="next" step="any" min="0" value="${w}" placeholder="${noLoad ? '–' : 'kg'}" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(e)}"${noLoad ? ' readonly' : ''}>${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
+    <td><input class="w" type="number" inputmode="decimal" enterkeyhint="next" step="any" min="0" value="${w}" placeholder="${noLoad ? '–' : 'kg'}" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(e)}"${noLoad ? ' readonly' : ''}${pickWeight ? ' hidden' : ''}>
+    ${pickWeight ? html`<button type="button" class="weight-pick" data-pick-weight aria-haspopup="dialog"><span class="sr-only">Pick weight for ${label}, </span><span data-weight-value>${w === '' ? 'kg' : w}</span></button>` : ''}
+    ${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
     <td><input class="r" type="number" inputmode="numeric" enterkeyhint="next" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
     ${!warmup && !s.preview && (!s.retro || s.test) && isSecondsTarget(e.target) ? html`<div class="hold-clock" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
       <output>${fmtClock(Math.floor(timerElapsed(clock)/1000))}</output><button type="button" data-clock-toggle>${clock?.since ? 'Pause' : clock?.elapsed ? 'Resume' : 'Start'}</button><button type="button" data-clock-reset>Reset</button></div>` : ''}</td>
@@ -608,6 +611,78 @@ async function adjustSet(button) {
     input.dispatchEvent(new Event('input',{bubbles:true}));
     input.dispatchEvent(new Event('change',{bubbles:true}));
   });
+}
+
+function paintWeightValue(input) {
+  const display = input.parentElement.querySelector('[data-weight-value]');
+  if (display) display.textContent = input.value || 'kg';
+}
+
+async function pickSetWeight(button) {
+  const session = s, row = button.closest('tr'), input = row.querySelector('.w');
+  if (!session || session.preview || input.readOnly) return;
+  const exercise = session.exercises[Number(row.closest('.ex-card').dataset.index)];
+  const weight = Number(input.value) || 0;
+  const step = Math.max(0.25, state.settings.weightStep || 0.5);
+  const low = Math.max(0, Math.floor((weight - 40) / step) * step);
+  const high = Math.max(100, weight + 40);
+  const options = Array.from({length:Math.floor((high - low) / step) + 1}, (_,i)=>Math.round((low + i * step) * 1000) / 1000);
+  if (!options.includes(weight)) options.push(weight);
+  options.sort((a,b)=>a-b);
+  let selected = options.indexOf(weight);
+  const optionId = 'weight-' + newSessionId();
+  const value = await openSheet({
+    title:'Pick weight', subtitle:exerciseDisplayName(exercise.name) + ' · ' + kgLabel(exercise), className:'weight-picker-sheet',
+    body:html`<div class="weight-wheel" role="listbox" aria-label="${kgLabel(exercise)}" tabindex="0">
+      ${options.map((option,i)=>html`<div id="${optionId}-${i}" role="option" aria-selected="${i===selected?'true':'false'}" data-weight-option="${i}">${option}</div>`)}
+    </div>
+    <button class="link-btn weight-picker-exact" type="button" data-weight-exact>Type exact weight</button>
+    <label class="field" data-weight-manual hidden><span>Exact weight</span><input class="input" type="number" min="0" step="any" inputmode="decimal"></label>`,
+    actions:[{label:'Apply',tone:'primary',onClick:(close,sheet)=>{
+      const manual = sheet.querySelector('[data-weight-manual]');
+      if (manual.hidden) { close(String(options[selected])); return; }
+      const exact = manual.querySelector('input');
+      if (exact.value !== '' && exact.validity.valid) close(exact.value);
+      else { sheet.querySelector('.form-status').textContent = 'Enter a valid weight.'; exact.focus(); }
+    }},{label:'Cancel'}],
+    onMount(sheet) {
+      const wheel = sheet.querySelector('.weight-wheel');
+      const optionHeight = wheel.firstElementChild.offsetHeight;
+      const choose = index => {
+        wheel.children[selected].setAttribute('aria-selected','false');
+        selected = Math.min(options.length - 1,Math.max(0,index));
+        const option = wheel.children[selected];
+        option.setAttribute('aria-selected','true');
+        wheel.setAttribute('aria-activedescendant',option.id);
+      };
+      const center = index => { choose(index); wheel.scrollTop = selected * optionHeight; };
+      center(selected);
+      wheel.addEventListener('scroll',()=>choose(Math.round(wheel.scrollTop / optionHeight)),{passive:true});
+      wheel.addEventListener('click',event=>{
+        const option = event.target.closest('[data-weight-option]');
+        if (option) center(Number(option.dataset.weightOption));
+      });
+      wheel.addEventListener('keydown',event=>{
+        const movement = { ArrowUp:-1, ArrowDown:1, PageUp:-5, PageDown:5 };
+        if (!Object.hasOwn(movement,event.key)) return;
+        event.preventDefault();
+        center(selected + movement[event.key]);
+      });
+      sheet.querySelector('[data-weight-exact]').onclick = event => {
+        wheel.hidden = true;
+        event.currentTarget.hidden = true;
+        const manual = sheet.querySelector('[data-weight-manual]');
+        manual.hidden = false;
+        const exact = manual.querySelector('input');
+        exact.value = options[selected];
+        exact.focus();
+      };
+    },
+  });
+  if (value === null || s !== session || !input.isConnected || input.value === value) return;
+  input.value = value;
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  input.dispatchEvent(new Event('change',{bubbles:true}));
 }
 
 function labelSetRounds(rows, exercise, sets, warmup = false) {
@@ -1214,7 +1289,8 @@ export function initSession() {
   const list = $('sessionList');
   on(list,'click','[data-adjust-set]',(_,button)=>void adjustSet(button));
   holdClocks = list.getElementsByClassName('hold-clock');
-  const setField = '.set-row :is(.w,.r):not([readonly],:disabled)';
+  on(list,'click','[data-pick-weight]',(_,button)=>void pickSetWeight(button));
+  const setField = '.set-row :is(.w,.r):not([readonly],:disabled,[hidden])';
   const nextSetField = (field) => {
     const row = field.closest('.set-row');
     const fields = [...list.querySelectorAll(setField)];
@@ -1407,6 +1483,7 @@ export function initSession() {
     const source = rows[i], target = rows[Number(button.dataset.matchTarget)];
     if (!source?.querySelector('.d').checked || !target || target.querySelector('.d').checked) return;
     for (const field of ['.w', '.r']) target.querySelector(field).value = source.querySelector(field).value;
+    paintWeightValue(target.querySelector('.w'));
     const checkbox = target.querySelector('.d');
     checkbox.focus({preventScroll:true});
     checkbox.click();
@@ -1482,6 +1559,7 @@ export function initSession() {
     const card = e.target.closest('.ex-card');
     if (!card) return;
     const ex = s.exercises[+card.dataset.index];
+    if (e.target.matches('.w')) paintWeightValue(e.target);
     if (!s.retro && !s.preview && e.target.matches('.warmup-sets tr[data-auto="1"] :is(.w,.r)')) {
       const row=e.target.closest('tr'), side=ex.unilateral ? (row.sectionRowIndex%2 ? 'R':'L') : '';
       const key=warmupPreferenceKey(ex,side), pref=read(key,{});
@@ -1505,7 +1583,9 @@ export function initSession() {
         for (const auto of card.querySelectorAll('.warmup-sets tr[data-auto="1"]:not([data-manual-weight])')) {
           if (auto.querySelector('.d').checked) continue;
           const plan = warmupSuggestion(ex,profile,auto.sectionRowIndex,working);
-          auto.querySelector('.w').value = plan.w;
+          const input = auto.querySelector('.w');
+          input.value = plan.w;
+          paintWeightValue(input);
           if (plan.load) auto.dataset.load = plan.load; else delete auto.dataset.load;
           if (plan.from) auto.dataset.from = plan.from; else delete auto.dataset.from;
           const hint = auto.querySelector('.wu-load');

@@ -26,8 +26,8 @@ const lift = (name, sets, opts) => ({name, target:'8–12 reps', sets, ...opts})
 const logs = (...exercises) => ({[date]: [{day:'Test', id:'workout', time:date + 'T12:00:00Z', exercises}]});
 
 it('applies account training defaults without suggesting an increase for missing sets', () => {
-  const prefs = editPreferences({}, {autoWarmup:true,warmupEveryLift:true,progressIncreaseKg:1.25,deloadWeek:true}, 10);
-  expect(mergePreferences({}, prefs).values).toMatchObject({warmupEveryLift:true,progressIncreaseKg:1.25,deloadWeek:true});
+  const prefs = editPreferences({}, {autoWarmup:true,warmupEveryLift:true,progressIncreaseKg:1.25,deloadWeek:true,weightPicker:true}, 10);
+  expect(mergePreferences({}, prefs).values).toMatchObject({warmupEveryLift:true,progressIncreaseKg:1.25,deloadWeek:true,weightPicker:true});
   const exercise = {name:'Incline Dumbbell Curl',unilateral:true,sets:4,target:'8–12 reps',progressKg:2.5};
   const pair = [row(12,12),row(12,12)];
   expect(progressionHint(exercise,pair,1.25)).toMatchObject({ready:false,next:12});

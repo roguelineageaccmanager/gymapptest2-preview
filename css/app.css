@@ -4612,3 +4612,17 @@ html:root[data-no-backgrounds] body :is(
 .exercise-note-sheet textarea { width: 100%; min-height: 106px; padding: 10px; resize: vertical; font-size: 16px; }
 .exercise-note-sheet .sheet-body p { margin-block: 5px 0; }
 .ex-load-hint { margin: 0 0 6px; font-size: 12px; color: var(--accent-text, var(--text)); }
+.sets .weight-pick { width: 100%; min-height: 50px; border: 0; border-radius: 12px; background: transparent; color: var(--text); font: 800 18px var(--display); cursor: pointer; }
+.weight-pick:focus-visible { outline: 1px solid var(--accent); }
+.weight-picker-sheet .weight-wheel {
+  box-sizing: border-box;
+  height: 210px; padding-block: 84px; overflow-y: auto; overscroll-behavior: contain;
+  scroll-snap-type: y mandatory; touch-action: pan-y; scrollbar-width: thin;
+}
+.weight-wheel [role=option] {
+  display: grid; place-items: center; height: 42px; scroll-snap-align: center;
+  border-radius: var(--r-md); color: var(--muted); font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.weight-wheel [aria-selected=true] { color: var(--text); font-weight: 800; border: 1px solid var(--line); }
+.weight-picker-exact { min-height: 44px; margin-inline: auto; display: block; }
+.weight-picker-exact[hidden], .weight-picker-sheet [data-weight-manual][hidden] { display: none; }
