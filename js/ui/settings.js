@@ -24,7 +24,7 @@ import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
 import { APP_VERSION } from '../version.js';
 import { PRESETS, sanitizeTheme, themeColors, inkFor } from '../domain/theme.js';
-import { applyTheme, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces, glassWithoutBackgrounds } from './theme.js';
+import { applyTheme, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces } from './theme.js';
 import { storeUpdateLink, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
@@ -301,7 +301,6 @@ function appearanceCard() {
     ]],
   ];
 
-  const clearGlass = glassWithoutBackgrounds(state.settings);
   const pick = (attrs, label, value) => html`<label class="color-pick"><input type="color"${raw(attrs)} value="${value}"><span>${label}</span><code class="color-hex" aria-hidden="true">${value.toUpperCase()}</code></label>`;
   const toggle = (attrs, label, on) => html`<label class="toggle"><input type="checkbox"${raw(attrs)}${on ? raw(' checked') : ''}><span>${label}</span></label>`;
   const slider = (key, label, fallback) => html`<label class="field nav-opacity-control"><span>${label} <output>${state.settings[key] ?? fallback}%</output></span><input type="range" min="0" max="100" data-alpha="${key}" value="${state.settings[key] ?? fallback}" aria-label="${label}"></label>`;
@@ -320,7 +319,7 @@ function appearanceCard() {
   const backgroundPanel = html`${customizeGroup('glass', 'Glass, outlines and stars', 'See-through cards over your wallpaper.', html`
       ${toggle(' data-glass-surfaces', 'Glass surfaces', usesGlassSurfaces(state.settings))}
       ${toggle(' data-wallpaper-toggle="clearBackgrounds"', 'Clear interface backgrounds', state.settings.clearBackgrounds)}
-      ${clearGlass ? toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', state.settings.keepOutlines === true) : ''}
+      ${toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', state.settings.keepOutlines === true)}
       ${state.settings.clearBackgrounds ? toggle(' data-wallpaper-toggle="starBackground"', 'Animated stars', state.settings.starBackground === true)
         : html`<p class="hint customize-unlock">Turn on Clear interface backgrounds to use stars.</p>`}`)}
     ${customizeGroup('wallpaper', 'Wallpaper', 'A color gradient behind every page.', html`
@@ -678,7 +677,7 @@ export function initSettings() {
     }
     saveSettings();
     applyTheme();
-    renderSettings(); // shows or hides Keep outlines and Animated stars
+    renderSettings();
   });
   on(page, 'change', '[data-nav-glass]', (event, input) => {
     state.settings.navGlass = input.checked;

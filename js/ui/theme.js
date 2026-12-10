@@ -15,7 +15,6 @@ export function currentTheme(settings = state.settings) {
 }
 
 export const usesGlassSurfaces = settings => settings.glassSurfaces ?? (settings.wallpaperGlass === true);
-export const glassWithoutBackgrounds = settings => usesGlassSurfaces(settings) && settings.clearBackgrounds === true;
 
 export function applyTheme(appearance = state.settings) {
   const t = currentTheme(appearance);
@@ -34,9 +33,7 @@ export function applyTheme(appearance = state.settings) {
   root.toggleAttribute('data-glass-surfaces', glass);
   root.toggleAttribute('data-clear-badges', settings.clearBadgeBackgrounds !== false);
   root.toggleAttribute('data-no-backgrounds', settings.clearBackgrounds === true);
-  // Experimental extras for glass surfaces without backgrounds.
-  const clearGlass = glassWithoutBackgrounds(settings);
-  root.toggleAttribute('data-keep-outlines', clearGlass && settings.keepOutlines === true);
+  root.toggleAttribute('data-keep-outlines', settings.keepOutlines === true);
   root.toggleAttribute('data-star-background', settings.clearBackgrounds === true && settings.starBackground === true);
   root.style.setProperty('--calendar-outline', (settings.calendarOutline ?? 65) + '%');
   root.toggleAttribute('data-wallpaper', settings.wallpaperGlass ?? glass);

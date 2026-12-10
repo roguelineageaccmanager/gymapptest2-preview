@@ -1368,3 +1368,8 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 - Matched the Add food screens with a shared Back button, form panels and primary action styling. Barcode lookup, scanner controls and editable nutrition values use the same appearance tokens.
 - Fixed Add friend and other primary member-profile actions in clear themes, including when outlines are disabled.
+
+## 5.4.10 appearance update
+
+- Animated stars work on clear backgrounds with Glass surfaces off. Keep outlines is available in every surface style. Both switches persist through reload.
+- Active primary actions retain their selected fill and text colors in clear mode, including Start workout. Clear dialogs use the chosen page color.

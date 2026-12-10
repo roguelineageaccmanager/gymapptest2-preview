@@ -3753,9 +3753,12 @@ html:root .food-camera-controls .food-camera-torch[hidden] { display: none; }
 :root[data-keep-outlines] :is([data-key="appearance"], :is([data-key="appearance"], .customize-panel) > .theme-section):not(:focus-visible) {
   outline: 0;
 }
-/* Primary actions lose their filled accent; keep their label readable. */
-:root[data-keep-outlines] .btn-primary,
-html:root[data-keep-outlines] :is(#page-today .ready-start, #diet-panel .meal-add) { color: var(--text); }
+/* Primary actions keep their selected fill and ink together in clear mode. */
+html:root[data-no-backgrounds] body .btn.btn-primary:not(:disabled) {
+  background-color: var(--selected-bg, var(--accent)) !important;
+  color: var(--selected-ink, var(--accent-ink));
+}
+html:root[data-no-backgrounds] #diet-panel .meal-add { color: var(--text); }
 
 /* Animated stars: two fixed dot layers behind the page, twinkling with
    opacity only (composited, no repaint). Static with reduced motion. */
@@ -3858,7 +3861,7 @@ html:root [data-key="appearance"] .theme-tile { min-width: 0; overflow: hidden; 
 }
 /* The appearance preview shows the clear look: no solid screen behind it, so the
    stars and wallpaper show through like on the real pages. Pinned, it blurs what scrolls under it. */
-:root:is([data-keep-outlines], [data-star-background]) .appearance-preview .preview-screen { background: transparent; }
+:root[data-no-backgrounds]:not([data-wallpaper]):is([data-keep-outlines], [data-star-background]) .appearance-preview .preview-screen { background: transparent; }
 :root:is([data-keep-outlines], [data-star-background]) .appearance-preview { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 :root[data-keep-outlines] .appearance-preview:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 
@@ -4041,7 +4044,7 @@ html:has(.coach) body::before, html:has(.coach) body::after { animation-play-sta
 :root[data-keep-outlines] .coach-card .btn:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; background: transparent; color: var(--text); }
 html:root[data-no-backgrounds] #session .session-footer { background: color-mix(in srgb, var(--bg) 45%, transparent) !important; border-color: transparent; box-shadow: none !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 html:root[data-no-backgrounds]:not([data-keep-outlines]) #session #sessionMain { background: var(--selected-bg, var(--accent)) !important; color: var(--selected-ink, var(--accent-ink, #fff)) !important; }
-html:root[data-keep-outlines] #session #sessionMain { background: transparent !important; color: var(--text) !important; outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+html:root[data-no-backgrounds][data-keep-outlines] #session #sessionMain { background: transparent !important; color: var(--text) !important; outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 :root[data-no-backgrounds] .warmup-sets tbody td { background: color-mix(in srgb, var(--text) 4%, transparent); }
 /* Workout screen follows the clear look: the page background (or wallpaper) without the
    accent glow. One composited layer moves without live blur or twinkling. */
@@ -4218,7 +4221,8 @@ html:root .member-profile .profile-stats { display: grid; grid-template-columns:
 html:root .member-profile .profile-stats > div { padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--text) 5%, transparent); }
 html:root .member-profile .profile-stats dt { font-size: 11px; color: var(--muted); }
 html:root .member-profile .profile-stats dd { margin: 2px 0 0; font-weight: 800; font-size: 16px; }
-:root[data-keep-outlines] .member-profile .profile-stats > div { outline: 1px solid var(--keep-outline); outline-offset: -1px; background: transparent; }
+:root[data-keep-outlines] .member-profile .profile-stats > div { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
+:root[data-no-backgrounds][data-keep-outlines] .member-profile .profile-stats > div { background: transparent; }
 .member-profile .cal-cell:not(.ranked) { border-color: color-mix(in srgb, var(--text) 9%, transparent); }
 html:root .member-profile .seg-tabs > .segmented button:is([aria-selected="true"], [aria-pressed="true"], .on, .active) { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #fff)); }
 /* Stars through glass (Dec 2026): with the star field on, frosted surfaces are thinner and

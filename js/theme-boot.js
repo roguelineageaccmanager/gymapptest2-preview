@@ -9,7 +9,7 @@
     var clear = settings.clearBackgrounds === true;
     root.toggleAttribute('data-glass-surfaces', glass);
     root.toggleAttribute('data-no-backgrounds', clear);
-    root.toggleAttribute('data-keep-outlines', glass && clear && settings.keepOutlines === true);
+    root.toggleAttribute('data-keep-outlines', settings.keepOutlines === true);
     root.toggleAttribute('data-star-background', clear && settings.starBackground === true);
     try {
       root.toggleAttribute('data-full-visual-effects', JSON.parse(localStorage.getItem('gymFullVisualEffects') || 'true') === true);
