@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refresh Gym Tracker Preview</title>
+  <style>
+    html { color-scheme: light dark; font: 16px system-ui, sans-serif; }
+    main { max-width: 24rem; margin: 14vh auto; padding: 1rem; }
+    button { font: inherit; margin-block: .5rem; min-height: 44px; padding-inline: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Refresh Preview</h1>
+    <p role="status">Checking for the latest preview build…</p>
+    <button type="button" hidden>Try again</button>
+  </main>
+  <script type="module">
+    import { refreshPreviewWorker } from './js/preview-refresh.js';
+
+    const status = document.querySelector('[role=status]');
+    const retry = document.querySelector('button');
+    async function refresh() {
+      retry.hidden = true;
+      status.textContent = 'Checking for the latest preview build…';
+      try {
+        await refreshPreviewWorker();
+        location.replace('./phone.html');
+      } catch {
+        status.textContent = 'Preview couldn’t refresh. Check your connection and try again.';
+        retry.hidden = false;
+      }
+    }
+    retry.addEventListener('click', refresh);
+    void refresh();
+  </script>
+</body>
+</html>

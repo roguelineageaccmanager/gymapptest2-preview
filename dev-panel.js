@@ -20,6 +20,7 @@ import { pickWorkoutExercise } from './js/ui/exercise-picker.js';
 import { exerciseDisplayName } from './js/domain/exercises.js';
 import { segTabs } from './js/ui/seg-tabs.js';
 import { APP_VERSION } from './js/version.js';
+import { refreshPreviewWorker } from './js/preview-refresh.js';
 import { LATEST_UPDATE_NOTES } from './js/ui/patch-notes.js';
 import { applyTheme, fullVisualEffects, setVisualEffects } from './js/ui/theme.js';
 
@@ -162,7 +163,10 @@ const ACTIONS = {
   calendar: () => openStatsCalendar(),
   profileCalendar: profileCalendarSample,
   crowd: crowdedFriends,
-  reload: () => location.reload(),
+  async reload() {
+    try { await refreshPreviewWorker(); location.reload(); }
+    catch { toast('Could not reload Preview. Try again when online.', {tone:'error'}); }
+  },
   meal() { go('diet'); void chooseFoodMethod('Breakfast'); },
   rankCalculator: () => openRankCalculator(),
   async exerciseLibrary() {
