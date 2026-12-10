@@ -317,7 +317,7 @@ function appearanceCard() {
     ${sharedThemesPanel()}`;
 
   const appearanceSelect = (key, label) => html`<label class="field"><span>${label}</span>
-    <select class="input" data-appearance-choice="${key}">${Object.entries(APPEARANCE_CHOICES[key]).map(([value, name]) =>
+    <select class="input" data-appearance-choice="${key}" aria-label="${label}">${Object.entries(APPEARANCE_CHOICES[key]).map(([value, name]) =>
       html`<option value="${value}"${(state.settings[key] ?? Object.keys(APPEARANCE_CHOICES[key])[0]) === value ? raw(' selected') : ''}>${name}</option>`)}</select>
   </label>`;
   const gradient = state.settings.wallpaperGlass ?? usesGlassSurfaces(state.settings);
