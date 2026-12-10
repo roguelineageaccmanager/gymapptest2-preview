@@ -25,6 +25,18 @@ export function isNativeApp() {
   return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 }
 
+export function nativeCameraAvailable() {
+  return isNativeApp() && window.Capacitor.isPluginAvailable?.('ProgressPhoto');
+}
+
+export async function takeNativePhoto() {
+  const { dataUrl } = await plugin('ProgressPhoto').takePicture();
+  if (typeof dataUrl !== 'string' || dataUrl.length > 14 * 1024 * 1024 ||
+      !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(dataUrl)) throw Error('Invalid camera picture');
+  const bytes = Uint8Array.from(atob(dataUrl.slice('data:image/jpeg;base64,'.length)), char => char.charCodeAt(0));
+  return new File([bytes], 'camera.jpg', { type: 'image/jpeg' });
+}
+
 // One update banner above every page; tapping it opens the install section.
 let offer = null;
 /** The update on offer: { title, action, apply, reinstall }, or null. */

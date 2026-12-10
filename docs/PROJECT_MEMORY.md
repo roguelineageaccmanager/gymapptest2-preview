@@ -1373,3 +1373,8 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 - Animated stars work on clear backgrounds with Glass surfaces off. Keep outlines is available in every surface style. Both switches persist through reload.
 - Active primary actions retain their selected fill and text colors in clear mode, including Start workout. Clear dialogs use the chosen page color.
+
+## 5.4.11 dialog transitions
+
+- A single static dim layer stays behind dialogs, including Add food → Favorite foods. It stays in place while a slow history transition replaces a sheet. The sheet panels keep their regular motion and focus behavior.
+- Meals capture uses the Android system camera, and the browser camera stays open on same-account sync events. Gemini offers both capture and photo selection.

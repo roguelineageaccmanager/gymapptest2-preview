@@ -72,7 +72,8 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
       const resolveValue = () => resolve(value === undefined ? null : value);
       // Cancelling does not change layout. Release the chooser without waiting,
       // so a focused trigger can be used again during history traversal.
-      const resolveClosed = () => settleHistory && value != null ? Promise.resolve(historyClosed).then(resolveValue) : resolveValue();
+      const waitForHistory = settleHistory && value != null;
+      const resolveClosed = () => waitForHistory ? Promise.resolve(historyClosed).then(resolveValue) : resolveValue();
       backdrop.classList.remove('open');
       backdrop.classList.add('closing');
       // The exit animation is visual only; dismissed choices must stop being
@@ -80,7 +81,9 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
       backdrop.inert = true;
       backdrop.setAttribute('aria-hidden', 'true');
       updateToastReach();
-      setTimeout(() => {
+      setTimeout(async () => {
+        // Keep the shared dim layer through a slow WebView history transition.
+        if (waitForHistory) await historyClosed;
         backdrop.remove();
         if (!root.querySelector('.sheet-backdrop')) document.documentElement.classList.remove('sheet-open');
       }, 180);

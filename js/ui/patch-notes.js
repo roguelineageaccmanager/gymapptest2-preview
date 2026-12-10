@@ -3,6 +3,11 @@ import { openSheet } from './sheet.js';
 import { openWhatsNew } from './tutorial.js';
 
 export const LATEST_UPDATE_NOTES = [
+  'Fixed a flash when switching between dialogs.',
+  'Fixed Meals camera interruptions and added Take photo to Gemini.',
+];
+
+const appearanceNotes = [
   'Animated stars work with Clear interface backgrounds.',
   'Keep outlines works with any surface style.',
   'Fixed Start workout contrast in clear themes.',
@@ -15,7 +20,8 @@ const previousUpdateNotes = [
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.4.10</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <section class="release-notes"><h3>v5.4.11</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <details class="release-notes"><summary>v5.4.10</summary><ul>${appearanceNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.4.9</summary><ul>${previousUpdateNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.4.8</summary><ul>
       <li>Bigger Gemini chat and cleaner meal estimates.</li>

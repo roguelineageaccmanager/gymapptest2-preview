@@ -968,9 +968,10 @@ body[data-page="settings"] .active-bar { bottom: calc(14px + var(--safe-b)); }
 .toast-action { flex-shrink: 0; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--field-bg, var(--surface-2)); color: var(--text); font: inherit; font-weight: 800; }
 
 /* ---------- sheets ---------- */
-.sheet-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; overflow: clip; padding: max(14px, var(--safe-t), var(--safe-b)) var(--float-gutter); background: rgba(0, 0, 0, .66); transition: background .18s; }
-.sheet-backdrop.open { background: rgba(0, 0, 0, .66); }
-.sheet-backdrop.closing { background: rgba(0, 0, 0, 0); }
+/* A single dim layer stays in place while dialogs open, close or replace one another. */
+#sheetRoot::before { content: ''; position: fixed; inset: 0; z-index: 69; pointer-events: none; background-color: rgb(0 0 0 / 72%); opacity: 0; transition: opacity .12s ease; }
+.sheet-open #sheetRoot::before { opacity: 1; }
+.sheet-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; overflow: clip; padding: max(14px, var(--safe-t), var(--safe-b)) var(--float-gutter); }
 .sheet { width: 100%; max-width: 560px; max-height: min(88dvh, 100%); min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 0 clamp(12px, 4vw, 20px) 14px; box-shadow: 0 12px 44px #0005; opacity: 0; transform: scale(.985); transition: opacity .16s ease, transform .18s var(--ease); outline: none; }
 .sheet-backdrop.open .sheet { opacity: 1; transform: none; }
 /* A keyboard resize can arrive during the entrance translation. Finish it
@@ -1894,9 +1895,6 @@ html:root[data-keep-outlines] .exercise-library-row:not(:focus-visible) { outlin
   :root[data-glass-surfaces] :is(.sheet, .session-footer, .toast, .active-btn) {
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-  }
-  :root[data-glass-surfaces] .sheet-backdrop:not(.closing) {
-    background-color: rgb(0 0 0 / 32%);
   }
   :root[data-glass-surfaces] .sheet {
     background-color: color-mix(in srgb, var(--surface) 87%, transparent);
@@ -3727,7 +3725,7 @@ html:root .food-camera-frame .food-camera-preview[hidden] { display: none; }
 .food-camera-shutter span { width: 58px; height: 58px; border-radius: 50%; background: var(--text); transition: transform .12s var(--ease); }
 .food-camera-shutter:active span { transform: scale(.9); }
 .food-camera-shutter:disabled { opacity: .4; }
-html:root .food-camera-controls .food-camera-torch[hidden] { display: none; }
+html:root .food-camera-controls .food-camera-torch[hidden], .food-camera-sheet [data-camera-device][hidden] { display: none; }
 /* Outline theme experiment (Dec 2026) */
 /* Glass surfaces + clear backgrounds only (theme.js sets the attributes).
    --line is transparent in this app, so the outline is a faint mix of the
@@ -3806,15 +3804,6 @@ html:root[data-no-backgrounds] #diet-panel .meal-add { color: var(--text); }
 @keyframes star-twinkle {
   from { opacity: var(--twinkle-low, .12); }
   to { opacity: var(--twinkle-high, .75); }
-}
-
-/* Open sheets blur the page behind them instead of only darkening it. */
-@media not (prefers-reduced-transparency: reduce) {
-  :root:is([data-keep-outlines], [data-star-background]) .sheet-backdrop:not(.closing) {
-    background-color: rgb(0 0 0 / 30%);
-    -webkit-backdrop-filter: blur(9px);
-    backdrop-filter: blur(9px);
-  }
 }
 
 /* Falling stars: each layer is one tile taller than the screen and slides down by
@@ -4293,8 +4282,6 @@ html:root[data-star-background] .sheet::before { opacity: .65; }
 }
 /* Performance (5.3): no live blur over moving stars. A blur over an animated
    background is redrawn every frame, which made sheets and the Stats tab lag on phones. */
-html:root body .sheet-backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: transparent !important; }
-html:root body .sheet-backdrop.open:not(.closing) { background-color: rgba(0, 0, 0, .72) !important; }
 html:root body .sheet-backdrop .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html:root[data-no-backgrounds] body .sheet-backdrop .sheet { background: var(--page-bg, var(--bg)) !important; }
 /* The page's stars stop while a sheet covers it; the sheet has its own. */

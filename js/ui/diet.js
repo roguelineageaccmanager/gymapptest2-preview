@@ -15,6 +15,7 @@ import { openSheet } from './sheet.js';
 import { newSessionId } from '../domain/logs.js';
 import { analyzeFood, talkToGemini, foodVisionReady, foodVisionStatus } from '../cloud/food-vision.js';
 import { scheduleChecklistReminder } from '../workout-notification.js';
+import { nativeCameraAvailable, takeNativePhoto } from '../native.js';
 
 const meals = ['Breakfast','Lunch','Dinner','Snacks'];
 const nutrients = [['kcal','Energy','kcal'],['protein','Protein','g'],['carbs','Carbs','g'],['fat','Fat','g']];
@@ -82,6 +83,20 @@ function mealDiary(entries,date) {
   });
 }
 async function takeFoodPhoto(mode) {
+  const owner = key();
+  if (nativeCameraAvailable()) {
+    try {
+      const photo = await takeNativePhoto();
+      return key() === owner ? photo : null;
+    } catch (error) {
+      if (key() === owner && !/cancel/i.test(error?.message || '')) {
+        toast(/permission/i.test(error?.message || '')
+          ? 'Allow Camera access in Android Settings, or choose a saved photo.'
+          : 'Could not open the camera. Choose a saved photo instead.', { tone: 'error' });
+      }
+      return null;
+    }
+  }
   const lifecycle = new AbortController();
   const { signal } = lifecycle;
   let stream;
@@ -97,16 +112,22 @@ async function takeFoodPhoto(mode) {
       body: html`<div class="food-camera-frame ${mode === 'barcode' ? 'barcode' : mode === 'label' ? 'label' : 'meal'}"><video class="food-camera-preview" aria-label="Camera preview" autoplay muted playsinline hidden></video><span class="food-camera-guide" aria-hidden="true"></span></div>
         <p data-camera-status class="muted small food-camera-status" role="status">Opening camera…</p>
         <input type="file" accept="image/*" data-camera-file hidden>
+        <input type="file" accept="image/*" capture="environment" data-camera-device-file hidden>
+        <button type="button" class="btn btn-soft btn-block" data-camera-device hidden>Open device camera</button>
         <div class="food-camera-controls"><button type="button" class="icon-btn food-camera-torch" data-camera-torch aria-label="Flashlight" aria-pressed="false" hidden>${icons.bolt}</button>
           <button type="button" class="food-camera-shutter" data-capture-food aria-label="Take photo" disabled><span aria-hidden="true"></span></button><span class="food-camera-spacer" aria-hidden="true"></span></div>`,
       actions: [{label:'Choose photo',tone:'secondary',onClick:(_,sheet)=>sheet.querySelector('[data-camera-file]').click()},
         {label:'Cancel',tone:'ghost'}],
       onMount(sheet, close) {
-        const fileInput = sheet.querySelector('[data-camera-file]');
-        fileInput.addEventListener('change', () => {
-          const photo = fileInput.files[0];
-          if (photo) { stop(); close(photo); }
-        });
+        const useFile = event => {
+          const photo = event.currentTarget.files[0];
+          if (photo && key() === owner) { stop(); close(photo); }
+        };
+        sheet.querySelector('[data-camera-file]').addEventListener('change', useFile);
+        const deviceFile = sheet.querySelector('[data-camera-device-file]');
+        const deviceButton = sheet.querySelector('[data-camera-device]');
+        deviceFile.addEventListener('change', useFile);
+        deviceButton.addEventListener('click', () => deviceFile.click());
         const video = sheet.querySelector('video');
         const status = sheet.querySelector('[data-camera-status]');
         const shutter = sheet.querySelector('[data-capture-food]');
@@ -124,7 +145,9 @@ async function takeFoodPhoto(mode) {
         };
         const isOpen = () => !signal.aborted && !sheet.closest('.sheet-backdrop')?.inert;
         const closeCamera = () => { stop(); close(); };
-        stopWatchingAccount = listen('gym:account', closeCamera);
+        stopWatchingAccount = listen('gym:account', () => {
+          if (key() !== owner) closeCamera();
+        });
         document.addEventListener('visibilitychange', () => {
           if (document.hidden && stream) closeCamera();
         }, { signal });
@@ -171,7 +194,10 @@ async function takeFoodPhoto(mode) {
             shutter.disabled = false;
           } catch {
             stop();
-            if (isOpen()) status.textContent = 'Camera unavailable. Choose a photo from your device.';
+            if (isOpen()) {
+              status.textContent = 'Camera preview unavailable. Open your device camera or choose a saved photo.';
+              deviceButton.hidden = false;
+            }
           }
         }
         void startCamera();
@@ -498,16 +524,25 @@ function mountMealChat(sheet, list, owner, signal) {
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); void sendTurn(); }
   });
   on(sheet,'click','[data-chat-send]',sendTurn);
-  on(sheet,'click','[data-chat-pick-photo]',() => fileInput.click());
-  on(sheet,'click','[data-chat-remove-photo]',() => { choosePhoto(); updateActions(); });
-  fileInput.addEventListener('change', () => {
-    const next = fileInput.files[0];
-    fileInput.value = '';
-    if (!next) return;
+  const addPhoto = next => {
+    if (!next || signal.aborted || owner !== key() || pending) return;
     if (next.size > 12*1024*1024) { showStatus('Choose an image smaller than 12 MB.'); return; }
     choosePhoto(next);
     showStatus('');
     updateActions();
+  };
+  on(sheet, 'click', '[data-chat-pick-photo]', async () => {
+    const source = await openSheet({ title: 'Add photo', settleHistory: true, actions: [
+      { label: 'Take photo', tone: 'primary', value: 'camera' },
+      { label: 'Choose photo', onClick: close => { close(); fileInput.click(); } },
+    ] });
+    if (source === 'camera' && !signal.aborted && owner === key()) addPhoto(await takeFoodPhoto('meal'));
+  });
+  on(sheet,'click','[data-chat-remove-photo]',() => { choosePhoto(); updateActions(); });
+  fileInput.addEventListener('change', () => {
+    const next = fileInput.files[0];
+    fileInput.value = '';
+    addPhoto(next);
   });
   on(sheet,'click','[data-extra-food]',() => {
     appendContent(list,foodFields({},true));

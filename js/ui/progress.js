@@ -13,7 +13,7 @@ import { openSheet, confirmDialog, markBusy } from './sheet.js';
 import { pickEmoji } from './emoji-picker.js';
 import { openProgressComments } from './progress-comments.js';
 import { icons } from './icons.js';
-import { isNativeApp } from '../native.js';
+import { nativeCameraAvailable, takeNativePhoto } from '../native.js';
 
 let reactions=[], reactionRevision=0;
 const reactionPending=new Set();
@@ -70,11 +70,6 @@ export async function loadProgress({ more = false, cached = false } = {}) {
   } catch (e) { if (account.user?.id === id && version === revision) error = e.message; }
   finally { if(account.user?.id===id && version===revision) {loading=false;repaint();if(queued){queued=false;loadProgress();}} }
 }
-function cameraFile(data) {
-  if (typeof data !== 'string' || data.length > 14 * 1024 * 1024 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(data)) throw new Error('Invalid camera picture');
-  const bytes = Uint8Array.from(atob(data.split(',')[1]), c => c.charCodeAt(0));
-  return new File([bytes], 'camera.jpg', { type: 'image/jpeg' });
-}
 async function addPicture() {
   const id = account.user?.id;
   if (!id || !account.ready) return;
@@ -111,12 +106,10 @@ async function addPicture() {
         file.onchange = () => apply(file.files[0]); capture.onchange = () => apply(capture.files[0]);
         sheet.querySelector('[data-progress-choose]').onclick = () => file.click();
         sheet.querySelector('[data-progress-camera]').onclick = async () => {
-          const c = window.Capacitor;
-          if (!isNativeApp() || !c.isPluginAvailable?.('ProgressPhoto')) { capture.click(); return; }
+          if (!nativeCameraAvailable()) { capture.click(); return; }
           try {
-            const camera = c.Plugins?.ProgressPhoto || c.registerPlugin('ProgressPhoto');
-            const result = await camera.takePicture();
-            if (!dismissed && account.user?.id === id) await apply(cameraFile(result.dataUrl));
+            const picture = await takeNativePhoto();
+            if (!dismissed && account.user?.id === id) await apply(picture);
           } catch (e) { if (!dismissed && account.user?.id === id && !/cancel/i.test(e.message)) sheet.querySelector('.form-error').textContent = 'Could not open the camera. Choose a picture instead.'; }
         };
       },
