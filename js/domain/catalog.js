@@ -346,7 +346,7 @@ const LIST = {
 };
 
 // Same rule as the original app: these names are trained one side at a time.
-export const UNILATERAL_PATTERN = /single[- ]arm|one[- ]arm|single[- ]leg|one[- ]leg|unilateral/i;
+export const UNILATERAL_PATTERN = /\b(?:(?:single|one|1)[- ](?:arm|leg)|unilateral)\b/i;
 const EXTRA_UNILATERAL = ['Bulgarian Split Squat', 'Concentration Curl', 'Reverse Chest Fly Machine'];
 
 export function looksUnilateral(name) {

@@ -17,7 +17,7 @@ export function sharedRankSnapshot(stats){
  const bySetup = new Map(stats.exercises.map(e => [rankSetupKey(e),e]));
  for (const entry of snapshot.exercises) {
    const lift = bySetup.get(rankSetupKey(entry));
-   const detail = {best:lift.best, rounds:lift.sets - (lift.pairedSets || 0),
+   const detail = {best:lift.best, rounds:lift.sets - (lift.pairedSets || 0) - (lift.unpairedSets || 0),
      scoringRound:lift.bestSet.round, session:(lift.confirmedRankSession || []).map(({round,w,r,paired,singleSide,side}) => ({round,w,r,paired,singleSide,side})),
      points:lift.points.slice(-60).map(({date,w,singleSide}) => ({date,w,singleSide}))};
    const bytes = size(detail) + 12;

@@ -1,4 +1,4 @@
-import { CATALOG } from './catalog.js';
+import { CATALOG, UNILATERAL_PATTERN } from './catalog.js';
 import { exerciseId, normalizedExerciseName } from './exercises.js';
 import { isTimedCardioExercise, measurement } from './measurement.js';
 
@@ -41,7 +41,8 @@ export function dumbbellLoad(name) {
 export function needsLoggingSides(name) {
   const load = dumbbellLoad(name);
   const id = exerciseId(name);
-  return extraSideExercises.has(id) || entries.has(id) && (load === 'one-per-side' || load === 'pair-per-side');
+  return UNILATERAL_PATTERN.test(id) || extraSideExercises.has(id)
+    || entries.has(id) && (load === 'one-per-side' || load === 'pair-per-side');
 }
 
 export function withLoggingSides(exercise) {

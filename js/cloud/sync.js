@@ -6,13 +6,12 @@ import { supabase, SITE_URL, errorText, isMissingSchema, requestAccountPreferenc
 import {
   state, localPlan, applyPlan, planBase, setPlanBase, setPlanTombstones, saveLogs, saveLastUsed, saveWeights, saveSync, saveBypass, saveTombstones,
   hasLocalData, clearLocalData, defangNewRoutines, markUntrusted, trustedSnapshot,
-  activateAccountSettings, deactivateAccountSettings, accountPreferences, applyAccountPreferences, streaks, saveSettings,
+  activateAccountSettings, deactivateAccountSettings, accountPreferences, applyAccountPreferences, streaks, saveSettings, currentStrengthStats,
   planRemovalIntent, settlePlanRemovalIntent, preservePlanCopy,
 } from '../state.js';
 import { cleanPreferences, mergePreferences } from '../domain/settings.js';
 import { mergePlans, planHashes, stableStringify, hashOf, defang, stringsOf, defangUnknown } from '../domain/plan.js';
 import { mergeLogs, mergeProgress, mergeBypass, dailySummaries, sessionKey, sanitizeLogs, leaderboardStats, bestWeight } from '../domain/logs.js';
-import { strengthStats } from '../domain/ranks.js';
 import { mergeWeights } from '../domain/weights.js';
 import { emit, listen, writeText, readText, read, write, remove, KEYS } from '../core/store.js';
 import { makeBackup } from '../domain/backup.js';
@@ -549,7 +548,7 @@ const SYNC = {
       if (syncedPlanVersion !== planEditVersion) return true;
       const {current,best} = streaks();
       const exercises = (state.settings.leaderboardExercises || []).slice(0,8);
-      const strength=strengthStats(state.logs,state.weights,state.workouts,ymd(),state.schedule,state.settings.hiddenStatsExercises||[]);
+      const strength=currentStrengthStats();
       const row = {user_id:uid,...leaderboardStats(state.logs),rank_score:strength.overall?.score ?? null,rank_details:sharedRankSnapshot(strength),current_streak:current,best_streak:best,
         exercise_bests:Object.fromEntries(exercises.map(name=>[name,bestWeight(state.logs,name)]).filter(([,value])=>value>0)),updated_at:new Date().toISOString()};
       let result = await supabase.from('leaderboard_stats').upsert(row,{onConflict:'user_id'});
