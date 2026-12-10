@@ -7,6 +7,7 @@ import { exerciseId, exerciseName } from './exercises.js';
 import { eachSession, usesSideRows, workingSetProgress, workoutVolume } from './logs.js';
 import { rankFromScore } from './ranks.js';
 import { hasComparableWeight } from './exercise-logging.js';
+import { setupRuns } from './set-setup.js';
 
 const num = value => parseFloat(value) || 0;
 const loadExercises = session => (session.exercises || []).filter(exercise => exercise && !isSecondsTarget(exercise.target) && hasComparableWeight(exercise.name));
@@ -66,17 +67,20 @@ export function personalRecords(logs, hidden = []) {
     for (const exercise of loadExercises(session)) {
       const id = exerciseId(exercise.name);
       if (skip.has(id)) continue;
-      for (const set of doneSets(exercise)) {
-        const e1rm = epley(set.w, set.r);
-        if (!e1rm) continue;
+      for (const run of setupRuns(exercise)) {
         const entry = best.get(id) || { id, name: exerciseName(exercise.name), sets: 0, e1rm: 0 };
-        entry.sets++;
-        if (e1rm > entry.e1rm || (e1rm === entry.e1rm && num(set.w) > entry.w)) Object.assign(entry, { w: num(set.w), r: Math.floor(num(set.r)), e1rm, date, perSide: usesSideRows(exercise) });
+        entry.sets += workingSetProgress(run).done;
+        for (const set of doneSets(run)) {
+          const e1rm = epley(set.w, set.r);
+          if (e1rm > entry.e1rm || (e1rm > 0 && e1rm === entry.e1rm && num(set.w) > entry.w)) {
+            Object.assign(entry, { w: num(set.w), r: Math.floor(num(set.r)), e1rm, date, perSide: usesSideRows(run) });
+          }
+        }
         best.set(id, entry);
       }
     }
   });
-  return [...best.values()].map(entry => ({ ...entry, e1rm: round1(entry.e1rm) })).sort((a, b) => b.e1rm - a.e1rm || a.name.localeCompare(b.name));
+  return [...best.values()].filter(entry => entry.e1rm > 0).map(entry => ({ ...entry, e1rm: round1(entry.e1rm) })).sort((a, b) => b.e1rm - a.e1rm || a.name.localeCompare(b.name));
 }
 
 /** Best Epley estimate per day for one exercise, oldest first: [{ date, w }]. */

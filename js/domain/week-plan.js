@@ -51,6 +51,14 @@ export const weekPicks = (plan, now = new Date()) => ({ ...(plan?.[weekStorage(p
 /** Last week's picks (a copy). */
 export const lastWeekPicks = (plan, now = new Date()) => ({ ...(plan?.[weekStorage(plan)]?.[weekKey(addDays(now, -7))] || {}) });
 
+/** Rank routines across the full training split, independent of temporary calendar changes. */
+export function rankSchedule(schedule, plan, rotation, now = new Date()) {
+  if (rotation?.on && rotation.cycle?.some(Boolean)) return rotation.cycle;
+  if (!plan?.on) return schedule;
+  if (plan.repeats) return [...Object.values(plan.fixed || {}), ...Object.values(weekPicks(plan, now))];
+  return [...Object.values(lastWeekPicks(plan, now)), ...Object.values(weekPicks(plan, now))];
+}
+
 /** The weekly schedule ({0..6: name | null}, Monday = 0) for the current week. */
 export function weekSchedule(plan, workouts, now = new Date()) {
   const picks = weekPicks(plan, now);

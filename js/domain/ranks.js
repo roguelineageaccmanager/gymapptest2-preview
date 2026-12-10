@@ -169,7 +169,7 @@ function recordMax(lift, date, performance) {
 export function strengthStats(logs, _weights, workouts = null, today = '9999-12-31', schedule = null, hiddenExercises = []) {
   const hidden=new Set(hiddenExercises.map(normalize));
   // People who train without a weekly plan (every day Rest) are ranked on all their saved workouts.
-  const planned = schedule ? Object.values(schedule).filter(Boolean) : [];
+  const planned = schedule ? Object.values(schedule).filter(name => name && (!workouts || Object.hasOwn(workouts, name))) : [];
   const assigned = planned.length ? new Set(planned) : null;
   const active = workouts ? new Set() : null;
   const plannedLifts = new Map();

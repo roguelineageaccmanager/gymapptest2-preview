@@ -31,6 +31,7 @@ import { renameRunningWorkout } from './session.js';
 import { icons } from './icons.js';
 import { choiceField, chooseOption } from './choice.js';
 
+let planPane = 'schedule';
 let editing = null; // routine name open in the editor
 let editorCopy = null; // what the editor last showed, to offer it back if the routine is deleted elsewhere
 let closeEditorLayer = null;
@@ -143,7 +144,7 @@ function scheduleUpdate(changes, when, recurring) {
 const scheduleDayName = name => name || 'Rest day';
 const scheduleDayTitle = (i, when) => DOW[i] + ' ' + shortDate(addDays(parseYmd(weekKey(when)),i));
 
-async function editScheduledDay(trigger, i = null) {
+async function editScheduledDay(trigger, i) {
   const mode = planMode(), owner = account.user?.id, when = mode === 'this-week' ? viewDate() : new Date();
   const before = scheduleSnapshot(), original = JSON.stringify(before);
   const stillCurrent = () => account.user?.id === owner && planMode() === mode
@@ -152,12 +153,7 @@ async function editScheduledDay(trigger, i = null) {
   const days = skip => DOW.flatMap((_, n) => n === skip ? [] : [{
     value:n, label:scheduleDayTitle(n,when), description:scheduleDayName(slots[n]),
   }]);
-  const shortcut = i === null;
-  if (shortcut) {
-    i = await chooseOption({trigger,title:'Swap days',subtitle:'Pick the first day.',options:days()});
-    if (i === null || !stillCurrent()) return;
-  }
-  const action = shortcut ? 'swap' : await chooseOption({
+  const action = await chooseOption({
     trigger, title:scheduleDayTitle(i,when), subtitle:scheduleDayName(slots[i]),
     options:[Object.keys(state.workouts).length ? {value:'pick',label:'Pick a workout'} : {value:'create',label:'Create a workout'},{value:'swap',label:'Swap with another day'},{value:'rest',label:'Make it a rest day'}],
   });
@@ -288,18 +284,24 @@ function weekView() {
   return html`
     <header class="top" data-view="week"><h1>Plan</h1>
       <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
+    <div class="section-tabs app-section-tabs plan-section-tabs" role="tablist" aria-label="Plan sections" data-key="plan-tabs">
+      ${[['schedule','Schedule'],['workouts','My workouts'],['shared','Shared workouts']].map(([id,label])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
+        data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${label}</button>`)}
+    </div>
+    <section class="plan-pane" id="plan-pane-schedule" role="tabpanel" aria-labelledby="plan-tab-schedule" data-key="schedule-pane"${planPane === 'schedule' ? '' : raw(' hidden')}>
     ${scheduleSetupCard()}
-    ${planAttentionNote()}
-    <div class="plan-week-heading" data-key="week-title"><h2 class="section-title">Weekly schedule</h2>
-      <div class="segmented plan-mode" role="group" aria-label="Schedule type">${[['week','Repeating'],['rotation','Rotation'],['this-week','By week']].map(([id,label])=>html`<button type="button" data-plan-mode="${id}" aria-pressed="${id===planMode()?'true':'false'}">${label}</button>`)}</div></div>
+    <div class="plan-week-heading" data-key="week-title">
+      <div class="segmented plan-mode" role="group" aria-label="Schedule type">${[['week','Repeating'],['this-week','By week'],['rotation','Rotation']].map(([id,label])=>html`<button type="button" data-plan-mode="${id}" aria-pressed="${id===planMode()?'true':'false'}">${label}</button>`)}</div></div>
     ${planMode() === 'rotation' ? rotationCard() : planMode() === 'this-week' ? thisWeekCard() : ''}
-    ${planMode() !== 'rotation' && Object.values(state.schedule).some(Boolean) ? html`<div class="schedule-tools"><button type="button" class="btn btn-soft btn-sm" data-schedule-swap>Swap days</button></div>` : ''}
     <section class="card list plan-week${planMode() === 'rotation' ? ' follows-rotation' : ''}${planMode() === 'this-week' ? ' this-week' : ''}" data-key="week" aria-label="${planMode() === 'this-week' ? weekTitle() : 'Weekly schedule'}">
       ${DOW.map((day,i)=>{ const dated = planMode() === 'this-week', ahead = dated && weekOffset > 0, picks = dated ? weekPicks(state.settings.weekPlan, viewDate()) : {}, name = ahead ? (picks[i] && state.workouts[picks[i]] ? picks[i] : null) : state.schedule[i], unset = ahead ? !Object.hasOwn(picks, i) : dayUnset(i), open = dated && !name && !Object.hasOwn(picks, i), label = name || (unset || open ? 'No workout' : 'Rest'), isToday = i === today && !ahead; return html`<button type="button" class="row row-btn week-slot${isToday?' is-today':''}${unset && !ahead?' unset':''}" aria-haspopup="dialog" data-day="${i}" data-key="wd-${i}" aria-label="${planMode() === 'rotation' ? 'Edit order for' : 'Change'} ${day}: ${unset ? 'nothing planned yet' : label}" aria-current="${isToday?'date':'false'}">
         <span class="row-day"><span>${day.slice(0,3)}</span>${dated ? html`<small>${weekDate(i).getDate()}</small>` : ''}</span><span class="row-main"><b class="${name?'':'muted'}">${label}</b></span><span class="schedule-change">${planMode() === 'rotation' ? 'Edit order' : 'Change'}</span></button>`; })}
     </section>
     ${account.statusTone === 'error' && account.status ? html`<p class="hint" role="status" data-key="schedule-sync-error">${account.status}</p>` : ''}
-    <div class="plan-routines-heading"><h2 class="section-title" data-key="mine">My workouts</h2>
+    </section>
+    <section class="plan-pane" id="plan-pane-workouts" role="tabpanel" aria-labelledby="plan-tab-workouts" data-key="workouts-pane"${planPane === 'workouts' ? '' : raw(' hidden')}>
+    ${planAttentionNote()}
+    <div class="plan-routines-heading"><h2 class="sr-only" data-key="mine">My workouts</h2>
       <button type="button" class="btn btn-primary btn-block" data-new data-key="new">${icons.plus} New workout</button></div>
     ${names.length ? html`<div class="routine-list${names.length > 1 ? ' reorderable' : ''}" data-key="routines">${names.map((n, index) => {
       const missing=missingAttachments(n);
@@ -315,7 +317,10 @@ function weekView() {
       <button type="button" class="routine rest-day-routine" data-edit-rest-day data-key="rest-day"><img src="${restImage()}" alt=""><span class="row-main"><b>Rest day</b></span><span class="chev">${icons.image}</span></button>
       <button type="button" class="routine rest-alert-option" data-edit-rest-sound data-key="rest-sound"><span class="row-main"><b>Rest alert</b><small>${restSound(state.settings.restSound).name}</small></span><span class="chev">${icons.chevron}</span></button>
     </section>
-    ${sharedRoutinesPanel()}`;
+    </section>
+    <section class="plan-pane" id="plan-pane-shared" role="tabpanel" aria-labelledby="plan-tab-shared" data-key="shared-pane"${planPane === 'shared' ? '' : raw(' hidden')}>
+      ${sharedRoutinesPanel()}
+    </section>`;
 }
 
 // A one-arm exercise can't keep a bar, and a two-arm one can't keep a single
@@ -822,8 +827,13 @@ export function initPlan() {
     saveSettings();
     renderPlan();
   });
+  on(page, 'click', '[data-plan-pane]', (_, button) => {
+    if (planPane === button.dataset.planPane) return;
+    planPane = button.dataset.planPane;
+    renderPlan();
+    if (planPane === 'shared') loadSharing('workouts');
+  });
   on(page, 'click', '[data-day]', (e, b) => planMode() === 'rotation' ? editRotation() : editScheduledDay(b,+b.dataset.day));
-  on(page, 'click', '[data-schedule-swap]', (e, b) => editScheduledDay(b));
   on(page, 'click', '[data-schedule-setup]', quickScheduleSetup);
   on(page, 'click', '[data-schedule-later]', deferScheduleSetup);
   on(page, 'click', '[data-copy-last-week]', () => { saveWeekPlan(copyLastWeek(state.settings.weekPlan, viewDate())); renderPlan(); paintPlanDot(); toast('Copied.'); });
@@ -896,6 +906,7 @@ export function initPlan() {
     const name = await promptDialog({ title: 'New workout', label: 'Name', transform: capitalizedWorkoutName, input: {autocapitalize:'sentences'}, placeholder: 'e.g. Push day', maxLength: 40, ok: 'Create', validate: (v) => nameError(v) });
     if (!name) return;
     const title = capitalizedWorkoutName(name);
+    planPane = 'workouts';
     createWorkout(title);
     openEditor(title);
   });
@@ -1239,4 +1250,4 @@ export function onPlanUpdated() {
   if (keepSearch) $('exSearch')?.focus({ preventScroll: true });
 }
 
-export function onPlanShown() { loadSharing(); }
+export function onPlanShown() { if (planPane === 'shared') loadSharing('workouts'); }

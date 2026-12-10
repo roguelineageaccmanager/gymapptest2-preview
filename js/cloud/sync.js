@@ -6,13 +6,12 @@ import { supabase, SITE_URL, errorText, isMissingSchema, requestAccountPreferenc
 import {
   state, localPlan, applyPlan, planBase, setPlanBase, setPlanTombstones, saveLogs, saveLastUsed, saveWeights, saveSync, saveBypass, saveTombstones,
   hasLocalData, clearLocalData, defangNewRoutines, markUntrusted, trustedSnapshot,
-  activateAccountSettings, deactivateAccountSettings, accountPreferences, applyAccountPreferences, streaks, saveSettings,
+  activateAccountSettings, deactivateAccountSettings, accountPreferences, applyAccountPreferences, streaks, saveSettings, currentStrengthStats,
   planRemovalIntent, settlePlanRemovalIntent, preservePlanCopy,
 } from '../state.js';
 import { cleanPreferences, mergePreferences } from '../domain/settings.js';
 import { mergePlans, planHashes, stableStringify, hashOf, defang, stringsOf, defangUnknown } from '../domain/plan.js';
 import { mergeLogs, mergeProgress, mergeBypass, dailySummaries, sessionKey, sanitizeLogs, leaderboardStats, bestWeight } from '../domain/logs.js';
-import { strengthStats } from '../domain/ranks.js';
 import { mergeWeights } from '../domain/weights.js';
 import { emit, listen, writeText, readText, read, write, remove, KEYS } from '../core/store.js';
 import { makeBackup } from '../domain/backup.js';
@@ -80,7 +79,7 @@ export function initAccount() {
   listen('gym:day-changed', () => queue('scores'));
   window.addEventListener('online', () => { if (account.user && account.ready) syncAll(); });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && account.user && account.ready && Date.now() - account.lastSync > 5 * 60 * 1000) syncAll();
+    if (!document.hidden && account.user && account.ready && Date.now() - lastSyncAttempt > 5 * 60 * 1000) syncAll();
   });
 }
 
@@ -88,8 +87,11 @@ export function initAccount() {
 // (sign-out, account deletion, another user). A sync started before then must
 // not write what it read back onto the phone.
 let generation = 0;
+let fullSync = null, lastSyncAttempt = 0;
 function retire() {
   generation++;
+  fullSync = null;
+  lastSyncAttempt = 0;
   Object.keys(timers).forEach((k) => { clearTimeout(timers[k]?.id); timers[k] = null; });
   // A sync still on its way no longer counts as running (the next account's
   // first sync must not join it), and nothing it learned carries over.
@@ -546,7 +548,7 @@ const SYNC = {
       if (syncedPlanVersion !== planEditVersion) return true;
       const {current,best} = streaks();
       const exercises = (state.settings.leaderboardExercises || []).slice(0,8);
-      const strength=strengthStats(state.logs,state.weights,state.workouts,ymd(),state.schedule,state.settings.hiddenStatsExercises||[]);
+      const strength=currentStrengthStats();
       const row = {user_id:uid,...leaderboardStats(state.logs),rank_score:strength.overall?.score ?? null,rank_details:sharedRankSnapshot(strength),current_streak:current,best_streak:best,
         exercise_bests:Object.fromEntries(exercises.map(name=>[name,bestWeight(state.logs,name)]).filter(([,value])=>value>0)),updated_at:new Date().toISOString()};
       let result = await supabase.from('leaderboard_stats').upsert(row,{onConflict:'user_id'});
@@ -765,23 +767,36 @@ export function refreshCalendarData({ force = false } = {}) {
   return calendarRefresh;
 }
 
-export async function syncAll() {
-  if (!account.user || !account.ready) return false;
-  const uid = account.user.id;
+export function syncAll() {
+  if (!account.user || !account.ready) return Promise.resolve(false);
+  if (fullSync) return fullSync;
+  const generationAtStart = generation, uid = account.user.id;
+  lastSyncAttempt = Date.now();
+  // Publish status only after the shared promise is available to other listeners.
+  const job = Promise.resolve().then(() => finishFullSync(generationAtStart,uid)).finally(() => {
+    if (fullSync === job) fullSync = null;
+  });
+  fullSync = job;
+  return job;
+}
+
+async function finishFullSync(generationAtStart, uid) {
+  const current = () => generationAtStart === generation && account.user?.id === uid && account.ready;
+  if (!current()) return false;
   setStatus('Syncing…');
   // This friends-only app shares the latest weigh-in whenever an account loads.
   // Use the existing owner-scoped API; a failed update is retried next sync.
   const sharingError = account.profile?.share_weight === false ? await setShareWeight(true) : '';
-  if (account.user?.id !== uid || !account.ready) return false;
+  if (!current()) return false;
   const weightSync = run('weights');
   const results = await Promise.all([run('settings'), run('plan'), run('food')]);
-  if (account.user?.id !== uid || !account.ready) return false;
+  if (!current()) return false;
   results.push(await run('data'));
-  if (account.user?.id !== uid || !account.ready) return false;
+  if (!current()) return false;
   results.push(await weightSync);
-  if (account.user?.id !== uid || !account.ready) return false;
+  if (!current()) return false;
   results.push(await run('scores'));
-  if (account.user?.id !== uid || !account.ready) return false;
+  if (!current()) return false;
   if (results.every(Boolean)) {
     account.lastSync = Date.now();
     setStatus('Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), 'ok');
@@ -805,9 +820,22 @@ async function requestSession(request) {
   }
 }
 
+function authProblem(error) {
+  const message = error?.message || '';
+  if (error?.code === 'over_email_send_rate_limit' || /email rate limit exceeded/i.test(message))
+    return 'Too many account emails were requested. Check your inbox for a link already sent, or try again later.';
+  if (error?.code === 'email_address_not_authorized')
+    return 'The email service could not send to this address. Contact Gym Tracker support.';
+  if (error?.code === 'email_not_confirmed' || /^email not confirmed$/i.test(message))
+    return 'Confirm your email before signing in. Check your inbox or use Resend confirmation.';
+  if (Number(error?.status) === 429 || error?.code === 'over_request_rate_limit')
+    return 'Too many account requests. Wait a few minutes before trying again.';
+  return errorText(error);
+}
+
 export async function signIn(email, password) {
   const r = await requestSession(() => supabase.auth.signInWithPassword({ email, password }));
-  return r.error ? errorText(r.error) : '';
+  return r.error ? authProblem(r.error) : '';
 }
 
 export async function signUp(email, password, username) {
@@ -818,16 +846,13 @@ export async function signUp(email, password, username) {
       || r.error?.message === 'User already registered') {
     return 'This email is already registered. Sign in or reset your password.';
   }
-  if (r.error?.code === 'over_email_send_rate_limit' || r.error?.message === 'email rate limit exceeded') {
-    return 'Signup emails are temporarily limited. If you already have an account, sign in. Otherwise, try again later.';
-  }
-  if (r.error) return errorText(r.error);
+  if (r.error) return authProblem(r.error);
   return r.data.session ? '' : 'confirm-email';
 }
 
 export async function resetPassword(email) {
   const r = await supabase.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL });
-  return r.error ? errorText(r.error) : '';
+  return r.error ? authProblem(r.error) : '';
 }
 
 export async function resendConfirmation(email) {
@@ -836,9 +861,7 @@ export async function resendConfirmation(email) {
     email,
     options: { emailRedirectTo: SITE_URL },
   });
-  if (error?.code === 'over_email_send_rate_limit') return 'Too many confirmation emails requested. Wait and try again later.';
-  if (error?.code === 'email_address_not_authorized') return 'The mail service cannot send to this address. Contact Gym Tracker support.';
-  return error ? errorText(error) : '';
+  return error ? authProblem(error) : '';
 }
 
 /** Signs in with the code from a password-reset email; PASSWORD_RECOVERY then asks for a new password. */

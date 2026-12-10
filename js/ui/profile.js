@@ -39,9 +39,14 @@ function ownSummary(id) {
     current_streak: st.current, best_streak: st.best, weight_kg: weight?.weight, weight_date: weight?.date,
     admin:announcementAdmin(),routines: Object.keys(state.workouts).length, exercises: Object.values(state.workouts).reduce((n, list) => n + list.length, 0) };
 }
-function profileBody(row, ranks, activity, split, calendar) {
+function profileIdentity(row) {
+  const status = activityLabel(activityFor(row.user_id));
+  return html`${bannerMarkup(row.user_id, 'profile-hero-banner')}
+    <div class="profile-identity">${presenceAvatar(row.username, 'lg', row.user_id, status)}<h3>${row.username}${roleBadge(row.user_id)||(row.admin?html`<span class="role-badge is-admin">Admin</span>`:'')}</h3></div>`;
+}
+
+function profileBody(row, ranks, split, calendar) {
   const strengthScore = ranks ? ranks.overall?.score : row.rank_score;
-  const status = activityLabel(activity);
   const cells = [
     ['Workouts', number(row.workouts_count)], ['Training time', duration(row.total_seconds)],
     ['Strength rank', strengthScore == null ? 'Unranked' : rankText(strengthScore)], ['Current streak', number(row.current_streak, ' days')],
@@ -49,8 +54,7 @@ function profileBody(row, ranks, activity, split, calendar) {
     ['Routines', number(row.routines)], ['Exercises', number(row.exercises)],
   ];
   return html`<div class="member-profile">
-    ${bannerMarkup(row.user_id, 'profile-hero-banner')}
-    <div class="profile-identity">${presenceAvatar(row.username, 'lg', row.user_id, status)}<h3>${row.username}${roleBadge(row.user_id)||(row.admin?html`<span class="role-badge is-admin">Admin</span>`:'')}</h3></div>
+    <div data-profile-identity>${profileIdentity(row)}</div>
     ${row.workouts_count == null && !ranks && !row.rank_details_failed ? html`<p class="muted small profile-sharing-note">Scores not shared.</p>` : ''}
     ${profileTabs(row.user_id, html`${ranks ? html`<section class="profile-shared-ranks" aria-label="Shared strength ranks">
       ${ranks.overall ? html`<div class="profile-overall-rank" data-rank-color="${ranks.overall.color}">${rankBadge(ranks.overall)}<b>${rankText(ranks.overall.score)}</b></div>` : html`<p class="muted small">No qualifying ranked sets yet.</p>`}
@@ -166,28 +170,47 @@ export async function openMemberProfile(userId, { removeFriend, friendAction } =
       } }] : [],
       onMount: (sheet, close) => {
         const body = sheet.querySelector('.sheet-body');
+        let currentRow = null, lastContent = '';
+        const active = () => !dismissed && sheet.isConnected && account.user?.id === viewer;
+        const refreshIdentity = () => {
+          if (!active() || !currentRow) return;
+          const identity = body.querySelector('[data-profile-identity]');
+          render(identity, profileIdentity(currentRow));
+          if (identity) paintProfileBanners(identity);
+        };
         async function refresh() {
           if (dismissed || !sheet.isConnected) return;
           if (loading) { queued = true; return; }
           if (account.user?.id !== viewer) { close(); return; }
           loading = true;
           try {
-            if(userId===viewer)await loadAnnouncementRole().catch(()=>false);
-            let row = userId === viewer ? ownSummary(viewer) : await loadMemberProfile(userId);
-            await Promise.all([loadProfilePictures([userId]), loadProfileBanners([userId])]);
-            if (dismissed || !sheet.isConnected || account.user?.id !== viewer) return;
+            const summary = userId === viewer
+              ? loadAnnouncementRole().catch(()=>false).then(() => active() ? ownSummary(viewer) : null)
+              : loadMemberProfile(userId);
+            const [row, split] = await Promise.all([
+              summary,
+              Promise.resolve(supabase.rpc('member_workout_split', {member:userId})).catch(() => ({})),
+            ]);
+            if (!active()) return;
+            splitToCopy = row ? sharedRoutines(split.data) : [];
+            currentRow = row;
+            const content = JSON.stringify([row, splitToCopy]);
+            if (content === lastContent) return;
+            lastContent = content;
             displayedRanks = sharedRankStats(row?.rank_details);
             calendar?.ranks(row?.rank_details);
-            const split = row ? await supabase.rpc('member_workout_split', {member:userId}) : {};
-            if (dismissed || account.user?.id !== viewer) return;
-            splitToCopy = sharedRoutines(split.data);
-            render(body, row ? profileBody(row, displayedRanks, activityFor(userId), splitToCopy, calendar?.markup(splitToCopy) || '') : html`<p class="muted">This profile is no longer available.</p>`);
+            render(body, row ? profileBody(row, displayedRanks, splitToCopy, calendar?.markup(splitToCopy) || '') : html`<p class="muted">This profile is no longer available.</p>`);
             if(!displayedRanks?.exercises.some(e=>rankSetupKey(e)===openLiftName))closeCalculation?.();
             calendar?.connect(body.querySelector('[data-profile-calendar]'));
             connectFriendMeals(body);
-            paintProfileBanners(body);paintStrength(body);
+            paintProfileBanners(body);paintStrength(body, {animate:false});
           } catch (error) {
-            if (!dismissed && sheet.isConnected && account.user?.id === viewer) render(body, html`<p class="notice error">${error.message}</p><button type="button" class="btn btn-soft" data-retry-profile>Try again</button>`);
+            if (active()) {
+              currentRow = null;
+              lastContent = '';
+              closeCalculation?.();
+              render(body, html`<p class="notice error">${error.message}</p><button type="button" class="btn btn-soft" data-retry-profile>Try again</button>`);
+            }
           } finally {
             loading = false;
             if (queued && !dismissed) { queued = false; refresh(); }
@@ -207,8 +230,10 @@ export async function openMemberProfile(userId, { removeFriend, friendAction } =
         body.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&event.target.closest('[data-muscle]')){event.preventDefault();event.target.closest('[data-muscle]').dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
         removers.push(listen('gym:account', () => { if (account.user?.id !== viewer) close(); }));
         removers.push(listen('gym:crew-updated', refresh));
-        refreshPresence();
         refresh();
+        void loadProfilePictures([userId]).then(refreshIdentity);
+        void loadProfileBanners([userId]).then(refreshIdentity);
+        refreshPresence();
       },
     });
   } finally { dismissed = true; calendar?.close(); removers.forEach(remove => remove()); }

@@ -14,6 +14,8 @@ import { monthComparison, personalRecords, weeklyVolume } from '../../js/domain/
 import { defaultTarget, measurement } from '../../js/domain/measurement.js';
 import { EXERCISE_SEARCH_ALIASES } from '../../js/domain/exercise-aliases.js';
 import { exerciseDisplayName, exerciseId } from '../../js/domain/exercises.js';
+import { rankSchedule } from '../../js/domain/week-plan.js';
+import { sharedRankSnapshot, sharedRankStats } from '../../js/domain/shared-ranks.js';
 
 const row = (w, r, done = true) => ({w:String(w), r:String(r), done});
 const date = '2026-12-09';
@@ -215,7 +217,10 @@ describe('exercise logging', () => {
     const right = {...row(13, 9), setup:{attachment:'handle',unilateral:true,side:'R'}};
     const bar = {...row(25, 10), setup:{attachment:'bar',unilateral:false}};
     const sets = loggedWorkingSets([left, row('', '', false), left, right, bar], false);
-    expect(workingSetProgress(lift('Cable Curl',sets))).toEqual({done:2,total:3,partial:1});
+    const exercise = lift('Cable Curl',sets);
+    expect(workingSetProgress(exercise)).toEqual({done:2,total:3,partial:1});
+    expect(personalRecords(logs(exercise))[0].sets).toBe(2);
+    expect(withLoggingSides({name:'1-Arm Cable Row',sets:2})).toMatchObject({sets:4,unilateral:true});
   });
 
   it('uses the latest eligible weigh-in and preserves a saved snapshot through sync', () => {
@@ -252,4 +257,28 @@ describe('exercise logging', () => {
     expect(monthComparison(history,date).current).toMatchObject({volume:total,sets:4});
     expect(personalRecords(history).some(record=>record.name==='Assisted Dip')).toBe(false);
   });
+});
+
+it('preserves leg ranks in a full rotation or partially planned week and keeps retired routines out', () => {
+  const legPress = lift('Leg Press',[row(120,8)]);
+  const curl = lift('Seated Leg Curl',[row(65,7)]);
+  const bench = lift('Barbell Bench Press',[row(75,8)]);
+  const retired = lift('Back Squat',[row(110,8)]);
+  const history = logs(legPress,curl,bench,retired);
+  const workouts = {Legs:[legPress,curl],Push:[bench],Old:[retired]};
+  const now = new Date(2026,11,9);
+  const nextSevenDays = {0:'Push'};
+  const schedules = [
+    rankSchedule(nextSevenDays, {on:true,repeats:true,fixed:{0:'Push',1:'Legs'},exceptions:{'2026-12-07':{1:null}}}, null, now),
+    rankSchedule(nextSevenDays, {on:true,weeks:{'2026-11-30':{1:'Legs'},'2026-12-07':{0:'Push'}}}, null, now),
+    rankSchedule(nextSevenDays, null, {on:true,cycle:['Push',null,null,null,null,null,null,'Legs']}, now),
+  ];
+  for (const schedule of schedules) {
+    const stats = strengthStats(history,[],workouts,date,schedule);
+    const shared = sharedRankStats(sharedRankSnapshot(stats));
+    for (const group of ['quads','hamstrings']) {
+      expect(shared.muscles.find(muscle => muscle.id === group)?.rank).toBeTruthy();
+    }
+    expect(shared.exercises.some(exercise => exercise.name === retired.name)).toBe(false);
+  }
 });

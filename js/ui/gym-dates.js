@@ -15,6 +15,7 @@ import { profileAvatar } from './profile-banner.js';
 import { icons } from './icons.js';
 
 let data = null, error = '', loading = false, owner = null, friendsOf = () => [], missing = false;
+let lastDateLoad = 0;
 const expanded = new Set(), sending = new Set(); // date ids: all comments shown / a comment on its way
 const me = () => account.user?.id;
 const changed = () => emit('gym:dates');
@@ -24,6 +25,7 @@ export async function refreshGymDates() {
   if (!user || !account.ready || loading) return;
   if (owner !== user) { owner = user; data = null; error = ''; }
   loading = true;
+  lastDateLoad = Date.now();
   try {
     const r = await api.loadDates();
     if (me() !== user) return;
@@ -300,8 +302,17 @@ export function initGymDates(root, { friends }) {
     if (!await confirmDialog('Friends who said they’re going will see it’s off.', { title: 'Cancel this gym date?', ok: 'Cancel date', danger: true })) return;
     run(b, () => api.cancelDate(b.dataset.gdCancel), 'Gym date cancelled.');
   });
-  listen('gym:account', () => { if (owner !== me()) { owner = me(); data = null; error = ''; } ensureRealtime(); if (me() && account.ready) refreshGymDates(); });
+  let readyFor = null;
+  listen('gym:account', () => {
+    if (owner !== me()) { owner = me(); data = null; error = ''; }
+    ensureRealtime();
+    const next = account.ready ? me() : null;
+    if (next && readyFor !== next) refreshGymDates();
+    readyFor = next;
+  });
   window.addEventListener('online', () => { if (me()) refreshGymDates(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && me() && account.ready) refreshGymDates(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && me() && account.ready && Date.now() - lastDateLoad > 30000) refreshGymDates();
+  });
   ensureRealtime();
 }

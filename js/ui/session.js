@@ -13,7 +13,7 @@ import { $, html, render, replaceContent, appendContent, on, toast, haptic, redu
 import { KEYS, read, write, remove, emit, listen } from '../core/store.js';
 import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core/dates.js';
 import { pushLayer } from '../core/router.js';
-import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan } from '../state.js';
+import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan, currentStrengthStats } from '../state.js';
 import { sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang, deloadWorkout } from '../domain/plan.js';
 import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, workingSetProgress, sessionKey, newSessionId } from '../domain/logs.js';
 import { restState, muscleGroup } from '../domain/rest-timer.js';
@@ -25,7 +25,7 @@ import { icons } from './icons.js';
 import { playRestSound, unlockRestAudio } from './rest-sound-editor.js';
 import { initWorkoutStatus, publishWorkoutStatus, nativeRestAlerts } from '../workout-notification.js';
 import { account } from '../cloud/sync.js';
-import { strengthStats, rankSetupKey, rankText } from '../domain/ranks.js';
+import { rankSetupKey, rankText } from '../domain/ranks.js';
 import { rankModel, rankModelEntry } from '../domain/rank-models.js';
 import { bodyLoadMode, bodyWeightOn, cleanBodyWeight, hasComparableWeight, loggingWeightLabel, needsLoggingSides, withLoggingSides } from '../domain/exercise-logging.js';
 
@@ -852,7 +852,7 @@ async function finish() {
   const previous = state.logs[s.date];
   const scoring = updatesLastUsed() && Object.values(state.schedule).some(Boolean) && entry.some(e =>
     !isSecondsTarget(e.target) && e.sets.some(set => set.done));
-  const ranks = () => strengthStats(state.logs, state.weights, state.workouts, ymd(), state.schedule, state.settings.hiddenStatsExercises || []).exercises;
+  const ranks = () => currentStrengthStats().exercises;
   const before = scoring ? new Map(ranks().filter(lift => lift.rank).map(lift => [rankSetupKey(lift), lift.rank.score])) : null;
   let list = previous || [];
   const oldKey = s.existing ? sessionKey(s.date, s.existing) : null;

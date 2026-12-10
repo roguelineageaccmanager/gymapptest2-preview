@@ -3,6 +3,7 @@
 import { KEYS, read, write, readText, writeText, remove, emit, listen } from './core/store.js';
 import { ymd } from './core/dates.js';
 import { strengthStats } from './domain/ranks.js';
+import { rankSchedule } from './domain/week-plan.js';
 import { sanitizeWorkouts, sanitizeSchedule, upgradeExercises, emptySchedule, planHashes, isSafeImage, sanitizeWorkoutName, defang, sanitizeWorkout, stableStringify, stringsOf, defangUnknown, hashOf, mergeScheduleHistory, SCHEDULE_BASELINE } from './domain/plan.js';
 import { planLosses, hasPlanLoss, combinePlanLoss, prunePlanLoss } from './domain/plan-safety.js';
 import { sanitizeLogs, upgradeLastUsed, sessionKey, newSessionId, mergeProgress, normalizeBypass, activeBypass, streakSummary } from './domain/logs.js';
@@ -70,10 +71,12 @@ for (const event of ['gym:logs-updated','gym:plan-updated','gym:account']) {
 }
 
 export function currentStrengthStats() {
-  const today = ymd();
-  const key = [state.logs,state.workouts,state.schedule,state.settings.hiddenStatsExercises,today];
+  const now = new Date(), today = ymd(now);
+  const { weekPlan, rotation, hiddenStatsExercises } = state.settings;
+  const key = [state.logs,state.workouts,state.schedule,weekPlan,rotation,hiddenStatsExercises,today];
   if (!strengthCache || !key.every((value,index) => value === strengthCache.key[index])) {
-    strengthCache = {key,value:strengthStats(state.logs,[],state.workouts,today,state.schedule,state.settings.hiddenStatsExercises || [])};
+    const split = rankSchedule(state.schedule,weekPlan,rotation,now);
+    strengthCache = {key,value:strengthStats(state.logs,state.weights,state.workouts,today,split,hiddenStatsExercises || [])};
   }
   return strengthCache.value;
 }

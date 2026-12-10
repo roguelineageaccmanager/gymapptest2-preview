@@ -1404,3 +1404,13 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 
 - Plan has full-width day rows with Change and a visible Swap days shortcut. A review names both changed days. One-week swaps default to separate exceptions over the repeating schedule. Dated plans keep their own picks.
 - Quick setup uses an existing workout or offers a three-exercise starter. Later keeps a smaller Set up schedule entry available for the same account. There is no tour.
+
+## Next bundled release
+
+- Publish only MAJOR.MINOR.0 releases. Group completed work into a larger release with one tutorial covering its main changes. Preview builds under the existing version can be tested using a fresh cache build before the next release is approved.
+- Plan has centered Weekly schedule and My workouts tabs. The schedule modes are Repeating, By week, Rotation. Swap remains in each day's Change menu. Clear and Glass together give the schedule, quick setup and workout cards a translucent tint.
+- Auth messages distinguish email delivery limits, an unconfirmed email and request throttling. Initial sync joins an in-flight full sync. Status-only account events no longer reload gym dates, and a quick foreground switch does not immediately repeat those reads.
+- Shared workouts is its own Plan tab. Friends and Mine filter the existing friend-only shares. Open a friend’s profile to load their workouts and copy one. Shared workouts and themes load independently only where needed.
+- Friend profiles load media alongside stats and the shared split. Images update the header without rerendering the stats, and unchanged snapshots skip the body render. The rank effects in the profile are static.
+- Rank eligibility uses the full rotation, the repeating split including one-off additions, or the current and previous dated weeks. Saved workouts outside that split retain their history. Local and shared ranks use the same calculation.
+- Single-arm and single-leg names default to paired L/R logging. Both sides count as one completed set in progress, personal records and shared strength details.
