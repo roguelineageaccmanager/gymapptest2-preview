@@ -6,7 +6,7 @@ import { html, toast } from './js/core/dom.js';
 import { read, write, emit } from './js/core/store.js';
 import { ymd, addDays, mondayIndex } from './js/core/dates.js';
 import { openSheet, confirmDialog } from './js/ui/sheet.js';
-import { openSession } from './js/ui/session.js';
+import { openSession, openExerciseTest } from './js/ui/session.js';
 import { openTutorial } from './js/ui/tutorial.js';
 import { setEveningReminder } from './js/ui/diet.js';
 import { go } from './js/core/router.js';
@@ -96,6 +96,22 @@ function showUpdate() {
 }
 
 const ACTIONS = {
+  exerciseTest() {
+    openExerciseTest([
+      {name:'Incline Dumbbell Curl',cat:'biceps',sets:2,warmupSets:1,target:'8–12 reps'},
+      {name:'Dumbbell Pullover',cat:'lats',sets:2,target:'8–12 reps'},
+      {name:'Single-Arm Cable Row',cat:'back',unilateral:true,sets:4,warmupSets:2,target:'8–12 reps',attachment:'handle'},
+      {name:'Single-Leg Leg Press',cat:'quads',unilateral:true,sets:4,target:'8–12 reps'},
+      {name:'Plank',cat:'abs',sets:2,target:'30 s'},
+      {name:'Side Plank',cat:'abs',sets:2,target:'30 s'},
+      {name:'Pull-Up',cat:'lats',sets:2,target:'8–12 reps'},
+      {name:'Assisted Pull-Up',cat:'lats',sets:2,target:'8–12 reps'},
+      {name:'Weighted Dip',cat:'triceps',sets:2,target:'8–12 reps'},
+      {name:'Plate-Loaded Leg Press',cat:'quads',sets:2,target:'8–12 reps'},
+      {name:'Smith Machine Squat',cat:'quads',sets:2,target:'8–12 reps'},
+      {name:'Treadmill Run',cat:'conditioning',sets:2,target:'60 s'},
+    ]);
+  },
   async demo() {
     if (signedIn()) { toast('Sign out first: demo data only goes on a signed-out (guest) phone.', { tone: 'error' }); return; }
     if (!await confirmDialog('This replaces the guest workouts, history, meals, water and weights on this phone with random test data.', { title: 'Load demo account?', ok: 'Load demo' })) return;
@@ -161,13 +177,19 @@ const ACTIONS = {
 
 const BUTTONS = [
   ['Data', [['demo', 'Load demo account'], ['clear', 'Clear this phone']]],
-  ['Workout', [['workout', 'Start today’s workout'], ['warmups', 'Warm-up test workout'], ['savedToday', 'Finish today’s workout'], ['planNone', 'Plan: all days “None”']]],
+  ['Workout', [['exerciseTest', 'Exercise test'],['workout', 'Start today’s workout'], ['warmups', 'Warm-up test workout'], ['savedToday', 'Finish today’s workout'], ['planNone', 'Plan: all days “None”']]],
   ['Friends', [['friendRequest', 'Friend request'], ['friendDot', 'Unread dot on Friends'], ['gymDate', 'Gym date invite']]],
   ['Screens', [['update', 'Show update pill'], ['tour', 'Show app tour'], ['evening', 'Evening check-in now']]],
   ['Messages', [['toast', 'New PR'], ['rankUp', 'Rank up'], ['restOver', 'Rest over'], ['updatePost', 'New update posted'], ['undo', 'Toast with Undo'], ['error', 'Error toast'], ['longToast', 'Long toast'], ['burst', 'Three at once']]],
 ];
 
 function openPanel() {
+  if (document.documentElement.hasAttribute('data-account-required')) {
+    void openSheet({ title:'Preview tools',
+      actions:[{label:'Exercise test',tone:'primary',value:true},{label:'Close'}],
+    }).then(start=>{ if (start) ACTIONS.exerciseTest(); });
+    return;
+  }
   const effects = read('gymFullVisualEffects', true) !== false;
   openSheet({
     title: 'Preview tools',

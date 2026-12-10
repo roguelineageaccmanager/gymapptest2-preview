@@ -12,3 +12,4 @@
 .dev-release-notes { margin-block: 4px; padding-inline-start: 20px; }
 .dev-release-notes li + li { margin-top: 6px; }
 body.session-open .dev-fab { display: none; }
+html[data-account-required] .dev-fab { bottom: calc(14px + var(--safe-b, 0px)); }

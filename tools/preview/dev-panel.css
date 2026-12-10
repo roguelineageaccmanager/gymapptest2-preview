@@ -8,3 +8,4 @@
 .dev-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .dev-buttons .btn { min-height: 40px; }
 body.session-open .dev-fab { display: none; }
+html[data-account-required] .dev-fab { bottom: calc(14px + var(--safe-b, 0px)); }

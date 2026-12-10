@@ -64,6 +64,7 @@ function setActive(a) {
 
 // Only the running session contributes status; previews/old logs cannot replace it.
 function syncWorkoutStatus({ requestPermission = false } = {}) {
+  if (s?.test) return;
   const a = getActive();
   if (!a) { publishWorkoutStatus(null); return; }
   const before = JSON.stringify(a);
@@ -260,6 +261,22 @@ function openFuturePreview(day, date) {
   if (!exercises.length) { toast('This routine has no exercises yet.'); return; }
   s = { day, date, exercises, preview: true, existing: null, started: false, startedAt: 0,
     retro: false, updatesLastUsed: false, doneAt: {}, anyAt: 0, selected: null, finished: null, wasWaiting: false, prs: {}, nutrition: {}, foodChanged: [] };
+  mountWorkoutSample();
+}
+
+export function openExerciseTest(workout) {
+  if (s) return;
+  const exercises = sanitizeWorkout(workout).map(withLoggingSides).map(exercise => ({
+    ...exercise, bodyWeightKg:bodyLoadMode(exercise.name) ? 78 : null
+  }));
+  s = {day:'Exercise test', date:ymd(), exercises, test:true, retro:true, started:false,
+    startedAt:0, doneAt:{}, anyAt:0, prs:new Map(), nutrition:{}, foodChanged:[], sessionSetupChanges:[]};
+  $('session').setAttribute('data-exercise-test','');
+  mountWorkoutSample();
+  tickTimer = setInterval(tick, 500);
+}
+
+function mountWorkoutSample() {
   returnFocus = document.activeElement;
   renderSession(null);
   $('session').inert = false;
@@ -275,6 +292,7 @@ function openFuturePreview(day, date) {
 const updatesLastUsed = () => !!s && s.updatesLastUsed;
 
 function previousUse(e) {
+  if (s?.test) return null;
   const sets = comparableRows(state.logs,e);
   return sets.length ? {sets} : null;
 }
@@ -405,7 +423,7 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
     <td><span class="set-label">${label}</span><span class="set-round-number" aria-hidden="true" hidden></span></td>
     <td><input class="w" type="number" inputmode="decimal" enterkeyhint="next" step="any" min="0" value="${w}" placeholder="${noLoad ? '–' : 'kg'}" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(e)}"${noLoad ? ' readonly' : ''}>${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
     <td><input class="r" type="number" inputmode="numeric" enterkeyhint="next" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
-    ${!warmup && !s.preview && !s.retro && isSecondsTarget(e.target) ? html`<div class="hold-clock" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
+    ${!warmup && !s.preview && (!s.retro || s.test) && isSecondsTarget(e.target) ? html`<div class="hold-clock" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
       <output>${fmtClock(Math.floor(timerElapsed(clock)/1000))}</output><button type="button" data-clock-toggle>${clock?.since ? 'Pause' : clock?.elapsed ? 'Resume' : 'Start'}</button><button type="button" data-clock-reset>Reset</button></div>` : ''}</td>
     <td><label class="check"><input type="checkbox" class="d"${done ? ' checked' : ''}${!s.started && !s.retro ? ' disabled' : ''} aria-label="${exerciseDisplayName(e.name)}, set ${label} done"><span aria-hidden="true">${icons.check}</span></label></td>
   </tr>`;
@@ -471,7 +489,7 @@ function renderSession(resume) {
   $('sessionTitle').textContent = s.day;
   $('sessionDate').textContent = s.date === ymd() ? 'Today' : fmtLong(s.date);
   replaceContent($('sessionList'), html`
-    ${s.preview ? html`<p class="banner-note preview-note">Read-only preview · available ${relativeDay(parseYmd(s.date))}</p>` : ''}
+    ${s.preview ? html`<p class="banner-note preview-note">Read-only preview · available ${relativeDay(parseYmd(s.date))}</p>` : s.test ? html`<p class="banner-note">Practice logging. Sets reset when you close this workout.</p>` : ''}
     ${s.existing ? html`<p class="banner-note">You are editing the workout saved on ${fmtShort(s.date)}. Saving replaces it.</p>` : ''}
     ${s.exercises.map((e, i) => {
       const cardio = isTimedCardioExercise(e.name) && isSecondsTarget(e.target);
@@ -516,8 +534,8 @@ function paintMain() {
   $('sessionEditPlan').hidden = !s.started;
   btn.toggleAttribute('data-save-workout', !!(s.existing || s.retro));
   $('sessionList').querySelectorAll('.d').forEach((box) => { box.disabled = !!s.preview || (!s.started && !s.retro); });
-  btn.textContent = s.existing ? 'Save changes' : s.retro ? 'Save workout' : s.started ? 'Finish workout' : 'Start workout';
-  $('sessionClockLabel').textContent = s.preview ? 'Preview' : s.started ? 'In gym' : s.retro ? fmtShort(s.date) : 'Not started';
+  btn.textContent = s.test ? 'Done' : s.existing ? 'Save changes' : s.retro ? 'Save workout' : s.started ? 'Finish workout' : 'Start workout';
+  $('sessionClockLabel').textContent = s.preview || s.test ? 'Preview' : s.started ? 'In gym' : s.retro ? fmtShort(s.date) : 'Not started';
   if (!s.started) $('sessionClock').textContent = s.existing?.duration ? fmtClock(s.existing.duration) : '0:00';
 }
 
@@ -603,7 +621,7 @@ function updateProgress(changedCard) {
 }
 
 function refreshPersonalRecord(exercise, card) {
-  if (isSecondsTarget(exercise.target) || !hasComparableWeight(exercise.name)) return;
+  if (s.test || isSecondsTarget(exercise.target) || !hasComparableWeight(exercise.name)) return;
   const currentSetup = setupKey(recordedSetup(exercise));
   const key = JSON.stringify([exercise.name,currentSetup]);
   const previous = s.prs.get(key) || {baseline: bestCompletedWeight(state.logs, exercise), current: 0};
@@ -639,7 +657,7 @@ function saveDraft(changedCard) {
     attachments: Object.fromEntries(s.exercises.map(e => [e.name, e.attachment || 'none'])),
     ...(s.quick ? { quick: true, quickExercises: s.exercises } : s.existing ? {} : {sessionExercises:s.exercises}),
     ...(s.foodChanged.length ? { nutrition: sanitizeNutrition(pick(s.nutrition, s.foodChanged)), foodChanged: s.foodChanged } : {}) };
-  if (writeDraft(s.draftId, draft) && changedCard) showDraftSaved(changedCard);
+  if (!s.test && writeDraft(s.draftId, draft) && changedCard) showDraftSaved(changedCard);
   return draft;
 }
 
@@ -728,17 +746,18 @@ function unlockScreen() {
 }
 
 function setBackgroundInert(on) {
-  ['app', 'bottomNav', 'activeBar'].forEach((id) => { const el = $(id); if (el) el.inert = on; });
+  ['app', 'bottomNav', 'activeBar', 'accountGate'].forEach((id) => { const el = $(id); if (el) el.inert = on; });
 }
 
 export function closeSession(fromBack) {
   if (!s) return;
-  sessionStorage.setItem('gymOpenSession','');
+  if (!s.test) sessionStorage.setItem('gymOpenSession','');
   s = null;
   clearInterval(tickTimer);
   unlockScreen();
   $('session').inert = true;
   $('session').hidden = true;
+  $('session').removeAttribute('data-exercise-test');
   $('restBar').hidden = true;
   document.body.classList.remove('session-open');
   setBackgroundInert(false);
@@ -1022,7 +1041,7 @@ export function initSession() {
   // A sync defused exercise names in the open workout's routine: the workout
   // follows, so it is saved (and its last-used values kept) under the new names.
   listen('gym:plan-updated', () => {
-    if (s?.preview) return;
+    if (s?.preview || s?.test) return;
     const routine = new Map((state.workouts[s?.day] || []).map((e) => [e.name, e]));
     if (!s || !state.workouts[s.day]) return;
     let changed = false;
@@ -1124,7 +1143,7 @@ export function initSession() {
   };
   listen('gym:open-update', () => closeSession(false));
   $('sessionCancel').onclick = cancelWorkout;
-  $('sessionMain').onclick = () => { if (!s || s.preview) return; unlockAudio(); if (s.retro || s.started) finish(); else start(); };
+  $('sessionMain').onclick = () => { if (!s || s.preview) return; if (s.test) { closeSession(false); return; } unlockAudio(); if (s.retro || s.started) finish(); else start(); };
   $('restSkip').onclick = () => {
     const e = s && s.exercises.find((x) => x.name === s.selected);
     if (!e) return;
@@ -1187,7 +1206,7 @@ export function initSession() {
     const current = s;
     const card = button.closest('.ex-card');
     const exercise = current.exercises[Number(card.dataset.index)];
-    const routine = !current.existing && state.workouts[current.day]?.find(item => item.name === exercise.name);
+    const routine = !current.test && !current.existing && state.workouts[current.day]?.find(item => item.name === exercise.name);
     const note = await promptDialog({title:'Exercise note',label:exercise.name,value:exercise.note,
       placeholder:'Seat height, grip…',maxLength:200,hint:routine ? 'Included when friends view or copy this routine.' : ''});
     if (note == null || s !== current || !button.isConnected) return;
@@ -1200,7 +1219,7 @@ export function initSession() {
     saveDraft(card);
   });
   on(list,'click','[data-clock-toggle],[data-clock-reset]',(_,btn) => {
-    if (!s?.started) { toast('Start the workout first.'); return; }
+    if (!s?.started && !s?.test) { toast('Start the workout first.'); return; }
     const row = btn.closest('tr'), el = btn.closest('.hold-clock');
     if (row.querySelector('.d').checked) return;
     const clock = readClock(el);
@@ -1215,7 +1234,7 @@ export function initSession() {
   });
   on(list,'click','[data-session-setup]',async (_,button) => {
     const card = button.closest('.ex-card'), index = +card.dataset.index, exercise = s.exercises[index];
-    const current = s, routine = state.workouts[s.day]?.find(item => item.name === exercise.name);
+    const current = s, routine = !s.test && state.workouts[s.day]?.find(item => item.name === exercise.name);
     const {movement, versions, family, attachments, grips} = setupChoices(exercise);
     const here = versions.find(v => sameVersion(v, exercise))?.name;
     const limb = family?.limb === 'leg' ? 'leg' : 'arm';

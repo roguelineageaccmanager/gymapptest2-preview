@@ -1414,3 +1414,10 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 - Friend profiles load media alongside stats and the shared split. Images update the header without rerendering the stats, and unchanged snapshots skip the body render. The rank effects in the profile are static.
 - Rank eligibility uses the full rotation, the repeating split including one-off additions, or the current and previous dated weeks. Saved workouts outside that split retain their history. Local and shared ranks use the same calculation.
 - Single-arm and single-leg names default to paired L/R logging. Both sides count as one completed set in progress, personal records and shared strength details.
+
+## Plan, wallpaper and release workflow
+
+- Each bundled public release advances the minor version by one and ends in .0. The current preview and APK versions were left alone. Check the packaged APK against the approved preview for each public release.
+- Wallpaper means the app canvas. The workout and other pages use the same selected solid color or gradient. Glass controls and interface backgrounds remain independent saved choices. Avoid screen-specific wallpaper layers or adding custom surface gradients to Clear mode.
+- Plan defaults to My workouts, then Schedule and Shared workouts. Shared workouts lists opted-in profiles and reads their live synced splits. The one share button controls the listing, which follows existing profile visibility. Friends profiles show their existing workout split at the bottom of Stats.
+- Test → Exercise test uses the real logging screen with temporary sample data. It does not create an account or save sets, drafts, or exercise notes to an account.
