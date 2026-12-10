@@ -1384,3 +1384,6 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 - On iOS, the gradient lives on a viewport-fixed layer and navigation follows the visible viewport at normal zoom. Text fields have a 16 px minimum before focus. Pinch zoom stays available.
 - Workout fields accept Enter to move to the next field, plus Next field and Done typing above the iPhone keyboard. Set completion remains explicit.
 - The desktop preview keeps its phone frame. iPhone and other touch phones open the app directly. Workout cards offer optional How to log guidance using the preview exercise rules for equipment, left and right sides, timed sets and saved weigh-ins. The [Liftoff FAQ](https://v2-14-4.api.getgymbros.com/en/faq) informed the placement of exercise-specific help.
+
+- Save workout and its confirmation use the active Glass colors, including Clear mode. The confirmation uses static tint and sheen over the existing dim layer.
+- Removed How to log from workout cards to keep the action row compact.

@@ -27,7 +27,7 @@ import { initWorkoutStatus, publishWorkoutStatus, nativeRestAlerts } from '../wo
 import { account } from '../cloud/sync.js';
 import { strengthStats, rankSetupKey, rankText } from '../domain/ranks.js';
 import { rankModel, rankModelEntry } from '../domain/rank-models.js';
-import { bodyLoadMode, bodyWeightOn, cleanBodyWeight, hasComparableWeight, loggingHint, loggingWeightLabel, needsLoggingSides, withLoggingSides } from '../domain/exercise-logging.js';
+import { bodyLoadMode, bodyWeightOn, cleanBodyWeight, hasComparableWeight, loggingWeightLabel, needsLoggingSides, withLoggingSides } from '../domain/exercise-logging.js';
 
 const kgLabel = e => loggingWeightLabel(e, rankModel(e.name).unit);
 const loggedBodyWeight = (e, date) => bodyLoadMode(e.name) ? bodyWeightOn(state.weights, date) : null;
@@ -497,7 +497,6 @@ function renderSession(resume) {
         </table>
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}
         <div class="ex-actions">
-          ${!s.preview ? html`<button type="button" class="btn btn-ghost btn-sm" data-session-logging-help aria-haspopup="dialog">How to log</button>` : ''}
           ${!s.preview && !s.existing && canChangeSetup(e) ? html`<button type="button" class="btn btn-soft btn-sm" data-session-setup>Change setup</button>` : ''}
           ${s.existing && attachmentOptions(e.name).length ? html`<button type="button" class="btn btn-soft btn-sm" data-edit-attachment aria-haspopup="dialog">Edit attachment</button>` : ''}
           <button type="button" class="btn btn-soft btn-sm" data-add aria-label="Add a set to ${e.name}">${icons.plus} Set</button>
@@ -515,6 +514,7 @@ function paintMain() {
   const btn = $('sessionMain');
   $('sessionCancel').hidden = !s.started || !!s.existing;
   $('sessionEditPlan').hidden = !s.started;
+  btn.toggleAttribute('data-save-workout', !!(s.existing || s.retro));
   $('sessionList').querySelectorAll('.d').forEach((box) => { box.disabled = !!s.preview || (!s.started && !s.retro); });
   btn.textContent = s.existing ? 'Save changes' : s.retro ? 'Save workout' : s.started ? 'Finish workout' : 'Start workout';
   $('sessionClockLabel').textContent = s.preview ? 'Preview' : s.started ? 'In gym' : s.retro ? fmtShort(s.date) : 'Not started';
@@ -819,6 +819,7 @@ async function finish() {
   const summary = `${done} of ${total} sets complete${partialSetText(partial)}${duration ? ' · ' + fmtClock(duration) : ''}.`;
   const answer = await openSheet({
     title:s.existing ? 'Save your changes?' : 'Finish and save this workout?',
+    className:'workout-save-sheet',
     body:html`<p>${summary}</p>${remindDate ? html`<label class="field"><span>Today’s body weight (optional)</span>
       <input class="input" type="number" inputmode="decimal" step="0.1" min="20" max="350" name="weighIn" placeholder="kg"></label>` : ''}`,
     actions:[{label:'Cancel',tone:'ghost'},{label:'Save workout',tone:'primary',submit:true,onClick:(close,sheet)=>{
@@ -1181,16 +1182,6 @@ export function initSession() {
       ? loggedWorkingSets(rows.map(row => keep(row) ? row : {w:'',r:'',done:false}),true)
       : rows.filter(keep);
     renderSession(draft);saveDraft();
-  });
-  on(list, 'click', '[data-session-logging-help]', (_, button) => {
-    const exercise = s.exercises[Number(button.closest('.ex-card').dataset.index)];
-    const saved = s.existing?.exercises.find(item => item.name === exercise.name)?.bodyWeightKg;
-    const weight = s.existing ? cleanBodyWeight(saved) : loggedBodyWeight(exercise, s.date);
-    openSheet({
-      title: 'How to log',
-      subtitle: exerciseDisplayName(exercise.name),
-      body: html`<p class="sheet-text">${loggingHint(exercise, weight, false)}</p>`,
-    });
   });
   on(list,'click','[data-exercise-note]',async (_,button) => {
     const current = s;

@@ -4496,3 +4496,21 @@ html[data-ios-web] .keyboard-open #session:has(.set-row :is(.w,.r):focus) .set-k
 }
 html[data-no-backgrounds] .set-keyboard-actions { background: var(--page-bg, var(--bg)); }
 .set-keyboard-actions .btn { min-height: 44px; min-width: 0; }
+
+/* Match the workout dock's glass tint on save actions, including Clear mode. */
+@media not (prefers-reduced-transparency: reduce) {
+  html:root[data-glass-surfaces][data-glass-surfaces] body .sheet-backdrop .workout-save-sheet {
+    background: linear-gradient(145deg, color-mix(in srgb, var(--text) 9%, transparent), transparent 68%),
+      color-mix(in srgb, var(--surface) 78%, var(--page-bg, var(--bg))) !important;
+    border-color: var(--keep-outline, color-mix(in srgb, var(--text) 18%, transparent));
+  }
+
+  html:root[data-glass-surfaces][data-glass-surfaces] body #session #sessionMain[data-save-workout],
+  html:root[data-glass-surfaces][data-glass-surfaces] body .workout-save-sheet .sheet-actions .btn-primary {
+    background: linear-gradient(145deg, color-mix(in srgb, var(--text) 12%, transparent), transparent 68%),
+      color-mix(in srgb, var(--surface) 40%, transparent) !important;
+    color: var(--button-text, var(--text)) !important;
+    outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 18%, transparent)) !important;
+    outline-offset: -1px;
+  }
+}
