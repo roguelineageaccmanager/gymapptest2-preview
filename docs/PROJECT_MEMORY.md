@@ -1429,3 +1429,4 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 - Set labels open sliders for weight and reps or seconds. The number fields stay available for exact values. Exercise notes use a multiline editor. Save changes uses the same primary-button finish as Today.
 - Training has separate switches for automatic warm-ups and weight increase suggestions. Turning them off retains the selected scope and increment. My workouts separates workout summaries and scheduled weekdays, and Shared workouts rows support long profile names.
 - Keyboard viewport events coalesce and scroll focused fields only while the keyboard obscures them. Workout headers retain their spacing when typing. Physical-device keyboard behavior still needs verification.
+- Plan → Training → Tap to pick weight switches kg fields to a scroll picker. Exact typing remains available in the picker. Reps keep their existing controls.

@@ -490,6 +490,9 @@ function trainingSettings() {
     <div class="training-setting" data-key="deload">
       <label class="toggle"><input type="checkbox" role="switch" data-deload ${state.settings.deloadWeek?raw('checked'):''}><span><b>Deload week</b><small>Start workouts with about 60% of their usual working sets.</small></span></label>
     </div>
+    <div class="training-setting" data-key="weight-picker">
+      <label class="toggle"><input type="checkbox" role="switch" data-plan-weight-picker ${state.settings.weightPicker?raw('checked'):''}><span><b>Tap to pick weight</b><small>Scroll to a weight when you tap the kg field.</small></span></label>
+    </div>
   </section>`;
 }
 
@@ -885,6 +888,10 @@ export function initPlan() {
     }
   });
   on(page, 'click', '[data-edit]', (e, b) => openEditor(b.dataset.edit));
+  on(page, 'change', '[data-plan-weight-picker]', (_, input) => {
+    state.settings.weightPicker = input.checked;
+    saveSettings();
+  });
   on(page, 'change', '[data-warmup-enabled]', (_, input) => {
     state.settings.autoWarmup = input.checked;
     saveSettings();
