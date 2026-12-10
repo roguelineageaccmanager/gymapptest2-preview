@@ -4547,3 +4547,26 @@ html:root[data-button-finish][data-button-finish] body :is(#session #sessionMain
 .coach:not(.ready), .coach.closing,
 .coach:not(.ready) .coach-hole, .coach.closing .coach-hole,
 #page-settings .preview-slot { pointer-events: none; }
+
+html:root body #page-plan .plan-week { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+html:root body #page-plan .plan-week .week-slot { min-height: 48px; }
+.schedule-change {
+  flex: none;
+  padding: 6px 11px;
+  border: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 20%, transparent));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--control-bg, var(--surface-2)) 70%, transparent);
+  color: var(--button-text, var(--text));
+  font-size: 13px;
+  font-weight: 700;
+}
+.schedule-tools { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+.schedule-setup { display: grid; gap: 8px; margin-bottom: 12px; }
+.schedule-setup h3 { font-size: 16px; }
+.schedule-setup-actions, .schedule-up-next { display: flex; align-items: center; gap: 8px; }
+.schedule-review { list-style: none; padding: 0; margin: 0 0 10px; }
+.schedule-review li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.schedule-review li b { min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.schedule-scope { display: grid; gap: 3px; border: 0; padding: 0; }
+.schedule-starter { margin-bottom: 10px; }
+.schedule-starter p { color: var(--muted); font-size: 13px; }

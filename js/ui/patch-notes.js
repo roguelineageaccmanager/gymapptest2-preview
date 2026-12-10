@@ -3,6 +3,11 @@ import { openSheet } from './sheet.js';
 import { openWhatsNew } from './tutorial.js';
 
 export const LATEST_UPDATE_NOTES = [
+  'Change or swap days directly in Plan.',
+  'Set up an empty schedule in a few taps.',
+];
+
+const controlsNotes = [
   'Keep Customize controls reachable while tours wait.',
   'Show exercise-removal Undo at the top.',
 ];
@@ -42,7 +47,8 @@ const previousUpdateNotes = [
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.5.1</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <section class="release-notes"><h3>v5.5.2</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <details class="release-notes"><summary>v5.5.1</summary><ul>${controlsNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.5.0</summary><ul>${appearanceControlNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.4.13</summary><ul>${saveNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.4.12</summary><ul>${iphoneNotes.map(note=>html`<li>${note}</li>`)}</ul></details>

@@ -1399,3 +1399,8 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 
 - Exercise removals in Stats and Plan pin their Undo notice to the top safe area after the dialog closes. Other notices still avoid the focused control.
 - Automatic tours wait while Customize or Settings is open. The preview sample and hidden tour layers pass taps through.
+
+## Preview v5.5.2
+
+- Plan has full-width day rows with Change and a visible Swap days shortcut. A review names both changed days. One-week swaps default to separate exceptions over the repeating schedule. Dated plans keep their own picks.
+- Quick setup uses an existing workout or offers a three-exercise starter. Later keeps a smaller Set up schedule entry available for the same account. There is no tour.

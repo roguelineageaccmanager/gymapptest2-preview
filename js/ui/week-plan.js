@@ -8,21 +8,21 @@ import { weekSchedule, cleanWeekPlan } from '../domain/week-plan.js';
 export const weekPlanOn = () => state.settings.weekPlan?.on === true;
 
 /** Writes this week's picks into the weekly schedule. True when something changed. */
-export function applyWeekPlan() {
+export function applyWeekPlan({deliberateRemoval = false} = {}) {
   if (!weekPlanOn()) return false;
   const next = weekSchedule(state.settings.weekPlan, state.workouts);
   if (Object.keys(next).every(day => (state.schedule[day] || null) === next[day])) return false;
   state.schedule = next;
-  savePlan();
+  savePlan({deliberateRemoval});
   return true;
 }
 
 /** Saves a new week plan and applies it right away. */
-export function saveWeekPlan(plan) {
+export function saveWeekPlan(plan, options) {
   state.settings.weekPlan = cleanWeekPlan(plan);
   if (state.settings.weekPlan?.on && state.settings.rotation?.on) state.settings.rotation = { ...state.settings.rotation, on: false };
   saveSettings();
-  applyWeekPlan();
+  applyWeekPlan(options);
 }
 
 let day = ymd();
