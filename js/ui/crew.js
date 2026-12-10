@@ -6,7 +6,7 @@ import { nextPlannedWorkout } from '../domain/plan.js';
 import { exerciseBest } from '../domain/exercises.js';
 // Friends tab: announcements, friends and the leaderboard. All server traffic runs in
 // the background; results patch the page in place (render() keeps focus).
-import { $, html, render, on, toast, toastLater, busyAttr } from '../core/dom.js';
+import { $, html, render, on, toast, toastLater, busyAttr, reducedMotion } from '../core/dom.js';
 import { listen, emit } from '../core/store.js';
 import { ymd } from '../core/dates.js';
 import { refresh, currentPage, switchSectionTab, go, pushLayer } from '../core/router.js';
@@ -562,12 +562,24 @@ listen('gym:announcements',()=>{if(currentPage()==='crew'&&crew.tab==='announcem
 listen('gym:roles',()=>{if(currentPage()==='crew')renderCrew();});
 listen('gym:dates',()=>{updateBadge();if(currentPage()==='crew'&&crew.tab==='dates')renderCrew();});
 listen('gym:open-dates',()=>{closeCrewAnnouncements(false,true);crew.tab='dates';if(currentPage()==='crew')renderCrew();else go('crew');});
+let announcementScroll = 0, announcementMotion;
+function renderAnnouncementNavigation(scroll, direction) {
+  announcementMotion?.cancel();
+  renderCrew();
+  window.scrollTo({top:scroll,behavior:'instant'});
+  const page = $('page-crew');
+  if (!reducedMotion()) announcementMotion = page.animate?.([
+    {opacity:.72, transform:`translateX(${direction * 8}px)`},
+    {opacity:1, transform:'translateX(0)'},
+  ],{duration:155,easing:'ease-out'});
+}
 function showCrewAnnouncements() {
   if (!me()) { go('crew'); return; }
   if (crew.tab !== 'announcements') {
+    announcementScroll = currentPage() === 'crew' ? window.scrollY : 0;
     announcementReturn = crew.tab;
     crew.tab = 'announcements';
-    if (currentPage() === 'crew') renderCrew(); else go('crew');
+    if (currentPage() === 'crew') renderAnnouncementNavigation(0,1); else go('crew');
     closeAnnouncementLayer = pushLayer(() => closeCrewAnnouncements(true));
     document.querySelector('#page-crew [data-view="announcements"] h1')?.focus({preventScroll:true});
   }
@@ -581,11 +593,11 @@ function closeCrewAnnouncements(fromBack = false, leaving = false) {
   closeAnnouncementLayer = null;
   if (!fromBack) close?.();
   if (!leaving && currentPage() === 'crew') {
-    renderCrew();
+    renderAnnouncementNavigation(announcementScroll,-1);
     void loadTabData();
     $('crew-tab-announcements')?.focus({preventScroll:true});
   }
 }
 
-export function onCrewHidden() { closeCrewAnnouncements(false,true); }
+export function onCrewHidden() { announcementMotion?.cancel(); closeCrewAnnouncements(false,true); }
 listen('gym:open-announcements', showCrewAnnouncements);

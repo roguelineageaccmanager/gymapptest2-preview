@@ -1012,7 +1012,7 @@ body:has(.sheet-backdrop:not(.closing)) #app .rank-in-view::after { animation-pl
 #loadingScreen { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--page-bg,var(--bg)); isolation: isolate; overflow: hidden; transition: opacity .35s ease; }
 #loadingScreen.gone { opacity: 0; pointer-events: none; }
 #accountGate { display: none; }
-html[data-account-required] body > :is(#app, #bottomNav, #activeBar, #session, #restBar, .dev-fab, .coach) { display: none !important; }
+html[data-account-required] body > :is(#app, #bottomNav, #activeBar, #session:not([data-exercise-test]), #restBar, .coach) { display: none !important; }
 html[data-account-required] #accountGate { display: grid; }
 .account-gate { min-height: 100dvh; place-items: center; padding: calc(var(--safe-t) + 32px) 20px calc(var(--safe-b) + 30px); }
 .account-gate-content { width: min(100%, 410px); display: grid; gap: 22px; }
@@ -1870,12 +1870,6 @@ html:root[data-keep-outlines] .exercise-library-row:not(:focus-visible) { outlin
       155deg, color-mix(in srgb, var(--text) 12%, transparent), transparent 64%
     );
     --glass-edge: 0 0 0 transparent;
-    --glass-ambient: radial-gradient(
-      ellipse at 18% 0, color-mix(in srgb, var(--accent) 13%, transparent), transparent 76%
-    );
-  }
-  :root[data-glass-surfaces] :is(body, .session) {
-    background-image: var(--glass-ambient);
   }
   :root[data-glass-surfaces] :is(
     .card, .session-footer, .rest-bar, .toast,
@@ -1975,11 +1969,7 @@ html body, html[data-glass-surfaces] body, .tab-slide-tile, .page.swipe-preview 
   background: transparent;
   box-shadow: none;
 }
-html:root[data-wallpaper] .session { background-image: var(--wallpaper); }
-html:root:not([data-wallpaper]) .session {
-  background-image: var(--glass-ambient, none),
-    linear-gradient(to bottom, var(--surface), var(--page-bg, var(--bg)));
-}
+.session { background-image: var(--wallpaper, none); }
 .wallpaper-palette { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .customize-trigger { margin-block: 12px; }
 :root[data-surface-alpha] :is(.card, .section-tabs, .segmented, .progress-post, .ex-edit, .ex-card, .toast, .muscle-rank-body, .leaderboard-row) {
@@ -1999,7 +1989,9 @@ html:root:not([data-wallpaper]) .session {
   }
 }
 
-html[data-wallpaper], html[data-wallpaper] #loadingScreen { background-size: 100vw 100vh; background-size: 100vw 100lvh; background-repeat: no-repeat; background-position: left top; }
+html[data-wallpaper], html[data-wallpaper] :is(#loadingScreen,.session), html[data-ios-web][data-wallpaper]::before {
+  background-size: 100vw 100vh; background-size: 100vw 100lvh; background-repeat: no-repeat; background-position: left top;
+}
 .theme-family h4 { margin: 14px 0 7px; color: var(--muted); font-size: 13px; }
 .settings-destinations { display: grid; gap: 6px; margin-block: 16px; }
 .settings-destinations button { justify-content: space-between; padding: 14px; border-radius: var(--r-md); }
@@ -2099,13 +2091,6 @@ html[data-clear-fill] .preview-card { background: transparent; }
 }
 
 @media not (prefers-reduced-transparency: reduce) {
-  :root[data-glass-surfaces] #session {
-    --workout-light: radial-gradient(ellipse at 22% 0%,
-      color-mix(in srgb, var(--accent) 27%, transparent), transparent 75%);
-    --workout-tint: linear-gradient(145deg, color-mix(in srgb, var(--surface) 55%, transparent), transparent);
-    background-image: var(--workout-light), var(--workout-tint),
-      var(--wallpaper, linear-gradient(var(--surface), var(--page-bg, var(--bg))));
-  }
   html:root[data-glass-surfaces] :is(#session .session-top,#session .session-footer:has(#sessionCancel[hidden]),#session #restBar,#toast) {
     background: color-mix(in srgb, var(--text) calc(var(--surface-alpha, 77%) * .09), transparent) !important;
     -webkit-backdrop-filter: blur(12px);
@@ -4055,9 +4040,7 @@ html:root[data-no-backgrounds] #session .session-footer { background: color-mix(
 html:root[data-no-backgrounds]:not([data-keep-outlines]) #session #sessionMain { background: var(--selected-bg, var(--accent)) !important; color: var(--selected-ink, var(--accent-ink, #fff)) !important; }
 html:root[data-no-backgrounds][data-keep-outlines] #session #sessionMain { background: transparent !important; color: var(--text) !important; outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 :root[data-no-backgrounds] .warmup-sets tbody td { background: color-mix(in srgb, var(--text) 4%, transparent); }
-/* Workout screen follows the clear look: the page background (or wallpaper) without the
-   accent glow. One composited layer moves without live blur or twinkling. */
-html:root[data-no-backgrounds] #session { background: var(--wallpaper, var(--page-bg, var(--bg))) !important; background-size: cover !important; }
+/* One composited star layer moves without live blur or twinkling. */
 :root[data-star-background] :is(#loadingScreen,#session)::before {
   content: ''; position: absolute; inset: -211px 0 0 0; z-index: -1; pointer-events: none;
   background: var(--star-pattern) 0 0 / 197px 211px repeat;
@@ -4517,7 +4500,6 @@ html[data-no-backgrounds] .set-keyboard-actions { background: var(--page-bg, var
 
 :root[data-wallpaper-angle="vertical"] { --wallpaper-angle: 180deg; }
 :root[data-wallpaper-angle="horizontal"] { --wallpaper-angle: 90deg; }
-html:root:not([data-wallpaper]) body #session { background: var(--page-bg, var(--bg)) !important; }
 
 html[data-workout-docked] #session .session-dock { position: relative; inset: auto; flex: none; }
 html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-padding-bottom: 0; }
@@ -4570,18 +4552,14 @@ html:root body #page-plan .plan-week .week-slot { min-height: 48px; }
 .schedule-starter { margin-bottom: 10px; }
 .schedule-starter p { color: var(--muted); font-size: 13px; }
 
-/* Glass can tint these cards while the page background remains clear. */
-@media not (prefers-reduced-transparency: reduce) {
-  html:root[data-glass-surfaces][data-no-backgrounds] body :is(#page-plan .schedule-setup,#page-plan .plan-week,#session .ex-card) {
-    background-color: var(--glass-surface) !important;
-    background-image: var(--glass-sheen) !important;
-  }
-}
-
 .plan-pane[hidden] { display: none; }
-html:root body #page-plan .plan-section-tabs { width: 100%; gap: 4px; padding: 4px; margin: 0 0 10px; }
+html:root body #page-plan .plan-section-tabs {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.3fr);
+  width: 100%; gap: 2px; padding: 3px; margin: 0 0 12px;
+}
 html:root body #page-plan .plan-section-tabs > button {
-  min-height: 46px; text-align: center; font-size: clamp(13px, 3.6vw, 15px); font-weight: 750;
+  min-height: 46px; padding-inline: 3px; text-align: center; white-space: nowrap;
+  font-size: clamp(11px, 3.15vw, 14px); font-weight: 750;
 }
 html:root body #page-plan .plan-week-heading { margin: 0 0 8px; }
 html:root body #page-plan .plan-week-heading .plan-mode button {
@@ -4589,16 +4567,19 @@ html:root body #page-plan .plan-week-heading .plan-mode button {
 }
 html:root body #page-plan #plan-pane-workouts .plan-routines-heading { margin: 0 0 8px; }
 html:root body #page-plan #plan-pane-workouts .plan-routines-heading [data-new] { min-height: 44px; }
-html:root body #page-plan .plan-week .week-slot { min-height: 44px; }
-
-html:root body #page-plan .plan-section-tabs > button {
-  overflow-wrap: normal;
-  font-size: clamp(11.5px, 3.2vw, 14px);
-}
-.shared-workout-tabs { width: 100%; margin: 0 0 8px; }
-.shared-workout-tabs > button[aria-pressed="true"] {
-  background: var(--selected-bg, var(--accent));
-  color: var(--selected-ink, var(--accent-ink));
+html:root body #page-plan .plan-week .week-slot { min-height: 46px; }
+#page-plan .plan-week .week-slot + .week-slot { border-block-start: 1px solid var(--line); }
+.shared-plan-heading { display: grid; gap: 6px; margin-bottom: 12px; }
+.shared-plan-list > .shared-profile-row + .shared-profile-row { border-block-start: 1px solid var(--line); }
+html:root[data-no-backgrounds] body :is(
+  #page-plan .schedule-setup, #page-plan .plan-week, #page-plan .plan-mode,
+  #page-plan .plan-section-tabs, #page-plan .shared-plan-heading, #page-plan .shared-plan-list,
+  #page-plan .shared-profile-avatar
+) {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 .shared-profile-row { width: 100%; min-height: 48px; }
 .shared-profile-avatar {

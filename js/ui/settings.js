@@ -324,7 +324,7 @@ function appearanceCard() {
   const backgroundPanel = html`${customizeGroup('wallpaper', 'Wallpaper', '', html`
       ${toggle(' data-wallpaper-toggle="wallpaperGlass"', 'Gradient wallpaper', gradient)}
       <div class="wallpaper-palette">
-        ${pick(' data-wallpaper-color="backgroundColor"', gradient ? 'Start color' : 'Solid background color', backgroundColor)}
+        ${pick(' data-wallpaper-color="backgroundColor"', gradient ? 'Start color' : 'Solid wallpaper color', backgroundColor)}
         ${gradient ? html`${pick(' data-wallpaper-color="wallpaperMiddle"', 'Second color', state.settings.wallpaperMiddle || surfaceColor)}
           ${toggle(' data-wallpaper-toggle="thirdWallpaperColor"', 'Third color', state.settings.thirdWallpaperColor)}
           ${state.settings.thirdWallpaperColor ? pick(' data-wallpaper-color="wallpaperEnd"', 'End color', state.settings.wallpaperEnd || t.accent) : ''}` : ''}

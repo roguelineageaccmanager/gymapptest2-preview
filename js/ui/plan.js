@@ -31,7 +31,7 @@ import { renameRunningWorkout } from './session.js';
 import { icons } from './icons.js';
 import { choiceField, chooseOption } from './choice.js';
 
-let planPane = 'schedule';
+let planPane = 'workouts';
 let editing = null; // routine name open in the editor
 let editorCopy = null; // what the editor last showed, to offer it back if the routine is deleted elsewhere
 let closeEditorLayer = null;
@@ -285,7 +285,7 @@ function weekView() {
     <header class="top" data-view="week"><h1>Plan</h1>
       <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div class="section-tabs app-section-tabs plan-section-tabs" role="tablist" aria-label="Plan sections" data-key="plan-tabs">
-      ${[['schedule','Schedule'],['workouts','My workouts'],['shared','Shared workouts']].map(([id,label])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
+      ${[['workouts','My workouts'],['schedule','Schedule'],['shared','Shared workouts']].map(([id,label])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
         data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${label}</button>`)}
     </div>
     <section class="plan-pane" id="plan-pane-schedule" role="tabpanel" aria-labelledby="plan-tab-schedule" data-key="schedule-pane"${planPane === 'schedule' ? '' : raw(' hidden')}>

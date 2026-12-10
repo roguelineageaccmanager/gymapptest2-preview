@@ -281,7 +281,7 @@ async function finishStart(user) {
 }
 
 async function readProfile(uid) {
-  const columns = ['id,username,display_name,share_weight,share_scores,public_profile', 'id,username,display_name,share_weight,share_scores', 'id,username,share_weight,share_scores', 'id,username'];
+  const columns = ['id,username,display_name,share_weight,share_scores,public_profile,share_workout_plan', 'id,username,display_name,share_weight,share_scores,public_profile', 'id,username,display_name,share_weight,share_scores', 'id,username,share_weight,share_scores', 'id,username'];
   for (const fields of columns) {
     const result = await supabase.from('profiles').select(fields).eq('id', uid).maybeSingle();
     if (!isMissingSchema(result.error) || fields === columns.at(-1)) return result;

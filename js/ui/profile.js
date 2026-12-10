@@ -1,7 +1,7 @@
 import { friendMealsMarkup, connectFriendMeals } from './friend-meals.js';
 import { inviteToGymDate } from './gym-dates.js';
 import { segTabs } from './seg-tabs.js';
-import { capitalizedWorkoutName, deepPlain, displaySets, emptySchedule, sanitizeWorkout, sanitizeWorkoutName, workoutBadge } from '../domain/plan.js';
+import { capitalizedWorkoutName, copyName, deepPlain, displaySets, emptySchedule, sanitizeWorkout, sanitizeWorkoutName, workoutBadge } from '../domain/plan.js';
 import { CATALOG, categoryLabel } from '../domain/catalog.js';
 import { icons } from './icons.js';
 import { roleBadge } from '../cloud/roles.js';
@@ -62,15 +62,13 @@ function profileBody(row, ranks, split, calendar) {
     </section>` : row.rank_details_failed ? html`<p class="muted small">Could not load the body graph. <button type="button" class="link-btn inline" data-retry-profile>Try again</button></p>`
       : row.workouts_count != null ? html`<p class="muted small">No shared body graph yet. It appears after your friend syncs from an updated app.</p>` : ''}
     ${calendar}
-    <dl class="profile-stats">${cells.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd>${label === 'Latest weight' && /^\d{4}-\d{2}-\d{2}$/.test(row.weight_date || '') ? html`<small class="muted">${fmtShort(row.weight_date)}</small>` : ''}</div>`)}</dl>`,
-      split?.length ? splitPanel(split, row.user_id !== account.user?.id) : '')}
+    <dl class="profile-stats">${cells.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd>${label === 'Latest weight' && /^\d{4}-\d{2}-\d{2}$/.test(row.weight_date || '') ? html`<small class="muted">${fmtShort(row.weight_date)}</small>` : ''}</div>`)}</dl>
+    ${split?.length ? splitPanel(split, row.user_id !== account.user?.id) : ''}`)}
   </div>`;
 }
 
-// Stats and training plan sit behind two buttons instead of one long scroll.
-function profileTabs(userId, stats, plan) {
+function profileTabs(userId, stats) {
   const tabs = [{ label: 'Stats', body: stats }];
-  if (plan) tabs.push({ label: 'Plan', body: plan });
   // Everyone's meals show on their profile, your own included (owner's request, 7 Dec 2026).
   tabs.push({ label: 'Meals', body: friendMealsMarkup(userId) });
   return tabs.length > 1 ? segTabs('profile:' + userId, tabs) : stats;
@@ -97,9 +95,9 @@ function splitPanel(split, canCopy) {
       <span class="chev">${icons.chevron}</span></button>`)}</div></section>`;
 }
 
-function openRoutinePreview(routine, viewer) {
+async function openRoutinePreview(routine, viewer, canCopy) {
   let stop;
-  return openSheet({
+  const copy = await openSheet({
     title: routine.name,
     subtitle: 'Workout preview',
     className: 'shared-workout-preview',
@@ -113,7 +111,50 @@ function openRoutinePreview(routine, viewer) {
         ${e.note ? html`<p class="ex-note">${e.note}</p>` : ''}
       </article>`;
     })}` : html`<p class="muted">No exercises yet.</p>`,
+    actions: canCopy ? [{label:'Copy workout', tone:'primary', value:true}] : [],
     onMount(sheet, close) { stop = listen('gym:account', () => { if (account.user?.id !== viewer) close(); }); },
+  }).finally(() => stop?.());
+  if (!copy || account.user?.id !== viewer) return;
+  const label = capitalizedWorkoutName(routine.name);
+  const name = Object.hasOwn(state.workouts,label) ? copyName(label,state.workouts) : label;
+  addPlanRoutines([{name, exercises:structuredClone(routine.exercises)}]);
+  toast(name + ' copied to My workouts.');
+}
+
+function connectSplit(root, getSplit, viewer, canCopy, sheet) {
+  root.addEventListener('click', event => {
+    if (account.user?.id !== viewer) return;
+    const split = getSplit();
+    const button = event.target.closest('[data-routine-preview]');
+    const routine = button && split[Number(button.dataset.routinePreview)];
+    if (routine) void openRoutinePreview(routine, viewer, canCopy);
+    if (canCopy && split.length && event.target.closest('[data-copy-split]')) void copySplit(split, viewer, sheet);
+  });
+}
+
+export async function openSharedWorkoutPlan(member, label) {
+  const viewer = account.user?.id;
+  if (!viewer || !account.ready) return;
+  let stop;
+  await openSheet({ title:label, subtitle:'Shared workouts', className:'shared-profile-sheet',
+    body:html`<p class="muted" role="status">Loading workouts…</p>`,
+    onMount(sheet, close) {
+      const body = sheet.querySelector('.sheet-body');
+      let split = [];
+      stop = listen('gym:account', () => { if (account.user?.id !== viewer) close(); });
+      connectSplit(body, () => split, viewer, true, sheet);
+      void (async () => {
+        try {
+          const result = await supabase.rpc('shared_workout_plan', {member});
+          if (!sheet.isConnected || account.user?.id !== viewer) return;
+          if (result.error) throw result.error;
+          split = sharedRoutines(result.data);
+          render(body, split.length ? splitPanel(split, true) : html`<p class="muted">This plan is no longer shared.</p>`);
+        } catch {
+          if (sheet.isConnected && account.user?.id === viewer) render(body, html`<p class="notice error">Could not load this plan. Reopen it to try again.</p>`);
+        }
+      })();
+    },
   }).finally(() => stop?.());
 }
 
@@ -216,11 +257,8 @@ export async function openMemberProfile(userId, { removeFriend, friendAction } =
             if (queued && !dismissed) { queued = false; refresh(); }
           }
         }
+        connectSplit(body, () => splitToCopy, viewer, userId !== viewer, sheet);
         body.addEventListener('click',event=>{
-          const preview = event.target.closest('[data-routine-preview]');
-          const routine = preview && splitToCopy[Number(preview.dataset.routinePreview)];
-          if (routine && account.user?.id === viewer) openRoutinePreview(routine, viewer);
-          if (event.target.closest('[data-copy-split]') && userId !== viewer && viewer === account.user?.id && splitToCopy.length) copySplit(splitToCopy, viewer, sheet);
           if(event.target.closest('[data-retry-profile]'))refresh();
           const muscle=event.target.closest('[data-muscle]');
           if(muscle)revealMuscleCard(body,muscle.dataset.muscle,'nearest');
