@@ -9,20 +9,25 @@ export function initKeyboard() {
     }).observe(banner);
   }
   const viewport = window.visualViewport;
-  let fullHeight = window.innerHeight, frame = 0;
+  let fullHeight = window.innerHeight, frame = 0, reveal = false, keyboard = false;
   const editable = () => document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=range]):not([type=button]):not([type=submit]), textarea, [contenteditable=true]');
   // follow=false (the visible area scrolled): only sizes change; the field isn't pulled
   // back into view, or it would fight the person's own scrolling.
-  const update = (follow = true) => {
-    cancelAnimationFrame(frame);
+  const update = (follow = false) => {
+    reveal ||= follow;
+    if (frame) return;
     frame = requestAnimationFrame(() => {
+      frame = 0;
+      const ensureVisible = reveal;
+      reveal = false;
       // Some Android WebViews resize innerHeight before visualViewport catches up.
       const height = Math.min(window.innerHeight, viewport?.height || window.innerHeight), top = viewport?.offsetTop || 0;
       // While typing, remember the height without the keyboard; otherwise follow the window (it may have been resized).
-      fullHeight = editable() ? Math.max(fullHeight, height, window.innerHeight) : Math.max(height, window.innerHeight);
+      const field = editable() ? document.activeElement : null;
+      fullHeight = field || keyboard ? Math.max(fullHeight, height, window.innerHeight) : Math.max(height, window.innerHeight);
       root.style.setProperty('--view-height', height + 'px');
       root.style.setProperty('--view-top', top + 'px');
-      const keyboard = !!editable() && fullHeight - height > 120 && (!viewport || viewport.scale === 1);
+      keyboard = !!(field || keyboard) && fullHeight - height > 120 && (!viewport || viewport.scale === 1);
       document.body.classList.toggle('keyboard-open', keyboard);
       if (ios && viewport) {
         const bottom = viewport.scale === 1 && !keyboard ? Math.max(0, root.clientHeight - top - height) : 0;
@@ -31,8 +36,8 @@ export function initKeyboard() {
       // Sheets keep their full size and place while typing; their content scrolls above the keyboard instead.
       root.style.setProperty('--full-height', fullHeight + 'px');
       root.style.setProperty('--keyboard-height', keyboard ? Math.max(0, fullHeight - height) + 'px' : '0px');
-      if (!editable() || !follow) return;
-      const field = document.activeElement, bounds = field.getBoundingClientRect();
+      if (!keyboard || !field || !ensureVisible) return;
+      const bounds = field.getBoundingClientRect();
       const container = field.closest('.sheet-body, .session-scroll');
       const box = container?.getBoundingClientRect();
       const workout = container?.matches('.session-scroll');
@@ -40,15 +45,20 @@ export function initKeyboard() {
       const upper = Math.max(top + 16, (box?.top ?? 0) + 8, (workout || !box) && header ? header.bottom + 8 : 0);
       const dock = ios && workout && keyboard ? document.querySelector('.session-dock')?.getBoundingClientRect() : null;
       const lower = Math.min(top + height - 20, box ? box.bottom - 8 : Infinity, dock ? dock.top - 8 : Infinity);
-      const delta = bounds.bottom > lower ? bounds.bottom - lower : bounds.top < upper ? bounds.top - upper : 0;
-      if (delta) { if (container) container.scrollTop += delta; else window.scrollBy(0, delta); }
+      if (lower <= upper) return;
+      const delta = bounds.height > lower - upper ? bounds.top - upper
+        : bounds.bottom > lower ? bounds.bottom - lower : bounds.top < upper ? bounds.top - upper : 0;
+      if (Math.abs(delta) > 2) {
+        if (container) container.scrollTop += delta;
+        else window.scrollBy({top:delta,behavior:'instant'});
+      }
     });
   };
-  viewport?.addEventListener('resize', () => update());
-  viewport?.addEventListener('scroll', () => update(false));
-  window.addEventListener('resize', () => update());
+  viewport?.addEventListener('resize', () => update(true));
+  viewport?.addEventListener('scroll', () => update());
+  window.addEventListener('resize', () => update(true));
   window.addEventListener('orientationchange', () => { fullHeight = window.innerHeight; update(); });
-  document.addEventListener('focusin', () => { update(); setTimeout(update, 250); });
-  document.addEventListener('focusout', () => setTimeout(update, 50));
+  document.addEventListener('focusin', () => update(true));
+  document.addEventListener('focusout', () => update());
   update();
 }
