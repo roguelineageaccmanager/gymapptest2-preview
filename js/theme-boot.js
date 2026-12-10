@@ -4,6 +4,10 @@
   var ios = /iP(?:hone|ad|od)/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   root.toggleAttribute('data-ios-web', ios);
+  if (!ios && root.hasAttribute('data-preview-frame') && window.top === window &&
+      matchMedia('(min-width: 441px) and (hover: hover) and (pointer: fine)').matches) {
+    location.replace('phone.html' + location.search + location.hash);
+  }
   try {
     var settings = JSON.parse(localStorage.getItem('gymSettings') || '{}') || {};
     var t = settings.theme || {};
