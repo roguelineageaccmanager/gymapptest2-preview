@@ -1089,7 +1089,7 @@ export function initSession() {
       <div class="session-scroll" id="sessionList"></div>
     </div>
     <div class="session-dock">
-    <div class="session-footer set-keyboard-actions">
+    <div class="set-keyboard-actions">
       <button type="button" class="btn btn-ghost" data-set-keyboard="done">Done typing</button>
       <button type="button" class="btn btn-soft" data-set-keyboard="next">Next field</button>
     </div>

@@ -4479,9 +4479,20 @@ html:root body .plan-week-heading .plan-mode button { min-height: 34px; border: 
 html:root body .plan-week-heading .plan-mode button:not([aria-pressed="true"]) { background: transparent !important; color: var(--muted); }
 
 .session-dock > .set-keyboard-actions { display: none; }
-html[data-ios-web] .keyboard-open #session:has(.set-row :is(.w,.r):focus) .session-dock > :is(.rest-bar,.session-footer:not(.set-keyboard-actions)) { display: none; }
+html[data-ios-web] .keyboard-open #session:has(.set-row :is(.w,.r):focus) .session-dock > :is(.rest-bar,.session-footer) { display: none; }
 html[data-ios-web] .keyboard-open #session:has(.set-row :is(.w,.r):focus) .set-keyboard-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 4px;
+  gap: 8px;
+  width: 100%;
+  max-width: var(--workout-width);
+  box-sizing: border-box;
+  margin: 0 auto 4px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  pointer-events: auto;
 }
+html[data-no-backgrounds] .set-keyboard-actions { background: var(--page-bg, var(--bg)); }
+.set-keyboard-actions .btn { min-height: 44px; min-width: 0; }
