@@ -17,7 +17,7 @@ import { exerciseDisplayName, exerciseId } from '../../js/domain/exercises.js';
 import { rankSchedule } from '../../js/domain/week-plan.js';
 import { sharedRankSnapshot, sharedRankStats } from '../../js/domain/shared-ranks.js';
 import { progressionHint } from '../../js/domain/plan.js';
-import { editPreferences, mergePreferences } from '../../js/domain/settings.js';
+import { editPreferences, mergePreferences, trainingIncrease } from '../../js/domain/settings.js';
 import { isBundledVersion } from '../../js/version.js';
 
 const row = (w, r, done = true) => ({w:String(w), r:String(r), done});
@@ -33,6 +33,11 @@ it('applies account training defaults without suggesting an increase for missing
   expect(progressionHint(exercise,pair,1.25)).toMatchObject({ready:false,next:12});
   expect(progressionHint(exercise,[...pair,...pair],1.25)).toMatchObject({ready:true,next:13.25});
   expect(progressionHint(exercise,[...pair,...pair],0)).toBeNull();
+  const disabled = editPreferences(prefs, {...prefs.values,progressSuggestions:false}, 11);
+  expect(mergePreferences(prefs, disabled).values).toMatchObject({progressSuggestions:false,progressIncreaseKg:1.25});
+  expect(trainingIncrease(disabled.values,exercise)).toBe(0);
+  expect(trainingIncrease({...disabled.values,progressSuggestions:true},exercise)).toBe(1.25);
+  expect(trainingIncrease({},exercise)).toBe(2.5);
   expect(isBundledVersion('5.5.2')).toBe(false);
   expect(isBundledVersion('5.6.0')).toBe(true);
 });

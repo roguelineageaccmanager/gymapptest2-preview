@@ -21,7 +21,7 @@ import { capitalizedWorkoutName, sanitizeWorkout, workoutBadge, displaySets, wor
 import { baseLift, comparableRows } from '../domain/set-setup.js';
 import { catalogueRegionLabels, CATALOG, GROUP_FILTERS, EQUIPMENT_FILTERS } from '../domain/catalog.js';
 import { account } from '../cloud/sync.js';
-import { PROGRESSION_INCREMENTS } from '../domain/settings.js';
+import { PROGRESSION_INCREMENTS, trainingIncrease } from '../domain/settings.js';
 import { confirmDialog, promptDialog, openSheet } from './sheet.js';
 import { rotationOn, saveRotation } from './rotation.js';
 import { MAX_ROTATION } from '../domain/rotation.js';
@@ -303,11 +303,12 @@ function weekView() {
     ${planAttentionNote()}
     <div class="plan-routines-heading"><h2 class="sr-only" data-key="mine">My workouts</h2>
       <button type="button" class="btn btn-primary btn-block" data-new data-key="new">${icons.plus} New workout</button></div>
-    ${names.length ? html`<div class="routine-list${names.length > 1 ? ' reorderable' : ''}" data-key="routines">${names.map((n, index) => {
+    ${names.length ? html`<div class="routine-list plan-workout-list${names.length > 1 ? ' reorderable' : ''}" data-key="routines">${names.map((n, index) => {
       const missing=missingAttachments(n);
       return html`<div class="routine-item" data-key="routine-${n}" data-routine="${n}">${names.length > 1 ? html`<button type="button" class="drag-handle routine-drag" data-drag-workout aria-label="${n}: position ${index + 1}. Drag to reorder or use Alt and arrow up or down." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${icons.grip}</button>` : ''}<button type="button" class="routine" data-edit="${n}">
         <span class="routine-mark" aria-hidden="true">${workoutBadge(n, state.settings)}</span>
-        <span class="row-main"><b>${n}</b><small>${[workoutSummary(state.workouts[n]), DOW.filter((_,i)=>state.schedule[i]===n).map(d=>d.slice(0,3)).join(', ') || 'Not scheduled'].join(' · ')}</small>${missing.length?html`<small>Choose attachment · ${missing.map(e=>exerciseDisplayName(e.name)).join(', ')}</small>`:''}</span>
+        <span class="row-main"><b>${n}</b><small>${workoutSummary(state.workouts[n])}</small>${missing.length?html`<small>Choose attachment · ${missing.map(e=>exerciseDisplayName(e.name)).join(', ')}</small>`:''}</span>
+        <span class="routine-days">${DOW.filter((_,i)=>state.schedule[i]===n).map(d=>d.slice(0,3)).join(', ') || 'Not scheduled'}</span>
         ${missing.length ? html`<span class="attn-pop" aria-hidden="true" title="Pick ${missing.length === 1 ? 'an attachment' : missing.length + ' attachments'}">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>
         </div>`;
     })}</div>` : html`<div class="empty-inline" data-key="no-routines"><p>No workouts yet.</p><p class="muted">Create one like Push, Pull, Legs, Upper or Lower.</p></div>`}
@@ -322,7 +323,7 @@ function weekView() {
     </section>
     </section>
     <section class="plan-pane" id="plan-pane-training" role="tabpanel" aria-labelledby="plan-tab-training" data-key="training-pane"${planPane === 'training' ? '' : raw(' hidden')}>
-      ${trainingSettings()}
+      ${planPane === 'training' ? trainingSettings() : ''}
     </section>`;
 }
 
@@ -347,7 +348,7 @@ function lastRows(e) {
 }
 
 function planProgression(e) {
-  const step = state.settings.progressIncreaseKg ?? e.progressKg;
+  const step = trainingIncrease(state.settings, e);
   const exercise = withLoggingSides(e);
   return step > 0 && measurement(exercise) !== 'seconds' ? progressionHint(exercise, lastRows(exercise), step) : null;
 }
@@ -471,16 +472,24 @@ function searchResults(list) {
 }
 
 function trainingSettings() {
-  const warmup = state.settings.autoWarmup === false ? 'off' : state.settings.warmupEveryLift ? 'all' : 'first';
-  const increase = state.settings.progressIncreaseKg ?? 'saved';
+  const warmupsOn = state.settings.autoWarmup !== false;
+  const warmup = state.settings.warmupEveryLift ? 'all' : 'first';
+  const increase = state.settings.progressIncreaseKg || 'saved';
+  const increaseOn = state.settings.progressSuggestions ?? (state.settings.progressIncreaseKg !== undefined
+    ? state.settings.progressIncreaseKg > 0
+    : Object.values(state.workouts).some(list => list.some(exercise => exercise.progressKg > 0)));
   return html`<section class="card training-settings" aria-label="Training defaults">
-    <label class="training-setting"><span><b>Automatic warm-ups</b><small>For lifts that support warm-up suggestions.</small></span>
-      <select class="input" data-plan-warmup>${[['off','Off'],['first','First lift'],['all','Each lift']].map(([value,label])=>html`<option value="${value}" ${warmup===value?raw('selected'):''}>${label}</option>`)}</select>
-    </label>
-    <label class="training-setting"><span><b>Weight increase</b><small>Suggested after all working sets reach the rep target.</small></span>
-      <select class="input" data-plan-increase>${[['saved','Use saved settings'],...PROGRESSION_INCREMENTS.map(value=>[value,value ? '+' + value + ' kg' : 'Off'])].map(([value,label])=>html`<option value="${value}" ${increase===value?raw('selected'):''}>${label}</option>`)}</select>
-    </label>
-    <label class="toggle plan-deload"><input type="checkbox" data-deload ${state.settings.deloadWeek?raw('checked'):''}><span><b>Deload week</b><small>Start workouts with about 60% of their usual working sets.</small></span></label>
+    <div class="training-setting" data-key="warmups">
+      <label class="toggle"><input type="checkbox" role="switch" data-warmup-enabled ${warmupsOn?raw('checked'):''}><span><b>Automatic warm-ups</b></span></label>
+      <label class="training-choice"><span>Apply to</span><select class="input" data-plan-warmup ${warmupsOn?'':raw('disabled')}>${[['first','First lift'],['all','Each lift']].map(([value,label])=>html`<option value="${value}" ${warmup===value?raw('selected'):''}>${label}</option>`)}</select></label>
+    </div>
+    <div class="training-setting" data-key="progression">
+      <label class="toggle"><input type="checkbox" role="switch" data-increase-enabled ${increaseOn?raw('checked'):''}><span><b>Weight increase</b><small>Suggest more weight when all sets reach the rep target.</small></span></label>
+      <label class="training-choice"><span>Increase by</span><select class="input" data-plan-increase ${increaseOn?'':raw('disabled')}>${[['saved','Use exercise settings'],...PROGRESSION_INCREMENTS.filter(Boolean).map(value=>[value,'+' + value + ' kg'])].map(([value,label])=>html`<option value="${value}" ${increase===value?raw('selected'):''}>${label}</option>`)}</select></label>
+    </div>
+    <div class="training-setting" data-key="deload">
+      <label class="toggle"><input type="checkbox" role="switch" data-deload ${state.settings.deloadWeek?raw('checked'):''}><span><b>Deload week</b><small>Start workouts with about 60% of their usual working sets.</small></span></label>
+    </div>
   </section>`;
 }
 
@@ -876,8 +885,22 @@ export function initPlan() {
     }
   });
   on(page, 'click', '[data-edit]', (e, b) => openEditor(b.dataset.edit));
+  on(page, 'change', '[data-warmup-enabled]', (_, input) => {
+    state.settings.autoWarmup = input.checked;
+    saveSettings();
+    renderPlan();
+  });
+  on(page, 'change', '[data-increase-enabled]', (_, input) => {
+    if (input.checked && !state.settings.progressIncreaseKg) {
+      const saved = state.settings.progressIncreaseKg !== 0
+        && Object.values(state.workouts).some(list => list.some(exercise => exercise.progressKg > 0));
+      if (!saved) state.settings.progressIncreaseKg = 2.5;
+    }
+    state.settings.progressSuggestions = input.checked;
+    saveSettings();
+    renderPlan();
+  });
   on(page, 'change', '[data-plan-warmup]', (_, input) => {
-    state.settings.autoWarmup = input.value !== 'off';
     state.settings.warmupEveryLift = input.value === 'all';
     saveSettings();
   });

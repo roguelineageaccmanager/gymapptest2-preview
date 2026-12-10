@@ -15,6 +15,7 @@ import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core
 import { pushLayer } from '../core/router.js';
 import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan, currentStrengthStats } from '../state.js';
 import { sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang, deloadWorkout, progressionHint } from '../domain/plan.js';
+import { trainingIncrease } from '../domain/settings.js';
 import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, workingSetProgress, sessionKey, newSessionId } from '../domain/logs.js';
 import { restState, muscleGroup } from '../domain/rest-timer.js';
 import { CATALOG } from '../domain/catalog.js';
@@ -491,7 +492,7 @@ function exerciseNote(e) {
 }
 
 function nextLoad(e) {
-  const step = state.settings.progressIncreaseKg ?? e.progressKg;
+  const step = trainingIncrease(state.settings, e);
   if (!(step > 0) || s.test || s.preview || s.retro || state.settings.deloadWeek || isSecondsTarget(e.target)) return null;
   const hint = progressionHint(e, previousUse(e)?.sets || [], step);
   return hint?.ready ? hint.next : null;

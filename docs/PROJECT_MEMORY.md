@@ -1427,4 +1427,5 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 - Keep work local between public MAJOR.MINOR.0 releases. Preview has no automatic update offers, reloads or update tour. Published version changes drive update offers. Tours for bundled releases remain available.
 - Plan has My workouts, Schedule and Training. Shared workouts sits below the user's routines. Automatic warm-ups, progression increments and Deload week are account-wide. Existing exercise-level settings remain available without rewriting saved workouts.
 - Set labels open sliders for weight and reps or seconds. The number fields stay available for exact values. Exercise notes use a multiline editor. Save changes uses the same primary-button finish as Today.
-- Review keyboard and viewport motion after these controls are tested. Avoid changing keyboard behavior globally during unrelated work.
+- Training has separate switches for automatic warm-ups and weight increase suggestions. Turning them off retains the selected scope and increment. My workouts separates workout summaries and scheduled weekdays, and Shared workouts rows support long profile names.
+- Keyboard viewport events coalesce and scroll focused fields only while the keyboard obscures them. Workout headers retain their spacing when typing. Physical-device keyboard behavior still needs verification.
