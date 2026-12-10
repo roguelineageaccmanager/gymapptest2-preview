@@ -4480,22 +4480,12 @@ html[data-ios-web] .keyboard-open #session:has(.set-row :is(.w,.r):focus) .set-k
 html[data-no-backgrounds] .set-keyboard-actions { background: var(--page-bg, var(--bg)); }
 .set-keyboard-actions .btn { min-height: 44px; min-width: 0; }
 
-/* Match the workout dock's glass tint on save actions, including Clear mode. */
-@media not (prefers-reduced-transparency: reduce) {
-  html:root[data-glass-surfaces][data-glass-surfaces] body .sheet-backdrop .workout-save-sheet {
-    background: linear-gradient(145deg, color-mix(in srgb, var(--text) 9%, transparent), transparent 68%),
-      color-mix(in srgb, var(--surface) 78%, var(--page-bg, var(--bg))) !important;
-    border-color: var(--keep-outline, color-mix(in srgb, var(--text) 18%, transparent));
-  }
-
-  html:root[data-glass-surfaces][data-glass-surfaces] body #session #sessionMain[data-save-workout],
-  html:root[data-glass-surfaces][data-glass-surfaces] body .workout-save-sheet .sheet-actions .btn-primary {
-    background: linear-gradient(145deg, color-mix(in srgb, var(--text) 12%, transparent), transparent 68%),
-      color-mix(in srgb, var(--surface) 40%, transparent) !important;
-    color: var(--button-text, var(--text)) !important;
-    outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 18%, transparent)) !important;
-    outline-offset: -1px;
-  }
+/* Today and the workout save action share the selected button finish. */
+html:root:not([data-button-finish]) body :is(#page-today .ready-start, #session #sessionMain[data-save-workout]) {
+  background: var(--selected-bg, var(--accent)) !important;
+  color: var(--selected-ink, var(--accent-ink)) !important;
+  border-color: transparent !important;
+  outline: 0 !important;
 }
 
 :root[data-wallpaper-angle="vertical"] { --wallpaper-angle: 180deg; }
@@ -4554,7 +4544,7 @@ html:root body #page-plan .plan-week .week-slot { min-height: 48px; }
 
 .plan-pane[hidden] { display: none; }
 html:root body #page-plan .plan-section-tabs {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.3fr);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%; gap: 2px; padding: 3px; margin: 0 0 12px;
 }
 html:root body #page-plan .plan-section-tabs > button {
@@ -4595,3 +4585,22 @@ html:root[data-no-backgrounds] body :is(
 }
 .shared-profile-sheet .row-main { min-width: 0; overflow-wrap: anywhere; }
 .shared-profile-sheet .btn { flex: none; }
+
+.shared-workouts-section { margin-top: 20px; }
+.training-settings { display: grid; gap: 14px; }
+.training-setting, .training-settings .plan-deload { display: grid; gap: 7px; }
+.training-setting small, .training-settings .plan-deload small { display: block; color: var(--muted); }
+.training-settings .plan-deload { grid-template-columns: auto minmax(0, 1fr); align-items: start; padding: 0; margin: 0; }
+.training-setting select { width: 100%; }
+.sets .set-adjust { min-width: 24px; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; text-decoration: underline dotted; text-underline-offset: 3px; }
+.sets .set-adjust:focus-visible { outline: 1px solid currentColor; }
+.set-slider { display: grid; gap: 7px; margin-block: 4px 14px; }
+.set-slider span { display: flex; justify-content: space-between; gap: 8px; }
+.set-slider output { font-weight: 750; font-variant-numeric: tabular-nums; }
+.set-slider input { width: 100%; min-height: 44px; accent-color: var(--selected-bg, var(--accent)); }
+#session .exercise-note { display: inline-flex; gap: 6px; align-items: center; max-width: 100%; min-height: 38px; padding: 0 4px; background: transparent; border: 0; color: var(--muted); text-align: start; }
+#session .exercise-note .icon { width: 14px; height: 14px; flex: none; }
+#session .exercise-note span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exercise-note-sheet textarea { width: 100%; min-height: 106px; padding: 10px; resize: vertical; font-size: 16px; }
+.exercise-note-sheet .sheet-body p { margin-block: 5px 0; }
+.ex-load-hint { margin: 0 0 6px; font-size: 12px; color: var(--accent-text, var(--text)); }

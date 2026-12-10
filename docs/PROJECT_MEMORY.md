@@ -1407,7 +1407,7 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 
 ## Next bundled release
 
-- Publish only MAJOR.MINOR.0 releases. Group completed work into a larger release with one tutorial covering its main changes. Preview builds under the existing version can be tested using a fresh cache build before the next release is approved.
+- Publish only MAJOR.MINOR.0 releases. Group completed work locally into a larger release with one tutorial covering its main changes.
 - Plan has centered Weekly schedule and My workouts tabs. The schedule modes are Repeating, By week, Rotation. Swap remains in each day's Change menu. Clear and Glass together give the schedule, quick setup and workout cards a translucent tint.
 - Auth messages distinguish email delivery limits, an unconfirmed email and request throttling. Initial sync joins an in-flight full sync. Status-only account events no longer reload gym dates, and a quick foreground switch does not immediately repeat those reads.
 - Shared workouts is its own Plan tab. Friends and Mine filter the existing friend-only shares. Open a friend’s profile to load their workouts and copy one. Shared workouts and themes load independently only where needed.
@@ -1421,3 +1421,10 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 - Wallpaper means the app canvas. The workout and other pages use the same selected solid color or gradient. Glass controls and interface backgrounds remain independent saved choices. Avoid screen-specific wallpaper layers or adding custom surface gradients to Clear mode.
 - Plan defaults to My workouts, then Schedule and Shared workouts. Shared workouts lists opted-in profiles and reads their live synced splits. The one share button controls the listing, which follows existing profile visibility. Friends profiles show their existing workout split at the bottom of Stats.
 - Test → Exercise test uses the real logging screen with temporary sample data. It does not create an account or save sets, drafts, or exercise notes to an account.
+
+## Next bundled release work in progress
+
+- Keep work local between public MAJOR.MINOR.0 releases. Preview has no automatic update offers, reloads or update tour. Published version changes drive update offers. Tours for bundled releases remain available.
+- Plan has My workouts, Schedule and Training. Shared workouts sits below the user's routines. Automatic warm-ups, progression increments and Deload week are account-wide. Existing exercise-level settings remain available without rewriting saved workouts.
+- Set labels open sliders for weight and reps or seconds. The number fields stay available for exact values. Exercise notes use a multiline editor. Save changes uses the same primary-button finish as Today.
+- Review keyboard and viewport motion after these controls are tested. Avoid changing keyboard behavior globally during unrelated work.

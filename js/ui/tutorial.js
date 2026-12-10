@@ -3,7 +3,7 @@
 // between tabs by itself. Skip any time; replay it from Settings.
 // The same spotlight tour shows "What's new" once to people who update.
 import { state } from '../state.js';
-import { APP_VERSION } from '../version.js';
+import { APP_VERSION, isBundledVersion, isPreviewSite } from '../version.js';
 import { go } from '../core/router.js';
 
 const SEEN_KEY = 'gym:tutorial-seen';
@@ -250,5 +250,7 @@ export function maybeShowTutorial() {
       return;
     }
   }
-  if (!whatsNewSeen.get()) setTimeout(() => { if (!whatsNewSeen.get() && quiet()) void openWhatsNew(); }, 700);
+  if (!isPreviewSite() && isBundledVersion(APP_VERSION) && !whatsNewSeen.get()) {
+    setTimeout(() => { if (!whatsNewSeen.get() && quiet()) void openWhatsNew(); }, 700);
+  }
 }

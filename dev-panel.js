@@ -283,27 +283,3 @@ fab.type = 'button'; fab.className = 'dev-fab'; fab.textContent = 'Test';
 fab.setAttribute('aria-label', 'Preview tools');
 fab.addEventListener('click', openPanel);
 document.body.append(fab);
-
-// The preview keeps the same app version between publishes, so the app's own
-// update pill doesn't cover preview builds. A downloaded preview build is
-// switched to quietly while the app is in the background (no extra message).
-(async () => {
-  const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
-  if (!reg) return;
-  let waiting = null;
-  const apply = () => {
-    if (!waiting || !document.hidden || !navigator.serviceWorker.controller) return;
-    const sw = waiting; waiting = null;
-    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
-    sw.postMessage('skip-waiting');
-  };
-  const offer = (sw) => { if (sw) { waiting = sw; apply(); } };
-  const watch = (sw) => sw?.addEventListener('statechange', () => { if (sw.state === 'installed') offer(sw); });
-  if (reg.waiting) offer(reg.waiting);
-  watch(reg.installing);
-  reg.addEventListener('updatefound', () => watch(reg.installing));
-  const check = () => reg.update().catch(() => {});
-  check();
-  setInterval(check, 60000);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) apply(); else check(); });
-})();
