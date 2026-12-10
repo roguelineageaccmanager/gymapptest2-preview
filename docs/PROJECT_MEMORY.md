@@ -1430,3 +1430,4 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 - Training has separate switches for automatic warm-ups and weight increase suggestions. Turning them off retains the selected scope and increment. My workouts separates workout summaries and scheduled weekdays, and Shared workouts rows support long profile names.
 - Keyboard viewport events coalesce and scroll focused fields only while the keyboard obscures them. Workout headers retain their spacing when typing. Physical-device keyboard behavior still needs verification.
 - Plan → Training → Tap to pick weight switches kg fields to a scroll picker. Exact typing remains available in the picker. Reps keep their existing controls.
+- Test → Reload preview checks and activates a waiting preview build by service worker. The preview-only refresh page can recover an already cached browser without changing stored workouts or enabling automatic update prompts.
