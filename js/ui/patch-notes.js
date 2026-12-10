@@ -3,6 +3,13 @@ import { openSheet } from './sheet.js';
 import { openWhatsNew } from './tutorial.js';
 
 export const LATEST_UPDATE_NOTES = [
+  'Fixed iPhone wallpaper and bottom navigation while scrolling.',
+  'Made iPhone form fields readable without Safari zooming in.',
+  'Added Next field and Done typing above the iPhone workout keyboard.',
+  'Added workout logging help by exercise.',
+];
+
+const cameraNotes = [
   'Fixed a flash when switching between dialogs.',
   'Fixed Meals camera interruptions and added Take photo to Gemini.',
 ];
@@ -20,7 +27,8 @@ const previousUpdateNotes = [
 
 export function showPatchNotes() {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
-    <section class="release-notes"><h3>v5.4.11</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <section class="release-notes"><h3>v5.4.12</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    <details class="release-notes"><summary>v5.4.11</summary><ul>${cameraNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.4.10</summary><ul>${appearanceNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.4.9</summary><ul>${previousUpdateNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.4.8</summary><ul>

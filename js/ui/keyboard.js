@@ -1,9 +1,11 @@
 // Size overlays to the visible viewport and keep the focused field above the IME.
 export function initKeyboard() {
+  const root = document.documentElement;
+  const ios = root.hasAttribute('data-ios-web');
   const banner = document.getElementById('updateBanner');
   if (banner && typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(() => {
-      document.documentElement.style.setProperty('--update-banner-stack', banner.hidden ? '0px' : `${banner.offsetHeight + 8}px`);
+      root.style.setProperty('--update-banner-stack', banner.hidden ? '0px' : `${banner.offsetHeight + 8}px`);
     }).observe(banner);
   }
   const viewport = window.visualViewport;
@@ -18,13 +20,17 @@ export function initKeyboard() {
       const height = Math.min(window.innerHeight, viewport?.height || window.innerHeight), top = viewport?.offsetTop || 0;
       // While typing, remember the height without the keyboard; otherwise follow the window (it may have been resized).
       fullHeight = editable() ? Math.max(fullHeight, height, window.innerHeight) : Math.max(height, window.innerHeight);
-      document.documentElement.style.setProperty('--view-height', height + 'px');
-      document.documentElement.style.setProperty('--view-top', top + 'px');
+      root.style.setProperty('--view-height', height + 'px');
+      root.style.setProperty('--view-top', top + 'px');
       const keyboard = !!editable() && fullHeight - height > 120 && (!viewport || viewport.scale === 1);
       document.body.classList.toggle('keyboard-open', keyboard);
+      if (ios && viewport) {
+        const bottom = viewport.scale === 1 && !keyboard ? Math.max(0, root.clientHeight - top - height) : 0;
+        root.style.setProperty('--ios-bottom-offset', bottom + 'px');
+      }
       // Sheets keep their full size and place while typing; their content scrolls above the keyboard instead.
-      document.documentElement.style.setProperty('--full-height', fullHeight + 'px');
-      document.documentElement.style.setProperty('--keyboard-height', keyboard ? Math.max(0, fullHeight - height) + 'px' : '0px');
+      root.style.setProperty('--full-height', fullHeight + 'px');
+      root.style.setProperty('--keyboard-height', keyboard ? Math.max(0, fullHeight - height) + 'px' : '0px');
       if (!editable() || !follow) return;
       const field = document.activeElement, bounds = field.getBoundingClientRect();
       const container = field.closest('.sheet-body, .session-scroll');
@@ -32,7 +38,8 @@ export function initKeyboard() {
       const workout = container?.matches('.session-scroll');
       const header = document.querySelector(workout ? '.session-top' : '.page.active .editor-top')?.getBoundingClientRect();
       const upper = Math.max(top + 16, (box?.top ?? 0) + 8, (workout || !box) && header ? header.bottom + 8 : 0);
-      const lower = Math.min(top + height - 20, box ? box.bottom - 8 : Infinity);
+      const dock = ios && workout && keyboard ? document.querySelector('.session-dock')?.getBoundingClientRect() : null;
+      const lower = Math.min(top + height - 20, box ? box.bottom - 8 : Infinity, dock ? dock.top - 8 : Infinity);
       const delta = bounds.bottom > lower ? bounds.bottom - lower : bounds.top < upper ? bounds.top - upper : 0;
       if (delta) { if (container) container.scrollTop += delta; else window.scrollBy(0, delta); }
     });

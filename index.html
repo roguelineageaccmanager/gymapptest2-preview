@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-account-required>
-<head><script>/* Preview only: on a wide screen, open the phone-size frame instead. */
-if (window.top === window && innerWidth > 440) location.replace('phone.html' + location.search + location.hash);
-</script>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    if (window.top === window && matchMedia('(min-width: 441px) and (hover: hover) and (pointer: fine)').matches) {
+      location.replace('phone.html' + location.search + location.hash);
+    }
+  </script>
   <meta name="theme-color" content="#0d0e10">
   <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
@@ -18,7 +21,7 @@ if (window.top === window && innerWidth > 440) location.replace('phone.html' + l
   <script src="js/theme-boot.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <title>Gym Tracker</title>
-<link rel="stylesheet" href="dev-panel.css?v=5.4.11"><script type="module" src="dev-panel.js?v=5.4.11"></script></head>
+<link rel="stylesheet" href="dev-panel.css?v=5.4.12"><script type="module" src="dev-panel.js?v=5.4.12"></script></head>
 <body data-page="today">
   <div id="loadingScreen" role="status">
     <svg class="loading-emblem" viewBox="0 0 140 140" role="img" aria-label="Sisyphus spinning inside an ouroboros">

@@ -27,7 +27,7 @@ import { initWorkoutStatus, publishWorkoutStatus, nativeRestAlerts } from '../wo
 import { account } from '../cloud/sync.js';
 import { strengthStats, rankSetupKey, rankText } from '../domain/ranks.js';
 import { rankModel, rankModelEntry } from '../domain/rank-models.js';
-import { bodyLoadMode, bodyWeightOn, cleanBodyWeight, hasComparableWeight, loggingWeightLabel, needsLoggingSides, withLoggingSides } from '../domain/exercise-logging.js';
+import { bodyLoadMode, bodyWeightOn, cleanBodyWeight, hasComparableWeight, loggingHint, loggingWeightLabel, needsLoggingSides, withLoggingSides } from '../domain/exercise-logging.js';
 
 const kgLabel = e => loggingWeightLabel(e, rankModel(e.name).unit);
 const loggedBodyWeight = (e, date) => bodyLoadMode(e.name) ? bodyWeightOn(state.weights, date) : null;
@@ -403,8 +403,8 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
   const clock = data?.clock;
   return html`<tr data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.manualWeight ? html` data-manual-weight="1"` : ''}${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
     <td><span class="set-label">${label}</span><span class="set-round-number" aria-hidden="true" hidden></span></td>
-    <td><input class="w" type="number" inputmode="decimal" step="any" min="0" value="${w}" placeholder="${noLoad ? '–' : 'kg'}" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(e)}"${noLoad ? ' readonly' : ''}>${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
-    <td><input class="r" type="number" inputmode="numeric" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
+    <td><input class="w" type="number" inputmode="decimal" enterkeyhint="next" step="any" min="0" value="${w}" placeholder="${noLoad ? '–' : 'kg'}" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(e)}"${noLoad ? ' readonly' : ''}>${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
+    <td><input class="r" type="number" inputmode="numeric" enterkeyhint="next" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
     ${!warmup && !s.preview && !s.retro && isSecondsTarget(e.target) ? html`<div class="hold-clock" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
       <output>${fmtClock(Math.floor(timerElapsed(clock)/1000))}</output><button type="button" data-clock-toggle>${clock?.since ? 'Pause' : clock?.elapsed ? 'Resume' : 'Start'}</button><button type="button" data-clock-reset>Reset</button></div>` : ''}</td>
     <td><label class="check"><input type="checkbox" class="d"${done ? ' checked' : ''}${!s.started && !s.retro ? ' disabled' : ''} aria-label="${exerciseDisplayName(e.name)}, set ${label} done"><span aria-hidden="true">${icons.check}</span></label></td>
@@ -497,6 +497,7 @@ function renderSession(resume) {
         </table>
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}
         <div class="ex-actions">
+          ${!s.preview ? html`<button type="button" class="btn btn-ghost btn-sm" data-session-logging-help aria-haspopup="dialog">How to log</button>` : ''}
           ${!s.preview && !s.existing && canChangeSetup(e) ? html`<button type="button" class="btn btn-soft btn-sm" data-session-setup>Change setup</button>` : ''}
           ${s.existing && attachmentOptions(e.name).length ? html`<button type="button" class="btn btn-soft btn-sm" data-edit-attachment aria-haspopup="dialog">Edit attachment</button>` : ''}
           <button type="button" class="btn btn-soft btn-sm" data-add aria-label="Add a set to ${e.name}">${icons.plus} Set</button>
@@ -1088,6 +1089,10 @@ export function initSession() {
       <div class="session-scroll" id="sessionList"></div>
     </div>
     <div class="session-dock">
+    <div class="session-footer set-keyboard-actions">
+      <button type="button" class="btn btn-ghost" data-set-keyboard="done">Done typing</button>
+      <button type="button" class="btn btn-soft" data-set-keyboard="next">Next field</button>
+    </div>
     <div class="rest-bar" id="restBar" hidden role="timer" aria-live="off">
       <div class="rest-main"><b id="restEx"></b><small id="restSub"></small></div>
       <span class="rest-time" id="restTime"></span>
@@ -1133,6 +1138,30 @@ export function initSession() {
 
   const list = $('sessionList');
   holdClocks = list.getElementsByClassName('hold-clock');
+  const setField = '.set-row :is(.w,.r):not([readonly],:disabled)';
+  const nextSetField = (field) => {
+    const row = field.closest('.set-row');
+    const fields = [...list.querySelectorAll(setField)];
+    const next = fields.slice(fields.indexOf(field) + 1).find((input) =>
+      row.contains(input) || !input.closest('.set-row').classList.contains('done'));
+    if (next) next.focus({ preventScroll: true });
+    else field.blur();
+  };
+  list.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing || !event.target.matches(setField)) return;
+    event.preventDefault();
+    nextSetField(event.target);
+  });
+  const keyboardActions = dock.querySelector('.set-keyboard-actions');
+  keyboardActions.addEventListener('pointerdown', (event) => {
+    if (event.target.closest('button')) event.preventDefault();
+  });
+  on(keyboardActions, 'click', 'button[data-set-keyboard]', (_, button) => {
+    const field = document.activeElement;
+    if (!field?.matches(setField)) return;
+    if (button.dataset.setKeyboard === 'next') nextSetField(field);
+    else field.blur();
+  });
   on(list,'click','[data-offer-warmup]',(_,button)=>{
     const card=button.closest('.ex-card'), exercise=s.exercises[+card.dataset.index];
     const draft=saveDraft(), profile=warmupProfile(exercise);
@@ -1152,6 +1181,16 @@ export function initSession() {
       ? loggedWorkingSets(rows.map(row => keep(row) ? row : {w:'',r:'',done:false}),true)
       : rows.filter(keep);
     renderSession(draft);saveDraft();
+  });
+  on(list, 'click', '[data-session-logging-help]', (_, button) => {
+    const exercise = s.exercises[Number(button.closest('.ex-card').dataset.index)];
+    const saved = s.existing?.exercises.find(item => item.name === exercise.name)?.bodyWeightKg;
+    const weight = s.existing ? cleanBodyWeight(saved) : loggedBodyWeight(exercise, s.date);
+    openSheet({
+      title: 'How to log',
+      subtitle: exerciseDisplayName(exercise.name),
+      body: html`<p class="sheet-text">${loggingHint(exercise, weight, false)}</p>`,
+    });
   });
   on(list,'click','[data-exercise-note]',async (_,button) => {
     const current = s;

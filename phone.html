@@ -17,8 +17,13 @@
 <body>
 <iframe title="Gym Tracker at phone size" allow="camera; clipboard-write"></iframe>
 <script>
-  document.querySelector('iframe').src = 'index.html' + location.search + location.hash;
-  if (location.search || location.hash) history.replaceState(history.state, '', location.pathname);
+  const appUrl = 'index.html' + location.search + location.hash;
+  if (document.documentElement.hasAttribute('data-ios-web') || matchMedia('(pointer: coarse)').matches) {
+    location.replace(appUrl);
+  } else {
+    document.querySelector('iframe').src = appUrl;
+    if (location.search || location.hash) history.replaceState(history.state, '', location.pathname);
+  }
 </script>
 </body>
 </html>

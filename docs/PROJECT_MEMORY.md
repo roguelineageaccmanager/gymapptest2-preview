@@ -1378,3 +1378,9 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 - A single static dim layer stays behind dialogs, including Add food → Favorite foods. It stays in place while a slow history transition replaces a sheet. The sheet panels keep their regular motion and focus behavior.
 - Meals capture uses the Android system camera, and the browser camera stays open on same-account sync events. Gemini offers both capture and photo selection.
+
+## 5.4.12 iPhone browser update
+
+- On iOS, the gradient lives on a viewport-fixed layer and navigation follows the visible viewport at normal zoom. Text fields have a 16 px minimum before focus. Pinch zoom stays available.
+- Workout fields accept Enter to move to the next field, plus Next field and Done typing above the iPhone keyboard. Set completion remains explicit.
+- The desktop preview keeps its phone frame. iPhone and other touch phones open the app directly. Workout cards offer optional How to log guidance using the preview exercise rules for equipment, left and right sides, timed sets and saved weigh-ins. The [Liftoff FAQ](https://v2-14-4.api.getgymbros.com/en/faq) informed the placement of exercise-specific help.
