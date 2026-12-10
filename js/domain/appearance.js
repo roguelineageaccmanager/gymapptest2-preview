@@ -1,6 +1,13 @@
 import { sanitizeTheme, isHex } from './theme.js';
 
 export const APPEARANCE_COLORS = ['wallpaperMiddle', 'wallpaperEnd', 'updateColor', 'backgroundColor', 'surfaceColor', 'textColor', 'borderColor', 'buttonTextColor', 'buttonColor', 'selectedColor', 'selectedTextColor', 'inputColor', 'badgeColor', 'streakColor', 'navColor', 'navTextColor', 'bodyColor'];
+export const APPEARANCE_CHOICES = {
+  buttonFinish: {theme:'Match theme', solid:'Solid', tinted:'Tinted', glass:'Glass', outline:'Outline'},
+  workoutDock: {auto:'Automatic', docked:'Pinned below sets', floating:'Floating over sets'},
+  wallpaperAngle: {diagonal:'Diagonal', vertical:'Top to bottom', horizontal:'Left to right'},
+};
+export const APPEARANCE_OPTIONS = [...Object.keys(APPEARANCE_CHOICES), 'buttonAlpha'];
+
 export function cleanAppearance(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
   const out = { theme: sanitizeTheme(input.theme) };
@@ -8,7 +15,10 @@ export function cleanAppearance(input) {
   for (const key of ['wallpaperGlass', 'glassSurfaces', 'thirdWallpaperColor', 'clearBackgrounds', 'keepOutlines', 'starBackground']) {
     if (typeof input[key] === 'boolean') out[key] = input[key];
   }
-  for (const key of ['surfaceAlpha', 'outlineAlpha']) {
+  for (const [key, choices] of Object.entries(APPEARANCE_CHOICES)) {
+    if (typeof input[key] === 'string' && Object.hasOwn(choices,input[key])) out[key] = input[key];
+  }
+  for (const key of ['surfaceAlpha', 'outlineAlpha', 'buttonAlpha']) {
     if (Number.isInteger(input[key]) && input[key] >= 0 && input[key] <= 100) out[key] = input[key];
   }
   return out;
@@ -27,7 +37,7 @@ export function cleanThemePresets(input) {
 export function applyAppearance(settings, appearance) {
   const safe = cleanAppearance(appearance);
   if (!safe) return false;
-  for (const key of [...APPEARANCE_COLORS, 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'wallpaperGlass', 'glassSurfaces', 'thirdWallpaperColor']) delete settings[key];
+  for (const key of [...APPEARANCE_COLORS, ...APPEARANCE_OPTIONS, 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'wallpaperGlass', 'glassSurfaces', 'thirdWallpaperColor']) delete settings[key];
   delete settings.rankColors;
   delete settings.statsFinish;
   Object.assign(settings, safe);

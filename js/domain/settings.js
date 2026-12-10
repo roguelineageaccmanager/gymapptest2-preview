@@ -2,12 +2,12 @@ import { exerciseId, exerciseName } from './exercises.js';
 import { restSound } from './rest-sounds.js';
 // Account preferences, with per-setting edit times so devices merge independently.
 import { sanitizeTheme, isHex } from './theme.js';
-import { cleanThemePresets, cleanAppearance } from './appearance.js';
+import { APPEARANCE_OPTIONS, cleanThemePresets, cleanAppearance } from './appearance.js';
 import { cleanRotation } from './rotation.js';
 import { cleanWeekPlan } from './week-plan.js';
 
 const COLORS = ['wallpaperMiddle', 'wallpaperEnd', 'updateColor', 'backgroundColor', 'surfaceColor', 'textColor', 'borderColor', 'buttonTextColor', 'buttonColor', 'selectedColor', 'selectedTextColor', 'inputColor', 'badgeColor', 'streakColor', 'navColor', 'navTextColor', 'bodyColor'];
-export const SETTING_KEYS = ['autoWarmup', 'weighInReminder', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
+export const SETTING_KEYS = ['autoWarmup', 'weighInReminder', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, ...APPEARANCE_OPTIONS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
 export const DEFAULT_NAV_OPACITY = 91;
 export const MIN_NAV_OPACITY = 75;
 const validNavOpacity = value => Number.isInteger(value) && value >= MIN_NAV_OPACITY && value <= 100;
@@ -42,7 +42,7 @@ export function cleanSettings(input) {
   for (const key of ['keepOutlines', 'starBackground']) if (typeof input[key] === 'boolean') out[key] = input[key];
   if (typeof input.navGlass === 'boolean') out.navGlass = input.navGlass;
   const appearance = cleanAppearance(input);
-  for (const key of ['glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha']) {
+  for (const key of [...APPEARANCE_OPTIONS, 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha']) {
     if (appearance && Object.hasOwn(appearance, key)) out[key] = appearance[key];
   }
   if (Number.isInteger(input.calendarOutline) && input.calendarOutline >= 0 && input.calendarOutline <= 100) out.calendarOutline = input.calendarOutline;

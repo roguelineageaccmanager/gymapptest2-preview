@@ -1387,3 +1387,8 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 - Save workout and its confirmation use the active Glass colors, including Clear mode. The confirmation uses static tint and sheen over the existing dim layer.
 - Removed How to log from workout cards to keep the action row compact.
+
+## Preview v5.4.14
+
+- Wallpaper has its own solid color, optional gradient and direction. Button finish is separately selectable with theme, solid, tinted, glass and outline options. Tinted and glass buttons have a fill-opacity slider.
+- Workout controls can float or pin below the sets. Automatic pins below sets in Clear mode with Glass surfaces off. Appearance options are stored in saved themes and account preferences.

@@ -16,6 +16,12 @@
     var clear = settings.clearBackgrounds === true;
     root.toggleAttribute('data-glass-surfaces', glass);
     root.toggleAttribute('data-no-backgrounds', clear);
+    if (['solid','tinted','glass','outline'].includes(settings.buttonFinish)) root.dataset.buttonFinish = settings.buttonFinish;
+    root.dataset.wallpaperAngle = settings.wallpaperAngle || 'diagonal';
+    var alpha = settings.buttonAlpha;
+    root.style.setProperty('--button-alpha', (Number.isInteger(alpha) && alpha >= 0 && alpha <= 100 ? alpha : 55) + '%');
+    root.toggleAttribute('data-workout-docked', settings.workoutDock === 'docked' ||
+      (!settings.workoutDock || settings.workoutDock === 'auto') && clear && !glass);
     root.toggleAttribute('data-keep-outlines', settings.keepOutlines === true);
     root.toggleAttribute('data-star-background', clear && settings.starBackground === true);
     try {

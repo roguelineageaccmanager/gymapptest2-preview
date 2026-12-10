@@ -1944,7 +1944,7 @@ html:root[data-keep-outlines] .exercise-library-row:not(:focus-visible) { outlin
 
 /* One canvas beneath stationary and sliding pages. */
 html[data-wallpaper] {
-  --wallpaper: linear-gradient(145deg, var(--page-bg, var(--bg)), var(--wallpaper-middle));
+  --wallpaper: linear-gradient(var(--wallpaper-angle, 145deg), var(--page-bg, var(--bg)), var(--wallpaper-middle));
   background-image: var(--wallpaper);
   background-attachment: fixed;
 }
@@ -1969,7 +1969,7 @@ html[data-ios-web] :is(input:not([type=checkbox],[type=radio],[type=range],[type
 }
 html[data-wallpaper] #loadingScreen { background-image: var(--wallpaper); }
 html[data-wallpaper][data-third-stop] {
-  --wallpaper: linear-gradient(145deg, var(--page-bg, var(--bg)), var(--wallpaper-middle), var(--wallpaper-end));
+  --wallpaper: linear-gradient(var(--wallpaper-angle, 145deg), var(--page-bg, var(--bg)), var(--wallpaper-middle), var(--wallpaper-end));
 }
 html body, html[data-glass-surfaces] body, .tab-slide-tile, .page.swipe-preview {
   background: transparent;
@@ -4513,4 +4513,32 @@ html[data-no-backgrounds] .set-keyboard-actions { background: var(--page-bg, var
     outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 18%, transparent)) !important;
     outline-offset: -1px;
   }
+}
+
+:root[data-wallpaper-angle="vertical"] { --wallpaper-angle: 180deg; }
+:root[data-wallpaper-angle="horizontal"] { --wallpaper-angle: 90deg; }
+html:root:not([data-wallpaper]) body #session { background: var(--page-bg, var(--bg)) !important; }
+
+html[data-workout-docked] #session .session-dock { position: relative; inset: auto; flex: none; }
+html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-padding-bottom: 0; }
+
+:root[data-button-finish] {
+  --finish-fill: var(--control-bg, var(--surface-2));
+  --finish-ink: var(--button-text, var(--control-ink, var(--text)));
+}
+:root:is([data-button-finish="tinted"],[data-button-finish="glass"]) {
+  --finish-fill: color-mix(in srgb, var(--control-bg, var(--surface-2)) var(--button-alpha, 55%), transparent);
+  --finish-ink: var(--button-text, var(--text));
+}
+:root[data-button-finish="outline"] {
+  --finish-fill: transparent;
+  --finish-ink: var(--button-text, var(--text));
+}
+@media not (prefers-reduced-transparency: reduce) {
+  :root[data-button-finish="glass"] { --finish-sheen: linear-gradient(145deg, color-mix(in srgb, var(--text) 14%, transparent), transparent 68%); }
+}
+html:root[data-button-finish][data-button-finish] body :is(#session #sessionMain,.btn,.catalog-pick .pick):not(.btn-danger,.danger,:disabled,[aria-disabled="true"]) {
+  background: var(--finish-sheen, none), var(--finish-fill) !important;
+  color: var(--finish-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--keep-outline, color-mix(in srgb, var(--text) 24%, transparent)) !important;
 }

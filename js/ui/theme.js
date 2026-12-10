@@ -37,6 +37,13 @@ export function applyTheme(appearance = state.settings) {
   root.toggleAttribute('data-star-background', settings.clearBackgrounds === true && settings.starBackground === true);
   root.style.setProperty('--calendar-outline', (settings.calendarOutline ?? 65) + '%');
   root.toggleAttribute('data-wallpaper', settings.wallpaperGlass ?? glass);
+  if (settings.buttonFinish && settings.buttonFinish !== 'theme') root.dataset.buttonFinish = settings.buttonFinish;
+  else delete root.dataset.buttonFinish;
+  root.dataset.wallpaperAngle = settings.wallpaperAngle ?? 'diagonal';
+  root.style.setProperty('--button-alpha', (settings.buttonAlpha ?? 55) + '%');
+  const docked = settings.workoutDock === 'docked'
+    || (!settings.workoutDock || settings.workoutDock === 'auto') && settings.clearBackgrounds === true && !glass;
+  root.toggleAttribute('data-workout-docked', docked);
   root.toggleAttribute('data-third-stop', settings.thirdWallpaperColor === true);
   root.style.setProperty('--wallpaper-middle', settings.wallpaperMiddle || settings.surfaceColor || (t.shown === 'light' ? '#ffffff' : '#16181b'));
   root.style.setProperty('--wallpaper-end', settings.wallpaperEnd || t.accent);

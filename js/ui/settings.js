@@ -18,7 +18,7 @@ import {
   deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData, setPublicProfile,
 } from '../cloud/sync.js';
 import { shareTheme } from '../cloud/themes.js';
-import { THEME_SETS, cleanAppearance, cleanThemePresets, applyAppearance } from '../domain/appearance.js';
+import { APPEARANCE_CHOICES, THEME_SETS, cleanAppearance, cleanThemePresets, applyAppearance } from '../domain/appearance.js';
 import { MIN_NAV_OPACITY, navOpacity } from '../domain/settings.js';
 import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
@@ -316,20 +316,30 @@ function appearanceCard() {
     </div></details>
     ${sharedThemesPanel()}`;
 
-  const backgroundPanel = html`${customizeGroup('glass', 'Glass, outlines and stars', 'See-through cards over your wallpaper.', html`
+  const appearanceSelect = (key, label) => html`<label class="field"><span>${label}</span>
+    <select class="input" data-appearance-choice="${key}">${Object.entries(APPEARANCE_CHOICES[key]).map(([value, name]) =>
+      html`<option value="${value}"${(state.settings[key] ?? Object.keys(APPEARANCE_CHOICES[key])[0]) === value ? raw(' selected') : ''}>${name}</option>`)}</select>
+  </label>`;
+  const gradient = state.settings.wallpaperGlass ?? usesGlassSurfaces(state.settings);
+  const backgroundPanel = html`${customizeGroup('wallpaper', 'Wallpaper', '', html`
+      ${toggle(' data-wallpaper-toggle="wallpaperGlass"', 'Gradient wallpaper', gradient)}
+      <div class="wallpaper-palette">
+        ${pick(' data-wallpaper-color="backgroundColor"', gradient ? 'Start color' : 'Solid background color', backgroundColor)}
+        ${gradient ? html`${pick(' data-wallpaper-color="wallpaperMiddle"', 'Second color', state.settings.wallpaperMiddle || surfaceColor)}
+          ${toggle(' data-wallpaper-toggle="thirdWallpaperColor"', 'Third color', state.settings.thirdWallpaperColor)}
+          ${state.settings.thirdWallpaperColor ? pick(' data-wallpaper-color="wallpaperEnd"', 'End color', state.settings.wallpaperEnd || t.accent) : ''}` : ''}
+      </div>
+      ${gradient ? appearanceSelect('wallpaperAngle','Gradient direction') : ''}`)}
+    ${customizeGroup('button-finish', 'Buttons and workout controls', '', html`
+      ${appearanceSelect('buttonFinish','Button finish')}
+      ${['tinted','glass'].includes(state.settings.buttonFinish) ? slider('buttonAlpha', 'Button opacity', 55) : ''}
+      ${appearanceSelect('workoutDock','Workout controls layout')}`)}
+    ${customizeGroup('glass', 'Glass, outlines and stars', '', html`
       ${toggle(' data-glass-surfaces', 'Glass surfaces', usesGlassSurfaces(state.settings))}
       ${toggle(' data-wallpaper-toggle="clearBackgrounds"', 'Clear interface backgrounds', state.settings.clearBackgrounds)}
       ${toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', state.settings.keepOutlines === true)}
       ${state.settings.clearBackgrounds ? toggle(' data-wallpaper-toggle="starBackground"', 'Animated stars', state.settings.starBackground === true)
         : html`<p class="hint customize-unlock">Turn on Clear interface backgrounds to use stars.</p>`}`)}
-    ${customizeGroup('wallpaper', 'Wallpaper', 'A color gradient behind every page.', html`
-      ${toggle(' data-wallpaper-toggle="wallpaperGlass"', 'Gradient wallpaper', state.settings.wallpaperGlass ?? usesGlassSurfaces(state.settings))}
-      <div class="wallpaper-palette">
-        ${pick(' data-wallpaper-color="backgroundColor"', 'Start color', backgroundColor)}
-        ${pick(' data-wallpaper-color="wallpaperMiddle"', 'Second color', state.settings.wallpaperMiddle || surfaceColor)}
-        ${toggle(' data-wallpaper-toggle="thirdWallpaperColor"', 'Third color', state.settings.thirdWallpaperColor)}
-        ${state.settings.thirdWallpaperColor ? pick(' data-wallpaper-color="wallpaperEnd"', 'End color', state.settings.wallpaperEnd || t.accent) : ''}
-      </div>`)}
     ${customizeGroup('opacity', 'Opacity and glow', 'How much of the wallpaper shows through.', html`
       ${slider('surfaceAlpha', 'Surface opacity', 77)}
       ${slider('outlineAlpha', 'Button glow', 0)}
@@ -603,6 +613,14 @@ export function initSettings() {
   on(page, 'change', '[data-wallpaper-toggle], [data-wallpaper-color]', (event, input) => {
     if (input.dataset.wallpaperToggle) state.settings[input.dataset.wallpaperToggle] = input.checked;
     else state.settings[input.dataset.wallpaperColor] = input.value;
+    saveSettings();
+    applyTheme();
+    renderSettings();
+  });
+  on(page, 'change', '[data-appearance-choice]', (event, input) => {
+    const key = input.dataset.appearanceChoice;
+    if (!Object.hasOwn(APPEARANCE_CHOICES[key], input.value)) return;
+    state.settings[key] = input.value;
     saveSettings();
     applyTheme();
     renderSettings();
