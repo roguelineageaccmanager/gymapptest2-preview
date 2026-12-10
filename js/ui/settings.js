@@ -379,7 +379,6 @@ function savedThemes() {
 function trainingCard() {
   return html`<section class="card" data-key="training">
     <h2 tabindex="-1">Training</h2>
-    <label class="check-row"><input type="checkbox" data-training-pref="autoWarmup"${state.settings.autoWarmup !== false ? ' checked' : ''}><span>Suggest a warm-up on the first heavy lift</span></label>
     <label class="check-row"><input type="checkbox" data-training-pref="weighInReminder"${state.settings.weighInReminder !== false ? ' checked' : ''}><span>Remind me to weigh in after training</span></label>
     <label class="check-row"><input type="checkbox" data-rest-timers${state.settings.restTimers !== false ? ' checked' : ''}><span>Rest timers</span></label>
 

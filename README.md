@@ -243,7 +243,7 @@ pointed at the local database, installs it on a headless emulator and drives the
 real app through its WebView with Playwright.
 
 After adding a migration, run `npm run schema` to regenerate `supabase/schema.sql`.
-Bundle changes into public `MAJOR.MINOR.0` releases, for example `5.6.0` → `5.7.0`. Preview builds can keep their existing version with a new cache hash while the next release and its tutorial take shape.
+Bundle changes into public `MAJOR.MINOR.0` releases, for example `5.6.0` → `5.7.0`. Keep work local between releases. Show update offers for bundled versions and keep routine cache refreshes silent.
 
 After changing any file the app loads, run `npm run sw-hash` so installed copies re-cache it. After a version bump, change `js/version.js`, `Version` and the `VERSION` in `sw.js`.
 `tests/unit/project.test.js` fails if they disagree.

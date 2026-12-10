@@ -7,7 +7,8 @@ import { cleanRotation } from './rotation.js';
 import { cleanWeekPlan } from './week-plan.js';
 
 const COLORS = ['wallpaperMiddle', 'wallpaperEnd', 'updateColor', 'backgroundColor', 'surfaceColor', 'textColor', 'borderColor', 'buttonTextColor', 'buttonColor', 'selectedColor', 'selectedTextColor', 'inputColor', 'badgeColor', 'streakColor', 'navColor', 'navTextColor', 'bodyColor'];
-export const SETTING_KEYS = ['autoWarmup', 'weighInReminder', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, ...APPEARANCE_OPTIONS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
+export const SETTING_KEYS = ['autoWarmup', 'warmupEveryLift', 'progressIncreaseKg', 'weighInReminder', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, ...APPEARANCE_OPTIONS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
+export const PROGRESSION_INCREMENTS = [0, 1, 1.25, 2.5, 5];
 export const DEFAULT_NAV_OPACITY = 91;
 export const MIN_NAV_OPACITY = 75;
 const validNavOpacity = value => Number.isInteger(value) && value >= MIN_NAV_OPACITY && value <= 100;
@@ -24,7 +25,8 @@ export function cleanHiddenStatsExercises(input) {
 export function cleanSettings(input) {
   const out = {};
   if (!input || typeof input !== 'object') return out;
-  for (const key of ['autoWarmup','weighInReminder']) if (typeof input[key] === 'boolean') out[key] = input[key];
+  for (const key of ['autoWarmup','warmupEveryLift','weighInReminder']) if (typeof input[key] === 'boolean') out[key] = input[key];
+  if (PROGRESSION_INCREMENTS.includes(input.progressIncreaseKg)) out.progressIncreaseKg = input.progressIncreaseKg;
   if (Array.isArray(input.favoriteExercises)) out.favoriteExercises = cleanHiddenStatsExercises(input.favoriteExercises);
   if (Array.isArray(input.hiddenStatsExercises)) out.hiddenStatsExercises=cleanHiddenStatsExercises(input.hiddenStatsExercises);
   if (typeof input.restSound === 'string' && restSound(input.restSound).id === input.restSound) out.restSound = input.restSound;

@@ -16,11 +16,26 @@ import { EXERCISE_SEARCH_ALIASES } from '../../js/domain/exercise-aliases.js';
 import { exerciseDisplayName, exerciseId } from '../../js/domain/exercises.js';
 import { rankSchedule } from '../../js/domain/week-plan.js';
 import { sharedRankSnapshot, sharedRankStats } from '../../js/domain/shared-ranks.js';
+import { progressionHint } from '../../js/domain/plan.js';
+import { editPreferences, mergePreferences } from '../../js/domain/settings.js';
+import { isBundledVersion } from '../../js/version.js';
 
 const row = (w, r, done = true) => ({w:String(w), r:String(r), done});
 const date = '2026-12-09';
 const lift = (name, sets, opts) => ({name, target:'8–12 reps', sets, ...opts});
 const logs = (...exercises) => ({[date]: [{day:'Test', id:'workout', time:date + 'T12:00:00Z', exercises}]});
+
+it('applies account training defaults without suggesting an increase for missing sets', () => {
+  const prefs = editPreferences({}, {autoWarmup:true,warmupEveryLift:true,progressIncreaseKg:1.25,deloadWeek:true}, 10);
+  expect(mergePreferences({}, prefs).values).toMatchObject({warmupEveryLift:true,progressIncreaseKg:1.25,deloadWeek:true});
+  const exercise = {name:'Incline Dumbbell Curl',unilateral:true,sets:4,target:'8–12 reps',progressKg:2.5};
+  const pair = [row(12,12),row(12,12)];
+  expect(progressionHint(exercise,pair,1.25)).toMatchObject({ready:false,next:12});
+  expect(progressionHint(exercise,[...pair,...pair],1.25)).toMatchObject({ready:true,next:13.25});
+  expect(progressionHint(exercise,[...pair,...pair],0)).toBeNull();
+  expect(isBundledVersion('5.5.2')).toBe(false);
+  expect(isBundledVersion('5.6.0')).toBe(true);
+});
 
 describe('warm-up suggestions', () => {
   it('uses working load and rejects a remembered weight that is no longer lighter', () => {

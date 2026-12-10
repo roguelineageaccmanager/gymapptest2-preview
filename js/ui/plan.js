@@ -1,4 +1,4 @@
-import { hasComparableWeight, loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
+import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
 import { canAddExercise, chooseLibraryExercise, chooseMovementVersion, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
 import { ATTACHMENTS, attachmentArms, needsAttachment, attachmentOptions, attachmentFor, attachmentLabel, attachmentHint, GRIPS, gripOptions, gripFor, gripLabel } from '../domain/attachments.js';
@@ -21,7 +21,7 @@ import { capitalizedWorkoutName, sanitizeWorkout, workoutBadge, displaySets, wor
 import { baseLift, comparableRows } from '../domain/set-setup.js';
 import { catalogueRegionLabels, CATALOG, GROUP_FILTERS, EQUIPMENT_FILTERS } from '../domain/catalog.js';
 import { account } from '../cloud/sync.js';
-import { shareWorkout } from '../cloud/social.js';
+import { PROGRESSION_INCREMENTS } from '../domain/settings.js';
 import { confirmDialog, promptDialog, openSheet } from './sheet.js';
 import { rotationOn, saveRotation } from './rotation.js';
 import { MAX_ROTATION } from '../domain/rotation.js';
@@ -285,7 +285,7 @@ function weekView() {
     <header class="top" data-view="week"><h1>Plan</h1>
       <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div class="section-tabs app-section-tabs plan-section-tabs" role="tablist" aria-label="Plan sections" data-key="plan-tabs">
-      ${[['workouts','My workouts'],['schedule','Schedule'],['shared','Shared workouts']].map(([id,label])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
+      ${[['workouts','My workouts'],['schedule','Schedule'],['training','Training']].map(([id,label])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
         data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${label}</button>`)}
     </div>
     <section class="plan-pane" id="plan-pane-schedule" role="tabpanel" aria-labelledby="plan-tab-schedule" data-key="schedule-pane"${planPane === 'schedule' ? '' : raw(' hidden')}>
@@ -312,14 +312,17 @@ function weekView() {
         </div>`;
     })}</div>` : html`<div class="empty-inline" data-key="no-routines"><p>No workouts yet.</p><p class="muted">Create one like Push, Pull, Legs, Upper or Lower.</p></div>`}
     ${muscleSetsCard()}
-    <label class="toggle plan-deload" data-key="deload"><input type="checkbox" data-deload aria-describedby="deloadHint"${state.settings.deloadWeek ? raw(' checked') : ''}><span><b>Deload week</b><small id="deloadHint">${state.settings.deloadWeek ? 'On: Today suggests about 60% of your sets. Routines stay as saved.' : 'Today suggests about 60% of your sets. Routines stay as saved.'}</small></span></label>
     <section class="plan-rest" data-key="rest-controls" aria-label="Rest">
       <button type="button" class="routine rest-day-routine" data-edit-rest-day data-key="rest-day"><img src="${restImage()}" alt=""><span class="row-main"><b>Rest day</b></span><span class="chev">${icons.image}</span></button>
       <button type="button" class="routine rest-alert-option" data-edit-rest-sound data-key="rest-sound"><span class="row-main"><b>Rest alert</b><small>${restSound(state.settings.restSound).name}</small></span><span class="chev">${icons.chevron}</span></button>
     </section>
+    <section class="shared-workouts-section" aria-label="Shared workouts" data-key="shared-workouts">
+      <h2 class="section-title">Shared workouts</h2>
+      ${planPane === 'workouts' ? sharedRoutinesPanel() : ''}
     </section>
-    <section class="plan-pane" id="plan-pane-shared" role="tabpanel" aria-labelledby="plan-tab-shared" data-key="shared-pane"${planPane === 'shared' ? '' : raw(' hidden')}>
-      ${sharedRoutinesPanel()}
+    </section>
+    <section class="plan-pane" id="plan-pane-training" role="tabpanel" aria-labelledby="plan-tab-training" data-key="training-pane"${planPane === 'training' ? '' : raw(' hidden')}>
+      ${trainingSettings()}
     </section>`;
 }
 
@@ -343,9 +346,15 @@ function lastRows(e) {
   return comparableRows(state.logs, withLoggingSides(e));
 }
 
+function planProgression(e) {
+  const step = state.settings.progressIncreaseKg ?? e.progressKg;
+  const exercise = withLoggingSides(e);
+  return step > 0 && measurement(exercise) !== 'seconds' ? progressionHint(exercise, lastRows(exercise), step) : null;
+}
+
 function exerciseRow(e, index, link = {}) {
   const name = workoutExerciseTitle(baseLift(e.name), e.unilateral);
-  const hint = progressionHint(e, e.progressKg > 0 ? lastRows(e) : []);
+  const hint = planProgression(e);
   const count = displaySets(e);
   const sets = count + (count === 1 ? ' set' : ' sets') + (e.unilateral ? '/side' : '');
   const target = targetValue(e) + (measurement(e) === 'seconds' ? ' s' : ' reps');
@@ -357,14 +366,11 @@ function exerciseRow(e, index, link = {}) {
   </li>`;
 }
 
-const PROGRESS_STEPS = [1, 1.25, 2.5, 5];
-const progressLabel = kg => kg > 0 ? '+' + kg + ' kg' : 'Off';
-
 // Progression rule and superset pairing, both optional and stored on the exercise.
 function planExtras(e) {
   const routine = list() || [], index = routine.findIndex(x => x.name === e.name), next = routine[index + 1];
   const seconds = measurement(e) === 'seconds';
-  const hint = seconds ? null : progressionHint(e, e.progressKg > 0 ? lastRows(e) : []);
+  const hint = seconds ? null : planProgression(e);
   const advice = !hint ? '' : hint.next == null ? `After every set reaches ${hint.top || 'the top of the'} reps, add ${hint.step} kg. Log this exercise once to get a suggestion.`
     : hint.ready ? `Last time every set reached ${hint.top} reps at ${hint.last} kg. Next: ${hint.next} kg.`
     : `Stay at ${hint.last} kg until every set reaches ${hint.top} reps, then add ${hint.step} kg.`;
@@ -464,16 +470,17 @@ function searchResults(list) {
     ${!hits.length ? html`<div class="exercise-library-empty"><b>No matching exercises</b><p class="muted">${filtered ? 'Reset the filters to search the full library.' : 'Try a shorter name or the equipment you use.'}</p></div>` : ''}`;
 }
 
-// Workout-wide switches: each one sets every exercise of the workout at once.
-const weighted = list => list.filter(e => measurement(e) !== 'seconds' && hasComparableWeight(e.name));
-const routineStep = list => weighted(list).find(e => e.progressKg > 0)?.progressKg || 2.5;
-function routineSettings(list) {
-  if (!list.length) return '';
-  const warm = list.every(e => e.warmupSets > 0), lifts = weighted(list), grow = lifts.length > 0 && lifts.every(e => e.progressKg > 0);
-  return html`<section class="card routine-settings" data-key="routine-settings" aria-label="Workout settings">
-    <label class="toggle routine-toggle"><input type="checkbox" data-routine-toggle="warmup"${warm ? raw(' checked') : ''}><span><b>Warm-up sets</b><small>A warm-up set before every exercise in this workout.</small></span></label>
-    ${lifts.length ? html`<label class="toggle routine-toggle"><input type="checkbox" data-routine-toggle="progress"${grow ? raw(' checked') : ''}><span><b>Weight increase</b><small>When every set of an exercise reaches the top of its rep range, the app suggests going heavier next time.</small></span></label>
-    ${grow ? html`<button type="button" class="row row-btn routine-step" data-routine-step><span class="row-main"><b>Increase by</b></span><span class="routine-step-value">${progressLabel(routineStep(list))}</span><span class="chev">${icons.chevron}</span></button>` : ''}` : ''}
+function trainingSettings() {
+  const warmup = state.settings.autoWarmup === false ? 'off' : state.settings.warmupEveryLift ? 'all' : 'first';
+  const increase = state.settings.progressIncreaseKg ?? 'saved';
+  return html`<section class="card training-settings" aria-label="Training defaults">
+    <label class="training-setting"><span><b>Automatic warm-ups</b><small>For lifts that support warm-up suggestions.</small></span>
+      <select class="input" data-plan-warmup>${[['off','Off'],['first','First lift'],['all','Each lift']].map(([value,label])=>html`<option value="${value}" ${warmup===value?raw('selected'):''}>${label}</option>`)}</select>
+    </label>
+    <label class="training-setting"><span><b>Weight increase</b><small>Suggested after all working sets reach the rep target.</small></span>
+      <select class="input" data-plan-increase>${[['saved','Use saved settings'],...PROGRESSION_INCREMENTS.map(value=>[value,value ? '+' + value + ' kg' : 'Off'])].map(([value,label])=>html`<option value="${value}" ${increase===value?raw('selected'):''}>${label}</option>`)}</select>
+    </label>
+    <label class="toggle plan-deload"><input type="checkbox" data-deload ${state.settings.deloadWeek?raw('checked'):''}><span><b>Deload week</b><small>Start workouts with about 60% of their usual working sets.</small></span></label>
   </section>`;
 }
 
@@ -485,14 +492,12 @@ function editorView() {
       <div class="grow"><h1 class="h1-sm">${name}</h1></div>
       <button type="button" class="icon-btn" data-rename data-key="rename" aria-label="Rename workout">${icons.edit}</button>
       <button type="button" class="icon-btn" data-duplicate data-key="duplicate" aria-label="Duplicate workout">${icons.copy}</button>
-      ${account.user ? html`<button type="button" class="icon-btn" data-share data-key="share" aria-label="Share with friends">${icons.share}</button>` : ''}
       <button type="button" class="icon-btn danger" data-delete data-key="delete" aria-label="Delete workout">${icons.trash}</button>
     </header>
     <section class="card workout-badge-editor" data-key="workout-badge">
       <label class="field"><span>Workout badge</span><input class="input" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}" aria-describedby="badgeHint"></label>
       <p class="hint" id="badgeHint">Up to 3 letters shown on your week calendar.</p>
     </section>
-    ${routineSettings(list)}
     ${list.some(needsAttachment) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Exercises marked <b>!</b> need an attachment. Open one and pick it under Attachment.</span></p>` : ''}
     ${list.length ? html`<button type="button" class="btn btn-soft btn-block jump-add" data-jump-exercises data-key="jump-add">${icons.plus} Add exercises</button><ol class="ex-edit-list" data-key="ex-list">${(links => list.map((e, i) => exerciseRow(e, i, links[i])))(supersetLinks(list))}</ol>`
       : html`<div class="empty-inline" data-key="ex-empty"><p>Start with one exercise.</p><p class="muted">Search the library below.</p></div>`}
@@ -831,7 +836,7 @@ export function initPlan() {
     if (planPane === button.dataset.planPane) return;
     planPane = button.dataset.planPane;
     renderPlan();
-    if (planPane === 'shared') loadSharing('workouts');
+    if (planPane === 'workouts') loadSharing('workouts');
   });
   on(page, 'click', '[data-day]', (e, b) => planMode() === 'rotation' ? editRotation() : editScheduledDay(b,+b.dataset.day));
   on(page, 'click', '[data-schedule-setup]', quickScheduleSetup);
@@ -871,6 +876,16 @@ export function initPlan() {
     }
   });
   on(page, 'click', '[data-edit]', (e, b) => openEditor(b.dataset.edit));
+  on(page, 'change', '[data-plan-warmup]', (_, input) => {
+    state.settings.autoWarmup = input.value !== 'off';
+    state.settings.warmupEveryLift = input.value === 'all';
+    saveSettings();
+  });
+  on(page, 'change', '[data-plan-increase]', (_, input) => {
+    if (input.value === 'saved') delete state.settings.progressIncreaseKg;
+    else if (PROGRESSION_INCREMENTS.includes(Number(input.value))) state.settings.progressIncreaseKg = Number(input.value);
+    saveSettings();
+  });
   on(page, 'change', '[data-deload]', (e, input) => {
     state.settings.deloadWeek = input.checked;
     saveSettings();
@@ -941,12 +956,6 @@ export function initPlan() {
     closeEditor();
     deleteWorkout(name);
     toast('Workout deleted.');
-  });
-  on(page, 'click', '[data-share]', async () => {
-    // Shared from inside the prompt: busy while it sends, once, with any error shown there.
-    const routine = list();
-    const title = await promptDialog({ title: 'Share with friends', label: 'Title your friends will see', value: editing, maxLength: 80, ok: 'Share', autofocus: false, busy: 'Sharing…', hint: 'Friends can copy this routine into their plan.', submit: async (t) => (await shareWorkout(t, routine)).error || '' });
-    if (title) toast('Shared with your friends.');
   });
   on(page,'click','[data-remove]',async(event,button)=>{
     const {l,i}=exerciseOf(button),routine=editing,owner=account.user?.id||null;
@@ -1127,27 +1136,6 @@ export function initPlan() {
     renderPlan();
     if (undo) toast(`${value === 'seconds' ? 'Seconds' : 'Reps'} now: ${name}.`, { action: { label: 'Undo', onClick: undo } });
   });
-  on(page, 'change', '[data-routine-toggle]', (e, input) => {
-    const l = list();
-    if (!l) return;
-    const kind = input.dataset.routineToggle, step = routineStep(l);
-    for (const ex of l) {
-      if (kind === 'warmup') ex.warmupSets = input.checked ? (ex.warmupSets > 0 ? ex.warmupSets : ex.unilateral ? 2 : 1) : 0;
-      else if (measurement(ex) !== 'seconds') ex.progressKg = input.checked ? step : 0;
-    }
-    savePlan();
-    renderPlan();
-  });
-  on(page, 'click', '[data-routine-step]', async (e, button) => {
-    const routine = editing, owner = account.user?.id || null, l = list();
-    if (!l) return;
-    const value = await chooseOption({ trigger: button, title: 'Increase by', subtitle: 'How much heavier the app suggests once every set reaches the top of the rep range.',
-      selected: routineStep(l), options: PROGRESS_STEPS.map(kg => ({ value: kg, label: progressLabel(kg), description: 'Suggest ' + kg + ' kg more than last time' })) });
-    if (value === null || editing !== routine || (account.user?.id || null) !== owner) return;
-    for (const ex of state.workouts[routine] || []) if (measurement(ex) !== 'seconds' && ex.progressKg > 0) ex.progressKg = value;
-    savePlan();
-    renderPlan();
-  });
   on(page, 'change', '[data-field]', (e, input) => {
     const { l, i } = exerciseOf(input);
     if (!l || i < 0) return;
@@ -1199,10 +1187,7 @@ export function initPlan() {
     const l = list();
     if (!l) return;
     if (l.some((x) => sameExercise(x.name, name))) return;
-    const warm = l.length > 0 && l.every(e => e.warmupSets > 0), lifts = weighted(l), grow = lifts.length > 0 && lifts.every(e => e.progressKg > 0);
     const setup = defaultExerciseSetup(entry);
-    if (warm && !(setup.warmupSets > 0)) setup.warmupSets = setup.unilateral ? 2 : 1;
-    if (grow && measurement(setup) !== 'seconds') setup.progressKg = routineStep(l);
     l.push(setup);
     savePlan();
     toast(exerciseDisplayName(name) + ' added.');
@@ -1250,4 +1235,4 @@ export function onPlanUpdated() {
   if (keepSearch) $('exSearch')?.focus({ preventScroll: true });
 }
 
-export function onPlanShown() { if (planPane === 'shared') loadSharing('workouts'); }
+export function onPlanShown() { if (planPane === 'workouts') loadSharing('workouts'); }

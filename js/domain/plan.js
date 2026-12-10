@@ -439,14 +439,14 @@ export function topReps(target) {
  * the top of the rep range. `rows` are the last session's done sets ({w, r}).
  * Returns null when the rule is off; `next` is null without a usable last session.
  */
-export function progressionHint(e, rows) {
-  const step = e?.progressKg;
+export function progressionHint(e, rows, step = e?.progressKg) {
   if (!(step > 0) || !hasComparableWeight(e.name)) return null;
   const top = topReps(e.target);
   const done = (rows || []).filter(row => Number(row?.r) > 0 && Number(row?.w) > 0);
   if (!top || !done.length) return { step, top, last: null, next: null, ready: false };
   const last = Math.max(...done.map(row => Number(row.w)));
-  const ready = done.length === rows.length && done.every(row => Number(row.r) >= top && Number(row.w) === last);
+  const ready = done.length === rows.length && done.length >= (e.sets || 1)
+    && done.every(row => Number(row.r) >= top && Number(row.w) === last);
   return { step, top, last, next: ready ? Math.round((last + step) * 100) / 100 : last, ready };
 }
 

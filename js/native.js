@@ -3,7 +3,7 @@
 import { $, toast, toastLater, scriptURL } from './core/dom.js';
 import { emit, listen, read, KEYS } from './core/store.js';
 import { handleNativeBack } from './core/router.js';
-import { APP_VERSION } from './version.js';
+import { APP_VERSION, isBundledVersion, isPreviewSite } from './version.js';
 import { isNewer, parseRelease, releaseIsNewer } from './domain/release.js';
 
 const APK_REPO = 'roguelineageaccmanager/gymapptest2';
@@ -109,7 +109,7 @@ async function checkApk(manual) {
   try {
     const r = await fetch(`https://api.github.com/repos/${APK_REPO}/releases/tags/latest`, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
     const rel = r.ok ? parseRelease((await r.json()).name) : null;
-    if (rel && releaseIsNewer(rel, await installedBuild())) {
+    if (rel && isBundledVersion(rel.version) && releaseIsNewer(rel, await installedBuild())) {
       offerUpdate('New update available', 'Install update', installUpdate, manual, toast);
     } else if (manual) { if (offer) announceOffer(true, toast); else toast('You have the latest version.'); }
   } catch { if (manual) toast('Could not check for updates. Are you online?'); }
@@ -137,7 +137,7 @@ async function checkWeb(manual) {
     const r = await fetch('./Version?t=' + Date.now(), { cache: 'no-store' });
     const data = r.ok ? await r.json() : null;
     // Only offer newer versions, so a stale cached file never prompts a downgrade.
-    if (data && data.version && isNewer(data.version, APP_VERSION)) {
+    if (data && isBundledVersion(data.version) && isNewer(data.version, APP_VERSION)) {
       offerUpdate('New update available', 'Install update', applyWebUpdate, manual, toast);
     } else if (manual) { if (offer) announceOffer(true, toast); else toast('You have the latest version.'); }
   } catch { if (manual) toast('Could not check for updates. Are you online?'); }
@@ -145,10 +145,13 @@ async function checkWeb(manual) {
 
 export function initNative() {
   const native = isNativeApp();
+  const preview = !native && isPreviewSite();
   const App = plugin('App');
   if (App && App.addListener) App.addListener('backButton', () => handleNativeBack(() => App.exitApp && App.exitApp()));
 
-  const check = (manual) => (native ? checkApk(manual) : checkWeb(manual));
+  const check = (manual) => {
+    if (!preview || manual) return native ? checkApk(manual) : checkWeb(manual);
+  };
   listen('gym:active-changed', () => { const banner = $('updateBanner'); if (offer && banner) banner.hidden = workoutRunning(); });
   window.addEventListener('gym:check-update', (e) => check(!!(e.detail && e.detail.manual)));
   setTimeout(() => check(false), 3000);
@@ -166,16 +169,9 @@ export function initNative() {
   if (!native && 'serviceWorker' in navigator && location.protocol === 'https:') {
     // The first install takes control without a reload; only an update the user
     // asked for (applyWebUpdate) reloads the page.
-    // A change without a version bump still installs a new worker (sw.js
-    // carries a content hash); offer it instead of waiting for every window to close.
-    const offerReady = () => offerUpdate('New update available', 'Install update', applyWebUpdate);
-    navigator.serviceWorker.register(scriptURL('sw.js'), { scope: './', updateViaCache: 'none' }).then((reg) => {
-      if (reg.waiting && navigator.serviceWorker.controller) offerReady();
-      reg.addEventListener('updatefound', () => {
-        const sw = reg.installing;
-        sw?.addEventListener('statechange', () => { if (sw.state === 'installed' && navigator.serviceWorker.controller) offerReady(); });
-      });
-    }).catch(() => {});
+    // The published version controls update offers. Cache refreshes can wait for
+    // the existing tabs to close instead of interrupting a workout.
+    navigator.serviceWorker.register(scriptURL('sw.js'), { scope: './', updateViaCache: 'none' }).catch(() => {});
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (updateRequested) location.reload(); });
   }
 }

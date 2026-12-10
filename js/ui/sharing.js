@@ -118,7 +118,7 @@ export function initSharing() {
     const next = account.ready ? me() : null;
     if (next && readyFor !== next) {
       if (currentPage() === 'settings') loadSharing('themes');
-      else if (currentPage() === 'plan' && document.querySelector('#plan-pane-shared:not([hidden])')) loadSharing('workouts');
+      else if (currentPage() === 'plan' && document.querySelector('#plan-pane-workouts:not([hidden])')) loadSharing('workouts');
     }
     readyFor = next;
   });
