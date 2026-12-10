@@ -120,17 +120,21 @@ export async function unpublishStats() {
   return r.error ? fail(r.error) : ok(true);
 }
 
-export async function loadSharedWorkouts() {
+export async function loadSharedWorkouts(ownerId = null) {
+  const user = account.user?.id;
+  if (!user || !account.ready) return fail(new Error('Sign in to see shared workouts.'));
   // The newest shares, plus all of the user's own (so they can always be removed).
   const query = () => supabase.from('shared_workouts')
     .select('id,owner_id,title,workout,created_at,owner:profiles!shared_workouts_owner_id_fkey(username)')
     .order('created_at', { ascending: false });
-  const [r, own] = await Promise.all([query().limit(50), query().eq('owner_id', account.user.id).limit(50)]);
+  const [r, own] = ownerId ? [await query().eq('owner_id',ownerId).limit(50),{}]
+    : await Promise.all([query().neq('owner_id',user).limit(50),query().eq('owner_id',user).limit(50)]);
+  if (account.user?.id !== user || !account.ready) return fail(new Error('The account changed. Try again.'));
   if (r.error) return fail(r.error);
   if (own.error) return fail(own.error);
   const byId = new Map([...(r.data || []), ...(own.data || [])].map((x) => [x.id, x]));
   const list = [...byId.values()].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
-  return ok(list.map((x) => ({ ...x, workout: sanitizeWorkout(x.workout), mine: x.owner_id === account.user.id })));
+  return ok(list.map((x) => ({ ...x, workout: sanitizeWorkout(x.workout), mine: x.owner_id === user })));
 }
 
 export async function shareWorkout(title, workout) {

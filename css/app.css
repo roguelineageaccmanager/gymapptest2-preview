@@ -4560,7 +4560,6 @@ html:root body #page-plan .plan-week .week-slot { min-height: 48px; }
   font-size: 13px;
   font-weight: 700;
 }
-.schedule-tools { display: flex; justify-content: flex-end; margin-bottom: 6px; }
 .schedule-setup { display: grid; gap: 8px; margin-bottom: 12px; }
 .schedule-setup h3 { font-size: 16px; }
 .schedule-setup-actions, .schedule-up-next { display: flex; align-items: center; gap: 8px; }
@@ -4570,3 +4569,48 @@ html:root body #page-plan .plan-week .week-slot { min-height: 48px; }
 .schedule-scope { display: grid; gap: 3px; border: 0; padding: 0; }
 .schedule-starter { margin-bottom: 10px; }
 .schedule-starter p { color: var(--muted); font-size: 13px; }
+
+/* Glass can tint these cards while the page background remains clear. */
+@media not (prefers-reduced-transparency: reduce) {
+  html:root[data-glass-surfaces][data-no-backgrounds] body :is(#page-plan .schedule-setup,#page-plan .plan-week,#session .ex-card) {
+    background-color: var(--glass-surface) !important;
+    background-image: var(--glass-sheen) !important;
+  }
+}
+
+.plan-pane[hidden] { display: none; }
+html:root body #page-plan .plan-section-tabs { width: 100%; gap: 4px; padding: 4px; margin: 0 0 10px; }
+html:root body #page-plan .plan-section-tabs > button {
+  min-height: 46px; text-align: center; font-size: clamp(13px, 3.6vw, 15px); font-weight: 750;
+}
+html:root body #page-plan .plan-week-heading { margin: 0 0 8px; }
+html:root body #page-plan .plan-week-heading .plan-mode button {
+  min-height: 42px; text-align: center; font-size: clamp(12px, 3.4vw, 14px);
+}
+html:root body #page-plan #plan-pane-workouts .plan-routines-heading { margin: 0 0 8px; }
+html:root body #page-plan #plan-pane-workouts .plan-routines-heading [data-new] { min-height: 44px; }
+html:root body #page-plan .plan-week .week-slot { min-height: 44px; }
+
+html:root body #page-plan .plan-section-tabs > button {
+  overflow-wrap: normal;
+  font-size: clamp(11.5px, 3.2vw, 14px);
+}
+.shared-workout-tabs { width: 100%; margin: 0 0 8px; }
+.shared-workout-tabs > button[aria-pressed="true"] {
+  background: var(--selected-bg, var(--accent));
+  color: var(--selected-ink, var(--accent-ink));
+}
+.shared-profile-row { width: 100%; min-height: 48px; }
+.shared-profile-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--control-bg, var(--surface-2));
+  color: var(--button-text, var(--control-ink, var(--text)));
+  font-size: 12px;
+  font-weight: 750;
+}
+.shared-profile-sheet .row-main { min-width: 0; overflow-wrap: anywhere; }
+.shared-profile-sheet .btn { flex: none; }
