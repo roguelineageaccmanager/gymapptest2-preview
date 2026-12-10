@@ -1392,3 +1392,7 @@ Requested by the owner; build after the usage limit resets. Don't run the full C
 
 - Wallpaper has its own solid color, optional gradient and direction. Button finish is separately selectable with theme, solid, tinted, glass and outline options. Tinted and glass buttons have a fill-opacity slider.
 - Workout controls can float or pin below the sets. Automatic pins below sets in Clear mode with Glass surfaces off. Appearance options are stored in saved themes and account preferences.
+
+## Release numbering
+
+Publish patch releases through `MAJOR.MINOR.10`. The next release increments the minor version and resets the patch to zero, for example `5.5.10` → `5.6.0`.

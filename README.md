@@ -243,6 +243,8 @@ pointed at the local database, installs it on a headless emulator and drives the
 real app through its WebView with Playwright.
 
 After adding a migration, run `npm run schema` to regenerate `supabase/schema.sql`.
+Publish patch releases through `MAJOR.MINOR.10`. The next release increments the minor version and resets the patch to zero, for example `5.5.10` → `5.6.0`.
+
 After changing any file the app loads, run `npm run sw-hash` so installed copies re-cache it. After a version bump, change `js/version.js`, `Version` and the `VERSION` in `sw.js`.
 `tests/unit/project.test.js` fails if they disagree.
 
