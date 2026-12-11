@@ -2,7 +2,7 @@
 // published; never part of the app or the APK. Everything here works on local
 // (signed-out) data only, so a real account is never touched.
 import { state, savePlan, saveLogs, saveBypass, saveSettings, setWeight } from './js/state.js';
-import { html, toast } from './js/core/dom.js';
+import { $, html, render, toast } from './js/core/dom.js';
 import { read, write, emit, previewStorage, previewSession, previewDemoAccounts, previewDemoProfile, savePreviewDemoAccount } from './js/core/store.js';
 import { ymd, addDays, mondayIndex } from './js/core/dates.js';
 import { openSheet, confirmDialog } from './js/ui/sheet.js';
@@ -20,6 +20,8 @@ import { pickWorkoutExercise } from './js/ui/exercise-picker.js';
 import { exerciseDisplayName, exerciseId } from './js/domain/exercises.js';
 import { CATALOG } from './js/domain/catalog.js';
 import { sanitizeExercise } from './js/domain/plan.js';
+import { THEME_SETS } from './js/domain/appearance.js';
+import { themeColors } from './js/domain/theme.js';
 import { isSecondsTarget } from './js/domain/measurement.js';
 import { saveRotation } from './js/ui/rotation.js';
 import { segTabs } from './js/ui/seg-tabs.js';
@@ -27,6 +29,7 @@ import { APP_VERSION } from './js/version.js';
 import { refreshPreviewWorker } from './js/preview-refresh.js';
 import { LATEST_UPDATE_NOTES } from './js/ui/patch-notes.js';
 import { applyTheme, fullVisualEffects, setVisualEffects } from './js/ui/theme.js';
+import { icons } from './js/ui/icons.js';
 
 const signedIn = () => { if (account.user) return true; try { return !!(supabase && localStorage.getItem(supabase.auth.storageKey)); } catch { return false; } };
 // Buttons that write workouts, plans or weights. They only run signed out:
@@ -424,9 +427,69 @@ function openPanel() {
   });
 }
 
+function mountPreviewEntry() {
+  const gate = $('accountGate');
+  const themeList = $('previewEntryThemeList');
+  const themeKey = 'previewEntryTheme';
+  render($('previewEntryMark'), icons.dumbbell);
+  render($('previewEntryDemoArrow'), icons.chevron);
+  $('previewEntryTest').addEventListener('click', openPanel);
+  $('previewEntryDemo').addEventListener('click', demoAccounts);
+
+  render(themeList, html`${['Classic', 'Glass'].map((name, index) => html`
+    <div class="preview-theme-family">
+      <h3>${name}</h3>
+      <div class="preview-theme-grid">
+        ${THEME_SETS.filter(({appearance}) => Number(appearance.glassSurfaces) === index).map(({id, name}) => html`
+          <button type="button" class="preview-theme-tile" data-entry-theme="${id}" aria-pressed="false">
+            <span class="preview-theme-swatch" aria-hidden="true"></span><span>${name}</span>
+          </button>`)}
+      </div>
+    </div>`)}`);
+
+  const tiles = [...themeList.querySelectorAll('[data-entry-theme]')];
+  for (const tile of tiles) {
+    const {appearance} = THEME_SETS.find(({id}) => id === tile.dataset.entryTheme);
+    const swatch = tile.firstElementChild;
+    swatch.style.setProperty('--swatch-start', appearance.backgroundColor);
+    swatch.style.setProperty('--swatch-middle', appearance.wallpaperMiddle || appearance.surfaceColor);
+    swatch.style.setProperty('--swatch-end', appearance.wallpaperEnd || appearance.buttonColor);
+    swatch.style.setProperty('--swatch-accent', appearance.selectedColor);
+  }
+  function showTheme({id, appearance}) {
+    const {accent, text} = themeColors(appearance.theme, appearance.theme.base);
+    for (const [property, value] of Object.entries({
+      'page-bg': appearance.backgroundColor,
+      'surface': appearance.surfaceColor,
+      'text': appearance.textColor,
+      'field-bg': appearance.inputColor,
+      'control-bg': appearance.buttonColor,
+      'selected-bg': appearance.selectedColor,
+      'selected-ink': appearance.selectedTextColor,
+      'accent': accent,
+      'accent-text': text,
+      'entry-wallpaper-middle': appearance.wallpaperMiddle || appearance.surfaceColor,
+      'entry-wallpaper-end': appearance.wallpaperEnd || appearance.backgroundColor,
+    })) gate.style.setProperty('--' + property, value);
+    gate.dataset.entryBase = appearance.theme.base;
+    gate.toggleAttribute('data-entry-glass', appearance.glassSurfaces);
+    for (const tile of tiles) tile.setAttribute('aria-pressed', String(tile.dataset.entryTheme === id));
+  }
+  showTheme(THEME_SETS.find(({id}) => id === read(themeKey, 'graphite')) || THEME_SETS.find(({id}) => id === 'graphite'));
+  themeList.addEventListener('click', event => {
+    const tile = event.target.closest('[data-entry-theme]');
+    if (!tile) return;
+    const theme = THEME_SETS.find(({id}) => id === tile.dataset.entryTheme);
+    showTheme(theme);
+    write(themeKey, theme.id);
+  });
+  $('previewEntryThemes').hidden = false;
+}
+
 const fab = document.createElement('button');
 fab.type = 'button'; fab.className = 'dev-fab'; fab.textContent = 'Test';
 fab.setAttribute('aria-label', 'Preview tools');
 fab.addEventListener('click', openPanel);
 document.body.append(fab);
+mountPreviewEntry();
 if (previewDemoProfile) seedDemoAccount(previewDemoProfile);
