@@ -16,23 +16,55 @@
     <p role="status">Checking for the latest preview build…</p>
     <button type="button" hidden>Try again</button>
   </main>
-  <script type="module">
-    import { refreshPreviewWorker } from './js/preview-refresh.js';
-    import { previewSession } from './js/core/store.js';
-
+  <script>
+    // This recovery page can run under any older preview worker. Keep it
+    // independent of app scripts, which that worker may serve from its cache.
     const status = document.querySelector('[role=status]');
     const retry = document.querySelector('button');
+    function activate(worker) {
+      if (!worker) return Promise.resolve(false);
+      return new Promise((resolve, reject) => {
+        function finish(error) {
+          clearTimeout(timeout);
+          worker.removeEventListener('statechange', advance);
+          if (error) reject(error); else resolve(true);
+        }
+        function advance() {
+          if (worker.state === 'installed') worker.postMessage('skip-waiting');
+          if (worker.state === 'activated') finish();
+          if (worker.state === 'redundant') finish(new Error('Preview worker is unavailable'));
+        }
+        const timeout = setTimeout(() => finish(new Error('Preview worker timed out')), 20000);
+        worker.addEventListener('statechange', advance);
+        advance();
+      });
+    }
+
+    async function check() {
+      const registration = await navigator.serviceWorker?.getRegistration();
+      if (!registration) return false;
+      try { await registration.update(); }
+      catch (error) { if (!registration.waiting && !registration.installing) throw error; }
+      return activate(registration.installing || registration.waiting);
+    }
+
     async function refresh() {
       retry.hidden = true;
       status.textContent = 'Checking for the latest preview build…';
+      let timeout;
       try {
-        const registration = await navigator.serviceWorker?.getRegistration();
-        await registration?.update();
-        if (await refreshPreviewWorker()) previewSession.setItem('updateInstalled', '1');
+        const deadline = new Promise((_, reject) => {
+          timeout = setTimeout(() => reject(new Error('Preview refresh timed out')), 30000);
+        });
+        if (await Promise.race([check(), deadline])) {
+          try { sessionStorage.setItem('gymTrackerPreview:updateInstalled', '1'); } catch { /* Optional confirmation. */ }
+        }
         location.replace('./phone.html');
       } catch {
         status.textContent = 'Preview couldn’t refresh. Check your connection and try again.';
         retry.hidden = false;
+      } finally {
+        clearTimeout(timeout);
       }
     }
     retry.addEventListener('click', refresh);
