@@ -18,6 +18,7 @@
   </main>
   <script type="module">
     import { refreshPreviewWorker } from './js/preview-refresh.js';
+    import { previewSession } from './js/core/store.js';
 
     const status = document.querySelector('[role=status]');
     const retry = document.querySelector('button');
@@ -25,7 +26,9 @@
       retry.hidden = true;
       status.textContent = 'Checking for the latest preview build…';
       try {
-        await refreshPreviewWorker();
+        const registration = await navigator.serviceWorker?.getRegistration();
+        await registration?.update();
+        if (await refreshPreviewWorker()) previewSession.setItem('updateInstalled', '1');
         location.replace('./phone.html');
       } catch {
         status.textContent = 'Preview couldn’t refresh. Check your connection and try again.';

@@ -3,6 +3,7 @@
 ## Phone preview updates on 2026-12-11
 
 - The in-app preview update notice now follows a waiting service worker, even when two builds share the same app version. Installation still waits for the user and the notice stays hidden during a workout.
+- The preview confirms a successful update after reloading. The manual refresh page also sets this confirmation when it activates a new worker.
 - A friend's calendar now centers the current month when its tab becomes visible or changes width, and preserves padding on both edges. A Rotation fixture confirms a Legs workout contributes to shared LP even when Legs is outside the visible seven days.
 
 - The phone preview has a dedicated Supabase test project and separate browser data and caches. Two phone views support independent sign-ins. Keep the preview on its test project.

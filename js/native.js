@@ -80,6 +80,7 @@ function offerPreviewUpdate(manual = false) {
   if (offer && !manual) return;
   offerUpdate('New preview update available', 'Install update', async () => {
     await refreshPreviewWorker();
+    previewSession.setItem('updateInstalled', '1');
     location.reload();
   }, manual);
 }
@@ -186,6 +187,10 @@ async function checkWeb(manual) {
 export function initNative() {
   const native = isNativeApp();
   const preview = !native && isPreviewSite();
+  if (preview && previewSession.getItem('updateInstalled') === '1') {
+    previewSession.removeItem('updateInstalled');
+    setTimeout(() => toast('Preview updated.'), 700);
+  }
   const App = plugin('App');
   if (App && App.addListener) App.addListener('backButton', () => handleNativeBack(() => App.exitApp && App.exitApp()));
 
