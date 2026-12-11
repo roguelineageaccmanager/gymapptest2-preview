@@ -5,6 +5,7 @@ import { refresh, currentPage } from '../core/router.js';
 import { account } from '../cloud/sync.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { loadProfileBanners } from '../cloud/profile-banners.js';
+import { loadFriendships } from '../cloud/social.js';
 import { profileAvatar, paintProfileBanners } from './profile-banner.js';
 import { openMemberProfile } from './profile.js';
 import { validProgressImage, prepareProgressImage } from '../domain/progress.js';
@@ -17,8 +18,66 @@ import { nativeCameraAvailable, takeNativePhoto } from '../native.js';
 
 let reactions=[], reactionRevision=0;
 const reactionPending=new Set();
+const collaboratorPending = new Set();
+let collaborators = new Map(), mineOnly = false;
 let owner, rows = [], loading = false, error = '', older = false, revision = 0, queued = false, loadedAt = 0;
-function reset() { if (owner !== account.user?.id) { owner = account.user?.id; rows = []; reactions=[]; reactionRevision++; error = ''; older = false; loadedAt = 0; loading = queued = false; revision++; } }
+function reset() { if (owner !== account.user?.id) { owner = account.user?.id; rows = []; reactions=[]; collaborators = new Map(); mineOnly = false; reactionRevision++; error = ''; older = false; loadedAt = 0; loading = queued = false; revision++; } }
+
+async function refreshCollaborators(ids) {
+  const viewer = owner, version = revision;
+  for (let i = 0; i < ids.length; i += 30) {
+    const batch = ids.slice(i, i + 30);
+    const result = await api.progressCollaborators(batch, viewer);
+    if (account.user?.id !== viewer || version !== revision) return;
+    for (const id of batch) collaborators.delete(id);
+    for (const tag of result) collaborators.set(tag.photo_id, tag);
+  }
+}
+
+function collaboratorLabel(photoId) {
+  const tag = collaborators.get(photoId);
+  if (!tag) return '';
+  const username = tag.collaborator?.username;
+  if (tag.accepted && username) return html`<button type="button" class="link-btn progress-collaborator" data-progress-profile="${tag.invited_id}">With @${username}</button>`;
+  if (tag.accepted) return '';
+  if (tag.invited_id !== owner) return html`<p class="progress-collaboration muted">Invitation pending</p>`;
+  const busy = collaboratorPending.has(owner + ':' + photoId);
+  return html`<div class="progress-collaboration"><b>Collaborator invitation</b><div class="btn-row">
+    <button type="button" class="btn btn-primary btn-sm" data-collab-accept="${photoId}"${busy ? ' disabled' : ''}>Accept</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-collab-remove="${photoId}"${busy ? ' disabled' : ''}>Decline</button>
+  </div></div>`;
+}
+
+async function changeCollaboration(photoId, operation) {
+  const viewer = owner, key = viewer + ':' + photoId;
+  if (!viewer || collaboratorPending.has(key)) return;
+  collaboratorPending.add(key);
+  repaint();
+  try {
+    await operation(viewer);
+    if (account.user?.id === viewer) await refreshCollaborators([photoId]);
+  } catch (e) { if (account.user?.id === viewer) toast(e.message, {tone:'error'}); }
+  finally {
+    collaboratorPending.delete(key);
+    if (account.user?.id === viewer) repaint();
+  }
+}
+
+async function chooseCollaborator(photoId, viewer) {
+  const result = await loadFriendships();
+  if (account.user?.id !== viewer) return;
+  if (result.error) { toast(result.error, {tone:'error'}); return; }
+  const friends = result.data.friends;
+  const friendId = await openSheet({
+    title: 'Invite a collaborator',
+    body: friends.length ? html`<p class="muted small">Their profile is tagged after they accept.</p>`
+      : html`<p class="muted">Add a friend before inviting a collaborator.</p>`,
+    actions: [...friends.map(friend => ({label: '@' + friend.username, tone: 'secondary', value: friend.userId})), {label:'Cancel', tone:'ghost'}],
+  });
+  if (friends.some(friend => friend.userId === friendId) && account.user?.id === viewer) {
+    await changeCollaboration(photoId, id => api.inviteProgressCollaborator(photoId, friendId, id));
+  }
+}
 function reactionBar(photoId) {
   return html`<div class="photo-reactions" role="group" aria-label="Picture reactions">${reactions.filter(item=>item.photo_id===photoId).map(item=>{
     const emoji=item.emoji;
@@ -46,10 +105,16 @@ async function toggleReaction(photoId,emoji) {
 export function progressPanel() {
   reset();
   if (!owner) return html`<section class="card empty"><h2>Progress pictures</h2><button type="button" class="btn btn-soft" data-open-settings>Sign in</button></section>`;
-  return html`<section class="progress-heading"><div><h2>Progress pictures</h2><small class="muted">Friends only</small></div><button type="button" class="btn btn-soft btn-sm" data-add-progress>${icons.plus} Add picture</button></section>
+  const visible = rows.filter(row => (!mineOnly || row.user_id === owner) && validProgressImage(row.image_data));
+  return html`<section class="card progress-intro"><div class="progress-heading"><div><h2>Progress pictures</h2><small class="muted">Visible to accepted friends</small></div><button type="button" class="btn btn-primary btn-sm" data-add-progress>${icons.plus} Add picture</button></div>
+    <div class="progress-filters" role="group" aria-label="Progress feed">
+      <button type="button" class="chip${mineOnly ? '' : ' on'}" aria-pressed="${!mineOnly}" data-progress-filter="all">All pictures</button>
+      <button type="button" class="chip${mineOnly ? ' on' : ''}" aria-pressed="${mineOnly}" data-progress-filter="mine">My pictures</button>
+      <button type="button" class="link-btn" data-refresh-progress>Refresh</button>
+    </div></section>
     ${error ? html`<p class="notice error">${error} <button type="button" class="link-btn inline" data-refresh-progress>Try again</button></p>` : ''}
-    <div class="progress-feed">${rows.filter(row => validProgressImage(row.image_data)).map(row => html`<article class="progress-post" data-key="photo-${row.id}"><header><button type="button" class="friend-profile-link" data-progress-profile="${row.user_id}" aria-label="View @${row.owner?.username || 'friend'} profile">${profileAvatar(row.owner?.username, 'sm', row.user_id)}<b>@${row.owner?.username || account.profile?.username || 'friend'}</b></button><time datetime="${row.photo_date}">${fmtShort(row.photo_date)}</time></header><button type="button" class="progress-image-button" data-open-progress="${row.id}" aria-label="View progress picture from ${fmtShort(row.photo_date)}"><img src="${row.image_data}" alt="Progress picture" loading="lazy"></button>${row.caption ? html`<p>${row.caption}</p>` : ''}${reactionBar(row.id)}<button type="button" class="photo-comments-link btn btn-ghost btn-sm" data-photo-comments="${row.id}">Comments</button></article>`)}</div>
-    ${!rows.length ? html`<div class="empty-inline"><p>${loading ? 'Loading pictures…' : 'No progress pictures yet.'}</p></div>` : ''}
+    <div class="progress-feed">${visible.map(row => html`<article class="progress-post" data-key="photo-${row.id}"><header><button type="button" class="friend-profile-link" data-progress-profile="${row.user_id}" aria-label="View @${row.owner?.username || 'friend'} profile">${profileAvatar(row.owner?.username, 'sm', row.user_id)}<b>@${row.owner?.username || account.profile?.username || 'friend'}</b></button><time datetime="${row.photo_date}">${fmtShort(row.photo_date)}</time></header><button type="button" class="progress-image-button" data-button-appearance="local" data-open-progress="${row.id}" aria-label="View progress picture from ${fmtShort(row.photo_date)}"><img src="${row.image_data}" alt="Progress picture" loading="lazy"></button>${row.caption ? html`<p>${row.caption}</p>` : ''}${collaboratorLabel(row.id)}<footer>${reactionBar(row.id)}<button type="button" class="photo-comments-link btn btn-ghost btn-sm" data-photo-comments="${row.id}">Comments</button></footer></article>`)}</div>
+    ${!visible.length ? html`<div class="card empty-inline progress-empty" role="status">${icons.image}<b>${loading ? 'Loading pictures…' : mineOnly ? 'No pictures by you here yet' : 'No progress pictures yet'}</b>${loading ? '' : html`<p class="muted">Add a picture to mark where you started.</p>`}</div>` : ''}
     ${older ? html`<button type="button" class="btn btn-soft btn-block" data-more-progress${loading ? ' disabled' : ''}>${loading ? 'Loading…' : 'Earlier pictures'}</button>` : ''}`;
 }
 function repaint() { if (currentPage() === 'stats' && $('page-stats').querySelector('[data-add-progress]')) { refresh('stats'); paintProfileBanners($('page-stats')); } }
@@ -65,7 +130,7 @@ export async function loadProgress({ more = false, cached = false } = {}) {
     older = page.length === 30; error = '';
     if (!more) loadedAt = Date.now();
     repaint();
-    await refreshReactions(page.map(row=>row.id));
+    await Promise.all([refreshReactions(page.map(row=>row.id)), refreshCollaborators(page.map(row=>row.id)).catch(() => {})]);
     await Promise.all([loadProfilePictures(page.map(row => row.user_id)), loadProfileBanners(page.map(row => row.user_id))]);
   } catch (e) { if (account.user?.id === id && version === revision) error = e.message; }
   finally { if(account.user?.id===id && version===revision) {loading=false;repaint();if(queued){queued=false;loadProgress();}} }
@@ -121,10 +186,18 @@ async function openPicture(photoId) {
   if (!row || !id) return;
   let remove;
   try {
+    const collaborator = collaborators.get(photoId);
+    const actions = [];
+    if (row.user_id === id) actions.push({label: collaborator ? 'Remove collaborator or invitation' : 'Invite collaborator', value: collaborator ? 'remove-collaborator' : 'invite', tone:'secondary'});
+    if (collaborator?.accepted && collaborator.invited_id === id) actions.push({label:'Remove my tag', value:'remove-collaborator', tone:'secondary'});
+    if (row.user_id === id) actions.push({ label: 'Delete picture', value: 'delete', tone: 'danger' });
     const action = await openSheet({ title: fmtShort(row.photo_date), className: 'progress-viewer', body: html`<img class="progress-full-image" src="${row.image_data}" alt="Progress picture"><p>${row.caption}</p>`,
-      actions: row.user_id === id ? [{ label: 'Delete picture', value: 'delete', tone: 'danger' }] : [],
+      actions,
       onMount(sheet, close) { remove = listen('gym:account', () => { if (account.user?.id !== id) close(); }); },
     });
+    if (account.user?.id !== id) return;
+    if (action === 'invite') return await chooseCollaborator(photoId, id);
+    if (action === 'remove-collaborator') return await changeCollaboration(photoId, viewer => api.respondToProgressCollaboration(photoId, false, viewer));
     if (action !== 'delete' || account.user?.id !== id || !await confirmDialog('Delete this progress picture?', { title: 'Delete picture?', ok: 'Delete', danger: true }) || account.user?.id !== id) return;
     await api.deleteProgressPhoto(photoId, id);
     if (account.user?.id === id) { rows = rows.filter(row => row.id !== photoId); repaint(); }
@@ -142,6 +215,9 @@ export function initProgress(root) {
   setInterval(()=>{if(!document.hidden && currentPage()==='stats' && document.querySelector('[data-add-progress]') && !reactionPending.size)refreshReactions().then(repaint).catch(()=>{});},15000);
 
   on(root, 'click', '[data-add-progress]', addPicture);
+  on(root, 'click', '[data-progress-filter]', (_, button) => { mineOnly = button.dataset.progressFilter === 'mine'; repaint(); });
+  on(root, 'click', '[data-collab-accept]', (_, button) => changeCollaboration(button.dataset.collabAccept, viewer => api.respondToProgressCollaboration(button.dataset.collabAccept, true, viewer)));
+  on(root, 'click', '[data-collab-remove]', (_, button) => changeCollaboration(button.dataset.collabRemove, viewer => api.respondToProgressCollaboration(button.dataset.collabRemove, false, viewer)));
   on(root, 'click', '[data-refresh-progress]', () => loadProgress());
   on(root, 'click', '[data-more-progress]', () => loadProgress({ more: true }));
   on(root, 'click', '[data-open-progress]', (e, button) => openPicture(button.dataset.openProgress));

@@ -4517,7 +4517,8 @@ html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-p
   ):not(:where(
     :disabled, [aria-disabled="true"], [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"],
     [aria-current]:not([aria-current="false"]), .on, .selected, .active,
-    .btn-danger, .danger, .nav-btn, .streak, .cal-cell, .activity-day, .week-day, .member-profile [role="tab"],
+    .btn-danger, .danger, .nav-btn, .streak, .cal-cell, .activity-day, .week-day,
+    .member-profile [role="tab"], .plan-section-tabs [role="tab"],
     .toast-action, .food-talk, [data-chat-send], .food-camera-shutter, .profile-banner, .profile-hero-banner,
     .exercise-library-row, .week-slot:has(> .schedule-change), [data-button-appearance="local"]
   )) {
@@ -4562,6 +4563,13 @@ html:root body #page-plan .plan-week .week-slot { min-height: 48px; }
 .schedule-starter p { color: var(--muted); font-size: 13px; }
 
 .plan-pane[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .plan-pane:not([hidden]) { animation: plan-pane-enter .22s var(--ease, ease-out) both; }
+  @keyframes plan-pane-enter {
+    from { opacity: .7; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
+}
 html:root body #page-plan .plan-section-tabs {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%; gap: 2px; padding: 3px; margin: 0 0 12px;
@@ -4578,6 +4586,7 @@ html:root body #page-plan #plan-pane-workouts .plan-routines-heading { margin: 0
 html:root body #page-plan #plan-pane-workouts .plan-routines-heading [data-new] { min-height: 44px; }
 html:root body #page-plan .plan-week .week-slot { min-height: 46px; }
 #page-plan .plan-week .week-slot + .week-slot { border-block-start: 1px solid var(--line); }
+#page-plan .plan-week .week-slot.is-today .row-day { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink)); }
 .shared-plan-heading { display: grid; gap: 6px; margin-bottom: 12px; }
 .shared-plan-list > .shared-profile-row + .shared-profile-row { border-block-start: 1px solid var(--line); }
 html:root[data-no-backgrounds] body :is(
@@ -4607,6 +4616,8 @@ html:root[data-no-backgrounds] body :is(
 
 .shared-workouts-section { margin-top: 20px; }
 .training-settings { display: grid; gap: 0; }
+.training-settings > .section-title { margin: 0 0 4px; }
+.training-setting > .btn { justify-self: start; }
 .training-setting { display: grid; gap: 7px; padding-block: 10px; }
 .training-setting + .training-setting { border-block-start: 1px solid var(--line); }
 .training-setting > .toggle { min-height: 44px; margin: 0; }
@@ -4635,6 +4646,26 @@ html:root[data-no-backgrounds] body :is(
 .exercise-note-sheet .sheet-body p { margin-block: 5px 0; }
 .ex-load-hint { margin: 0 0 6px; font-size: 12px; color: var(--accent-text, var(--text)); }
 .sets .weight-pick { width: 100%; min-height: 50px; border: 0; border-radius: 12px; background: transparent; color: var(--text); font: 800 18px var(--display); cursor: pointer; }
+.food-camera-frame[hidden], .food-camera-controls[hidden], .food-camera-sheet [data-live-camera][hidden] { display: none !important; }
+#diet-panel .diet-energy.no-energy-goal { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#diet-panel .no-energy-goal .energy-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; max-width: none; margin: 0; }
+#diet-panel .no-energy-goal .energy-dial { width: auto; margin: 0; container-type: normal; }
+.no-energy-goal .dial-value { position: static; transform: none; display: flex; align-items: baseline; gap: 6px; }
+.no-energy-goal .diet-macros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.no-energy-goal .macro-line { display: grid; gap: 3px; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.progress-intro { display: grid; gap: 12px; }
+.progress-intro .progress-heading { margin: 0; }
+.progress-intro .progress-heading h2 { font-size: clamp(17px, 5vw, 22px); }
+.progress-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.progress-filters > .link-btn { margin-inline-start: auto; }
+.progress-empty { display: grid; justify-items: center; gap: 8px; }
+.progress-empty > .icon { width: 30px; height: 30px; color: var(--accent-text); }
+.progress-feed .progress-post { background: var(--surface); color: var(--text); }
+.progress-post > footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 0 10px 8px; }
+.progress-post > footer .photo-reactions { padding: 6px 0; }
+.progress-post > footer .photo-comments-link { margin: 0; }
+.progress-collaborator, .progress-collaboration { margin: 0 14px; }
+.progress-collaboration .btn-row { margin: 6px 0; }
 .weight-pick:focus-visible { outline: 1px solid var(--accent); }
 .weight-picker-sheet .weight-wheel {
   box-sizing: border-box;

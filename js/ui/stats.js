@@ -112,7 +112,8 @@ export function initStats() {
   on(page, 'click', '[data-stats-tab]', (event, button) => {
     if (button.dataset.statsTab === 'calendar') window.scrollTo(0, 0);
     switchSectionTab(button, () => { statsTab = button.dataset.statsTab; renderStats(); }, 'stats-panel');
-    onStatsShown();
+    if (statsTab === 'progress') loadProgress();
+    else onStatsShown();
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && isStatsCalendar()) refreshCalendarData();

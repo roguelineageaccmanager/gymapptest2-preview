@@ -1,7 +1,7 @@
 // Platform glue: Android back button, Android release links, the web update check,
 // the "get the app" banner and the offline service worker.
 import { $, toast, toastLater, scriptURL } from './core/dom.js';
-import { emit, listen, read, KEYS } from './core/store.js';
+import { emit, listen, read, KEYS, previewSession } from './core/store.js';
 import { handleNativeBack } from './core/router.js';
 import { APP_VERSION, isBundledVersion, isPreviewSite } from './version.js';
 import { isNewer, parseRelease, releaseIsNewer } from './domain/release.js';
@@ -160,9 +160,9 @@ export function initNative() {
 
   // Suggest the Android app to Android browser users (once per session).
   const banner = $('installBanner');
-  if (!native && /Android/i.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches && sessionStorage.getItem('gymTrackerPreview:hideInstall') !== '1') {
+  if (!native && /Android/i.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches && previewSession.getItem('hideInstall') !== '1') {
     banner.hidden = false;
-    $('installClose').onclick = () => { banner.hidden = true; sessionStorage.setItem('gymTrackerPreview:hideInstall', '1'); };
+    $('installClose').onclick = () => { banner.hidden = true; previewSession.setItem('hideInstall', '1'); };
   }
 
   // Offline support for the web version. The Android app ships its files already.

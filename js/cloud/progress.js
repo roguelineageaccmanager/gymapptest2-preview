@@ -1,4 +1,4 @@
-import { supabase, requestProgressPhotos, requestProgressReactions, requestProgressComments } from './client.js';
+import { supabase, requestProgressPhotos, requestProgressReactions, requestProgressComments, requestProgressCollaborators } from './client.js';
 import { account } from './sync.js';
 import { validProgressImage } from '../domain/progress.js';
 import { cleanEmoji } from '../domain/emoji.js';
@@ -20,6 +20,24 @@ export async function deleteProgressPhoto(id, expected) {
 }
 
 const validId = id => typeof id === 'string' && /^[0-9a-f-]{36}$/i.test(id);
+
+export async function progressCollaborators(ids, expected) {
+  const chosen = [...new Set(ids.filter(validId))];
+  if (!chosen.length) return [];
+  return requestProgressCollaborators(await session(expected), 'GET', {photo_id: 'in.(' + chosen.join(',') + ')'});
+}
+
+export async function inviteProgressCollaborator(photoId, friendId, expected) {
+  if (!validId(photoId) || !validId(friendId) || friendId === expected) throw new Error('Choose a friend to invite.');
+  await requestProgressCollaborators(await session(expected), 'POST', {}, {photo_id: photoId, owner_id: expected, invited_id: friendId});
+}
+
+export async function respondToProgressCollaboration(photoId, accept, expected) {
+  if (!validId(photoId)) throw new Error('Picture not available.');
+  const changed = await requestProgressCollaborators(await session(expected), accept ? 'PATCH' : 'DELETE',
+    {photo_id: 'eq.' + photoId}, accept ? {accepted: true} : undefined);
+  if (!changed.length) throw new Error('This invitation is no longer available.');
+}
 export async function progressReactions(ids, expected) {
   const chosen=[...new Set(ids.filter(validId))], token=await session(expected), result=[];
   for(let i=0;i<chosen.length;i+=30) result.push(...await requestProgressReactions(token,{ids:chosen.slice(i,i+30)}));

@@ -1,5 +1,11 @@
 // Preview and production share a GitHub Pages origin. Keep their saved data separate.
-const prefix = 'gymTrackerPreview:';
+export const secondPreviewPhone = new URLSearchParams(location.search).get('preview-phone') === 'b';
+const prefix = secondPreviewPhone ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
+export const previewSession = {
+  getItem: key => sessionStorage.getItem(prefix + key),
+  setItem: (key, value) => sessionStorage.setItem(prefix + key, value),
+  removeItem: key => sessionStorage.removeItem(prefix + key),
+};
 export const previewStorage = {
   getItem: key => localStorage.getItem(prefix + key),
   setItem: (key, value) => localStorage.setItem(prefix + key, value),

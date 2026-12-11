@@ -1,7 +1,22 @@
 // Supabase client. cloud-config.js holds the project URL and the browser-safe
 // publishable key; supabase-js is vendored (vendor/supabase.js), never loaded from a CDN.
 
+import { secondPreviewPhone } from '../core/store.js';
+
 const cfg = window.GYM_CLOUD_CONFIG || {};
+
+export async function requestProgressCollaborators(session, method, filter, body) {
+  const query = new URLSearchParams(filter);
+  if (method === 'GET') query.set('select', 'photo_id,owner_id,invited_id,accepted,collaborator:profiles!progress_collaborators_invited_id_fkey(username)');
+  const response = await boundedFetch(cfg.url.replace(/\/$/, '') + '/rest/v1/progress_collaborators?' + query, {
+    method,
+    headers: {apikey: cfg.anonKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json', Prefer: 'return=representation'},
+    ...(body ? {body: JSON.stringify(body)} : {}),
+  });
+  if (response.status === 409) throw new Error('This picture already has a collaborator or an invitation.');
+  if (!response.ok) throw new Error('Could not update collaborators. Try again.');
+  return response.json();
+}
 
 export async function requestChatPush(session, action, body) {
   const route = action === 'register' ? 'rpc/register_chat_push' : action === 'settings' ? 'chat_push_settings?on_conflict=user_id' : 'chat_push_devices?id=eq.' + body.device_id + '&user_id=eq.' + session.user.id;
@@ -140,7 +155,10 @@ export const supabase = cloudConfigured()
   ? window.supabase.createClient(cfg.url, cfg.anonKey, {
     // PKCE: a sign-in link is accepted only by the browser that asked for it,
     // so nobody can sign this app into their account by sending a link.
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' },
+    auth: {
+      persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce',
+      ...(secondPreviewPhone ? { storageKey: `sb-${new URL(cfg.url).hostname.split('.')[0]}-preview-b-auth-token` } : {}),
+    },
     global: { fetch: boundedFetch },
     // Sync retries on its own schedule; built-in backoff (1+2+4 s per request) only delays errors.
     db: { retry: false },

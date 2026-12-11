@@ -49,23 +49,23 @@ const rowAmount = row => row.gramsPerServing ? gramText(row.portions * row.grams
 function overview(entries,goals,past,date) {
   const calories = Math.round(total(entries,'kcal'));
   const goal = goals.kcal, fraction = goal ? Math.min(calories/goal,1) : 0, over = goal && calories > goal;
-  return html`<section class="card diet-energy meals-summary${over ? ' over' : ''}"><header class="card-head"><h2>Daily energy</h2>
+  return html`<section class="card diet-energy meals-summary${over ? ' over' : ''}${goal ? '' : ' no-energy-goal'}"><header class="card-head"><h2>Daily energy</h2>
     ${past || !goal ? '' : html`<button type="button" class="link-btn" data-diet-goals>Edit goal</button>`}</header>
     <div class="energy-total">
-      <div class="energy-dial">${gauge(fraction)}<div class="dial-value">${goal
+      <div class="energy-dial">${goal ? gauge(fraction) : ''}<div class="dial-value">${goal
         ? html`<strong>${kcalText(Math.abs(goal-calories))}</strong><small>kcal ${over ? 'over' : 'left'}</small>`
         : html`<strong>${kcalText(calories)}</strong><small>kcal eaten</small>`}</div></div>
       <div class="energy-summary">
         ${goal ? html`<b>${kcalText(calories)} eaten</b><small>Goal · ${goal.toLocaleString()} kcal</small>`
           : past ? html`<small>No goal that day</small>`
-          : html`<small>No goal set</small><button type="button" class="btn btn-primary btn-sm" data-diet-goals>Set goal</button>`}
+          : html`<button type="button" class="btn btn-primary btn-sm" data-diet-goals>Set calorie goal</button>`}
       </div>
     </div>
     <div class="diet-macros">${nutrients.slice(1).map(([id,label])=>{
       const grams=total(entries,id),missing=entries.some(row=>row[id]==null),goal=goals[id];
       const value=missing && entries.every(row=>row[id]==null)?'–':gramText(grams)+' g';
       return html`<div class="macro-meter" data-macro="${id}"><div class="macro-line"><b>${label}</b><span>${value}${goal?html`<small> / ${goal} g</small>`:''}</span></div>
-        <progress class="macro-track" aria-label="${label} goal" max="100" value="${goal?Math.min(100,grams/goal*100):0}"></progress></div>`;
+        ${goal ? html`<progress class="macro-track" aria-label="${label} goal" max="100" value="${Math.min(100,grams/goal*100)}"></progress>` : ''}</div>`;
     })}</div></section>
     ${waterPanel(date)}
     ${mealDiary(entries,date)}
@@ -99,6 +99,7 @@ async function takeFoodPhoto(mode) {
   }
   const lifecycle = new AbortController();
   const { signal } = lifecycle;
+  const phone = matchMedia('(pointer: coarse)').matches;
   let stream;
   let stopWatchingAccount;
   const stop = () => {
@@ -109,12 +110,13 @@ async function takeFoodPhoto(mode) {
     return await openSheet({
       title: 'Food camera',
       className: 'food-camera-sheet',
-      body: html`<div class="food-camera-frame ${mode === 'barcode' ? 'barcode' : mode === 'label' ? 'label' : 'meal'}"><video class="food-camera-preview" aria-label="Camera preview" autoplay muted playsinline hidden></video><span class="food-camera-guide" aria-hidden="true"></span></div>
-        <p data-camera-status class="muted small food-camera-status" role="status">Opening camera…</p>
+      body: html`<div class="food-camera-frame ${mode === 'barcode' ? 'barcode' : mode === 'label' ? 'label' : 'meal'}" hidden><video class="food-camera-preview" aria-label="Camera preview" autoplay muted playsinline></video><span class="food-camera-guide" aria-hidden="true"></span></div>
+        <p data-camera-status class="muted small food-camera-status" role="status">${phone ? 'Take a photo with your phone camera.' : 'Opening camera…'}</p>
         <input type="file" accept="image/*" data-camera-file hidden>
         <input type="file" accept="image/*" capture="environment" data-camera-device-file hidden>
-        <button type="button" class="btn btn-soft btn-block" data-camera-device hidden>Open device camera</button>
-        <div class="food-camera-controls"><button type="button" class="icon-btn food-camera-torch" data-camera-torch aria-label="Flashlight" aria-pressed="false" hidden>${icons.bolt}</button>
+        <button type="button" class="btn btn-primary btn-block" data-camera-device>Open device camera</button>
+        <button type="button" class="link-btn btn-block" data-live-camera${phone ? '' : html` hidden`}>Use live preview</button>
+        <div class="food-camera-controls" hidden><button type="button" class="icon-btn food-camera-torch" data-camera-torch aria-label="Flashlight" aria-pressed="false" hidden>${icons.bolt}</button>
           <button type="button" class="food-camera-shutter" data-capture-food aria-label="Take photo" disabled><span aria-hidden="true"></span></button><span class="food-camera-spacer" aria-hidden="true"></span></div>`,
       actions: [{label:'Choose photo',tone:'secondary',onClick:(_,sheet)=>sheet.querySelector('[data-camera-file]').click()},
         {label:'Cancel',tone:'ghost'}],
@@ -127,7 +129,17 @@ async function takeFoodPhoto(mode) {
         const deviceFile = sheet.querySelector('[data-camera-device-file]');
         const deviceButton = sheet.querySelector('[data-camera-device]');
         deviceFile.addEventListener('change', useFile);
-        deviceButton.addEventListener('click', () => deviceFile.click());
+        const liveButton = sheet.querySelector('[data-live-camera]');
+        const frame = sheet.querySelector('.food-camera-frame');
+        const controls = sheet.querySelector('.food-camera-controls');
+        let cameraAttempt = 0;
+        deviceButton.addEventListener('click', () => {
+          cameraAttempt++;
+          stop();
+          frame.hidden = controls.hidden = true;
+          liveButton.hidden = false;
+          deviceFile.click();
+        });
         const video = sheet.querySelector('video');
         const status = sheet.querySelector('[data-camera-status]');
         const shutter = sheet.querySelector('[data-capture-food]');
@@ -176,31 +188,39 @@ async function takeFoodPhoto(mode) {
           }, 'image/jpeg', 0.88);
         };
         async function startCamera() {
+          const attempt = ++cameraAttempt;
+          liveButton.hidden = true;
+          status.textContent = 'Opening camera…';
           try {
             const opened = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' } } });
-            if (!isOpen() || document.hidden) {
+            if (attempt !== cameraAttempt || !isOpen() || document.hidden) {
               opened.getTracks().forEach(track => track.stop());
-              close();
+              if (attempt === cameraAttempt) close();
               return;
             }
             stream = opened;
             video.srcObject = stream;
             await video.play();
-            if (!isOpen()) return;
+            if (!video.videoWidth) throw new Error('No camera frames received');
+            if (attempt !== cameraAttempt || !isOpen()) return;
             video.hidden = false;
+            frame.hidden = controls.hidden = false;
             // The flashlight button shows only on phones whose camera reports one (most Android phones).
             try { torch.hidden = !stream.getVideoTracks()[0]?.getCapabilities?.().torch; } catch { torch.hidden = true; }
             status.textContent = mode==='barcode' ? 'Frame the entire barcode with space at both ends.' : mode==='label' ? 'Fill the frame with the nutrition table. Tilt the pack to reduce glare.' : 'Frame one food, then take the photo.';
             shutter.disabled = false;
           } catch {
+            if (attempt !== cameraAttempt) return;
             stop();
             if (isOpen()) {
               status.textContent = 'Camera preview unavailable. Open your device camera or choose a saved photo.';
               deviceButton.hidden = false;
+              liveButton.hidden = false;
             }
           }
         }
-        void startCamera();
+        liveButton.addEventListener('click', startCamera);
+        if (!phone) void startCamera();
       },
     });
   } finally {
@@ -587,7 +607,7 @@ function packageScanFields(kind, ai) {
   </section>`;
 }
 
-async function editFood(meal, existing, mode='manual') {
+export async function editFood(meal, existing, mode='manual') {
   const accountKey=key(), date=selected || ymd(), recent=[...new Set(diary().slice().reverse().map(row=>row.name))].slice(0,8);
   const chat = mode === 'chat', scanning = mode === 'barcode' || mode === 'label';
   const picking = mode === 'saved' || mode === 'favorite';

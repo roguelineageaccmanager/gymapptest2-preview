@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Phone preview updates on 2026-12-11
+
+- The phone preview has a dedicated Supabase test project and separate browser data and caches. Two phone views support independent sign-ins. Keep the preview on its test project.
+- Shared appearance applies to ordinary buttons, and the active profile tab keeps the only selected fill. Plan is grouped around workouts, scheduling and session controls. Meals uses a simpler layout when no calorie target is set and offers the device camera on phones.
+- New accounts get a short first-workout welcome. Progress has its own filters and a friend invitation for an optional collaborator tag. Acceptance is required to show a tag, and the original photo permissions still apply.
+
 Last updated: 2026-10-27 (Europe/Vienna).
 
 ## Scope and working agreement

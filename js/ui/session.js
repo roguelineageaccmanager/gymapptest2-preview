@@ -10,7 +10,7 @@ import { equipmentLabel, movementFor, movementVersions, changeMovement } from '.
 // Every opened session has its own draft, so editing an old workout never
 // touches the one that is running.
 import { $, html, render, replaceContent, appendContent, on, toast, haptic, reducedMotion, dismissUndo } from '../core/dom.js';
-import { KEYS, read, write, remove, emit, listen } from '../core/store.js';
+import { KEYS, read, write, remove, emit, listen, previewSession } from '../core/store.js';
 import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core/dates.js';
 import { pushLayer } from '../core/router.js';
 import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan, currentStrengthStats } from '../state.js';
@@ -239,7 +239,7 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
     ...draftFood(resume, existing),
   };
   returnFocus = document.activeElement;
-  sessionStorage.setItem('gymTrackerPreview:gymOpenSession',s.key);
+  previewSession.setItem('gymOpenSession',s.key);
   renderSession(resume);
   $('session').inert = false;
   $('session').hidden = false;
@@ -881,7 +881,7 @@ function setBackgroundInert(on) {
 
 export function closeSession(fromBack) {
   if (!s) return;
-  if (!s.test) sessionStorage.setItem('gymTrackerPreview:gymOpenSession','');
+  if (!s.test) previewSession.removeItem('gymOpenSession');
   s = null;
   clearInterval(tickTimer);
   unlockScreen();

@@ -6,23 +6,42 @@
 <title>Gym Tracker preview (phone size)</title>
 <script src="js/theme-boot.js"></script>
 <style>
-  html, body { margin: 0; height: 100%; background: #0b0c0e; }
-  body { display: grid; place-items: center; }
-  iframe { width: min(390px, 100vw); height: min(844px, 96vh); height: min(844px, 96dvh); border: 0; border-radius: 36px; background: var(--boot-bg, #0d0e10);
+  html, body { margin: 0; background: #0b0c0e; }
+  body { display: grid; place-content: center; box-sizing: border-box; min-height: 100dvh; gap: 12px; padding-block: 10px; }
+  main { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+  .preview-tools { display: flex; justify-content: flex-end; }
+  .preview-tools a { color: #d6e1eb; font: 600 14px system-ui; padding: 5px 12px; }
+  iframe { width: min(390px, calc(100vw - 20px)); height: min(844px, calc(100dvh - 60px)); border: 0; border-radius: 36px; background: var(--boot-bg, #0d0e10);
     box-shadow: 0 0 0 10px #1b1d22, 0 30px 80px #000a; }
   html[data-wallpaper] iframe { background-image: linear-gradient(145deg, var(--boot-bg), var(--wallpaper-middle)); }
   html[data-wallpaper][data-third-stop] iframe { background-image: linear-gradient(145deg, var(--boot-bg), var(--wallpaper-middle), var(--wallpaper-end)); }
 </style>
 </head>
 <body>
-<iframe title="Gym Tracker at phone size" allow="camera; clipboard-write"></iframe>
+<nav class="preview-tools"><a href="?phones=2">Two phones</a></nav>
+<main><iframe title="Gym Tracker phone A" allow="camera; clipboard-write"></iframe></main>
 <script>
-  const appUrl = 'index.html' + location.search + location.hash;
-  if (document.documentElement.hasAttribute('data-ios-web') || matchMedia('(pointer: coarse)').matches) {
+  const params = new URLSearchParams(location.search);
+  const twoPhones = params.get('phones') === '2';
+  params.delete('phones');
+  const app = new URL('index.html', location.href);
+  app.search = params.toString();
+  app.hash = location.hash;
+  const appUrl = app.href;
+  if (!twoPhones && (document.documentElement.hasAttribute('data-ios-web') || matchMedia('(pointer: coarse)').matches)) {
     location.replace(appUrl);
   } else {
     document.querySelector('iframe').src = appUrl;
-    if (location.search || location.hash) history.replaceState(history.state, '', location.pathname);
+    if (twoPhones) {
+      const frame = document.querySelector('iframe').cloneNode();
+      frame.title = 'Gym Tracker phone B';
+      app.searchParams.set('preview-phone', 'b');
+      frame.src = app.href;
+      document.querySelector('main').append(frame);
+      const link = document.querySelector('.preview-tools a');
+      link.href = 'phone.html';
+      link.textContent = 'One phone';
+    }
   }
 </script>
 </body>

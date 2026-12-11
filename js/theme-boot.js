@@ -9,7 +9,8 @@
     location.replace('phone.html' + location.search + location.hash);
   }
   try {
-    var settings = JSON.parse(localStorage.getItem('gymTrackerPreview:gymSettings') || '{}') || {};
+    var prefix = new URLSearchParams(location.search).get('preview-phone') === 'b' ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
+    var settings = JSON.parse(localStorage.getItem(prefix + 'gymSettings') || '{}') || {};
     var t = settings.theme || {};
     var light = t.base === 'light' || (t.base === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
     var glass = typeof settings.glassSurfaces === 'boolean' ? settings.glassSurfaces : settings.wallpaperGlass === true;
@@ -25,7 +26,7 @@
     root.toggleAttribute('data-keep-outlines', settings.keepOutlines === true);
     root.toggleAttribute('data-star-background', clear && settings.starBackground === true);
     try {
-      root.toggleAttribute('data-full-visual-effects', JSON.parse(localStorage.getItem('gymTrackerPreview:gymFullVisualEffects') || 'true') === true);
+      root.toggleAttribute('data-full-visual-effects', JSON.parse(localStorage.getItem(prefix + 'gymFullVisualEffects') || 'true') === true);
     } catch { root.setAttribute('data-full-visual-effects', ''); }
     var isColor = function (value) { return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value); };
     root.toggleAttribute('data-custom-button-color', isColor(settings.buttonColor));

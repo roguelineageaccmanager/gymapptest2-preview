@@ -22,7 +22,7 @@ export async function scanPackage(file, mode, signal, crop, turns=0) {
   const barcode=mode==='barcode';
   // Barcodes: keep the photo's full detail (small bars vanish when shrunk); the worker cuts crops from it.
   // Labels: about 1400 px keeps text near the size OCR reads best, and keeps each pass quick on a phone.
-  const canvas=await packageCanvas(file,crop,turns,barcode?2600:1400,barcode&&!crop?1:2);
+  const canvas=await packageCanvas(file,crop,turns,barcode?2600:1600,barcode&&!crop?1:2);
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
   signal.throwIfAborted();
   if (mode==='barcode' && globalThis.BarcodeDetector) {
@@ -55,18 +55,20 @@ export async function scanPackage(file, mode, signal, crop, turns=0) {
     await job('load',{options:{corePath:new URL('core.wasm.js',base).href,lstmOnly:true}});
     await job('loadLanguage',{langs:'deu+eng',options:{langPath:base.href,gzip:true,cacheMethod:'none',lstmOnly:true}});
     await job('initialize',{langs:'deu+eng',oem:1});
-    async function recognize(image=canvas){
+    async function recognize(image, pageMode){
       const blob=await new Promise(r=>image.toBlob(r,'image/png'));
-      return job('recognize',{image:new Uint8Array(await blob.arrayBuffer()),options:{tessedit_pageseg_mode:'6'},output:{text:true,blocks:true}});
+      return job('recognize',{image:new Uint8Array(await blob.arrayBuffer()),options:{tessedit_pageseg_mode:pageMode},output:{text:true,blocks:true}});
     }
     // At most three passes (each takes seconds on a phone): as shot, a cleaned copy
     // (glare flattened, light-on-dark flipped), then one sideways turn if both read almost nothing.
     const score=result=>Math.min(...(labelColumns(result.text).length?labelColumns(result.text):['portion']).map((_,i)=>Object.keys(parseLabel(result.text,i,result.blocks)).length));
     let best=null, bestScore=-1;
-    const attempt=async image=>{const r=await recognize(image);const n=score(r);if(n>bestScore){best=r;bestScore=n;}return n;};
+    const attempt=async (image, pageMode='6')=>{const r=await recognize(image,pageMode);const n=score(r);if(n>bestScore){best=r;bestScore=n;}return n;};
     if(await attempt(canvas)===4)return best;
-    if(await attempt(cleanLabel(canvas))===4 || bestScore>=2)return best;
-    await attempt(cleanLabel(await packageCanvas(file,crop,(turns+1)%4,1400,2)));
+    const cleaned=cleanLabel(canvas);
+    if(await attempt(cleaned)===4)return best;
+    if(bestScore>=2) await attempt(cleaned,'11');
+    else await attempt(cleanLabel(await packageCanvas(file,crop,(turns+1)%4,1600,2)));
     return best;
   }finally{worker.terminate();}
 }

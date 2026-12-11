@@ -1,7 +1,7 @@
 // App start-up: load data, wire pages and events, then connect the cloud.
 import { initSharedMeals } from './cloud/shared-meals.js';
 import { $, html, render, on, toast, enableArrowKeys } from './core/dom.js';
-import { listen, emit, previewStorageEventKey } from './core/store.js';
+import { listen, emit, previewStorageEventKey, previewSession } from './core/store.js';
 import { registerPage, initNav, go, refresh, currentPage, TABS } from './core/router.js';
 import { loadState, state } from './state.js';
 import { initAccount, onAccountSwitch, account, answeredElsewhere, refreshCalendarData } from './cloud/sync.js';
@@ -28,7 +28,7 @@ import { initTheme, applyTheme } from './ui/theme.js';
 import { initKeyboard } from './ui/keyboard.js';
 import { initSliders } from './ui/sliders.js';
 import { initColorPicker } from './ui/color-picker.js';
-import { dismissTutorial, maybeShowTutorial } from './ui/tutorial.js';
+import { dismissTutorial, maybeShowTutorial, welcomeNewAccount } from './ui/tutorial.js';
 
 loadState();
 initTheme();
@@ -172,7 +172,7 @@ onAccountSwitch(({ email, first, guestFoodOnly, hasGuestFood, deleted }) => open
 
 go('today');
 const unfinished = getActive();
-const openSessionKey = sessionStorage.getItem('gymTrackerPreview:gymOpenSession');
+const openSessionKey = previewSession.getItem('gymOpenSession');
 if (unfinished && (openSessionKey === unfinished.key || (openSessionKey === null && isNativeApp()))) {
   const restore = () => {
     if (!account.ready || state.sync.accountId !== account.user?.id) return;
@@ -211,7 +211,11 @@ function updateAccountGate() {
   }
   renderAccountGate();
   if (!id || id === previous) return;
-  if (!opened && !hadAccountOnThisDevice && !isOpen()) go('diet');
+  const firstLoginHere = !opened && !hadAccountOnThisDevice && !isOpen();
+  const age = Date.now() - Date.parse(account.user.created_at);
+  const newAccount = firstLoginHere && age >= 0 && age < 86400000
+    && !Object.keys(state.workouts).length && !Object.keys(state.logs).length;
+  if (firstLoginHere) go(newAccount ? 'today' : 'diet');
   else refresh();
   if (pendingOpen) {
     const open = pendingOpen;
@@ -219,6 +223,8 @@ function updateAccountGate() {
     setTimeout(() => {
       if (activeAccount === id) { if (open === 'updates') openAnnouncements('update'); else emit('gym:open-dates'); }
     }, 600);
+  } else if (newAccount) {
+    void welcomeNewAccount(id);
   } else if (opened || hadAccountOnThisDevice) {
     maybeShowTutorial();
   }

@@ -8,7 +8,7 @@ importScripts('../vendor/food-scan/zxing.min.js');
 
 const BUDGET_MS = 4500;
 const hints = new Map([[ZXing.DecodeHintType.TRY_HARDER, true],
-  [ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.UPC_A, ZXing.BarcodeFormat.UPC_E]]]);
+  [ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.UPC_A, ZXing.BarcodeFormat.UPC_E, ZXing.BarcodeFormat.QR_CODE]]]);
 const reader = new ZXing.MultiFormatReader();
 reader.setHints(hints);
 
@@ -44,10 +44,21 @@ function flattened({ px, w, h }) {
   }
   return { px: out, w, h };
 }
+function productCode(hit) {
+  const value = hit.getText().trim();
+  if (hit.getBarcodeFormat() !== ZXing.BarcodeFormat.QR_CODE) return value;
+  if (/^(?:\d{8}|\d{12,14})$/.test(value)) return value;
+  try {
+    const url = new URL(value);
+    // A GS1 Digital Link carries its product identifier in the /01/ segment.
+    return url.protocol === 'https:' ? /(?:^|\/)01\/(\d{14})(?:\/|$)/.exec(url.pathname)?.[1] : null;
+  } catch { return null; }
+}
+
 function decode({ px, w, h }, global) {
   const source = new ZXing.RGBLuminanceSource(px, w, h);
   const binary = new ZXing.BinaryBitmap(global ? new ZXing.GlobalHistogramBinarizer(source) : new ZXing.HybridBinarizer(source));
-  try { return reader.decodeWithState(binary).getText(); } catch { return null; } finally { reader.reset(); }
+  try { return productCode(reader.decodeWithState(binary)); } catch { return null; } finally { reader.reset(); }
 }
 
 self.onmessage = ({ data: { payload } }) => {

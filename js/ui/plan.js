@@ -479,6 +479,7 @@ function trainingSettings() {
     ? state.settings.progressIncreaseKg > 0
     : Object.values(state.workouts).some(list => list.some(exercise => exercise.progressKg > 0)));
   return html`<section class="card training-settings" aria-label="Training defaults">
+    <h2 class="section-title">Workout setup</h2>
     <div class="training-setting" data-key="warmups">
       <label class="toggle"><input type="checkbox" role="switch" data-warmup-enabled ${warmupsOn?raw('checked'):''}><span><b>Automatic warm-ups</b></span></label>
       <label class="training-choice"><span>Apply to</span><select class="input" data-plan-warmup ${warmupsOn?'':raw('disabled')}>${[['first','First lift'],['all','Each lift']].map(([value,label])=>html`<option value="${value}" ${warmup===value?raw('selected'):''}>${label}</option>`)}</select></label>
@@ -489,6 +490,13 @@ function trainingSettings() {
     </div>
     <div class="training-setting" data-key="deload">
       <label class="toggle"><input type="checkbox" role="switch" data-deload ${state.settings.deloadWeek?raw('checked'):''}><span><b>Deload week</b><small>Start workouts with about 60% of their usual working sets.</small></span></label>
+    </div>
+  </section>
+  <section class="card training-settings" aria-label="Training session controls">
+    <h2 class="section-title">During a workout</h2>
+    <div class="training-setting" data-key="rest-timers">
+      <label class="toggle"><input type="checkbox" role="switch" data-plan-rest-timers ${state.settings.restTimers!==false?raw('checked'):''}><span><b>Rest timers</b><small>Start a countdown when you finish a set.</small></span></label>
+      <button type="button" class="btn btn-soft btn-sm" data-edit-rest-sound>Rest alert · ${restSound(state.settings.restSound).name}</button>
     </div>
     <div class="training-setting" data-key="weight-picker">
       <label class="toggle"><input type="checkbox" role="switch" data-plan-weight-picker ${state.settings.weightPicker?raw('checked'):''}><span><b>Tap to pick weight</b><small>Scroll to a weight when you tap the kg field.</small></span></label>
@@ -890,6 +898,10 @@ export function initPlan() {
   on(page, 'click', '[data-edit]', (e, b) => openEditor(b.dataset.edit));
   on(page, 'change', '[data-plan-weight-picker]', (_, input) => {
     state.settings.weightPicker = input.checked;
+    saveSettings();
+  });
+  on(page, 'change', '[data-plan-rest-timers]', (_, input) => {
+    state.settings.restTimers = input.checked;
     saveSettings();
   });
   on(page, 'change', '[data-warmup-enabled]', (_, input) => {
