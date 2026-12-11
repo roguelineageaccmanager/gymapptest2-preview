@@ -2,6 +2,9 @@
 
 ## Phone preview updates on 2026-12-11
 
+- The in-app preview update notice now follows a waiting service worker, even when two builds share the same app version. Installation still waits for the user and the notice stays hidden during a workout.
+- A friend's calendar now centers the current month when its tab becomes visible or changes width, and preserves padding on both edges. A Rotation fixture confirms a Legs workout contributes to shared LP even when Legs is outside the visible seven days.
+
 - The phone preview has a dedicated Supabase test project and separate browser data and caches. Two phone views support independent sign-ins. Keep the preview on its test project.
 - Shared appearance applies to ordinary buttons, and the active profile tab keeps the only selected fill. Plan is grouped around workouts, scheduling and session controls. Meals uses a simpler layout when no calorie target is set and offers the device camera on phones.
 - New accounts get a short first-workout welcome. Progress has its own filters and a friend invitation for an optional collaborator tag. Acceptance is required to show a tag, and the original photo permissions still apply.

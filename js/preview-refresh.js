@@ -2,7 +2,7 @@
 export async function refreshPreviewWorker() {
   const registration = await navigator.serviceWorker?.getRegistration();
   if (!registration) return false;
-  await registration.update();
+  if (!registration.installing && !registration.waiting) await registration.update();
   const worker = registration.installing || registration.waiting;
   if (!worker) return false;
 

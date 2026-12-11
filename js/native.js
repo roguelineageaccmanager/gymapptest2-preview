@@ -5,6 +5,7 @@ import { emit, listen, read, KEYS, previewSession } from './core/store.js';
 import { handleNativeBack } from './core/router.js';
 import { APP_VERSION, isBundledVersion, isPreviewSite } from './version.js';
 import { isNewer, parseRelease, releaseIsNewer } from './domain/release.js';
+import { refreshPreviewWorker } from './preview-refresh.js';
 
 const APK_REPO = 'roguelineageaccmanager/gymapptest2';
 export const APK_URL = `https://github.com/${APK_REPO}/releases/download/latest/rat-tracker.apk`;
@@ -42,7 +43,7 @@ let offer = null;
 /** The update on offer: { title, action, apply, reinstall }, or null. */
 export const updateOffer = () => offer;
 export async function installLatestUpdate() {
-  if (!offer) await (isNativeApp() ? checkApk(true) : checkWeb(true));
+  if (!offer) await (isNativeApp() ? checkApk(true) : isPreviewSite() ? checkPreview(true) : checkWeb(true));
   if (offer) await offer.apply();
 }
 // Found in the background it waits behind an Undo or an error; asked for, it answers at once.
@@ -52,6 +53,8 @@ const announceOffer = () => {
   const banner = $('updateBanner');
   if (!banner) return;
   banner.hidden = workoutRunning();
+  const headline = banner.querySelector('.update-text');
+  if (headline && offer && !banner.dataset.busy) headline.textContent = offer.title;
   // Tapping the pill installs the update right away; Settings still lists it.
   banner.onclick = async () => {
     if (banner.dataset.busy) return;
@@ -63,7 +66,7 @@ const announceOffer = () => {
     if (sub) sub.textContent = 'The app restarts when it’s ready';
     try { await offer.apply(); }
     catch { toast('Could not install the update. Try again from Settings.'); }
-    finally { setTimeout(() => { delete banner.dataset.busy; if (text) text.textContent = 'New update available'; if (sub) sub.textContent = 'Tap to install · takes a few seconds'; }, 8000); }
+    finally { setTimeout(() => { delete banner.dataset.busy; if (text) text.textContent = offer?.title || 'New update available'; if (sub) sub.textContent = 'Tap to install · takes a few seconds'; }, 8000); }
   };
 };
 function offerUpdate(title, action, onTap, manual = false, show = toast) {
@@ -71,6 +74,43 @@ function offerUpdate(title, action, onTap, manual = false, show = toast) {
   offer = { title, action, apply: onTap };
   if (first || manual) announceOffer(manual, show);
   emit('gym:update-ready');
+}
+
+function offerPreviewUpdate(manual = false) {
+  if (offer && !manual) return;
+  offerUpdate('New preview update available', 'Install update', async () => {
+    await refreshPreviewWorker();
+    location.reload();
+  }, manual);
+}
+
+async function checkPreview(manual) {
+  try {
+    const registration = await navigator.serviceWorker?.getRegistration();
+    if (!registration) {
+      if (manual) toast('Could not check for a preview update in this browser.');
+      return;
+    }
+    if (!registration.waiting && !registration.installing) await registration.update();
+    if (navigator.serviceWorker.controller && registration.waiting) offerPreviewUpdate(manual);
+    else if (manual && registration.installing) toast('Checking the preview build…');
+    else if (manual && offer) announceOffer();
+    else if (manual) toast('You have the latest preview build.');
+  } catch {
+    if (manual) toast('Could not check for preview updates. Are you online?');
+  }
+}
+
+function watchPreviewUpdates(registration) {
+  const checkWaiting = () => {
+    if (navigator.serviceWorker.controller && registration.waiting) offerPreviewUpdate();
+  };
+  const watch = () => {
+    registration.installing?.addEventListener('statechange', checkWaiting);
+    checkWaiting();
+  };
+  registration.addEventListener('updatefound', watch);
+  watch();
 }
 
 async function installedBuild() {
@@ -149,13 +189,11 @@ export function initNative() {
   const App = plugin('App');
   if (App && App.addListener) App.addListener('backButton', () => handleNativeBack(() => App.exitApp && App.exitApp()));
 
-  const check = (manual) => {
-    if (!preview || manual) return native ? checkApk(manual) : checkWeb(manual);
-  };
+  const check = (manual) => native ? checkApk(manual) : preview ? checkPreview(manual) : checkWeb(manual);
   listen('gym:active-changed', () => { const banner = $('updateBanner'); if (offer && banner) banner.hidden = workoutRunning(); });
   window.addEventListener('gym:check-update', (e) => check(!!(e.detail && e.detail.manual)));
   setTimeout(() => check(false), 3000);
-  if (!native) setInterval(() => check(false), 30 * 60 * 1000);
+  if (!native) setInterval(() => { if (!document.hidden) check(false); }, preview ? 60 * 1000 : 30 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) check(false); });
 
   // Suggest the Android app to Android browser users (once per session).
@@ -171,7 +209,15 @@ export function initNative() {
     // asked for (applyWebUpdate) reloads the page.
     // The published version controls update offers. Cache refreshes can wait for
     // the existing tabs to close instead of interrupting a workout.
-    navigator.serviceWorker.register(scriptURL('sw.js'), { scope: './', updateViaCache: 'none' }).catch(() => {});
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (updateRequested) location.reload(); });
+    const workers = navigator.serviceWorker;
+    let alreadyControlled = Boolean(workers.controller);
+    workers.register(scriptURL('sw.js'), { scope: './', updateViaCache: 'none' })
+      .then(registration => { if (preview) watchPreviewUpdates(registration); })
+      .catch(() => {});
+    workers.addEventListener('controllerchange', () => {
+      if (updateRequested) location.reload();
+      else if (preview && alreadyControlled && workers.controller) offerPreviewUpdate();
+      alreadyControlled = Boolean(workers.controller);
+    });
   }
 }

@@ -309,7 +309,7 @@ export function friendCalendar(member, viewer, { readMonth } = {}) {
   const now = new Date();
   let month = new Date(now.getFullYear(), now.getMonth(), 1);
   let schedule = new Map(), days = new Map();
-  let panel, rail, idle;
+  let panel, rail, idle, railResize, railWidth = 0;
   const paint = () => rail?.querySelectorAll('[data-rank-color]').forEach(cell => cell.style.setProperty('--rank-color', cell.dataset.rankColor));
   const loaded = new Map();
   const shift = offset => new Date(month.getFullYear(), month.getMonth() + offset, 1);
@@ -343,6 +343,9 @@ export function friendCalendar(member, viewer, { readMonth } = {}) {
   }
 
   const months = () => [-1, 0, 1].map(offset => monthMarkup(shift(offset)));
+  const centerMonth = () => {
+    if (rail?.clientWidth) rail.scrollLeft = rail.clientWidth;
+  };
 
   async function load() {
     const key = ymd(month);
@@ -378,7 +381,7 @@ export function friendCalendar(member, viewer, { readMonth } = {}) {
     if (!rail?.clientWidth) return;
     month = shift(offset);
     render(rail, html`${months()}`); paint();
-    rail.scrollLeft = rail.clientWidth;
+    centerMonth();
     load();
   }
 
@@ -400,9 +403,19 @@ export function friendCalendar(member, viewer, { readMonth } = {}) {
     connect(root) {
       if (!root || root === panel) return;
       panel = root;
+      clearTimeout(idle);
+      railResize?.disconnect();
       rail = root.querySelector('.friend-month-rail');
       paint();
-      rail.scrollLeft = rail.clientWidth;
+      railWidth = rail.clientWidth;
+      centerMonth();
+      railResize = new ResizeObserver(() => {
+        const width = rail?.clientWidth;
+        if (width === railWidth) return;
+        railWidth = width;
+        centerMonth();
+      });
+      railResize.observe(rail);
       load();
       rail.addEventListener('scroll', () => {
         clearTimeout(idle);
@@ -425,6 +438,6 @@ export function friendCalendar(member, viewer, { readMonth } = {}) {
         load();
       });
     },
-    close() { clearTimeout(idle); panel = rail = null; },
+    close() { clearTimeout(idle); railResize?.disconnect(); panel = rail = null; },
   };
 }

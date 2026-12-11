@@ -2272,9 +2272,9 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 
 .shared-workout-preview .ex-card { margin-bottom: 10px; }
 
-.friend-month-rail { display: flex; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: inline mandatory; scrollbar-width: none; }
+.friend-month-rail { display: flex; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: inline mandatory; scrollbar-width: none; }
 .friend-month-rail::-webkit-scrollbar { display: none; }
-.friend-month { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding-block: 5px; }
+.friend-month { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding: 5px 7px; }
 .friend-month h4 { margin: 0 0 6px; text-align: center; }
 
 #toast, .toast-ghost { touch-action: none; }
