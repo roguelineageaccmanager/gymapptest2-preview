@@ -1,3 +1,4 @@
+import { previewStorage } from '../core/store.js';
 // A color picker in the app's own popup, used instead of the phone's built-in one
 // for every <input type="color">. The input keeps its value and events: while
 // choosing, `input` events update live previews; Done also fires `change`, which
@@ -30,10 +31,10 @@ const validHex = (v) => /^#?[0-9a-f]{6}$/i.test(v.trim());
 const normal = (v) => ('#' + v.trim().replace(/^#/, '')).toLowerCase();
 
 function recentColors() {
-  try { const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(list) ? list.filter(validHex).slice(0, 8) : []; } catch { return []; }
+  try { const list = JSON.parse(previewStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(list) ? list.filter(validHex).slice(0, 8) : []; } catch { return []; }
 }
 function rememberColor(hex) {
-  try { localStorage.setItem(RECENT_KEY, JSON.stringify([hex, ...recentColors().filter(c => c !== hex)].slice(0, 8))); } catch { /* private mode */ }
+  try { previewStorage.setItem(RECENT_KEY, JSON.stringify([hex, ...recentColors().filter(c => c !== hex)].slice(0, 8))); } catch { /* private mode */ }
 }
 
 function labelFor(input) {

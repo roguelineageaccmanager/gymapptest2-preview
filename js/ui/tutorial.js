@@ -2,6 +2,8 @@
 // spotlighted, and a small card says what it does and what to tap next. It moves
 // between tabs by itself. Skip any time; replay it from Settings.
 // The same spotlight tour shows "What's new" once to people who update.
+import { previewStorage } from '../core/store.js';
+import { supabase } from '../cloud/client.js';
 import { state } from '../state.js';
 import { APP_VERSION, isBundledVersion, isPreviewSite } from '../version.js';
 import { go } from '../core/router.js';
@@ -64,8 +66,8 @@ const WHATS_NEW = [
 
 const flag = (key, memory) => ({
   memory,
-  get() { try { return this.memory || localStorage.getItem(key) === '1'; } catch { return this.memory; } },
-  set() { this.memory = true; try { localStorage.setItem(key, '1'); } catch { /* private mode */ } },
+  get() { try { return this.memory || previewStorage.getItem(key) === '1'; } catch { return this.memory; } },
+  set() { this.memory = true; try { previewStorage.setItem(key, '1'); } catch { /* private mode */ } },
 });
 const tourSeen = flag(SEEN_KEY, false), whatsNewSeen = flag(WHATS_NEW_KEY, false);
 const seen = () => tourSeen.get();
@@ -241,7 +243,7 @@ export function maybeShowTutorial() {
   if (!seen()) {
     // Anyone with workouts, history or a signed-in account already knows the app.
     let signedIn = false;
-    try { signedIn = Object.keys(localStorage).some(key => key.startsWith('sb-') && key.endsWith('-auth-token')); } catch { /* private mode */ }
+    try { signedIn = !!(supabase && localStorage.getItem(supabase.auth.storageKey)); } catch { /* private mode */ }
     if (signedIn || Object.keys(state.workouts || {}).length || Object.keys(state.logs || {}).length) markSeen();
     else {
       // New here: the intro tour already covers what's new.

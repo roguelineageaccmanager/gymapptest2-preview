@@ -1,5 +1,16 @@
-// localStorage access. Key names are unchanged from earlier versions so existing
-// phones keep their history after updating.
+// Preview and production share a GitHub Pages origin. Keep their saved data separate.
+const prefix = 'gymTrackerPreview:';
+export const previewStorage = {
+  getItem: key => localStorage.getItem(prefix + key),
+  setItem: (key, value) => localStorage.setItem(prefix + key, value),
+  removeItem: key => localStorage.removeItem(prefix + key),
+  clear() {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith(prefix)) localStorage.removeItem(key);
+    }
+  },
+};
+export const previewStorageEventKey = key => key?.startsWith(prefix) ? key.slice(prefix.length) : null;
 
 export const KEYS = Object.freeze({
   logs: 'gymLogs',
@@ -40,7 +51,7 @@ export const KEYS = Object.freeze({
 
 export function read(key, fallback) {
   try {
-    const value = localStorage.getItem(key);
+    const value = previewStorage.getItem(key);
     return value == null ? fallback : JSON.parse(value);
   } catch {
     return fallback;
@@ -49,7 +60,7 @@ export function read(key, fallback) {
 
 export function write(key, value, { silent = false } = {}) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    previewStorage.setItem(key, JSON.stringify(value));
     if (!silent && /^dietDiary:[^:]+(?::(?:favorites|recipes|water|water:goal|checklist|goals|goals:history))?$/.test(key)) {
       emit('gym:food-local-change', { key });
       if (/^dietDiary:[^:]+$/.test(key)) emit('gym:diary-changed', { key });
@@ -63,12 +74,12 @@ export function write(key, value, { silent = false } = {}) {
 }
 
 export function readText(key, fallback = null) {
-  try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+  try { return previewStorage.getItem(key) ?? fallback; } catch { return fallback; }
 }
 
 export function writeText(key, value) {
   try {
-    localStorage.setItem(key, value);
+    previewStorage.setItem(key, value);
     return true;
   } catch (error) {
     console.warn('Could not save', key, error);
@@ -78,7 +89,7 @@ export function writeText(key, value) {
 }
 
 export function remove(key) {
-  try { localStorage.removeItem(key); } catch { /* ignore */ }
+  try { previewStorage.removeItem(key); } catch { /* ignore */ }
 }
 
 export function emit(name, detail) {

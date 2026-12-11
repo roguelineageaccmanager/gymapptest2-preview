@@ -7,7 +7,7 @@ import { loadProfileBanners } from '../cloud/profile-banners.js';
 import { editProfileAppearance } from './profile-editors.js';
 import { bannerMarkup, paintProfileBanners, profileAvatar } from './profile-banner.js';
 import { openMemberProfile } from './profile.js';
-import { listen, readText, write, KEYS } from '../core/store.js';
+import { listen, readText, write, KEYS, previewStorage } from '../core/store.js';
 import { animateViewArrival, pushLayer, go, currentPage } from '../core/router.js';
 import { state, saveSettings, loadState, planTombstones, setPlanTombstones, localPlan, approvePlanLoss, preservePlanCopy } from '../state.js';
 import { makeBackup, parseBackup, BACKUP_KEYS } from '../domain/backup.js';
@@ -458,7 +458,7 @@ export function renderSettings() {
 }
 
 function backupText() {
-  return makeBackup((k) => localStorage.getItem(k), APP_VERSION);
+  return makeBackup((k) => previewStorage.getItem(k), APP_VERSION);
 }
 
 function download(text, name) {
@@ -482,17 +482,17 @@ async function restoreFrom(text) {
   stopSyncs();
   const previousPlan = structuredClone(localPlan());
   preservePlanCopy(previousPlan, 'Before backup restore');
-  localStorage.removeItem(KEYS.planIntents);
+  previewStorage.removeItem(KEYS.planIntents);
   // Replace everything: keys the backup does not have are removed, not kept.
-  BACKUP_KEYS.forEach((k) => { if (!(k in data)) localStorage.removeItem(k); });
-  Object.entries(data).forEach(([k, v]) => localStorage.setItem(k, v));
+  BACKUP_KEYS.forEach((k) => { if (!(k in data)) previewStorage.removeItem(k); });
+  Object.entries(data).forEach(([k, v]) => previewStorage.setItem(k, v));
   // This phone's copy changed wholesale: forget what it last saw in the cloud.
   // Deletion records are not taken from a backup file (anyone could have
   // written it, and the account keeps its own).
-  [KEYS.planBase, KEYS.drafts, KEYS.draft, KEYS.active, KEYS.deletedSessions, KEYS.deletedDates].forEach((k) => localStorage.removeItem(k));
+  [KEYS.planBase, KEYS.drafts, KEYS.draft, KEYS.active, KEYS.deletedSessions, KEYS.deletedDates].forEach((k) => previewStorage.removeItem(k));
   state.sync.syncedWeightDates = [];
   state.sync.pendingWeightDeletes = {};
-  localStorage.setItem(KEYS.sync, JSON.stringify(state.sync));
+  previewStorage.setItem(KEYS.sync, JSON.stringify(state.sync));
   loadState();
   approvePlanLoss(previousPlan, localPlan());
   saveSettings(); // Restored preferences are new edits for the current account.
@@ -502,8 +502,8 @@ async function restoreFrom(text) {
   // A backup file can come from anyone: what it adds to the account is defused at the next sync
   // (all of it: nothing restored counts as unchanged since a sign-out).
   state.sync.untrusted = { plan: true, data: true };
-  localStorage.removeItem(KEYS.trustedSnapshot);
-  localStorage.setItem(KEYS.sync, JSON.stringify(state.sync));
+  previewStorage.removeItem(KEYS.trustedSnapshot);
+  previewStorage.setItem(KEYS.sync, JSON.stringify(state.sync));
   // The backup's routines and week count as changed now, so they win over
   // deletions and edits made in the account since.
   const now = Date.now(), names = Object.keys(state.workouts);

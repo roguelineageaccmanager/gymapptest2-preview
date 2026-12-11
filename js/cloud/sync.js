@@ -13,7 +13,7 @@ import { cleanPreferences, mergePreferences } from '../domain/settings.js';
 import { mergePlans, planHashes, stableStringify, hashOf, defang, stringsOf, defangUnknown } from '../domain/plan.js';
 import { mergeLogs, mergeProgress, mergeBypass, dailySummaries, sessionKey, sanitizeLogs, leaderboardStats, bestWeight } from '../domain/logs.js';
 import { mergeWeights } from '../domain/weights.js';
-import { emit, listen, writeText, readText, read, write, remove, KEYS } from '../core/store.js';
+import { emit, listen, writeText, readText, read, write, remove, KEYS, previewStorage, previewStorageEventKey } from '../core/store.js';
 import { makeBackup } from '../domain/backup.js';
 import { wantsGuestFoodDecision, setGuestFoodDecision, migrateGuestFood, removeFoodCopy, syncFoodDiary, markFoodBackupPending } from './food-diary.js';
 import { ymd, addDays } from '../core/dates.js';
@@ -63,7 +63,7 @@ export function initAccount() {
   // has on its way writes the account's data back after it was removed. The
   // sign-out itself reaches this tab when it is finished.
   window.addEventListener('storage', (e) => {
-    if (e.key === KEYS.signingOut && e.newValue && account.user) { retire(); account.ready = false; setStatus(''); }
+    if (previewStorageEventKey(e.key) === KEYS.signingOut && e.newValue && account.user) { retire(); account.ready = false; setStatus(''); }
   });
   listen('gym:plan-changed', () => { planEditVersion++; queue('plan'); });
   listen('gym:logs-changed', () => queue('data'));
@@ -221,7 +221,7 @@ async function startSession(user) {
     if (choice === 'cancel') { await endSession(); return; }
     if (choice === 'replace') {
       // Keep a copy in case the other person had changes that never reached their account.
-      const backup = makeBackup((k) => localStorage.getItem(k), 'switch');
+      const backup = makeBackup((k) => previewStorage.getItem(k), 'switch');
       clearLocalData();
       writeText(KEYS.switchBackup, backup);
     }
@@ -928,13 +928,13 @@ let ending = null;
 const SIGNING_OUT_MS = 60000;
 /** True while a sign-out (in this or another tab) is still finishing. */
 export function signOutFinishing() {
-  const since = Number(localStorage.getItem(KEYS.signingOut) || 0);
+  const since = Number(previewStorage.getItem(KEYS.signingOut) || 0);
   return !!ending || (!!since && Date.now() - since < SIGNING_OUT_MS);
 }
 async function afterEnding() {
   if (ending) await ending;
   for (let t = Date.now(); Date.now() - t < SIGNING_OUT_MS; ) {
-    const since = Number(localStorage.getItem(KEYS.signingOut) || 0);
+    const since = Number(previewStorage.getItem(KEYS.signingOut) || 0);
     if (!since || Date.now() - since > SIGNING_OUT_MS) return;
     await new Promise((r) => { setTimeout(r, 250); });
   }
@@ -951,11 +951,11 @@ async function endSession(everywhere = false) {
   // Bounded: offline, the auth client may wait for a token refresh that keeps
   // retrying. Ending every session needs the server, so it gets longer.
   const mark = String(Date.now());
-  localStorage.setItem(KEYS.signingOut, mark);
+  previewStorage.setItem(KEYS.signingOut, mark);
   const out = supabase.auth.signOut({ scope: everywhere ? 'global' : 'local' }).catch((error) => ({ error }));
   const tracked = out.then(() => {
     if (ending === tracked) ending = null;
-    if (localStorage.getItem(KEYS.signingOut) === mark) localStorage.removeItem(KEYS.signingOut);
+    if (previewStorage.getItem(KEYS.signingOut) === mark) previewStorage.removeItem(KEYS.signingOut);
   });
   ending = tracked;
   const r = await Promise.race([

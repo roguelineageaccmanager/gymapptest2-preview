@@ -239,7 +239,7 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
     ...draftFood(resume, existing),
   };
   returnFocus = document.activeElement;
-  sessionStorage.setItem('gymOpenSession',s.key);
+  sessionStorage.setItem('gymTrackerPreview:gymOpenSession',s.key);
   renderSession(resume);
   $('session').inert = false;
   $('session').hidden = false;
@@ -881,7 +881,7 @@ function setBackgroundInert(on) {
 
 export function closeSession(fromBack) {
   if (!s) return;
-  if (!s.test) sessionStorage.setItem('gymOpenSession','');
+  if (!s.test) sessionStorage.setItem('gymTrackerPreview:gymOpenSession','');
   s = null;
   clearInterval(tickTimer);
   unlockScreen();

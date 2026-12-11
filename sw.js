@@ -3,8 +3,8 @@
 // "Install update" in Settings (the page sends 'skip-waiting').
 const VERSION = '5.5.2';
 // Hash of the cached files (tools/sw-hash.mjs), so every change re-caches.
-const BUILD = 'cc921e18bea0-p6550e0';
-const CACHE = 'tracker-' + VERSION + '-' + BUILD;
+const BUILD = '950ce089873d-p6550e0';
+const CACHE = 'preview-tracker-' + VERSION + '-' + BUILD;
 // Chat push delivery is retired in this client.
 
 const FILES = [
@@ -183,7 +183,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('tracker-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('preview-tracker-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('message', (event) => {

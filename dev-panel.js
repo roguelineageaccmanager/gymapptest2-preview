@@ -3,7 +3,7 @@
 // (signed-out) data only, so a real account is never touched.
 import { state, savePlan, saveLogs, saveBypass, setWeight } from './js/state.js';
 import { html, toast } from './js/core/dom.js';
-import { read, write, emit } from './js/core/store.js';
+import { read, write, emit, previewStorage } from './js/core/store.js';
 import { ymd, addDays, mondayIndex } from './js/core/dates.js';
 import { openSheet, confirmDialog } from './js/ui/sheet.js';
 import { openSession, openExerciseTest } from './js/ui/session.js';
@@ -24,7 +24,7 @@ import { refreshPreviewWorker } from './js/preview-refresh.js';
 import { LATEST_UPDATE_NOTES } from './js/ui/patch-notes.js';
 import { applyTheme, fullVisualEffects, setVisualEffects } from './js/ui/theme.js';
 
-const signedIn = () => { if (account.user) return true; try { return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.endsWith('-auth-token')); } catch { return false; } };
+const signedIn = () => { if (account.user) return true; try { return !!(supabase && localStorage.getItem(supabase.auth.storageKey)); } catch { return false; } };
 // Buttons that write workouts, plans or weights. They only run signed out:
 // signed in, they would change the real account (this happened on 6 Dec).
 const WRITES = new Set(['workout','warmups','savedToday','planNone','layoutWorkout','evening']);
@@ -238,7 +238,12 @@ const ACTIONS = {
   effects() { setVisualEffects(!fullVisualEffects()); },
   async clear() {
     if (!await confirmDialog('Removes everything this preview saved on this phone (guest data, settings, appearance). Your real account in the cloud is not touched.', { title: 'Clear this phone?', ok: 'Clear', danger: true })) return;
-    localStorage.clear(); sessionStorage.clear(); location.reload();
+    previewStorage.clear();
+    const authKey = supabase?.auth?.storageKey;
+    if (authKey) [authKey, authKey + '-code-verifier', authKey + '-user'].forEach(key => localStorage.removeItem(key));
+    sessionStorage.removeItem('gymTrackerPreview:gymOpenSession');
+    sessionStorage.removeItem('gymTrackerPreview:hideInstall');
+    location.reload();
   },
 };
 

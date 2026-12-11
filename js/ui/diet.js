@@ -6,7 +6,7 @@ import { streakBadge } from './streak.js';
 import { icons } from './icons.js';
 import { switchSectionTab, animateViewArrival } from '../core/router.js';
 import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
-import { read, write, listen } from '../core/store.js';
+import { read, write, listen, previewStorageEventKey } from '../core/store.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
 import { account, retryFoodBackup } from '../cloud/sync.js';
 import { foodBackupStatus, hasDeferredGuestFood, setGuestFoodDecision } from '../cloud/food-diary.js';
@@ -1022,7 +1022,8 @@ export function initDiet() {
       void retryFoodBackup();
     }
   });
-  window.addEventListener('storage', ({ key: changed }) => {
+  window.addEventListener('storage', ({ key }) => {
+    const changed = previewStorageEventKey(key);
     if (changed?.startsWith('dietDiary:') && changed.split(':')[1] === account.user?.id && page.classList.contains('active')) renderDiet();
   });
   on(page,'click','[data-edit-food]',(_,btn)=>{

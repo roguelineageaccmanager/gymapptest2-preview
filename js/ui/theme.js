@@ -76,6 +76,7 @@ export function applyTheme(appearance = state.settings) {
   root.style.setProperty('--accent-text', t.text);
   root.style.setProperty('--accent-soft', t.soft);
   const validColor = (value) => /^#[0-9a-f]{6}$/i.test(value || '');
+  root.toggleAttribute('data-custom-button-color', validColor(appearance.buttonColor));
   const border = validColor(settings.borderColor) ? settings.borderColor : '';
   root.style.setProperty('--glow-color', border || t.accent);
   root.style.setProperty('--glow-opacity', (settings.outlineAlpha ?? 0) + '%');

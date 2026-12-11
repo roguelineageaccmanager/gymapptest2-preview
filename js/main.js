@@ -1,7 +1,7 @@
 // App start-up: load data, wire pages and events, then connect the cloud.
 import { initSharedMeals } from './cloud/shared-meals.js';
 import { $, html, render, on, toast, enableArrowKeys } from './core/dom.js';
-import { listen, emit } from './core/store.js';
+import { listen, emit, previewStorageEventKey } from './core/store.js';
 import { registerPage, initNav, go, refresh, currentPage, TABS } from './core/router.js';
 import { loadState, state } from './state.js';
 import { initAccount, onAccountSwitch, account, answeredElsewhere, refreshCalendarData } from './cloud/sync.js';
@@ -121,7 +121,7 @@ paintActive();
 // neither copy overwrites the other. An open workout keeps its own exercise
 // list, and saving it re-reads the logs, so it is safe to reload under it.
 window.addEventListener('storage', (e) => {
-  if (e.key !== null && !e.key.startsWith('gym')) return;
+  if (!previewStorageEventKey(e.key)?.startsWith('gym')) return;
   loadState();
   applyTheme();
   paintActive();
@@ -172,7 +172,7 @@ onAccountSwitch(({ email, first, guestFoodOnly, hasGuestFood, deleted }) => open
 
 go('today');
 const unfinished = getActive();
-const openSessionKey = sessionStorage.getItem('gymOpenSession');
+const openSessionKey = sessionStorage.getItem('gymTrackerPreview:gymOpenSession');
 if (unfinished && (openSessionKey === unfinished.key || (openSessionKey === null && isNativeApp()))) {
   const restore = () => {
     if (!account.ready || state.sync.accountId !== account.user?.id) return;

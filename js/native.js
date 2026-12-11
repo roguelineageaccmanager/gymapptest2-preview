@@ -160,9 +160,9 @@ export function initNative() {
 
   // Suggest the Android app to Android browser users (once per session).
   const banner = $('installBanner');
-  if (!native && /Android/i.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches && sessionStorage.getItem('hideInstall') !== '1') {
+  if (!native && /Android/i.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches && sessionStorage.getItem('gymTrackerPreview:hideInstall') !== '1') {
     banner.hidden = false;
-    $('installClose').onclick = () => { banner.hidden = true; sessionStorage.setItem('hideInstall', '1'); };
+    $('installClose').onclick = () => { banner.hidden = true; sessionStorage.setItem('gymTrackerPreview:hideInstall', '1'); };
   }
 
   // Offline support for the web version. The Android app ships its files already.
