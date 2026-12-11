@@ -4206,6 +4206,7 @@ html:root .member-profile .profile-hero-banner:not([style*="background-image"]) 
 html:root .member-profile .profile-identity h3 { font-size: 22px; letter-spacing: -.02em; }
 html:root .member-profile .profile-sharing-note { margin: 4px 0 10px; }
 html:root .member-profile .seg-tabs > .segmented { margin-bottom: 12px; }
+html:root .member-profile .seg-tabs > .segmented button[aria-selected="false"] { background: transparent; color: var(--muted); box-shadow: none; }
 html:root .member-profile .profile-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 html:root .member-profile .profile-stats > div { padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--text) 5%, transparent); }
 html:root .member-profile .profile-stats dt { font-size: 11px; color: var(--muted); }
@@ -4516,7 +4517,7 @@ html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-p
   ):not(:where(
     :disabled, [aria-disabled="true"], [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"],
     [aria-current]:not([aria-current="false"]), .on, .selected, .active,
-    .btn-danger, .danger, .nav-btn, .streak, .cal-cell, .activity-day, .week-day,
+    .btn-danger, .danger, .nav-btn, .streak, .cal-cell, .activity-day, .week-day, .member-profile [role="tab"],
     .toast-action, .food-talk, [data-chat-send], .food-camera-shutter, .profile-banner, .profile-hero-banner,
     .exercise-library-row, .week-slot:has(> .schedule-change), [data-button-appearance="local"]
   )) {
