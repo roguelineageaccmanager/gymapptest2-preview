@@ -1,9 +1,9 @@
 // Preview-only test tools. Copied into the phone preview site when it is
 // published; never part of the app or the APK. Everything here works on local
 // (signed-out) data only, so a real account is never touched.
-import { state, savePlan, saveLogs, saveBypass, setWeight } from './js/state.js';
+import { state, savePlan, saveLogs, saveBypass, saveSettings, setWeight } from './js/state.js';
 import { html, toast } from './js/core/dom.js';
-import { read, write, emit, previewStorage, previewSession } from './js/core/store.js';
+import { read, write, emit, previewStorage, previewSession, previewDemoAccounts, previewDemoProfile, savePreviewDemoAccount } from './js/core/store.js';
 import { ymd, addDays, mondayIndex } from './js/core/dates.js';
 import { openSheet, confirmDialog } from './js/ui/sheet.js';
 import { openSession, openExerciseTest } from './js/ui/session.js';
@@ -17,7 +17,11 @@ import { friendCalendar } from './js/ui/calendar.js';
 import { openStatsCalendar } from './js/ui/stats.js';
 import { openRankCalculator } from './js/ui/strength.js';
 import { pickWorkoutExercise } from './js/ui/exercise-picker.js';
-import { exerciseDisplayName } from './js/domain/exercises.js';
+import { exerciseDisplayName, exerciseId } from './js/domain/exercises.js';
+import { CATALOG } from './js/domain/catalog.js';
+import { sanitizeExercise } from './js/domain/plan.js';
+import { isSecondsTarget } from './js/domain/measurement.js';
+import { saveRotation } from './js/ui/rotation.js';
 import { segTabs } from './js/ui/seg-tabs.js';
 import { APP_VERSION } from './js/version.js';
 import { refreshPreviewWorker } from './js/preview-refresh.js';
@@ -56,6 +60,133 @@ const FOODS = {
   Dinner: [['Salmon, potatoes, greens', 680, 44, 52, 28, 450], ['Turkey chili', 590, 46, 50, 18, 400], ['Steak and rice', 760, 52, 70, 26, 420]],
   Snacks: [['Protein shake', 160, 30, 4, 2, null], ['Banana', 105, 1, 27, 0, 120], ['Peanut butter toast', 290, 11, 28, 16, null]],
 };
+
+// Each tuple is a real catalog exercise, its example load, working rows and target.
+const PRACTICE_WORKOUTS = {
+  'Regular lifts': [
+    ['Barbell Bench Press', 60, 3, '8–12 reps', {warmupSets:2, progressKg:2.5}],
+    ['Barbell Back Squat', 85, 3, '6–8 reps', {warmupSets:2}],
+    ['Barbell Row', 50, 3, '8–12 reps'],
+  ],
+  Dumbbells: [
+    ['Incline Dumbbell Press', 22, 3, '8–12 reps', {warmupSets:1}],
+    ['Incline Dumbbell Curl', 12, 3, '8–12 reps', {supersetNext:true}],
+    ['Dumbbell Lateral Raise', 6, 3, '12–15 reps'],
+    ['Dumbbell Pullover', 20, 2, '10–12 reps'],
+  ],
+  'Left and right': [
+    ['Single-Arm Cable Row', 25, 4, '8–12 reps', {unilateral:true, attachment:'handle', warmupSets:2}],
+    ['Single-Arm Plate-Loaded Pulldown', 30, 4, '8–12 reps', {unilateral:true}],
+    ['Single-Leg Plate-Loaded Leg Press', 45, 4, '8–12 reps', {unilateral:true}],
+  ],
+  'Legs and machines': [
+    ['Plate-Loaded Leg Press', 140, 3, '8–12 reps', {warmupSets:2, progressKg:5}],
+    ['Leg Extension', 37.5, 3, '10–12 reps'],
+    ['Seated Band Hamstring Curl', 0, 2, '12–15 reps'],
+    ['Cable Curl', 20, 2, '8–12 reps'],
+  ],
+  Bodyweight: [
+    ['Push-Up', 0, 3, '8–12 reps'],
+    ['Pull-Up', 0, 2, '4–8 reps'],
+    ['Assisted Pull-Up', 24, 2, '8–12 reps'],
+    ['Weighted Dip', 10, 2, '6–10 reps'],
+  ],
+  'Holds and cardio': [
+    ['Plank', 0, 2, '30 s', {rest:30}],
+    ['Side Plank', 0, 4, '25 s', {unilateral:true, rest:25}],
+    ['Dead Hang', 0, 2, '20 s'],
+    ['Incline Treadmill Walk', 0, 1, '120 s'],
+    ['Stair Climber', 0, 1, '90 s'],
+  ],
+};
+
+const DEMO_TEMPLATES = {
+  lab: {name:'Exercise lab', summary:'Dumbbells, barbells, machines, left/right sets, supersets, bodyweight and timers.', workouts:Object.keys(PRACTICE_WORKOUTS)},
+  rotation: {name:'Rotation and legs', summary:'A rotation with leg press, single-leg work, saved workouts and LP.', workouts:['Regular lifts', 'Dumbbells', 'Left and right', 'Legs and machines']},
+  timed: {name:'Timed and bodyweight', summary:'Planks, side planks, hangs, cardio, and standard, assisted and weighted bodyweight lifts.', workouts:['Holds and cardio', 'Bodyweight']},
+};
+const SEEDED_DEMO = 'previewAccountSeeded';
+const CATEGORIES = new Map(CATALOG.map(entry => [exerciseId(entry.name), entry.cat]));
+
+function practiceExercise([name, plannedWeight, sets, target, setup]) {
+  return sanitizeExercise({name, cat:CATEGORIES.get(exerciseId(name)), plannedWeight, sets, target, ...setup});
+}
+
+function seedDemoAccount(profile) {
+  const template = DEMO_TEMPLATES[profile.template];
+  if (!template || read(SEEDED_DEMO, false)) return;
+  seedDemo(); // Reuse the preview's sample meals, goals and weigh-ins.
+  const names = template.workouts;
+  state.workouts = Object.fromEntries(names.map(name => [name, PRACTICE_WORKOUTS[name].map(practiceExercise)]));
+  state.schedule = Object.fromEntries(Array.from({length:7}, (_, day) => [day, day < names.length ? names[day] : null]));
+  const now = new Date();
+  state.schedule[mondayIndex(now.getDay())] = names[0];
+  state.logs = {};
+  state.bypass = {};
+  for (let ago = names.length * 2; ago >= 1; ago--) {
+    const date = ymd(addDays(now, -ago));
+    const day = names[(ago - 1) % names.length];
+    const exercises = state.workouts[day].map(({name, target, sets, plannedWeight, unilateral, attachment}) => ({
+      name, target, unilateral, attachment,
+      sets: Array.from({length:sets}, () => ({
+        w: plannedWeight ? String(plannedWeight) : '',
+        r: String(isSecondsTarget(target) ? parseInt(target, 10) : 8),
+        done: true,
+      })),
+    }));
+    state.logs[date] = [{id:id(), day, time:date + 'T12:00:00.000Z', duration:1800, exercises}];
+  }
+  Object.assign(state.settings, {autoWarmup:true, restTimers:true, weightPicker:true, progressSuggestions:true});
+  saveSettings();
+  savePlan({silent:true});
+  saveLogs({silent:true});
+  saveBypass({silent:true});
+  if (profile.template === 'rotation') {
+    saveRotation({on:true, cycle:['Regular lifts', null, 'Dumbbells', null, 'Left and right', null, 'Legs and machines', null]});
+  }
+  write(SEEDED_DEMO, true);
+}
+
+function openDemoAccount(id) {
+  const url = new URL(location.href);
+  if (id) url.searchParams.set('demo-account', id);
+  else url.searchParams.delete('demo-account');
+  location.assign(url);
+}
+
+function demoAccounts() {
+  const accounts = previewDemoAccounts();
+  return openSheet({
+    title:'Demo accounts',
+    body:html`<p class="muted small">Each demo keeps its own workouts and history on this browser.</p>
+      ${previewDemoProfile ? html`<p>Using <b>${previewDemoProfile.name}</b></p>` : ''}
+      ${accounts.length ? html`<h3>Saved demos</h3><div class="demo-profile-list">${accounts.map(profile => html`
+        <button type="button" class="btn btn-soft" data-open-demo="${profile.id}"${profile.id === previewDemoProfile?.id ? ' disabled' : ''}>${profile.name}</button>
+      `)}</div>` : ''}
+      <h3>Create a demo</h3><div class="demo-profile-list">${Object.entries(DEMO_TEMPLATES).map(([key, template]) => html`
+        <button type="button" class="btn btn-secondary demo-template" data-create-demo="${key}">
+          <strong>${template.name}</strong><small>${template.summary}</small>
+        </button>
+      `)}</div>`,
+    actions: previewDemoProfile ? [{label:'Exit demo',value:'exit',tone:'secondary'}] : [],
+    onMount(sheet, close) {
+      sheet.addEventListener('click', event => {
+        const existing = event.target.closest('[data-open-demo]')?.dataset.openDemo;
+        const template = event.target.closest('[data-create-demo]')?.dataset.createDemo;
+        if (existing && accounts.some(profile => profile.id === existing)) return close(existing);
+        if (!Object.hasOwn(DEMO_TEMPLATES, template)) return;
+        try {
+          const count = accounts.filter(profile => profile.template === template).length;
+          const profile = {id:crypto.randomUUID(), name:DEMO_TEMPLATES[template].name + (count ? ' ' + (count + 1) : ''), template};
+          savePreviewDemoAccount(profile);
+          close(profile.id);
+        } catch { toast('Could not save this demo in the browser.', {tone:'error'}); }
+      });
+    },
+  }).then(choice => {
+    if (choice) openDemoAccount(choice === 'exit' ? null : choice);
+  });
+}
 
 function seedDemo() {
   const today = new Date();
@@ -131,6 +262,7 @@ function profileCalendarSample() {
 }
 
 const ACTIONS = {
+  demoAccounts,
   exerciseTest() {
     openExerciseTest([
       {name:'Incline Dumbbell Curl',cat:'biceps',sets:2,warmupSets:1,target:'8–12 reps'},
@@ -252,18 +384,18 @@ const ACTIONS = {
 };
 
 const BUTTONS = [
-  ['Playground', [['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
+  ['Playground', [['demoAccounts','Demo accounts'],['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
   ['Screens', [['updateTour','Update tour'],['updatePost','Update announcement'],['calendar','My calendar'],['profileCalendar','Profile calendar sample'],['exerciseLibrary','Exercise library'],['meal','Add meal'],['rankCalculator','Rank calculator'],['blackStars','Pure black stars'],['reload','Reload preview']]],
   ['Scenarios', [['exerciseTest','Exercise test'],['layoutWorkout','Workout layout'],['workout','Today’s workout'],['warmups','Warm-up test'],['savedToday','Finish workout'],['crowd','12 friends training'],['evening','Evening check-in'],['planNone','Empty week']]],
   ['Alerts', [['update','Update pill'],['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendDot','Unread friends dot'],['gymDate','Gym date invite'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
-  ['Setup', [['effects','Full effects'],['tour','App tour'],['demo','Load demo account'],['clear','Clear this phone']]],
+  ['Setup', [['effects','Full effects'],['tour','App tour'],['demo','Load guest sample data'],['clear','Clear this phone']]],
 ];
 
 function openPanel() {
   if (document.documentElement.hasAttribute('data-account-required')) {
     void openSheet({ title:'Preview tools',
-      actions:[{label:'Exercise test',tone:'primary',value:true},{label:'Close'}],
-    }).then(start=>{ if (start) ACTIONS.exerciseTest(); });
+      actions:[{label:'Demo accounts',tone:'primary',value:'demoAccounts'},{label:'Exercise test',tone:'secondary',value:'exerciseTest'},{label:'Close'}],
+    }).then(action=>{ if (action) ACTIONS[action]?.(); });
     return;
   }
   const member = signedIn();
@@ -271,11 +403,11 @@ function openPanel() {
     title: 'Preview tools',
     className: 'dev-panel-sheet',
     body: html`${segTabs('preview-tools',BUTTONS.map(([label, items])=>({label,
-      body:html`<div class="dev-buttons">${items.map(([action, name])=>html`
+      body:html`<div class="dev-buttons">${items.filter(([action]) => action !== 'demo' || !previewDemoProfile).map(([action, name])=>html`
         <button type="button" class="btn btn-soft btn-sm" data-dev="${action}"${member && (WRITES.has(action)||action==='demo') ? ' disabled' : ''}>
           ${action==='effects' ? name+' · '+(fullVisualEffects()?'On':'Off') : name}
         </button>`)}</div>` })))}
-      <p class="muted small dev-status">${member ? 'Signed in · guest workout and data scenarios are off.' : 'Guest mode · demo data stays on this device.'}</p>`,
+      <p class="muted small dev-status">${previewDemoProfile ? 'Demo account · ' + previewDemoProfile.name : member ? 'Signed in · guest workout and data scenarios are off.' : 'Guest mode · demo data stays on this device.'}</p>`,
     onMount(sheet, close) {
       sheet.addEventListener('click', event => {
         const button = event.target.closest('[data-dev]');
@@ -297,3 +429,4 @@ fab.type = 'button'; fab.className = 'dev-fab'; fab.textContent = 'Test';
 fab.setAttribute('aria-label', 'Preview tools');
 fab.addEventListener('click', openPanel);
 document.body.append(fab);
+if (previewDemoProfile) seedDemoAccount(previewDemoProfile);

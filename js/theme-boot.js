@@ -9,7 +9,17 @@
     location.replace('phone.html' + location.search + location.hash);
   }
   try {
-    var prefix = new URLSearchParams(location.search).get('preview-phone') === 'b' ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
+    var params = new URLSearchParams(location.search);
+    var second = params.get('preview-phone') === 'b';
+    var phone = second ? 'B' : 'A';
+    var demo = params.get('demo-account');
+    var prefix = second ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
+    if (/^[0-9a-f-]{36}$/.test(demo || '')) {
+      var accounts = JSON.parse(localStorage.getItem('gymTrackerDemoIndex:' + phone) || '[]');
+      if (Array.isArray(accounts) && accounts.some(function (row) { return row && row.id === demo && typeof row.name === 'string'; })) {
+        prefix = 'gymTrackerDemo' + phone + ':' + demo + ':';
+      }
+    }
     var settings = JSON.parse(localStorage.getItem(prefix + 'gymSettings') || '{}') || {};
     var t = settings.theme || {};
     var light = t.base === 'light' || (t.base === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);

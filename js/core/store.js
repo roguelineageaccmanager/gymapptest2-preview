@@ -1,6 +1,20 @@
 // Preview and production share a GitHub Pages origin. Keep their saved data separate.
-export const secondPreviewPhone = new URLSearchParams(location.search).get('preview-phone') === 'b';
-const prefix = secondPreviewPhone ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
+const params = new URLSearchParams(location.search);
+export const secondPreviewPhone = params.get('preview-phone') === 'b';
+const phone = secondPreviewPhone ? 'B' : 'A';
+const demoIndexKey = 'gymTrackerDemoIndex:' + phone;
+export function previewDemoAccounts() {
+  try {
+    const accounts = JSON.parse(localStorage.getItem(demoIndexKey) || '[]');
+    return Array.isArray(accounts) ? accounts.filter(row => row && /^[0-9a-f-]{36}$/.test(row.id) && typeof row.name === 'string') : [];
+  } catch { return []; }
+}
+export function savePreviewDemoAccount(account) {
+  localStorage.setItem(demoIndexKey, JSON.stringify([...previewDemoAccounts(), account]));
+}
+export const previewDemoProfile = previewDemoAccounts().find(row => row.id === params.get('demo-account')) || null;
+const prefix = previewDemoProfile ? 'gymTrackerDemo' + phone + ':' + previewDemoProfile.id + ':'
+  : secondPreviewPhone ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
 export const previewSession = {
   getItem: key => sessionStorage.getItem(prefix + key),
   setItem: (key, value) => sessionStorage.setItem(prefix + key, value),

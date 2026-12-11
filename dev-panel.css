@@ -9,6 +9,9 @@
 .dev-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .dev-buttons .btn { min-height: 44px; padding: 6px 8px; font-size: 12px; line-height: 1.15; }
 .dev-status { margin: 4px 0; }
+.demo-profile-list { display: grid; gap: 8px; margin-block: 8px 14px; }
+.demo-profile-list .demo-template { display: grid; justify-items: start; gap: 4px; padding: 10px 12px; text-align: left; }
+.demo-template small { font-size: 12px; font-weight: 500; line-height: 1.4; }
 .dev-release-notes { margin-block: 4px; padding-inline-start: 20px; }
 .dev-release-notes li + li { margin-top: 6px; }
 body.session-open .dev-fab { display: none; }

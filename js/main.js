@@ -1,7 +1,7 @@
 // App start-up: load data, wire pages and events, then connect the cloud.
 import { initSharedMeals } from './cloud/shared-meals.js';
 import { $, html, render, on, toast, enableArrowKeys } from './core/dom.js';
-import { listen, emit, previewStorageEventKey, previewSession } from './core/store.js';
+import { listen, emit, previewStorageEventKey, previewSession, previewDemoProfile } from './core/store.js';
 import { registerPage, initNav, go, refresh, currentPage, TABS } from './core/router.js';
 import { loadState, state } from './state.js';
 import { initAccount, onAccountSwitch, account, answeredElsewhere, refreshCalendarData } from './cloud/sync.js';
@@ -201,7 +201,7 @@ function updateAccountGate() {
   if (sessionAccount && sessionAccount !== nextSessionAccount) accountQuestion?.('cancel');
   sessionAccount = nextSessionAccount;
   activeAccount = id;
-  root.toggleAttribute('data-account-required', !id);
+  root.toggleAttribute('data-account-required', !id && !previewDemoProfile);
   if (previous && previous !== id) {
     dismissTutorial();
     discardAccountSheets();

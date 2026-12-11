@@ -1,7 +1,7 @@
 // Supabase client. cloud-config.js holds the project URL and the browser-safe
 // publishable key; supabase-js is vendored (vendor/supabase.js), never loaded from a CDN.
 
-import { secondPreviewPhone } from '../core/store.js';
+import { previewDemoProfile, secondPreviewPhone } from '../core/store.js';
 
 const cfg = window.GYM_CLOUD_CONFIG || {};
 
@@ -134,7 +134,7 @@ export async function requestProfilePictures(session, ids, image, columns = 'use
 }
 
 export function cloudConfigured() {
-  return !!(window.supabase && cfg.url && cfg.anonKey && !/YOUR_|PASTE_/i.test(cfg.url + cfg.anonKey));
+  return !previewDemoProfile && !!(window.supabase && cfg.url && cfg.anonKey && !/YOUR_|PASTE_/i.test(cfg.url + cfg.anonKey));
 }
 
 // Fail fast when offline and give up on a stuck request after 15 s, so a sync

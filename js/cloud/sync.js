@@ -835,6 +835,9 @@ function authProblem(error) {
 
 export async function signIn(email, password) {
   const r = await requestSession(() => supabase.auth.signInWithPassword({ email, password }));
+  if (r.error?.code === 'invalid_credentials' || r.error?.message === 'Invalid login credentials') {
+    return 'Could not sign in. Use an account created for this preview, or open Test to try a demo.';
+  }
   return r.error ? authProblem(r.error) : '';
 }
 
