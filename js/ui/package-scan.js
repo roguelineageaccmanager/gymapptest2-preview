@@ -30,7 +30,7 @@ export async function scanPackage(file, mode, signal, crop, turns=0) {
       const formats=(await BarcodeDetector.getSupportedFormats?.())?.filter(f=>/^(ean_13|ean_8|upc_a|upc_e)$/.test(f));
       const detector=new BarcodeDetector(formats?.length?{formats}:undefined);
       const hits=await detector.detect(canvas);
-      const hit=hits.find(h=>/^\d{8,14}$/.test(h.rawValue))||hits[0];
+      const hit=hits.find(h=>/^\d{8,14}$/.test(h.rawValue));
       if(hit)return hit.rawValue;
     } catch { /* Try the local decoder. */ }
   }
