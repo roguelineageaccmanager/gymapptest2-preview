@@ -201,7 +201,11 @@ function updateAccountGate() {
   if (sessionAccount && sessionAccount !== nextSessionAccount) accountQuestion?.('cancel');
   sessionAccount = nextSessionAccount;
   activeAccount = id;
-  root.toggleAttribute('data-account-required', !id && !previewDemoProfile);
+  const needsAccount = !id && !previewDemoProfile;
+  if (root.hasAttribute('data-account-required') !== needsAccount) {
+    root.toggleAttribute('data-account-required', needsAccount);
+    applyTheme();
+  }
   if (previous && previous !== id) {
     dismissTutorial();
     discardAccountSheets();

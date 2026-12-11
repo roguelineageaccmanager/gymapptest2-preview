@@ -13,8 +13,17 @@ export function savePreviewDemoAccount(account) {
   localStorage.setItem(demoIndexKey, JSON.stringify([...previewDemoAccounts(), account]));
 }
 export const previewDemoProfile = previewDemoAccounts().find(row => row.id === params.get('demo-account')) || null;
+const guestPrefix = secondPreviewPhone ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
 const prefix = previewDemoProfile ? 'gymTrackerDemo' + phone + ':' + previewDemoProfile.id + ':'
-  : secondPreviewPhone ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
+  : guestPrefix;
+const entryThemeKey = guestPrefix + 'previewEntryTheme';
+export function readPreviewEntryTheme() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(entryThemeKey));
+    // Earlier preview builds stored only the preset ID.
+    return typeof saved === 'string' ? {id:saved, revision:saved} : saved;
+  } catch { return null; }
+}
 export const previewSession = {
   getItem: key => sessionStorage.getItem(prefix + key),
   setItem: (key, value) => sessionStorage.setItem(prefix + key, value),

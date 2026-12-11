@@ -17,22 +17,14 @@
 body.session-open .dev-fab { display: none; }
 html[data-account-required] .dev-fab { display: none; }
 
-/* Signed-out preview. Theme samples are scoped to this screen. */
+/* The gate inherits the same appearance tokens as sheets and workout screens. */
 #accountGate {
-  --surface-2: color-mix(in srgb, var(--surface) 88%, var(--text));
-  --surface-3: color-mix(in srgb, var(--surface) 78%, var(--text));
   --muted: color-mix(in srgb, var(--text) 80%, var(--page-bg, var(--bg)));
   --line: color-mix(in srgb, var(--text) 20%, transparent);
   --line-strong: color-mix(in srgb, var(--text) 46%, transparent);
-  --danger: #ff828c;
   place-items: start center;
   padding: calc(var(--safe-t) + clamp(20px, 5vh, 42px)) clamp(16px, 5vw, 26px) calc(var(--safe-b) + 32px);
-  background: var(--page-bg, var(--bg));
   color: var(--text);
-}
-#accountGate[data-entry-base="light"] { color-scheme: light; --danger: #a62235; }
-#accountGate[data-entry-glass] {
-  background: linear-gradient(145deg, var(--page-bg) 5%, var(--entry-wallpaper-middle) 52%, var(--entry-wallpaper-end)) fixed;
 }
 #accountGate .account-gate-content { gap: 16px; }
 #accountGate .account-gate-intro { gap: 7px; }
@@ -48,7 +40,7 @@ html[data-account-required] .dev-fab { display: none; }
   border: 1px solid var(--line);
   background: var(--surface);
 }
-#accountGate[data-entry-glass] .account-entry { background: color-mix(in srgb, var(--surface) 74%, var(--page-bg)); }
+html[data-glass-surfaces] #accountGate .account-entry { background: var(--glass-surface, var(--surface)); }
 #accountGate .app-section-tabs { padding: 3px; gap: 3px; margin-bottom: 13px; border: 1px solid var(--line);
   border-radius: 14px; background: var(--page-bg); box-shadow: none; }
 #accountGate .app-section-tabs button { border-radius: 10px; font-size: 13px; }

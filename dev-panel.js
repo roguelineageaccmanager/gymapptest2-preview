@@ -21,14 +21,13 @@ import { exerciseDisplayName, exerciseId } from './js/domain/exercises.js';
 import { CATALOG } from './js/domain/catalog.js';
 import { sanitizeExercise } from './js/domain/plan.js';
 import { THEME_SETS } from './js/domain/appearance.js';
-import { themeColors } from './js/domain/theme.js';
 import { isSecondsTarget } from './js/domain/measurement.js';
 import { saveRotation } from './js/ui/rotation.js';
 import { segTabs } from './js/ui/seg-tabs.js';
 import { APP_VERSION } from './js/version.js';
 import { refreshPreviewWorker } from './js/preview-refresh.js';
 import { LATEST_UPDATE_NOTES } from './js/ui/patch-notes.js';
-import { applyTheme, fullVisualEffects, setVisualEffects } from './js/ui/theme.js';
+import { applyTheme, fullVisualEffects, previewEntryPalette, setVisualEffects } from './js/ui/theme.js';
 import { icons } from './js/ui/icons.js';
 
 const signedIn = () => { if (account.user) return true; try { return !!(supabase && localStorage.getItem(supabase.auth.storageKey)); } catch { return false; } };
@@ -428,9 +427,7 @@ function openPanel() {
 }
 
 function mountPreviewEntry() {
-  const gate = $('accountGate');
   const themeList = $('previewEntryThemeList');
-  const themeKey = 'previewEntryTheme';
   render($('previewEntryMark'), icons.dumbbell);
   render($('previewEntryDemoArrow'), icons.chevron);
   $('previewEntryTest').addEventListener('click', openPanel);
@@ -456,32 +453,18 @@ function mountPreviewEntry() {
     swatch.style.setProperty('--swatch-end', appearance.wallpaperEnd || appearance.buttonColor);
     swatch.style.setProperty('--swatch-accent', appearance.selectedColor);
   }
-  function showTheme({id, appearance}) {
-    const {accent, text} = themeColors(appearance.theme, appearance.theme.base);
-    for (const [property, value] of Object.entries({
-      'page-bg': appearance.backgroundColor,
-      'surface': appearance.surfaceColor,
-      'text': appearance.textColor,
-      'field-bg': appearance.inputColor,
-      'control-bg': appearance.buttonColor,
-      'selected-bg': appearance.selectedColor,
-      'selected-ink': appearance.selectedTextColor,
-      'accent': accent,
-      'accent-text': text,
-      'entry-wallpaper-middle': appearance.wallpaperMiddle || appearance.surfaceColor,
-      'entry-wallpaper-end': appearance.wallpaperEnd || appearance.backgroundColor,
-    })) gate.style.setProperty('--' + property, value);
-    gate.dataset.entryBase = appearance.theme.base;
-    gate.toggleAttribute('data-entry-glass', appearance.glassSurfaces);
+  function markTheme({id}) {
     for (const tile of tiles) tile.setAttribute('aria-pressed', String(tile.dataset.entryTheme === id));
   }
-  showTheme(THEME_SETS.find(({id}) => id === read(themeKey, 'graphite')) || THEME_SETS.find(({id}) => id === 'graphite'));
+  markTheme(previewEntryPalette());
+  window.addEventListener('gym:account', () => markTheme(previewEntryPalette()));
   themeList.addEventListener('click', event => {
     const tile = event.target.closest('[data-entry-theme]');
     if (!tile) return;
     const theme = THEME_SETS.find(({id}) => id === tile.dataset.entryTheme);
-    showTheme(theme);
-    write(themeKey, theme.id);
+    if (!write('previewEntryTheme', {id:theme.id, revision:crypto.randomUUID()})) return;
+    markTheme(theme);
+    applyTheme();
   });
   $('previewEntryThemes').hidden = false;
 }

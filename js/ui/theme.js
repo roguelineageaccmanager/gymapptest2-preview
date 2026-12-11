@@ -1,14 +1,26 @@
-import { THEME_SETS } from '../domain/appearance.js';
+import { applyAppearance, THEME_SETS } from '../domain/appearance.js';
 // Applies the chosen theme (Settings → Appearance) to the page.
-import { state } from '../state.js';
-import { listen, emit, read, write } from '../core/store.js';
+import { saveSettings, state } from '../state.js';
+import { listen, emit, previewDemoProfile, read, readPreviewEntryTheme, write } from '../core/store.js';
 import { sanitizeTheme, resolveBase, themeColors, inkFor } from '../domain/theme.js';
 import { navOpacity } from '../domain/settings.js';
 
 const light = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: light)') : null;
+const graphite = THEME_SETS.find(p => p.id === 'graphite');
+export function previewEntryPalette() {
+  const choice = readPreviewEntryTheme();
+  return THEME_SETS.find(p => p.id === choice?.id) || graphite;
+}
+
+function activeAppearance() {
+  if (!previewDemoProfile && document.documentElement.hasAttribute('data-account-required')) {
+    return previewEntryPalette().appearance;
+  }
+  return state.settings;
+}
 
 /** The theme as shown now: { base, accent, ink, soft, adjusted } plus the stored choice. */
-export function currentTheme(settings = state.settings) {
+export function currentTheme(settings = activeAppearance()) {
   const theme = sanitizeTheme(settings.theme);
   const base = resolveBase(theme.base, !!light?.matches);
   return { ...theme, shown: base, ...themeColors(theme, base) };
@@ -16,13 +28,12 @@ export function currentTheme(settings = state.settings) {
 
 export const usesGlassSurfaces = settings => settings.glassSurfaces ?? (settings.wallpaperGlass === true);
 
-export function applyTheme(appearance = state.settings) {
+export function applyTheme(appearance = activeAppearance()) {
   const t = currentTheme(appearance);
   // Baseline surfaces follow Graphite. Dependent controls must keep their CSS
   // fallbacks so custom button/selected colors also reach badges, nav and previews.
-  const graphite = THEME_SETS.find(p => p.id === 'graphite').appearance;
   const defaults = t.preset === 'graphite' && t.shown === 'dark'
-    ? Object.fromEntries(['backgroundColor','surfaceColor','textColor','borderColor','bodyColor','buttonColor'].map(key => [key,graphite[key]])) : {};
+    ? Object.fromEntries(['backgroundColor','surfaceColor','textColor','borderColor','bodyColor','buttonColor'].map(key => [key,graphite.appearance[key]])) : {};
   const settings = { ...defaults, ...appearance };
   for (const [fill, ink] of [['selectedColor','selectedTextColor'],['navColor','navTextColor'],['buttonColor','buttonTextColor']]) {
     if (appearance[fill] && !appearance[ink]) delete settings[ink];
@@ -129,6 +140,15 @@ export function setVisualEffects(enabled) {
 
 /** Follows the phone's dark/light setting while "Match phone" is chosen. */
 export function initTheme() {
+  const choice = previewDemoProfile && readPreviewEntryTheme();
+  const appliedKey = 'previewAppliedEntryTheme';
+  const preset = choice && THEME_SETS.find(p => p.id === choice.id);
+  if (preset && choice.revision && choice.revision !== read(appliedKey, null)) {
+    if (applyAppearance(state.settings, preset.appearance)) {
+      saveSettings();
+      write(appliedKey, choice.revision);
+    }
+  }
   applyTheme();
   if (fullVisualEffects()) applyVisualEffects(true);
   light?.addEventListener?.('change', () => { if (sanitizeTheme(state.settings.theme).base === 'system') { applyTheme(); emit('gym:theme-changed'); } });
