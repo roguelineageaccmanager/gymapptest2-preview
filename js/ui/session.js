@@ -846,12 +846,16 @@ function readClock(el) {
 function paintClock(el) {
   const clock = readClock(el);
   const seconds = Math.floor(timerElapsed(clock)/1000);
-  el.querySelector('output').textContent = fmtClock(seconds);
+  const display = el.querySelector('output'), time = fmtClock(seconds);
+  if (display.textContent !== time) display.textContent = time;
   const toggle = el.querySelector('[data-clock-toggle]'), reset = el.querySelector('[data-clock-reset]');
-  toggle.textContent = clock.since ? 'Pause' : clock.elapsed ? 'Resume' : 'Start';
+  const action = clock.since ? 'Pause' : clock.elapsed ? 'Resume' : 'Start';
+  if (toggle.textContent !== action) toggle.textContent = action;
   const done = el.closest('tr').querySelector('.d').checked;
-  toggle.disabled = reset.disabled = done;
-  reset.hidden = !clock.since && !clock.elapsed;
+  if (toggle.disabled !== done) toggle.disabled = done;
+  if (reset.disabled !== done) reset.disabled = done;
+  const hideReset = !clock.since && !clock.elapsed;
+  if (reset.hidden !== hideReset) reset.hidden = hideReset;
   if (clock.since && !clock.cued && +el.dataset.goal > 0 && seconds >= +el.dataset.goal) {
     el.dataset.cued = '1';
     if (!document.hidden) { haptic(100); playRestSound(); }

@@ -1,12 +1,12 @@
 import {packageCanvas,scanPackage} from './package-scan.js';
 import {labelColumns,parseLabel} from '../domain/food-label.js';
 import { libraryFields, mountLibrary } from './food-library.js';
-import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey } from '../domain/food-diary.js';
+import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons } from './icons.js';
 import { switchSectionTab, animateViewArrival } from '../core/router.js';
 import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
-import { read, write, listen, previewStorageEventKey } from '../core/store.js';
+import { read, readText, write, listen, previewStorageEventKey } from '../core/store.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
 import { account, retryFoodBackup } from '../cloud/sync.js';
 import { foodBackupStatus, hasDeferredGuestFood, setGuestFoodDecision } from '../cloud/food-diary.js';
@@ -21,7 +21,17 @@ const meals = ['Breakfast','Lunch','Dinner','Snacks'];
 const nutrients = [['kcal','Energy','kcal'],['protein','Protein','g'],['carbs','Carbs','g'],['fat','Fat','g']];
 let selected, owner;
 const key = () => 'dietDiary:' + (account.user?.id || 'guest');
-const diary = () => read(key(),[]);
+let diaryKey, diarySource, diaryRows = [];
+function diary() {
+  const activeKey = key(), source = readText(activeKey);
+  if (activeKey !== diaryKey || source !== diarySource) {
+    diaryKey = activeKey;
+    diarySource = source;
+    try { diaryRows = JSON.parse(source) || []; } catch { diaryRows = []; }
+    if (!Array.isArray(diaryRows)) diaryRows = [];
+  }
+  return diaryRows;
+}
 /** Food logged on a day (for the calendar). */
 export const foodOn = date => diary().filter(row=>row.date===date);
 /** Every day that has food logged. */
@@ -330,23 +340,29 @@ const field = (name,label,value,attributes) => html`<label class="field"><span>$
   <input class="input" name="${name}" value="${value}" ${attributes}></label>`;
 
 function foodFields(row={}, removable=false, compact=false) {
+  const measured = row.gramsPerServing || row.mlPerServing;
+  const measure = row.mlPerServing ? 'ml' : row.gramsPerServing ? 'g' : '';
+  const basis = measure ? `per ${measured} ${measure}` : 'per serving';
+  const chooseBasis = !compact && (!measured || measured===100) && !['Open Food Facts','BLS 4.0'].includes(row.source);
+  const portions = row.portions === '' ? '' : Math.round((row.portions ?? 1)*(measured || 1)*1e6)/1e6;
+  const sizes = [['One item',row.itemAmount],['Pack',row.packAmount],['Serving',row.servingAmount],['Drained pack',row.drainedAmount]]
+    .filter(([,n])=>Number.isFinite(n)&&n>0);
   return html`<fieldset class="diet-food-fields${compact ? ' diet-food-card' : ''}" data-grams="${row.gramsPerServing || ''}" data-ml="${row.mlPerServing || ''}"><legend>Food</legend>
     ${field('food','Name',row.name || '',html`required maxlength="100" placeholder="e.g. oats"`)}
-    ${field('portions',row.gramsPerServing ? 'Amount (g)' : row.mlPerServing ? 'Amount (ml)' : 'Servings',row.portions === '' ? '' : (row.portions ?? 1)*(row.gramsPerServing || row.mlPerServing || 1),html`type="number" step="any" min="0.01" max="100000" required`)}
-    ${[['Serving',row.servingAmount],['Pack',row.packAmount],['Drained pack',row.drainedAmount]].filter(([,n])=>Number.isFinite(n)&&n>0).map(([label,n])=>html`<button type="button" class="link-btn" data-food-amount="${n}">${label} · ${n} ${row.mlPerServing?'ml':'g'}</button>`)}
-    ${compact ? html`<p class="diet-row-total" data-row-total aria-live="polite"></p>` : ''}
-    ${compact ? html`<details class="diet-values"><summary>Values ${row.gramsPerServing?'per 100 g':row.mlPerServing?'per 100 ml':'per serving'}${icons.chevron}</summary>` : ''}
-    <div class="diet-nutrients"><p class="diet-nutrients-basis" aria-hidden="true">${row.gramsPerServing?'Per 100 g':row.mlPerServing?'Per 100 ml':'Per serving'}</p>${nutrients.map(([key,label,unit])=>{
-      // Short visible label; the full one ("Energy per serving (kcal)") is still what screen readers hear.
-      const basis=row.gramsPerServing?' per 100 g':row.mlPerServing?' per 100 ml':' per serving';
-      return html`<label class="field"><span>${label}<span class="sr-only">${basis}</span> (${unit})</span>
-  <input class="input" name="${key}" value="${row[key] ?? ''}" type="number" step="any" min="0" max="10000" inputmode="decimal" placeholder="${key === 'kcal' ? '0' : 'Optional'}"></label>`;
-    })}</div>${compact ? html`</details>` : ''}
+    ${field('portions',measure ? `Amount (${measure})` : 'Servings',portions,html`type="number" inputmode="decimal" step="any" min="0.01" max="100000" required`)}
+    ${sizes.length && measure ? html`<div class="food-amounts" data-amount-unit="${measure}">${sizes.map(([label,n])=>html`<button type="button" class="btn btn-soft btn-sm" data-food-amount="${n}">${label} · ${n} ${measure}</button>`)}</div>` : ''}
+    ${chooseBasis ? html`<label class="field diet-basis-field"><span>Nutrition values</span><select class="input" name="foodBasis">
+      ${[['','Per serving'],['g','Per 100 g'],['ml','Per 100 ml']].map(([value,label])=>html`<option value="${value}"${value===measure ? html` selected` : ''}>${label}</option>`)}
+    </select></label>` : ''}
+    ${compact ? html`<details class="diet-values"><summary>Values ${basis}${icons.chevron}</summary>` : ''}
+    <div class="diet-nutrients">${!chooseBasis && !compact ? html`<p class="diet-nutrients-basis" aria-hidden="true">${basis[0].toUpperCase()+basis.slice(1)}</p>` : ''}
+      ${nutrients.map(([key,label,unit])=>html`<label class="field"><span>${label}<span class="sr-only" data-nutrient-basis> ${basis}</span> (${unit})</span>
+  <input class="input" name="${key}" value="${row[key] ?? ''}" type="number" step="any" min="0" max="10000" inputmode="decimal" placeholder="${key === 'kcal' ? '0' : 'Optional'}"></label>`)}</div>${compact ? html`</details>` : ''}
+    <p class="diet-row-total" data-row-total aria-live="polite"></p>
     ${removable ? html`<button type="button" class="link-btn" data-remove-food>Remove food</button>` : ''}</fieldset>`;
 }
 
-// Live totals for the AI sheets: each food's kcal and protein for the amount typed,
-// and the whole meal at the top. Updated as amounts or values change.
+// Update the totals as quantities or nutrients change.
 function updateFoodTotals(sheet){
   let kcal=0, protein=0, count=0;
   for(const group of sheet.querySelectorAll('fieldset.diet-food-fields')){
@@ -355,7 +371,10 @@ function updateFoodTotals(sheet){
     const rowKcal=(value('kcal')||0)*factor, rowProtein=(value('protein')||0)*factor;
     kcal+=rowKcal; protein+=rowProtein; count++;
     const line=group.querySelector('[data-row-total]');
-    if(line)line.textContent='≈ '+kcalText(rowKcal)+' kcal'+(rowProtein?' · '+gramText(rowProtein)+' g protein':'');
+    if(line) {
+      const label = Number.isFinite(value('kcal')) ? kcalText(rowKcal)+' kcal for this amount'+(rowProtein?' · '+gramText(rowProtein)+' g protein':'') : '';
+      if (line.textContent !== label) line.textContent=label;
+    }
   }
   const total=sheet.querySelector('[data-food-total]');
   if(total){total.hidden=!count;total.querySelector('b').textContent=kcalText(kcal)+' kcal';total.querySelector('small').textContent=(protein?gramText(protein)+' g protein · ':'')+count+(count===1?' food':' foods');}
@@ -389,11 +408,14 @@ async function chooseFoodMethodOnce(meal) {
     ['manual','Create food',icons.edit],
   ];
   // One tap logs the same food and amount again: this meal's usual foods first, then the rest.
-  const seen=new Set(), quick=[];
-  for(const row of [...diary()].reverse().sort((a,b)=>(b.meal===meal)-(a.meal===meal))){
-    if(seen.has(row.name.toLowerCase()))continue;
-    seen.add(row.name.toLowerCase());quick.push(row);
-    if(quick.length===5)break;
+  const seen=new Set(), quick=[], entries=diary();
+  for(const sameMeal of [true,false]){
+    for(let i=entries.length-1;i>=0 && quick.length<5;i--){
+      const row=entries[i], name=row.name.toLowerCase();
+      if((row.meal===meal)!==sameMeal || seen.has(name))continue;
+      seen.add(name);
+      quick.push(row);
+    }
   }
   const ai=foodVisionStatus(), favoriteCount=favorites().length;
   const unavailable={disabled:'Gemini is unavailable in this build.', offline:'Go online to talk with Gemini.',
@@ -644,8 +666,27 @@ export async function editFood(meal, existing, mode='manual') {
     <p class="form-error" aria-live="polite"></p>`,
     onMount(sheet, close) {
       const field = name=>sheet.querySelector('[name="'+name+'"]'), list=sheet.querySelector('[data-food-list]');
-      on(sheet,'click','[data-food-amount]',(_,btn)=>{btn.closest('fieldset').querySelector('[name=portions]').value=btn.dataset.foodAmount;updateFoodTotals(sheet);});
-      sheet.addEventListener('input',()=>updateFoodTotals(sheet));
+      on(sheet,'click','[data-food-amount]',(_,btn)=>{
+        const amount = btn.closest('fieldset').querySelector('[name=portions]');
+        amount.value=btn.dataset.foodAmount;
+        amount.dispatchEvent(new Event('input',{bubbles:true}));
+      });
+      on(sheet,'change','[name=foodBasis]',(_,control)=>{
+        const group=control.closest('fieldset'), unit=control.value, amount=group.querySelector('[name=portions]');
+        const basis=unit ? 'per 100 '+unit : 'per serving';
+        group.dataset.grams=unit==='g' ? '100' : '';
+        group.dataset.ml=unit==='ml' ? '100' : '';
+        amount.closest('label').querySelector('span').textContent=unit ? 'Amount ('+unit+')' : 'Servings';
+        if (!amount.dataset.entered) amount.value=unit ? 100 : 1;
+        group.querySelectorAll('[data-nutrient-basis]').forEach(label=>{label.textContent=' '+basis;});
+        const sizes=group.querySelector('[data-amount-unit]');
+        if(sizes) sizes.hidden=sizes.dataset.amountUnit!==unit;
+        updateFoodTotals(sheet);
+      });
+      sheet.addEventListener('input',({target})=>{
+        if(target.name==='portions') target.dataset.entered='true';
+        if(target.matches('input[type=number]') && target.closest('.diet-food-fields')) updateFoodTotals(sheet);
+      });
       sheet.addEventListener('click',event=>{if(event.target.closest('[data-remove-food],[data-extra-food],[data-add-oil],[data-add-sauce]'))setTimeout(()=>updateFoodTotals(sheet));});
       function selectFood(row) {
         if(picking){
@@ -656,19 +697,29 @@ export async function editFood(meal, existing, mode='manual') {
         }
         replaceContent(list,foodFields(row));
         list.querySelector('fieldset').foodSnapshot = row;
+        updateFoodTotals(sheet);
       }
       if(picking){
         sheet.querySelector('[data-save-favorite]').closest('label').hidden=true;
         sheet.querySelector('button[type=submit]').hidden=true;
       }
-      const savedForCode=code=>[...favorites()].reverse().find(r=>r.gtin===code)||diary().slice().reverse().find(r=>r.gtin===code);
+      const savedForCode=code=>favorites().findLast(r=>r.gtin===code)||diary().findLast(r=>r.gtin===code);
       mountLibrary(sheet,selectFood,()=>key()===accountKey && sheet.isConnected && !sheet.closest('.sheet-backdrop')?.inert,{
-        saved:code=>{const row=savedForCode(code);return row&&{...row,id:undefined,date:undefined,meal:undefined};},
-        missing(code,name){
+        saved:code=>{
+          const row=savedForCode(code);
+          if(!row)return null;
+          const size=row.itemAmount || row.packAmount, base=row.mlPerServing || row.gramsPerServing;
+          const portions=row.source==='Open Food Facts' && size && base ? size/base : row.portions;
+          return {...row,id:undefined,date:undefined,meal:undefined,portions};
+        },
+        missing(code,name,partial){
           // New product: the barcode goes with the food, and saving it makes the next scan instant.
           const product = {gtin:code,sourceId:'own:'+code,source:'Own entry'};
           const group = list.querySelector('fieldset');
-          if (group) {
+          const size=partial && productAmount(partial);
+          if (size && (size.packAmount || size.servingAmount) && (!group || !group.querySelector('[name=kcal]').value && !group.querySelector('[name=portions]').dataset.entered)) {
+            selectFood({name:group?.querySelector('[name=food]').value || name,...product,...size});
+          } else if (group) {
             group.foodSnapshot = {...group.foodSnapshot,...product};
             const input = group.querySelector('[name=food]');
             if (!input.value.trim() && name) input.value = name;
@@ -689,6 +740,7 @@ export async function editFood(meal, existing, mode='manual') {
           list.querySelector('[name=food]')?.focus({preventScroll:true});
         },
       });
+      updateFoodTotals(sheet);
       let scanNumber=0, packageFile, firstCorner, crop, turns=0, cropping=false;
       const preview=sheet.querySelector('[data-package-preview]'), status=sheet.querySelector('[data-package-status]');
       let recognition;
@@ -910,9 +962,15 @@ export async function editFood(meal, existing, mode='manual') {
         if(![...group.querySelectorAll('input')].every(input=>input.reportValidity()))return;
         const name=field('food').value.trim();
         if(!name){field('food').focus();return;}
-        const row={...(existing || group.foodSnapshot),schemaVersion:2,id:existing?.id || newSessionId(),date,meal,name,portions:field('portions').valueAsNumber/(Number(group.dataset.grams || group.dataset.ml)||1)};
-        if (group.dataset.grams === '100') row.gramsPerServing=100;
-        if (group.dataset.ml === '100') row.mlPerServing=100;
+        const original=group.foodSnapshot || existing || {}, base=Number(group.dataset.grams || group.dataset.ml)||1;
+        const row={...original,schemaVersion:2,id:existing?.id || newSessionId(),date,meal,name,portions:field('portions').valueAsNumber/base};
+        const changedUnit = Boolean(original.gramsPerServing)!==Boolean(group.dataset.grams)
+          || Boolean(original.mlPerServing)!==Boolean(group.dataset.ml);
+        delete row.gramsPerServing;
+        delete row.mlPerServing;
+        if (group.dataset.grams) row.gramsPerServing=base;
+        if (group.dataset.ml) row.mlPerServing=base;
+        if(changedUnit) for(const key of ['basis','packAmount','itemAmount','servingAmount','drainedAmount']) delete row[key];
         for(const [key] of nutrients)row[key]=field(key).value === '' ? null : field(key).valueAsNumber;
         if(row.kcal == null){sheet.querySelector('.form-error').textContent='Enter calories.';return;}
         rows.push(row);

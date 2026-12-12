@@ -45,8 +45,6 @@ html[data-glass-surfaces] #accountGate .account-entry { background: var(--glass-
   border-radius: 999px; background: var(--page-bg); box-shadow: none; }
 #accountGate .app-section-tabs button { border-radius: inherit; font-size: 13px; }
 #accountGate .app-section-tabs button[aria-selected="true"] { color: var(--text); background: var(--surface-2); box-shadow: none; }
-#accountGate .account-entry .input { border-color: var(--line) !important; }
-#accountGate .account-entry .input:focus { border-color: var(--accent) !important; }
 #accountGate .account-entry .form-error { color: var(--danger); }
 #accountGate .account-entry-links { gap: 2px 6px; justify-content: center; }
 #accountGate .account-entry-links .link-btn { padding-inline: 5px; min-height: 44px; color: var(--accent-text); font-size: 12px; }

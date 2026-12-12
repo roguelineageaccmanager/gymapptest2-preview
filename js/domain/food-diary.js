@@ -88,14 +88,45 @@ export function normalizeGTIN(value) {
   return sum % 10 === 0 ? code : null;
 }
 
+function measureAmount(value, unit) {
+  const units = {g:['g',1],kg:['g',1000],ml:['ml',1],cl:['ml',10],dl:['ml',100],l:['ml',1000]};
+  const measure = units[String(unit ?? '').trim().toLowerCase()];
+  const amount = Number(String(value ?? '').replace(',','.')) * measure?.[1];
+  return Number.isFinite(amount) && amount > 0 && amount <= 100000 ? {unit:measure[0],amount} : null;
+}
+
+// The API's normalized pack quantity is preferred. The label also tells us
+// the size of one item in a multipack, or the size when normalization is absent.
+export function productAmount(product = {}) {
+  const raw = String(product.quantity || '').trim().match(/^(?:(\d+)\s*[x×]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|cl|dl|l)\s*[e℮]?$/i);
+  const item = raw && measureAmount(raw[2],raw[3]);
+  const count = Number(raw?.[1]) || 1;
+  const pack = measureAmount(product.product_quantity,product.product_quantity_unit)
+    || (item && measureAmount(item.amount*count,item.unit));
+  const serving = measureAmount(product.serving_quantity,product.serving_quantity_unit);
+  const drained = measureAmount(product.drained_weight,product.drained_weight_unit);
+  const declaredBasis = product.nutrition_data_per || '';
+  const unit = /100\s*ml/i.test(declaredBasis) ? 'ml' : /100\s+g\b/i.test(declaredBasis) ? 'g' : (pack || serving)?.unit || 'g';
+  return {
+    ...(unit === 'ml' ? {mlPerServing:100} : {gramsPerServing:100}),
+    ...(pack?.unit === unit ? {packAmount:pack.amount} : {}),
+    ...(item?.unit === unit && count > 1 ? {itemAmount:item.amount} : {}),
+    ...(serving?.unit === unit ? {servingAmount:serving.amount} : {}),
+    ...(drained?.unit === unit ? {drainedAmount:drained.amount} : {}),
+    portions:(item?.unit === unit && count > 1 ? item.amount
+      : pack?.unit === unit ? pack.amount : serving?.unit === unit ? serving.amount : 100)/100,
+  };
+}
+
 export function labelProduct(product, code) {
   const label = product.nutriments || {};
   const name = product.product_name_de || product.product_name || product.product_name_en;
   const kcalFromKj = Number.isFinite(label['energy-kj_100g']) && label['energy-kj_100g'] > 0 ? label['energy-kj_100g'] / 4.184 : null;
   if (!name || !Number.isFinite(label['energy-kcal_100g']) && kcalFromKj == null) throw Error('Incomplete product. Enter its label values.');
-  const perMl = /100\s*ml/i.test(product.nutrition_data_per || '');
+  const size = productAmount(product);
+  const perMl = Boolean(size.mlPerServing);
   const food = {name:name.slice(0,100), sourceId:'off:'+code, source:'Open Food Facts', updated:product.last_modified_t,
-    portions:1, ...(perMl ? {mlPerServing:100} : {gramsPerServing:100})};
+    ...size};
   for (const [k, field] of [['kcal','energy-kcal'],['protein','proteins'],['carbs','carbohydrates'],['fat','fat']]) {
     const value = label[field+'_100g'];
     food[k] = Number.isFinite(value) && value >= 0 ? value : null;
@@ -119,13 +150,6 @@ export function labelProduct(product, code) {
   for(const [key,field] of [['kJ','energy-kj'],['fiber','fiber'],['sugar','sugars'],['saltGrams','salt'],['sodiumGrams','sodium']]){
     const value=label[field+'_100g'];
     if(Number.isFinite(value)&&value>=0)food[key]=value;
-  }
-  for(const [key,quantity,unit] of [
-    ['packAmount',product.product_quantity,product.product_quantity_unit],
-    ['servingAmount',product.serving_quantity,product.serving_quantity_unit],
-    ['drainedAmount',product.drained_weight,product.drained_weight_unit],
-  ]){
-    if(unit===(perMl?'ml':'g')&&Number.isFinite(Number(quantity))&&Number(quantity)>0)food[key]=Number(quantity);
   }
   return food;
 }

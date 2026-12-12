@@ -16,8 +16,9 @@ export function mountLibrary(sheet, select, valid, {saved, missing} = {}) {
   const input = sheet.querySelector('[data-food-query]');
   if (!input) return;
   const hits = sheet.querySelector('[data-food-hits]'), status = sheet.querySelector('[data-food-source]');
-  let found = [], generation = 0;
-  input.oninput = async () => {
+  let found = [], generation = 0, searchTimer;
+  input.oninput = () => {
+    clearTimeout(searchTimer);
     const current = ++generation, query = input.value.trim().toLowerCase();
     render(hits,html``); status.textContent = ''; found = [];
     if (!query) return;
@@ -26,15 +27,24 @@ export function mountLibrary(sheet, select, valid, {saved, missing} = {}) {
       else status.textContent = 'Enter a complete EAN or UPC.';
       return;
     }
+    if (query.length < 2) return;
+    searchTimer = setTimeout(()=>searchFoods(query,current),120);
+  };
+  async function searchFoods(query,current) {
+    if (!valid() || generation !== current) return;
     try {
-      catalog ||= fetch(new URL('../../vendor/bls-foods.json',import.meta.url)).then(r => {if (!r.ok) throw Error(); return r.json();}).catch(error=>{catalog=null;throw error;});
+      catalog ||= fetch(new URL('../../vendor/bls-foods.json',import.meta.url))
+        .then(r => {if (!r.ok) throw Error(); return r.json();})
+        .then(rows => rows.map(row=>{
+          const names=[row[1],row[2]].map(name=>name.toLowerCase());
+          return {row,names,words:names.flatMap(name=>name.split(/[^\p{L}\p{N}]+/u))};
+        }))
+        .catch(error=>{catalog=null;throw error;});
       const rows = await catalog;
       if (!valid() || generation !== current) return;
       const terms = query.split(/\s+/).map(t=>synonyms[t] || t);
       const ranked=[];
-      for(const row of rows){
-        const names=[row[1],row[2]].map(name=>name.toLowerCase());
-        const words=names.flatMap(name=>name.split(/[^\p{L}\p{N}]+/u));
+      for(const {row,names,words} of rows){
         if(!terms.every(term=>words.some(word=>word.startsWith(term)) || term.length>=3 && names.some(name=>name.includes(term))))continue;
         const score=Math.max(...names.map(name=>name===query?5:name.startsWith(query)?4:0),
           terms.every(term=>words.includes(term))?3:terms.every(term=>words.some(word=>word.startsWith(term)))?2:1);
@@ -45,7 +55,7 @@ export function mountLibrary(sheet, select, valid, {saved, missing} = {}) {
       render(hits,html`${top.map(({row:[,de,en,kcal],english},i)=>html`<button type="button" class="row row-btn" data-food-hit="${i}"><span class="row-main"><b>${english?en:de}</b><small>${english?de:en}</small></span>${typeof kcal==='number'?html`<span class="food-hit-kcal">${Math.round(kcal)}<small>kcal/100 g</small></span>`:''}</button>`)}`);
       status.textContent = found.length ? 'BLS 4.0 · Max Rubner-Institut · CC BY 4.0 · per 100 g' : 'No match. Enter the food below.';
     } catch { if (valid() && current === generation) status.textContent = 'Food catalogue unavailable. Enter the food below.'; }
-  };
+  }
   // Enter in the search box looks the barcode up (or does nothing) instead of submitting the half-filled form.
   input.onkeydown = event => {
     if (event.key !== 'Enter') return;
@@ -62,11 +72,16 @@ export function mountLibrary(sheet, select, valid, {saved, missing} = {}) {
     const code = normalizeGTIN(input.value), current=++generation;
     if (!code) return;
     const own=saved?.(code);
-    if (own) { select(own); render(hits,html``); status.textContent='Your saved food for this barcode.'; return; }
+    const showSaved = message=>{ select(own); render(hits,html``); status.textContent=message; };
+    if (own && own.source!=='Open Food Facts') { showSaved('Your saved food for this barcode.'); return; }
+    if (own?.packAmount) {
+      showSaved('Saved product · check the amount against the pack.');
+      return;
+    }
     status.textContent='Looking up product…';
     let reached=false;
     try {
-      const url='https://world.openfoodfacts.org/api/v3/product/'+code+'.json?fields=product_name,product_name_de,product_name_en,nutriments,nutrition_data_per,last_modified_t,brands,countries_tags,product_quantity,product_quantity_unit,serving_quantity,serving_quantity_unit,drained_weight,drained_weight_unit';
+      const url='https://world.openfoodfacts.org/api/v3/product/'+code+'.json?fields=product_name,product_name_de,product_name_en,nutriments,nutrition_data_per,last_modified_t,brands,countries_tags,quantity,product_quantity,product_quantity_unit,serving_quantity,serving_quantity_unit,drained_weight,drained_weight_unit';
       const response=await fetch(url,{signal:AbortSignal.timeout(8000),credentials:'omit'});
       reached=true;
       // Open Food Facts answers an unknown product with 404.
@@ -80,10 +95,11 @@ export function mountLibrary(sheet, select, valid, {saved, missing} = {}) {
       if (valid() && current===generation) {select(row);render(hits,html``);status.textContent=(row.kcalCorrected!=null?'Calories corrected from '+row.kcalCorrected+' to '+row.kcal+' kcal: the database entry didn’t match its own kJ value. ':'')+'Open Food Facts · ODbL · check against the pack.';}
     } catch(error) {
       if(!valid() || current!==generation)return;
+      if(own) { showSaved('Saved product · enter the amount from the pack.'); return; }
       if(error.missing){
         const name=error.partial?.product_name_de||error.partial?.product_name||'';
         status.textContent=(error.partial?'Barcode '+code+' found, but without nutrition values.':'Barcode '+code+' read, but this product isn’t in Open Food Facts yet.')+' Scan its nutrition label or enter the values. It’s saved for next time.';
-        missing?.(code,name);
+        missing?.(code,name,error.partial);
         return;
       }
       status.textContent=reached||error.message.startsWith('Too many')?error.message:'No connection to the product database. Check your internet and try again, or enter the values below.';

@@ -11,6 +11,7 @@ Follow this recipe when building or changing a screen. Start from the shared com
 | Text action | `.link-btn` or `.btn.btn-ghost` | Clear background and a visible focus ring |
 | Section switcher | `.app-section-tabs` with the app's tab behavior | Shared track. Only the active tab gets a fill |
 | Tappable data row | `.row.row-btn` and `.row-main` | Flat inside the parent. Align values and chevrons to the end |
+| Text, number and select fields | `.input` or the compact workout set field | Shared `--form-fill` and `--form-edge` from the saved input color. Keep the fill in Clear themes so editable fields stay recognizable |
 | Dialog | `openSheet()` in `js/ui/sheet.js` | Shared surface, scrolling content, and fixed header and action areas |
 
 Use the shared palette from `js/ui/theme.js` for the whole screen and its dialogs. Keep `--text` for primary labels and `--muted` for supporting text. Use semantic color sparingly for ranks, progress, and errors. Set button styles by explicit component class. Broad rules targeting native `button` elements can put button fills on tabs, links and list rows.

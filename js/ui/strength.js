@@ -22,7 +22,7 @@ import { rankUps } from '../domain/stats-insights.js';
 
 let rankObserver;
 const observedRanks = new Set();
-const rankMotionTargets = '.strength-hero, .muscle-rank-card summary, .rank-ladder > div, .rank-emblem:not([data-rank-mark="unranked"])';
+const rankMotionTargets = '.strength-hero, .rank-ladder .current, .rank-emblem.large:not([data-rank-mark="unranked"])';
 export function paintStrength(root, { animate = true } = {}) {
   if (animate && typeof IntersectionObserver !== 'undefined') {
     rankObserver ||= new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('rank-in-view',entry.isIntersecting)));

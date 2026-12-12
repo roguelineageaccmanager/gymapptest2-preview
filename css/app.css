@@ -229,8 +229,13 @@ h1 { font: 800 32px/1.05 var(--display); letter-spacing: -0.02em; }
 .field > span, .field legend { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; padding: 0; }
 .field.compact { margin-bottom: 0; }
 .field.compact > span { font-size: 11px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
-.input { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: var(--r-md); background: var(--field-bg, var(--surface-2)); border: 1px solid var(--line-strong); color: var(--text); font-size: 16px; }
+:root {
+  --form-fill: var(--field-bg, color-mix(in srgb, var(--text) 6%, var(--page-bg, var(--bg))));
+  --form-edge: color-mix(in srgb, var(--text) 23%, transparent);
+}
+.input { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: var(--r-md); background: var(--form-fill); border: 1px solid var(--form-edge); color: var(--text); font-size: 16px; }
 .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.input::placeholder { color: var(--muted); opacity: .8; }
 textarea.input { resize: vertical; min-height: 64px; }
 .choice-trigger { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; cursor: pointer; }
 .choice-trigger > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -814,9 +819,10 @@ button.up-row { border-radius: var(--r-md); }
   pointer-events: none;
 }
 .sets input[type=number] { width: 100%; min-height: 50px; padding: 0 4px; border-radius: 12px; border: 1px solid transparent; background: transparent; text-align: center; font: 800 18px var(--display); font-variant-numeric: tabular-nums; color: var(--text); appearance: textfield; -moz-appearance: textfield; }
+.sets input[type=number]:not([readonly],:disabled) { background: var(--form-fill); border-color: var(--form-edge); }
 .sets input::-webkit-inner-spin-button, .sets input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .sets input::placeholder { font: 400 13px var(--font); color: var(--muted); }
-.sets input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.sets input:not([readonly]):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .set-row.done input[type=number] { color: var(--muted); }
 .check { display: inline-grid; place-items: center; width: 50px; height: 50px; cursor: pointer; position: relative; }
 .check input { position: absolute; inset: 0; z-index: 1; opacity: 0; margin: 0; cursor: pointer; }
@@ -1021,8 +1027,7 @@ html[data-account-required] #accountGate { display: grid; }
 .account-entry .segmented { margin-bottom: 15px; }
 .account-entry #authPanel { display: grid; gap: 12px; }
 .account-entry .field { margin: 0; }
-.account-entry .input { min-height: 46px; border: 1px solid var(--line) !important; }
-.account-entry .input:focus { border-color: var(--accent) !important; }
+.account-entry .input { min-height: 46px; }
 .account-entry .form-error:empty { display: none; }
 .account-entry .btn-primary { min-height: 48px; background-color: var(--selected-bg, var(--accent)) !important; color: var(--selected-ink, var(--accent-ink)); }
 .account-entry-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; }
@@ -1528,7 +1533,7 @@ html[data-theme="light"] :is(.rank-guide b, .rank-ladder b, .muscle-rank-name st
 /* A composited sheen avoids repainting every card's full gradient each frame. */
 .strength-hero, .muscle-rank-card summary, .rank-ladder > div { position:relative; isolation:isolate; overflow:hidden; }
 @media(prefers-reduced-motion:no-preference) {
- .strength-hero::before, .rank-ladder > div::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--rank-color) 12%,transparent) 50%,transparent 85%); animation:rank-gradient-flow 7s ease-in-out infinite alternate; animation-play-state:paused; }
+ .strength-hero::before, .rank-ladder .current::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--rank-color) 12%,transparent) 50%,transparent 85%); animation:rank-gradient-flow 7s ease-in-out infinite alternate; animation-play-state:paused; }
  .rank-in-view::before { animation-play-state:running !important; }
 }
 @keyframes rank-gradient-flow { from { transform:translate3d(-85%,0,0); } to { transform:translate3d(85%,0,0); } }
@@ -1702,7 +1707,7 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); 
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .rank-emblem:not([data-rank-mark="unranked"])::after {
+  .rank-emblem.large:not([data-rank-mark="unranked"])::after {
     background: linear-gradient(122deg, transparent 42%, color-mix(in srgb, var(--rank-color) 25%, white) 50%, transparent 58%) 100% 50% / 250% 100%;
     animation: rank-emblem-glint 2.8s linear infinite both paused;
   }
@@ -1822,7 +1827,7 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); 
 .exercise-library-controls { display: grid; gap: 8px; margin-bottom: 12px; }
 .exercise-library-search { position: relative; }
 .exercise-library-search > svg { position: absolute; inset: 50% auto auto 13px; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; fill: none; stroke: currentColor; stroke-width: 2; }
-.exercise-library-search .input { min-height: 48px; padding-inline: 40px 42px; border: 1px solid color-mix(in srgb, var(--text) 20%, transparent); border-radius: 12px; font-size: 15px; }
+.exercise-library-search .input { min-height: 48px; padding-inline: 40px 42px; border-radius: 12px; font-size: 16px; }
 .exercise-library-search .input:placeholder-shown { padding-inline-end: 10px; }
 .exercise-library-search .input::-webkit-search-cancel-button { display: none; }
 .exercise-library-search .input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -1907,7 +1912,7 @@ html:root[data-keep-outlines] .exercise-library-row:not(:focus-visible) { outlin
   :root[data-glass-surfaces] :is(.btn:not(.btn-ghost), .icon-btn, .choice-option, .chip, .theme-tile) {
     background-image: var(--glass-sheen);
   }
-  :root[data-glass-surfaces] :is(.input, .stepper) {
+  :root[data-glass-surfaces] .stepper {
     background-color: color-mix(in srgb, var(--field-bg, var(--surface-2)) 83%, transparent);
     background-image: var(--glass-sheen);
   }
@@ -2001,7 +2006,7 @@ html[data-wallpaper], html[data-wallpaper] :is(#loadingScreen,.session), html[da
 .workout-progress { width: 100%; grid-column: 1 / -1; }
 
 .workout-progress .progress { width: 100%; border-radius: 999px; overflow: hidden; }
-:root[data-no-backgrounds] :is(.card,.toast,.notice,.input,.stepper,.rest-bar,.section-tabs,.segmented,.muscle-rank-card,.muscle-rank-body,.strength-hero,.leaderboard-row,.ex-edit,.ex-card,.progress-post,.appearance-preview,.preview-card,.theme-tile,.routine,.session-warmups,.list,.active-btn,button:not(.nav-btn,[aria-checked=true],[aria-pressed=true],[aria-selected=true],.active,.logged,.trained),.btn,.cal-cell:not(.logged),.streak) {
+:root[data-no-backgrounds] :is(.card,.toast,.notice,.stepper,.rest-bar,.section-tabs,.segmented,.muscle-rank-card,.muscle-rank-body,.strength-hero,.leaderboard-row,.ex-edit,.ex-card,.progress-post,.appearance-preview,.preview-card,.theme-tile,.routine,.session-warmups,.list,.active-btn,button:not(.nav-btn,.input,.weight-pick,[aria-checked=true],[aria-pressed=true],[aria-selected=true],.active,.logged,.trained),.btn,.cal-cell:not(.logged),.streak) {
   background-color: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
@@ -2061,7 +2066,7 @@ html[data-clear-fill] .preview-card { background: transparent; }
 
 /* Use surface contrast for grouping and a diffuse glow for actions. */
 :root :is(.card, .settings-destinations .row, .strength-hero, .muscle-rank-card,
-  .input, .board-picker, .board-option, .theme-tile, .sheet, .section-tabs,
+  .board-picker, .board-option, .theme-tile, .sheet, .section-tabs,
   .app-section-tabs, .bottom-nav, .btn, .chip, .streak, .icon-btn, .choice-option) {
   border-color: transparent;
 }
@@ -3436,12 +3441,10 @@ html:root .food-sheet .diet-food-fields > legend { position: absolute; width: 1p
 html:root .food-sheet .diet-food-fields > :not(.field) { grid-column: 1 / -1; }
 html:root .food-sheet .diet-food-fields .field { min-width: 0; }
 html:root .food-sheet .diet-food-fields .field > span { font-size: 12px; font-weight: 680; color: var(--text); }
-html:root .food-sheet :is(.diet-food-fields,.meal-chat-composer,.favorite-search,.food-barcode-lookup) .input {
-  min-height: 44px; padding-inline: 10px; border: 1px solid color-mix(in srgb,var(--text) 29%,transparent);
-  background-color: var(--field-bg,color-mix(in srgb,var(--text) 6%,var(--page-bg,var(--bg)))) !important; color: var(--text); border-radius: 10px;
-}
-html:root .food-sheet :is(.diet-food-fields,.meal-chat-composer,.favorite-search,.food-barcode-lookup) .input:focus-visible { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: -1px; }
-html:root .food-sheet :is(.diet-food-fields,.meal-chat-composer,.favorite-search,.food-barcode-lookup) .input::placeholder { color: var(--muted); opacity: .8; }
+.food-sheet .diet-basis-field { grid-column: 1 / -1; }
+.food-amounts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.food-amounts[hidden], .diet-row-total:empty { display: none; }
+.food-sheet .diet-row-total { color: var(--accent-text); font-weight: 650; }
 html:root .food-sheet .diet-nutrients { gap: 9px; }
 html:root .food-sheet .diet-nutrients-basis { grid-column: 1 / -1; margin: 3px 0 0; color: var(--muted); font-size: 12px; font-weight: 650; }
 /* With the AI, a photo is read by itself: no rotate/crop or scan buttons (they stay
@@ -3762,7 +3765,7 @@ html:root .food-camera-controls .food-camera-torch[hidden], .food-camera-sheet [
 :root[data-keep-outlines] :where(
   .card, .notice, .stepper, .rest-bar, .section-tabs, .segmented, .muscle-rank-card, .strength-hero,
   .leaderboard-row, .ex-edit, .ex-card, .progress-post, .preview-card, .theme-tile, .routine,
-  .active-btn, .btn, .install-banner, .release-notes, .input,
+  .active-btn, .btn, .install-banner, .release-notes,
   .chip:not(.on, [aria-checked=true], [aria-pressed=true])
 ):not(:focus-visible),
 :root[data-keep-outlines] #diet-panel .meal-add:not(:focus-visible) {
@@ -3870,9 +3873,6 @@ html:root [data-key="appearance"] .theme-tile { min-width: 0; overflow: hidden; 
     radial-gradient(circle at 168px 109px, var(--star) 0 .7px, transparent 1.3px),
     radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px);
   background-size: 197px 211px; background-repeat: repeat; opacity: .5;
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-star-background] .sheet::before { animation: star-fall-a 38s linear infinite, star-twinkle 7.3s ease-in-out -2s infinite alternate; }
 }
 /* The appearance preview shows the clear look: no solid screen behind it, so the
    stars and wallpaper show through like on the real pages. Pinned, it blurs what scrolls under it. */
@@ -4304,9 +4304,6 @@ html:root body .sheet .routine-list .routine:not(:last-child) { border-bottom: 0
   background-size: 263px 281px; background-position: 31px 47px; background-repeat: repeat; opacity: .4;
 }
 html:root[data-star-background] .sheet::before { opacity: .65; }
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-star-background] .sheet::after { animation: star-fall-b 52s linear infinite, star-twinkle 9s ease-in-out -4s infinite alternate; }
-}
 /* Performance (5.3): no live blur over moving stars. A blur over an animated
    background is redrawn every frame, which made sheets and the Stats tab lag on phones. */
 html:root body .sheet-backdrop .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
@@ -4351,9 +4348,6 @@ html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body .
     radial-gradient(circle at 61px 73px, var(--star) 0 1.2px, transparent 1.9px),
     radial-gradient(circle at 149px 200px, var(--star) 0 .9px, transparent 1.5px);
   background-size: 197px 211px; background-repeat: repeat; opacity: .6;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body .bottom-nav::after { animation: star-fall-a 38s linear infinite, star-twinkle 6.5s ease-in-out infinite alternate; }
 }
 /* The update banner stays tappable above the app tour (.coach is z-index 200). */
 html:root body .update-banner:not([hidden]) { z-index: 210; }
@@ -4672,7 +4666,7 @@ html:root[data-no-backgrounds] body :is(
 .exercise-note-sheet textarea { width: 100%; min-height: 106px; padding: 10px; resize: vertical; font-size: 16px; }
 .exercise-note-sheet .sheet-body p { margin-block: 5px 0; }
 .ex-load-hint { margin: 0 0 6px; font-size: 12px; color: var(--accent-text, var(--text)); }
-.sets .weight-pick { width: 100%; min-height: 50px; border: 0; border-radius: 12px; background: transparent; color: var(--text); font: 800 18px var(--display); cursor: pointer; }
+.sets .weight-pick { width: 100%; min-height: 50px; border: 1px solid var(--form-edge); border-radius: 12px; background: var(--form-fill); color: var(--text); font: 800 18px var(--display); cursor: pointer; }
 .food-camera-frame[hidden], .food-camera-controls[hidden], .food-camera-sheet [data-live-camera][hidden] { display: none !important; }
 #diet-panel .diet-energy.no-energy-goal { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 #diet-panel .no-energy-goal .energy-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; max-width: none; margin: 0; }
