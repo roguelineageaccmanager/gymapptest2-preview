@@ -179,31 +179,53 @@ async function editScheduledDay(trigger, i) {
   const names = Object.keys(state.workouts);
   const canRepeat = mode === 'week';
   const isRest = mode === 'this-week' ? weekPicks(before.plan,when)[i] === null : !dayUnset(i) && !slots[i];
-  const selected = slots[i] || (isRest ? '' : null);
+  let selected = slots[i] || (isRest ? '' : null);
+  const workoutLabel = () => selected === null ? 'Choose a workout or rest' : scheduleDayName(selected);
+  const workoutDetail = () => selected ? workoutSummary(state.workouts[selected]) : '';
   const result = await openSheet({
-    title:scheduleDayTitle(i,when), className:'schedule-review-sheet schedule-day-sheet', settleHistory:true,
-    body:html`${canRepeat ? scheduleScope() : ''}
-      <fieldset class="schedule-workout-picks">
-      <legend>Choose a workout or rest</legend>
-      ${['',...names].map(name=>html`<label class="schedule-workout-choice">
-        <input type="radio" name="workout" value="${name}"${selected === name ? raw(' checked') : ''}>
-        <span><b>${name || 'Rest day'}</b>${name ? html`<small>${workoutSummary(state.workouts[name])}</small>` : ''}</span>
-      </label>`)}
-      </fieldset>
+    title:scheduleDayTitle(i,when), className:'schedule-day-sheet', settleHistory:true, navigation:'close',
+    body:html`<span class="field-label">Workout</span>
+      <button type="button" class="input choice-trigger schedule-workout-trigger" data-schedule-pick
+        aria-haspopup="dialog" aria-expanded="false" aria-label="Workout: ${workoutLabel()}">
+        <span><b data-schedule-workout>${workoutLabel()}</b>
+          <small data-schedule-detail${selected ? '' : raw(' hidden')}>${workoutDetail()}</small></span>
+        <span class="choice-chevron" aria-hidden="true">${icons.chevron}</span>
+      </button>
+      ${canRepeat ? html`<label class="toggle schedule-repeat">
+        <span><b>Repeat weekly</b><small data-schedule-repeat-label>This week only</small></span>
+        <input type="checkbox" role="switch" name="repeat" aria-label="Repeat every ${DOW[i]}">
+      </label>` : ''}
       <div class="schedule-extra">
         <button type="button" class="link-btn" data-schedule-swap>Swap with another day</button>
         ${names.length ? '' : html`<button type="button" class="link-btn" data-schedule-new>Create a workout</button>`}
       </div>`,
     actions:[{label:'Save schedule',tone:'primary',submit:true,onClick:(close,sheet)=>{
       const form = new FormData(sheet);
-      if (!form.has('workout')) {
+      if (selected === null) {
         sheet.querySelector('.form-status').textContent = 'Choose a workout or rest day.';
-        sheet.querySelector('[name="workout"]').focus();
+        sheet.querySelector('[data-schedule-pick]').focus();
         return;
       }
-      close({name:form.get('workout') || null, scope:form.get('scope') || 'once'});
+      close({name:selected || null, scope:form.has('repeat') ? 'repeat' : 'once'});
     }}],
     onMount(sheet,close) {
+      const pick = sheet.querySelector('[data-schedule-pick]');
+      pick.onclick = async () => {
+        const choice = await chooseOption({trigger:pick,title:'Choose workout',layout:'compact',selected,
+          options:[...names.map(name=>({value:name,label:name,description:workoutSummary(state.workouts[name])})),{value:'',label:'Rest day'}]});
+        if (choice === null || !pick.isConnected) return;
+        selected = choice;
+        pick.setAttribute('aria-label', 'Workout: ' + workoutLabel());
+        pick.querySelector('[data-schedule-workout]').textContent = workoutLabel();
+        const detail = pick.querySelector('[data-schedule-detail]');
+        detail.textContent = workoutDetail();
+        detail.hidden = !selected;
+        sheet.querySelector('.form-status').textContent = '';
+      };
+      const repeat = sheet.elements.namedItem('repeat');
+      if (repeat) repeat.onchange = () => {
+        sheet.querySelector('[data-schedule-repeat-label]').textContent = repeat.checked ? 'Every ' + DOW[i] : 'This week only';
+      };
       sheet.querySelector('[data-schedule-swap]').onclick = () => close('swap');
       const create = sheet.querySelector('[data-schedule-new]');
       if (create) create.onclick = () => close('create');

@@ -4530,7 +4530,7 @@ html:root body #page-plan .schedule-days {
 .schedule-day + .schedule-day { border-top: 1px solid var(--schedule-edge); }
 .schedule-day-row {
   display: grid;
-  grid-template-columns: 41px minmax(0, 1fr) auto;
+  grid-template-columns: 49px minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   width: 100%;
@@ -4544,7 +4544,7 @@ html:root body #page-plan .schedule-days {
 }
 .schedule-day:first-child .schedule-day-row { border-radius: 18px 18px 0 0; }
 .schedule-day:last-child .schedule-day-row { border-radius: 0 0 18px 18px; }
-.schedule-day-date { display: grid; align-content: center; justify-items: center; line-height: 1.2; min-height: 40px; border-radius: 11px; }
+.schedule-day-date { display: grid; align-content: center; justify-items: center; line-height: 1.2; min-height: 46px; border-radius: 13px; }
 .schedule-day-date span { font-size: 11px; color: var(--muted); }
 .schedule-day-date b { font-size: 16px; font-variant-numeric: tabular-nums; }
 .schedule-day.is-today .schedule-day-row { background: color-mix(in srgb, var(--selected-bg, var(--accent)) 14%, transparent); }
@@ -4560,20 +4560,27 @@ button.schedule-day-row:focus-visible { outline: 2px solid var(--accent); outlin
 @media (hover: hover) {
   button.schedule-day-row:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
 }
-.schedule-day-sheet .sheet-body { padding-block: 4px; scroll-padding-block: 8px; }
-.schedule-day-sheet .schedule-scope { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 12px; }
-.schedule-day-sheet .schedule-scope .check-row { min-height: 44px; margin: 0; font-size: 13px; }
-.schedule-workout-picks { display: grid; min-width: 0; padding: 0; margin: 0; border: 0; }
-.schedule-workout-picks legend, .schedule-day-sheet .schedule-scope legend { margin-bottom: 5px; font-size: 13px; font-weight: 750; }
-.schedule-workout-choice {
-  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px;
+.schedule-day-sheet .sheet-body { padding-block: 4px; }
+.schedule-day-sheet .field-label { margin-bottom: 5px; }
+.schedule-workout-trigger { padding-block: 10px; min-height: 52px; }
+.schedule-workout-trigger > span:first-child { white-space: normal; overflow-wrap: anywhere; }
+.schedule-workout-trigger small, .schedule-repeat small { color: var(--muted); font-size: 12px; }
+.schedule-workout-trigger small:not([hidden]), .schedule-repeat :is(b, small) { display: block; }
+.schedule-repeat {
+  justify-content: space-between; min-height: 48px; margin-top: 8px; padding-block: 6px;
   border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
 }
-.schedule-workout-choice :is(b, small) { display: block; overflow-wrap: anywhere; }
-.schedule-workout-choice small { color: var(--muted); font-size: 12px; }
-.schedule-workout-choice:has(input:checked) { background: var(--accent-soft); border-radius: var(--r-sm); }
-.schedule-workout-choice input, .schedule-scope input { accent-color: var(--accent); }
-.schedule-workout-choice:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; }
+.schedule-scope input { accent-color: var(--accent); }
+.choice-compact { gap: 0; }
+.choice-compact .choice-option {
+  min-height: 48px; padding: 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text);
+}
+.choice-compact .choice-option + .choice-option { border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+.choice-compact .choice-option small { margin-top: 2px; color: var(--muted); }
+.choice-compact .choice-option[aria-selected="true"] { background: var(--accent-soft); }
+.choice-compact .choice-check { border: 0; background: transparent; color: var(--accent-text); }
+.choice-compact .choice-option[aria-selected="true"] .choice-check { background: transparent; color: var(--accent-text); }
+.choice-compact .choice-option:focus-visible { outline-offset: -2px; }
 
 .plan-pane[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
