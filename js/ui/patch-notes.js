@@ -3,7 +3,13 @@ import { APP_VERSION } from '../version.js';
 import { openSheet } from './sheet.js';
 import { hasPlanUpdateTour, openWhatsNew, PLAN_UPDATE_VERSION } from './tutorial.js';
 
-export const LATEST_UPDATE_NOTES = [
+export const PLAN_UPDATE_NOTES = [
+  'Build routines in My workouts and place them on a repeating, dated or rotating schedule.',
+  'Use Training for warm-ups, progression increments, the weight picker and Deload week.',
+  'Try progress photo collaborator tags, and log drinks by volume in Meals.',
+];
+
+const previousPlanNotes = [
   'Change or swap days directly in Plan.',
   'Set up an empty schedule in a few taps.',
 ];
@@ -48,12 +54,8 @@ const previousUpdateNotes = [
 
 export function showPatchNotes(onTour = openWhatsNew) {
   return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', settleHistory: true, body: html`
-    ${hasPlanUpdateTour() ? html`<section class="release-notes"><h3>v${PLAN_UPDATE_VERSION} ${APP_VERSION === PLAN_UPDATE_VERSION ? '' : 'preview'}</h3><ul>
-      <li>Build routines in My workouts and place them on a repeating, dated or rotating schedule.</li>
-      <li>Use Training for warm-ups, progression increments, the weight picker and Deload week.</li>
-      <li>Try progress photo collaborator tags, and log drinks by volume in Meals.</li>
-    </ul></section>` : ''}
-    <section class="release-notes"><h3>v5.5.2</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
+    ${hasPlanUpdateTour() ? html`<section class="release-notes"><h3>v${PLAN_UPDATE_VERSION} ${APP_VERSION === PLAN_UPDATE_VERSION ? '' : 'preview'}</h3><ul>${PLAN_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>` : ''}
+    <section class="release-notes"><h3>v5.5.2</h3><ul>${previousPlanNotes.map(note=>html`<li>${note}</li>`)}</ul></section>
     <details class="release-notes"><summary>v5.5.1</summary><ul>${controlsNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.5.0</summary><ul>${appearanceControlNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.4.13</summary><ul>${saveNotes.map(note=>html`<li>${note}</li>`)}</ul></details>

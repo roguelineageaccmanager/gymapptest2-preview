@@ -7,7 +7,7 @@ import { read, write, emit, previewStorage, previewSession, previewDemoAccounts,
 import { ymd, addDays, mondayIndex } from './js/core/dates.js';
 import { openSheet, confirmDialog } from './js/ui/sheet.js';
 import { openSession, openExerciseTest } from './js/ui/session.js';
-import { openTutorial, openWhatsNew } from './js/ui/tutorial.js';
+import { openTutorial, openWhatsNew, PLAN_UPDATE_VERSION } from './js/ui/tutorial.js';
 import { chooseFoodMethod, editFood, setEveningReminder } from './js/ui/diet.js';
 import { go } from './js/core/router.js';
 import { previewFriendRequest, trainingNowCard } from './js/ui/crew.js';
@@ -24,9 +24,8 @@ import { THEME_SETS } from './js/domain/appearance.js';
 import { isSecondsTarget } from './js/domain/measurement.js';
 import { saveRotation } from './js/ui/rotation.js';
 import { segTabs } from './js/ui/seg-tabs.js';
-import { APP_VERSION } from './js/version.js';
 import { refreshPreviewWorker } from './js/preview-refresh.js';
-import { LATEST_UPDATE_NOTES } from './js/ui/patch-notes.js';
+import { PLAN_UPDATE_NOTES } from './js/ui/patch-notes.js';
 import { applyTheme, fullVisualEffects, previewEntryPalette, setVisualEffects } from './js/ui/theme.js';
 import { icons } from './js/ui/icons.js';
 
@@ -358,8 +357,8 @@ const ACTIONS = {
   },
   friendDot() { document.querySelector('.nav-btn[data-page="crew"]')?.classList.add('has-news'); toast('The Friends button now shows an unread dot.'); },
   gymDate: () => toast('@alex is going to the gym tomorrow at 18:00', { tone: 'accent', action: { label: 'See', onClick: () => emit('gym:open-dates') } }),
-  updatePost: () => openSheet({title:'Gym Tracker v'+APP_VERSION,subtitle:'Announcement preview',
-    body:html`<ul class="dev-release-notes">${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul>`,
+  updatePost: () => openSheet({title:'Gym Tracker v'+PLAN_UPDATE_VERSION,subtitle:'Announcement preview',settleHistory:true,
+    body:html`<ul class="dev-release-notes">${PLAN_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul>`,
     actions:[{label:'Update tour',value:'tour',tone:'primary'},{label:'Done'}],
   }).then(action=>{if(action==='tour')void openWhatsNew();}),
   rankUp: () => toast('Rank up · Barbell Bench Press is now Gold 2', { tone: 'accent' }),

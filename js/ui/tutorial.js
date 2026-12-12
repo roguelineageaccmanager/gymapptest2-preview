@@ -76,8 +76,8 @@ const PLAN_UPDATE = [
     title: 'Build your workouts', text: 'Tap New workout to make a routine. Tap a saved workout to edit its exercises, sets and rest times. You can use the same workout on several days.' },
   { page: 'plan', before: clickTab('#plan-tab-schedule'), target: '#page-plan [data-schedule-type]',
     title: 'Choose your schedule', text: 'Repeat weekly keeps the same weekdays. Plan by week lets you set each week separately. Rotation follows your workout order and advances when you log a session.' },
-  { page: 'plan', before: clickTab('#plan-tab-schedule'), target: '#plan-pane-schedule .week-slot',
-    title: 'Change a day', text: 'Tap a day to choose a workout, make it a rest day or swap it with another day. In a repeating schedule, turn on Repeat weekly to change that weekday going forward.' },
+  { page: 'plan', before: clickTab('#plan-tab-schedule'), target: ['#plan-pane-schedule [data-day]', '#plan-pane-schedule [data-edit-rotation]'],
+    title: 'Change a day', text: 'In a weekly schedule, tap a date to change or swap its workout. Turn on Repeat weekly to change that weekday going forward. In Rotation, use Edit order.' },
   { page: 'plan', before: clickTab('#plan-tab-training'), target: '#plan-tab-training',
     title: 'Set your training defaults', text: 'Training is where you adjust automatic warm-ups, weight increase suggestions, the weight picker and Deload week.' },
 ];

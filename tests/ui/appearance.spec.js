@@ -312,8 +312,14 @@ test('tab jumps use one slide and Settings can replay the 5.6 Plan tour', async 
   await page.getByRole('button',{name:'Next',exact:true}).click();
   await expect(page.getByRole('dialog',{name:'Choose your schedule'})).toContainText('Rotation');
   await expect(page.getByRole('tab',{name:'Schedule'})).toHaveAttribute('aria-selected','true');
+  await page.getByRole('button',{name:'Next',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Change a day'})).toContainText('In Rotation, use Edit order.');
   await page.getByRole('button',{name:'Skip tour'}).click();
   await expect(page.locator('#page-today')).toHaveClass(/active/);
+  await page.locator('.dev-fab').click();
+  await page.getByRole('tab',{name:'Screens'}).click();
+  await page.getByRole('button',{name:'Update announcement',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Gym Tracker v5.6.0'})).toContainText('repeating, dated or rotating schedule');
 });
 
 test('demo Progress can invite, accept, tag, react and save a comment draft', async ({page}) => {
