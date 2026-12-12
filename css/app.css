@@ -4393,20 +4393,13 @@ html:root[data-star-background] body #session :is(.session-top,.rest-bar,.sessio
   background-color: color-mix(in srgb, var(--page-bg, var(--bg)) 92%, transparent) !important;
 }
 html:root body .cal-cell.empty { outline: 0 !important; border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
-/* Rotation plans (5.3.1): Weekdays / Rotation switch, the cycle as numbered steps, and its editor. */
-html:root body .plan-week-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 2px 8px; }
-html:root body .plan-week-heading .section-title { margin: 0; }
-html:root body .plan-mode { flex: none; margin: 0; padding: 3px; gap: 2px; }
-html:root body .plan-mode button { min-height: 36px; padding: 0 12px; font-size: 13px; box-shadow: none; }
-html:root body .plan-mode button[aria-pressed="true"] { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #111)); }
+/* The rotation order and its editor. */
 html:root body .plan-rotation { display: grid; gap: 10px; }
-html:root body .plan-rotation .hint { margin: 0; font-size: 12px; color: var(--muted); }
 .rotation-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .rotation-steps li { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 4px; border-radius: 999px; font-size: 13px; font-weight: 700; outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 16%, transparent)); outline-offset: -1px; }
 .rotation-steps li span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 11px; background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink, #111)); }
 .rotation-steps li.rest { color: var(--muted); }
 .rotation-steps li.rest span { background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); }
-.plan-week.follows-rotation .week-slot .chev { opacity: .35; }
 .rotation-edit { display: grid; gap: 4px; margin: 0 0 14px; padding: 0; list-style: none; }
 .rotation-edit li { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 4px 4px 10px; border-radius: 14px; outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 14%, transparent)); outline-offset: -1px; }
 .rotation-edit b { flex: 1 1 auto; min-width: 0; font-size: 15px; }
@@ -4423,42 +4416,11 @@ html:root body .plan-rotation .hint { margin: 0; font-size: 12px; color: var(--m
 .install-apk-copy { display: grid; gap: 2px; min-width: 0; }
 .install-apk-copy small { font-size: 12.5px; line-height: 1.35; }
 .install-apk-notice .btn { flex: none; }
-/* Plan → This week: dates covered, copy last week, and a date under each day. */
-html:root body .plan-this-week { display: grid; gap: 8px; }
-html:root body .plan-this-week-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
-html:root body .plan-this-week-head .btn { flex: none; min-height: 36px; }
-html:root body .plan-this-week .hint { margin: 0; font-size: 12px; color: var(--muted); }
-html:root body .plan-week.this-week .row-main small { display: block; margin-top: 1px; font-size: 11.5px; color: var(--muted); font-weight: 500; }
-html:root body .plan-mode button { padding-inline: 10px; }
-/* Three schedule types: the switch gets its own full-width row under the heading. */
-html:root body .plan-week-heading { flex-wrap: wrap; }
-html:root body .plan-week-heading .plan-mode { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
-html:root body .plan-week-heading .plan-mode button { padding-inline: 6px; white-space: nowrap; }
-/* By week: previous / week title / next. */
-html:root body .plan-this-week-head .plan-this-week-title { flex: 1; display: grid; justify-items: center; gap: 1px; text-align: center; }
-html:root body .plan-this-week-title small { font-size: 12px; color: var(--muted); }
-html:root body .plan-this-week-head .icon-btn { flex: none; width: 40px; height: 40px; }
-html:root body .plan-this-week-head .icon-btn:disabled { opacity: .3; }
-/* Plan week cells: one centred row each. Day badge (with the date in By week),
-   the workout name, then the "!" when the day still needs a pick. */
-html:root body #page-plan .plan-week .week-slot { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; min-height: 46px; padding: 6px 10px 6px 8px; }
-html:root body #page-plan .plan-week .week-slot .row-day { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 40px; width: 40px; height: 32px; padding: 0; border-radius: 10px; font-size: 11px; line-height: 1.1; font-weight: 700; letter-spacing: .03em; }
-html:root body #page-plan .plan-week.this-week .week-slot .row-day { height: 36px; }
-html:root body #page-plan .plan-week .week-slot .row-day small { font-size: 12px; font-weight: 700; letter-spacing: 0; color: inherit; opacity: .8; }
-html:root body #page-plan .plan-week .week-slot .row-main { flex: 1 1 auto; min-width: 0; display: block; }
-html:root body #page-plan .plan-week .week-slot .row-main b { display: block; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-html:root body #page-plan .plan-week .week-slot .attn-pop { position: static; flex: none; margin: 0; }
-html:root body #page-plan .plan-week .week-slot .chev { flex: none; margin-left: auto; width: 16px; opacity: .45; }
-html:root body #page-plan .plan-week .week-slot .attn-pop + .chev { margin-left: 0; }
 /* Settings → About: Install APK row (its own classes, so the update box stays the only .update-row). */
 .install-apk-notice { padding: 16px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--update-bg, var(--surface)); }
 .install-apk-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
 /* Dumbbell pairs: one short line saying the weight is per dumbbell. */
 #session .per-hand-hint { margin: 2px 2px 6px; font-size: 12px; color: var(--muted); }
-/* Schedule type switch: only the chosen option is filled; the others sit flat in the track. */
-html:root body .plan-week-heading .plan-mode { padding: 3px; gap: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text) 6%, transparent); }
-html:root body .plan-week-heading .plan-mode button { min-height: 34px; border: 0; border-radius: 999px; font-size: 13px; }
-html:root body .plan-week-heading .plan-mode button:not([aria-pressed="true"]) { background: transparent !important; color: var(--muted); }
 
 .session-dock > .set-keyboard-actions { display: none; }
 html[data-ios-web] .keyboard-open #session:has(.set-row :is(.w,.r):focus) .session-dock > :is(.rest-bar,.session-footer) { display: none; }
@@ -4513,14 +4475,14 @@ html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-p
 @layer button-appearance {
   :root:is([data-button-finish], [data-custom-button-color]:not([data-no-backgrounds])) :where(
     button, input:is([type="button"], [type="submit"], [type="reset"]), a[role="button"], .btn,
-    .schedule-change, .exercise-library-row:not(.added) .exercise-library-action
+    .exercise-library-row:not(.added) .exercise-library-action
   ):not(:where(
     :disabled, [aria-disabled="true"], [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"],
     [aria-current]:not([aria-current="false"]), .on, .selected, .active,
     .btn-danger, .danger, .nav-btn, .streak, .cal-cell, .activity-day, .week-day,
     .member-profile [role="tab"], .plan-section-tabs [role="tab"],
     .toast-action, .food-talk, [data-chat-send], .food-camera-shutter, .profile-banner, .profile-hero-banner,
-    .exercise-library-row, .week-slot:has(> .schedule-change), [data-button-appearance="local"]
+    .exercise-library-row, [data-button-appearance="local"]
   )) {
     background-color: var(--finish-fill) !important;
     background-image: var(--finish-sheen, none) !important;
@@ -4528,11 +4490,11 @@ html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-p
     box-shadow: inset 0 0 0 1px var(--keep-outline, color-mix(in srgb, var(--text) 24%, transparent)) !important;
   }
 }
-:is(.food-library-link, .session-edit-plan, .schedule-change) {
+:is(.food-library-link, .session-edit-plan) {
   background: var(--finish-fill);
   color: var(--finish-ink);
 }
-:root[data-no-backgrounds] :is(.schedule-change, .exercise-library-action) {
+:root[data-no-backgrounds] .exercise-library-action {
   background: transparent;
   color: var(--text);
 }
@@ -4543,25 +4505,81 @@ html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-p
 #page-settings .preview-slot { pointer-events: none; }
 
 html:root body #page-plan .plan-week { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-html:root body #page-plan .plan-week .week-slot { min-height: 48px; }
-.schedule-change {
-  flex: none;
-  padding: 6px 11px;
-  border: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 20%, transparent));
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 700;
-}
 .schedule-setup { display: grid; gap: 8px; margin-bottom: 12px; }
 .schedule-setup h3 { font-size: 16px; }
-.schedule-setup-actions, .schedule-up-next { display: flex; align-items: center; gap: 8px; }
+.schedule-setup-actions { display: flex; align-items: center; gap: 8px; }
 .schedule-review { list-style: none; padding: 0; margin: 0 0 10px; }
 .schedule-review li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .schedule-review li b { min-width: 0; text-align: right; overflow-wrap: anywhere; }
-.schedule-mode-hint { margin: 0 2px 9px; font-size: 13px; }
 .schedule-extra { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .schedule-extra .link-btn { min-height: 44px; }
 .schedule-scope { display: grid; gap: 3px; border: 0; padding: 0; }
+.schedule-week {
+  --schedule-edge: var(--keep-outline, color-mix(in srgb, var(--text) 16%, transparent));
+  display: grid;
+  gap: 10px;
+}
+.schedule-week-header, .schedule-rotation > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.schedule-week-date h2 { font-size: clamp(20px, 6vw, 25px); line-height: 1.15; letter-spacing: -.025em; }
+.schedule-week-date p, .schedule-rotation p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+.schedule-type.btn, .schedule-rotation .btn { flex: none; gap: 6px; min-height: 44px; padding-inline: 10px; font-size: 12px; }
+.schedule-type .icon { width: 15px; height: 15px; }
+.schedule-week-tools { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+.schedule-week-tools .link-btn { min-height: 44px; margin-inline: auto; }
+.schedule-rotation h3 { font-size: 15px; }
+html:root body #page-plan .schedule-days {
+  list-style: none;
+  gap: 0;
+  margin: 0;
+  padding: 2px 0;
+  border: 1px solid var(--schedule-edge);
+  border-radius: 20px;
+}
+.schedule-day { min-width: 0; }
+.schedule-day + .schedule-day { border-top: 1px solid var(--schedule-edge); }
+.schedule-day-row {
+  display: grid;
+  grid-template-columns: 41px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+.schedule-day:first-child .schedule-day-row { border-radius: 18px 18px 0 0; }
+.schedule-day:last-child .schedule-day-row { border-radius: 0 0 18px 18px; }
+.schedule-day-date { display: grid; align-content: center; justify-items: center; line-height: 1.2; min-height: 40px; border-radius: 11px; }
+.schedule-day-date span { font-size: 11px; color: var(--muted); }
+.schedule-day-date b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.schedule-day.is-today .schedule-day-row { background: color-mix(in srgb, var(--selected-bg, var(--accent)) 14%, transparent); }
+.schedule-day.is-today .schedule-day-date { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink)); }
+.schedule-day.is-today .schedule-day-date span { color: inherit; }
+.schedule-day-copy { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.schedule-day-copy strong { line-height: 1.24; font-size: 15px; }
+.schedule-day-copy small { color: var(--muted); font-size: 12px; }
+.schedule-day.is-open .schedule-day-copy { color: var(--muted); }
+.schedule-day-arrow { display: grid; place-items: center; width: 22px; color: var(--accent-text); }
+.schedule-day-arrow .icon { width: 17px; height: 17px; }
+button.schedule-day-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (hover: hover) {
+  button.schedule-day-row:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+}
+.schedule-workout-picks { display: grid; gap: 6px; padding: 0; margin: 0 0 12px; border: 0; }
+.schedule-workout-picks legend, .schedule-day-sheet .schedule-scope legend { margin-bottom: 5px; font-size: 13px; font-weight: 750; }
+.schedule-workout-choice {
+  display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 7px 10px;
+  border: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 18%, transparent)); border-radius: 13px;
+}
+.schedule-workout-choice :is(b, small) { display: block; overflow-wrap: anywhere; }
+.schedule-workout-choice small { color: var(--muted); font-size: 12px; }
+.schedule-workout-choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.schedule-workout-choice input, .schedule-scope input { accent-color: var(--accent); }
+.schedule-workout-choice:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; }
 .schedule-starter { margin-bottom: 10px; }
 .schedule-starter p { color: var(--muted); font-size: 13px; }
 
@@ -4581,19 +4599,12 @@ html:root body #page-plan .plan-section-tabs > button {
   min-height: 46px; padding-inline: 3px; text-align: center; white-space: nowrap;
   font-size: clamp(11px, 3.15vw, 14px); font-weight: 750;
 }
-html:root body #page-plan .plan-week-heading { margin: 0 0 8px; }
-html:root body #page-plan .plan-week-heading .plan-mode button {
-  min-height: 42px; text-align: center; font-size: clamp(12px, 3.4vw, 14px);
-}
 html:root body #page-plan #plan-pane-workouts .plan-routines-heading { margin: 0 0 8px; }
 html:root body #page-plan #plan-pane-workouts .plan-routines-heading [data-new] { min-height: 44px; }
-html:root body #page-plan .plan-week .week-slot { min-height: 46px; }
-#page-plan .plan-week .week-slot + .week-slot { border-block-start: 1px solid var(--line); }
-#page-plan .plan-week .week-slot.is-today .row-day { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink)); }
 .shared-plan-heading { display: grid; gap: 6px; margin-bottom: 12px; }
 .shared-plan-list > .shared-profile-row + .shared-profile-row { border-block-start: 1px solid var(--line); }
 html:root[data-no-backgrounds] body :is(
-  #page-plan .schedule-setup, #page-plan .plan-week, #page-plan .plan-mode,
+  #page-plan .schedule-setup, #page-plan .plan-week,
   #page-plan .plan-section-tabs, #page-plan .shared-plan-heading, #page-plan .shared-plan-list,
   #page-plan .shared-profile-avatar
 ) {
