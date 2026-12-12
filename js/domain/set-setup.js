@@ -40,7 +40,9 @@ export function comparableRows(logs, exercise) {
   const id = comparisonId(exercise.name);
   if (hasAttachments(exercise.name) && (!setup.attachment || setup.attachment === 'none')) return [];
   for (const date of Object.keys(logs).sort().reverse()) {
-    for (const session of [...logs[date]].reverse()) {
+    // A later correction changes sync time, not the order of performances.
+    const at = record => Date.parse(record.performedAt) || Date.parse(record.time) || 0;
+    for (const session of [...logs[date]].reverse().sort((a,b) => at(b) - at(a) || String(b.id || '').localeCompare(a.id || ''))) {
       for (const lift of session.exercises || []) {
         if (comparisonId(lift.name) !== id || isSecondsTarget(lift.target) !== isSecondsTarget(exercise.target)) continue;
         const rows = setupRuns(lift).flatMap(run => {
@@ -99,7 +101,7 @@ export function liftTimeline(logs,name) {
         for (const row of exercise.sets || []) {
           if (!row?.done) continue;
           const setup=recordedSetup(exercise,row),timed=isSecondsTarget(exercise.target);
-          entries.push({date,day:session.day,name:exercise.name,setup,key:JSON.stringify([setupKey(setup),timed]),timed,row});
+          entries.push({date,day:session.day,name:exercise.name,bodyWeightKg:exercise.bodyWeightKg,setup,key:JSON.stringify([setupKey(setup),timed]),timed,row});
         }
       }
     }

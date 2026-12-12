@@ -1,4 +1,5 @@
-import { bodyWeightOn, needsLoggingSides } from '../domain/exercise-logging.js';
+import { formChoice } from './choice.js';
+import { bodyWeightOn, needsLoggingSides, bodyLoadMode, cleanBodyWeight, effectiveLoadKg } from '../domain/exercise-logging.js';
 import {baseLift,liftTimeline,setupText} from '../domain/set-setup.js';
 import {attachmentLabel} from '../domain/attachments.js';
 import { bodyRegions } from '../domain/body-regions.js';
@@ -125,7 +126,7 @@ function exerciseRow(lift) {
   const best = lift.estimatedBestSet || lift.bestSet;
   const side = best?.singleSide ? 'One side' : best?.paired ? 'Left/right pair' : '';
   const count = countLabel(workingRounds(lift), 'working set');
-  const summary = best ? `${best.w} ${side ? 'kg/side' : 'kg'} × ${best.r} · ${side || fmtShort(best.date)}`
+  const summary = bodyLoadMode(lift.name)==='assisted' ? count : best ? `${best.w} ${side ? 'kg/side' : 'kg'} × ${best.r} · ${side || fmtShort(best.date)}`
     : lift.timedSets ? `${lift.bestSeconds} s best · ${count}` : lift.sets ? count : 'Ready to train';
   return html`<button type="button" class="rank-exercise" data-key="${rankSetupKey(lift)}" data-strength-key="${rankSetupKey(lift)}" data-strength-lift="${lift.name}" data-strength-setup="${lift.attachment||''}" data-rank-color="${color(rank)}">${rankBadge(rank, 'mini')}<span class="rank-exercise-name"><b>${exerciseDisplayName(lift.name)}${lift.unilateral && needsLoggingSides(lift.name) ? ' · L/R' : ''}${lift.attachment?' · '+attachmentLabel(lift):''}</b><small>${summary}</small></span><span class="rank-exercise-result"><b>${rank?.name || 'History only'}</b><small>${rank ? lpLabel(rank, liftRankType(lift)) : 'View history'}</small></span>${icons.chevron}</button>`;
 }
@@ -273,21 +274,27 @@ function timelinePanel(entries,filter) {
     const {date,key,row,setup,timed} = entry;
     const label=setupText(setup)+(timed?' · Seconds':'');
     const group=groups.get(key) || {label,unit:timed?'s':'kg',points:new Map(),best:null};
-    const value=Number(timed?row.r:row.w);
-    if(!group.best || value>group.best.value || (value===group.best.value && +row.r>+group.best.row.r))group.best={...entry,value};
-    group.points.set(date,Math.max(group.points.get(date)||0,value));
+    const assisted=!timed && bodyLoadMode(entry.name)==='assisted';
+    const value=assisted
+      ? (cleanBodyWeight(entry.bodyWeightKg)==null || row.w==null || row.w==='' ? null : effectiveLoadKg(entry,row.w))
+      : Number(timed?row.r:row.w);
+    if(assisted)group.unit='kg effective';
+    if(value!=null){
+      if(!group.best || value>group.best.value || (value===group.best.value && +row.r>+group.best.row.r))group.best={...entry,value};
+      group.points.set(date,Math.max(group.points.get(date)||0,value));
+    }
     groups.set(key,group);
     if(!filter || key===filter){
       const changed=previous && previous.key!==key;
-      rows.push(html`<li><div><time>${fmtShort(date)}</time> · ${entry.day}
+      rows.push(html`<li><div><button type="button" class="link-btn" data-log-day="${date}"><time datetime="${date}">${fmtShort(date)}</time></button> · ${entry.day}
         ${changed ? html`<p>${setupText(previous.setup)} → ${label}</p>` : ''}
-        <p>${label}${row.setup?.side ? ' · '+row.setup.side : ''} · ${row.w || 0} kg × ${row.r}${timed?' s':''}</p>
+        <p>${label}${row.setup?.side ? ' · '+row.setup.side : ''} · ${assisted ? row.w || (row.w===0?0:'—') : row.w || 0} kg${assisted?' assistance':''} × ${row.r}${timed?' s':''}</p>
         ${row.note ? html`<small>${row.note}</small>` : ''}</div></li>`);
     }
     previous=entry;
   }
-  return html`<label class="field"><span>Setup</span><select class="input" data-timeline-filter><option value="">All setups</option>${[...groups].map(([key,g])=>html`<option value="${key}"${filter===key?' selected':''}>${g.label}</option>`)}</select></label>
-    ${[...groups].filter(([key])=>!filter||filter===key).map(([,g])=>html`<h3>${g.label}</h3><p>Best · ${g.best.value} ${g.unit}${g.unit==='kg'?' × '+g.best.row.r:''} · ${fmtShort(g.best.date)}</p>
+  return html`${formChoice('Setup','setup',[['','All setups'],...[...groups].map(([key,g])=>[key,g.label])],filter,html` data-timeline-filter`)}
+    ${[...groups].filter(([key])=>!filter||filter===key).map(([,g])=>html`<h3>${g.label}</h3>${g.best ? html`<p>Best · ${Math.round(g.best.value*100)/100} ${g.unit}${g.unit!=='s'?' × '+g.best.row.r:''} · ${fmtShort(g.best.date)}</p>` : ''}
       ${g.points.size>1 ? lineChart([...g.points].map(([date,w])=>({date,w})),{label:g.label,unit:g.unit}) : ''}`)}
     <ol class="strength-history">${rows.reverse()}</ol>`;
 }
@@ -302,8 +309,13 @@ export async function openStrengthLift(lift, {shared=false,onOpen} = {}) {
   const max = rank?.max ?? lift.max;
   const timeline=shared ? [] : liftTimeline(state.logs,lift.name);
   const localTimeline=timeline.length>0;
+  const assisted=!shared && bodyLoadMode(lift.name)==='assisted';
   const nextLoad = nextDivisionLoad(rank,best);
   const result=await openSheet({ title: exerciseDisplayName(baseLift(lift.name))+(baseLift(lift.name)!=='Cable Curl' && lift.attachment?' · '+attachmentLabel(lift):''), className: shared ? 'strength-detail shared-rank-calculation' : 'strength-detail', onMount(sheet,close){onOpen?.(close);paintStrength(sheet);
+    if(!shared)sheet.addEventListener('click',event=>{
+      const date=event.target.closest('[data-log-day]')?.dataset.logDay;
+      if(date && owner===account.user?.id)close({date});
+    });
     sheet.addEventListener('change',event=>{
       if(event.target.matches('[data-timeline-filter]'))render(sheet.querySelector('[data-lift-timeline]'),timelinePanel(timeline,event.target.value));
     });
@@ -313,7 +325,7 @@ export async function openStrengthLift(lift, {shared=false,onOpen} = {}) {
     ${estimate ? html`
       <p class="muted small">Only one side was logged for this set. Log the other side to confirm the pair.</p>
       <p class="muted small">${lift.rank ? `Last confirmed for your overall rank: ${lift.rank.name} · ${lift.rank.lp} LP.` : 'Confirmed scores count toward your overall rank.'}</p>` : lift.rank ? html`<p class="rank-next">${rank.next ? rank.lpToNext + ' LP to ' + rank.next.name : 'Highest tier reached'}</p>` : html`<p class="muted small">${unrankedReason(lift, onlyTimed)}</p>`}
-    <div class="strength-metrics"><div><b>${onlyTimed ? lift.bestSeconds : Math.round(max * 10) / 10 || '—'}<small>${onlyTimed ? ' s' : ' kg'}</small></b><span>${onlyTimed ? cardio ? 'Longest interval' : 'Longest hold' : 'Equivalent 1RM'}</span></div>${!(onlyTimed && cardio) ? html`<div><b>${onlyTimed ? lift.timedBestWeight : lift.best}<small> kg</small></b><span>${onlyTimed ? 'Added weight' : best?.paired || estimate?.singleSide ? 'All-time heaviest / side' : 'All-time heaviest'}</span></div>` : ''}<div><b>${workingRounds(lift)}</b><span>Working sets</span>${lift.unpairedSets ? html`<span>${countLabel(lift.unpairedSets, 'one-sided set')}</span>` : ''}</div></div>
+    <div class="strength-metrics">${assisted ? '' : html`<div><b>${onlyTimed ? lift.bestSeconds : Math.round(max * 10) / 10 || '—'}<small>${onlyTimed ? ' s' : ' kg'}</small></b><span>${onlyTimed ? cardio ? 'Longest interval' : 'Longest hold' : 'Equivalent 1RM'}</span></div>${!(onlyTimed && cardio) ? html`<div><b>${onlyTimed ? lift.timedBestWeight : lift.best}<small> kg</small></b><span>${onlyTimed ? 'Added weight' : best?.paired || estimate?.singleSide ? 'All-time heaviest / side' : 'All-time heaviest'}</span></div>` : ''}`}<div><b>${workingRounds(lift)}</b><span>Working sets</span>${lift.unpairedSets ? html`<span>${countLabel(lift.unpairedSets, 'one-sided set')}</span>` : ''}</div></div>
     ${rankWorkout(lift, best, rank)}
     ${localTimeline ? html`<section data-lift-timeline><h3 class="section-title">Exercise log</h3>${timelinePanel(timeline,'')}</section>` : ''}
     ${lift.timedSets ? html`<h3 class="section-title">${cardio ? 'Cardio duration' : 'Hold duration'}</h3>${lineChart(lift.timedPoints.slice(-60), {unit:'s',label:lift.name+' duration'})}<ol class="strength-history">${lift.timedPoints.slice(-12).reverse().map(point=>html`<li><time datetime="${point.date}">${fmtShort(point.date)}</time><b>${point.w} s</b></li>`)}</ol>` : ''}
@@ -321,6 +333,7 @@ export async function openStrengthLift(lift, {shared=false,onOpen} = {}) {
     ${onlyTimed ? '' : html`<h3 class="section-title">Recent rep sessions</h3><ol class="strength-history">${lift.points.slice(-12).reverse().map(point => html`<li><time datetime="${point.date}">${fmtShort(point.date)}</time><b>${point.w} kg <small>${point.singleSide ? 'one-side estimate' : 'e1RM'}</small></b></li>`)}</ol>`}`,
     actions: [...(shared ? [] : [{label:'Remove from Stats',value:'hide',tone:'ghost'}]),{ label: 'Done', value: true, tone:'primary' }],
   }).finally(()=>off?.());
+  if(result?.date && owner===account.user?.id)return result.date;
   if(result==='hide' && owner===account.user?.id&&setStatsExerciseHidden(lift.name,true)){toast('Removed from Stats.',{placement:'top',action:{label:'Undo',onClick:()=>{if(owner===account.user?.id)setStatsExerciseHidden(lift.name,false);}}});}
 }
 export function showRankInfo(overall) {

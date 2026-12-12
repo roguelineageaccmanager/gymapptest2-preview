@@ -1,12 +1,12 @@
 // App-owned single-choice controls, sharing the sheet's focus/Back behaviour.
-import { html } from '../core/dom.js';
+import { html, on } from '../core/dom.js';
 import { openSheet } from './sheet.js';
 import { icons } from './icons.js';
 
 // attention: a choice still to make (like an attachment): the field pulses with a "!".
-export function choiceField({ label, value, field, context = '', id = '', attention = '' }) {
+export function choiceField({ label, value, field, context = '', id = '', attention = '', disabled = false }) {
   return html`<div class="field compact${attention ? ' needs-pick' : ''}"><span>${label}${attention ? html`<span class="attn-pop attn-pulse" aria-hidden="true" title="${attention}">!</span>` : ''}</span>
-    <button type="button" class="input choice-trigger"${id ? html` id="${id}"` : ''} data-choice="${field}" data-field="${field}" aria-label="${label}${context ? ' for ' + context : ''}: ${value}" aria-haspopup="dialog" aria-expanded="false">
+    <button type="button" class="input choice-trigger"${id ? html` id="${id}"` : ''} ${disabled ? html`disabled` : ''} data-choice="${field}" data-field="${field}" aria-label="${label}${context ? ' for ' + context : ''}: ${value}" aria-haspopup="dialog" aria-expanded="false">
       <span>${value}</span><span class="choice-chevron" aria-hidden="true">${icons.chevron}</span>
     </button></div>`;
 }
@@ -40,4 +40,31 @@ export async function chooseOption({ trigger, title, subtitle = '', options, sel
   } finally {
     trigger.setAttribute('aria-expanded', 'false');
   }
+}
+
+// Keep the form value and the visible trigger together, including in child sheets.
+export function formChoice(label, name, pairs, selected, attrs = '', disabled = false) {
+  const options = pairs.map(([value, text]) => ({ value: String(value), label: text }));
+  const current = options.find(o => o.value === String(selected)) || options[0];
+  return html`<div class="form-choice" data-options="${JSON.stringify(options)}" data-label="${label}">
+    <input type="hidden" name="${name}" value="${current.value}"${disabled ? html` disabled` : ''}${attrs}>
+    ${choiceField({ label, value: current.label, field: 'form', disabled })}
+  </div>`;
+}
+
+export function initFormChoices() {
+  on(document, 'click', '.form-choice [data-choice=form]', async (_, trigger) => {
+    const group = trigger.closest('.form-choice');
+    const input = group.querySelector('input');
+    const { label, options: source } = group.dataset;
+    const options = JSON.parse(source);
+    const selected = input.value;
+    const value = await chooseOption({ trigger, title: label, options, selected });
+    if (value == null || !group.isConnected || input.disabled || input.value !== selected || source !== group.dataset.options) return;
+    const text = options.find(o => o.value === value).label;
+    trigger.firstElementChild.textContent = text;
+    trigger.setAttribute('aria-label', label + ': ' + text);
+    input.value = value;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
 }

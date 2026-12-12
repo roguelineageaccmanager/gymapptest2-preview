@@ -1,5 +1,5 @@
 import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
-import { canAddExercise, chooseLibraryExercise, chooseMovementVersion, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
+import { exactEntry, canAddExercise, chooseLibraryExercise, chooseMovementVersion, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
 import { ATTACHMENTS, attachmentArms, needsAttachment, attachmentOptions, attachmentFor, attachmentLabel, attachmentHint, GRIPS, gripOptions, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
@@ -12,7 +12,7 @@ import { sharedRoutinesPanel, loadSharing } from './sharing.js';
 import { $, html, raw, render, on, toast, busyAttr } from '../core/dom.js';
 import { DOW, fmtClock, mondayIndex, addDays, parseYmd, MONTHS_SHORT, ymd } from '../core/dates.js';
 import { animateViewArrival, go, pushLayer } from '../core/router.js';
-import { listen } from '../core/store.js';
+import { listen, read, write } from '../core/store.js';
 import { state, savePlan, saveSettings, createWorkout, deleteWorkout, planTombstones, setPlanTombstones, restImage } from '../state.js';
 import { editRestSound } from './rest-sound-editor.js';
 import { restSound } from '../domain/rest-sounds.js';
@@ -29,7 +29,7 @@ import { weekPlanOn, saveWeekPlan } from './week-plan.js';
 import { pickWeekDay, copyLastWeek, weekPicks, lastWeekPicks, weekSchedule, weekKey, renameInWeekPlan, MAX_WEEKS_AHEAD } from '../domain/week-plan.js';
 import { renameRunningWorkout } from './session.js';
 import { icons } from './icons.js';
-import { choiceField, chooseOption } from './choice.js';
+import { choiceField, chooseOption, formChoice } from './choice.js';
 
 let planPane = 'workouts';
 let editing = null; // routine name open in the editor
@@ -86,6 +86,21 @@ let weekOffset = 0;
 const viewDate = () => addDays(new Date(), 7 * weekOffset);
 const weekTitle = () => (weekOffset === 0 ? 'This week' : weekOffset === 1 ? 'Next week' : `In ${weekOffset} weeks`);
 const shortDate = d => `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`;
+
+const setupKey = () => 'scheduleSetupLater:' + (account.user?.id || 'guest');
+const starterNames = ['Leg Press', 'Chest Press Machine', 'Machine Low Row'];
+
+function scheduleEmpty() {
+  const plan = state.settings.weekPlan;
+  return !rotationOn() && !Object.values(state.schedule).some(name => name && Object.hasOwn(state.workouts,name))
+    && !Object.entries(plan?.on ? plan.weeks : {}).some(([date, days]) => date >= weekKey() &&
+      Object.values(days).some(name => name && Object.hasOwn(state.workouts,name)));
+}
+
+function scheduleSetupCard() {
+  if (!scheduleEmpty()) return '';
+  return html`<button type="button" class="link-btn" data-schedule-setup>${read(setupKey(),false) ? 'Set up schedule' : 'Quick setup'}</button>`;
+}
 
 function scheduleWeek() {
   const mode = planMode();
@@ -163,9 +178,9 @@ function scheduleUpdate(changes, when, recurring) {
 
 const scheduleDayName = name => name || 'Rest day';
 const scheduleDayTitle = (i, when) => DOW[i] + ' ' + shortDate(addDays(parseYmd(weekKey(when)),i));
-const scheduleScope = () => html`<fieldset class="schedule-scope"><legend>Apply to</legend>
+const scheduleScope = (i,j) => html`<fieldset class="schedule-scope"><legend>Apply to</legend>
   <label class="check-row"><input type="radio" name="scope" value="once" checked> This week only</label>
-  <label class="check-row"><input type="radio" name="scope" value="repeat"> Every week</label></fieldset>`;
+  <label class="check-row"><input type="radio" name="scope" value="repeat"> Every ${DOW[i]} and ${DOW[j]}</label></fieldset>`;
 
 async function editScheduledDay(trigger, i) {
   const mode = planMode(), owner = account.user?.id, when = mode === 'this-week' ? viewDate() : new Date();
@@ -242,7 +257,7 @@ async function editScheduledDay(trigger, i) {
     scope = await openSheet({
       title:'Review swap', className:'schedule-review-sheet', settleHistory:true,
       body:html`<ul class="schedule-review">${[i,j].map(day=>html`<li><span>${scheduleDayTitle(day,when)}</span><b>${scheduleDayName(changes[day])}</b></li>`)}</ul>
-        ${canRepeat ? scheduleScope() : ''}`,
+        ${canRepeat ? scheduleScope(i,j) : ''}`,
       actions:[{label:'Swap ' + DOW[i].slice(0,3) + ' and ' + DOW[j].slice(0,3),tone:'primary',submit:true,onClick:(close,sheet)=>close(new FormData(sheet).get('scope') || 'once')}],
     });
   } else {
@@ -271,6 +286,45 @@ async function editScheduledDay(trigger, i) {
   }}});
 }
 
+function deferScheduleSetup() {
+  write(setupKey(),true);
+  renderPlan();
+}
+
+async function quickScheduleSetup() {
+  if (!scheduleEmpty()) return;
+  const owner = account.user?.id, names = Object.keys(state.workouts);
+  const when = new Date();
+  const result = await openSheet({
+    title:'Quick setup', className:'schedule-review-sheet', settleHistory:true,
+    body:html`${names.length ? formChoice('Workout','workout',names.map(name=>[name,name]),names[0])
+      : html`<div class="schedule-starter"><b>Full body starter</b><p>${starterNames.join(' · ')}</p></div>`}
+      ${formChoice('First training day','day',DOW.map((label,i)=>[i,label]),mondayIndex(when.getDay()))}`,
+    actions:[
+      {label:'Later',value:'later',tone:'ghost'},
+      ...(!names.length ? [{label:'Create a workout',value:'create'}] : []),
+      {label:'Save schedule',tone:'primary',submit:true,onClick:(close,sheet)=>{
+        const form = new FormData(sheet);
+        close({name:form.get('workout'),day:Number(form.get('day'))});
+      }},
+    ],
+  });
+  if (!result || owner !== account.user?.id) return;
+  if (result === 'later') { deferScheduleSetup(); return; }
+  if (result === 'create') { $('page-plan').querySelector('[data-new]')?.click(); return; }
+  if (!scheduleEmpty() || !Number.isInteger(result.day) || result.day < 0 || result.day > 6) return;
+  let name = result.name;
+  if (!name) {
+    const entries = starterNames.map(n=>CATALOG.find(entry=>entry.name === n));
+    if (entries.some(entry=>!entry)) return;
+    name = Object.hasOwn(state.workouts,'Full body') ? copyName('Full body',state.workouts) : 'Full body';
+    createWorkout(name,entries.map(defaultExerciseSetup));
+  } else if (!Object.hasOwn(state.workouts,name)) return;
+  const repeating = planMode() === 'week';
+  scheduleUpdate({[result.day]:name}, repeating ? when : addDays(when,7*weekOffset), repeating);
+  toast('First workout scheduled.');
+}
+
 // Default cycle: the workouts in this week's order, then one rest day.
 function startingCycle() {
   const seen = [];
@@ -280,6 +334,7 @@ function startingCycle() {
 }
 
 async function editRotation() {
+  const owner = account.user?.id, mode = planMode();
   const names = Object.keys(state.workouts);
   let cycle = [...(state.settings.rotation?.cycle?.length ? state.settings.rotation.cycle : startingCycle())].map(n => (n && state.workouts[n] ? n : null));
   const body = () => html`<ol class="rotation-edit">${cycle.map((name, i) => html`<li><span class="rotation-num">${i + 1}</span><b class="${name ? '' : 'muted'}">${name || 'Rest'}</b>
@@ -302,7 +357,8 @@ async function editRotation() {
       });
     },
     actions: [{ label: 'Cancel' }, { label: 'Save', tone: 'primary', onClick: close => close(cycle.some(Boolean) ? [...cycle] : null) }] });
-  if (!result) return false;
+  if (!result || owner !== account.user?.id || mode !== planMode() ||
+      result.some(name => name && !Object.hasOwn(state.workouts, name))) return false;
   saveRotation({ on: true, cycle: result });
   renderPlan();
   toast('Rotation saved. Your week follows it now.');
@@ -319,6 +375,7 @@ function weekView() {
         data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${label}</button>`)}
     </div>
     <section class="plan-pane" id="plan-pane-schedule" role="tabpanel" aria-labelledby="plan-tab-schedule" data-key="schedule-pane"${planPane === 'schedule' ? '' : raw(' hidden')}>
+    ${scheduleSetupCard()}
     ${scheduleWeek()}
     ${account.statusTone === 'error' && account.status ? html`<p class="hint" role="status" data-key="schedule-sync-error">${account.status}</p>` : ''}
     </section>
@@ -436,7 +493,7 @@ function exerciseEditorView(e) {
         <div class="stepper"><button type="button" data-sets="-1" aria-label="Fewer sets for ${e.name}">${icons.minus}</button><output aria-live="off">${displaySets(e)}</output><button type="button" data-sets="1" aria-label="More sets for ${e.name}">${icons.plus}</button></div></div>
       <label class="field compact"><span>${measurement(e) === 'seconds' ? 'Seconds' : 'Reps'}</span><input class="input" data-field="target" value="${targetValue(e)}" maxlength="18" placeholder="${measurement(e) === 'seconds' ? '30' : DEFAULT_TARGET}"></label>
       ${choiceField({ label: 'Measure', value: measurement(e) === 'seconds' ? 'Seconds' : 'Reps', field: 'measurement', context: e.name })}
-      ${choiceField({ label: 'Rest', value: e.rest ? fmtClock(e.rest) : 'None', field: 'rest', context: e.name })}
+      ${choiceField({ label: 'Rest', value: e.rest ? fmtClock(e.rest) : '30 s minimum', field: 'rest', context: e.name })}
     </div>
 
     <p class="hint">${loggingHint(withLoggingSides(e))}</p>
@@ -457,10 +514,10 @@ function searchResults(list) {
   const searching = !!query.trim();
   const filtered = group !== 'All' || equipment !== 'All equipment';
   const recent = !searching && !filtered ? recentExerciseEntries(state.lastUsed) : [];
-  const popular = !searching && !filtered ? popularExerciseEntries(canAddExercise) : [];
+  const popular = !searching && !filtered ? popularExerciseEntries(canAddExercise).filter(item=>!recent.some(r=>r.name===item.name)) : [];
   const hits = libraryMatches(query, group, equipment, canAddExercise);
   const popularGroups = new Set(popular.map(item => item.movement.id));
-  const results = hits.filter(item => !popularGroups.has(item.movement.id));
+  const results = hits.filter(item => !popularGroups.has(item.movement.id) && !(item.exact && recent.some(r=>r.name===item.name)));
   libraryRows = new Map();
 
   const row = (item, key, showVersions = false) => {
@@ -482,9 +539,10 @@ function searchResults(list) {
       <span role="status">${searching || filtered ? hits.length + (hits.length === 1 ? ' match' : ' matches') : ''}</span>
       ${filtered ? html`<button type="button" class="link-btn" data-reset-library>Reset filters</button>` : ''}
     </div>
-    ${recent.length ? html`<details class="exercise-library-recent" data-key="exercise-recents"><summary>Favorites &amp; recent</summary>
-      ${recent.map(entry => row({ ...entry, displayName: exerciseDisplayName(entry.name), movement: {...movementFor(entry.name), variants: [entry]}, exact: true }, 'recent-' + entry.name))}
-    </details>` : ''}
+    ${recent.length ? html`<h3 class="exercise-library-section">Favorites &amp; recent</h3>
+      ${recent.slice(0,3).map(entry => row(exactEntry(entry), 'recent-' + entry.name))}
+      ${recent.length > 3 ? html`<details class="exercise-library-recent" data-key="exercise-recents"><summary>More recent exercises</summary>
+        ${recent.slice(3).map(entry => row(exactEntry(entry), 'recent-' + entry.name))}</details>` : ''}` : ''}
     ${popular.length ? html`<h3 class="exercise-library-section">Popular exercises</h3><div class="exercise-library-popular">
       ${popular.map(item => row(item, 'popular-' + item.name))}
     </div>` : ''}
@@ -505,11 +563,11 @@ function trainingSettings() {
     <h2 class="section-title">Workout setup</h2>
     <div class="training-setting" data-key="warmups">
       <label class="toggle"><input type="checkbox" role="switch" data-warmup-enabled ${warmupsOn?raw('checked'):''}><span><b>Automatic warm-ups</b></span></label>
-      <label class="training-choice"><span>Apply to</span><select class="input" data-plan-warmup ${warmupsOn?'':raw('disabled')}>${[['first','First lift'],['all','Each lift']].map(([value,label])=>html`<option value="${value}" ${warmup===value?raw('selected'):''}>${label}</option>`)}</select></label>
+      ${formChoice('Apply to','warmup',[['first','First lift'],['all','Each lift']],warmup,html` data-plan-warmup`,!warmupsOn)}
     </div>
     <div class="training-setting" data-key="progression">
       <label class="toggle"><input type="checkbox" role="switch" data-increase-enabled ${increaseOn?raw('checked'):''}><span><b>Weight increase</b><small>Suggest more weight when all sets reach the rep target.</small></span></label>
-      <label class="training-choice"><span>Increase by</span><select class="input" data-plan-increase ${increaseOn?'':raw('disabled')}>${[['saved','Use exercise settings'],...PROGRESSION_INCREMENTS.filter(Boolean).map(value=>[value,'+' + value + ' kg'])].map(([value,label])=>html`<option value="${value}" ${increase===value?raw('selected'):''}>${label}</option>`)}</select></label>
+      ${formChoice('Increase by','increase',[['saved','Use exercise settings'],...PROGRESSION_INCREMENTS.filter(Boolean).map(value=>[value,'+' + value + ' kg'])],increase,html` data-plan-increase`,!increaseOn)}
     </div>
     <div class="training-setting" data-key="deload">
       <label class="toggle"><input type="checkbox" role="switch" data-deload ${state.settings.deloadWeek?raw('checked'):''}><span><b>Deload week</b><small>Start workouts with about 60% of their usual working sets.</small></span></label>
@@ -881,6 +939,8 @@ export function initPlan() {
     renderPlan();
     if (planPane === 'workouts') loadSharing('workouts');
   });
+  on(page, 'click', '[data-schedule-setup]', quickScheduleSetup);
+  on(page, 'click', '[data-schedule-later]', deferScheduleSetup);
   on(page, 'click', '[data-day]', (e, b) => editScheduledDay(b,+b.dataset.day));
   on(page, 'click', '[data-copy-last-week]', () => { saveWeekPlan(copyLastWeek(state.settings.weekPlan, viewDate())); renderPlan(); paintPlanDot(); toast('Copied.'); });
   on(page, 'click', '[data-week-step]', (e, b) => { weekOffset = Math.min(MAX_WEEKS_AHEAD, Math.max(0, weekOffset + Number(b.dataset.weekStep))); renderPlan(); });
@@ -895,7 +955,7 @@ export function initPlan() {
       saveWeekPlan({ ...weekPlan, on:true, repeats:false, fixed:was === 'week' ? {...(weekPlan?.repeats ? weekPlan.fixed : state.schedule)} : weekPlan?.fixed });
       weekOffset = 0; renderPlan(); paintPlanDot(); return;
     }
-    if (was === 'this-week') {
+    if (was === 'this-week' && mode === 'week') {
       saveWeekPlan({ ...weekPlan, on: false });
       if (mode === 'week' && weekPlan?.fixed) { state.schedule = { ...weekPlan.fixed }; savePlan({ deliberateRemoval: true }); }
     }
@@ -1073,7 +1133,7 @@ export function initPlan() {
     if (button.isConnected) window.scrollTo(0, window.scrollY + button.getBoundingClientRect().top - top);
     movedExercise(editing,name,i,originalNext,`Moved ${step < 0 ? 'up' : 'down'}: ${name}.`);
   });
-  on(page, 'click', '[data-choice]', async (event, button) => {
+  on(page, 'click', '[data-choice]:not([data-choice=form])', async (event, button) => {
     if (['exercise-equipment','attachment','grip'].includes(button.dataset.choice)) {
       const {l,i}=exerciseOf(button);
       if(!l||i<0)return;
@@ -1173,7 +1233,7 @@ export function initPlan() {
     const seconds = [...new Set([...REST_OPTIONS, exercise.rest])].sort((a, b) => a - b);
     const value = await chooseOption({ trigger: button, title: field === 'rest' ? 'Rest timer' : 'Set measurement', subtitle: name,
       selected: field === 'rest' ? exercise.rest : measurement(exercise), layout: field === 'rest' ? 'timers' : 'pair',
-      options: field === 'rest' ? seconds.map(value => ({ value, label: value ? fmtClock(value) : 'None', description: value ? 'min : sec' : 'No timer' })) : [
+      options: field === 'rest' ? seconds.map(value => ({ value, label: value ? fmtClock(value) : '30 s minimum', description: value ? 'min : sec' : 'No extra rest' })) : [
         { value: 'reps', label: 'Reps', description: 'Count repetitions' },
         { value: 'seconds', label: 'Seconds', description: 'Time each hold' },
       ],

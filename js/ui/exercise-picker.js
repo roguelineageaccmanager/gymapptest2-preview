@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { icons } from './icons.js';
-import { ATTACHMENTS, attachmentArms, attachmentFor, setupShortcut } from '../domain/attachments.js';
+import { GRIPS, ATTACHMENTS, attachmentArms, attachmentFor, setupShortcut } from '../domain/attachments.js';
 import { exerciseId, exerciseDisplayName, exerciseName } from '../domain/exercises.js';
 import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-families.js';
 import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
@@ -59,10 +59,10 @@ export function recentExerciseEntries(lastUsed) {
   const favorites = (state.settings?.favoriteExercises || []).map(libraryEntry).filter(entry => entry && canAddExercise(entry));
   const recent = Object.entries(lastUsed).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0))
     .map(([name]) => libraryEntry(name)).filter(entry => entry && canAddExercise(entry)).slice(0, 5);
-  return [...new Set([...favorites, ...recent])];
+  return [...new Map([...favorites, ...recent].map(entry => [entry.name,entry])).values()];
 }
 
-const exactEntry = entry => ({...entry, displayName: exerciseDisplayName(entry.name), movement: {...movementFor(entry.name), variants: [entry]}, exact: true});
+export const exactEntry = entry => ({...entry, displayName: exerciseDisplayName(entry.name), movement: {...movementFor(entry.name), variants: [entry]}, exact: true});
 export const popularExerciseEntries = allowed => POPULAR_EXERCISES.map(libraryEntry).filter(entry => entry && allowed(entry)).map(exactEntry);
 
 export function libraryMatches(query, group, equipment, allowed) {
@@ -75,7 +75,7 @@ export function libraryRowDetail(item) {
   const gear = versions.length <= 1 || item.exact ? equipmentLabel(item.equipment, item.movement)
     : equipmentOptions(item.movement).length > 1 ? equipmentOptions(item.movement).length + ' equipment types'
       : equipmentLabel(item.equipment, item.movement) + ' · ' + versions.length + ' versions';
-  return [catalogueRegionLabels(item).join(' / '), gear, ATTACHMENTS[item.attachment]].filter(Boolean).join(' · ');
+  return [catalogueRegionLabels(item).join(' / '), gear, ATTACHMENTS[item.attachment], GRIPS[item.grip]].filter(Boolean).join(' · ');
 }
 
 export function libraryNeedsChoice(item) {
@@ -110,9 +110,9 @@ export function pickWorkoutExercise(exercises, lastUsed) {
   const options = query => {
     const searching = !!query.trim();
     const recent = searching ? [] : recentExerciseEntries(lastUsed).filter(allowed);
-    const popular = searching ? [] : popularExerciseEntries(allowed).slice(0, 5);
+    const popular = searching ? [] : popularExerciseEntries(allowed).filter(item=>!recent.some(r=>r.name===item.name)).slice(0, 5);
     const popularGroups = new Set(popular.map(item => item.movement.id));
-    const matches = libraryMatches(query, 'All', 'All equipment', allowed).filter(item => !popularGroups.has(item.movement.id));
+    const matches = libraryMatches(query, 'All', 'All equipment', allowed).filter(item => !popularGroups.has(item.movement.id) && !(item.exact && recent.some(r=>r.name===item.name)));
     shown = new Map();
     const row = (item, key) => {
       shown.set(key, item);
@@ -122,7 +122,9 @@ export function pickWorkoutExercise(exercises, lastUsed) {
       </button>`;
     };
     return html`<p class="sr-only" role="status">${matches.length} exercises</p>
-      ${recent.length ? html`<details class="exercise-library-recent"><summary>Favorites &amp; recent</summary>${recent.map(entry => row(exactEntry(entry), 'recent-' + entry.name))}</details>` : ''}
+      ${recent.length ? html`<h3 class="exercise-library-section">Favorites &amp; recent</h3>
+        ${recent.slice(0,3).map(entry => row(exactEntry(entry), 'recent-' + entry.name))}
+        ${recent.length > 3 ? html`<details class="exercise-library-recent"><summary>More recent exercises</summary>${recent.slice(3).map(entry => row(exactEntry(entry), 'recent-' + entry.name))}</details>` : ''}` : ''}
       ${popular.length ? html`<h3 class="exercise-library-section">Popular exercises</h3>${popular.map(item => row(item, 'popular-' + item.name))}` : ''}
       ${!searching && matches.length ? html`<h3 class="exercise-library-section">All exercises</h3>` : ''}
       ${matches.slice(0, limit).map(item => row(item, item.movement.id))}

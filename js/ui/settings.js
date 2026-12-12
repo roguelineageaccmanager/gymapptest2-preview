@@ -1,3 +1,4 @@
+import { formChoice } from './choice.js';
 import { updateAlertsOn, setUpdateAlerts, updateAlertsSupport } from '../update-push.js';
 import { foodBackupControls, bindFoodBackup } from './diet.js';
 // Settings: account, privacy, training options, rest-day image, backup, about.
@@ -18,13 +19,13 @@ import {
   deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData, setPublicProfile,
 } from '../cloud/sync.js';
 import { shareTheme } from '../cloud/themes.js';
-import { APPEARANCE_CHOICES, THEME_SETS, cleanAppearance, cleanThemePresets, applyAppearance } from '../domain/appearance.js';
+import { APPEARANCE_CHOICES, THEME_SETS, cleanAppearance, cleanThemePresets } from '../domain/appearance.js';
 import { MIN_NAV_OPACITY, navOpacity } from '../domain/settings.js';
 import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
 import { APP_VERSION } from '../version.js';
-import { PRESETS, sanitizeTheme, themeColors, inkFor } from '../domain/theme.js';
-import { applyTheme, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces } from './theme.js';
+import { PRESETS, sanitizeTheme, themeColors, inkFor, contrast } from '../domain/theme.js';
+import { applyTheme, changeAppearance, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces } from './theme.js';
 import { storeUpdateLink, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
@@ -45,6 +46,13 @@ let authMode = 'signin';
 const openColorGroups = new Set();
 let accentOpen = false;
 let settingsSection = '';
+const settingsLinks = [
+  ['Rest timers','[data-rest-timers]'],
+  ['Rest alert sound','#plan-pane-training [data-edit-rest-sound]'],
+  ['Weight picker','#plan-pane-training [data-plan-weight-picker]'],
+  ['Backup files','[data-backup-file]'],
+  ['Customize appearance and calendar','[data-settings-section="appearance"]'],
+];
 let closeSectionLayer = null;
 let closeSettingsLayer = null;
 let previousPage = 'today';
@@ -164,10 +172,10 @@ export function renderAccountGate() {
       <label class="field"><span>Email</span><input class="input" name="email" type="email" autocomplete="email" inputmode="email" required></label>
       <label class="field"><span>Password</span><input class="input" name="password" type="password" minlength="8" autocomplete="${signup ? 'new-password' : 'current-password'}" ${signup ? html` placeholder="At least 8 characters"` : ''} required></label>
       ${signup ? html`<div class="field"><label for="authUsername">Username</label><div class="input-row"><span class="input-prefix" aria-hidden="true">@</span><input class="input" id="authUsername" name="username" autocomplete="nickname" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="3–20 letters, numbers or _"></div></div>
-        <label class="check-row consent"><input type="checkbox" name="consent"> <span>I am ${MIN_AGE} or older, or a parent or guardian agreed.</span></label>` : ''}
+        <label class="check-row consent"><span class="check"><input type="checkbox" name="consent"><span>${icons.check}</span></span> <span>I am ${MIN_AGE} or older, or a parent or guardian agreed.</span></label>` : ''}
       <p class="form-error" aria-live="polite">${authError}</p>
       <button class="btn btn-primary btn-block" type="submit"${busyAttr(busy)}>${busy ? (signOutFinishing() ? 'Finishing the last sign-out…' : 'Please wait…') : signup ? 'Create account' : 'Sign in'}</button>
-      ${signup ? html`<p class="account-entry-sharing">Friends can see recent meals and your latest weigh-in. A public profile is visible to signed-in members.</p>` : html`<div class="account-entry-links"><button type="button" class="link-btn" data-forgot>Forgot password?</button>
+      ${signup ? html`<p class="account-entry-sharing">Profiles are public by default. Signed-in members can see shared workouts, recent meals and your latest shared weight.</p>` : html`<div class="account-entry-links"><button type="button" class="link-btn" data-forgot>Forgot password?</button>
         <button type="button" class="link-btn" data-resend-confirmation>Resend confirmation</button></div>`}
       </div>
     </form>`);
@@ -225,7 +233,7 @@ function appearancePreview() {
     <div class="preview-screen" role="img" aria-label="Live theme preview showing a workout badge, streak, button, input field and selected navigation tab">
       <div class="preview-card" aria-hidden="true">
         <div class="preview-workout"><span class="preview-badge">P</span><div class="grow"><b>Push day</b></div><span class="preview-streak">${icons.flame} 3</span></div>
-        <div class="preview-controls"><span class="input preview-field">8–12 reps</span><span class="btn btn-secondary btn-sm">Edit workout</span></div>
+        <div class="preview-controls"><span class="input preview-field">8–12 reps</span><span class="btn btn-primary btn-sm">${icons.check} Done</span></div>
       </div>
       <div class="preview-nav" aria-hidden="true"><span class="preview-tab active">${navIcons.today}<span>Today</span></span><span class="preview-tab">${navIcons.plan}<span>Plan</span></span><span class="preview-tab">${navIcons.stats}<span>Stats</span></span></div>
     </div>
@@ -252,6 +260,7 @@ function previewColor(input) {
   ];
   for (const [attribute, token] of tokens) if (input.hasAttribute('data-' + attribute)) set(token, color);
   if (input.matches('[data-surface-color]')) {
+    set('--panel-fill', state.settings.clearBackgrounds ? 'transparent' : 'color-mix(in srgb, var(--surface) var(--surface-alpha,100%), transparent)');
     set('--surface-2', 'color-mix(in srgb, var(--surface) 88%, var(--text))');
     set('--surface-3', 'color-mix(in srgb, var(--surface) 78%, var(--text))');
   }
@@ -282,6 +291,12 @@ function calendarPanel() {
   return html`${customizeGroup('week', 'This week', 'The week strip at the top of Today.', html`<div class="field"><span id="weekStyleLabel" class="sr-only">This week style</span><div class="chips wrap" role="radiogroup" aria-labelledby="weekStyleLabel">${[['circles', 'Circles and dashes'], ['boxes', 'Boxes']].map(([value, label]) => radio((state.settings.weekStyle === 'boxes' ? 'boxes' : 'circles') === value, raw(` data-week-style="${value}"`), label))}</div></div>`)}
     ${customizeGroup('calendar', 'Calendar', 'How your training calendar shows the days.', html`<div class="field"><span id="calendarViewLabel" class="sr-only">Calendar view</span><div class="chips wrap" role="radiogroup" aria-labelledby="calendarViewLabel">${[['months', 'Monthly'], ['years', 'Compact years']].map(([value, label]) => radio((state.settings.calendarView === 'years' ? 'years' : 'months') === value, raw(` data-calendar-view="${value}"`), label))}</div></div>
       <label class="field nav-opacity-control"><span>Day outlines <output>${opacity}%</output></span><input type="range" data-alpha="calendarOutline" min="0" max="100" value="${opacity}" aria-label="Calendar outline opacity"></label>`)}`;
+}
+
+function clashingColors() {
+  const s = state.settings;
+  return [['selectedColor','selectedTextColor'],['buttonColor','buttonTextColor'],['navColor','navTextColor'],['backgroundColor','textColor']]
+    .filter(([fill, ink]) => s[fill] && s[ink] && contrast(s[fill], s[ink]) < 4.5);
 }
 
 function appearanceCard() {
@@ -325,8 +340,9 @@ function appearanceCard() {
   const slider = (key, label, fallback) => html`<label class="field nav-opacity-control"><span>${label} <output>${state.settings[key] ?? fallback}%</output></span><input type="range" min="0" max="100" data-alpha="${key}" value="${state.settings[key] ?? fallback}" aria-label="${label}"></label>`;
   const panel = (id, body) => html`<div class="customize-panel" role="tabpanel" id="customize-panel-${id}" data-customize-panel="${id}" aria-labelledby="customize-tab-${id}"${customizeTab === id ? '' : raw(' hidden')}>${body}</div>`;
 
-  const themePanel = html`${customizeGroup('themes', 'Themes', 'Tap a theme to use it. Glass themes have see-through cards.', themeFamilies())}
-    ${customizeGroup('saved', 'Your themes', 'Save the look you have now and switch back to it any time.', savedThemes())}
+  const themePanel = html`${customizeGroup('themes', 'Themes', 'Tap a theme to use it. Glass themes have see-through cards.', html`${themeFamilies()}
+      <button type="button" class="btn btn-soft" data-reset-appearance>Reset appearance</button>`)}
+    ${customizeGroup('saved', 'Your themes', 'Themes save colors and surface styles. Bottom bar opacity and glass, badge visibility and calendar outlines stay separate.', savedThemes())}
     <details class="card theme-section accent-options" data-customize-group="accent"${accentOpen ? raw(' open') : ''}><summary>Accent color</summary>
       <p class="hint">Buttons, highlights and selected tabs.</p>
       <div class="field"><span id="colorLabel" class="sr-only">Accent colors</span>
@@ -335,10 +351,8 @@ function appearanceCard() {
     </div></details>
     ${sharedThemesPanel()}`;
 
-  const appearanceSelect = (key, label) => html`<label class="field"><span>${label}</span>
-    <select class="input" data-appearance-choice="${key}" aria-label="${label}">${Object.entries(APPEARANCE_CHOICES[key]).map(([value, name]) =>
-      html`<option value="${value}"${(state.settings[key] ?? Object.keys(APPEARANCE_CHOICES[key])[0]) === value ? raw(' selected') : ''}>${name}</option>`)}</select>
-  </label>`;
+  const appearanceSelect = (key, label) => formChoice(label, key, Object.entries(APPEARANCE_CHOICES[key]),
+    state.settings[key], html` data-appearance-choice="${key}"`);
   const gradient = state.settings.wallpaperGlass ?? usesGlassSurfaces(state.settings);
   const backgroundPanel = html`${customizeGroup('wallpaper', 'Wallpaper', '', html`
       ${toggle(' data-wallpaper-toggle="wallpaperGlass"', 'Gradient wallpaper', gradient)}
@@ -376,6 +390,7 @@ function appearanceCard() {
 
   return html`<section class="card" data-key="appearance">
     ${customizeTab === 'calendar' ? '' : appearancePreview()}
+    ${clashingColors().length ? html`<button type="button" class="link-btn" data-readable>Use readable text</button>` : ''}
     ${panel('theme', themePanel)}
     ${panel('background', backgroundPanel)}
     ${panel('colors', colorsPanel)}
@@ -397,9 +412,9 @@ function savedThemes() {
 
 function trainingCard() {
   return html`<section class="card" data-key="training">
-    <h2>Workout logging</h2>
-    <label class="check-row"><input type="checkbox" data-training-pref="weighInReminder"${state.settings.weighInReminder !== false ? ' checked' : ''}><span>Remind me to weigh in after training</span></label>
-    <label class="check-row"><input type="checkbox" data-rest-timers${state.settings.restTimers !== false ? ' checked' : ''}><span>Rest timers</span></label>
+    <h2 tabindex="-1">Training</h2>
+    <label class="toggle"><input type="checkbox" role="switch" data-training-pref="weighInReminder"${state.settings.weighInReminder !== false ? ' checked' : ''}><span>Weigh-in reminder after training</span></label>
+    <label class="toggle"><input type="checkbox" role="switch" data-rest-timers${state.settings.restTimers !== false ? ' checked' : ''}><span>Rest timers</span></label>
 
   </section>`;
 }
@@ -434,7 +449,7 @@ function settingsSectionBody(section) {
   if (section === 'backup') return html`${backupCard()}${foodBackupControls()}`;
   if (section === 'privacy') return html`<section class="card settings-privacy" data-key="privacy-options">
     <div><label class="toggle"><input type="checkbox" data-public-profile${account.profile?.public_profile !== false ? raw(' checked') : ''}><span>Public profile</span></label>
-      <p class="muted small">${account.profile?.public_profile !== false ? 'Everyone in the app can see your stats, workouts, calendar and shared meals.' : 'Only your friends can see your stats, workouts, calendar and shared meals.'}</p></div>
+      <p class="muted small">${account.profile?.public_profile !== false ? 'Signed-in members can see shared stats, workouts, calendar, recent meals and your latest shared weight.' : 'Accepted friends can still see shared stats, workouts, calendar, recent meals and your latest shared weight.'}</p></div>
     <div><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>Notifications</span></label>
       <p class="muted small">${updateAlertsSupport().supported ? 'New versions of the app, and when friends plan to train.' : updateAlertsSupport().hint}</p></div>
   </section>`;
@@ -467,6 +482,10 @@ export function renderSettings() {
   ` : html`
     <header class="top editor-top" data-view="settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button>
       <div class="grow"><h1 class="h1-sm">Settings</h1></div></header>
+    <div data-key="settings-search">
+      <input class="input" type="search" aria-label="Search settings" placeholder="Search settings" autocomplete="off" data-search-settings>
+      <div data-search-results aria-live="polite"></div>
+    </div>
     <div data-key="account-${account.user ? 'in' : 'out'}">${accountCard()}</div>
     ${account.user && isAppOwner() ? html`<section class="settings-destinations" aria-labelledby="owner-title" data-key="owner-tools"><h2 id="owner-title">Owner</h2>
       <button type="button" class="row row-btn" data-owner-tools><span>${icons.users} Manage members</span> ${icons.chevron}</button></section>` : ''}
@@ -625,6 +644,27 @@ async function submitAccountForm(event) {
 export function initSettings() {
   const page = $('page-settings');
   bindFoodBackup(page);
+  on(page,'input','[data-search-settings]',(_,input)=>{
+    const query=input.value.trim().toLowerCase();
+    const matches=settingsLinks.flatMap(([label],index)=>label.toLowerCase().includes(query)
+      ? [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${label} ${icons.chevron}</button>`] : []);
+    render(page.querySelector('[data-search-results]'),html`${!query ? '' : matches.length ? matches : 'No matching settings'}`);
+  });
+  on(page,'click','[data-settings-jump]',async (_,button)=>{
+    const [,selector]=settingsLinks[Number(button.dataset.settingsJump)];
+    const owner=account.user?.id;
+    if(selector.startsWith('#plan-pane-training')){
+      await closeSettingsLayer?.();
+      if(owner!==account.user?.id || currentPage()!=='settings')return;
+      go('plan');
+      $('plan-tab-training')?.click();
+    }
+    if(selector==='[data-rest-timers]')openSettingsSection('training');
+    if(selector==='[data-backup-file]')openSettingsSection('backup');
+    const target=document.querySelector(selector);
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:'center'});
+  });
   on(page,'click','[data-settings-back]',()=>history.back());
   on(page, 'click', '[data-settings-section]', (event, button) => openSettingsSection(button.dataset.settingsSection));
   // The chosen tab is kept while the app is open (Back and return lands on it again).
@@ -643,6 +683,7 @@ export function initSettings() {
     if (currentPage() === 'settings') { renderSettings(); window.scrollTo(0, 0); }
   });
   on(page, 'change', '[data-wallpaper-toggle], [data-wallpaper-color]', (event, input) => {
+    if (input.dataset.wallpaperToggle === 'wallpaperGlass') state.settings.glassSurfaces ??= usesGlassSurfaces(state.settings);
     if (input.dataset.wallpaperToggle) state.settings[input.dataset.wallpaperToggle] = input.checked;
     else state.settings[input.dataset.wallpaperColor] = input.value;
     saveSettings();
@@ -690,7 +731,16 @@ export function initSettings() {
   on(page, 'click', '[data-owner-tools]', () => { void openOwnerTools(); });
   on(page, 'click', '[data-account-settings]', openAccountSettings);
   on(page, 'click', '[data-edit-names]', editNames);
-  const useTheme = appearance => { if (applyAppearance(state.settings, appearance)) { saveSettings(); applyTheme(); renderSettings(); } };
+  const useTheme = (appearance, message) => changeAppearance(appearance, () => {
+    if (currentPage() === 'settings') renderSettings();
+  }, message);
+  on(page, 'click', '[data-reset-appearance]', () => useTheme(THEME_SETS.find(p => p.id === 'graphite').appearance, 'Appearance reset.'));
+  on(page, 'click', '[data-readable]', () => {
+    const next = cleanAppearance(state.settings);
+    for (const [fill, ink] of clashingColors()) next[ink] = inkFor(next[fill]);
+    useTheme(next, 'Text colors adjusted.');
+    page.querySelector('[data-customize-tab][aria-selected=true]')?.focus({ preventScroll: true });
+  });
   on(page, 'click', '[data-theme-set]', (e, button) => useTheme(THEME_SETS.find(p => p.id === button.dataset.themeSet)?.appearance));
   on(page, 'click', '[data-use-theme]', (e, button) => useTheme(cleanThemePresets(state.settings.themePresets).find(p => p.id === button.dataset.useTheme)?.appearance));
   on(page, 'click', '[data-save-theme]', async () => {
@@ -721,11 +771,6 @@ export function initSettings() {
   on(page, 'change', '[data-glass-surfaces]', (event, input) => {
     state.settings.wallpaperGlass ??= usesGlassSurfaces(state.settings);
     state.settings.glassSurfaces = input.checked;
-    if (input.checked) {
-      state.settings.clearBackgrounds = true;
-      state.settings.keepOutlines ??= true;
-      state.settings.starBackground ??= true;
-    }
     saveSettings();
     applyTheme();
     renderSettings();
@@ -773,6 +818,12 @@ export function initSettings() {
     toast(name + ' leaderboard removed.');
   });
   const gate = $('accountGate');
+  if (!isNativeApp() && !document.documentElement.hasAttribute('data-ios-web') &&
+      !matchMedia('(display-mode: standalone)').matches && !navigator.standalone) {
+    const download = $('gateDownload');
+    download.querySelector('a').href = APK_URL;
+    download.hidden = false;
+  }
   on(gate, 'click', '[data-auth-mode]', (_, button) => {
     if (busy) return;
     authMode = button.dataset.authMode;
@@ -903,16 +954,11 @@ export function initSettings() {
     renderSettings();
   });
   on(page, 'click', '[data-reset-background]', () => {
-    delete state.settings.backgroundColor;
-    delete state.settings.surfaceColor;
-    delete state.settings.textColor;
-    delete state.settings.borderColor;
-    delete state.settings.trainColor;
-    delete state.settings.buttonTextColor;
-    for (const key of ['wallpaperMiddle', 'wallpaperEnd', 'thirdWallpaperColor', 'surfaceAlpha', 'outlineAlpha', 'bodyColor', 'updateColor', 'buttonColor', 'selectedColor', 'selectedTextColor', 'inputColor', 'badgeColor', 'streakColor', 'navColor', 'navTextColor']) delete state.settings[key];
-    saveSettings();
-    applyTheme();
-    renderSettings();
+    const next = cleanAppearance(state.settings);
+    for (const key of Object.keys(next)) {
+      if (key.endsWith('Color') || ['wallpaperMiddle','wallpaperEnd','thirdWallpaperColor','surfaceAlpha','outlineAlpha'].includes(key)) delete next[key];
+    }
+    useTheme(next, 'Custom colors reset.');
   });
   for (const [selector, key] of [['[data-body-color]', 'bodyColor'], ['[data-border-color]', 'borderColor'], ['[data-button-text-color]', 'buttonTextColor'], ['[data-button-color]', 'buttonColor'], ['[data-update-color]', 'updateColor'], ['[data-selected-color]', 'selectedColor'], ['[data-selected-text-color]', 'selectedTextColor'], ['[data-input-color]', 'inputColor'], ['[data-badge-color]', 'badgeColor'], ['[data-streak-color]', 'streakColor'], ['[data-nav-color]', 'navColor'], ['[data-nav-text-color]', 'navTextColor']]) {
     on(page, 'change', selector, (e, input) => {
@@ -946,7 +992,7 @@ export function initSettings() {
       title: 'Delete your account?',
       body: html`<p class="sheet-text">Your account, friends and everything synced to the cloud are deleted. This cannot be undone.</p>
         <label class="field"><span>Type DELETE to confirm</span><input class="input" name="confirm" autocomplete="off" autocapitalize="characters" maxlength="10"></label>
-        <label class="check-row"><input type="checkbox" name="wipe" checked> <span>Also remove my workouts from this phone</span></label>
+        <label class="check-row"><span class="check"><input type="checkbox" name="wipe" checked><span>${icons.check}</span></span> <span>Also remove my workouts from this phone</span></label>
         <p class="form-error" aria-live="polite"></p>`,
       actions: [
         {

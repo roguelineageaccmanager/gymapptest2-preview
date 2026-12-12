@@ -484,10 +484,8 @@ function mountPreviewEntry() {
   $('previewEntryThemes').hidden = false;
 }
 
-const fab = document.createElement('button');
-fab.type = 'button'; fab.className = 'dev-fab'; fab.textContent = 'Test';
-fab.setAttribute('aria-label', 'Preview tools');
-fab.addEventListener('click', openPanel);
-document.body.append(fab);
+document.addEventListener('click', event => {
+  if (event.target.closest('.dev-fab')) openPanel();
+});
 mountPreviewEntry();
 if (previewDemoProfile) seedDemoAccount(previewDemoProfile);

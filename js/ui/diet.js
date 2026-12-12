@@ -4,7 +4,7 @@ import { libraryFields, mountLibrary } from './food-library.js';
 import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons } from './icons.js';
-import { switchSectionTab, animateViewArrival } from '../core/router.js';
+import { switchSectionTab, animateViewArrival, refresh } from '../core/router.js';
 import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
 import { read, readText, write, listen, previewStorageEventKey } from '../core/store.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
@@ -251,7 +251,7 @@ const checklist=()=>read(checklistKey(),[]);
 function checklistPanel(date){
   const items=checklist();
   return html`<section class="card water-log" data-key="checklist-${date}"><header class="card-head"><h2>Daily checklist</h2><small>${items.filter(item=>item.days.includes(date)).length} / ${items.length}</small></header>
-    ${items.length ? html`<div class="check-list">${items.map(item=>html`<div class="meal-check-row" data-key="${item.id}"><label><input type="checkbox" data-meal-check="${item.id}" ${item.days.includes(date)?html`checked`:''}><span>${item.label}</span></label>
+    ${items.length ? html`<div class="check-list">${items.map(item=>html`<div class="meal-check-row" data-key="${item.id}"><label><span class="check"><input type="checkbox" data-meal-check="${item.id}" ${item.days.includes(date)?html`checked`:''}><span aria-hidden="true">${icons.check}</span></span><span>${item.label}</span></label>
       <button class="icon-btn" type="button" data-remove-check="${item.id}" aria-label="Remove ${item.label}">${icons.trash}</button></div>`)}</div>` : ''}
     <form data-add-check><label class="sr-only" for="meal-check-name">Daily checklist item</label><input class="input" id="meal-check-name" name="label" maxlength="100" required placeholder="Add a daily item"><button class="btn btn-soft" type="submit">Add</button></form></section>`;
 }
@@ -294,6 +294,20 @@ export function syncEveningReminder() {
   if (value === lastReminder) return;
   lastReminder = value;
   scheduleChecklistReminder(plan?.[0] ?? null, 'Evening check-in', plan?.[1] ?? '');
+}
+
+export function addTodayWater() {
+  const storage = waterKey(), id = newSessionId();
+  if (!write(storage,[...waterEntries(),{id,date:ymd(),ml:250}])) return;
+  syncEveningReminder();
+  refresh('today');
+  toast('Added 250 ml.', {action:{label:'Undo',onClick(){
+    if (storage !== waterKey()) return;
+    if (write(storage,waterEntries().filter(entry => entry.id !== id))) {
+      syncEveningReminder();
+      refresh('today');
+    }
+  }}});
 }
 
 export function todayFuel() {
@@ -1122,7 +1136,14 @@ export function initDiet() {
     const accountKey=key(), past=diary().filter(row=>row.meal===meal && row.date<date);
     const dates=[...new Set(past.map(row=>row.date))].sort().reverse();
     const from=await openSheet({title:'Repeat '+meal.toLowerCase(),body:html`${dates.length ? dates.map(day=>html`<button class="row row-btn" data-from="${day}"><span class="row-main"><b>${fmtLong(day)}</b><small>${past.filter(row=>row.date===day).map(row=>row.name).join(', ')}</small></span></button>`) : html`<p>No earlier ${meal.toLowerCase()} entries.</p>`}`,onMount(sheet,close){on(sheet,'click','[data-from]',(_,btn)=>close(btn.dataset.from));},actions:[{label:'Cancel'}]});
-    if(dates.includes(from) && accountKey===key())write(accountKey,[...diary(),...past.filter(row=>row.date===from).map(row=>({...row,id:newSessionId(),date}))]);
+    if (!dates.includes(from) || accountKey !== key()) return;
+    const copies = past.filter(row=>row.date===from).map(row=>({...row,id:newSessionId(),date}));
+    if (!write(accountKey,[...diary(),...copies])) return;
+    const ids = new Set(copies.map(row=>row.id));
+    toast(meal + ' repeated.', {action:{label:'Undo',onClick(){
+      if (accountKey !== key()) return;
+      if (write(accountKey,diary().filter(row=>!ids.has(row.id)))) refresh('diet');
+    }}});
     renderDiet();
   });
 }

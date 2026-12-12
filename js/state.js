@@ -228,9 +228,11 @@ export function addPlanRoutines(routines, schedule) {
 /** Saves history; returns false if the phone's storage is full (nothing was saved). */
 export function saveLogs({ silent = false } = {}) {
   const ok = write(KEYS.logs, state.logs);
+  // Rotation and other synchronous subscribers must only see durable history.
+  if (!ok) return false;
   emit('gym:logs-updated');
-  if (ok && !silent) emit('gym:logs-changed');
-  return ok;
+  if (!silent) emit('gym:logs-changed');
+  return true;
 }
 
 /**

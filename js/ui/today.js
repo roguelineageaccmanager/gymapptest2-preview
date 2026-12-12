@@ -1,22 +1,25 @@
 import { streakBadge } from './streak.js';
 import { bodyLoadMode } from '../domain/exercise-logging.js';
 // Today: this week, today's workout and what is coming up.
-import { $, html, render, on, busyAttr } from '../core/dom.js';
+import { $, html, render, on } from '../core/dom.js';
 import { ymd, fmtLong, fmtShort, mondayIndex, addDays, startOfWeek, DOW, MONTHS, fmtClock, relativeDay } from '../core/dates.js';
 import { animateAddedRows, go, refresh } from '../core/router.js';
 import { state, restImage } from '../state.js';
-import { workoutSummary, workoutBadge, scheduleOn, displaySets, estimateMinutes, deloadWorkout } from '../domain/plan.js';
+import { workoutSummary, workoutBadge, displaySets, estimateMinutes, deloadWorkout } from '../domain/plan.js';
 import { exerciseDisplayName, sameExercise } from '../domain/exercises.js';
 import { isSecondsTarget, measurement } from '../domain/measurement.js';
-import { openSession, getActive } from './session.js';
-import { pickWorkout, openDay, rankOn } from './calendar.js';
+import { openSession, getActive, isOpen } from './session.js';
+import { openDay, rankOn } from './calendar.js';
 import { rankBadge } from './strength.js';
 import { icons } from './icons.js';
 import { gymDatesTeaser } from './gym-dates.js';
 import { sessionKey, workingSetProgress, bestCompletedWeight } from '../domain/logs.js';
-import { refreshCalendarData } from '../cloud/sync.js';
+import { account, refreshCalendarData } from '../cloud/sync.js';
 import { listen, emit } from '../core/store.js';
-import { todayFuel, showDietSection, eveningReminder, setEveningReminder, syncEveningReminder } from './diet.js';
+import { addTodayWater, todayFuel, showDietSection, eveningReminder, setEveningReminder, syncEveningReminder } from './diet.js';
+import { rotationOn } from './rotation.js';
+import { dayUnset, missingAttachments } from './plan-attention.js';
+import { lastPerformance, missingPick, plannedOn, yesterdayChoice } from '../domain/workout-launch.js';
 import { openSheet } from './sheet.js';
 
 // Coming up starts with one week; each "Show more days" doubles it (7 → 14 → 28 → 56).
@@ -32,7 +35,7 @@ function loggedOn(date, day) {
 /** Done, planned, missed (a planned day that passed without a log or bypass) or rest. */
 function dayStatus(date, planned, today) {
   const done = loggedOn(date), bypass = !!state.bypass[date];
-  const missed = !!planned && !done && !bypass && date < today;
+  const missed = !!planned && Object.keys(state.scheduleHistory || {}).some(start => start !== '0000-00-00' && start <= date) && !done && !bypass && date < today;
   const label = done ? 'completed' : missed ? 'missed ' + planned : planned || 'rest day';
   const cls = ['week-day', planned ? 'planned' : 'rest', done ? 'done' : '', missed ? 'missed' : '', bypass ? 'bypass' : '', date === today ? 'today' : ''].filter(Boolean).join(' ');
   return { done, cls, label };
@@ -43,7 +46,7 @@ function weekStrip() {
   const start = startOfWeek(), today = ymd();
   if (state.settings.weekStyle === 'boxes') return boxWeek(start, today);
   return html`<ol class="week" aria-label="This week" data-key="week">${DOW.map((day, i) => {
-    const date = ymd(addDays(start, i)), planned = scheduleOn(state.schedule, state.scheduleHistory, date)[i];
+    const date = ymd(addDays(start, i)), planned = plannedOn(state, date);
     const { done, cls, label } = dayStatus(date, planned, today);
     const name = (state.logs[date] || []).at(-1)?.day || planned;
     return html`<li><button type="button" class="${cls}" data-week-day="${date}" aria-label="${day + ': ' + label}"${date === today ? html` aria-current="date"` : ''}><span class="wd-letter" aria-hidden="true">${day.slice(0, 1)}</span><span class="wd-dot" aria-hidden="true">${done ? icons.check : planned ? '' : icons.minus}</span><span class="wd-initial" aria-hidden="true">${name ? workoutBadge(name, state.settings) : ''}</span></button></li>`;
@@ -53,11 +56,11 @@ function weekStrip() {
 function boxWeek(start, today) {
   const end = addDays(start, 6);
   const range = start.getMonth() === end.getMonth() ? `${start.getDate()}–${end.getDate()} ${MONTHS[end.getMonth()].slice(0, 3)}` : `${start.getDate()} ${MONTHS[start.getMonth()].slice(0, 3)} – ${end.getDate()} ${MONTHS[end.getMonth()].slice(0, 3)}`;
-  return html`<section class="week-box-card" data-key="week"><div class="week-box-heading"><h2>This week</h2><span>${range}</span></div><ol class="week week-boxes" aria-label="This week">${DOW.map((day, i) => {
-    const d = addDays(start, i), date = ymd(d), planned = scheduleOn(state.schedule, state.scheduleHistory, date)[i];
-    const { cls, label } = dayStatus(date, planned, today);
+  return html`<section class="week-box-card" data-surface="panel" data-key="week"><div class="week-box-heading"><h2>This week</h2><span>${range}</span></div><ol class="week week-boxes" aria-label="This week">${DOW.map((day, i) => {
+    const d = addDays(start, i), date = ymd(d), planned = plannedOn(state, date);
+    const { cls, label, done } = dayStatus(date, planned, today);
     const name = (state.logs[date] || []).at(-1)?.day || planned;
-    return html`<li><button type="button" class="${cls}" data-week-day="${date}" aria-label="${day + ': ' + label}"${date === today ? html` aria-current="date"` : ''}><span class="wd-letter" aria-hidden="true">${day.slice(0, 3)}</span><span class="wd-num" aria-hidden="true">${d.getDate()}</span><span class="wd-workout${name ? '' : ' wd-rest'}" aria-hidden="true">${name ? workoutBadge(name, state.settings) : '–'}</span></button></li>`;
+    return html`<li><button type="button" class="${cls}" data-week-day="${date}" aria-label="${day + ': ' + label}"${date === today ? html` aria-current="date"` : ''}><span class="wd-letter" aria-hidden="true">${day.slice(0, 3)}</span><span class="wd-num" aria-hidden="true">${d.getDate()}</span><span class="wd-workout${name ? '' : ' wd-rest'}" aria-hidden="true">${done ? icons.check : ''}${name ? workoutBadge(name, state.settings) : done ? '' : '–'}</span></button></li>`;
   })}</ol></section>`;
 }
 
@@ -65,7 +68,8 @@ function boxWeek(start, today) {
 function lastTopSet(name) {
   const dates = Object.keys(state.logs).filter(date => date <= ymd()).sort().reverse();
   for (const date of dates) {
-    for (const session of [...(state.logs[date] || [])].reverse()) {
+    const at = session => Date.parse(session.performedAt) || Date.parse(session.time) || 0;
+    for (const session of [...(state.logs[date] || [])].reverse().sort((a,b)=>at(b)-at(a))) {
       for (const entry of session.exercises || []) {
         if (!sameExercise(entry.name, name)) continue;
         const sets = (entry.sets || []).filter(set => set?.done && parseFloat(set.r) > 0);
@@ -123,7 +127,7 @@ function rankChange(today) {
 }
 
 /** Saved today: time in the gym, sets, new bests and rank movement. */
-function doneHero(today, logs, session) {
+function doneHero(today, logs, session, name) {
   const progress = logs.flatMap(workout => workout.exercises.map(workingSetProgress));
   const sets = progress.reduce((n, e) => n + e.done, 0);
   const partial = progress.reduce((n, e) => n + e.partial, 0);
@@ -133,7 +137,7 @@ function doneHero(today, logs, session) {
   const changeText = change && (change.moved ? 'from ' + change.was.name : 'rank points');
   return html`<section class="card hero-card done" data-key="hero">
     <p class="eyebrow">${icons.check} ${logs.length > 1 ? logs.length + ' workouts saved' : 'Workout saved'}</p>
-    <h2 class="hero-title">${session.day}</h2>
+    <h2 class="hero-title">${logs.length > 1 ? fmtLong(today) : session.day}</h2>
     ${rank ? html`<p class="hero-rank" data-rank-color="${rank.color}">${rankBadge(rank, 'cal')}<span>${rank.name}</span></p>` : ''}
     <ul class="post-stats" aria-label="Workout summary">
       ${seconds ? html`<li><b>${fmtClock(seconds)}</b> <small>in the gym</small></li>` : ''}
@@ -141,7 +145,14 @@ function doneHero(today, logs, session) {
       <li class="${bests.length ? 'post-pr' : ''}"><b>${bests.length}</b> <small>${bests.length === 1 ? 'new best' : 'new bests'}</small></li>
       ${change ? html`<li class="${change.lp > 0 ? 'post-up' : ''}"><b>${change.moved ? (change.lp > 0 ? 'Rank up' : 'Rank down') : (change.lp > 0 ? '+' : '') + change.lp + ' LP'}</b> <small>${changeText}</small></li>` : ''}
     </ul>
-    <div class="btn-row"><button type="button" class="btn btn-soft" data-start="${session.day}" data-session-key="${sessionKey(today, session)}" data-key="hero-action">View or edit</button></div></section>`;
+    <div class="btn-row">
+      ${logs.length > 1 ? html`<button type="button" class="btn btn-soft" data-view-day>View workouts</button>` :
+        html`<button type="button" class="btn btn-soft" data-start="${session.day}" data-session-key="${sessionKey(today, session)}" data-key="hero-action">View or edit</button>`}
+    </div>
+    <div class="launch-actions">
+      <button type="button" class="btn btn-primary" data-log-any>Start another</button>
+      ${name && !loggedOn(today,name) && usable(name) ? html`<button type="button" class="btn btn-soft" data-start-now="${name}">Start ${name}</button>` : ''}
+    </div></section>`;
 }
 
 const REST_TIPS = [
@@ -157,10 +168,87 @@ const REST_TIPS = [
 /** The next planned workout after today, within a week: { date, name } or null. */
 function nextWorkout() {
   for (let i = 1; i <= 7; i++) {
-    const d = addDays(new Date(), i), name = state.schedule[mondayIndex(d.getDay())];
+    const d = addDays(new Date(), i), name = plannedOn(state, ymd(d));
     if (name) return { date: ymd(d), d, name };
   }
   return null;
+}
+
+const usable = name => !!state.workouts[name]?.length && !missingAttachments(name).length;
+const savedNames = () => Object.keys(state.workouts).filter(usable);
+
+function alternatives(repair = '') {
+  const saved = savedNames().length, repeat = !saved && lastPerformance(state);
+  return html`<div class="launch-actions">
+    ${saved ? html`<button type="button" class="btn btn-primary" data-log-any>Choose workout</button>` :
+      repeat ? html`<button type="button" class="btn btn-primary" data-repeat>Repeat last · ${repeat.name}</button>` : ''}
+    <button type="button" class="btn ${saved || repeat ? 'btn-soft' : 'btn-primary'}" data-empty>Start empty workout</button>
+    ${repair || (!saved && !repeat) ? html`<button type="button" class="btn btn-soft" data-repair="${repair}">${repair ? 'Fix ' + repair + ' in Plan' : 'Set up my plan'}</button>` : ''}
+  </div>`;
+}
+
+function temporaryName(name) {
+  // Rotation is derived from the visible logged name on every client.
+  const cycle = rotationOn() ? state.settings.rotation.cycle : [];
+  if (!cycle.includes(name)) return name;
+  let title = 'Repeat · ' + name.slice(0, 180);
+  for (let i = 2; cycle.includes(title); i++) title = 'Repeat ' + i + ' · ' + name.slice(0, 180);
+  return title;
+}
+
+function launch(choice) {
+  const date = ymd();
+  if (getActive() || isOpen()) return;
+  if (choice === 'empty') {
+    const name = rotationOn() && state.settings.rotation.cycle.includes('Empty workout') ? 'Quick workout' : 'Empty workout';
+    openSession(temporaryName(name), date, { autoStart:true, snapshot:{ exercises:[], independent:true } });
+  } else if (choice === 'repeat') {
+    const repeat = lastPerformance(state);
+    if (repeat) openSession(temporaryName(repeat.name), date, { autoStart:true, snapshot:{ ...repeat, independent:true } });
+  } else if (usable(choice.name)) {
+    const scheduled = plannedOn(state, date) === choice.name;
+    const exercises = state.workouts[choice.name];
+    openSession(choice.name, date, { autoStart:true, snapshot:scheduled ? null :
+      { exercises:state.settings.deloadWeek ? deloadWorkout(exercises) : exercises } });
+  }
+}
+
+let choosing = false;
+async function chooseWorkout(trigger) {
+  if (choosing || getActive() || isOpen()) return;
+  const owner = account.user?.id, date = ymd(), yesterday = yesterdayChoice(state);
+  const repeat = lastPerformance(state), names = savedNames();
+  const options = [];
+  if (yesterday) options.push({name:yesterday, title:'Start ' + yesterday + ' today', detail:'Planned yesterday'});
+  if (repeat) options.push({repeat:true, title:'Repeat last', detail:repeat.name});
+  for (const name of names) {
+    if (name === yesterday) continue;
+    const cycle = rotationOn() && state.settings.rotation.cycle.includes(name);
+    options.push({name, title:name, detail:cycle ? (plannedOn(state,date) === name ? 'Next in rotation' : 'Moves rotation forward') : workoutSummary(state.workouts[name])});
+  }
+  for (const name of Object.keys(state.workouts)) {
+    const missing = missingAttachments(name);
+    if (missing.length) options.push({repair:true, name, title:name, detail:'Choose attachment in Plan · ' + exerciseDisplayName(missing[0].name)});
+  }
+  if (!options.length) return launch('empty');
+  const fingerprint = performance => JSON.stringify([state.workouts, state.settings.rotation,
+    plannedOn(state,date), yesterdayChoice(state,date), performance]);
+  const before = fingerprint(repeat);
+  choosing = true;
+  trigger.focus({preventScroll:true});
+  try {
+    const choice = await openSheet({
+      title:trigger.textContent.trim(), className:'workout-launch', settleHistory:true,
+      body:html`${options.map((item,i) => html`<button type="button" class="row row-btn" data-launch="${i}"${i ? '' : html` autofocus`}>
+        <span class="row-main"><b>${item.title}</b><small>${item.detail}</small></span>${icons.chevron}</button>`)}`,
+      onMount(sheet,close) { on(sheet,'click','[data-launch]',(_,b) => close(options[+b.dataset.launch])); },
+      actions:[{label:'Cancel'}, {label:'Start empty workout',tone:'primary',value:'empty'}],
+    });
+    if (!choice || date !== ymd() || owner !== account.user?.id || getActive() || isOpen() ||
+        before !== fingerprint(lastPerformance(state))) return;
+    if (choice.repair) emit('gym:edit-running-plan',choice.name);
+    else launch(choice.repeat ? 'repeat' : choice);
+  } finally { choosing = false; }
 }
 
 function restHero() {
@@ -172,30 +260,31 @@ function restHero() {
   return html`<section class="card hero-card rest" data-key="hero">
     <img class="rest-img" src="${restImage()}" alt="Rest day">
     <div class="rest-footer"><h2>Rest day</h2>
-    <div class="btn-row"><button type="button" class="btn train-anyway" aria-haspopup="dialog" data-log-any>Train anyway</button></div></div>
+    ${alternatives()}</div>
     <div class="rest-extra"><p class="rest-tip"><b>Recovery tip</b>${tip}</p>
       <p class="rest-next">${next ? html`<b>${relativeDay(next.d) === 'Tomorrow' ? 'Tomorrow' : 'Next · ' + relativeDay(next.d)}</b><span>${next.name}${list.length ? ' · ' + workoutSummary(list) : ''}</span>` : html`<b>Next</b><span>Nothing planned this week</span>`}</p></div></section>`;
 }
 
 function hero() {
-  const today = ymd(), name = state.schedule[mondayIndex(new Date().getDay())];
+  const today = ymd(), name = plannedOn(state, today);
   const logs = state.logs[today] || [];
   const active = getActive();
-  const running = active?.date === today;
+  const running = active && active.date <= today;
   if (running) {
     return html`<section class="card hero-card" data-key="hero">
-      <p class="eyebrow">Workout running</p><h2 class="hero-title">${active.day}</h2>
-      <button type="button" class="btn btn-primary" id="startToday" data-start="${active.day}" data-session-key="${active.key || ''}" data-key="hero-action">Resume workout</button></section>`;
+      <p class="eyebrow">Workout running · ${Math.floor((Date.now() - active.startedAt) / 60000)} min</p><h2 class="hero-title">${active.day}</h2>
+      <button type="button" class="btn btn-primary" id="startToday" data-resume data-start="${active.day}" data-session-key="${active.key || ''}" data-key="hero-action">Resume workout</button></section>`;
   }
   const session = logs.filter(workout => workout.day === name).at(-1) || logs.at(-1);
-  if (session) return doneHero(today, logs, session);
-  if (!Object.keys(state.workouts).length) {
+  if (session) return doneHero(today, logs, session, name);
+  if (!name && !dayUnset(mondayIndex(new Date().getDay()))) return restHero();
+  if (!name || !usable(name)) {
+    const missing = name ? missingAttachments(name) : [];
     return html`<section class="card hero-card onboarding" data-key="hero">
-      <span class="setup-symbol" aria-hidden="true">${icons.dumbbell}</span>
-      <h2>Ready to train?</h2><p>Set up a routine for your week.</p>
-      <button type="button" class="btn btn-primary btn-block" data-go="plan">Set up my plan ${icons.chevron}</button></section>`;
+      <h2>Ready to train?</h2>
+      ${missing.length ? html`<p>Choose attachment · ${missing.map(e => exerciseDisplayName(e.name)).join(', ')}</p>` : ''}
+      ${alternatives(name || missingPick(state))}</section>`;
   }
-  if (!name) return restHero();
   const deload = !!state.settings.deloadWeek;
   const list = deload ? deloadWorkout(state.workouts[name]) : state.workouts[name] || [];
   const sets = list.reduce((n, e) => n + displaySets(e), 0), minutes = estimateMinutes(list);
@@ -209,8 +298,9 @@ function hero() {
       const top = lastTopSet(e.name);
       return html`<li><span class="ready-name"><span>${exerciseDisplayName(e.name)}</span><em class="ready-top">${top ? 'Last best ' + top : measurement(e) === 'seconds' ? 'Timed' : 'No sets yet'}</em></span><small>${displaySets(e)} × ${e.target || '—'}</small></li>`;
     })}</ol>` : ''}
-    <div class="btn-row ready-actions"><button type="button" class="btn btn-primary ready-start" data-start-now="${name}" data-key="hero-start"${busyAttr(!list.length)}>${icons.play} Start workout</button>
-      <button type="button" class="btn btn-soft" data-start="${name}" data-key="hero-action" id="startToday"${busyAttr(!list.length)}>View workout</button></div></section>`;
+    <div class="btn-row ready-actions"><button type="button" class="btn btn-primary ready-start" data-start-now="${name}" data-key="hero-start">${icons.play} Start workout</button>
+      <button type="button" class="btn btn-soft" data-start="${name}" data-key="hero-action" id="startToday">View workout</button>
+      <button type="button" class="btn btn-soft" data-log-any>Choose workout</button></div></section>`;
 }
 
 /** After the reminder time (8 PM by default), a nudge for water and checklist items still open today. */
@@ -232,9 +322,12 @@ function fuel() {
   const f = todayFuel();
   const meter = (section, label, value, goal, unit) => {
     const pct = goal ? Math.min(100, Math.round(value / goal * 100)) : 0;
-    return html`<button type="button" class="fuel-item" data-fuel="${section}" aria-label="${label}: ${value.toLocaleString()} ${goal ? 'of ' + goal.toLocaleString() + ' ' : ''}${unit}. Open ${section}">
-      <span class="fuel-label">${label}</span><span class="fuel-value"><b>${value.toLocaleString()}</b>${goal ? html`<small> / ${goal.toLocaleString()} ${unit}</small>` : html`<small> ${unit}</small>`}</span>
-      <progress max="100" value="${pct}" aria-hidden="true"></progress></button>`;
+    return html`<div class="fuel-item">
+      <label class="fuel-label" for="todayFuel${section}">${label}</label>
+      <button type="button" class="fuel-open" id="todayFuel${section}" data-fuel="${section}" aria-label="${label}: ${value.toLocaleString()} ${goal ? 'of ' + goal.toLocaleString() + ' ' : ''}${unit}. Open ${section}">
+      <span class="fuel-value"><b>${value.toLocaleString()}</b>${goal ? html`<small> / ${goal.toLocaleString()} ${unit}</small>` : html`<small> ${unit}</small>`}</span>
+      <progress max="100" value="${pct}" aria-hidden="true"></progress></button>
+      ${section === 'Water' && f.tracksWater ? html`<button type="button" class="link-btn" data-today-water>+250 ml</button>` : ''}</div>`;
   };
   return html`<section class="fuel-card" data-key="fuel" aria-label="Food and water today">
     ${meter('Overview', 'Eaten', f.kcal, f.kcalGoal, 'kcal')}${meter('Water', 'Water', f.water, f.waterGoal, 'ml')}</section>`;
@@ -248,8 +341,8 @@ function lastDone(name, today) {
 /** One row per planned day; consecutive rest days in a week share one row. */
 function upcoming() {
   const weeks = new Map(), now = new Date();
-  for (let i = 1; i <= upcomingDays; i++) {
-    const d = addDays(now, i), ds = ymd(d), idx = mondayIndex(d.getDay()), w = state.schedule[idx];
+  for (let i = 1; i <= (rotationOn() ? 6 : upcomingDays); i++) {
+    const d = addDays(now, i), ds = ymd(d), idx = mondayIndex(d.getDay()), w = plannedOn(state, ds);
     const monday = ymd(startOfWeek(d));
     if (!weeks.has(monday)) weeks.set(monday, []);
     const items = weeks.get(monday), previous = items.at(-1);
@@ -275,7 +368,7 @@ function upcoming() {
         <ol class="up-list">${items.map(row)}</ol>
       </section>`;
     })}</div>
-    ${upcomingDays < UPCOMING_MAX ? html`<button type="button" class="btn btn-soft btn-block" data-more data-key="more">Show more days</button>` : ''}`;
+    ${!rotationOn() && upcomingDays < UPCOMING_MAX ? html`<button type="button" class="btn btn-soft btn-block" data-more data-key="more">Show more days</button>` : ''}`;
 }
 
 export function renderToday() {
@@ -297,29 +390,42 @@ export function renderToday() {
 export function initToday() {
   const page = $('page-today');
   // The date is read when tapped, so a page left open overnight logs to the right day.
-  on(page, 'click', '[data-start]', (e, b) => openSession(b.dataset.start, ymd(), { key: b.dataset.sessionKey || null }));
-  // One tap: open today's workout and start its timer (it continues an unsaved draft of it).
-  on(page, 'click', '[data-start-now]', (e, b) => {
-    if (b.getAttribute('aria-disabled') === 'true') return;
-    openSession(b.dataset.startNow, ymd(), { autoStart: true });
+  on(page, 'click', '[data-start]', (_, b) => {
+    if (isOpen()) return;
+    if (b.hasAttribute('data-resume')) {
+      const active = getActive();
+      if (active) openSession(active.day, active.date, { key:active.key || null });
+    } else openSession(b.dataset.start, ymd(), { key:b.dataset.sessionKey || null });
   });
+  on(page, 'click', '[data-start-now]', (_, b) => {
+    if (plannedOn(state,ymd()) === b.dataset.startNow) launch({name:b.dataset.startNow});
+  });
+  on(page, 'click', '[data-view-day]', () => openDay(ymd()));
+  on(page, 'click', '[data-empty]', () => launch('empty'));
+  on(page, 'click', '[data-repeat]', () => launch('repeat'));
+  on(page, 'click', '[data-log-any]', (_, b) => chooseWorkout(b));
   listen('gym:workouts-synced', () => { if (page.classList.contains('active')) renderToday(); });
   listen('gym:account', () => { if (page.classList.contains('active')) renderToday(); });
   // Upcoming days can be previewed (and marked as bypass) but not logged in advance.
   on(page, 'click', '[data-preview]', (e, b) => {
     const date = b.dataset.preview;
-    const name = state.schedule[mondayIndex(new Date(date + 'T12:00:00').getDay())];
+    const name = plannedOn(state, date);
     if (name) openSession(name, date);
   });
   on(page, 'click', '[data-week-day]', (e, b) => {
     const date = b.dataset.weekDay;
-    const name = state.schedule[mondayIndex(new Date(date + 'T12:00:00').getDay())];
+    const name = plannedOn(state, date);
     if (date >= ymd() && name) openSession(name, date);
     else openDay(date);
   });
-  on(page, 'click', '[data-go]', (e, b) => go(b.dataset.go));
+  on(page, 'click', '[data-repair]', (_, b) => {
+    const name = b.dataset.repair;
+    if (name && Object.hasOwn(state.workouts,name)) emit('gym:edit-running-plan',name);
+    else go('plan');
+  });
   on(page, 'click', '[data-gd-open]', () => emit('gym:open-dates'));
   listen('gym:dates', () => { if (page.classList.contains('active')) renderToday(); });
+  on(page, 'click', '[data-today-water]', addTodayWater);
   on(page, 'click', '[data-fuel]', (e, b) => { showDietSection(b.dataset.fuel); go('diet'); });
   on(page, 'click', '[data-evening-time]', async () => {
     let time = eveningReminder() || '20:00';
@@ -346,11 +452,6 @@ export function initToday() {
     if (page.querySelector('[data-more]')) return;
     const next = [...page.querySelectorAll('.up-weeks [data-preview]')].find(button => button.dataset.preview >= first);
     next?.focus({ preventScroll: true });
-  });
-  on(page, 'click', '[data-log-any]', async (event, button) => {
-    const date = ymd();
-    const name = await pickWorkout(date, button);
-    if (name) openSession(name, date, { fresh: true });
   });
   // Redraw when the app comes back and at midnight, so "today" is never stale.
   document.addEventListener('visibilitychange', () => {

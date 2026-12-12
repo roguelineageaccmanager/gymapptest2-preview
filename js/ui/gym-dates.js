@@ -1,3 +1,4 @@
+import { formChoice } from './choice.js';
 // Gym dates: tell your friends when you're going to the gym so they can join.
 // Friends → Gym dates lists live, today, tomorrow and later dates; each one can
 // be answered (Going / Later / Maybe / Can't), checked into once you're there, and the
@@ -165,11 +166,11 @@ async function openDateSheet(quick, inviteId = '') {
         <div class="gd-time"><button type="button" class="icon-btn" data-gd-step="-15" aria-label="15 minutes earlier">${icons.minus}</button><output class="gd-time-value" aria-live="polite">${fmtTime(startAt())}</output><button type="button" class="icon-btn" data-gd-step="15" aria-label="15 minutes later">${icons.plus}</button></div>
         <div class="gd-times">${TIMES.map(([m, label]) => html`<button type="button" class="gd-tchip${m === minutes ? ' on' : ''}" data-gd-time="${m}"${tooEarly(day, m) ? html` disabled` : ''}><small>${label}</small><b>${fmtTime(new Date(2000, 0, 1, 0, m))}</b></button>`)}</div></div>`}
       <div class="field"><span>How long</span><div class="chips wrap">${DURATIONS.map(m => chip('data-gd-duration', m, m < 60 ? m + ' min' : m / 60 + ' h', m === duration))}</div></div>
-      <label class="field"><span>Workout</span><select class="input" name="workout"><option value="">Just training</option>${Object.keys(state.workouts).map(w => html`<option value="${w}"${w === today ? html` selected` : ''}>${w}</option>`)}</select></label>
+      ${formChoice('Workout','workout',[['','Just training'],...Object.keys(state.workouts).map(w=>[w,w])],today || '')}
       <label class="field"><span>Note</span><input class="input" name="note" maxlength="200" placeholder="Meet at the entrance…" autocomplete="off"></label>
       ${friends.length ? html`<fieldset class="field gd-who"><legend>Who can see it</legend>
         <div class="chips wrap">${chip('data-gd-who', 'all', 'All friends', true)}${chip('data-gd-who', 'some', 'Pick friends', false)}</div>
-        <div class="gd-picks" hidden>${friends.map(f => html`<label class="gd-pick"><input type="checkbox" name="invite" value="${f.userId}">${profileAvatar(f.username, 'xs', f.userId)}<span>@${f.username}</span></label>`)}</div></fieldset>`
+        <div class="gd-picks" hidden>${friends.map(f => html`<label class="gd-pick"><span class="check"><input type="checkbox" name="invite" value="${f.userId}"><span aria-hidden="true">${icons.check}</span></span>${profileAvatar(f.username, 'xs', f.userId)}<span>@${f.username}</span></label>`)}</div></fieldset>`
         : html`<p class="muted small">Add friends first: nobody sees a gym date until you have friends.</p>`}
       ${quick === 0 ? '' : html`<p class="gd-summary">${icons.clock}<span>${summary()}</span></p>`}
       <p class="form-error" aria-live="polite"></p>`,

@@ -45,6 +45,21 @@ export function needsLoggingSides(name) {
     || entries.has(id) && (load === 'one-per-side' || load === 'pair-per-side');
 }
 
+// Storage side flags alone also describe single-arm and alternating work.
+// Only reviewed simultaneous catalogue movements can start with linked inputs.
+const simultaneous = ids([
+  'Flat Dumbbell Bench Press', 'Incline Dumbbell Press', 'Decline Dumbbell Press',
+  'Dumbbell Floor Press', 'Dumbbell Shoulder Press', 'Seated Dumbbell Shoulder Press',
+  'Dumbbell Fly', 'Dumbbell Lateral Raise', 'Two-Arm Dumbbell Preacher Curl',
+]);
+export function simultaneousSides(exercise) {
+  const id = exerciseId(exercise.name);
+  return !!exercise.unilateral && !exercise.side && simultaneous.has(id) &&
+    entries.get(id)?.equipment === 'dumbbell' && measurement(exercise) === 'reps' &&
+    (!exercise.attachment || exercise.attachment === 'none') &&
+    (!exercise.grip || exercise.grip === 'default');
+}
+
 export function withLoggingSides(exercise) {
   if (exercise.unilateral || !needsLoggingSides(exercise.name)) return exercise;
   return { ...exercise, unilateral: true, sides: 'both', sets: exercise.sets * 2,

@@ -9,7 +9,7 @@ import { icons } from './icons.js';
 
 export function streakBadge() {
   const { current } = streaks();
-  return html`<button type="button" class="streak" data-open-streak aria-haspopup="dialog" aria-label="Training streak: ${current} ${current === 1 ? 'day' : 'days'}. View streak details">${icons.flame} ${current}</button>`;
+  return html`<button type="button" class="link-btn dev-fab" aria-label="Preview tools">Test</button><button type="button" class="streak" data-open-streak aria-haspopup="dialog" aria-label="Training streak: ${current} ${current === 1 ? 'day' : 'days'}. View streak details">${icons.flame} ${current}</button>`;
 }
 
 function detail() {

@@ -43,8 +43,8 @@ export function initKeyboard() {
       const workout = container?.matches('.session-scroll');
       const header = document.querySelector(workout ? '.session-top' : '.page.active .editor-top')?.getBoundingClientRect();
       const upper = Math.max(top + 16, (box?.top ?? 0) + 8, (workout || !box) && header ? header.bottom + 8 : 0);
-      const dock = ios && workout && keyboard ? document.querySelector('.session-dock')?.getBoundingClientRect() : null;
-      const lower = Math.min(top + height - 20, box ? box.bottom - 8 : Infinity, dock ? dock.top - 8 : Infinity);
+      const dock = workout && keyboard ? document.querySelector('.session-dock')?.getBoundingClientRect() : null;
+      const lower = Math.min(top + height - 20, box ? box.bottom - 8 : Infinity, dock?.height ? dock.top - 16 : Infinity);
       if (lower <= upper) return;
       const delta = bounds.height > lower - upper ? bounds.top - upper
         : bounds.bottom > lower ? bounds.bottom - lower : bounds.top < upper ? bounds.top - upper : 0;

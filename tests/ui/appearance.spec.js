@@ -7,7 +7,7 @@ test.beforeEach(async ({page, baseURL}) => {
   await page.route('**/*', route =>
     new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
   await page.goto(new URL('index.html', baseURL).href);
-  await expect(page.getByRole('heading', {name:'Gym Tracker Preview'})).toBeVisible();
+  await expect(page.getByRole('heading', {name:'Track workouts. Get stronger.'})).toBeVisible();
 });
 
 for (const [theme, width] of [['Graphite', 390], ['Midnight', 320], ['Ultra White Glass', 390]]) {
@@ -70,7 +70,7 @@ test('empty Schedule opens straight to days and keeps the editor within the phon
   await page.getByRole('button', {name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   await expect(page.locator('#bottomNav')).toBeVisible();
-  await page.locator('.dev-fab').click();
+  await page.locator('.page.active .dev-fab').click();
   await page.getByRole('tab', {name:'Scenarios'}).click();
   await page.getByRole('button', {name:'Empty week', exact:true}).click();
   await page.locator('#bottomNav').getByRole('button', {name:/^Plan/}).click();
@@ -144,11 +144,12 @@ test('saved workout tiles and the current-day highlight stay visible in Ultra Wh
   await page.getByRole('button', {name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   await expect(page.locator('#bottomNav')).toBeVisible();
-  await page.locator('.dev-fab').click();
+  await page.locator('.page.active .dev-fab').click();
   await page.getByRole('tab', {name:'Scenarios'}).click();
   await page.getByRole('button', {name:'Finish workout', exact:true}).click();
   const tile = page.locator('.post-stats li').first();
-  await expect(tile).not.toHaveCSS('background-color', clear);
+  await expect(tile).toHaveCSS('background-color', clear);
+  await expect(tile).toBeVisible();
   await expect(tile).not.toHaveCSS('border-radius', '0px');
   await expect(page.locator('#page-today .week-day.today')).not.toHaveCSS('background-color', clear);
   const fuel = page.locator('#page-today .fuel-item').first();
@@ -260,7 +261,9 @@ test('workout backgrounds and outlines respect their settings and leave room bet
   await today.getByRole('button',{name:'View workout'}).click();
   const setField = page.locator('#session .work-sets .r').first();
   await expect(setField).toHaveCSS('background-color',clear);
-  await expect(setField).not.toHaveCSS('border-top-color',clear);
+  await expect(setField).toHaveCSS('border-top-color',clear);
+  await expect(setField).toBeDisabled();
+  await expect(page.locator('#session .ex-card').first()).toHaveCSS('outline-style','solid');
   await page.locator('#sessionBack').click();
 
   await nav.getByRole('button',{name:'Plan'}).click();
@@ -300,7 +303,7 @@ test('tab jumps slide through the tabs in between and Settings can replay the 5.
   const settings = page.locator('#page-settings');
   const training = settings.getByRole('button',{name:/^Training & rankings/});
   await training.click();
-  await expect(settings.getByRole('checkbox',{name:'Rest timers'})).toBeVisible();
+  await expect(settings.getByRole('switch',{name:'Rest timers'})).toBeVisible();
   await settings.getByRole('button',{name:'Back',exact:true}).click();
   await expect(training).toBeFocused();
   await settings.getByRole('button',{name:/^Sync & backups/}).click();
@@ -319,7 +322,7 @@ test('tab jumps slide through the tabs in between and Settings can replay the 5.
   await expect(page.getByRole('dialog',{name:'Change a day'})).toContainText('In Rotation, use Edit order.');
   await page.getByRole('button',{name:'Skip tour'}).click();
   await expect(page.locator('#page-today')).toHaveClass(/active/);
-  await page.locator('.dev-fab').click();
+  await page.locator('.page.active .dev-fab').click();
   await page.getByRole('tab',{name:'Screens'}).click();
   await page.getByRole('button',{name:'Update announcement',exact:true}).click();
   await expect(page.getByRole('dialog',{name:'Gym Tracker v5.6.0'})).toContainText('repeating, dated or rotating schedule');

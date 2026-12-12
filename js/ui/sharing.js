@@ -4,9 +4,9 @@ import { refresh, currentPage } from '../core/router.js';
 import { account } from '../cloud/sync.js';
 import { supabase, isMissingSchema } from '../cloud/client.js';
 import { sharedThemes, removeSharedTheme } from '../cloud/themes.js';
-import { state, saveSettings } from '../state.js';
-import { applyAppearance, cleanThemePresets } from '../domain/appearance.js';
-import { applyTheme } from './theme.js';
+import { state } from '../state.js';
+import { cleanAppearance, cleanThemePresets } from '../domain/appearance.js';
+import { changeAppearance } from './theme.js';
 import { icons } from './icons.js';
 import { openSharedWorkoutPlan } from './profile.js';
 
@@ -99,10 +99,10 @@ export function initSharing() {
   });
   on(document, 'click', '[data-use-shared-theme]', (e, button) => {
     const item = sharing.sharedThemes?.find(t => t.id === button.dataset.useSharedTheme);
-    if (!item || !applyAppearance(state.settings, item.appearance)) return;
+    if (!item || !cleanAppearance(item.appearance)) return;
     const presets = cleanThemePresets(state.settings.themePresets), id = 'shared-' + item.id;
     if (presets.some(p => p.id === id) || presets.length < 20) state.settings.themePresets = [...presets.filter(p => p.id !== id), { id, name: item.name, appearance: item.appearance }];
-    saveSettings(); applyTheme(); refreshView(); toast('Theme applied and saved.');
+    changeAppearance(item.appearance, refreshView);
   });
   on(document, 'click', '[data-remove-shared-theme]', async (e, button) => {
     try { await removeSharedTheme(button.dataset.removeSharedTheme); await loadSharing(); }

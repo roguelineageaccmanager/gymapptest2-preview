@@ -77,8 +77,8 @@ function refreshCrew() {
       const test = crew.friendships?.incoming.find(r => r.id === 'preview-request'); // preview test tools
       crew.friendships = f.data;
       if (test && !f.data.incoming.some(r => r.id === test.id)) f.data.incoming.unshift(test);
-      if (incoming.length === 1) toast('Friend request from @' + incoming[0].username);
-      else if (incoming.length > 1) toast(incoming.length + ' new friend requests');
+      if (incoming.length) requestNotice(incoming.length === 1 ? 'Friend request from @' + incoming[0].username
+        : incoming.length + ' new friend requests', incoming);
     }
     if (next) crew.nextWorkouts = next.error ? [] : next.data || [];
     loadProfilePictures((crew.friendships?.friends || []).map(f=>f.userId));
@@ -133,12 +133,24 @@ function clearCrew() {
   updateBadge();
 }
 
+function requestNotice(message, requests) {
+  const owner = me();
+  toast(message, {action:{label:'See', shortcut:false, onClick(){
+    if (owner !== me() || !crew.friendships?.incoming.some(r => requests.some(item => item.id === r.id))) return;
+    closeCrewAnnouncements(false,true);
+    crew.tab = 'friends';
+    if (currentPage() === 'crew') renderCrew(); else go('crew');
+    const heading = document.querySelector('#page-crew [data-key=req-title]');
+    if (heading) { heading.tabIndex = -1; heading.focus(); heading.scrollIntoView({block:'center'}); }
+  }}});
+}
+
 /** Preview test tools only: shows a pretend friend request (nothing is sent). */
 export function previewFriendRequest() {
   crew.friendships ||= { incoming: [], outgoing: [], friends: [] };
   if (!crew.friendships.incoming.some(r => r.id === 'preview-request')) crew.friendships.incoming.unshift({ id: 'preview-request', username: 'alex', userId: '' });
   updateBadge();
-  toast('Friend request from @alex', { action: { label: 'See', onClick: () => { closeCrewAnnouncements(false,true); crew.tab = 'friends'; if (currentPage() === 'crew') renderCrew(); else go('crew'); } } });
+  requestNotice('Friend request from @alex', [{id:'preview-request'}]);
   return !!account.user;
 }
 

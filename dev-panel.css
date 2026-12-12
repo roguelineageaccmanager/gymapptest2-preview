@@ -1,8 +1,11 @@
 /* Preview-only test tools (see dev-panel.js). */
-.dev-fab { position: fixed; left: 10px; bottom: calc(96px + var(--safe-b, 0px)); z-index: 60; padding: 6px 12px; border-radius: 999px;
-  border: 1px dashed color-mix(in srgb, var(--accent) 70%, transparent); background: color-mix(in srgb, var(--surface) 85%, transparent);
-  color: var(--accent-text, var(--accent)); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
-  box-shadow: 0 6px 18px #0005; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.top-actions .dev-fab { position: static; min-width: 44px; min-height: 44px; padding: 4px; font-size: 13px; }
+.top:has(.dev-fab) { flex-wrap: wrap; }
+.top:has(.dev-fab) .top-actions { margin-inline-start: auto; gap: 4px; }
+@media (max-width: 359px) {
+  #page-crew .top .dev-fab { display: none; }
+  .top:has(.dev-fab) .streak { padding-inline: 6px; }
+}
 .dev-panel-sheet .sheet-body { display: grid; gap: 8px; }
 .dev-panel-sheet .segmented { margin-bottom: 8px; }
 .dev-panel-sheet [role=tab] { min-width: 0; min-height: 38px; padding-inline: 5px; font-size: 12px; }
@@ -35,16 +38,9 @@ html[data-account-required] .dev-fab { display: none; }
 .preview-entry-mark .icon { width: 25px; height: 25px; }
 .preview-entry-test { min-height: 44px; padding: 6px 15px; border: 1px solid var(--line); border-radius: 999px;
   background: var(--surface); color: var(--accent-text); font-size: 13px; font-weight: 750; }
-#accountGate .account-entry {
-  padding: 14px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-html[data-glass-surfaces] #accountGate .account-entry { background: var(--glass-surface, var(--surface)); }
-#accountGate .app-section-tabs { padding: 3px; gap: 3px; margin-bottom: 13px; border: 1px solid var(--line);
-  border-radius: 999px; background: var(--page-bg); box-shadow: none; }
+#accountGate .account-entry { padding: 14px; }
+#accountGate .app-section-tabs { padding: 3px; gap: 3px; margin-bottom: 13px; border-radius: 999px; }
 #accountGate .app-section-tabs button { border-radius: inherit; font-size: 13px; }
-#accountGate .app-section-tabs button[aria-selected="true"] { color: var(--text); background: var(--surface-2); box-shadow: none; }
 #accountGate .account-entry .form-error { color: var(--danger); }
 #accountGate .account-entry-links { gap: 2px 6px; justify-content: center; }
 #accountGate .account-entry-links .link-btn { padding-inline: 5px; min-height: 44px; color: var(--accent-text); font-size: 12px; }

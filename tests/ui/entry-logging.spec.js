@@ -1,0 +1,675 @@
+import { test, expect } from '@playwright/test';
+
+const uid = '00000000-0000-4000-8000-000000000022';
+const user = { id:uid, email:'fixture@example.invalid', user_metadata:{username:'fixture'}, app_metadata:{} };
+const apk = 'https://github.com/roguelineageaccmanager/gymapptest2/releases/download/latest/rat-tracker.apk';
+
+// Exercise the real auth UI and SDK on clean storage. No Supabase traffic.
+test.beforeEach(async ({page,baseURL}) => {
+  const origin = new URL(baseURL).origin;
+  expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
+  await page.context().route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    if (url.pathname === '/cloud-config.js') return route.fulfill({ contentType:'text/javascript', body:'window.GYM_CLOUD_CONFIG={url:location.origin,anonKey:"mock"};' });
+    if (url.pathname.startsWith('/auth/v1/')) {
+      if (url.pathname.endsWith('/token')) return route.fulfill({ json:{ user, access_token:'synthetic',refresh_token:'synthetic', token_type:'bearer',expires_in:3600 } });
+      return route.fulfill({ json:user });
+    }
+    if (url.pathname.startsWith('/rest/v1/')) return route.fulfill({ json:url.pathname.endsWith('/profiles') ? [{id:uid,username:'fixture',public_profile:true}] : [] });
+    return route.continue();
+  });
+  await page.context().routeWebSocket(/.*/, socket => socket.close());
+  page.on('pageerror', error => { throw error; });
+});
+
+async function gate(page) {
+  await page.goto('/');
+  await page.locator('#loadingScreen').waitFor({state:'detached'});
+  await expect(page.locator('#app')).toBeHidden();
+  await expect(page.locator('#accountGateTitle')).toHaveText('Track workouts. Get stronger.');
+}
+async function enter(page, register = false) {
+  await gate(page);
+  expect(await page.evaluate(() => JSON.parse(localStorage['gymTrackerPreview:gymSyncState'] || '{}').accountId)).toBeFalsy();
+  if (register) await page.locator('[data-auth-mode=signup]').click();
+  const form = page.locator('#authForm');
+  await form.locator('[name=email]').fill(user.email);
+  const password = form.locator('[name=password]');
+  await password.fill('synthetic-only');
+  if (register) {
+    await form.locator('[name=username]').fill('fixture');
+    await form.locator('[type=submit]').click();
+    await expect(form.locator('.form-error')).toContainText('14 or older');
+    await form.locator('.consent').click();
+    await form.locator('[type=submit]').click();
+    await expect(form).toContainText('Check your email');
+    await password.fill('synthetic-only');
+  }
+  await password.press('Enter');
+  await expect(page.locator('.nav-btn[data-page=today]')).toHaveAttribute('aria-current','page');
+  await expect(page.locator('#page-today')).toBeVisible();
+  await expect(page.locator('#accountGate')).toBeHidden();
+  await expect(page.locator('#installBanner')).toBeVisible();
+  await page.locator('#installClose').click();
+}
+for (const [platform,width] of [['Android',320],['desktop',375],['iPhone',360],['standalone',412],['native',375],['play',375]]) {
+  test('signed out on ' + platform, async ({page}) => {
+    await page.setViewportSize({width,height:520});
+    await page.addInitScript(platform => {
+      Object.defineProperty(navigator,'userAgent',{value:platform});
+      if (platform === 'standalone') {
+        const match = window.matchMedia.bind(window);
+        window.matchMedia = q => q.includes('display-mode: standalone') ? {matches:true} : match(q);
+      }
+      if (['play','native'].includes(platform)) {
+        window.Capacitor = {isNativePlatform:()=>true};
+        if (platform === 'play') document.addEventListener('readystatechange',()=>{
+          const meta = document.createElement('meta');
+          meta.name='android-distribution'; meta.content='play'; document.head.prepend(meta);
+        },{once:true});
+      }
+    },platform);
+    await gate(page);
+    const link = page.getByRole('link',{name:'Download Android APK'});
+    const visible = ['Android','desktop'].includes(platform);
+    await expect(link).toHaveCount(visible ? 1 : 0);
+    if (visible) {
+      await expect(link).toHaveAttribute('href',apk);
+      await expect(link).toHaveAttribute('rel','noopener noreferrer');
+      await expect(page.locator('form a')).toHaveCount(0);
+      await page.locator('[name=email]').fill(user.email);
+      await link.evaluate(a => a.addEventListener('click',e=>e.preventDefault(),{once:true}));
+      await link.click();
+      await expect(page.locator('[name=email]')).toHaveValue(user.email);
+    }
+    await page.locator('[data-auth-mode=signup]').click();
+    await expect(page.locator('[name=consent]')).not.toBeChecked();
+    await expect(link).toHaveCount(visible ? 1 : 0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+test('returning account on a fresh phone opens Today once',async ({page})=>{
+  await enter(page);
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('gym:account')));
+  await expect(page.locator('#page-diet')).toBeVisible();
+});
+test('confirmed registration, empty start, one set and reload',async ({page})=>{
+  await enter(page,true);
+  await page.locator('[data-empty]').click();
+  await page.locator('#quickExerciseSearch').fill('Plank');
+  await page.locator('[data-quick-pick]').first().click();
+  await page.locator('.work-sets .r').first().fill('30');
+  await page.locator('.work-sets .d').first().check();
+  await page.locator('#sessionMain').click();
+  await page.getByRole('button',{name:'Save workout',exact:true}).click();
+  await expect(page.locator('#session')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#page-today')).toContainText('1 completed set');
+  await expect(page.locator('#installBanner')).toBeHidden();
+  await page.locator('[data-log-any]').click();
+  await page.getByRole('button',{name:/Repeat last/}).click();
+  await expect(page.locator('.work-sets .r').first()).toHaveAttribute('placeholder','sec');
+  await expect(page.locator('.work-sets .r').first()).toHaveValue('');
+  expect(await page.evaluate(()=>Object.values(JSON.parse(localStorage['gymTrackerPreview:gymLogs']))[0][0].exercises[0].sets[0].r)).toBe('30');
+  await expect(page.locator('.work-sets .d').first()).not.toBeChecked();
+});
+
+async function scheduled(page, picker = false, name = 'Flat Dumbbell Bench Press') {
+  await enter(page);
+  await page.evaluate(async ({name,picker})=>{
+    const {state,savePlan,saveSettings}=await import('/js/state.js');
+    state.workouts.Push=[{name,sets:3,target:'8–12',rest:90}];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    Object.assign(state.settings,{weightPicker:picker,autoWarmup:false,clearBackgrounds:true,keepOutlines:true});
+    saveSettings();savePlan();
+    (await import('/js/ui/theme.js')).applyTheme();
+  },{name,picker});
+  await page.locator('[data-start-now=Push]').click();
+  await expect(page.locator('#sessionClockLabel')).toHaveText('In gym');
+  return page.locator('.work-sets tbody tr');
+}
+
+test('paired entry, correction, add set, rest adjustment and undo',async ({page})=>{
+  await page.setViewportSize({width:320,height:700});
+  const rows=await scheduled(page);
+  const a=rows.first(), b=rows.nth(1);
+  await a.locator('.w').fill('4');
+  await expect(b.locator('.w')).toHaveValue('4');
+  await a.locator('.w').fill('14.5');
+  await b.locator('.r').fill('10');
+  await expect(a.locator('.r')).toHaveValue('10');
+  await expect(b.locator('.w')).toHaveValue('14.5');
+  await expect(page.locator('#restBar')).toBeHidden();
+  await a.locator('.d').check();
+  await expect(b.locator('.d')).toBeChecked();
+  await expect(page.locator('.ex-count')).toContainText('1/3');
+  await expect(page.locator('#restBar')).toBeVisible();
+  const deadline=()=>page.evaluate(()=>JSON.parse(localStorage['gymTrackerPreview:gymActive']).status.restUntil);
+  const before=await deadline();
+  await page.locator('[data-rest-delta="15"]').click();
+  expect(await deadline()).toBe(before+15000);
+  await page.locator('[data-rest-delta="-15"]').click();
+  await page.locator('#session [data-add]').first().click();
+  await expect(rows.last().locator('.w')).toHaveValue('14.5');
+  await expect(rows.last().locator('.d')).not.toBeChecked();
+  await a.locator('.d').uncheck();
+  await expect(page.locator('#restBar')).toBeHidden();
+  await expect(b.locator('.d')).not.toBeChecked();
+  await a.locator('.d').check();
+  await a.locator('.r').fill('');
+  await expect(a.locator('.d')).not.toBeChecked();
+  await a.locator('.r').fill('12');
+  await expect(a.locator('.d')).toBeChecked();
+  await expect(b.locator('.r')).toHaveValue('10');
+  expect(await page.evaluate(()=>document.querySelector('#session').scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('direct reps, optional weight wheel and independent edit survive resume',async ({page})=>{
+  const rows=await scheduled(page,true);
+  const a=rows.first(), b=rows.nth(1);
+  await a.locator('.r').click();
+  await expect(page.locator('#sheetRoot [role=dialog]')).toHaveCount(0);
+  await expect(a.locator('.r')).toBeFocused();
+  await a.locator('.r').fill('10');
+  await b.locator('.r').fill('8');
+  await a.locator('[data-pick-weight]').click();
+  await page.locator('.weight-wheel').press('ArrowDown');
+  await page.getByRole('button',{name:'Cancel',exact:true}).click();
+  await expect(a.locator('.w')).toHaveValue('');
+  await a.locator('[data-pick-weight]').click();
+  await page.getByRole('dialog').locator('[data-weight-exact]').click();
+  await page.getByRole('dialog').locator('[data-weight-manual] input').fill('4.5');
+  await page.getByRole('button',{name:'Apply',exact:true}).click();
+  await expect(b.locator('.w')).toHaveValue('4.5');
+  const active=await page.evaluate(()=>JSON.parse(localStorage['gymTrackerPreview:gymActive']));
+  await page.locator('#sessionBack').click();
+  await page.locator('#startToday').click();
+  expect(await page.evaluate(()=>JSON.parse(localStorage['gymTrackerPreview:gymActive']))).toMatchObject({key:active.key,date:active.date,startedAt:active.startedAt});
+  await expect(a.locator('.r')).toHaveValue('10');
+  await expect(b.locator('.r')).toHaveValue('8');
+  await a.locator('.d').check();
+  await expect(b.locator('.d')).not.toBeChecked();
+});
+
+test('all built-in themes pair visible foregrounds with their own backing and clear dynamic surfaces',async ({page})=>{
+  test.setTimeout(80000);
+  await gate(page);
+  async function matrix(view) {
+    const report=await page.evaluate(async view=>{
+      const {THEME_SETS}=await import('/js/domain/appearance.js');
+      const {applyTheme}=await import('/js/ui/theme.js');
+      const errors=[];
+      const sample=(selector)=>getComputedStyle(document.querySelector(selector));
+      const luminance=rgb=>rgb.match(/[\d.]+/g).slice(0,3).map(n=>Number(n)/255)
+        .reduce((sum,x,i)=>sum+[0.2126,0.7152,0.0722][i]*(x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4),0);
+      let lowest=100,count=0;
+      const surfaces=['.week-box-card','.hero-card','.fuel-item:first-child','.fuel-item:last-child','.unknown-panel','.unknown-group','.unknown-tile'];
+      if(view==='today') for(const role of ['panel','tile','group']){
+        const node=document.createElement(role==='group'?'ul':'div');
+        node.className='unknown-'+role;
+        node.dataset.surface=role;
+        node.textContent='Dynamic';
+        document.querySelector('#page-today').append(node);
+      }
+      for(const preset of THEME_SETS) for(const clearBackgrounds of [false,true]) for(const keepOutlines of [false,true]){
+        applyTheme({...preset.appearance,clearBackgrounds,keepOutlines});
+        count++;
+        const check=(ok,what)=>{if(!ok)errors.push([preset.id,clearBackgrounds,keepOutlines,what]);};
+        const contrast=(selector,back=selector)=>{
+          const el=document.querySelector(selector);
+          check(el?.getBoundingClientRect().width>0,selector+' hidden');
+          const bg=sample(back).backgroundColor, fg=sample(selector).color;
+          check(/^rgb\(/.test(bg),back+' '+bg);
+          const a=luminance(fg),b=luminance(bg);
+          const ratio=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+          lowest=Math.min(lowest,ratio);
+          check(ratio>=4.5,[selector,fg,bg,ratio]);
+        };
+        document.body.getBoundingClientRect();
+        for(const animation of document.getAnimations()) if(animation instanceof CSSTransition) animation.finish();
+        if(view==='gate') {
+          contrast('#authForm [type=submit]');
+          contrast('#authForm [aria-selected=true]');
+        } else if(view==='plan') {
+          contrast('#page-plan [data-new]');
+          contrast('#page-plan [role=tab][aria-selected=true]');
+        } else if(view==='session'){
+          const signature=q=>{const c=sample(q);return [c.backgroundColor,c.backgroundImage,c.outlineWidth,c.outlineColor,c.backdropFilter,c.boxShadow].join('|');};
+          for(const q of ['#sessionMain','#sessionCancel','#restBar'])check(signature(q)===signature('.session-top'),[q,signature(q),signature('.session-top')]);
+        } else {
+          contrast('.week-boxes .done .wd-num','.week-boxes .done');
+          contrast('.week-boxes .done .wd-workout svg','.week-boxes .done');
+          for(const q of surfaces) {
+            const c=sample(q);
+            const clear=c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backgroundImage==='none'&&c.boxShadow==='none'&&c.backdropFilter==='none';
+            check(clear===clearBackgrounds,[q,c.backgroundColor,c.backgroundImage,c.boxShadow,c.backdropFilter]);
+            check(c.outlineWidth===(keepOutlines?'1px':'0px'),[q,c.outline]);
+          }
+        }
+      }
+      applyTheme();
+      return {errors:errors.slice(0,5),count,lowest};
+    },view);
+    expect(report.errors,view).toEqual([]);
+    expect(report.count).toBe(80);
+    if(view!=='session') console.log(view,report.count,'minimum contrast',report.lowest);
+  }
+  await matrix('gate');
+  const rows=await scheduled(page,false,'Leg Press');
+  await rows.first().locator('.w').fill('40');
+  await rows.first().locator('.r').fill('10');
+  await rows.first().locator('.d').check();
+  await matrix('session');
+  await page.locator('#sessionBack').click();
+  await page.evaluate(async()=>{
+    const {state}=await import('/js/state.js'),{ymd}=await import('/js/core/dates.js');
+    state.settings.weekStyle='boxes';
+    state.logs[ymd()]=[{day:'Push',exercises:[{name:'Leg Press',sets:[{w:'40',r:'10',done:true}]}]}];
+    (await import('/js/core/router.js')).refresh();
+  });
+  await matrix('today');
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('#page-plan [data-new]').waitFor();
+  await matrix('plan');
+});
+
+test('Graphite round trip, Undo, independent glass and themed field',async ({page})=>{
+  await enter(page);
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.locator('[data-settings-section=appearance]').click();
+  const graphite=page.locator('[data-theme-set=graphite]');
+  await graphite.click();
+  await page.locator('[data-theme-set=ultra-dark-glass]').click();
+  await graphite.click();
+  await expect(graphite).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('html')).not.toHaveAttribute('data-keep-outlines','');
+  await page.locator('#toast .toast-action').click();
+  await expect(page.locator('[data-theme-set=ultra-dark-glass]')).toHaveAttribute('aria-pressed','true');
+  await page.locator('[data-reset-appearance]').click();
+  await page.locator('[data-customize-tab=background]').click();
+  await page.locator('[data-glass-surfaces][type=checkbox]').check();
+  await expect(page.getByLabel('Clear interface backgrounds')).not.toBeChecked();
+  const finish = page.getByRole('button',{name:/^Button finish:/});
+  await finish.click();
+  await page.getByRole('option',{name:'Outline'}).click();
+  await expect(finish).toContainText('Outline');
+  await expect(page.locator('select:visible')).toHaveCount(0);
+});
+
+for(const action of ['complete','skip']) test('automatic warm-up gates work until '+action+' and tapping another exercise preserves rest',async ({page})=>{
+  await enter(page);
+  await page.evaluate(async ()=>{
+    const {state,savePlan}=await import('/js/state.js');
+    state.workouts.Push=[{name:'Flat Dumbbell Bench Press',sets:3,target:'8–12',rest:90,note:'Editor only'},
+      {name:'Leg Press',sets:2,target:'8–12',rest:30}];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    savePlan();
+  });
+  await page.locator('[data-start-now=Push]').click();
+  const first=page.locator('.ex-card').first();
+  const work=first.locator('.work-sets');
+  await expect(first.locator('[data-exercise-note]')).toHaveCount(0);
+  await expect(work.locator('.w').first()).toBeDisabled();
+  await expect(work.locator('.d').first()).toBeDisabled();
+  await expect(work.locator('.set-round-number:not([hidden])')).toHaveText(['1','2','3']);
+  if(action==='skip') await first.locator('[data-skip-warmup]').click();
+  else {
+    const warm=first.locator('.warmup-sets tbody tr');
+    for(let i=0;i<2;i++){
+      await warm.nth(i).locator('.w').fill('2');
+      await warm.nth(i).locator('.r').fill('5');
+      await warm.nth(i).locator('.d').check();
+      if(!i)await expect(work.locator('.w').first()).toBeDisabled();
+    }
+  }
+  await expect(work.locator('.w').first()).toBeEnabled();
+  await page.locator('.ex-card').nth(1).locator('h3').click();
+  await expect(page.locator('#restBar')).toBeHidden();
+  await work.locator('.w').first().fill('4');
+  await work.locator('.r').first().fill('10');
+  await work.locator('.d').first().check();
+  const deadline=()=>page.evaluate(()=>JSON.parse(localStorage['gymTrackerPreview:gymActive']).status.restUntil);
+  const due=await deadline();
+  expect(due).toBeGreaterThan(Date.now()+70000);
+  await page.locator('.ex-card').nth(1).locator('h3').click();
+  expect(await deadline()).toBe(due);
+  await expect(page.locator('#restEx')).toContainText('Bench');
+  await expect(page.locator('#restTime')).not.toHaveText('GO');
+  await page.locator('#restSkip').click();
+  await page.locator('.ex-card').nth(1).locator('h3').click();
+  await expect(page.locator('#restBar')).toBeHidden();
+});
+
+test('failed finish retains draft, timer and checked set through reload and allows one retry',async ({page})=>{
+  const rows=await scheduled(page,false,'Leg Press');
+  await rows.first().locator('.w').fill('40');
+  await rows.first().locator('.r').fill('8');
+  await rows.first().locator('.d').check();
+  const prior=await page.evaluate(()=>{
+    const initial=JSON.parse(localStorage['gymTrackerPreview:gymActive']);
+    const set=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      if(key==='gymTrackerPreview:gymLogs')throw new DOMException('Full','QuotaExceededError');
+      return set.call(this,key,value);
+    };
+    return initial;
+  });
+  const finish=async()=>{
+    await page.locator('#sessionMain').click();
+    await page.getByRole('button',{name:'Save workout',exact:true}).click();
+  };
+  await finish();
+  await expect(page.locator("#toast").getByText(/storage is full, so the workout/)).toBeVisible();
+  expect(await page.evaluate(()=>Object.values(JSON.parse(localStorage['gymTrackerPreview:gymLogs']||'{}')).flat())).toHaveLength(0);
+  await page.reload();
+  await expect(rows.first().locator('.d')).toBeChecked();
+  expect(await page.evaluate(()=>JSON.parse(localStorage['gymTrackerPreview:gymActive']))).toMatchObject({key:prior.key,date:prior.date,startedAt:prior.startedAt});
+  await finish();
+  await expect(page.locator('#session')).toBeHidden();
+  expect(await page.evaluate(()=>Object.values(JSON.parse(localStorage['gymTrackerPreview:gymLogs'])).flat())).toHaveLength(1);
+});
+
+test('settings results point to real controls without changing preferences',async ({page})=>{
+  await enter(page);
+  for(const [query,target] of [['timer','[data-rest-timers]'],['backup','[data-backup-file]'],['picker','[data-plan-weight-picker]'],['sound','#plan-pane-training [data-edit-rest-sound]']]){
+    if(!await page.locator('#page-settings').isVisible())await page.locator('.page.active [data-open-settings]').click();
+    await page.locator('[data-search-settings]').fill(query);
+    await page.locator('[data-settings-jump]').first().click();
+    await expect(page.locator(target)).toBeFocused();
+    if(query==='timer'||query==='backup')await page.goBack();
+  }
+});
+
+test('assisted exercise log uses saved body weight and dates return to the same search',async ({page})=>{
+  await enter(page);
+  await page.evaluate(async ()=>{
+    const {state,saveLogs}=await import('/js/state.js');
+    state.logs={'2025-03-01':[{day:'Pull',exercises:[
+      {name:'Assisted Pull-Up',bodyWeightKg:80,sets:[20,40].map(w=>({w:String(w),r:'8',done:true}))},
+      {name:'Assisted Dips',sets:[{w:'20',r:'8',done:true}]}
+    ]}]};
+    saveLogs();
+  });
+  await page.locator('.nav-btn[data-page=stats]').click();
+  await page.locator('[data-stats-tab=analytics]').click();
+  const search=page.locator('#strengthSearch');
+  await search.fill('Assisted');
+  const results=page.locator('#strengthExerciseResults [data-strength-lift]');
+  await results.filter({hasText:/pull/i}).first().click();
+  const timeline=page.locator('[data-lift-timeline]').last();
+  await expect(timeline).toContainText('Best · 60 kg effective × 8');
+  await expect(timeline).toContainText('40 kg assistance');
+  await timeline.locator('[data-log-day]').first().click();
+  await expect(page.locator('.day-sheet')).toBeVisible();
+  await page.goBack();
+  await expect(search).toHaveValue('Assisted');
+  await results.filter({hasText:/dip/i}).first().click();
+  await expect(timeline).toContainText('20 kg assistance');
+  await expect(timeline).not.toContainText('Best');
+});
+
+test('opacity, custom ink, navigation and device preferences survive rerender and reload',async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce',colorScheme:'dark'});
+  await enter(page);
+  await page.evaluate(async()=>{
+    const {state,saveSettings}=await import('/js/state.js');
+    Object.assign(state.settings,{theme:{base:'system',accent:'#ffffff'},surfaceAlpha:0,outlineAlpha:0,
+      clearBackgrounds:false,keepOutlines:true,glassSurfaces:false,wallpaperGlass:true,wallpaperEnd:'#010101',
+      clearBadgeBackgrounds:false,calendarOutline:0,selectedColor:'#ffffff',navColor:'#000000',navGlass:false});
+    delete state.settings.navTextColor;
+    delete state.settings.selectedTextColor;
+    saveSettings();
+    (await import('/js/ui/theme.js')).applyTheme();
+  });
+  const panel=page.locator('.hero-card');
+  await expect(panel).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  await page.reload();
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  await expect(panel).toHaveCSS('outline-width','1px');
+  await expect(page.locator('html')).not.toHaveAttribute('data-clear-badges','');
+  await expect(page.locator('html')).not.toHaveAttribute('data-full-visual-effects','');
+  await expect(page.locator('.nav-btn.active')).toHaveCSS('background-color','rgb(0, 0, 0)');
+  await expect(page.locator('.nav-btn.active')).toHaveCSS('color','rgb(255, 255, 255)');
+  await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await page.evaluate(async()=>{
+    const {state}=await import('/js/state.js');
+    const {applyTheme}=await import('/js/ui/theme.js');
+    applyTheme({...state.settings,surfaceAlpha:100,keepOutlines:false});
+  });
+  await expect(panel).not.toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  await expect(panel).toHaveCSS('outline-style','none');
+  await page.locator('.nav-btn[data-page=plan]').click();
+  const button=page.locator('#page-plan [data-new]');
+  await expect(button).toHaveCSS('background-color','rgb(255, 255, 255)');
+  await button.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  await expect(button).not.toHaveCSS('outline-style','none');
+});
+
+test('today water and repeat meal Undo preserve later additions and the original day',async ({page})=>{
+  await enter(page);
+  const keys=await page.evaluate(async()=>{
+    const {account}=await import('/js/cloud/sync.js');
+    const {ymd,addDays}=await import('/js/core/dates.js');
+    const {write}=await import('/js/core/store.js');
+    const today=ymd(),yesterday=ymd(addDays(new Date(),-1));
+    const meal='dietDiary:'+account.user.id,water=meal+':water';
+    write(meal,[{id:'one',name:'Apple',meal:'Breakfast',date:yesterday,kcal:80,protein:1,carbs:20,fat:0}]);
+    write(water,[{id:'one',date:yesterday,ml:100}]);
+    return {meal,water,today,yesterday};
+  });
+  const rows=key=>page.evaluate(async key=>(await import('/js/core/store.js')).read(key,[]),key);
+  const later=key=>page.evaluate(async key=>{
+    const {read,write}=await import('/js/core/store.js');
+    const list=read(key,[]);
+    write(key,[...list,{...list.at(-1),id:'later'}]);
+  },key);
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await page.locator('[data-diet-action=repeat]').first().click();
+  await page.locator('[data-from]').first().click();
+  await expect(page.locator('#toast .toast-action')).toBeVisible();
+  expect(await rows(keys.meal)).toHaveLength(2);
+  await later(keys.meal);
+  await page.locator('#toast .toast-action').click();
+  expect((await rows(keys.meal)).map(r=>r.id)).toEqual(['one','later']);
+  await page.locator('[data-diet-action=prev]').click();
+  await page.locator('.nav-btn[data-page=today]').click();
+  await page.locator('[data-today-water]').click();
+  expect((await rows(keys.water)).at(-1)).toMatchObject({date:keys.today,ml:250});
+  await later(keys.water);
+  await page.locator('#toast .toast-action').click();
+  expect((await rows(keys.water)).map(r=>r.id)).toEqual(['one','later']);
+});
+
+test('new quick exercise can skip automatic warm-up and save the two sides once',async ({page})=>{
+  await enter(page);
+  await page.locator('[data-empty]').click();
+  await page.locator('#quickExerciseSearch').fill('Flat Dumbbell Bench Press');
+  await page.locator('[data-quick-pick]').first().click();
+  await page.getByRole('option',{name:'Both arms'}).click();
+  await expect(page.locator('.work-sets .r').first()).toBeDisabled();
+  await page.locator('[data-skip-warmup]').click();
+  const rows=page.locator('.work-sets tbody tr');
+  await rows.nth(1).locator('.w').fill('4');
+  await rows.nth(1).locator('.r').fill('10');
+  await expect(rows.first().locator('.w')).toHaveValue('4');
+  await rows.first().locator('.d').check();
+  await page.locator('#sessionMain').click();
+  await page.getByRole('button',{name:'Save workout',exact:true}).click();
+  await expect(page.locator('#session')).toBeHidden();
+  const logged=await page.evaluate(async()=>{
+    const {state}=await import('/js/state.js');
+    const {workoutVolume}=await import('/js/domain/logs.js');
+    const session=Object.values(state.logs).flat()[0];
+    return {volume:workoutVolume(session),sets:session.exercises[0].sets};
+  });
+  expect(logged.volume).toBe(80);
+  expect(logged.sets.filter(s=>s.done)).toHaveLength(2);
+  expect(logged.sets[0]).not.toHaveProperty('links');
+});
+
+test('short screen keeps set fields above the dock and reachable with a reduced viewport',async ({page})=>{
+  await page.setViewportSize({width:320,height:620});
+  const rows=await scheduled(page,false,'Leg Press');
+  await page.evaluate(()=>{
+    document.documentElement.style.fontSize='125%';
+    for (const title of document.querySelectorAll('.session-heading h2,.ex-card h3'))title.style.fontSize='21px';
+  });
+  await rows.first().locator('.w').fill('40');
+  await rows.first().locator('.r').fill('8');
+  await rows.first().locator('.d').check();
+  await expect(page.locator('#restBar')).toBeVisible();
+  const field=rows.last().locator('.r');
+  await field.focus();
+  await page.setViewportSize({width:320,height:352});
+  await expect(page.locator('body')).toHaveClass(/keyboard-open/);
+  const fits=()=>field.evaluate(input=>{
+    const box=input.getBoundingClientRect();
+    const header=document.querySelector('.session-top').getBoundingClientRect();
+    const dock=document.querySelector('.session-dock').getBoundingClientRect();
+    return box.top>=header.bottom && box.bottom<=(dock.height?dock.top:innerHeight) && document.querySelector('#session').scrollWidth<=innerWidth;
+  });
+  await expect.poll(fits).toBe(true);
+  await field.fill('12');
+  await field.blur();
+  await page.setViewportSize({width:320,height:620});
+  await expect(page.locator('#sessionMain')).toBeVisible();
+  await field.evaluate(input=>input.scrollIntoView({block:'nearest'}));
+  await expect.poll(fits).toBe(true);
+  const footer=await page.locator('#sessionMain').boundingBox();
+  const cancel=await page.locator('#sessionCancel').boundingBox();
+  expect(footer.x+footer.width).toBeLessThanOrEqual(cancel.x);
+});
+
+test('view workout leaves the clock stopped and the exercise note remains in Plan',async ({page})=>{
+  await enter(page);
+  await page.evaluate(async ()=>{
+    const {state,savePlan}=await import('/js/state.js');
+    state.workouts.Push=[{name:'Leg Press',sets:3,target:'8–12',note:'Seat four'}];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    savePlan();
+  });
+  await page.locator('#startToday').click();
+  await expect(page.locator('#sessionClockLabel')).toHaveText('Not started');
+  await expect(page.locator('#session')).not.toContainText('Seat four');
+  await expect(page.locator('.work-sets .d').first()).toBeDisabled();
+  await page.locator('#sessionBack').click();
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('[data-edit=Push]').click();
+  await page.locator('[data-open-exercise]').first().click();
+  const note=page.locator('[data-field=note]');
+  await expect(note).toHaveValue('Seat four');
+  await note.fill('Seat five');
+  await note.blur();
+  await expect.poll(()=>page.evaluate(async()=>(await import('/js/state.js')).state.workouts.Push[0].note)).toBe('Seat five');
+});
+
+test('failed login and recovery keep a single download and return focus',async ({page})=>{
+  await page.setViewportSize({width:320,height:450});
+  await page.route('**/auth/v1/token**',route=>route.fulfill({status:400,json:{error:'invalid_grant',error_description:'Invalid login credentials'}}));
+  await gate(page);
+  const form=page.locator('#authForm');
+  await form.locator('[name=email]').fill(user.email);
+  await form.locator('[name=password]').fill('invalid-synthetic');
+  await form.locator('[type=submit]').click();
+  await expect(form.locator('.form-error')).not.toBeEmpty();
+  await expect(page.locator('#app')).toBeHidden();
+  for(const name of ['forgot','resend-confirmation']){
+    const trigger=page.locator('[data-'+name+']');
+    await trigger.click();
+    await expect(page.locator('#sheetRoot [type=email]').last()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(page.locator('#gateDownload a')).toHaveCount(1);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('completed sets stay flat, use the earned rank color and respect reduced motion',async ({page})=>{
+  await enter(page);
+  const color=await page.evaluate(async()=>{
+    const {state,savePlan,saveSettings,saveLogs,currentStrengthStats}=await import('/js/state.js');
+    const lift={name:'Barbell Bench Press',sets:3,target:'8–12',rest:90};
+    state.workouts.Push=[lift];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    Object.assign(state.settings,{autoWarmup:false,clearBackgrounds:true,keepOutlines:false,weightPicker:false});
+    state.logs={'2026-03-04':[{day:'Push',exercises:[{...lift,sets:[{w:'70',r:'10',done:true}]}]}]};
+    saveSettings();savePlan();saveLogs();
+    (await import('/js/ui/theme.js')).applyTheme();
+    return currentStrengthStats().exercises[0].rank.color;
+  });
+  await page.locator('[data-start-now=Push]').click();
+  const first=page.locator('.work-sets tbody tr').first();
+  const appearance=()=>first.evaluate(tr=>{
+    const css=getComputedStyle(tr.lastElementChild,'::before');
+    return [css.getPropertyValue('--set-rank').trim(),css.backgroundColor,css.boxShadow,css.animationName,
+      getComputedStyle(tr.querySelector('.check span')).boxShadow];
+  });
+  await expect(first.locator('.r')).toHaveValue('10');
+  const positions=()=>first.locator('td').evaluateAll(cells=>cells.map(c=>c.getBoundingClientRect().x));
+  const before=await positions();
+  const active=(await appearance())[1];
+  await first.locator('.d').check();
+  expect(await positions()).toEqual(before);
+  const [ink,fill,rowShadow,animation,glow]=await appearance();
+  expect(ink).toBe(color);
+  expect(fill).not.toBe(active);
+  expect(rowShadow).toBe('none');
+  expect(glow).toBe('none');
+  expect(animation).toBe('none');
+  await first.locator('.d').uncheck();
+  expect((await appearance())[1]).toBe(active);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await first.locator('.d').check();
+  const reduced=await appearance();
+  expect(reduced[1]).toBe(fill);
+  expect(reduced[3]).toBe('none');
+});
+
+test('current set follows taps, skips locked work, advances across exercises and returns on undo',async ({page})=>{
+  await enter(page);
+  await page.evaluate(async ()=>{
+    const {state,savePlan,saveSettings}=await import('/js/state.js');
+    state.workouts.Push=[{name:'Leg Press',sets:2,warmupSets:1,target:'8–12',rest:90},{name:'Plank',sets:2,target:'30 s'}];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    Object.assign(state.settings,{autoWarmup:false,clearBackgrounds:true,keepOutlines:true,weightPicker:false});
+    saveSettings();savePlan();
+    (await import('/js/ui/theme.js')).applyTheme();
+  });
+  await page.locator('[data-start-now=Push]').click();
+  const current=page.locator('#session tr[aria-current=step]');
+  const card=page.locator('.ex-card').first();
+  const rows=card.locator('.work-sets tbody tr');
+  await expect(card.locator('.warmup-sets [aria-current=step]')).toHaveCount(1);
+  await page.locator('[data-skip-warmup]').click();
+  await expect(rows.first()).toHaveAttribute('aria-current','step');
+  await rows.last().locator('.r').click();
+  await expect(rows.last()).toHaveAttribute('aria-current','step');
+  await expect(page.locator('#restBar')).toBeHidden();
+  const before=await card.evaluate(c=>getComputedStyle(c).backgroundColor);
+  for(let i=0;i<2;i++){
+    await rows.nth(i).locator('.w').fill('40');
+    await rows.nth(i).locator('.r').fill('8');
+    await expect(current).toHaveCount(1);
+    await expect(rows.nth(i)).toHaveAttribute('aria-current','step');
+    await rows.nth(i).locator('.d').check();
+    if(!i)await expect(rows.last()).toHaveAttribute('aria-current','step');
+  }
+  await expect(card).toHaveClass(/complete/);
+  await expect(card.locator('.ex-count .icon')).toBeVisible();
+  expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).not.toBe(before);
+  await expect(page.locator('.ex-card').last().locator('[aria-current=step]')).toHaveCount(1);
+  await expect(page.locator('#restEx')).toContainText('Leg Press');
+  await rows.last().locator('.d').uncheck();
+  await expect(card).not.toHaveClass(/complete/);
+  await expect(card.locator('.ex-count .icon')).toBeHidden();
+  await expect(rows.last()).toHaveAttribute('aria-current','step');
+  expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).toBe(before);
+});

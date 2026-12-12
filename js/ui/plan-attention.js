@@ -1,6 +1,4 @@
-// Things in Plan that still need a choice: weekdays with nothing picked
-// ("None" until the person chooses a workout or Rest) and exercises that need
-// an attachment. Plan shows a small bubble next to each, and the Plan tab gets a pulsing "!".
+// Unassigned days are optional. Only incomplete attachments need attention.
 import { read, write, listen } from '../core/store.js';
 import { state } from '../state.js';
 import { account } from '../cloud/sync.js';
@@ -37,9 +35,8 @@ export function setRestDay(i, rest) {
 export const missingAttachments = name => (state.workouts?.[name] || []).filter(needsAttachment);
 
 export function attentionCount() {
-  const days = DAYS.filter(dayUnset).length;
   const exercises = Object.keys(state.workouts || {}).reduce((n, name) => n + missingAttachments(name).length, 0);
-  return days + exercises;
+  return exercises;
 }
 
 /** Pulsing "!" on the Plan tab (like the field marks) while anything in Plan still needs a choice. */

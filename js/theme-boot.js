@@ -29,6 +29,14 @@
     root.toggleAttribute('data-no-backgrounds', clear);
     if (['solid','tinted','glass','outline'].includes(settings.buttonFinish)) root.dataset.buttonFinish = settings.buttonFinish;
     root.dataset.wallpaperAngle = settings.wallpaperAngle || 'diagonal';
+    root.toggleAttribute('data-clear-badges', settings.clearBadgeBackgrounds !== false);
+    root.toggleAttribute('data-nav-solid', settings.navGlass === false);
+    root.toggleAttribute('data-clear-fill', settings.surfaceAlpha === 0);
+    root.toggleAttribute('data-surface-alpha', Number.isInteger(settings.surfaceAlpha));
+    [['surfaceAlpha','--surface-alpha'],['outlineAlpha','--glow-opacity'],['navOpacity','--nav-opacity'],['calendarOutline','--calendar-outline']].forEach(function (pair) {
+      var value = settings[pair[0]];
+      if (Number.isInteger(value) && value >= 0 && value <= 100) root.style.setProperty(pair[1], value + '%');
+    });
     var alpha = settings.buttonAlpha;
     root.style.setProperty('--button-alpha', (Number.isInteger(alpha) && alpha >= 0 && alpha <= 100 ? alpha : 55) + '%');
     root.toggleAttribute('data-workout-docked', settings.workoutDock === 'docked' ||
@@ -36,8 +44,8 @@
     root.toggleAttribute('data-keep-outlines', settings.keepOutlines === true);
     root.toggleAttribute('data-star-background', clear && settings.starBackground === true);
     try {
-      root.toggleAttribute('data-full-visual-effects', JSON.parse(localStorage.getItem(prefix + 'gymFullVisualEffects') || 'true') === true);
-    } catch { root.setAttribute('data-full-visual-effects', ''); }
+      root.toggleAttribute('data-full-visual-effects', JSON.parse(localStorage.getItem(prefix + 'gymFullVisualEffects') || 'false') === true);
+    } catch { root.removeAttribute('data-full-visual-effects'); }
     var isColor = function (value) { return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value); };
     if (isColor(t.color)) root.style.setProperty('--accent', t.color);
     if (light) root.setAttribute('data-theme', 'light');

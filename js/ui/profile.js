@@ -162,7 +162,7 @@ async function copySplit(split, viewer, profile) {
   const choice = await openSheet({
     title: 'Copy split to Plan',
     body: html`<p>Your existing routines stay in Plan. Copies with the same name get a number.</p>
-      <label class="toggle"><input type="checkbox" data-copy-schedule>Replace my weekly schedule with this split</label>`,
+      <label class="check-row"><span class="check"><input type="checkbox" data-copy-schedule><span aria-hidden="true">${icons.check}</span></span>Replace my weekly schedule with this split</label>`,
     actions: [{label: 'Copy to Plan', tone: 'primary', onClick: (finish, sheet) => finish({schedule: sheet.querySelector('[data-copy-schedule]').checked})},
       {label: 'Cancel', tone: 'ghost'}]
   });

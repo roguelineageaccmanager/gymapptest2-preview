@@ -1456,3 +1456,9 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 - Stats groups active exercises by region in one pass, reuses SVG paths and search names, and includes weigh-ins when invalidating its rank cache. The Progress feed reuses recent loads and repaints reactions when counts or selections change.
 - Settings opens separate screens for Customize, Training & rankings, Privacy & notifications, Sync & backups, and App & updates. The 5.6 Plan walkthrough is playable in preview from App & updates and Test → Update tour. Production shows it only when the matching bundled release is shipped.
 - Test demo accounts can open Progress pictures with local uploads, collaborator tags, reactions, and comments. An incoming demo invitation is available to accept or decline. Unsent comment drafts are local and scoped to the viewer and picture. The preview database has an index for the progress reaction emoji foreign key.
+
+## Phone preview updates on 2026-12-12
+
+- The workout launcher now opens directly from Today, with separate preview, repeat and resume actions. The preview tools button sits in the tab headers. Preserve preview storage prefixes, demo accounts, schedule day editing, set removal, tours and tab transitions.
+- Warm-ups unlock each exercise after completion or Skip. Reps use direct input. Exercise notes live in Plan. Completed sets use a short rank-colored glow with a static reduced-motion state. The header, rest timer and footer use the same surface.
+- Recheck the preview using synthetic accounts on loopback. Keep the preview cache prefix and regenerate its asset hash independently. Physical device and database-backed checks remain outstanding.

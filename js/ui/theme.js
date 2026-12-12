@@ -1,7 +1,8 @@
-import { applyAppearance, THEME_SETS } from '../domain/appearance.js';
+import { toast } from '../core/dom.js';
+import { THEME_SETS, cleanAppearance, applyAppearance } from '../domain/appearance.js';
 // Applies the chosen theme (Settings → Appearance) to the page.
-import { saveSettings, state } from '../state.js';
-import { listen, emit, previewDemoProfile, read, readPreviewEntryTheme, write } from '../core/store.js';
+import { state, saveSettings } from '../state.js';
+import { listen, emit, previewDemoProfile, readPreviewEntryTheme, read, write } from '../core/store.js';
 import { sanitizeTheme, resolveBase, themeColors, inkFor } from '../domain/theme.js';
 import { navOpacity } from '../domain/settings.js';
 
@@ -120,7 +121,7 @@ const effectQueries = new Map([
 ]);
 let effectRules;
 
-export const fullVisualEffects = () => read(effectsKey, true) === true;
+export const fullVisualEffects = () => read(effectsKey, false) === true;
 
 function applyVisualEffects(enabled) {
   document.documentElement.toggleAttribute('data-full-visual-effects', enabled);
@@ -154,4 +155,26 @@ export function initTheme() {
   light?.addEventListener?.('change', () => { if (sanitizeTheme(state.settings.theme).base === 'system') { applyTheme(); emit('gym:theme-changed'); } });
   // Settings removed at sign-out, or another account's on this phone: the page follows.
   listen('gym:account', () => applyTheme());
+}
+
+// Only the portable appearance is reversible. Never replace settings or roll
+// back later changes to training, saved themes or device preferences.
+let revision = 0;
+export function changeAppearance(appearance, refreshView, message = 'Theme applied.') {
+  const owner = state.sync.accountId;
+  const before = cleanAppearance(state.settings);
+  if (!applyAppearance(state.settings, appearance)) return;
+  const id = ++revision;
+  const after = JSON.stringify(cleanAppearance(state.settings));
+  saveSettings();
+  applyTheme();
+  refreshView();
+  toast(message, { ms: 6000, action: { label: 'Undo', onClick() {
+    if (owner !== state.sync.accountId || revision !== id || JSON.stringify(cleanAppearance(state.settings)) !== after) return;
+    revision++;
+    applyAppearance(state.settings, before);
+    saveSettings();
+    applyTheme();
+    refreshView();
+  } } });
 }

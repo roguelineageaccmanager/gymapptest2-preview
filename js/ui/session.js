@@ -1,3 +1,4 @@
+import { plannedOn } from '../domain/workout-launch.js';
 import { warmupProfile, preferredWarmup } from '../domain/auto-warmup.js';
 import { baseLift, comparableRows, recordedSetup, setupKey, timerElapsed } from '../domain/set-setup.js';
 import { chooseOption } from "./choice.js";
@@ -28,7 +29,7 @@ import { initWorkoutStatus, publishWorkoutStatus, nativeRestAlerts } from '../wo
 import { account } from '../cloud/sync.js';
 import { rankSetupKey, rankText } from '../domain/ranks.js';
 import { rankModel, rankModelEntry } from '../domain/rank-models.js';
-import { bodyLoadMode, bodyWeightOn, cleanBodyWeight, hasComparableWeight, loggingWeightLabel, needsLoggingSides, withLoggingSides } from '../domain/exercise-logging.js';
+import { bodyLoadMode, bodyWeightOn, cleanBodyWeight, hasComparableWeight, loggingWeightLabel, simultaneousSides, needsLoggingSides, withLoggingSides } from '../domain/exercise-logging.js';
 
 const kgLabel = e => loggingWeightLabel(e, rankModel(e.name).unit);
 const loggedBodyWeight = (e, date) => bodyLoadMode(e.name) ? bodyWeightOn(state.weights, date) : null;
@@ -72,16 +73,16 @@ function syncWorkoutStatus({ requestPermission = false } = {}) {
   const here = s?.started && s.key === a.key && s.date === a.date && s.day === a.day;
   let status = a.status || { done: 0, total: 0, exercise: '', restUntil: 0 };
   if (here) {
-    const e = s.exercises.find(x => x.name === s.selected);
-    const restUntil = state.settings.restTimers !== false && e && s.anyAt ? Date.now() + restState(e, s.doneAt, s.anyAt, Date.now(), s.finished).remaining * 1000 : 0;
+    const e = restExercise();
+    const restUntil = state.settings.restTimers !== false && e && s.anyAt ? liveRest(e).until : 0;
     status = { done: s.progress.done, total: s.progress.total,
       exercise: e ? workoutExerciseTitle(e.name, e.unilateral) : '', restUntil: restUntil > Date.now() ? restUntil : 0 };
-    a.rest = { doneAt: s.doneAt, anyAt: s.anyAt, selected: s.selected, finished: s.finished };
+    a.rest = { ownerExercise:s.restName, rounds:s.rounds, restBase:s.restBase, doneAt: s.doneAt, anyAt: s.anyAt, selected: s.selected, finished: s.finished };
   }
   if (state.settings.restTimers === false) { status = { ...status, restUntil: 0 }; delete a.rest; }
   let nextWorkout = '';
   const day = new Date(a.date + 'T12:00:00');
-  for (let i = 1; i <= 7; i++) { day.setDate(day.getDate() + 1); const name = state.schedule[(day.getDay() + 6) % 7]; if (name) { nextWorkout = name; break; } }
+  for (let i = 1; i <= 7; i++) { day.setDate(day.getDate() + 1); const name = plannedOn(state, ymd(day)); if (name) { nextWorkout = name; break; } }
   const nextExercise = here ? s.progress.incomplete.find(name => name !== s.selected) || '' : a.status?.nextExercise || '';
   status = { ...status, exercise: workoutExerciseTitle(status.exercise), nextExercise: workoutExerciseTitle(nextExercise) };
   a.status = status;
@@ -118,19 +119,19 @@ export function isOpen() { return !!s; }
 /** A routine was renamed: the running workout and its drafts follow the new name. */
 export function renameRunningWorkout(from, to) {
   // The open workout follows too, so it is saved under the new name and its draft.
-  if (s && s.day === from) {
+  if (s && !s.quick && s.day === from) {
     s.day = to;
     s.draftId = draftId(to, s.date, s.key);
     $('sessionTitle').textContent = to;
   }
   const active = getActive();
-  if (active && active.day === from) setActive({ ...active, day: to });
+  if (active && !active.quick && active.day === from) setActive({ ...active, day: to });
   const drafts = readDrafts();
   let changed = false;
   Object.keys(drafts).forEach((k) => {
     // Keys are date|routine|session and names may contain "|": go by the draft's own routine.
     const prefix = k.slice(0, 11) + from + '|';
-    if (drafts[k].day !== from || !k.startsWith(prefix)) return;
+    if (drafts[k].quick || drafts[k].day !== from || !k.startsWith(prefix)) return;
     drafts[k.slice(0, 11) + to + '|' + k.slice(prefix.length)] = { ...drafts[k], day: to };
     delete drafts[k];
     changed = true;
@@ -145,7 +146,7 @@ export function renameRunningWorkout(from, to) {
  * editing a logged one (an unsaved new one of this workout and day is continued).
  * Future dates can be previewed in the calendar but not logged.
  */
-export function openSession(day, date = ymd(), { key = null, fresh = false, autoStart = false } = {}) {
+export function openSession(day, date = ymd(), { key = null, fresh = false, autoStart = false, snapshot = null } = {}) {
   const today = ymd();
   if (date > today) {
     return openFuturePreview(day, date);
@@ -156,7 +157,10 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
   // The previous app version's running workout has no key: treat it as new.
   if (activeHere && !activeHere.key) { activeHere.key = NEW + 'legacy'; write(KEYS.active, activeHere); }
   let existing = null, sessionRef;
-  if (key) {
+  if (autoStart) {
+    if (s || starting || activeHere || date !== today) return;
+    sessionRef = NEW + newSessionId();
+  } else if (key) {
     existing = sameDay.find((x) => sessionKey(date, x) === key) || null;
     sessionRef = existing || key.startsWith(NEW) ? key : NEW + newSessionId();
   } else if (!fresh && activeHere) {
@@ -175,8 +179,8 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
   }
   const id = draftId(day, date, sessionRef);
   const saved = readDrafts()[id];
-  const resume = saved && saved.ex ? saved : null;
-  const quick = !existing && !!(resume?.quick || (sessionRef === activeHere?.key && activeHere.quick));
+  const resume = snapshot?.rows ? { ex: snapshot.rows, targets: Object.fromEntries(snapshot.exercises.map(e => [e.name, e.target])) } : saved && saved.ex ? saved : null;
+  const quick = !existing && !!(snapshot || resume?.quick || (sessionRef === activeHere?.key && activeHere.quick));
 
   const routine = state.workouts[day] ? sanitizeWorkout(state.workouts[day]) : null;
   // Deload week (Plan): suggest about 60% of the sets without touching the saved routine.
@@ -190,7 +194,7 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
     // Editing: exactly what was logged, in that order (the routine may have changed since).
     exercises = existing.exercises.map((e) => ({ ...meta(e.name, e.target), note:resume?.exerciseNotes?.[e.name] ?? e.note ?? '', bodyWeightKg:e.bodyWeightKg, unilateral:resume?.sideModes?.[e.name] ?? usesSideRows(e), attachment:attachmentFor(e.name,resume?.attachments?.[e.name] ?? e.attachment), grip:gripFor(e.name,e.grip), target: e.target || '', sets: Math.max(1, e.sets.length) }));
   } else if (quick) {
-    exercises = sanitizeWorkout(resume?.quickExercises || []);
+    exercises = sanitizeWorkout(snapshot?.exercises || resume?.quickExercises || []);
   } else if (Array.isArray(resume?.sessionExercises)) {
     // Keep started rows stable, and append newly planned exercises in plan order.
     exercises = sanitizeWorkout(resume.sessionExercises);
@@ -221,15 +225,19 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
   const started = !!(activeHere && activeHere.key === sessionRef);
   s = {
     day, date, key: sessionRef, draftId: id, exercises, existing, quick, owner: account.user?.id ?? null,
+    independent: snapshot?.independent || resume?.independent,
     sessionSetupChanges:resume?.sessionSetupChanges || [],
     sessionSwaps:resume?.sessionSwaps || {},
     skippedWarmups:resume?.skippedWarmups || [],
     existingText: existing ? JSON.stringify(existing.exercises) : '', // to see a sync change it meanwhile
     started,
     startedAt: started ? activeHere.startedAt : (resume && Date.now() - (resume.active || 0) < DRAFT_STALE_MS ? resume.startedAt || 0 : 0),
-    retro: date < today || !!existing,
+    retro: (!started && date < today) || !!existing,
     // Decided once: only a new workout started today updates "last used" (also after midnight).
-    updatesLastUsed: !existing && date === today,
+    updatesLastUsed: !existing && (started || date === today),
+    restName: started ? activeHere.rest?.ownerExercise || activeHere.rest?.selected : null,
+    rounds: started && Array.isArray(activeHere.rest?.rounds) ? activeHere.rest.rounds : [],
+    restBase: started ? activeHere.rest?.restBase : null,
     doneAt: started ? activeHere.rest?.doneAt || {} : {},
     anyAt: started ? activeHere.rest?.anyAt || 0 : 0,
     selected: started ? activeHere.rest?.selected || null : null, finished: started ? activeHere.rest?.finished || null : null, wasWaiting: false, prs: new Map(),
@@ -252,8 +260,16 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
   else renderRest();
   if (addedFromPlan) saveDraft();
   $('sessionTitle').focus({ preventScroll: true });
+  if (started) showGap(resume?.lastExercise || s.selected);
   // Today's one-tap Start already asked to start: skip the plain confirmation.
-  if (autoStart && !s.started && !s.retro) start({ quiet: true });
+  if (autoStart && !s.started && !s.retro) {
+    unlockAudio();
+    const current = s;
+    start({ confirmed: true }).then(ok => {
+      if (ok && s === current && current.quick && !current.exercises.length)
+        $('sessionList').querySelector('[data-quick-exercise]')?.click();
+    });
+  }
   emit('gym:active-changed');
 }
 
@@ -361,7 +377,9 @@ function rowsFor(e, resume) {
   const rows = [];
   for (let r = 0; r < n; r++) {
     const src = source ? source[r] : lastUsed[r];
-    rows.push(setRow(e, r, src?.w ?? '', src ? src.r : '', !!(source && source[r] && source[r].done), false, source?.[r]));
+    const freshPair = !source && !lastUsed[r] && !lastUsed[r ^ 1] && simultaneousSides(e);
+    const data = freshPair ? { links: { w:'open', r:'open' } } : source?.[r];
+    rows.push(setRow(e, r, src?.w ?? '', src?.r ?? '', !!source?.[r]?.done, false, data));
   }
   return rows;
 }
@@ -384,7 +402,8 @@ function warmupSuggestion(exercise,profile,index,draftRows = []) {
 function warmupRows(e, resume) {
   const logged=s.existing?.exercises.find(x=>x.name===e.name)?.warmups;
   const source=resume?.warmups?.[e.name] || logged || [];
-  let count=Math.max(s.existing ? 0 : e.warmupSets || 0,source.length);
+  const skipped = s.skippedWarmups?.includes(e.name);
+  let count=Math.max(s.existing || skipped ? 0 : e.warmupSets || 0,source.length);
   const profile = warmupProfile(e);
   const enabled = profile && !s.preview && !s.retro && state.settings.autoWarmup !== false;
   const first = s.exercises.find(item => warmupProfile(item)?.compound) || s.exercises.find(item => warmupProfile(item));
@@ -399,10 +418,10 @@ function warmupRows(e, resume) {
   if (!count && enabled) return html`<button type="button" class="link-btn" data-offer-warmup>+ Auto warm-up</button>`;
   if(e.unilateral && count%2) count++;
   if(!count) return '';
-  const auto = source.some(row=>row?.auto && !row.done);
+  const canSkip = !s.preview && !s.retro && !skipped;
   return html`<section class="session-warmups" aria-label="Warm-up">
     <div class="warmup-head"><h4>Warm-up</h4>
-      ${auto && !s.preview ? html`<button class="link-btn" type="button" aria-label="Skip warm-up" data-skip-warmup>Skip</button>` : ''}
+      ${canSkip ? html`<button class="link-btn" type="button" aria-label="Skip warm-up" data-skip-warmup>Skip</button>` : ''}
     </div>
     <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table>
   </section>`;
@@ -422,10 +441,10 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
     : null);
 
   const clock = data?.clock;
-  return html`<tr data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.manualWeight ? html` data-manual-weight="1"` : ''}${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
+  return html`<tr data-links="${data?.links ? JSON.stringify(data.links) : ''}" data-touched="${data?.touched || ''}" data-round="${data?.round || ''}" data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.manualWeight ? html` data-manual-weight="1"` : ''}${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
     <td>${s.preview ? html`<span class="set-label">${label}</span>` : html`<button type="button" class="set-label set-adjust" data-adjust-set aria-label="Adjust set ${label}">${label}</button>`}<span class="set-round-number" aria-hidden="true" hidden></span></td>
     <td><input class="w" type="number" inputmode="decimal" enterkeyhint="next" step="any" min="0" value="${w}" placeholder="${noLoad ? '–' : 'kg'}" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(e)}"${noLoad ? ' readonly' : ''}${pickWeight ? ' hidden' : ''}>
-    ${pickWeight ? html`<button type="button" class="weight-pick" data-pick-weight aria-haspopup="dialog"><span class="sr-only">Pick weight for ${label}, </span><span data-weight-value>${w === '' ? 'kg' : w}</span></button>` : ''}
+    ${pickWeight ? html`<button type="button" class="weight-pick" data-pick-weight aria-haspopup="dialog"><span class="sr-only">Pick weight for ${label} (${kgLabel(e)}), </span><span data-weight-value>${w === '' ? 'kg' : w}</span></button>` : ''}
     ${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
     <td><input class="r" type="number" inputmode="numeric" enterkeyhint="next" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
     ${!warmup && !s.preview && (!s.retro || s.test) && isSecondsTarget(e.target) ? html`<div class="hold-clock" role="group" aria-label="Set ${label} timer" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
@@ -490,12 +509,6 @@ function exerciseMeta(e, setup, target) {
   return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}<span class="ex-saved" aria-hidden="true">Draft saved</span></p>`;
 }
 
-function exerciseNote(e) {
-  return html`<button type="button" class="exercise-note" data-exercise-note aria-haspopup="dialog">
-    ${e.note ? icons.edit : icons.plus}<span>${e.note || 'Add note'}</span>
-  </button>`;
-}
-
 function nextLoad(e) {
   const step = trainingIncrease(state.settings, e);
   if (!(step > 0) || s.test || s.preview || s.retro || state.settings.deloadWeek || isSecondsTarget(e.target)) return null;
@@ -519,6 +532,8 @@ function renderSession(resume) {
       const label = equipmentLabel(equipment, movementFor(e.name));
       const setup = equipment === 'plate-loaded machine' || isTBarRow(e.name) || label === 'Weight stack' ? label : '';
       const increase = nextLoad(e);
+      const prior = !s.existing && !s.preview && previousUse(e)?.sets.find(row => row.done);
+      const partner = e.supersetNext ? s.exercises[i+1] : s.exercises[i-1]?.supersetNext ? s.exercises[i-1] : null;
       return html`
       <article class="ex-card" data-index="${i}" ${setup ? html`aria-label="${exerciseDisplayName(e.name)}"` : html`aria-labelledby="ex-title-${i}"`}>
         <div class="ex-head">
@@ -526,11 +541,14 @@ function renderSession(resume) {
             <div class="ex-name-row"><h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3>${e.rest ? html`<span class="ex-rest" title="Rest between sets">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
             ${exerciseMeta(e, setup, target)}
           </div>
-          <span class="ex-count"><span aria-hidden="true">0/0</span><span class="sr-only"></span></span>
+          <span class="ex-count"><span aria-hidden="true">0/0</span>${icons.check}<span class="sr-only"></span></span>
         </div>
-        ${s.preview ? (e.note ? html`<p class="ex-note">${e.note}</p>` : '') : exerciseNote(e)}
         ${increase != null ? html`<p class="ex-load-hint">Suggested load · ${increase} ${kgLabel(e)}</p>` : ''}
+        ${prior && increase == null && !e.unilateral ? html`<p class="ex-load-hint">Last time · ${prior.w ? prior.w + ' ' + kgLabel(e) + ' × ' : ''}${prior.r} ${isSecondsTarget(e.target) ? 's' : 'reps'}</p>` : ''}
+        ${partner ? html`<p class="ex-load-hint">Superset · ${exerciseDisplayName(partner.name)}</p>` : ''}
+        ${simultaneousSides(e) && !s.existing && !s.preview ? html`<small class="muted" data-pair-hint hidden>Check once per working pair.</small>` : ''}
         ${warmupRows(e,resume)}
+        <div class="working-caption"><b>Working sets</b><span class="muted">Finish or skip warm-up</span></div>
         <table class="sets work-sets${isSecondsTarget(e.target) ? ' timed-sets' : ''}">
           <thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
           <tbody>${rowsFor(e, resume)}</tbody>
@@ -545,18 +563,41 @@ function renderSession(resume) {
       </article>`; })}
     ${s.quick && !s.existing ? html`<button type="button" class="btn btn-soft btn-block quick-exercise-add" data-quick-exercise>${icons.plus} Add exercise</button>` : ''}
     <div class="session-end-space"></div>`);
+  // Only previously earned ranks supply color. Typing never awards a rank.
+  const colors = new Map(currentStrengthStats().exercises.filter(lift => lift.rank?.color)
+    .map(lift => [rankSetupKey(lift), lift.rank.color]));
+  for (const card of cards()) {
+    const color = colors.get(rankSetupKey(s.exercises[+card.dataset.index]));
+    if (color) card.style.setProperty('--set-rank',color);
+  }
   if (s.preview) $('sessionList').querySelectorAll('input, button, select, textarea').forEach((control) => { control.disabled = true; });
   paintMain();
   updateProgress();
 }
 
+// Gate each exercise independently. Never lock a history edit or erase a draft.
+function updateWarmupLock(card) {
+  if (s.preview || s.retro) return;
+  const exercise = s.exercises[+card.dataset.index];
+  const pending = !!card.querySelector('.warmup-sets .d:not(:checked)') && !s.skippedWarmups?.includes(exercise.name);
+  card.classList.toggle('warmup-pending', pending);
+  const skip = card.querySelector('[data-skip-warmup]');
+  if (skip) skip.hidden = !pending;
+  for (const control of card.querySelectorAll('.work-sets input, .work-sets button, [data-add], [data-remove], [data-match-side]')) {
+    const onlyRound = control.matches('[data-remove]') && card.querySelectorAll('.work-sets tbody tr:not(.second-side)').length < 2;
+    control.disabled = pending || onlyRound || (!s.started && control.matches('.d'));
+  }
+}
+
 function paintMain() {
   const btn = $('sessionMain');
   $('sessionCancel').hidden = !s.started || !!s.existing;
-  $('sessionEditPlan').hidden = !s.started;
+  $('sessionEditPlan').hidden = !s.started || s.quick;
   btn.toggleAttribute('data-save-workout', !!(s.existing || s.retro));
   $('sessionList').querySelectorAll('.d').forEach((box) => { box.disabled = !!s.preview || (!s.started && !s.retro); });
-  btn.textContent = s.test ? 'Done' : s.existing ? 'Save changes' : s.retro ? 'Save workout' : s.started ? 'Finish workout' : 'Start workout';
+  cards().forEach(updateWarmupLock);
+  const action = s.test ? 'Done' : s.existing ? 'Save changes' : s.retro ? 'Save workout' : s.started ? 'Finish workout' : 'Start workout';
+  render(btn, html`${s.started || s.retro ? icons.check : icons.play}${action}`);
   $('sessionClockLabel').textContent = s.preview || s.test ? 'Preview' : s.started ? 'In gym' : s.retro ? fmtShort(s.date) : 'Not started';
   if (!s.started) $('sessionClock').textContent = s.existing?.duration ? fmtClock(s.existing.duration) : '0:00';
 }
@@ -571,6 +612,9 @@ function collectSets(card, warmup = false) {
     w: tr.querySelector('.w').value.trim(),
     r: tr.querySelector('.r').value.trim(),
     done: tr.querySelector('.d').checked,
+    ...(tr.dataset.links ? { links:JSON.parse(tr.dataset.links) } : {}),
+    ...(tr.dataset.touched ? { touched:true } : {}),
+    ...(tr.dataset.round ? { round:tr.dataset.round } : {}),
     ...(tr.dataset.hasNote ? {note:tr.dataset.note} : {}),
     ...(tr.dataset.setup ? {setup:JSON.parse(tr.dataset.setup)} : {}),
     ...(tr.dataset.auto ? {auto:true,...(tr.dataset.manualWeight ? {manualWeight:true} : {}),...(tr.dataset.load ? {load:tr.dataset.load} : {}),...(tr.dataset.from ? {from:+tr.dataset.from} : {})} : {}),
@@ -578,10 +622,66 @@ function collectSets(card, warmup = false) {
   }));
 }
 
+// Pair metadata is draft-only. An independent edit breaks just that field.
+// Never infer that two recorded values belong together from equality.
+function sidePartner(row) {
+  if (row.classList.contains('first-side')) return row.nextElementSibling;
+  if (row.classList.contains('second-side')) return row.previousElementSibling;
+  return null;
+}
+function linkedPartner(row, exercise) {
+  const other = sidePartner(row);
+  if (!other || !row.dataset.links || other.dataset.links !== row.dataset.links ||
+      !simultaneousSides(exercise) || s.existing || s.preview || row.hasAttribute('data-warmup')) return null;
+  const setup = row.dataset.setup && JSON.parse(row.dataset.setup);
+  if (setup && setupKey(recordedSetup(exercise, {setup})) !== setupKey(recordedSetup(exercise))) return null;
+  return other;
+}
+function pairedRound(row, exercise) {
+  const other = linkedPartner(row, exercise);
+  if (!other) return null;
+  const links = JSON.parse(row.dataset.links);
+  return links.w && links.r && ['.w','.r'].every(field =>
+    row.querySelector(field).value === other.querySelector(field).value) ? other : null;
+}
+function mirrorInput(input, exercise) {
+  const row = input.closest('tr');
+  row.dataset.touched = '1';
+  const other = linkedPartner(row, exercise);
+  if (!other) return;
+  const field = input.matches('.w') ? 'w' : 'r';
+  const side = row.classList.contains('first-side') ? 'L' : 'R';
+  const links = JSON.parse(row.dataset.links);
+  const target = other.querySelector('.' + field);
+  if (row.querySelector('.d').checked || other.querySelector('.d').checked ||
+      !(links[field] === side || (links[field] === 'open' && !target.value))) {
+    delete links[field];
+  } else {
+    links[field] = side;
+    target.value = input.value;
+    if (field === 'w') paintWeightValue(target);
+  }
+  row.dataset.links = other.dataset.links = JSON.stringify(links);
+}
+
+function lastRound(card, exercise) {
+  const sets = collectSets(card);
+  const key = setupKey(recordedSetup(exercise));
+  const matches = set => set?.done && setupKey(recordedSetup(exercise,set)) === key;
+  const rows = card.querySelector('.work-sets tbody').rows;
+  for (let i = sets.length - 1; i >= 0; i--) {
+    if (!matches(sets[i])) continue;
+    if (!exercise.unilateral) return [sets[i]];
+    if (rows[i].classList.contains('second-side') && matches(sets[i-1])) return [sets[i-1],sets[i]];
+  }
+  return [];
+}
+
 async function adjustSet(button) {
   const session = s, row = button.closest('tr');
   if (!session || session.preview || !row) return;
   const exercise = session.exercises[Number(row.closest('.ex-card').dataset.index)];
+  const paired = pairedRound(row, exercise);
   const seconds = isSecondsTarget(exercise.target);
   const load = row.querySelector('.w'), reps = row.querySelector('.r');
   const weight = Number(load.value) || 0, count = Number(reps.value) || 0;
@@ -597,7 +697,7 @@ async function adjustSet(button) {
     </label>`)}`,
     actions:[{label:'Apply',tone:'primary',onClick:(close,sheet)=>{
       close([...sheet.querySelectorAll('[data-set-slider]')].map(slider=>slider.dataset.changed ? slider.value : null));
-    }},{label:'Cancel'}],
+    }},...(paired ? [{label:'Edit sides separately', value:'split'}] : []),{label:'Cancel'}],
     onMount(sheet) {
       sheet.addEventListener('input', ({target:slider}) => {
         if (!slider.matches('[data-set-slider]')) return;
@@ -606,7 +706,13 @@ async function adjustSet(button) {
       });
     },
   });
-  if (!values || s !== session || !row.isConnected) return;
+  if (!values || s !== session || s.owner !== (account.user?.id ?? null) || !row.isConnected) return;
+  if (values === 'split') {
+    row.dataset.links = paired.dataset.links = '';
+    updateProgress(row.closest('.ex-card'));
+    saveDraft();
+    return;
+  }
   fields.forEach(({input},index)=>{
     if (values[index] === null || input.value === values[index]) return;
     input.value = values[index];
@@ -646,7 +752,7 @@ async function pickSetWeight(button) {
       const exact = manual.querySelector('input');
       if (exact.value !== '' && exact.validity.valid) close(exact.value);
       else { sheet.querySelector('.form-status').textContent = 'Enter a valid weight.'; exact.focus(); }
-    }}],
+    }},{label:'Cancel'}],
     onMount(sheet) {
       const wheel = sheet.querySelector('.weight-wheel');
       const optionHeight = wheel.firstElementChild.offsetHeight;
@@ -665,9 +771,10 @@ async function pickSetWeight(button) {
         if (option) center(Number(option.dataset.weightOption));
       });
       wheel.addEventListener('keydown',event=>{
-        const movement = { ArrowUp:-1, ArrowDown:1, PageUp:-5, PageDown:5 };
+        const movement = { ArrowUp:-1, ArrowDown:1, PageUp:-5, PageDown:5, Home:-selected, End:options.length - 1 - selected };
         if (!Object.hasOwn(movement,event.key)) return;
         event.preventDefault();
+        event.stopPropagation();
         center(selected + movement[event.key]);
       });
       sheet.querySelector('[data-weight-exact]').onclick = event => {
@@ -681,7 +788,7 @@ async function pickSetWeight(button) {
       };
     },
   });
-  if (value === null || s !== session || !input.isConnected || input.value === value) return;
+  if (value == null || s !== session || s.owner !== (account.user?.id ?? null) || !input.isConnected || input.value === value) return;
   input.value = value;
   input.dispatchEvent(new Event('input',{bubbles:true}));
   input.dispatchEvent(new Event('change',{bubbles:true}));
@@ -704,9 +811,14 @@ function labelSetRounds(rows, exercise, sets, warmup = false) {
       const badge = pending.row.querySelector('.set-round-number');
       badge.hidden = false;
       badge.textContent = round;
-      if (warmup) pending.row.querySelector('.set-label').textContent = 'L';
+      for (const [tr,letter] of [[pending.row,'L'],[row,'R']]) {
+        const number = document.createElement('span');
+        number.className = 'sr-only';
+        number.textContent = round;
+        tr.querySelector('.set-label').replaceChildren(letter,number);
+      }
     } else round++;
-    row.querySelector('.set-label').textContent = warmup && paired ? side : side + round;
+    if (!paired) row.querySelector('.set-label').textContent = side + round;
     if (!s.preview) {
       const label = side + round;
       const name = exerciseDisplayName(exercise.name);
@@ -718,8 +830,54 @@ function labelSetRounds(rows, exercise, sets, warmup = false) {
       if (pick) pick.textContent = 'Pick weight for ' + label + ', ';
       row.querySelector('.hold-clock')?.setAttribute('aria-label', 'Set ' + label + ' timer');
     }
+    if (paired && !warmup) {
+      const both = pairedRound(row, exercise);
+      for (const tr of [pending.row,row]) {
+        const label = tr.querySelector('.set-label').textContent;
+        tr.querySelector('.d').setAttribute('aria-label', exerciseDisplayName(exercise.name) + ', set ' + label + (both ? ' done, both sides' : ' done'));
+      }
+    }
     pending = side === 'L' ? {row, setup} : null;
   });
+}
+
+// The current step is local to the visible workout and never drives the rest clock.
+function highlightSet(preferred, card) {
+  if (!s || s.preview || s.existing || !(s.started || s.test)) return;
+  const list = $('sessionList');
+  const current = list.querySelector('.set-row[aria-current="step"]');
+  const eligible = row => row?.querySelector('.d:enabled:not(:checked)') &&
+    (!row.hasAttribute('data-warmup') || row.closest('.warmup-pending'));
+  const first = scope => scope?.querySelector('.warmup-pending .warmup-sets .d:enabled:not(:checked), .work-sets .d:enabled:not(:checked)')?.closest('tr');
+  let next = eligible(preferred) ? preferred : null;
+  if (!next && !card && eligible(current)) next = current;
+  card ??= current?.closest('.ex-card') || cards().find(c => s.exercises[+c.dataset.index].name===s.selected);
+  if (!next && card) {
+    for (let row = (preferred || current)?.nextElementSibling; row && card.contains(row); row = row.nextElementSibling) {
+      if (eligible(row)) { next = row; break; }
+    }
+    next ||= first(card);
+    for (let item = card.nextElementSibling; !next && item; item = item.nextElementSibling) next = first(item);
+  }
+  next ||= first(list);
+  const partner = next && pairedRound(next, s.exercises[+next.closest('.ex-card').dataset.index]);
+  const other = eligible(partner) ? partner : null;
+  const previousPartner = list.querySelector('.set-partner');
+  if (previousPartner !== other) {
+    previousPartner?.classList.remove('set-partner');
+    other?.classList.add('set-partner');
+  }
+  if (next === current) return;
+  current?.removeAttribute('aria-current');
+  if (!next) return;
+  next.setAttribute('aria-current','step');
+  if (!current || reducedMotion()) return;
+  const shift = current.getBoundingClientRect().top - next.getBoundingClientRect().top;
+  if (Math.abs(shift) > 160 || !shift) return;
+  next.lastElementChild.animate([
+    {transform:`translateY(${shift}px)`,opacity:.25},
+    {transform:'translateY(0)',opacity:1}
+  ],{pseudoElement:'::before',duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
 
 function updateProgress(changedCard) {
@@ -739,15 +897,20 @@ function updateProgress(changedCard) {
     count.firstElementChild.textContent = progress.done + '/' + progress.total;
     count.lastElementChild.textContent = `${progress.done} of ${progress.total} sets complete${partialSetText(progress.partial)}`;
     card.classList.toggle('complete', progress.total > 0 && progress.done === progress.total);
+    const hint = card.querySelector('[data-pair-hint]');
+    if (hint) hint.hidden = ![...card.querySelectorAll('.work-sets .first-side')].some(row => pairedRound(row,exercise));
     const actions = card.querySelector('.matching-side-actions');
     if (actions) render(actions, sets.map((set, i) => {
       const tableRows = card.querySelector('.work-sets tbody').rows;
       const row = tableRows[i];
       const partner = row.classList.contains('first-side') ? i + 1 : row.classList.contains('second-side') ? i - 1 : -1;
-      if (!set.done || !sets[partner] || sets[partner].done || sets[partner].clock?.since) return '';
+      const target = sets[partner];
+      if (!set.done || !target || target.done || target.touched || target.clock?.since || target.clock?.elapsed ||
+          (target.w && target.w !== set.w) || (target.r && target.r !== set.r)) return '';
       const from = row.querySelector('.set-label').textContent, to = tableRows[partner].querySelector('.set-label').textContent;
       return html`<button type="button" class="btn btn-soft btn-sm" data-match-side="${i}" data-match-target="${partner}" data-key="match-${i}" aria-label="Log ${to} with the same weight and ${isSecondsTarget(exercise.target) ? 'seconds' : 'reps'} as ${from}">Match ${to} to ${from}</button>`;
     }));
+    updateWarmupLock(card);
   }
   let done = 0, total = 0, partial = 0;
   const incomplete = [];
@@ -758,6 +921,7 @@ function updateProgress(changedCard) {
     if (progress.hasUnchecked) incomplete.push(s.exercises[index].name);
   });
   s.progress = {done, total, partial, incomplete};
+  highlightSet();
   $('sessionSets').textContent = done + '/' + total + ' sets' + partialSetText(partial);
   $('sessionProgress').style.strokeDasharray = (total ? done / total * 100 : 0) + ' 100';
   $('sessionProgress').parentElement.setAttribute('aria-valuenow', String(total ? Math.round((done / total) * 100) : 0));
@@ -796,10 +960,10 @@ function saveDraft(changedCard) {
     warmups[exercise.name] = rows.warmups;
     targets[exercise.name] = exercise.target;
   }
-  const draft = { exerciseNotes:Object.fromEntries(s.exercises.map(e => [e.name,e.note || ''])), sessionSetupChanges:s.sessionSetupChanges || [], sessionSwaps:s.sessionSwaps || {}, skippedWarmups:s.skippedWarmups || [], day: s.day, date: s.date, key: s.key, startedAt: s.startedAt, active: Date.now(), ex, warmups, targets,
+  const draft = { lastExercise:s.selected, exerciseNotes:Object.fromEntries(s.exercises.map(e => [e.name,e.note || ''])), sessionSetupChanges:s.sessionSetupChanges || [], sessionSwaps:s.sessionSwaps || {}, skippedWarmups:s.skippedWarmups || [], day: s.day, date: s.date, key: s.key, startedAt: s.startedAt, active: Date.now(), ex, warmups, targets,
     sideModes: Object.fromEntries(s.exercises.map(e => [e.name, !!e.unilateral])),
     attachments: Object.fromEntries(s.exercises.map(e => [e.name, e.attachment || 'none'])),
-    ...(s.quick ? { quick: true, quickExercises: s.exercises } : s.existing ? {} : {sessionExercises:s.exercises}),
+    ...(s.quick ? { quick: true, quickExercises: s.exercises, independent:s.independent } : s.existing ? {} : {sessionExercises:s.exercises}),
     ...(s.foodChanged.length ? { nutrition: sanitizeNutrition(pick(s.nutrition, s.foodChanged)), foodChanged: s.foodChanged } : {}) };
   if (!s.test && writeDraft(s.draftId, draft) && changedCard) showDraftSaved(changedCard);
   return draft;
@@ -812,12 +976,59 @@ function showDraftSaved(card) {
   tag._t = setTimeout(() => tag.classList.remove('show'), 1200);
 }
 
-function select(card) {
-  if (!card) return;
+function select(card, target) {
+  // Skip replaces the cards before its click finishes bubbling.
+  if (!card?.isConnected) return;
+  const row = target?.closest('.set-row');
+  if (!row || !row.querySelector('.d').checked) highlightSet(row,card);
   const e = s.exercises[+card.dataset.index];
   if (s.selected === e.name && card.classList.contains('active')) return;
-  if (s.selected !== e.name) { s.selected = e.name; s.wasWaiting = restState(e, s.doneAt, s.anyAt, Date.now(), s.finished).remaining > 0; }
+  s.selected = e.name;
   cards().forEach((c) => c.classList.toggle('active', c === card));
+  renderRest();
+}
+
+// A tap changes the editing position only. The exercise that finished the
+// round keeps its countdown, including across Back, restore and adjustments.
+function restExercise() {
+  const name = s?.rounds?.at(-1)?.name || s?.restName;
+  return s?.exercises.find(e => e.name === name);
+}
+
+// The rest policy stays in restState. A round owns its deadline change.
+function liveRest(exercise) {
+  const now = Date.now();
+  const result = restState(exercise, s.doneAt, s.anyAt, now, s.finished);
+  const latest = s.rounds?.at(-1);
+  const until = latest?.adjusted?.[exercise.name] ??
+    (result.remaining ? s.anyAt + restState(exercise, s.doneAt, s.anyAt, s.anyAt, s.finished).remaining * 1000 : 0);
+  const remaining = Math.max(0, Math.ceil((until - now) / 1000));
+  return { ...result, until, remaining, ready:remaining === 0 };
+}
+function recordRest(row, exercise, complete) {
+  if (!s.started || state.settings.restTimers === false) return;
+  s.rounds ??= [];
+  if (!s.rounds.length) s.restBase = { doneAt:{...s.doneAt}, anyAt:s.anyAt, finished:s.finished };
+  const id = newSessionId(), at = Date.now();
+  row.dataset.round = id;
+  const partner = sidePartner(row);
+  if (partner) partner.dataset.round = id;
+  const group = muscleGroup(exercise.cat);
+  s.doneAt[group] = s.anyAt = at;
+  s.finished = complete && exercise.rest ? { at, rest:exercise.rest } : null;
+  s.rounds.push({ id, group, at, name:exercise.name, finished:s.finished });
+  s.wasWaiting = true;
+}
+function undoRest(row) {
+  const id = row.dataset.round;
+  if (!id || !s.rounds?.some(item => item.id === id)) return;
+  s.rounds = s.rounds.filter(item => item.id !== id);
+  const last = s.rounds.at(-1);
+  s.doneAt = {...s.restBase?.doneAt};
+  for (const item of s.rounds) s.doneAt[item.group] = item.at;
+  s.anyAt = last?.at || s.restBase?.anyAt || 0;
+  s.finished = last ? last.finished : s.restBase?.finished || null;
+  s.wasWaiting = false;
   renderRest();
 }
 
@@ -825,14 +1036,15 @@ function renderRest() {
   const bar = $('restBar');
   syncWorkoutStatus();
   if (state.settings.restTimers === false || !s?.started) { bar.hidden = true; if (s) s.wasWaiting = false; return; }
-  const e = s && s.selected && s.exercises.find((x) => x.name === s.selected);
+  const e = restExercise();
   if (!e || !s.anyAt) { bar.hidden = true; return; }
-  const r = restState(e, s.doneAt, s.anyAt, Date.now(), s.finished);
-  bar.hidden = false;
+  const r = liveRest(e);
+  bar.hidden = r.ready;
   bar.classList.toggle('ready', r.ready);
+  bar.querySelector('.rest-adjust').hidden = r.ready || !s.rounds?.length;
   $('restEx').textContent = workoutExerciseTitle(e.name, e.unilateral);
   $('restTime').textContent = r.ready ? 'GO' : fmtClock(r.remaining);
-  $('restSub').textContent = r.ready ? 'Rested. You are good to go.' : r.reason === 'next' ? 'Full ' + fmtClock(s.finished.rest) + ' rest before the next exercise' : r.reason === 'same' ? 'Same muscle, full ' + fmtClock(e.rest) + ' rest' : 'Different muscle, short break';
+  $('restSub').textContent = r.ready ? 'Rested. You are good to go.' : r.reason === 'next' ? 'Before next exercise' : r.reason === 'same' ? 'Same muscle' : '30 s minimum';
   if (s.wasWaiting && r.ready) { if (!nativeRestAlerts() && state.settings.restVibration !== false) haptic([200, 100, 200]); beep(); $('restAnnounce').textContent = 'Rest over for ' + workoutExerciseTitle(e.name, e.unilateral); }
   s.wasWaiting = !r.ready;
 }
@@ -927,9 +1139,9 @@ export function closeSession(fromBack) {
   returnFocus = null;
 }
 
-async function start({ quiet = false, confirmed = false } = {}) {
+async function start({ confirmed = false } = {}) {
   if (!s || s.preview || s.started || starting) return false;
-  const current = s;
+  const current = s, routine = JSON.stringify(state.workouts[s.day]);
   starting = true;
   try {
     if (!s.quick && !s.existing && s.exercises.some(needsAttachment)) {
@@ -948,14 +1160,17 @@ async function start({ quiet = false, confirmed = false } = {}) {
       const ok = await confirmDialog('', { title: 'Start workout?', ok: 'Start workout' });
       if (!ok || s !== current) return false;
     }
+    if (s.owner !== (account.user?.id ?? null) || s.date !== ymd() ||
+        getActive()?.key !== other?.key || (!s.quick && routine !== JSON.stringify(state.workouts[s.day]))) return false;
     s.started = true;
     s.startedAt = Date.now();
     setActive({ day: s.day, date: s.date, key: s.key, startedAt: s.startedAt, ...(s.quick ? { quick: true } : {}) });
     syncWorkoutStatus({ requestPermission: true });
     saveDraft();
     paintMain();
+    highlightSet();
     startClock();
-    toast(quiet ? 'Workout started. The timer is running.' : 'Workout started. Have a good one!');
+    $('restAnnounce').textContent = 'Workout started. The timer is running.';
     return true;
   } finally { starting = false; }
 }
@@ -964,7 +1179,7 @@ async function cancelWorkout() {
   if (!s || !s.started || s.preview || s.existing) return;
   const current = s;
   const ok = await confirmDialog('Discard this unfinished workout and stop its timer?', { title: 'Cancel workout?', ok: 'Cancel workout', cancel: 'Keep workout', danger: true });
-  if (!ok || s !== current) return;
+  if (!ok || s !== current || s.owner !== (account.user?.id ?? null)) return;
   writeDraft(s.draftId, null);
   const active = getActive();
   if (active && active.key === s.key && active.date === s.date && active.day === s.day) setActive(null);
@@ -975,6 +1190,16 @@ async function cancelWorkout() {
 function savedRow({w,r,done,note,setup}) {
   return {w,r,done,...(note !== undefined ? {note}:{}),...(setup ? {setup}:{})};
 }
+function showGap(preferred, focus = false) {
+  const open = cards().filter(card => card.querySelector('.work-sets .d:not(:checked)'));
+  const card = open.find(c => s.exercises[+c.dataset.index].name === preferred) || open[0];
+  const row = card?.querySelector('.sets .d:not(:checked):enabled')?.closest('tr');
+  if (!row) return;
+  highlightSet(row,card);
+  if (focus) row.querySelector('[data-adjust-set]')?.focus({preventScroll:true});
+  row.scrollIntoView({block:'nearest'});
+}
+
 async function finish() {
   if (!s || s.preview) return;
   const current = s;
@@ -983,6 +1208,11 @@ async function finish() {
     .map(({ e, sets, warmups, hasWarmups }) => ({ name: e.name, note:e.note || '', target: e.target, ...(attachmentFor(e.name,e.attachment)!==undefined?{attachment:e.attachment}:{}), ...(gripFor(e.name,e.grip)!==undefined?{grip:e.grip}:{}), ...(e.unilateral || usesSideRows({name:e.name}) ? {unilateral:!!e.unilateral} : {}), sets: loggedWorkingSets(sets,e.unilateral).map(savedRow), ...(hasWarmups ? {warmups:loggedWorkingSets(warmups.map(row => row.auto && !row.done && !row.note && !row.manualWeight ? {w:'',r:'',done:false} : row),e.unilateral).map(savedRow)} : {}) }))
     .filter((x) => x.sets.length || x.warmups?.length);
   if (!entry.length) { toast('Log at least one set first.'); return; }
+  if (!s.existing && !entry.some(e => e.sets.some(row => row.done) || e.warmups?.some(row => row.done))) {
+    saveDraft();
+    toast('Check a completed set first. Your entries are still in this workout.');
+    return;
+  }
   const {done, total, partial} = s.progress;
   const duration = s.started ? Math.round((Date.now() - s.startedAt) / 1000) : s.existing?.duration;
   const remindDate = !s.existing && s.date === ymd() && state.settings.weighInReminder !== false &&
@@ -991,7 +1221,10 @@ async function finish() {
   const answer = await openSheet({
     title:s.existing ? 'Save your changes?' : 'Finish and save this workout?',
     className:'workout-save-sheet',
-    body:html`<p>${summary}</p>
+    onMount(sheet, close) {
+      sheet.querySelector('[data-show-gap]')?.addEventListener('click', () => close('gap'));
+    },
+    body:html`<p>${summary}</p>${s.progress.incomplete.length ? html`<button type="button" class="row row-btn" data-show-gap>Review unfinished set ${icons.chevron}</button>` : ''}
       ${done === 0 && partial === 0 ? html`<p class="hint">No working sets are checked off. Close this sheet and check off your sets if you want them to count toward your strength rank.</p>` : ''}
       ${remindDate ? html`<label class="field"><span>Today’s body weight (optional)</span>
       <input class="input" type="number" inputmode="decimal" step="0.1" min="20" max="350" name="weighIn" placeholder="kg"></label>` : ''}`,
@@ -1002,6 +1235,9 @@ async function finish() {
     }}],
   });
   if (!answer || s !== current || s.owner !== (account.user?.id ?? null)) return;
+  if (answer === 'gap') { showGap(null, true); return; }
+  if (s.date > ymd() || (s.started && getActive()?.key !== s.key) ||
+      (s.existing && !state.logs[s.date]?.some(record => sessionKey(s.date, record) === s.key))) return;
   const id = s.existing?.id || (s.key.startsWith(NEW) && s.key !== NEW + 'legacy' ? s.key.slice(NEW.length) : newSessionId());
   // A logged workout that a sync defused while it was open: its text stays defused.
   const stored = s.existing && (state.logs[s.date] || []).find((x) => sessionKey(s.date, x) === sessionKey(s.date, s.existing));
@@ -1018,12 +1254,16 @@ async function finish() {
     const bodyWeightKg = s.existing ? saved : (cleanBodyWeight(answer.kg) ?? loggedBodyWeight(exercise, s.date));
     if (bodyWeightKg != null) exercise.bodyWeightKg = bodyWeightKg;
   }
+  if (s.independent && state.settings.rotation?.on && state.settings.rotation.cycle?.includes(s.day)) {
+    toast('This name now matches your rotation. Change the rotation before saving. Your draft is kept.');
+    return;
+  }
   const record = { id, day: s.day, exercises: entry, time, performedAt };
   const nutrition = sanitizeNutrition(s.nutrition);
   if (nutrition) record.nutrition = nutrition;
   if (duration) record.duration = duration;
   const previous = state.logs[s.date];
-  const scoring = updatesLastUsed() && Object.values(state.schedule).some(Boolean) && entry.some(e =>
+  const scoring = updatesLastUsed() && entry.some(e =>
     !isSecondsTarget(e.target) && e.sets.some(set => set.done));
   const ranks = () => currentStrengthStats().exercises;
   const before = scoring ? new Map(ranks().filter(lift => lift.rank).map(lift => [rankSetupKey(lift), lift.rank.score])) : null;
@@ -1033,7 +1273,7 @@ async function finish() {
   state.logs[s.date] = [...list, record];
   if (!saveLogs()) {
     // Nothing was stored (phone storage full): keep the draft and the running timer.
-    state.logs[s.date] = previous;
+    if (previous) state.logs[s.date] = previous; else delete state.logs[s.date];
     toast('This phone’s storage is full, so the workout was not saved. Your sets are kept: free up space or make a backup, then try again.', { tone: 'error', ms: 9000 });
     return;
   }
@@ -1183,7 +1423,7 @@ export function initSession() {
     openSession(a.day, a.date, { key: a.key });
   });
   const settingsChanged = () => {
-    if (state.settings.restTimers === false && s) { s.doneAt = {}; s.anyAt = 0; s.wasWaiting = false; }
+    if (state.settings.restTimers === false && s) { s.rounds = []; s.restBase = null; s.doneAt = {}; s.anyAt = 0; s.finished = null; s.wasWaiting = false; }
     if (s) renderRest(); else syncWorkoutStatus();
   };
   listen('gym:settings-changed', settingsChanged);
@@ -1195,7 +1435,7 @@ export function initSession() {
   // A sync defused exercise names in the open workout's routine: the workout
   // follows, so it is saved (and its last-used values kept) under the new names.
   listen('gym:plan-updated', () => {
-    if (s?.preview || s?.test) return;
+    if (s?.preview || s?.test || s?.quick) return;
     const routine = new Map((state.workouts[s?.day] || []).map((e) => [e.name, e]));
     if (!s || !state.workouts[s.day]) return;
     let changed = false;
@@ -1270,6 +1510,8 @@ export function initSession() {
     <div class="rest-bar" id="restBar" hidden role="timer" aria-live="off">
       <div class="rest-main"><b id="restEx"></b><small id="restSub"></small></div>
       <span class="rest-time" id="restTime"></span>
+      <div class="rest-adjust"><button class="link-btn" type="button" data-rest-delta="-15" aria-label="Shorten rest by 15 seconds">−15 s</button>
+        <button class="link-btn" type="button" data-rest-delta="15" aria-label="Extend rest by 15 seconds">+15 s</button></div>
       <button type="button" class="btn btn-ghost btn-sm" id="restSkip">Skip</button>
     </div>
     <p class="sr-only" id="restAnnounce" aria-live="polite"></p>
@@ -1281,7 +1523,6 @@ export function initSession() {
   }).observe(dock);
   const header = root.querySelector('.session-top');
   new ResizeObserver(() => {
-    root.style.setProperty('--session-header-height', header.offsetHeight + 'px');
     const width = header.clientWidth;
     const height = header.clientHeight;
     if (width > 44 && height >= 22) $('sessionProgress').setAttribute('d',
@@ -1289,8 +1530,8 @@ export function initSession() {
   }).observe(header);
 
   $('sessionEditPlan').onclick = () => {
-    if (!s?.started) return;
-    const name = s.quick ? null : s.day;
+    if (!s?.started || s.quick) return;
+    const name = s.day;
     saveDraft();
     closeSession(false);
     emit('gym:edit-running-plan', name);
@@ -1298,10 +1539,19 @@ export function initSession() {
   listen('gym:open-update', () => closeSession(false));
   $('sessionCancel').onclick = cancelWorkout;
   $('sessionMain').onclick = () => { if (!s || s.preview) return; if (s.test) { closeSession(false); return; } unlockAudio(); if (s.retro || s.started) finish(); else start(); };
+  on($('restBar'),'click','[data-rest-delta]',(_, button) => {
+    const latest = s?.rounds?.at(-1);
+    const exercise = restExercise();
+    if (!latest || !exercise || liveRest(exercise).ready) return;
+    latest.adjusted = { ...latest.adjusted, [exercise.name]:liveRest(exercise).until + Number(button.dataset.restDelta)*1000 };
+    renderRest();
+  });
   $('restSkip').onclick = () => {
-    const e = s && s.exercises.find((x) => x.name === s.selected);
+    const e = restExercise();
     if (!e) return;
     // Like the original app: skip the rest for this muscle group only.
+    s.rounds = [];
+    s.restBase = null;
     s.doneAt[muscleGroup(e.cat)] = 0;
     s.anyAt = 0;
     s.finished = null;
@@ -1352,30 +1602,16 @@ export function initSession() {
     const draft=saveDraft();
     const exercise = s.exercises[+card.dataset.index];
     const rows = draft.warmups[exercise.name];
-    const keep = row => !row.auto || row.done || !!row.note;
+    const keep = row => row.done || !!row.note;
     draft.warmups[exercise.name] = exercise.unilateral
       ? loggedWorkingSets(rows.map(row => keep(row) ? row : {w:'',r:'',done:false}),true)
       : rows.filter(keep);
+    const index = +card.dataset.index;
     renderSession(draft);saveDraft();
-  });
-  on(list,'click','[data-exercise-note]',async (_,button) => {
-    const current = s;
-    const card = button.closest('.ex-card');
-    const exercise = current.exercises[Number(card.dataset.index)];
-    const routine = !current.test && !current.existing && state.workouts[current.day]?.find(item => item.name === exercise.name);
-    const note = await openSheet({ title:'Exercise note', subtitle:exerciseDisplayName(exercise.name), className:'exercise-note-sheet',
-      body:html`<textarea class="input" aria-label="Exercise note" maxlength="200" rows="4" placeholder="Setup or cue to remember…">${exercise.note || ''}</textarea>
-        ${routine ? html`<p class="muted small">Visible with this workout when shared.</p>` : ''}`,
-      actions:[{label:'Save note',tone:'primary',onClick:(close,sheet)=>close(sheet.querySelector('textarea').value.trim())},{label:'Cancel'}],
-    });
-    if (note == null || s !== current || !button.isConnected) return;
-    exercise.note = note;
-    if (routine && state.workouts[current.day]?.includes(routine)) {
-      routine.note = note;
-      savePlan();
-    }
-    replaceContent(button, html`${note ? icons.edit : icons.plus}<span>${note || 'Add note'}</span>`);
-    saveDraft(card);
+    const next = cards()[index];
+    highlightSet(next?.querySelector(".work-sets tbody tr"),next);
+    next?.querySelector('.work-sets [data-adjust-set]')?.focus({preventScroll:true});
+    next?.scrollIntoView({block:'start'});
   });
   on(list,'click','[data-clock-toggle],[data-clock-reset]',(_,btn) => {
     if (!s?.started && !s?.test) { toast('Start the workout first.'); return; }
@@ -1395,7 +1631,7 @@ export function initSession() {
   });
   on(list,'click','[data-session-setup]',async (_,button) => {
     const card = button.closest('.ex-card'), index = +card.dataset.index, exercise = s.exercises[index];
-    const current = s, routine = !s.test && state.workouts[s.day]?.find(item => item.name === exercise.name);
+    const current = s, routine = !s.test && !s.quick && !s.existing && state.workouts[s.day]?.find(item => item.name === exercise.name);
     const {movement, versions, family, attachments, grips} = setupChoices(exercise);
     const here = versions.find(v => sameVersion(v, exercise))?.name;
     const limb = family?.limb === 'leg' ? 'leg' : 'arm';
@@ -1430,7 +1666,7 @@ export function initSession() {
       actions:[{label:'Cancel'},{label:'Apply',tone:'primary',onClick:(close,sheet)=>close({version:sheet.querySelector('[name=version]:checked')?.value,
         attachment:sheet.querySelector('[name=attachment]:checked')?.value, grip:sheet.querySelector('[name=grip]:checked')?.value,
         unilateral:canChangeMode ? sheet.querySelector('[name=mode]:checked')?.value === 'single' : !!exercise.unilateral,routine:!!sheet.querySelector('[name=routine]')?.checked})}]});
-    if (!result || s !== current || !button.isConnected) return;
+    if (!result || s !== current || s.owner !== (account.user?.id ?? null) || !button.isConnected) return;
     const draft = saveDraft();
     const arms = attachmentArms(exercise.name, result.attachment);
     const sameEquipment = !result.version || result.version === here;
@@ -1508,6 +1744,8 @@ export function initSession() {
     const i = Number(button.dataset.matchSide);
     const source = rows[i], target = rows[Number(button.dataset.matchTarget)];
     if (!source?.querySelector('.d').checked || !target || target.querySelector('.d').checked) return;
+    if (target.dataset.touched || ['.w','.r'].some(field => target.querySelector(field).value &&
+        target.querySelector(field).value !== source.querySelector(field).value)) return;
     for (const field of ['.w', '.r']) target.querySelector(field).value = source.querySelector(field).value;
     paintWeightValue(target.querySelector('.w'));
     const checkbox = target.querySelector('.d');
@@ -1530,15 +1768,20 @@ export function initSession() {
   list.addEventListener('focusin', (e) => {
     if (!s) return;
     if (e.target.matches('input[type=number]')) setTimeout(() => { try { e.target.select(); } catch { /* ignore */ } }, 0);
-    select(e.target.closest('.ex-card'));
+    select(e.target.closest('.ex-card'),e.target);
   });
-  list.addEventListener('click', (e) => { if (!s) return; unlockAudio(); select(e.target.closest('.ex-card')); });
+  list.addEventListener('click', (e) => { if (!s) return; unlockAudio(); select(e.target.closest('.ex-card'),e.target); });
   on(list, 'click', '[data-add]', (e, btn) => {
     if (!s) return;
     const card = btn.closest('.ex-card'), ex = s.exercises[+card.dataset.index], body = card.querySelector('.work-sets tbody');
     const n = body.rows.length;
     const add = ex.unilateral ? 2 : 1;
-    for (let k = 0; k < add; k++) appendContent(body, setRow(ex, n + k, '', '', false));
+    const prior = lastRound(card, ex);
+    const link = simultaneousSides(ex) && !s.existing && (!prior.length || (prior[0].links?.w && prior[0].links.r));
+    for (let k = 0; k < add; k++) {
+      const data = link ? { links:prior[k]?.links || { w:'open', r:'open' } } : {};
+      appendContent(body, setRow(ex, n + k, prior[k]?.w ?? '', prior[k]?.r ?? '', false, data));
+    }
     animateAddedRows([...body.rows].slice(n));
     updateProgress(card); saveDraft(card);
   });
@@ -1569,7 +1812,7 @@ export function initSession() {
         paintClock(clock);
       }
     }
-    removed.forEach((tr) => tr.remove());
+    removed.forEach((tr) => { undoRest(tr); tr.remove(); });
     updateProgress(card); saveDraft(card);
     if (btn.disabled) card.querySelector('[data-add]').focus({preventScroll:true});
     toast('Set removed.', {
@@ -1590,14 +1833,24 @@ export function initSession() {
     const card = e.target.closest('.ex-card');
     if (!card) return;
     const exercise = s.exercises[+card.dataset.index];
-    if (e.target.matches('.r') && !validSetCount(e.target) ||
-        e.target.matches('.w') && !validSetWeight(e.target, exercise)) {
+    if (e.target.matches('.work-sets .w,.work-sets .r')) {
+      mirrorInput(e.target, exercise);
+      if (!e.target.closest('tr').querySelector('.d').checked) highlightSet(e.target.closest('tr'),card);
+    }
+    if (e.target.matches('.w,.r')) {
       const row = e.target.closest('tr'), done = row.querySelector('.d');
-      if (done.checked) {
+      const valid = validSetCount(row.querySelector('.r')) && validSetWeight(row.querySelector('.w'), exercise);
+      if (done.checked && !valid) {
+        row.dataset.correcting = '1';
         done.checked = false;
         row.classList.remove('done');
         const clock = row.querySelector('.hold-clock');
         if (clock) paintClock(clock);
+        updateProgress(card);
+      } else if (valid && row.dataset.correcting) {
+        delete row.dataset.correcting;
+        done.checked = true;
+        row.classList.add('done');
         updateProgress(card);
       }
     }
@@ -1664,13 +1917,24 @@ export function initSession() {
         e.target.checked = false;
         if (clock) paintClock(clock);
         toast(bodyLoadMode(ex.name) === 'assisted' ? 'Enter the assistance in kg first.' : 'Enter the load in kg first.');
-        weight.focus({ preventScroll: true });
+        (row.querySelector('[data-pick-weight]') || weight).focus({ preventScroll: true });
         saveDraft();
         return;
       }
+      delete row.dataset.correcting;
+      const partner = pairedRound(row, ex);
+      if (partner && partner.querySelector('.d').checked !== e.target.checked) {
+        partner.querySelector('.d').checked = e.target.checked;
+        partner.classList.toggle('done', e.target.checked);
+      }
       row.classList.toggle('done', e.target.checked);
-      if (clock) paintClock(clock);
-      if(row.hasAttribute('data-warmup')) { saveDraft(card); return; }
+      if(row.hasAttribute('data-warmup')) {
+        updateWarmupLock(card);
+        highlightSet(row,card);
+        saveDraft(card);
+        return;
+      }
+      if (!e.target.checked) highlightSet(row,card);
       const wasComplete = card.classList.contains('complete');
       const completedBefore = s.progressByExercise[+card.dataset.index].done;
       updateProgress(card);
@@ -1686,16 +1950,11 @@ export function initSession() {
         // first side goes straight into the other side, so the rest starts after both.
         s.selected = ex.name;
         const completedRound = s.progressByExercise[+card.dataset.index].done > completedBefore;
-        if (completedRound) {
-          s.doneAt[muscleGroup(ex.cat)] = Date.now();
-          s.anyAt = Date.now();
-          s.wasWaiting = true;
-          s.finished = card.classList.contains('complete') && ex.rest ? { at: s.anyAt, rest: ex.rest } : null;
-        }
+        if (completedRound) recordRest(row, ex, card.classList.contains('complete'));
         if (!wasComplete && card.classList.contains('complete')) {
           const session = s;
-          const next = card.nextElementSibling;
-          if (next && next.classList.contains('ex-card')) setTimeout(() => {
+          const next = $('sessionList').querySelector('[aria-current="step"]')?.closest('.ex-card');
+          if (next && card.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING) setTimeout(() => {
             const focus = document.activeElement;
             if (s === session && s.selected === ex.name && card.isConnected && card.classList.contains('complete') && !(card.contains(focus) && focus.matches('.w, .r'))) {
               next.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
@@ -1704,10 +1963,11 @@ export function initSession() {
         }
         renderRest();
       }
+      if (!e.target.checked) undoRest(row);
       const record = refreshPersonalRecord(ex, card);
       if(e.target.checked) {
-        // No Undo here: unticking the set is the undo, and the toast only confirms.
-        toast(record || 'Set logged.',{tone:record ? 'accent' : 'default'});
+        if (record) toast(record,{tone:'accent'});
+        else $('restAnnounce').textContent = workoutExerciseTitle(ex.name,ex.unilateral) + ', ' + row.querySelector('.set-label').textContent + ' logged.';
       }
     } else if (e.target.matches('.work-sets .w, .work-sets .r')) {
       const row = e.target.closest('tr');

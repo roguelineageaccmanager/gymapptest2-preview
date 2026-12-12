@@ -38,8 +38,7 @@ export function applyAppearance(settings, appearance) {
   const safe = cleanAppearance(appearance);
   if (!safe) return false;
   for (const key of [...APPEARANCE_COLORS, ...APPEARANCE_OPTIONS, 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'wallpaperGlass', 'glassSurfaces', 'thirdWallpaperColor', 'keepOutlines', 'starBackground']) delete settings[key];
-  delete settings.rankColors;
-  delete settings.statsFinish;
+  // Omitted outlines and stars default to off. Device, calendar and nav options stay independent.
   Object.assign(settings, safe);
   return true;
 }

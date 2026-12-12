@@ -3,7 +3,7 @@
 // "Install update" in Settings (the page sends 'skip-waiting').
 const VERSION = '5.5.2';
 // Hash of the cached files (tools/sw-hash.mjs), so every change re-caches.
-const BUILD = '8a9434182423-p6550e0';
+const BUILD = '3abf38a0ee76-p6550e0';
 const CACHE = 'preview-tracker-' + VERSION + '-' + BUILD;
 // Chat push delivery is retired in this client.
 
@@ -63,6 +63,7 @@ const FILES = [
   'js/domain/set-setup.js',
   'js/domain/auto-warmup.js',
   'js/domain/logs.js',
+  'js/domain/workout-launch.js',
   'js/domain/calendar.js',
   'js/domain/nutrition.js',
   'js/domain/plan.js',

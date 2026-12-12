@@ -13,7 +13,7 @@ import { paintStrength, yourRankPanel, openRankCalculator, exerciseRankingList, 
 import { weightTrend } from '../domain/weights.js';
 import { lineChart } from './graph.js';
 import { icons } from './icons.js';
-import { calendarPanel, paintCalendar } from './calendar.js';
+import { calendarPanel, paintCalendar, openDay } from './calendar.js';
 
 const MIN_KG = 20, MAX_KG = 350;
 let statsTab = 'rank', statsOwner;
@@ -106,9 +106,17 @@ export function initStats() {
   on(page, 'keydown', '[data-muscle]', (event, button) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); button.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
   on(page,'click','[data-hidden-stats]',showHiddenStatsExercises);
   on(page, 'click', '[data-rank-ups-all]', () => { showAllRankUps = !showAllRankUps; renderStats(); });
-  on(page, 'click', '[data-strength-lift]', (event, button) => {
+  on(page, 'click', '[data-strength-lift]', async (event, button) => {
     const lift = statsData().exercises.find(entry => rankSetupKey(entry) === button.dataset.strengthKey);
-    if (lift) openStrengthLift(lift);
+    if (!lift) return;
+    const owner=account.user?.id, top=window.scrollY;
+    const date=await openStrengthLift(lift);
+    if (!date || owner!==account.user?.id || currentPage()!=='stats') return;
+    await openDay(date);
+    if (owner===account.user?.id && currentPage()==='stats' && button.isConnected) {
+      window.scrollTo(0,top);
+      button.focus({preventScroll:true});
+    }
   });
   on(page, 'input', '#strengthSearch', (event, input) => {
     liftQuery = input.value;

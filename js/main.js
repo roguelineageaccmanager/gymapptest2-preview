@@ -26,6 +26,7 @@ import { fmtClock, ymd } from './core/dates.js';
 import { initStreak } from './ui/streak.js';
 import { initTheme, applyTheme } from './ui/theme.js';
 import { initKeyboard } from './ui/keyboard.js';
+import { initFormChoices } from './ui/choice.js';
 import { initSliders } from './ui/sliders.js';
 import { initColorPicker } from './ui/color-picker.js';
 import { dismissTutorial, maybeShowTutorial, welcomeNewAccount } from './ui/tutorial.js';
@@ -34,6 +35,7 @@ loadState();
 initTheme();
 initKeyboard();
 initSliders();
+initFormChoices();
 initColorPicker();
 
 // Bottom navigation
@@ -219,7 +221,7 @@ function updateAccountGate() {
   const age = Date.now() - Date.parse(account.user.created_at);
   const newAccount = firstLoginHere && age >= 0 && age < 86400000
     && !Object.keys(state.workouts).length && !Object.keys(state.logs).length;
-  if (firstLoginHere) go(newAccount ? 'today' : 'diet');
+  if (firstLoginHere) go('today');
   else refresh();
   if (pendingOpen) {
     const open = pendingOpen;
