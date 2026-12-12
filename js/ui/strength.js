@@ -91,12 +91,19 @@ function alignedBack(points) {
     return lo[1]+(value-lo[0])*(hi[1]-lo[1])/(hi[0]-lo[0]);
   }).join(' ');
 }
+const meshPaths = new Map();
+function musclePaths(side, part) {
+  if (!meshPaths.has(part)) {
+    meshPaths.set(part, part.points.map(points => html`<path d="${roundedMuscle(side === 'back' ? alignedBack(points) : points)}"/>`));
+  }
+  return meshPaths.get(part);
+}
 function bodyFigure(side, stats, scope = 'original-body') {
   const glassId = scope + '-' + side + '-glass';
   return html`<figure><svg class="rank-body" viewBox="-65 -15 1130 2090" role="group" aria-label="${side === 'front' ? 'Front' : 'Back'} muscle ranks"><defs><clipPath id="${scope}-${side}"><path d="${halfBody}"/><path d="${halfBody}" transform="translate(1000 0) scale(-1 1)"/></clipPath><linearGradient id="${glassId}" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset=".23" stop-color="currentColor" stop-opacity=".06"/><stop offset=".36" stop-color="currentColor" stop-opacity=".22"/><stop offset=".58" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><g class="body-outline"><path d="${halfBody}"/><path d="${halfBody}" transform="translate(1000 0) scale(-1 1)"/></g><g clip-path="url(#${scope}-${side})"><rect class="body-glass-reflection" x="-65" width="1130" height="2060" fill="url(#${glassId})" aria-hidden="true"/>${BODY_GEOMETRY[side].filter(part => part.muscle !== 'head').map(part => {
     const id = bodyGroups[part.muscle], muscle = stats.muscles.find(muscle => muscle.id === id);
     const label = ({'back-deltoids':'Rear delt',brachialis:'Brachialis (Biceps)',adductor:'Adductors',brachioradialis:'Brachioradialis (Forearms)'})[part.muscle] || muscle?.name || part.muscle;
-    return html`<g class="body-muscle ${id ? 'interactive' : 'body-neutral'} ${muscle?.rank ? '' : 'unranked'}" data-region="${part.muscle}" data-muscle-color="${color(muscle?.rank)}"${id ? html` data-muscle="${id}" role="button" tabindex="0" aria-label="${label}: ${muscle.rank?.name || 'Unranked'}"` : ''}><title>${label}${muscle ? ': ' + (muscle.rank?.name || 'Unranked') : ''}</title>${part.points.map(points => html`<path d="${roundedMuscle(side === 'back' ? alignedBack(points) : points)}"/>`)}</g>`;
+    return html`<g class="body-muscle ${id ? 'interactive' : 'body-neutral'} ${muscle?.rank ? '' : 'unranked'}" data-region="${part.muscle}" data-muscle-color="${color(muscle?.rank)}"${id ? html` data-muscle="${id}" role="button" tabindex="0" aria-label="${label}: ${muscle.rank?.name || 'Unranked'}"` : ''}><title>${label}${muscle ? ': ' + (muscle.rank?.name || 'Unranked') : ''}</title>${musclePaths(side, part)}</g>`;
   })}</g></svg><figcaption>${side === 'front' ? 'FRONT' : 'BACK'}</figcaption></figure>`;
 }
 // strengthStats retains a local estimate alongside a confirmed score only when it is higher.
@@ -122,8 +129,8 @@ function exerciseRow(lift) {
     : lift.timedSets ? `${lift.bestSeconds} s best · ${count}` : lift.sets ? count : 'Ready to train';
   return html`<button type="button" class="rank-exercise" data-key="${rankSetupKey(lift)}" data-strength-key="${rankSetupKey(lift)}" data-strength-lift="${lift.name}" data-strength-setup="${lift.attachment||''}" data-rank-color="${color(rank)}">${rankBadge(rank, 'mini')}<span class="rank-exercise-name"><b>${exerciseDisplayName(lift.name)}${lift.unilateral && needsLoggingSides(lift.name) ? ' · L/R' : ''}${lift.attachment?' · '+attachmentLabel(lift):''}</b><small>${summary}</small></span><span class="rank-exercise-result"><b>${rank?.name || 'History only'}</b><small>${rank ? lpLabel(rank, liftRankType(lift)) : 'View history'}</small></span>${icons.chevron}</button>`;
 }
-export function bodygraphPanel(stats, {groupSetups=true} = {}) {
-  stats = { ...stats, muscles: bodyRegions(stats) };
+export function bodygraphPanel(stats, {groupSetups=true, regions=bodyRegions(stats)} = {}) {
+  stats = { ...stats, muscles: regions };
   const rankedMuscles = [...stats.muscles].sort((a, b) => (b.rank?.score ?? -1) - (a.rank?.score ?? -1));
   const body = muscle => html`<div class="muscle-rank-body">${muscle.rank ? html`${rankMeter(muscle.rank)}<div class="rank-next"><span>${lpLabel(muscle.rank, muscle)}</span><span>${muscle.rank.next?.name || 'Maximum rank'}</span></div>` : ''}${muscle.exercises.length ? (groupSetups ? strongestSetups(muscle.exercises) : muscle.exercises).map(exerciseRow) : html`<p class="muted small">No completed ${muscle.name.toLowerCase()} sets yet.</p>`}</div>`;
   const ranked = rankedMuscles.filter(muscle => muscle.rank), unranked = rankedMuscles.filter(muscle => !muscle.rank);
@@ -181,7 +188,7 @@ export function yourRankPanel(stats, { workouts = Infinity, allRankUps = false }
   const best = ranked.filter(region => region.confirmedRank)
     .reduce((top, region) => !top || region.confirmedRank.score > top.confirmedRank.score ? region : top, null);
   return html`<div class="rank-overview">${rankHero(stats)}</div>
-    ${bodygraphPanel(stats)}
+    ${bodygraphPanel(stats, { regions })}
     <div class="tiles rank-coverage">
       <div class="tile"><b>${ranked.length}<small> / ${regions.length}</small></b><span>Ranked muscles</span></div>
       <div class="tile"><b>${stats.exercises.filter(liftDisplayRank).length}</b><span>Ranked exercises</span></div>
@@ -191,8 +198,15 @@ export function yourRankPanel(stats, { workouts = Infinity, allRankUps = false }
     ${rankUpHistory(stats, allRankUps)}
     <button type="button" class="rank-calculator-launch card" data-open-calculator aria-haspopup="dialog">Rank calculator<span>Preview a lift ${icons.chevron}</span></button>`;
 }
+const liftSearch = new WeakMap();
 export function exerciseRankingList(stats, query = '') {
-  const lifts = stats.exercises.filter(lift => ([lift.name, exerciseDisplayName(lift.name), attachmentLabel(lift)].join(' ')).toLowerCase().includes(query.toLowerCase()));
+  const search = query.trim().toLowerCase();
+  if (search && !liftSearch.has(stats)) {
+    liftSearch.set(stats, stats.exercises.map(lift => ({
+      lift, name: [lift.name, exerciseDisplayName(lift.name), attachmentLabel(lift)].join(' ').toLowerCase(),
+    })));
+  }
+  const lifts = search ? liftSearch.get(stats).filter(entry => entry.name.includes(search)).map(entry => entry.lift) : stats.exercises;
   return html`<div class="strength-lift-list">${lifts.length ? strongestSetups(lifts).map(exerciseRow) : html`<p class="empty-inline">${query ? 'No matching exercises.' : 'Your completed exercises appear here.'}</p>`}</div>`;
 }
 function setStatsExerciseHidden(name, hidden) {

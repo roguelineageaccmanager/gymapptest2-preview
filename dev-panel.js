@@ -294,6 +294,11 @@ const ACTIONS = {
   update: showUpdate,
   tour: () => openTutorial(),
   updateTour: () => openWhatsNew(),
+  progress() {
+    if (!previewDemoProfile && !signedIn()) return demoAccounts();
+    go('stats');
+    document.getElementById('stats-tab-progress')?.click();
+  },
   calendar: () => openStatsCalendar(),
   profileCalendar: profileCalendarSample,
   crowd: crowdedFriends,
@@ -398,7 +403,7 @@ const ACTIONS = {
 
 const BUTTONS = [
   ['Playground', [['demoAccounts','Demo accounts'],['socialTesting','Friends and Socials'],['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
-  ['Screens', [['updateTour','Update tour'],['updatePost','Update announcement'],['calendar','My calendar'],['profileCalendar','Profile calendar sample'],['exerciseLibrary','Exercise library'],['meal','Add meal'],['rankCalculator','Rank calculator'],['blackStars','Pure black stars'],['reload','Reload preview']]],
+  ['Screens', [['updateTour','Update tour'],['updatePost','Update announcement'],['progress','Progress pictures'],['calendar','My calendar'],['profileCalendar','Profile calendar sample'],['exerciseLibrary','Exercise library'],['meal','Add meal'],['rankCalculator','Rank calculator'],['blackStars','Pure black stars'],['reload','Reload preview']]],
   ['Scenarios', [['exerciseTest','Exercise test'],['layoutWorkout','Workout layout'],['workout','Today’s workout'],['warmups','Warm-up test'],['savedToday','Finish workout'],['crowd','12 friends training'],['evening','Evening check-in'],['planNone','Empty week']]],
   ['Alerts', [['update','Update pill'],['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendAccepted','Friend accepted'],['friendDot','Unread friends dot'],['gymDate','Gym date invite'],['gymReminder','Gym date reminder'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
   ['Setup', [['effects','Full effects'],['tour','App tour'],['demo','Load guest sample data'],['clear','Clear this phone']]],

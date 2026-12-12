@@ -1,6 +1,7 @@
 import { html } from '../core/dom.js';
+import { APP_VERSION } from '../version.js';
 import { openSheet } from './sheet.js';
-import { openWhatsNew } from './tutorial.js';
+import { hasPlanUpdateTour, openWhatsNew, PLAN_UPDATE_VERSION } from './tutorial.js';
 
 export const LATEST_UPDATE_NOTES = [
   'Change or swap days directly in Plan.',
@@ -45,8 +46,13 @@ const previousUpdateNotes = [
   'Fixed Add friend contrast in clear themes.',
 ];
 
-export function showPatchNotes() {
-  return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', body: html`
+export function showPatchNotes(onTour = openWhatsNew) {
+  return openSheet({ title: 'Patch notes', className: 'patch-notes-sheet', settleHistory: true, body: html`
+    ${hasPlanUpdateTour() ? html`<section class="release-notes"><h3>v${PLAN_UPDATE_VERSION} ${APP_VERSION === PLAN_UPDATE_VERSION ? '' : 'preview'}</h3><ul>
+      <li>Build routines in My workouts and place them on a repeating, dated or rotating schedule.</li>
+      <li>Use Training for warm-ups, progression increments, the weight picker and Deload week.</li>
+      <li>Try progress photo collaborator tags, and log drinks by volume in Meals.</li>
+    </ul></section>` : ''}
     <section class="release-notes"><h3>v5.5.2</h3><ul>${LATEST_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul></section>
     <details class="release-notes"><summary>v5.5.1</summary><ul>${controlsNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
     <details class="release-notes"><summary>v5.5.0</summary><ul>${appearanceControlNotes.map(note=>html`<li>${note}</li>`)}</ul></details>
@@ -363,5 +369,5 @@ export function showPatchNotes() {
       <li>Rest-day pictures moved to Plan.</li>
       <li>Chat stays above the Android keyboard.</li>
     </ul></details>`, actions: [{ label: 'Tour of this update', value: 'tour', tone: 'secondary' }, { label: 'Done', value: true }],
-  }).then((choice) => { if (choice === 'tour') void openWhatsNew(); return choice; });
+  }).then((choice) => { if (choice === 'tour') void onTour(); return choice; });
 }

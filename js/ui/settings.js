@@ -28,17 +28,25 @@ import { applyTheme, currentTheme, fullVisualEffects, setVisualEffects, usesGlas
 import { storeUpdateLink, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
-import { openTutorial } from './tutorial.js';
+import { hasPlanUpdateTour, openTutorial, openWhatsNew, PLAN_UPDATE_VERSION } from './tutorial.js';
 import { isAppOwner, loadOwnerRole } from '../cloud/owner.js';
 import { openOwnerTools } from './owner-tools.js';
 
 const MIN_AGE = 14;
+const SETTINGS_SECTIONS = [
+  ['appearance', 'Customize', 'Theme, background, colors and calendar', icons.settings],
+  ['training', 'Training & rankings', 'Rest timers, weigh-in reminders and leaderboards', icons.dumbbell],
+  ['privacy', 'Privacy & notifications', 'Profile visibility and app alerts', icons.announcement],
+  ['backup', 'Sync & backups', 'Workout and food diary backups', icons.download],
+  ['app', 'App & updates', 'Version, patch notes and tours', icons.sparkle],
+];
 
 let authMode = 'signin';
 const openColorGroups = new Set();
 let accentOpen = false;
 let settingsSection = '';
 let closeSectionLayer = null;
+let closeSettingsLayer = null;
 let previousPage = 'today';
 
 let accountView=false, accountViewOwner=null, closeAccountLayer=null, settingsScroll=0;
@@ -56,7 +64,7 @@ export function openSettings() {
   settingsSection = '';
   previousPage = currentPage();
   go('settings');
-  pushLayer(leaveSettings);
+  closeSettingsLayer = pushLayer(() => { closeSettingsLayer = null; leaveSettings(); });
 }
 
 function openSettingsSection(section) {
@@ -71,13 +79,14 @@ function openSettingsSection(section) {
     settingsSection = '';
     renderSettings();
     window.scrollTo(0, scroll);
-    page.querySelector('[data-customize="' + section + '"]')?.focus({preventScroll:true});
+    page.querySelector('[data-settings-section="' + section + '"]')?.focus({preventScroll:true});
     animateViewArrival(page, -1);
   });
   renderSettings();
   window.scrollTo(0, 0);
   page.querySelector('h1')?.focus({preventScroll:true});
   animateViewArrival(page);
+  if (section === 'appearance') loadSharing();
 }
 
 // Back where the user came from, on the settings button they used.
@@ -85,6 +94,16 @@ function leaveSettings() {
   const wasHere = $('page-settings').contains(document.activeElement);
   go(previousPage);
   if (wasHere) document.querySelector('.page.active [data-open-settings]')?.focus({ preventScroll: true });
+}
+
+async function tourFromSettings(tour) {
+  await closeSectionLayer?.();
+  closeSectionLayer = null;
+  await closeSettingsLayer?.();
+  closeSettingsLayer = null;
+  settingsSection = '';
+  leaveSettings();
+  return tour();
 }
 
 function closeAccountSettings(fromBack=false) {
@@ -378,7 +397,7 @@ function savedThemes() {
 
 function trainingCard() {
   return html`<section class="card" data-key="training">
-    <h2 tabindex="-1">Training</h2>
+    <h2>Workout logging</h2>
     <label class="check-row"><input type="checkbox" data-training-pref="weighInReminder"${state.settings.weighInReminder !== false ? ' checked' : ''}><span>Remind me to weigh in after training</span></label>
     <label class="check-row"><input type="checkbox" data-rest-timers${state.settings.restTimers !== false ? ' checked' : ''}><span>Rest timers</span></label>
 
@@ -388,7 +407,7 @@ function trainingCard() {
 function backupCard() {
   const switched = !!readText(KEYS.switchBackup);
   return html`<section class="card" data-key="backup">
-    <h2>Backup</h2>
+    <h2>Workout backup</h2>
     ${account.user && account.ready ? html`<button type="button" class="row row-btn" data-sync-schedule><span>${icons.calendar} Sync schedule &amp; calendar</span> ${icons.chevron}</button>` : ''}
     <div class="btn-row">
       <button type="button" class="btn btn-soft" data-backup-file>${icons.download} Save file</button>
@@ -409,38 +428,52 @@ function setAuthError(message) {
   renderAccountGate();
 }
 
+function settingsSectionBody(section) {
+  if (section === 'appearance') return html`${customizeTabs()}${appearanceCard()}`;
+  if (section === 'training') return html`${trainingCard()}${account.user ? exerciseLeaderboardsCard() : ''}`;
+  if (section === 'backup') return html`${backupCard()}${foodBackupControls()}`;
+  if (section === 'privacy') return html`<section class="card settings-privacy" data-key="privacy-options">
+    <div><label class="toggle"><input type="checkbox" data-public-profile${account.profile?.public_profile !== false ? raw(' checked') : ''}><span>Public profile</span></label>
+      <p class="muted small">${account.profile?.public_profile !== false ? 'Everyone in the app can see your stats, workouts, calendar and shared meals.' : 'Only your friends can see your stats, workouts, calendar and shared meals.'}</p></div>
+    <div><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>Notifications</span></label>
+      <p class="muted small">${updateAlertsSupport().supported ? 'New versions of the app, and when friends plan to train.' : updateAlertsSupport().hint}</p></div>
+  </section>`;
+  return html`
+    <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${storeUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${storeUpdateLink().url}" target="_blank" rel="noopener">${storeUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div></div>
+    ${isNativeApp() ? '' : html`<div class="notice install-apk-notice" data-key="install-apk"><div class="install-apk-row"><span class="install-apk-copy"><b>Android app</b><small class="muted">Install Gym Tracker on an Android phone. It updates itself.</small></span><a class="btn btn-primary btn-sm" data-install-apk href="${APK_URL}" rel="noopener">Install APK</a></div></div>`}
+    <section class="settings-destinations settings-menu" aria-label="Help and release notes" data-key="app-help">
+      ${hasPlanUpdateTour() ? html`<button type="button" class="row row-btn" data-plan-update-tour><span>${icons.sparkle} What’s new in ${PLAN_UPDATE_VERSION}</span>${icons.chevron}</button>` : ''}
+      <button type="button" class="row row-btn" data-patch-notes><span>${icons.label} Patch notes</span>${icons.chevron}</button>
+      <button type="button" class="row row-btn" data-show-tutorial><span>${navIcons.plan} Show the app tour</span>${icons.chevron}</button>
+    </section>`;
+}
+
 export function renderSettings() {
   if(accountView && account.user?.id!==accountViewOwner){closeAccountLayer?.();closeAccountLayer=null;accountView=false;accountViewOwner=null;}
+  if (settingsSection === 'privacy' && !account.user) {
+    closeSectionLayer?.();
+    closeSectionLayer = null;
+    settingsSection = '';
+  }
   document.body.classList.toggle('account-settings-open',accountView);
   if(accountView){renderAccountSettings();return;}
   const accentDetails = $('page-settings').querySelector('.accent-options');
   if (accentDetails) accentOpen = accentDetails.open;
   const accountKey = document.activeElement?.closest?.('#page-settings [data-key^="account-"], #page-settings [data-key="danger"]')?.dataset.key;
-  render($('page-settings'), settingsSection ? html`
-    <header class="top editor-top" data-view="customize"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 tabindex="-1">Customize</h1></header>
-    ${customizeTabs()}
-    ${appearanceCard()}
+  const section = SETTINGS_SECTIONS.find(([id]) => id === settingsSection && (id !== 'privacy' || account.user));
+  render($('page-settings'), section ? html`
+    <header class="top editor-top" data-view="${settingsSection === 'appearance' ? 'customize' : settingsSection}"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${section[1]}</h1></header>
+    ${settingsSectionBody(settingsSection)}
   ` : html`
     <header class="top editor-top" data-view="settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button>
       <div class="grow"><h1 class="h1-sm">Settings</h1></div></header>
     <div data-key="account-${account.user ? 'in' : 'out'}">${accountCard()}</div>
     ${account.user && isAppOwner() ? html`<section class="settings-destinations" aria-labelledby="owner-title" data-key="owner-tools"><h2 id="owner-title">Owner</h2>
       <button type="button" class="row row-btn" data-owner-tools><span>${icons.users} Manage members</span> ${icons.chevron}</button></section>` : ''}
-    <section class="settings-destinations" aria-label="Appearance">
-      <button type="button" class="row row-btn customize-row" data-customize="appearance"><span>${icons.settings}<span class="customize-row-text"><b>Customize</b><small>Theme, background, colors and calendar</small></span></span> ${icons.chevron}</button>
-    </section>
-    ${trainingCard()}
-    ${account.user ? exerciseLeaderboardsCard() : ''}
-    ${account.user ? html`<h2 class="settings-group-title" data-key="group-privacy">Privacy and notifications</h2>` : ''}
-    ${account.user ? html`<section class="card share-meals-card" data-key="public-profile"><label class="toggle"><input type="checkbox" data-public-profile${account.profile?.public_profile !== false ? raw(' checked') : ''}><span>Public profile</span></label><p class="muted small">${account.profile?.public_profile !== false ? 'Everyone in the app can see your stats, workouts, calendar and shared meals.' : 'Only your friends can see your stats, workouts, calendar and shared meals.'}</p></section>` : ''}
-    ${account.user ? html`<section class="card share-meals-card update-alerts-card" data-key="update-alerts"><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>Notifications</span></label><p class="muted small">${updateAlertsSupport().supported ? 'New versions of the app, and when friends plan to train.' : updateAlertsSupport().hint}</p></section>` : ''}
-    ${backupCard()}
-    ${foodBackupControls()}
-    <h2 class="settings-group-title" data-key="group-about">About</h2>
-    <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${storeUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${storeUpdateLink().url}" target="_blank" rel="noopener">${storeUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div></div>
-    ${isNativeApp() ? '' : html`<div class="notice install-apk-notice" data-key="install-apk"><div class="install-apk-row"><span class="install-apk-copy"><b>Android app</b><small class="muted">Install Gym Tracker on an Android phone. It updates itself.</small></span><a class="btn btn-primary btn-sm" data-install-apk href="${APK_URL}" rel="noopener">Install APK</a></div></div>`}
-    <button type="button" class="btn btn-soft btn-block" data-patch-notes data-key="patch-notes">Patch notes ${icons.chevron}</button>
-    <button type="button" class="btn btn-ghost btn-block" data-show-tutorial data-key="tutorial">Show the app tour</button>`);
+    <section class="settings-destinations settings-menu" aria-label="Settings sections" data-key="settings-menu">
+      ${SETTINGS_SECTIONS.filter(([id]) => id !== 'privacy' || account.user).map(([id,title,help,icon]) => html`
+        <button type="button" class="row row-btn" data-settings-section="${id}" data-key="settings-${id}"><span>${icon}<span class="settings-menu-text"><b>${title}</b><small>${help}</small></span></span>${icons.chevron}</button>`)}
+    </section>`);
   // Color dots as they are shown in this theme (set through the CSS object model; inline styles are blocked).
   const shown = currentTheme().shown;
   $('page-settings').querySelectorAll('[data-swatch]').forEach((el) => { el.style.setProperty('background', themeColors({ preset: el.dataset.swatch }, shown).accent); });
@@ -593,7 +626,7 @@ export function initSettings() {
   const page = $('page-settings');
   bindFoodBackup(page);
   on(page,'click','[data-settings-back]',()=>history.back());
-  on(page, 'click', '[data-customize]', (event, button) => openSettingsSection(button.dataset.customize));
+  on(page, 'click', '[data-settings-section]', (event, button) => openSettingsSection(button.dataset.settingsSection));
   // The chosen tab is kept while the app is open (Back and return lands on it again).
   on(page, 'click', '[data-customize-tab]', (event, button) => {
     if (customizeTab === button.dataset.customizeTab) return;
@@ -634,8 +667,9 @@ export function initSettings() {
     saveSettings();
     applyTheme();
   });
-  on(page, 'click', '[data-patch-notes]', showPatchNotes);
-  on(page, 'click', '[data-show-tutorial]', () => openTutorial());
+  on(page, 'click', '[data-patch-notes]', () => showPatchNotes(() => tourFromSettings(openWhatsNew)));
+  on(page, 'click', '[data-plan-update-tour]', () => tourFromSettings(openWhatsNew));
+  on(page, 'click', '[data-show-tutorial]', () => tourFromSettings(openTutorial));
   on(page, 'change', '[data-update-alerts]', async (event, input) => {
     const on = input.checked;
     const pending = setUpdateAlerts(on); // starts the permission prompt straight from the tap
@@ -956,10 +990,16 @@ export function initSettings() {
   on(page, 'click', '[data-view-my-profile]', () => openMemberProfile(account.user?.id));
   listen('gym:banners', () => { if (currentPage() === 'settings') renderSettings(); });
   listen('gym:pictures', () => { if (currentPage() === 'settings') renderSettings(); });
-  listen('gym:open-update', () => {
+  listen('gym:open-update', async () => {
     openSettings();
     if(accountView)closeAccountSettings();
-    if (settingsSection) { closeSectionLayer?.(); settingsSection = ''; renderSettings(); }
+    if (settingsSection && settingsSection !== 'app') {
+      await closeSectionLayer?.();
+      closeSectionLayer = null;
+      settingsSection = '';
+    }
+    if (currentPage() !== 'settings') return;
+    if (settingsSection !== 'app') openSettingsSection('app');
     const button = page.querySelector('[data-apply-update],[data-apply-android-update]');
     button?.closest('.update-notice')?.scrollIntoView({ block: 'center' });
     button?.focus({ preventScroll: true });
@@ -1000,7 +1040,6 @@ export function initSettings() {
 }
 
 export function onSettingsShown() {
-  loadSharing();
   loadProfilePictures([]);
   loadProfileBanners([]);
 }

@@ -12,8 +12,10 @@ import { go } from '../core/router.js';
 import { openSheet } from './sheet.js';
 
 const SEEN_KEY = 'gym:tutorial-seen';
+export const PLAN_UPDATE_VERSION = '5.6.0';
+export const hasPlanUpdateTour = () => isPreviewSite() || APP_VERSION === PLAN_UPDATE_VERSION;
 // One key per update tour, stored on this device.
-const WHATS_NEW_KEY = 'whatsNew:' + APP_VERSION;
+const WHATS_NEW_KEY = () => 'whatsNew:' + (hasPlanUpdateTour() ? PLAN_UPDATE_VERSION : APP_VERSION);
 
 // Some steps open a sub-tab first (Stats → Calendar, Meals → Checklist, Friends → Gym dates…).
 const clickTab = (selector) => () => document.querySelector(selector)?.click();
@@ -67,12 +69,26 @@ const WHATS_NEW = [
     title: 'Find favorite foods', text: 'Tick Save as favorite when you log a food. Open Favorite foods in Add food to use it again, adjust its portion, or remove it from favorites.' },
 ];
 
+const PLAN_UPDATE = [
+  { page: 'plan', before: clickTab('#plan-tab-workouts'), target: '.plan-section-tabs',
+    title: 'What’s new in 5.6', text: 'Plan now has three tabs. Build workouts in My workouts, decide when to train in Schedule, and set your logging defaults in Training.' },
+  { page: 'plan', before: clickTab('#plan-tab-workouts'), target: '#page-plan [data-new]',
+    title: 'Build your workouts', text: 'Tap New workout to make a routine. Tap a saved workout to edit its exercises, sets and rest times. You can use the same workout on several days.' },
+  { page: 'plan', before: clickTab('#plan-tab-schedule'), target: '#page-plan [data-schedule-type]',
+    title: 'Choose your schedule', text: 'Repeat weekly keeps the same weekdays. Plan by week lets you set each week separately. Rotation follows your workout order and advances when you log a session.' },
+  { page: 'plan', before: clickTab('#plan-tab-schedule'), target: '#plan-pane-schedule .week-slot',
+    title: 'Change a day', text: 'Tap a day to choose a workout, make it a rest day or swap it with another day. In a repeating schedule, turn on Repeat weekly to change that weekday going forward.' },
+  { page: 'plan', before: clickTab('#plan-tab-training'), target: '#plan-tab-training',
+    title: 'Set your training defaults', text: 'Training is where you adjust automatic warm-ups, weight increase suggestions, the weight picker and Deload week.' },
+];
+
 const flag = (key, memory) => ({
   memory,
   get() { try { return this.memory || previewStorage.getItem(key) === '1'; } catch { return this.memory; } },
   set() { this.memory = true; try { previewStorage.setItem(key, '1'); } catch { /* private mode */ } },
 });
-const tourSeen = flag(SEEN_KEY, false), whatsNewSeen = flag(WHATS_NEW_KEY, false);
+const tourSeen = flag(SEEN_KEY, false);
+const whatsNewSeen = flag(WHATS_NEW_KEY(), false);
 const seen = () => tourSeen.get();
 const markSeen = () => tourSeen.set();
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -253,7 +269,7 @@ export async function welcomeNewAccount(id) {
 /** Shown once per device; replay with Settings → Patch notes. */
 export function openWhatsNew() {
   whatsNewSeen.set();
-  return openTutorial({ steps: WHATS_NEW });
+  return openTutorial({ steps: hasPlanUpdateTour() ? PLAN_UPDATE : WHATS_NEW });
 }
 
 /** Shows the tour once for someone opening the app for the first time, or

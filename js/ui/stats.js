@@ -20,6 +20,7 @@ let statsTab = 'rank', statsOwner;
 let showEntries = false;
 let liftQuery = '';
 let showAllRankUps = false;
+let searchTimer;
 
 function tiles() {
   const t = totals(state.logs, ymd().slice(0, 7));
@@ -62,15 +63,16 @@ function statsPanel(tab) {
 }
 
 export function renderStats() {
+  clearTimeout(searchTimer);
   // An ownership question in another window must not remove a focused field.
   // Reset account-specific views only once that sign-in is confirmed (or on logout).
-  if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; showAllRankUps = false; }
+  if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; showAllRankUps = false; showEntries = false; }
   const tabs = [['rank', 'Your rank'], ['calendar', 'Calendar'], ['analytics', 'Analytics'], ['progress', 'Progress']];
   render($('page-stats'), html`<header class="top"><h1>Stats</h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div class="section-tabs app-section-tabs stats-tabs" role="tablist" aria-label="Stats sections">${tabs.map(([id, label]) => html`<button type="button" role="tab" data-stats-tab="${id}" id="stats-tab-${id}" aria-controls="stats-panel" aria-selected="${statsTab === id ? 'true' : 'false'}" tabindex="${statsTab === id ? '0' : '-1'}">${label}</button>`)}</div>
     <div id="stats-panel" data-key="stats-${statsTab}" data-stats-panel="${statsTab}" role="tabpanel" aria-labelledby="stats-tab-${statsTab}">${statsPanel(statsTab)}</div>`);
   if (statsTab === 'calendar') paintCalendar($('page-stats'));
-  else paintStrength($('page-stats'));
+  else if (statsTab === 'rank' || statsTab === 'analytics') paintStrength($('stats-panel'));
 }
 
 export function openStatsCalendar() {
@@ -108,12 +110,20 @@ export function initStats() {
     const lift = statsData().exercises.find(entry => rankSetupKey(entry) === button.dataset.strengthKey);
     if (lift) openStrengthLift(lift);
   });
-  on(page, 'input', '#strengthSearch', (event, input) => { liftQuery = input.value; render($('strengthExerciseResults'), exerciseRankingList(statsData(), liftQuery)); paintStrength($('strengthExerciseResults')); });
+  on(page, 'input', '#strengthSearch', (event, input) => {
+    liftQuery = input.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      if (currentPage() !== 'stats' || !input.isConnected) return;
+      const results = $('strengthExerciseResults');
+      render(results, exerciseRankingList(statsData(), liftQuery));
+      paintStrength(results);
+    }, 100);
+  });
   on(page, 'click', '[data-stats-tab]', (event, button) => {
     if (button.dataset.statsTab === 'calendar') window.scrollTo(0, 0);
     switchSectionTab(button, () => { statsTab = button.dataset.statsTab; renderStats(); }, 'stats-panel');
-    if (statsTab === 'progress') loadProgress();
-    else onStatsShown();
+    onStatsShown();
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && isStatsCalendar()) refreshCalendarData();
@@ -123,10 +133,11 @@ export function initStats() {
     const svg = point.closest('svg');
     const selection = svg?.querySelector('[data-chart-selection]');
     const circle = selection?.querySelector('.g-selected');
-    if (!svg || !circle) return;
+    if (!svg || !circle || point.getAttribute('aria-pressed') === 'true') return;
     const cx = Number(point.getAttribute('cx')), cy = Number(point.getAttribute('cy'));
     circle.setAttribute('cx', String(cx)); circle.setAttribute('cy', String(cy));
-    svg.querySelectorAll('[data-chart-point]').forEach((p) => p.setAttribute('aria-pressed', p === point ? 'true' : 'false'));
+    svg.querySelector('[data-chart-point][aria-pressed=true]')?.setAttribute('aria-pressed', 'false');
+    point.setAttribute('aria-pressed', 'true');
     const card = svg.closest('.card');
     const value = card?.querySelector('[data-chart-value]');
     const date = card?.querySelector('[data-chart-date]');

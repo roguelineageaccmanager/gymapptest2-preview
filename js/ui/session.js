@@ -12,7 +12,7 @@ import { equipmentLabel, movementFor, movementVersions, changeMovement } from '.
 import { $, html, render, replaceContent, appendContent, on, toast, haptic, reducedMotion, dismissUndo } from '../core/dom.js';
 import { KEYS, read, write, remove, emit, listen, previewSession } from '../core/store.js';
 import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core/dates.js';
-import { pushLayer } from '../core/router.js';
+import { animateAddedRows, pushLayer } from '../core/router.js';
 import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan, currentStrengthStats } from '../state.js';
 import { sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang, deloadWorkout, progressionHint } from '../domain/plan.js';
 import { trainingIncrease } from '../domain/settings.js';
@@ -1539,6 +1539,7 @@ export function initSession() {
     const n = body.rows.length;
     const add = ex.unilateral ? 2 : 1;
     for (let k = 0; k < add; k++) appendContent(body, setRow(ex, n + k, '', '', false));
+    animateAddedRows([...body.rows].slice(n));
     updateProgress(card); saveDraft(card);
   });
   on(list, 'click', '[data-remove]', async (e, btn) => {
@@ -1578,6 +1579,7 @@ export function initSession() {
           if (s !== current || !card.isConnected) return;
           const anchor = after?.parentElement === body ? after : before?.parentElement === body ? before.nextElementSibling : body.rows[index] || null;
           removed.forEach(row => body.insertBefore(row,anchor));
+          animateAddedRows(removed);
           updateProgress(card); saveDraft(card);
         },
       },

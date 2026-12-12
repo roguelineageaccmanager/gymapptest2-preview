@@ -3855,3 +3855,8 @@ on public.progress_collaborators for delete to authenticated
 using (owner_id = (select auth.uid()) or invited_id = (select auth.uid()));
 
 notify pgrst, 'reload schema';
+
+-- ===== 20261212080744_index_progress_reactions_emoji.sql =====
+-- Cover the emoji catalog foreign key without scanning every progress reaction.
+create index if not exists progress_photo_reactions_emoji_idx
+  on public.progress_photo_reactions (emoji);

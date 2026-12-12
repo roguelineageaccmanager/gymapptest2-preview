@@ -164,14 +164,6 @@ function crewPanel(tab) {
   return html`<div data-key="panel-${tab}">${content}</div>`;
 }
 
-function renderIntermediateCrew(button) {
-  const panel = document.createElement('div');
-  render(panel, crewPanel(button.dataset.crewTab));
-  paintProfileBanners(panel);
-  paintStrength(panel, {animate:false});
-  return panel;
-}
-
 export function renderCrew() {
   const page = $('page-crew');
   page.classList.remove('chat-view');
@@ -456,7 +448,7 @@ export function initCrew() {
   on(page, 'click', '[data-crew-tab]', (e, b) => {
     if(!SECTIONS.some(([id])=>id===b.dataset.crewTab))return;
     if (b.dataset.crewTab === 'announcements') { showCrewAnnouncements(); return; }
-    switchSectionTab(b, () => { crew.tab = b.dataset.crewTab; renderCrew(); }, 'crew-panel', renderIntermediateCrew);
+    switchSectionTab(b, () => { crew.tab = b.dataset.crewTab; renderCrew(); }, 'crew-panel');
     $('crew-tab-' + crew.tab)?.focus({ preventScroll: true });
     loadTabData();
     if (crew.tab !== 'ranking') refreshCrew(); // pick up friend requests sent since the last poll

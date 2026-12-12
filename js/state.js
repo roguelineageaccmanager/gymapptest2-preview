@@ -74,7 +74,7 @@ for (const event of ['gym:logs-updated','gym:plan-updated','gym:account']) {
 export function currentStrengthStats() {
   const now = new Date(), today = ymd(now);
   const { weekPlan, rotation, hiddenStatsExercises } = state.settings;
-  const key = [state.logs,state.workouts,state.schedule,weekPlan,rotation,hiddenStatsExercises,today];
+  const key = [state.logs,state.weights,state.workouts,state.schedule,weekPlan,rotation,hiddenStatsExercises,today];
   if (!strengthCache || !key.every((value,index) => value === strengthCache.key[index])) {
     const split = rankSchedule(state.schedule,weekPlan,rotation,now);
     strengthCache = {key,value:strengthStats(state.logs,state.weights,state.workouts,today,split,hiddenStatsExercises || [])};

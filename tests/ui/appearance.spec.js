@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { Buffer } from 'node:buffer';
 
 const clear = 'rgba(0, 0, 0, 0)';
 
@@ -150,7 +151,10 @@ test('saved workout tiles and the current-day highlight stay visible in Ultra Wh
   await expect(tile).not.toHaveCSS('background-color', clear);
   await expect(tile).not.toHaveCSS('border-radius', '0px');
   await expect(page.locator('#page-today .week-day.today')).not.toHaveCSS('background-color', clear);
-  await expect(page.locator('#page-today .fuel-item').first()).not.toHaveCSS('background-color', clear);
+  const fuel = page.locator('#page-today .fuel-item').first();
+  await expect(fuel).toHaveCSS('background-color', clear);
+  await expect(fuel).toHaveCSS('outline-style', 'solid');
+  await expect(fuel.locator('progress')).toBeVisible();
 });
 
 test('timed exercises fit on a narrow phone and specific sets can be removed and undone', async ({page}) => {
@@ -191,6 +195,14 @@ test('timed exercises fit on a narrow phone and specific sets can be removed and
   await sides.getByRole('button',{name:/Remove a set/}).click();
   await remove.getByRole('option',{name:/^Set L1 \/ R1/}).click();
   await expect(sides.locator('.work-sets tbody tr')).toHaveCount(2);
+  const addSet = () => plank.evaluate(card => {
+    card.querySelector('[data-add]').click();
+    return card.querySelector('.work-sets tbody tr:last-child').getAnimations().length;
+  });
+  expect(await addSet()).toBe(1);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.evaluate(async () => (await import('./js/ui/theme.js')).setVisualEffects(false));
+  expect(await addSet()).toBe(0);
 });
 
 test('food entry shares the theme input fill, defaults scanned amounts and scales manual drinks', async ({page}) => {
@@ -232,4 +244,123 @@ test('food entry shares the theme input fill, defaults scanned amounts and scale
   await expect(edited.getByLabel('Nutrition values')).toHaveValue('ml');
   await expect(edited.getByLabel('Amount (ml)')).toHaveValue('330');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('workout backgrounds and outlines respect their settings and leave room between rows', async ({page}) => {
+  await page.setViewportSize({width:320,height:680});
+  await page.getByRole('button',{name:'Lagoon',exact:true}).click();
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  const today = page.locator('#page-today');
+  const nav = page.locator('#bottomNav');
+  await expect(today.locator('.ready-list')).toHaveCSS('background-color',clear);
+  await expect(today.locator('.fuel-item').first()).toHaveCSS('background-color',clear);
+  await expect(today.locator('.ready-start')).not.toHaveCSS('box-shadow','none');
+  await expect(today.locator('.up-row').first()).toHaveCSS('min-height','48px');
+  await today.getByRole('button',{name:'View workout'}).click();
+  const setField = page.locator('#session .work-sets .r').first();
+  await expect(setField).toHaveCSS('background-color',clear);
+  await expect(setField).not.toHaveCSS('border-top-color',clear);
+  await page.locator('#sessionBack').click();
+
+  await nav.getByRole('button',{name:'Plan'}).click();
+  const muscle = page.locator('.plan-muscles'), rest = page.locator('.plan-rest');
+  await expect(muscle).toHaveCSS('background-color',clear);
+  await expect(rest).toHaveCSS('background-color',clear);
+  await expect(rest).toHaveCSS('outline-style','solid');
+  await expect(rest.locator('button').first()).toHaveCSS('outline-style','none');
+  const gap = await muscle.evaluate(el => el.nextElementSibling.getBoundingClientRect().top - el.getBoundingClientRect().bottom);
+  expect(gap).toBeGreaterThanOrEqual(16);
+  await page.evaluate(async () => {
+    const {state} = await import('./js/state.js');
+    const {applyTheme} = await import('./js/ui/theme.js');
+    applyTheme({...state.settings,keepOutlines:false,clearBackgrounds:false});
+  });
+  await expect(rest).not.toHaveCSS('background-color',clear);
+  await expect(rest).toHaveCSS('outline-style','none');
+});
+
+test('tab jumps use one slide and Settings can replay the 5.6 Plan tour', async ({page}) => {
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  const nav=page.locator('#bottomNav');
+  await nav.getByRole('button',{name:'Stats'}).click();
+  await expect(page.locator('.tab-slide-stage > .tab-slide-tile')).toHaveCount(1);
+  await expect(page.locator('.tab-slide-stage')).toHaveCount(0);
+  await page.getByRole('tab',{name:'Analytics'}).click();
+  const search=page.getByRole('searchbox',{name:'Search your exercises'});
+  await search.fill('no matching lift here');
+  await search.fill('bench');
+  await expect(page.locator('#strengthExerciseResults')).toContainText('Bench Press');
+  await expect(page.locator('#strengthExerciseResults')).not.toContainText('Plank');
+  await page.locator('.page.active').getByRole('button',{name:'Settings'}).click();
+  const settings = page.locator('#page-settings');
+  const training = settings.getByRole('button',{name:/^Training & rankings/});
+  await training.click();
+  await expect(settings.getByRole('checkbox',{name:'Rest timers'})).toBeVisible();
+  await settings.getByRole('button',{name:'Back',exact:true}).click();
+  await expect(training).toBeFocused();
+  await settings.getByRole('button',{name:/^Sync & backups/}).click();
+  await expect(settings.getByRole('button',{name:'Restore',exact:true})).toBeVisible();
+  await settings.getByRole('button',{name:'Back',exact:true}).click();
+  await settings.getByRole('button',{name:/^App & updates/}).click();
+  await settings.getByRole('button',{name:'What’s new in 5.6.0'}).click();
+  const tour=page.getByRole('dialog',{name:/What’s new in 5.6/});
+  await expect(tour).toBeVisible();
+  await tour.getByRole('button',{name:'Show me'}).click();
+  await expect(page.getByRole('dialog',{name:'Build your workouts'})).toBeVisible();
+  await page.getByRole('button',{name:'Next',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Choose your schedule'})).toContainText('Rotation');
+  await expect(page.getByRole('tab',{name:'Schedule'})).toHaveAttribute('aria-selected','true');
+  await page.getByRole('button',{name:'Skip tour'}).click();
+  await expect(page.locator('#page-today')).toHaveClass(/active/);
+});
+
+test('demo Progress can invite, accept, tag, react and save a comment draft', async ({page}) => {
+  await page.setViewportSize({width:320,height:680});
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await page.locator('#bottomNav').getByRole('button',{name:'Stats'}).click();
+  await page.getByRole('tab',{name:'Progress'}).click();
+  await expect(page.getByText('Demo pictures stay on this device')).toBeVisible();
+  const myPhoto=page.locator('.progress-post').filter({hasText:'First check-in'});
+  const friendPhoto=page.locator('.progress-post').filter({hasText:'Training together this week'});
+  await myPhoto.getByRole('button',{name:'Invite collaborator'}).click();
+  await page.getByRole('dialog',{name:'Invite a collaborator'}).getByRole('button',{name:'@alex_demo'}).click();
+  await expect(myPhoto.getByText('Invitation pending')).toBeVisible();
+  await friendPhoto.getByRole('button',{name:'Accept',exact:true}).click();
+  await expect(friendPhoto.getByRole('button',{name:'With @you'})).toBeVisible();
+  await friendPhoto.getByRole('button',{name:'With @you'}).click();
+  await expect(page.getByRole('dialog',{name:'Your demo profile'})).toBeVisible();
+  await page.getByRole('button',{name:'Done',exact:true}).click();
+  await friendPhoto.getByRole('button',{name:/💪: 1 reactions/}).click();
+  await expect(friendPhoto.getByRole('button',{name:/💪: 2 reactions/})).toHaveAttribute('aria-pressed','true');
+  const comments=friendPhoto.getByRole('button',{name:'Comments'});
+  await comments.click();
+  const dialog=page.getByRole('dialog',{name:'Comments'});
+  await dialog.getByRole('textbox',{name:'Write a comment'}).fill('Draft from the preview');
+  await dialog.getByRole('button',{name:'Close',exact:true}).click();
+  await comments.click();
+  await expect(dialog.getByRole('textbox',{name:'Write a comment'})).toHaveValue('Draft from the preview');
+  await dialog.getByRole('button',{name:'Post',exact:true}).click();
+  await expect(dialog.getByText('Draft from the preview')).toBeVisible();
+  await dialog.getByRole('button',{name:'Close',exact:true}).click();
+  await friendPhoto.getByRole('button',{name:/View progress picture/}).click();
+  await expect(page.getByRole('button',{name:'Remove my tag'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Delete picture',exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Close',exact:true}).click();
+  const jpeg=await myPhoto.locator('img[alt="Progress picture"]').getAttribute('src');
+  await page.getByRole('button',{name:'Add picture'}).click();
+  const editor=page.getByRole('dialog',{name:'Progress picture',exact:true});
+  await editor.locator('[data-progress-file]').setInputFiles({
+    name:'demo.jpg',mimeType:'image/jpeg',buffer:Buffer.from(jpeg.split(',')[1],'base64'),
+  });
+  await editor.getByRole('textbox',{name:'Caption'}).fill('My demo upload');
+  await expect(editor.getByRole('img',{name:'Picture to post'})).toBeVisible();
+  await editor.getByRole('button',{name:'Post picture'}).click();
+  const uploaded=page.locator('.progress-post').filter({hasText:'My demo upload'});
+  await uploaded.getByRole('button',{name:/View progress picture/}).click();
+  await page.getByRole('button',{name:'Delete picture',exact:true}).click();
+  await page.getByRole('dialog',{name:'Delete picture?'}).getByRole('button',{name:'Delete',exact:true}).click();
+  await expect(uploaded).toHaveCount(0);
 });

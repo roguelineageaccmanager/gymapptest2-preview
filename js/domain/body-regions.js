@@ -23,8 +23,16 @@ export function liftBodyRegions(lift) {
   return [primary];
 }
 export function bodyRegions(stats) {
+  const byRegion = new Map();
+  for (const lift of stats.exercises) {
+    if (!lift.active) continue;
+    for (const id of liftBodyRegions(lift)) {
+      if (!byRegion.has(id)) byRegion.set(id, []);
+      byRegion.get(id).push(lift);
+    }
+  }
   return stats.muscles.flatMap(group => (splits[group.id] || [[group.id, group.name]]).map(([id, name]) => {
-    const exercises = stats.exercises.filter(lift => lift.active && liftBodyRegions(lift).includes(id));
+    const exercises = byRegion.get(id) || [];
     const bestRank = field => exercises.reduce((best, lift) => {
       const rank = lift[field];
       return rank && (!best || rank.score > best.score) ? rank : best;

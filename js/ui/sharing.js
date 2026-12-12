@@ -117,7 +117,7 @@ export function initSharing() {
     reset();
     const next = account.ready ? me() : null;
     if (next && readyFor !== next) {
-      if (currentPage() === 'settings') loadSharing('themes');
+      if (currentPage() === 'settings' && document.querySelector('#page-settings [data-key="appearance"]')) loadSharing('themes');
       else if (currentPage() === 'plan' && document.querySelector('#plan-pane-workouts:not([hidden])')) loadSharing('workouts');
     }
     readyFor = next;

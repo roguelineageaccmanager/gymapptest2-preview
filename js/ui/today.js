@@ -3,7 +3,7 @@ import { bodyLoadMode } from '../domain/exercise-logging.js';
 // Today: this week, today's workout and what is coming up.
 import { $, html, render, on, busyAttr } from '../core/dom.js';
 import { ymd, fmtLong, fmtShort, mondayIndex, addDays, startOfWeek, DOW, MONTHS, fmtClock, relativeDay } from '../core/dates.js';
-import { go, refresh } from '../core/router.js';
+import { animateAddedRows, go, refresh } from '../core/router.js';
 import { state, restImage } from '../state.js';
 import { workoutSummary, workoutBadge, scheduleOn, displaySets, estimateMinutes, deloadWorkout } from '../domain/plan.js';
 import { exerciseDisplayName, sameExercise } from '../domain/exercises.js';
@@ -340,6 +340,8 @@ export function initToday() {
     const first = ymd(addDays(new Date(), upcomingDays + 1));
     upcomingDays = Math.min(UPCOMING_MAX, upcomingDays * 2);
     renderToday();
+    const newRows = [...page.querySelectorAll('.up-list > li')].filter(row => row.dataset.key >= 'up-' + first);
+    animateAddedRows(newRows);
     // The last press removes the button: continue at the first day it added.
     if (page.querySelector('[data-more]')) return;
     const next = [...page.querySelectorAll('.up-weeks [data-preview]')].find(button => button.dataset.preview >= first);
