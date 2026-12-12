@@ -49,7 +49,7 @@ function profileBody(row, ranks, split, calendar) {
   const strengthScore = ranks ? ranks.overall?.score : row.rank_score;
   const cells = [
     ['Workouts', number(row.workouts_count)], ['Training time', duration(row.total_seconds)],
-    ['Strength rank', strengthScore == null ? 'Unranked' : rankText(strengthScore)], ['Current streak', number(row.current_streak, ' days')],
+    ['Strength rank', strengthScore == null ? 'Unranked' : html`<span class="rank-label">${rankText(strengthScore)}</span>`], ['Current streak', number(row.current_streak, ' days')],
     ['Best streak', number(row.best_streak, ' days')], ['Latest weight', number(row.weight_kg, ' kg')],
     ['Routines', number(row.routines)], ['Exercises', number(row.exercises)],
   ];

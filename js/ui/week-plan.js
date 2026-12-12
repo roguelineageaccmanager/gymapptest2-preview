@@ -30,6 +30,7 @@ export function initWeekPlan() {
   applyWeekPlan();
   listen('gym:plan-updated', () => { if (weekPlanOn()) queueMicrotask(applyWeekPlan); });
   listen('gym:settings-changed', () => queueMicrotask(applyWeekPlan));
+  listen('gym:preferences-updated', () => queueMicrotask(applyWeekPlan));
   const dayCheck = () => { if (ymd() !== day) { day = ymd(); applyWeekPlan(); } };
   setInterval(dayCheck, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) dayCheck(); });

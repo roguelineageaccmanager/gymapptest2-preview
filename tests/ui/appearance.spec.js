@@ -39,6 +39,8 @@ for (const [theme, width] of [['Graphite', 390], ['Midnight', 320], ['Ultra Whit
     await checkMeals();
     await nav.getByRole('button', {name:'Stats'}).click();
     await expect(page.getByRole('button', {name:'Rank ladder'})).toHaveCSS('background-color', clear);
+    await expect(page.getByRole('button', {name:'Rank ladder'})).toHaveCSS('position', 'absolute');
+    await expect(page.locator('.rank-hero-heading h2')).toHaveCSS('text-transform', 'uppercase');
     await expect(page.getByRole('tab', {name:'Calendar'})).toHaveCSS('background-color', clear);
     await page.getByRole('tab', {name:'Analytics'}).click();
     await expect(page.getByRole('button', {name:/^Show all .* entries$/})).toHaveCSS('background-color', clear);
@@ -86,7 +88,11 @@ test('empty Schedule opens straight to days and keeps the editor within the phon
   await expect(dialog.getByRole('button', {name:'Swap with another day'})).toHaveCSS('background-color', clear);
   await expect(dialog.getByRole('switch', {name:'Repeat every Monday'})).not.toBeChecked();
   await workout.click();
-  await page.getByRole('dialog', {name:'Choose workout'}).getByRole('option', {name:'Rest day'}).click();
+  const chooser = page.getByRole('dialog', {name:'Choose workout'});
+  const rest = chooser.getByRole('option', {name:'Rest day'});
+  await expect(rest).toHaveCSS('border-top-width', '0px');
+  await expect(rest).not.toHaveCSS('background-color', clear);
+  await rest.click();
   await expect(workout).toHaveAccessibleName('Workout: Rest day');
   await expect(workout).toBeFocused();
   await dialog.getByRole('button', {name:'Save schedule'}).click();
@@ -94,7 +100,6 @@ test('empty Schedule opens straight to days and keeps the editor within the phon
   await expect(day).toBeFocused();
   await day.click();
   await workout.click();
-  const chooser = page.getByRole('dialog', {name:'Choose workout'});
   await expect(chooser.getByRole('option', {name:'Rest day'})).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('Escape');
   await expect(workout).toHaveAccessibleName('Workout: Rest day');
@@ -106,4 +111,84 @@ test('empty Schedule opens straight to days and keeps the editor within the phon
   await expect(day).toContainText('Dumbbells');
   const fixedMonday = await page.evaluate(async () => (await import('./js/state.js')).state.settings.weekPlan.fixed[0]);
   expect(fixedMonday).toBe('Dumbbells');
+});
+
+test('a stale cloud schedule does not trigger a write back or exclude the active Legs day', async ({page}) => {
+  await page.getByRole('button', {name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await expect(page.locator('#bottomNav')).toBeVisible();
+  const result = await page.evaluate(async () => {
+    const { state, applyPlan, localPlan, currentStrengthStats } = await import('./js/state.js');
+    const { saveWeekPlan } = await import('./js/ui/week-plan.js');
+    const { weekKey } = await import('./js/domain/week-plan.js');
+    const { listen } = await import('./js/core/store.js');
+    const currentWeek = weekKey();
+    saveWeekPlan({on:true,weeks:{[currentWeek]:{0:'Legs and machines'}}});
+    const stale = {...localPlan(),schedule:{0:'Dumbbells',1:null,2:null,3:null,4:null,5:null,6:null}};
+    let edits = 0;
+    const stop = listen('gym:plan-changed', () => { edits++; });
+    for (let attempt = 0; attempt < 3; attempt++) {
+      applyPlan(stale);
+      await Promise.resolve();
+    }
+    stop();
+    const score = currentStrengthStats();
+    return {edits,day:state.schedule[0],legsRanked:score.exercises.some(lift => lift.muscle === 'quads' && lift.rank)};
+  });
+  expect(result).toEqual({edits:0,day:'Legs and machines',legsRanked:true});
+});
+
+test('saved workout tiles and the current-day highlight stay visible in Ultra White Glass', async ({page}) => {
+  await page.getByRole('button', {name:'Ultra White Glass', exact:true}).click();
+  await page.getByRole('button', {name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await expect(page.locator('#bottomNav')).toBeVisible();
+  await page.locator('.dev-fab').click();
+  await page.getByRole('tab', {name:'Scenarios'}).click();
+  await page.getByRole('button', {name:'Finish workout', exact:true}).click();
+  const tile = page.locator('.post-stats li').first();
+  await expect(tile).not.toHaveCSS('background-color', clear);
+  await expect(tile).not.toHaveCSS('border-radius', '0px');
+  await expect(page.locator('#page-today .week-day.today')).not.toHaveCSS('background-color', clear);
+  await expect(page.locator('#page-today .fuel-item').first()).not.toHaveCSS('background-color', clear);
+});
+
+test('timed exercises fit on a narrow phone and specific sets can be removed and undone', async ({page}) => {
+  await page.setViewportSize({width:320,height:680});
+  await page.getByRole('button', {name:'Ultra White Glass', exact:true}).click();
+  await page.evaluate(async () => {
+    (await import('./js/ui/session.js')).openExerciseTest([
+      {name:'Plank',cat:'abs',sets:2,target:'30 s'},
+      {name:'Side Plank',cat:'abs',sets:4,target:'30 s',unilateral:true},
+    ]);
+  });
+  const plank = page.locator('.ex-card').first();
+  const rows = plank.locator('.work-sets tbody tr');
+  const timer = rows.first().getByRole('group',{name:'Set 1 timer'});
+  const start = timer.getByRole('button',{name:'Start',exact:true});
+  const reset = timer.getByRole('button',{name:'Reset timer'});
+  await expect(reset).toBeHidden();
+  await start.click();
+  await expect(timer.getByRole('timer')).not.toHaveText('0:00',{timeout:3500});
+  await timer.getByRole('button',{name:'Pause',exact:true}).click();
+  await expect(rows.first().locator('.r')).not.toHaveValue('0');
+  await reset.click();
+  await expect(timer.getByRole('timer')).toHaveText('0:00');
+  await expect(start).toBeFocused();
+  expect(await plank.locator('.timed-sets').evaluate(el=>el.scrollWidth)).toBe(await plank.locator('.timed-sets').evaluate(el=>el.clientWidth));
+  await rows.nth(0).locator('.r').fill('34');
+  await rows.nth(1).locator('.r').fill('48');
+  await plank.getByRole('button',{name:/Remove a set/}).click();
+  const remove = page.getByRole('dialog',{name:'Remove a set'});
+  await remove.getByRole('option',{name:/^Set 1/}).click();
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first().locator('.r')).toHaveValue('48');
+  await expect(plank.getByRole('button',{name:/Remove a set/})).toBeDisabled();
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await expect(rows.first().locator('.r')).toHaveValue('34');
+  await expect(rows.nth(1).locator('.r')).toHaveValue('48');
+  const sides = page.locator('.ex-card').nth(1);
+  await sides.getByRole('button',{name:/Remove a set/}).click();
+  await remove.getByRole('option',{name:/^Set L1 \/ R1/}).click();
+  await expect(sides.locator('.work-sets tbody tr')).toHaveCount(2);
 });

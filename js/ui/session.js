@@ -428,8 +428,10 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
     ${pickWeight ? html`<button type="button" class="weight-pick" data-pick-weight aria-haspopup="dialog"><span class="sr-only">Pick weight for ${label}, </span><span data-weight-value>${w === '' ? 'kg' : w}</span></button>` : ''}
     ${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
     <td><input class="r" type="number" inputmode="numeric" enterkeyhint="next" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
-    ${!warmup && !s.preview && (!s.retro || s.test) && isSecondsTarget(e.target) ? html`<div class="hold-clock" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
-      <output>${fmtClock(Math.floor(timerElapsed(clock)/1000))}</output><button type="button" data-clock-toggle>${clock?.since ? 'Pause' : clock?.elapsed ? 'Resume' : 'Start'}</button><button type="button" data-clock-reset>Reset</button></div>` : ''}</td>
+    ${!warmup && !s.preview && (!s.retro || s.test) && isSecondsTarget(e.target) ? html`<div class="hold-clock" role="group" aria-label="Set ${label} timer" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
+      <div class="hold-clock-readout">${icons.clock}<output role="timer" aria-live="off">${fmtClock(Math.floor(timerElapsed(clock)/1000))}</output></div>
+      <div class="hold-clock-actions"><button type="button" class="btn btn-soft btn-sm" data-clock-toggle ${done ? html`disabled` : ''}>${clock?.since ? 'Pause' : clock?.elapsed ? 'Resume' : 'Start'}</button>
+        <button type="button" class="icon-btn" data-clock-reset aria-label="Reset timer" ${clock?.since || clock?.elapsed ? '' : html`hidden`} ${done ? html`disabled` : ''}><span aria-hidden="true">↺</span></button></div></div>` : ''}</td>
     <td><label class="check"><input type="checkbox" class="d"${done ? ' checked' : ''}${!s.started && !s.retro ? ' disabled' : ''} aria-label="${exerciseDisplayName(e.name)}, set ${label} done"><span aria-hidden="true">${icons.check}</span></label></td>
   </tr>`;
 }
@@ -529,8 +531,8 @@ function renderSession(resume) {
         ${s.preview ? (e.note ? html`<p class="ex-note">${e.note}</p>` : '') : exerciseNote(e)}
         ${increase != null ? html`<p class="ex-load-hint">Suggested load · ${increase} ${kgLabel(e)}</p>` : ''}
         ${warmupRows(e,resume)}
-        <table class="sets work-sets">
-          <thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${cardio ? 'Time (sec)' : isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead>
+        <table class="sets work-sets${isSecondsTarget(e.target) ? ' timed-sets' : ''}">
+          <thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
           <tbody>${rowsFor(e, resume)}</tbody>
         </table>
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}
@@ -538,7 +540,7 @@ function renderSession(resume) {
           ${!s.preview && !s.existing && canChangeSetup(e) ? html`<button type="button" class="btn btn-soft btn-sm" data-session-setup>Change setup</button>` : ''}
           ${s.existing && attachmentOptions(e.name).length ? html`<button type="button" class="btn btn-soft btn-sm" data-edit-attachment aria-haspopup="dialog">Edit attachment</button>` : ''}
           <button type="button" class="btn btn-soft btn-sm" data-add aria-label="Add a set to ${e.name}">${icons.plus} Set</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-remove aria-label="Remove the last set of ${e.name}">${icons.minus} Set</button>
+          <button type="button" class="btn btn-soft btn-sm" data-remove aria-label="Remove a set from ${e.name}" aria-haspopup="dialog">${icons.minus} Set</button>
         </div>
       </article>`; })}
     ${s.quick && !s.existing ? html`<button type="button" class="btn btn-soft btn-block quick-exercise-add" data-quick-exercise>${icons.plus} Add exercise</button>` : ''}
@@ -705,7 +707,17 @@ function labelSetRounds(rows, exercise, sets, warmup = false) {
       if (warmup) pending.row.querySelector('.set-label').textContent = 'L';
     } else round++;
     row.querySelector('.set-label').textContent = warmup && paired ? side : side + round;
-    if (!s.preview) row.querySelector('[data-adjust-set]').setAttribute('aria-label', 'Adjust ' + (warmup ? 'warm-up ' : '') + 'set ' + side + round);
+    if (!s.preview) {
+      const label = side + round;
+      const name = exerciseDisplayName(exercise.name);
+      row.querySelector('[data-adjust-set]').setAttribute('aria-label', 'Adjust ' + (warmup ? 'warm-up ' : '') + 'set ' + label);
+      row.querySelector('.w').setAttribute('aria-label', `${name}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(exercise)}`);
+      row.querySelector('.r').setAttribute('aria-label', `${name}, set ${label}, ${isSecondsTarget(exercise.target) ? 'seconds' : 'reps'}`);
+      row.querySelector('.d').setAttribute('aria-label', `${name}, set ${label} done`);
+      const pick = row.querySelector('.weight-pick .sr-only');
+      if (pick) pick.textContent = 'Pick weight for ' + label + ', ';
+      row.querySelector('.hold-clock')?.setAttribute('aria-label', 'Set ' + label + ' timer');
+    }
     pending = side === 'L' ? {row, setup} : null;
   });
 }
@@ -716,7 +728,9 @@ function updateProgress(changedCard) {
     const index = Number(card.dataset.index);
     const exercise = s.exercises[index];
     const sets = collectSets(card);
-    labelSetRounds(card.querySelector('.work-sets tbody').rows, exercise, sets);
+    const rows = card.querySelector('.work-sets tbody').rows;
+    labelSetRounds(rows, exercise, sets);
+    card.querySelector('[data-remove]').disabled = s.preview || [...rows].filter(row => !row.classList.contains('second-side')).length < 2;
     const warmups = card.querySelector('.warmup-sets tbody');
     if (warmups) labelSetRounds(warmups.rows, exercise, collectSets(card,true), true);
     const progress = workingSetProgress({...exercise, sets});
@@ -833,7 +847,11 @@ function paintClock(el) {
   const clock = readClock(el);
   const seconds = Math.floor(timerElapsed(clock)/1000);
   el.querySelector('output').textContent = fmtClock(seconds);
-  el.querySelector('[data-clock-toggle]').textContent = clock.since ? 'Pause' : clock.elapsed ? 'Resume' : 'Start';
+  const toggle = el.querySelector('[data-clock-toggle]'), reset = el.querySelector('[data-clock-reset]');
+  toggle.textContent = clock.since ? 'Pause' : clock.elapsed ? 'Resume' : 'Start';
+  const done = el.closest('tr').querySelector('.d').checked;
+  toggle.disabled = reset.disabled = done;
+  reset.hidden = !clock.since && !clock.elapsed;
   if (clock.since && !clock.cued && +el.dataset.goal > 0 && seconds >= +el.dataset.goal) {
     el.dataset.cued = '1';
     if (!document.hidden) { haptic(100); playRestSound(); }
@@ -969,7 +987,9 @@ async function finish() {
   const answer = await openSheet({
     title:s.existing ? 'Save your changes?' : 'Finish and save this workout?',
     className:'workout-save-sheet',
-    body:html`<p>${summary}</p>${remindDate ? html`<label class="field"><span>Today’s body weight (optional)</span>
+    body:html`<p>${summary}</p>
+      ${done === 0 && partial === 0 ? html`<p class="hint">No working sets are checked off. Close this sheet and check off your sets if you want them to count toward your strength rank.</p>` : ''}
+      ${remindDate ? html`<label class="field"><span>Today’s body weight (optional)</span>
       <input class="input" type="number" inputmode="decimal" step="0.1" min="20" max="350" name="weighIn" placeholder="kg"></label>` : ''}`,
     actions:[{label:'Cancel',tone:'ghost'},{label:'Save workout',tone:'primary',submit:true,onClick:(close,sheet)=>{
       const input=sheet.querySelector('[name=weighIn]');
@@ -1365,7 +1385,9 @@ export function initSession() {
       el.dataset.elapsed = timerElapsed(clock); el.dataset.since = '0';
       row.querySelector('.r').value = Math.floor(Number(el.dataset.elapsed)/1000);
     } else el.dataset.since = Date.now();
-    paintClock(el); saveDraft(row.closest('.ex-card'));
+    paintClock(el);
+    if (btn.hidden) el.querySelector('[data-clock-toggle]').focus({preventScroll:true});
+    saveDraft(row.closest('.ex-card'));
   });
   on(list,'click','[data-session-setup]',async (_,button) => {
     const card = button.closest('.ex-card'), index = +card.dataset.index, exercise = s.exercises[index];
@@ -1515,28 +1537,47 @@ export function initSession() {
     for (let k = 0; k < add; k++) appendContent(body, setRow(ex, n + k, '', '', false));
     updateProgress(card); saveDraft(card);
   });
-  on(list, 'click', '[data-remove]', (e, btn) => {
-    if (!s) return;
-    const card = btn.closest('.ex-card'), ex = s.exercises[+card.dataset.index], body = card.querySelector('.work-sets tbody');
-    const step = ex.unilateral ? 2 : 1;
-    if (body.rows.length <= step) return;
-    const removed = [...body.rows].slice(-step);
-    const values = removed.map((tr) => ({ w: tr.querySelector('.w').value, r: tr.querySelector('.r').value, done: tr.querySelector('.d').checked }));
+  on(list, 'click', '[data-remove]', async (e, btn) => {
+    if (!s || s.preview) return;
+    const current = s, card = btn.closest('.ex-card'), ex = s.exercises[+card.dataset.index];
+    const body = card.querySelector('.work-sets tbody'), rows = [...body.rows], groups = [];
+    for (const row of rows) {
+      if (row.classList.contains('second-side')) groups.at(-1).push(row);
+      else groups.push([row]);
+    }
+    if (groups.length < 2) return;
+    const unit = isSecondsTarget(ex.target) ? 's' : ' reps';
+    const picked = await chooseOption({trigger:btn,title:'Remove a set',subtitle:exerciseDisplayName(ex.name),layout:'cards',
+      options:groups.map((group, value) => ({value, label:'Set ' + group.map(row => row.querySelector('.set-label').textContent).join(' / '),
+        description:group.map(row => {
+          const reps = row.querySelector('.r').value, weight = row.querySelector('.w').value, done = row.querySelector('.d').checked;
+          return [weight && weight + ' kg', reps && reps + unit, done ? 'Completed' : ''].filter(Boolean).join(' · ');
+        }).filter(Boolean).join(' / ') || 'Empty set'}))});
+    if (picked === null || s !== current || !card.isConnected || rows.length !== body.rows.length || rows.some((row,i)=>row !== body.rows[i])) return;
+    const removed = groups[picked], index = rows.indexOf(removed[0]);
+    const before = rows[index - 1], after = rows[index + removed.length];
+    for (const row of removed) {
+      const clock = row.querySelector('.hold-clock');
+      if (Number(clock?.dataset.since)) {
+        clock.dataset.elapsed = timerElapsed(readClock(clock));
+        clock.dataset.since = '0';
+        paintClock(clock);
+      }
+    }
     removed.forEach((tr) => tr.remove());
     updateProgress(card); saveDraft(card);
-    // A filled set can be brought back.
-    if (values.some((v) => v.w || v.r || v.done) || removed.some(row=>row.dataset.note || Number(row.querySelector('.hold-clock')?.dataset.since))) {
-      toast('Set removed.', {
-        action: {
-          label: 'Undo',
-          onClick: () => {
-            if (!s || !card.isConnected) return;
-            removed.forEach(row => body.append(row));
-            updateProgress(card); saveDraft(card);
-          },
+    if (btn.disabled) card.querySelector('[data-add]').focus({preventScroll:true});
+    toast('Set removed.', {
+      action: {
+        label: 'Undo',
+        onClick: () => {
+          if (s !== current || !card.isConnected) return;
+          const anchor = after?.parentElement === body ? after : before?.parentElement === body ? before.nextElementSibling : body.rows[index] || null;
+          removed.forEach(row => body.insertBefore(row,anchor));
+          updateProgress(card); saveDraft(card);
         },
-      });
-    }
+      },
+    });
   });
   list.addEventListener('input', (e) => {
     if (!s) return;
@@ -1549,6 +1590,8 @@ export function initSession() {
       if (done.checked) {
         done.checked = false;
         row.classList.remove('done');
+        const clock = row.querySelector('.hold-clock');
+        if (clock) paintClock(clock);
         updateProgress(card);
       }
     }
@@ -1604,6 +1647,7 @@ export function initSession() {
       }
       if (e.target.checked && !validSetCount(count)) {
         e.target.checked = false;
+        if (clock) paintClock(clock);
         toast(isSecondsTarget(ex.target) ? 'Enter the time in seconds first.' : 'Enter your reps first.');
         count.focus({ preventScroll: true });
         saveDraft();
@@ -1612,12 +1656,14 @@ export function initSession() {
       const weight = row.querySelector('.w');
       if (e.target.checked && !validSetWeight(weight, ex)) {
         e.target.checked = false;
+        if (clock) paintClock(clock);
         toast(bodyLoadMode(ex.name) === 'assisted' ? 'Enter the assistance in kg first.' : 'Enter the load in kg first.');
         weight.focus({ preventScroll: true });
         saveDraft();
         return;
       }
       row.classList.toggle('done', e.target.checked);
+      if (clock) paintClock(clock);
       if(row.hasAttribute('data-warmup')) { saveDraft(card); return; }
       const wasComplete = card.classList.contains('complete');
       const completedBefore = s.progressByExercise[+card.dataset.index].done;

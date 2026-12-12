@@ -246,7 +246,7 @@ function friendsPanel() {
       <div class="row friend-row friend-card${rank ? ' has-strength-rank' : ''}" data-key="friend-${x.id}"${rank ? html` data-rank-color="${rank.color}"` : ''}><button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile">${presenceAvatar(x.username, 'md', x.userId, status)}<span class="row-main"><b>${x.username}${roleBadge(x.userId)}${trainedMark(score)}</b>
         ${memberStatus(x.userId, status, next)}
         </span>
-        <span class="leaderboard-strength friend-strength" title="${rank ? rankText(score.rank_score) : 'Unranked'}">${rankBadge(rank)}<span class="leaderboard-score">${rank ? html`<b>${rank.name}</b><small>${rank.lp} LP</small>` : html`<b>—</b>`}</span></span></button></div>`;
+        <span class="leaderboard-strength friend-strength" title="${rank ? rankText(score.rank_score) : 'Unranked'}">${rankBadge(rank)}<span class="leaderboard-score">${rank ? html`<b class="rank-label">${rank.name}</b><small>${rank.lp} LP</small>` : html`<b>—</b>`}</span></span></button></div>`;
     })}</div>`
       : html`<div class="card empty-inline friends-empty" data-key="no-friends"><span class="big-icon">${icons.users}</span><p>No friends yet.</p><p>Add someone by their username above. They see your request under Friends.</p></div>`}
     ${f.outgoing.length ? html`<h2 class="section-title" data-key="sent-title">Sent</h2><div class="list friend-cards" data-key="sent-list">${f.outgoing.map((x) => html`
@@ -298,7 +298,7 @@ export function leaderboardRow(r, rank, score, board, activity, next) {
       <span class="rank" aria-label="${rank ? 'Rank ' + rank : 'Unranked'}" title="${rank ? 'Rank ' + rank : 'Unranked'}">${rank || '–'}</span>${presenceAvatar(r.username, 'md', r.user_id, status)}
       <span class="leaderboard-identity"><span class="row-main"><b>${r.username}${roleBadge(r.user_id)}${trainedMark(r)}</b>
         ${memberStatus(r.user_id, status, next)}</span></span>
-      <span class="leaderboard-strength" title="${strengthLabel}">${rankBadge(strengthRank)}<span class="leaderboard-score">${board === 'rank' && strengthRank ? html`<b>${strengthRank.name}</b><small>${strengthRank.lp} LP</small>` : html`<b>${score == null ? '—' : scoreText(score, board)}</b>`}</span></span>
+      <span class="leaderboard-strength" title="${strengthLabel}">${rankBadge(strengthRank)}<span class="leaderboard-score">${board === 'rank' && strengthRank ? html`<b class="rank-label">${strengthRank.name}</b><small>${strengthRank.lp} LP</small>` : html`<b>${score == null ? '—' : scoreText(score, board)}</b>`}</span></span>
     </button>`;
 }
 

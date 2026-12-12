@@ -211,8 +211,9 @@ async function editScheduledDay(trigger, i) {
     onMount(sheet,close) {
       const pick = sheet.querySelector('[data-schedule-pick]');
       pick.onclick = async () => {
-        const choice = await chooseOption({trigger:pick,title:'Choose workout',layout:'compact',selected,
-          options:[...names.map(name=>({value:name,label:name,description:workoutSummary(state.workouts[name])})),{value:'',label:'Rest day'}]});
+        const choice = await chooseOption({trigger:pick,title:'Choose workout',layout:'cards',selected,
+          options:[...names.map(name=>({value:name,label:name,badge:workoutBadge(name,state.settings),
+            description:workoutSummary(state.workouts[name])})),{value:'',label:'Rest day',badge:icons.minus}]});
         if (choice === null || !pick.isConnected) return;
         selected = choice;
         pick.setAttribute('aria-label', 'Workout: ' + workoutLabel());

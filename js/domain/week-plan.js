@@ -53,8 +53,7 @@ export const lastWeekPicks = (plan, now = new Date()) => ({ ...(plan?.[weekStora
 
 /** Rank routines across the full training split, independent of temporary calendar changes. */
 export function rankSchedule(schedule, plan, rotation, now = new Date()) {
-  if (rotation?.on && rotation.cycle?.some(Boolean)) return rotation.cycle;
-  if (!plan?.on) return schedule;
+  if (!plan?.on) return (rotation?.on && rotation.cycle?.some(Boolean)) ? rotation.cycle : schedule;
   if (plan.repeats) return [...Object.values(plan.fixed || {}), ...Object.values(weekPicks(plan, now))];
   return [...Object.values(lastWeekPicks(plan, now)), ...Object.values(weekPicks(plan, now))];
 }

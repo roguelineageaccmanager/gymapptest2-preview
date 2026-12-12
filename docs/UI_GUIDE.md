@@ -15,6 +15,8 @@ Follow this recipe when building or changing a screen. Start from the shared com
 
 Use the shared palette from `js/ui/theme.js` for the whole screen and its dialogs. Keep `--text` for primary labels and `--muted` for supporting text. Use semantic color sparingly for ranks, progress, and errors. Set button styles by explicit component class. Broad rules targeting native `button` elements can put button fills on tabs, links and list rows.
 
+Use spacing and surface contrast to separate cards and rows. Remove decorative white or light divider lines and outlines wherever the content is still easy to scan. Keep the keyboard focus indicator. Preserve visible highlights for Today, selected tabs, checked and completed states, progress, and the main action in every theme, including Clear and light Glass. A highlight can be a theme-colored fill, a badge, or a checkmark.
+
 ## Copyable card pattern
 
 ```html

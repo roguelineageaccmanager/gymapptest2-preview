@@ -3,7 +3,8 @@
 import { KEYS, read, write, readText, writeText, remove, emit, listen } from './core/store.js';
 import { ymd } from './core/dates.js';
 import { strengthStats } from './domain/ranks.js';
-import { rankSchedule } from './domain/week-plan.js';
+import { rankSchedule, weekSchedule } from './domain/week-plan.js';
+import { rotationSchedule } from './domain/rotation.js';
 import { sanitizeWorkouts, sanitizeSchedule, upgradeExercises, emptySchedule, planHashes, isSafeImage, sanitizeWorkoutName, defang, sanitizeWorkout, stableStringify, stringsOf, defangUnknown, hashOf, mergeScheduleHistory, SCHEDULE_BASELINE } from './domain/plan.js';
 import { planLosses, hasPlanLoss, combinePlanLoss, prunePlanLoss } from './domain/plan-safety.js';
 import { sanitizeLogs, upgradeLastUsed, sessionKey, newSessionId, mergeProgress, normalizeBypass, activeBypass, streakSummary } from './domain/logs.js';
@@ -189,7 +190,12 @@ export function applyPlan(plan) {
   preservePlanCopy(localPlan(),'Before account sync');
   state.workouts = structuredClone(plan.workouts);
   upgradeExercises(state.workouts);
-  state.schedule = structuredClone(plan.schedule);
+  // With an active scheduling mode, the cloud's weekday map is only a projection.
+  // Importing an older projection as an edit would trigger another plan upload.
+  const {weekPlan, rotation} = state.settings;
+  const projected = weekPlan?.on ? weekSchedule(weekPlan, state.workouts)
+    : rotation?.on ? rotationSchedule(rotation, state.logs, state.workouts) : null;
+  state.schedule = projected ?? structuredClone(plan.schedule);
   state.scheduleHistory = mergeScheduleHistory(plan.scheduleHistory);
   setPlanTombstones(plan.deletedWorkouts, plan.restoredWorkouts);
   write(KEYS.planTimes, plan.itemUpdatedAt || {});

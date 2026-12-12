@@ -6,7 +6,7 @@ import { listen } from '../core/store.js';
 import { ymd } from '../core/dates.js';
 import { rotationSchedule, cleanRotation } from '../domain/rotation.js';
 
-export const rotationOn = () => state.settings.rotation?.on === true && (state.settings.rotation.cycle || []).length > 0;
+export const rotationOn = () => !state.settings.weekPlan?.on && state.settings.rotation?.on === true && (state.settings.rotation.cycle || []).length > 0;
 
 /** Writes the rotation's next 7 days into the weekly schedule. True when something changed. */
 export function applyRotation() {
@@ -36,6 +36,7 @@ export function initRotation() {
   // A rename or delete in Plan, or a plan synced from another phone.
   listen('gym:plan-updated', () => { if (rotationOn()) queueMicrotask(applyRotation); });
   listen('gym:settings-changed', () => queueMicrotask(applyRotation));
+  listen('gym:preferences-updated', () => queueMicrotask(applyRotation));
   const dayCheck = () => { if (ymd() !== day) { day = ymd(); applyRotation(); } };
   setInterval(dayCheck, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) dayCheck(); });

@@ -275,7 +275,7 @@ function upcoming() {
         <ol class="up-list">${items.map(row)}</ol>
       </section>`;
     })}</div>
-    ${upcomingDays < UPCOMING_MAX ? html`<button type="button" class="btn btn-ghost btn-block" data-more data-key="more">Show more days</button>` : ''}`;
+    ${upcomingDays < UPCOMING_MAX ? html`<button type="button" class="btn btn-soft btn-block" data-more data-key="more">Show more days</button>` : ''}`;
 }
 
 export function renderToday() {
