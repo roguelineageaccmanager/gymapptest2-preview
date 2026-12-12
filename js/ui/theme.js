@@ -79,15 +79,15 @@ export function applyTheme(appearance = activeAppearance()) {
   const text = /^#[0-9a-f]{6}$/i.test(settings.textColor || '') ? settings.textColor : '';
   if (text) root.style.setProperty('--text', text);
   else root.style.removeProperty('--text');
-  for (const variable of ['--muted', '--dim']) {
-    if (appearance.textColor) root.style.setProperty(variable, text); else root.style.removeProperty(variable);
+  for (const [variable, strength] of [['--muted', 78], ['--dim', 66]]) {
+    if (text) root.style.setProperty(variable, `color-mix(in srgb, var(--text) ${strength}%, var(--page-bg, var(--bg)))`);
+    else root.style.removeProperty(variable);
   }
   root.style.setProperty('--accent', t.accent);
   root.style.setProperty('--accent-ink', t.ink);
   root.style.setProperty('--accent-text', t.text);
   root.style.setProperty('--accent-soft', t.soft);
   const validColor = (value) => /^#[0-9a-f]{6}$/i.test(value || '');
-  root.toggleAttribute('data-custom-button-color', validColor(appearance.buttonColor));
   const border = validColor(settings.borderColor) ? settings.borderColor : '';
   root.style.setProperty('--glow-color', border || t.accent);
   root.style.setProperty('--glow-opacity', (settings.outlineAlpha ?? 0) + '%');

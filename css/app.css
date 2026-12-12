@@ -187,10 +187,9 @@ h1 { font: 800 32px/1.05 var(--display); letter-spacing: -0.02em; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--r-md); border: 1px solid transparent; font-weight: 700; font-size: 15px; transition: transform .1s ease, background .15s ease, opacity .15s ease; text-decoration: none; }
 
 .btn:disabled { opacity: .45; }
-.btn-primary { background: var(--control-bg, var(--surface)); color: var(--button-text, var(--control-ink, var(--text))); border-color: var(--line); }
-.btn-secondary { background: var(--control-bg, var(--surface)); color: var(--button-text, var(--control-ink, var(--text))); border-color: var(--line); }
-.btn-soft { background: var(--control-bg, var(--surface)); color: var(--button-text, var(--control-ink, var(--text))); border-color: var(--line); }
-.btn-ghost { background: var(--control-bg, var(--surface)); color: var(--button-text, var(--control-ink, var(--text))); border-color: var(--line); }
+.btn-primary { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink)); }
+.btn-secondary, .btn-soft { background: var(--finish-sheen, none) var(--finish-fill); color: var(--finish-ink); border-color: var(--line); }
+.btn-ghost { background: transparent; color: var(--text); }
 .btn-danger { background: var(--control-bg, var(--danger-soft)); color: var(--button-text, var(--control-ink, var(--danger))); border-color: rgba(255, 107, 94, .3); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
 .btn-sm { min-height: 44px; padding: 0 12px; font-size: 13px; border-radius: var(--r-sm); }
 .btn-sm .icon { width: 16px; height: 16px; }
@@ -199,7 +198,7 @@ h1 { font: 800 32px/1.05 var(--display); letter-spacing: -0.02em; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .btn-row > .btn { flex: 1 1 auto; }
 .btn-col { display: flex; flex-direction: column; gap: 8px; }
-.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--control-bg, var(--surface)); border: 1px solid var(--line); color: var(--button-text, var(--control-ink, var(--text))); padding: 0; }
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--finish-sheen, none) var(--finish-fill); border: 1px solid var(--line); color: var(--finish-ink); padding: 0; }
 .icon-btn:disabled { opacity: .35; }
 .icon-btn.sm { width: 44px; height: 44px; }
 .icon-btn.sm .icon { width: 17px; height: 17px; }
@@ -214,7 +213,7 @@ h1 { font: 800 32px/1.05 var(--display); letter-spacing: -0.02em; }
 
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .chips.wrap { flex-wrap: wrap; overflow: visible; }
-.chip { flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--control-bg, var(--surface)); border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--button-text, var(--control-ink, var(--text))); }
+.chip { flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--finish-sheen, none) var(--finish-fill); border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--finish-ink); }
 .chip.on { background: var(--selected-bg, var(--control-bg, var(--surface))); color: var(--selected-ink, var(--button-text, var(--control-ink, var(--text)))); border-color: var(--accent); }
 .chip-lg { min-height: 46px; padding: 0 18px; background: var(--control-bg, var(--surface)); border-color: rgba(200, 245, 61, .35); border-color: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--button-text, var(--control-ink, var(--text))); }
 .chip-outline { background: var(--control-bg, var(--surface)); color: var(--button-text, var(--control-ink, var(--text))); border-color: var(--line-strong); }
@@ -1181,11 +1180,15 @@ input, textarea, select { scroll-margin-top: 100px; scroll-margin-bottom: 24px; 
 .emblem-shine { fill: color-mix(in srgb, currentColor 80%, var(--text)); opacity: .55; }
 .emblem-mark { fill: var(--bg); opacity: .75; }
 .strength-hero { position: relative; display: flex; align-items: center; gap: 15px; padding: 17px 16px; margin-bottom: 24px; overflow: hidden; border: 1px solid var(--line); border-color: color-mix(in srgb, var(--rank-color) 45%, var(--line)); border-radius: 17px; color: var(--text); background: linear-gradient(112deg, transparent 12%, color-mix(in srgb, var(--rank-color) 18%, transparent) 45%, transparent 75%), var(--surface); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rank-color) 25%, transparent); }
-.strength-hero-main { min-width: 0; flex: 1; padding-right: 16px; }
+.strength-hero-main { min-width: 0; flex: 1; }
 .strength-hero .eyebrow, .lift-rank-heading .eyebrow { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 1.3px; }
 .strength-hero h2 { font-size: 24px; letter-spacing: -.8px; margin: 4px 0 9px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
 .strength-hero-main > small, .strength-hero-main p { display: block; font-size: 10px; color: var(--muted); margin: 7px 0 0; line-height: 1.5; }
 .strength-hero .rank-help { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--rank-color, var(--muted)); font-size: 13px; font-weight: 800; }
+.strength-hero .rank-help::before {
+  content: ''; position: absolute; inset: 9px; border: 1px solid currentColor; border-radius: inherit; opacity: .42;
+}
+.strength-hero .rank-help { position: relative; }
 html[data-theme="light"] .strength-hero .rank-help { color: color-mix(in srgb, var(--rank-color, var(--muted)) 52%, var(--text)); }
 .rank-progress { height: 5px; border-radius: 8px; overflow: hidden; background: color-mix(in srgb, var(--text) 12%, transparent); }
 .rank-progress > span { display: block; height: 100%; min-width: 1px; border-radius: inherit; background: var(--rank-color); }
@@ -1209,7 +1212,7 @@ html[data-theme="light"] .strength-hero .rank-help { color: color-mix(in srgb, v
 .bodygraph-legend span { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 9px; }
 .bodygraph-legend i { width: 6px; height: 6px; background: var(--rank-color); border-radius: 50%; }
 .muscle-rankings { display: grid; gap: 10px; }
-.muscle-rank-card { overflow: hidden; border: 1px solid var(--line); border-color: color-mix(in srgb, var(--rank-color) 45%, var(--line)); border-radius: 13px; background: var(--control-bg, var(--surface)); color: var(--button-text, var(--text)); }
+.muscle-rank-card { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); color: var(--text); }
 .muscle-rank-card summary { cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 10px 13px; list-style: none; background: linear-gradient(112deg, color-mix(in srgb, var(--rank-color) 20%, transparent) 0%, color-mix(in srgb, var(--rank-color) 8%, transparent) 28%, color-mix(in srgb, var(--rank-color) 32%, transparent) 49%, transparent 75%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rank-color) 25%, transparent); }
 @keyframes rank-details-reveal {
   from { opacity: .55; transform: translateY(-4px); }
@@ -1228,21 +1231,21 @@ html[data-theme="light"] .strength-hero .rank-help { color: color-mix(in srgb, v
 .muscle-rank-score { color: inherit; font-size: 10px; font-weight: 600; opacity: .7; }
 .muscle-rank-card summary > svg { width: 16px; transform: rotate(90deg); transition: transform .2s; }
 .muscle-rank-card[open] summary > svg { transform: rotate(-90deg); }
-.muscle-rank-body { padding: 14px; border-top: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.muscle-rank-body { padding: 12px 14px 4px; background: transparent; color: var(--text); }
 .rank-next { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; color: var(--muted); margin: 8px 0 12px; }
-.rank-exercise { display: flex; align-items: center; width: 100%; gap: 10px; text-align: left; padding: 12px 8px; border: 0; border-radius: var(--r-md); background: transparent; color: inherit; }
+.rank-exercise { display: flex; align-items: center; width: 100%; min-height: 54px; gap: 8px; text-align: left; padding: 8px 0; border: 0; background: transparent; color: var(--text); }
+.rank-exercise + .rank-exercise { border-block-start: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
 
 .muscle-rank-card summary { border-radius: inherit; }
 .muscle-rank-card[open] summary { border-end-start-radius: 0; border-end-end-radius: 0; }
 .muscle-rank-card summary:focus-visible { outline-offset: -3px; }
-.rank-exercise > span:nth-child(2) { flex: 1; min-width: 0; }
+.rank-exercise-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .rank-exercise b { display: block; font-size: 12px; overflow-wrap: anywhere; }
 .rank-exercise small { display: block; color: var(--muted); font-size: 10px; margin-top: 4px; }
-.rank-exercise-result { text-align: right; flex: none; }
+.rank-exercise-result { text-align: right; flex: none; max-width: 36%; }
 .rank-exercise-result > b { font-size: 10px; text-transform: uppercase; }
-.rank-exercise > svg { width: 14px; color: var(--muted); }
-.strength-lift-list { padding: 0 14px; border-radius: 15px; background: var(--control-bg, var(--surface)); border: 1px solid var(--line); color: var(--button-text, var(--text)); margin: 12px 0; }
-.strength-lift-list .rank-exercise:last-child { border-bottom: 0; }
+.rank-exercise > svg { width: 14px; flex: none; color: var(--muted); }
+.strength-lift-list { padding: 0 14px; border-radius: var(--r-lg); background: var(--surface); color: var(--text); margin: 12px 0; }
 .lift-rank-heading { display: flex; align-items: center; gap: 18px; margin: 4px 0 22px; }
 .lift-rank-heading h3 { margin: 5px 0; font-size: 28px; }
 .lift-rank-heading b { color: var(--muted); font-size: 12px; }
@@ -1422,8 +1425,7 @@ html[data-theme="light"] :is(.rank-guide b, .rank-ladder b, .muscle-rank-name st
 .warmup-count .stepper { width: 104px; }
 
 /* Metallic rank surfaces keep the fixed tier palette and themed base colors. */
-.strength-hero { background-image: linear-gradient(115deg, color-mix(in srgb, var(--rank-color) 28%, transparent), color-mix(in srgb, var(--rank-color) 10%, transparent) 32%, color-mix(in srgb, var(--rank-color) 38%, transparent) 51%, transparent 82%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rank-color) 55%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--rank-color) 18%, transparent); }
-.muscle-rank-card summary { background-image: linear-gradient(112deg, color-mix(in srgb, var(--rank-color) 21%, transparent), transparent 32%, color-mix(in srgb, var(--rank-color) 29%, transparent) 53%, transparent 84%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rank-color) 30%, transparent); }
+.strength-hero { background-image: radial-gradient(ellipse at 12% 50%, color-mix(in srgb, var(--rank-color) 16%, transparent), transparent 62%); }
 .rank-ladder > div, .rank-ladder .current { background-color: var(--control-bg, var(--surface)); background-image: linear-gradient(115deg, color-mix(in srgb, var(--rank-color) 18%, transparent), transparent 35%, color-mix(in srgb, var(--rank-color) 25%, transparent) 54%, transparent 90%); }
 .rank-ladder .current { border-color: var(--rank-color); }
 .rank-emblem { position: relative; }
@@ -1529,7 +1531,7 @@ html[data-theme="light"] :is(.rank-guide b, .rank-ladder b, .muscle-rank-name st
 /* A composited sheen avoids repainting every card's full gradient each frame. */
 .strength-hero, .muscle-rank-card summary, .rank-ladder > div { position:relative; isolation:isolate; overflow:hidden; }
 @media(prefers-reduced-motion:no-preference) {
- .strength-hero::before, .muscle-rank-card summary::before, .rank-ladder > div::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--rank-color) 28%,transparent) 50%,transparent 85%); animation:rank-gradient-flow 7s ease-in-out infinite alternate; animation-play-state:paused; }
+ .strength-hero::before, .rank-ladder > div::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--rank-color) 12%,transparent) 50%,transparent 85%); animation:rank-gradient-flow 7s ease-in-out infinite alternate; animation-play-state:paused; }
  .rank-in-view::before { animation-play-state:running !important; }
 }
 @keyframes rank-gradient-flow { from { transform:translate3d(-85%,0,0); } to { transform:translate3d(85%,0,0); } }
@@ -1905,7 +1907,7 @@ html:root[data-keep-outlines] .exercise-library-row:not(:focus-visible) { outlin
     background-color: color-mix(in srgb, var(--control-bg, var(--surface)) 46%, transparent);
     background-image: var(--glass-sheen);
   }
-  :root[data-glass-surfaces] :is(.btn, .icon-btn, .choice-option, .chip, .theme-tile) {
+  :root[data-glass-surfaces] :is(.btn:not(.btn-ghost), .icon-btn, .choice-option, .chip, .theme-tile) {
     background-image: var(--glass-sheen);
   }
   :root[data-glass-surfaces] :is(.input, .stepper) {
@@ -2322,13 +2324,11 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 .food-camera-preview { width: 100%; max-height: min(45dvh, 360px); object-fit: contain; border-radius: var(--r-md); background: var(--surface-2); }
 .rank-overview .strength-hero {
   min-height: 0;
-  gap: clamp(10px, 3vw, 18px);
+  gap: 8px;
   padding: 18px 16px;
-  background-image: radial-gradient(ellipse at 2% 48%, color-mix(in srgb, var(--rank-color) 25%, transparent), transparent 62%);
 }
 .rank-overview .rank-emblem.large { width: clamp(48px, 14vw, 68px); height: auto; aspect-ratio: 8 / 9; }
-.rank-hero-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: -13px -12px -4px 0; }
-.rank-overview .strength-hero .eyebrow { font-size: 11px; letter-spacing: .07em; margin: 0; }
+.rank-overview .strength-hero .eyebrow { font-size: 11px; letter-spacing: .07em; margin: 0 0 3px; }
 .rank-hero-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
 .rank-overview .strength-hero h2 { font-size: clamp(21px, 5.5vw, 32px); margin: 0; overflow-wrap: anywhere; }
 .rank-hero-lp, .muscle-rank-score {
@@ -2501,8 +2501,8 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 .sheet[data-busy] .sheet-close { display:none; }
 
 .sheet-head .sheet-close:last-child { margin-inline-start:auto; }
-.ex-title,.plan-exercise-top .grow,.rank-exercise > span:nth-child(2) { min-width:0; }
-.ex-title h3,.plan-exercise-top h1,.plan-exercise-open .row-main b,.strength-detail .sheet-head h2,.rank-exercise > span:nth-child(2) > b {
+.ex-title,.plan-exercise-top .grow { min-width:0; }
+.ex-title h3,.plan-exercise-top h1,.plan-exercise-open .row-main b,.strength-detail .sheet-head h2 {
   display:block; white-space:nowrap; overflow-x:auto; overflow-y:hidden; text-overflow:clip; scrollbar-width:thin; scrollbar-color:var(--scroll-thumb) transparent;
 }
 .strength-detail .sheet-head > div { flex:1; }
@@ -2761,10 +2761,12 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .up-row.rest { min-height: 40px; padding-block: 6px; opacity: .7; }
 .up-row.rest .up-name { font-size: 14px; }
 .up-row.rest .up-day b { font-size: 13px; }
-.fuel-card { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: -4px 0 16px; }
-.fuel-item { display: grid; gap: 4px; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.fuel-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -4px 0 16px; border-radius: var(--r-lg); background: var(--surface); }
+.fuel-item { display: grid; gap: 4px; min-width: 0; padding: 10px 12px; border: 0; background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.fuel-item + .fuel-item { border-inline-start: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+:root[data-no-backgrounds] .fuel-card { background: transparent; }
 .fuel-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.fuel-value { font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fuel-value { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .fuel-value b { font-size: 17px; }
 .fuel-value small { font-size: 11px; color: var(--muted); }
 .fuel-item progress { appearance: none; -webkit-appearance: none; width: 100%; height: 4px; border: 0; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--accent) 16%, transparent); }
@@ -3281,8 +3283,8 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 .toast-stack .toast-ghost { min-width: 0; max-width: 100%; }
 /* Long exercise names still scroll sideways with a swipe, but without a scrollbar:
    phones draw a thick overlay bar here that ignores sizing. */
-:is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .strength-detail .sheet-head h2, .rank-exercise > span:nth-child(2) > b) { scrollbar-width: none; }
-:is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .strength-detail .sheet-head h2, .rank-exercise > span:nth-child(2) > b)::-webkit-scrollbar { display: none; }
+:is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .strength-detail .sheet-head h2) { scrollbar-width: none; }
+:is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .strength-detail .sheet-head h2)::-webkit-scrollbar { display: none; }
 /* Tab slides stay smooth: the moving strip gets its own layer, and the pages sliding
    out skip the expensive glass blur and looping animations while they move. */
 .tab-slide-stage > div { will-change: transform; }
@@ -3333,7 +3335,7 @@ html:root body.session-open .update-banner { display: none; }
 .meal-rows { display: grid; margin-top: 8px; }
 .meal-rows .meal-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; min-height: 48px; border-top: 1px solid var(--line); border-radius: 0; background: transparent; text-align: left; }
 .meal-row .row-main { flex: 1 1 auto; min-width: 0; }
-.meal-row .row-main b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meal-row .row-main b { display: block; white-space: normal; overflow-wrap: anywhere; }
 .meal-row .row-main small { color: var(--muted); }
 .meal-row-kcal, .food-hit-kcal { flex: none; display: grid; justify-items: end; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .meal-row-kcal small, .food-hit-kcal small { color: var(--muted); font-size: 11px; font-weight: 600; }
@@ -3578,8 +3580,14 @@ html:root #page-today .ready-start { background: var(--selected-bg, var(--accent
 .ready-start .icon { width: 16px; height: 16px; fill: currentColor; }
 /* Saved workout: summary tiles under the name, button beside the first two lines. */
 #page-today .hero-card.done .btn-row { grid-row: 1 / span 2; }
-#page-today .hero-card.done .post-stats { grid-column: 1 / -1; list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.post-stats li { min-width: 0; padding: 8px 10px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--text) 5%, transparent); }
+#page-today .hero-card.done .post-stats {
+  grid-column: 1 / -1; list-style: none; padding: 9px 0 0; margin: 8px 0 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+}
+#page-today .hero-card.done .post-stats:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.post-stats li { min-width: 0; }
+.post-stats small { display: block; line-height: 1.3; }
 .post-stats b { display: block; font-size: 17px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .post-stats small { font-size: 12px; color: var(--muted); }
 .post-stats .post-pr b, .post-stats .post-up b { color: var(--accent-text); }
@@ -3942,6 +3950,8 @@ html:root :is(#page-crew, [data-slide-page="page-crew"]) .friend-cards .btn { ba
 #page-settings .customize-row-text { display: grid; gap: 2px; text-align: left; }
 #page-settings .customize-row-text b { font-size: 15px; font-weight: 600; }
 #page-settings .customize-row-text small { color: var(--muted); font-size: 12px; font-weight: 500; }
+#page-settings .customize-row > span { min-width: 0; }
+#page-settings .customize-row:focus-visible { outline-offset: -2px; }
 /* Tab bar under the Customize header, full width like Meals. */
 #page-settings .customize-tabs { width: 100%; gap: 0; padding: 3px; margin: 2px 0 14px; }
 #page-settings .customize-tabs button { padding-inline: 2px; font-size: clamp(11.5px, 3.3vw, 14px); white-space: nowrap; overflow-wrap: normal; }
@@ -4456,7 +4466,7 @@ html[data-workout-docked] #session .session-dock { position: relative; inset: au
 html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-padding-bottom: 0; }
 
 :root {
-  --finish-fill: var(--control-bg, var(--surface-2));
+  --finish-fill: var(--control-bg, var(--surface));
   --finish-ink: var(--button-text, var(--control-ink, var(--text)));
 }
 :root:is([data-button-finish="tinted"],[data-button-finish="glass"]) {
@@ -4470,25 +4480,9 @@ html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-p
 @media not (prefers-reduced-transparency: reduce) {
   :root[data-button-finish="glass"] { --finish-sheen: linear-gradient(145deg, color-mix(in srgb, var(--text) 14%, transparent), transparent 68%); }
 }
-/* Apply the saved appearance to ordinary controls, including new native buttons.
-   The layer gives these important declarations priority over legacy component fills. */
-@layer button-appearance {
-  :root:is([data-button-finish], [data-custom-button-color]:not([data-no-backgrounds])) :where(
-    button, input:is([type="button"], [type="submit"], [type="reset"]), a[role="button"], .btn,
-    .exercise-library-row:not(.added) .exercise-library-action
-  ):not(:where(
-    :disabled, [aria-disabled="true"], [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"],
-    [aria-current]:not([aria-current="false"]), .on, .selected, .active,
-    .btn-danger, .danger, .nav-btn, .streak, .cal-cell, .activity-day, .week-day,
-    .member-profile [role="tab"], .plan-section-tabs [role="tab"],
-    .toast-action, .food-talk, [data-chat-send], .food-camera-shutter, .profile-banner, .profile-hero-banner,
-    .exercise-library-row, [data-button-appearance="local"]
-  )) {
-    background-color: var(--finish-fill) !important;
-    background-image: var(--finish-sheen, none) !important;
-    color: var(--finish-ink) !important;
-    box-shadow: inset 0 0 0 1px var(--keep-outline, color-mix(in srgb, var(--text) 24%, transparent)) !important;
-  }
+/* Outlines belong to filled control variants, not to links, tabs or rows. */
+:root[data-button-finish="outline"] :is(.btn-secondary, .btn-soft, .icon-btn, .chip):not(:focus-visible, .on, [aria-pressed="true"], [aria-checked="true"]) {
+  box-shadow: inset 0 0 0 1px var(--keep-outline, color-mix(in srgb, var(--text) 24%, transparent));
 }
 :is(.food-library-link, .session-edit-plan) {
   background: var(--finish-fill);
@@ -4505,9 +4499,6 @@ html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-p
 #page-settings .preview-slot { pointer-events: none; }
 
 html:root body #page-plan .plan-week { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-.schedule-setup { display: grid; gap: 8px; margin-bottom: 12px; }
-.schedule-setup h3 { font-size: 16px; }
-.schedule-setup-actions { display: flex; align-items: center; gap: 8px; }
 .schedule-review { list-style: none; padding: 0; margin: 0 0 10px; }
 .schedule-review li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .schedule-review li b { min-width: 0; text-align: right; overflow-wrap: anywhere; }
@@ -4569,19 +4560,20 @@ button.schedule-day-row:focus-visible { outline: 2px solid var(--accent); outlin
 @media (hover: hover) {
   button.schedule-day-row:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
 }
-.schedule-workout-picks { display: grid; gap: 6px; padding: 0; margin: 0 0 12px; border: 0; }
+.schedule-day-sheet .sheet-body { padding-block: 4px; scroll-padding-block: 8px; }
+.schedule-day-sheet .schedule-scope { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 12px; }
+.schedule-day-sheet .schedule-scope .check-row { min-height: 44px; margin: 0; font-size: 13px; }
+.schedule-workout-picks { display: grid; min-width: 0; padding: 0; margin: 0; border: 0; }
 .schedule-workout-picks legend, .schedule-day-sheet .schedule-scope legend { margin-bottom: 5px; font-size: 13px; font-weight: 750; }
 .schedule-workout-choice {
-  display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 7px 10px;
-  border: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 18%, transparent)); border-radius: 13px;
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
 }
 .schedule-workout-choice :is(b, small) { display: block; overflow-wrap: anywhere; }
 .schedule-workout-choice small { color: var(--muted); font-size: 12px; }
-.schedule-workout-choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.schedule-workout-choice:has(input:checked) { background: var(--accent-soft); border-radius: var(--r-sm); }
 .schedule-workout-choice input, .schedule-scope input { accent-color: var(--accent); }
 .schedule-workout-choice:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; }
-.schedule-starter { margin-bottom: 10px; }
-.schedule-starter p { color: var(--muted); font-size: 13px; }
 
 .plan-pane[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -4604,7 +4596,7 @@ html:root body #page-plan #plan-pane-workouts .plan-routines-heading [data-new] 
 .shared-plan-heading { display: grid; gap: 6px; margin-bottom: 12px; }
 .shared-plan-list > .shared-profile-row + .shared-profile-row { border-block-start: 1px solid var(--line); }
 html:root[data-no-backgrounds] body :is(
-  #page-plan .schedule-setup, #page-plan .plan-week,
+  #page-plan .plan-week,
   #page-plan .plan-section-tabs, #page-plan .shared-plan-heading, #page-plan .shared-plan-list,
   #page-plan .shared-profile-avatar
 ) {

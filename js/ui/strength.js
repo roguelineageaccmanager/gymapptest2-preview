@@ -64,16 +64,14 @@ function rankHero(stats) {
   const rank = stats.overall;
   return html`<section class="strength-hero" data-rank-color="${color(rank)}">
     ${rankBadge(rank, 'large')}<div class="strength-hero-main">
-      <header class="rank-hero-header">
-        <span class="eyebrow">Your strength rank</span>
-        <button type="button" class="rank-help" data-rank-info aria-label="Rank ladder" aria-haspopup="dialog">?</button>
-      </header>
+      <p class="eyebrow">Your strength rank</p>
       <div class="rank-hero-heading">
         <h2>${rank?.name || 'Unranked'}</h2>
         ${rank ? html`<span class="rank-hero-lp"><strong>${rank.lp}</strong> <small>LP</small></span>` : ''}
       </div>
       ${rank ? rankMeter(rank) : html`<p>Complete a working set to get a strength rank.</p>`}
     </div>
+    <button type="button" class="rank-help" data-rank-info aria-label="Rank ladder" aria-haspopup="dialog">?</button>
     </section>`;
 }
 const bodyGroups = { chest: 'chest', biceps: 'biceps', brachialis: 'biceps', triceps: 'triceps', forearm: 'forearms', brachioradialis: 'forearms', 'front-deltoids': 'shoulders', 'back-deltoids': 'shoulders', trapezius: 'traps', 'mid-back': 'midback', 'upper-back': 'lats', lats: 'lats', 'lower-back': 'lowerback', abs: 'abs', obliques: 'abs', adductor: 'adductors', abductors: 'hips', gluteal: 'hips', hamstring: 'hamstrings', quadriceps: 'quads', calves: 'calves', 'left-soleus': 'calves', 'right-soleus': 'calves' };
@@ -122,7 +120,7 @@ function exerciseRow(lift) {
   const count = countLabel(workingRounds(lift), 'working set');
   const summary = best ? `${best.w} ${side ? 'kg/side' : 'kg'} × ${best.r} · ${side || fmtShort(best.date)}`
     : lift.timedSets ? `${lift.bestSeconds} s best · ${count}` : lift.sets ? count : 'Ready to train';
-  return html`<button type="button" class="rank-exercise" data-key="${rankSetupKey(lift)}" data-strength-key="${rankSetupKey(lift)}" data-strength-lift="${lift.name}" data-strength-setup="${lift.attachment||''}" data-rank-color="${color(rank)}">${rankBadge(rank, 'mini')}<span><b>${exerciseDisplayName(lift.name)}${lift.unilateral && needsLoggingSides(lift.name) ? ' · L/R' : ''}${lift.attachment?' · '+attachmentLabel(lift):''}</b><small>${summary}</small></span><span class="rank-exercise-result"><b>${rank?.name || 'History only'}</b><small>${rank ? lpLabel(rank, liftRankType(lift)) : 'View history'}</small></span>${icons.chevron}</button>`;
+  return html`<button type="button" class="rank-exercise" data-key="${rankSetupKey(lift)}" data-strength-key="${rankSetupKey(lift)}" data-strength-lift="${lift.name}" data-strength-setup="${lift.attachment||''}" data-rank-color="${color(rank)}">${rankBadge(rank, 'mini')}<span class="rank-exercise-name"><b>${exerciseDisplayName(lift.name)}${lift.unilateral && needsLoggingSides(lift.name) ? ' · L/R' : ''}${lift.attachment?' · '+attachmentLabel(lift):''}</b><small>${summary}</small></span><span class="rank-exercise-result"><b>${rank?.name || 'History only'}</b><small>${rank ? lpLabel(rank, liftRankType(lift)) : 'View history'}</small></span>${icons.chevron}</button>`;
 }
 export function bodygraphPanel(stats, {groupSetups=true} = {}) {
   stats = { ...stats, muscles: bodyRegions(stats) };

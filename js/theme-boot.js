@@ -39,7 +39,6 @@
       root.toggleAttribute('data-full-visual-effects', JSON.parse(localStorage.getItem(prefix + 'gymFullVisualEffects') || 'true') === true);
     } catch { root.setAttribute('data-full-visual-effects', ''); }
     var isColor = function (value) { return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value); };
-    root.toggleAttribute('data-custom-button-color', isColor(settings.buttonColor));
     if (isColor(t.color)) root.style.setProperty('--accent', t.color);
     if (light) root.setAttribute('data-theme', 'light');
     var background = isColor(settings.backgroundColor) ? settings.backgroundColor : '';
@@ -59,7 +58,7 @@
     // Restore saved colors before the first stylesheet paint, including the
     // loading text. The module theme applies derived contrast colors later.
     var savedColors = {
-      bodyColor: ['--body-color'], surfaceColor: ['--surface'], textColor: ['--text', '--muted', '--dim'],
+      bodyColor: ['--body-color'], surfaceColor: ['--surface'], textColor: ['--text'],
       borderColor: ['--glow-color'], buttonTextColor: ['--button-text'],
       updateColor: ['--update-bg'], buttonColor: ['--control-bg'], selectedColor: ['--selected-bg'],
       selectedTextColor: ['--selected-ink'], inputColor: ['--field-bg'], badgeColor: ['--badge-bg'], streakColor: ['--streak-bg'], navColor: ['--nav-selected-bg'], navTextColor: ['--nav-selected-ink']
@@ -68,6 +67,10 @@
       if (!isColor(settings[key])) return;
       savedColors[key].forEach(function (variable) { root.style.setProperty(variable, settings[key]); });
     });
+    if (isColor(settings.textColor)) {
+      root.style.setProperty('--muted', 'color-mix(in srgb, var(--text) 78%, var(--page-bg, var(--bg)))');
+      root.style.setProperty('--dim', 'color-mix(in srgb, var(--text) 66%, var(--page-bg, var(--bg)))');
+    }
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta && background) meta.setAttribute('content', background);
     else if (meta && light) meta.setAttribute('content', '#f5f6f8');

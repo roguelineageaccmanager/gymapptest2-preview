@@ -426,7 +426,7 @@ export function renderSettings() {
     <div data-key="account-${account.user ? 'in' : 'out'}">${accountCard()}</div>
     ${account.user && isAppOwner() ? html`<section class="settings-destinations" aria-labelledby="owner-title" data-key="owner-tools"><h2 id="owner-title">Owner</h2>
       <button type="button" class="row row-btn" data-owner-tools><span>${icons.users} Manage members</span> ${icons.chevron}</button></section>` : ''}
-    <section class="settings-destinations" aria-labelledby="customization-title"><h2 id="customization-title">Customization</h2>
+    <section class="settings-destinations" aria-label="Appearance">
       <button type="button" class="row row-btn customize-row" data-customize="appearance"><span>${icons.settings}<span class="customize-row-text"><b>Customize</b><small>Theme, background, colors and calendar</small></span></span> ${icons.chevron}</button>
     </section>
     ${trainingCard()}
