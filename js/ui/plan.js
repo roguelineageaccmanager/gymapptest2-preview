@@ -143,6 +143,9 @@ function scheduleUpdate(changes, when, recurring) {
 
 const scheduleDayName = name => name || 'Rest day';
 const scheduleDayTitle = (i, when) => DOW[i] + ' ' + shortDate(addDays(parseYmd(weekKey(when)),i));
+const scheduleScope = () => html`<fieldset class="schedule-scope"><legend>Apply to</legend>
+  <label class="check-row"><input type="radio" name="scope" value="once" checked> This week only</label>
+  <label class="check-row"><input type="radio" name="scope" value="repeat"> Every week</label></fieldset>`;
 
 async function editScheduledDay(trigger, i) {
   const mode = planMode(), owner = account.user?.id, when = mode === 'this-week' ? viewDate() : new Date();
@@ -153,32 +156,46 @@ async function editScheduledDay(trigger, i) {
   const days = skip => DOW.flatMap((_, n) => n === skip ? [] : [{
     value:n, label:scheduleDayTitle(n,when), description:scheduleDayName(slots[n]),
   }]);
-  const action = await chooseOption({
-    trigger, title:scheduleDayTitle(i,when), subtitle:scheduleDayName(slots[i]),
-    options:[Object.keys(state.workouts).length ? {value:'pick',label:'Pick a workout'} : {value:'create',label:'Create a workout'},{value:'swap',label:'Swap with another day'},{value:'rest',label:'Make it a rest day'}],
+  const names = Object.keys(state.workouts);
+  const canRepeat = mode === 'week';
+  const result = await openSheet({
+    title:scheduleDayTitle(i,when), subtitle:'Edit scheduled workout', className:'schedule-review-sheet', settleHistory:true,
+    body:html`<label class="field"><span>Workout</span><select class="input" name="workout">
+      <option value="">Rest day</option>
+      ${names.map(name=>html`<option value="${name}"${name===slots[i] ? raw(' selected') : ''}>${name}</option>`)}
+      </select></label>
+      ${canRepeat ? scheduleScope() : ''}
+      <div class="schedule-extra">
+        <button type="button" class="link-btn" data-schedule-swap>Swap with another day</button>
+        ${names.length ? '' : html`<button type="button" class="link-btn" data-schedule-new>Create a workout</button>`}
+      </div>`,
+    actions:[{label:'Save schedule',tone:'primary',submit:true,onClick:(close,sheet)=>{
+      const form = new FormData(sheet);
+      close({name:form.get('workout') || null, scope:form.get('scope') || 'once'});
+    }}],
+    onMount(sheet,close) {
+      sheet.querySelector('[data-schedule-swap]').onclick = () => close('swap');
+      const create = sheet.querySelector('[data-schedule-new]');
+      if (create) create.onclick = () => close('create');
+    },
   });
-  if (!action || !stillCurrent()) return;
-  if (action === 'create') { $('page-plan').querySelector('[data-new]')?.click(); return; }
-  let j = null, changes;
-  if (action === 'swap') {
+  if (!result || !stillCurrent()) return;
+  if (result === 'create') { $('page-plan').querySelector('[data-new]')?.click(); return; }
+  let j = null, changes, scope;
+  if (result === 'swap') {
     j = await chooseOption({trigger,title:'Swap with another day',subtitle:scheduleDayTitle(i,when)+' · '+scheduleDayName(slots[i]),options:days(i)});
     if (j === null || !stillCurrent()) return;
     changes = {[i]:slots[j] ?? null,[j]:slots[i] ?? null};
-  } else if (action === 'pick') {
-    const name = await chooseOption({trigger,title:'Pick a workout',selected:slots[i],options:Object.keys(state.workouts).map(value=>({value,label:value,badge:workoutBadge(value,state.settings)}))});
-    if (name === null || !stillCurrent()) return;
-    changes = {[i]:name};
-  } else changes = {[i]:null};
-  const canRepeat = mode === 'week';
-  const saveLabel = j === null ? 'Save change' : 'Swap ' + DOW[i].slice(0,3) + ' and ' + DOW[j].slice(0,3);
-  const scope = await openSheet({
-    title:j === null ? 'Review change' : 'Review swap', className:'schedule-review-sheet', settleHistory:true,
-    body:html`<ul class="schedule-review">${(j === null ? [i] : [i,j]).map(day=>html`<li><span>${scheduleDayTitle(day,when)}</span><b>${scheduleDayName(changes[day])}</b></li>`)}</ul>
-      ${canRepeat ? html`<fieldset class="schedule-scope"><legend>Apply to</legend>
-        <label class="check-row"><input type="radio" name="scope" value="once" checked> This week only</label>
-        <label class="check-row"><input type="radio" name="scope" value="repeat"> Every week</label></fieldset>` : ''}`,
-    actions:[{label:'Cancel'},{label:saveLabel,tone:'primary',submit:true,onClick:(close,sheet)=>close(new FormData(sheet).get('scope') || 'once')}],
-  });
+    scope = await openSheet({
+      title:'Review swap', className:'schedule-review-sheet', settleHistory:true,
+      body:html`<ul class="schedule-review">${[i,j].map(day=>html`<li><span>${scheduleDayTitle(day,when)}</span><b>${scheduleDayName(changes[day])}</b></li>`)}</ul>
+        ${canRepeat ? scheduleScope() : ''}`,
+      actions:[{label:'Swap ' + DOW[i].slice(0,3) + ' and ' + DOW[j].slice(0,3),tone:'primary',submit:true,onClick:(close,sheet)=>close(new FormData(sheet).get('scope') || 'once')}],
+    });
+  } else {
+    changes = {[i]:result.name};
+    scope = result.scope;
+  }
   if (!scope) return;
   if (!stillCurrent() || Object.values(changes).some(name=>name && !Object.hasOwn(state.workouts,name))) {
     toast('Schedule changed. Try again.');
@@ -291,7 +308,12 @@ function weekView() {
     <section class="plan-pane" id="plan-pane-schedule" role="tabpanel" aria-labelledby="plan-tab-schedule" data-key="schedule-pane"${planPane === 'schedule' ? '' : raw(' hidden')}>
     ${scheduleSetupCard()}
     <div class="plan-week-heading" data-key="week-title">
-      <div class="segmented plan-mode" role="group" aria-label="Schedule type">${[['week','Repeating'],['this-week','By week'],['rotation','Rotation']].map(([id,label])=>html`<button type="button" data-plan-mode="${id}" aria-pressed="${id===planMode()?'true':'false'}">${label}</button>`)}</div></div>
+      <div class="segmented plan-mode" role="group" aria-label="Schedule type" aria-describedby="planModeHint">${[['week','Repeating'],['this-week','By week'],['rotation','Rotation']].map(([id,label])=>html`<button type="button" data-plan-mode="${id}" aria-pressed="${id===planMode()?'true':'false'}">${label}</button>`)}</div></div>
+    <p class="schedule-mode-hint muted" id="planModeHint">${{
+      week:'Use the same days each week. You can still change a single week.',
+      'this-week':'Set different workouts for each week.',
+      rotation:'Follow a workout order that advances as you log sessions.',
+    }[planMode()]}</p>
     ${planMode() === 'rotation' ? rotationCard() : planMode() === 'this-week' ? thisWeekCard() : ''}
     <section class="card list plan-week${planMode() === 'rotation' ? ' follows-rotation' : ''}${planMode() === 'this-week' ? ' this-week' : ''}" data-key="week" aria-label="${planMode() === 'this-week' ? weekTitle() : 'Weekly schedule'}">
       ${DOW.map((day,i)=>{ const dated = planMode() === 'this-week', ahead = dated && weekOffset > 0, picks = dated ? weekPicks(state.settings.weekPlan, viewDate()) : {}, name = ahead ? (picks[i] && state.workouts[picks[i]] ? picks[i] : null) : state.schedule[i], unset = ahead ? !Object.hasOwn(picks, i) : dayUnset(i), open = dated && !name && !Object.hasOwn(picks, i), label = name || (unset || open ? 'No workout' : 'Rest'), isToday = i === today && !ahead; return html`<button type="button" class="row row-btn week-slot${isToday?' is-today':''}${unset && !ahead?' unset':''}" aria-haspopup="dialog" data-day="${i}" data-key="wd-${i}" aria-label="${planMode() === 'rotation' ? 'Edit order for' : 'Change'} ${day}: ${unset ? 'nothing planned yet' : label}" aria-current="${isToday?'date':'false'}">

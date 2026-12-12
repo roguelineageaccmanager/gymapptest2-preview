@@ -123,7 +123,7 @@ function rankChange(today) {
 }
 
 /** Saved today: time in the gym, sets, new bests and rank movement. */
-function doneHero(today, logs, session, name) {
+function doneHero(today, logs, session) {
   const progress = logs.flatMap(workout => workout.exercises.map(workingSetProgress));
   const sets = progress.reduce((n, e) => n + e.done, 0);
   const partial = progress.reduce((n, e) => n + e.partial, 0);
@@ -141,8 +141,7 @@ function doneHero(today, logs, session, name) {
       <li class="${bests.length ? 'post-pr' : ''}"><b>${bests.length}</b> <small>${bests.length === 1 ? 'new best' : 'new bests'}</small></li>
       ${change ? html`<li class="${change.lp > 0 ? 'post-up' : ''}"><b>${change.moved ? (change.lp > 0 ? 'Rank up' : 'Rank down') : (change.lp > 0 ? '+' : '') + change.lp + ' LP'}</b> <small>${changeText}</small></li>` : ''}
     </ul>
-    <div class="btn-row"><button type="button" class="btn btn-soft" data-start="${session.day}" data-session-key="${sessionKey(today, session)}" data-key="hero-action">View or edit</button>
-      ${name && name !== session.day && state.workouts[name]?.length ? html`<button type="button" class="btn btn-primary" id="startToday" data-start="${name}">View ${name}</button>` : ''}</div></section>`;
+    <div class="btn-row"><button type="button" class="btn btn-soft" data-start="${session.day}" data-session-key="${sessionKey(today, session)}" data-key="hero-action">View or edit</button></div></section>`;
 }
 
 const REST_TIPS = [
@@ -189,7 +188,7 @@ function hero() {
       <button type="button" class="btn btn-primary" id="startToday" data-start="${active.day}" data-session-key="${active.key || ''}" data-key="hero-action">Resume workout</button></section>`;
   }
   const session = logs.filter(workout => workout.day === name).at(-1) || logs.at(-1);
-  if (session) return doneHero(today, logs, session, name);
+  if (session) return doneHero(today, logs, session);
   if (!Object.keys(state.workouts).length) {
     return html`<section class="card hero-card onboarding" data-key="hero">
       <span class="setup-symbol" aria-hidden="true">${icons.dumbbell}</span>

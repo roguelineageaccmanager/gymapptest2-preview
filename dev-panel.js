@@ -306,6 +306,17 @@ const ACTIONS = {
   nutritionScan() { go('diet'); void editFood('Breakfast', null, 'label'); },
   training() { go('plan'); document.querySelector('#plan-tab-training')?.click(); },
   twoPhones() { window.open(new URL('phone.html?phones=2', location.href), '_blank', 'noopener'); },
+  socialTesting() {
+    const url = new URL('phone.html?phones=2', location.href);
+    return openSheet({
+      title:'Test Friends and Socials',
+      body:html`<p>Sign in with a separate preview account on each phone. In Friends, add the other account by its @username to try requests, profiles and Gym dates.</p>
+        <p>Use Create account on either phone if you need a preview account.</p>
+        <a class="btn btn-primary btn-block" href="${url.href}" target="_blank" rel="noopener">Open two phones</a>`,
+    });
+  },
+  friendAccepted: () => toast('Friend request accepted.', {action:{label:'Friends',onClick:()=>go('crew')}}),
+  gymReminder: () => toast('Gym date starts in 30 minutes.', {action:{label:'Gym dates',onClick:()=>emit('gym:open-dates')}}),
   rankCalculator: () => openRankCalculator(),
   async exerciseLibrary() {
     const entry = await pickWorkoutExercise([], state.lastUsed);
@@ -386,17 +397,17 @@ const ACTIONS = {
 };
 
 const BUTTONS = [
-  ['Playground', [['demoAccounts','Demo accounts'],['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
+  ['Playground', [['demoAccounts','Demo accounts'],['socialTesting','Friends and Socials'],['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
   ['Screens', [['updateTour','Update tour'],['updatePost','Update announcement'],['calendar','My calendar'],['profileCalendar','Profile calendar sample'],['exerciseLibrary','Exercise library'],['meal','Add meal'],['rankCalculator','Rank calculator'],['blackStars','Pure black stars'],['reload','Reload preview']]],
   ['Scenarios', [['exerciseTest','Exercise test'],['layoutWorkout','Workout layout'],['workout','Today’s workout'],['warmups','Warm-up test'],['savedToday','Finish workout'],['crowd','12 friends training'],['evening','Evening check-in'],['planNone','Empty week']]],
-  ['Alerts', [['update','Update pill'],['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendDot','Unread friends dot'],['gymDate','Gym date invite'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
+  ['Alerts', [['update','Update pill'],['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendAccepted','Friend accepted'],['friendDot','Unread friends dot'],['gymDate','Gym date invite'],['gymReminder','Gym date reminder'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
   ['Setup', [['effects','Full effects'],['tour','App tour'],['demo','Load guest sample data'],['clear','Clear this phone']]],
 ];
 
 function openPanel() {
   if (document.documentElement.hasAttribute('data-account-required')) {
     void openSheet({ title:'Preview tools',
-      actions:[{label:'Demo accounts',tone:'primary',value:'demoAccounts'},{label:'Exercise test',tone:'secondary',value:'exerciseTest'},{label:'Close'}],
+      actions:[{label:'Demo accounts',tone:'primary',value:'demoAccounts'},{label:'Friends and Socials',tone:'secondary',value:'socialTesting'},{label:'Exercise test',tone:'secondary',value:'exerciseTest'},{label:'Close'}],
     }).then(action=>{ if (action) ACTIONS[action]?.(); });
     return;
   }

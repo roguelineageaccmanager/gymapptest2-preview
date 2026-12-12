@@ -632,7 +632,7 @@ async function pickSetWeight(button) {
   let selected = options.indexOf(weight);
   const optionId = 'weight-' + newSessionId();
   const value = await openSheet({
-    title:'Pick weight', subtitle:exerciseDisplayName(exercise.name) + ' · ' + kgLabel(exercise), className:'weight-picker-sheet',
+    title:'Pick weight', subtitle:exerciseDisplayName(exercise.name) + ' · ' + kgLabel(exercise), className:'weight-picker-sheet', navigation:'close',
     body:html`<div class="weight-wheel" role="listbox" aria-label="${kgLabel(exercise)}" tabindex="0">
       ${options.map((option,i)=>html`<div id="${optionId}-${i}" role="option" aria-selected="${i===selected?'true':'false'}" data-weight-option="${i}">${option}</div>`)}
     </div>
@@ -644,7 +644,7 @@ async function pickSetWeight(button) {
       const exact = manual.querySelector('input');
       if (exact.value !== '' && exact.validity.valid) close(exact.value);
       else { sheet.querySelector('.form-status').textContent = 'Enter a valid weight.'; exact.focus(); }
-    }},{label:'Cancel'}],
+    }}],
     onMount(sheet) {
       const wheel = sheet.querySelector('.weight-wheel');
       const optionHeight = wheel.firstElementChild.offsetHeight;

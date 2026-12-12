@@ -7,7 +7,7 @@ import { exerciseBest } from '../domain/exercises.js';
 // Friends tab: announcements, friends and the leaderboard. All server traffic runs in
 // the background; results patch the page in place (render() keeps focus).
 import { $, html, render, on, toast, toastLater, busyAttr, reducedMotion } from '../core/dom.js';
-import { listen, emit } from '../core/store.js';
+import { listen, emit, previewDemoProfile } from '../core/store.js';
 import { ymd } from '../core/dates.js';
 import { refresh, currentPage, switchSectionTab, go, pushLayer } from '../core/router.js';
 import { state } from '../state.js';
@@ -181,7 +181,10 @@ export function renderCrew() {
   const head = (view) => html`<header class="top" data-view="${view}"><h1>Friends</h1>
     <div class="top-actions">${extra(view)}${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>`;
   if (!cloudConfigured()) {
-    render(page, html`${head('none')}<div class="card empty"><h2>Accounts are not available</h2><p>This version of the app was built without accounts, so sign in to use Friends.</p></div>`);
+    render(page, html`${head('none')}${previewDemoProfile
+      ? html`<div class="card empty"><h2>Try Friends with two preview accounts</h2><p>Sign in with a different preview account on each phone to test requests, profiles and Gym dates.</p>
+        <a class="btn btn-primary" href="phone.html?phones=2" target="_blank" rel="noopener">Open two phones</a></div>`
+      : html`<div class="card empty"><h2>Accounts are not available</h2><p>This version of the app was built without accounts, so sign in to use Friends.</p></div>`}`);
     return;
   }
   if (!account.user) {
