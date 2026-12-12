@@ -19,7 +19,7 @@ Use the shared palette from `js/ui/theme.js` for the whole screen and its dialog
 
 Use spacing and surface contrast to separate cards and rows. Remove decorative white or light divider lines and outlines wherever the content is still easy to scan. Keep the keyboard focus indicator. Preserve visible highlights for Today, selected tabs, checked and completed states, progress, and the main action in every theme, including Clear and light Glass. A highlight can be a theme-colored fill, a badge, or a checkmark.
 
-Use Clear interface backgrounds for decorative surface fills and Keep outlines for optional edges on grouped controls. Use the user's Button glow for primary actions. Keep navigation to one slide directly to the selected tab. Animate newly inserted rows briefly, using the existing motion preference, without reanimating a whole list.
+Use Clear interface backgrounds for decorative surface fills and Keep outlines for optional edges on grouped controls. Use the user's Button glow for primary actions. Preserve the slide through intervening tabs when jumping across the bottom bar. Animate newly inserted rows briefly, using the existing motion preference, without reanimating a whole list.
 
 ## Copyable card pattern
 

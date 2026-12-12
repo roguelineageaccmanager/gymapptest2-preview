@@ -123,16 +123,17 @@ export function animateAddedRows(rows) {
   }
 }
 
-function slidePanels({ outgoing, destination, direction, duration, outgoingTop, offsetX = 0, section = false }) {
+function slidePanels({ departed, destination, direction, duration, outgoingTop, offsetX = 0, section = false }) {
   const app = document.getElementById('app');
   const bounds = app.getBoundingClientRect();
   const target = destination.getBoundingClientRect();
   const stageTop = Math.max(0, target.top);
   const height = innerHeight - stageTop;
   if (!bounds.width || !target.width || height <= 0) return;
-  const distance = direction * bounds.width;
+  const stride = direction * bounds.width;
+  const distance = stride * departed.length;
   const translation = x => ({ transform: `translate3d(${x}px, 0, 0)` });
-  const stage = document.createElement('div'), tile = document.createElement('div');
+  const stage = document.createElement('div'), strip = document.createElement('div');
   stage.className = 'tab-slide-stage';
   stage.inert = true;
   stage.setAttribute('aria-hidden', 'true');
@@ -140,28 +141,48 @@ function slidePanels({ outgoing, destination, direction, duration, outgoingTop, 
     width: bounds.width + 'px', height: height + 'px',
     left: bounds.left + 'px', top: stageTop + 'px',
   });
-  tile.className = 'tab-slide-tile';
-  tile.style.paddingLeft = Math.max(0, target.left - bounds.left) + 'px';
-  tile.style.paddingRight = Math.max(0, bounds.right - target.right) + 'px';
-  const slot = section ? null : document.createComment('sliding page');
-  if (slot) outgoing.before(slot);
-  const content = document.createElement('div');
-  const parentPage = destination.parentElement.closest('.page');
-  if (parentPage) {
-    content.className = 'page';
-    content.dataset.slidePage = parentPage.id;
-  }
-  stage.append(tile);
-  tile.append(content);
-  content.append(outgoing);
+  stage.append(strip);
   app.append(stage);
   app.classList.add('sliding-panels');
   if (section) stage.classList.add('section-slide-stage');
-  const offsetY = outgoingTop - outgoing.getBoundingClientRect().top;
-  if (offsetY) content.style.transform = `translateY(${offsetY}px)`;
-  const timing = { duration, easing: motionCurve };
+  const tiles = departed.map(({ panel, live }, index) => {
+    const tile = document.createElement('div');
+    tile.className = 'tab-slide-tile';
+    Object.assign(tile.style, {
+      left: stride * index + 'px',
+      paddingLeft: Math.max(0, target.left - bounds.left) + 'px',
+      paddingRight: Math.max(0, bounds.right - target.right) + 'px',
+    });
+    const slot = live ? document.createComment('sliding page') : null;
+    if (slot) panel.before(slot);
+    const content = document.createElement('div');
+    const parentPage = destination.parentElement.closest('.page');
+    if (parentPage) {
+      // Keep section typography and card spacing while the outgoing copy slides.
+      content.className = 'page';
+      content.dataset.slidePage = parentPage.id;
+    }
+    tile.append(content);
+    content.append(panel);
+    strip.append(tile);
+    return { content, panel, slot };
+  });
+  const offsets = tiles.map(({ panel }, index) => (
+    (index === 0 ? outgoingTop : target.top) - panel.getBoundingClientRect().top
+  ));
+  tiles.forEach(({ content }, index) => {
+    if (offsets[index]) content.style.transform = `translateY(${offsets[index]}px)`;
+  });
+  // Past several tabs: ease in as well as out, so the tabs in between can be seen.
+  const timing = { duration, easing: departed.length > 1 ? 'cubic-bezier(.55,0,.25,1)' : motionCurve };
   const incoming = playMotion(destination, [translation(distance + offsetX), translation(0)], timing);
-  const exit = playMotion(tile, [translation(offsetX), translation(-distance)], { ...timing, fill: 'forwards' });
+  const outgoing = playMotion(strip, [translation(offsetX), translation(-distance)], { ...timing, fill: 'forwards' });
+  // Tab copies take a phone a moment to draw: hold the first frame until they are
+  // painted, so the slide does not jump ahead and skip the tabs in between.
+  if (!section && departed.length > 1) {
+    incoming.pause(); outgoing.pause();
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (stage.isConnected) { incoming.play(); outgoing.play(); } }));
+  }
   const scrollY = window.scrollY;
   const settle = () => { if (stage.isConnected) cancelSlide(); };
   const onScroll = () => { if (window.scrollY !== scrollY) settle(); };
@@ -176,18 +197,18 @@ function slidePanels({ outgoing, destination, direction, duration, outgoingTop, 
     destination.removeEventListener('click', settle, true);
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('wheel', onWheel);
-    slot?.replaceWith(outgoing);
+    tiles.forEach(({ slot, panel }) => slot?.replaceWith(panel));
     stage.remove();
     app.classList.remove('sliding-panels');
     incoming.cancel();
-    exit.cancel();
+    outgoing.cancel();
   };
-  exit.addEventListener('finish', settle, { once: true });
-  exit.addEventListener('cancel', settle, { once: true });
+  outgoing.addEventListener('finish', settle, { once: true });
+  outgoing.addEventListener('cancel', settle, { once: true });
   incoming.addEventListener('cancel', settle, { once: true });
 }
 
-export function switchSectionTab(next, update, panelId) {
+export function switchSectionTab(next, update, panelId, renderIntermediate) {
   const rail = next.closest('[role=tablist]');
   const previous = rail?.querySelector('[aria-selected=true]');
   const tabs = rail ? [...rail.querySelectorAll('[role=tab]')] : [];
@@ -196,21 +217,29 @@ export function switchSectionTab(next, update, panelId) {
   if (!distance) { update(); return; }
   cancelSlide();
   const before = document.getElementById(panelId);
+  const outgoingTop = before?.getBoundingClientRect().top;
   const animate = canAnimate(before);
-  const outgoingTop = animate ? before.getBoundingClientRect().top : 0;
   // Both sections replace their keyed panel on tab changes. Slide the actual
   // outgoing panel, including its already-rendered cards and images.
   update();
   const outgoing = animate && !before.isConnected ? before : null;
   const direction = sectionSwipe?.direction ?? Math.sign(distance);
-  const duration = sectionSwipe ? 230 : 245;
+  const departed = outgoing ? [{ panel: outgoing }] : [];
+  if (outgoing && renderIntermediate && !sectionSwipe) {
+    for (let index = fromIndex + direction; index !== toIndex; index += direction) {
+      departed.push({ panel: renderIntermediate(tabs[index]) });
+    }
+  }
+  const duration = sectionSwipe ? 230 : 245 + 70 * Math.max(0, departed.length - 1);
   const destination = document.getElementById(panelId);
   if (!outgoing || !destination) return;
   // Keep form IDs on the live panel and retain SVG IDs that have no live match.
-  for (const el of [outgoing, ...outgoing.querySelectorAll('[id]')]) {
-    if (document.getElementById(el.id)) el.removeAttribute('id');
+  for (const {panel} of departed) {
+    for (const el of [panel, ...panel.querySelectorAll('[id]')]) {
+      if (document.getElementById(el.id)) el.removeAttribute('id');
+    }
   }
-  slidePanels({ outgoing, destination, direction, duration, outgoingTop, offsetX: sectionSwipe?.offset ?? 0, section: true });
+  slidePanels({ departed, destination, direction, duration, outgoingTop, offsetX: sectionSwipe?.offset ?? 0, section: true });
 }
 
 export function go(name, { fromBack = false, fromSwipe = false } = {}) {
@@ -222,8 +251,8 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
   const fromIndex = TABS.indexOf(current), toIndex = TABS.indexOf(name);
   const distance = toIndex < 0 ? 1 : fromIndex < 0 ? -1 : toIndex - fromIndex;
   const leaving = document.getElementById('page-' + current);
-  const slide = changed && !fromSwipe && fromIndex >= 0 && toIndex >= 0 && canAnimate(leaving);
-  const outgoingBounds = slide ? leaving.getBoundingClientRect() : null;
+  const outgoingTop = leaving?.getBoundingClientRect().top;
+  const slide = changed && !fromSwipe && fromIndex >= 0 && toIndex >= 0 && canAnimate(leaving) && leaving.getBoundingClientRect().width > 0;
   // Let the page we leave close its own history layers (e.g. the plan editor).
   if (changed) { pages[current]?.leave?.(); dismissUndo(); }
   // Focus inside the page being hidden would be lost: it moves to the new page's heading.
@@ -244,9 +273,16 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
   if (changed) window.scrollTo(0, 0);
   if (changed) {
     const direction = Math.sign(distance);
-    if (outgoingBounds?.width) {
-      slidePanels({ outgoing: leaving, destination: document.getElementById('page-' + name),
-        direction, duration: 250, outgoingTop: outgoingBounds.top });
+    if (slide) {
+      // The slide passes every tab in between (copies of how they last looked), so a jump
+      // from Today to Friends shows Plan, Stats and Meals going by (owner's request, 7 Dec 2026).
+      const departed = [{ panel: leaving, live: true }];
+      for (let index = fromIndex + direction; index !== toIndex; index += direction) {
+        const page = document.getElementById('page-' + TABS[index]);
+        if (page && !page.childElementCount) pages[TABS[index]]?.render?.(); // never opened yet
+        if (page?.childElementCount) departed.push({ panel: page.cloneNode(true) });
+      }
+      slidePanels({ departed, destination: document.getElementById('page-' + name), direction, duration: 280 + 170 * (departed.length - 1), outgoingTop });
     } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name), toIndex < 0 ? 1 : -1);
   }
   if (focusWasInPage) {

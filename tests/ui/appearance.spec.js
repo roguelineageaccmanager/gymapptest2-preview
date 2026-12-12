@@ -280,12 +280,15 @@ test('workout backgrounds and outlines respect their settings and leave room bet
   await expect(rest).toHaveCSS('outline-style','none');
 });
 
-test('tab jumps use one slide and Settings can replay the 5.6 Plan tour', async ({page}) => {
+test('tab jumps slide through the tabs in between and Settings can replay the 5.6 Plan tour', async ({page}) => {
   await page.getByRole('button',{name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   const nav=page.locator('#bottomNav');
   await nav.getByRole('button',{name:'Stats'}).click();
-  await expect(page.locator('.tab-slide-stage > .tab-slide-tile')).toHaveCount(1);
+  const slides = page.locator('.tab-slide-stage .tab-slide-tile');
+  await expect(slides).toHaveCount(2);
+  await expect(slides.nth(1).locator('#page-plan')).toBeAttached();
+  await expect(page.locator('#page-stats')).toHaveClass(/active/);
   await expect(page.locator('.tab-slide-stage')).toHaveCount(0);
   await page.getByRole('tab',{name:'Analytics'}).click();
   const search=page.getByRole('searchbox',{name:'Search your exercises'});
