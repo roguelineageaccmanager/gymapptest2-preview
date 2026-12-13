@@ -831,9 +831,7 @@ html:root body #session .ex-card.complete {
   border-color: var(--line);
 }
 #session .ex-card.complete .ex-count { color: var(--accent-text,var(--text)); }
-#session .set-row[aria-current="step"] > td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
-#session .set-row[aria-current="step"] > td:first-child { border-radius: 6px 0 0 6px; }
-#session .set-row[aria-current="step"] > td:last-child { border-radius: 0 6px 6px 0; }
+#session .set-row[aria-current="step"] > td { background: color-mix(in srgb, var(--accent) 15%, transparent); }
 #session .set-row.done { --set-light: color-mix(in srgb, var(--set-rank,var(--accent)) 70%, var(--text)); }
 #session .set-row.done > td:last-child { position: relative; }
 #session .set-row.done > td:last-child::before {
@@ -4481,15 +4479,24 @@ html:root body #page-plan .plan-week { grid-template-columns: minmax(0, 1fr); ga
 .schedule-scope { display: grid; gap: 3px; border: 0; padding: 0; }
 .schedule-week {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 .schedule-week-header, .schedule-rotation > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .schedule-week-date h2 { font-size: clamp(20px, 6vw, 25px); line-height: 1.15; letter-spacing: -.025em; }
 .schedule-week-date p, .schedule-rotation p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .schedule-type.btn, .schedule-rotation .btn { flex: none; gap: 6px; min-height: 44px; padding-inline: 10px; font-size: 12px; }
 .schedule-type .icon { width: 15px; height: 15px; }
-.schedule-week-tools { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-.schedule-week-tools .link-btn { min-height: 44px; margin-inline: auto; }
+.schedule-batch .sheet-body { display: grid; gap: 6px; }
+.schedule-batch .form-choice .field { display: grid; grid-template-columns: 5.4rem minmax(0,1fr); align-items: center; gap: 8px; margin: 0; }
+.schedule-batch .field > span { font-size: .82rem; overflow-wrap: anywhere; text-transform: none; letter-spacing: 0; margin: 0; }
+.schedule-batch .form-choice .choice-trigger > span:first-child { white-space: normal; overflow-wrap: anywhere; text-align: start; }
+.schedule-batch .choice-trigger { padding-block: 6px; font-size: .9rem; }
+.schedule-extra [data-use-weekly] { white-space: normal; text-align: start; overflow-wrap: anywhere; }
+.schedule-week-tools { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; text-align: center; gap: 8px; }
+.schedule-week-tools h2 { font-size: 1.15rem; }
+.schedule-week-tools .schedule-week-date p { font-size: .78rem; margin-top: 2px; }
+.schedule-week-header:has(.link-btn) { gap: 6px; flex-wrap: wrap; }
+.schedule-week-header .link-btn { padding-inline: 4px; font-size: .82rem; }
 .schedule-rotation h3 { font-size: 15px; }
 html:root body #page-plan .schedule-days {
   list-style: none;
@@ -4560,9 +4567,12 @@ html:root body #page-plan .plan-section-tabs {
   width: 100%; gap: 2px; padding: 3px; margin: 0 0 12px;
 }
 html:root body #page-plan .plan-section-tabs > button {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
   min-height: 46px; padding-inline: 3px; text-align: center; white-space: nowrap;
   font-size: clamp(11px, 3.15vw, 14px); font-weight: 750;
 }
+#page-plan :is(.plan-section-tabs,.schedule-week-tools,[data-copy-last-week]) .icon { width: 17px; height: 17px; flex: none; }
+#page-plan .schedule-week .link-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; }
 html:root body #page-plan #plan-pane-workouts .plan-routines-heading { margin: 0 0 8px; }
 html:root body #page-plan #plan-pane-workouts .plan-routines-heading [data-new] { min-height: 44px; }
 .shared-plan-heading { display: grid; gap: 6px; margin-bottom: 12px; }
@@ -4702,8 +4712,8 @@ html:root body :is(.btn,.input,.week-day,.choice-option,.chip,.theme-tile,.row-b
   --workout-end: var(--floating-height, var(--session-dock-height,0px));
   clip-path: inset(0 0 calc(var(--workout-end) + 4px));
   mask-image: linear-gradient(black calc(100% - var(--workout-end) - 14px), transparent calc(100% - var(--workout-end) - 4px));
-  padding-top: 8px;
-  scroll-padding: 8px 0 calc(var(--workout-end) + 16px);
+  padding-top: 10px;
+  scroll-padding: 10px 0 calc(var(--workout-end) + 16px);
 }
 #session .session-end-space { height: 20px; }
 #session .session-scroll :is(input,button) { scroll-margin-block: 10px; }
@@ -4725,34 +4735,38 @@ html:root body #session .session-dock > :is(.session-footer,.rest-bar) { margin-
   outline: var(--panel-frame);
   outline-offset: -1px;
 }
-#session .session-top { grid-template-columns: minmax(0,1fr); gap: 0; padding: 4px 8px; }
-#session .session-top-row { grid-template-columns: minmax(0,1fr) auto; gap: 4px; }
-#session .session-heading { gap: 4px; }
-html:root #session .session-heading #sessionBack { width: 44px; height: 44px; margin: 0; }
-#session .session-heading .eyebrow { font-size: .71rem; line-height: 1.15; }
-#session .session-heading h2 { font-size: clamp(1.2rem,4.8vw,1.4rem); }
-#session .session-detail-row { min-width: 0; min-height: 24px; gap: 8px; padding-inline: 8px; }
-#session .session-clock { display: flex; flex: none; align-items: center; gap: 4px; margin-inline-start: 2px; color: var(--muted); }
-#session .session-clock .icon { width: 13px; height: 13px; }
-#session .session-clock span { color: var(--text); font-size: .84rem; }
-#sessionProgress {
-  appearance: none; flex: 1; width: 0; min-width: 24px; height: 4px; border: 0; border-radius: 99px;
-  background: color-mix(in srgb,var(--text) 13%,transparent); color: var(--accent-text,var(--text));
+#session .session-top { position: relative; grid-template-columns: minmax(0,1fr); padding: 14px 16px; border-radius: 22px; }
+#session .session-top-row { grid-template-columns: minmax(0,1fr) auto auto; gap: clamp(8px,2.8vw,14px); }
+#session .session-clock { grid-column: 3; }
+#session .session-heading { gap: 8px; }
+#session .session-heading #sessionBack { width: 44px; height: 44px; }
+/* Programmatic focus announces the dialog title. Only interactive controls need a ring. */
+#session #sessionTitle { outline: none; }
+.session-emblem { display: block; flex: none; width: clamp(36px,10vw,48px); height: auto; }
+.session-emblem feFlood { flood-color: var(--accent); }
+.session-emblem-spin { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .session-emblem-spin { display: block; }
+  .session-emblem-still { display: none; }
+  #sessionProgress { transition: stroke-dasharray .24s ease; }
 }
-#sessionProgress::-webkit-progress-bar { background: transparent; border-radius: inherit; }
-#sessionProgress::-webkit-progress-value { background: currentColor; border-radius: inherit; }
-#sessionProgress::-moz-progress-bar { background: currentColor; border-radius: inherit; }
-#sessionSets { color: var(--muted); font-size: .72rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-html:root body #session #sessionEditPlan {
-  width: 44px; padding: 0; justify-content: center; border-radius: 10px; color: var(--muted);
-  outline: none; background: none; box-shadow: none;
+@media (min-width: 375px) and (max-width: 389px) {
+  #session .session-emblem { width: 30px; }
+  #session .session-heading, #session .session-top-row { gap: 6px; }
 }
+@media (max-width: 374px) {
+  #session .session-emblem { display: none; }
+  html:root body #session #sessionEditPlan { padding: 0; justify-content: center; }
+}
+#session .workout-progress { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#sessionProgress { fill: none; stroke: var(--accent); stroke-opacity: .55; stroke-width: 2px; stroke-dasharray: 0 100; }
+html:root body #session #sessionEditPlan:not(:focus-visible) { outline: none; box-shadow: none; }
 html:root body #session #sessionEditPlan:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 #session .session-footer {
-  grid-template-columns: minmax(0,1fr); gap: 5px; padding: 0; border: 0; background: none; box-shadow: none;
+  grid-template-columns: minmax(0,1fr); gap: 8px; padding: 0; border: 0; background: none; box-shadow: none;
   margin-bottom: calc(var(--nav-float-gap) + var(--safe-b));
 }
-#session .session-footer:has(#sessionCancel:not([hidden])) { grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); }
+#session .session-footer:has(#sessionCancel:not([hidden])) { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
 #session .session-footer > .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 #session .session-footer :is(#sessionMain,#sessionCancel) { min-height: 48px; padding: 0; font: 710 .94rem/1.2 var(--display); }
 #session .session-main-content {
@@ -4764,7 +4778,7 @@ html:root body #session #sessionEditPlan:focus-visible { outline: 2px solid curr
 #session .session-footer #sessionCancel { color: var(--muted); font-weight: 620; }
 #session #restBar {
   display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center;
-  min-height: 44px; gap: 4px; padding: 0 5px 0 11px; margin-bottom: 4px;
+  min-height: 44px; gap: 6px; padding: 0 8px 0 14px; margin-bottom: 8px;
 }
 #session #restBar[hidden], #session .rest-adjust[hidden] { display: none; }
 #session .rest-main { display: flex; align-items: baseline; gap: 6px; }
@@ -4780,7 +4794,7 @@ html:root body #session #sessionEditPlan:focus-visible { outline: 2px solid curr
 #session #restSkip { color: var(--text); }
 
 /* Logging cards keep the column positions stable across warm-up and working sets. */
-#session .ex-card { max-width: var(--workout-width); padding: 8px 10px 2px; margin-bottom: 8px; scroll-margin-top: 8px; }
+#session .ex-card { max-width: var(--workout-width); padding: 12px 12px 4px; margin-bottom: 10px; scroll-margin-top: 10px; }
 #session .ex-head { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: 8px; margin-bottom: 4px; }
 html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px; border-radius: 9px; box-shadow: none; }
 #session .ex-head .ex-title h3 {
@@ -4789,10 +4803,11 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
 }
 #session .ex-head .ex-target-line { gap: 3px 8px; margin-top: 3px; }
 #session .ex-head :is(.ex-meta,.ex-rest) { font-size: .77rem; line-height: 1.3; }
-#session .ex-card .ex-count { align-self: start; padding: 3px 0; font-size: .74rem; }
+#session .ex-card .ex-count { align-self: center; justify-content: center; min-width: 44px; padding: 0; font-size: .78rem; }
+#session .ex-card:not(.complete) .ex-count .icon { display: none; }
 #session .ex-load-hint { margin: 0 0 3px; font-size: .76rem; overflow-wrap: anywhere; }
 #session [data-pair-hint][hidden] { display: none; }
-#session .sets { --set-row-gap: 0px; margin-top: 0; }
+#session .sets { --set-row-gap: 7px; margin-top: 0; }
 #session .sets :is(th,td):first-child { width: 64px; }
 #session .sets :is(th,td):last-child { width: 44px; }
 #session .sets :is(th,td) { padding-inline: 1px; }
@@ -4805,28 +4820,28 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
 #session .sets :is(.first-side,.second-side) .set-label { margin-inline-start: 16px; font-size: .77rem; }
 #session .sets .set-round-number { inset-inline-start: 10px; top: 50%; font-size: .83rem; }
 #session .sets .check { width: 44px; height: 44px; }
-#session .sets .set-row:not(.second-side) > td { border-top: 1px solid color-mix(in srgb,var(--text) 10%,transparent); }
-#session .sets .set-row[aria-current="step"] .set-label {
-  background: none; color: var(--text);
-}
-#session .sets .set-row[aria-current="step"] > td:first-child { position: relative; }
-#session .sets .set-row[aria-current="step"] > td:first-child::before {
-  content: ""; position: absolute; inset: 9px auto 9px 0; width: 3px;
-  border-radius: 3px; background: var(--accent-text,var(--text)); pointer-events: none;
-}
-#session .session-warmups { margin: 3px 0 4px; padding: 0; border: 0; outline: none; }
+#session .sets .set-row[aria-current="step"] .set-label { background: none; color: var(--text); }
+#session .sets .set-row:not([aria-current="step"]) > td { background: color-mix(in srgb,var(--text) 4%,transparent); }
+#session .sets .set-row > td:first-child { border-radius: 10px 0 0 10px; }
+#session .sets .set-row > td:last-child { border-radius: 0 10px 10px 0; }
+#session .session-warmups { margin: 0; padding: 0; border: 0; outline: none; }
+#session .session-warmups .warmup-head { min-height: 28px; margin: 0; }
+#session .session-warmups .warmup-head:has(.link-btn:not([hidden])) { margin-bottom: -6px; }
 #session .warmup-head h4 { font-size: .81rem; color: var(--text); }
 #session .warmup-head .link-btn { min-height: 44px; min-width: 44px; }
 #session .warmup-head .link-btn[hidden] { display: none; }
-#session .working-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; justify-content: space-between; min-height: 22px; margin: 1px 0; }
+#session .working-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; justify-content: space-between; min-height: 26px; margin: 0; }
 #session .working-caption h4 { margin: 0; font-size: .81rem; }
 #session .warmup-lock-hint { font-size: .73rem; }
 #session .ex-card:not(.warmup-pending) .warmup-lock-hint { display: none; }
 #session .warmup-pending .work-sets { opacity: .64; }
 #session .warmup-pending .work-sets :disabled { cursor: default; }
-#session .ex-actions { gap: 1px; margin-top: 0; border-top: 1px solid color-mix(in srgb,var(--text) 11%,transparent); }
+#session .ex-actions { gap: 5px; margin-top: 0; border: 0; }
 #session .ex-actions .btn { flex: 0 1 auto; min-width: 44px; min-height: 44px; gap: 4px; padding: 3px 6px; font-size: .75rem; box-shadow: none; }
+#session .ex-actions [data-session-setup] { padding-inline-start: 0; }
 #session .ex-actions [data-add] { margin-inline-start: auto; }
+#session .ex-actions :is([data-add],[data-remove]) { background: color-mix(in srgb,var(--text) 5%,transparent); border-radius: 12px; }
+#session .ex-actions:has([data-add]:not([hidden])) { padding-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   #session :is(.ex-actions .btn, .session-footer > .btn, .exercise-guide-button):not(:disabled) { transition: transform 120ms var(--ease); }
   #session :is(.ex-actions .btn, .session-footer > .btn, .exercise-guide-button):not(:disabled):active { transform: scale(.98); }
@@ -4843,8 +4858,96 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
   #session .set-row.done > td:last-child::before { outline: 1px solid Highlight; }
 }
 
-/* Plan workout editor and quick picker. Shared guide content keeps its own styles. */
-html:root #page-plan .plan-routine-top { display: flex; gap: 8px; }
+/* The workout overlay uses one tab track and grouped equipment rows. */
+#session:not([hidden]) + #sheetRoot .exercise-guide-content .segmented {
+  gap: 2px; padding: 3px; border-radius: 15px; background: var(--surface-2); margin: 0 0 14px;
+}
+#session:not([hidden]) + #sheetRoot .exercise-guide-content [role=tab] {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 46px; border-radius: 12px; padding-inline: 2px; font-size: clamp(.75rem,3.4vw,.875rem); box-shadow: none; min-width: 0;
+}
+#session:not([hidden]) + #sheetRoot .exercise-guide-content [role=tab]::before {
+  content: ""; width: 17px; height: 17px; flex: none; background: currentColor;
+  mask: var(--tab-icon) center / contain no-repeat;
+}
+#session:not([hidden]) + #sheetRoot .exercise-guide-content [data-seg-tab="0"] { --tab-icon: var(--workout-overview); }
+#session:not([hidden]) + #sheetRoot .exercise-guide-content .seg-tabs:has([aria-label="Equipment"]) [data-seg-tab="1"] { --tab-icon: var(--workout-gear); }
+#session:not([hidden]) + #sheetRoot .exercise-guide-content [data-seg-tab]:last-child { --tab-icon: var(--workout-variants); }
+@media (max-width: 479px) {
+  #session:not([hidden]) + #sheetRoot .exercise-guide-content [role=tab],
+  html:root body #page-plan .plan-section-tabs > button { flex-direction: column; gap: 3px; min-height: 52px; font-size: clamp(.74rem,3.2vw,.82rem); }
+}
+#session:not([hidden]) + #sheetRoot .exercise-guide-content [aria-selected=false] { background: transparent; color: var(--muted); }
+#session:not([hidden]) + #sheetRoot .exercise-guide-content [role=tab]:focus-visible { outline-offset: -3px; }
+#session:not([hidden]) + #sheetRoot .exercise-guide-content .exercise-guide-facts:not(:has(> div)) { display: none; }
+#session:not([hidden]) + #sheetRoot .exercise-guide-content .seg-panel:has(> .exercise-guide-equipment) { padding: 0; margin: 0; }
+#session:not([hidden]) + #sheetRoot .exercise-guide-content h3:has(+ .exercise-guide-equipment) {
+  font-size: .81rem; color: var(--muted); margin: 0 2px 8px;
+}
+#session:not([hidden]) + #sheetRoot .exercise-guide-equipment { background: var(--surface-2); border-radius: 14px; padding: 4px; margin: 0 0 16px; }
+#session:not([hidden]) + #sheetRoot .exercise-guide-equipment:last-child { margin-bottom: 0; }
+#session:not([hidden]) + #sheetRoot .exercise-guide-equipment li { padding: 0; }
+#session:not([hidden]) + #sheetRoot .exercise-guide-equipment .exercise-guide-link {
+  padding: 6px 8px; gap: 12px; min-height: 48px; border: 0; font-size: .93rem; font-weight: 560; border-radius: 12px;
+}
+#session:not([hidden]) + #sheetRoot .exercise-guide-equipment .icon { width: 15px; color: var(--muted); }
+
+/* Local thumbnails for the equipment categories available during a workout. */
+#session:not([hidden]) + #sheetRoot .exercise-guide-equipment [data-guide-gear-kind=equipment]:not([data-guide-gear=body-only])::before {
+  content: ""; flex: 0 0 34px; height: 34px; border-radius: 8px;
+  background: var(--gear-image,none) center / contain no-repeat;
+  filter: grayscale(1) brightness(.77);
+}
+:root[data-theme=light] #session:not([hidden]) + #sheetRoot .exercise-guide-equipment [data-guide-gear]::before {
+  filter: grayscale(1) brightness(.95);
+}
+#session:not([hidden]) + #sheetRoot .exercise-guide-equipment .exercise-guide-link span { flex: 1; overflow-wrap: anywhere; }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="barbell"] { --gear-image: url("../assets/guide/equipment/barbell-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="kettlebells"] { --gear-image: url("../assets/guide/equipment/kettlebell-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="machine"] { --gear-image: url("../assets/guide/equipment/chest-press-stack-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="smith-machine"] { --gear-image: url("../assets/guide/equipment/smith-machine-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="dumbbell"] { --gear-image: url("../assets/guide/equipment/dumbbell-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="cable"] { --gear-image: url("../assets/guide/equipment/cable-column-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="plate-loaded-machine"] { --gear-image: url("../assets/guide/equipment/chest-press-plate-loaded-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="bands"] { --gear-image: url("../assets/guide/equipment/resistance-band-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="weight-plate"] { --gear-image: url("../assets/guide/equipment/weight-plate-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="e-z-curl-bar"] { --gear-image: url("../assets/guide/equipment/ez-curl-bar-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="medicine-ball"] { --gear-image: url("../assets/guide/equipment/medicine-ball-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="foam-roll"] { --gear-image: url("../assets/guide/equipment/foam-roller-t.webp"); }
+#session:not([hidden]) + #sheetRoot [data-guide-gear="exercise-ball"] { --gear-image: url("../assets/guide/equipment/exercise-ball-t.webp"); }
+
+/* Follow both the background switch and a fully transparent surface slider.
+   Keep the selected tab, checkmarks, keyboard focus and the primary action. */
+:root:is([data-no-backgrounds],[data-clear-fill]) {
+  & #session .ex-card.complete,
+  & #session .sets .set-row > td,
+  & #session .ex-actions :is([data-add],[data-remove]),
+  & #session:not([hidden]) + #sheetRoot .exercise-guide-content :is(.segmented,.exercise-guide-equipment),
+  & #page-plan :is(.exercise-position,.schedule-day-row,.schedule-week-tools .icon-btn,.schedule-type) {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  & #session .sets [aria-current=step] .check span {
+    border: 2px solid var(--accent-text,var(--text));
+  }
+  & #session .sets [aria-current=step] .set-label { color: var(--accent-text,var(--text)); }
+  & #session:not([hidden]) + #sheetRoot .exercise-guide-equipment { padding-inline: 0; }
+  & #session:not([hidden]) + #sheetRoot .exercise-guide-equipment .exercise-guide-link { padding-inline: 2px; }
+}
+
+/* The floating controls have their own Glass finish. Leave the blur over scrolling content. */
+html:root:is([data-no-backgrounds],[data-clear-fill])[data-glass-surfaces] body[data-page="plan"] #activeBar .active-btn,
+html:root:is([data-no-backgrounds],[data-clear-fill])[data-glass-surfaces]:not([data-nav-solid]) body[data-page="plan"] #bottomNav {
+  background: transparent !important;
+}
+html:root:is([data-no-backgrounds],[data-clear-fill])[data-glass-surfaces]:not([data-keep-outlines]) body[data-page="plan"] :is(#activeBar .active-btn,#bottomNav):not(:focus-visible) {
+  outline: none !important;
+}
+
+/* Plan workout editor and quick picker. */
+html:root #page-plan .plan-routine-top { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
 #page-plan .plan-routine-top .grow { min-width: 0; }
 #page-plan :is(.plan-routine-top,.plan-exercise-top) h1, #page-plan .plan-exercise-open .row-main b {
   white-space: normal; overflow: visible; overflow-wrap: anywhere;
@@ -4853,18 +4956,37 @@ html:root #page-plan .plan-routine-top { display: flex; gap: 8px; }
 #page-plan .plan-exercise-top { align-items: start; gap: 8px; margin-bottom: 10px; }
 #page-plan .plan-exercise-top .grow { min-width: 0; }
 #page-plan .plan-exercise-muscles { margin: 3px 0 0; font-size: .76rem; }
-#page-plan .plan-exercise-list-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 4px 0 6px; }
+#page-plan .plan-exercise-list-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0 0 2px; }
 #page-plan .plan-exercise-list-head h2 { margin: 0; font-size: 1.05rem; }
-#page-plan .plan-exercise-list-head .jump-add { min-height: 44px; margin: 0; box-shadow: none; }
+#page-plan .plan-exercise-list-head .jump-add { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; margin: 0; padding: 0 6px; font-size: .9rem; box-shadow: none; }
+#page-plan .plan-exercise-list-head .jump-add .icon { width: 17px; height: 17px; }
 #page-plan .plan-routine-tools { display: flex; align-items: end; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 4px 0 0; }
-#page-plan .plan-routine-tools .field { min-width: 0; }
-#page-plan .plan-routine-tools .input { min-height: 44px; max-width: 84px; }
+#page-plan .plan-routine-tools .field { min-width: 0; display: flex; align-items: center; gap: 8px; }
+#page-plan .plan-routine-tools .field > span { margin: 0; text-transform: none; }
+#page-plan .plan-routine-tools .input { min-height: 44px; max-width: 68px; text-align: center; }
 #page-plan .plan-routine-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 3px; }
 #page-plan .plan-routine-actions .icon-btn { width: 44px; height: 44px; box-shadow: none; }
-#page-plan .plan-summary-row { display: grid; grid-template-columns: 44px 44px minmax(0,1fr); gap: 4px; padding: 2px 6px 2px 0; }
-#page-plan .plan-summary-row .exercise-position { width: 44px; min-height: 44px; }
-#page-plan .plan-summary-row .plan-exercise-open { min-height: 50px; padding: 5px 0 5px 3px; }
-#page-plan .plan-summary-row .plan-exercise-open small { font-size: .75rem; line-height: 1.28; }
+/* A single list keeps the guide, editable summary and drag target on separate columns. */
+#page-plan .ex-edit-list { gap: 0; padding: 4px 0; border-radius: 18px; }
+html:root body #page-plan .ex-edit-list .plan-summary-row {
+  display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center;
+  gap: 10px; margin: 0; padding: 7px 2px 7px 12px; border: 0;
+  background: transparent; outline: none; box-shadow: none;
+}
+html:root body #page-plan .ex-edit-list .plan-summary-row.dragging { background: var(--surface); }
+html:root body #page-plan .ex-edit-list .plan-summary-row.drop-before { box-shadow: 0 -2px 0 var(--accent); }
+html:root body #page-plan .ex-edit-list .plan-summary-row:is(.ss-in,.ss-out) { box-shadow: inset 3px 0 var(--accent); }
+html:root body #page-plan .plan-summary-row .exercise-position {
+  width: 44px; min-height: 44px; padding: 0; background: transparent;
+  border: 0; box-shadow: none; color: var(--muted);
+}
+#page-plan .plan-summary-row .exercise-position .icon { width: 20px; height: 20px; }
+html:root body #page-plan .plan-summary-row .plan-exercise-open { min-height: 48px; padding: 2px 0; }
+#page-plan .plan-summary-row .plan-exercise-open b { font-size: .94rem; line-height: 1.28; }
+#page-plan .plan-summary-row [data-ex-position] { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+html:root body #page-plan .plan-summary-row .plan-exercise-open small { font-size: .8rem; line-height: 1.3; margin-top: 0; white-space: normal; }
+:root:is([data-no-backgrounds],[data-clear-fill]) #page-plan .ex-edit-list .plan-summary-row { padding-inline: 0; }
+:root:is([data-no-backgrounds],[data-clear-fill]) #page-plan .ex-edit-list:not(:focus-visible) { outline: none; }
 #page-plan .plan-exercise-detail { padding: 8px 10px 6px; }
 #page-plan .plan-exercise-section-head { display: grid; grid-template-columns: minmax(0,1fr) 44px 44px; align-items: center; gap: 4px; }
 #page-plan .plan-exercise-detail .plan-favorite { width: 44px; height: 44px; margin: 0; }

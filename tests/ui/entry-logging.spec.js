@@ -634,16 +634,16 @@ test('completed sets stay flat, use the earned rank color and respect reduced mo
   expect((await appearance())[3]).toBe('none');
 });
 
-test('current set follows taps, skips locked work, advances across exercises and returns on undo',async ({page})=>{
+for (const clearBackgrounds of [true,false]) test('current set follows taps, skips locked work, advances across exercises and returns on undo, clear glass ' + clearBackgrounds,async ({page})=>{
   await enter(page);
-  await page.evaluate(async ()=>{
+  await page.evaluate(async clearBackgrounds=>{
     const {state,savePlan,saveSettings}=await import('/js/state.js');
     state.workouts.Push=[{name:'Leg Press',sets:2,warmupSets:1,target:'8–12',rest:90},{name:'Plank',sets:2,target:'30 s'}];
     state.schedule[(new Date().getDay()+6)%7]='Push';
-    Object.assign(state.settings,{autoWarmup:false,clearBackgrounds:true,keepOutlines:true,weightPicker:false});
+    Object.assign(state.settings,{autoWarmup:false,glassSurfaces:true,clearBackgrounds,keepOutlines:true,weightPicker:false});
     saveSettings();savePlan();
     (await import('/js/ui/theme.js')).applyTheme();
-  });
+  },clearBackgrounds);
   await page.evaluate(()=>{
     document.addEventListener('click',function onStart(event){
       if(!event.target.closest('[data-start-now]'))return;
@@ -690,7 +690,12 @@ test('current set follows taps, skips locked work, advances across exercises and
   }
   await expect(card).toHaveClass(/complete/);
   await expect(card.locator('.ex-count .icon')).toBeVisible();
-  expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).not.toBe(before);
+  if (clearBackgrounds) {
+    await expect(card).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    await expect(card).toHaveCSS('background-image','none');
+  } else {
+    expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).not.toBe(before);
+  }
   await expect(page.locator('.ex-card').last().locator('[aria-current=step]')).toHaveCount(1);
   await expect(page.locator('#restEx')).toContainText('Leg Press');
   expect(await card.evaluate(exercise => {

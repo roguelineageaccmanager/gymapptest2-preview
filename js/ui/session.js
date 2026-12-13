@@ -538,7 +538,6 @@ function renderSession(resume) {
       const label = equipmentLabel(equipment, movementFor(e.name));
       const setup = equipment === 'plate-loaded machine' || isTBarRow(e.name) || label === 'Weight stack' ? label : '';
       const increase = nextLoad(e);
-      const prior = !s.existing && !s.preview && previousUse(e)?.sets.find(row => row.done);
       const warmup = warmupRows(e,resume);
       const partner = e.supersetNext ? s.exercises[i+1] : s.exercises[i-1]?.supersetNext ? s.exercises[i-1] : null;
       return html`
@@ -552,7 +551,6 @@ function renderSession(resume) {
           <span class="ex-count"><span aria-hidden="true">0/0</span>${icons.check}<span class="sr-only"></span></span>
         </div>
         ${increase != null ? html`<p class="ex-load-hint">Suggested load · ${increase} ${kgLabel(e)}</p>` : ''}
-        ${prior && increase == null && !e.unilateral ? html`<p class="ex-load-hint">Last time · ${prior.w ? prior.w + ' ' + kgLabel(e) + ' × ' : ''}${prior.r} ${isSecondsTarget(e.target) ? 's' : 'reps'}</p>` : ''}
         ${partner ? html`<p class="ex-load-hint">Superset · ${exerciseDisplayName(partner.name)}</p>` : ''}
         ${simultaneousSides(e) && !s.existing && !s.preview ? html`<small class="sr-only" data-pair-hint hidden>Check once per working pair.</small>` : ''}
         ${warmup.view}
@@ -933,11 +931,12 @@ function updateProgress(changedCard) {
   });
   s.progress = {done, total, partial, incomplete};
   highlightSet();
-  const progressBar = $('sessionProgress');
-  progressBar.max = total || 1;
-  progressBar.value = done;
-  $('sessionSets').textContent = done + '/' + total + ' sets';
-  progressBar.setAttribute('aria-valuetext', done + ' of ' + total + ' sets complete' + partialSetText(partial));
+  const progress = $('sessionProgress');
+  const percent = total ? done / total * 100 : 0;
+  progress.style.strokeDasharray = percent + ' 100';
+  progress.parentElement.setAttribute('aria-valuenow', String(Math.round(percent)));
+  $('sessionSets').textContent = done + '/' + total + ' sets' + partialSetText(partial);
+  progress.parentElement.setAttribute('aria-valuetext', $('sessionSets').textContent);
   syncWorkoutStatus();
 }
 
@@ -1489,15 +1488,24 @@ export function initSession() {
               <p class="eyebrow" id="sessionDate"></p>
               <h2 id="sessionTitle" tabindex="-1"></h2>
             </div>
+              <svg class="session-emblem" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+                <defs><filter id="session-emblem-tint" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0" result="shading"/>
+                  <feFlood result="tint"/>
+                  <feComposite in="tint" in2="SourceAlpha" operator="in" result="tintedShape"/>
+                  <feBlend in="shading" in2="tintedShape" mode="multiply"/>
+                  <feComposite in2="SourceAlpha" operator="in"/>
+                  </filter></defs>
+                <image class="session-emblem-still" href="snake-still.png" width="140" height="140" filter="url(#session-emblem-tint)"/>
+                <image class="session-emblem-spin" href="snake-loading.gif" width="140" height="140" filter="url(#session-emblem-tint)"/>
+              </svg>
           </div>
-          <button type="button" class="session-edit-plan" id="sessionEditPlan" aria-label="Edit plan" title="Edit plan" hidden>${icons.edit}</button>
+          <button type="button" class="session-edit-plan" id="sessionEditPlan" aria-label="Edit plan" hidden>${icons.edit}<span>Plan</span></button>
+          <div class="session-clock"><span id="sessionClock">0:00</span><small id="sessionClockLabel">Not started</small></div>
         </div>
 
-        <div class="session-detail-row">
-          <progress id="sessionProgress" max="1" value="0" aria-label="Working sets complete"></progress>
-          <span id="sessionSets" aria-hidden="true">0/0 sets</span>
-          <div class="session-clock">${icons.clock}<span id="sessionClock">0:00</span><small class="sr-only" id="sessionClockLabel">Not started</small></div>
-        </div>
+        <svg class="workout-progress" aria-label="Sets done" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><path id="sessionProgress" pathLength="100" /></svg>
+        <span class="sr-only" id="sessionSets">0/0 sets</span>
       </header>
       <div class="session-scroll" id="sessionList"></div>
     </div>
@@ -1516,10 +1524,25 @@ export function initSession() {
     <p class="sr-only" id="restAnnounce" aria-live="polite"></p>
     <footer class="session-footer"><button type="button" class="btn btn-primary btn-lg" id="sessionMain">Start workout</button><button type="button" class="btn btn-ghost btn-sm" id="sessionCancel">Cancel workout</button></footer></div>`);
 
+  // Supply the workout overlay with masks from the same stroke icons used by Plan.
+  const sheets = $('sheetRoot');
+  for (const [name,icon] of Object.entries({overview:icons.label,gear:icons.dumbbell,variants:icons.copy})) {
+    const svg = String(icon).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ');
+    sheets.style.setProperty('--workout-' + name, 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+  }
+
   const dock = root.querySelector('.session-dock');
   new ResizeObserver(() => {
     root.style.setProperty('--session-dock-height', dock.offsetHeight + 'px');
   }).observe(dock);
+  const header = root.querySelector('.session-top');
+  new ResizeObserver(() => {
+    const width = header.clientWidth;
+    const height = header.clientHeight;
+    if (width > 44 && height >= 22) $('sessionProgress').setAttribute('d',
+      `M 1.5 ${height - 22} a 20.5 20.5 0 0 0 20.5 20.5 H ${width - 22} a 20.5 20.5 0 0 0 20.5 -20.5`);
+  }).observe(header);
+
   $('sessionEditPlan').onclick = () => {
     if (!s?.started || s.quick) return;
     const name = s.day;
