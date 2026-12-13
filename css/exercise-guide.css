@@ -228,12 +228,15 @@ ol.exercise-guide-instructions li::before {
   .exercise-guide-photo img,.exercise-guide-track img) {
   filter: grayscale(1) brightness(.95);
 }
-html:root body .exercise-guide-button:has(.exercise-guide-thumb:not([hidden])) {
+html:root body .exercise-guide-button:has(.guide-cutout, .exercise-guide-thumb[data-cutout="fallback"], .exercise-guide-thumb:not([data-guide-source],[hidden])) {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
 }
-.exercise-guide-button:has(.exercise-guide-thumb:not([hidden])) .icon { visibility: hidden; }
+.exercise-guide-button:has(.guide-cutout, .exercise-guide-thumb[data-cutout="fallback"], .exercise-guide-thumb:not([data-guide-source],[hidden])) .icon {
+  visibility: hidden;
+}
+.exercise-guide-button > .guide-cutout { position: absolute; inset: 0; width: 100%; height: 100%; }
 html:root body .exercise-guide-sheet .exercise-guide-images .exercise-guide-photo { background: transparent; }
 .exercise-guide-sheet .exercise-guide-images { max-width: 290px; margin: 8px auto 16px; gap: 12px; padding: 0; }
 .exercise-guide-sheet .exercise-guide-photo img { max-height: 21dvh; }
@@ -258,13 +261,15 @@ html:root body .exercise-guide-sheet .exercise-guide-images .exercise-guide-phot
 }
 
 
-/* Keep the original lazy image for accessibility, offline cache and fallback. */
-:root body :is(.guide-sheet,.exercise-guide-sheet,.exercise-guide-viewer) img[data-cutout] {
+/* Keep the lazy source in layout until its transparent artwork is ready. */
+html:root body img[data-guide-source]:not([data-cutout="fallback"]) {
+  opacity: 0;
+  pointer-events: none;
+}
+html:root body img[data-guide-source][data-cutout="ready"] {
   position: absolute;
   width: 1px;
   height: 1px;
-  opacity: 0;
-  pointer-events: none;
 }
 .guide-cutout {
   display: block;
@@ -273,13 +278,13 @@ html:root body .exercise-guide-sheet .exercise-guide-images .exercise-guide-phot
   object-fit: contain;
   pointer-events: none;
 }
-.guide-list-thumb + .guide-cutout { width: 38px; height: 38px; flex: none; }
+.guide-list-thumb + .guide-cutout { width: 44px; height: 44px; flex: none; }
 .exercise-guide-sheet .exercise-guide-images {
   position: relative;
-  background: radial-gradient(ellipse at center, color-mix(in srgb,var(--accent) 8%, transparent), transparent 75%);
+  background: transparent;
   margin: 8px auto 10px;
-  max-width: 316px;
-  gap: 18px;
+  max-width: 390px;
+  gap: 8px;
   padding: 0;
   border-radius: 16px;
 }
@@ -290,7 +295,7 @@ html:root body .exercise-guide-sheet .exercise-guide-images .exercise-guide-phot
   justify-content: center;
 }
 .exercise-guide-sheet .exercise-guide-photo :is(img,canvas) {
-  max-height: clamp(104px, 17dvh, 142px);
+  max-height: clamp(115px, 24dvh, 180px);
 }
 .exercise-guide-images .exercise-guide-caption {
   font-size: 13px;
@@ -344,10 +349,6 @@ html:root body .exercise-guide-sheet .exercise-guide-images .exercise-guide-phot
 .exercise-guide-photo-controls { gap: 20px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .exercise-guide-photo-controls button:disabled { opacity: .35; }
 [data-guide-frame] .exercise-guide-media-error { color: inherit; white-space: normal; font-size: 13px; }
-@media (prefers-reduced-motion: no-preference) {
-  .exercise-guide-images canvas, .guide-visual[data-photo-ready] canvas { animation: guideReveal .16s ease-out; }
-  @keyframes guideReveal { from { opacity: .2; } }
-}
 .exercise-guide-content .exercise-guide-link .row-main :is(b,small) {
   white-space: normal;
   overflow: visible;

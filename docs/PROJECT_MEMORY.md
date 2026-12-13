@@ -1497,3 +1497,8 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 - Meal reminders are opt-in. The app checks unlogged breakfast, lunch and dinner during local time windows while open. It uses a browser notification when permission and a worker are available, with an in-app fallback. Calories use the selected goal and a time-of-day allowance. A small overage stays in the goal range.
 - Apply 20261213190000_friend_privacy.sql to the separate Preview database before publishing. Private usernames are excluded from stranger lookup. Leaderboard scores are limited to accepted friends who join, and sharing the latest weigh-in requires fresh consent because older clients enabled the legacy flag automatically. Existing profile visibility choices remain in place.
 - Lint, 71 unit tests, the 46-case Chrome suite, final focused setup/privacy/reminder checks and three phone update or offline guide checks passed. The privacy migration passed isolated PostgreSQL checks with synthetic users. The Supabase CLI has no authenticated Preview session here. Live database validation, deployment, and physical phones remain pending.
+
+## Guide artwork and Preview privacy rollout · 2026-12-13
+
+- Local guide images stay invisible while the canvas removes the paper background. A keyed redraw restores finished artwork from the same image instead of flashing the source. Thumbnails keep their full subject and use the drawing bounds. The setup preview uses a larger full-resolution pose, while paired guide frames retain their original framing.
+- Applied 20261213190000_friend_privacy.sql as a transaction to the separate Preview Supabase project and recorded it in its migration history. The production database was outside this rollout.

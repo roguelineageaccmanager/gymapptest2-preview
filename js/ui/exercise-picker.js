@@ -136,8 +136,8 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     straps = defaults.attachment === 'liftingstraps' || defaults.straps === true;
   }
   select(entry, item.attachment);
-  const preview = (value, attachment) =>
-    setupArtwork('exercise', value.name, attachment);
+  const preview = (value, attachment, detail = false) =>
+    setupArtwork('exercise', value.name, attachment, {detail});
   const versionBody = () => html`<div class="setup-variants" aria-label="Exercise variants">${versions.map((value, i) => {
     const family = exerciseFamily(value.name);
     return html`<button type="button" class="setup-variant" data-setup-version="${i}">${preview(value)}
@@ -147,7 +147,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     const handles = handleOptions();
     const visible = expandedAttachments || !handles.length ? handles : handles.slice(0, 3);
     if (!expandedAttachments && attachment && !visible.includes(attachment)) visible[2] = attachment;
-    return html`<div class="setup-preview" data-setup-picture>${preview(entry, attachment)}</div>
+    return html`<div class="setup-preview" data-setup-picture>${preview(entry, attachment, true)}</div>
     ${handles.length ? html`<fieldset class="setup-attachments"><legend>Attachment</legend><div class="setup-attachment-grid">
       ${visible.map(id => html`<label class="setup-attachment"><input type="radio" name="setup-attachment" value="${id}" ${id === attachment ? 'checked' : ''}>
         ${setupArtwork('attachment', id)}<span>${ATTACHMENTS[id]}</span></label>`)}</div>
@@ -206,7 +206,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       });
       on(content, 'change', '[name="setup-attachment"]', (_, input) => {
         attachment = input.value;
-        render(content.querySelector('[data-setup-picture]'), preview(entry, attachment));
+        render(content.querySelector('[data-setup-picture]'), preview(entry, attachment, true));
         actions();
       });
       on(content, 'change', '[name="setup-grip"]', (_, input) => { grip = input.value; });

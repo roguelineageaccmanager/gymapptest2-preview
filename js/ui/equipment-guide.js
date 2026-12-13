@@ -1,4 +1,4 @@
-import { wireGuideArt } from './exercise-guide.js';
+import { localGuideSource, wireGuideArt } from './exercise-guide.js';
 import { html, replaceContent } from '../core/dom.js';
 import { EQUIPMENT_GUIDE_CATEGORIES, getEquipmentExercises, getEquipmentGuide, searchEquipmentGuide } from '../domain/equipment-guide-data.js';
 import { guideMuscleLabel } from '../domain/exercise-guide-data.js';
@@ -37,7 +37,7 @@ function illustration(record, integrations, detail = false) {
   const photo = guidePhoto(record, integrations.getGuideMedia, detail);
   return html`<span class="guide-visual" data-guide-visual data-shape="${record.shape}">
     <span class="guide-drawing" aria-hidden="true"><i></i><i></i><i></i></span>
-    ${photo ? html`<img src="${photo.url}" alt="${detail ? photo.alt : ''}" decoding="async" loading="${detail ? 'eager' : 'lazy'}">` : ''}
+    ${photo ? html`<img${localGuideSource(photo.url)} src="${photo.url}" alt="${detail ? photo.alt : ''}" decoding="async" loading="${detail ? 'eager' : 'lazy'}">` : ''}
   </span>`;
 }
 
@@ -77,7 +77,7 @@ function exerciseRow(item, canOpen, integrations) {
   const muscle = guide?.primaryMuscles?.map(guideMuscleLabel).join(', ');
   return html`<li>${canOpen
     ? html`<button type="button" class="row-btn guide-exercise" data-guide-exercise="${item.id}" aria-label="${item.name}">
-        ${photo ? html`<img class="guide-list-thumb" src="${photo.url}" alt="" loading="lazy" decoding="async" width="54" height="54">` : ''}
+        ${photo ? html`<img class="guide-list-thumb"${localGuideSource(photo.url)} src="${photo.url}" alt="" loading="lazy" decoding="async" width="54" height="54">` : ''}
         <span class="guide-list-copy">${item.name}${muscle ? html`<small>${muscle}</small>` : ''}</span>${icons.chevron}</button>`
     : html`<span class="guide-exercise-name">${item.name}</span>`}</li>`;
 }

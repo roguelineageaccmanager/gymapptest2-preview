@@ -719,8 +719,23 @@ test('single-arm pulldown preview follows its attachment and keeps straps separa
   await page.locator('[data-quick-pick]').first().click();
   await page.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
   const setup = page.locator('.exercise-setup-sheet');
-  await setup.getByRole('radio',{name:'D-handle',exact:true}).check();
-  await expect(setup.locator('[data-setup-picture] img')).toHaveAttribute('src', /pulldown-one--handle-t\.webp/);
+  let releaseImage;
+  const imageReady = new Promise(resolve => { releaseImage = resolve; });
+  await page.route('**/pulldown-one--handle-1.webp', async route => { await imageReady; await route.continue(); });
+  const image = setup.locator('[data-setup-picture] img');
+  const artwork = setup.locator('[data-setup-picture] canvas');
+  try {
+    await setup.getByRole('radio',{name:'D-handle',exact:true}).check();
+    await expect(image).toHaveAttribute('src', /pulldown-one--handle-1\.webp/);
+    await expect(image).toHaveCSS('opacity','0');
+    await expect(artwork).toHaveCount(0);
+  } finally { releaseImage(); }
+  await expect(artwork).toBeVisible();
+  expect((await artwork.boundingBox()).width).toBeGreaterThan(108);
+  await expect(image).toHaveCSS('opacity','0');
+  await setup.getByRole('button',{name:'More attachments'}).click();
+  await expect(artwork).toBeVisible();
+  await setup.getByRole('button',{name:'Show fewer attachments'}).click();
   await setup.getByLabel('Use lifting straps').check();
   await setup.getByRole('button',{name:'Back',exact:true}).click();
   await expect(setup.getByRole('heading',{name:'Choose a variant'})).toBeVisible();

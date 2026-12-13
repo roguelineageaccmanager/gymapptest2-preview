@@ -13,16 +13,44 @@ import { openSheet } from './sheet.js';
 let getGuideMedia, attachmentsFor;
 let openEquipmentGuide;
 let serial = 0;
-let thumbnailsWired = false;
-function wireThumbnails() {
-  if (thumbnailsWired) return;
-  thumbnailsWired = true;
+const sourceSelector = 'img[data-guide-source]';
+const processed = new WeakMap();
+let artworkWired = false;
+function wireArtwork() {
+  if (artworkWired) return;
+  artworkWired = true;
+  document.addEventListener('load', event => {
+    if (event.target.matches?.(sourceSelector)) cutout(event.target);
+  }, true);
   document.addEventListener('error', event => {
     if (event.target.matches?.('.exercise-guide-thumb, [data-setup-art]')) event.target.hidden = true;
   }, true);
-  document.addEventListener('load', event => {
-    if (event.target.matches?.('[data-setup-art]')) cutout(event.target);
-  }, true);
+  // A keyed rerender can remove the generated canvas without reloading the image.
+  // Restore it before paint, including for images already in the browser cache.
+  new MutationObserver(records => {
+    const images = new Set();
+    for (const record of records) {
+      if (record.type === 'attributes') {
+        if (record.target.matches(sourceSelector) && !record.target.dataset.cutout) images.add(record.target);
+        continue;
+      }
+      for (const node of record.addedNodes) {
+        if (node.nodeType !== 1) continue;
+        if (node.matches(sourceSelector)) images.add(node);
+        else if (!node.matches('canvas')) node.querySelectorAll(sourceSelector).forEach(img => images.add(img));
+      }
+      if ([...record.removedNodes].some(node => node.matches?.('.guide-cutout'))) {
+        const img = record.target.querySelector(':scope > ' + sourceSelector);
+        if (img) images.add(img);
+      }
+    }
+    images.forEach(cutout);
+  }).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['src','data-cutout']});
+}
+export function localGuideSource(src) {
+  if (!src?.startsWith(location.origin + '/') || !new URL(src).pathname.includes('/assets/guide/')) return '';
+  wireArtwork();
+  return raw(' data-guide-source');
 }
 const info = raw('<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>');
 
@@ -51,25 +79,23 @@ function readMedia(key,attachment) {
   catch { return {}; }
 }
 
-export function setupArtwork(kind, key, attachment) {
+export function setupArtwork(kind, key, attachment, { detail = false } = {}) {
   const guide = kind === 'exercise' && getExerciseGuide(key);
   const id = guide ? guide.mediaKey : key;
   const showAttachmentOnly = kind === 'exercise' && attachment && !attachmentsFor?.(id).includes(attachment);
   const art = showAttachmentOnly ? getGuideMedia?.('attachment', attachment) : getGuideMedia?.(kind, id, attachment);
-  const src = sourceUrl(art?.thumbnail);
-  wireThumbnails();
+  const src = sourceUrl((detail && art?.images?.[0]) || art?.thumbnail);
   return html`<span class="setup-art" data-key="art-${kind}-${id}-${attachment || 'standard'}" aria-hidden="true">${icons.dumbbell}${src
-    ? html`<img data-setup-art src="${src}" alt="" loading="lazy" decoding="async">` : ''}</span>`;
+    ? html`<img data-setup-art${localGuideSource(src)} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
 }
 
 export function exerciseGuideButton(exercise, { thumbnail = false } = {}) {
   const name = typeof exercise === 'string' ? exercise : exercise.name;
   const guide = thumbnail && getGuideMedia ? getExerciseGuide(name) : null;
   const thumb = guide && sourceUrl(readMedia(guide.mediaKey,attachmentsFor?.(guide.mediaKey).includes(exercise.attachment) ? exercise.attachment : undefined).thumbnail);
-  if (thumb) wireThumbnails();
   return html`<button type="button" class="icon-btn exercise-guide-button" data-exercise-guide="${name}"
     aria-label="Exercise guide for ${exerciseDisplayName(name)}" aria-haspopup="dialog" title="Exercise guide">
-    ${info}${thumb ? html`<img class="exercise-guide-thumb" src="${thumb}" alt="" width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
+    ${info}${thumb ? html`<img class="exercise-guide-thumb"${localGuideSource(thumb)} src="${thumb}" alt="" width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
   </button>`;
 }
 
@@ -93,7 +119,7 @@ function positionLabel(index, length) {
 }
 
 function exercisePhoto(image, label) {
-  return html`<img src="${image.src}" alt="${image.alt || label}" width="360" height="300"
+  return html`<img${localGuideSource(image.src)} src="${image.src}" alt="${image.alt || label}" width="360" height="300"
     decoding="async" loading="lazy" referrerpolicy="no-referrer">
     <span class="exercise-guide-media-error" hidden>Image unavailable</span>`;
 }
@@ -101,20 +127,31 @@ function exercisePhoto(image, label) {
 // Remove the matte only after the browser has loaded a local guide image.
 // Connected regions distinguish the pale grey paper from enclosed white skin.
 function cutout(img) {
-  if (!img.isConnected || !img.naturalWidth || img.dataset.cutout ||
-      !img.src.startsWith(location.origin + '/') || !img.src.includes('/assets/guide/')) return;
+  if (!img.isConnected || !img.complete || !img.naturalWidth || !img.matches(sourceSelector)) return;
+  const src = img.currentSrc || img.src;
+  const saved = processed.get(img);
+  if (saved?.src === src) {
+    if (saved.output && saved.output.previousElementSibling !== img) img.after(saved.output);
+    if (img.dataset.cutout !== saved.state) img.dataset.cutout = saved.state;
+    return;
+  }
+  saved?.output?.remove();
+  const fallback = () => {
+    processed.set(img, {src, state:'fallback'});
+    img.dataset.cutout = 'fallback';
+  };
   const w = img.naturalWidth, h = img.naturalHeight;
-  if (w !== h || w > 480) return;
+  if (w !== h || w > 480) { fallback(); return; }
   const layer = document.createElement('canvas');
   layer.width = w;
   layer.height = h;
   const ctx = layer.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) { fallback(); return; }
   let pixels;
   try {
     ctx.drawImage(img,0,0);
     pixels = ctx.getImageData(0,0,w,h);
-  } catch { return; } // Restricted canvas access leaves the ordinary image intact.
+  } catch { fallback(); return; }
   const data = pixels.data, count = w*h;
   const seen = new Uint8Array(count), region = new Uint32Array(count);
   let length;
@@ -144,8 +181,9 @@ function cutout(img) {
   }
   // Lighten only exposed ink on dark surfaces. Keep internal anatomy lines
   // dark and retain the original shading instead of outlining with a blur.
-  const text = getComputedStyle(img.closest('.sheet')).color.match(/\d+/g);
+  const text = getComputedStyle(img.closest('.sheet') || img.parentElement).color.match(/\d+/g);
   const dark = text && Number(text[1]) > 145;
+  let left = w, top = h, right = 0, bottom = 0;
   for (let i = 0; i < count; i++) {
     const p = i*4;
     if (!data[p+3]) continue;
@@ -153,6 +191,11 @@ function cutout(img) {
       (i >= w && !data[p-4*w+3]) || (i < count-w && !data[p+4*w+3]);
     const v = data[p];
     if (exposed && v > 140) data[p+3] = 255 - (v-140)*2;
+    if (data[p+3] >= 100) {
+      const x = i % w, y = Math.floor(i / w);
+      left = Math.min(left,x); right = Math.max(right,x);
+      top = Math.min(top,y); bottom = Math.max(bottom,y);
+    }
     if (!dark) continue;
     const tone = exposed ? 185 + v*.18 : 42 + v*.71;
     data[p] = tone - 7;
@@ -163,30 +206,35 @@ function cutout(img) {
   // A single bilinear reduction can lose an entire thin cable. Pre-filter
   // small drawings at display density and keep the full source for zoom.
   let output = layer;
-  const target = img.matches('.guide-list-thumb') ? 38 :
-    img.closest('.guide-tile') ? 90 : img.closest('.exercise-guide-photo') ? 142 : w;
-  const size = Math.ceil(target * window.devicePixelRatio);
-  if (size < w) {
+  const target = img.matches('.guide-list-thumb, .exercise-guide-thumb') ? 48 :
+    img.closest('.guide-tile') ? 96 : img.closest('.exercise-guide-photo') ? 180 : w;
+  const thumbnail = img.matches('[data-setup-art], .exercise-guide-thumb, .guide-list-thumb');
+  const inkSize = Math.max(right - left + 1, bottom - top + 1);
+  // Keep the whole drawing, including handles and cables. Keep the guide's
+  // paired start/finish frames at their original scale.
+  const crop = thumbnail && inkSize > 0 ? Math.min(w, Math.max(w * .55, inkSize + w * .09)) : w;
+  const x = Math.max(0, Math.min(w - crop, (left + right + 1 - crop) / 2));
+  const y = Math.max(0, Math.min(h - crop, (top + bottom + 1 - crop) / 2));
+  const size = Math.min(w, Math.ceil(target * window.devicePixelRatio));
+  if (size < w || crop < w) {
     const small = document.createElement('canvas');
     small.width = small.height = size;
     const brush = small.getContext('2d');
     if (brush) {
       brush.imageSmoothingQuality = 'high';
-      brush.drawImage(layer,0,0,size,size);
+      brush.drawImage(layer,x,y,crop,crop,0,0,size,size);
       output = small;
     }
   }
   output.setAttribute('aria-hidden','true');
   output.className = 'guide-cutout';
-  img.dataset.cutout = 'ready';
+  processed.set(img, {src, state:'ready', output});
   img.after(output);
+  img.dataset.cutout = 'ready';
 }
 
 export function wireGuideArt(root) {
-  root.addEventListener('load', event => {
-    if (event.target.matches?.('img')) cutout(event.target);
-  }, true);
-  root.querySelectorAll('img').forEach(cutout);
+  root.querySelectorAll(sourceSelector).forEach(cutout);
 }
 
 function bindMediaErrors(root) {
@@ -267,7 +315,7 @@ function photoViewer(images, name, first) {
 
 function linkArt(kind, id) {
   const src = sourceUrl(getGuideMedia?.(kind,id)?.thumbnail);
-  return src ? html`<img class="guide-list-thumb" src="${src}" width="48" height="48" alt="" loading="lazy" decoding="async">` : '';
+  return src ? html`<img class="guide-list-thumb"${localGuideSource(src)} src="${src}" width="48" height="48" alt="" loading="lazy" decoding="async">` : '';
 }
 
 function muscleLine(label, values) {

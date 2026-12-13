@@ -5123,7 +5123,7 @@ html:root .schedule-type-sheet .choice-option[aria-selected="false"] {
 .setup-variants { display: grid; gap: 6px; }
 .setup-variant {
   display: grid;
-  grid-template-columns: 66px minmax(0, 1fr) 16px;
+  grid-template-columns: 82px minmax(0, 1fr) 16px;
   align-items: center;
   gap: 10px;
   padding: 4px 8px 4px 3px;
@@ -5136,11 +5136,12 @@ html:root .schedule-type-sheet .choice-option[aria-selected="false"] {
 .setup-variant small { display: block; color: var(--muted); font-size: 12px; }
 .setup-art { display: grid; place-items: center; isolation: isolate; position: relative; aspect-ratio: 1; }
 .setup-art > .icon { position: absolute; z-index: -1; color: var(--muted); }
+.setup-art:has(.guide-cutout, img[data-cutout="fallback"]) > .icon { visibility: hidden; }
 .setup-art img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
 .setup-art img[hidden], .setup-art img[data-cutout="ready"] { display: none; }
 .setup-art .guide-cutout { display: block; width: 100%; height: auto; }
-.setup-preview { display: grid; place-items: center; min-height: 88px; }
-.setup-preview .setup-art { width: 88px; aspect-ratio: 1; }
+.setup-preview { display: grid; place-items: center; margin: 0 0 4px; }
+.setup-preview .setup-art { width: clamp(110px, 22dvh, 154px); }
 .setup-more { min-height: 40px; margin-top: 2px; padding-inline: 0; font-size: 13px; }
 .setup-attachments { margin: 8px 0 12px; padding: 0; border: 0; }
 .setup-attachments legend { margin-bottom: 6px; color: var(--text); font-weight: 650; }
@@ -5159,7 +5160,7 @@ html:root .schedule-type-sheet .choice-option[aria-selected="false"] {
   font-size: 12px;
 }
 .setup-attachment input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.setup-attachment:has(input:checked) { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink)); }
+.setup-attachment:has(input:checked) { background: color-mix(in srgb, var(--selected-bg, var(--accent)) 16%, transparent); border-color: var(--accent-text, var(--accent)); }
 .setup-attachment:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .setup-attachment .setup-art { width: 40px; height: 40px; }
 .setup-straps { min-height: 44px; margin-top: 4px; }
