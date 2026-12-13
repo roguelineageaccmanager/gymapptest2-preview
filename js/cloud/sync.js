@@ -77,6 +77,10 @@ export function initAccount() {
   });
   listen('gym:settings-changed', () => queue('settings'));
   listen('gym:day-changed', () => queue('scores'));
+  // A second phone can stay online throughout a remote edit. Only fetch the
+  // revision while visible, then use the normal guarded merge for changes.
+  setInterval(checkPlanRevision, 10000);
+  document.addEventListener('visibilitychange', checkPlanRevision);
   window.addEventListener('online', () => { if (account.user && account.ready) syncAll(); });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && account.user && account.ready && Date.now() - lastSyncAttempt > 5 * 60 * 1000) syncAll();
@@ -88,8 +92,24 @@ export function initAccount() {
 // not write what it read back onto the phone.
 let generation = 0;
 let fullSync = null, lastSyncAttempt = 0;
+let planRevision, probingPlan = false;
+async function checkPlanRevision() {
+  if (document.hidden || !navigator.onLine || !account.ready || !account.user ||
+      probingPlan || fullSync || running.plan || timers.plan) return;
+  const uid = account.user.id, started = generation;
+  probingPlan = true;
+  try {
+    const { data, error } = await supabase.from('workout_plans').select('updated_at').eq('user_id',uid).maybeSingle();
+    if (error || started !== generation || uid !== account.user?.id || !account.ready ||
+        running.plan || timers.plan || fullSync || !data || data.updated_at === planRevision) return;
+    await run('settings');
+    if (started === generation && uid === account.user?.id && !timers.plan) await run('plan');
+  } catch { /* Retry a transient read failure on the next visible interval. */ }
+  finally { probingPlan = false; }
+}
 function retire() {
   generation++;
+  planRevision = undefined;
   fullSync = null;
   lastSyncAttempt = 0;
   Object.keys(timers).forEach((k) => { clearTimeout(timers[k]?.id); timers[k] = null; });
@@ -515,13 +535,15 @@ const SYNC = {
       const done = r.data && same(r.data.plan, merged);
       const upload = outgoingLoss && hasPlanLoss(outgoingLoss)
         ? { ...merged, _lossApproval: { base_updated_at: r.data.updated_at, losses: outgoingLoss } } : merged;
-      const wrote = done || await casWrite('workout_plans', uid, r.data?.updated_at ?? null, { user_id: uid, plan: upload, updated_at: new Date().toISOString() });
+      const writeRevision = new Date().toISOString();
+      const wrote = done || await casWrite('workout_plans', uid, r.data?.updated_at ?? null, { user_id: uid, plan: upload, updated_at: writeRevision });
       if (stale()) return false;
       if (wrote) {
         if (editVersion === planEditVersion &&
             (!same(merged.workouts, local.workouts) || !same(merged.schedule, local.schedule) ||
              merged.restImage !== local.restImage ||
              !same(merged.scheduleHistory || {}, local.scheduleHistory || {}))) applyPlan(merged);
+        planRevision = done ? r.data.updated_at : writeRevision;
         syncedPlanVersion = editVersion;
         setPlanBase(sentHashes);
         if (intent) settlePlanRemovalIntent(intent.id);

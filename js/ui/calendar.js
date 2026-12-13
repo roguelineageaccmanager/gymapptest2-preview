@@ -9,13 +9,14 @@ import { attachmentLabel, gripLabel } from '../domain/attachments.js';
 // Calendar: every month from the first log to six months ahead, with streak.
 import { isSecondsTarget } from '../domain/measurement.js';
 import { $, html, render, on, toast } from '../core/dom.js';
-import { ymd, parseYmd, fmtLong, mondayIndex, MONTHS, DOW_LETTER, fmtDuration, fmtClock } from '../core/dates.js';
+import { ymd, fmtLong, mondayIndex, MONTHS, DOW_LETTER, fmtDuration, fmtClock } from '../core/dates.js';
 import { state, setBypass, deleteSession, restoreSession, currentStrengthStats } from '../state.js';
 import { account } from '../cloud/sync.js';
 import { sessionKey, canonicalLogDate, usesSideRows } from '../domain/logs.js';
 import { activityYears, yearActivity } from '../domain/calendar.js';
 import { categoryLabel } from '../domain/catalog.js';
-import { displaySets, workoutBadge, scheduleOn } from '../domain/plan.js';
+import { displaySets, workoutBadge } from '../domain/plan.js';
+import { plannedOn } from '../domain/workout-launch.js';
 import { openSession } from './session.js';
 import { openSheet, confirmDialog, promptDialog } from './sheet.js';
 import { icons } from './icons.js';
@@ -58,7 +59,7 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
   for (let i = 0; i < first; i++) cells.push(html`<span class="cal-cell empty" aria-hidden="true"></span>`);
   for (let d = 1; d <= days; d++) {
     const day = new Date(y, m, d), ds = ymd(day);
-    const planned = scheduleOn(state.schedule, state.scheduleHistory, ds)[mondayIndex(day.getDay())];
+    const planned = plannedOn(state, ds);
     const logs = state.logs[ds] || [];
     logs.forEach((s) => { count++; seconds += s.duration || 0; });
     const logged = logs.length > 0, bypass = !logged && !!state.bypass[ds];
@@ -206,7 +207,7 @@ function rankLine(ds) {
 const paintDayRank = sheet => sheet.querySelectorAll('[data-rank-color]').forEach(node => node.style.setProperty('--rank-color', node.dataset.rankColor));
 
 export async function openDay(ds) {
-  const planned = scheduleOn(state.schedule, state.scheduleHistory, ds)[mondayIndex(parseYmd(ds).getDay())];
+  const planned = plannedOn(state, ds);
   const logs = state.logs[ds] || [];
   const today = ymd();
   const food = foodOn(ds);

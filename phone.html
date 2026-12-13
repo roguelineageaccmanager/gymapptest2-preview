@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Gym Tracker preview (phone size)</title>
 <script src="js/theme-boot.js"></script>
 <style>
@@ -10,7 +11,8 @@
   body { display: grid; place-content: center; box-sizing: border-box; min-height: 100dvh; gap: 12px; padding-block: 10px; }
   main { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
   .preview-tools { display: flex; justify-content: flex-end; }
-  .preview-tools a { color: #d6e1eb; font: 600 14px system-ui; padding: 5px 12px; }
+  .preview-tools button { background: none; border: 0; cursor: pointer; text-decoration: underline; }
+  .preview-tools :is(a,button) { color: #d6e1eb; font: 600 14px system-ui; padding: 5px 12px; }
   iframe { width: min(390px, calc(100vw - 20px)); height: min(844px, calc(100dvh - 60px)); border: 0; border-radius: 36px; background: var(--boot-bg, #0d0e10);
     box-shadow: 0 0 0 10px #1b1d22, 0 30px 80px #000a; }
   html[data-wallpaper] iframe { background-image: linear-gradient(145deg, var(--boot-bg), var(--wallpaper-middle)); }
@@ -18,9 +20,13 @@
 </style>
 </head>
 <body>
-<nav class="preview-tools"><a href="refresh-preview.html" target="_blank" rel="noopener">Refresh preview</a><a href="?phones=2">Two phones</a></nav>
+<nav class="preview-tools"><button type="button" id="checkPreview">Check update</button><a href="refresh-preview.html" target="_blank" rel="noopener">Refresh preview</a><a href="?phones=2">Two phones</a></nav>
 <main><iframe title="Gym Tracker phone A" allow="camera; clipboard-write"></iframe></main>
 <script>
+  document.getElementById('checkPreview').onclick = () => {
+    const phone = document.querySelector('iframe').contentWindow;
+    phone.dispatchEvent(new phone.CustomEvent('gym:check-update', {detail:{manual:true}}));
+  };
   const params = new URLSearchParams(location.search);
   const recovery = document.querySelector('a[href="refresh-preview.html"]');
   recovery.search = location.search;

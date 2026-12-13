@@ -40,7 +40,8 @@ test('phone wrapper upgrades both documents and preserves the preview account an
     await expect(app.locator('#sessionMain')).toHaveText('Finish workout');
     await recovery.close();
     site.publish(build('B'));
-    await manualCheck(app);
+    await expect(page.locator('link[rel=icon]')).toHaveAttribute('href','icon-192.png');
+    await page.locator('#checkPreview').click();
     await expect.poll(() => app.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration()).waiting))).toBe(true);
     await expect(app.locator('#updateBanner')).toBeHidden();
     await app.evaluate(async () => (await import('./js/native.js')).installLatestUpdate());
