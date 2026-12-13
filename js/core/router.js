@@ -2,8 +2,7 @@
 // Every overlay (workout screen, sheet, non-home tab) pushes a "layer" onto the
 // browser history, so the phone's back gesture closes it instead of leaving the app.
 import { dismissUndo, reducedMotion } from './dom.js';
-import { cancelSectionMotion, sectionAt, sectionDragValid, dragSection, settleSection, prepareSectionVisual, switchSectionTab as selectSectionTab } from './section-tabs.js';
-export { registerSectionPreview } from './section-tabs.js';
+import { cancelSectionMotion, prepareSectionVisual, switchSectionTab as selectSectionTab } from './section-tabs.js';
 
 export const TABS = ['today', 'plan', 'stats', 'diet', 'crew'];
 const pages = {};
@@ -108,13 +107,11 @@ function playMotion(element, frames, timing) {
   return animation;
 }
 
-export function animateViewArrival(container, direction = 1) {
+export function animateViewArrival(container) {
   cancelArrival();
   if (!container?.closest('.page.active') || container.closest('.sliding-panels') || !canAnimate(container)) return;
-  // The whole view moves in together, sideways like the tab slides: no part
-  // drops from the top while another rises from the bottom.
   arrival = [playMotion(container, [
-    { transform: `translate3d(${direction * 28}px, 0, 0)`, opacity: .4 },
+    { transform: 'translateY(10px)', opacity: .4 },
     { transform: 'none', opacity: 1 },
   ], { duration: 220, easing: motionCurve })];
 }
@@ -263,7 +260,7 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
         }
       }
       slidePanels({ departed, destination: document.getElementById('page-' + name), direction, duration: 280 + 170 * (departed.length - 1), outgoingTop });
-    } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name), toIndex < 0 ? 1 : -1);
+    } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name));
   }
   if (focusWasInPage) {
     const h = document.querySelector(`#page-${name} h1`);
@@ -317,7 +314,6 @@ function setupSwipe() {
   let startX=0,startY=0,tracking=false,horizontal=false,source=null,preview=null,sourceName='',width=0,settleTimer=0;
   let samples=[]; // recent [x, time] pairs, for flick speed
   let startTarget = null;
-  let section = null;
   const ignore = 'input, textarea, select, [contenteditable], [role=slider], .no-swipe, .session, .graph, .chart-wrap, .drag-handle, [data-drag], .weight-wheel, .tour-track, video, iframe, label:has(input)';
   const modalOpen = () => document.querySelector('#sheetRoot > .sheet-backdrop:not(.closing), #session:not([hidden])');
 
@@ -336,8 +332,6 @@ function setupSwipe() {
   function cleanup() {
     clearTimeout(settleTimer);settleTimer=0;clearPreview();
     if(source){source.classList.remove('swiping-page','swipe-settling');source.style.removeProperty('transform');source.style.removeProperty('transition-duration');delete source.dataset.swipeOffset;}
-    if (section) cancelSectionMotion();
-    section = null;
     tracking=false;horizontal=false;source=null;startTarget=null;
   }
   cancelNavigationSwipe=cleanup;
@@ -393,44 +387,35 @@ function setupSwipe() {
     startY = event.touches[0].clientY;
     sourceName = current;
     startTarget = event.target;
-    section = sectionAt(startTarget, startX, startY);
-    tracking = !!section || !modalOpen() && TABS.includes(current);
+    tracking = !modalOpen() && TABS.includes(current) && !!startTarget.closest('#app') &&
+      !!document.getElementById('page-' + current)?.getClientRects().length;
     if (tracking) samples = [[startX, event.timeStamp]];
   },{passive:true});
   document.addEventListener('touchmove',event=>{
     if(!tracking)return;
     if (event.touches.length !== 1 || current !== sourceName ||
-        (section ? !sectionDragValid(section) : modalOpen())) { cleanup(); return; }
+        modalOpen()) { cleanup(); return; }
     const dx=event.touches[0].clientX-startX,dy=event.touches[0].clientY-startY;
     samples.push([event.touches[0].clientX,event.timeStamp]);while(samples.length>2&&event.timeStamp-samples[0][1]>90)samples.shift();
     if(!horizontal&&Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){cleanup();return;}
-    if(!horizontal&&Math.abs(dx)>(section ? 9 : 12)&&Math.abs(dx)>Math.abs(dy)*1.35){
+    if(!horizontal&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.35){
       if (inSideScroller(startTarget)) { cleanup(); return; }
       horizontal = true;
       cancelSlide();
-      if (!section) {
-        source = document.getElementById('page-'+current);
-        width = document.getElementById('app').getBoundingClientRect().width;
-        source.classList.add('swiping-page');
-      }
+      source = document.getElementById('page-'+current);
+      width = document.getElementById('app').getBoundingClientRect().width;
+      source.classList.add('swiping-page');
     }
     if(horizontal){
       event.preventDefault();
-      if (section) dragSection(section, dx);
-      else prepare(dx);
+      prepare(dx);
     }
   },{passive:false});
   const settleTouch = (event, cancelled = false) => {
     if (!tracking || !horizontal) { if (!settleTimer) cleanup(); return; }
     const x = event.changedTouches[0]?.clientX ?? startX;
     const dx = x - startX;
-    if (!section) { if (cancelled) cleanup(); else settle(dx); return; }
-    const sample = samples.find(([,time]) => event.timeStamp - time <= 100);
-    const speed = sample && event.timeStamp > sample[1] ? (x - sample[0]) / (event.timeStamp - sample[1]) : 0;
-    const group = section;
-    section = null; // The section controller now owns the settling animation.
-    cleanup();
-    settleSection(group, dx, speed, cancelled);
+    if (cancelled) cleanup(); else settle(dx);
   };
   document.addEventListener('touchend', settleTouch, {passive:true});
   document.addEventListener('touchcancel', event => settleTouch(event, true), {passive:true});

@@ -432,8 +432,9 @@ test('opacity, custom ink, navigation and device preferences survive rerender an
   await expect(panel).toHaveCSS('outline-width','1px');
   await expect(page.locator('html')).not.toHaveAttribute('data-clear-badges','');
   await expect(page.locator('html')).not.toHaveAttribute('data-full-visual-effects','');
-  await expect(page.locator('.nav-btn.active')).toHaveCSS('background-color','rgb(0, 0, 0)');
-  await expect(page.locator('.nav-btn.active')).toHaveCSS('color','rgb(255, 255, 255)');
+  expect(await page.locator('.nav-btn.active').evaluate(button =>
+    getComputedStyle(button, '::before').backgroundColor)).toBe('rgb(0, 0, 0)');
+  await expect(page.locator('.nav-btn.active > .icon')).toHaveCSS('color','rgb(255, 255, 255)');
   await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
   await page.evaluate(async()=>{
@@ -690,12 +691,9 @@ for (const clearBackgrounds of [true,false]) test('current set follows taps, ski
   }
   await expect(card).toHaveClass(/complete/);
   await expect(card.locator('.ex-count .icon')).toBeVisible();
-  if (clearBackgrounds) {
-    await expect(card).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
-    await expect(card).toHaveCSS('background-image','none');
-  } else {
-    expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).not.toBe(before);
-  }
+  await expect(card).toHaveCSS('outline-width','1px');
+  await expect(card).toHaveCSS('background-image','none');
+  expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).not.toBe(before);
   await expect(page.locator('.ex-card').last().locator('[aria-current=step]')).toHaveCount(1);
   await expect(page.locator('#restEx')).toContainText('Leg Press');
   expect(await card.evaluate(exercise => {

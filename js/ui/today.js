@@ -2,7 +2,7 @@ import { streakBadge } from './streak.js';
 import { bodyLoadMode } from '../domain/exercise-logging.js';
 // Today: this week, today's workout and what is coming up.
 import { $, html, render, on } from '../core/dom.js';
-import { ymd, fmtLong, fmtShort, mondayIndex, addDays, startOfWeek, DOW, MONTHS, fmtClock, relativeDay } from '../core/dates.js';
+import { ymd, fmtLong, fmtShort, mondayIndex, addDays, startOfWeek, DOW, MONTHS, fmtClock } from '../core/dates.js';
 import { animateAddedRows, go, refresh } from '../core/router.js';
 import { state, restImage } from '../state.js';
 import { workoutSummary, workoutBadge, displaySets, estimateMinutes, deloadWorkout } from '../domain/plan.js';
@@ -19,13 +19,13 @@ import { listen, emit } from '../core/store.js';
 import { addTodayWater, todayFuel, showDietSection, eveningReminder, setEveningReminder, syncEveningReminder } from './diet.js';
 import { rotationOn } from './rotation.js';
 import { dayUnset, missingAttachments } from './plan-attention.js';
+import { freestyleOn } from '../domain/week-plan.js';
 import { lastPerformance, missingPick, plannedOn, yesterdayChoice } from '../domain/workout-launch.js';
 import { openSheet } from './sheet.js';
 
 // Coming up starts with one week; each "Show more days" doubles it (7 → 14 → 28 → 56).
 const UPCOMING_START = 7, UPCOMING_MAX = 56;
 let upcomingDays = UPCOMING_START;
-const DAY_MS = 86400000;
 const plural = (n, one, many = one + 's') => n + ' ' + (n === 1 ? one : many);
 
 function loggedOn(date, day) {
@@ -36,7 +36,7 @@ function loggedOn(date, day) {
 function dayStatus(date, planned, today) {
   const done = loggedOn(date), bypass = !!state.bypass[date];
   const missed = !!planned && Object.keys(state.scheduleHistory || {}).some(start => start !== '0000-00-00' && start <= date) && !done && !bypass && date < today;
-  const label = done ? 'completed' : missed ? 'missed ' + planned : planned || 'rest day';
+  const label = done ? 'completed' : missed ? 'missed ' + planned : planned || (freestyleOn(state.settings.weekPlan) ? 'no workout scheduled' : 'rest day');
   const cls = ['week-day', planned ? 'planned' : 'rest', done ? 'done' : '', missed ? 'missed' : '', bypass ? 'bypass' : '', date === today ? 'today' : ''].filter(Boolean).join(' ');
   return { done, cls, label };
 }
@@ -155,35 +155,16 @@ function doneHero(today, logs, session, name) {
     </div></section>`;
 }
 
-const REST_TIPS = [
-  'Aim for 7 to 9 hours of sleep tonight. Muscles rebuild while you rest.',
-  'A 20 to 30 minute easy walk keeps blood moving to tired muscles.',
-  'Spread protein over your meals today to help recovery.',
-  'Drink water steadily through the day, not all at once.',
-  'Ten minutes of light stretching or mobility work loosens stiff joints.',
-  'Easy movement beats sitting still. Keep it light and enjoyable.',
-  'Sore today? That is normal. Gentle movement helps more than total rest.',
-];
-
-/** The next planned workout after today, within a week: { date, name } or null. */
-function nextWorkout() {
-  for (let i = 1; i <= 7; i++) {
-    const d = addDays(new Date(), i), name = plannedOn(state, ymd(d));
-    if (name) return { date: ymd(d), d, name };
-  }
-  return null;
-}
-
 const usable = name => !!state.workouts[name]?.length && !missingAttachments(name).length;
 const savedNames = () => Object.keys(state.workouts).filter(usable);
 
-function alternatives(repair = '') {
+function alternatives(repair = '', { freestyle = false } = {}) {
   const saved = savedNames().length, repeat = !saved && lastPerformance(state);
   return html`<div class="launch-actions">
     ${saved ? html`<button type="button" class="btn btn-primary" data-log-any>Choose workout</button>` :
       repeat ? html`<button type="button" class="btn btn-primary" data-repeat>Repeat last · ${repeat.name}</button>` : ''}
     <button type="button" class="btn ${saved || repeat ? 'btn-soft' : 'btn-primary'}" data-empty>Start empty workout</button>
-    ${repair || (!saved && !repeat) ? html`<button type="button" class="btn btn-soft" data-repair="${repair}">${repair ? 'Fix ' + repair + ' in Plan' : 'Set up my plan'}</button>` : ''}
+    ${repair || (!freestyle && !saved && !repeat) ? html`<button type="button" class="btn btn-soft" data-repair="${repair}">${repair ? 'Fix ' + repair + ' in Plan' : 'Set up my plan'}</button>` : ''}
   </div>`;
 }
 
@@ -232,7 +213,7 @@ async function chooseWorkout(trigger) {
   }
   if (!options.length) return launch('empty');
   const fingerprint = performance => JSON.stringify([state.workouts, state.settings.rotation,
-    plannedOn(state,date), yesterdayChoice(state,date), performance]);
+    state.settings.weekPlan, plannedOn(state,date), yesterdayChoice(state,date), performance]);
   const before = fingerprint(repeat);
   choosing = true;
   trigger.focus({preventScroll:true});
@@ -252,17 +233,10 @@ async function chooseWorkout(trigger) {
 }
 
 function restHero() {
-  const today = ymd();
-  const dayOfYear = Math.floor((new Date(today + 'T12:00:00') - new Date(today.slice(0, 4) + '-01-01T12:00:00')) / DAY_MS);
-  const tip = REST_TIPS[dayOfYear % REST_TIPS.length];
-  const next = nextWorkout();
-  const list = next ? state.workouts[next.name] || [] : [];
   return html`<section class="card hero-card rest" data-key="hero">
     <img class="rest-img" src="${restImage()}" alt="Rest day">
     <div class="rest-footer"><h2>Rest day</h2>
-    ${alternatives()}</div>
-    <div class="rest-extra"><p class="rest-tip"><b>Recovery tip</b>${tip}</p>
-      <p class="rest-next">${next ? html`<b>${relativeDay(next.d) === 'Tomorrow' ? 'Tomorrow' : 'Next · ' + relativeDay(next.d)}</b><span>${next.name}${list.length ? ' · ' + workoutSummary(list) : ''}</span>` : html`<b>Next</b><span>Nothing planned this week</span>`}</p></div></section>`;
+    ${alternatives()}</div></section>`;
 }
 
 function hero() {
@@ -277,6 +251,9 @@ function hero() {
   }
   const session = logs.filter(workout => workout.day === name).at(-1) || logs.at(-1);
   if (session) return doneHero(today, logs, session, name);
+  if (freestyleOn(state.settings.weekPlan)) return html`<section class="card hero-card onboarding" data-key="hero">
+    <p class="eyebrow">Freestyle</p><h2>Ready to train?</h2>
+    ${alternatives('', {freestyle:true})}</section>`;
   if (!name && !dayUnset(mondayIndex(new Date().getDay()))) return restHero();
   if (!name || !usable(name)) {
     const missing = name ? missingAttachments(name) : [];
@@ -311,7 +288,7 @@ function eveningCheck() {
   if (now.getHours() * 60 + now.getMinutes() < h * 60 + m) return '';
   const f = todayFuel(), waterLeft = f.tracksWater ? Math.max(0, f.waterGoal - f.water) : 0, open = f.checklistOpen;
   if (!waterLeft && !open.length) return '';
-  return html`<section class="evening-card" data-key="evening" aria-label="Evening check-in">
+  return html`<section class="card evening-card" data-key="evening" aria-label="Evening check-in">
     <div class="evening-head"><b>Evening check-in</b><button type="button" class="link-btn" data-evening-time>${time}</button></div>
     <ul>${waterLeft ? html`<li><button type="button" data-fuel="Water"><span>${waterLeft.toLocaleString()} ml water left</span>${icons.chevron}</button></li>` : ''}
       ${open.length ? html`<li><button type="button" data-fuel="Checklist"><span>${open.length === 1 ? open[0] : open.length + ' checklist items open'}</span>${icons.chevron}</button></li>` : ''}</ul></section>`;
@@ -377,13 +354,13 @@ export function renderToday() {
     <header class="top" data-key="top"><div><h1>Today</h1><p class="today-date">${fmtLong(today)}</p></div>
       <div class="top-actions">${streakBadge()}
       <button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
-    <button type="button" class="btn btn-soft" data-preview-update>Update Preview</button>
+    <button type="button" class="link-btn" data-preview-update>${icons.download} Update Preview</button>
     ${weekStrip()}
     ${hero()}
     ${gymDatesTeaser()}
     ${eveningCheck()}
     ${fuel()}
-    ${Object.keys(state.workouts).length ? html`<h2 class="sr-only" data-key="up-title">Coming up</h2>${upcoming()}` : ''}`);
+    ${!freestyleOn(state.settings.weekPlan) && Object.keys(state.workouts).length ? html`<h2 class="sr-only" data-key="up-title">Coming up</h2>${upcoming()}` : ''}`);
   syncEveningReminder();
   $('page-today').querySelectorAll('.hero-rank [data-rank-color], .hero-rank[data-rank-color]').forEach(node => node.style.setProperty('--rank-color', node.dataset.rankColor));
 }

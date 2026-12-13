@@ -14,7 +14,7 @@ import { exerciseDisplayName, sameExercise, workoutExerciseTitle } from '../doma
 import { sharedRoutinesPanel, loadSharing } from './sharing.js';
 import { $, html, raw, render, replaceContent, on, toast, busyAttr } from '../core/dom.js';
 import { DOW, fmtClock, mondayIndex, addDays, parseYmd, MONTHS_SHORT, ymd } from '../core/dates.js';
-import { animateViewArrival, go, pushLayer, registerSectionPreview, switchSectionTab } from '../core/router.js';
+import { animateViewArrival, go, pushLayer, switchSectionTab } from '../core/router.js';
 import { listen, read, write } from '../core/store.js';
 import { state, savePlan, saveSettings, createWorkout, deleteWorkout, planTombstones, setPlanTombstones, restImage } from '../state.js';
 import { editRestSound } from './rest-sound-editor.js';
@@ -29,7 +29,7 @@ import { confirmDialog, promptDialog, openSheet } from './sheet.js';
 import { rotationOn, saveRotation } from './rotation.js';
 import { MAX_ROTATION } from '../domain/rotation.js';
 import { weekPlanOn, saveWeekPlan } from './week-plan.js';
-import { pickWeekDay, copyLastWeek, weekPicks, lastWeekPicks, weekSchedule, weekKey, renameInWeekPlan, MAX_WEEKS_AHEAD } from '../domain/week-plan.js';
+import { freestyleOn, pickWeekDay, copyLastWeek, weekPicks, lastWeekPicks, weekSchedule, weekKey, renameInWeekPlan, MAX_WEEKS_AHEAD } from '../domain/week-plan.js';
 import { renameRunningWorkout } from './session.js';
 import { icons, navIcons } from './icons.js';
 import { choiceField, chooseOption, formChoice } from './choice.js';
@@ -75,11 +75,12 @@ function rotationCard() {
     <p class="muted">Upcoming dates shift as you log workouts.</p></section>`;
 }
 
-const planMode = () => (weekPlanOn() && !state.settings.weekPlan.repeats ? 'this-week' : rotationOn() ? 'rotation' : 'week');
+const planMode = () => (freestyleOn(state.settings.weekPlan) ? 'freestyle' : weekPlanOn() && !state.settings.weekPlan.repeats ? 'this-week' : rotationOn() ? 'rotation' : 'week');
 const SCHEDULE_TYPES = [
-  {value:'week', label:'Repeat weekly', description:'Use the same days every week, with one-off changes when you need them.'},
-  {value:'this-week', label:'Plan by week', description:'Choose workouts separately for each week.'},
-  {value:'rotation', label:'Rotation', description:'Follow a workout order that advances as you log sessions.'},
+  {value:'week', label:'Repeat weekly', description:'Repeat the same days with optional one-off changes.'},
+  {value:'this-week', label:'Plan by week', description:'Pick workouts separately each week.'},
+  {value:'rotation', label:'Rotation', description:'Follow an order that advances as you log.'},
+  {value:'freestyle', label:'Freestyle', description:'Pick a workout on Today whenever you train.'},
 ];
 // Which week the By week view shows: 0 = this week, 1 = next week, ...
 let weekOffset = 0;
@@ -98,7 +99,7 @@ function scheduleEmpty() {
 }
 
 function scheduleSetupCard() {
-  if (!scheduleEmpty()) return '';
+  if (planMode() === 'freestyle' || !scheduleEmpty()) return '';
   return html`<button type="button" class="link-btn" data-schedule-setup>${read(setupKey(),false) ? 'Set up schedule' : 'Quick setup'}</button>`;
 }
 
@@ -113,6 +114,13 @@ function scheduleWeek() {
   const previous = dated ? lastWeekPicks(plan, when) : {};
   const canCopy = Object.keys(previous).some(i => !Object.hasOwn(picks, i) && (previous[i] === null || state.workouts[previous[i]]));
   const type = SCHEDULE_TYPES.find(item => item.value === mode);
+  const typeControl = html`<button type="button" class="input schedule-type" data-schedule-type aria-haspopup="dialog" aria-label="Schedule type: ${type.label}">
+    ${navIcons.calendar}<span><small>Schedule type</small><strong>${type.label}</strong></span>${icons.chevron}</button>`;
+  if (mode === 'freestyle') return html`<section class="schedule-week" data-key="week" aria-label="Schedule">
+    ${typeControl}
+    <div class="card freestyle-schedule"><p>Choose your workout when you’re ready to train.</p>
+      <button type="button" class="btn btn-soft" data-freestyle-today>Go to Today</button></div>
+  </section>`;
   const dateLabel = html`<div class="schedule-week-date" aria-live="polite">
     <h2 id="scheduleWeekTitle">${rotating ? 'Next 7 days' : weekTitle()}</h2>
     <p>${shortDate(start)} – ${shortDate(addDays(start, 6))}</p>
@@ -121,6 +129,7 @@ function scheduleWeek() {
     ? html`<button type="button" class="link-btn" data-current-week>${navIcons.calendar}This week</button>`
     : html`<button type="button" class="link-btn" data-edit-week>${icons.edit}${dated ? 'Edit week' : 'Edit weekly plan'}</button>`;
   return html`<section class="schedule-week" data-key="week" aria-labelledby="scheduleWeekTitle">
+    ${typeControl}
     ${!rotating ? html`<div class="schedule-week-tools" aria-label="Browse weeks">
       <button type="button" class="icon-btn" data-week-step="-1" aria-label="Previous week"${weekOffset <= 0 ? raw(' disabled') : ''}>${icons.back}</button>
       ${dateLabel}
@@ -128,7 +137,6 @@ function scheduleWeek() {
     </div>` : ''}
     <header class="schedule-week-header">
       ${rotating ? dateLabel : weekAction}
-      <button type="button" class="btn btn-soft btn-sm schedule-type" data-schedule-type aria-haspopup="dialog" aria-label="Schedule type: ${type.label}">${type.label}${icons.chevron}</button>
     </header>
     ${canCopy ? html`<button type="button" class="link-btn" data-copy-last-week>${icons.copy}Copy previous week</button>` : ''}
     ${rotating ? rotationCard() : ''}
@@ -475,7 +483,7 @@ function weekView() {
   return html`
     <header class="top" data-view="week"><h1>Plan</h1>
       <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
-    <div class="section-tabs app-section-tabs plan-section-tabs" role="tablist" data-section-tabs="plan" data-section-replaces aria-label="Plan sections" data-key="plan-tabs">
+    <div class="section-tabs app-section-tabs plan-section-tabs" role="tablist" data-section-tabs="plan" aria-label="Plan sections" data-key="plan-tabs">
       ${[['workouts','My workouts',icons.dumbbell],['schedule','Schedule',navIcons.calendar],['training','Training',icons.bolt]].map(([id,label,icon])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
         data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${icon}${label}</button>`)}
     </div>
@@ -755,7 +763,7 @@ function openEditor(name) {
     closeEditorLayer = null;
     editing = null;
     renderPlan();
-    animateViewArrival($('page-plan'), -1);
+    animateViewArrival($('page-plan'));
   });
   renderPlan();
   window.scrollTo(0, 0);
@@ -801,7 +809,7 @@ async function closeExerciseEditor({fromBack = false, restore = true} = {}) {
     || rows[Math.min(editor.index, rows.length - 1)]?.querySelector('[data-drag]')
     || page.querySelector('[data-jump-exercises], #exSearch');
   button?.focus({preventScroll:true});
-  animateViewArrival(page, -1);
+  animateViewArrival(page);
 }
 
 function list() { return state.workouts[editing]; }
@@ -998,7 +1006,6 @@ export function initPlan() {
     saveSettings();
     renderPlan();
   });
-  registerSectionPreview('plan', tab => planPaneBody(tab.dataset.planPane));
   on(page, 'click', '[data-plan-pane]', (_, button) => {
     const changed = switchSectionTab(button, () => {
       const previous = $('plan-pane-' + planPane);
@@ -1029,20 +1036,28 @@ export function initPlan() {
   });
   on(page, 'click', '[data-week-step]', (e, b) => { weekOffset = Math.min(MAX_WEEKS_AHEAD, Math.max(0, weekOffset + Number(b.dataset.weekStep))); renderPlan(); });
   on(page, 'click', '[data-edit-rotation]', () => editRotation());
+  on(page, 'click', '[data-freestyle-today]', () => go('today'));
   on(page, 'click', '[data-schedule-type]', async (e, b) => {
     const was = planMode(), owner = account.user?.id;
-    const mode = await chooseOption({trigger:b,title:'Schedule type',selected:was,options:SCHEDULE_TYPES});
+    const mode = await chooseOption({trigger:b,title:'Schedule type',selected:was,options:SCHEDULE_TYPES,className:'schedule-type-sheet'});
     if (!mode || mode === was || was !== planMode() || owner !== account.user?.id) return;
     const weekPlan = state.settings.weekPlan;
+    if (mode === 'freestyle') {
+      const fixed = was === 'week' && !weekPlanOn() ? {...state.schedule} : weekPlan?.fixed;
+      weekOffset = 0;
+      saveWeekPlan({...weekPlan, fixed, on:true, freestyle:true}, {deliberateRemoval:true});
+      renderPlan();
+      return;
+    }
     if (mode === 'this-week') {
       // Remember the weekday plan so switching back restores it.
-      saveWeekPlan({ ...weekPlan, on:true, repeats:false, fixed:was === 'week' ? {...(weekPlan?.repeats ? weekPlan.fixed : state.schedule)} : weekPlan?.fixed });
+      saveWeekPlan({ ...weekPlan, on:true, freestyle:false, repeats:false, fixed:was === 'week' ? {...(weekPlan?.repeats ? weekPlan.fixed : state.schedule)} : weekPlan?.fixed });
       weekOffset = 0; renderPlan(); paintPlanDot(); return;
     }
     if (mode === 'week') {
       weekOffset = 0;
       if (weekPlan?.fixed) {
-        saveWeekPlan({...weekPlan,on:true,repeats:true},{deliberateRemoval:true});
+        saveWeekPlan({...weekPlan,on:true,freestyle:false,repeats:true},{deliberateRemoval:true});
       } else {
         if (was === 'rotation') saveRotation({...state.settings.rotation,on:false});
         else saveWeekPlan({...weekPlan,on:false});

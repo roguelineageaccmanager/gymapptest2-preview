@@ -206,11 +206,10 @@ test('timed exercises fit on a narrow phone and specific sets can be removed and
   expect(await addSet()).toBe(0);
 });
 
-test('food entry shares the theme input fill, defaults scanned amounts and scales manual drinks', async ({page}) => {
+test('food entry uses transparent inputs, defaults scanned amounts and scales manual drinks', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
   await page.getByRole('button', {name:'Ultra White Glass', exact:true}).click();
-  const signInFill=await page.getByLabel('Email',{exact:true}).evaluate(el=>getComputedStyle(el).backgroundColor);
-  expect(signInFill).not.toBe(clear);
+  await expect(page.getByLabel('Email',{exact:true})).toHaveCSS('background-color',clear);
   await page.getByRole('button', {name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   await page.locator('#bottomNav').getByRole('button',{name:'Meals'}).click();
@@ -222,7 +221,7 @@ test('food entry shares the theme input fill, defaults scanned amounts and scale
   await add.click();
   await page.getByRole('button',{name:'Barcode',exact:true}).click();
   const scan=page.getByRole('dialog',{name:'Scan barcode'});
-  await expect(scan.getByLabel('Barcode number')).toHaveCSS('background-color',signInFill);
+  await expect(scan.getByLabel('Barcode number')).toHaveCSS('background-color',clear);
   await scan.getByLabel('Barcode number').fill('3017620422003');
   await scan.getByRole('button',{name:'Look up barcode'}).click();
   await expect(scan.getByLabel('Amount (ml)')).toHaveValue('250');
@@ -236,7 +235,7 @@ test('food entry shares the theme input fill, defaults scanned amounts and scale
   await manual.getByLabel('Name',{exact:true}).fill('Manual drink');
   await manual.getByLabel('Nutrition values').selectOption('ml');
   await manual.getByLabel('Amount (ml)').fill('330');
-  await expect(manual.locator('[name=kcal]')).toHaveCSS('background-color',signInFill);
+  await expect(manual.locator('[name=kcal]')).toHaveCSS('background-color',clear);
   await manual.locator('[name=kcal]').fill('40');
   await expect(manual.getByText('132 kcal for this amount')).toBeVisible();
   await manual.getByRole('button',{name:'Log food'}).click();
@@ -415,6 +414,45 @@ test('Schedule keeps the weekly template through rotation and dated plans',async
   await expect(page.locator('[data-day="0"]')).toContainText('Upper');
 });
 
+test('Freestyle stays active across reload and preserves weekly workouts', async ({page}) => {
+  await schedulePage(page);
+  await page.getByRole('button',{name:'Schedule type: Repeat weekly'}).click();
+  await page.getByRole('option',{name:/^Freestyle/}).click();
+  await expect(page.getByRole('button',{name:'Schedule type: Freestyle'})).toBeVisible();
+  await expect(page.locator('[data-day]')).toHaveCount(0);
+  await page.getByRole('button',{name:'Go to Today'}).click();
+  await expect(page.locator('#page-today .hero-card')).toContainText('Freestyle');
+  await expect(page.getByRole('button',{name:'Start empty workout',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Choose workout',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Choose workout'}).getByRole('button',{name:/^Upper/})).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#page-today .hero-card')).toContainText('Freestyle');
+  await page.locator('#bottomNav').getByRole('button',{name:/^Plan/}).click();
+  await page.getByRole('tab',{name:'Schedule'}).click();
+  await page.getByRole('button',{name:'Schedule type: Freestyle'}).click();
+  await page.getByRole('option',{name:/^Repeat weekly/}).click();
+  await expect(page.locator('[data-day="0"]')).toContainText('Upper');
+  await expect(page.locator('[data-day="1"]')).toContainText('Lower');
+});
+
+test('swiping a main screen moves between main tabs without selecting an inner tab', async ({page}) => {
+  await schedulePage(page);
+  await page.evaluate(() => {
+    const target = document.querySelector('#page-plan [data-schedule-type] strong');
+    const touch = clientX => new Touch({identifier:1,target,clientX,clientY:240});
+    const dispatch = (name, clientX) => target.dispatchEvent(new TouchEvent(name,{
+      bubbles:true, cancelable:true, touches:name === 'touchend' ? [] : [touch(clientX)], changedTouches:[touch(clientX)],
+    }));
+    dispatch('touchstart',275);
+    dispatch('touchmove',190);
+    dispatch('touchmove',65);
+    dispatch('touchend',65);
+  });
+  await expect(page.locator('#bottomNav [data-page="stats"]')).toHaveAttribute('aria-current','page');
+  await page.locator('#bottomNav [data-page="plan"]').click();
+  await expect(page.getByRole('tab',{name:'Schedule'})).toHaveAttribute('aria-selected','true');
+});
+
 test('Schedule edits several weekdays together and restores an exception without changing other weeks',async ({page})=>{
   await schedulePage(page);
   const monday = page.locator('[data-day="0"]');
@@ -512,7 +550,8 @@ test('clear Glass removes workout and equipment fills but keeps labels and selec
       await expect(element).toHaveCSS('box-shadow','none');
     }
     expect(await page.locator('#app').evaluate(el=>getComputedStyle(el,'::after').content)).toBe('none');
-    await expect(page.locator('#bottomNav [aria-current=page]')).not.toHaveCSS('background-color',clear);
+    expect(await page.locator('#bottomNav [aria-current=page]').evaluate(el =>
+      getComputedStyle(el, '::before').backgroundColor)).not.toBe(clear);
   }
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
   await expect.poll(()=>page.evaluate(()=>{

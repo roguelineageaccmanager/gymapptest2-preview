@@ -1,6 +1,6 @@
 import { addDays, isYmd, mondayIndex, parseYmd, ymd } from '../core/dates.js';
 import { scheduleOn, sanitizeWorkout } from './plan.js';
-import { weekPicks, weekSchedule } from './week-plan.js';
+import { freestyleOn, weekPicks, weekSchedule } from './week-plan.js';
 import { sessionKey, usesSideRows } from './logs.js';
 import { CATALOG } from './catalog.js';
 import { defaultTarget } from './measurement.js';
@@ -11,6 +11,7 @@ export function plannedOn(state, date, today = ymd()) {
   const d = parseYmd(date), i = mondayIndex(d.getDay());
   const { schedule, scheduleHistory, settings, workouts } = state;
   if (date < today) return scheduleOn(schedule, scheduleHistory, date)[i];
+  if (freestyleOn(settings.weekPlan)) return null;
   if (settings.rotation?.on && settings.rotation.cycle?.length)
     return date < ymd(addDays(parseYmd(today), 7)) ? schedule[i] : undefined;
   return settings.weekPlan?.on ? weekSchedule(settings.weekPlan, workouts, d)[i] : schedule[i];
@@ -20,7 +21,7 @@ export function plannedOn(state, date, today = ymd()) {
 // available for a repair link without presenting it as a valid projection.
 export function missingPick(state, now = new Date()) {
   const plan = state.settings.weekPlan;
-  if (!plan?.on || state.settings.rotation?.on) return '';
+  if (!plan?.on || freestyleOn(plan) || state.settings.rotation?.on) return '';
   const picks = weekPicks(plan, now), index = mondayIndex(now.getDay());
   const name = Object.hasOwn(picks,index) ? picks[index] : plan.repeats && plan.fixed?.[index];
   return name && !Object.hasOwn(state.workouts,name) ? name : '';
@@ -28,7 +29,7 @@ export function missingPick(state, now = new Date()) {
 
 export function yesterdayChoice(state, today = ymd()) {
   const date = ymd(addDays(parseYmd(today), -1));
-  if (state.settings.rotation?.on || state.logs[date]?.length || state.bypass[date] ||
+  if (freestyleOn(state.settings.weekPlan) || state.settings.rotation?.on || state.logs[date]?.length || state.bypass[date] ||
       !Object.keys(state.scheduleHistory || {}).some(start => start !== '0000-00-00' && isYmd(start) && start <= date && state.scheduleHistory[start]?.schedule)) return null;
   const name = plannedOn(state, date, today);
   return name && name !== plannedOn(state, today, today) && state.workouts[name]?.length &&

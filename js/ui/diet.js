@@ -4,7 +4,7 @@ import { libraryFields, mountLibrary } from './food-library.js';
 import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons } from './icons.js';
-import { switchSectionTab, registerSectionPreview, animateViewArrival, refresh } from '../core/router.js';
+import { switchSectionTab, animateViewArrival, refresh } from '../core/router.js';
 import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
 import { read, readText, write, listen, previewStorageEventKey } from '../core/store.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
@@ -1052,7 +1052,6 @@ async function saveRecipe(meal,date) {
 }
 export function initDiet() {
   const page=$('page-diet');
-  registerSectionPreview('meals', tab => html`<div class="diet-day">${dietSection(tab.dataset.dietTab)}</div>`);
   on(page,'click','[data-diet-tab]',(_,tab)=>switchSectionTab(tab,()=>{
     section=tab.dataset.dietTab;renderDiet();
   }));
@@ -1135,7 +1134,7 @@ export function initDiet() {
     if(action==='prev'||action==='next'){
       selected=ymd(addDays(parseYmd(date),action==='prev'?-1:1));renderDiet();
       // The day's content slides in from the side of the arrow that was tapped.
-      animateViewArrival($('page-diet').querySelector('.diet-day'),action==='prev'?-1:1);
+      animateViewArrival($('page-diet').querySelector('.diet-day'));
       return;
     }
     if(action==='recipe'){await saveRecipe(meal,date);return;}

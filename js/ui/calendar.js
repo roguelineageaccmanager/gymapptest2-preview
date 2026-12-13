@@ -16,6 +16,7 @@ import { sessionKey, canonicalLogDate, usesSideRows } from '../domain/logs.js';
 import { activityYears, yearActivity } from '../domain/calendar.js';
 import { categoryLabel } from '../domain/catalog.js';
 import { displaySets, workoutBadge } from '../domain/plan.js';
+import { freestyleOn } from '../domain/week-plan.js';
 import { plannedOn } from '../domain/workout-launch.js';
 import { openSession } from './session.js';
 import { openSheet, confirmDialog, promptDialog } from './sheet.js';
@@ -56,6 +57,7 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
   const days = new Date(y, m + 1, 0).getDate(), first = mondayIndex(new Date(y, m, 1).getDay());
   let count = 0, seconds = 0;
   const cells = [];
+  const freestyle = freestyleOn(state.settings.weekPlan);
   for (let i = 0; i < first; i++) cells.push(html`<span class="cal-cell empty" aria-hidden="true"></span>`);
   for (let d = 1; d <= days; d++) {
     const day = new Date(y, m, d), ds = ymd(day);
@@ -71,7 +73,7 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     const secs = logs.reduce((n, s) => n + (s.duration || 0), 0);
     const rank = logged ? ranks.get(ds) : null, food = ate.has(ds);
     const cls = ['cal-cell', planned ? 'planned' : 'rest', logged ? 'logged' : '', rank ? 'ranked' : '', food ? 'ate' : '', bypass ? 'bypass' : '', ds === today ? 'today' : '', ds > today ? 'future' : ''].filter(Boolean).join(' ');
-    const label = fmtLong(ds) + ': ' + (logged ? 'trained ' + names.join(', ') + (rank ? ', rank ' + rank.name : '') : bypass ? 'bypass day' : planned || 'rest day') + (secs ? ', ' + fmtDuration(secs) : '') + (food ? ', food logged' : '');
+    const label = fmtLong(ds) + ': ' + (logged ? 'trained ' + names.join(', ') + (rank ? ', rank ' + rank.name : '') : bypass ? 'bypass day' : planned || (freestyle && ds >= today ? 'no workout scheduled' : 'rest day')) + (secs ? ', ' + fmtDuration(secs) : '') + (food ? ', food logged' : '');
     // One tab stop per month (today, else the 1st); arrow keys move between days.
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
@@ -247,9 +249,10 @@ export async function openDay(ds) {
     return;
   }
   if (!planned) {
-    if (ds > today) { toast('Rest day'); return; }
+    const label = freestyleOn(state.settings.weekPlan) && ds >= today ? 'No workout scheduled' : 'Rest day';
+    if (ds > today) { toast(label); return; }
     if (food.length) {
-      const action = await openSheet({ title: fmtLong(ds), subtitle: 'Rest day · ' + foodKcal(food).toLocaleString() + ' kcal eaten', className: 'day-sheet',
+      const action = await openSheet({ title: fmtLong(ds), subtitle: label + ' · ' + foodKcal(food).toLocaleString() + ' kcal eaten', className: 'day-sheet',
         body: dayTabs(food, html`<p class="muted small">No exercises done.</p>`),
         actions: [{ label: 'Log workout', tone: 'secondary', value: 'log' }] });
       if (action !== 'log') return;

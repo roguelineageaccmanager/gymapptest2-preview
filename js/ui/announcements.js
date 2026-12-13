@@ -7,7 +7,7 @@ import {account} from '../cloud/sync.js';
 import {announcementAdmin,loadAnnouncements as fetchAnnouncements,saveAnnouncement,deleteAnnouncement} from '../cloud/announcements.js';
 import {openSheet,confirmDialog} from './sheet.js';
 import {icons} from './icons.js';
-import { registerSectionPreview, switchSectionTab } from '../core/section-tabs.js';
+import { switchSectionTab } from '../core/section-tabs.js';
 import {roleBadge,roleName} from '../cloud/roles.js';
 import {profileAvatar} from './profile-banner.js';
 
@@ -101,7 +101,6 @@ async function editPost(post){
 }
 export function initAnnouncements(page){
  on(page,'click','[data-new-announcement]',()=>editPost());
- registerSectionPreview('announcements', button => announcementBody(button.dataset.annTab));
  on(page,'click','[data-ann-tab]',(_e,b)=>switchSectionTab(b,()=>{
   tab=b.dataset.annTab;
   emit('gym:announcements');

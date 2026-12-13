@@ -34,6 +34,7 @@ export function cleanWeekPlan(input) {
   const cleanWeeks = source => Object.fromEntries(Object.keys(source || {}).filter(isYmd).sort().slice(-KEEP_WEEKS)
     .map(key => [key, cleanDays(source[key])]));
   const out = { on: input.on === true, weeks: cleanWeeks(input.weeks) };
+  if (out.on && input.freestyle === true) out.freestyle = true;
   if (input.exceptions && typeof input.exceptions === 'object') out.exceptions = cleanWeeks(input.exceptions);
   if (input.fixed && typeof input.fixed === 'object' && !Array.isArray(input.fixed)) {
     const fixed = cleanDays(input.fixed);
@@ -42,6 +43,8 @@ export function cleanWeekPlan(input) {
   }
   return out;
 }
+
+export const freestyleOn = plan => plan?.on === true && plan.freestyle === true;
 
 const weekStorage = plan => plan?.repeats ? 'exceptions' : 'weeks';
 
@@ -53,6 +56,7 @@ export const lastWeekPicks = (plan, now = new Date()) => ({ ...(plan?.[weekStora
 
 /** Rank routines across the full training split, independent of temporary calendar changes. */
 export function rankSchedule(schedule, plan, rotation, now = new Date()) {
+  if (freestyleOn(plan)) return [];
   if (!plan?.on) return (rotation?.on && rotation.cycle?.some(Boolean)) ? rotation.cycle : schedule;
   if (plan.repeats) return [...Object.values(plan.fixed || {}), ...Object.values(weekPicks(plan, now))];
   return [...Object.values(lastWeekPicks(plan, now)), ...Object.values(weekPicks(plan, now))];
@@ -60,6 +64,7 @@ export function rankSchedule(schedule, plan, rotation, now = new Date()) {
 
 /** The weekly schedule ({0..6: name | null}, Monday = 0) for the current week. */
 export function weekSchedule(plan, workouts, now = new Date()) {
+  if (freestyleOn(plan)) return Object.fromEntries(DAYS.map(i => [i, null]));
   const picks = weekPicks(plan, now);
   return Object.fromEntries(DAYS.map(i => {
     const name = Object.hasOwn(picks, i) ? picks[i] : plan?.repeats ? plan.fixed?.[i] : null;

@@ -24,7 +24,7 @@ export function saveRotation(rotation) {
   const previous = state.settings.rotation;
   const clean = cleanRotation({ ...rotation, start: rotation.on && !previous?.on ? ymd() : rotation.start ?? previous?.start });
   state.settings.rotation = clean;
-  if (clean?.on && state.settings.weekPlan?.on) state.settings.weekPlan = { ...state.settings.weekPlan, on: false };
+  if (clean?.on && state.settings.weekPlan?.on) state.settings.weekPlan = { ...state.settings.weekPlan, on: false, freestyle: false };
   saveSettings();
   applyRotation();
 }

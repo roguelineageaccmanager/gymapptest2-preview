@@ -89,7 +89,7 @@ function openSettingsSection(section) {
     renderSettings();
     window.scrollTo(0, scroll);
     page.querySelector('[data-settings-section="' + section + '"]')?.focus({preventScroll:true});
-    animateViewArrival(page, -1);
+    animateViewArrival(page);
   });
   renderSettings();
   window.scrollTo(0, 0);
@@ -321,13 +321,13 @@ function appearanceCard() {
       ['button-color', 'buttonColor', 'Button backgrounds', surfaceColor],
       ['update-color', 'updateColor', 'Update section', surfaceColor],
       ['button-text-color', 'buttonTextColor', 'Button text', buttonTextColor],
-      ['input-color', 'inputColor', 'Input fields', fieldColor],
+      ['input-color', 'inputColor', 'Input borders', fieldColor],
       ['selected-color', 'selectedColor', 'Selected controls', t.accent],
       ['selected-text-color', 'selectedTextColor', 'Selected text', t.ink],
     ]],
     ['Bottom navigation', [
       ['nav-color', 'navColor', 'Highlight', state.settings.selectedColor || t.accent],
-      ['nav-text-color', 'navTextColor', 'Icon and text', state.settings.navColor ? inkFor(state.settings.navColor) : state.settings.selectedTextColor || (state.settings.selectedColor ? inkFor(state.settings.selectedColor) : t.ink)],
+      ['nav-text-color', 'navTextColor', 'Active icon', state.settings.navColor ? inkFor(state.settings.navColor) : state.settings.selectedTextColor || (state.settings.selectedColor ? inkFor(state.settings.selectedColor) : t.ink)],
     ]],
     ['Workout, streak and bodygraph', [
       ['body-color', 'bodyColor', 'Body color', '#525d68'],

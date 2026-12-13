@@ -9,7 +9,7 @@ import { exerciseBest } from '../domain/exercises.js';
 import { $, html, render, on, toast, toastLater, busyAttr, reducedMotion } from '../core/dom.js';
 import { listen, emit, previewDemoProfile } from '../core/store.js';
 import { ymd } from '../core/dates.js';
-import { refresh, currentPage, registerSectionPreview, switchSectionTab, go, pushLayer } from '../core/router.js';
+import { refresh, currentPage, switchSectionTab, go, pushLayer } from '../core/router.js';
 import { state } from '../state.js';
 import { supabase, cloudConfigured } from '../cloud/client.js';
 import { account } from '../cloud/sync.js';
@@ -21,7 +21,7 @@ import { gymDatesPanel, gymDatesTeaser, initGymDates, refreshGymDates, openInvit
 import { announcementsPanel, initAnnouncements, refreshAnnouncements, paintAnnouncementDots, unreadAnnouncements } from './announcements.js';
 import * as social from '../cloud/social.js';
 import { openSheet } from './sheet.js';
-import { icons } from './icons.js';
+import { icons, navIcons } from './icons.js';
 import { roleBadge } from '../cloud/roles.js';
 
 const REFRESH_MS = 30000;
@@ -169,6 +169,7 @@ function byRank(friends) {
 }
 /** Small green check after the name when the person saved a workout today. */
 const trainedMark = row => row?.last_workout_on === ymd() ? html`<span class="trained-today" title="Trained today"><span class="sr-only">, trained today</span></span>` : '';
+const CREW_TAB_ICONS = {ranking:icons.star, friends:navIcons.crew, dates:navIcons.calendar};
 const SECTIONS = [['ranking', 'Leaderboard'], ['friends', 'Friends'], ['dates', 'Gym dates'], ['announcements', 'Announcements']];
 
 function crewPanel(tab) {
@@ -213,7 +214,7 @@ export function renderCrew() {
   const incoming = crew.friendships?.incoming.length || 0;
   render(page, html`${head('crew')}
     <div class="segmented app-section-tabs" role="tablist" data-section-tabs="friends" aria-label="Friends sections">
-      ${SECTIONS.filter(([id]) => id !== 'announcements').map(([id, label]) => html`<button type="button" role="tab" id="crew-tab-${id}" aria-controls="crew-panel" aria-selected="${crew.tab === id ? 'true' : 'false'}" tabindex="${crew.tab === id ? '0' : '-1'}" data-crew-tab="${id}">${label}${id === 'friends' && incoming ? html`<span class="dot-badge" aria-hidden="true">${incoming}</span><span class="sr-only">, ${incoming} new</span>` : ''}${id === 'dates' && openInvites() ? html`<span class="dot-badge" aria-hidden="true">${openInvites()}</span><span class="sr-only">, ${openInvites()} new</span>` : ''}</button>`)}
+      ${SECTIONS.filter(([id]) => id !== 'announcements').map(([id, label]) => html`<button type="button" role="tab" id="crew-tab-${id}" aria-controls="crew-panel" aria-selected="${crew.tab === id ? 'true' : 'false'}" tabindex="${crew.tab === id ? '0' : '-1'}" data-crew-tab="${id}">${CREW_TAB_ICONS[id]}<span>${label}</span>${id === 'friends' && incoming ? html`<span class="dot-badge" aria-hidden="true">${incoming}</span><span class="sr-only">, ${incoming} new</span>` : ''}${id === 'dates' && openInvites() ? html`<span class="dot-badge" aria-hidden="true">${openInvites()}</span><span class="sr-only">, ${openInvites()} new</span>` : ''}</button>`)}
     </div>
     ${crew.error || retrying ? html`<div class="notice error" data-key="crew-error"><span>${crew.error || 'Loading…'}</span> <button type="button" class="link-btn inline" data-retry${busyAttr(retrying)}>${retrying ? 'Trying…' : 'Try again'}</button></div>` : ''}
     <div id="crew-panel" data-key="crew-${crew.tab}" role="tabpanel" aria-labelledby="crew-tab-${crew.tab}">
@@ -457,7 +458,6 @@ export function initCrew() {
     const input = $('friendName'); input?.scrollIntoView({ block: 'center', behavior: 'smooth' }); input?.focus({ preventScroll: true });
   });
   on(page, 'click', '[data-back-announcements]', () => closeCrewAnnouncements());
-  registerSectionPreview('friends', tab => crewPanel(tab.dataset.crewTab));
   on(page, 'click', '[data-crew-tab]', (e, b) => {
     if(!SECTIONS.some(([id])=>id===b.dataset.crewTab))return;
     if (b.dataset.crewTab === 'announcements') { showCrewAnnouncements(); return; }
