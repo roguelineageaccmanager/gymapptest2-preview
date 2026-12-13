@@ -203,29 +203,13 @@ export function initNative() {
     const { next, failed, unavailable } = await checkUpdates(manual);
     if (manual) {
       if (next && workoutRunning()) notify('Finish and save your workout before updating.');
-      else if (next && next.id === dismissal()) notify('Update available. Choose Update Preview to install.');
+      else if (next && next.id === dismissal()) notify('Update available in App & updates.');
       else if (next) renderOffer();
       else notify(failed || unavailable ? 'Could not check for updates.' : 'You have the latest version.');
     }
   });
 
   const update = $('updateBanner');
-  if (preview) document.addEventListener('click', async event => {
-    const button = event.target.closest('[data-preview-update]');
-    if (!button || applying || button.disabled) return;
-    if (workoutRunning()) return toast('Finish and save your workout before updating.');
-    button.disabled = true;
-    button.textContent = 'Checking...';
-    try {
-      const result = await checkUpdates(true);
-      if (result.next && !workoutRunning()) update.click();
-      else toast(result.failed || result.unavailable ? 'Could not check for updates.' :
-        result.next ? 'Finish and save your workout before updating.' : 'You have the latest version.');
-    } finally {
-      button.disabled = false;
-      button.textContent = 'Update Preview';
-    }
-  });
   if (update) update.onclick = async () => {
     const selected = offer;
     if (!selected || applying || workoutRunning()) return;

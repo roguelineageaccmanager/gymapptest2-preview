@@ -1502,3 +1502,8 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 
 - Local guide images stay invisible while the canvas removes the paper background. A keyed redraw restores finished artwork from the same image instead of flashing the source. Thumbnails keep their full subject and use the drawing bounds. The setup preview uses a larger full-resolution pose, while paired guide frames retain their original framing.
 - Applied 20261213190000_friend_privacy.sql as a transaction to the separate Preview Supabase project and recorded it in its migration history. The production database was outside this rollout.
+
+## Bottom navigation and exercise rows · 2026-12-13
+
+- Restore the floating pill bar and full selected-tab background from the original Preview. Keep horizontal swipes limited to main tabs. Remove the permanent Update Preview buttons from Today and sign-in. Update when offered or through Settings, the phone wrapper, or the recovery page.
+- Exercise positions sit at the far left of the Plan rows. Give exercises a gap and cover the entire row, including its thumbnail and reorder handle, with the hover highlight. The overlay leaves the existing controls interactive.

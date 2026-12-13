@@ -433,9 +433,8 @@ test('opacity, custom ink, navigation and device preferences survive rerender an
   await expect(panel).toHaveCSS('outline-width','1px');
   await expect(page.locator('html')).not.toHaveAttribute('data-clear-badges','');
   await expect(page.locator('html')).not.toHaveAttribute('data-full-visual-effects','');
-  expect(await page.locator('.nav-btn.active').evaluate(button =>
-    getComputedStyle(button, '::before').backgroundColor)).toBe('rgb(0, 0, 0)');
-  await expect(page.locator('.nav-btn.active > .icon')).toHaveCSS('color','rgb(255, 255, 255)');
+  await expect(page.locator('.nav-btn.active')).toHaveCSS('background-color','rgb(0, 0, 0)');
+  await expect(page.locator('.nav-btn.active')).toHaveCSS('color','rgb(255, 255, 255)');
   await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
   await page.evaluate(async()=>{

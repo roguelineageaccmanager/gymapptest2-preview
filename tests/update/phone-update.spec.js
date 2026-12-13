@@ -11,7 +11,7 @@ test('phone wrapper upgrades both documents and preserves the preview account an
     await page.goto(site.url + 'phone.html');
     let app = await appFrame(page);
     await workerReady(app);
-    await expect(app.locator('#accountGate [data-preview-update]')).toBeVisible();
+    await expect(app.getByRole('button',{name:'Update Preview',exact:true})).toHaveCount(0);
     await app.getByRole('button', {name:'Try a demo account'}).click();
     await app.locator('[data-create-demo="lab"]').click();
     await expect.poll(() => new URL(app.url()).searchParams.has('demo-account')).toBe(true);
@@ -55,7 +55,9 @@ test('phone wrapper upgrades both documents and preserves the preview account an
     await app.locator('#sessionMain').click();
     await app.getByRole('button', {name:'Save workout', exact:true}).click();
     await expect(app.locator('#session')).toBeHidden();
-    await app.locator('#page-today [data-preview-update]').click();
+    await expect(app.getByRole('button',{name:'Update Preview',exact:true})).toHaveCount(0);
+    await manualCheck(app);
+    await openOffer(app);
     await applyOffer(app);
     await expect(page.locator('meta[name=test-revision]')).toHaveAttribute('content', 'B');
     app = await appFrame(page);

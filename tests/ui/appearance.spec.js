@@ -22,6 +22,13 @@ for (const [theme, width] of [['Graphite', 390], ['Midnight', 320], ['Ultra Whit
     await page.getByRole('button', {name:'Try a demo account'}).click();
     await page.locator('[data-create-demo="lab"]').click();
     const nav = page.locator('#bottomNav');
+    await expect(nav).toBeVisible();
+    await expect(nav).toHaveCSS('border-radius','999px');
+    expect(await nav.evaluate(el => {
+      const bounds = el.getBoundingClientRect();
+      return bounds.left > 0 && bounds.right < innerWidth && bounds.bottom < innerHeight;
+    })).toBe(true);
+    await expect(nav.locator('.nav-btn.active')).toHaveCSS('border-radius','999px');
     await nav.getByRole('button', {name:'Meals'}).click();
     const meal = page.locator('.meal-row').first();
     const checkMeals = async () => {
@@ -550,8 +557,7 @@ test('clear Glass removes workout and equipment fills but keeps labels and selec
       await expect(element).toHaveCSS('box-shadow','none');
     }
     expect(await page.locator('#app').evaluate(el=>getComputedStyle(el,'::after').content)).toBe('none');
-    expect(await page.locator('#bottomNav [aria-current=page]').evaluate(el =>
-      getComputedStyle(el, '::before').backgroundColor)).not.toBe(clear);
+    await expect(page.locator('#bottomNav [aria-current=page]')).not.toHaveCSS('background-color',clear);
   }
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
   await expect.poll(()=>page.evaluate(()=>{
@@ -585,11 +591,13 @@ test('the clear Plan editor keeps thumbnails, edit targets and reorder handles a
     await expect.poll(()=>rows.evaluateAll(items=>items.every(row=>{
       const [guide,edit,drag]=[...row.querySelectorAll('button')].map(button=>button.getBoundingClientRect());
       const style=getComputedStyle(row);
-      return guide.width>=44 && drag.width>=44 && guide.right<=edit.left && edit.right<=drag.left &&
+      const number=row.querySelector('[data-ex-position]').getBoundingClientRect();
+      return number.right<=guide.left && guide.width>=44 && drag.width>=44 && guide.right<=edit.left && edit.right<=drag.left &&
         drag.right<=innerWidth && row.scrollWidth<=row.clientWidth && style.outlineStyle==='solid';
     }))).toBe(true);
   }
   await expect(rows.first()).not.toHaveCSS('background-color',clear);
+  expect(await rows.evaluateAll(([first,second]) => second.getBoundingClientRect().top - first.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(7);
   for(const selector of ['.ex-edit-list','[data-drag]']) {
     const element = page.locator(selector).first();
     await expect(element).toHaveCSS('background-image','none');
@@ -612,4 +620,24 @@ test('Plan uses the setup confirmation before adding a lift to the routine', asy
   await page.locator('[data-add="Plank"]').click();
   await page.getByRole('button',{name:'Confirm exercise'}).click();
   await expect(page.locator('.plan-summary-row[data-ex="Plank"]')).toBeVisible();
+});
+
+test.describe('Plan exercise pointer hover', () => {
+  test.use({isMobile:false,hasTouch:false});
+  test('the highlight covers the full row from its number through the drag control', async ({page}) => {
+    await schedulePage(page);
+    await page.getByRole('tab',{name:'My workouts'}).click();
+    await page.locator('[data-edit="Upper"]').click();
+    const row = page.locator('.plan-summary-row').first();
+    for (const selector of ['[data-ex-position]', '.exercise-guide-button', '[data-open-exercise]', '[data-drag]']) {
+      await row.locator(selector).hover();
+      const overlay = await row.evaluate(element => {
+        const style = getComputedStyle(element,'::after');
+        return {inset:style.inset, pointerEvents:style.pointerEvents, background:style.backgroundColor};
+      });
+      expect(overlay.inset).toBe('0px');
+      expect(overlay.pointerEvents).toBe('none');
+      expect(overlay.background).not.toBe(clear);
+    }
+  });
 });

@@ -207,8 +207,12 @@ test('legacy iframe keeps its own shell while recovery opens the release in two 
     await expect(recovery.locator('iframe')).toHaveCount(2,{timeout:30000});
     for (const n of [0,1]) {
       const frame=recovery.frameLocator('iframe').nth(n);
-      await expect(frame.locator('#accountGate [data-preview-update]')).toHaveAttribute('title',
-        'Installed '+buildID+' · Available '+buildID);
+      await expect.poll(async () => {
+        const app = await recovery.locator('iframe').nth(n).elementHandle();
+        const content = await app?.contentFrame();
+        return content?.evaluate(async () => (await import('./js/native.js')).previewBuilds());
+      }).toBe('Installed '+buildID+' · Available '+buildID);
+      await expect(frame.getByRole('button',{name:'Update Preview',exact:true})).toHaveCount(0);
     }
     expect(await old.evaluate(()=>window.oldController===navigator.serviceWorker.controller)).toBe(true);
     expect(await old.evaluate(()=>localStorage.getItem('test-historical-draft'))).toBe('untouched');

@@ -520,8 +520,9 @@ function exerciseRow(e, index, link = {}) {
   const target = targetValue(e) + (measurement(e) === 'seconds' ? ' s' : ' reps');
   const summary = [sets, target, hint?.next ? 'next ' + hint.next + ' kg' : ''].filter(Boolean).join(' · ');
   return html`<li class="ex-edit plan-summary-row ${link.out ? 'ss-out' : ''} ${link.in ? 'ss-in' : ''}" data-ex="${e.name}" data-key="ex-${e.name}">
+    <span data-ex-position aria-hidden="true">${index + 1}.</span>
     ${exerciseGuideButton(e, { thumbnail:true })}
-    <button type="button" class="row-btn plan-exercise-open" data-open-exercise aria-label="Edit ${name}${needsAttachment(e) ? ', attachment not picked' : ''}"><span class="row-main">${link.out && !link.in ? html`<span class="ss-tag">Superset</span>` : ''}<b><span data-ex-position aria-hidden="true">${index + 1}. </span>${name}</b><small>${summary}</small></span>${needsAttachment(e) ? html`<span class="attn-pop" aria-hidden="true" title="Pick an attachment">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>
+    <button type="button" class="row-btn plan-exercise-open" data-open-exercise aria-label="Edit ${name}${needsAttachment(e) ? ', attachment not picked' : ''}"><span class="row-main">${link.out && !link.in ? html`<span class="ss-tag">Superset</span>` : ''}<b>${name}</b><small>${summary}</small></span>${needsAttachment(e) ? html`<span class="attn-pop" aria-hidden="true" title="Pick an attachment">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>
     <button type="button" class="drag-handle exercise-position" data-drag aria-label="Exercise ${index + 1}: ${e.name}. Drag to reorder or use Alt and arrow up or down." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt + ↑ / ↓">${icons.grip}</button>
   </li>`;
 }

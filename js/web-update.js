@@ -63,7 +63,6 @@ export function createWebUpdates(environment, workoutRunning) {
     ' · Available ' + (available || 'unknown') : '';
   function report() {
     for (const el of document.querySelectorAll('[data-preview-builds]')) el.textContent = builds();
-    for (const button of document.querySelectorAll('[data-preview-update]')) button.title = builds();
   }
   let lockedPair;
   if (preview && window.parent !== window) {
