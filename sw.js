@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '9f8ce8f494fac0db';
-const SHELL_HASH = 'eb83c162b76bfab32590f965a307e2548f23f5dc1c5e77348316e6af2c389625';
+const BUILD = '6207e1cf1c883d27';
+const SHELL_HASH = '8cd19da8f6e6250fc6e2ec928aab373f78a3da7a5a956d40fcd864de2c666ef1';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = ENVIRONMENT === 'preview' ? 'preview-tracker-' : 'tracker-';
 const CACHE_SCOPE = '@' + encodeURIComponent(SCOPE.pathname);

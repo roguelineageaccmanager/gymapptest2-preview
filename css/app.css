@@ -4937,12 +4937,28 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
   & #session:not([hidden]) + #sheetRoot .exercise-guide-equipment .exercise-guide-link { padding-inline: 2px; }
 }
 
-/* The floating controls have their own Glass finish. Leave the blur over scrolling content. */
-html:root:is([data-no-backgrounds],[data-clear-fill])[data-glass-surfaces] body[data-page="plan"] #activeBar .active-btn,
-html:root:is([data-no-backgrounds],[data-clear-fill])[data-glass-surfaces]:not([data-nav-solid]) body[data-page="plan"] #bottomNav {
-  background: transparent !important;
+/* Let the wallpaper show between the controls. Clip scrolling Plan content
+   above them without painting another surface over the page. */
+body[data-page="plan"].has-active:not(.keyboard-open) #app {
+  --plan-dock: calc(var(--nav-h) + var(--nav-float-gap) + var(--nav-safe-b) + var(--active-space) + 18px);
+  padding-bottom: calc(var(--plan-dock) + 12px);
+  --list-edge: calc(100dvh + var(--plan-scroll,0px) - var(--plan-dock));
+  clip-path: inset(0 0 max(0px,100% - var(--list-edge)) 0);
+  mask-image: linear-gradient(black calc(var(--list-edge) - 16px), transparent var(--list-edge));
 }
-html:root:is([data-no-backgrounds],[data-clear-fill])[data-glass-surfaces]:not([data-keep-outlines]) body[data-page="plan"] :is(#activeBar .active-btn,#bottomNav):not(:focus-visible) {
+body[data-page="plan"].has-active:not(.keyboard-open) #app::after { content: none; }
+body[data-page="plan"] #activeBar .active-btn > span { min-width: 0; margin-inline-end: 12px; }
+body[data-page="plan"] #activeBar .active-btn > span b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:root body[data-page="plan"].has-active #activeBar .active-btn,
+html:root:not([data-nav-solid]) body[data-page="plan"].has-active #bottomNav,
+html:root:is([data-no-backgrounds],[data-clear-fill]):not([data-nav-solid]) body[data-page="plan"] #bottomNav {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html:root:not([data-keep-outlines]) body[data-page="plan"].has-active :is(#activeBar .active-btn,#bottomNav):not(:focus-visible) {
   outline: none !important;
 }
 

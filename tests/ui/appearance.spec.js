@@ -497,6 +497,32 @@ test('clear Glass removes workout and equipment fills but keeps labels and selec
   await expect(page.locator('.exercise-guide-equipment').first()).toHaveCSS('background-color',clear);
   await expect(page.locator('[data-guide-gear="barbell"]')).toBeVisible();
   expect(await tab.evaluate(el=>getComputedStyle(el,'::before').maskImage)).toContain('data:image/svg+xml');
+  await page.keyboard.press('Escape');
+  await workout.locator('#sessionEditPlan').click();
+  const bar = page.locator('#activeBar .active-btn');
+  await expect(bar).toBeVisible();
+  for (const glass of [true,false]) {
+    await page.evaluate(async glass=>{
+      const {state} = await import('./js/state.js');
+      (await import('./js/ui/theme.js')).applyTheme({...state.settings,glassSurfaces:glass,clearBackgrounds:glass,navGlass:true});
+    },glass);
+    for(const element of [bar,page.locator('#bottomNav')]) {
+      await expect(element).toHaveCSS('background-color',clear);
+      await expect(element).toHaveCSS('background-image','none');
+      await expect(element).toHaveCSS('box-shadow','none');
+    }
+    expect(await page.locator('#app').evaluate(el=>getComputedStyle(el,'::after').content)).toBe('none');
+    await expect(page.locator('#bottomNav [aria-current=page]')).not.toHaveCSS('background-color',clear);
+  }
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  await expect.poll(()=>page.evaluate(()=>{
+    const list=document.querySelector('#app');
+    const end=list.getBoundingClientRect().bottom-parseFloat(getComputedStyle(list).paddingBottom);
+    return end<=document.querySelector('#activeBar').getBoundingClientRect().top &&
+      parseFloat(list.style.getPropertyValue('--plan-scroll'))===window.scrollY;
+  })).toBe(true);
+  await bar.click();
+  await expect(workout).toBeVisible();
 });
 
 test('the clear Plan editor keeps thumbnails, edit targets and reorder handles apart',async ({page})=>{

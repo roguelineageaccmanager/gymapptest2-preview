@@ -698,7 +698,16 @@ function editorView() {
     <p class="sr-only" role="status" id="planStatus"></p>`;
 }
 
+// Plan scrolls with the window. Keep its lower edge above the floating timer
+// and navigation without putting a solid rectangle behind the controls.
+function updatePlanClip() {
+  if (document.body.dataset.page === 'plan' && document.body.classList.contains('has-active')) {
+    $('app').style.setProperty('--plan-scroll', window.scrollY + 'px');
+  }
+}
+
 export function renderPlan() {
+  updatePlanClip();
   initPlanAttention();
   paintPlanDot();
   const page = $('page-plan');
@@ -961,6 +970,8 @@ function enableWorkoutDrag(page) {
 }
 
 export function initPlan() {
+  window.addEventListener('scroll', updatePlanClip, {passive:true});
+  listen('gym:active-changed', updatePlanClip);
   // The Plan tab's "!" shows from start-up, once the account (or guest) is known.
   listen('gym:account', initPlanAttention);
   // Mouse wheels scroll the sideways Favorites and recent row (touch already swipes it).
