@@ -290,7 +290,7 @@ test('tab jumps slide through the tabs in between and Settings can replay the 5.
   await nav.getByRole('button',{name:'Stats'}).click();
   const slides = page.locator('.tab-slide-stage .tab-slide-tile');
   await expect(slides).toHaveCount(2);
-  await expect(slides.nth(1).locator('#page-plan')).toBeAttached();
+  await expect(slides.nth(1).locator('[data-slide-page=page-plan]')).toBeAttached();
   await expect(page.locator('#page-stats')).toHaveClass(/active/);
   await expect(page.locator('.tab-slide-stage')).toHaveCount(0);
   await page.getByRole('tab',{name:'Analytics'}).click();

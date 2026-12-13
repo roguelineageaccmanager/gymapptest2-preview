@@ -1,0 +1,279 @@
+/* Reference sheets share the app's typography, controls and overlay. */
+.guide-sheet .sheet-body { overscroll-behavior: contain; }
+.guide-library { height: min(86dvh, 760px); }
+.guide-library .segmented { margin-block: 0 12px; }
+.guide-library .segmented button { min-width: 0; padding-inline: 5px; }
+.guide-library .segmented button[aria-selected="true"],
+.guide-filters .chip[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+.guide-sheet [data-seg-panel][hidden] { display: none; }
+.guide-equipment-panel, .guide-exercises-panel, .guide-detail-content {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding-block-end: 6px;
+}
+.guide-search { display: block; position: relative; }
+.guide-search > .icon {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.guide-search > .input { padding-inline-start: 40px; }
+.guide-filters, .guide-related-list { display: flex; gap: 6px; }
+.guide-filters {
+  min-width: 0;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.guide-related-list { flex-wrap: wrap; }
+.guide-filters .chip { font-size: 13px; padding-inline: 10px; white-space: nowrap; }
+.guide-compare { justify-self: start; min-height: 44px; color: var(--text); }
+.guide-grid, .guide-exercise-list, .guide-cues {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.guide-grid, .guide-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 10px;
+}
+.guide-grid > li, .guide-comparison > section { min-width: 0; }
+.guide-tile {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.guide-tile:focus-visible, .guide-article summary:focus-visible, .guide-exercise:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.guide-tile-name { font-weight: 750; line-height: 1.2; margin-inline: 2px; }
+.guide-tile-cue { color: var(--muted); font-size: 12px; line-height: 1.35; margin-inline: 2px; }
+.guide-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 64px;
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--r-md) / 2);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+  color: var(--text);
+}
+.guide-detail-content > .guide-visual { aspect-ratio: 2 / 1; max-height: 218px; }
+.guide-visual > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  object-fit: contain;
+  opacity: 0;
+}
+.guide-visual[data-photo-ready] > img { opacity: 1; }
+.guide-visual[data-photo-ready] > .guide-drawing { visibility: hidden; }
+:root:is([data-no-backgrounds], [data-clear-fill]) .guide-sheet :is(.guide-tile, .guide-visual) {
+  background: transparent;
+}
+.guide-detail h3, .guide-detail p, .guide-article p { margin: 0; }
+.guide-detail h3 { margin-block-end: 5px; font-size: 15px; }
+.guide-detail-content p, .guide-detail-content .guide-cues, .guide-comparison p, .guide-article p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.guide-comparison { margin-block-start: 12px; }
+.guide-comparison > section { overflow-wrap: anywhere; }
+.guide-comparison h3 { margin-block-start: 6px; }
+.guide-comparison p + p { margin-block-start: 4px; }
+.guide-cues { display: grid; gap: 4px; }
+.guide-cues li { padding-inline-start: 10px; border-inline-start: 2px solid var(--accent); }
+.guide-detail-content .guide-related { min-width: 0; white-space: normal; text-align: start; overflow-wrap: anywhere; }
+.guide-exercise-list > li, .guide-article { border-block-end: 1px solid var(--line); }
+.guide-exercise, .guide-exercise-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px;
+  width: 100%;
+  color: var(--text);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.guide-exercise > .icon, .guide-article .icon { flex: 0 0 18px; color: var(--accent); }
+.guide-empty { color: var(--muted); line-height: 1.5; margin-block: 8px; }
+.guide-article summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 4px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+.guide-article summary::-webkit-details-marker { display: none; }
+.guide-article[open] summary .icon { transform: rotate(180deg); }
+.guide-article > div { display: grid; gap: 8px; padding: 2px 4px 12px; }
+.guide-article .btn { justify-self: start; }
+
+/* CSS sketches keep identification usable without media and need no assets.
+   The accompanying caption describes the part to look for on the real item. */
+.guide-drawing {
+  display: block;
+  position: relative;
+  width: min(84%, 110px);
+  aspect-ratio: 5 / 4;
+  color: color-mix(in srgb, var(--text) 75%, var(--accent));
+  pointer-events: none;
+}
+.guide-drawing i {
+  position: absolute;
+  left: var(--x, 20%);
+  top: var(--y, 20%);
+  width: var(--w, 60%);
+  height: var(--h, 60%);
+  border: 2px solid currentColor;
+  border-radius: var(--round, 3px);
+  transform: rotate(var(--angle, 0deg));
+}
+.guide-drawing i:nth-child(2) { color: var(--accent); }
+[data-shape="stack"] i:nth-child(1), [data-shape="seat"] i:nth-child(1), [data-shape="press"] i:nth-child(1) {
+  --x: 15%; --y: 10%; --w: 34%; --h: 72%;
+}
+[data-shape="stack"] i:nth-child(2) {
+  --x: 20%; --y: 37%; --w: 24%; --h: 38%;
+  background: repeating-linear-gradient(to bottom, transparent 0 4px, currentColor 4px 6px);
+}
+[data-shape="stack"] i:nth-child(3) { --x: 42%; --y: 52%; --w: 24%; --h: 6%; }
+[data-shape="seat"] i:nth-child(2) { --x: 48%; --y: 59%; --w: 37%; --h: 8%; }
+[data-shape="seat"] i:nth-child(3) { --x: 49%; --y: 29%; --w: 8%; --h: 34%; --angle: -12deg; }
+[data-shape="press"] i:nth-child(2) { --x: 49%; --y: 34%; --w: 36%; --h: 10%; --angle: -18deg; }
+[data-shape="press"] i:nth-child(3) { --x: 49%; --y: 58%; --w: 32%; --h: 11%; }
+[data-shape="plates"] i:nth-child(1) { --x: 17%; --y: 22%; --w: 39%; --h: 50%; --round: 50%; }
+[data-shape="plates"] i:nth-child(2) { --x: 41%; --y: 30%; --w: 33%; --h: 42%; --round: 50%; }
+[data-shape="plates"] i:nth-child(3) { --x: 9%; --y: 45%; --w: 77%; --h: 5%; }
+[data-shape="smith"] i:nth-child(1), [data-shape="assist"] i:nth-child(1) { --x: 22%; --y: 11%; --w: 55%; --h: 75%; }
+[data-shape="smith"] i:nth-child(2) { --x: 12%; --y: 48%; --w: 76%; --h: 7%; }
+[data-shape="smith"] i:nth-child(3) { --x: 34%; --y: 49%; --w: 35%; --h: 36%; border-block: 0; }
+[data-shape="assist"] i:nth-child(2) { --x: 33%; --y: 58%; --w: 35%; --h: 8%; }
+[data-shape="assist"] i:nth-child(3) { --x: 38%; --y: 26%; --w: 25%; --h: 12%; border-top: 0; }
+[data-shape="sled"] i:nth-child(1) { --x: 14%; --y: 48%; --w: 72%; --h: 17%; --angle: -22deg; }
+[data-shape="sled"] i:nth-child(2) { --x: 58%; --y: 28%; --w: 21%; --h: 9%; --angle: 61deg; }
+[data-shape="sled"] i:nth-child(3) { --x: 18%; --y: 47%; --w: 19%; --h: 10%; --angle: 54deg; }
+[data-shape="cable"] i:nth-child(1) { --x: 21%; --y: 12%; --w: 57%; --h: 72%; }
+[data-shape="cable"] i:nth-child(2) { --x: 37%; --y: 12%; --w: 4%; --h: 61%; }
+[data-shape="cable"] i:nth-child(3) { --x: 59%; --y: 12%; --w: 4%; --h: 45%; }
+[data-shape="pulldown"] i:nth-child(1) { --x: 20%; --y: 14%; --w: 57%; --h: 65%; }
+[data-shape="pulldown"] i:nth-child(2) { --x: 51%; --y: 14%; --w: 4%; --h: 28%; }
+[data-shape="pulldown"] i:nth-child(3) { --x: 38%; --y: 39%; --w: 34%; --h: 6%; }
+[data-shape="rower"] i:nth-child(1) { --x: 10%; --y: 66%; --w: 78%; --h: 9%; }
+[data-shape="rower"] i:nth-child(2) { --x: 14%; --y: 40%; --w: 26%; --h: 25%; --round: 50%; }
+[data-shape="rower"] i:nth-child(3) { --x: 53%; --y: 56%; --w: 24%; --h: 11%; }
+[data-shape="dumbbell"] i:nth-child(1), [data-shape="barbell"] i:nth-child(1) { --x: 15%; --y: 44%; --w: 70%; --h: 10%; }
+[data-shape="dumbbell"] i:nth-child(2), [data-shape="dumbbell"] i:nth-child(3) { --y: 29%; --w: 17%; --h: 39%; }
+[data-shape="barbell"] i:nth-child(2), [data-shape="barbell"] i:nth-child(3) { --y: 25%; --w: 9%; --h: 48%; }
+[data-shape="dumbbell"] i:nth-child(2), [data-shape="barbell"] i:nth-child(2) { --x: 21%; }
+[data-shape="dumbbell"] i:nth-child(3) { --x: 62%; }
+[data-shape="barbell"] i:nth-child(3) { --x: 70%; }
+[data-shape="kettlebell"] i:nth-child(1) { --x: 27%; --y: 38%; --w: 46%; --h: 47%; --round: 48% 48% 30% 30%; }
+[data-shape="kettlebell"] i:nth-child(2) { --x: 36%; --y: 17%; --w: 28%; --h: 24%; --round: 50% 50% 0 0; }
+[data-shape="kettlebell"] i:nth-child(3), [data-shape="ball"] i:nth-child(3), [data-shape="loop"] i:nth-child(3) { display: none; }
+[data-shape="bench"] i:nth-child(1) { --x: 13%; --y: 49%; --w: 73%; --h: 10%; }
+[data-shape="bench"] i:nth-child(2), [data-shape="bench"] i:nth-child(3) { --y: 57%; --w: 7%; --h: 23%; }
+[data-shape="bench"] i:nth-child(2) { --x: 26%; }
+[data-shape="bench"] i:nth-child(3) { --x: 68%; }
+[data-shape="floor"] i:nth-child(1) { --x: 15%; --y: 50%; --w: 65%; --h: 26%; --angle: -12deg; }
+[data-shape="floor"] i:nth-child(2) { --x: 68%; --y: 49%; --w: 15%; --h: 21%; --round: 50%; }
+[data-shape="floor"] i:nth-child(3) { display: none; }
+[data-shape="loop"] i:nth-child(1) { --x: 21%; --y: 31%; --w: 58%; --h: 39%; --round: 50%; --angle: -24deg; }
+[data-shape="loop"] i:nth-child(2) { --x: 24%; --y: 34%; --w: 52%; --h: 33%; --round: 50%; --angle: -24deg; }
+[data-shape="ball"] i:nth-child(1) { --x: 24%; --y: 18%; --w: 52%; --h: 65%; --round: 50%; }
+[data-shape="ball"] i:nth-child(2) { --x: 28%; --y: 38%; --w: 44%; --h: 23%; --round: 50%; }
+[data-shape="roller"] i:nth-child(1) { --x: 21%; --y: 34%; --w: 61%; --h: 30%; --round: 20%; --angle: -16deg; }
+[data-shape="roller"] i:nth-child(2) { --x: 18%; --y: 40%; --w: 15%; --h: 31%; --round: 50%; --angle: -16deg; }
+[data-shape="roller"] i:nth-child(3) { display: none; }
+[data-shape="bike"] i:nth-child(1), [data-shape="bike"] i:nth-child(2) { --y: 47%; --w: 26%; --h: 32%; --round: 50%; }
+[data-shape="bike"] i:nth-child(1) { --x: 15%; }
+[data-shape="bike"] i:nth-child(2) { --x: 59%; }
+[data-shape="bike"] i:nth-child(3) { --x: 33%; --y: 32%; --w: 38%; --h: 28%; --angle: -12deg; }
+:is([data-shape="grip"], [data-shape="swivel"], [data-shape="pair"]) i:nth-child(1), [data-shape="pair"] i:nth-child(3) {
+  --x: 27%; --y: 31%; --w: 43%; --h: 42%; --round: 50% 50% 4px 4px;
+}
+:is([data-shape="grip"], [data-shape="swivel"], [data-shape="pair"], [data-shape="cuff"]) i:nth-child(2) {
+  --x: 45%; --y: 19%; --w: 10%; --h: 14%; --round: 50%;
+}
+[data-shape="grip"] i:nth-child(3) { --x: 28%; --y: 67%; --w: 41%; --h: 8%; }
+[data-shape="swivel"] i:nth-child(3) { --x: 28%; --y: 61%; --w: 41%; --h: 13%; --round: 8px; color: var(--accent); }
+[data-shape="pair"] i:nth-child(1) { --x: 15%; --w: 33%; }
+[data-shape="pair"] i:nth-child(3) { --x: 52%; --w: 33%; }
+[data-shape="rope"] i:nth-child(1), [data-shape="short-rope"] i:nth-child(1), [data-shape="long-rope"] i:nth-child(1) {
+  --x: 43%; --y: 13%; --w: 14%; --h: 18%; --round: 50%;
+}
+:is([data-shape="rope"], [data-shape="short-rope"], [data-shape="long-rope"]) i:nth-child(2) {
+  --x: 35%; --y: 30%; --w: 9%; --h: 47%; --angle: 25deg; --round: 6px;
+}
+:is([data-shape="rope"], [data-shape="short-rope"], [data-shape="long-rope"]) i:nth-child(3) {
+  --x: 56%; --y: 30%; --w: 9%; --h: 47%; --angle: -25deg; --round: 6px;
+}
+[data-shape="short-rope"] i:is(:nth-child(2), :nth-child(3)) { --h: 33%; }
+[data-shape="long-rope"] i:is(:nth-child(2), :nth-child(3)) { --h: 58%; }
+[data-shape="bar"] i:nth-child(1), [data-shape="latbar"] i:nth-child(1), [data-shape="zigzag"] i:nth-child(1) {
+  --x: 17%; --y: 53%; --w: 66%; --h: 8%;
+}
+:is([data-shape="bar"], [data-shape="latbar"], [data-shape="zigzag"], [data-shape="vbar"], [data-shape="parallel"]) i:nth-child(2) {
+  --x: 46%; --y: 37%; --w: 9%; --h: 17%; --round: 50%;
+}
+[data-shape="bar"] i:nth-child(3) { display: none; }
+[data-shape="latbar"] i:nth-child(3) { --x: 11%; --y: 52%; --w: 78%; --h: 15%; border-block: 0; }
+[data-shape="zigzag"] i:nth-child(1) { --angle: -11deg; }
+[data-shape="zigzag"] i:nth-child(3) { --x: 35%; --y: 54%; --w: 43%; --h: 7%; --angle: 11deg; }
+[data-shape="vbar"] i:nth-child(1) { --x: 32%; --y: 43%; --w: 35%; --h: 34%; --angle: 45deg; border-block-end: 0; border-inline-end: 0; }
+[data-shape="vbar"] i:nth-child(3) { --x: 26%; --y: 61%; --w: 48%; --h: 5%; }
+[data-shape="parallel"] i:nth-child(1) { --x: 19%; --y: 52%; --w: 62%; --h: 17%; }
+[data-shape="parallel"] i:nth-child(3) { --x: 33%; --y: 51%; --w: 34%; --h: 20%; border-block: 0; }
+[data-shape="cuff"] i:nth-child(1) { --x: 24%; --y: 32%; --w: 48%; --h: 37%; --round: 20%; --angle: -13deg; }
+[data-shape="cuff"] i:nth-child(3) { --x: 50%; --y: 38%; --w: 29%; --h: 32%; --round: 18%; --angle: -13deg; }
+
+.guide-sheet .guide-exercise-list .guide-exercise {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  min-height: 48px;
+  padding-inline: 3px;
+  box-shadow: none;
+}
+.guide-exercise-list li + li { border-top: 1px solid var(--line); }
+.guide-sheet .guide-exercise-list .guide-exercise:active { background: var(--surface-2); }
+
+.guide-sheet .guide-exercise-list .guide-exercise {
+  padding: 9px 2px;
+  gap: 14px;
+}
+.guide-list-thumb { width: 44px; height: 44px; flex: none; object-fit: contain; border-radius: 12px; background: transparent; }
+.guide-list-copy { display: grid; flex: 1; min-width: 0; gap: 4px; font-size: 15px; font-weight: 650; line-height: 1.25; }
+.guide-list-copy small { color: var(--muted); font-weight: 450; font-size: 13px; }
+.guide-visual[data-photo-ready] { background: transparent; border-radius: 14px; }
+.guide-visual[data-photo-ready] img { padding: 0; }

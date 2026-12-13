@@ -2,6 +2,8 @@
 // Every overlay (workout screen, sheet, non-home tab) pushes a "layer" onto the
 // browser history, so the phone's back gesture closes it instead of leaving the app.
 import { dismissUndo, reducedMotion } from './dom.js';
+import { cancelSectionMotion, sectionAt, sectionDragValid, dragSection, settleSection, prepareSectionVisual, switchSectionTab as selectSectionTab } from './section-tabs.js';
+export { registerSectionPreview } from './section-tabs.js';
 
 export const TABS = ['today', 'plan', 'stats', 'diet', 'crew'];
 const pages = {};
@@ -76,18 +78,20 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const motionCurve = 'cubic-bezier(.25,.65,.3,1)';
 let cancelSlide = () => {};
 let arrival = [];
-let sectionSwipe = null;
 function cancelArrival() {
   arrival.forEach(animation => animation.cancel());
   arrival = [];
 }
 function stopMotion() {
+  cancelNavigationSwipe();
+  cancelSectionMotion();
   cancelSlide();
   cancelArrival();
   activeMotion.forEach(animation => animation.cancel());
   activeMotion.clear();
 }
 function canAnimate(element) {
+  if (document.documentElement.hasAttribute('data-starting')) return false;
   if (!reducedMotion()) return typeof element?.animate === 'function';
   stopMotion();
   return false;
@@ -123,7 +127,7 @@ export function animateAddedRows(rows) {
   }
 }
 
-function slidePanels({ departed, destination, direction, duration, outgoingTop, offsetX = 0, section = false }) {
+function slidePanels({ departed, destination, direction, duration, outgoingTop }) {
   const app = document.getElementById('app');
   const bounds = app.getBoundingClientRect();
   const target = destination.getBoundingClientRect();
@@ -144,7 +148,6 @@ function slidePanels({ departed, destination, direction, duration, outgoingTop, 
   stage.append(strip);
   app.append(stage);
   app.classList.add('sliding-panels');
-  if (section) stage.classList.add('section-slide-stage');
   const tiles = departed.map(({ panel, live }, index) => {
     const tile = document.createElement('div');
     tile.className = 'tab-slide-tile';
@@ -175,11 +178,11 @@ function slidePanels({ departed, destination, direction, duration, outgoingTop, 
   });
   // Past several tabs: ease in as well as out, so the tabs in between can be seen.
   const timing = { duration, easing: departed.length > 1 ? 'cubic-bezier(.55,0,.25,1)' : motionCurve };
-  const incoming = playMotion(destination, [translation(distance + offsetX), translation(0)], timing);
-  const outgoing = playMotion(strip, [translation(offsetX), translation(-distance)], { ...timing, fill: 'forwards' });
+  const incoming = playMotion(destination, [translation(distance), translation(0)], timing);
+  const outgoing = playMotion(strip, [translation(0), translation(-distance)], { ...timing, fill: 'forwards' });
   // Tab copies take a phone a moment to draw: hold the first frame until they are
   // painted, so the slide does not jump ahead and skip the tabs in between.
-  if (!section && departed.length > 1) {
+  if (departed.length > 1) {
     incoming.pause(); outgoing.pause();
     requestAnimationFrame(() => requestAnimationFrame(() => { if (stage.isConnected) { incoming.play(); outgoing.play(); } }));
   }
@@ -208,43 +211,16 @@ function slidePanels({ departed, destination, direction, duration, outgoingTop, 
   incoming.addEventListener('cancel', settle, { once: true });
 }
 
-export function switchSectionTab(next, update, panelId, renderIntermediate) {
-  const rail = next.closest('[role=tablist]');
-  const previous = rail?.querySelector('[aria-selected=true]');
-  const tabs = rail ? [...rail.querySelectorAll('[role=tab]')] : [];
-  const fromIndex = tabs.indexOf(previous), toIndex = tabs.indexOf(next);
-  const distance = previous ? toIndex - fromIndex : 0;
-  if (!distance) { update(); return; }
+export function switchSectionTab(next, update) {
   cancelSlide();
-  const before = document.getElementById(panelId);
-  const outgoingTop = before?.getBoundingClientRect().top;
-  const animate = canAnimate(before);
-  // Both sections replace their keyed panel on tab changes. Slide the actual
-  // outgoing panel, including its already-rendered cards and images.
-  update();
-  const outgoing = animate && !before.isConnected ? before : null;
-  const direction = sectionSwipe?.direction ?? Math.sign(distance);
-  const departed = outgoing ? [{ panel: outgoing }] : [];
-  if (outgoing && renderIntermediate && !sectionSwipe) {
-    for (let index = fromIndex + direction; index !== toIndex; index += direction) {
-      departed.push({ panel: renderIntermediate(tabs[index]) });
-    }
-  }
-  const duration = sectionSwipe ? 230 : 245 + 70 * Math.max(0, departed.length - 1);
-  const destination = document.getElementById(panelId);
-  if (!outgoing || !destination) return;
-  // Keep form IDs on the live panel and retain SVG IDs that have no live match.
-  for (const {panel} of departed) {
-    for (const el of [panel, ...panel.querySelectorAll('[id]')]) {
-      if (document.getElementById(el.id)) el.removeAttribute('id');
-    }
-  }
-  slidePanels({ departed, destination, direction, duration, outgoingTop, offsetX: sectionSwipe?.offset ?? 0, section: true });
+  cancelArrival();
+  return selectSectionTab(next, update);
 }
 
 export function go(name, { fromBack = false, fromSwipe = false } = {}) {
   if (!pages[name]) return;
   cancelNavigationSwipe();
+  cancelSectionMotion();
   cancelSlide();
   cancelArrival();
   const changed = name !== current;
@@ -280,7 +256,11 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
       for (let index = fromIndex + direction; index !== toIndex; index += direction) {
         const page = document.getElementById('page-' + TABS[index]);
         if (page && !page.childElementCount) pages[TABS[index]]?.render?.(); // never opened yet
-        if (page?.childElementCount) departed.push({ panel: page.cloneNode(true) });
+        if (page?.childElementCount) {
+          const copy = page.cloneNode(true);
+          copy.dataset.slidePage = page.id;
+          departed.push({ panel:prepareSectionVisual(copy) });
+        }
       }
       slidePanels({ departed, destination: document.getElementById('page-' + name), direction, duration: 280 + 170 * (departed.length - 1), outgoingTop });
     } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name), toIndex < 0 ? 1 : -1);
@@ -305,7 +285,7 @@ export function refresh(name) {
 
 export function initNav() {
   document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => go(b.dataset.page)));
-  const settleMotion = () => { cancelSlide(); cancelArrival(); };
+  const settleMotion = () => { cancelNavigationSwipe(); cancelSectionMotion(); cancelSlide(); cancelArrival(); };
   for (const event of ['resize', 'blur']) window.addEventListener(event, settleMotion);
   // Only a different account stops a slide: sync status updates (sent on every
   // sync while signed in) used to cut the tab slide off after its first frame.
@@ -313,10 +293,10 @@ export function initNav() {
   window.addEventListener('gym:account', () => {
     import('../cloud/sync.js').then(({ account }) => {
       const id = account.user?.id || null;
-      if (id !== accountId) { accountId = id; settleMotion(); }
+      if (id !== accountId) { accountId = id; settleMotion(); cancelSectionMotion({clearScroll:true}); }
     }).catch(() => {});
   });
-  window.addEventListener('pointerdown', cancelArrival, { capture: true, passive: true });
+  window.addEventListener('pointerdown', () => { cancelArrival(); cancelSectionMotion(); }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) settleMotion(); });
   setupSwipe();
   // Safety net: with no sheet and no workout screen open, a tap must reach the page.
@@ -337,52 +317,10 @@ function setupSwipe() {
   let startX=0,startY=0,tracking=false,horizontal=false,source=null,preview=null,sourceName='',width=0,settleTimer=0;
   let samples=[]; // recent [x, time] pairs, for flick speed
   let startTarget = null;
-  let section = null, sectionReturn = null, sectionFrame = 0;
-  const ignore='input, textarea, select, .no-swipe, .sheet-backdrop, .session, .graph, [data-drag]';
+  let section = null;
+  const ignore = 'input, textarea, select, [contenteditable], [role=slider], .no-swipe, .session, .graph, .chart-wrap, .drag-handle, [data-drag], .weight-wheel, .tour-track, video, iframe, label:has(input)';
+  const modalOpen = () => document.querySelector('#sheetRoot > .sheet-backdrop:not(.closing), #session:not([hidden])');
 
-  function sectionAt(target, x, y) {
-    const panel = source.querySelector('#stats-panel, #crew-panel');
-    if (!panel) return null;
-    const rect = panel.getBoundingClientRect();
-    const tabRail = target.closest('.app-section-tabs');
-    if (!panel.contains(target) && !source.contains(tabRail)) {
-      // Short lists leave part of the page blank. Keep that area in the same tab group.
-      const pageBackground = target === source || target === source.parentElement || target === document.body || target === document.documentElement;
-      if (!pageBackground || y < rect.bottom || y >= document.getElementById('bottomNav').getBoundingClientRect().top) return null;
-    }
-    const edge = Math.min(56, rect.width * .15);
-    if (x < rect.left + edge || x > rect.right - edge) return null;
-    const tabs = [...source.querySelectorAll('.app-section-tabs [role=tab]')];
-    const selected = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
-    return selected >= 0 ? {panel, tabs, selected, offset: 0} : null;
-  }
-
-  function adjacentSection({ tabs, selected }, dx) {
-    const next = tabs[selected + (dx < 0 ? 1 : -1)];
-    return next || (dx < 0 && tabs[selected].dataset.crewTab === 'announcements' ? tabs[selected - 1] : null);
-  }
-
-  function dragSection(dx) {
-    if (reducedMotion()) return;
-    const pull = adjacentSection(section, dx) ? .65 : .19;
-    section.offset = Math.sign(dx) * Math.min(90, Math.abs(dx) * pull);
-    if (!sectionFrame) sectionFrame = requestAnimationFrame(() => {
-      sectionFrame = 0;
-      section.panel.style.transform = `translate3d(${section.offset}px, 0, 0)`;
-    });
-  }
-
-  function settleSection(dx) {
-    const { panel, offset } = section;
-    const next = Math.abs(dx) >= 36 ? adjacentSection(section, dx) : null;
-    cleanup();
-    if (next) {
-      sectionSwipe = { offset, direction: Math.sign(-dx) };
-      try { next.click(); } finally { sectionSwipe = null; }
-    } else if (offset && canAnimate(panel)) {
-      sectionReturn = playMotion(panel, [{transform:`translate3d(${offset}px, 0, 0)`}, {transform:'none'}], {duration:150, easing:motionCurve});
-    }
-  }
   const inSideScroller=el=>{
     for(;el&&el!==document.body;el=el.parentElement)if(el.scrollWidth>el.clientWidth+2&&/auto|scroll/.test(getComputedStyle(el).overflowX))return true;
     return false;
@@ -398,13 +336,8 @@ function setupSwipe() {
   function cleanup() {
     clearTimeout(settleTimer);settleTimer=0;clearPreview();
     if(source){source.classList.remove('swiping-page','swipe-settling');source.style.removeProperty('transform');source.style.removeProperty('transition-duration');delete source.dataset.swipeOffset;}
-    cancelAnimationFrame(sectionFrame);
-    sectionFrame = 0;
-    section?.panel.classList.remove('section-dragging');
-    section?.panel.style.removeProperty('transform');
+    if (section) cancelSectionMotion();
     section = null;
-    sectionReturn?.cancel();
-    sectionReturn = null;
     tracking=false;horizontal=false;source=null;startTarget=null;
   }
   cancelNavigationSwipe=cleanup;
@@ -453,40 +386,56 @@ function setupSwipe() {
   document.addEventListener('touchstart',event=>{
     if(settleTimer)return;
     cleanup();
-    tracking=event.touches.length===1&&!event.target.closest(ignore)&&TABS.includes(current)&&(window.visualViewport?.scale||1)===1;
-    if(!tracking)return;
-    startX=event.touches[0].clientX;startY=event.touches[0].clientY;sourceName=current;
-    startTarget=event.target;samples=[[startX,event.timeStamp]];
+    cancelSectionMotion();
+    if (event.touches.length !== 1 || !(event.target instanceof Element) || event.target.closest(ignore) ||
+        document.body.classList.contains('keyboard-open') || (window.visualViewport?.scale || 1) !== 1) return;
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+    sourceName = current;
+    startTarget = event.target;
+    section = sectionAt(startTarget, startX, startY);
+    tracking = !!section || !modalOpen() && TABS.includes(current);
+    if (tracking) samples = [[startX, event.timeStamp]];
   },{passive:true});
   document.addEventListener('touchmove',event=>{
     if(!tracking)return;
-    if(event.touches.length!==1||current!==sourceName){cleanup();return;}
+    if (event.touches.length !== 1 || current !== sourceName ||
+        (section ? !sectionDragValid(section) : modalOpen())) { cleanup(); return; }
     const dx=event.touches[0].clientX-startX,dy=event.touches[0].clientY-startY;
     samples.push([event.touches[0].clientX,event.timeStamp]);while(samples.length>2&&event.timeStamp-samples[0][1]>90)samples.shift();
-    if(!horizontal&&Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){cleanup();return;}
-    if(!horizontal&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.4){
+    if(!horizontal&&Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){cleanup();return;}
+    if(!horizontal&&Math.abs(dx)>(section ? 9 : 12)&&Math.abs(dx)>Math.abs(dy)*1.35){
       if (inSideScroller(startTarget)) { cleanup(); return; }
-      source=document.getElementById('page-'+current);
-      width=document.getElementById('app').getBoundingClientRect().width;
-      section = sectionAt(startTarget, startX, startY);
-      horizontal=true;
+      horizontal = true;
       cancelSlide();
-      if (section && !reducedMotion()) section.panel.classList.add('section-dragging');
-      else if (!section) source.classList.add('swiping-page');
+      if (!section) {
+        source = document.getElementById('page-'+current);
+        width = document.getElementById('app').getBoundingClientRect().width;
+        source.classList.add('swiping-page');
+      }
     }
     if(horizontal){
       event.preventDefault();
-      if (section) dragSection(dx);
+      if (section) dragSection(section, dx);
       else prepare(dx);
     }
   },{passive:false});
-  document.addEventListener('touchend',event=>{
-    if(!tracking||!horizontal){if(!settleTimer)cleanup();return;}
-    const dx = event.changedTouches[0].clientX - startX;
-    if (section) settleSection(dx);
-    else settle(dx);
-  },{passive:true});
-  document.addEventListener('touchcancel',cleanup,{passive:true});
+  const settleTouch = (event, cancelled = false) => {
+    if (!tracking || !horizontal) { if (!settleTimer) cleanup(); return; }
+    const x = event.changedTouches[0]?.clientX ?? startX;
+    const dx = x - startX;
+    if (!section) { if (cancelled) cleanup(); else settle(dx); return; }
+    const sample = samples.find(([,time]) => event.timeStamp - time <= 100);
+    const speed = sample && event.timeStamp > sample[1] ? (x - sample[0]) / (event.timeStamp - sample[1]) : 0;
+    const group = section;
+    section = null; // The section controller now owns the settling animation.
+    cleanup();
+    settleSection(group, dx, speed, cancelled);
+  };
+  document.addEventListener('touchend', settleTouch, {passive:true});
+  document.addEventListener('touchcancel', event => settleTouch(event, true), {passive:true});
+  document.addEventListener('pointercancel', () => { if (tracking && !horizontal) cleanup(); }, {passive:true});
+  window.visualViewport?.addEventListener('resize', cleanup);
   window.addEventListener('blur',cleanup);window.addEventListener('resize',cleanup);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cleanup();});
 }

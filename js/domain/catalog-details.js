@@ -116,6 +116,56 @@ export const CURATED_EXERCISES = [
     ],
   },
   {
+    name: 'Wide Row Machine Kelso Shrug', cat: 'back', equipment: 'plate-loaded machine',
+    defaultSets: 1, defaultTarget: '12–15',
+    aliases: ['kelso shrugs on the wide row machine', 'wide row kelso shrug', 'plate loaded wide row shrug'],
+    instructions: [
+      'Set the chest pad so you can reach the wide row handles with your arms extended.',
+      'Keep your chest supported and your elbows nearly straight. Draw your shoulder blades together to move the handles.',
+      'Let your shoulder blades move forward under control before the next rep.',
+    ],
+  },
+  {
+    name: 'Behind-the-Back Single-Arm Cable Lateral Raise', cat: 'shoulders', equipment: 'cable',
+    unilateral: true,
+    aliases: ['behind the body cable lateral raise', 'behind the back cable lateral raise', 'single arm behind the back lateral raise'],
+    instructions: [
+      'Stand side-on to a low pulley with the cable passing behind you. Hold the handle in the hand farthest from the pulley.',
+      'With a soft elbow bend and your torso steady, raise your arm out to the side through a comfortable range.',
+      'Lower under control, then repeat on the other side.',
+    ],
+  },
+  {
+    name: 'Seated Single-Arm Cable Lateral Raise', cat: 'shoulders', equipment: 'cable',
+    unilateral: true,
+    aliases: ['seated one arm cable lateral raise', 'bench seated cable lateral raise'],
+    instructions: [
+      'Place a bench next to a low pulley and sit sideways with the handle in your far hand.',
+      'Keep your torso stable and raise your arm out to the side with a soft elbow bend.',
+      'Lower under control, then repeat on the other side.',
+    ],
+  },
+  {
+    name: 'Chest-Supported Single-Arm Cable Rear Delt Fly', cat: 'shoulders', equipment: 'cable',
+    unilateral: true,
+    aliases: ['bench supported cable rear delt fly', 'chest supported one arm cable reverse fly'],
+    instructions: [
+      'Set an incline bench alongside the pulley so your chest stays supported and the cable can move freely.',
+      'With a soft elbow bend, sweep your working arm outward without rotating your torso.',
+      'Return slowly and repeat on the other side.',
+    ],
+  },
+  {
+    name: 'Cross-Body Single-Arm Cable Triceps Pushdown', cat: 'triceps', equipment: 'cable',
+    unilateral: true,
+    aliases: ['cross body triceps pushdown', 'cross cable pushdown', 'one arm cross body pushdown'],
+    instructions: [
+      'Set a pulley high and face it at an angle with the attachment in the opposite hand.',
+      'Keep the working elbow close to your side and extend it down toward your hip.',
+      'Return under control without swinging the upper arm, then switch sides.',
+    ],
+  },
+  {
     name: 'Linear Leg Press', cat: 'quads', equipment: 'plate-loaded machine',
     aliases: ['linear leg press machine', 'plate loaded linear press', 'straight plate loaded leg press'],
     instructions: [

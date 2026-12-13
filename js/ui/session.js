@@ -22,6 +22,7 @@ import { restState, muscleGroup } from '../domain/rest-timer.js';
 import { CATALOG } from '../domain/catalog.js';
 import { confirmDialog, openSheet, promptDialog } from './sheet.js';
 import { defaultExerciseSetup, pickWorkoutExercise } from './exercise-picker.js';
+import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
 import { ITEMS, TIMES, NOTE_MAX, sanitizeEntry, sanitizeNutrition, entrySummary } from '../domain/nutrition.js';
 import { icons } from './icons.js';
 import { playRestSound, unlockRestAudio } from './rest-sound-editor.js';
@@ -537,9 +538,10 @@ function renderSession(resume) {
       return html`
       <article class="ex-card" data-index="${i}" ${setup ? html`aria-label="${exerciseDisplayName(e.name)}"` : html`aria-labelledby="ex-title-${i}"`}>
         <div class="ex-head">
+          ${exerciseGuideButton(e, { thumbnail:true })}
           <div class="ex-title">
-            <div class="ex-name-row"><h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3>${e.rest ? html`<span class="ex-rest" title="Rest between sets">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
-            ${exerciseMeta(e, setup, target)}
+            <div class="ex-name-row"><h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3></div>
+            <div class="ex-target-line">${exerciseMeta(e, setup, target)}${e.rest ? html`<span class="ex-rest" title="Rest between sets">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
           </div>
           <span class="ex-count"><span aria-hidden="true">0/0</span>${icons.check}<span class="sr-only"></span></span>
         </div>
@@ -1458,7 +1460,9 @@ export function initSession() {
     });
     if (changed) { saveDraft(); saveLastUsed(); }
     if (s.started && !s.existing && !s.quick && state.workouts[s.day]) {
-      const plan = sanitizeWorkout(state.workouts[s.day]);
+      // Match the workout entry path so a sync of identical rows preserves focus.
+      const plan = sanitizeWorkout(state.workouts[s.day]).map(exercise =>
+        withLoggingSides({ ...exercise, unilateral: usesSideRows(exercise) }));
       const draft = saveDraft();
       const merged = applyRunningPlan(s.exercises, plan, draft);
       if (JSON.stringify(merged) !== JSON.stringify(s.exercises)) {
@@ -1561,6 +1565,11 @@ export function initSession() {
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s && !document.querySelector('.sheet-backdrop')) closeSession(false); });
 
   const list = $('sessionList');
+  on(list,'click','[data-exercise-guide]', (_,button) => {
+    const index = Number(button.closest('.ex-card')?.dataset.index);
+    const setup = s?.exercises[index];
+    if (setup) void openExerciseGuide({ exerciseId:setup.name, trigger:button, setup });
+  });
   on(list,'click','[data-adjust-set]',(_,button)=>void adjustSet(button));
   holdClocks = list.getElementsByClassName('hold-clock');
   on(list,'click','[data-pick-weight]',(_,button)=>void pickSetWeight(button));
@@ -1639,14 +1648,22 @@ export function initSession() {
     const canChangeMode = !!family || attachments.some(key => attachmentArms(exercise.name,key));
     const oneSideAtATime = needsLoggingSides(exercise.name)
       ? rankModelEntry(exercise.name)?.unilateral ?? false : exercise.unilateral;
-    const choices = (name, items, selected) => html`<div class="setup-choices setup-${name}">${items.map(([value, label, note]) => html`<label><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}><span><b>${label}</b>${note ? html`<small>${note}</small>` : ''}</span></label>`)}</div>`;
+    const choices = (name, items, selected) => html`<div class="setup-choices setup-${name}">${items.map(([value,label,note]) => {
+      const option = html`<label><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}>
+        <span><b>${label}</b>${note ? html`<small>${note}</small>` : ''}</span></label>`;
+      return name === 'version' ? html`<div class="exercise-guide-version">${option}${exerciseGuideButton(value)}</div>` : option;
+    })}</div>`;
     const result = await openSheet({ title:'Change setup', className:'setup-sheet',
       body:html`${versions.length > 1 ? html`<fieldset><legend>Version</legend>${choices('version', versions.map(v => [v.name, exerciseFamily(v.name)?.name || exerciseDisplayName(v.name), equipmentLabel(v.equipment, movement)]), here)}</fieldset>` : ''}
         ${attachments.length ? html`<fieldset data-this-version><legend>Attachment</legend>${choices('attachment', attachments.map(key => [key, ATTACHMENTS[key]]), currentSetup.attachment || 'none')}</fieldset>` : ''}
         ${grips.length ? html`<fieldset data-this-version><legend>Grip</legend>${choices('grip', grips.map(key => [key, GRIPS[key]]), currentSetup.grip)}</fieldset>` : ''}
         ${canChangeMode ? html`<fieldset><legend>${limb === 'leg' ? 'Leg mode' : 'Arm mode'}</legend>${choices('mode', [['both', limb === 'leg' ? 'Both legs' : 'Both arms'], ['single', limb === 'leg' ? 'Single leg' : 'Single arm']], oneSideAtATime ? 'single' : 'both')}</fieldset>` : ''}
         ${routine ? html`<label class="toggle"><input type="checkbox" name="routine"><span>Save as routine default</span></label>` : ''}`,
-      onMount(sheet) { sheet.addEventListener('change', ({target}) => {
+      onMount(sheet) {
+        on(sheet,'click','[data-exercise-guide]',(_,preview) => void openExerciseGuide({
+          exerciseId:preview.dataset.exerciseGuide, trigger:preview,
+        }));
+        sheet.addEventListener('change', ({target}) => {
         const arms = target.name === 'attachment' && attachmentArms(exercise.name,target.value);
         if (arms) {
           const mode = sheet.querySelector(arms === 'one' ? '[name=mode][value=single]' : '[name=mode][value=both]');
@@ -1766,11 +1783,15 @@ export function initSession() {
     list.querySelector('.ex-card:last-of-type')?.scrollIntoView({ block: 'nearest' });
   });
   list.addEventListener('focusin', (e) => {
-    if (!s) return;
+    if (!s || e.target.closest('[data-exercise-guide]')) return;
     if (e.target.matches('input[type=number]')) setTimeout(() => { try { e.target.select(); } catch { /* ignore */ } }, 0);
     select(e.target.closest('.ex-card'),e.target);
   });
-  list.addEventListener('click', (e) => { if (!s) return; unlockAudio(); select(e.target.closest('.ex-card'),e.target); });
+  list.addEventListener('click', (e) => {
+    if (!s || e.target.closest('[data-exercise-guide]')) return;
+    unlockAudio();
+    select(e.target.closest('.ex-card'),e.target);
+  });
   on(list, 'click', '[data-add]', (e, btn) => {
     if (!s) return;
     const card = btn.closest('.ex-card'), ex = s.exercises[+card.dataset.index], body = card.querySelector('.work-sets tbody');

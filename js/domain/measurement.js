@@ -7,6 +7,7 @@ export const CARDIO_MACHINE_ALIASES = {
   'Cycling': ['stationary bike', 'exercise bike', 'spin bike'],
   'Elliptical': ['cross trainer'],
   'Rowing Machine': ['row erg', 'rower', 'rowing ergometer'],
+  'Alternating Ski Erg': ['alternating skierg', 'single stick ski'],
   'Ski Erg': ['skierg', 'ski machine'],
   'Air Bike': ['fan bike'],
   'Assault Bike': [],

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; require-trusted-types-for 'script'; trusted-types tracker">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/equipment-guide.css">
+  <title>Exercise Guide fixture</title>
+</head>
+<body data-page="today">
+  <main id="app">
+    <section class="page active" id="page-today">
+      <header class="top"><h1>Gym Tracker</h1></header>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="fixture-guide">Exercise Guide</button>
+        <button type="button" class="btn btn-soft" id="fixture-attachment">Attachment details</button>
+        <button type="button" class="btn btn-soft" id="fixture-missing">Missing equipment</button>
+        <button type="button" class="btn btn-soft" id="fixture-tour">Show the app tour</button>
+        <button type="button" class="btn btn-soft" id="fixture-whats-new">Replay update tour</button>
+      </div>
+    </section>
+    <section class="page" id="page-plan">
+      <header class="top"><h1>Plan</h1></header>
+      <div class="plan-section-tabs">My workouts · Schedule · Training</div>
+    </section>
+  </main>
+  <div id="sheetRoot"></div>
+  <script type="module" src="/tests/equipment-guide/fixture.js"></script>
+</body>
+</html>

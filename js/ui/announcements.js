@@ -7,6 +7,7 @@ import {account} from '../cloud/sync.js';
 import {announcementAdmin,loadAnnouncements as fetchAnnouncements,saveAnnouncement,deleteAnnouncement} from '../cloud/announcements.js';
 import {openSheet,confirmDialog} from './sheet.js';
 import {icons} from './icons.js';
+import { registerSectionPreview, switchSectionTab } from '../core/section-tabs.js';
 import {roleBadge,roleName} from '../cloud/roles.js';
 import {profileAvatar} from './profile-banner.js';
 
@@ -31,17 +32,12 @@ export function paintAnnouncementDots(){
 }
 const authorName=post=>post.author_id===account.user?.id?(account.profile?.username||roleName(post.author_id)||'You'):(roleName(post.author_id)||'The team');
 const versionChip=post=>post.version?html`<span class="ann-version">v${post.version}</span>`:'';
-export function announcementsPanel(){
- if(owner!==account.user?.id){owner=account.user?.id;posts=null;error='';}
- const shownTab=tab,shown=posts?.filter(p=>kindOf(p)===shownTab)||null;
+function announcementBody(shownTab) {
+ const shown=posts?.filter(p=>kindOf(p)===shownTab)||null;
  const latestUpdate=shownTab==='update'?shown?.reduce((latest,post)=>
   post.version&&(!latest||isNewer(post.version,latest.version))?post:latest,null):null;
  const canUpdate=latestUpdate&&isNewer(latestUpdate.version,APP_VERSION);
- queueMicrotask(()=>{if(posts&&tab===shownTab&&document.querySelector('#page-crew.active .announcements-panel'))markSeen(shownTab);});
- return html`<section class="announcements-panel" aria-label="Announcements">
-  <div class="ann-tabs" role="tablist" aria-label="Announcement type">${KINDS.map(([id,label])=>{const n=id===tab?0:unreadAnnouncements(id);return html`<button type="button" role="tab" id="ann-tab-${id}" aria-controls="ann-panel" aria-selected="${id===tab?'true':'false'}" tabindex="${id===tab?'0':'-1'}" data-ann-tab="${id}">${label}${n?html`<span class="ann-dot" aria-hidden="true"></span><span class="sr-only">, ${n} new</span>`:''}</button>`;})}</div>
-  <div id="ann-panel" role="tabpanel" aria-labelledby="ann-tab-${tab}">
-  ${announcementAdmin()?html`<div class="announcements-toolbar">${roleBadge(account.user?.id)||html`<span class="role-badge is-admin">Admin</span>`}<button type="button" class="btn btn-primary" data-new-announcement>${icons.plus} ${tab==='update'?'New update post':'New post'}</button></div>`:''}
+ return html`  ${announcementAdmin()?html`<div class="announcements-toolbar">${roleBadge(account.user?.id)||html`<span class="role-badge is-admin">Admin</span>`}<button type="button" class="btn btn-primary" data-new-announcement>${icons.plus} ${shownTab==='update'?'New update post':'New post'}</button></div>`:''}
   ${error?html`<div class="notice error" role="status">${error} <button type="button" class="link-btn inline" data-refresh-announcements>Try again</button></div>`:''}
   ${posts===null&&!error?html`<p class="muted small" role="status">Loading…</p>`:''}
   ${shown?.length===0?html`<div class="announcement-empty">${icons.announcement}<p>${tab==='update'?'No app updates posted yet.':'No announcements yet.'}</p></div>`:''}
@@ -50,7 +46,16 @@ export function announcementsPanel(){
    ${announcementAdmin()&&post.author_id===account.user?.id?html`<div class="announcement-actions"><button type="button" class="icon-btn sm" data-edit-announcement="${post.id}" aria-label="Edit announcement">${icons.edit}</button><button type="button" class="icon-btn sm" data-delete-announcement="${post.id}" aria-label="Remove announcement">${icons.x}</button></div>`:''}</header>
    <h2>${post.title}</h2><p class="announcement-body">${post.body}</p>
    ${post===latestUpdate?html`<p class="ann-status">${canUpdate?html`You have ${APP_VERSION}. <button type="button" class="btn btn-primary btn-sm" data-install-announced>Update now</button>`:html`You’re on the latest version (${APP_VERSION}).`}</p>`:''}
-  </article>`)}
+  </article>`)}`;
+}
+export function announcementsPanel(){
+ if(owner!==account.user?.id){owner=account.user?.id;posts=null;error='';}
+ const shownTab=tab;
+ queueMicrotask(()=>{if(posts&&tab===shownTab&&document.querySelector('#page-crew.active .announcements-panel'))markSeen(shownTab);});
+ return html`<section class="announcements-panel" aria-label="Announcements">
+  <div class="ann-tabs" role="tablist" data-section-tabs="announcements" aria-label="Announcement type">${KINDS.map(([id,label])=>{const n=id===tab?0:unreadAnnouncements(id);return html`<button type="button" role="tab" id="ann-tab-${id}" aria-controls="ann-panel" aria-selected="${id===tab?'true':'false'}" tabindex="${id===tab?'0':'-1'}" data-ann-tab="${id}">${label}${n?html`<span class="ann-dot" aria-hidden="true"></span><span class="sr-only">, ${n} new</span>`:''}</button>`;})}</div>
+  <div id="ann-panel" data-key="ann-${tab}" role="tabpanel" aria-labelledby="ann-tab-${tab}">
+  ${announcementBody(tab)}
   </div>
  </section>`;
 }
@@ -96,18 +101,11 @@ async function editPost(post){
 }
 export function initAnnouncements(page){
  on(page,'click','[data-new-announcement]',()=>editPost());
- const selectTab = (next,focus=false) => {
-  tab=next;
+ registerSectionPreview('announcements', button => announcementBody(button.dataset.annTab));
+ on(page,'click','[data-ann-tab]',(_e,b)=>switchSectionTab(b,()=>{
+  tab=b.dataset.annTab;
   emit('gym:announcements');
-  if(focus)page.querySelector('[data-ann-tab="'+next+'"]')?.focus({preventScroll:true});
- };
- on(page,'click','[data-ann-tab]',(_e,b)=>selectTab(b.dataset.annTab));
- on(page,'keydown','[data-ann-tab]',(event,b)=>{
-  const keys=['ArrowLeft','ArrowRight','Home','End'];
-  if(!keys.includes(event.key))return;
-  event.preventDefault();
-  selectTab(event.key==='Home'?'news':event.key==='End'?'update':b.dataset.annTab==='news'?'update':'news',true);
- });
+ }));
  on(page,'click','[data-install-announced]',async(_e,b)=>{b.disabled=true;b.textContent='Updating…';try{const {installLatestUpdate}=await import('../native.js');await installLatestUpdate();}catch{toast('Could not install the update. Try again from Settings.',{tone:'error'});}finally{if(b.isConnected){b.disabled=false;b.textContent='Update now';}}});
  on(page,'click','[data-edit-announcement]',(_e,b)=>editPost(posts?.find(p=>p.id===b.dataset.editAnnouncement)));
  on(page,'click','[data-refresh-announcements]',refreshAnnouncements);

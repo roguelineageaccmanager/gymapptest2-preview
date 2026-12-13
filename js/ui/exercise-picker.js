@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { icons } from './icons.js';
-import { GRIPS, ATTACHMENTS, attachmentArms, attachmentFor, setupShortcut } from '../domain/attachments.js';
+import { GRIPS, ATTACHMENTS, attachmentFor, setupShortcut } from '../domain/attachments.js';
 import { exerciseId, exerciseDisplayName, exerciseName } from '../domain/exercises.js';
 import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-families.js';
 import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
@@ -11,6 +11,9 @@ import { POPULAR_EXERCISES } from '../domain/exercise-aliases.js';
 import { html, render } from '../core/dom.js';
 import { chooseOption } from './choice.js';
 import { openSheet } from './sheet.js';
+import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
+import { guideCatalogEntry, isSelectableGuideExercise } from '../domain/exercise-guide-data.js';
+import { acceptsGuideAttachment, guideAttachmentQuery, normalizeGuideQuery, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 
 const entries = new Map(CATALOG.filter(entry => exerciseName(entry.name) === entry.name)
   .map(entry => [exerciseId(entry.name), entry]));
@@ -28,33 +31,26 @@ export function defaultExerciseSetup(entry) {
 }
 
 // Keep historical identities addressable while removing confusing setups from new workouts.
-export const canAddExercise = entry => entry.name !== 'Dumbbell External Rotation'
-  && !(entry.equipment === 'smith machine' && movementFor(entry.name)?.id === 'leg press');
-
-const attachmentTerms = Object.entries(ATTACHMENTS).filter(([id]) => id !== 'none')
-  .map(([id, label]) => [id, label.toLowerCase().replaceAll('-', ' ')])
-  .sort((a, b) => b[1].length - a[1].length);
+export const canAddExercise = isSelectableGuideExercise;
 
 export function addableMovements(query, group, equipment, allowed = canAddExercise) {
-  const direct = searchMovements(query, group, equipment, allowed);
-  const text = ' ' + (query || '').trim().toLowerCase().replaceAll('-', ' ').replace(/\s+/g,' ') + ' ';
-  const match = attachmentTerms.find(([, phrase]) => text.includes(' ' + phrase + ' '));
-  if (!match) return direct;
-  const [attachment, phrase] = match;
-  const rest = text.replace(' ' + phrase + ' ', ' ').replace(/\b(with|using|attachment)\b/g, ' ').trim();
-  if (!rest) return direct;
-  const compatible = entry => {
-    if (!allowed(entry) || !attachmentFor(entry.name, attachment)) return false;
-    const arms = attachmentArms(entry.name, attachment);
-    return arms === null || (arms === 'one') === !!entry.unilateral;
+  const movements = (text, available, attachments = false) => {
+    const ids = searchExerciseGuide(text, { group, equipment, allowed:available, attachments });
+    return searchMovements(normalizeGuideQuery(text), group, equipment, available, ids.map(guideCatalogEntry));
   };
-  const attached = searchMovements(rest, group, equipment, compatible).map(item => ({...item, attachment}));
-  const exact = direct.filter(item => item.exact).map(item => compatible(item) ? {...item, attachment} : item);
-  const ordered = [...exact, ...attached, ...direct];
+  const direct = movements(query, allowed);
+  const request = guideAttachmentQuery(query);
+  if (!request) return direct;
+  const { id, rest } = request;
+  const compatible = entry => allowed(entry) && acceptsGuideAttachment(entry,id);
+  const attached = (rest ? movements(rest,compatible) : movements(query,compatible,true))
+    .map(item => ({ ...item, attachment:id }));
+  const exact = direct.filter(item => item.exact).map(item => compatible(item) ? { ...item, attachment:id } : item);
   const seen = new Set();
-  return ordered.filter(item => !seen.has(item.movement.id) && seen.add(item.movement.id));
+  return [...exact,...attached,...direct].filter(item => !seen.has(item.movement.id) && seen.add(item.movement.id));
 }
 
+const previewVersion = (exerciseId, trigger) => openExerciseGuide({ exerciseId, trigger });
 export function recentExerciseEntries(lastUsed) {
   const favorites = (state.settings?.favoriteExercises || []).map(libraryEntry).filter(entry => entry && canAddExercise(entry));
   const recent = Object.entries(lastUsed).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0))
@@ -92,7 +88,7 @@ export async function chooseLibraryExercise(trigger, item, allowed = canAddExerc
   if (!choices.length) return null;
   let entry = choices.find(e => e.name === item.name) || choices[0];
   if (choices.length > 1) {
-    const name = await chooseOption({trigger, title: item.movement.name, selected: entry.name, options: choices.map(version => ({
+    const name = await chooseOption({trigger, title: item.movement.name, selected: entry.name, onPreview:previewVersion, options: choices.map(version => ({
       value: version.name, label: exerciseDisplayName(version.name), description: equipmentLabel(version.equipment, item.movement),
     }))});
     if (!name || !trigger.isConnected) return null;
@@ -116,10 +112,10 @@ export function pickWorkoutExercise(exercises, lastUsed) {
     shown = new Map();
     const row = (item, key) => {
       shown.set(key, item);
-      return html`<button type="button" class="exercise-library-row" data-quick-pick="${key}">
+      return html`<div class="exercise-guide-result-line"><button type="button" class="exercise-library-row" data-quick-pick="${key}">
         <span class="exercise-library-name"><b>${item.displayName}</b><small>${libraryRowDetail(item)}</small></span>
         <span class="exercise-library-action" aria-hidden="true">${libraryNeedsChoice(item) ? 'Choose' : html`${icons.plus} Add`}</span>
-      </button>`;
+      </button>${exerciseGuideButton(item.name,{thumbnail:true})}</div>`;
     };
     return html`<p class="sr-only" role="status">${matches.length} exercises</p>
       ${recent.length ? html`<h3 class="exercise-library-section">Favorites &amp; recent</h3>
@@ -149,6 +145,22 @@ export function pickWorkoutExercise(exercises, lastUsed) {
       search.addEventListener('input', update);
       clear.addEventListener('click', () => { search.value = ''; update(); search.focus(); });
       results.addEventListener('click', async event => {
+        const preview = event.target.closest('[data-exercise-guide]');
+        if (preview) {
+          const button = preview.parentElement.querySelector('[data-quick-pick]');
+          const item = button && shown.get(button.dataset.quickPick);
+          if (!item) return;
+          await openExerciseGuide({
+            exerciseId:item.name, trigger:preview, allowed,
+            onSelect(id) {
+              const entry = guideCatalogEntry(id);
+              if (!allowed(entry) || !preview.isConnected) return;
+              const attachment = id === exerciseId(item.name) && item.attachment && acceptsGuideAttachment(entry,item.attachment) ? item.attachment : null;
+              close(attachment ? { ...entry, attachment } : entry);
+            },
+          });
+          return;
+        }
         if (event.target.closest('[data-quick-more]')) {
           const firstNew = results.querySelectorAll('[data-quick-pick]').length;
           limit += pageSize;
@@ -186,7 +198,7 @@ export async function chooseMovementVersion(trigger,movement,preferred,chooseEqu
  if(!versions.length)return null;
  let entry=versions.find(v=>v.name===preferred.name||exerciseFamily(v.name)?.members.includes(exerciseId(preferred.name)))||versions[0];
  if(chooseVersion&&versions.length>1){
-  const name=await chooseOption({trigger,title:'Exercise version',subtitle:movement.name,selected:entry.name,options:versions.map(v=>({value:v.name,label:exerciseFamily(v.name)?.name||exerciseDisplayName(v.name)}))});
+  const name=await chooseOption({trigger,title:'Exercise version',subtitle:movement.name,selected:entry.name,onPreview:previewVersion,options:versions.map(v=>({value:v.name,label:exerciseFamily(v.name)?.name||exerciseDisplayName(v.name)}))});
   if(!name||!trigger.isConnected)return null;
   entry=versions.find(v=>v.name===name);
  }
@@ -197,7 +209,7 @@ async function chooseSides(trigger, entry, preferred, allowed) {
  const knownFamily=exerciseFamily(entry.name),family=knownFamily?{...knownFamily,variants:knownFamily.variants.filter(allowed)}:null;
  if(knownFamily?.name==='Cable Curl')return family.variants.find(v=>v.name==='Cable Curl') || entry;
  if(knownFamily?.variants.length>1){
-  const selected=await chooseOption({trigger,title:family.name,subtitle:equipmentLabel(entry.equipment),selected:family.variants.find(v=>v.name===preferred.name)?.name||entry.name,options:family.variants.map(v=>({value:v.name,label:sideLabel(v,family),description:v.unilateral&&['machine','plate-loaded machine'].includes(v.equipment)?(family.limb==='leg'?'Machine must support single-leg use':'Independent arms required'):''}))});
+  const selected=await chooseOption({trigger,title:family.name,subtitle:equipmentLabel(entry.equipment),onPreview:previewVersion,selected:family.variants.find(v=>v.name===preferred.name)?.name||entry.name,options:family.variants.map(v=>({value:v.name,label:sideLabel(v,family),description:v.unilateral&&['machine','plate-loaded machine'].includes(v.equipment)?(family.limb==='leg'?'Machine must support single-leg use':'Independent arms required'):''}))});
   if(!selected)return null;
   entry=family.variants.find(v=>v.name===selected);
  }else if(family?.variants.length===1)entry=family.variants[0];

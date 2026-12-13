@@ -237,15 +237,14 @@ function updateAccountGate() {
   opened = true;
 }
 
-listen('gym:account', updateAccountGate);
+listen('gym:account', () => {
+  updateAccountGate();
+  if (!root.hasAttribute('data-starting')) return;
+  if (account.checked && (!account.user || account.ready)) emit('gym:startup-ready');
+  else emit('gym:startup-checking', account.status);
+});
+emit('gym:startup-checking');
 initAccount();
 initNative();
 retireChat();
 initUpdatePush();
-// Hide the loading screen once the first page has painted.
-requestAnimationFrame(() => requestAnimationFrame(() => {
-  const ls = $('loadingScreen');
-  if (!ls) return;
-  ls.classList.add('gone');
-  setTimeout(() => ls.remove(), 400);
-}));

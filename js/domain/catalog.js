@@ -366,6 +366,7 @@ const extraSearchAliases = new Map([
   ['Reverse Pec Deck', ['reverse fly', 'reverse fly machine', 'pec deck reverse fly', 'reverse pec deck fly', 'rear delt machine', 'rear delt fly machine']],
   ['Cable Rear Delt Fly', ['cable reverse fly', 'reverse fly']],
   ['Chest Press Machine', ['machine chest press']],
+  ['Machine Incline Chest Press', ['incline chest press machine']],
   ['Cable Shrug', ['standing cable shrug', 'low cable shrug']],
   ['Cable Curl', ['cable biceps curl']],
   ['Single-Arm Tricep Pushdowns', ['single arm cable triceps pushdown']],
@@ -402,7 +403,10 @@ for (const x of [...IMPORTED_EXERCISES, ...CURATED_EXERCISES]) {
   if (!known.has(id)) { base.push({ ...x, unilateral: x.unilateral ?? looksUnilateral(x.name) }); known.add(id); }
 }
 export const CATALOG = base.map(x => {
-  const detail = details.get(exerciseId(x.name));
+  const original = details.get(exerciseId(x.name));
+  // The imported Air Bike record is a floor crunch. This app tracks Air Bike as timed cardio.
+  const detail = x.name === 'Air Bike' ? { ...details.get('assault bike'), images: [], sourceName: 'Fan bike',
+    instructions: ['Use the fan-resistance cycle with moving handles.', 'Pedal while alternating the push and pull of the handles.'] } : original;
   // JM Press is the Smith machine version (the chest press one is its own exercise).
   const equipment = x.name === 'Lying T-Bar Row' ? 'plate-loaded machine' : x.name === 'JM Press' ? 'smith machine' : detail?.equipment || x.equipment;
   return { ...detail, ...x, equipment: isTimedCardioExercise(x.name) && x.name !== 'Outdoor Run' ? 'machine' : equipment,

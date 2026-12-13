@@ -11,7 +11,7 @@ export function choiceField({ label, value, field, context = '', id = '', attent
     </button></div>`;
 }
 
-export async function chooseOption({ trigger, title, subtitle = '', options, selected, layout = 'list' }) {
+export async function chooseOption({ trigger, title, subtitle = '', options, selected, layout = 'list', onPreview }) {
   if (trigger.getAttribute('aria-expanded') === 'true') return null;
   trigger.setAttribute('aria-expanded', 'true');
   try {
@@ -23,7 +23,8 @@ export async function chooseOption({ trigger, title, subtitle = '', options, sel
           <span class="choice-copy"><b>${option.label}</b>${option.description ? html`<small>${option.description}</small>` : ''}</span>
           <span class="choice-check" aria-hidden="true">${icons.check}</span>
         </button>`)}
-      </div>`,
+      </div>
+      ${onPreview ? html`<button type="button" class="btn btn-soft btn-block" data-choice-preview>${icons.image} <span>Exercise guide</span></button>` : ''}`,
       onMount(sheet, close) {
         const buttons = [...sheet.querySelectorAll('[data-choice-index]')];
         const current = buttons.find(b => b.getAttribute('aria-selected') === 'true') || buttons[0];
@@ -33,6 +34,17 @@ export async function chooseOption({ trigger, title, subtitle = '', options, sel
           requestAnimationFrame(() => current.scrollIntoView({ block: 'nearest' }));
         }
         buttons.forEach((button, i) => button.addEventListener('click', () => close(options[i].value)));
+        const preview = sheet.querySelector('[data-choice-preview]');
+        if (preview && current) {
+          let index = +current.dataset.choiceIndex;
+          const label = () => { preview.querySelector('span').textContent = 'Preview ' + options[index].label; };
+          label();
+          sheet.addEventListener('focusin', ({target}) => {
+            if (!target.matches('[data-choice-index]')) return;
+            index = +target.dataset.choiceIndex; label();
+          });
+          preview.addEventListener('click', () => onPreview(options[index].value, preview));
+        }
         // The app's shared listbox keyboard handler supplies arrows/Home/End;
         // options activate with Enter/Space, so navigating can be cancelled.
       },

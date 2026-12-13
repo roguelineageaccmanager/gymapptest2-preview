@@ -9,7 +9,7 @@ import { exerciseBest } from '../domain/exercises.js';
 import { $, html, render, on, toast, toastLater, busyAttr, reducedMotion } from '../core/dom.js';
 import { listen, emit, previewDemoProfile } from '../core/store.js';
 import { ymd } from '../core/dates.js';
-import { refresh, currentPage, switchSectionTab, go, pushLayer } from '../core/router.js';
+import { refresh, currentPage, registerSectionPreview, switchSectionTab, go, pushLayer } from '../core/router.js';
 import { state } from '../state.js';
 import { supabase, cloudConfigured } from '../cloud/client.js';
 import { account } from '../cloud/sync.js';
@@ -176,14 +176,6 @@ function crewPanel(tab) {
   return html`<div data-key="panel-${tab}">${content}</div>`;
 }
 
-function renderIntermediateCrew(button) {
-  const panel = document.createElement('div');
-  render(panel, crewPanel(button.dataset.crewTab));
-  paintProfileBanners(panel);
-  paintStrength(panel, {animate:false});
-  return panel;
-}
-
 export function renderCrew() {
   const page = $('page-crew');
   page.classList.remove('chat-view');
@@ -217,10 +209,10 @@ export function renderCrew() {
     paintProfileBanners(page);
     return;
   }
-  if (crew.loadedFor !== me() && !loading) refreshCrew();
+  if (currentPage() === 'crew' && crew.loadedFor !== me() && !loading) refreshCrew();
   const incoming = crew.friendships?.incoming.length || 0;
   render(page, html`${head('crew')}
-    <div class="segmented app-section-tabs" role="tablist" aria-label="Friends sections">
+    <div class="segmented app-section-tabs" role="tablist" data-section-tabs="friends" aria-label="Friends sections">
       ${SECTIONS.filter(([id]) => id !== 'announcements').map(([id, label]) => html`<button type="button" role="tab" id="crew-tab-${id}" aria-controls="crew-panel" aria-selected="${crew.tab === id ? 'true' : 'false'}" tabindex="${crew.tab === id ? '0' : '-1'}" data-crew-tab="${id}">${label}${id === 'friends' && incoming ? html`<span class="dot-badge" aria-hidden="true">${incoming}</span><span class="sr-only">, ${incoming} new</span>` : ''}${id === 'dates' && openInvites() ? html`<span class="dot-badge" aria-hidden="true">${openInvites()}</span><span class="sr-only">, ${openInvites()} new</span>` : ''}</button>`)}
     </div>
     ${crew.error || retrying ? html`<div class="notice error" data-key="crew-error"><span>${crew.error || 'Loading…'}</span> <button type="button" class="link-btn inline" data-retry${busyAttr(retrying)}>${retrying ? 'Trying…' : 'Try again'}</button></div>` : ''}
@@ -242,7 +234,7 @@ function friendsPanel() {
   return html`
     <form class="card add-friend" id="addFriendForm" data-key="add-friend">
       <label class="add-friend-label" for="friendName"><span class="add-friend-icon" aria-hidden="true">${icons.plus}</span>Add a friend by username</label>
-      <div class="input-row"><span class="input-prefix" aria-hidden="true">@</span><input class="input" id="friendName" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21" placeholder="username" enterkeyhint="send"><button class="btn btn-primary" type="submit"${busyAttr(pending.has('add'))}>Add</button></div>
+      <div class="input-row"><span class="input-prefix" aria-hidden="true">@</span><input class="input" id="friendName" data-section-draft autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21" placeholder="username" enterkeyhint="send"><button class="btn btn-primary" type="submit"${busyAttr(pending.has('add'))}>Add</button></div>
     </form>
     ${f.incoming.length ? html`<h2 class="section-title" data-key="req-title">Requests</h2><div class="list friend-cards" data-key="req-list">${f.incoming.map((x) => html`
       <div class="row row-request friend-card" data-key="req-${x.id}">${profileAvatar(x.username, 'md', x.userId)}<div class="row-main"><b>@${x.username}</b><small>wants to be friends</small></div>
@@ -465,10 +457,11 @@ export function initCrew() {
     const input = $('friendName'); input?.scrollIntoView({ block: 'center', behavior: 'smooth' }); input?.focus({ preventScroll: true });
   });
   on(page, 'click', '[data-back-announcements]', () => closeCrewAnnouncements());
+  registerSectionPreview('friends', tab => crewPanel(tab.dataset.crewTab));
   on(page, 'click', '[data-crew-tab]', (e, b) => {
     if(!SECTIONS.some(([id])=>id===b.dataset.crewTab))return;
     if (b.dataset.crewTab === 'announcements') { showCrewAnnouncements(); return; }
-    switchSectionTab(b, () => { crew.tab = b.dataset.crewTab; renderCrew(); }, 'crew-panel', renderIntermediateCrew);
+    if (!switchSectionTab(b, () => { crew.tab = b.dataset.crewTab; renderCrew(); })) return;
     $('crew-tab-' + crew.tab)?.focus({ preventScroll: true });
     loadTabData();
     if (crew.tab !== 'ranking') refreshCrew(); // pick up friend requests sent since the last poll

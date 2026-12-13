@@ -50,8 +50,8 @@ async function enter(page, register = false) {
   await expect(page.locator('.nav-btn[data-page=today]')).toHaveAttribute('aria-current','page');
   await expect(page.locator('#page-today')).toBeVisible();
   await expect(page.locator('#accountGate')).toBeHidden();
-  await expect(page.locator('#installBanner')).toBeVisible();
-  await page.locator('#installClose').click();
+  // The preview site must not prompt demo users to install the production APK.
+  await expect(page.locator('#installBanner')).toBeHidden();
 }
 for (const [platform,width] of [['Android',320],['desktop',375],['iPhone',360],['standalone',412],['native',375],['play',375]]) {
   test('signed out on ' + platform, async ({page}) => {
@@ -439,7 +439,9 @@ test('opacity, custom ink, navigation and device preferences survive rerender an
   await page.evaluate(async()=>{
     const {state}=await import('/js/state.js');
     const {applyTheme}=await import('/js/ui/theme.js');
-    applyTheme({...state.settings,surfaceAlpha:100,keepOutlines:false});
+    // A delayed system colour change also reapplies theme from live state.
+    Object.assign(state.settings,{surfaceAlpha:100,keepOutlines:false});
+    applyTheme();
   });
   await expect(panel).not.toHaveCSS('background-color','rgba(0, 0, 0, 0)');
   await expect(panel).toHaveCSS('outline-style','none');
@@ -625,12 +627,11 @@ test('completed sets stay flat, use the earned rank color and respect reduced mo
   expect(glow).toBe('none');
   expect(animation).toBe('none');
   await first.locator('.d').uncheck();
-  expect((await appearance())[1]).toBe(active);
+  await expect.poll(async ()=>(await appearance())[1]).toBe(active);
   await page.emulateMedia({reducedMotion:'reduce'});
   await first.locator('.d').check();
-  const reduced=await appearance();
-  expect(reduced[1]).toBe(fill);
-  expect(reduced[3]).toBe('none');
+  await expect.poll(async ()=>(await appearance())[1]).toBe(fill);
+  expect((await appearance())[3]).toBe('none');
 });
 
 test('current set follows taps, skips locked work, advances across exercises and returns on undo',async ({page})=>{
@@ -643,7 +644,17 @@ test('current set follows taps, skips locked work, advances across exercises and
     saveSettings();savePlan();
     (await import('/js/ui/theme.js')).applyTheme();
   });
+  await page.evaluate(()=>{
+    document.addEventListener('click',function onStart(event){
+      if(!event.target.closest('[data-start-now]'))return;
+      document.removeEventListener('click',onStart);
+      const input=document.querySelector('#session .warmup-sets .r');
+      window.dispatchEvent(new CustomEvent('gym:plan-updated'));
+      document.body.dataset.stableWarmup=String(!!input?.isConnected);
+    });
+  });
   await page.locator('[data-start-now=Push]').click();
+  await expect(page.locator('body')).toHaveAttribute('data-stable-warmup','true',{timeout:500});
   const current=page.locator('#session tr[aria-current=step]');
   const card=page.locator('.ex-card').first();
   const rows=card.locator('.work-sets tbody tr');
@@ -657,6 +668,11 @@ test('current set follows taps, skips locked work, advances across exercises and
   for(let i=0;i<2;i++){
     await rows.nth(i).locator('.w').fill('40');
     await rows.nth(i).locator('.r').fill('8');
+    // A background sync of an unchanged plan must not replace the input being edited.
+    expect(await rows.nth(i).locator('.r').evaluate(input=>{
+      window.dispatchEvent(new CustomEvent('gym:plan-updated'));
+      return input.isConnected && input.value==='8';
+    })).toBe(true);
     await expect(current).toHaveCount(1);
     await expect(rows.nth(i)).toHaveAttribute('aria-current','step');
     await rows.nth(i).locator('.d').check();

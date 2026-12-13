@@ -5,6 +5,21 @@ const plates = 'plate-loaded machine';
 
 export const MACHINE_EXERCISES = [
   {
+    name: 'Dumbbell Seal Row', cat: 'back', equipment: 'dumbbell',
+    aliases: ['dumbbell bench pull', 'prone high bench dumbbell row'],
+    instructions: ['Lie face down on a high seal row bench with a dumbbell in each hand.', 'Keep your chest supported as you draw both elbows back. Lower both weights under control.'],
+  },
+  {
+    name: 'Viking Press', cat: 'shoulders', equipment: plates,
+    aliases: ['strongman viking press', 'standing parallel lever press'],
+    instructions: ['Face the lever and take the two parallel handles at shoulder height.', 'Press both handles upward along the arc of the lever, then lower under control.'],
+  },
+  {
+    name: 'Alternating Ski Erg', cat: 'conditioning', equipment: stack,
+    aliases: ['single pole ski erg', 'alternating arms skierg'],
+    instructions: ['Face the ski ergometer with one handle in each hand.', 'Alternate downward pulls, recovering one hand as the other travels toward the hip.'],
+  },
+  {
     name: 'Machine Low Row', cat: 'back', equipment: stack,
     aliases: ['low row machine', 'stack low row', 'selectorized low row', 'chest supported stack row'],
     instructions: ['Adjust the seat and chest pad until you can reach the handles comfortably.', 'Keep your chest supported and pull toward your lower ribs. Return the handles slowly.'],

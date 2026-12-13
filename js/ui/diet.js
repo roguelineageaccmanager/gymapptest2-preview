@@ -4,7 +4,7 @@ import { libraryFields, mountLibrary } from './food-library.js';
 import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons } from './icons.js';
-import { switchSectionTab, animateViewArrival, refresh } from '../core/router.js';
+import { switchSectionTab, registerSectionPreview, animateViewArrival, refresh } from '../core/router.js';
 import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
 import { read, readText, write, listen, previewStorageEventKey } from '../core/store.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
@@ -253,7 +253,7 @@ function checklistPanel(date){
   return html`<section class="card water-log" data-key="checklist-${date}"><header class="card-head"><h2>Daily checklist</h2><small>${items.filter(item=>item.days.includes(date)).length} / ${items.length}</small></header>
     ${items.length ? html`<div class="check-list">${items.map(item=>html`<div class="meal-check-row" data-key="${item.id}"><label><span class="check"><input type="checkbox" data-meal-check="${item.id}" ${item.days.includes(date)?html`checked`:''}><span aria-hidden="true">${icons.check}</span></span><span>${item.label}</span></label>
       <button class="icon-btn" type="button" data-remove-check="${item.id}" aria-label="Remove ${item.label}">${icons.trash}</button></div>`)}</div>` : ''}
-    <form data-add-check><label class="sr-only" for="meal-check-name">Daily checklist item</label><input class="input" id="meal-check-name" name="label" maxlength="100" required placeholder="Add a daily item"><button class="btn btn-soft" type="submit">Add</button></form></section>`;
+    <form data-add-check><label class="sr-only" for="meal-check-name">Daily checklist item</label><input class="input" id="meal-check-name" data-section-draft name="label" maxlength="100" required placeholder="Add a daily item"><button class="btn btn-soft" type="submit">Add</button></form></section>`;
 }
 
 // Water lives on Overview (no tab of its own): total, quick adds, a custom amount and undo.
@@ -332,6 +332,14 @@ function dietBackupText() {
   return status === 'pending' ? 'Waiting to sync diary…' : 'Checking diary backup…';
 }
 
+function dietSection(name) {
+  const date = selected || ymd();
+  if (name !== 'Overview') return checklistPanel(date);
+  const entries = diary().filter(row => row.date === date);
+  const goals = goalsOn(read(goalKey()+':history',null), read(goalKey(),{}) || {}, date, ymd());
+  return overview(entries,goals,date<ymd(),date);
+}
+
 export function renderDiet() {
   if (owner !== key()) { owner=key();selected=null;section='Overview'; }
   if(read(key()+':schema',0)!==2){
@@ -339,14 +347,13 @@ export function renderDiet() {
     if(raw===null)write(key()+':schema',2);
     else try{validateDiary(raw);if(write(key(),raw.map(row=>({...row,schemaVersion:2}))))write(key()+':schema',2);}catch{/* Keep unreadable legacy data for backup. */}
   }
-  const date = selected || ymd(), entries = diary().filter(row=>row.date === date);
-  const goals=goalsOn(read(goalKey()+':history',null), read(goalKey(),{}) || {}, date, ymd());
+  const date = selected || ymd();
   render($('page-diet'),html`<header class="top"><h1>Meals</h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     ${hasDeferredGuestFood(account.user?.id) ? html`<button class="link-btn" type="button" data-import-device-meals>Bring over meals saved on this device</button>` : ''}
-    <div role="tablist" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name}</button>`)}</div>
-    <div role="tabpanel" id="diet-panel" data-key="diet-${section}" aria-labelledby="diet-tab-${section}">
+    <div role="tablist" data-section-tabs="meals" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name}</button>`)}</div>
     <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="Previous day">${icons.back}</button><b class="diet-day-label" data-key="diet-day-label-${date}">${date === ymd() ? 'Today' : fmtLong(date)}</b><button class="icon-btn" data-diet-action="next" aria-label="Next day">${icons.chevron}</button></div>
-    <div class="diet-day" data-key="diet-day">${section==='Overview' ? overview(entries,goals,date<ymd(),date) : checklistPanel(date)}</div></div>`);
+    <div role="tabpanel" id="diet-panel" data-key="diet-${section}" aria-labelledby="diet-tab-${section}">
+    <div class="diet-day" data-key="diet-day">${dietSection(section)}</div></div>`);
   syncEveningReminder();
 }
 
@@ -1045,9 +1052,10 @@ async function saveRecipe(meal,date) {
 }
 export function initDiet() {
   const page=$('page-diet');
+  registerSectionPreview('meals', tab => html`<div class="diet-day">${dietSection(tab.dataset.dietTab)}</div>`);
   on(page,'click','[data-diet-tab]',(_,tab)=>switchSectionTab(tab,()=>{
     section=tab.dataset.dietTab;renderDiet();
-  },'diet-panel'));
+  }));
   on(page,'submit','[data-add-check]',(event,form)=>{
     event.preventDefault();
     const label=form.elements.label.value.trim();

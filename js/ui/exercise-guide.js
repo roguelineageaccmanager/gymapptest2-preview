@@ -1,0 +1,297 @@
+import { html, on, raw, render, reducedMotion } from '../core/dom.js';
+import { ATTACHMENTS, attachmentLabel, gripLabel } from '../domain/attachments.js';
+import { exerciseDisplayName } from '../domain/exercises.js';
+import {
+  getExerciseGuide, guideCatalogueImages, guideCatalogEntry, guideEquipmentId, guideInstructionSource,
+  guideMuscleLabel, guideVariantDetail, isSelectableGuideExercise,
+} from '../domain/exercise-guide-data.js';
+import { equipmentLabel, movementFor } from '../domain/movement-groups.js';
+import { icons } from './icons.js';
+import { segTabs, resetSegTabs } from './seg-tabs.js';
+import { openSheet } from './sheet.js';
+
+let getGuideMedia, attachmentsFor;
+let openEquipmentGuide;
+let serial = 0;
+let thumbnailsWired = false;
+function wireThumbnails() {
+  if (thumbnailsWired) return;
+  thumbnailsWired = true;
+  document.addEventListener('error', event => {
+    if (event.target.matches?.('.exercise-guide-thumb')) event.target.hidden = true;
+  }, true);
+}
+const info = raw('<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>');
+
+// Agent B can wire the two optional modules after both patches are present.
+// The local catalogue works without either integration.
+export function configureExerciseGuide(dependencies = {}) {
+  getGuideMedia = dependencies.getGuideMedia;
+  attachmentsFor = dependencies.attachmentsFor;
+  openEquipmentGuide = dependencies.openEquipmentGuide;
+}
+
+function sourceUrl(value, video = false) {
+  const src = typeof value === 'string' ? value : value?.src ?? value?.url;
+  if (!src || typeof src !== 'string') return '';
+  try {
+    const url = new URL(src, document.baseURI);
+    if (url.username || url.password) return '';
+    if (['http:', 'https:'].includes(url.protocol) && url.origin === location.origin) return url.href;
+    if (!video && url.origin === 'https://raw.githubusercontent.com') return url.href;
+  } catch { /* Invalid asset references do not prevent opening a guide. */ }
+  return '';
+}
+
+function readMedia(key,attachment) {
+  try { return getGuideMedia?.('exercise',key,attachment) || {}; }
+  catch { return {}; }
+}
+
+export function exerciseGuideButton(exercise, { thumbnail = false } = {}) {
+  const name = typeof exercise === 'string' ? exercise : exercise.name;
+  const guide = thumbnail && getGuideMedia ? getExerciseGuide(name) : null;
+  const thumb = guide && sourceUrl(readMedia(guide.mediaKey,attachmentsFor?.(guide.mediaKey).includes(exercise.attachment) ? exercise.attachment : undefined).thumbnail);
+  if (thumb) wireThumbnails();
+  return html`<button type="button" class="icon-btn exercise-guide-button" data-exercise-guide="${name}"
+    aria-label="Exercise guide for ${exerciseDisplayName(name)}" aria-haspopup="dialog" title="Exercise guide">
+    ${info}${thumb ? html`<img class="exercise-guide-thumb" src="${thumb}" alt="" width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
+  </button>`;
+}
+
+function mediaFor(guide,attachment) {
+  if (!guide) return { images:[], video:'' };
+  const supply = readMedia(guide.mediaKey,attachment);
+  const pictures = source => (Array.isArray(source) ? source : []).slice(0,8).flatMap(item => {
+    const src = sourceUrl(item);
+    const alt = item?.alt || supply.alt;
+    return src ? [{ src, alt:typeof alt === 'string' ? alt : '' }] : [];
+  });
+  const supplied = pictures(supply.images);
+  const images = supplied.length ? supplied : pictures(guideCatalogueImages(guide.id));
+  return { images, video:sourceUrl(supply.video,true) };
+}
+
+const exerciseTitle = (guide, fallback) => guide ? exerciseDisplayName(guide.name) : fallback;
+function positionLabel(index, length) {
+  return length === 2 ? (index ? 'Finish position' : 'Start position') :
+    length === 1 ? 'Exercise photo' : 'Position ' + (index + 1);
+}
+
+function exercisePhoto(image, label) {
+  return html`<img src="${image.src}" alt="${image.alt || label}" width="360" height="300"
+    decoding="async" loading="lazy" referrerpolicy="no-referrer">
+    <span class="exercise-guide-media-error" hidden>Photo unavailable</span>`;
+}
+
+function bindMediaErrors(root) {
+  const mark = element => {
+    const frame = element.closest('[data-guide-frame]');
+    if (!frame) return;
+    element.hidden = true;
+    const message = frame.querySelector('.exercise-guide-media-error');
+    if (message) message.hidden = false;
+  };
+  root.addEventListener('error', event => {
+    if (event.target.matches?.('img,video')) mark(event.target);
+  }, true);
+  root.querySelectorAll('img').forEach(image => {
+    if (image.complete && !image.naturalWidth) mark(image);
+  });
+}
+
+function mediaOverview(media, name) {
+  return html`${media.video ? html`<div class="exercise-guide-video" data-guide-frame>
+      <video controls playsinline preload="none" src="${media.video}" aria-label="Demonstration of ${name}"></video>
+      <p class="exercise-guide-media-error" hidden>Video unavailable</p>
+    </div>` : ''}
+    ${media.images.length ? html`<div class="exercise-guide-images">${media.images.map((image,index) => {
+      const label = positionLabel(index,media.images.length);
+      return html`<button type="button" class="btn exercise-guide-photo" data-guide-photo="${index}" data-guide-frame
+        aria-label="Enlarge ${label.toLowerCase()} for ${name}">
+        ${exercisePhoto(image, name + ' · ' + label)}<span class="exercise-guide-caption">${media.images.length === 2 ? (index ? 'Finish' : 'Start') : label}</span>
+      </button>`;
+    })}</div>` : ''}
+    ${!media.images.length && !media.video ? html`<p class="exercise-guide-no-media muted">${icons.image} Demonstration unavailable</p>` : ''}`;
+}
+
+function photoViewer(images, name, first) {
+  return openSheet({
+    title:name, className:'exercise-guide-viewer', navigation:'back',
+    body:html`<div class="exercise-guide-track no-swipe" tabindex="0" role="region" aria-label="Exercise photos">${images.map((image,index) => {
+      const label = positionLabel(index,images.length);
+      return html`<figure data-guide-frame>${exercisePhoto(image, name + ' · ' + label)}<figcaption>${label}</figcaption></figure>`;
+    })}</div>
+    ${images.length > 1 ? html`<div class="exercise-guide-photo-controls">
+      <button type="button" class="icon-btn" data-guide-step="-1" aria-label="Previous photo">${icons.back}</button>
+      <span data-guide-photo-count role="status">${first+1} of ${images.length}</span>
+      <button type="button" class="icon-btn" data-guide-step="1" aria-label="Next photo">${icons.chevron}</button>
+    </div>` : ''}`,
+    onMount(sheet) {
+      bindMediaErrors(sheet);
+      const track = sheet.querySelector('.exercise-guide-track');
+      const count = sheet.querySelector('[data-guide-photo-count]');
+      const index = () => Math.min(images.length-1, Math.max(0,Math.round(track.scrollLeft / (track.clientWidth || 1))));
+      const show = (next, instant = false) => track.scrollTo({
+        left:Math.min(images.length-1,Math.max(0,next))*track.clientWidth,
+        behavior:instant || reducedMotion() ? 'instant' : 'smooth',
+      });
+      const paint = () => {
+        if (!count) return;
+        const i = index();
+        const label = (i+1) + ' of ' + images.length;
+        if (count.textContent !== label) count.textContent = label;
+        sheet.querySelector('[data-guide-step="-1"]').disabled = i === 0;
+        sheet.querySelector('[data-guide-step="1"]').disabled = i === images.length-1;
+      };
+      on(sheet,'click','[data-guide-step]', (_,button) => show(index()+Number(button.dataset.guideStep)));
+      track.addEventListener('scroll',paint,{passive:true});
+      requestAnimationFrame(() => { if (track.isConnected) { show(first,true); paint(); } });
+    },
+  });
+}
+
+function muscleLine(label, values) {
+  return values?.length ? html`<div><dt>${label}</dt><dd>${values.map(guideMuscleLabel).join(', ')}</dd></div>` : '';
+}
+
+function equipmentPanel(guide, actual) {
+  if (!guide) return '';
+  const entry = guideCatalogEntry(guide.id);
+  const gear = equipmentLabel(entry.equipment,movementFor(entry.name));
+  const attachment = actual && attachmentLabel(actual);
+  const grip = actual && gripLabel(actual);
+  const equipmentRow = (kind,id,label) => openEquipmentGuide
+    ? html`<button type="button" class="row-btn exercise-guide-link" data-guide-gear="${id}" data-guide-gear-kind="${kind}"><span>${label}</span>${icons.chevron}</button>`
+    : html`<li>${label}</li>`;
+  const related = new Map();
+  for (const id of guide.variantIds) {
+    const option = guideCatalogEntry(id);
+    const equipment = guideEquipmentId(option.equipment);
+    if (equipment && equipment !== 'other' && !guide.equipmentIds.includes(equipment)) {
+      related.set(equipment, equipmentLabel(option.equipment,movementFor(option.name)));
+    }
+  }
+  if (!guide.equipmentIds.length && !guide.attachmentIds.length && !attachment && !grip && !related.size) return '';
+  return html`<dl class="exercise-guide-facts">
+      ${attachment && attachment !== ATTACHMENTS.none ? html`<div><dt>Current attachment</dt><dd>${attachment}</dd></div>` : ''}
+      ${grip ? html`<div><dt>Current grip</dt><dd>${grip}</dd></div>` : ''}
+    </dl>
+    ${guide.equipmentIds.length ? html`<h3>Equipment</h3><ul class="exercise-guide-equipment">
+      ${guide.equipmentIds.map(id => openEquipmentGuide ? html`<li>${equipmentRow('equipment',id,gear)}</li>` : equipmentRow('equipment',id,gear))}
+    </ul>` : ''}
+    ${guide.attachmentIds.length ? html`<h3>Compatible attachments</h3><ul class="exercise-guide-equipment">
+      ${guide.attachmentIds.map(id => openEquipmentGuide ? html`<li>${equipmentRow('attachment',id,ATTACHMENTS[id])}</li>` : equipmentRow('attachment',id,ATTACHMENTS[id]))}
+    </ul>` : ''}
+    ${related.size ? html`<h3>Related equipment</h3><ul class="exercise-guide-equipment">
+      ${[...related].map(([id,name]) => openEquipmentGuide ? html`<li>${equipmentRow('equipment',id,name)}</li>` : equipmentRow('equipment',id,name))}
+    </ul>` : ''}`;
+}
+
+export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed = isSelectableGuideExercise, setup, label = 'Add exercise' }) {
+  const initial = getExerciseGuide(exerciseId);
+  let guide = initial;
+  const history = [];
+  const fallback = String(setup?.name || exerciseId || '').trim();
+  if (!guide && !fallback) return null;
+  if (trigger && (!trigger.isConnected || trigger.closest('[inert]'))) return null;
+  trigger?.focus({ preventScroll:true });
+  const key = 'exercise-guide-' + ++serial;
+  const choices = () => guide && attachmentsFor ? attachmentsFor(guide.mediaKey) : [];
+  const previews = new Map();
+  if (choices().includes(setup?.attachment)) previews.set(guide.id,setup.attachment);
+  const pictures = () => mediaFor(guide,previews.get(guide?.id));
+  let media = pictures(), allVariants = false;
+  const canSelect = () => guide && onSelect && allowed(guideCatalogEntry(guide.id));
+  const body = () => {
+    const name = exerciseTitle(guide,fallback), source = guide && guideInstructionSource(guide.id);
+    const variants = guide?.variantIds || [], visible = allVariants ? variants : variants.slice(0,8);
+    const actual = guide === initial ? setup : null;
+    const equipment = equipmentPanel(guide,actual);
+    const options = choices();
+    const overview = html`<div data-guide-pictures>${mediaOverview(media,name)}</div>${options.length ? html`<label class="exercise-guide-preview"><span>Attachment</span>
+      <select data-guide-attachment><option value="">Standard</option>
+        ${options.map(id => html`<option value="${id}" ${previews.get(guide.id) === id ? 'selected' : ''}>${ATTACHMENTS[id] || id}</option>`)}
+      </select></label>` : ''}
+      ${guide ? html`<dl class="exercise-guide-facts">
+        ${muscleLine('Primary',guide.primaryMuscles)}
+        ${muscleLine('Secondary',guide.secondaryMuscles)}
+      </dl>` : html`<p class="muted">This custom exercise has no catalogue guide yet.</p>`}
+      ${guide?.steps.length ? html`<h3 data-guide-technique>${previews.get(guide.id) ? 'Standard setup instructions' : 'How to do it'}</h3><ol class="exercise-guide-instructions">${guide.steps.map(step => html`<li>${step}</li>`)}</ol>` : ''}
+      ${guide?.commonMistakes.length ? html`<h3>Common mistakes</h3><ul class="exercise-guide-instructions">${guide.commonMistakes.map(tip => html`<li>${tip}</li>`)}</ul>` : ''}
+      ${source ? html`<a class="link-btn" href="${source}" target="_blank" rel="noopener noreferrer">Instruction source</a>` : ''}
+      ${guide?.aliases.length ? html`<h3>Also called</h3><p class="muted">${guide.aliases.join(' · ')}</p>` : ''}`;
+    const tabs = [{ label:'Overview', body:overview }];
+    if (equipment) tabs.push({ label:'Equipment', body:equipment });
+    if (visible.length) tabs.push({ label:'Variants', body:html`<ul class="exercise-guide-variants">${visible.map(id => html`<li>
+        <button type="button" class="row-btn exercise-guide-link" data-guide-variant="${id}">
+          <span class="row-main"><b>${exerciseTitle(getExerciseGuide(id),id)}</b><small>${guideVariantDetail(id)}</small></span>${icons.chevron}
+        </button>
+      </li>`)}
+      </ul>${visible.length < variants.length ? html`<button type="button" class="btn btn-soft" data-guide-more>Show more variants</button>` : ''}` });
+    return html`${history.length ? html`<button type="button" class="link-btn exercise-guide-back" data-guide-back>${icons.back} ${exerciseTitle(history.at(-1),fallback)}</button>` : ''}
+      ${tabs.length > 1 ? segTabs(key,tabs) : overview}
+      ${canSelect() ? html`<button type="button" class="btn btn-primary btn-block exercise-guide-select" data-guide-select>${label}</button>` : ''}`;
+  };
+
+  let selected;
+  try {
+    selected = await openSheet({
+      title:exerciseTitle(guide,fallback), className:'exercise-guide-sheet', settleHistory:true,
+      body:html`<div class="exercise-guide-content">${body()}</div>`,
+      onMount(sheet, close) {
+        bindMediaErrors(sheet);
+        const content = sheet.querySelector('.exercise-guide-content');
+        const title = sheet.querySelector('.sheet-head h2');
+        const paint = () => {
+          render(content,body());
+          title.textContent = exerciseTitle(guide,fallback);
+        };
+        const navigate = next => {
+          guide = next;
+          media = pictures();
+          allVariants = false;
+          resetSegTabs(key);
+          paint();
+          sheet.querySelector('.sheet-body').scrollTop = 0;
+          title.tabIndex = -1;
+          title.focus({ preventScroll:true });
+        };
+        on(content,'change','[data-guide-attachment]', (_,select) => {
+          if (!guide || (select.value && !choices().includes(select.value))) return;
+          previews.set(guide.id,select.value);
+          media = pictures();
+          const heading = content.querySelector('[data-guide-technique]');
+          if (heading) heading.textContent = select.value ? 'Standard setup instructions' : 'How to do it';
+          render(content.querySelector('[data-guide-pictures]'),mediaOverview(media,exerciseTitle(guide,fallback)));
+        });
+        on(content,'click','[data-guide-variant]', (_,button) => {
+          const next = getExerciseGuide(button.dataset.guideVariant);
+          if (!next || next === guide) return;
+          history.push(guide);
+          navigate(next);
+        });
+        on(content,'click','[data-guide-back]', () => { if (history.length) navigate(history.pop()); });
+        on(content,'click','[data-guide-more]', () => {
+          const first = content.querySelectorAll('[data-guide-variant]').length;
+          allVariants = true;
+          paint();
+          content.querySelectorAll('[data-guide-variant]')[first]?.focus({ preventScroll:true });
+        });
+        on(content,'click','[data-guide-gear]', (_,button) => {
+          button.focus({preventScroll:true});
+          openEquipmentGuide?.({ kind:button.dataset.guideGearKind, id:button.dataset.guideGear, trigger:button });
+        });
+        on(content,'click','[data-guide-photo]', (_,button) => {
+          const index = Number(button.dataset.guidePhoto);
+          if (!media.images[index]) return;
+          button.focus({preventScroll:true});
+          void photoViewer(media.images,exerciseTitle(guide,fallback),index);
+        });
+        on(content,'click','[data-guide-select]', () => { if (canSelect()) close(guide.id); });
+      },
+    });
+  } finally { resetSegTabs(key); }
+  if (selected && onSelect && (!trigger || trigger.isConnected) && allowed(guideCatalogEntry(selected))) await onSelect(selected);
+  return selected;
+}

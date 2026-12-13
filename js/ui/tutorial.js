@@ -89,7 +89,6 @@ const flag = (key, memory) => ({
 });
 const tourSeen = flag(SEEN_KEY, false);
 const whatsNewSeen = flag(WHATS_NEW_KEY(), false);
-const seen = () => tourSeen.get();
 const markSeen = () => tourSeen.set();
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const el = (tag, className, text) => { const node = document.createElement(tag); node.className = className; if (text != null) node.textContent = text; return node; };
@@ -100,7 +99,7 @@ let running = null;
 const findTarget = (selector) => (Array.isArray(selector) ? selector : [selector])
   .map(s => s && document.querySelector(s)).find(node => node && node.getClientRects().length) || null;
 
-/** Opens the guided tour (from Settings, or once for a new person). Pass a tour
+/** Opens the guided tour on request, for example from Settings. Pass a tour
  *  ({ steps, onClose }) to show other steps in the same spotlight style. */
 export async function openTutorial(tour = null) {
   if (running || document.documentElement.hasAttribute('data-account-required')) return;
@@ -272,21 +271,17 @@ export function openWhatsNew() {
   return openTutorial({ steps: hasPlanUpdateTour() ? PLAN_UPDATE : WHATS_NEW });
 }
 
-/** Shows the tour once for someone opening the app for the first time, or
- *  What's new once for someone who already knows the app. */
+/** Shows What's New once for people who already know the app. */
 export function maybeShowTutorial() {
-  // Automated browser tests start every run as a "new person"; they skip the tour.
+  // Automation can exercise this path by exposing a non-automated navigator.
   if (navigator.webdriver) return;
   const quiet = () => !document.documentElement.hasAttribute('data-account-required') && document.body.dataset.page !== 'settings' && !running && !document.querySelector('#sheetRoot .sheet-backdrop, #session:not([hidden])');
-  if (!seen()) {
-    // Anyone with workouts, history or a signed-in account already knows the app.
+  if (!tourSeen.get()) {
     let signedIn = false;
     try { signedIn = !!(supabase && localStorage.getItem(supabase.auth.storageKey)); } catch { /* private mode */ }
-    if (signedIn || Object.keys(state.workouts || {}).length || Object.keys(state.logs || {}).length) markSeen();
-    else {
-      // New here: the intro tour already covers what's new.
+    if (!signedIn && !Object.keys(state.workouts || {}).length && !Object.keys(state.logs || {}).length) {
+      // The current release is the starting point for a new device.
       whatsNewSeen.set();
-      setTimeout(() => { if (!seen() && quiet()) void openTutorial(); }, 900);
       return;
     }
   }

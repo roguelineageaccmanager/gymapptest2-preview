@@ -127,9 +127,9 @@ export function movementVersions(movement,equipment){
   seen.add(id);return true;
  });
 }
-export function searchMovements(query,group,equipment,allowed=null){
+export function searchMovements(query,group,equipment,allowed=null, ranked = searchCatalog(query,group,equipment)){
  const seen=new Set();
- const found = searchCatalog(query,group,equipment).filter(entry => !allowed || allowed(entry));
+ const found = ranked.filter(entry => !allowed || allowed(entry));
  const filtered = group && group !== 'All' || equipment && equipment !== 'All equipment';
  const matches = filtered || String(query || '').trim() ? new Set(found.map(entry => exerciseId(entry.name))) : undefined;
  return found.flatMap(entry => {

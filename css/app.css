@@ -118,15 +118,17 @@ p { margin: 0; }
 #app { max-width: 52rem; min-width: 0; overflow-x: clip; margin: 0 auto; padding: calc(12px + var(--safe-t)) var(--page-gutter) calc(var(--nav-h) + 96px + var(--nav-safe-b)); }
 .page { display: none; }
 .page.active { display: block; }
-#stats-panel, #crew-panel { touch-action: pan-y pinch-zoom; }
+[data-section-tabs], .page [role=tabpanel], [data-seg-panel] { touch-action: pan-y pinch-zoom; }
+.section-motion-stage { position: fixed; z-index: 5; contain: strict; overflow: hidden; pointer-events: none; }
+.section-motion-tile { position: absolute; left: 0; width: 100%; }
+.section-motion-stage * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-section-tabs] > [role=tab] { transition: background-color .14s ease, color .14s ease; }
+}
 .section-dragging { will-change: transform; }
 :is(.section-dragging, .sliding-panels) .rank-in-view::before,
 :is(.section-dragging, .sliding-panels) .rank-in-view::after { animation-play-state: paused !important; }
 .tab-slide-stage { position: fixed; z-index: 5; overflow: hidden; pointer-events: none; }
-.section-slide-stage { contain: strict; }
-#app:has(.section-slide-stage) :is(#crew-panel, .section-slide-stage) .skeleton {
-  animation-play-state: paused;
-}
 .tab-slide-stage > div, .tab-slide-tile { position: absolute; inset: 0; }
 .tab-slide-tile { width: 100%; overflow: hidden; background: var(--page-bg, var(--bg)); }
 .tab-slide-tile .page { display: block; }
@@ -1082,8 +1084,13 @@ body:has(.sheet-backdrop:not(.closing)) #app .rank-in-view::after { animation-pl
 }
 
 /* ---------- loading ---------- */
-#loadingScreen { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--page-bg,var(--bg)); isolation: isolate; overflow: hidden; transition: opacity .35s ease; }
-#loadingScreen.gone { opacity: 0; pointer-events: none; }
+#loadingScreen { position: fixed; inset: 0; z-index: 65; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--page-bg,var(--bg)); isolation: isolate; overflow: hidden; }
+html[data-android-shell] #loadingScreen :is(.loading-emblem, .loading-label),
+html[data-starting]:has(#sheetRoot > .sheet-backdrop.open:not(.closing)) #loadingScreen > *,
+body:has(> noscript > .noscript) #loadingScreen,
+#startupRetry[hidden] { display: none; }
+#startupRetry { margin-top: 16px; }
+html[data-starting] body > :is(#app, #bottomNav, #activeBar, #accountGate, #session, #restBar) { visibility: hidden; }
 #accountGate { display: none; }
 html[data-account-required] body > :is(#app, #bottomNav, #activeBar, #session:not([data-exercise-test]), #restBar, .coach) { display: none !important; }
 html[data-account-required] #accountGate { display: grid; }
@@ -1113,7 +1120,6 @@ html[data-account-required] #accountGate { display: grid; }
 .account-entry-links .link-btn { min-height: 44px; }
 .account-entry-sharing, .account-entry-note { font-size: 13px; }
 .account-entry-note { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
-#loadingScreen img { width: 140px; height: 140px; }
 :is(.loading-label, .loading-status) {
   max-width: calc(100% - 32px);
   padding-inline-start: .3em;
@@ -2212,8 +2218,6 @@ html:root :is(#toast, #activeBar .active-btn) { background: var(--surface); }
 #session .ex-card .ex-count { background: transparent; border: 0; box-shadow: none; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { #sessionProgress { transition: none; } }
 
-body:has(#loadingScreen:not(.gone)) > :is(#app,#bottomNav,#activeBar) { visibility: hidden; }
-
 #page-settings .update-version { background: var(--surface-2); color: var(--text); padding: 6px 10px; border-radius: 10px; }
 @media not (prefers-reduced-transparency: reduce) {
   html:root[data-glass-surfaces] :is(.bottom-nav,.app-section-tabs,.sheet,.session-top) {
@@ -2496,9 +2500,9 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 .diet-energy .diet-macros > div { display: grid; align-content: start; gap: 2px; }
 #page-diet .app-section-tabs { width: 100%; gap: 0; padding: 3px; margin: 0 0 6px; }
 #page-diet .app-section-tabs button { flex: 1 1 0; min-width: 0; padding-inline: 1px; font-size: clamp(11px,3.2vw,14px); white-space: nowrap; }
-#diet-panel .diet-date { justify-content: center; gap: 4px; margin: 0 0 6px; }
-#diet-panel .diet-date b { min-width: 8ch; text-align: center; }
-#diet-panel .diet-date .icon-btn { background: transparent; box-shadow: none; border: 0; }
+#page-diet .diet-date { justify-content: center; gap: 4px; margin: 0 0 6px; }
+#page-diet .diet-date b { min-width: 8ch; text-align: center; }
+#page-diet .diet-date .icon-btn { background: transparent; box-shadow: none; border: 0; }
 .water-log { display: grid; gap: 10px; }
 .water-log .card-head, .water-total { margin: 0; }
 .water-total { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -4110,8 +4114,8 @@ html:has(.coach) body::before, html:has(.coach) body::after { animation-play-sta
 @media (prefers-reduced-motion: reduce) {
   :root[data-star-background][data-full-visual-effects] #loadingScreen::before { animation: star-fall-a 42s linear infinite !important; }
 }
-:root[data-star-background] body:has(#loadingScreen:not(.gone))::before,
-:root[data-star-background] body:has(#loadingScreen:not(.gone))::after { animation-play-state: paused; }
+:root[data-star-background] body:has(#loadingScreen)::before,
+:root[data-star-background] body:has(#loadingScreen)::after { animation-play-state: paused; }
 :root.sheet-open[data-star-background] #session:not([hidden])::before { animation-play-state: paused; }
 /* Smaller "!" on the Plan tab. */
 .nav-btn .nav-attn { width: 13px; height: 13px; font-size: 8px; top: 3px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -4610,13 +4614,6 @@ html:root .choice-cards .choice-option[aria-selected="true"] { background: color
 .choice-cards .choice-option:focus-visible { outline-offset: -2px; }
 
 .plan-pane[hidden] { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .plan-pane:not([hidden]) { animation: plan-pane-enter .22s var(--ease, ease-out) both; }
-  @keyframes plan-pane-enter {
-    from { opacity: .7; transform: translateY(5px); }
-    to { opacity: 1; transform: none; }
-  }
-}
 html:root body #page-plan .plan-section-tabs {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%; gap: 2px; padding: 3px; margin: 0 0 12px;

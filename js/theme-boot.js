@@ -84,3 +84,65 @@
     else if (meta && light) meta.setAttribute('content', '#f5f6f8');
   } catch { /* defaults to dark */ }
 })();
+
+// Keep the first view covered until the account gate and any restored workout
+// are ready. This lives outside the module graph so it can also handle a failed import.
+(function () {
+  var root = document.documentElement;
+  if (!root.hasAttribute('data-starting')) return;
+  var starting = true;
+  var nativeReleased = false;
+  var observer;
+  var watchdog = setTimeout(showRetry, 20000);
+
+  function releaseNativeSplash() {
+    var startup = window.Capacitor?.Plugins?.Startup;
+    if (nativeReleased || !startup?.ready) return;
+    nativeReleased = true;
+    startup.ready().catch(() => {}); // The Activity also has a bounded fallback.
+  }
+
+  function showRetry() {
+    if (!starting) return;
+    var status = document.querySelector('#loadingScreen .loading-status');
+    var retry = document.getElementById('startupRetry');
+    if (!status || !retry) return;
+    status.textContent = 'Gym Tracker couldn’t finish opening.';
+    retry.hidden = false;
+    releaseNativeSplash();
+  }
+
+  window.addEventListener('gym:startup-ready', function () {
+    starting = false;
+    clearTimeout(watchdog);
+    observer?.disconnect();
+    document.getElementById('loadingScreen')?.remove();
+    root.removeAttribute('data-starting');
+    releaseNativeSplash();
+  }, { once: true });
+
+  window.addEventListener('error', function (event) {
+    if (event.target.id === 'appMain' || event.filename?.endsWith('/js/main.js')) showRetry();
+  }, true);
+  window.addEventListener('click', function (event) {
+    if (event.target.id === 'startupRetry') location.reload();
+  });
+  window.addEventListener('gym:startup-checking', function (event) {
+    if (!starting) return;
+    var status = document.querySelector('#loadingScreen .loading-status');
+    if (status && document.getElementById('startupRetry').hidden) {
+      status.textContent = event.detail || 'Checking your sign-in…';
+    }
+    if (observer) return;
+    // An ownership or password prompt may need an answer before auth can finish.
+    var sheets = document.getElementById('sheetRoot');
+    function showStartupPrompt() {
+      if (!sheets.querySelector('.sheet-backdrop.open:not(.closing)')) return;
+      observer.disconnect();
+      releaseNativeSplash();
+    }
+    observer = new MutationObserver(showStartupPrompt);
+    observer.observe(sheets, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    showStartupPrompt();
+  });
+})();

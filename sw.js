@@ -1,14 +1,16 @@
-// Offline support for the web version: the app shell is cached per version.
-// A new version installs in the background and takes over when the user taps
-// "Install update" in Settings (the page sends 'skip-waiting').
+// Install a complete, verified offline shell before offering a web update.
 const VERSION = '5.5.2';
-// Hash of the cached files (tools/sw-hash.mjs), so every change re-caches.
-const BUILD = '3abf38a0ee76-p6550e0';
-const CACHE = 'preview-tracker-' + VERSION + '-' + BUILD;
-// Chat push delivery is retired in this client.
+const ENVIRONMENT = 'preview';
+// Generated together with Version by tools/sw-hash.mjs.
+const BUILD = '149635de268ad0a3';
+const SHELL_HASH = '26b56204d8c6f0d84d5f7f3a7080fcc5802aa1e4ae464eddc1cac36050825529';
+const SCOPE = new URL(self.registration.scope);
+const CACHE_PREFIX = ENVIRONMENT === 'preview' ? 'preview-tracker-' : 'tracker-';
+const CACHE_SCOPE = '@' + encodeURIComponent(SCOPE.pathname);
+const CACHE = CACHE_PREFIX + VERSION + '-' + BUILD + CACHE_SCOPE;
+const VERIFIED_SHELL = new URL('__gym_verified_shell__', SCOPE);
 
 const FILES = [
-  './',
   'index.html',
   'phone.html',
   'dev-panel.css',
@@ -16,13 +18,22 @@ const FILES = [
   'manifest.json',
   'cloud-config.js',
   'css/app.css',
+  'css/exercise-guide.css',
+  'css/equipment-guide.css',
+  'js/domain/exercise-guide-data.js',
+  'js/domain/exercise-guide-search.js',
+  'js/domain/equipment-guide-data.js',
+  'js/domain/gym-basics.js',
+  'js/ui/exercise-guide.js',
+  'js/ui/equipment-guide.js',
+  'js/ui/guide-library.js',
   'vendor/supabase.js',
   'js/main.js',
   'js/theme-boot.js',
   'js/version.js',
   'js/state.js',
   'js/native.js',
-  'js/preview-refresh.js',
+  'js/web-update.js',
   'js/workout-notification.js',
   'js/chat-retirement.js',
   'js/cloud/announcements.js',
@@ -64,12 +75,14 @@ const FILES = [
   'js/domain/auto-warmup.js',
   'js/domain/logs.js',
   'js/domain/workout-launch.js',
+  'js/core/section-tabs.js',
   'js/domain/calendar.js',
   'js/domain/nutrition.js',
   'js/domain/plan.js',
   'js/domain/plan-safety.js',
   'js/domain/exercises.js',
   'js/domain/exercise-logging.js',
+  'js/domain/guide-media.js',
   'js/domain/measurement.js',
   'js/domain/release.js',
   'js/domain/rest-timer.js',
@@ -180,16 +193,85 @@ const FILES = [
   'icon-512-maskable.png',
 ];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
+const encoder = new TextEncoder();
+const decoder = new TextDecoder('utf-8', { ignoreBOM: true });
+const hexDigest = async bytes =>
+  Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), n => n.toString(16).padStart(2, '0')).join('');
+
+async function installShell() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 90000);
+  let staging = false;
+  try {
+    const { signal } = controller;
+    const manifest = await fetch(new URL('Version?install=' + BUILD, SCOPE), { cache: 'no-store', signal });
+    if (!manifest.ok) throw new Error('Published web update metadata is unavailable');
+    const release = await manifest.json();
+    if (release?.build !== BUILD || release.environment !== ENVIRONMENT || release.version !== VERSION) {
+      throw new Error('Worker and published web update metadata do not match');
+    }
+    const cache = await caches.open(CACHE);
+    // A republished build can match the still-active worker while another build
+    // is waiting. Reuse an already verified shell without replacing it.
+    if (await cache.match(VERIFIED_SHELL)) return;
+    staging = true;
+    await cache.addAll(FILES.map(file => new Request(new URL(file, SCOPE), { cache: 'reload', signal })));
+    // A successful HTTP response can still be from a different Pages deployment.
+    // Read one file at a time so validation doesn't hold the whole shell in memory.
+    let contents = '';
+    for (const file of FILES) {
+      const response = await cache.match(new URL(file, SCOPE));
+      const bytes = await response.arrayBuffer();
+      const canonical = /\.(?:css|html|js|json|txt)$/.test(file)
+        ? encoder.encode(decoder.decode(bytes).replace(/\r\n/g, '\n')) : bytes;
+      contents += file + '\0' + await hexDigest(canonical) + '\n';
+    }
+    if (await hexDigest(encoder.encode(contents)) !== SHELL_HASH) throw new Error('Offline shell did not match the deployed build');
+    await cache.put(VERIFIED_SHELL, new Response(BUILD));
+  } catch (error) {
+    if (staging) await caches.delete(CACHE);
+    throw error;
+  } finally { clearTimeout(timer); }
+}
+
+self.addEventListener('install', event => event.waitUntil(installShell()));
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    if (!self.registration.installing && !self.registration.waiting) {
+      await Promise.all(keys.filter(key => key !== CACHE && key.startsWith(CACHE_PREFIX) && key.endsWith(CACHE_SCOPE))
+        .map(key => caches.delete(key)));
+    }
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('preview-tracker-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data === 'skip-waiting') self.skipWaiting();
+self.addEventListener('message', event => {
+  const reply = event.ports[0];
+  const type = event.data?.type;
+  if (!reply) return; // Old preview pages can send a background skip-waiting message.
+  if (type === 'gym-worker-info') {
+    reply.postMessage({ version: VERSION, build: BUILD, environment: ENVIRONMENT });
+    return;
+  }
+  if (type !== 'gym-activate' || event.data.build !== BUILD || !event.source?.url) return;
+  event.waitUntil((async () => {
+    const source = event.source;
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const inScope = client => client.url.startsWith(SCOPE.href);
+    const wrapper = new URL('phone.html', SCOPE).pathname;
+    // The preview wrapper contains no workout state. Its app frames are
+    // separate clients and still count, including both frames in Two phones.
+    const otherApp = client => client.id !== source.id && inScope(client) &&
+      !(ENVIRONMENT === 'preview' && new URL(client.url).pathname === wrapper);
+    if (!inScope(source) || source.visibilityState !== 'visible' || windows.some(otherApp)) {
+      reply.postMessage('busy');
+      return;
+    }
+    await self.skipWaiting();
+    reply.postMessage('accepted');
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
@@ -213,9 +295,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   // Only the app's own files; Supabase and GitHub requests always go to the network.
-  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/Version')) return;
+  if (event.request.method !== 'GET' || !url.href.startsWith(SCOPE.href)) return;
+  if (url.pathname === SCOPE.pathname + 'Version' || url.pathname === VERIFIED_SHELL.pathname ||
+      url.pathname === SCOPE.pathname + 'refresh-preview.html') return;
+  if (url.href.startsWith(new URL('assets/guide/', self.registration.scope).href) && url.pathname.endsWith('.webp')) {
+    event.respondWith(caches.open(CACHE).then(async cache => {
+      const match = await cache.match(event.request);
+      if (match) return match;
+      const response = await fetch(event.request);
+      if (response.ok) {
+        try { await cache.put(event.request, response.clone()); } catch { /* Optional illustration cache. */ }
+      }
+      return response;
+    }));
+    return;
+  }
+  const cacheKey = event.request.mode === 'navigate' && url.pathname === SCOPE.pathname
+    ? new URL('index.html', SCOPE) : event.request;
   event.respondWith(
-    caches.open(CACHE).then(cache => cache.match(event.request, { ignoreSearch: true })).then((hit) => hit || fetch(event.request)),
+    caches.open(CACHE).then(cache => cache.match(cacheKey, { ignoreSearch: true })).then(hit => hit || fetch(event.request)),
   );
 });

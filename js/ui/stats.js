@@ -2,7 +2,7 @@ import { streakBadge } from './streak.js';
 import { progressPanel, initProgress, loadProgress } from './progress.js';
 import { account, refreshCalendarData } from '../cloud/sync.js';
 import { listen } from '../core/store.js';
-import { currentPage, go, switchSectionTab } from '../core/router.js';
+import { currentPage, go, registerSectionPreview, switchSectionTab } from '../core/router.js';
 // Stats: totals, body weight and per-exercise progress.
 import { $, html, render, on, toast } from '../core/dom.js';
 import { ymd, fmtShort } from '../core/dates.js';
@@ -39,7 +39,7 @@ function weightCard() {
     ${points.length > 1 ? lineChart(points, { label: 'Body weight over time', summaryInHeader: true }) : ''}
     <form class="input-row" id="weightForm">
       <label class="sr-only" for="weightInput">Body weight in kg</label>
-      <input class="input" id="weightInput" type="number" inputmode="decimal" step="0.1" min="${MIN_KG}" max="${MAX_KG}" placeholder="Today’s weight in kg">
+      <input class="input" id="weightInput" data-section-draft type="number" inputmode="decimal" step="0.1" min="${MIN_KG}" max="${MAX_KG}" placeholder="Today’s weight in kg">
       <button class="btn btn-primary" type="submit">Log</button>
     </form>
     ${list.length ? html`
@@ -69,7 +69,7 @@ export function renderStats() {
   if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; showAllRankUps = false; showEntries = false; }
   const tabs = [['rank', 'Your rank'], ['calendar', 'Calendar'], ['analytics', 'Analytics'], ['progress', 'Progress']];
   render($('page-stats'), html`<header class="top"><h1>Stats</h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
-    <div class="section-tabs app-section-tabs stats-tabs" role="tablist" aria-label="Stats sections">${tabs.map(([id, label]) => html`<button type="button" role="tab" data-stats-tab="${id}" id="stats-tab-${id}" aria-controls="stats-panel" aria-selected="${statsTab === id ? 'true' : 'false'}" tabindex="${statsTab === id ? '0' : '-1'}">${label}</button>`)}</div>
+    <div class="section-tabs app-section-tabs stats-tabs" role="tablist" data-section-tabs="stats" aria-label="Stats sections">${tabs.map(([id, label]) => html`<button type="button" role="tab" data-stats-tab="${id}" id="stats-tab-${id}" aria-controls="stats-panel" aria-selected="${statsTab === id ? 'true' : 'false'}" tabindex="${statsTab === id ? '0' : '-1'}">${label}</button>`)}</div>
     <div id="stats-panel" data-key="stats-${statsTab}" data-stats-panel="${statsTab}" role="tabpanel" aria-labelledby="stats-tab-${statsTab}">${statsPanel(statsTab)}</div>`);
   if (statsTab === 'calendar') paintCalendar($('page-stats'));
   else if (statsTab === 'rank' || statsTab === 'analytics') paintStrength($('stats-panel'));
@@ -100,6 +100,7 @@ export function initStats() {
     }, 150);
   }, { passive: true });
   initProgress(page);
+  registerSectionPreview('stats', tab => statsPanel(tab.dataset.statsTab));
   on(page, 'click', '[data-open-calculator]', openRankCalculator);
   on(page, 'click', '[data-rank-info]', () => showRankInfo(statsData().overall));
   on(page, 'click', '[data-muscle]', (event, button) => revealMuscleCard(page, button.dataset.muscle));
@@ -129,9 +130,7 @@ export function initStats() {
     }, 100);
   });
   on(page, 'click', '[data-stats-tab]', (event, button) => {
-    if (button.dataset.statsTab === 'calendar') window.scrollTo(0, 0);
-    switchSectionTab(button, () => { statsTab = button.dataset.statsTab; renderStats(); }, 'stats-panel');
-    onStatsShown();
+    if (switchSectionTab(button, () => { statsTab = button.dataset.statsTab; renderStats(); })) onStatsShown();
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && isStatsCalendar()) refreshCalendarData();

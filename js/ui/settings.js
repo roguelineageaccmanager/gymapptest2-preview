@@ -1,3 +1,4 @@
+import { showExerciseGuide } from './guide-library.js';
 import { formChoice } from './choice.js';
 import { updateAlertsOn, setUpdateAlerts, updateAlertsSupport } from '../update-push.js';
 import { foodBackupControls, bindFoodBackup } from './diet.js';
@@ -9,7 +10,7 @@ import { editProfileAppearance } from './profile-editors.js';
 import { bannerMarkup, paintProfileBanners, profileAvatar } from './profile-banner.js';
 import { openMemberProfile } from './profile.js';
 import { listen, readText, write, KEYS, previewStorage } from '../core/store.js';
-import { animateViewArrival, pushLayer, go, currentPage } from '../core/router.js';
+import { animateViewArrival, pushLayer, go, currentPage, switchSectionTab } from '../core/router.js';
 import { state, saveSettings, loadState, planTombstones, setPlanTombstones, localPlan, approvePlanLoss, preservePlanCopy } from '../state.js';
 import { makeBackup, parseBackup, BACKUP_KEYS } from '../domain/backup.js';
 import { sessionKey, exerciseNames } from '../domain/logs.js';
@@ -283,7 +284,7 @@ let customizeTab = 'theme';
 const customizeGroup = (key, title, hint, body) => html`<section class="card theme-section" data-customize-group="${key}"><h3>${title}</h3>${hint ? html`<p class="hint">${hint}</p>` : ''}${body}</section>`;
 
 function customizeTabs() {
-  return html`<div class="section-tabs app-section-tabs customize-tabs" role="tablist" aria-label="Customize sections">${CUSTOMIZE_TABS.map(([id, label]) => html`<button type="button" role="tab" id="customize-tab-${id}" data-key="customize-tab-${id}" data-customize-tab="${id}" aria-controls="customize-panel-${id}" aria-selected="${customizeTab === id ? 'true' : 'false'}" tabindex="${customizeTab === id ? '0' : '-1'}">${label}</button>`)}</div>`;
+  return html`<div class="section-tabs app-section-tabs customize-tabs" role="tablist" data-section-tabs="appearance" aria-label="Customize sections">${CUSTOMIZE_TABS.map(([id, label]) => html`<button type="button" role="tab" id="customize-tab-${id}" data-key="customize-tab-${id}" data-customize-tab="${id}" aria-controls="customize-panel-${id}" aria-selected="${customizeTab === id ? 'true' : 'false'}" tabindex="${customizeTab === id ? '0' : '-1'}">${label}</button>`)}</div>`;
 }
 
 function calendarPanel() {
@@ -413,6 +414,7 @@ function savedThemes() {
 function trainingCard() {
   return html`<section class="card" data-key="training">
     <h2 tabindex="-1">Training</h2>
+    <button type="button" class="row row-btn" data-guide-library><span>Exercise Guide</span>${icons.chevron}</button>
     <label class="toggle"><input type="checkbox" role="switch" data-training-pref="weighInReminder"${state.settings.weighInReminder !== false ? ' checked' : ''}><span>Weigh-in reminder after training</span></label>
     <label class="toggle"><input type="checkbox" role="switch" data-rest-timers${state.settings.restTimers !== false ? ' checked' : ''}><span>Rest timers</span></label>
 
@@ -669,9 +671,7 @@ export function initSettings() {
   on(page, 'click', '[data-settings-section]', (event, button) => openSettingsSection(button.dataset.settingsSection));
   // The chosen tab is kept while the app is open (Back and return lands on it again).
   on(page, 'click', '[data-customize-tab]', (event, button) => {
-    if (customizeTab === button.dataset.customizeTab) return;
-    customizeTab = button.dataset.customizeTab;
-    renderSettings();
+    switchSectionTab(button, () => { customizeTab = button.dataset.customizeTab; renderSettings(); });
   });
   // The what's-new tour shows a Customize tab without opening a history layer;
   // without a tab it puts Settings back on its main page.
@@ -710,6 +710,7 @@ export function initSettings() {
   });
   on(page, 'click', '[data-patch-notes]', () => showPatchNotes(() => tourFromSettings(openWhatsNew)));
   on(page, 'click', '[data-plan-update-tour]', () => tourFromSettings(openWhatsNew));
+  on(page, 'click', '[data-guide-library]', (_, button) => void showExerciseGuide(button));
   on(page, 'click', '[data-show-tutorial]', () => tourFromSettings(openTutorial));
   on(page, 'change', '[data-update-alerts]', async (event, input) => {
     const on = input.checked;
@@ -1025,10 +1026,15 @@ export function initSettings() {
       button.disabled = false;
     }
   });
+  const restoreUpdateFocus = () => {
+    if (currentPage() === 'settings' && document.activeElement === document.body) {
+      page.querySelector('[data-apply-update],[data-apply-android-update]')?.focus({preventScroll:true});
+    }
+  };
   on(page, 'click', '[data-apply-update]', async () => {
     applyingUpdate = true;
     renderSettings();
-    try { await installLatestUpdate(); } finally { applyingUpdate = false; renderSettings(); }
+    try { await installLatestUpdate(); } finally { applyingUpdate = false; renderSettings(); restoreUpdateFocus(); }
   });
   listen('gym:theme-changed', () => { if (currentPage() === 'settings') renderSettings(); });
   on(page, 'click', '[data-edit-picture]', () => editProfileAppearance('picture'));
@@ -1051,8 +1057,10 @@ export function initSettings() {
     button?.focus({ preventScroll: true });
   });
   listen('gym:update-ready', () => {
+    const focused = document.activeElement?.matches('[data-apply-update],[data-apply-android-update]');
     if (currentPage() !== 'settings') return;
     renderSettings();
+    if (focused) restoreUpdateFocus();
 
   });
 

@@ -18,10 +18,13 @@
 </style>
 </head>
 <body>
-<nav class="preview-tools"><a href="?phones=2">Two phones</a></nav>
+<nav class="preview-tools"><a href="refresh-preview.html" target="_blank" rel="noopener">Refresh preview</a><a href="?phones=2">Two phones</a></nav>
 <main><iframe title="Gym Tracker phone A" allow="camera; clipboard-write"></iframe></main>
 <script>
   const params = new URLSearchParams(location.search);
+  const recovery = document.querySelector('a[href="refresh-preview.html"]');
+  recovery.search = location.search;
+  recovery.hash = location.hash;
   const twoPhones = params.get('phones') === '2';
   params.delete('phones');
   const app = new URL('index.html', location.href);
@@ -38,7 +41,7 @@
       app.searchParams.set('preview-phone', 'b');
       frame.src = app.href;
       document.querySelector('main').append(frame);
-      const link = document.querySelector('.preview-tools a');
+      const link = document.querySelector('a[href="?phones=2"]');
       link.href = 'phone.html';
       link.textContent = 'One phone';
     }

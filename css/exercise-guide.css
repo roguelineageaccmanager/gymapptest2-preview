@@ -1,0 +1,258 @@
+.exercise-guide-result-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.exercise-guide-result-line .exercise-library-row { min-width: 0; gap: 6px; padding-inline: 8px; }
+.exercise-guide-result-line .exercise-library-name { min-width: 0; overflow-wrap: anywhere; }
+.exercise-guide-button {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+}
+.exercise-guide-thumb[hidden] { display: none; }
+.exercise-guide-thumb {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  inset: 5px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--surface);
+}
+#session .ex-name-row:has(.exercise-guide-button) { flex-wrap: wrap; column-gap: 5px; row-gap: 0; }
+#session .ex-name-row h3:has(+ .exercise-guide-button) { overflow-wrap: anywhere; }
+.plan-exercise-detail-head .exercise-guide-button { margin-inline-start: auto; }
+.setup-choices .exercise-guide-version { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.setup-choices .exercise-guide-version > label { flex: 1; min-width: 0; }
+html:root body .setup-sheet .exercise-guide-version > label > span { flex-wrap: wrap; overflow-wrap: anywhere; }
+html:root body .setup-sheet .exercise-guide-version small { flex: 0 1 auto; }
+
+.exercise-guide-content,
+.exercise-guide-content :is(h3, p, dd, small, b) { min-width: 0; overflow-wrap: anywhere; }
+.exercise-guide-content > .seg-tabs > .segmented { margin-block: 0 10px; }
+.exercise-guide-content .segmented button { min-height: 44px; padding-inline: 6px; }
+.exercise-guide-content .segmented > [aria-selected=true] {
+  background: var(--section-selection,var(--selected-bg,var(--accent)));
+  color: var(--selected-ink,var(--accent-ink));
+}
+.exercise-guide-content .exercise-guide-back { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; text-align: start; }
+.exercise-guide-content .exercise-guide-back .icon { width: 16px; height: 16px; }
+.exercise-guide-content .exercise-guide-select { margin-top: 12px; }
+.exercise-guide-images { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,112px),1fr)); gap: 8px; }
+.exercise-guide-images .exercise-guide-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 3px;
+  height: auto;
+  border-radius: 12px;
+}
+.exercise-guide-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 9px;
+}
+.exercise-guide-caption { display: block; min-height: 24px; padding: 2px 3px; white-space: normal; font-size: .78rem; }
+.exercise-guide-no-media { display: flex; align-items: center; gap: 8px; }
+.exercise-guide-no-media .icon { width: 20px; height: 20px; flex: none; }
+.exercise-guide-video { margin-bottom: 8px; }
+.exercise-guide-video video { display: block; width: 100%; max-height: 42dvh; border-radius: 12px; }
+.exercise-guide-media-error { color: var(--muted); padding: 8px; }
+.exercise-guide-sheet [hidden], .exercise-guide-viewer [hidden] { display: none !important; }
+.exercise-guide-facts { display: grid; gap: 6px; margin-block: 10px; }
+.exercise-guide-facts:empty { display: none; }
+.exercise-guide-facts dt { font-weight: 650; }
+.exercise-guide-facts dd { margin: 0; color: var(--muted); }
+.exercise-guide-instructions { padding-inline-start: 1.4em; display: grid; gap: 7px; }
+.exercise-guide-variants, .exercise-guide-equipment { list-style: none; padding: 0; margin: 0 0 8px; }
+.exercise-guide-variants li, .exercise-guide-equipment li { padding: 4px 0; }
+.exercise-guide-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  gap: 8px;
+  padding: 7px 4px;
+  text-align: start;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+}
+.exercise-guide-link .icon { width: 18px; height: 18px; flex: none; }
+
+.sheet-backdrop:has(> .exercise-guide-viewer) { padding: 0; }
+.sheet.exercise-guide-viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: 100%;
+  border-radius: 0;
+  padding-top: var(--safe-t, 0px);
+  padding-bottom: max(14px,var(--safe-b,0px));
+}
+.exercise-guide-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.exercise-guide-track figure { scroll-snap-align: start; min-width: 0; margin: 0; text-align: center; }
+.exercise-guide-track img { width: 100%; height: auto; max-height: 69dvh; object-fit: contain; }
+.exercise-guide-track figcaption { padding: 5px; }
+.exercise-guide-photo-controls { display: flex; align-items: center; justify-content: center; gap: 12px; padding-block: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .sheet.exercise-guide-sheet, .sheet.exercise-guide-viewer { transition: none; }
+}
+
+@media (max-width: 370px) {
+  .sheet:is(.exercise-guide-sheet, .guide-library) .segmented button {
+    font-size: .79rem;
+    padding-inline: 2px;
+  }
+}
+
+#session .ex-head { align-items: flex-start; gap: 10px; }
+#session .ex-head > .exercise-guide-button { flex: none; width: 44px; height: 44px; border-radius: 14px; }
+#session .ex-head .exercise-guide-thumb { inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+#session .ex-head .ex-title { flex: 1; min-width: 0; }
+#session .ex-head .ex-name-row h3 { overflow-wrap: anywhere; line-height: 1.25; }
+#session .ex-target-line { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; margin-top: 5px; }
+#session .ex-target-line .ex-meta { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+#session .ex-target-line .ex-rest { margin: 0; }
+#session .ex-card .ex-load-hint { margin-top: 10px; }
+.exercise-guide-sheet .exercise-guide-images {
+  background: transparent;
+  border-radius: 18px;
+  gap: 0;
+  padding: 6px 0 0;
+  margin: 6px 0 14px;
+}
+.exercise-guide-sheet .exercise-guide-images .exercise-guide-photo {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  gap: 2px;
+}
+.exercise-guide-photo .exercise-guide-caption { font-size: 13px; font-weight: 650; padding-bottom: 10px; }
+.exercise-guide-preview {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.exercise-guide-preview select {
+  min-width: 0;
+  min-height: 44px;
+  font-size: 16px;
+  padding-inline: 10px;
+  border-radius: 12px;
+  border: 0;
+  color: var(--text);
+  background: var(--surface-2);
+}
+.exercise-guide-facts { grid-template-columns: repeat(auto-fit,minmax(min(100%,115px),1fr)); gap: 12px; margin: 16px 0 20px; }
+.exercise-guide-facts dt { font-size: 12px; color: var(--muted); font-weight: 500; }
+.exercise-guide-facts dd { font-size: 15px; font-weight: 650; margin-top: 4px; color: var(--text); }
+.exercise-guide-content ol.exercise-guide-instructions { padding: 0; list-style: none; counter-reset: step; gap: 14px; }
+.exercise-guide-instructions li { line-height: 1.5; font-size: 15px; }
+ol.exercise-guide-instructions li { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 10px; counter-increment: step; }
+ol.exercise-guide-instructions li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+/* Keep the diagram and the action separate in Plan and the quick picker. */
+.exercise-guide-result-line {
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 9px;
+  padding-block: 4px;
+}
+.exercise-guide-result-line .exercise-guide-button { grid-column: 1; grid-row: 1; width: 44px; height: 44px; }
+.exercise-guide-result-line .exercise-library-row {
+  grid-column: 2;
+  grid-row: 1;
+  border: 0;
+  padding-inline: 0;
+  gap: 5px;
+}
+.exercise-guide-result-line .exercise-library-name { gap: 4px; }
+.exercise-guide-result-line .exercise-library-name small { font-size: 12px; }
+.exercise-guide-result-line .exercise-library-row.added:disabled { opacity: 1; color: var(--muted); }
+.exercise-guide-result-line .exercise-library-action { min-width: 0; padding-inline: 6px; }
+.exercise-guide-result-line .exercise-guide-thumb,
+#page-plan .exercise-guide-thumb {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+@media (max-width: 420px) {
+  #page-plan .editor-top:has([data-rename]) { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px 44px 44px; gap: 6px; }
+  #page-plan .editor-top:has([data-rename]) .grow { grid-row: 2; grid-column: 1 / -1; }
+  #page-plan .editor-top [data-rename] { grid-column: 3; }
+  #page-plan .editor-top:has([data-rename]) h1 { margin: 4px 0; overflow-wrap: anywhere; }
+}
+
+/* Knock the paper out of the monochrome guide art on the current surface. */
+:root :is(.guide-list-thumb,.exercise-guide-thumb,.guide-visual[data-photo-ready] img,
+  .exercise-guide-photo img,.exercise-guide-track img) {
+  background: transparent;
+  filter: grayscale(1) invert(1) contrast(1.14) brightness(.93);
+  mix-blend-mode: screen;
+}
+:root[data-theme="light"] :is(.guide-list-thumb,.exercise-guide-thumb,.guide-visual[data-photo-ready] img,
+  .exercise-guide-photo img,.exercise-guide-track img) {
+  filter: grayscale(1) contrast(1.14);
+  mix-blend-mode: multiply;
+}
+html:root body .exercise-guide-button:has(.exercise-guide-thumb:not([hidden])) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.exercise-guide-button:has(.exercise-guide-thumb:not([hidden])) .icon { visibility: hidden; }
+html:root body .exercise-guide-sheet .exercise-guide-images .exercise-guide-photo { background: transparent; }
+.exercise-guide-sheet .exercise-guide-images { max-width: 290px; margin: 8px auto 16px; gap: 12px; padding: 0; }
+.exercise-guide-sheet .exercise-guide-photo img { max-height: 21dvh; }
+.exercise-guide-photo .exercise-guide-caption { font-size: 12px; padding-bottom: 0; }
+.sheet:is(.exercise-guide-sheet,.guide-sheet) { max-width: 460px; margin-inline: auto; }
+.exercise-guide-content,.guide-library .sheet-body { max-width: 390px; margin-inline: auto; width: 100%; }
+.exercise-guide-sheet .sheet-head h2, .guide-sheet .sheet-head h2 { font-size: 18px; line-height: 1.25; }
+.exercise-guide-content h3 { font-size: 15px; }
+.exercise-guide-instructions li { font-size: 14px; line-height: 1.55; }
+.exercise-guide-content .exercise-guide-facts dt { font-size: 12px; }
+.exercise-guide-content .exercise-guide-facts dd { font-size: 14px; }
+#session .ex-card .ex-load-hint { font-weight: 450; color: var(--muted); }
+#session .ex-head .ex-name-row h3 { font-size: 16px; }
+#session .ex-head .ex-target-line .ex-rest { padding: 0; border: 0; background: transparent; font-size: 12px; }
+#session .ex-card .ex-head { gap: 12px; align-items: center; }
+#page-plan .plan-summary-row .plan-exercise-open .chev { display: none; }
+#page-plan .plan-summary-row .row-main { gap: 4px; }
+#page-plan .plan-summary-row .row-main small { font-size: 12px; color: var(--muted); }
+#page-plan .plan-summary-row { padding-block: 9px; }
+@media (min-width: 540px) {
+  #session .ex-card { max-width: 480px; width: 100%; margin-inline: auto; }
+}

@@ -12,63 +12,91 @@
 </head>
 <body>
   <main>
-    <h1>Refresh Preview</h1>
-    <p role="status">Checking for the latest preview build…</p>
-    <button type="button" hidden>Try again</button>
+    <h1>Refresh Gym Tracker Preview</h1>
+    <p role="status">Finish and save any workout, then close other Gym Tracker Preview windows before refreshing.</p>
+    <button type="button">Check and refresh</button>
   </main>
   <script>
-    // This recovery page can run under any older preview worker. Keep it
-    // independent of app scripts, which that worker may serve from its cache.
+    // Keep recovery independent of scripts that an older worker may have cached.
     const status = document.querySelector('[role=status]');
-    const retry = document.querySelector('button');
-    function activate(worker) {
-      if (!worker) return Promise.resolve(false);
-      return new Promise((resolve, reject) => {
-        function finish(error) {
-          clearTimeout(timeout);
-          worker.removeEventListener('statechange', advance);
-          if (error) reject(error); else resolve(true);
-        }
-        function advance() {
-          if (worker.state === 'installed') worker.postMessage('skip-waiting');
-          if (worker.state === 'activated') finish();
-          if (worker.state === 'redundant') finish(new Error('Preview worker is unavailable'));
-        }
-        const timeout = setTimeout(() => finish(new Error('Preview worker timed out')), 20000);
-        worker.addEventListener('statechange', advance);
-        advance();
+    const button = document.querySelector('button');
+    function bounded(promise, ms) {
+      let timer;
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Refresh timed out')), ms);
       });
+      return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
     }
 
-    async function check() {
-      const registration = await navigator.serviceWorker?.getRegistration();
-      if (!registration) return false;
-      try { await registration.update(); }
-      catch (error) { if (!registration.waiting && !registration.installing) throw error; }
-      return activate(registration.installing || registration.waiting);
+    async function send(worker, type, build) {
+      const channel = new MessageChannel();
+      try {
+        return await bounded(new Promise(resolve => {
+          channel.port1.onmessage = event => resolve(event.data);
+          worker.postMessage({ type, build }, [channel.port2]);
+        }), 3000);
+      } finally { channel.port1.close(); }
+    }
+
+    function waitFor(worker, state) {
+      let change;
+      const result = new Promise((resolve, reject) => {
+        change = () => {
+          if (worker.state === state) resolve();
+          else if (worker.state === 'redundant') reject(new Error('The build could not be installed'));
+        };
+        worker.addEventListener('statechange', change);
+        change();
+      });
+      return bounded(result, 45000).finally(() => worker.removeEventListener('statechange', change));
     }
 
     async function refresh() {
-      retry.hidden = true;
-      status.textContent = 'Checking for the latest preview build…';
-      let timeout;
+      button.disabled = true;
+      status.textContent = 'Checking for the latest version…';
       try {
-        const deadline = new Promise((_, reject) => {
-          timeout = setTimeout(() => reject(new Error('Preview refresh timed out')), 30000);
-        });
-        if (await Promise.race([check(), deadline])) {
-          try { sessionStorage.setItem('gymTrackerPreview:updateInstalled', '1'); } catch { /* Optional confirmation. */ }
+        const workers = navigator.serviceWorker;
+        const registration = await bounded(workers?.getRegistration(), 5000);
+        if (registration) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          let published;
+          try {
+            const response = await fetch('./Version?recovery=' + Date.now(), { cache: 'no-store', signal: controller.signal });
+            if (!response.ok) throw new Error('Version file is unavailable');
+            published = await response.json();
+          } finally { clearTimeout(timer); }
+          if (published?.environment !== 'preview' || typeof published.build !== 'string' ||
+              !/^[a-f0-9]{16}$/.test(published.build) || !/^\d+\.\d+\.\d+$/.test(published.version)) {
+            throw new Error('Invalid version file');
+          }
+          const matches = data => data?.environment === published.environment &&
+            data.build === published.build && data.version === published.version;
+
+          const active = registration.active ? await send(registration.active, 'gym-worker-info').catch(() => null) : null;
+          if (!matches(active)) {
+            await bounded(registration.update(), 10000);
+            if (registration.installing) await waitFor(registration.installing, 'installed');
+            const worker = registration.waiting;
+            if (!worker || !matches(await send(worker, 'gym-worker-info'))) throw new Error('Published build is unavailable');
+            const activation = await send(worker, 'gym-activate', published.build);
+            if (activation === 'busy') {
+              status.textContent = 'Finish in the other Gym Tracker Preview windows and close them, then try again.';
+              return;
+            }
+            if (activation !== 'accepted') throw new Error('The build could not be activated');
+            await waitFor(worker, 'activated');
+          }
         }
-        location.replace('./phone.html');
+        const target = new URL(window.top === window ? './phone.html' : './index.html', location.href);
+        target.search = location.search;
+        target.hash = location.hash;
+        location.replace(target.href);
       } catch {
-        status.textContent = 'Preview couldn’t refresh. Check your connection and try again.';
-        retry.hidden = false;
-      } finally {
-        clearTimeout(timeout);
-      }
+        status.textContent = 'Could not refresh right now. Check your connection and try again.';
+      } finally { button.disabled = false; }
     }
-    retry.addEventListener('click', refresh);
-    void refresh();
+    button.addEventListener('click', refresh);
   </script>
 </body>
 </html>

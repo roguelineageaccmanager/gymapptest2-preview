@@ -48,8 +48,9 @@ Choose **Settings → pencil → Display name** to edit the name shown on your p
 and leaderboard; unique @usernames still identify accounts and find friends.
 Gym Dates is removed from Today, Calendar and Friends. Existing records remain stored for older clients; current screens no longer request or display bookings.
 
-A **New update available** banner appears above all page headers and opens the
-install/update section in Settings. It uses the saved update/button colors.
+A **Preview update available** banner appears above the page headers and opens
+the update confirmation. App & updates in Settings also shows the available
+action. The banner uses the saved update and button colors.
 **Patch notes** under the update row opens release changes, including previous-release notes.
 
 **Rest timers** can be turned off in Settings → Training, separately per account.
@@ -245,7 +246,11 @@ real app through its WebView with Playwright.
 After adding a migration, run `npm run schema` to regenerate `supabase/schema.sql`.
 Bundle changes into public `MAJOR.MINOR.0` releases, for example `5.6.0` → `5.7.0`. Keep work local between releases. Show update offers for bundled versions and keep routine cache refreshes silent.
 
-After changing any file the app loads, run `npm run sw-hash` so installed copies re-cache it. After a version bump, change `js/version.js`, `Version` and the `VERSION` in `sw.js`.
+After changing any file the app loads, run `npm run sw-hash` in the repository you intend to publish. New runtime files belong in the offline file list in `sw.js`. For a display-version bump, edit `js/version.js` and the `VERSION` in `sw.js`. The command generates the worker fingerprint and the matching `Version` file. Commit both with the assets they describe, and verify them with `npm run sw-hash -- --check`.
+
+The browser offers a build after its worker has downloaded and verified the complete offline shell. Finish any workout and close other preview tabs or the second preview phone before applying it. If the running app cannot open its update controls, save your work and use the recovery page. It loads independently of the cached app and leaves browser data in place. [Refresh Preview](https://roguelineageaccmanager.github.io/gymapptest2-preview/refresh-preview.html)
+
+Run the loopback update browser suite with `npx playwright test -c playwright.updates.config.js`. It can run with no Supabase instance. Set `GYM_UPDATE_LEGACY_REPO` to an unmodified prior checkout to include the legacy recovery case. `GYM_UPDATE_SIBLING_REPO` can point at the other environment's checkout for the same-origin isolation case.
 `tests/unit/project.test.js` fails if they disagree.
 
 ## Android signing

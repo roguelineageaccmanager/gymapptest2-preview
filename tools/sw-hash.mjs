@@ -1,21 +1,47 @@
-// Writes a hash of every file the service worker caches into sw.js, so any
-// change to the app gives installed copies a new cache (and a new service
-// worker) even without a version bump. `--check` only verifies it is current.
+// Generate the worker's shell fingerprint and the published update metadata.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 
-const sw = readFileSync('sw.js', 'utf8');
-const files = [...sw.matchAll(/^\s+'([^']+)',$/gm)].map((m) => m[1]).filter((f) => f !== './');
-const hash = createHash('sha256');
-files.forEach((f) => { hash.update(f + '\0'); hash.update(readFileSync(f)); });
-const build = hash.digest('hex').slice(0, 12);
-const buildLine = /^const BUILD = '[0-9a-f]+(-p[0-9a-f]+)?';$/m;
-const previous = buildLine.exec(sw);
-const line = `const BUILD = '${build}${previous?.[1] || ''}';`;
-const current = previous?.[0];
-if (process.argv.includes('--check')) {
-  if (current !== line) { console.error(`sw.js BUILD is out of date: run npm run sw-hash (want ${build})`); process.exit(1); }
-} else {
-  writeFileSync('sw.js', sw.replace(buildLine, line));
-  console.log('sw.js BUILD', build);
+const sha256 = value => createHash('sha256').update(value).digest('hex');
+const canonical = bytes => bytes.toString('utf8').replace(/\r\n/g, '\n');
+
+export function updateArtifacts(source, readAsset = readFileSync) {
+  const sw = source.replace(/\r\n/g, '\n');
+  const files = [...sw.matchAll(/^ {2}'([^']+)',$/gm)].map(([, file]) => file);
+  const shellHash = sha256(files.map(file => {
+    const bytes = readAsset(file);
+    const contents = /\.(?:css|html|js|json|txt)$/.test(file) ? canonical(bytes) : bytes;
+    return file + '\0' + sha256(contents) + '\n';
+  }).join(''));
+  const hashLine = /^const SHELL_HASH = '[^']*';$/m;
+  const buildLine = /^const BUILD = '[^']*';$/m;
+  const version = /^const VERSION = '([^']+)';$/m.exec(sw)?.[1];
+  const environment = /^const ENVIRONMENT = '([^']+)';$/m.exec(sw)?.[1];
+  if (!files.length || !hashLine.test(sw) || !buildLine.test(sw) ||
+      !/^[0-9]+\.[0-9]+\.[0-9]+$/.test(version) || !['production', 'preview'].includes(environment)) {
+    throw new Error('Invalid service worker metadata or offline file list');
+  }
+  const template = sw.replace(hashLine, "const SHELL_HASH = '" + shellHash + "';");
+  const build = sha256(template.replace(buildLine, "const BUILD = '';")).slice(0, 16);
+  return {
+    worker: template.replace(buildLine, "const BUILD = '" + build + "';"),
+    manifest: JSON.stringify({ version, build, environment }) + '\n',
+  };
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  const paths = ['sw.js', 'Version'];
+  const [worker, manifest] = paths.map(path => canonical(readFileSync(path)));
+  const updated = updateArtifacts(worker);
+  if (process.argv.includes('--check')) {
+    if (worker !== updated.worker || manifest !== updated.manifest) {
+      console.error('sw.js or Version is out of date. Run npm run sw-hash.');
+      process.exitCode = 1;
+    }
+  } else {
+    writeFileSync(paths[0], updated.worker);
+    writeFileSync(paths[1], updated.manifest);
+    console.log('Update metadata generated', updated.manifest.trim());
+  }
 }

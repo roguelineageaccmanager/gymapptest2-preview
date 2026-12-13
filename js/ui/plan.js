@@ -1,5 +1,8 @@
 import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
 import { exactEntry, canAddExercise, chooseLibraryExercise, chooseMovementVersion, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
+import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
+import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
+import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
 import { ATTACHMENTS, attachmentArms, needsAttachment, attachmentOptions, attachmentFor, attachmentLabel, attachmentHint, GRIPS, gripOptions, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
@@ -9,9 +12,9 @@ import { exerciseFamily, sideLabel, changeExerciseVariant, variantAlreadyIn } fr
 import { exerciseDisplayName, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
 // Plan: weekly schedule, routine library and the routine editor.
 import { sharedRoutinesPanel, loadSharing } from './sharing.js';
-import { $, html, raw, render, on, toast, busyAttr } from '../core/dom.js';
+import { $, html, raw, render, replaceContent, on, toast, busyAttr } from '../core/dom.js';
 import { DOW, fmtClock, mondayIndex, addDays, parseYmd, MONTHS_SHORT, ymd } from '../core/dates.js';
-import { animateViewArrival, go, pushLayer } from '../core/router.js';
+import { animateViewArrival, go, pushLayer, registerSectionPreview, switchSectionTab } from '../core/router.js';
 import { listen, read, write } from '../core/store.js';
 import { state, savePlan, saveSettings, createWorkout, deleteWorkout, planTombstones, setPlanTombstones, restImage } from '../state.js';
 import { editRestSound } from './rest-sound-editor.js';
@@ -365,22 +368,13 @@ async function editRotation() {
   return true;
 }
 
-function weekView() {
-  const names = Object.keys(state.workouts);
-  return html`
-    <header class="top" data-view="week"><h1>Plan</h1>
-      <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
-    <div class="section-tabs app-section-tabs plan-section-tabs" role="tablist" aria-label="Plan sections" data-key="plan-tabs">
-      ${[['workouts','My workouts'],['schedule','Schedule'],['training','Training']].map(([id,label])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
-        data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${label}</button>`)}
-    </div>
-    <section class="plan-pane" id="plan-pane-schedule" role="tabpanel" aria-labelledby="plan-tab-schedule" data-key="schedule-pane"${planPane === 'schedule' ? '' : raw(' hidden')}>
-    ${scheduleSetupCard()}
+function planPaneBody(pane) {
+  if (pane === 'training') return trainingSettings();
+  if (pane === 'schedule') return html`${scheduleSetupCard()}
     ${scheduleWeek()}
-    ${account.statusTone === 'error' && account.status ? html`<p class="hint" role="status" data-key="schedule-sync-error">${account.status}</p>` : ''}
-    </section>
-    <section class="plan-pane" id="plan-pane-workouts" role="tabpanel" aria-labelledby="plan-tab-workouts" data-key="workouts-pane"${planPane === 'workouts' ? '' : raw(' hidden')}>
-    ${planAttentionNote()}
+    ${account.statusTone === 'error' && account.status ? html`<p class="hint" role="status" data-key="schedule-sync-error">${account.status}</p>` : ''}`;
+  const names = Object.keys(state.workouts);
+  return html`${planAttentionNote()}
     <div class="plan-routines-heading"><h2 class="sr-only" data-key="mine">My workouts</h2>
       <button type="button" class="btn btn-primary btn-block" data-new data-key="new">${icons.plus} New workout</button></div>
     ${names.length ? html`<div class="routine-list plan-workout-list${names.length > 1 ? ' reorderable' : ''}" data-key="routines">${names.map((n, index) => {
@@ -399,12 +393,21 @@ function weekView() {
     </section>
     <section class="shared-workouts-section" aria-label="Shared workouts" data-key="shared-workouts">
       <h2 class="section-title">Shared workouts</h2>
-      ${planPane === 'workouts' ? sharedRoutinesPanel() : ''}
-    </section>
-    </section>
-    <section class="plan-pane" id="plan-pane-training" role="tabpanel" aria-labelledby="plan-tab-training" data-key="training-pane"${planPane === 'training' ? '' : raw(' hidden')}>
-      ${planPane === 'training' ? trainingSettings() : ''}
+      ${sharedRoutinesPanel()}
     </section>`;
+}
+
+function weekView() {
+  return html`
+    <header class="top" data-view="week"><h1>Plan</h1>
+      <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
+    <div class="section-tabs app-section-tabs plan-section-tabs" role="tablist" data-section-tabs="plan" data-section-replaces aria-label="Plan sections" data-key="plan-tabs">
+      ${[['workouts','My workouts'],['schedule','Schedule'],['training','Training']].map(([id,label])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
+        data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${label}</button>`)}
+    </div>
+    ${['schedule','workouts','training'].map(pane => html`<section class="plan-pane" id="plan-pane-${pane}" role="tabpanel"
+      aria-labelledby="plan-tab-${pane}" data-key="${pane}-pane"${planPane === pane ? '': raw(' hidden')}>
+      ${planPane === pane ? planPaneBody(pane) : ''}</section>`)}`;
 }
 
 // A one-arm exercise can't keep a bar, and a two-arm one can't keep a single
@@ -439,11 +442,11 @@ function exerciseRow(e, index, link = {}) {
   const count = displaySets(e);
   const sets = count + (count === 1 ? ' set' : ' sets') + (e.unilateral ? '/side' : '');
   const target = targetValue(e) + (measurement(e) === 'seconds' ? ' s' : ' reps');
-  const summary = [sets, target, e.rest ? fmtClock(e.rest) + ' rest' : '',
-    e.attachment && e.attachment !== 'none' ? attachmentLabel(e) : '', gripLabel(e), hint?.next ? 'next ' + hint.next + ' kg' : ''].filter(Boolean).join(' · ');
+  const summary = [sets, target, hint?.next ? 'next ' + hint.next + ' kg' : ''].filter(Boolean).join(' · ');
   return html`<li class="ex-edit plan-summary-row ${link.out ? 'ss-out' : ''} ${link.in ? 'ss-in' : ''}" data-ex="${e.name}" data-key="ex-${e.name}">
     <button type="button" class="drag-handle exercise-position" data-drag aria-label="Exercise ${index + 1}: ${e.name}. Drag to reorder or use Alt and arrow up or down." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt + ↑ / ↓"><span data-ex-position>${index + 1}</span>${icons.grip}</button>
     <button type="button" class="row-btn plan-exercise-open" data-open-exercise aria-label="Edit ${name}${needsAttachment(e) ? ', attachment not picked' : ''}"><span class="row-main">${link.out && !link.in ? html`<span class="ss-tag">Superset</span>` : ''}<b>${name}</b><small>${summary}</small></span>${needsAttachment(e) ? html`<span class="attn-pop" aria-hidden="true" title="Pick an attachment">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>
+    ${exerciseGuideButton(e, { thumbnail:true })}
   </li>`;
 }
 
@@ -483,6 +486,7 @@ function exerciseEditorView(e) {
     <section class="ex-edit plan-exercise-detail" data-ex="${e.name}" data-key="exercise-detail">
     <div class="plan-exercise-detail-head">
       <p class="muted small">${catalogueRegionLabels(e).join(' / ')}</p>
+      ${exerciseGuideButton(e, { thumbnail:true })}
       <button type="button" class="icon-btn plan-favorite" data-favorite="${e.name}" aria-label="Favorite ${name}" title="${favorite ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${favorite ? 'true' : 'false'}">${favorite ? '★' : '☆'}</button>
     </div>
     <div class="exercise-setup${sideChoice?'':' fixed-execution'}">${setupFields}</div>
@@ -527,10 +531,10 @@ function searchResults(list) {
     const variants = showVersions && item.exact ? movementVersions(movementFor(item.name), equipment === 'All equipment' ? undefined : equipment)
       .filter(entry => canAddExercise(entry) && entry.name !== item.name && !variantAlreadyIn(list, entry)) : [];
     return html`<div class="exercise-library-result${showVersions && item === results[0] && item.exact ? ' best-match' : ''}" data-key="${key}">
-      <button type="button" class="exercise-library-row${complete ? ' added' : ''}" data-add="${item.name}" data-library-key="${key}"${busyAttr(complete)}>
+      <div class="exercise-guide-result-line"><button type="button" class="exercise-library-row${complete ? ' added' : ''}" data-add="${item.name}" data-library-key="${key}"${busyAttr(complete)}>
         <span class="exercise-library-name"><b>${item.displayName}</b><small>${libraryRowDetail(item)}</small></span>
         <span class="exercise-library-action"${complete ? '' : html` aria-hidden="true"`}>${complete ? 'Added' : choice ? 'Choose' : html`${icons.plus} Add`}</span>
-      </button>
+      </button>${exerciseGuideButton(item.name,{thumbnail:true})}</div>
       ${variants.length ? html`<button type="button" class="link-btn exercise-library-versions" data-library-versions="${key}">Other versions<span class="sr-only"> of ${item.displayName}</span></button>` : ''}
     </div>`;
   };
@@ -607,7 +611,7 @@ function editorView() {
       <div class="exercise-library-controls">
         <div class="exercise-library-search">${icons.search}
           <label for="exSearch" class="sr-only">Search the exercise library</label>
-          <input class="input" id="exSearch" type="search" value="${query}" placeholder="Bench press, RDL, meow curl" autocomplete="off" enterkeyhint="search">
+          <input class="input" id="exSearch" type="search" value="${query}" placeholder="Search exercises" autocomplete="off" enterkeyhint="search">
           <button type="button" class="icon-btn exercise-library-clear" aria-label="Clear exercise search" data-clear-ex-search${query ? '' : html` hidden`}>${icons.x}</button>
         </div>
         <div class="exercise-library-filters">${choiceField({label:'Muscle',value:group==='All'?'All muscles':group,field:'muscle',id:'exMuscle'})}${choiceField({ label: 'Equipment', value: equipmentLabel(equipment), field: 'equipment', id: 'exEquipment' })}</div>
@@ -933,11 +937,23 @@ export function initPlan() {
     saveSettings();
     renderPlan();
   });
+  registerSectionPreview('plan', tab => planPaneBody(tab.dataset.planPane));
   on(page, 'click', '[data-plan-pane]', (_, button) => {
-    if (planPane === button.dataset.planPane) return;
-    planPane = button.dataset.planPane;
-    renderPlan();
-    if (planPane === 'workouts') loadSharing('workouts');
+    const changed = switchSectionTab(button, () => {
+      const previous = $('plan-pane-' + planPane);
+      const empty = previous.cloneNode(false);
+      empty.hidden = true;
+      previous.replaceWith(empty);
+      planPane = button.dataset.planPane;
+      const destination = $('plan-pane-' + planPane);
+      replaceContent(destination, planPaneBody(planPane));
+      destination.hidden = false;
+      for (const tab of button.closest('[role=tablist]').querySelectorAll('[data-plan-pane]')) {
+        tab.setAttribute('aria-selected', String(tab === button));
+        tab.tabIndex = tab === button ? 0 : -1;
+      }
+    });
+    if (changed && planPane === 'workouts') loadSharing('workouts');
   });
   on(page, 'click', '[data-schedule-setup]', quickScheduleSetup);
   on(page, 'click', '[data-schedule-later]', deferScheduleSetup);
@@ -1316,6 +1332,27 @@ export function initPlan() {
     savePlan();
     toast(exerciseDisplayName(name) + ' added.');
   };
+
+  on(page, 'click', '[data-exercise-guide]', async (_,button) => {
+    const guideName = button.dataset.exerciseGuide;
+    const selectedRow = button.closest('[data-ex]');
+    const setup = selectedRow && list()?.find(entry => sameExercise(entry.name,selectedRow.dataset.ex));
+    const selectButton = button.parentElement.querySelector('[data-library-key]');
+    const item = selectButton && libraryRows.get(selectButton.dataset.libraryKey);
+    if (!item) { await openExerciseGuide({exerciseId:guideName, trigger:button, setup}); return; }
+    const routine = editing, owner = account.user?.id || null, filter = searchExerciseGuide('',{group,equipment});
+    const enabled = new Set(filter.map(guideCatalogEntry));
+    const allowed = entry => enabled.has(entry) && !variantAlreadyIn(list() || [],entry);
+    await openExerciseGuide({
+      exerciseId:item.name, trigger:button, allowed,
+      onSelect(id) {
+        const entry = guideCatalogEntry(id);
+        if (editing !== routine || (account.user?.id || null) !== owner || !allowed(entry)) return;
+        const attachment = sameExercise(entry.name,item.name) && item.attachment && acceptsGuideAttachment(entry,item.attachment) ? item.attachment : null;
+        add(attachment ? { ...entry, attachment } : entry);
+      },
+    });
+  });
 
   on(page, 'click', '[data-add], [data-library-versions]', async (_event, button) => {
     const more = button.dataset.libraryVersions;

@@ -1,6 +1,7 @@
 // Two (or more) buttons that switch between panels, e.g. Workout / Meals.
 // The choice is remembered per key, so a panel that re-renders keeps its tab.
 import { html } from '../core/dom.js';
+import { switchSectionTab } from '../core/section-tabs.js';
 
 const chosen = new Map();
 let wired = false;
@@ -21,7 +22,7 @@ function wire() {
   document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-seg-tab]');
     const box = button?.closest('[data-seg]');
-    if (box) select(box,button);
+    if (box) switchSectionTab(button, () => select(box,button));
   });
   document.addEventListener('keydown', (event) => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
@@ -35,9 +36,10 @@ function wire() {
     const next = tabs[event.key === 'Home' ? 0 : event.key === 'End' ? last : (index + offset + tabs.length) % tabs.length];
     if (!next) return;
     event.preventDefault();
-    select(box,next);
+    event.stopPropagation();
+    switchSectionTab(next, () => select(box,next));
     next.focus({preventScroll:true});
-  });
+  }, true);
 }
 
 /** tabs: [{ label, body }]; key: remembers the chosen tab across re-renders. */
@@ -45,7 +47,7 @@ export function segTabs(key, tabs) {
   wire();
   const active = String(Math.min(Number(chosen.get(key) || 0), tabs.length - 1));
   return html`<div class="seg-tabs" data-seg="${key}">
-    <div class="segmented small" role="tablist">${tabs.map((tab, i) => html`<button type="button" role="tab" data-seg-tab="${i}" aria-selected="${String(i) === active ? 'true' : 'false'}" tabindex="${String(i) === active ? '0' : '-1'}">${tab.label}</button>`)}</div>
+    <div class="segmented small" role="tablist" data-section-tabs="segmented">${tabs.map((tab, i) => html`<button type="button" role="tab" data-seg-tab="${i}" aria-selected="${String(i) === active ? 'true' : 'false'}" tabindex="${String(i) === active ? '0' : '-1'}">${tab.label}</button>`)}</div>
     ${tabs.map((tab, i) => html`<div class="seg-panel" role="tabpanel" aria-label="${tab.label}" data-seg-panel="${i}"${String(i) === active ? '' : html` hidden`}>${tab.body}</div>`)}
   </div>`;
 }

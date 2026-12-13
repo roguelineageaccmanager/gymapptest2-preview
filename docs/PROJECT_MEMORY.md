@@ -1462,3 +1462,9 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 - The workout launcher now opens directly from Today, with separate preview, repeat and resume actions. The preview tools button sits in the tab headers. Preserve preview storage prefixes, demo accounts, schedule day editing, set removal, tours and tab transitions.
 - Warm-ups unlock each exercise after completion or Skip. Reps use direct input. Exercise notes live in Plan. Completed sets use a short rank-colored glow with a static reduced-motion state. The header, rest timer and footer use the same surface.
 - Recheck the preview using synthetic accounts on loopback. Keep the preview cache prefix and regenerate its asset hash independently. Physical device and database-backed checks remain outstanding.
+
+## Preview update recovery · 2026-12-12
+
+- Pages was verified at `4fbd4c522496c02dc6ff547144b62ef6a7cfb78b`, with display version 5.5.2. The preview has its own update manifest and service worker scope.
+- An older preview suppressed offers while the display version stayed the same. The prior Refresh action could activate a superseded waiting worker. The preview now offers the waiting worker only when it matches the published build and has verified its offline files. A single-phone refresh preserves the demo-account URL. Close the other app frame or tab after saving before updating.
+- Test → Check preview update and the banner use the same path. `refresh-preview.html` is available for old cached clients after saving and closing the other preview windows. Run `npm run sw-hash` after integrating all files in this repository. The README lists the loopback tests.

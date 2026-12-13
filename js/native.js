@@ -1,11 +1,13 @@
 // Platform glue: Android back button, Android release links, the web update check,
 // the "get the app" banner and the offline service worker.
-import { $, toast, toastLater, scriptURL } from './core/dom.js';
+import { $, toast, toastLater } from './core/dom.js';
 import { emit, listen, read, KEYS, previewSession } from './core/store.js';
 import { handleNativeBack } from './core/router.js';
 import { APP_VERSION, isBundledVersion, isPreviewSite } from './version.js';
-import { isNewer, parseRelease, releaseIsNewer } from './domain/release.js';
-import { refreshPreviewWorker } from './preview-refresh.js';
+import { validBuild, parseRelease, releaseIsNewer } from './domain/release.js';
+import { createWebUpdates, fetchUpdateMetadata, withTimeout } from './web-update.js';
+import { openSheet } from './ui/sheet.js';
+
 
 const APK_REPO = 'roguelineageaccmanager/gymapptest2';
 export const APK_URL = `https://github.com/${APK_REPO}/releases/download/latest/rat-tracker.apk`;
@@ -38,191 +40,199 @@ export async function takeNativePhoto() {
   return new File([bytes], 'camera.jpg', { type: 'image/jpeg' });
 }
 
-// One update banner above every page; tapping it opens the install section.
+// Update checks are independent of sign-in, cloud sync and application startup.
 let offer = null;
-/** The update on offer: { title, action, apply, reinstall }, or null. */
+let webUpdates = null;
+let checking = null;
+let applying = false;
+let lastCheck = 0;
+let storageError = false;
+// A draft may be open before its timer starts, or a storage write may have failed.
+const workoutRunning = () => storageError || $('session')?.hidden === false || Boolean(read(KEYS.active, null));
+const dismissedKey = 'appUpdateLater:' + new URL('./', location.href).pathname;
+let postponed = null;
+const dismissal = value => {
+  if (value) postponed = value;
+  try {
+    if (value) previewSession.setItem(dismissedKey, value);
+    return previewSession.getItem(dismissedKey) || postponed;
+  } catch { return postponed; }
+};
+
+/** The update on offer in Settings, including offers postponed from the banner. */
 export const updateOffer = () => offer;
-export async function installLatestUpdate() {
-  if (!offer) await (isNativeApp() ? checkApk(true) : isPreviewSite() ? checkPreview(true) : checkWeb(true));
-  if (offer) await offer.apply();
-}
-// Found in the background it waits behind an Undo or an error; asked for, it answers at once.
-// No update pill during a workout: installing restarts the app mid-set. It appears once the workout ends.
-const workoutRunning = () => { const a = read(KEYS.active, null); return !!a && typeof a === 'object'; };
-const announceOffer = () => {
+
+function renderOffer() {
   const banner = $('updateBanner');
   if (!banner) return;
-  banner.hidden = workoutRunning();
-  const headline = banner.querySelector('.update-text');
-  if (headline && offer && !banner.dataset.busy) headline.textContent = offer.title;
-  // Tapping the pill installs the update right away; Settings still lists it.
-  banner.onclick = async () => {
-    if (banner.dataset.busy) return;
-    if (!offer) { emit('gym:open-update'); return; }
-    banner.dataset.busy = '1';
-    const text = banner.querySelector('.update-text');
-    const sub = banner.querySelector('.update-sub');
-    if (text) text.textContent = 'Updating…';
-    if (sub) sub.textContent = 'The app restarts when it’s ready';
-    try { await offer.apply(); }
-    catch { toast('Could not install the update. Try again from Settings.'); }
-    finally { setTimeout(() => { delete banner.dataset.busy; if (text) text.textContent = offer?.title || 'New update available'; if (sub) sub.textContent = 'Tap to install · takes a few seconds'; }, 8000); }
-  };
-};
-function offerUpdate(title, action, onTap, manual = false, show = toast) {
-  const first = !offer;
-  offer = { title, action, apply: onTap };
-  if (first || manual) announceOffer(manual, show);
+  banner.hidden = !offer || workoutRunning() || offer.id === dismissal();
+  if (!offer) return;
+  banner.querySelector('.update-text').textContent = offer.title;
+  banner.querySelector('.update-sub').textContent = offer.description;
+  banner.querySelector('.update-chip').textContent = 'Update';
+}
+
+function setOffer(next) {
+  if (offer?.id === next?.id) return;
+  offer = next;
+  renderOffer();
   emit('gym:update-ready');
-}
-
-function offerPreviewUpdate(manual = false) {
-  if (offer && !manual) return;
-  offerUpdate('New preview update available', 'Install update', async () => {
-    await refreshPreviewWorker();
-    previewSession.setItem('updateInstalled', '1');
-    location.reload();
-  }, manual);
-}
-
-async function checkPreview(manual) {
-  try {
-    const registration = await navigator.serviceWorker?.getRegistration();
-    if (!registration) {
-      if (manual) toast('Could not check for a preview update in this browser.');
-      return;
-    }
-    if (!registration.waiting && !registration.installing) await registration.update();
-    if (navigator.serviceWorker.controller && registration.waiting) offerPreviewUpdate(manual);
-    else if (manual && registration.installing) toast('Checking the preview build…');
-    else if (manual && offer) announceOffer();
-    else if (manual) toast('You have the latest preview build.');
-  } catch {
-    if (manual) toast('Could not check for preview updates. Are you online?');
-  }
-}
-
-function watchPreviewUpdates(registration) {
-  const checkWaiting = () => {
-    if (navigator.serviceWorker.controller && registration.waiting) offerPreviewUpdate();
-  };
-  const watch = () => {
-    registration.installing?.addEventListener('statechange', checkWaiting);
-    checkWaiting();
-  };
-  registration.addEventListener('updatefound', watch);
-  watch();
 }
 
 async function installedBuild() {
   try {
-    const info = await plugin('App')?.getInfo?.();
-    return { version: info?.version || APP_VERSION, build: info && /^\d+$/.test(String(info.build)) ? +info.build : null };
+    const info = await withTimeout(plugin('App')?.getInfo?.(), 3000);
+    const build = /^\d+$/.test(String(info?.build)) ? Number(info.build) : null;
+    return { version: info?.version || APP_VERSION, build: validBuild(build) ? build : null };
   } catch { return { version: APP_VERSION, build: null }; }
 }
 
-// GitHub builds update in the app: download the new APK and hand it to Android's installer.
-// Builds without the updater plugin fall back to the release page.
-function installUpdate() {
-  const P = plugin('ApkUpdater');
-  if (!P) { window.open(androidUpdateLink().url, '_blank', 'noopener'); return Promise.resolve(); }
+function installApk() {
+  if (!window.Capacitor?.isPluginAvailable?.('ApkUpdater')) {
+    window.open(androidUpdateLink().url, '_blank', 'noopener');
+    return Promise.resolve();
+  }
   toast('Downloading update…');
-  const later = toastLater(); // the download takes a while; the user may be elsewhere by then
-  return P.install({ url: APK_URL })
+  const later = toastLater();
+  return plugin('ApkUpdater').install({ url: APK_URL })
     .then(() => later('Tap Install when Android asks.'))
-    .catch((e) => {
-      if (e && e.code === 'SIGNATURE_MISMATCH') {
-        // Installed from a build signed with another key: Android only allows a fresh install.
-        later('This update needs a one-time reinstall. Opening the download page.', { tone: 'error' });
-        window.open(androidUpdateLink().url, '_blank', 'noopener');
-        return;
-      }
-      later('Update failed: ' + ((e && e.message) || e), { tone: 'error' });
+    .catch(error => {
+      const message = error?.code === 'SIGNATURE_MISMATCH'
+        ? 'Android couldn’t verify this update for your installed app. Check the release page for help.'
+        : 'Could not download the update. Try again when online.';
+      later(message, { tone: 'error' });
     });
 }
 
-let lastApkCheck = 0;
-async function checkApk(manual) {
-  if (!manual && Date.now() - lastApkCheck < 10 * 60 * 1000) return;
-  if (playBuild) return;
-  const toast = toastLater();
-  lastApkCheck = Date.now();
-  try {
-    const r = await fetch(`https://api.github.com/repos/${APK_REPO}/releases/tags/latest`, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
-    const rel = r.ok ? parseRelease((await r.json()).name) : null;
-    if (rel && isBundledVersion(rel.version) && releaseIsNewer(rel, await installedBuild())) {
-      offerUpdate('New update available', 'Install update', installUpdate, manual, toast);
-    } else if (manual) { if (offer) announceOffer(true, toast); else toast('You have the latest version.'); }
-  } catch { if (manual) toast('Could not check for updates. Are you online?'); }
+async function findApk() {
+  const data = await fetchUpdateMetadata('https://api.github.com/repos/' + APK_REPO + '/releases/tags/latest', {
+    Accept: 'application/vnd.github+json',
+  });
+  const release = parseRelease(data?.name);
+  if (data?.tag_name !== 'latest' || data.draft !== false || data.prerelease !== false ||
+      !isBundledVersion(release.version) || !Array.isArray(data.assets) ||
+      !data.assets.some(asset => asset?.browser_download_url === APK_URL)) {
+    throw new Error('Invalid Android release metadata');
+  }
+  if (!releaseIsNewer(release, await installedBuild())) return null;
+  const updater = window.Capacitor?.isPluginAvailable?.('ApkUpdater');
+  return {
+    id: 'apk:' + release.version + ':' + release.build,
+    title: 'Update available',
+    description: updater ? 'Download the latest Android version' : 'Get the latest Android version',
+    action: updater ? 'Download update' : 'Open release page',
+    apply: installApk,
+  };
 }
 
-// Activates the new service worker (which reloads the page via controllerchange),
-// or simply reloads when there is no service worker.
-let updateRequested = false;
-async function applyWebUpdate() {
-  updateRequested = true;
-  const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
-  if (!reg) { location.reload(); return; }
-  await reg.update().catch(() => {});
-  // Prefer a newer copy still downloading over an older one already waiting.
-  const sw = reg.installing || reg.waiting;
-  if (!sw) { location.reload(); return; }
-  const activate = () => sw.postMessage('skip-waiting');
-  if (sw.state === 'installed') activate();
-  else sw.addEventListener('statechange', () => { if (sw.state === 'installed') activate(); if (sw.state === 'redundant') location.reload(); });
+async function findWeb() {
+  const candidate = await webUpdates.check();
+  if (!candidate) return null;
+  return {
+    id: 'web:' + candidate.published.build,
+    title: isPreviewSite() ? 'Preview update available' : 'Update available',
+    description: 'Reload with the latest version',
+    action: 'Update now',
+    apply: () => webUpdates.apply(candidate),
+  };
 }
 
-async function checkWeb(manual) {
-  const toast = toastLater();
-  try {
-    const r = await fetch('./Version?t=' + Date.now(), { cache: 'no-store' });
-    const data = r.ok ? await r.json() : null;
-    // Only offer newer versions, so a stale cached file never prompts a downgrade.
-    if (data && isBundledVersion(data.version) && isNewer(data.version, APP_VERSION)) {
-      offerUpdate('New update available', 'Install update', applyWebUpdate, manual, toast);
-    } else if (manual) { if (offer) announceOffer(true, toast); else toast('You have the latest version.'); }
-  } catch { if (manual) toast('Could not check for updates. Are you online?'); }
-}
-
-export function initNative() {
+function checkUpdates(manual = false) {
   const native = isNativeApp();
-  const preview = !native && isPreviewSite();
+  if (native ? playBuild || isPreviewSite() : !webUpdates) return Promise.resolve({ unavailable: true });
+  if (checking) return checking;
+  const delay = native ? 10 * 60 * 1000 : 30000;
+  if (!manual && Date.now() - lastCheck < delay) return Promise.resolve({ skipped: true });
+  lastCheck = Date.now();
+  checking = (native ? findApk() : findWeb()).then(next => {
+    setOffer(next);
+    return { next };
+  }).catch(() => ({ failed: true })).finally(() => { checking = null; });
+  return checking;
+}
+
+export async function installLatestUpdate() {
+  if (applying) return;
+  const finishWorkout = 'Finish and save your workout before updating.';
+  if (workoutRunning()) { toast(finishWorkout); return; }
+  const notify = toastLater();
+  applying = true;
+  try {
+    // Revalidate so a superseded deployment or release cannot be applied from
+    // an old offer retained while the network was unavailable.
+    const { next, unavailable, failed } = await checkUpdates(true);
+    if (failed || unavailable) { notify('Could not check for updates. Try again when online.'); return; }
+    if (!next) { notify('You have the latest version.'); return; }
+    if (workoutRunning()) { notify(finishWorkout); return; }
+    const result = await next.apply();
+    if (result === 'busy') notify('Finish in other Gym Tracker windows, close them, then try again.');
+    if (result === 'workout') notify(finishWorkout);
+  } catch {
+    notify('Could not apply the update. Try again when online.', { tone: 'error' });
+  } finally { applying = false; }
+}
+
+let initialized = false;
+export function initNative() {
+  if (initialized) return;
+  initialized = true;
+  const native = isNativeApp();
+  const preview = isPreviewSite();
   if (preview && previewSession.getItem('updateInstalled') === '1') {
     previewSession.removeItem('updateInstalled');
     setTimeout(() => toast('Preview updated.'), 700);
   }
   const App = plugin('App');
   if (App && App.addListener) App.addListener('backButton', () => handleNativeBack(() => App.exitApp && App.exitApp()));
+  if (!native) webUpdates = createWebUpdates(preview ? 'preview' : 'production', workoutRunning);
 
-  const check = (manual) => native ? checkApk(manual) : preview ? checkPreview(manual) : checkWeb(manual);
-  listen('gym:active-changed', () => { const banner = $('updateBanner'); if (offer && banner) banner.hidden = workoutRunning(); });
-  window.addEventListener('gym:check-update', (e) => check(!!(e.detail && e.detail.manual)));
-  setTimeout(() => check(false), 3000);
-  if (!native) setInterval(() => { if (!document.hidden) check(false); }, preview ? 60 * 1000 : 30 * 60 * 1000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(false); });
+  listen('gym:active-changed', renderOffer);
+  listen('gym:storage-error', () => { storageError = true; renderOffer(); });
+  window.addEventListener('storage', renderOffer);
+  const checkVisible = () => { if (!document.hidden && navigator.onLine) void checkUpdates(); };
+  setTimeout(checkVisible, 1500);
+  if (webUpdates) setInterval(checkVisible, preview ? 60000 : 5 * 60000);
+  document.addEventListener('visibilitychange', checkVisible);
+  window.addEventListener('online', () => { lastCheck = 0; checkVisible(); });
+  if (native) App?.addListener?.('appStateChange', state => { if (state.isActive) checkVisible(); });
+  window.addEventListener('gym:check-update', async event => {
+    const manual = Boolean(event.detail?.manual);
+    const notify = manual && toastLater();
+    const { next, failed, unavailable } = await checkUpdates(manual);
+    if (manual) {
+      if (next) renderOffer();
+      else notify(failed || unavailable ? 'Could not check for updates.' : 'You have the latest version.');
+    }
+  });
+
+  const update = $('updateBanner');
+  if (update) update.onclick = async () => {
+    const selected = offer;
+    if (!selected || applying || workoutRunning()) return;
+    const choice = await openSheet({
+      title: selected.title,
+      actions: [{ label: selected.action, tone: 'primary', value: 'apply' },
+        { label: 'Later', tone: 'ghost', value: 'later' }],
+    });
+    if (choice === 'later') {
+      dismissal(selected.id);
+      renderOffer();
+      // The dismissing button is hidden now. Keep keyboard navigation in the visible view.
+      if (document.activeElement === document.body || document.activeElement === update) {
+        const target = Array.from(document.querySelectorAll(
+          '#accountGate h1, .page.active [data-apply-update], .page.active h1, .nav-btn[aria-current=page]'
+        )).find(el => el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+        if (target?.matches('h1')) target.tabIndex = -1;
+        target?.focus({preventScroll:true});
+      }
+    }
+    else if (choice === 'apply') await installLatestUpdate();
+  };
 
   // Suggest the Android app to Android browser users (once per session).
   const banner = $('installBanner');
-  if (!native && /Android/i.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches && previewSession.getItem('hideInstall') !== '1') {
+  if (!native && !preview && /Android/i.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches && previewSession.getItem('hideInstall') !== '1') {
     banner.hidden = false;
     $('installClose').onclick = () => { banner.hidden = true; previewSession.setItem('hideInstall', '1'); };
-  }
-
-  // Offline support for the web version. The Android app ships its files already.
-  if (!native && 'serviceWorker' in navigator && location.protocol === 'https:') {
-    // The first install takes control without a reload; only an update the user
-    // asked for (applyWebUpdate) reloads the page.
-    // The published version controls update offers. Cache refreshes can wait for
-    // the existing tabs to close instead of interrupting a workout.
-    const workers = navigator.serviceWorker;
-    let alreadyControlled = Boolean(workers.controller);
-    workers.register(scriptURL('sw.js'), { scope: './', updateViaCache: 'none' })
-      .then(registration => { if (preview) watchPreviewUpdates(registration); })
-      .catch(() => {});
-    workers.addEventListener('controllerchange', () => {
-      if (updateRequested) location.reload();
-      else if (preview && alreadyControlled && workers.controller) offerPreviewUpdate();
-      alreadyControlled = Boolean(workers.controller);
-    });
   }
 }

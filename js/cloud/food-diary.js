@@ -32,6 +32,30 @@ const byId = (rows, key) => new Map((Array.isArray(rows) ? rows : [])
   .filter(row => row && typeof row === 'object' && key(row))
   .map(row => [key(row), row]));
 
+const checklistDays = (row, fallback = []) => new Set(Array.isArray(row?.days)
+  ? row.days.filter(day => typeof day === 'string') : fallback);
+
+function mergeChecklist(before, current, result) {
+  for (const [id, local] of current) {
+    const base = before.get(id), remote = result.get(id);
+    // Once a shared item is deleted, edits to its old ID cannot restore it.
+    if (base && !remote) continue;
+
+    const previousDays = checklistDays(base);
+    const localDays = checklistDays(local, previousDays);
+    const days = checklistDays(remote, previousDays);
+    for (const day of previousDays) if (!localDays.has(day)) days.delete(day);
+    for (const day of localDays) if (!previousDays.has(day)) days.add(day);
+
+    // A rename and a completion change can arrive independently.
+    const label = remote && local.label === base?.label ? remote.label : local.label;
+    result.set(id, { ...local, ...remote, label, days: [...days] });
+  }
+  for (const [id, row] of result) {
+    if (!current.has(id)) result.set(id, { ...row, days: [...checklistDays(row)] });
+  }
+}
+
 /** Apply this device's edits and deletions since its last sync to the remote copy. */
 function merge(base, local, remote) {
   const out = { ...remote };
@@ -39,7 +63,8 @@ function merge(base, local, remote) {
     const before = byId(base[bucket], identity);
     const current = byId(local[bucket], identity);
     const result = byId(remote[bucket], identity);
-    for (const [id, row] of current) if (!equal(before.get(id), row)) result.set(id, row);
+    if (bucket === ':checklist') mergeChecklist(before, current, result);
+    else for (const [id, row] of current) if (!equal(before.get(id), row)) result.set(id, row);
     for (const id of before.keys()) if (!current.has(id)) result.delete(id);
     if (result.size) out[bucket] = [...result.values()];
     else delete out[bucket];

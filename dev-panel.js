@@ -24,7 +24,7 @@ import { THEME_SETS } from './js/domain/appearance.js';
 import { isSecondsTarget } from './js/domain/measurement.js';
 import { saveRotation } from './js/ui/rotation.js';
 import { segTabs } from './js/ui/seg-tabs.js';
-import { refreshPreviewWorker } from './js/preview-refresh.js';
+import { installLatestUpdate } from './js/native.js';
 import { PLAN_UPDATE_NOTES } from './js/ui/patch-notes.js';
 import { applyTheme, fullVisualEffects, previewEntryPalette, setVisualEffects } from './js/ui/theme.js';
 import { icons } from './js/ui/icons.js';
@@ -228,15 +228,6 @@ function seedDemo() {
   write('dietDiary:guest:favorites', [{ name: 'Protein shake', kcal: 160, protein: 30, carbs: 4, fat: 2 }]);
 }
 
-function showUpdate() {
-  // Pretend the server has a newer version for the next check.
-  const real = window.fetch;
-  window.fetch = (input, init) => String(input).includes('Version')
-    ? (window.fetch = real, Promise.resolve(new Response(JSON.stringify({ version: '99.0.0' }), { headers: { 'Content-Type': 'application/json' } })))
-    : real(input, init);
-  window.dispatchEvent(new CustomEvent('gym:check-update', { detail: { manual: false } }));
-}
-
 function crowdedFriends() {
   const people = ['WeekendWarriorWithALongName','TheEarlyMorningLifter',
     ...Array.from({length:10},(_,i)=>'Teammate '+(i+1))].map(username=>({username}));
@@ -290,7 +281,6 @@ const ACTIONS = {
     if (!routine) { toast('Load the demo account or make a workout first.'); return; }
     openSession(routine, ymd(), { fresh: true });
   },
-  update: showUpdate,
   tour: () => openTutorial(),
   updateTour: () => openWhatsNew(),
   progress() {
@@ -301,10 +291,7 @@ const ACTIONS = {
   calendar: () => openStatsCalendar(),
   profileCalendar: profileCalendarSample,
   crowd: crowdedFriends,
-  async reload() {
-    try { await refreshPreviewWorker(); location.reload(); }
-    catch { toast('Could not reload Preview. Try again when online.', {tone:'error'}); }
-  },
+  reload: installLatestUpdate,
   meal() { go('diet'); void chooseFoodMethod('Breakfast'); },
   barcodeScan() { go('diet'); void editFood('Breakfast', null, 'barcode'); },
   nutritionScan() { go('diet'); void editFood('Breakfast', null, 'label'); },
@@ -402,9 +389,9 @@ const ACTIONS = {
 
 const BUTTONS = [
   ['Playground', [['demoAccounts','Demo accounts'],['socialTesting','Friends and Socials'],['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
-  ['Screens', [['updateTour','Update tour'],['updatePost','Update announcement'],['progress','Progress pictures'],['calendar','My calendar'],['profileCalendar','Profile calendar sample'],['exerciseLibrary','Exercise library'],['meal','Add meal'],['rankCalculator','Rank calculator'],['blackStars','Pure black stars'],['reload','Reload preview']]],
+  ['Screens', [['updateTour','Update tour'],['updatePost','Update announcement'],['progress','Progress pictures'],['calendar','My calendar'],['profileCalendar','Profile calendar sample'],['exerciseLibrary','Exercise library'],['meal','Add meal'],['rankCalculator','Rank calculator'],['blackStars','Pure black stars'],['reload','Check preview update']]],
   ['Scenarios', [['exerciseTest','Exercise test'],['layoutWorkout','Workout layout'],['workout','Today’s workout'],['warmups','Warm-up test'],['savedToday','Finish workout'],['crowd','12 friends training'],['evening','Evening check-in'],['planNone','Empty week']]],
-  ['Alerts', [['update','Update pill'],['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendAccepted','Friend accepted'],['friendDot','Unread friends dot'],['gymDate','Gym date invite'],['gymReminder','Gym date reminder'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
+  ['Alerts', [['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendAccepted','Friend accepted'],['friendDot','Unread friends dot'],['gymDate','Gym date invite'],['gymReminder','Gym date reminder'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
   ['Setup', [['effects','Full effects'],['tour','App tour'],['demo','Load guest sample data'],['clear','Clear this phone']]],
 ];
 

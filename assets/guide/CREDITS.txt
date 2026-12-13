@@ -1,0 +1,10 @@
+Historical attribution for the earlier exercise drawing set (excluded from this flat edition)
+Everkinetic, created by Greg Priday - https://everkinetic.com
+Source: https://github.com/everkinetic/data
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+Changes: cropped, resized, background and line weight changed, converted to WebP.
+The changed drawings are shared under the same license.
+
+Equipment, attachment and exercise illustrations (folders "equipment", "attachments", "figures" and "held")
+Original work made for Gym Tracker. No third-party images.
