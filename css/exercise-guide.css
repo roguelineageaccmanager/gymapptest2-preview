@@ -216,17 +216,17 @@ ol.exercise-guide-instructions li::before {
   #page-plan .editor-top:has([data-rename]) h1 { margin: 4px 0; overflow-wrap: anywhere; }
 }
 
-/* Knock the paper out of the monochrome guide art on the current surface. */
+/* Preserve the dark outlines and light body against a subdued paper tone. */
 :root :is(.guide-list-thumb,.exercise-guide-thumb,.guide-visual[data-photo-ready] img,
   .exercise-guide-photo img,.exercise-guide-track img) {
   background: transparent;
-  filter: grayscale(1) invert(1) contrast(1.14) brightness(.93);
-  mix-blend-mode: screen;
+  filter: grayscale(1) brightness(.77);
+  mix-blend-mode: normal;
+  border-radius: 12px;
 }
 :root[data-theme="light"] :is(.guide-list-thumb,.exercise-guide-thumb,.guide-visual[data-photo-ready] img,
   .exercise-guide-photo img,.exercise-guide-track img) {
-  filter: grayscale(1) contrast(1.14);
-  mix-blend-mode: multiply;
+  filter: grayscale(1) brightness(.95);
 }
 html:root body .exercise-guide-button:has(.exercise-guide-thumb:not([hidden])) {
   background: transparent;
