@@ -39,9 +39,6 @@ let editing = null; // routine name open in the editor
 let editorCopy = null; // what the editor last showed, to offer it back if the routine is deleted elsewhere
 let closeEditorLayer = null;
 let exerciseEditor = null;
-let observedExerciseHeading = null;
-const exerciseHeadingResize = typeof ResizeObserver === 'function'
-  ? new ResizeObserver(() => updateExerciseHeadingFade(observedExerciseHeading)) : null;
 const libraryPageSize = 24;
 let libraryLimit = libraryPageSize;
 let libraryRows = new Map();
@@ -445,8 +442,8 @@ function exerciseRow(e, index, link = {}) {
   const summary = [sets, target, hint?.next ? 'next ' + hint.next + ' kg' : ''].filter(Boolean).join(' · ');
   return html`<li class="ex-edit plan-summary-row ${link.out ? 'ss-out' : ''} ${link.in ? 'ss-in' : ''}" data-ex="${e.name}" data-key="ex-${e.name}">
     <button type="button" class="drag-handle exercise-position" data-drag aria-label="Exercise ${index + 1}: ${e.name}. Drag to reorder or use Alt and arrow up or down." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Drag to reorder · Alt + ↑ / ↓"><span data-ex-position>${index + 1}</span>${icons.grip}</button>
-    <button type="button" class="row-btn plan-exercise-open" data-open-exercise aria-label="Edit ${name}${needsAttachment(e) ? ', attachment not picked' : ''}"><span class="row-main">${link.out && !link.in ? html`<span class="ss-tag">Superset</span>` : ''}<b>${name}</b><small>${summary}</small></span>${needsAttachment(e) ? html`<span class="attn-pop" aria-hidden="true" title="Pick an attachment">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>
     ${exerciseGuideButton(e, { thumbnail:true })}
+    <button type="button" class="row-btn plan-exercise-open" data-open-exercise aria-label="Edit ${name}${needsAttachment(e) ? ', attachment not picked' : ''}"><span class="row-main">${link.out && !link.in ? html`<span class="ss-tag">Superset</span>` : ''}<b>${name}</b><small>${summary}</small></span>${needsAttachment(e) ? html`<span class="attn-pop" aria-hidden="true" title="Pick an attachment">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>
   </li>`;
 }
 
@@ -474,24 +471,20 @@ function exerciseEditorView(e) {
     ? choiceField({ label: 'Grip', value: gripLabel(e) || GRIPS.default, field: 'grip', context: name }) : '';
   const attachment=attachmentOptions(e.name).length?choiceField({label:'Attachment',value:needsAttachment(e)&&!e.attachment?'Choose…':attachmentLabel(e)||ATTACHMENTS.none,field:'attachment',context:e.name,attention:needsAttachment(e)?'Pick the one you use':''}):'';
   const equipment = entry ? choiceField({ label: 'Equipment', value: equipmentLabel(entry.equipment, movementFor(e.name)), field: 'exercise-equipment', context: name }) : '';
-  const setupFields = [equipment];
-  if (!sideChoice) setupFields.push(warmup);
-  if (grip) setupFields.push(grip);
-  if (attachment) setupFields.push(!sideChoice && !grip ? html`<div class="setup-attachment">${attachment}</div>` : attachment);
+  const setupFields = [equipment, attachment, grip];
+  const muscles = catalogueRegionLabels(e).join(' · ');
 
   return html`<header class="top editor-top plan-exercise-top" data-view="exercise"><button type="button" class="icon-btn" data-close-exercise aria-label="Back to ${editing}">${icons.back}</button><div class="grow">
       <small>${editing}</small>
       <h1 class="h1-sm" tabindex="-1" title="${name}"><span>${name}</span></h1>
+      ${muscles ? html`<p class="plan-exercise-muscles muted">${muscles}</p>` : ''}
     </div></header>
     <section class="ex-edit plan-exercise-detail" data-ex="${e.name}" data-key="exercise-detail">
-    <div class="plan-exercise-detail-head">
-      <p class="muted small">${catalogueRegionLabels(e).join(' / ')}</p>
+    <div class="plan-exercise-section-head">
+      <h2>Set targets</h2>
       ${exerciseGuideButton(e, { thumbnail:true })}
       <button type="button" class="icon-btn plan-favorite" data-favorite="${e.name}" aria-label="Favorite ${name}" title="${favorite ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${favorite ? 'true' : 'false'}">${favorite ? '★' : '☆'}</button>
     </div>
-    <div class="exercise-setup${sideChoice?'':' fixed-execution'}">${setupFields}</div>
-    ${sideChoice?html`<div class="exercise-options">${executionControl(e)}${warmup}</div>`:''}
-    ${e.warmupSets > 0 ? html`<div class="warmup-count field compact"><span>Warm-up sets${e.unilateral ? ' / side' : ''}</span><div class="stepper"><button type="button" data-warmup-count="-1" aria-label="Fewer warm-up sets for ${e.name}">${icons.minus}</button><output>${e.unilateral ? e.warmupSets / 2 : e.warmupSets}</output><button type="button" data-warmup-count="1" aria-label="More warm-up sets for ${e.name}">${icons.plus}</button></div></div>` : ''}
     <div class="ex-edit-fields">
       <div class="field compact"><span>${e.unilateral ? 'Sets / side' : 'Sets'}</span>
         <div class="stepper"><button type="button" data-sets="-1" aria-label="Fewer sets for ${e.name}">${icons.minus}</button><output aria-live="off">${displaySets(e)}</output><button type="button" data-sets="1" aria-label="More sets for ${e.name}">${icons.plus}</button></div></div>
@@ -500,9 +493,13 @@ function exerciseEditorView(e) {
       ${choiceField({ label: 'Rest', value: e.rest ? fmtClock(e.rest) : '30 s minimum', field: 'rest', context: e.name })}
     </div>
 
-    <p class="hint">${loggingHint(withLoggingSides(e))}</p>
+    <p class="hint plan-logging-hint">${loggingHint(withLoggingSides(e))}</p>
+    <h2 class="plan-setup-title">Setup</h2>
+    <div class="exercise-setup">${setupFields}</div>
+    <div class="exercise-options">${sideChoice ? executionControl(e) : ''}${warmup}</div>
+    ${e.warmupSets > 0 ? html`<div class="warmup-count field compact"><span>Warm-up sets${e.unilateral ? ' / side' : ''}</span><div class="stepper"><button type="button" data-warmup-count="-1" aria-label="Fewer warm-up sets for ${e.name}">${icons.minus}</button><output>${e.unilateral ? e.warmupSets / 2 : e.warmupSets}</output><button type="button" data-warmup-count="1" aria-label="More warm-up sets for ${e.name}">${icons.plus}</button></div></div>` : ''}
     ${planExtras(e)}
-    <label class="field compact"><span>Exercise note</span><input class="input input-note" data-field="note" value="${e.note}" maxlength="200" placeholder="Seat height, grip…"></label>
+    <label class="field compact plan-exercise-note"><span>Exercise note</span><input class="input input-note" data-field="note" value="${e.note}" maxlength="200" placeholder="Seat height, grip…"></label>
     <button type="button" class="btn btn-ghost btn-sm plan-remove-exercise" data-remove aria-label="Remove ${e.name}">${icons.trash} Remove exercise</button>
     </section>
     <p class="sr-only" role="status" id="planStatus"></p>`;
@@ -593,15 +590,16 @@ function editorView() {
   const name = editing, list = state.workouts[name];
   editorCopy = { name, list: JSON.parse(JSON.stringify(list)) };
   return html`
-    <header class="top editor-top" data-view="editor-${name}"><button type="button" class="icon-btn" data-routine-back aria-label="Back">${icons.back}</button>
+    <header class="top editor-top plan-routine-top" data-view="editor-${name}"><button type="button" class="icon-btn" data-routine-back aria-label="Back">${icons.back}</button>
       <div class="grow"><h1 class="h1-sm">${name}</h1></div>
-      <button type="button" class="icon-btn" data-rename data-key="rename" aria-label="Rename workout">${icons.edit}</button>
-      <button type="button" class="icon-btn" data-duplicate data-key="duplicate" aria-label="Duplicate workout">${icons.copy}</button>
-      <button type="button" class="icon-btn danger" data-delete data-key="delete" aria-label="Delete workout">${icons.trash}</button>
     </header>
-    <section class="card workout-badge-editor" data-key="workout-badge">
-      <label class="field"><span>Workout badge</span><input class="input" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}" aria-describedby="badgeHint"></label>
-      <p class="hint" id="badgeHint">Up to 3 letters shown on your week calendar.</p>
+    <section class="card workout-badge-editor plan-routine-tools" data-key="workout-badge">
+      <label class="field"><span>Workout badge</span><input class="input" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}"></label>
+      <div class="plan-routine-actions">
+        <button type="button" class="icon-btn" data-rename data-key="rename" aria-label="Rename workout">${icons.edit}</button>
+        <button type="button" class="icon-btn" data-duplicate data-key="duplicate" aria-label="Duplicate workout">${icons.copy}</button>
+        <button type="button" class="icon-btn danger" data-delete data-key="delete" aria-label="Delete workout">${icons.trash}</button>
+      </div>
     </section>
     ${list.some(needsAttachment) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Exercises marked <b>!</b> need an attachment. Open one and pick it under Attachment.</span></p>` : ''}
     ${list.length ? html`<button type="button" class="btn btn-soft btn-block jump-add" data-jump-exercises data-key="jump-add">${icons.plus} Add exercises</button><ol class="ex-edit-list" data-key="ex-list">${(links => list.map((e, i) => exerciseRow(e, i, links[i])))(supersetLinks(list))}</ol>`
@@ -621,26 +619,6 @@ function editorView() {
     <p class="sr-only" role="status" id="planStatus"></p>`;
 }
 
-function updateExerciseHeadingFade(heading) {
-  if (!heading) return;
-  const maxScroll = heading.scrollWidth - heading.clientWidth;
-  heading.toggleAttribute('data-fade-start', heading.scrollLeft > 1);
-  heading.toggleAttribute('data-fade-end', maxScroll - heading.scrollLeft > 1);
-  heading.tabIndex = maxScroll > 1 ? 0 : -1;
-}
-
-function watchExerciseHeading(heading) {
-  if (heading !== observedExerciseHeading) {
-    exerciseHeadingResize?.disconnect();
-    observedExerciseHeading = heading;
-    if (heading) {
-      exerciseHeadingResize?.observe(heading);
-      exerciseHeadingResize?.observe(heading.firstElementChild);
-    }
-  }
-  updateExerciseHeadingFade(heading);
-}
-
 export function renderPlan() {
   initPlanAttention();
   paintPlanDot();
@@ -658,7 +636,6 @@ export function renderPlan() {
       }
     }
     closeEditor();
-    watchExerciseHeading(null);
     render(page, weekView());
     const h = page.querySelector('[data-key="mine"]');
     if (hadFocus && h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
@@ -674,12 +651,10 @@ export function renderPlan() {
     if (exercise) {
       editorCopy = { name: editing, list: structuredClone(list()) };
       render(page, exerciseEditorView(exercise));
-      watchExerciseHeading(page.querySelector('.plan-exercise-top h1'));
       return;
     }
     void closeExerciseEditor();
   }
-  watchExerciseHeading(null);
   render(page, editing ? editorView() : weekView());
 }
 
@@ -701,7 +676,6 @@ function openEditor(name) {
 
 /** Called when the user switches tabs: the editor's back entry must not linger. */
 export function leavePlan() {
-  watchExerciseHeading(null);
   if (editing) closeEditor();
 }
 
@@ -926,9 +900,6 @@ export function initPlan() {
     heading?.focus({ preventScroll: true });
   });
   const page = $('page-plan');
-  page.addEventListener('scroll', event => {
-    if (event.target === observedExerciseHeading) updateExerciseHeadingFade(observedExerciseHeading);
-  }, { capture: true, passive: true });
   on(page, 'click', '[data-edit-rest-sound]', async () => { await editRestSound(); renderPlan(); });
   enableDragReorder(page);
   on(page, 'change', '[data-workout-badge]', (e, input) => {

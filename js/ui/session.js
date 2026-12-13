@@ -507,7 +507,7 @@ function exerciseMeta(e, setup, target) {
   const kit = [setup, recorded.attachment !== 'none' ? ATTACHMENTS[recorded.attachment] : '',
     recorded.grip !== 'default' ? GRIPS[recorded.grip] : ''].filter(Boolean).join(' · ');
   const reps = target ? (isSecondsTarget(target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
-  return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}<span class="ex-saved" aria-hidden="true">Draft saved</span></p>`;
+  return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}</p>`;
 }
 
 function nextLoad(e) {
@@ -540,8 +540,8 @@ function renderSession(resume) {
         <div class="ex-head">
           ${exerciseGuideButton(e, { thumbnail:true })}
           <div class="ex-title">
-            <div class="ex-name-row"><h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3></div>
-            <div class="ex-target-line">${exerciseMeta(e, setup, target)}${e.rest ? html`<span class="ex-rest" title="Rest between sets">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
+            <h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3>
+            <div class="ex-target-line">${exerciseMeta(e, setup, target)}${e.rest ? html`<span class="ex-rest" title="Rest between sets" aria-label="Rest ${fmtClock(e.rest)}">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
           </div>
           <span class="ex-count"><span aria-hidden="true">0/0</span>${icons.check}<span class="sr-only"></span></span>
         </div>
@@ -557,10 +557,10 @@ function renderSession(resume) {
         </table>
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}
         <div class="ex-actions">
-          ${!s.preview && !s.existing && canChangeSetup(e) ? html`<button type="button" class="btn btn-soft btn-sm" data-session-setup>Change setup</button>` : ''}
-          ${s.existing && attachmentOptions(e.name).length ? html`<button type="button" class="btn btn-soft btn-sm" data-edit-attachment aria-haspopup="dialog">Edit attachment</button>` : ''}
-          <button type="button" class="btn btn-soft btn-sm" data-add aria-label="Add a set to ${e.name}">${icons.plus} Set</button>
-          <button type="button" class="btn btn-soft btn-sm" data-remove aria-label="Remove a set from ${e.name}" aria-haspopup="dialog">${icons.minus} Set</button>
+          ${!s.preview && !s.existing && canChangeSetup(e) ? html`<button type="button" class="btn btn-ghost btn-sm" data-session-setup aria-label="Change setup" aria-haspopup="dialog">${icons.settings} Setup</button>` : ''}
+          ${s.existing && attachmentOptions(e.name).length ? html`<button type="button" class="btn btn-ghost btn-sm" data-edit-attachment aria-haspopup="dialog">${icons.edit} Attachment</button>` : ''}
+          <button type="button" class="btn btn-ghost btn-sm" data-add aria-label="Add a set to ${e.name}">${icons.plus} Add set</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-remove aria-label="Remove a set from ${e.name}" aria-haspopup="dialog">${icons.minus} Remove</button>
         </div>
       </article>`; })}
     ${s.quick && !s.existing ? html`<button type="button" class="btn btn-soft btn-block quick-exercise-add" data-quick-exercise>${icons.plus} Add exercise</button>` : ''}
@@ -924,9 +924,11 @@ function updateProgress(changedCard) {
   });
   s.progress = {done, total, partial, incomplete};
   highlightSet();
-  $('sessionSets').textContent = done + '/' + total + ' sets' + partialSetText(partial);
-  $('sessionProgress').style.strokeDasharray = (total ? done / total * 100 : 0) + ' 100';
-  $('sessionProgress').parentElement.setAttribute('aria-valuenow', String(total ? Math.round((done / total) * 100) : 0));
+  const progressBar = $('sessionProgress');
+  progressBar.max = total || 1;
+  progressBar.value = done;
+  $('sessionSets').textContent = done + '/' + total + ' sets';
+  progressBar.setAttribute('aria-valuetext', done + ' of ' + total + ' sets complete' + partialSetText(partial));
   syncWorkoutStatus();
 }
 
@@ -967,15 +969,8 @@ function saveDraft(changedCard) {
     attachments: Object.fromEntries(s.exercises.map(e => [e.name, e.attachment || 'none'])),
     ...(s.quick ? { quick: true, quickExercises: s.exercises, independent:s.independent } : s.existing ? {} : {sessionExercises:s.exercises}),
     ...(s.foodChanged.length ? { nutrition: sanitizeNutrition(pick(s.nutrition, s.foodChanged)), foodChanged: s.foodChanged } : {}) };
-  if (!s.test && writeDraft(s.draftId, draft) && changedCard) showDraftSaved(changedCard);
+  if (!s.test) writeDraft(s.draftId, draft);
   return draft;
-}
-
-function showDraftSaved(card) {
-  const tag = card.querySelector('.ex-saved');
-  tag.classList.add('show');
-  clearTimeout(tag._t);
-  tag._t = setTimeout(() => tag.classList.remove('show'), 1200);
 }
 
 function select(card, target) {
@@ -1485,24 +1480,15 @@ export function initSession() {
               <p class="eyebrow" id="sessionDate"></p>
               <h2 id="sessionTitle" tabindex="-1"></h2>
             </div>
-              <svg class="session-emblem" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
-                <defs><filter id="session-emblem-tint" color-interpolation-filters="sRGB">
-        <feColorMatrix type="saturate" values="0" result="shading"/>
-                  <feFlood result="tint"/>
-                  <feComposite in="tint" in2="SourceAlpha" operator="in" result="tintedShape"/>
-                  <feBlend in="shading" in2="tintedShape" mode="multiply"/>
-                  <feComposite in2="SourceAlpha" operator="in"/>
-                  </filter></defs>
-                <image class="session-emblem-still" href="snake-still.png" width="140" height="140" filter="url(#session-emblem-tint)"/>
-                <image class="session-emblem-spin" href="snake-loading.gif" width="140" height="140" filter="url(#session-emblem-tint)"/>
-              </svg>
           </div>
-          <button type="button" class="session-edit-plan" id="sessionEditPlan" aria-label="Edit plan" hidden>${icons.edit}<span>Plan</span></button>
           <div class="session-clock"><span id="sessionClock">0:00</span><small id="sessionClockLabel">Not started</small></div>
         </div>
 
-        <svg class="workout-progress" aria-label="Sets done" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><path id="sessionProgress" pathLength="100" /></svg>
-        <span class="sr-only" id="sessionSets">0/0 sets</span>
+        <div class="session-detail-row">
+          <progress id="sessionProgress" max="1" value="0" aria-label="Working sets complete"></progress>
+          <span id="sessionSets" aria-hidden="true">0/0 sets</span>
+          <button type="button" class="session-edit-plan" id="sessionEditPlan" aria-label="Edit plan" hidden>${icons.edit}<span>Edit plan</span></button>
+        </div>
       </header>
       <div class="session-scroll" id="sessionList"></div>
     </div>
@@ -1511,8 +1497,8 @@ export function initSession() {
       <button type="button" class="btn btn-ghost" data-set-keyboard="done">Done typing</button>
       <button type="button" class="btn btn-soft" data-set-keyboard="next">Next field</button>
     </div>
-    <div class="rest-bar" id="restBar" hidden role="timer" aria-live="off">
-      <div class="rest-main"><b id="restEx"></b><small id="restSub"></small></div>
+    <div class="rest-bar" id="restBar" hidden role="timer" aria-label="Rest timer" aria-live="off">
+      <div class="rest-main"><small class="rest-label">Rest</small><b id="restEx"></b><span class="sr-only" id="restSub"></span></div>
       <span class="rest-time" id="restTime"></span>
       <div class="rest-adjust"><button class="link-btn" type="button" data-rest-delta="-15" aria-label="Shorten rest by 15 seconds">−15 s</button>
         <button class="link-btn" type="button" data-rest-delta="15" aria-label="Extend rest by 15 seconds">+15 s</button></div>
@@ -1525,14 +1511,6 @@ export function initSession() {
   new ResizeObserver(() => {
     root.style.setProperty('--session-dock-height', dock.offsetHeight + 'px');
   }).observe(dock);
-  const header = root.querySelector('.session-top');
-  new ResizeObserver(() => {
-    const width = header.clientWidth;
-    const height = header.clientHeight;
-    if (width > 44 && height >= 22) $('sessionProgress').setAttribute('d',
-      `M 1.5 ${height - 22} a 20.5 20.5 0 0 0 20.5 20.5 H ${width - 22} a 20.5 20.5 0 0 0 20.5 -20.5`);
-  }).observe(header);
-
   $('sessionEditPlan').onclick = () => {
     if (!s?.started || s.quick) return;
     const name = s.day;
