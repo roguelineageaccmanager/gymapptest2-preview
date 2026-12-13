@@ -10,7 +10,7 @@ import { equipmentLabel, movementFor, movementVersions, changeMovement } from '.
 // The workout screen: log sets, smart rest timer, autosave, start/finish.
 // Every opened session has its own draft, so editing an old workout never
 // touches the one that is running.
-import { $, html, render, replaceContent, appendContent, on, toast, haptic, reducedMotion, dismissUndo } from '../core/dom.js';
+import { $, html, render, replaceContent, appendContent, on, toast, haptic, dismissUndo } from '../core/dom.js';
 import { KEYS, read, write, remove, emit, listen, previewSession } from '../core/store.js';
 import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core/dates.js';
 import { animateAddedRows, pushLayer } from '../core/router.js';
@@ -871,24 +871,24 @@ function highlightSet(preferred, card) {
     for (let item = card.nextElementSibling; !next && item; item = item.nextElementSibling) next = first(item);
   }
   next ||= first(list);
-  const partner = next && pairedRound(next, s.exercises[+next.closest('.ex-card').dataset.index]);
-  const other = eligible(partner) ? partner : null;
-  const previousPartner = list.querySelector('.set-partner');
-  if (previousPartner !== other) {
-    previousPartner?.classList.remove('set-partner');
-    other?.classList.add('set-partner');
-  }
   if (next === current) return;
   current?.removeAttribute('aria-current');
   if (!next) return;
   next.setAttribute('aria-current','step');
-  if (!current || reducedMotion()) return;
-  const shift = current.getBoundingClientRect().top - next.getBoundingClientRect().top;
-  if (Math.abs(shift) > 160 || !shift) return;
-  next.lastElementChild.animate([
-    {transform:`translateY(${shift}px)`,opacity:.25},
-    {transform:'translateY(0)',opacity:1}
-  ],{pseudoElement:'::before',duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+
+function revealNextSet(list, card, check) {
+  const next = list.querySelector('[aria-current="step"]');
+  const nextCard = next?.closest('.ex-card');
+  if (!nextCard || nextCard === card || !(card.compareDocumentPosition(nextCard) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+  if (check.matches(':focus-visible') || document.activeElement?.matches('.set-row :is(.w,.r)')) return;
+
+  // Keep the new set just above the dock if it is obscured. Leave visible work in place.
+  const dock = $('session').querySelector('.session-dock').getBoundingClientRect();
+  const bottom = list.getBoundingClientRect().bottom;
+  const edge = dock.height ? Math.min(bottom,dock.top) : bottom;
+  const clipped = next.getBoundingClientRect().bottom - edge + 12;
+  if (clipped > 0) list.scrollTop += clipped;
 }
 
 function updateProgress(changedCard) {
@@ -1947,29 +1947,14 @@ export function initSession() {
       const completedBefore = s.progressByExercise[+card.dataset.index].done;
       updateProgress(card);
       if (e.target.checked) {
-        if (!reducedMotion()) {
-          card.querySelector('.ex-count').animate(
-            [{ transform: 'scale(1)' }, { transform: 'scale(1.12)', offset: .4 }, { transform: 'scale(1)' }],
-            { duration: 220, easing: 'ease-out' },
-          );
-        }
         haptic(15);
         // Starting the timer is an explicit, confirmed action. One arm at a time: the
         // first side goes straight into the other side, so the rest starts after both.
         s.selected = ex.name;
         const completedRound = s.progressByExercise[+card.dataset.index].done > completedBefore;
         if (completedRound) recordRest(row, ex, card.classList.contains('complete'));
-        if (!wasComplete && card.classList.contains('complete')) {
-          const session = s;
-          const next = $('sessionList').querySelector('[aria-current="step"]')?.closest('.ex-card');
-          if (next && card.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING) setTimeout(() => {
-            const focus = document.activeElement;
-            if (s === session && s.selected === ex.name && card.isConnected && card.classList.contains('complete') && !(card.contains(focus) && focus.matches('.w, .r'))) {
-              next.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-            }
-          }, 450);
-        }
         renderRest();
+        if (!wasComplete && card.classList.contains('complete')) revealNextSet(list,card,e.target);
       }
       if (!e.target.checked) undoRest(row);
       const record = refreshPersonalRecord(ex, card);

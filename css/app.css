@@ -821,56 +821,31 @@ button.up-row { border-radius: var(--r-md); }
 .sets input::placeholder { font: 400 13px var(--font); color: var(--muted); }
 .sets input:not([readonly]):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .set-row.done input[type=number] { color: var(--text); }
-/* The current step and completed work are statuses, independent of panel fills. */
-#session .ex-card .ex-count { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding-inline: 5px; }
-#session .ex-count .icon { display: none; width: 15px; height: 15px; stroke-width: 2.5; }
-#session .ex-card.complete .ex-count .icon { display: block; }
+/* Keep each set's visual state in its own row. */
+#session .ex-card .ex-count { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+#session .ex-count .icon { flex: none; width: 13px; height: 13px; stroke-width: 2.5; visibility: hidden; }
+#session .ex-card.complete .ex-count .icon { visibility: visible; }
 html:root body #session .ex-card.complete {
-  background-color: color-mix(in srgb, var(--set-rank,var(--accent)) 7%, var(--panel-bg,transparent));
+  background-color: color-mix(in srgb, var(--set-rank,var(--accent)) 4%, var(--panel-fill));
   background-image: var(--panel-sheen);
+  border-color: var(--line);
 }
-#session .ex-card.complete .ex-count { color: var(--text); }
-#session .set-row:is([aria-current="step"],.set-partner) { position: relative; isolation: isolate; }
-#session .set-row:is([aria-current="step"],.set-partner) > td:last-child::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-  inset: 0;
-  border-radius: 13px;
-  background: color-mix(in srgb, var(--accent) 11%, transparent);
-}
-#session .set-row[aria-current="step"] .set-label {
-  background: var(--selected-bg,var(--accent));
-  color: var(--selected-ink,var(--accent-ink));
-  border-radius: 12px;
-  min-width: 32px;
-  padding-inline: 4px;
-}
-#session .set-row[aria-current="step"]:is(.first-side,.second-side) .set-label { min-width: 26px; }
-#session .set-row[aria-current="step"] .check span { border-color: var(--accent-text,var(--text)); }
-@media (prefers-reduced-motion: no-preference) {
-  #session .ex-card.complete .ex-count .icon { animation: check-pop .28s var(--ease); }
-}
-@media (forced-colors: active) {
-  #session .set-row[aria-current="step"] .set-label { outline: 2px solid Highlight; }
-}
-#session .set-row.done {
-  position: relative;
-  isolation: isolate;
-  --set-light: color-mix(in srgb, var(--set-rank, var(--accent)) 74%, var(--text));
-}
+#session .ex-card.complete .ex-count { color: var(--accent-text,var(--text)); }
+#session .set-row[aria-current="step"] > td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+#session .set-row[aria-current="step"] > td:first-child { border-radius: 6px 0 0 6px; }
+#session .set-row[aria-current="step"] > td:last-child { border-radius: 0 6px 6px 0; }
+#session .set-row.done { --set-light: color-mix(in srgb, var(--set-rank,var(--accent)) 70%, var(--text)); }
+#session .set-row.done > td:last-child { position: relative; }
 #session .set-row.done > td:last-child::before {
   content: "";
   position: absolute;
   pointer-events: none;
-  z-index: -1;
-  inset: 0;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--set-light) 7%, transparent);
-}
-@media (forced-colors: active) {
-  #session .set-row.done > td:last-child::before { outline: 2px solid Highlight; outline-offset: -2px; }
+  width: 20px;
+  height: 20px;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--set-light) 15%, transparent);
 }
 .check { display: inline-grid; place-items: center; width: 50px; height: 50px; cursor: pointer; position: relative; }
 .check input { position: absolute; inset: 0; z-index: 1; opacity: 0; margin: 0; cursor: pointer; }
@@ -4349,15 +4324,16 @@ html:root body .update-banner:not([hidden]) { z-index: 210; }
 #session, #session * { scrollbar-width: none; }
 #session::-webkit-scrollbar, #session *::-webkit-scrollbar { display: none; width: 0; height: 0; }
 /* Set checkmarks (5.3): a soft ring when open, a filled circle with a bold tick when done. */
-html:root body #session #sessionList .check span { width: 28px; height: 28px; border: 2px solid color-mix(in srgb, var(--text) 32%, transparent); background: transparent; color: transparent; transition: background .18s ease, border-color .18s ease, transform .18s var(--ease, ease); }
+html:root body #session #sessionList .check span {
+  width: 20px; height: 20px; border: 1.5px solid color-mix(in srgb,var(--text) 36%,transparent);
+  background: transparent; color: transparent;
+}
 html:root body #session #sessionList .check:hover span { border-color: color-mix(in srgb, var(--text) 55%, transparent); }
-html:root body #session #sessionList .check input:checked + span { background: var(--selected-bg, var(--accent)) !important; border-color: transparent !important; color: var(--selected-ink, var(--accent-ink, #111)) !important; box-shadow: none; }
+html:root body #session #sessionList .check input:checked + span {
+  background: none !important; border-color: transparent !important; color: var(--accent-text,var(--text)) !important; box-shadow: none;
+}
 html:root body #session #sessionList .check input:disabled + span { opacity: .45; }
 html:root body #session #sessionList .check .icon { width: 15px; height: 15px; stroke-width: 3; }
-@media (prefers-reduced-motion: no-preference) {
-  html:root body #session #sessionList .check input:checked + span { animation: check-pop .24s var(--ease, ease); }
-}
-@keyframes check-pop { 0% { transform: scale(.8); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
 /* Edit plan: a small pill with a pencil, matching the header glass. */
 html:root body .session-edit-plan { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 10px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 html:root body .session-edit-plan:not(:focus-visible) { outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 14%, transparent)); outline-offset: -1px; }
@@ -4718,6 +4694,10 @@ html:root body :is(.btn,.input,.week-day,.choice-option,.chip,.theme-tile,.row-b
 }
 
 /* Workout workspace */
+#session {
+  --session-chrome-gutter: max(6px,calc(var(--workout-gutter) - 6px));
+  --session-chrome-width: calc(var(--workout-width) + 12px);
+}
 #session .session-scroll {
   --workout-end: var(--floating-height, var(--session-dock-height,0px));
   clip-path: inset(0 0 calc(var(--workout-end) + 4px));
@@ -4730,8 +4710,9 @@ html:root body :is(.btn,.input,.week-day,.choice-option,.chip,.theme-tile,.row-b
 html:not([data-ios-web]) .keyboard-open #session:has(.set-row :is(.w,.r):focus) .session-dock { display: none; }
 html:not([data-ios-web]) .keyboard-open #session:has(.set-row :is(.w,.r):focus) { --floating-height: 0px; }
 [data-workout-docked] #session { --floating-height: 0px; }
-html:root body #session .session-top { margin-inline: max(var(--workout-gutter), calc((100% - var(--workout-width)) / 2)); }
-html:root body #session .session-dock > :is(.session-footer,.rest-bar) { margin-inline: auto; width: 100% !important; max-width: var(--workout-width); }
+html:root body #session .session-top { margin-inline: max(var(--session-chrome-gutter), calc((100% - var(--session-chrome-width)) / 2)); }
+#session .session-dock { padding-inline: var(--session-chrome-gutter); }
+html:root body #session .session-dock > :is(.session-footer,.rest-bar) { margin-inline: auto; width: 100% !important; max-width: var(--session-chrome-width); }
 #session :is(.session-top, .rest-bar, .session-footer > .btn) {
   background-color: var(--panel-fill);
   background-image: var(--panel-sheen);
@@ -4749,7 +4730,7 @@ html:root body #session .session-dock > :is(.session-footer,.rest-bar) { margin-
 #session .session-heading { gap: 4px; }
 html:root #session .session-heading #sessionBack { width: 44px; height: 44px; margin: 0; }
 #session .session-heading .eyebrow { font-size: .71rem; line-height: 1.15; }
-#session .session-heading h2 { font-size: clamp(1.05rem,4.7vw,1.35rem); }
+#session .session-heading h2 { font-size: clamp(1.2rem,4.8vw,1.4rem); }
 #session .session-detail-row { min-width: 0; min-height: 24px; gap: 8px; padding-inline: 8px; }
 #session .session-clock { display: flex; flex: none; align-items: center; gap: 4px; margin-inline-start: 2px; color: var(--muted); }
 #session .session-clock .icon { width: 13px; height: 13px; }
@@ -4773,10 +4754,10 @@ html:root body #session #sessionEditPlan:focus-visible { outline: 2px solid curr
 }
 #session .session-footer:has(#sessionCancel:not([hidden])) { grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); }
 #session .session-footer > .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-#session .session-footer :is(#sessionMain,#sessionCancel) { min-height: 44px; padding: 0; font: 710 .875rem/1.2 var(--display); }
+#session .session-footer :is(#sessionMain,#sessionCancel) { min-height: 48px; padding: 0; font: 710 .94rem/1.2 var(--display); }
 #session .session-main-content {
   display: flex; align-items: center; justify-content: center; gap: 6px; align-self: stretch;
-  width: 100%; min-height: 44px; padding: 4px 6px; border-radius: inherit;
+  width: 100%; min-height: 48px; padding: 4px 6px; border-radius: inherit;
   background: var(--selected-bg,var(--accent)); color: var(--selected-ink,var(--accent-ink));
 }
 #session .session-footer #sessionMain .icon { width: 16px; height: 16px; flex: none; }
@@ -4799,7 +4780,7 @@ html:root body #session #sessionEditPlan:focus-visible { outline: 2px solid curr
 #session #restSkip { color: var(--text); }
 
 /* Logging cards keep the column positions stable across warm-up and working sets. */
-#session .ex-card { padding: 8px 10px 2px; margin-bottom: 8px; scroll-margin-top: 8px; }
+#session .ex-card { max-width: var(--workout-width); padding: 8px 10px 2px; margin-bottom: 8px; scroll-margin-top: 8px; }
 #session .ex-head { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: 8px; margin-bottom: 4px; }
 html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px; border-radius: 9px; box-shadow: none; }
 #session .ex-head .ex-title h3 {
@@ -4824,18 +4805,14 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
 #session .sets :is(.first-side,.second-side) .set-label { margin-inline-start: 16px; font-size: .77rem; }
 #session .sets .set-round-number { inset-inline-start: 10px; top: 50%; font-size: .83rem; }
 #session .sets .check { width: 44px; height: 44px; }
-#session .sets .check span { width: 22px; height: 22px; border-width: 1.5px; }
 #session .sets .set-row:not(.second-side) > td { border-top: 1px solid color-mix(in srgb,var(--text) 10%,transparent); }
 #session .sets .set-row[aria-current="step"] .set-label {
   background: none; color: var(--text);
 }
+#session .sets .set-row[aria-current="step"] > td:first-child { position: relative; }
 #session .sets .set-row[aria-current="step"] > td:first-child::before {
   content: ""; position: absolute; inset: 9px auto 9px 0; width: 3px;
   border-radius: 3px; background: var(--accent-text,var(--text)); pointer-events: none;
-}
-#session .set-row:is([aria-current="step"],.set-partner,.done) > td:last-child::before { border-radius: 5px; }
-#session .set-row.set-partner:not([aria-current="step"]):not(.done) > td:last-child::before {
-  background: color-mix(in srgb,var(--accent) 5%,transparent);
 }
 #session .session-warmups { margin: 3px 0 4px; padding: 0; border: 0; outline: none; }
 #session .warmup-head h4 { font-size: .81rem; color: var(--text); }
@@ -4863,6 +4840,7 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
 }
 @media (forced-colors: active) {
   #session .sets .set-row[aria-current="step"] .set-label { outline: 2px solid Highlight; }
+  #session .set-row.done > td:last-child::before { outline: 1px solid Highlight; }
 }
 
 /* Plan workout editor and quick picker. Shared guide content keeps its own styles. */
