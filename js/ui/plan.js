@@ -493,7 +493,9 @@ function exerciseEditorView(e) {
       ${choiceField({ label: 'Rest', value: e.rest ? fmtClock(e.rest) : '30 s minimum', field: 'rest', context: e.name })}
     </div>
 
-    <p class="hint plan-logging-hint">${loggingHint(withLoggingSides(e))}</p>
+    <details class="plan-logging-hint"><summary>Logging instructions</summary>
+      <p class="hint">${loggingHint(withLoggingSides(e))}</p>
+    </details>
     <h2 class="plan-setup-title">Setup</h2>
     <div class="exercise-setup">${setupFields}</div>
     <div class="exercise-options">${sideChoice ? executionControl(e) : ''}${warmup}</div>
@@ -593,7 +595,10 @@ function editorView() {
     <header class="top editor-top plan-routine-top" data-view="editor-${name}"><button type="button" class="icon-btn" data-routine-back aria-label="Back">${icons.back}</button>
       <div class="grow"><h1 class="h1-sm">${name}</h1></div>
     </header>
-    <section class="card workout-badge-editor plan-routine-tools" data-key="workout-badge">
+    ${list.some(needsAttachment) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Exercises marked <b>!</b> need an attachment. Open one and pick it under Attachment.</span></p>` : ''}
+    ${list.length ? html`<div class="plan-exercise-list-head" data-key="jump-add"><h2>Exercises</h2><button type="button" class="btn btn-soft jump-add" data-jump-exercises>${icons.plus} Add exercises</button></div><ol class="ex-edit-list" data-key="ex-list">${(links => list.map((e, i) => exerciseRow(e, i, links[i])))(supersetLinks(list))}</ol>`
+      : html`<div class="empty-inline" data-key="ex-empty"><p>Start with one exercise.</p><p class="muted">Search the library below.</p></div>`}
+    <section class="workout-badge-editor plan-routine-tools" data-key="workout-badge">
       <label class="field"><span>Workout badge</span><input class="input" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}"></label>
       <div class="plan-routine-actions">
         <button type="button" class="icon-btn" data-rename data-key="rename" aria-label="Rename workout">${icons.edit}</button>
@@ -601,9 +606,6 @@ function editorView() {
         <button type="button" class="icon-btn danger" data-delete data-key="delete" aria-label="Delete workout">${icons.trash}</button>
       </div>
     </section>
-    ${list.some(needsAttachment) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Exercises marked <b>!</b> need an attachment. Open one and pick it under Attachment.</span></p>` : ''}
-    ${list.length ? html`<button type="button" class="btn btn-soft btn-block jump-add" data-jump-exercises data-key="jump-add">${icons.plus} Add exercises</button><ol class="ex-edit-list" data-key="ex-list">${(links => list.map((e, i) => exerciseRow(e, i, links[i])))(supersetLinks(list))}</ol>`
-      : html`<div class="empty-inline" data-key="ex-empty"><p>Start with one exercise.</p><p class="muted">Search the library below.</p></div>`}
     <section class="card add-ex exercise-library" data-key="add-ex">
       <header class="exercise-library-head"><h2>Exercise library</h2></header>
       <div class="exercise-library-controls">

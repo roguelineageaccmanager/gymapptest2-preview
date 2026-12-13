@@ -4744,52 +4744,64 @@ html:root body #session .session-dock > :is(.session-footer,.rest-bar) { margin-
   outline: var(--panel-frame);
   outline-offset: -1px;
 }
-#session .session-top { grid-template-columns: minmax(0,1fr); gap: 2px; padding: 8px 10px 4px; }
-#session .session-top-row { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
-#session .session-heading { gap: 8px; }
+#session .session-top { grid-template-columns: minmax(0,1fr); gap: 0; padding: 4px 8px; }
+#session .session-top-row { grid-template-columns: minmax(0,1fr) auto; gap: 4px; }
+#session .session-heading { gap: 4px; }
 html:root #session .session-heading #sessionBack { width: 44px; height: 44px; margin: 0; }
-#session .session-heading .eyebrow { font-size: .75rem; line-height: 1.15; }
+#session .session-heading .eyebrow { font-size: .71rem; line-height: 1.15; }
 #session .session-heading h2 { font-size: clamp(1.05rem,4.7vw,1.35rem); }
-#session .session-clock { grid-column: auto; }
-#session .session-clock span { font-size: clamp(1.2rem,4.8vw,1.5rem); }
-#session .session-clock small { font-size: .69rem; }
-#session .session-detail-row { min-width: 0; min-height: 26px; gap: 8px; padding-inline: 3px; }
+#session .session-detail-row { min-width: 0; min-height: 24px; gap: 8px; padding-inline: 8px; }
+#session .session-clock { display: flex; flex: none; align-items: center; gap: 4px; margin-inline-start: 2px; color: var(--muted); }
+#session .session-clock .icon { width: 13px; height: 13px; }
+#session .session-clock span { color: var(--text); font-size: .84rem; }
 #sessionProgress {
-  appearance: none; flex: 1; width: 0; min-width: 24px; height: 5px; border: 0; border-radius: 99px;
+  appearance: none; flex: 1; width: 0; min-width: 24px; height: 4px; border: 0; border-radius: 99px;
   background: color-mix(in srgb,var(--text) 13%,transparent); color: var(--accent-text,var(--text));
 }
 #sessionProgress::-webkit-progress-bar { background: transparent; border-radius: inherit; }
 #sessionProgress::-webkit-progress-value { background: currentColor; border-radius: inherit; }
 #sessionProgress::-moz-progress-bar { background: currentColor; border-radius: inherit; }
 #sessionSets { color: var(--muted); font-size: .72rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-html:root body #session #sessionEditPlan { border-radius: 10px; padding-inline: 8px; box-shadow: none; }
-#session #sessionEditPlan span { display: inline; }
+html:root body #session #sessionEditPlan {
+  width: 44px; padding: 0; justify-content: center; border-radius: 10px; color: var(--muted);
+  outline: none; background: none; box-shadow: none;
+}
+html:root body #session #sessionEditPlan:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 #session .session-footer {
   grid-template-columns: minmax(0,1fr); gap: 5px; padding: 0; border: 0; background: none; box-shadow: none;
   margin-bottom: calc(var(--nav-float-gap) + var(--safe-b));
 }
-#session .session-footer:has(#sessionCancel:not([hidden])) { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
-#session .session-footer > .btn:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-#session .session-footer :is(#sessionMain,#sessionCancel) { min-height: 48px; padding: 6px; gap: 5px; font: 720 .875rem/1.2 var(--display); }
-#session .session-footer #sessionMain .icon { color: var(--accent-text,var(--text)); width: 16px; height: 16px; flex: none; }
+#session .session-footer:has(#sessionCancel:not([hidden])) { grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); }
+#session .session-footer > .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+#session .session-footer :is(#sessionMain,#sessionCancel) { min-height: 44px; padding: 0; font: 710 .875rem/1.2 var(--display); }
+#session .session-main-content {
+  display: flex; align-items: center; justify-content: center; gap: 6px; align-self: stretch;
+  width: 100%; min-height: 44px; padding: 4px 6px; border-radius: inherit;
+  background: var(--selected-bg,var(--accent)); color: var(--selected-ink,var(--accent-ink));
+}
+#session .session-footer #sessionMain .icon { width: 16px; height: 16px; flex: none; }
 #session .session-footer #sessionCancel { color: var(--muted); font-weight: 620; }
 #session #restBar {
-  display: grid; grid-template-columns: minmax(0,1fr) auto auto auto; align-items: center;
-  min-height: 48px; gap: 4px; padding: 2px 6px 2px 10px; margin-bottom: 5px;
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center;
+  min-height: 44px; gap: 4px; padding: 0 5px 0 11px; margin-bottom: 4px;
 }
 #session #restBar[hidden], #session .rest-adjust[hidden] { display: none; }
-#session .rest-main { display: block; min-width: 0; }
-#session .rest-main b { font-size: .78rem; }
-#session .rest-main .rest-label { display: block; font-size: .66rem; line-height: 1.1; }
-#session .rest-time { font-size: clamp(1.1rem,5vw,1.45rem); }
+#session .rest-main { display: flex; align-items: baseline; gap: 6px; }
+#session .rest-main .rest-label { font-size: .75rem; }
+#session .rest-time { font-size: clamp(1.05rem,4.75vw,1.35rem); }
+#session .rest-exercise { color: var(--muted); font-size: .72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 479px) {
+  #session .rest-exercise { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  #session #restBar { grid-template-columns: minmax(0,1fr) auto auto; }
+}
 #session .rest-adjust { display: flex; gap: 0; }
 #session :is(.rest-adjust button,#restSkip) { min-width: 44px; min-height: 44px; padding: 0; font-size: .75rem; box-shadow: none; }
 #session #restSkip { color: var(--text); }
 
 /* Logging cards keep the column positions stable across warm-up and working sets. */
-#session .ex-card { padding: 10px 10px 6px; margin-bottom: 8px; scroll-margin-top: 8px; }
-#session .ex-head { display: grid; grid-template-columns: 52px minmax(0,1fr) auto; align-items: center; gap: 8px; margin-bottom: 5px; }
-html:root #session .ex-head > .exercise-guide-button { width: 52px; height: 52px; border-radius: 12px; box-shadow: none; }
+#session .ex-card { padding: 8px 10px 2px; margin-bottom: 8px; scroll-margin-top: 8px; }
+#session .ex-head { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: 8px; margin-bottom: 4px; }
+html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px; border-radius: 9px; box-shadow: none; }
 #session .ex-head .ex-title h3 {
   margin: 0; font-size: clamp(.98rem,4.25vw,1.14rem); line-height: 1.2;
   white-space: normal; overflow: visible; overflow-wrap: anywhere;
@@ -4798,9 +4810,8 @@ html:root #session .ex-head > .exercise-guide-button { width: 52px; height: 52px
 #session .ex-head :is(.ex-meta,.ex-rest) { font-size: .77rem; line-height: 1.3; }
 #session .ex-card .ex-count { align-self: start; padding: 3px 0; font-size: .74rem; }
 #session .ex-load-hint { margin: 0 0 3px; font-size: .76rem; overflow-wrap: anywhere; }
-#session [data-pair-hint] { display: block; font-size: .73rem; }
 #session [data-pair-hint][hidden] { display: none; }
-#session .sets { --set-row-gap: 3px; margin-top: 0; }
+#session .sets { --set-row-gap: 0px; margin-top: 0; }
 #session .sets :is(th,td):first-child { width: 64px; }
 #session .sets :is(th,td):last-child { width: 44px; }
 #session .sets :is(th,td) { padding-inline: 1px; }
@@ -4810,26 +4821,35 @@ html:root #session .ex-head > .exercise-guide-button { width: 52px; height: 52px
 #session .sets :is(input[type=number],.weight-pick) { font-size: 1rem; }
 #session .sets input:not([readonly]):focus { outline: 2px solid var(--accent-text,var(--text)); outline-offset: -3px; box-shadow: none; }
 #session .sets .set-label { min-width: 44px; padding: 0; color: var(--muted); text-decoration: none; }
-#session .sets :is(.first-side,.second-side) .set-label { margin-inline-start: 16px; font-size: .75rem; }
-#session .sets .set-round-number { inset-inline-start: 5px; top: calc(100% + var(--set-row-gap) / 2); font-size: .81rem; }
+#session .sets :is(.first-side,.second-side) .set-label { margin-inline-start: 16px; font-size: .77rem; }
+#session .sets .set-round-number { inset-inline-start: 10px; top: 50%; font-size: .83rem; }
 #session .sets .check { width: 44px; height: 44px; }
-#session .sets .check span { width: 24px; height: 24px; }
+#session .sets .check span { width: 22px; height: 22px; border-width: 1.5px; }
+#session .sets .set-row:not(.second-side) > td { border-top: 1px solid color-mix(in srgb,var(--text) 10%,transparent); }
 #session .sets .set-row[aria-current="step"] .set-label {
-  background: none; color: var(--text); box-shadow: inset 3px 0 var(--accent-text,var(--text)); border-radius: 5px;
+  background: none; color: var(--text);
 }
-#session .sets .set-row[aria-current="step"] .set-label:focus-visible { outline-offset: -1px; }
-#session .set-row:is([aria-current="step"],.set-partner,.done) > td:last-child::before { border-radius: 9px; }
+#session .sets .set-row[aria-current="step"] > td:first-child::before {
+  content: ""; position: absolute; inset: 9px auto 9px 0; width: 3px;
+  border-radius: 3px; background: var(--accent-text,var(--text)); pointer-events: none;
+}
+#session .set-row:is([aria-current="step"],.set-partner,.done) > td:last-child::before { border-radius: 5px; }
+#session .set-row.set-partner:not([aria-current="step"]):not(.done) > td:last-child::before {
+  background: color-mix(in srgb,var(--accent) 5%,transparent);
+}
 #session .session-warmups { margin: 3px 0 4px; padding: 0; border: 0; outline: none; }
 #session .warmup-head h4 { font-size: .81rem; color: var(--text); }
-#session .warmup-head .link-btn, #session [data-offer-warmup] { min-height: 44px; min-width: 44px; }
+#session .warmup-head .link-btn { min-height: 44px; min-width: 44px; }
 #session .warmup-head .link-btn[hidden] { display: none; }
-.working-caption { display: none; }
-#session .session-warmups + .working-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 6px 0 3px; font-size: .81rem; }
-#session .ex-card:not(.warmup-pending) .working-caption span { display: none; }
+#session .working-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; justify-content: space-between; min-height: 22px; margin: 1px 0; }
+#session .working-caption h4 { margin: 0; font-size: .81rem; }
+#session .warmup-lock-hint { font-size: .73rem; }
+#session .ex-card:not(.warmup-pending) .warmup-lock-hint { display: none; }
 #session .warmup-pending .work-sets { opacity: .64; }
 #session .warmup-pending .work-sets :disabled { cursor: default; }
-#session .ex-actions { gap: 4px; margin-top: 3px; }
-#session .ex-actions .btn { flex: 1; min-width: 0; min-height: 44px; gap: 4px; padding: 3px 2px; font-size: .75rem; box-shadow: none; }
+#session .ex-actions { gap: 1px; margin-top: 0; border-top: 1px solid color-mix(in srgb,var(--text) 11%,transparent); }
+#session .ex-actions .btn { flex: 0 1 auto; min-width: 44px; min-height: 44px; gap: 4px; padding: 3px 6px; font-size: .75rem; box-shadow: none; }
+#session .ex-actions [data-add] { margin-inline-start: auto; }
 @media (prefers-reduced-motion: no-preference) {
   #session :is(.ex-actions .btn, .session-footer > .btn, .exercise-guide-button):not(:disabled) { transition: transform 120ms var(--ease); }
   #session :is(.ex-actions .btn, .session-footer > .btn, .exercise-guide-button):not(:disabled):active { transform: scale(.98); }
@@ -4855,7 +4875,10 @@ html:root #page-plan .plan-routine-top { display: flex; gap: 8px; }
 #page-plan .plan-exercise-top { align-items: start; gap: 8px; margin-bottom: 10px; }
 #page-plan .plan-exercise-top .grow { min-width: 0; }
 #page-plan .plan-exercise-muscles { margin: 3px 0 0; font-size: .76rem; }
-#page-plan .plan-routine-tools { display: flex; align-items: end; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding: 8px; }
+#page-plan .plan-exercise-list-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 4px 0 6px; }
+#page-plan .plan-exercise-list-head h2 { margin: 0; font-size: 1.05rem; }
+#page-plan .plan-exercise-list-head .jump-add { min-height: 44px; margin: 0; box-shadow: none; }
+#page-plan .plan-routine-tools { display: flex; align-items: end; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 4px 0 0; }
 #page-plan .plan-routine-tools .field { min-width: 0; }
 #page-plan .plan-routine-tools .input { min-height: 44px; max-width: 84px; }
 #page-plan .plan-routine-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 3px; }
@@ -4873,7 +4896,9 @@ html:root #page-plan .plan-routine-top { display: flex; gap: 8px; }
 #page-plan .plan-exercise-detail :is(.exercise-setup,.ex-edit-fields,.exercise-options) { gap: 6px 8px; }
 #page-plan .plan-exercise-detail :is(.choice-trigger,.exercise-options > .toggle) { padding-inline: 8px; }
 #page-plan .plan-exercise-detail .choice-trigger > span:first-child { white-space: normal; overflow-wrap: anywhere; }
-#page-plan .plan-exercise-detail .plan-logging-hint { margin: 4px 0 0; }
+#page-plan .plan-logging-hint { margin: 4px 0 0; }
+#page-plan .plan-logging-hint summary { min-height: 32px; padding-block: 6px; color: var(--muted); cursor: pointer; font-size: .81rem; }
+#page-plan .plan-logging-hint p { margin: 0 0 5px; }
 #page-plan .plan-exercise-detail .plan-exercise-note { margin: 8px 0 2px; }
 #page-plan .plan-exercise-detail .plan-remove-exercise { min-height: 44px; }
 #page-plan .plan-exercise-detail .stepper button { min-width: 44px; }

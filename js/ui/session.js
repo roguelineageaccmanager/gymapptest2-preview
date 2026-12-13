@@ -416,16 +416,21 @@ function warmupRows(e, resume) {
     count = e.unilateral ? 2 : 1;
     for (let i=0;i<count;i++) source[i]=warmupSuggestion(e,profile,i,resume?.ex?.[e.name]);
   }
-  if (!count && enabled) return html`<button type="button" class="link-btn" data-offer-warmup>+ Auto warm-up</button>`;
-  if(e.unilateral && count%2) count++;
-  if(!count) return '';
+  if (e.unilateral && count % 2) count++;
+  if (!count) return { view:'', offer:enabled };
   const canSkip = !s.preview && !s.retro && !skipped;
-  return html`<section class="session-warmups" aria-label="Warm-up">
+  return { offer:false, view:html`<section class="session-warmups" aria-label="Warm-up">
     <div class="warmup-head"><h4>Warm-up</h4>
       ${canSkip ? html`<button class="link-btn" type="button" aria-label="Skip warm-up" data-skip-warmup>Skip</button>` : ''}
     </div>
-    <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table>
-  </section>`;
+    <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table>
+  </section>` };
+}
+
+function setWeightHeading(e) {
+  const label = kgLabel(e);
+  return label === 'kg / dumbbell' || label === 'kg / kettlebell'
+    ? html`<span aria-hidden="true">kg each</span><span class="sr-only">${label}</span>` : label;
 }
 
 function setLabel(e, r) {
@@ -534,6 +539,7 @@ function renderSession(resume) {
       const setup = equipment === 'plate-loaded machine' || isTBarRow(e.name) || label === 'Weight stack' ? label : '';
       const increase = nextLoad(e);
       const prior = !s.existing && !s.preview && previousUse(e)?.sets.find(row => row.done);
+      const warmup = warmupRows(e,resume);
       const partner = e.supersetNext ? s.exercises[i+1] : s.exercises[i-1]?.supersetNext ? s.exercises[i-1] : null;
       return html`
       <article class="ex-card" data-index="${i}" ${setup ? html`aria-label="${exerciseDisplayName(e.name)}"` : html`aria-labelledby="ex-title-${i}"`}>
@@ -548,19 +554,22 @@ function renderSession(resume) {
         ${increase != null ? html`<p class="ex-load-hint">Suggested load · ${increase} ${kgLabel(e)}</p>` : ''}
         ${prior && increase == null && !e.unilateral ? html`<p class="ex-load-hint">Last time · ${prior.w ? prior.w + ' ' + kgLabel(e) + ' × ' : ''}${prior.r} ${isSecondsTarget(e.target) ? 's' : 'reps'}</p>` : ''}
         ${partner ? html`<p class="ex-load-hint">Superset · ${exerciseDisplayName(partner.name)}</p>` : ''}
-        ${simultaneousSides(e) && !s.existing && !s.preview ? html`<small class="muted" data-pair-hint hidden>Check once per working pair.</small>` : ''}
-        ${warmupRows(e,resume)}
-        <div class="working-caption"><b>Working sets</b><span class="muted">Finish or skip warm-up</span></div>
+        ${simultaneousSides(e) && !s.existing && !s.preview ? html`<small class="sr-only" data-pair-hint hidden>Check once per working pair.</small>` : ''}
+        ${warmup.view}
+        ${warmup.view ? html`<div class="working-caption"><h4>Working sets</h4>
+          <span class="muted warmup-lock-hint">Finish or skip warm-up</span>
+        </div>` : ''}
         <table class="sets work-sets${isSecondsTarget(e.target) ? ' timed-sets' : ''}">
-          <thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
+          <thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
           <tbody>${rowsFor(e, resume)}</tbody>
         </table>
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}
         <div class="ex-actions">
           ${!s.preview && !s.existing && canChangeSetup(e) ? html`<button type="button" class="btn btn-ghost btn-sm" data-session-setup aria-label="Change setup" aria-haspopup="dialog">${icons.settings} Setup</button>` : ''}
           ${s.existing && attachmentOptions(e.name).length ? html`<button type="button" class="btn btn-ghost btn-sm" data-edit-attachment aria-haspopup="dialog">${icons.edit} Attachment</button>` : ''}
-          <button type="button" class="btn btn-ghost btn-sm" data-add aria-label="Add a set to ${e.name}">${icons.plus} Add set</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-remove aria-label="Remove a set from ${e.name}" aria-haspopup="dialog">${icons.minus} Remove</button>
+          ${warmup.offer ? html`<button type="button" class="btn btn-ghost btn-sm" data-offer-warmup>Warm-up</button>` : ''}
+          <button type="button" class="btn btn-ghost btn-sm" data-add aria-label="Add a set to ${e.name}" title="Add set">${icons.plus}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-remove aria-label="Remove a set from ${e.name}" title="Remove set" aria-haspopup="dialog">${icons.minus}</button>
         </div>
       </article>`; })}
     ${s.quick && !s.existing ? html`<button type="button" class="btn btn-soft btn-block quick-exercise-add" data-quick-exercise>${icons.plus} Add exercise</button>` : ''}
@@ -599,7 +608,7 @@ function paintMain() {
   $('sessionList').querySelectorAll('.d').forEach((box) => { box.disabled = !!s.preview || (!s.started && !s.retro); });
   cards().forEach(updateWarmupLock);
   const action = s.test ? 'Done' : s.existing ? 'Save changes' : s.retro ? 'Save workout' : s.started ? 'Finish workout' : 'Start workout';
-  render(btn, html`${s.started || s.retro ? icons.check : icons.play}${action}`);
+  render(btn, html`<span class="session-main-content">${s.started || s.retro ? icons.check : icons.play}${action}</span>`);
   $('sessionClockLabel').textContent = s.preview || s.test ? 'Preview' : s.started ? 'In gym' : s.retro ? fmtShort(s.date) : 'Not started';
   if (!s.started) $('sessionClock').textContent = s.existing?.duration ? fmtClock(s.existing.duration) : '0:00';
 }
@@ -1481,13 +1490,13 @@ export function initSession() {
               <h2 id="sessionTitle" tabindex="-1"></h2>
             </div>
           </div>
-          <div class="session-clock"><span id="sessionClock">0:00</span><small id="sessionClockLabel">Not started</small></div>
+          <button type="button" class="session-edit-plan" id="sessionEditPlan" aria-label="Edit plan" title="Edit plan" hidden>${icons.edit}</button>
         </div>
 
         <div class="session-detail-row">
           <progress id="sessionProgress" max="1" value="0" aria-label="Working sets complete"></progress>
           <span id="sessionSets" aria-hidden="true">0/0 sets</span>
-          <button type="button" class="session-edit-plan" id="sessionEditPlan" aria-label="Edit plan" hidden>${icons.edit}<span>Edit plan</span></button>
+          <div class="session-clock">${icons.clock}<span id="sessionClock">0:00</span><small class="sr-only" id="sessionClockLabel">Not started</small></div>
         </div>
       </header>
       <div class="session-scroll" id="sessionList"></div>
@@ -1498,8 +1507,8 @@ export function initSession() {
       <button type="button" class="btn btn-soft" data-set-keyboard="next">Next field</button>
     </div>
     <div class="rest-bar" id="restBar" hidden role="timer" aria-label="Rest timer" aria-live="off">
-      <div class="rest-main"><small class="rest-label">Rest</small><b id="restEx"></b><span class="sr-only" id="restSub"></span></div>
-      <span class="rest-time" id="restTime"></span>
+      <div class="rest-main"><small class="rest-label">Rest</small><span class="rest-time" id="restTime"></span></div>
+      <span class="rest-exercise" id="restEx"></span><span class="sr-only" id="restSub"></span>
       <div class="rest-adjust"><button class="link-btn" type="button" data-rest-delta="-15" aria-label="Shorten rest by 15 seconds">−15 s</button>
         <button class="link-btn" type="button" data-rest-delta="15" aria-label="Extend rest by 15 seconds">+15 s</button></div>
       <button type="button" class="btn btn-ghost btn-sm" id="restSkip">Skip</button>
