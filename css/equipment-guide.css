@@ -277,3 +277,54 @@
 .guide-list-copy small { color: var(--muted); font-weight: 450; font-size: 13px; }
 .guide-visual[data-photo-ready] { background: transparent; border-radius: 14px; }
 .guide-visual[data-photo-ready] img { padding: 0; }
+
+.guide-sheet .guide-tile {
+  background: transparent;
+  border: none;
+  padding: 0 0 6px;
+  gap: 3px;
+  font-size: 13px;
+}
+.guide-sheet .guide-grid { gap: 10px; }
+.guide-sheet .guide-tile-name { font-weight: 650; line-height: 1.35; }
+.guide-sheet .guide-tile-cue { font-size: 12px; line-height: 1.4; }
+:root body .guide-sheet .guide-visual[data-photo-ready] {
+  isolation: isolate;
+  background: transparent;
+  width: 100%;
+  border-radius: 14px;
+}
+.guide-sheet .guide-visual[data-photo-ready] img { padding: 8px; }
+.guide-detail-content > .guide-visual { width: 100%; max-height: clamp(120px,20dvh,164px); }
+.guide-detail-content .sheet-text, .guide-cues li { font-size: 14px; line-height: 1.5; }
+.guide-sheet .guide-list-copy { overflow-wrap: anywhere; white-space: normal; line-height: 1.35; font-size: 14px; }
+.guide-sheet .guide-exercise-list .guide-exercise { padding: 5px 0; gap: 9px; }
+.guide-sheet .guide-search input { font-size: 16px; min-height: 44px; }
+.guide-library .guide-filters { padding-block: 0; scrollbar-width: none; }
+.guide-library .guide-filters .chip { min-height: 44px; font-size: 13px; }
+.guide-library .guide-equipment-panel { gap: 8px; }
+.guide-library .guide-compare { font-size: 13px; min-height: 44px; }
+.guide-library :is(.guide-exercises-panel,.guide-equipment-panel) { grid-template-columns: minmax(0,1fr); }
+@media (max-width: 350px) {
+  .guide-sheet .guide-grid { gap: 12px 8px; }
+  .guide-library .segmented button { font-size: 12px; }
+}
+
+.guide-visual > .guide-cutout { position: absolute; inset: 0; height: 100%; padding: 3px; }
+.guide-tile .guide-visual { width: 100%; aspect-ratio: auto; height: clamp(70px,21vw,90px); }
+.guide-library .guide-exercises-panel { gap: 5px; }
+.guide-library .guide-equipment-panel { gap: 4px; }
+.guide-library .segmented { margin-bottom: 5px; }
+.guide-sheet .guide-list-copy { gap: 2px; }
+.guide-sheet .guide-list-copy small { font-size: 12px; }
+
+.guide-sheet .guide-tile { text-align: center; }
+.guide-sheet .guide-tile-name { text-wrap: balance; }
+.guide-sheet .guide-tile-cue { text-wrap: pretty; }
+.guide-library .guide-grid { row-gap: 12px; }
+.guide-library .guide-filters {
+  scroll-snap-type: x proximity;
+  mask-image: linear-gradient(to right, black calc(100% - 24px), transparent);
+  padding-inline-end: 24px;
+}
+.guide-library .guide-filters .chip { scroll-snap-align: start; }

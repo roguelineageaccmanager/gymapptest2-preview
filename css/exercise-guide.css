@@ -256,3 +256,158 @@ html:root body .exercise-guide-sheet .exercise-guide-images .exercise-guide-phot
 @media (min-width: 540px) {
   #session .ex-card { max-width: 480px; width: 100%; margin-inline: auto; }
 }
+
+
+/* Keep the original lazy image for accessibility, offline cache and fallback. */
+:root body :is(.guide-sheet,.exercise-guide-sheet,.exercise-guide-viewer) img[data-cutout] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.guide-cutout {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+.guide-list-thumb + .guide-cutout { width: 38px; height: 38px; flex: none; }
+.exercise-guide-sheet .exercise-guide-images {
+  position: relative;
+  background: radial-gradient(ellipse at center, color-mix(in srgb,var(--accent) 8%, transparent), transparent 75%);
+  margin: 8px auto 10px;
+  max-width: 316px;
+  gap: 18px;
+  padding: 0;
+  border-radius: 16px;
+}
+.exercise-guide-sheet .exercise-guide-images .exercise-guide-photo {
+  color: var(--text);
+  gap: 3px;
+  border-radius: 8px;
+  justify-content: center;
+}
+.exercise-guide-sheet .exercise-guide-photo :is(img,canvas) {
+  max-height: clamp(104px, 17dvh, 142px);
+}
+.exercise-guide-images .exercise-guide-caption {
+  font-size: 13px;
+  line-height: 20px;
+  min-height: 20px;
+  padding: 0;
+  color: var(--text);
+}
+.exercise-guide-content .exercise-guide-preview {
+  margin: 4px 0 0;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.exercise-guide-preview select { width: 100%; min-width: 0; text-overflow: ellipsis; font: inherit; }
+.exercise-guide-content .exercise-guide-facts {
+  grid-template-columns: 1fr;
+  margin: 8px 0;
+  gap: 7px;
+}
+.exercise-guide-facts > div { display: grid; grid-template-columns: 30% 1fr; gap: 8px; align-items: baseline; }
+.exercise-guide-content .exercise-guide-facts dd { margin: 0; line-height: 1.4; font-weight: 550; }
+.exercise-guide-content .exercise-guide-facts dt { font-size: 13px; }
+.exercise-guide-content h3 { margin: 10px 0 6px; }
+.exercise-guide-content ol.exercise-guide-instructions { gap: 6px; margin: 6px 0 10px; }
+.guide-notes { border-top: 1px solid var(--line); font-size: 14px; }
+.guide-notes summary { cursor: pointer; padding: 13px 0; font-weight: 650; }
+.guide-notes :is(p,ul) { margin-top: 0; line-height: 1.5; }
+.guide-notes li::marker { color: var(--accent); }
+.exercise-guide-content .exercise-guide-link { gap: 12px; padding: 4px 0; font-size: 14px; }
+.exercise-guide-link > span { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+.exercise-guide-link small { display: block; margin-top: 4px; color: var(--muted); line-height: 1.35; }
+.exercise-guide-content :is(.exercise-guide-equipment,.exercise-guide-variants) li { padding: 0; }
+.sheet:is(.exercise-guide-viewer,.exercise-guide-sheet,.guide-sheet) .sheet-head h2 {
+  overflow-wrap: anywhere; white-space: normal; min-width: 0; line-height: 1.25; font-size: 18px;
+}
+.exercise-guide-viewer .sheet-body { display: flex; flex-direction: column; justify-content: safe center; }
+.exercise-guide-viewer .exercise-guide-track {
+  flex: none;
+  isolation: isolate;
+  background: transparent;
+  color: var(--text);
+  border-radius: 18px;
+  scrollbar-width: none;
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+.exercise-guide-track figure { padding: 14px 8px 8px; }
+.exercise-guide-track figure :is(img,canvas) { max-height: clamp(130px, 100dvh - 260px, 510px); aspect-ratio: 1; }
+.exercise-guide-track figcaption { font-size: 14px; font-weight: 650; }
+.exercise-guide-photo-controls { gap: 20px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.exercise-guide-photo-controls button:disabled { opacity: .35; }
+[data-guide-frame] .exercise-guide-media-error { color: inherit; white-space: normal; font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) {
+  .exercise-guide-images canvas, .guide-visual[data-photo-ready] canvas { animation: guideReveal .16s ease-out; }
+  @keyframes guideReveal { from { opacity: .2; } }
+}
+.exercise-guide-content .exercise-guide-link .row-main :is(b,small) {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.sheet:is(.exercise-guide-sheet,.guide-sheet) .segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
+  width: 100%;
+  min-width: 0;
+}
+.sheet:is(.exercise-guide-sheet,.guide-sheet) .segmented button {
+  min-width: 0;
+  padding-inline: 2px;
+  font-size: clamp(12px,3.55vw,14px);
+}
+
+/* Leave the previous sheet mounted for Back without exposing its controls. */
+.sheet-backdrop[inert]:not(.closing) > :is(.guide-sheet,.exercise-guide-sheet) { opacity: 0; }
+.sheet-backdrop:has(> :is(.guide-sheet,.exercise-guide-sheet,.exercise-guide-viewer)) {
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
+}
+.guide-direction {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 12px);
+  transform: translate(-50%, -50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.guide-direction .icon { width: 16px; height: 16px; }
+:root body :where(#sheetRoot:not(#session:not([hidden]) + #sheetRoot)) .sheet:is(.guide-sheet,.exercise-guide-sheet) .segmented {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: inset 0 -1px var(--line);
+  padding: 0;
+  gap: 0;
+  margin-bottom: 10px;
+}
+:root body :where(#sheetRoot:not(#session:not([hidden]) + #sheetRoot)) .sheet:is(.guide-sheet,.exercise-guide-sheet) .segmented button {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--muted);
+}
+:root body :where(#sheetRoot:not(#session:not([hidden]) + #sheetRoot)) .sheet:is(.guide-sheet,.exercise-guide-sheet) .segmented button[aria-selected=true] {
+  box-shadow: inset 0 -2px var(--accent);
+  color: var(--text);
+}
+.sheet:is(.guide-sheet,.exercise-guide-sheet) .sheet-head { padding-block: 0 2px; }
+.exercise-guide-content .exercise-guide-preview, .exercise-guide-facts > div {
+  grid-template-columns: minmax(80px,30%) minmax(0,1fr);
+}
+.exercise-guide-content .exercise-guide-facts { margin-block: 12px; }
+.exercise-guide-sheet .exercise-guide-images .exercise-guide-caption {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 550;
+}

@@ -376,3 +376,188 @@ test('demo Progress can invite, accept, tag, react and save a comment draft', as
   await page.getByRole('dialog',{name:'Delete picture?'}).getByRole('button',{name:'Delete',exact:true}).click();
   await expect(uploaded).toHaveCount(0);
 });
+
+async function schedulePage(page) {
+  await page.setViewportSize({width:320,height:610});
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await expect(page.locator('#bottomNav')).toBeVisible();
+  await page.evaluate(async () => {
+    const {state,savePlan,saveSettings} = await import('./js/state.js');
+    state.settings.weekPlan = null;
+    state.settings.rotation = null;
+    state.schedule = {0:'Upper',1:'Lower',2:null,3:null,4:null,5:null,6:null};
+    state.workouts.Upper = [{name:'Barbell Bench Press',sets:3,target:'10',rest:60}];
+    state.workouts.Lower = [{name:'Leg Press',sets:3,target:'10',rest:60}];
+    saveSettings();
+    savePlan();
+  });
+  await page.locator('#bottomNav').getByRole('button',{name:/^Plan/}).click();
+  await page.getByRole('tab',{name:'Schedule'}).click();
+}
+
+test('Schedule keeps the weekly template through rotation and dated plans',async ({page})=>{
+  await schedulePage(page);
+  const mode = async name => {
+    await page.locator('[data-schedule-type]').click();
+    await page.getByRole('option',{name:new RegExp('^'+name)}).click();
+  };
+  await mode('Rotation');
+  await page.locator('[data-rot-remove="0"]').click();
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await expect(page.locator('[data-edit-rotation]')).toBeVisible();
+  await mode('Repeat weekly');
+  await expect(page.locator('[data-day="0"]')).toContainText('Upper',{timeout:1500});
+  await expect(page.locator('[data-day="1"]')).toContainText('Lower');
+  await mode('Plan by week');
+  await expect(page.locator('[data-day="0"]')).toContainText('Nothing planned');
+  await mode('Repeat weekly');
+  await expect(page.locator('[data-day="0"]')).toContainText('Upper');
+});
+
+test('Schedule edits several weekdays together and restores an exception without changing other weeks',async ({page})=>{
+  await schedulePage(page);
+  const monday = page.locator('[data-day="0"]');
+  const wednesday = page.locator('[data-day="2"]');
+  const next = page.getByRole('button',{name:'Next week',exact:true});
+  const save = page.getByRole('button',{name:'Save schedule'});
+  const pick = async (label,choice) => {
+    await page.getByRole('button',{name:new RegExp('^'+label+':')}).click();
+    await page.getByRole('option',{name:choice,exact:true}).click();
+  };
+  await next.click();
+  await monday.click();
+  await expect(page.getByRole('switch',{name:'Repeat every Monday'})).toHaveCount(0);
+  await pick('Workout',/^Rest day/);
+  await save.click();
+  await expect(monday).toContainText('Rest day');
+  await expect(monday).toContainText('One-off');
+  await page.getByRole('button',{name:'Previous week'}).click();
+  await expect(monday).toContainText('Upper');
+  await page.getByRole('button',{name:'Edit weekly plan'}).click();
+  await pick('Monday','Lower');
+  await pick('Wednesday','Upper');
+  await expect(save).toBeInViewport();
+  await save.click();
+  await expect(monday).toContainText('Lower');
+  await expect(wednesday).toContainText('Upper');
+  await next.click();
+  await expect(monday).toContainText('Rest day');
+  await expect(wednesday).toContainText('Upper');
+  await monday.click();
+  await page.getByRole('button',{name:/Use weekly plan/}).click();
+  await expect(monday).toContainText('Lower');
+  await expect(monday).not.toContainText('One-off');
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await expect(monday).toContainText('Rest day');
+  expect(await page.locator('#page-plan').evaluate(el=>el.scrollWidth <= el.clientWidth)).toBe(true);
+  await page.getByRole('button',{name:'This week',exact:true}).click();
+  await expect(monday).toContainText('Lower');
+});
+
+test('clear Glass removes workout and equipment fills but keeps labels and selection visible',async ({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await expect(page.locator('#page-today')).toBeVisible();
+  await page.evaluate(async ()=>{
+    const {state} = await import('./js/state.js');
+    const {applyTheme} = await import('./js/ui/theme.js');
+    state.workouts.Push = [{name:'Barbell Bench Press',sets:3,warmupSets:2,target:'10',rest:60}];
+    Object.assign(state.settings,{glassSurfaces:true,clearBackgrounds:true,keepOutlines:false});
+    applyTheme();
+    (await import('./js/ui/session.js')).openSession('Push',undefined,{autoStart:true,fresh:true});
+  });
+  const workout = page.locator('#session');
+  await expect(workout.locator('.warmup-sets')).toBeVisible();
+  await expect(workout.locator('#sessionTitle')).toHaveCSS('outline-style','none');
+  await expect(workout).not.toContainText('Last time');
+  for (const selector of ['.session-top','.ex-card','.sets td','[data-add]','[data-remove]','.ex-actions']) {
+    const fills = await workout.locator(selector).evaluateAll(els=>els.map(el=>{
+      const c=getComputedStyle(el);
+      return [c.backgroundColor,c.backgroundImage,c.borderTopWidth];
+    }));
+    expect(fills.length).toBeGreaterThan(0);
+    for(const [color,image,border] of fills) {
+      expect(color,selector).toBe(clear);
+      expect(image,selector).toBe('none');
+      if(selector==='.sets td')expect(border).toBe('0px');
+    }
+  }
+  for(const selector of ['.warmup-sets','.work-sets']) {
+    const gap = await workout.locator(selector+' tbody tr').evaluateAll(rows=>rows[1].getBoundingClientRect().top-rows[0].getBoundingClientRect().bottom);
+    expect(gap).toBeGreaterThanOrEqual(6);
+  }
+  await workout.locator('[data-exercise-guide]').click();
+  const tab=page.getByRole('tab',{name:'Equipment',exact:true});
+  await tab.click();
+  await expect(tab).toHaveAttribute('aria-selected','true');
+  await expect(tab).not.toHaveCSS('background-color',clear);
+  await expect(page.locator('.exercise-guide-content .segmented')).toHaveCSS('background-color',clear);
+  await expect(page.locator('.exercise-guide-equipment').first()).toHaveCSS('background-color',clear);
+  await expect(page.locator('[data-guide-gear="barbell"]')).toBeVisible();
+  expect(await tab.evaluate(el=>getComputedStyle(el,'::before').maskImage)).toContain('data:image/svg+xml');
+  await page.keyboard.press('Escape');
+  await workout.locator('#sessionEditPlan').click();
+  const bar = page.locator('#activeBar .active-btn');
+  await expect(bar).toBeVisible();
+  for (const glass of [true,false]) {
+    await page.evaluate(async glass=>{
+      const {state} = await import('./js/state.js');
+      (await import('./js/ui/theme.js')).applyTheme({...state.settings,glassSurfaces:glass,clearBackgrounds:glass,navGlass:true});
+    },glass);
+    for(const element of [bar,page.locator('#bottomNav')]) {
+      await expect(element).toHaveCSS('background-color',clear);
+      await expect(element).toHaveCSS('background-image','none');
+      await expect(element).toHaveCSS('box-shadow','none');
+    }
+    expect(await page.locator('#app').evaluate(el=>getComputedStyle(el,'::after').content)).toBe('none');
+    await expect(page.locator('#bottomNav [aria-current=page]')).not.toHaveCSS('background-color',clear);
+  }
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  await expect.poll(()=>page.evaluate(()=>{
+    const list=document.querySelector('#app');
+    const end=list.getBoundingClientRect().bottom-parseFloat(getComputedStyle(list).paddingBottom);
+    return end<=document.querySelector('#activeBar').getBoundingClientRect().top &&
+      parseFloat(list.style.getPropertyValue('--plan-scroll'))===window.scrollY;
+  })).toBe(true);
+  await bar.click();
+  await expect(workout).toBeVisible();
+});
+
+test('the clear Plan editor keeps thumbnails, edit targets and reorder handles apart',async ({page})=>{
+  await schedulePage(page);
+  await page.evaluate(async ()=>{
+    const {state,savePlan,saveSettings} = await import('./js/state.js');
+    const {applyTheme} = await import('./js/ui/theme.js');
+    state.workouts.Upper.push({name:'Very long custom standing overhead row and shoulder stability progression',sets:2,target:'12',rest:45});
+    Object.assign(state.settings,{glassSurfaces:true,clearBackgrounds:true,keepOutlines:true});
+    saveSettings();
+    savePlan();
+    applyTheme();
+  });
+  await page.getByRole('tab',{name:'My workouts'}).click();
+  await page.locator('[data-edit="Upper"]').click();
+  const rows=page.locator('.plan-summary-row');
+  await expect(rows).toHaveCount(2);
+  for(const width of [320,375,430]) {
+    await page.setViewportSize({width,height:720});
+    // WebKit can still be sliding the editor into view after the viewport changes.
+    await expect.poll(()=>rows.evaluateAll(items=>items.every(row=>{
+      const [guide,edit,drag]=[...row.querySelectorAll('button')].map(button=>button.getBoundingClientRect());
+      const style=getComputedStyle(row);
+      return guide.width>=44 && drag.width>=44 && guide.right<=edit.left && edit.right<=drag.left &&
+        drag.right<=innerWidth && row.scrollWidth<=row.clientWidth && style.outlineStyle==='none';
+    }))).toBe(true);
+  }
+  for(const selector of ['.ex-edit-list','.plan-summary-row','[data-drag]']) {
+    const element = page.locator(selector).first();
+    await expect(element).toHaveCSS('background-image','none');
+    await expect(element).toHaveCSS('background-color',clear);
+  }
+  await rows.first().locator('[data-drag]').press('Alt+ArrowDown');
+  await expect(rows.last()).toHaveAttribute('data-ex','Barbell Bench Press');
+  await expect(rows.last().locator('[data-ex-position]')).toHaveText('2.');
+  await rows.first().locator('[data-open-exercise]').click();
+  await expect(page.locator('.plan-exercise-detail')).toBeVisible();
+});

@@ -10,7 +10,7 @@ import { equipmentLabel, movementFor, movementVersions, changeMovement } from '.
 // The workout screen: log sets, smart rest timer, autosave, start/finish.
 // Every opened session has its own draft, so editing an old workout never
 // touches the one that is running.
-import { $, html, render, replaceContent, appendContent, on, toast, haptic, reducedMotion, dismissUndo } from '../core/dom.js';
+import { $, html, render, replaceContent, appendContent, on, toast, haptic, dismissUndo } from '../core/dom.js';
 import { KEYS, read, write, remove, emit, listen, previewSession } from '../core/store.js';
 import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core/dates.js';
 import { animateAddedRows, pushLayer } from '../core/router.js';
@@ -416,16 +416,21 @@ function warmupRows(e, resume) {
     count = e.unilateral ? 2 : 1;
     for (let i=0;i<count;i++) source[i]=warmupSuggestion(e,profile,i,resume?.ex?.[e.name]);
   }
-  if (!count && enabled) return html`<button type="button" class="link-btn" data-offer-warmup>+ Auto warm-up</button>`;
-  if(e.unilateral && count%2) count++;
-  if(!count) return '';
+  if (e.unilateral && count % 2) count++;
+  if (!count) return { view:'', offer:enabled };
   const canSkip = !s.preview && !s.retro && !skipped;
-  return html`<section class="session-warmups" aria-label="Warm-up">
+  return { offer:false, view:html`<section class="session-warmups" aria-label="Warm-up">
     <div class="warmup-head"><h4>Warm-up</h4>
       ${canSkip ? html`<button class="link-btn" type="button" aria-label="Skip warm-up" data-skip-warmup>Skip</button>` : ''}
     </div>
-    <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table>
-  </section>`;
+    <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table>
+  </section>` };
+}
+
+function setWeightHeading(e) {
+  const label = kgLabel(e);
+  return label === 'kg / dumbbell' || label === 'kg / kettlebell'
+    ? html`<span aria-hidden="true">kg each</span><span class="sr-only">${label}</span>` : label;
 }
 
 function setLabel(e, r) {
@@ -507,7 +512,7 @@ function exerciseMeta(e, setup, target) {
   const kit = [setup, recorded.attachment !== 'none' ? ATTACHMENTS[recorded.attachment] : '',
     recorded.grip !== 'default' ? GRIPS[recorded.grip] : ''].filter(Boolean).join(' · ');
   const reps = target ? (isSecondsTarget(target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
-  return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}<span class="ex-saved" aria-hidden="true">Draft saved</span></p>`;
+  return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}</p>`;
 }
 
 function nextLoad(e) {
@@ -533,34 +538,36 @@ function renderSession(resume) {
       const label = equipmentLabel(equipment, movementFor(e.name));
       const setup = equipment === 'plate-loaded machine' || isTBarRow(e.name) || label === 'Weight stack' ? label : '';
       const increase = nextLoad(e);
-      const prior = !s.existing && !s.preview && previousUse(e)?.sets.find(row => row.done);
+      const warmup = warmupRows(e,resume);
       const partner = e.supersetNext ? s.exercises[i+1] : s.exercises[i-1]?.supersetNext ? s.exercises[i-1] : null;
       return html`
       <article class="ex-card" data-index="${i}" ${setup ? html`aria-label="${exerciseDisplayName(e.name)}"` : html`aria-labelledby="ex-title-${i}"`}>
         <div class="ex-head">
           ${exerciseGuideButton(e, { thumbnail:true })}
           <div class="ex-title">
-            <div class="ex-name-row"><h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3></div>
-            <div class="ex-target-line">${exerciseMeta(e, setup, target)}${e.rest ? html`<span class="ex-rest" title="Rest between sets">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
+            <h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3>
+            <div class="ex-target-line">${exerciseMeta(e, setup, target)}${e.rest ? html`<span class="ex-rest" title="Rest between sets" aria-label="Rest ${fmtClock(e.rest)}">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
           </div>
           <span class="ex-count"><span aria-hidden="true">0/0</span>${icons.check}<span class="sr-only"></span></span>
         </div>
         ${increase != null ? html`<p class="ex-load-hint">Suggested load · ${increase} ${kgLabel(e)}</p>` : ''}
-        ${prior && increase == null && !e.unilateral ? html`<p class="ex-load-hint">Last time · ${prior.w ? prior.w + ' ' + kgLabel(e) + ' × ' : ''}${prior.r} ${isSecondsTarget(e.target) ? 's' : 'reps'}</p>` : ''}
         ${partner ? html`<p class="ex-load-hint">Superset · ${exerciseDisplayName(partner.name)}</p>` : ''}
-        ${simultaneousSides(e) && !s.existing && !s.preview ? html`<small class="muted" data-pair-hint hidden>Check once per working pair.</small>` : ''}
-        ${warmupRows(e,resume)}
-        <div class="working-caption"><b>Working sets</b><span class="muted">Finish or skip warm-up</span></div>
+        ${simultaneousSides(e) && !s.existing && !s.preview ? html`<small class="sr-only" data-pair-hint hidden>Check once per working pair.</small>` : ''}
+        ${warmup.view}
+        ${warmup.view ? html`<div class="working-caption"><h4>Working sets</h4>
+          <span class="muted warmup-lock-hint">Finish or skip warm-up</span>
+        </div>` : ''}
         <table class="sets work-sets${isSecondsTarget(e.target) ? ' timed-sets' : ''}">
-          <thead><tr><th scope="col">Set</th><th scope="col">${kgLabel(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
+          <thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
           <tbody>${rowsFor(e, resume)}</tbody>
         </table>
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}
         <div class="ex-actions">
-          ${!s.preview && !s.existing && canChangeSetup(e) ? html`<button type="button" class="btn btn-soft btn-sm" data-session-setup>Change setup</button>` : ''}
-          ${s.existing && attachmentOptions(e.name).length ? html`<button type="button" class="btn btn-soft btn-sm" data-edit-attachment aria-haspopup="dialog">Edit attachment</button>` : ''}
-          <button type="button" class="btn btn-soft btn-sm" data-add aria-label="Add a set to ${e.name}">${icons.plus} Set</button>
-          <button type="button" class="btn btn-soft btn-sm" data-remove aria-label="Remove a set from ${e.name}" aria-haspopup="dialog">${icons.minus} Set</button>
+          ${!s.preview && !s.existing && canChangeSetup(e) ? html`<button type="button" class="btn btn-ghost btn-sm" data-session-setup aria-label="Change setup" aria-haspopup="dialog">${icons.settings} Setup</button>` : ''}
+          ${s.existing && attachmentOptions(e.name).length ? html`<button type="button" class="btn btn-ghost btn-sm" data-edit-attachment aria-haspopup="dialog">${icons.edit} Attachment</button>` : ''}
+          ${warmup.offer ? html`<button type="button" class="btn btn-ghost btn-sm" data-offer-warmup>Warm-up</button>` : ''}
+          <button type="button" class="btn btn-ghost btn-sm" data-add aria-label="Add a set to ${e.name}" title="Add set">${icons.plus}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-remove aria-label="Remove a set from ${e.name}" title="Remove set" aria-haspopup="dialog">${icons.minus}</button>
         </div>
       </article>`; })}
     ${s.quick && !s.existing ? html`<button type="button" class="btn btn-soft btn-block quick-exercise-add" data-quick-exercise>${icons.plus} Add exercise</button>` : ''}
@@ -599,7 +606,7 @@ function paintMain() {
   $('sessionList').querySelectorAll('.d').forEach((box) => { box.disabled = !!s.preview || (!s.started && !s.retro); });
   cards().forEach(updateWarmupLock);
   const action = s.test ? 'Done' : s.existing ? 'Save changes' : s.retro ? 'Save workout' : s.started ? 'Finish workout' : 'Start workout';
-  render(btn, html`${s.started || s.retro ? icons.check : icons.play}${action}`);
+  render(btn, html`<span class="session-main-content">${s.started || s.retro ? icons.check : icons.play}${action}</span>`);
   $('sessionClockLabel').textContent = s.preview || s.test ? 'Preview' : s.started ? 'In gym' : s.retro ? fmtShort(s.date) : 'Not started';
   if (!s.started) $('sessionClock').textContent = s.existing?.duration ? fmtClock(s.existing.duration) : '0:00';
 }
@@ -862,24 +869,24 @@ function highlightSet(preferred, card) {
     for (let item = card.nextElementSibling; !next && item; item = item.nextElementSibling) next = first(item);
   }
   next ||= first(list);
-  const partner = next && pairedRound(next, s.exercises[+next.closest('.ex-card').dataset.index]);
-  const other = eligible(partner) ? partner : null;
-  const previousPartner = list.querySelector('.set-partner');
-  if (previousPartner !== other) {
-    previousPartner?.classList.remove('set-partner');
-    other?.classList.add('set-partner');
-  }
   if (next === current) return;
   current?.removeAttribute('aria-current');
   if (!next) return;
   next.setAttribute('aria-current','step');
-  if (!current || reducedMotion()) return;
-  const shift = current.getBoundingClientRect().top - next.getBoundingClientRect().top;
-  if (Math.abs(shift) > 160 || !shift) return;
-  next.lastElementChild.animate([
-    {transform:`translateY(${shift}px)`,opacity:.25},
-    {transform:'translateY(0)',opacity:1}
-  ],{pseudoElement:'::before',duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+
+function revealNextSet(list, card, check) {
+  const next = list.querySelector('[aria-current="step"]');
+  const nextCard = next?.closest('.ex-card');
+  if (!nextCard || nextCard === card || !(card.compareDocumentPosition(nextCard) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+  if (check.matches(':focus-visible') || document.activeElement?.matches('.set-row :is(.w,.r)')) return;
+
+  // Keep the new set just above the dock if it is obscured. Leave visible work in place.
+  const dock = $('session').querySelector('.session-dock').getBoundingClientRect();
+  const bottom = list.getBoundingClientRect().bottom;
+  const edge = dock.height ? Math.min(bottom,dock.top) : bottom;
+  const clipped = next.getBoundingClientRect().bottom - edge + 12;
+  if (clipped > 0) list.scrollTop += clipped;
 }
 
 function updateProgress(changedCard) {
@@ -924,9 +931,12 @@ function updateProgress(changedCard) {
   });
   s.progress = {done, total, partial, incomplete};
   highlightSet();
+  const progress = $('sessionProgress');
+  const percent = total ? done / total * 100 : 0;
+  progress.style.strokeDasharray = percent + ' 100';
+  progress.parentElement.setAttribute('aria-valuenow', String(Math.round(percent)));
   $('sessionSets').textContent = done + '/' + total + ' sets' + partialSetText(partial);
-  $('sessionProgress').style.strokeDasharray = (total ? done / total * 100 : 0) + ' 100';
-  $('sessionProgress').parentElement.setAttribute('aria-valuenow', String(total ? Math.round((done / total) * 100) : 0));
+  progress.parentElement.setAttribute('aria-valuetext', $('sessionSets').textContent);
   syncWorkoutStatus();
 }
 
@@ -967,15 +977,8 @@ function saveDraft(changedCard) {
     attachments: Object.fromEntries(s.exercises.map(e => [e.name, e.attachment || 'none'])),
     ...(s.quick ? { quick: true, quickExercises: s.exercises, independent:s.independent } : s.existing ? {} : {sessionExercises:s.exercises}),
     ...(s.foodChanged.length ? { nutrition: sanitizeNutrition(pick(s.nutrition, s.foodChanged)), foodChanged: s.foodChanged } : {}) };
-  if (!s.test && writeDraft(s.draftId, draft) && changedCard) showDraftSaved(changedCard);
+  if (!s.test) writeDraft(s.draftId, draft);
   return draft;
-}
-
-function showDraftSaved(card) {
-  const tag = card.querySelector('.ex-saved');
-  tag.classList.add('show');
-  clearTimeout(tag._t);
-  tag._t = setTimeout(() => tag.classList.remove('show'), 1200);
 }
 
 function select(card, target) {
@@ -1511,15 +1514,22 @@ export function initSession() {
       <button type="button" class="btn btn-ghost" data-set-keyboard="done">Done typing</button>
       <button type="button" class="btn btn-soft" data-set-keyboard="next">Next field</button>
     </div>
-    <div class="rest-bar" id="restBar" hidden role="timer" aria-live="off">
-      <div class="rest-main"><b id="restEx"></b><small id="restSub"></small></div>
-      <span class="rest-time" id="restTime"></span>
+    <div class="rest-bar" id="restBar" hidden role="timer" aria-label="Rest timer" aria-live="off">
+      <div class="rest-main"><small class="rest-label">Rest</small><span class="rest-time" id="restTime"></span></div>
+      <span class="rest-exercise" id="restEx"></span><span class="sr-only" id="restSub"></span>
       <div class="rest-adjust"><button class="link-btn" type="button" data-rest-delta="-15" aria-label="Shorten rest by 15 seconds">−15 s</button>
         <button class="link-btn" type="button" data-rest-delta="15" aria-label="Extend rest by 15 seconds">+15 s</button></div>
       <button type="button" class="btn btn-ghost btn-sm" id="restSkip">Skip</button>
     </div>
     <p class="sr-only" id="restAnnounce" aria-live="polite"></p>
     <footer class="session-footer"><button type="button" class="btn btn-primary btn-lg" id="sessionMain">Start workout</button><button type="button" class="btn btn-ghost btn-sm" id="sessionCancel">Cancel workout</button></footer></div>`);
+
+  // Supply the workout overlay with masks from the same stroke icons used by Plan.
+  const sheets = $('sheetRoot');
+  for (const [name,icon] of Object.entries({overview:icons.label,gear:icons.dumbbell,variants:icons.copy})) {
+    const svg = String(icon).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ');
+    sheets.style.setProperty('--workout-' + name, 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+  }
 
   const dock = root.querySelector('.session-dock');
   new ResizeObserver(() => {
@@ -1960,29 +1970,14 @@ export function initSession() {
       const completedBefore = s.progressByExercise[+card.dataset.index].done;
       updateProgress(card);
       if (e.target.checked) {
-        if (!reducedMotion()) {
-          card.querySelector('.ex-count').animate(
-            [{ transform: 'scale(1)' }, { transform: 'scale(1.12)', offset: .4 }, { transform: 'scale(1)' }],
-            { duration: 220, easing: 'ease-out' },
-          );
-        }
         haptic(15);
         // Starting the timer is an explicit, confirmed action. One arm at a time: the
         // first side goes straight into the other side, so the rest starts after both.
         s.selected = ex.name;
         const completedRound = s.progressByExercise[+card.dataset.index].done > completedBefore;
         if (completedRound) recordRest(row, ex, card.classList.contains('complete'));
-        if (!wasComplete && card.classList.contains('complete')) {
-          const session = s;
-          const next = $('sessionList').querySelector('[aria-current="step"]')?.closest('.ex-card');
-          if (next && card.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING) setTimeout(() => {
-            const focus = document.activeElement;
-            if (s === session && s.selected === ex.name && card.isConnected && card.classList.contains('complete') && !(card.contains(focus) && focus.matches('.w, .r'))) {
-              next.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-            }
-          }, 450);
-        }
         renderRest();
+        if (!wasComplete && card.classList.contains('complete')) revealNextSet(list,card,e.target);
       }
       if (!e.target.checked) undoRest(row);
       const record = refreshPersonalRecord(ex, card);

@@ -1,3 +1,4 @@
+import { wireGuideArt } from './exercise-guide.js';
 import { html, replaceContent } from '../core/dom.js';
 import { EQUIPMENT_GUIDE_CATEGORIES, getEquipmentExercises, getEquipmentGuide, searchEquipmentGuide } from '../domain/equipment-guide-data.js';
 import { guideMuscleLabel } from '../domain/exercise-guide-data.js';
@@ -47,6 +48,7 @@ function settlePhoto(img) {
 }
 
 function wirePhotos(sheet) {
+  wireGuideArt(sheet);
   const update = event => {
     if (event.type === 'error' && event.target.matches?.('.guide-list-thumb')) event.target.hidden = true;
     if (event.target.matches?.('[data-guide-visual] > img')) settlePhoto(event.target);
@@ -224,6 +226,12 @@ function wireExerciseSearch(sheet, integrations) {
     }
   };
   field.addEventListener('input', search);
+  field.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      results.querySelector('[data-guide-exercise]')?.focus();
+    }
+  });
   sheet.addEventListener('click', event => {
     if (!searched && event.target.closest('[data-seg-tab="0"]')) void search();
   });
@@ -276,7 +284,10 @@ export function openGuideLibrary({ section = 'equipment', trigger, integrations 
       };
       sheet.addEventListener('click', event => {
         const category = event.target.closest('[data-guide-category]');
-        if (category) selectCategory(category);
+        if (category) {
+          selectCategory(category);
+          category.scrollIntoView({ block:'nearest', inline:'nearest' });
+        }
         const compare = event.target.closest('[data-guide-compare]');
         if (compare) void compareLoading(compare, integrations);
         if (event.target.closest('[data-guide-attachments]')) {

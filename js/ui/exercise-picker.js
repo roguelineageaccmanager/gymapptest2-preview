@@ -114,7 +114,8 @@ export function pickWorkoutExercise(exercises, lastUsed) {
       shown.set(key, item);
       return html`<div class="exercise-guide-result-line"><button type="button" class="exercise-library-row" data-quick-pick="${key}">
         <span class="exercise-library-name"><b>${item.displayName}</b><small>${libraryRowDetail(item)}</small></span>
-        <span class="exercise-library-action" aria-hidden="true">${libraryNeedsChoice(item) ? 'Choose' : html`${icons.plus} Add`}</span>
+        <span class="quick-pick-action" aria-hidden="true">${libraryNeedsChoice(item) ? icons.chevron : icons.plus}</span>
+        <span class="sr-only">${libraryNeedsChoice(item) ? 'Choose a version' : 'Add exercise'}</span>
       </button>${exerciseGuideButton(item.name,{thumbnail:true})}</div>`;
     };
     return html`<p class="sr-only" role="status">${matches.length} exercises</p>
@@ -131,7 +132,7 @@ export function pickWorkoutExercise(exercises, lastUsed) {
     title: 'Add exercise', className: 'quick-exercise-sheet', settleHistory: true,
     body: html`<div class="exercise-library-search">${icons.search}
       <label for="quickExerciseSearch" class="sr-only">Search exercises</label>
-      <input id="quickExerciseSearch" class="input" type="search" autocomplete="off" placeholder="Bench press, RDL, meow curl">
+      <input id="quickExerciseSearch" class="input" type="search" autocomplete="off" placeholder="Search exercises">
       <button type="button" class="icon-btn exercise-library-clear" aria-label="Clear exercise search" data-quick-clear hidden>${icons.x}</button>
     </div><div class="exercise-library-list" data-quick-results>${options('')}</div>`,
     onMount(sheet, close) {

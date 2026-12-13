@@ -81,13 +81,108 @@ function positionLabel(index, length) {
 function exercisePhoto(image, label) {
   return html`<img src="${image.src}" alt="${image.alt || label}" width="360" height="300"
     decoding="async" loading="lazy" referrerpolicy="no-referrer">
-    <span class="exercise-guide-media-error" hidden>Photo unavailable</span>`;
+    <span class="exercise-guide-media-error" hidden>Image unavailable</span>`;
+}
+
+// Remove the matte only after the browser has loaded a local guide image.
+// Connected regions distinguish the pale grey paper from enclosed white skin.
+function cutout(img) {
+  if (!img.isConnected || !img.naturalWidth || img.dataset.cutout ||
+      !img.src.startsWith(location.origin + '/') || !img.src.includes('/assets/guide/')) return;
+  const w = img.naturalWidth, h = img.naturalHeight;
+  if (w !== h || w > 480) return;
+  const layer = document.createElement('canvas');
+  layer.width = w;
+  layer.height = h;
+  const ctx = layer.getContext('2d');
+  if (!ctx) return;
+  let pixels;
+  try {
+    ctx.drawImage(img,0,0);
+    pixels = ctx.getImageData(0,0,w,h);
+  } catch { return; } // Restricted canvas access leaves the ordinary image intact.
+  const data = pixels.data, count = w*h;
+  const seen = new Uint8Array(count), region = new Uint32Array(count);
+  let length;
+  function visit(i) {
+    if (!seen[i] && data[4*i] > 203) {
+      seen[i] = 1;
+      region[length++] = i;
+    }
+  }
+  for (let seed = 0; seed < count; seed++) {
+    if (seen[seed] || data[4*seed] <= 203) continue;
+    length = 0;
+    visit(seed);
+    let edge = false, white = 0;
+    for (let j = 0; j < length; j++) {
+      const i = region[j], x = i % w;
+      if (!x || x === w-1 || i < w || i >= count-w) edge = true;
+      if (data[i*4] >= 251) white++;
+      if (x) visit(i-1);
+      if (x < w-1) visit(i+1);
+      if (i >= w) visit(i-w);
+      if (i < count-w) visit(i+w);
+    }
+    if (edge || (length > 8 && white < length*.25)) {
+      for (let j = 0; j < length; j++) data[region[j]*4+3] = 0;
+    }
+  }
+  // Lighten only exposed ink on dark surfaces. Keep internal anatomy lines
+  // dark and retain the original shading instead of outlining with a blur.
+  const text = getComputedStyle(img.closest('.sheet')).color.match(/\d+/g);
+  const dark = text && Number(text[1]) > 145;
+  for (let i = 0; i < count; i++) {
+    const p = i*4;
+    if (!data[p+3]) continue;
+    const exposed = (i%w && !data[p-1]) || (i%w < w-1 && !data[p+7]) ||
+      (i >= w && !data[p-4*w+3]) || (i < count-w && !data[p+4*w+3]);
+    const v = data[p];
+    if (exposed && v > 140) data[p+3] = 255 - (v-140)*2;
+    if (!dark) continue;
+    const tone = exposed ? 185 + v*.18 : 42 + v*.71;
+    data[p] = tone - 7;
+    data[p+1] = tone;
+    data[p+2] = tone + 10;
+  }
+  ctx.putImageData(pixels,0,0);
+  // A single bilinear reduction can lose an entire thin cable. Pre-filter
+  // small drawings at display density and keep the full source for zoom.
+  let output = layer;
+  const target = img.matches('.guide-list-thumb') ? 38 :
+    img.closest('.guide-tile') ? 90 : img.closest('.exercise-guide-photo') ? 142 : w;
+  const size = Math.ceil(target * window.devicePixelRatio);
+  if (size < w) {
+    const small = document.createElement('canvas');
+    small.width = small.height = size;
+    const brush = small.getContext('2d');
+    if (brush) {
+      brush.imageSmoothingQuality = 'high';
+      brush.drawImage(layer,0,0,size,size);
+      output = small;
+    }
+  }
+  output.setAttribute('aria-hidden','true');
+  output.className = 'guide-cutout';
+  img.dataset.cutout = 'ready';
+  img.after(output);
+}
+
+export function wireGuideArt(root) {
+  root.addEventListener('load', event => {
+    if (event.target.matches?.('img')) cutout(event.target);
+  }, true);
+  root.querySelectorAll('img').forEach(cutout);
 }
 
 function bindMediaErrors(root) {
+  wireGuideArt(root);
   const mark = element => {
     const frame = element.closest('[data-guide-frame]');
-    if (!frame) return;
+    if (!frame) {
+      if (element.matches('.guide-list-thumb')) element.hidden = true;
+      return;
+    }
     element.hidden = true;
     const message = frame.querySelector('.exercise-guide-media-error');
     if (message) message.hidden = false;
@@ -105,7 +200,7 @@ function mediaOverview(media, name) {
       <video controls playsinline preload="none" src="${media.video}" aria-label="Demonstration of ${name}"></video>
       <p class="exercise-guide-media-error" hidden>Video unavailable</p>
     </div>` : ''}
-    ${media.images.length ? html`<div class="exercise-guide-images">${media.images.map((image,index) => {
+    ${media.images.length ? html`<div class="exercise-guide-images">${media.images.length === 2 ? html`<span class="guide-direction" aria-hidden="true">${icons.chevron}</span>` : ''}${media.images.map((image,index) => {
       const label = positionLabel(index,media.images.length);
       return html`<button type="button" class="btn exercise-guide-photo" data-guide-photo="${index}" data-guide-frame
         aria-label="Enlarge ${label.toLowerCase()} for ${name}">
@@ -145,10 +240,20 @@ function photoViewer(images, name, first) {
         sheet.querySelector('[data-guide-step="1"]').disabled = i === images.length-1;
       };
       on(sheet,'click','[data-guide-step]', (_,button) => show(index()+Number(button.dataset.guideStep)));
+      track.addEventListener('keydown', event => {
+        if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        event.preventDefault();
+        show(({ ArrowLeft:index()-1, ArrowRight:index()+1, Home:0, End:images.length-1 })[event.key]);
+      });
       track.addEventListener('scroll',paint,{passive:true});
       requestAnimationFrame(() => { if (track.isConnected) { show(first,true); paint(); } });
     },
   });
+}
+
+function linkArt(kind, id) {
+  const src = sourceUrl(getGuideMedia?.(kind,id)?.thumbnail);
+  return src ? html`<img class="guide-list-thumb" src="${src}" width="48" height="48" alt="" loading="lazy" decoding="async">` : '';
 }
 
 function muscleLine(label, values) {
@@ -162,7 +267,7 @@ function equipmentPanel(guide, actual) {
   const attachment = actual && attachmentLabel(actual);
   const grip = actual && gripLabel(actual);
   const equipmentRow = (kind,id,label) => openEquipmentGuide
-    ? html`<button type="button" class="row-btn exercise-guide-link" data-guide-gear="${id}" data-guide-gear-kind="${kind}"><span>${label}</span>${icons.chevron}</button>`
+    ? html`<button type="button" class="row-btn exercise-guide-link" data-guide-gear="${id}" data-guide-gear-kind="${kind}">${linkArt(kind,id)}<span>${label}</span>${icons.chevron}</button>`
     : html`<li>${label}</li>`;
   const related = new Map();
   for (const id of guide.variantIds) {
@@ -218,18 +323,18 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
         ${muscleLine('Secondary',guide.secondaryMuscles)}
       </dl>` : html`<p class="muted">This custom exercise has no catalogue guide yet.</p>`}
       ${guide?.steps.length ? html`<h3 data-guide-technique>${previews.get(guide.id) ? 'Standard setup instructions' : 'How to do it'}</h3><ol class="exercise-guide-instructions">${guide.steps.map(step => html`<li>${step}</li>`)}</ol>` : ''}
-      ${guide?.commonMistakes.length ? html`<h3>Common mistakes</h3><ul class="exercise-guide-instructions">${guide.commonMistakes.map(tip => html`<li>${tip}</li>`)}</ul>` : ''}
+      ${guide?.commonMistakes.length ? html`<details class="guide-notes"><summary>Common mistakes</summary><ul class="exercise-guide-instructions">${guide.commonMistakes.map(tip => html`<li>${tip}</li>`)}</ul></details>` : ''}
       ${source ? html`<a class="link-btn" href="${source}" target="_blank" rel="noopener noreferrer">Instruction source</a>` : ''}
-      ${guide?.aliases.length ? html`<h3>Also called</h3><p class="muted">${guide.aliases.join(' · ')}</p>` : ''}`;
+      ${guide?.aliases.length ? html`<details class="guide-notes"><summary>Also called</summary><p class="muted">${guide.aliases.join(' · ')}</p></details>` : ''}`;
     const tabs = [{ label:'Overview', body:overview }];
     if (equipment) tabs.push({ label:'Equipment', body:equipment });
     if (visible.length) tabs.push({ label:'Variants', body:html`<ul class="exercise-guide-variants">${visible.map(id => html`<li>
         <button type="button" class="row-btn exercise-guide-link" data-guide-variant="${id}">
-          <span class="row-main"><b>${exerciseTitle(getExerciseGuide(id),id)}</b><small>${guideVariantDetail(id)}</small></span>${icons.chevron}
+          ${linkArt('exercise',id)}<span class="row-main"><b>${exerciseTitle(getExerciseGuide(id),id)}</b><small>${guideVariantDetail(id)}</small></span>${icons.chevron}
         </button>
       </li>`)}
       </ul>${visible.length < variants.length ? html`<button type="button" class="btn btn-soft" data-guide-more>Show more variants</button>` : ''}` });
-    return html`${history.length ? html`<button type="button" class="link-btn exercise-guide-back" data-guide-back>${icons.back} ${exerciseTitle(history.at(-1),fallback)}</button>` : ''}
+    return html`${history.length ? html`<button type="button" class="link-btn exercise-guide-back" data-guide-back>${icons.back} ${exerciseTitle(history.at(-1).guide,fallback)}</button>` : ''}
       ${tabs.length > 1 ? segTabs(key,tabs) : overview}
       ${canSelect() ? html`<button type="button" class="btn btn-primary btn-block exercise-guide-select" data-guide-select>${label}</button>` : ''}`;
   };
@@ -247,13 +352,21 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
           render(content,body());
           title.textContent = exerciseTitle(guide,fallback);
         };
-        const navigate = next => {
+        const navigate = (next, restore) => {
           guide = next;
           media = pictures();
-          allVariants = false;
+          allVariants = restore?.expanded ?? false;
           resetSegTabs(key);
           paint();
-          sheet.querySelector('.sheet-body').scrollTop = 0;
+          const scroller = sheet.querySelector('.sheet-body');
+          if (restore) {
+            content.querySelectorAll('[data-seg-tab]')[restore.tab]?.click();
+            scroller.scrollTop = restore.scroll;
+            const previous = [...content.querySelectorAll('[data-guide-variant]')].find(el => el.dataset.guideVariant === restore.id);
+            previous?.focus({ preventScroll:true });
+            if (previous) return;
+          }
+          scroller.scrollTop = 0;
           title.tabIndex = -1;
           title.focus({ preventScroll:true });
         };
@@ -268,10 +381,12 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
         on(content,'click','[data-guide-variant]', (_,button) => {
           const next = getExerciseGuide(button.dataset.guideVariant);
           if (!next || next === guide) return;
-          history.push(guide);
+          history.push({ guide, id:button.dataset.guideVariant, expanded:allVariants,
+            tab:Number(content.querySelector('[data-seg-tab][aria-selected=true]').dataset.segTab),
+            scroll:sheet.querySelector('.sheet-body').scrollTop });
           navigate(next);
         });
-        on(content,'click','[data-guide-back]', () => { if (history.length) navigate(history.pop()); });
+        on(content,'click','[data-guide-back]', () => { const state = history.pop(); if (state) navigate(state.guide,state); });
         on(content,'click','[data-guide-more]', () => {
           const first = content.querySelectorAll('[data-guide-variant]').length;
           allVariants = true;
