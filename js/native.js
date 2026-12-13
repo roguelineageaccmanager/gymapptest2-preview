@@ -61,6 +61,7 @@ const dismissal = value => {
 
 /** The update on offer in Settings, including offers postponed from the banner. */
 export const updateOffer = () => offer;
+export const previewBuilds = () => webUpdates?.builds() || '';
 
 function renderOffer() {
   const banner = $('updateBanner');
@@ -133,7 +134,7 @@ async function findWeb() {
     title: isPreviewSite() ? 'Preview update available' : 'Update available',
     description: 'Reload with the latest version',
     action: 'Update now',
-    apply: () => webUpdates.apply(candidate),
+    apply: both => webUpdates.apply(candidate, both),
   };
 }
 
@@ -151,7 +152,7 @@ function checkUpdates(manual = false) {
   return checking;
 }
 
-export async function installLatestUpdate() {
+export async function installLatestUpdate(both = false) {
   if (applying) return;
   const finishWorkout = 'Finish and save your workout before updating.';
   if (workoutRunning()) { toast(finishWorkout); return; }
@@ -164,7 +165,7 @@ export async function installLatestUpdate() {
     if (failed || unavailable) { notify('Could not check for updates. Try again when online.'); return; }
     if (!next) { notify('You have the latest version.'); return; }
     if (workoutRunning()) { notify(finishWorkout); return; }
-    const result = await next.apply();
+    const result = await next.apply(both === true);
     if (result === 'busy') notify('Finish in other Gym Tracker windows, close them, then try again.');
     if (result === 'workout') notify(finishWorkout);
   } catch {
@@ -186,6 +187,7 @@ export function initNative() {
   if (App && App.addListener) App.addListener('backButton', () => handleNativeBack(() => App.exitApp && App.exitApp()));
   if (!native) webUpdates = createWebUpdates(preview ? 'preview' : 'production', workoutRunning);
 
+  if (preview && window.parent !== window) window.updateBothPhones = () => installLatestUpdate(true);
   listen('gym:active-changed', renderOffer);
   listen('gym:storage-error', () => { storageError = true; renderOffer(); });
   window.addEventListener('storage', renderOffer);
@@ -200,7 +202,9 @@ export function initNative() {
     const notify = manual && toastLater();
     const { next, failed, unavailable } = await checkUpdates(manual);
     if (manual) {
-      if (next) renderOffer();
+      if (next && workoutRunning()) notify('Finish and save your workout before updating.');
+      else if (next && next.id === dismissal()) notify('Update available. Choose Update Preview to install.');
+      else if (next) renderOffer();
       else notify(failed || unavailable ? 'Could not check for updates.' : 'You have the latest version.');
     }
   });

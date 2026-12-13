@@ -27,7 +27,7 @@ import { icons, navIcons } from './icons.js';
 import { APP_VERSION } from '../version.js';
 import { PRESETS, sanitizeTheme, themeColors, inkFor, contrast } from '../domain/theme.js';
 import { applyTheme, changeAppearance, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces } from './theme.js';
-import { storeUpdateLink, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
+import { storeUpdateLink, previewBuilds, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
 import { hasPlanUpdateTour, openTutorial, openWhatsNew, PLAN_UPDATE_VERSION } from './tutorial.js';
@@ -456,7 +456,8 @@ function settingsSectionBody(section) {
       <p class="muted small">${updateAlertsSupport().supported ? 'New versions of the app, and when friends plan to train.' : updateAlertsSupport().hint}</p></div>
   </section>`;
   return html`
-    <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${storeUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${storeUpdateLink().url}" target="_blank" rel="noopener">${storeUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div></div>
+    <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${storeUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${storeUpdateLink().url}" target="_blank" rel="noopener">${storeUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div>
+      ${previewBuilds() ? html`<small data-preview-builds>${previewBuilds()}</small>` : ''}</div>
     ${isNativeApp() ? '' : html`<div class="notice install-apk-notice" data-key="install-apk"><div class="install-apk-row"><span class="install-apk-copy"><b>Android app</b><small class="muted">Install Gym Tracker on an Android phone. It updates itself.</small></span><a class="btn btn-primary btn-sm" data-install-apk href="${APK_URL}" rel="noopener">Install APK</a></div></div>`}
     <section class="settings-destinations settings-menu" aria-label="Help and release notes" data-key="app-help">
       ${hasPlanUpdateTour() ? html`<button type="button" class="row row-btn" data-plan-update-tour><span>${icons.sparkle} What’s new in ${PLAN_UPDATE_VERSION}</span>${icons.chevron}</button>` : ''}

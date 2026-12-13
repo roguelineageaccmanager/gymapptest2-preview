@@ -55,7 +55,34 @@ export function validWebManifest(data, environment) {
 export function createWebUpdates(environment, workoutRunning) {
   const workers = window.isSecureContext && navigator.serviceWorker;
   if (!workers) return null;
+  const preview = environment === 'preview';
   let runningWorker = workers.controller;
+  let installed = '';
+  let available = '';
+  const builds = () => preview ? 'Installed ' + (installed || 'checking…') +
+    ' · Available ' + (available || 'unknown') : '';
+  function report() {
+    for (const el of document.querySelectorAll('[data-preview-builds]')) el.textContent = builds();
+    for (const button of document.querySelectorAll('[data-preview-update]')) button.title = builds();
+  }
+  let lockedPair;
+  if (preview && window.parent !== window) {
+    // The parent coordinates a single deliberate "Update both" action.
+    window.lockPreviewPeer = token => {
+      if (lockedPair || workoutRunning() || document.body.inert || document.querySelector('.sheet:not([hidden])')) return null;
+      document.body.inert = true;
+      lockedPair = token;
+      return {
+        safe: () => lockedPair === token && !workoutRunning(),
+        release() { lockedPair = null; document.body.inert = false; },
+      };
+    };
+    workers.addEventListener('message', event => {
+      if (event.data?.type === 'gym-confirm-peer' && event.ports[0]) {
+        event.ports[0].postMessage(lockedPair && !workoutRunning() ? lockedPair : null);
+      }
+    });
+  }
   workers.addEventListener('controllerchange', () => { runningWorker ||= workers.controller; });
   // Registration and update checks are independent of application startup.
   const register = () => workers.register(scriptURL('sw.js'), { scope: './', updateViaCache: 'none' });
@@ -65,16 +92,28 @@ export function createWebUpdates(environment, workoutRunning) {
   const workerInfo = worker => workerMessage(worker, { type: 'gym-worker-info' }).catch(() => null);
 
   async function check() {
+    if (preview) {
+      installed ||= (await workerInfo(runningWorker))?.build || '';
+      available = '';
+      report();
+    }
     let reg = await withTimeout(registration, 10000);
     if (!reg) {
       registration = register().catch(() => null);
       reg = await withTimeout(registration, 10000);
     }
-    if (!reg || !workers.controller) return null;
+    if (!reg || reg.scope !== new URL('./', location.href).href) throw new Error('Registration unavailable');
+    if (!workers.controller && reg.installing) await waitForWorker(reg.installing, 'activated');
+    if (!workers.controller) throw new Error('Waiting for first install');
     const url = new URL('Version', reg.scope);
     url.searchParams.set('check', Date.now());
     const published = await fetchUpdateMetadata(url);
     if (!validWebManifest(published, environment)) throw new Error('Invalid web update metadata');
+    if (preview) {
+      installed ||= (await workerInfo(runningWorker || workers.controller))?.build || 'legacy';
+      available = published.build;
+      report();
+    }
     // Production can explicitly apply the current published build or a newer
     // display version. A production rollback takes effect on a normal relaunch.
     if (environment === 'production' && isNewer(APP_VERSION, published.version)) return null;
@@ -91,44 +130,59 @@ export function createWebUpdates(environment, workoutRunning) {
     return { published, worker: waiting };
   }
 
-  async function apply({ worker, published }) {
+  async function apply({ worker, published }, both = false) {
     if (workoutRunning()) return 'workout';
     if (document.hidden) return 'busy';
     // The full shell has downloaded by this point. Block new input during the
     // short activation handshake and recheck workout state before reloading.
     const inert = document.body.inert;
+    let peerLock;
+    let peer;
+    let pair;
+    if (both && preview) {
+      const frames = window.parent.document.querySelectorAll('iframe');
+      if (frames.length !== 2 || frames[0].contentWindow !== window) return 'busy';
+      peer = frames[1].contentWindow;
+      pair = crypto.randomUUID();
+      peerLock = peer.lockPreviewPeer?.(pair);
+      if (!peerLock) return 'busy';
+    }
     document.body.inert = true;
     try {
       if (workers.controller !== worker) {
-        const result = await workerMessage(worker, { type: 'gym-activate', build: published.build });
+        const result = await workerMessage(worker, { type: 'gym-activate', build: published.build, pair });
         if (result === 'busy') return 'busy';
         if (result !== 'accepted') throw new Error('Web update was not accepted');
         await waitForWorker(worker, 'activated');
       }
       if (!matches(await workerInfo(workers.controller), published)) throw new Error('Web build did not take control');
-      if (workoutRunning()) return 'workout';
+      if (workoutRunning() || (peerLock && !peerLock.safe())) return 'workout';
       if (document.hidden) return 'busy';
       if (environment === 'preview') {
         try { previewSession.setItem('updateInstalled', '1'); } catch { /* Optional confirmation. */ }
       }
-      // Refresh the single-phone wrapper as well, preserving the frame's
+      // Refresh the wrapper and its frames together, preserving the frame's
       // current demo account and other app parameters.
       if (environment === 'preview' && window.parent !== window) {
         let wrapper;
         try { wrapper = new URL(window.parent.location.href); } catch { /* Cross-origin embed. */ }
         const sameWrapper = new URL('phone.html', location.href);
         if (wrapper?.origin === sameWrapper.origin && wrapper.pathname === sameWrapper.pathname &&
-            wrapper.searchParams.get('phones') !== '2') {
+            (pair || wrapper.searchParams.get('phones') !== '2')) {
           wrapper.search = location.search;
           wrapper.hash = location.hash;
+          if (pair) {
+            wrapper.searchParams.set('phones','2');
+            wrapper.searchParams.set('secondDemo', new URL(peer.location.href).searchParams.get('demo-account') || '');
+          }
           window.parent.location.replace(wrapper.href);
           return 'reloading';
         }
       }
       location.reload();
       return 'reloading';
-    } finally { document.body.inert = inert; }
+    } finally { peerLock?.release(); document.body.inert = inert; }
   }
 
-  return { check, apply };
+  return { check, apply, builds };
 }

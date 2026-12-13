@@ -8,12 +8,23 @@
     html { color-scheme: light dark; font: 16px system-ui, sans-serif; }
     main { max-width: 24rem; margin: 14vh auto; padding: 1rem; }
     button { font: inherit; margin-block: .5rem; min-height: 44px; padding-inline: 1rem; }
+    main { text-align:center; }
+    #mark { width: 140px; height: 140px; }
+    #motto { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .22em; }
+    main:has(button:disabled) h1, main:has(button:not(:disabled)) #intro { display:none; }
+    [role=status] { overflow-wrap:anywhere; }
   </style>
 </head>
 <body>
   <main>
+    <div id="intro" aria-hidden="true">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="snake-still.png">
+        <img id="mark" alt="" src="snake-loading.gif">
+      </picture>
+      <div id="motto">Death to the World</div>
+    </div>
     <h1>Refresh Gym Tracker Preview</h1>
-    <p role="status">Finish and save any workout, then close other Gym Tracker Preview windows before refreshing.</p>
+    <p role="status">Save any workout first. This checks Preview without clearing your data.</p>
     <button type="button">Check and refresh</button>
   </main>
   <script>
@@ -33,8 +44,8 @@
       try {
         return await bounded(new Promise(resolve => {
           channel.port1.onmessage = event => resolve(event.data);
-          worker.postMessage({ type, build }, [channel.port2]);
-        }), 3000);
+          worker.postMessage({ type, build, details: true }, [channel.port2]);
+        }), 6000);
       } finally { channel.port1.close(); }
     }
 
@@ -42,7 +53,7 @@
       let change;
       const result = new Promise((resolve, reject) => {
         change = () => {
-          if (worker.state === state) resolve();
+          if (worker.state === state || (state === 'installed' && ['activating','activated'].includes(worker.state))) resolve();
           else if (worker.state === 'redundant') reject(new Error('The build could not be installed'));
         };
         worker.addEventListener('statechange', change);
@@ -56,44 +67,54 @@
       status.textContent = 'Checking for the latest version…';
       try {
         const workers = navigator.serviceWorker;
-        const registration = await bounded(workers?.getRegistration(), 5000);
-        if (registration) {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 8000);
-          let published;
-          try {
-            const response = await fetch('./Version?recovery=' + Date.now(), { cache: 'no-store', signal: controller.signal });
-            if (!response.ok) throw new Error('Version file is unavailable');
-            published = await response.json();
-          } finally { clearTimeout(timer); }
-          if (published?.environment !== 'preview' || typeof published.build !== 'string' ||
-              !/^[a-f0-9]{16}$/.test(published.build) || !/^\d+\.\d+\.\d+$/.test(published.version)) {
-            throw new Error('Invalid version file');
-          }
-          const matches = data => data?.environment === published.environment &&
-            data.build === published.build && data.version === published.version;
+        const scope = new URL('./', location.href);
+        if (!workers) throw new Error('Service workers are unavailable');
+        const registration = await bounded(workers.register('sw.js', {
+          scope: scope.href, updateViaCache: 'none'
+        }), 15000);
+        if (registration.scope !== scope.href) throw new Error('Unexpected Preview scope');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        let published;
+        try {
+          const response = await fetch('./Version?recovery=' + Date.now(), { cache: 'no-store', signal: controller.signal });
+          if (!response.ok) throw new Error('Version file is unavailable');
+          published = await response.json();
+        } finally { clearTimeout(timer); }
+        if (published?.environment !== 'preview' || typeof published.build !== 'string' ||
+            !/^[a-f0-9]{16}$/.test(published.build) || !/^\d+\.\d+\.\d+$/.test(published.version)) {
+          throw new Error('Invalid version file');
+        }
+        const matches = data => data?.environment === published.environment &&
+          data.build === published.build && data.version === published.version;
 
-          const active = registration.active ? await send(registration.active, 'gym-worker-info').catch(() => null) : null;
-          if (!matches(active)) {
-            await bounded(registration.update(), 10000);
-            if (registration.installing) await waitFor(registration.installing, 'installed');
-            const worker = registration.waiting;
-            if (!worker || !matches(await send(worker, 'gym-worker-info'))) throw new Error('Published build is unavailable');
+        const active = registration.active ? await send(registration.active, 'gym-worker-info').catch(() => null) : null;
+        status.textContent = 'Installed ' + (active?.build || 'legacy or new') + ' · Available ' + published.build;
+        if (!matches(active)) {
+          if (!registration.installing && !registration.waiting) await bounded(registration.update(), 15000);
+          if (registration.installing) await waitFor(registration.installing, 'installed');
+          const worker = registration.waiting || registration.active;
+          if (!worker || !matches(await send(worker, 'gym-worker-info'))) throw new Error('Published build is unavailable');
+          if (worker.state === 'installed') {
             const activation = await send(worker, 'gym-activate', published.build);
-            if (activation === 'busy') {
-              status.textContent = 'Finish in the other Gym Tracker Preview windows and close them, then try again.';
+            if (activation === 'busy' || activation?.busy) {
+              status.textContent = activation?.busy
+                ? 'Preview is protecting other app clients (' + activation.frames + ' embedded, ' +
+                  activation.windows + ' standalone). Save their work before retrying.'
+                : 'An older worker is waiting. Retry after the deployment completes.';
               return;
             }
             if (activation !== 'accepted') throw new Error('The build could not be activated');
-            await waitFor(worker, 'activated');
           }
+          await waitFor(worker, 'activated');
         }
+        if (!matches(await send(registration.active, 'gym-worker-info'))) throw new Error('Preview did not activate');
         const target = new URL(window.top === window ? './phone.html' : './index.html', location.href);
         target.search = location.search;
         target.hash = location.hash;
         location.replace(target.href);
-      } catch {
-        status.textContent = 'Could not refresh right now. Check your connection and try again.';
+      } catch (error) {
+        status.textContent = 'Could not refresh Preview. ' + error.message + '. Check your connection and retry.';
       } finally { button.disabled = false; }
     }
     button.addEventListener('click', refresh);

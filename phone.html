@@ -10,7 +10,7 @@
   html, body { margin: 0; background: #0b0c0e; }
   body { display: grid; place-content: center; box-sizing: border-box; min-height: 100dvh; gap: 12px; padding-block: 10px; }
   main { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
-  .preview-tools { display: flex; justify-content: flex-end; }
+  .preview-tools { display: flex; justify-content: flex-end; flex-wrap: wrap; }
   .preview-tools button { background: none; border: 0; cursor: pointer; text-decoration: underline; }
   .preview-tools :is(a,button) { color: #d6e1eb; font: 600 14px system-ui; padding: 5px 12px; }
   iframe { width: min(390px, calc(100vw - 20px)); height: min(844px, calc(100dvh - 60px)); border: 0; border-radius: 36px; background: var(--boot-bg, #0d0e10);
@@ -33,6 +33,8 @@
   recovery.hash = location.hash;
   const twoPhones = params.get('phones') === '2';
   params.delete('phones');
+  const secondDemo = params.get('secondDemo');
+  params.delete('secondDemo');
   const app = new URL('index.html', location.href);
   app.search = params.toString();
   app.hash = location.hash;
@@ -45,7 +47,21 @@
       const frame = document.querySelector('iframe').cloneNode();
       frame.title = 'Gym Tracker phone B';
       app.searchParams.set('preview-phone', 'b');
+      if (secondDemo !== null) {
+        app.searchParams.delete('demo-account');
+        if (secondDemo) app.searchParams.set('demo-account',secondDemo);
+      }
       frame.src = app.href;
+      const both = document.createElement('button');
+      both.textContent = 'Update both';
+      both.onclick = async () => {
+        const first = document.querySelector('iframe').contentWindow;
+        both.disabled = true;
+        both.textContent = 'Checking…';
+        try { await first.updateBothPhones?.(); }
+        finally { both.disabled = false; both.textContent = 'Update both'; }
+      };
+      recovery.before(both);
       document.querySelector('main').append(frame);
       const link = document.querySelector('a[href="?phones=2"]');
       link.href = 'phone.html';

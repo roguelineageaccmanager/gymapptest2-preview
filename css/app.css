@@ -1091,7 +1091,7 @@ html[data-account-required] #accountGate { display: grid; }
   letter-spacing: .3em;
   text-transform: uppercase;
 }
-.loading-label { margin-top: 20px; font-size: clamp(18px, 5.5vw, 25px); color: var(--text); }
+.loading-label { margin-top: 20px; font-size: clamp(15px, 4.7vw, 23px); letter-spacing: .19em; text-wrap: balance; color: var(--text); }
 .loading-status { margin-top: 8px; font-size: clamp(10px, 3vw, 12px); color: var(--muted); }
 .noscript { padding: 40px; text-align: center; }
 .card-head > div { min-width: 0; }
@@ -2198,6 +2198,17 @@ html:root :is(#toast, #activeBar .active-btn) { background: var(--surface); }
 
 .loading-emblem { width: 140px; height: 140px; }
 .loading-emblem feFlood { flood-color: var(--accent); }
+.loading-still { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .loading-motion { display: none; }
+  .loading-still { display: inline; }
+}
+.update-notice [data-preview-builds] {
+  flex-basis: 100%;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
 .confirmation-sheet .sheet-body { align-items: center; gap: 8px; grid-template-columns: 28px minmax(0,1fr); }
 .confirmation-sheet .sheet-text { padding: 0; }
 .confirmation-sheet .form-status:empty { display: none; }

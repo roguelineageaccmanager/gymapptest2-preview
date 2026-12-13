@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = 'ccdcc982086dca33';
-const SHELL_HASH = '9f0ae3e6f9d3089bada17bf5ab0003c8673b5c00d0c6348d3a48c4c5d83e9aea';
+const BUILD = '5a297ef7da3fe227';
+const SHELL_HASH = 'a59c85804b2dcb3a1b6af8a279cdf9f242dc96f1a57057001ee2685a7ee242de';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = ENVIRONMENT === 'preview' ? 'preview-tracker-' : 'tracker-';
 const CACHE_SCOPE = '@' + encodeURIComponent(SCOPE.pathname);
@@ -247,6 +247,20 @@ self.addEventListener('activate', event => {
   })());
 });
 
+// Only a peer explicitly locked by the same two-phone wrapper knows
+// the request token. Legacy, unrelated and unresponsive clients veto.
+async function confirmPeer(peer, token) {
+  const channel = new MessageChannel();
+  let timer;
+  try {
+    return await new Promise(resolve => {
+      timer = setTimeout(() => resolve(false), 1200);
+      channel.port1.onmessage = event => resolve(event.data === token);
+      peer.postMessage({ type: 'gym-confirm-peer' }, [channel.port2]);
+    });
+  } finally { clearTimeout(timer); channel.port1.close(); }
+}
+
 self.addEventListener('message', event => {
   const reply = event.ports[0];
   const type = event.data?.type;
@@ -258,16 +272,37 @@ self.addEventListener('message', event => {
   if (type !== 'gym-activate' || event.data.build !== BUILD || !event.source?.url) return;
   event.waitUntil((async () => {
     const source = event.source;
-    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const inScope = client => client.url.startsWith(SCOPE.href);
-    const wrapper = new URL('phone.html', SCOPE).pathname;
-    // The preview wrapper contains no workout state. Its app frames are
-    // separate clients and still count, including both frames in Two phones.
-    const otherApp = client => client.id !== source.id && inScope(client) &&
-      !(ENVIRONMENT === 'preview' && new URL(client.url).pathname === wrapper);
-    if (!inScope(source) || source.visibilityState !== 'visible' || windows.some(otherApp)) {
+    const preview = ENVIRONMENT === 'preview';
+    const recovery = new URL('refresh-preview.html', SCOPE).pathname;
+    const recovering = preview && new URL(source.url).pathname === recovery;
+    if (!inScope(source) || (!recovering && source.visibilityState !== 'visible')) {
       reply.postMessage('busy');
       return;
+    }
+    // A background recovery document has no editor. Its visibility says
+    // nothing about other windows. Never infer safety from a hidden app.
+    const stateless = new Set([recovery, ...['phone.html','Version','sw.js'].map(file => new URL(file,SCOPE).pathname)]);
+    const otherApps = async () => (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+      .filter(client => client.id !== source.id && inScope(client) &&
+        !(preview && stateless.has(new URL(client.url).pathname)));
+    let others = await otherApps();
+    if (others.length) {
+      // A frame may have detached during navigation. Re-enumerate once.
+      await new Promise(resolve => setTimeout(resolve, 200));
+      others = await otherApps();
+    }
+    if (others.length) {
+      const pair = preview && event.data.pair;
+      const peer = others[0];
+      const approved = pair && others.length === 1 && peer.frameType === 'nested' &&
+        source.frameType === 'nested' && await confirmPeer(peer, pair);
+      if (!approved) {
+        const frames = others.filter(c => c.frameType === 'nested').length;
+        reply.postMessage(recovering && event.data.details
+          ? { busy: true, frames, windows: others.length - frames } : 'busy');
+        return;
+      }
     }
     await self.skipWaiting();
     reply.postMessage('accepted');
@@ -278,7 +313,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   // Only pinned exercise images enter this bounded, optional media cache.
   if (event.request.method === 'GET' && url.href.startsWith('https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/') && url.pathname.endsWith('.jpg')) {
-    event.respondWith(caches.open('exercise-media-v1').then(async cache => {
+    event.respondWith(caches.open('preview-exercise-media-v1' + CACHE_SCOPE).then(async cache => {
       const hit = await cache.match(event.request);
       if (hit) return hit;
       const response = await fetch(event.request);
