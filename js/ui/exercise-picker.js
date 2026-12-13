@@ -21,10 +21,10 @@ export const libraryEntry = name => entries.get(exerciseId(name));
 
 export function defaultExerciseSetup(entry) {
   const shortcut = setupShortcut(entry.name);
-  const {name, cat, unilateral} = entry;
+  const {name, cat, unilateral, defaultSets = DEFAULT_SETS} = entry;
   const attachment = attachmentFor(shortcut?.name || name, entry.attachment ?? shortcut?.attachment ?? entry.defaultAttachment);
   return {
-    name, cat, ...shortcut, ...(attachment ? {attachment} : {}), sets: unilateral ? DEFAULT_SETS * 2 : DEFAULT_SETS,
+    name, cat, ...shortcut, ...(attachment ? {attachment} : {}), sets: unilateral ? defaultSets * 2 : defaultSets,
     target: entry.defaultTarget ?? defaultTarget(name), rest: isTimedCardioExercise(name) ? 0 : DEFAULT_REST,
     note: '', ...(unilateral ? {unilateral: true, sides: 'both'} : {}),
   };
