@@ -18,7 +18,10 @@ function wireThumbnails() {
   if (thumbnailsWired) return;
   thumbnailsWired = true;
   document.addEventListener('error', event => {
-    if (event.target.matches?.('.exercise-guide-thumb')) event.target.hidden = true;
+    if (event.target.matches?.('.exercise-guide-thumb, [data-setup-art]')) event.target.hidden = true;
+  }, true);
+  document.addEventListener('load', event => {
+    if (event.target.matches?.('[data-setup-art]')) cutout(event.target);
   }, true);
 }
 const info = raw('<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>');
@@ -46,6 +49,17 @@ function sourceUrl(value, video = false) {
 function readMedia(key,attachment) {
   try { return getGuideMedia?.('exercise',key,attachment) || {}; }
   catch { return {}; }
+}
+
+export function setupArtwork(kind, key, attachment) {
+  const guide = kind === 'exercise' && getExerciseGuide(key);
+  const id = guide ? guide.mediaKey : key;
+  const showAttachmentOnly = kind === 'exercise' && attachment && !attachmentsFor?.(id).includes(attachment);
+  const art = showAttachmentOnly ? getGuideMedia?.('attachment', attachment) : getGuideMedia?.(kind, id, attachment);
+  const src = sourceUrl(art?.thumbnail);
+  wireThumbnails();
+  return html`<span class="setup-art" data-key="art-${kind}-${id}-${attachment || 'standard'}" aria-hidden="true">${icons.dumbbell}${src
+    ? html`<img data-setup-art src="${src}" alt="" loading="lazy" decoding="async">` : ''}</span>`;
 }
 
 export function exerciseGuideButton(exercise, { thumbnail = false } = {}) {
@@ -407,6 +421,6 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
       },
     });
   } finally { resetSegTabs(key); }
-  if (selected && onSelect && (!trigger || trigger.isConnected) && allowed(guideCatalogEntry(selected))) await onSelect(selected);
+  if (selected && onSelect && (!trigger || trigger.isConnected) && allowed(guideCatalogEntry(selected))) await onSelect(selected,previews.get(selected));
   return selected;
 }

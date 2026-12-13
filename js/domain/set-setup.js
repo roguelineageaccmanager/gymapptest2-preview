@@ -24,10 +24,12 @@ export function recordedSetup(exercise, row = {}) {
   const unilateral = row.setup?.unilateral ?? exercise.unilateral ??
     (exercise.sides === 'both' || /^single.arm /i.test(exercise.name) ? true : undefined);
   const grip = row.setup?.grip ?? exercise.grip;
-  return {attachment, unilateral, grip: grip && grip !== 'default' ? grip : shortcut?.grip ?? 'default'};
+  const straps = row.setup?.straps ?? exercise.straps;
+  return {attachment, unilateral, grip: grip && grip !== 'default' ? grip : shortcut?.grip ?? 'default',
+    ...(typeof straps === 'boolean' ? {straps} : {})};
 }
 export function setupText(setup) {
-  return [ATTACHMENTS[setup.attachment], setup.grip && setup.grip !== 'default' ? GRIPS[setup.grip] : '', setup.unilateral === undefined ? '' : setup.unilateral ? 'Single arm' : 'Both arms'].filter(Boolean).join(' · ') || 'Setup unknown';
+  return [ATTACHMENTS[setup.attachment], setup.grip && setup.grip !== 'default' ? GRIPS[setup.grip] : '', setup.unilateral === undefined ? '' : setup.unilateral ? 'Single arm' : 'Both arms', setup.straps ? 'Lifting straps' : ''].filter(Boolean).join(' · ') || 'Setup unknown';
 }
 export const setupKey = setup => JSON.stringify([setup.attachment || '', setup.unilateral ?? null, setup.grip || '']);
 function comparisonSetup(exercise) {

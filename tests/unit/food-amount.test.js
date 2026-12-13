@@ -1,3 +1,4 @@
+import { calorieStatus, dueMealReminder } from '../../js/domain/food-diary.js';
 import { expect, it } from 'vitest';
 import { labelProduct, productAmount } from '../../js/domain/food-diary.js';
 
@@ -21,4 +22,22 @@ it('uses defined weight, normalizes pack labels and offers the single item in a 
   expect(productAmount({quantity:'unknown'})).toEqual({gramsPerServing:100, portions:1});
   expect(productAmount({nutrition_data_per:'100 g', product_quantity:330, product_quantity_unit:'ml'}))
     .toEqual({gramsPerServing:100, portions:1});
+});
+
+it('evaluates calories against a time-aware allowance and ignores a one-calorie overage', () => {
+  const date = '2026-12-13';
+  const morning = new Date(2026, 11, 13, 8);
+  const afternoon = new Date(2026, 11, 13, 16);
+  expect(calorieStatus(100, 2000, date, morning)).toBe('');
+  expect(calorieStatus(100, 2000, date, afternoon)).toBe('behind');
+  expect(calorieStatus(2001, 2000, date, afternoon)).toBe('near');
+  expect(calorieStatus(2150, 2000, date, afternoon)).toBe('over');
+  expect(calorieStatus(0, 0, date, afternoon)).toBe('');
+});
+it('prompts only for an unlogged meal in its local time window', () => {
+  const now = new Date(2026, 11, 13, 11);
+  expect(dueMealReminder([], new Date(2026, 11, 13, 10, 59))).toBe('');
+  expect(dueMealReminder([{date:'2026-12-12', meal:'Breakfast'}], now)).toBe('Breakfast');
+  expect(dueMealReminder([{date:'2026-12-13', meal:'Breakfast'}], now)).toBe('');
+  expect(dueMealReminder([], new Date(2026, 11, 13, 15))).toBe('Lunch');
 });

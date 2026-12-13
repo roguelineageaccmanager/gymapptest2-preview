@@ -105,6 +105,7 @@ export function sanitizeExercise(e) {
   if(attachment!==undefined)out.attachment=attachment;
   const grip=gripFor(name,e.grip);
   if(grip!==undefined)out.grip=grip;
+  if (typeof e.straps === 'boolean') out.straps = e.straps;
   // Upstream versions mark one-sided moves with sides: 'both'; keep both fields.
   if (e.unilateral === true || e.unilateral === false) out.unilateral = e.unilateral;
   else if (e.sides === 'both') out.unilateral = true;

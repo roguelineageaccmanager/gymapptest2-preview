@@ -1,10 +1,11 @@
 import {packageCanvas,scanPackage} from './package-scan.js';
 import {labelColumns,parseLabel} from '../domain/food-label.js';
 import { libraryFields, mountLibrary } from './food-library.js';
-import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount } from '../domain/food-diary.js';
+import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount, calorieStatus, CALORIE_STATUS_TEXT, dueMealReminder } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons } from './icons.js';
-import { switchSectionTab, animateViewArrival, refresh } from '../core/router.js';
+import { switchSectionTab, animateViewArrival, refresh, go } from '../core/router.js';
+import { state, saveSettings } from '../state.js';
 import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
 import { read, readText, write, listen, previewStorageEventKey } from '../core/store.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
@@ -59,14 +60,16 @@ const rowAmount = row => row.gramsPerServing ? gramText(row.portions * row.grams
 function overview(entries,goals,past,date) {
   const calories = Math.round(total(entries,'kcal'));
   const goal = goals.kcal, fraction = goal ? Math.min(calories/goal,1) : 0, over = goal && calories > goal;
-  return html`<section class="card diet-energy meals-summary${over ? ' over' : ''}${goal ? '' : ' no-energy-goal'}"><header class="card-head"><h2>Daily energy</h2>
+  const status = calorieStatus(calories,goal,date);
+  return html`<section class="card diet-energy meals-summary${goal ? '' : ' no-energy-goal'}" data-calorie-status="${status}"><header class="card-head"><h2>Daily energy</h2>
     ${past || !goal ? '' : html`<button type="button" class="link-btn" data-diet-goals>Edit goal</button>`}</header>
     <div class="energy-total">
       <div class="energy-dial">${goal ? gauge(fraction) : ''}<div class="dial-value">${goal
         ? html`<strong>${kcalText(Math.abs(goal-calories))}</strong><small>kcal ${over ? 'over' : 'left'}</small>`
         : html`<strong>${kcalText(calories)}</strong><small>kcal eaten</small>`}</div></div>
       <div class="energy-summary">
-        ${goal ? html`<b>${kcalText(calories)} eaten</b><small>Goal · ${goal.toLocaleString()} kcal</small>`
+        ${goal ? html`<b>${kcalText(calories)} eaten</b><small>Goal · ${goal.toLocaleString()} kcal</small>
+          ${status ? html`<small class="calorie-status">${CALORIE_STATUS_TEXT[status]}</small>` : ''}`
           : past ? html`<small>No goal that day</small>`
           : html`<button type="button" class="btn btn-primary btn-sm" data-diet-goals>Set calorie goal</button>`}
       </div>
@@ -1050,7 +1053,53 @@ async function saveRecipe(meal,date) {
       if(write(key()+':recipes',[...recipes(),{id:newSessionId(),name,ingredients,yieldGrams,servings,food}]))close(true);
     }}]});
 }
+// A browser can show a local notification while this app is running. Keep a
+// per-account daily receipt so reopening Today or enabling a second tab is quiet.
+export async function setMealReminders(on) {
+  const owner = key();
+  if (on && 'Notification' in window && Notification.permission === 'default') {
+    try { await Notification.requestPermission(); } catch { /* In-app alerts remain available. */ }
+  }
+  if (owner !== key()) return;
+  state.settings.mealReminders = on;
+  saveSettings();
+  checkMealReminder();
+}
+
+function checkMealReminder() {
+  if (!account.user || !account.ready || !state.settings.mealReminders || document.hidden) return;
+  const owner = key(), date = ymd(), storage = owner + ':meal-reminders-shown';
+  const show = async () => {
+    if (owner !== key() || date !== ymd() || !state.settings.mealReminders || document.hidden) return;
+    const meal = dueMealReminder(diary());
+    if (!meal) return;
+    const receipt = read(storage, null);
+    const mealsShown = receipt?.date === date && Array.isArray(receipt.meals) ? receipt.meals : [];
+    if (mealsShown.includes(meal)) return;
+    if (!write(storage, {date, meals:[...mealsShown, meal]})) return;
+    const message = 'What did you eat for ' + meal.toLowerCase() + '?';
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        const registration = await navigator.serviceWorker?.getRegistration();
+        if (owner !== key() || !state.settings.mealReminders) return;
+        if (registration && dueMealReminder(diary()) === meal) {
+          await registration.showNotification('Gym Tracker', {body:message, tag:'gym-meal-' + meal});
+          return;
+        }
+      } catch { /* Show the same message inside the app. */ }
+    }
+    if (owner === key() && state.settings.mealReminders && dueMealReminder(diary()) === meal) {
+      toast(message,{action:{label:'Open Meals', onClick:() => { showDietSection('Overview'); go('diet'); }}});
+    }
+  };
+  if (navigator.locks?.request) void navigator.locks.request(storage, show).catch(() => {});
+  else void show();
+}
+
 export function initDiet() {
+  setInterval(checkMealReminder, 60000);
+  document.addEventListener('visibilitychange', checkMealReminder);
+  listen('gym:account', checkMealReminder);
   const page=$('page-diet');
   on(page,'click','[data-diet-tab]',(_,tab)=>switchSectionTab(tab,()=>{
     section=tab.dataset.dietTab;renderDiet();

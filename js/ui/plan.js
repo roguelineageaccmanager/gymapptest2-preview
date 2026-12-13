@@ -1,5 +1,5 @@
 import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
-import { exactEntry, canAddExercise, chooseLibraryExercise, chooseMovementVersion, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
+import { exactEntry, canAddExercise, configureLibraryExercise, chooseMovementVersion, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
 import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
@@ -47,12 +47,6 @@ let group = 'All';
 let equipment = 'All equipment';
 const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
 
-
-// Surface unfinished exercise setup without adding instructions to the schedule.
-function planAttentionNote() {
-  const attachments = Object.keys(state.workouts).reduce((n, name) => n + missingAttachments(name).length, 0);
-  return attachments ? html`<p class="attn-note" data-key="plan-attn-note"><span class="attn-pop" aria-hidden="true">!</span><span>Choose attachments for ${attachments} ${attachments === 1 ? 'exercise' : 'exercises'}.</span></p>` : '';
-}
 
 // Working sets per muscle group for one week of the schedule; groups at 0 are named.
 function muscleSetsCard() {
@@ -456,22 +450,22 @@ function planPaneBody(pane) {
     ${scheduleWeek()}
     ${account.statusTone === 'error' && account.status ? html`<p class="hint" role="status" data-key="schedule-sync-error">${account.status}</p>` : ''}`;
   const names = Object.keys(state.workouts);
-  return html`${planAttentionNote()}
-    <div class="plan-routines-heading"><h2 class="sr-only" data-key="mine">My workouts</h2>
+  return html`<div class="plan-routines-heading"><h2 class="sr-only" data-key="mine">My workouts</h2>
       <button type="button" class="btn btn-primary btn-block" data-new data-key="new">${icons.plus} New workout</button></div>
     ${names.length ? html`<div class="routine-list plan-workout-list${names.length > 1 ? ' reorderable' : ''}" data-key="routines">${names.map((n, index) => {
       const missing=missingAttachments(n);
       return html`<div class="routine-item" data-key="routine-${n}" data-routine="${n}">${names.length > 1 ? html`<button type="button" class="drag-handle routine-drag" data-drag-workout aria-label="${n}: position ${index + 1}. Drag to reorder or use Alt and arrow up or down." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${icons.grip}</button>` : ''}<button type="button" class="routine" data-edit="${n}">
-        <span class="routine-mark" aria-hidden="true">${workoutBadge(n, state.settings)}</span>
-        <span class="row-main"><b>${n}</b><small>${workoutSummary(state.workouts[n])}</small>${missing.length?html`<small>Choose attachment · ${missing.map(e=>exerciseDisplayName(e.name)).join(', ')}</small>`:''}</span>
-        <span class="routine-days">${DOW.filter((_,i)=>state.schedule[i]===n).map(d=>d.slice(0,3)).join(', ') || 'Not scheduled'}</span>
-        ${missing.length ? html`<span class="attn-pop" aria-hidden="true" title="Pick ${missing.length === 1 ? 'an attachment' : missing.length + ' attachments'}">!</span>` : ''}<span class="chev">${icons.chevron}</span></button>
+        <span class="row-main"><span class="routine-title"><b>${n}</b><span class="routine-mark" aria-hidden="true">${workoutBadge(n, state.settings)}</span></span>
+          <small>${workoutSummary(state.workouts[n])}</small>
+          ${missing.length ? html`<small class="routine-missing">${missing.length} ${missing.length === 1 ? 'attachment needed' : 'attachments needed'}</small>` : ''}</span>
+        <span class="routine-days">${DOW.filter((_,i)=>state.schedule[i]===n).map(d=>d.slice(0,3)).join(', ')}</span>
+        <span class="chev">${icons.chevron}</span></button>
         </div>`;
     })}</div>` : html`<div class="empty-inline" data-key="no-routines"><p>No workouts yet.</p><p class="muted">Create one like Push, Pull, Legs, Upper or Lower.</p></div>`}
     ${muscleSetsCard()}
     <section class="plan-rest" data-key="rest-controls" aria-label="Rest">
       <button type="button" class="routine rest-day-routine" data-edit-rest-day data-key="rest-day"><img src="${restImage()}" alt=""><span class="row-main"><b>Rest day</b></span><span class="chev">${icons.image}</span></button>
-      <button type="button" class="routine rest-alert-option" data-edit-rest-sound data-key="rest-sound"><span class="row-main"><b>Rest alert</b><small>${restSound(state.settings.restSound).name}</small></span><span class="chev">${icons.chevron}</span></button>
+      <button type="button" class="routine rest-alert-option" data-edit-rest-sound data-key="rest-sound"><span class="row-main"><b>Rest alert</b></span><small class="rest-alert-name">${restSound(state.settings.restSound).name}</small><span class="chev">${icons.chevron}</span></button>
     </section>
     <section class="shared-workouts-section" aria-label="Shared workouts" data-key="shared-workouts">
       <h2 class="section-title">Shared workouts</h2>
@@ -554,7 +548,8 @@ function exerciseEditorView(e) {
   const warmup=html`<label class="toggle compact side-toggle warmup-toggle"><input type="checkbox" data-field="warmup" aria-label="Warm-up sets for ${e.name}"${e.warmupSets>0?' checked':''}><span>Warm-up</span></label>`;
   const grip = gripOptions(e.name).length
     ? choiceField({ label: 'Grip', value: gripLabel(e) || GRIPS.default, field: 'grip', context: name }) : '';
-  const attachment=attachmentOptions(e.name).length?choiceField({label:'Attachment',value:needsAttachment(e)&&!e.attachment?'Choose…':attachmentLabel(e)||ATTACHMENTS.none,field:'attachment',context:e.name,attention:needsAttachment(e)?'Pick the one you use':''}):'';
+  const hasStraps = attachmentOptions(e.name).includes('liftingstraps');
+  const attachment=attachmentOptions(e.name).some(id => !['none','liftingstraps'].includes(id))?choiceField({label:'Attachment',value:needsAttachment(e)&&!e.attachment?'Choose…':attachmentLabel(e)||ATTACHMENTS.none,field:'attachment',context:e.name,attention:needsAttachment(e)?'Pick the one you use':''}):'';
   const equipment = entry ? choiceField({ label: 'Equipment', value: equipmentLabel(entry.equipment, movementFor(e.name)), field: 'exercise-equipment', context: name }) : '';
   const setupFields = [equipment, attachment, grip];
   const muscles = catalogueRegionLabels(e).join(' · ');
@@ -584,6 +579,7 @@ function exerciseEditorView(e) {
     <h2 class="plan-setup-title">Setup</h2>
     <div class="exercise-setup">${setupFields}</div>
     <div class="exercise-options">${sideChoice ? executionControl(e) : ''}${warmup}</div>
+    ${hasStraps ? html`<label class="toggle setup-straps"><input type="checkbox" data-field="straps" ${e.straps || e.attachment === 'liftingstraps' ? 'checked' : ''}><span>Use lifting straps</span></label>` : ''}
     ${e.warmupSets > 0 ? html`<div class="warmup-count field compact"><span>Warm-up sets${e.unilateral ? ' / side' : ''}</span><div class="stepper"><button type="button" data-warmup-count="-1" aria-label="Fewer warm-up sets for ${e.name}">${icons.minus}</button><output>${e.unilateral ? e.warmupSets / 2 : e.warmupSets}</output><button type="button" data-warmup-count="1" aria-label="More warm-up sets for ${e.name}">${icons.plus}</button></div></div>` : ''}
     ${planExtras(e)}
     <label class="field compact plan-exercise-note"><span>Exercise note</span><input class="input input-note" data-field="note" value="${e.note}" maxlength="200" placeholder="Seat height, grip…"></label>
@@ -679,18 +675,16 @@ function editorView() {
   return html`
     <header class="top editor-top plan-routine-top" data-view="editor-${name}"><button type="button" class="icon-btn" data-routine-back aria-label="Back">${icons.back}</button>
       <div class="grow"><h1 class="h1-sm">${name}</h1></div>
+      <input class="input routine-badge-input" aria-label="Workout badge" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}">
     </header>
-    ${list.some(needsAttachment) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Exercises marked <b>!</b> need an attachment. Open one and pick it under Attachment.</span></p>` : ''}
+    <div class="plan-routine-actions" aria-label="Workout actions">
+      <button type="button" class="icon-btn" data-rename data-key="rename" aria-label="Rename workout">${icons.edit}</button>
+      <button type="button" class="icon-btn" data-duplicate data-key="duplicate" aria-label="Duplicate workout">${icons.copy}</button>
+      <button type="button" class="icon-btn danger" data-delete data-key="delete" aria-label="Delete workout">${icons.trash}</button>
+    </div>
+    ${list.some(needsAttachment) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Pick an attachment for the marked exercises.</span></p>` : ''}
     ${list.length ? html`<div class="plan-exercise-list-head" data-key="jump-add"><h2>${list.length} ${list.length === 1 ? 'exercise' : 'exercises'}</h2><button type="button" class="link-btn jump-add" aria-label="Add exercises" data-jump-exercises>${icons.plus} Add</button></div><ol class="ex-edit-list" data-surface="group" data-key="ex-list">${(links => list.map((e, i) => exerciseRow(e, i, links[i])))(supersetLinks(list))}</ol>`
       : html`<div class="empty-inline" data-key="ex-empty"><p>Start with one exercise.</p><p class="muted">Search the library below.</p></div>`}
-    <section class="workout-badge-editor plan-routine-tools" data-key="workout-badge">
-      <label class="field"><span>Badge</span><input class="input" aria-label="Workout badge" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}"></label>
-      <div class="plan-routine-actions">
-        <button type="button" class="icon-btn" data-rename data-key="rename" aria-label="Rename workout">${icons.edit}</button>
-        <button type="button" class="icon-btn" data-duplicate data-key="duplicate" aria-label="Duplicate workout">${icons.copy}</button>
-        <button type="button" class="icon-btn danger" data-delete data-key="delete" aria-label="Delete workout">${icons.trash}</button>
-      </div>
-    </section>
     <section class="card add-ex exercise-library" data-key="add-ex">
       <header class="exercise-library-head"><h2>Exercise library</h2></header>
       <div class="exercise-library-controls">
@@ -1241,7 +1235,7 @@ export function initPlan() {
       const field=button.dataset.choice;
       let result;
       if(field==='attachment'){
-        const value=await chooseOption({trigger:button,title:'Attachment',selected:ex.attachment||'none',options:attachmentOptions(ex.name).map(value=>({value,label:ATTACHMENTS[value],description:attachmentHint(ex,value)}))});
+        const value=await chooseOption({trigger:button,title:'Attachment',selected:ex.attachment === 'liftingstraps' ? 'none' : ex.attachment || 'none',options:attachmentOptions(ex.name).filter(id => id !== 'liftingstraps').map(value=>({value,label:ATTACHMENTS[value],description:attachmentHint(ex,value)}))});
         if(!value)return;
         const family = exerciseFamily(ex.name);
         // One-hand attachments (D-handle, cuffs, cable strap) mean the one-arm version;
@@ -1266,7 +1260,10 @@ export function initPlan() {
           }
         }
         }
-        if (!result.error) result.exercise.attachment = attachmentFor(result.exercise.name, value);
+        if (!result.error) {
+          result.exercise.attachment = attachmentFor(result.exercise.name, value);
+          if (ex.attachment === 'liftingstraps') result.exercise.straps = true;
+        }
       }else if(field==='grip'){
         const value=await chooseOption({trigger:button,title:'Grip',subtitle:'Pick the handle position you used on this machine or bar.',selected:ex.grip||'default',options:gripOptions(ex.name).map(value=>({value,label:GRIPS[value]}))});
         if(!value)return;
@@ -1417,6 +1414,14 @@ export function initPlan() {
     toast(exerciseDisplayName(name) + ' added.');
   };
 
+  on(page, 'change', '[data-field="straps"]', (_, input) => {
+    const exercise = list()?.find(entry => entry.name === input.closest('[data-ex]').dataset.ex);
+    if (!exercise) return;
+    exercise.straps = input.checked;
+    if (exercise.attachment === 'liftingstraps') delete exercise.attachment;
+    savePlan();
+    renderPlan();
+  });
   on(page, 'click', '[data-exercise-guide]', async (_,button) => {
     const guideName = button.dataset.exerciseGuide;
     const selectedRow = button.closest('[data-ex]');
@@ -1426,14 +1431,16 @@ export function initPlan() {
     if (!item) { await openExerciseGuide({exerciseId:guideName, trigger:button, setup}); return; }
     const routine = editing, owner = account.user?.id || null, filter = searchExerciseGuide('',{group,equipment});
     const enabled = new Set(filter.map(guideCatalogEntry));
-    const allowed = entry => enabled.has(entry) && !variantAlreadyIn(list() || [],entry);
+    const allowed = entry => enabled.has(guideCatalogEntry(entry.name)) && !variantAlreadyIn(list() || [],entry);
     await openExerciseGuide({
       exerciseId:item.name, trigger:button, allowed,
-      onSelect(id) {
+      async onSelect(id, previewAttachment) {
         const entry = guideCatalogEntry(id);
         if (editing !== routine || (account.user?.id || null) !== owner || !allowed(entry)) return;
-        const attachment = sameExercise(entry.name,item.name) && item.attachment && acceptsGuideAttachment(entry,item.attachment) ? item.attachment : null;
-        add(attachment ? { ...entry, attachment } : entry);
+        const requested = previewAttachment || (sameExercise(entry.name,item.name) ? item.attachment : null);
+        const attachment = requested && acceptsGuideAttachment(entry,requested) ? requested : null;
+        const choice = await configureLibraryExercise(button, {...exactEntry(entry), attachment}, allowed);
+        if (choice && button.isConnected && editing === routine && (account.user?.id || null) === owner && allowed(choice)) add(choice);
       },
     });
   });
@@ -1447,7 +1454,7 @@ export function initPlan() {
     const base = movementFor(result.name);
     const item = more ? {...result, exact: false, attachment: undefined, movement: {...base, variants: base.variants.filter(entry =>
       entry.name !== result.name && (equipment === 'All equipment' || entry.equipment === equipment))}} : result;
-    const selected = await chooseLibraryExercise(button, item, allowed);
+    const selected = await configureLibraryExercise(button, item, allowed);
     if (!selected || editing !== routine || (account.user?.id || null) !== owner || !button.isConnected) return;
     if (allowed(selected)) add(selected);
   });

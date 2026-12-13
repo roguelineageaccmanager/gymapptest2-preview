@@ -586,10 +586,11 @@ test('the clear Plan editor keeps thumbnails, edit targets and reorder handles a
       const [guide,edit,drag]=[...row.querySelectorAll('button')].map(button=>button.getBoundingClientRect());
       const style=getComputedStyle(row);
       return guide.width>=44 && drag.width>=44 && guide.right<=edit.left && edit.right<=drag.left &&
-        drag.right<=innerWidth && row.scrollWidth<=row.clientWidth && style.outlineStyle==='none';
+        drag.right<=innerWidth && row.scrollWidth<=row.clientWidth && style.outlineStyle==='solid';
     }))).toBe(true);
   }
-  for(const selector of ['.ex-edit-list','.plan-summary-row','[data-drag]']) {
+  await expect(rows.first()).not.toHaveCSS('background-color',clear);
+  for(const selector of ['.ex-edit-list','[data-drag]']) {
     const element = page.locator(selector).first();
     await expect(element).toHaveCSS('background-image','none');
     await expect(element).toHaveCSS('background-color',clear);
@@ -599,4 +600,16 @@ test('the clear Plan editor keeps thumbnails, edit targets and reorder handles a
   await expect(rows.last().locator('[data-ex-position]')).toHaveText('2.');
   await rows.first().locator('[data-open-exercise]').click();
   await expect(page.locator('.plan-exercise-detail')).toBeVisible();
+});
+
+test('Plan uses the setup confirmation before adding a lift to the routine', async ({page}) => {
+  await schedulePage(page);
+  await page.getByRole('tab',{name:'My workouts'}).click();
+  await page.locator('[data-edit="Upper"]').click();
+  await expect(page.locator('.plan-routine-top').getByLabel('Workout badge')).toBeVisible();
+  await expect(page.locator('.plan-routine-actions').getByRole('button',{name:'Duplicate workout'})).toBeVisible();
+  await page.locator('#exSearch').fill('Plank');
+  await page.locator('[data-add="Plank"]').click();
+  await page.getByRole('button',{name:'Confirm exercise'}).click();
+  await expect(page.locator('.plan-summary-row[data-ex="Plank"]')).toBeVisible();
 });

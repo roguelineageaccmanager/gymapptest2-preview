@@ -78,31 +78,19 @@ export async function removeFriendship(id) {
 
 /** Friends' summaries plus your own row, for the leaderboard. */
 export async function loadLeaderboard(friends) {
+  const owner = account.user?.id;
+  if (!owner) return fail(new Error('Sign in to see the leaderboard.'));
+  const ids = [owner, ...friends.map(friend => friend.userId)];
+  const members = new Set(ids);
   const r = await supabase.rpc('friend_summaries');
-  if (!r.error) {
-    const rows=new Map((r.data || []).map(row=>[row.user_id,row]));
-    let cursor=null;
-    for(;;){
-      const page=await supabase.rpc('global_rank_board',{after_id:cursor});
-      if(page.error){
-        if(isMissingSchema(page.error))break;
-        return fail(page.error);
-      }
-      for(const row of page.data || []){
-        if(!rows.has(row.user_id))rows.set(row.user_id,{...row,globalOnly:true});
-      }
-      if(!page.data || page.data.length<200)break;
-      cursor=page.data.at(-1).user_id;
-    }
-    return ok([...rows.values()]);
-  }
+  if (account.user?.id !== owner) return fail(new Error('The account changed.'));
+  if (!r.error) return ok((r.data || []).filter(row => members.has(row.user_id) && row.workouts_count != null));
   if (!isMissingSchema(r.error)) return fail(r.error);
-  // Older database: read the tables directly (no weights).
-  const ids = [account.user.id, ...friends.map((f) => f.userId)];
   const stats = await supabase.from('leaderboard_stats').select('user_id,workouts_count,volume_kg_reps').in('user_id', ids);
   if (stats.error) return fail(stats.error);
-  const names = new Map([[account.user.id, account.profile?.username || 'you'], ...friends.map((f) => [f.userId, f.username])]);
-  return ok(ids.map((id) => ({ user_id: id, username: names.get(id), ...((stats.data || []).find((s) => s.user_id === id) || {}) })));
+  if (account.user?.id !== owner) return fail(new Error('The account changed.'));
+  const names = new Map([[owner, account.profile?.username || 'you'], ...friends.map(friend => [friend.userId, friend.username])]);
+  return ok((stats.data || []).filter(row => members.has(row.user_id)).map(row => ({...row, username:names.get(row.user_id)})));
 }
 
 export async function publishStats(stats) {

@@ -1,3 +1,5 @@
+import { ymd } from '../core/dates.js';
+
 export const macroKeys = ['kcal', 'protein', 'carbs', 'fat'];
 const mealNames = ['Breakfast','Lunch','Dinner','Snacks'];
 
@@ -168,4 +170,35 @@ export function recordGoalChange(history, previous, next, today) {
   if (!Object.keys(out).some(day => day < today)) out['0000-00-00'] = previous || {};
   out[today] = next;
   return out;
+}
+
+// These are display checkpoints for a user's own target. Small differences
+// around the target remain in range even when viewing a finished day.
+export function calorieStatus(kcal, goal, date, now = new Date()) {
+  if (!(goal > 0) || !Number.isFinite(kcal)) return '';
+  const tolerance = Math.max(75, goal * .05);
+  if (kcal > goal + tolerance) return 'over';
+  if (kcal >= goal * .9) return 'near';
+  const minute = now.getHours() * 60 + now.getMinutes();
+  const checkpoints = [[0,0],[660,.25],[900,.55],[1200,.85],[1320,1]];
+  let expected = 1;
+  if (date === ymd(now) && minute < 1320) {
+    const next = checkpoints.findIndex(([time]) => minute < time);
+    const [start, before] = checkpoints[next - 1], [end, after] = checkpoints[next];
+    expected = before + (after - before) * (minute - start) / (end - start);
+  }
+  return (date < ymd(now) || minute >= 660) && kcal < goal * expected - tolerance ? 'behind' : '';
+}
+
+export const CALORIE_STATUS_TEXT = {
+  over:'Above goal range', near:'Near calorie goal', behind:'Below expected progress',
+};
+
+const mealWindows = [[11,14,'Breakfast'], [14,18,'Lunch'], [20,23,'Dinner']];
+export function dueMealReminder(entries, now = new Date()) {
+  const hour = now.getHours();
+  const window = mealWindows.find(([start,end]) => hour >= start && hour < end);
+  if (!window) return '';
+  const meal = window[2];
+  return entries.some(row => row.date === ymd(now) && row.meal === meal) ? '' : meal;
 }

@@ -101,6 +101,7 @@ test('confirmed registration, empty start, one set and reload',async ({page})=>{
   await page.locator('[data-empty]').click();
   await page.locator('#quickExerciseSearch').fill('Plank');
   await page.locator('[data-quick-pick]').first().click();
+  await page.getByRole('button',{name:'Confirm exercise'}).click();
   await page.locator('.work-sets .r').first().fill('30');
   await page.locator('.work-sets .d').first().check();
   await page.locator('#sessionMain').click();
@@ -496,7 +497,8 @@ test('new quick exercise can skip automatic warm-up and save the two sides once'
   await page.locator('[data-empty]').click();
   await page.locator('#quickExerciseSearch').fill('Flat Dumbbell Bench Press');
   await page.locator('[data-quick-pick]').first().click();
-  await page.getByRole('option',{name:'Both arms'}).click();
+  await page.getByRole('button',{name:/Flat Dumbbell Bench Press.*Both arms/i}).click();
+  await page.getByRole('button',{name:'Confirm exercise'}).click();
   await expect(page.locator('.work-sets .r').first()).toBeDisabled();
   await page.locator('[data-skip-warmup]').click();
   const rows=page.locator('.work-sets tbody tr');
@@ -707,4 +709,77 @@ for (const clearBackgrounds of [true,false]) test('current set follows taps, ski
   await expect(card.locator('.ex-count .icon')).toBeHidden();
   await expect(rows.last()).toHaveAttribute('aria-current','step');
   expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).toBe(before);
+});
+
+test('single-arm pulldown preview follows its attachment and keeps straps separate', async ({page}) => {
+  await page.setViewportSize({width:320,height:680});
+  await enter(page);
+  await page.locator('[data-empty]').click();
+  await page.locator('#quickExerciseSearch').fill('Lat Pulldown');
+  await page.locator('[data-quick-pick]').first().click();
+  await page.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
+  const setup = page.locator('.exercise-setup-sheet');
+  await setup.getByRole('radio',{name:'D-handle',exact:true}).check();
+  await expect(setup.locator('[data-setup-picture] img')).toHaveAttribute('src', /pulldown-one--handle-t\.webp/);
+  await setup.getByLabel('Use lifting straps').check();
+  await setup.getByRole('button',{name:'Back',exact:true}).click();
+  await expect(setup.getByRole('heading',{name:'Choose a variant'})).toBeVisible();
+  await setup.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
+  await expect(setup.getByRole('radio',{name:'D-handle',exact:true})).toBeChecked();
+  await expect(setup.getByLabel('Use lifting straps')).toBeChecked();
+  await setup.getByRole('button',{name:'Confirm exercise'}).click();
+  const guide = page.locator('#session [data-exercise-guide]').first();
+  await expect(guide.locator('img')).toHaveAttribute('src', /pulldown-one--handle-t\.webp/);
+  await expect(page.locator('#session .ex-card')).toHaveCount(1);
+  const skip = page.locator('[data-skip-warmup]');
+  if (await skip.isVisible()) await skip.click();
+  const work = page.locator('#session .work-sets tbody tr').first();
+  await work.locator('.w').fill('15');
+  await work.locator('.r').fill('8');
+  await work.locator('.d').check();
+  await page.locator('#sessionMain').click();
+  await page.getByRole('button',{name:'Save workout',exact:true}).click();
+  await expect(page.locator('#session')).toBeHidden();
+  const logged = await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    return Object.values(state.logs).flat().at(-1)?.exercises[0];
+  });
+  expect(logged).toMatchObject({name:'Single-Arm Lat Pulldown',attachment:'handle',straps:true});
+});
+
+test('breakfast reminder appears once when no breakfast has been logged', async ({page}) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 13, 11, 15));
+  await enter(page);
+  await page.evaluate(async () => {
+    Object.defineProperty(Notification,'permission',{configurable:true,value:'denied'});
+    const {setMealReminders} = await import('/js/ui/diet.js');
+    void setMealReminders(true);
+  });
+  await expect(page.getByText('What did you eat for breakfast?')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#page-today')).toBeVisible();
+  await expect(page.getByText('What did you eat for breakfast?')).toHaveCount(0);
+});
+
+test('sign-in keeps weight sharing off until the privacy toggle is used', async ({page}) => {
+  const writes = [];
+  await page.context().route('**/rest/v1/profiles?*', route => {
+    if (route.request().method() === 'PATCH') {
+      writes.push(route.request().postDataJSON());
+      return route.fulfill({json:[]});
+    }
+    return route.fulfill({json:[{id:uid,username:'fixture',public_profile:false,share_weight:false,share_scores:false,share_latest_weight:false}]});
+  });
+  await enter(page);
+  await page.evaluate(async () => { await (await import('/js/cloud/sync.js')).syncAll(); });
+  expect(writes).toEqual([]);
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.getByRole('button',{name:/^Privacy & notifications/}).click();
+  await expect(page.getByLabel('Public profile')).not.toBeChecked();
+  await expect(page.getByLabel('Join friends leaderboard')).not.toBeChecked();
+  const weight = page.getByLabel('Share latest weigh-in');
+  await expect(weight).not.toBeChecked();
+  await weight.check();
+  await expect.poll(() => writes).toEqual([{share_latest_weight:true}]);
+  await expect(weight).toBeChecked();
 });

@@ -79,6 +79,7 @@ function cleanSet(s, name) {
   if (typeof s.note === 'string') row.note = cut(s.note,240);
   if (s.setup && typeof s.setup.attachment === 'string' && typeof s.setup.unilateral === 'boolean') {
     row.setup = {attachment:cut(s.setup.attachment,32), unilateral:s.setup.unilateral};
+    if (typeof s.setup.straps === 'boolean') row.setup.straps = s.setup.straps;
     if (['L','R'].includes(s.setup.side)) row.setup.side = s.setup.side;
     if (s.setup.grip === 'default' || gripFor(name, s.setup.grip)) row.setup.grip = s.setup.grip;
   }
@@ -128,6 +129,7 @@ function cleanExercise(e) {
   if (attachment !== undefined) out.attachment = attachment;
   const grip = gripFor(e.name, e.grip);
   if (grip !== undefined) out.grip = grip;
+  if (typeof e.straps === 'boolean') out.straps = e.straps;
   if (typeof e.unilateral === 'boolean' || e.sides === 'both') out.unilateral = sideRows;
   if (Array.isArray(e.warmups)) out.warmups = cleanRows(e.warmups.slice(0,12));
   return out;

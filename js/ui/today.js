@@ -19,6 +19,7 @@ import { listen, emit } from '../core/store.js';
 import { addTodayWater, todayFuel, showDietSection, eveningReminder, setEveningReminder, syncEveningReminder } from './diet.js';
 import { rotationOn } from './rotation.js';
 import { dayUnset, missingAttachments } from './plan-attention.js';
+import { calorieStatus, CALORIE_STATUS_TEXT } from '../domain/food-diary.js';
 import { freestyleOn } from '../domain/week-plan.js';
 import { lastPerformance, missingPick, plannedOn, yesterdayChoice } from '../domain/workout-launch.js';
 import { openSheet } from './sheet.js';
@@ -299,9 +300,10 @@ function fuel() {
   const f = todayFuel();
   const meter = (section, label, value, goal, unit) => {
     const pct = goal ? Math.min(100, Math.round(value / goal * 100)) : 0;
-    return html`<div class="fuel-item">
+    const status = section === 'Overview' ? calorieStatus(value, goal, ymd()) : '';
+    return html`<div class="fuel-item" data-calorie-status="${status}">
       <label class="fuel-label" for="todayFuel${section}">${label}</label>
-      <button type="button" class="fuel-open" id="todayFuel${section}" data-fuel="${section}" aria-label="${label}: ${value.toLocaleString()} ${goal ? 'of ' + goal.toLocaleString() + ' ' : ''}${unit}. Open ${section}">
+      <button type="button" class="fuel-open" id="todayFuel${section}" data-fuel="${section}" aria-label="${label}: ${value.toLocaleString()} ${goal ? 'of ' + goal.toLocaleString() + ' ' : ''}${unit}.${status ? ' ' + CALORIE_STATUS_TEXT[status] + '.' : ''} Open ${section}">
       <span class="fuel-value"><b>${value.toLocaleString()}</b>${goal ? html`<small> / ${goal.toLocaleString()} ${unit}</small>` : html`<small> ${unit}</small>`}</span>
       <progress max="100" value="${pct}" aria-hidden="true"></progress></button>
       ${section === 'Water' && f.tracksWater ? html`<button type="button" class="link-btn" data-today-water>+250 ml</button>` : ''}</div>`;

@@ -135,7 +135,7 @@ The app has **no build step**. Edit a file, reload, done. npm is only needed for
   - stats you choose to share: strength rank, number of workouts and training time (the database computes these from your synced history, so they update after every synced workout and show when you trained and for how long), your streak, and how many routines and exercises your plan has;
   - routines you choose to share;
   - the name and date of your next scheduled workout, without your full plan or history;
-  - your latest weigh-in, shared with accepted friends by default. They never see your weigh-in history.
+  - your latest weigh-in when you enable sharing in Settings. Accepted friends can see that entry. Your weigh-in history stays private.
 - **Legacy Gym dates** (retained for older clients; absent from current screens) are visible only to your friends, or only to the friends you pick. A date can be cancelled but not changed, so a reply always refers to the time and place it was given for. If someone is a friend of your friend but not yours, they appear only as a number ("+2"), never by name.
 - **Ending things:** you can decline or cancel requests, remove friends and block people. A removed or blocked person immediately loses access, and their replies to your gym dates (and yours to theirs) are removed; a blocked person can't find you or send requests again. Username searches are limited to 30 an hour, and friend requests to 20 a day. A blocked person gets no error message: their requests just never arrive (they could still notice that nothing happens).
 - **Age:** creating an account requires confirming you are 14 or older, or that a parent or guardian agreed.

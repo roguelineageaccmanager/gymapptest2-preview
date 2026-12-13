@@ -1,7 +1,7 @@
 import { showExerciseGuide } from './guide-library.js';
 import { formChoice } from './choice.js';
 import { updateAlertsOn, setUpdateAlerts, updateAlertsSupport } from '../update-push.js';
-import { foodBackupControls, bindFoodBackup } from './diet.js';
+import { foodBackupControls, bindFoodBackup, setMealReminders } from './diet.js';
 // Settings: account, privacy, training options, rest-day image, backup, about.
 import { $, html, raw, render, on, toast, toastLater, busyAttr } from '../core/dom.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
@@ -17,7 +17,7 @@ import { sessionKey, exerciseNames } from '../domain/logs.js';
 import { cloudConfigured } from '../cloud/client.js';
 import {
   account, signIn, signUp, resendConfirmation, resetPassword, verifyRecoveryCode, updatePassword, signOut, changeUsername, changeDisplayName, changeEmail,
-  deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData, setPublicProfile,
+  deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData, setPublicProfile, setScoreSharing, setShareWeight,
 } from '../cloud/sync.js';
 import { shareTheme } from '../cloud/themes.js';
 import { APPEARANCE_CHOICES, THEME_SETS, cleanAppearance, cleanThemePresets } from '../domain/appearance.js';
@@ -451,7 +451,13 @@ function settingsSectionBody(section) {
   if (section === 'backup') return html`${backupCard()}${foodBackupControls()}`;
   if (section === 'privacy') return html`<section class="card settings-privacy" data-key="privacy-options">
     <div><label class="toggle"><input type="checkbox" data-public-profile${account.profile?.public_profile !== false ? raw(' checked') : ''}><span>Public profile</span></label>
-      <p class="muted small">${account.profile?.public_profile !== false ? 'Signed-in members can see shared stats, workouts, calendar, recent meals and your latest shared weight.' : 'Accepted friends can still see shared stats, workouts, calendar, recent meals and your latest shared weight.'}</p></div>
+      <p class="muted small">${account.profile?.public_profile !== false ? 'Signed-in members can find your profile.' : 'Only accepted friends can find and open your profile. You can still invite others.'}</p></div>
+    <div><label class="toggle"><input type="checkbox" data-score-sharing${account.profile?.share_scores === true ? raw(' checked') : ''}><span>Join friends leaderboard</span></label>
+      <p class="muted small">Accepted friends can see your rank and published workout totals.</p></div>
+    <div><label class="toggle"><input type="checkbox" data-share-weight${account.profile?.share_latest_weight === true ? raw(' checked') : ''}><span>Share latest weigh-in</span></label>
+      <p class="muted small">Shares one weigh-in with accepted friends.</p></div>
+    <div><label class="toggle"><input type="checkbox" data-meal-reminders${state.settings.mealReminders === true ? raw(' checked') : ''}><span>Meal reminders</span></label>
+      <p class="muted small">Remind me about unlogged meals while the app is open.</p></div>
     <div><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>Notifications</span></label>
       <p class="muted small">${updateAlertsSupport().supported ? 'New versions of the app, and when friends plan to train.' : updateAlertsSupport().hint}</p></div>
   </section>`;
@@ -722,6 +728,11 @@ export function initSettings() {
     if (problem) { input.checked = !on; toast(problem, { tone: 'error' }); return; }
     toast(on ? 'Notifications are on.' : 'Notifications are off.');
   });
+  on(page, 'change', '[data-meal-reminders]', async (_, input) => {
+    input.disabled = true;
+    try { await setMealReminders(input.checked); }
+    finally { input.disabled = false; }
+  });
   on(page, 'change', '[data-public-profile]', async (event, input) => {
     const on = input.checked;
     input.disabled = true;
@@ -729,6 +740,16 @@ export function initSettings() {
     input.disabled = false;
     if (problem) { input.checked = !on; toast(problem, { tone: 'error' }); return; }
     toast(on ? 'Your profile is public.' : 'Only friends can see your profile now.');
+  });
+  on(page, 'change', '[data-score-sharing], [data-share-weight]', async (_, input) => {
+    const on = input.checked;
+    input.disabled = true;
+    const save = input.hasAttribute('data-score-sharing') ? setScoreSharing : setShareWeight;
+    const problem = await save(on);
+    input.disabled = false;
+    if (problem) { input.checked = !on; toast(problem, {tone:'error'}); return; }
+    renderSettings();
+    toast('Privacy setting saved.');
   });
   on(page, 'click', '[data-owner-tools]', () => { void openOwnerTools(); });
   on(page, 'click', '[data-account-settings]', openAccountSettings);

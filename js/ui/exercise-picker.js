@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { icons } from './icons.js';
-import { GRIPS, ATTACHMENTS, attachmentFor, setupShortcut } from '../domain/attachments.js';
+import { GRIPS, ATTACHMENTS, attachmentArms, attachmentFor, attachmentOptions, gripFor, gripOptions, needsAttachment, setupShortcut } from '../domain/attachments.js';
 import { exerciseId, exerciseDisplayName, exerciseName } from '../domain/exercises.js';
 import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-families.js';
 import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
@@ -8,10 +8,10 @@ import { defaultTarget, isTimedCardioExercise } from '../domain/measurement.js';
 import { DEFAULT_REST, DEFAULT_SETS } from '../domain/plan.js';
 import { CATALOG, catalogueRegionLabels } from '../domain/catalog.js';
 import { POPULAR_EXERCISES } from '../domain/exercise-aliases.js';
-import { html, render } from '../core/dom.js';
+import { html, on, render } from '../core/dom.js';
 import { chooseOption } from './choice.js';
 import { openSheet } from './sheet.js';
-import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
+import { exerciseGuideButton, openExerciseGuide, setupArtwork } from './exercise-guide.js';
 import { guideCatalogEntry, isSelectableGuideExercise } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, guideAttachmentQuery, normalizeGuideQuery, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 
@@ -22,9 +22,12 @@ export const libraryEntry = name => entries.get(exerciseId(name));
 export function defaultExerciseSetup(entry) {
   const shortcut = setupShortcut(entry.name);
   const {name, cat, unilateral, defaultSets = DEFAULT_SETS} = entry;
-  const attachment = attachmentFor(shortcut?.name || name, entry.attachment ?? shortcut?.attachment ?? entry.defaultAttachment);
+  const storedName = shortcut?.name || name;
+  const attachment = attachmentFor(storedName, entry.attachment ?? shortcut?.attachment ?? entry.defaultAttachment);
+  const grip = gripFor(storedName, entry.grip ?? shortcut?.grip);
   return {
-    name, cat, ...shortcut, ...(attachment ? {attachment} : {}), sets: unilateral ? defaultSets * 2 : defaultSets,
+    name:storedName, cat, ...(attachment ? {attachment} : {}), ...(grip ? {grip} : {}),
+    ...(typeof entry.straps === 'boolean' ? {straps:entry.straps} : {}), sets: unilateral ? defaultSets * 2 : defaultSets,
     target: entry.defaultTarget ?? defaultTarget(name), rest: isTimedCardioExercise(name) ? 0 : DEFAULT_REST,
     note: '', ...(unilateral ? {unilateral: true, sides: 'both'} : {}),
   };
@@ -99,6 +102,119 @@ export async function chooseLibraryExercise(trigger, item, allowed = canAddExerc
   return chooseSides(trigger, entry, entry, allowed);
 }
 
+// Keep version, cable hardware and grip aid independent. Nothing is written
+// until the workout owner confirms a still-available catalogue entry.
+export function configureLibraryExercise(trigger, item, allowed = canAddExercise) {
+  if (!trigger.isConnected || trigger.closest('[inert]')) return null;
+  const base = item.exact ? [item] : movementVersions({...item.movement, variants:item.movement.variants.filter(allowed)});
+  const versions = [...new Map(base.flatMap(version => {
+    const family = exerciseFamily(version.name);
+    const related = item.exact && item.unilateral ? [] : family?.variants || [];
+    return [version, ...related];
+  }).filter(allowed).map(entry => [entry.name, entry])).values()];
+  if (!versions.length) return null;
+  let entry = versions.find(version => version.name === item.name) || versions[0];
+  const options = () => attachmentOptions(setupShortcut(entry.name)?.name || entry.name);
+  const handleOptions = () => options().filter(id => {
+    if (id === 'none' || id === 'liftingstraps') return false;
+    const arms = attachmentArms(entry.name, id);
+    const family = exerciseFamily(entry.name);
+    return !arms || !(family?.variants.length > 1) || (arms === 'one') === Boolean(entry.unilateral);
+  });
+  const grips = () => gripOptions(setupShortcut(entry.name)?.name || entry.name);
+  const allowsStraps = () => options().includes('liftingstraps');
+  const drafts = new Map();
+  let attachment, grip, straps, expandedAttachments = false, settingUp = versions.length === 1;
+  function select(version, startingAttachment) {
+    entry = version;
+    expandedAttachments = false;
+    const draft = drafts.get(version.name);
+    if (draft) { ({attachment, grip, straps} = draft); return; }
+    const defaults = defaultExerciseSetup({...version, attachment:startingAttachment || version.attachment});
+    attachment = handleOptions().includes(defaults.attachment) ? defaults.attachment : '';
+    grip = defaults.grip || 'default';
+    straps = defaults.attachment === 'liftingstraps' || defaults.straps === true;
+  }
+  select(entry, item.attachment);
+  const preview = (value, attachment) =>
+    setupArtwork('exercise', value.name, attachment);
+  const versionBody = () => html`<div class="setup-variants" aria-label="Exercise variants">${versions.map((value, i) => {
+    const family = exerciseFamily(value.name);
+    return html`<button type="button" class="setup-variant" data-setup-version="${i}">${preview(value)}
+      <span><b>${exerciseDisplayName(value.name)}</b><small>${[equipmentLabel(value.equipment), family && sideLabel(value, family)].filter(Boolean).join(' · ')}</small></span>${icons.chevron}</button>`;
+  })}</div>`;
+  function setupBody() {
+    const handles = handleOptions();
+    const visible = expandedAttachments || !handles.length ? handles : handles.slice(0, 3);
+    if (!expandedAttachments && attachment && !visible.includes(attachment)) visible[2] = attachment;
+    return html`<div class="setup-preview" data-setup-picture>${preview(entry, attachment)}</div>
+    ${handles.length ? html`<fieldset class="setup-attachments"><legend>Attachment</legend><div class="setup-attachment-grid">
+      ${visible.map(id => html`<label class="setup-attachment"><input type="radio" name="setup-attachment" value="${id}" ${id === attachment ? 'checked' : ''}>
+        ${setupArtwork('attachment', id)}<span>${ATTACHMENTS[id]}</span></label>`)}</div>
+      ${handles.length > 3 ? html`<button type="button" class="link-btn setup-more" data-setup-more aria-expanded="${expandedAttachments}">${expandedAttachments ? 'Show fewer attachments' : 'More attachments'}</button>` : ''}</fieldset>` : ''}
+    ${grips().length ? html`<label class="field"><span>Grip</span><select name="setup-grip" class="input">${['default', ...grips().filter(id => id !== 'default')].map(id =>
+      html`<option value="${id}" ${id === grip ? 'selected' : ''}>${GRIPS[id]}</option>`)}</select></label>` : ''}
+    ${allowsStraps() ? html`<label class="toggle setup-straps"><input type="checkbox" name="setup-straps" ${straps ? 'checked' : ''}><span>Use lifting straps</span></label>` : ''}`;
+  }
+  const picked = () => ({...entry, ...(handleOptions().length ? {attachment} : {}),
+    grip, ...(allowsStraps() ? {straps} : {})});
+  trigger.focus({preventScroll:true});
+  return openSheet({
+    title:settingUp ? exerciseDisplayName(entry.name) : 'Choose a variant',
+    className:'exercise-setup-sheet', settleHistory:true,
+    body:html`<div data-setup-content>${settingUp ? setupBody() : versionBody()}</div>`,
+    actions:[{label:versions.length > 1 ? 'Back' : 'Cancel', tone:'ghost', onClick(close, sheet) {
+      if (!settingUp || versions.length === 1) close();
+      else sheet.dispatchEvent(new Event('setup-back'));
+    }}, {label:'Confirm exercise', tone:'primary', onClick(close) {
+      const value = picked();
+      if (settingUp && allowed(value) && !needsAttachment(defaultExerciseSetup(value))) close(value);
+    }}],
+    onMount(sheet) {
+      const content = sheet.querySelector('[data-setup-content]');
+      const title = sheet.querySelector('.sheet-head h2');
+      const confirm = sheet.querySelector('[data-sheet-action="1"]');
+      const back = sheet.querySelector('[data-sheet-action="0"]');
+      function actions() {
+        confirm.hidden = !settingUp;
+        confirm.disabled = needsAttachment(defaultExerciseSetup(picked()));
+        back.textContent = settingUp && versions.length > 1 ? 'Back' : 'Cancel';
+      }
+      function paint() {
+        title.textContent = settingUp ? exerciseDisplayName(entry.name) : 'Choose a variant';
+        render(content, settingUp ? setupBody() : versionBody());
+        actions();
+        sheet.querySelector('.sheet-body').scrollTop = 0;
+        title.tabIndex = -1;
+        title.focus({preventScroll:true});
+      }
+      actions();
+      sheet.addEventListener('setup-back', () => {
+        drafts.set(entry.name, {attachment, grip, straps});
+        settingUp = false;
+        paint();
+      });
+      on(content, 'click', '[data-setup-version]', (_, button) => {
+        select(versions[Number(button.dataset.setupVersion)], item.attachment);
+        settingUp = true;
+        paint();
+      });
+      on(content, 'click', '[data-setup-more]', () => {
+        expandedAttachments = !expandedAttachments;
+        render(content, setupBody());
+        content.querySelector('[data-setup-more]')?.focus({preventScroll:true});
+      });
+      on(content, 'change', '[name="setup-attachment"]', (_, input) => {
+        attachment = input.value;
+        render(content.querySelector('[data-setup-picture]'), preview(entry, attachment));
+        actions();
+      });
+      on(content, 'change', '[name="setup-grip"]', (_, input) => { grip = input.value; });
+      on(content, 'change', '[name="setup-straps"]', (_, input) => { straps = input.checked; });
+    },
+  });
+}
+
 export function pickWorkoutExercise(exercises, lastUsed) {
   const allowed = entry => canAddExercise(entry) && !variantAlreadyIn(exercises, entry);
   const pageSize = 24;
@@ -153,11 +269,13 @@ export function pickWorkoutExercise(exercises, lastUsed) {
           if (!item) return;
           await openExerciseGuide({
             exerciseId:item.name, trigger:preview, allowed,
-            onSelect(id) {
+            async onSelect(id, previewAttachment) {
               const entry = guideCatalogEntry(id);
               if (!allowed(entry) || !preview.isConnected) return;
-              const attachment = id === exerciseId(item.name) && item.attachment && acceptsGuideAttachment(entry,item.attachment) ? item.attachment : null;
-              close(attachment ? { ...entry, attachment } : entry);
+              const requested = previewAttachment || (id === exerciseId(item.name) ? item.attachment : null);
+              const attachment = requested && acceptsGuideAttachment(entry,requested) ? requested : null;
+              const choice = await configureLibraryExercise(preview, {...exactEntry(entry), attachment}, allowed);
+              if (choice && preview.isConnected) close(choice);
             },
           });
           return;
@@ -172,7 +290,7 @@ export function pickWorkoutExercise(exercises, lastUsed) {
         const trigger = event.target.closest('[data-quick-pick]');
         const item = trigger && shown.get(trigger.dataset.quickPick);
         if (!item) return;
-        const choice = await chooseLibraryExercise(trigger, item, allowed);
+        const choice = await configureLibraryExercise(trigger, item, allowed);
         if (choice && trigger.isConnected) close(choice);
       });
     },

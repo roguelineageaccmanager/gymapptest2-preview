@@ -301,7 +301,7 @@ async function finishStart(user) {
 }
 
 async function readProfile(uid) {
-  const columns = ['id,username,display_name,share_weight,share_scores,public_profile,share_workout_plan', 'id,username,display_name,share_weight,share_scores,public_profile', 'id,username,display_name,share_weight,share_scores', 'id,username,share_weight,share_scores', 'id,username'];
+  const columns = ['id,username,display_name,share_latest_weight,share_scores,public_profile,share_workout_plan', 'id,username,display_name,share_weight,share_scores,public_profile,share_workout_plan', 'id,username,display_name,share_weight,share_scores,public_profile', 'id,username,display_name,share_weight,share_scores', 'id,username,share_weight,share_scores', 'id,username'];
   for (const fields of columns) {
     const result = await supabase.from('profiles').select(fields).eq('id', uid).maybeSingle();
     if (!isMissingSchema(result.error) || fields === columns.at(-1)) return result;
@@ -806,10 +806,6 @@ async function finishFullSync(generationAtStart, uid) {
   const current = () => generationAtStart === generation && account.user?.id === uid && account.ready;
   if (!current()) return false;
   setStatus('Syncing…');
-  // This friends-only app shares the latest weigh-in whenever an account loads.
-  // Use the existing owner-scoped API; a failed update is retried next sync.
-  const sharingError = account.profile?.share_weight === false ? await setShareWeight(true) : '';
-  if (!current()) return false;
   const weightSync = run('weights');
   const results = await Promise.all([run('settings'), run('plan'), run('food')]);
   if (!current()) return false;
@@ -822,7 +818,6 @@ async function finishFullSync(generationAtStart, uid) {
   if (results.every(Boolean)) {
     account.lastSync = Date.now();
     setStatus('Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), 'ok');
-    if (sharingError) setStatus('Workouts synced. Latest weight sharing will retry next sync.', 'error');
   }
   emit('gym:synced');
   return results.every(Boolean);
@@ -1025,10 +1020,10 @@ export async function changeUsername(name) {
 export async function setShareWeight(on) {
   const uid = account.user?.id;
   if (!uid) return 'Sign in first.';
-  const r = await supabase.from('profiles').update({ share_weight: !!on }).eq('id', uid);
+  const r = await supabase.from('profiles').update({ share_latest_weight: !!on }).eq('id', uid);
   if (account.user?.id !== uid) return 'The account changed. Try again.';
   if (r.error) return isMissingSchema(r.error) ? 'This needs the latest database update.' : errorText(r.error);
-  account.profile = { ...account.profile, share_weight: !!on };
+  account.profile = { ...account.profile, share_latest_weight: !!on };
   emit('gym:account');
   return '';
 }
@@ -1069,7 +1064,7 @@ export async function setScoreSharing(enabled) {
   if (!uid || !account.ready) return 'Sign in first.';
   const r = await supabase.from('profiles').update({share_scores:!!enabled}).eq('id',uid);
   if (r.error) return errorText(r.error);
-  if (account.user?.id !== uid) return '';
+  if (account.user?.id !== uid) return 'The account changed. Try again.';
   account.profile = {...account.profile,share_scores:!!enabled};
   state.settings.shareScores = !!enabled; saveSettings();
   await syncAll();

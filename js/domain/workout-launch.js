@@ -62,10 +62,11 @@ export function lastPerformance(state, today = ymd()) {
       const lifts = record.exercises?.filter(e => e.sets?.some(row => row.done));
       if (!lifts?.length) continue;
       const rows = Object.fromEntries(lifts.map(e => [e.name, blankRows(e)]));
-      const exercises = sanitizeWorkout(lifts.map(({name, target, attachment, grip, cat}) => ({
+      const exercises = sanitizeWorkout(lifts.map(({name, target, attachment, grip, cat, straps}) => ({
         name, target:target || defaultTarget(name), cat:cat || CATALOG.find(item => item.name === name)?.cat,
         attachment:attachment ?? rows[name].at(-1).setup.attachment,
-        grip:grip ?? rows[name].at(-1).setup.grip, unilateral: rows[name].at(-1).setup.unilateral,
+        grip:grip ?? rows[name].at(-1).setup.grip, straps:straps ?? rows[name].at(-1).setup.straps,
+        unilateral: rows[name].at(-1).setup.unilateral,
         sets: rows[name].length,
       })));
       if (exercises.length !== lifts.length || exercises.some(needsAttachment)) continue;
