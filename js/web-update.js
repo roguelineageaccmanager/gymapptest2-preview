@@ -177,6 +177,9 @@ export function createWebUpdates(environment, workoutRunning) {
             (pair || wrapper.searchParams.get('phones') !== '2')) {
           wrapper.search = location.search;
           wrapper.hash = location.hash;
+          // WebKit can reuse a previous iframe navigation from memory before
+          // the new worker sees it. Give both frames the verified build key.
+          wrapper.searchParams.set('preview-build', published.build);
           if (pair) {
             wrapper.searchParams.set('phones','2');
             wrapper.searchParams.set('secondDemo', new URL(peer.location.href).searchParams.get('demo-account') || '');

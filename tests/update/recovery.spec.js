@@ -30,7 +30,8 @@ test('Update both checks the second editor and reloads the pair together', async
     await expect(page.locator('iframe')).toHaveCount(2);
     const [a,b] = page.frames().slice(1);
     await Promise.all([workerReady(a),workerReady(b)]);
-    site.publish(build('B'));
+    const next = build('B');
+    site.publish(next);
     await manualCheck(a);
     await expect(a.locator('#updateBanner')).toBeVisible();
     await b.evaluate(()=>{ document.querySelector('#session').hidden=false; });
@@ -43,6 +44,7 @@ test('Update both checks the second editor and reloads the pair together', async
     await expect(page.locator('meta[name=test-revision]')).toHaveAttribute('content','B');
     for (const n of [0,1]) {
       await expect(page.frameLocator('iframe').nth(n).locator('meta[name=test-revision]')).toHaveAttribute('content','B');
+      expect(new URL(await page.locator('iframe').nth(n).getAttribute('src')).searchParams.get('preview-build')).toBe(next.identity.build);
     }
   } finally { await site.close(); }
 });
@@ -123,7 +125,7 @@ test('startup combines the original animated emblem with loading feedback and re
     await expect(loader.locator('.loading-motion')).toHaveAttribute('href','snake-loading.gif');
     await expect(loader.locator('.loading-motion')).toBeVisible();
     await expect(loader.locator('.loading-still')).toBeHidden();
-    await page.screenshot({path:test.info().outputPath('opening.png')});
+    if (process.env.GYM_UPDATE_SCREENSHOTS) await page.screenshot({path:test.info().outputPath('opening.png')});
     await page.emulateMedia({reducedMotion:'reduce'});
     await expect(loader.locator('.loading-motion')).toBeHidden();
     await expect(loader.locator('.loading-still')).toBeVisible();

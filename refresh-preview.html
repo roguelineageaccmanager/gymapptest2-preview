@@ -126,6 +126,7 @@
         const target = new URL(window.top === window ? './phone.html' : './index.html', location.href);
         target.search = location.search;
         target.hash = location.hash;
+        target.searchParams.set('preview-build', published.build);
         location.replace(target.href);
       } catch (error) {
         status.textContent = 'Could not refresh Preview. ' + error.message + '. Check your connection and retry.';
