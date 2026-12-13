@@ -128,11 +128,44 @@ function cutout(img) {
       for (let j = 0; j < length; j++) data[region[j]*4+3] = 0;
     }
   }
+  // Lighten only exposed ink on dark surfaces. Keep internal anatomy lines
+  // dark and retain the original shading instead of outlining with a blur.
+  const text = getComputedStyle(img.closest('.sheet')).color.match(/\d+/g);
+  const dark = text && Number(text[1]) > 145;
+  for (let i = 0; i < count; i++) {
+    const p = i*4;
+    if (!data[p+3]) continue;
+    const exposed = (i%w && !data[p-1]) || (i%w < w-1 && !data[p+7]) ||
+      (i >= w && !data[p-4*w+3]) || (i < count-w && !data[p+4*w+3]);
+    const v = data[p];
+    if (exposed && v > 140) data[p+3] = 255 - (v-140)*2;
+    if (!dark) continue;
+    const tone = exposed ? 185 + v*.18 : 42 + v*.71;
+    data[p] = tone - 7;
+    data[p+1] = tone;
+    data[p+2] = tone + 10;
+  }
   ctx.putImageData(pixels,0,0);
-  layer.setAttribute('aria-hidden','true');
-  layer.className = 'guide-cutout';
+  // A single bilinear reduction can lose an entire thin cable. Pre-filter
+  // small drawings at display density and keep the full source for zoom.
+  let output = layer;
+  const target = img.matches('.guide-list-thumb') ? 38 :
+    img.closest('.guide-tile') ? 90 : img.closest('.exercise-guide-photo') ? 142 : w;
+  const size = Math.ceil(target * window.devicePixelRatio);
+  if (size < w) {
+    const small = document.createElement('canvas');
+    small.width = small.height = size;
+    const brush = small.getContext('2d');
+    if (brush) {
+      brush.imageSmoothingQuality = 'high';
+      brush.drawImage(layer,0,0,size,size);
+      output = small;
+    }
+  }
+  output.setAttribute('aria-hidden','true');
+  output.className = 'guide-cutout';
   img.dataset.cutout = 'ready';
-  img.after(layer);
+  img.after(output);
 }
 
 export function wireGuideArt(root) {
@@ -167,7 +200,7 @@ function mediaOverview(media, name) {
       <video controls playsinline preload="none" src="${media.video}" aria-label="Demonstration of ${name}"></video>
       <p class="exercise-guide-media-error" hidden>Video unavailable</p>
     </div>` : ''}
-    ${media.images.length ? html`<div class="exercise-guide-images">${media.images.map((image,index) => {
+    ${media.images.length ? html`<div class="exercise-guide-images">${media.images.length === 2 ? html`<span class="guide-direction" aria-hidden="true">${icons.chevron}</span>` : ''}${media.images.map((image,index) => {
       const label = positionLabel(index,media.images.length);
       return html`<button type="button" class="btn exercise-guide-photo" data-guide-photo="${index}" data-guide-frame
         aria-label="Enlarge ${label.toLowerCase()} for ${name}">

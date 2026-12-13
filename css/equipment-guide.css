@@ -317,3 +317,14 @@
 .guide-library .segmented { margin-bottom: 5px; }
 .guide-sheet .guide-list-copy { gap: 2px; }
 .guide-sheet .guide-list-copy small { font-size: 12px; }
+
+.guide-sheet .guide-tile { text-align: center; }
+.guide-sheet .guide-tile-name { text-wrap: balance; }
+.guide-sheet .guide-tile-cue { text-wrap: pretty; }
+.guide-library .guide-grid { row-gap: 12px; }
+.guide-library .guide-filters {
+  scroll-snap-type: x proximity;
+  mask-image: linear-gradient(to right, black calc(100% - 24px), transparent);
+  padding-inline-end: 24px;
+}
+.guide-library .guide-filters .chip { scroll-snap-align: start; }
