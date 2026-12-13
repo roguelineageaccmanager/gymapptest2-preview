@@ -5046,3 +5046,6 @@ html:root body :is(.quick-exercise-sheet,#page-plan) .exercise-library-search .i
 :root[data-no-backgrounds] .post-stats li { background: transparent; padding: 2px 0; }
 #page-today .hero-card.done .hero-title { font-size: clamp(24px,7vw,32px); }
 #page-today .hero-card.done .launch-actions { margin-top: 10px; }
+
+#page-today > [data-preview-update] { width: 100%; min-height: 44px; margin-bottom: 12px; font-size: 14px; }
+.preview-entry-top [data-preview-update] { min-height: 44px; padding-inline: 10px; font-size: 14px; }

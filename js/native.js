@@ -206,6 +206,22 @@ export function initNative() {
   });
 
   const update = $('updateBanner');
+  if (preview) document.addEventListener('click', async event => {
+    const button = event.target.closest('[data-preview-update]');
+    if (!button || applying || button.disabled) return;
+    if (workoutRunning()) return toast('Finish and save your workout before updating.');
+    button.disabled = true;
+    button.textContent = 'Checking...';
+    try {
+      const result = await checkUpdates(true);
+      if (result.next && !workoutRunning()) update.click();
+      else toast(result.failed || result.unavailable ? 'Could not check for updates.' :
+        result.next ? 'Finish and save your workout before updating.' : 'You have the latest version.');
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Update Preview';
+    }
+  });
   if (update) update.onclick = async () => {
     const selected = offer;
     if (!selected || applying || workoutRunning()) return;

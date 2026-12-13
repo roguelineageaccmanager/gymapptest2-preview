@@ -377,6 +377,7 @@ export function renderToday() {
     <header class="top" data-key="top"><div><h1>Today</h1><p class="today-date">${fmtLong(today)}</p></div>
       <div class="top-actions">${streakBadge()}
       <button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
+    <button type="button" class="btn btn-soft" data-preview-update>Update Preview</button>
     ${weekStrip()}
     ${hero()}
     ${gymDatesTeaser()}
