@@ -35,7 +35,8 @@
   params.delete('phones');
   const secondDemo = params.get('secondDemo');
   params.delete('secondDemo');
-  const app = new URL('index.html', location.href);
+  const separate = navigator.serviceWorker?.controller?.scriptURL === new URL('sw.js?phone',location.href).href;
+  const app = new URL(separate ? 'phone-app.html' : 'index.html', location.href);
   app.search = params.toString();
   app.hash = location.hash;
   const appUrl = app.href;

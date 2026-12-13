@@ -11,7 +11,7 @@
     main { text-align:center; }
     #mark { width: 140px; height: 140px; }
     #motto { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .22em; }
-    main:has(button:disabled) h1, main:has(button:not(:disabled)) #intro { display:none; }
+    main:has(button:first-of-type:disabled) h1, main:has(button:first-of-type:not(:disabled)) #intro { display:none; }
     [role=status] { overflow-wrap:anywhere; }
   </style>
 </head>
@@ -26,6 +26,7 @@
     <h1>Refresh Gym Tracker Preview</h1>
     <p role="status">Save any workout first. This checks Preview without clearing your data.</p>
     <button type="button">Check and refresh</button>
+    <button type="button" id="parallel" hidden>Open updated Preview separately</button>
   </main>
   <script>
     // Keep recovery independent of scripts that an older worker may have cached.
@@ -59,19 +60,24 @@
         worker.addEventListener('statechange', change);
         change();
       });
-      return bounded(result, 45000).finally(() => worker.removeEventListener('statechange', change));
+      return bounded(result, 95000).finally(() => worker.removeEventListener('statechange', change));
     }
 
-    async function refresh() {
+    const parallel = document.getElementById('parallel');
+    async function refresh(openSeparate = false) {
+      parallel.hidden = true;
       button.disabled = true;
       status.textContent = 'Checking for the latest version…';
       try {
         const workers = navigator.serviceWorker;
-        const scope = new URL('./', location.href);
+        const phoneScope = new URL('phone', location.href);
         if (!workers) throw new Error('Service workers are unavailable');
-        const registration = await bounded(workers.register('sw.js', {
+        const current = await bounded(workers.getRegistration('phone.html'), 8000);
+        const separate = openSeparate || current?.scope === phoneScope.href;
+        const scope = separate ? phoneScope : new URL('./', location.href);
+        const registration = await bounded(workers.register(separate ? 'sw.js?phone' : 'sw.js', {
           scope: scope.href, updateViaCache: 'none'
-        }), 15000);
+        }), 95000);
         if (registration.scope !== scope.href) throw new Error('Unexpected Preview scope');
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 8000);
@@ -91,7 +97,11 @@
         const active = registration.active ? await send(registration.active, 'gym-worker-info').catch(() => null) : null;
         status.textContent = 'Installed ' + (active?.build || 'legacy or new') + ' · Available ' + published.build;
         if (!matches(active)) {
-          if (!registration.installing && !registration.waiting) await bounded(registration.update(), 15000);
+          // Registering the same script can return immediately with yesterday's
+          // waiting worker. Request a fresh update if its identity is stale.
+          const pending = registration.waiting ?
+            await send(registration.waiting, 'gym-worker-info').catch(() => null) : null;
+          if (!registration.installing && !matches(pending)) await bounded(registration.update(), 95000);
           if (registration.installing) await waitFor(registration.installing, 'installed');
           const worker = registration.waiting || registration.active;
           if (!worker || !matches(await send(worker, 'gym-worker-info'))) throw new Error('Published build is unavailable');
@@ -102,6 +112,10 @@
                 ? 'Preview is protecting other app clients (' + activation.frames + ' embedded, ' +
                   activation.windows + ' standalone). Save their work before retrying.'
                 : 'An older worker is waiting. Retry after the deployment completes.';
+              if (!separate && activation?.busy && window.top === window) {
+                parallel.hidden = false;
+                status.textContent += ' You can also open the new phone without reloading those windows. Avoid editing the same workout twice.';
+              }
               return;
             }
             if (activation !== 'accepted') throw new Error('The build could not be activated');
@@ -117,7 +131,8 @@
         status.textContent = 'Could not refresh Preview. ' + error.message + '. Check your connection and retry.';
       } finally { button.disabled = false; }
     }
-    button.addEventListener('click', refresh);
+    button.addEventListener('click', () => refresh());
+    parallel.addEventListener('click', () => refresh(true));
   </script>
 </body>
 </html>

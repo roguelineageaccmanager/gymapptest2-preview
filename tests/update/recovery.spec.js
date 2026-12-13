@@ -131,3 +131,84 @@ test('startup combines the original animated emblem with loading feedback and re
     await expect(loader).toHaveCount(0);
   } finally { release(); await site.close(); }
 });
+
+test('blocked recovery opens a verified phone without switching the old app controller or losing input',async ({page,context})=>{
+  const a=build('A'), b=build('B');
+  const site=await server(a);
+  try {
+    await page.goto(site.url+'phone.html');
+    const old=page.frames()[1];
+    await workerReady(old);
+    await old.evaluate(()=>{
+      window.oldController=navigator.serviceWorker.controller;
+      document.querySelector('#session').hidden=false;
+      const field=document.createElement('input');
+      field.id='unsaved-test';
+      field.value='unfinished set';
+      document.querySelector('#session').append(field);
+    });
+    const recovery=await context.newPage();
+    await recovery.goto(site.url+'refresh-preview.html');
+    site.publish(build('intermediate'));
+    await old.evaluate(async ()=> (await navigator.serviceWorker.getRegistration()).update());
+    await expect.poll(()=>old.evaluate(async ()=>!!(await navigator.serviceWorker.getRegistration()).waiting)).toBe(true);
+    site.publish(b);
+    await recovery.getByRole('button',{name:'Check and refresh'}).click();
+    await expect(recovery.getByRole('status')).toContainText('1 embedded');
+    await recovery.getByRole('button',{name:'Open updated Preview separately'}).click();
+    const marker=recovery.frameLocator('iframe').locator('meta[name=test-revision]');
+    await expect(marker).toHaveAttribute('content','B');
+    await expect(recovery.locator('meta[name=test-revision]')).toHaveAttribute('content','B');
+    const app=recovery.frames()[1];
+    await expectRevision(app,'B');
+    await manualCheck(app);
+    await expect(app.getByText('You have the latest version.',{exact:true})).toBeVisible();
+    await context.setOffline(true);
+    await recovery.reload();
+    await expect(marker).toHaveAttribute('content','B');
+    await expectRevision(old,'A');
+    await expect(old.locator('#unsaved-test')).toHaveValue('unfinished set');
+    expect(await old.evaluate(()=>window.oldController===navigator.serviceWorker.controller)).toBe(true);
+    expect(await old.evaluate(async id=>(await caches.keys()).some(k=>k.includes(id)),a.identity.build)).toBe(true);
+    site.publish(build('C'));
+    await context.setOffline(false);
+    const reloaded=recovery.frames()[1];
+    await expect(reloaded.locator('#updateBanner')).toBeVisible();
+    await reloaded.locator('#updateBanner').click();
+    await reloaded.getByRole('button',{name:'Update now',exact:true}).click();
+    await expect(marker).toHaveAttribute('content','C');
+    await expect(old.locator('#unsaved-test')).toHaveValue('unfinished set');
+    expect(await old.evaluate(()=>window.oldController===navigator.serviceWorker.controller)).toBe(true);
+  } finally { await site.close(); }
+});
+
+test('legacy iframe keeps its own shell while recovery opens the release in two phones',async ({page,context})=>{
+  test.skip(!process.env.GYM_HISTORY,'Requires the historical 4fbd4c5 export.');
+  const root=join(process.env.GYM_HISTORY,'hist4fbd4c5');
+  const site=await server({file:path=>readFileSync(join(root,path))});
+  try {
+    await page.goto(site.url+'phone.html');
+    const old=page.frames()[1];
+    await old.evaluate(async ()=> navigator.serviceWorker.register(
+      (await import('./js/core/dom.js')).scriptURL('sw.js'),{scope:'./',updateViaCache:'none'}));
+    await workerReady(old);
+    await old.evaluate(()=>{
+      window.oldController=navigator.serviceWorker.controller;
+      localStorage.setItem('test-historical-draft','untouched');
+    });
+    site.publish({file:path=>readFileSync(path)});
+    const recovery=await context.newPage();
+    await recovery.goto(site.url+'refresh-preview.html?phones=2');
+    await recovery.getByRole('button',{name:'Check and refresh'}).click();
+    await recovery.getByRole('button',{name:'Open updated Preview separately'}).click({timeout:30000});
+    const buildID=JSON.parse(readFileSync('Version')).build;
+    await expect(recovery.locator('iframe')).toHaveCount(2,{timeout:30000});
+    for (const n of [0,1]) {
+      const frame=recovery.frameLocator('iframe').nth(n);
+      await expect(frame.locator('#accountGate [data-preview-update]')).toHaveAttribute('title',
+        'Installed '+buildID+' · Available '+buildID);
+    }
+    expect(await old.evaluate(()=>window.oldController===navigator.serviceWorker.controller)).toBe(true);
+    expect(await old.evaluate(()=>localStorage.getItem('test-historical-draft'))).toBe('untouched');
+  } finally { await site.close(); }
+});

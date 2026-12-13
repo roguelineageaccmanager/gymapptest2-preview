@@ -2,11 +2,16 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '5a297ef7da3fe227';
-const SHELL_HASH = 'a59c85804b2dcb3a1b6af8a279cdf9f242dc96f1a57057001ee2685a7ee242de';
-const SCOPE = new URL(self.registration.scope);
+const BUILD = '1d2bdee180cd907c';
+const SHELL_HASH = '6e8297bac47948743881502ed177e60acfae9ac3baa671e589470d16f1b64c3c';
+// A blocked legacy tab may own the directory worker indefinitely. Recovery
+// can install a separate worker for phone.html and phone-app.html only.
+// Both load the same verified release files, with independent cache lifetimes.
+const CLIENT_SCOPE = new URL(self.registration.scope);
+const SCOPE = new URL('./', CLIENT_SCOPE);
+const PHONE_ONLY = ENVIRONMENT === 'preview' && CLIENT_SCOPE.href === new URL('phone', SCOPE).href;
 const CACHE_PREFIX = ENVIRONMENT === 'preview' ? 'preview-tracker-' : 'tracker-';
-const CACHE_SCOPE = '@' + encodeURIComponent(SCOPE.pathname);
+const CACHE_SCOPE = '@' + encodeURIComponent(CLIENT_SCOPE.pathname);
 const CACHE = CACHE_PREFIX + VERSION + '-' + BUILD + CACHE_SCOPE;
 const VERIFIED_SHELL = new URL('__gym_verified_shell__', SCOPE);
 
@@ -272,11 +277,11 @@ self.addEventListener('message', event => {
   if (type !== 'gym-activate' || event.data.build !== BUILD || !event.source?.url) return;
   event.waitUntil((async () => {
     const source = event.source;
-    const inScope = client => client.url.startsWith(SCOPE.href);
+    const inScope = client => client.url.startsWith(CLIENT_SCOPE.href);
     const preview = ENVIRONMENT === 'preview';
     const recovery = new URL('refresh-preview.html', SCOPE).pathname;
-    const recovering = preview && new URL(source.url).pathname === recovery;
-    if (!inScope(source) || (!recovering && source.visibilityState !== 'visible')) {
+    const recovering = preview && new URL(source.url).origin === SCOPE.origin && new URL(source.url).pathname === recovery;
+    if (!recovering && (!inScope(source) || source.visibilityState !== 'visible')) {
       reply.postMessage('busy');
       return;
     }
@@ -345,9 +350,10 @@ self.addEventListener('fetch', (event) => {
     }));
     return;
   }
-  const cacheKey = event.request.mode === 'navigate' && url.pathname === SCOPE.pathname
+  const phoneApp = PHONE_ONLY && url.pathname === SCOPE.pathname + 'phone-app.html';
+  const cacheKey = event.request.mode === 'navigate' && (url.pathname === SCOPE.pathname || phoneApp)
     ? new URL('index.html', SCOPE) : event.request;
   event.respondWith(
-    caches.open(CACHE).then(cache => cache.match(cacheKey, { ignoreSearch: true })).then(hit => hit || fetch(event.request)),
+    caches.open(CACHE).then(cache => cache.match(cacheKey, { ignoreSearch: true })).then(hit => hit || fetch(phoneApp ? cacheKey : event.request)),
   );
 });

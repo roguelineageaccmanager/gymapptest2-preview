@@ -85,7 +85,13 @@ export function createWebUpdates(environment, workoutRunning) {
   }
   workers.addEventListener('controllerchange', () => { runningWorker ||= workers.controller; });
   // Registration and update checks are independent of application startup.
-  const register = () => workers.register(scriptURL('sw.js'), { scope: './', updateViaCache: 'none' });
+  const base = new URL('./', location.href);
+  const separate = preview && location.pathname === base.pathname + 'phone-app.html';
+  const expectedScope = separate ? new URL('phone', base).href : base.href;
+  // Recovery creates the narrower registration before opening the phone.
+  // Never re-register the directory worker from a recovered frame.
+  const register = () => separate ? workers.getRegistration(location.href) :
+    workers.register(scriptURL('sw.js'), { scope: './', updateViaCache: 'none' });
   let registration = register().catch(() => null);
   const matches = (info, published) => info?.build === published.build &&
     info.version === published.version && info.environment === environment;
@@ -102,7 +108,7 @@ export function createWebUpdates(environment, workoutRunning) {
       registration = register().catch(() => null);
       reg = await withTimeout(registration, 10000);
     }
-    if (!reg || reg.scope !== new URL('./', location.href).href) throw new Error('Registration unavailable');
+    if (!reg || reg.scope !== expectedScope) throw new Error('Registration unavailable');
     if (!workers.controller && reg.installing) await waitForWorker(reg.installing, 'activated');
     if (!workers.controller) throw new Error('Waiting for first install');
     const url = new URL('Version', reg.scope);
