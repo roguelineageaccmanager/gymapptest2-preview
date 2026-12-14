@@ -137,7 +137,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
   }
   select(entry, item.attachment);
   const preview = (value, attachment, detail = false) =>
-    setupArtwork('exercise', value.name, attachment, {detail});
+    setupArtwork('exercise', value.name, attachment, {detail, grip:detail ? grip : undefined});
   const versionBody = () => html`<div class="setup-variants" aria-label="Exercise variants">${versions.map((value, i) => {
     const family = exerciseFamily(value.name);
     return html`<button type="button" class="setup-variant" data-setup-version="${i}">${preview(value)}
@@ -152,8 +152,10 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       ${visible.map(id => html`<label class="setup-attachment"><input type="radio" name="setup-attachment" value="${id}" ${id === attachment ? 'checked' : ''}>
         ${setupArtwork('attachment', id)}<span>${ATTACHMENTS[id]}</span></label>`)}</div>
       ${handles.length > 3 ? html`<button type="button" class="link-btn setup-more" data-setup-more aria-expanded="${expandedAttachments}">${expandedAttachments ? 'Show fewer attachments' : 'More attachments'}</button>` : ''}</fieldset>` : ''}
-    ${grips().length ? html`<label class="field"><span>Grip</span><select name="setup-grip" class="input">${['default', ...grips().filter(id => id !== 'default')].map(id =>
-      html`<option value="${id}" ${id === grip ? 'selected' : ''}>${GRIPS[id]}</option>`)}</select></label>` : ''}
+    ${grips().length ? html`<fieldset class="setup-attachments"><legend>Grip</legend>
+      <div class="setup-attachment-grid">${grips().map(id => html`<label class="setup-attachment">
+        <input type="radio" name="setup-grip" value="${id}" ${id === grip ? 'checked' : ''}>
+        ${setupArtwork('exercise',entry.name,undefined,{grip:id})}<span>${GRIPS[id]}</span></label>`)}</div></fieldset>` : ''}
     ${allowsStraps() ? html`<label class="toggle setup-straps"><input type="checkbox" name="setup-straps" ${straps ? 'checked' : ''}><span>Use lifting straps</span></label>` : ''}`;
   }
   const picked = () => ({...entry, ...(handleOptions().length ? {attachment} : {}),
@@ -209,7 +211,10 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
         render(content.querySelector('[data-setup-picture]'), preview(entry, attachment, true));
         actions();
       });
-      on(content, 'change', '[name="setup-grip"]', (_, input) => { grip = input.value; });
+      on(content, 'change', '[name="setup-grip"]', (_, input) => {
+        grip = input.value;
+        render(content.querySelector('[data-setup-picture]'), preview(entry, attachment, true));
+      });
       on(content, 'change', '[name="setup-straps"]', (_, input) => { straps = input.checked; });
     },
   });

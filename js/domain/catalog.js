@@ -360,6 +360,34 @@ for (const x of CURATED_EXERCISES) {
   const source = x.sourceMatch ? IMPORTED_EXERCISES.find(y => y.sourceId === x.sourceMatch) : null;
   details.set(exerciseId(x.name), { ...source, ...x });
 }
+// Keep new guide entries separate from the pinned import.
+for (const [name, cat, equipment, terms, setup, motion] of [
+  ["Revolving Stair Mill", "conditioning", "machine", "StairMaster,StepMill,8Gx", "Stand on the revolving stairs facing the console.", "Step onto consecutive treads as the staircase descends."],
+  ["Vertical Climber", "conditioning", "machine", "VersaClimber,vertical climbing", "Place each foot on a pedal and hold both sliding grips.", "Alternate the high and low positions in a steady climbing rhythm."],
+  ["Inclined Ladder Climber", "conditioning", "machine", "Jacobs Ladder,JLX", "Face the inclined ladder with both feet supported on rungs.", "Alternate hands and feet as the ladder moves."],
+  ["Recumbent Stepper", "conditioning", "machine", "NuStep,seated stepper", "Sit against the backrest with both feet supported.", "Alternate straight pushes on the pedals and move the handles with them."],
+  ["Recumbent Elliptical", "conditioning", "machine", "seated elliptical,Octane xR6", "Sit back and place each foot on its platform.", "Follow the oval pedal path while alternating the handles."],
+  ["Lateral Elliptical", "conditioning", "machine", "LateralX,lateral trainer", "Stand on the platforms holding both handles.", "Follow the side-to-side stride as the pedals change height."],
+  ["Arc Trainer", "conditioning", "machine", "total body arc trainer", "Stand on the pedals and take the moving grips.", "Sweep each foot through the curved path in turn."],
+  ["Continuous Rope Pull", "conditioning", "machine", "Ropeflex,endless rope,Marpo", "Face the loop with one hand above the other.", "Pull down hand over hand and reach back up in turn."],
+  ["Kneeling Machine Leg Curl", "hamstrings", "machine", "kneeling hamstring curl", "Support one knee on the pad and position the working ankle at the roller.", "Bend the working knee to raise the roller and lower it under control. Repeat on the other side."],
+  ["Four-Way Neck Machine", "other", "machine", "4 way neck,neck flexion machine", "The illustration shows the forward-facing pad setting.", "The head moves against the pad while the torso stays supported."],
+  ["Wall Ball Shot", "conditioning", "medicine ball", "wall balls", "Hold the ball at chest height in a squat facing the target.", "Stand and send the ball up toward the target. Catch it at chest height."],
+  ["Sandbag Walking Lunge", "quads", "other", "sandbag lunge", "Hug the sandbag against your chest.", "Step into a lunge, stand and continue with the other leg."],
+  ["Barbell Thruster", "quads", "barbell", "front squat to press", "Squat with the bar across the front of your shoulders.", "Stand and continue into an overhead press. Return the bar to the shoulders."],
+  ["Burpee Box Jump-Over", "conditioning", "other", "burpee box jump over", "Perform a burpee facing the box.", "Jump onto the box with both feet and descend on the opposite side."],
+  ["Wall Walk", "shoulders", "body only", "wall walks", "Start in a plank with feet at the wall.", "Walk feet up and hands toward the wall, then reverse."],
+  ["Handstand Walk", "shoulders", "body only", "handstand walking", "Begin in a balanced handstand.", "Transfer weight from one hand to the other as you step forward."],
+  ["Toes-to-Bar", "abs", "body only", "toes to bar,T2B", "Hang from a horizontal bar.", "Raise both feet toward the bar and lower them together."],
+  ["GHD Sit-Up", "abs", "machine", "glute ham developer sit up", "Sit on the pad with feet secured at the rollers.", "Bring your torso up toward your feet and return under control."],
+  ["Medicine Ball Clean", "conditioning", "medicine ball", "med ball clean", "Stand over the ball and take it with both hands.", "Extend the hips, receive the ball at chest level in a squat and stand."],
+  ["Copenhagen Adduction", "hips", "body only", "Copenhagen plank", "Support the upper leg on the bench and rest on the lower forearm.", "Lift the hips into a side plank and draw the lower leg up. Repeat on both sides."],
+]) {
+  const entry = { name, cat, equipment, aliases: terms.split(','), instructions: [setup, motion],
+    unilateral: ['Kneeling Machine Leg Curl', 'Copenhagen Adduction'].includes(name) };
+  base.push(entry);
+  details.set(exerciseId(name), entry);
+}
 const known = new Set(base.map(x => exerciseId(x.name)));
 const extraSearchAliases = new Map([
   ['Reverse Chest Fly Machine', ['reverse fly', 'reverse fly machine', 'pec deck reverse fly', 'reverse pec deck', 'reverse pec deck fly', 'rear delt machine', 'rear delt fly machine']],

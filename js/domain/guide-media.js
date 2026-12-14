@@ -11,17 +11,23 @@ const url = path => new URL(path, ROOT).href;
  * @param {string} key exact key: exerciseId(name), an equipment key or an ATTACHMENTS id
  * @param {string} [attachment] only for an exercise: the picked ATTACHMENTS id. The person then holds or wears it.
  *   Without a picture for that attachment you get the normal picture of the exercise.
+ * @param {string} [grip] A supported grip for the bare movement. Specific attachment art takes priority.
  * @returns {{thumbnail: string, images: string[], video: null, alt: string}|null}
  *   Two images are always start, then finish. One image is a still.
  *   null means unknown, unavailable, or a group such as "machine" (see GUIDE_MEDIA_VARIANTS).
  */
-export function getGuideMedia(kind, key, attachment) {
+export function getGuideMedia(kind, key, attachment, grip) {
   if (typeof kind !== 'string' || typeof key !== 'string') return null;
   const entry = (kind === 'exercise' && typeof attachment === 'string' && HELD_BY.get(key)?.get(attachment)) || MEDIA.get(kind)?.get(key);
   if (!entry) return null;
+  if (kind === 'exercise' && (!attachment || attachment === 'none') && GRIP_ART.get(key)?.has(grip)) {
+    const file = GRIP_ART.get(key).get(grip);
+    const src = suffix => url('grips/' + file + '-' + suffix + '.webp');
+    return {thumbnail:src('t'), images:[src(1), src(2)], video:null, alt:entry.alt};
+  }
   const { folder, file, frames, alt } = entry;
   const images = frames.map(name => url(`${folder}/${name}.webp`));
-  return { thumbnail: url(`${folder}/${file}-t.webp`), images, video: null, alt };
+  return { ...(entry.setup ? {setup:true} : {}), thumbnail: url(`${folder}/${file}-t.webp`), images, video: null, alt };
 }
 
 // --- generated data ---
@@ -31,6 +37,27 @@ const EXERCISES = [
 ];
 // Exercise names; names joined by | share one figure
 const FIGURES = [
+  "Revolving Stair Mill",
+  "Vertical Climber",
+  "Inclined Ladder Climber",
+  "Recumbent Stepper",
+  "Recumbent Elliptical",
+  "Lateral Elliptical",
+  "Arc Trainer",
+  "Continuous Rope Pull",
+  "Kneeling Machine Leg Curl",
+  "Four-Way Neck Machine",
+  "Wall Ball Shot",
+  "Sandbag Walking Lunge",
+  "Barbell Thruster",
+  "Burpee Box Jump-Over",
+  "Wall Walk",
+  "Handstand Walk",
+  "Toes-to-Bar",
+  "GHD Sit-Up",
+  "Medicine Ball Clean",
+  "Copenhagen Adduction",
+
   "3/4 Sit-Up",
   "90/90 Hamstring",
   "Ab Wheel Rollout",
@@ -1227,7 +1254,7 @@ const EQUIPMENT = [
   ["variable-stride-elliptical","Variable-stride elliptical","variable-stride-elliptical","Foot platforms that hang from long arms instead of rolling on rails, with two tall moving handles.",["variable stride elliptical"]],
   ["rowing-machine","Rowing machine","rowing-machine","Long low rail with a small sliding seat, foot plates, a round fan housing and a handle on a chain.",["rowing machine"]],
   ["ski-erg","Ski ergometer","ski-erg","Tall narrow tower with a fan housing on top and two handles hanging on cords.",["ski erg","alternating ski erg"]],
-  ["stair-climber","Stair climber","stair-climber","Short moving staircase with several real steps, side rails and a console at the top.",["stair climber"]],
+  ["stair-climber","Stair climber","stair-climber","Short moving staircase with several real steps, side rails and a console at the top.",["revolving stair mill"]],
   ["upper-body-ergometer","Arm bike (upper body ergometer)","upper-body-ergometer","Seat facing a hand crank at chest height, like bike pedals for the arms.",["upper body ergometer"]],
   ["functional-trainer","Functional trainer (two adjustable pulleys)","functional-trainer","One frame with two upright rails close together; a pulley with a handle slides up and down on each rail. Weight stack with a selector pin.",[]],
   ["neck-machine","Four-way neck machine","neck-machine","Seat with two handles in front and a padded roller on an arm beside your head that you push with your head. Weight stack with a selector pin.",[]],
@@ -1683,8 +1710,35 @@ const figures = (list, count) => list.flatMap(text => {
     alt: `Drawing of a person doing ${label}${count === 2 ? ': start position, then finish position' : ''}` }]);
 });
 
+const GRIP_ART = new Map();
+for (const [file, name, options] of [
+  ["wide-grip-lat-pulldown", "Lat Pulldown", "neutral overhand wide underhand"],
+  ["t-bar-row", "T-Bar Row", "neutral overhand wide underhand"],
+  ["single-arm-lat-pulldown", "Single-Arm Lat Pulldown", "neutral overhand wide underhand"],
+  ["plate-loaded-row", "Plate-Loaded Row", "neutral overhand wide wideNeutral"],
+  ["iso-lateral-row-machine", "Iso-Lateral Row Machine", "neutral wideNeutral overhand"],
+  ["machine-incline-chest-press", "Machine Incline Chest Press", "neutral overhand angled"],
+  ["plate-loaded-chest-press", "Plate-Loaded Chest Press", "neutral overhand angled"],
+  ["plate-loaded-incline-chest-press", "Plate-Loaded Incline Chest Press", "neutral overhand angled"],
+  ["lying-t-bar-row", "Lying T-Bar Row", "high low neutral overhand angled wide"],
+  ["plate-loaded-low-row", "Plate-Loaded Low Row", "low neutral overhand closeNeutral underhand"],
+  ["plate-loaded-wide-row", "Plate-Loaded Wide Row", "wide wideNeutral overhand angled"],
+  ["t-bar-row-kelso-shrug", "T-Bar Row Kelso Shrug", "high low neutral wide"],
+  ["wide-row-machine-kelso-shrug", "Wide Row Machine Kelso Shrug", "wide wideNeutral overhand"],
+  ["plate-loaded-pulldown", "Plate-Loaded Pulldown", "neutral overhand underhand wide parallel"],
+  ["plate-loaded-triceps-dip", "Plate-Loaded Triceps Dip", "neutral overhand"],
+  ["single-arm-plate-loaded-row", "Single-Arm Plate-Loaded Row", "neutral overhand wide wideNeutral"],
+  ["single-arm-plate-loaded-low-row", "Single-Arm Plate-Loaded Low Row", "low neutral overhand closeNeutral underhand"],
+  ["single-arm-plate-loaded-pulldown", "Single-Arm Plate-Loaded Pulldown", "neutral overhand underhand wide parallel"],
+  ["single-arm-iso-lateral-row-machine", "Single-Arm Iso-Lateral Row Machine", "neutral wideNeutral overhand"],
+  ["single-arm-plate-loaded-chest-press", "Single-Arm Plate-Loaded Chest Press", "neutral overhand angled"],
+  ["single-arm-plate-loaded-incline-chest-press", "Single-Arm Plate-Loaded Incline Chest Press", "neutral overhand angled"],
+]) {
+  GRIP_ART.set(figureId(name), new Map(options.split(' ').map(g => [g, file + '--' + g])));
+}
 const MEDIA = new Map([
-  ['exercise', new Map([...figures(FIGURES, 2), ...figures(FIGURE_STILLS, 1), ...EXERCISES.map(([key, label, file, frames]) => [key, { label, folder: 'exercises', file,
+  ['exercise', new Map([...figures(FIGURES, 2), ...figures(FIGURE_STILLS, 1).map(([id, art]) =>
+    [id, {...art, frames:[art.file + '-setup', ...art.frames], setup:true, alt:art.label + ': setup and position'}]), ...EXERCISES.map(([key, label, file, frames]) => [key, { label, folder: 'exercises', file,
     // A number counts this drawing's own frames; a list names files shared with another drawing.
     frames: Array.isArray(frames) ? frames : Array.from({ length: frames }, (_, i) => `${file}-${i + 1}`),
     alt: `Line drawing of ${label}${frames !== 1 ? ': start position, then finish position' : ''}` }])])],

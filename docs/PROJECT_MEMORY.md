@@ -1507,3 +1507,9 @@ Publish patch releases through `MAJOR.MINOR.10`. The next release increments the
 
 - Restore the floating pill bar and full selected-tab background from the original Preview. Keep horizontal swipes limited to main tabs. Remove the permanent Update Preview buttons from Today and sign-in. Update when offered or through Settings, the phone wrapper, or the recovery page.
 - Exercise positions sit at the far left of the Plan rows. Give exercises a gap and cover the entire row, including its thumbnail and reorder handle, with the hover highlight. The overlay leaves the existing controls interactive.
+
+## Preview guide artwork, 14 December 2026
+
+- The guide now uses 7,001 transparent WebPs. Render midtones with the current accent and redraw visible images when the theme changes. Preserve source alpha on future exports.
+- Added 20 exercises, separated the pedal stepper from revolving stairs, provided setup images for 88 stills and illustrated 80 grip options. Keep attachment artwork when an attachment is selected. Grip tiles are separate references. Shared aliases reuse art and combined grip/attachment studies are still pending.
+- All files passed decode and alpha checks. Verified references, 72 unit tests, 50 Chrome UI tests and a sample across 20 palettes. Individual form review of every legacy image and physical device checks remain open.

@@ -5166,6 +5166,12 @@ html:root .schedule-type-sheet .choice-option[aria-selected="false"] {
 .setup-attachment:has(input:checked) { background: color-mix(in srgb, var(--selected-bg, var(--accent)) 16%, transparent); border-color: var(--accent-text, var(--accent)); }
 .setup-attachment:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .setup-attachment .setup-art { width: 40px; height: 40px; }
+.guide-current-grip { display: flex; gap: 6px; align-items: center; }
+.guide-current-grip .setup-art, .setup-grip .setup-art, .choice-badge .setup-art { width: 36px; height: 36px; flex: none; }
+.choice-badge:has(.setup-art) { width: 40px; height: 40px; background: transparent; }
+.setup-attachment:has([name="setup-grip"]) .setup-art { width: 54px; height: 54px; }
+.setup-attachments { min-inline-size: 0; }
+.setup-attachment > span { overflow-wrap: anywhere; }
 .setup-straps { min-height: 44px; margin-top: 4px; }
 
 [data-calorie-status="near"] { --calorie-meter: light-dark(#237047, #77d7a2); }

@@ -19,6 +19,22 @@ let artworkWired = false;
 function wireArtwork() {
   if (artworkWired) return;
   artworkWired = true;
+  const root = document.documentElement;
+  const palette = () => {
+    const css = getComputedStyle(root);
+    return [css.getPropertyValue('--accent'),css.getPropertyValue('--text'),root.dataset.theme].join('|');
+  };
+  let colors = palette();
+  new MutationObserver(() => {
+    const next = palette();
+    if (colors === next) return;
+    colors = next;
+    document.querySelectorAll(sourceSelector).forEach(img => {
+      processed.get(img)?.output?.remove();
+      processed.delete(img);
+      cutout(img);
+    });
+  }).observe(root, {attributes:true, attributeFilter:['style','data-theme','class']});
   document.addEventListener('load', event => {
     if (event.target.matches?.(sourceSelector)) cutout(event.target);
   }, true);
@@ -74,34 +90,34 @@ function sourceUrl(value, video = false) {
   return '';
 }
 
-function readMedia(key,attachment) {
-  try { return getGuideMedia?.('exercise',key,attachment) || {}; }
+function readMedia(key,attachment,grip) {
+  try { return getGuideMedia?.('exercise',key,attachment,grip) || {}; }
   catch { return {}; }
 }
 
-export function setupArtwork(kind, key, attachment, { detail = false } = {}) {
+export function setupArtwork(kind, key, attachment, { detail = false, grip } = {}) {
   const guide = kind === 'exercise' && getExerciseGuide(key);
   const id = guide ? guide.mediaKey : key;
   const showAttachmentOnly = kind === 'exercise' && attachment && !attachmentsFor?.(id).includes(attachment);
-  const art = showAttachmentOnly ? getGuideMedia?.('attachment', attachment) : getGuideMedia?.(kind, id, attachment);
+  const art = showAttachmentOnly ? getGuideMedia?.('attachment', attachment) : getGuideMedia?.(kind, id, attachment, grip);
   const src = sourceUrl((detail && art?.images?.[0]) || art?.thumbnail);
-  return html`<span class="setup-art" data-key="art-${kind}-${id}-${attachment || 'standard'}" aria-hidden="true">${icons.dumbbell}${src
+  return html`<span class="setup-art" data-key="art-${kind}-${id}-${attachment || 'standard'}-${grip || 'default'}" aria-hidden="true">${icons.dumbbell}${src
     ? html`<img data-setup-art${localGuideSource(src)} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
 }
 
 export function exerciseGuideButton(exercise, { thumbnail = false } = {}) {
   const name = typeof exercise === 'string' ? exercise : exercise.name;
   const guide = thumbnail && getGuideMedia ? getExerciseGuide(name) : null;
-  const thumb = guide && sourceUrl(readMedia(guide.mediaKey,attachmentsFor?.(guide.mediaKey).includes(exercise.attachment) ? exercise.attachment : undefined).thumbnail);
+  const thumb = guide && sourceUrl(readMedia(guide.mediaKey,attachmentsFor?.(guide.mediaKey).includes(exercise.attachment) ? exercise.attachment : undefined,exercise.grip).thumbnail);
   return html`<button type="button" class="icon-btn exercise-guide-button" data-exercise-guide="${name}"
     aria-label="Exercise guide for ${exerciseDisplayName(name)}" aria-haspopup="dialog" title="Exercise guide">
     ${info}${thumb ? html`<img class="exercise-guide-thumb"${localGuideSource(thumb)} src="${thumb}" alt="" width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
   </button>`;
 }
 
-function mediaFor(guide,attachment) {
+function mediaFor(guide,attachment,grip) {
   if (!guide) return { images:[], video:'' };
-  const supply = readMedia(guide.mediaKey,attachment);
+  const supply = readMedia(guide.mediaKey,attachment,grip);
   const pictures = source => (Array.isArray(source) ? source : []).slice(0,8).flatMap(item => {
     const src = sourceUrl(item);
     const alt = item?.alt || supply.alt;
@@ -109,7 +125,7 @@ function mediaFor(guide,attachment) {
   });
   const supplied = pictures(supply.images);
   const images = supplied.length ? supplied : pictures(guideCatalogueImages(guide.id));
-  return { images, video:sourceUrl(supply.video,true) };
+  return { images, setup:supply.setup, video:sourceUrl(supply.video,true) };
 }
 
 const exerciseTitle = (guide, fallback) => guide ? exerciseDisplayName(guide.name) : fallback;
@@ -125,7 +141,7 @@ function exercisePhoto(image, label) {
 }
 
 // Remove the matte only after the browser has loaded a local guide image.
-// Connected regions distinguish the pale grey paper from enclosed white skin.
+// Color the transparent artwork at display time so changing themes needs no extra image downloads.
 function cutout(img) {
   if (!img.isConnected || !img.complete || !img.naturalWidth || !img.matches(sourceSelector)) return;
   const src = img.currentSrc || img.src;
@@ -153,34 +169,11 @@ function cutout(img) {
     pixels = ctx.getImageData(0,0,w,h);
   } catch { fallback(); return; }
   const data = pixels.data, count = w*h;
-  const seen = new Uint8Array(count), region = new Uint32Array(count);
-  let length;
-  function visit(i) {
-    if (!seen[i] && data[4*i] > 203) {
-      seen[i] = 1;
-      region[length++] = i;
-    }
-  }
-  for (let seed = 0; seed < count; seed++) {
-    if (seen[seed] || data[4*seed] <= 203) continue;
-    length = 0;
-    visit(seed);
-    let edge = false, white = 0;
-    for (let j = 0; j < length; j++) {
-      const i = region[j], x = i % w;
-      if (!x || x === w-1 || i < w || i >= count-w) edge = true;
-      if (data[i*4] >= 251) white++;
-      if (x) visit(i-1);
-      if (x < w-1) visit(i+1);
-      if (i >= w) visit(i-w);
-      if (i < count-w) visit(i+w);
-    }
-    if (edge || (length > 8 && white < length*.25)) {
-      for (let j = 0; j < length; j++) data[region[j]*4+3] = 0;
-    }
-  }
-  // Lighten only exposed ink on dark surfaces. Keep internal anatomy lines
-  // dark and retain the original shading instead of outlining with a blur.
+  // Local WebPs already carry an alpha channel. Tint the midtones without
+  // treating pale skin or shiny metal as background.
+  const style = getComputedStyle(document.documentElement);
+  const hex = style.getPropertyValue('--accent').trim();
+  const accent = /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1).match(/../g).map(x => parseInt(x,16)) : [128,128,128];
   const text = getComputedStyle(img.closest('.sheet') || img.parentElement).color.match(/\d+/g);
   const dark = text && Number(text[1]) > 145;
   let left = w, top = h, right = 0, bottom = 0;
@@ -190,17 +183,17 @@ function cutout(img) {
     const exposed = (i%w && !data[p-1]) || (i%w < w-1 && !data[p+7]) ||
       (i >= w && !data[p-4*w+3]) || (i < count-w && !data[p+4*w+3]);
     const v = data[p];
-    if (exposed && v > 140) data[p+3] = 255 - (v-140)*2;
+    if (exposed && v > 140) data[p+3] = Math.min(data[p+3], 255 - (v-140)*2);
     if (data[p+3] >= 100) {
       const x = i % w, y = Math.floor(i / w);
       left = Math.min(left,x); right = Math.max(right,x);
       top = Math.min(top,y); bottom = Math.max(bottom,y);
     }
-    if (!dark) continue;
-    const tone = exposed ? 185 + v*.18 : 42 + v*.71;
-    data[p] = tone - 7;
-    data[p+1] = tone;
-    data[p+2] = tone + 10;
+    const tone = dark ? (exposed ? 201 + v*.16 : 28 + v*.82) : v;
+    const strength = dark && exposed ? .32 : .12 + .48 * Math.sin(Math.PI * v / 255);
+    for (let channel = 0; channel < 3; channel++) {
+      data[p+channel] = tone * (1-strength) + accent[channel] * strength;
+    }
   }
   ctx.putImageData(pixels,0,0);
   // A single bilinear reduction can lose an entire thin cable. Pre-filter
@@ -263,10 +256,10 @@ function mediaOverview(media, name) {
       <p class="exercise-guide-media-error" hidden>Video unavailable</p>
     </div>` : ''}
     ${media.images.length ? html`<div class="exercise-guide-images">${media.images.length === 2 ? html`<span class="guide-direction" aria-hidden="true">${icons.chevron}</span>` : ''}${media.images.map((image,index) => {
-      const label = positionLabel(index,media.images.length);
+      const label = media.setup ? (index ? 'Position' : 'Setup') : positionLabel(index,media.images.length);
       return html`<button type="button" class="btn exercise-guide-photo" data-guide-photo="${index}" data-guide-frame
         aria-label="Enlarge ${label.toLowerCase()} for ${name}">
-        ${exercisePhoto(image, name + ' · ' + label)}<span class="exercise-guide-caption">${media.images.length === 2 ? (index ? 'Finish' : 'Start') : label}</span>
+        ${exercisePhoto(image, name + ' · ' + label)}<span class="exercise-guide-caption">${media.setup ? label : media.images.length === 2 ? (index ? 'Finish' : 'Start') : label}</span>
       </button>`;
     })}</div>` : ''}
     ${!media.images.length && !media.video ? html`<p class="exercise-guide-no-media muted">${icons.image} Demonstration unavailable</p>` : ''}`;
@@ -342,7 +335,7 @@ function equipmentPanel(guide, actual) {
   if (!guide.equipmentIds.length && !guide.attachmentIds.length && !attachment && !grip && !related.size) return '';
   return html`<dl class="exercise-guide-facts">
       ${attachment && attachment !== ATTACHMENTS.none ? html`<div><dt>Current attachment</dt><dd>${attachment}</dd></div>` : ''}
-      ${grip ? html`<div><dt>Current grip</dt><dd>${grip}</dd></div>` : ''}
+      ${grip ? html`<div><dt>Current grip</dt><dd class="guide-current-grip">${setupArtwork('exercise',guide.name,undefined,{grip:actual.grip})}${grip}</dd></div>` : ''}
     </dl>
     ${guide.equipmentIds.length ? html`<h3>Equipment</h3><ul class="exercise-guide-equipment">
       ${guide.equipmentIds.map(id => openEquipmentGuide ? html`<li>${equipmentRow('equipment',id,gear)}</li>` : equipmentRow('equipment',id,gear))}
@@ -367,7 +360,7 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
   const choices = () => guide && attachmentsFor ? attachmentsFor(guide.mediaKey) : [];
   const previews = new Map();
   if (choices().includes(setup?.attachment)) previews.set(guide.id,setup.attachment);
-  const pictures = () => mediaFor(guide,previews.get(guide?.id));
+  const pictures = () => mediaFor(guide,previews.get(guide?.id),guide === initial ? setup?.grip : undefined);
   let media = pictures(), allVariants = false;
   const canSelect = () => guide && onSelect && allowed(guideCatalogEntry(guide.id));
   const body = () => {

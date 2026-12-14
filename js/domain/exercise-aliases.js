@@ -83,7 +83,7 @@ export const EXERCISE_SEARCH_ALIASES = new Map([
   ['Seated Calf Raise', ['seated calves', 'seated calf raises', 'wadenheben sitzend']],
   ['45-Degree Back Extension', ['hyperextension', 'hyperextensions', '45 degree hyper', 'roman chair extension']],
   ['Ab Wheel Rollout', ['ab wheel', 'ab roller', 'ab wheel rollouts']],
-  ['Stair Climber', ['stair master', 'stairmaster', 'stepmill', 'stairs machine']],
+  ['Revolving Stair Mill', ['stair master', 'stairmaster', 'stepmill', 'stairs machine']],
 ]);
 
 export const POPULAR_EXERCISES = [

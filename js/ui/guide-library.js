@@ -15,8 +15,8 @@ const examples = {
   'e-z-curl-bar':'e-z curl bar', 'back-extension-bench':'back-extension-bench-45',
   'exercise-bike':'stationary-bike', 'rowing-ergometer':'rowing-machine',
 };
-function getGuideMedia(kind,key,attachment) {
-  return lookupMedia(kind,key,attachment) || (kind === 'equipment'
+function getGuideMedia(kind,key,attachment,grip) {
+  return lookupMedia(kind,key,attachment,grip) || (kind === 'equipment'
     ? lookupMedia(kind,examples[key] || key.replaceAll('-', ' ')) : null);
 }
 

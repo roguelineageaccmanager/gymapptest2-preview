@@ -22,7 +22,7 @@ import { restState, muscleGroup } from '../domain/rest-timer.js';
 import { CATALOG } from '../domain/catalog.js';
 import { confirmDialog, openSheet, promptDialog } from './sheet.js';
 import { defaultExerciseSetup, pickWorkoutExercise } from './exercise-picker.js';
-import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
+import { exerciseGuideButton, openExerciseGuide, setupArtwork } from './exercise-guide.js';
 import { ITEMS, TIMES, NOTE_MAX, sanitizeEntry, sanitizeNutrition, entrySummary } from '../domain/nutrition.js';
 import { icons } from './icons.js';
 import { playRestSound, unlockRestAudio } from './rest-sound-editor.js';
@@ -1660,6 +1660,7 @@ export function initSession() {
       ? rankModelEntry(exercise.name)?.unilateral ?? false : exercise.unilateral;
     const choices = (name, items, selected) => html`<div class="setup-choices setup-${name}">${items.map(([value,label,note]) => {
       const option = html`<label><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}>
+        ${name === 'grip' ? setupArtwork('exercise',exercise.name,undefined,{grip:value}) : ''}
         <span><b>${label}</b>${note ? html`<small>${note}</small>` : ''}</span></label>`;
       return name === 'version' ? html`<div class="exercise-guide-version">${option}${exerciseGuideButton(value)}</div>` : option;
     })}</div>`;

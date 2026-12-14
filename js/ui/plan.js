@@ -1,6 +1,6 @@
 import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
 import { exactEntry, canAddExercise, configureLibraryExercise, chooseMovementVersion, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
-import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
+import { exerciseGuideButton, openExerciseGuide, setupArtwork } from './exercise-guide.js';
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
@@ -1266,7 +1266,7 @@ export function initPlan() {
           if (ex.attachment === 'liftingstraps') result.exercise.straps = true;
         }
       }else if(field==='grip'){
-        const value=await chooseOption({trigger:button,title:'Grip',subtitle:'Pick the handle position you used on this machine or bar.',selected:ex.grip||'default',options:gripOptions(ex.name).map(value=>({value,label:GRIPS[value]}))});
+        const value=await chooseOption({trigger:button,title:'Grip',subtitle:'Pick the handle position you used on this machine or bar.',selected:ex.grip||'default',options:gripOptions(ex.name).map(value=>({value,label:GRIPS[value],badge:setupArtwork('exercise',ex.name,undefined,{grip:value})}))});
         if(!value)return;
         result={exercise:{...ex,grip:gripFor(ex.name,value)}};
       }else{

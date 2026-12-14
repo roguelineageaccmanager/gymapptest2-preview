@@ -797,3 +797,23 @@ test('sign-in keeps weight sharing off until the privacy toggle is used', async 
   await expect.poll(() => writes).toEqual([{share_latest_weight:true}]);
   await expect(weight).toBeChecked();
 });
+
+test('grip artwork recolors in place and preserves transparent pixels', async ({page}) => {
+  await page.setViewportSize({width:320,height:680});
+  await enter(page);
+  await page.locator('[data-empty]').click();
+  await page.locator('#quickExerciseSearch').fill('Lat Pulldown');
+  await page.locator('[data-quick-pick]').first().click();
+  await page.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
+  const setup = page.locator('.exercise-setup-sheet');
+  const tile = setup.locator('label').filter({has:page.locator('[name="setup-grip"][value="neutral"]')});
+  await tile.getByRole('radio').check();
+  await expect(tile.locator('img')).toHaveAttribute('src',/grips\/single-arm-lat-pulldown--neutral-t.webp/);
+  const art = tile.locator('canvas');
+  await expect(art).toBeVisible();
+  const before = await art.evaluate(c=>c.toDataURL());
+  await page.evaluate(()=>document.documentElement.style.setProperty('--accent','#ff8040'));
+  await expect.poll(()=>art.evaluate(c=>c.toDataURL())).not.toBe(before);
+  expect(await art.evaluate(c=>c.getContext('2d').getImageData(0,0,1,1).data[3])).toBe(0);
+  expect(await setup.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
+});
