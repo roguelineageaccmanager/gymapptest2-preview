@@ -26,7 +26,7 @@ export function chooseGrip(trigger, exercise) {
     trigger, title:'Grip', subtitle:exerciseDisplayName(name), selected:grip,
     options:setupGrips(name,attachment,unilateral).map(value => ({
       value, label:gripLabel({name,grip:value}),
-      badge:iconsAvailable ? setupArtwork('exercise',name,attachment,{grip:value}) : undefined,
+      badge:iconsAvailable ? setupArtwork('exercise',name,attachment,{grip:value,straps:exercise.straps}) : undefined,
     })),
   });
 }
@@ -163,7 +163,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
   }
   select(entry, item.attachment);
   const preview = (value, attachment, detail = false) =>
-    setupArtwork('exercise', detail ? gripName() : value.name, attachment, {detail, grip:detail ? grip : undefined});
+    setupArtwork('exercise', detail ? gripName() : value.name, attachment, {detail, straps:detail && straps, grip:detail ? grip : undefined});
   const versionBody = () => html`<div class="setup-variants" aria-label="Exercise variants">${versions.map((value, i) => {
     const family = exerciseFamily(value.name);
     return html`<button type="button" class="setup-variant" data-setup-version="${i}">${preview(value)}
@@ -181,7 +181,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     ${grips().length ? html`<fieldset class="setup-attachments"><legend>Grip</legend>
       <div class="setup-attachment-grid">${grips().map(id => html`<label class="setup-attachment">
         <input type="radio" name="setup-grip" value="${id}" ${id === grip ? 'checked' : ''}>
-        ${showGripArtwork(gripName(),attachment) ? setupArtwork('exercise',entry.name,attachment,{grip:id}) : ''}<span>${gripLabel({name:gripName(),grip:id})}</span></label>`)}</div></fieldset>` : ''}
+        ${showGripArtwork(gripName(),attachment) ? setupArtwork('exercise',entry.name,attachment,{grip:id,straps}) : ''}<span>${gripLabel({name:gripName(),grip:id})}</span></label>`)}</div></fieldset>` : ''}
     ${allowsStraps() ? html`<label class="toggle setup-straps"><input type="checkbox" name="setup-straps" ${straps ? 'checked' : ''}><span>Use lifting straps</span></label>` : ''}`;
   }
   const picked = () => ({...entry, ...(handleOptions().length ? {attachment} : {}),
@@ -246,7 +246,11 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
         actions();
         render(content.querySelector('[data-setup-picture]'), preview(entry, attachment, true));
       });
-      on(content, 'change', '[name="setup-straps"]', (_, input) => { straps = input.checked; });
+      on(content, 'change', '[name="setup-straps"]', (_, input) => {
+        straps = input.checked;
+        render(content, setupBody());
+        content.querySelector('[name="setup-straps"]')?.focus({preventScroll:true});
+      });
     },
   });
 }

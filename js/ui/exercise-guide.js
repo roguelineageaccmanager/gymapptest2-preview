@@ -90,16 +90,16 @@ function sourceUrl(value, video = false) {
   return '';
 }
 
-function readMedia(key,attachment,grip) {
-  try { return getGuideMedia?.('exercise',key,attachment,grip) || {}; }
+function readMedia(key,attachment,grip,straps) {
+  try { return getGuideMedia?.('exercise',key,attachment,grip,straps) || {}; }
   catch { return {}; }
 }
 
-export function setupArtwork(kind, key, attachment, { detail = false, grip } = {}) {
+export function setupArtwork(kind, key, attachment, { detail = false, grip, straps } = {}) {
   const guide = kind === 'exercise' && getExerciseGuide(key);
   const id = guide ? guide.mediaKey : key;
   const showAttachmentOnly = kind === 'exercise' && attachment && !attachmentsFor?.(id).includes(attachment);
-  const art = showAttachmentOnly ? getGuideMedia?.('attachment', attachment) : getGuideMedia?.(kind, id, attachment, grip);
+  const art = showAttachmentOnly ? getGuideMedia?.('attachment', attachment) : getGuideMedia?.(kind, id, attachment, grip, straps);
   const src = sourceUrl((detail && art?.images?.[0]) || art?.thumbnail);
   return html`<span class="setup-art" data-key="art-${kind}-${id}-${attachment || 'standard'}-${grip || 'default'}" aria-hidden="true">${icons.dumbbell}${src
     ? html`<img data-setup-art${localGuideSource(src)} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
@@ -108,16 +108,16 @@ export function setupArtwork(kind, key, attachment, { detail = false, grip } = {
 export function exerciseGuideButton(exercise, { thumbnail = false } = {}) {
   const name = typeof exercise === 'string' ? exercise : exercise.name;
   const guide = thumbnail && getGuideMedia ? getExerciseGuide(name) : null;
-  const thumb = guide && sourceUrl(readMedia(guide.mediaKey,attachmentsFor?.(guide.mediaKey).includes(exercise.attachment) ? exercise.attachment : undefined,exercise.grip).thumbnail);
+  const thumb = guide && sourceUrl(readMedia(guide.mediaKey,attachmentsFor?.(guide.mediaKey).includes(exercise.attachment) ? exercise.attachment : undefined,exercise.grip,exercise.straps).thumbnail);
   return html`<button type="button" class="icon-btn exercise-guide-button" data-exercise-guide="${name}"
     aria-label="Exercise guide for ${exerciseDisplayName(name)}" aria-haspopup="dialog" title="Exercise guide">
     ${info}${thumb ? html`<img class="exercise-guide-thumb"${localGuideSource(thumb)} src="${thumb}" alt="" width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
   </button>`;
 }
 
-function mediaFor(guide,attachment,grip) {
+function mediaFor(guide,attachment,grip,straps) {
   if (!guide) return { images:[], video:'' };
-  const supply = readMedia(guide.mediaKey,attachment,grip);
+  const supply = readMedia(guide.mediaKey,attachment,grip,straps);
   const pictures = source => (Array.isArray(source) ? source : []).slice(0,8).flatMap(item => {
     const src = sourceUrl(item);
     const alt = item?.alt || supply.alt;
@@ -183,7 +183,7 @@ function cutout(img) {
     const exposed = (i%w && !data[p-1]) || (i%w < w-1 && !data[p+7]) ||
       (i >= w && !data[p-4*w+3]) || (i < count-w && !data[p+4*w+3]);
     const v = data[p];
-    if (exposed && v > 140) data[p+3] = Math.min(data[p+3], 255 - (v-140)*2);
+    // Preserve authored coverage, including antialiased edge pixels.
     if (data[p+3] >= 100) {
       const x = i % w, y = Math.floor(i / w);
       left = Math.min(left,x); right = Math.max(right,x);
@@ -335,7 +335,7 @@ function equipmentPanel(guide, actual) {
   if (!guide.equipmentIds.length && !guide.attachmentIds.length && !attachment && !grip && !related.size) return '';
   return html`<dl class="exercise-guide-facts">
       ${attachment && attachment !== ATTACHMENTS.none ? html`<div><dt>Current attachment</dt><dd>${attachment}</dd></div>` : ''}
-      ${grip ? html`<div><dt>Current grip</dt><dd class="guide-current-grip">${setupArtwork('exercise',guide.name,undefined,{grip:actual.grip})}${grip}</dd></div>` : ''}
+      ${grip ? html`<div><dt>Current grip</dt><dd class="guide-current-grip">${setupArtwork('exercise',guide.name,undefined,{grip:actual.grip,straps:actual.straps})}${grip}</dd></div>` : ''}
     </dl>
     ${guide.equipmentIds.length ? html`<h3>Equipment</h3><ul class="exercise-guide-equipment">
       ${guide.equipmentIds.map(id => openEquipmentGuide ? html`<li>${equipmentRow('equipment',id,gear)}</li>` : equipmentRow('equipment',id,gear))}
@@ -360,7 +360,7 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
   const choices = () => guide && attachmentsFor ? attachmentsFor(guide.mediaKey) : [];
   const previews = new Map();
   if (choices().includes(setup?.attachment)) previews.set(guide.id,setup.attachment);
-  const pictures = () => mediaFor(guide,previews.get(guide?.id),guide === initial ? setup?.grip : undefined);
+  const pictures = () => mediaFor(guide,previews.get(guide?.id),guide === initial ? setup?.grip : undefined,guide === initial && setup?.straps);
   let media = pictures(), allVariants = false;
   const canSelect = () => guide && onSelect && allowed(guideCatalogEntry(guide.id));
   const body = () => {

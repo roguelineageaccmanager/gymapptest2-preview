@@ -736,6 +736,8 @@ test('single-arm pulldown preview follows its attachment and keeps straps separa
   await expect(setup.locator('[name=setup-attachment]')).toHaveCount(2);
   await expect(setup.getByRole('radio',{name:'Soft handle'})).toBeVisible();
   await setup.getByLabel('Use lifting straps').check();
+  await expect(image).toHaveAttribute('src', /pulldown-one--handle--straps-1[.]webp/);
+  await expect(artwork).toBeVisible();
   await setup.getByRole('button',{name:'Back',exact:true}).click();
   await expect(setup.getByRole('heading',{name:'Choose a variant'})).toBeVisible();
   await setup.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
@@ -743,7 +745,7 @@ test('single-arm pulldown preview follows its attachment and keeps straps separa
   await expect(setup.getByLabel('Use lifting straps')).toBeChecked();
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   const guide = page.locator('#session [data-exercise-guide]').first();
-  await expect(guide.locator('img')).toHaveAttribute('src', /pulldown-one--handle-t\.webp/);
+  await expect(guide.locator('img')).toHaveAttribute('src', /pulldown-one--handle--straps-t\.webp/);
   await expect(page.locator('#session .ex-card')).toHaveCount(1);
   const skip = page.locator('[data-skip-warmup]');
   if (await skip.isVisible()) await skip.click();
@@ -864,7 +866,11 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   await setup.getByRole('radio',{name:'Close',exact:true}).check();
   await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeEnabled();
   await expect(setup.locator('[name=setup-attachment]')).toHaveCount(0);
-  await expect(setup.locator('[name=setup-grip] ~ .setup-art')).toHaveCount(0);
+  await expect(setup.locator('[name=setup-grip] ~ .setup-art')).toHaveCount(2);
+  for (const width of ['close','wide']) {
+    await expect(setup.locator('[name=setup-grip][value='+width+'] ~ .setup-art img'))
+      .toHaveAttribute('src',new RegExp('machine-low-row--'+width+'-t[.]webp'));
+  }
   await expect(setup.getByRole('radio',{name:'Wide',exact:true})).toBeVisible();
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   await expect(page.locator('#session .ex-card')).toHaveCount(1);

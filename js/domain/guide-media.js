@@ -12,11 +12,12 @@ const url = path => new URL(path, ROOT).href;
  * @param {string} [attachment] only for an exercise: the picked ATTACHMENTS id. The person then holds or wears it.
  *   Without a picture for that attachment you get the normal picture of the exercise.
  * @param {string} [grip] A supported grip for the bare movement. Specific attachment art takes priority.
+ * @param {boolean} [straps] Include wrist wraps when the selected hardware has a dedicated study.
  * @returns {{thumbnail: string, images: string[], video: null, alt: string}|null}
  *   Two images are always start, then finish. One image is a still.
  *   null means unknown, unavailable, or a group such as "machine" (see GUIDE_MEDIA_VARIANTS).
  */
-export function getGuideMedia(kind, key, attachment, grip) {
+export function getGuideMedia(kind, key, attachment, grip, straps = false) {
   if (typeof kind !== 'string' || typeof key !== 'string') return null;
   // The generic held pulldown uses one central cable. The dedicated figure
   // already has the two high pulleys and separate handles this version uses.
@@ -27,13 +28,26 @@ export function getGuideMedia(kind, key, attachment, grip) {
   if (!entry) return null;
   if (kind === 'exercise' && (!attachment || attachment === 'none') && GRIP_ART.get(key)?.has(grip)) {
     const file = GRIP_ART.get(key).get(grip);
-    const src = suffix => url('grips/' + file + '-' + suffix + '.webp');
+    const wrap = straps && strappedArt.has(file) ? '--straps' : '';
+    const src = suffix => url('grips/' + file + wrap + '-' + suffix + '.webp');
+    return {thumbnail:src('t'), images:[src(1), src(2)], video:null, alt:entry.alt};
+  }
+  if (straps && entry.folder === 'held' && strappedArt.has(entry.file)) {
+    const src = suffix => url('held/' + entry.file + '--straps-' + suffix + '.webp');
     return {thumbnail:src('t'), images:[src(1), src(2)], video:null, alt:entry.alt};
   }
   const { folder, file, frames, alt } = entry;
   const images = frames.map(name => url(`${folder}/${name}.webp`));
   return { ...(entry.setup ? {setup:true} : {}), thumbnail: url(`${folder}/${file}-t.webp`), images, video: null, alt };
 }
+
+// Accessories layer onto the selected hardware only for authored combinations.
+const strappedArt = new Set([
+  'machine-low-row--close', 'machine-low-row--wide',
+  'iso-lateral-row-machine--closeNeutral', 'iso-lateral-row-machine--wideNeutral',
+  'iso-lateral-row-machine--closeOverhand', 'iso-lateral-row-machine--wideOverhand',
+  'pulldown-one--handle', 'seated-row--neutralhandle',
+]);
 
 // --- generated data ---
 // [exercise ID, name, drawing, frames]
@@ -1721,7 +1735,10 @@ for (const [file, name, options] of [
   ["t-bar-row", "T-Bar Row", "neutral overhand wide underhand"],
   ["single-arm-lat-pulldown", "Single-Arm Lat Pulldown", "neutral overhand wide underhand"],
   ["plate-loaded-row", "Plate-Loaded Row", "neutral overhand wide wideNeutral"],
-  ["iso-lateral-row-machine", "Iso-Lateral Row Machine", "neutral wideNeutral overhand"],
+  ["iso-lateral-row-machine", "Iso-Lateral Row Machine", "neutral wideNeutral overhand closeNeutral closeOverhand wideOverhand"],
+  ["machine-low-row", "Machine Low Row", "close wide"],
+  ["chest-press-machine", "Chest Press Machine", "neutral overhand"],
+  ["plate-loaded-shoulder-press", "Plate-Loaded Shoulder Press", "neutral overhand angled"],
   ["machine-incline-chest-press", "Machine Incline Chest Press", "neutral overhand angled"],
   ["plate-loaded-chest-press", "Plate-Loaded Chest Press", "neutral overhand angled"],
   ["plate-loaded-incline-chest-press", "Plate-Loaded Incline Chest Press", "neutral overhand angled"],

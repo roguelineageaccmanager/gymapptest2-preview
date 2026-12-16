@@ -277,6 +277,9 @@ export function gripFor(name, value) {
 // Avoid repeating a generic exercise picture on several different grip buttons.
 export function showGripArtwork(name, attachment) {
   const illustrated = gripOptions(name);
+  // All current setup choices for these four machines have dedicated pictures.
+  if ((!attachment || attachment === 'none') && ['machine low row', 'iso lateral row machine',
+    'chest press machine', 'plate loaded shoulder press'].includes(exerciseId(name))) return true;
   const choices = setupGrips(name, attachment);
   return (!attachment || attachment === 'none') && choices.length > 0 &&
     choices.every(id => illustrated.includes(id));

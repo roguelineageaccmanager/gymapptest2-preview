@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Artwork comparison, 16 December 2026
+
+- Branch `codex/exercise-artwork` is a review batch. See [comparison notes](exercise-art/comparison.md) for all 13 setups, references, original asset scope and next steps. Wait for visual approval before scaling to the rest of the library.
+- Rebuilt 85 transparent WebPs directly from vector paths. Keep original alpha during theme recoloring. Updated two obsolete UI expectations to require separate low row tiles and the strapped D-handle. Existing workout, grip selection, compatibility and log semantics remain intact.
+- Verified reproducible raster output, all 85 dimensions and alpha checks, lint, 92 unit tests and 58 Playwright UI tests with one worker. Checked paired guide layout for 13 choices at six widths in four themes using Chromium with mock data. Captured the actual picker and an active workout. The developer build hash changed via npm run sw-hash. Version stays 5.5.2.
+
+
 ## Exercise setup and catalog review, 16 December 2026
 
 - Preview branch `codex/setup-options` keeps new equipment menus separate from the vocabulary used to read old logs. Choose the appropriate attachment and grip before confirming. Fixed cable handles and one-arm variants skip redundant grip questions. A grip change does not replace hardware. Keep straps separate.
