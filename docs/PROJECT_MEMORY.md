@@ -1,6 +1,11 @@
 # Gym app project memory
 
-## Artwork comparison, 16 December 2026
+## Transparent library rebuild, 16 December 2026
+
+- Supersedes the 85-file vector study. Replaced all 7,055 WebPs using the original 3D source with a transparent framebuffer for 6,670 files and lossless re-export of 385 later native-alpha images. Keep the 3D source geometry and white figure. Match the user-provided ZIP. See [rebuild instructions](../tools/guide-art/README.md).
+- Checked all file dimensions and alpha coverage. Compared leg extension against the source, tested 13 setups at six widths in dark, light, Rose and clear Ocean Glass, and verified picker and session thumbnails. The browser check covers layout, not a medical or anatomical review of every illustration. The original source includes intentional framing crops.
+
+## Earlier artwork comparison, 16 December 2026
 
 - Branch `codex/exercise-artwork` is a review batch. See [comparison notes](exercise-art/comparison.md) for all 13 setups, references, original asset scope and next steps. Wait for visual approval before scaling to the rest of the library.
 - Rebuilt 85 transparent WebPs directly from vector paths. Keep original alpha during theme recoloring. Updated two obsolete UI expectations to require separate low row tiles and the strapped D-handle. Existing workout, grip selection, compatibility and log semantics remain intact.

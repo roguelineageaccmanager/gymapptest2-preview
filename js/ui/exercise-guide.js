@@ -22,7 +22,7 @@ function wireArtwork() {
   const root = document.documentElement;
   const palette = () => {
     const css = getComputedStyle(root);
-    return [css.getPropertyValue('--accent'),css.getPropertyValue('--text'),root.dataset.theme].join('|');
+    return [css.getPropertyValue('--accent'),css.getPropertyValue('--text'),css.getPropertyValue('--surface'),css.getPropertyValue('--page-bg'),root.dataset.theme,root.hasAttribute('data-no-backgrounds')].join('|');
   };
   let colors = palette();
   new MutationObserver(() => {
@@ -32,11 +32,11 @@ function wireArtwork() {
     document.querySelectorAll(sourceSelector).forEach(img => {
       processed.get(img)?.output?.remove();
       processed.delete(img);
-      cutout(img);
+      tintGuide(img);
     });
-  }).observe(root, {attributes:true, attributeFilter:['style','data-theme','class']});
+  }).observe(root, {attributes:true, attributeFilter:['style','data-theme','class','data-no-backgrounds']});
   document.addEventListener('load', event => {
-    if (event.target.matches?.(sourceSelector)) cutout(event.target);
+    if (event.target.matches?.(sourceSelector)) tintGuide(event.target);
   }, true);
   document.addEventListener('error', event => {
     if (event.target.matches?.('.exercise-guide-thumb, [data-setup-art]')) event.target.hidden = true;
@@ -60,7 +60,7 @@ function wireArtwork() {
         if (img) images.add(img);
       }
     }
-    images.forEach(cutout);
+    images.forEach(tintGuide);
   }).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['src','data-cutout']});
 }
 export function localGuideSource(src) {
@@ -140,9 +140,9 @@ function exercisePhoto(image, label) {
     <span class="exercise-guide-media-error" hidden>Image unavailable</span>`;
 }
 
-// Remove the matte only after the browser has loaded a local guide image.
+// Geometry and coverage come exclusively from the transparent file.
 // Color the transparent artwork at display time so changing themes needs no extra image downloads.
-function cutout(img) {
+function tintGuide(img) {
   if (!img.isConnected || !img.complete || !img.naturalWidth || !img.matches(sourceSelector)) return;
   const src = img.currentSrc || img.src;
   const saved = processed.get(img);
@@ -174,26 +174,23 @@ function cutout(img) {
   const style = getComputedStyle(document.documentElement);
   const hex = style.getPropertyValue('--accent').trim();
   const accent = /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1).match(/../g).map(x => parseInt(x,16)) : [128,128,128];
-  const text = getComputedStyle(img.closest('.sheet') || img.parentElement).color.match(/\d+/g);
-  const dark = text && Number(text[1]) > 145;
-  let left = w, top = h, right = 0, bottom = 0;
-  for (let i = 0; i < count; i++) {
-    const p = i*4;
+  const backdrop = style.getPropertyValue(document.documentElement.hasAttribute('data-no-backgrounds') ? '--page-bg' : '--surface').trim();
+  const background = /^#[0-9a-f]{6}$/i.test(backdrop) ? backdrop.slice(1).match(/../g).map(x => parseInt(x,16)) : null;
+  const dark = background ? .213*background[0]+.715*background[1]+.072*background[2]<144 : document.documentElement.dataset.theme !== 'light';
+  // Tint steel and upholstery. Keep the white figure, charcoal shorts and
+  // inside contours neutral. Only exterior ink needs contrast on dark glass.
+  for (let i=0; i<count; i++) {
+    const p=i*4;
     if (!data[p+3]) continue;
-    const exposed = (i%w && !data[p-1]) || (i%w < w-1 && !data[p+7]) ||
-      (i >= w && !data[p-4*w+3]) || (i < count-w && !data[p+4*w+3]);
-    const v = data[p];
-    // Preserve authored coverage, including antialiased edge pixels.
-    if (data[p+3] >= 100) {
-      const x = i % w, y = Math.floor(i / w);
-      left = Math.min(left,x); right = Math.max(right,x);
-      top = Math.min(top,y); bottom = Math.max(bottom,y);
-    }
-    const tone = dark ? (exposed ? 201 + v*.16 : 28 + v*.82) : v;
-    const strength = dark && exposed ? .32 : .12 + .48 * Math.sin(Math.PI * v / 255);
-    for (let channel = 0; channel < 3; channel++) {
-      data[p+channel] = tone * (1-strength) + accent[channel] * strength;
-    }
+    const value=(data[p]+2*data[p+1]+data[p+2])/4;
+    const exposed = (i%w && data[p-1]<100) || (i%w<w-1 && data[p+7]<100) ||
+      (i>=w && data[p-4*w+3]<100) || (i<count-w && data[p+4*w+3]<100);
+    if (value>=245) continue;
+    const edge=dark && exposed && value<88;
+    const neutral=Math.abs(value-79)<7 || value<54;
+    const mix=edge ? .42 : neutral ? 0 : .57*Math.min(1,(value-54)/55,(245-value)/45);
+    const tone=edge ? 163 : value;
+    for (let c=0;c<3;c++) data[p+c]=tone*(1-mix)+accent[c]*mix;
   }
   ctx.putImageData(pixels,0,0);
   // A single bilinear reduction can lose an entire thin cable. Pre-filter
@@ -201,21 +198,16 @@ function cutout(img) {
   let output = layer;
   const target = img.matches('.guide-list-thumb, .exercise-guide-thumb') ? 48 :
     img.closest('.guide-tile') ? 96 : img.closest('.exercise-guide-photo') ? 180 : w;
-  const thumbnail = img.matches('[data-setup-art], .exercise-guide-thumb, .guide-list-thumb');
-  const inkSize = Math.max(right - left + 1, bottom - top + 1);
-  // Keep the whole drawing, including handles and cables. Keep the guide's
-  // paired start/finish frames at their original scale.
-  const crop = thumbnail && inkSize > 0 ? Math.min(w, Math.max(w * .55, inkSize + w * .09)) : w;
-  const x = Math.max(0, Math.min(w - crop, (left + right + 1 - crop) / 2));
-  const y = Math.max(0, Math.min(h - crop, (top + bottom + 1 - crop) / 2));
+  // Scale the complete square equally on both axes. Preserve the camera used
+  // by a start/finish pair even when the second pose fills less of the tile.
   const size = Math.min(w, Math.ceil(target * window.devicePixelRatio));
-  if (size < w || crop < w) {
+  if (size < w) {
     const small = document.createElement('canvas');
     small.width = small.height = size;
     const brush = small.getContext('2d');
     if (brush) {
       brush.imageSmoothingQuality = 'high';
-      brush.drawImage(layer,x,y,crop,crop,0,0,size,size);
+      brush.drawImage(layer,0,0,size,size);
       output = small;
     }
   }
@@ -227,7 +219,7 @@ function cutout(img) {
 }
 
 export function wireGuideArt(root) {
-  root.querySelectorAll(sourceSelector).forEach(cutout);
+  root.querySelectorAll(sourceSelector).forEach(tintGuide);
 }
 
 function bindMediaErrors(root) {
