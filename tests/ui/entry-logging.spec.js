@@ -636,16 +636,16 @@ test('completed sets stay flat, use the earned rank color and respect reduced mo
   expect((await appearance())[3]).toBe('none');
 });
 
-for (const clearBackgrounds of [true,false]) test('current set follows taps, skips locked work, advances across exercises and returns on undo, clear glass ' + clearBackgrounds,async ({page})=>{
+for (const [clearBackgrounds,keepOutlines,alpha] of [[true,true,77],[false,true,77],[true,false,77],[false,false,0]]) test('current set follows taps, skips locked work, advances across exercises and returns on undo, clear glass ' + clearBackgrounds+' outlines '+keepOutlines+' opacity '+alpha,async ({page})=>{
   await enter(page);
-  await page.evaluate(async clearBackgrounds=>{
+  await page.evaluate(async ([clearBackgrounds,keepOutlines,surfaceAlpha])=>{
     const {state,savePlan,saveSettings}=await import('/js/state.js');
     state.workouts.Push=[{name:'Leg Press',sets:2,warmupSets:1,target:'8–12',rest:90},{name:'Plank',sets:2,target:'30 s'}];
     state.schedule[(new Date().getDay()+6)%7]='Push';
-    Object.assign(state.settings,{autoWarmup:false,glassSurfaces:true,clearBackgrounds,keepOutlines:true,weightPicker:false});
+    Object.assign(state.settings,{autoWarmup:false,glassSurfaces:true,clearBackgrounds,keepOutlines,surfaceAlpha,weightPicker:false});
     saveSettings();savePlan();
     (await import('/js/ui/theme.js')).applyTheme();
-  },clearBackgrounds);
+  },[clearBackgrounds,keepOutlines,alpha]);
   await page.evaluate(()=>{
     document.addEventListener('click',function onStart(event){
       if(!event.target.closest('[data-start-now]'))return;
@@ -692,9 +692,21 @@ for (const clearBackgrounds of [true,false]) test('current set follows taps, ski
   }
   await expect(card).toHaveClass(/complete/);
   await expect(card.locator('.ex-count .icon')).toBeVisible();
-  await expect(card).toHaveCSS('outline-width','1px');
+  if(keepOutlines)await expect(card).toHaveCSS('outline-width','1px');
   await expect(card).toHaveCSS('background-image','none');
+  if(clearBackgrounds || !alpha) expect(before).toBe('rgba(0, 0, 0, 0)');
   expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).not.toBe(before);
+  if(clearBackgrounds || !alpha) {
+    // A translucent completion tint must survive even without a card outline.
+    const opacity=await card.evaluate(c=>{
+      const ctx=document.createElement('canvas').getContext('2d');
+      ctx.fillStyle=getComputedStyle(c).backgroundColor;
+      ctx.fillRect(0,0,1,1);
+      return ctx.getImageData(0,0,1,1).data[3];
+    });
+    expect(opacity).toBeGreaterThan(0);
+    expect(opacity).toBeLessThan(64);
+  }
   await expect(page.locator('.ex-card').last().locator('[aria-current=step]')).toHaveCount(1);
   await expect(page.locator('#restEx')).toContainText('Leg Press');
   expect(await card.evaluate(exercise => {

@@ -5,7 +5,7 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import sharp from 'sharp'
 import { studies } from './grips.mjs'
-const [source, base, extra, out] = process.argv.slice(2)
+const [source, base, extra, out, recovered] = process.argv.slice(2)
 if (!out)
   throw Error(
     'Pass renderer directory, base renders, study renders, and a staging directory',
@@ -97,6 +97,18 @@ for (const f of list)
   }
 for (const k of ['figures', 'held', 'grips', 'equipment', 'attachments'])
   fs.mkdirSync(path.join(out, 'assets/guide', k), { recursive: true })
+// Use entire sets from the recovered handoff. Do not mix cameras between
+// thumbnail and poses. Keep the existing app pixel dimensions.
+if (!recovered) throw Error('Pass the extracted handoff tree as the last argument')
+const selected = new Set(JSON.parse(fs.readFileSync(new URL('./recovered.json', import.meta.url))))
+for (const [file, job] of jobs) {
+  const name = file.replace(/-(t|1|2)\.webp$|\.webp$/, '')
+  if (selected.has(name)) {
+    if (job.pass !== 'original') throw Error('Unexpected artwork overlap '+name)
+    job.png = path.join(recovered, file)
+    job.pass = 'handoff'
+  }
+}
 const report = [],
   missing = []
 let queue = [...jobs.entries()]
@@ -110,7 +122,7 @@ async function worker() {
     }
     const target = path.join(out, file)
     if (
-      !fs.existsSync(target) ||
+      pass === 'handoff' || !fs.existsSync(target) ||
       fs.statSync(target).mtimeMs < fs.statSync(png).mtimeMs
     ) {
       const image = sharp(png)

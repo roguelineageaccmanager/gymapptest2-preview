@@ -24,6 +24,8 @@ for (const [theme, width] of [['Graphite', 390], ['Midnight', 320], ['Ultra Whit
     const nav = page.locator('#bottomNav');
     await expect(nav).toBeVisible();
     await expect(nav).toHaveCSS('border-radius','999px');
+    expect(await page.locator('#app').evaluate(el=>getComputedStyle(el,'::after').content)).toBe('none');
+    await expect(nav).toHaveCSS('backdrop-filter', /blur/);
     expect(await nav.evaluate(el => {
       const bounds = el.getBoundingClientRect();
       return bounds.left > 0 && bounds.right < innerWidth && bounds.bottom < innerHeight;
@@ -551,6 +553,7 @@ test('clear Glass removes workout and equipment fills but keeps labels and selec
       const {state} = await import('./js/state.js');
       (await import('./js/ui/theme.js')).applyTheme({...state.settings,glassSurfaces:glass,clearBackgrounds:glass,navGlass:true});
     },glass);
+    await expect(page.locator('#bottomNav')).toHaveCSS('backdrop-filter', /blur/);
     for(const element of [bar,page.locator('#bottomNav')]) {
       await expect(element).toHaveCSS('background-color',clear);
       await expect(element).toHaveCSS('background-image','none');
@@ -596,7 +599,7 @@ test('the clear Plan editor keeps thumbnails, edit targets and reorder handles a
         drag.right<=innerWidth && row.scrollWidth<=row.clientWidth && style.outlineStyle==='solid';
     }))).toBe(true);
   }
-  await expect(rows.first()).not.toHaveCSS('background-color',clear);
+  await expect(rows.first()).toHaveCSS('background-color',clear);
   expect(await rows.evaluateAll(([first,second]) => second.getBoundingClientRect().top - first.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(7);
   for(const selector of ['.ex-edit-list','[data-drag]']) {
     const element = page.locator(selector).first();
@@ -628,6 +631,13 @@ test.describe('Plan exercise pointer hover', () => {
     await schedulePage(page);
     await page.getByRole('tab',{name:'My workouts'}).click();
     await page.locator('[data-edit="Upper"]').click();
+    await page.locator('#exSearch').fill('Plank');
+    const result = page.locator('.exercise-guide-result-line').filter({has:page.locator('[data-add="Plank"]')});
+    for (const selector of ['.exercise-guide-button','.exercise-library-row']) {
+      await result.locator(selector).hover();
+      expect(await result.evaluate(el=>getComputedStyle(el,'::after').backgroundColor)).not.toBe(clear);
+    }
+    await page.locator('#exSearch').clear();
     const row = page.locator('.plan-summary-row').first();
     for (const selector of ['[data-ex-position]', '.exercise-guide-button', '[data-open-exercise]', '[data-drag]']) {
       await row.locator(selector).hover();

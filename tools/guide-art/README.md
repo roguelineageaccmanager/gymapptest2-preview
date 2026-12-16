@@ -2,7 +2,7 @@
 
 This offline tool uses the **source** folder in the original Gym-Tracker-Library.zip, including its mesh definitions, joint solver, camera setup, ink shader and variant list. The runtime has no new dependencies. The source archive stays outside the repository. Use a fresh scratch directory beside the checkout for each build. Use Node 24, Three.js r187, sharp 0.35.6 and the app's Playwright Chromium installation. Three and sharp resolve from the parent node_modules directory.
 
-Run from the repository root. In this example the archive is unpacked at ../library.
+Run from the repository root. In this example the archive is unpacked at ../library. Extract commit 03858f23aa5c32d9f35d451d87b94b57f2decf23 into ../recovered before export. The recovered.json list supplies complete image sets from that tree.
 
 ```powershell
 node tools/guide-art/prepare.mjs ../library/source/tools/guide-media ../original
@@ -13,7 +13,7 @@ node ../original/render.mjs @renderArgs --out ../fresh --variants ../original/pa
 node ../study/render.mjs @renderArgs --out ../custom --keys ../study/selection.json
 node ../study/render.mjs @renderArgs --out ../custom --variants ../study/cables.json
 node ../study/render.mjs @renderArgs --out ../custom --variants ../study/handles.json
-node tools/guide-art/export.mjs ../original ../fresh ../custom ../staged
+node tools/guide-art/export.mjs ../original ../fresh ../custom ../staged ../recovered
 ```
 
 D3D11 is for Windows. Omit the GPU option to use the renderer's software backend. Allocating disjoint key lists to multiple renderer processes is safe. For variants the selection key is the three fields in pairs.json joined by a vertical bar.

@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Recovered Preview work, 16 December 2026
+
+- Applied selected changes from 03858f2 to the transparent library at 341711ad. Keep Agent A's menu, history and logging logic. The [comparison notes](exercise-art/comparison.md) cover the 944 files taken from the handoff and 6,111 retained rebuild files.
+- Reproduced the completion bug on the recovered snapshot with Clear Glass and outlines off. With outlines enabled the existing check passed. The clear-card reset erased the tint unless outlines restored it. The shared completion rule now tints the current panel fill regardless of outline settings. Undo clears the tint. Check both outline states and zero surface opacity.
+- The 13 setup comparisons fit 320, 360, 375, 390, 412 and 430px across four appearance settings. A live palette test on a shoulder press checked 11 accents on both bases without changing alpha.
+
 ## Transparent library rebuild, 16 December 2026
 
 - Supersedes the 85-file vector study. Replaced all 7,055 WebPs using the original 3D source with a transparent framebuffer for 6,670 files and lossless re-export of 385 later native-alpha images. Keep the 3D source geometry and white figure. Match the user-provided ZIP. See [rebuild instructions](../tools/guide-art/README.md).

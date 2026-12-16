@@ -17,7 +17,7 @@ Review branch `codex/exercise-artwork` from `codex/setup-options` at `1e09d6f515
 | Chest Press Machine | neutral, overhand | no |
 | Plate-Loaded Shoulder Press | neutral, overhand, angled | no |
 
-All 7,055 WebPs were replaced. Of these, 6,231 use the original scene geometry, 439 use the revised accessory or grip studies and 385 preserve the native RGBA of additional art outside the source archive. The latter comprise 88 setup views, 20 later exercise triplets and 79 historical grip triplets. Each catalog setup still resolves through the original IDs. New plate-loaded shoulder press and pulldown views adjust the angle for contact visibility.
+All 7,055 WebPs were replaced. Of these, 5,287 use the original scene geometry, 439 use the revised accessory or grip studies, 944 use the recovered handoff and 385 preserve the native RGBA of additional art outside the source archive. The latter comprise 88 setup views, 20 later exercise triplets and 79 historical grip triplets. Each catalog setup still resolves through the original IDs. New plate-loaded shoulder press and pulldown views adjust the angle for contact visibility.
 
 The media resolver checks the selected hardware first. A fifth argument selects a strapped variant only when one exists. Uncovered choices retain their existing images. The UI exposes grip badges for the four machines with complete grip sets. Setup, guide and workout media use the existing straps flag. Legacy names, setup choices and stored values are unchanged. Recoloring still adjusts RGB on the canvas. It now preserves alpha instead of thinning pale edge pixels. This change also affects the rendering of older files.
 
@@ -29,6 +29,12 @@ See [offline renderer instructions](../../tools/guide-art/README.md) for reprodu
 - [Technogym Low Row](https://www.technogym.com/en-US/product/selection-900-low-row_MNHP.html) provided a selectorized reference. The artwork represents a machine family. Its two widths come from the app choices.
 - [Life Fitness Axiom Chest Press](https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series-chest-press) supports neutral and prone hand positions. [BH Fitness PLR090](https://bh.fitness/en/equipment/plr-studio-en/strength/plr090/) informed the shoulder press lever arrangement.
 - [Axiom Lat Pulldown and Low Row](https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/axiom-series-lat-pulldown-low-row) informed the pulleys and lower-body support. The two handles follow the brief. The D-handle has a tapered frame and the close row attachment has parallel grips.
+
+## Handoff review
+
+The parent of Agent A's setup branch and the handoff is 4ba6127b. All 6,610 changed handoff WebPs overlap the rebuild. The handoff predates the new hardware menus. Integrate its glass, navigation, row hover and rotating handle description changes as a patch. Preserve the setup branch and apply partial coverage tinting only to exterior ink, leaving opacity intact.
+
+The recovered manifest selects 319 sets. Compare alpha at 144px and include entire pose pairs when the sum of absolute coverage differences exceeds 10% of union coverage on a full frame. Skip the new grip and handle studies and separately authored setup stills. Also preserve the pedal stair climber and the rotating handle without an arrow. This comparison selects changes in framing and geometry and does not establish that every pose is anatomically correct. Keep app file dimensions when resizing recovered artwork.
 
 ## Review and next steps
 

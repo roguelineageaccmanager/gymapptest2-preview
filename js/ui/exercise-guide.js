@@ -183,13 +183,15 @@ function tintGuide(img) {
     const p=i*4;
     if (!data[p+3]) continue;
     const value=(data[p]+2*data[p+1]+data[p+2])/4;
-    const exposed = (i%w && data[p-1]<100) || (i%w<w-1 && data[p+7]<100) ||
-      (i>=w && data[p-4*w+3]<100) || (i<count-w && data[p+4*w+3]<100);
+    // Blend according to the neighbouring coverage so subpixel lines and
+    // the inside of a grip remain smooth without modifying asset alpha.
+    const neighbours = dark ? (i%w ? data[p-1] : 255) + (i%w<w-1 ? data[p+7] : 255) +
+      (i>=w ? data[p-4*w+3] : 255) + (i<count-w ? data[p+4*w+3] : 255) : 1020;
     if (value>=245) continue;
-    const edge=dark && exposed && value<88;
+    const edge=value<88 ? Math.min(1,(1020-neighbours)/420) : 0;
     const neutral=Math.abs(value-79)<7 || value<54;
-    const mix=edge ? .42 : neutral ? 0 : .57*Math.min(1,(value-54)/55,(245-value)/45);
-    const tone=edge ? 163 : value;
+    const mix=neutral ? .42*edge : .57*Math.min(1,(value-54)/55,(245-value)/45);
+    const tone=value + edge*(186-value);
     for (let c=0;c<3;c++) data[p+c]=tone*(1-mix)+accent[c]*mix;
   }
   ctx.putImageData(pixels,0,0);
