@@ -1,3 +1,4 @@
+import { setupAttachments } from '../domain/attachments.js';
 import { getGuideMedia as lookupMedia, guideAttachments } from '../domain/guide-media.js';
 import { getExerciseGuide } from '../domain/exercise-guide-data.js';
 import { searchExerciseGuide } from '../domain/exercise-guide-search.js';
@@ -21,7 +22,7 @@ function getGuideMedia(kind,key,attachment,grip) {
 }
 
 function previewFits(key, id) {
-  if (!id || id === 'liftingstraps') return true;
+  if (!setupAttachments(key).includes(id)) return false;
   if (key === 'v bar triceps pushdown' && id === 'archedpressdownbar') return false;
   if (key === 'rocky pull ups/pulldowns') return false;
   if (key === 'neutral grip lat pulldown') return !/^ergo.*(over|under)$/.test(id);

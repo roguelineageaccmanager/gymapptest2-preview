@@ -1,7 +1,8 @@
 import { localGuideSource, wireGuideArt } from './exercise-guide.js';
 import { html, replaceContent } from '../core/dom.js';
+import { isMenuAttachment, setupAttachments } from '../domain/attachments.js';
 import { EQUIPMENT_GUIDE_CATEGORIES, getEquipmentExercises, getEquipmentGuide, searchEquipmentGuide } from '../domain/equipment-guide-data.js';
-import { guideMuscleLabel } from '../domain/exercise-guide-data.js';
+import { guideMuscleLabel, guideCatalogEntry, isSelectableGuideExercise } from '../domain/exercise-guide-data.js';
 import { GYM_BASICS } from '../domain/gym-basics.js';
 import { icons } from './icons.js';
 import { resetSegTabs, segTabs } from './seg-tabs.js';
@@ -103,10 +104,10 @@ export function openEquipmentGuide({ kind, id, trigger, integrations = {} } = {}
       if (choice === 'browse') return openGuideLibrary({ trigger, integrations });
     });
   }
-  const exercises = getEquipmentExercises(record).map(item => exerciseInfo(item, integrations));
+  const exercises = getEquipmentExercises(record, setupAttachments).filter(item => isSelectableGuideExercise(guideCatalogEntry(item.id))).map(item => exerciseInfo(item, integrations));
   const related = [
     ...(record.relatedEquipment ?? (kind === 'attachment' ? ['cable'] : [])).map(key => getEquipmentGuide('equipment', key)),
-    ...record.relatedAttachments.map(key => getEquipmentGuide('attachment', key)),
+    ...record.relatedAttachments.filter(isMenuAttachment).map(key => getEquipmentGuide('attachment', key)),
   ].filter(Boolean);
   const canPreview = typeof integrations.openExerciseGuide === 'function';
   return openSheet({
@@ -190,7 +191,7 @@ function renderEquipment(sheet, integrations) {
   const results = sheet.querySelector('[data-equipment-results]');
   const query = sheet.querySelector('[data-guide-search=equipment]').value;
   const category = sheet.querySelector('[data-guide-category][aria-pressed=true]').dataset.guideCategory;
-  const records = searchEquipmentGuide(query, category);
+  const records = searchEquipmentGuide(query, category).filter(item => item.kind !== 'attachment' || isMenuAttachment(item.id));
   const prefix = sheet.querySelector('.sheet-body').id;
   replaceContent(results, records.length ? html`<ul class="guide-grid">${records.map(record => {
     const cueId = prefix + '-' + record.kind + '-' + record.id;

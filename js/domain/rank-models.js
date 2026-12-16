@@ -8,8 +8,11 @@ import { bodyLoadMode, dumbbellLoad, usesKettlebellPair } from './exercise-loggi
 
 export const RANK_REFERENCE_BODYWEIGHT = 80;
 
-const entriesByName = new Map(CATALOG.map(entry => [normalizedExerciseName(entry.name), entry]));
-const entries = new Map(CATALOG.filter(entry => exerciseName(entry.name) === entry.name)
+// Unmarked records predate side tracking on these stations. New workouts
+// have an explicit flag and movement() applies the matching side model.
+const recordedEntries = CATALOG.map(entry=>entry.legacyUnpaired ? {...entry,unilateral:false} : entry);
+const entriesByName = new Map(recordedEntries.map(entry => [normalizedExerciseName(entry.name), entry]));
+const entries = new Map(recordedEntries.filter(entry => exerciseName(entry.name) === entry.name)
   .map(entry => [exerciseId(entry.name), entry]));
 const bases = new Map(SIDE_VARIANTS.flatMap(([both, one, , aliases = []]) =>
   [both, one, ...aliases].map(n => [exerciseId(n), both])));
@@ -55,7 +58,7 @@ export function catalogueRankModel(entry) {
 
   // A pair of dumbbells is logged per dumbbell. Goblet and shared overhead
   // implements are one load; one-arm versions of those use per-side load.
-  const handHeld = !!dumbbellLoad(entry.name) || usesKettlebellPair(entry.name);
+  const handHeld = (!!dumbbellLoad(entry.name) && !entry.legacyTotalLoad) || usesKettlebellPair(entry.name);
   const shared = dumbbellLoad(entry.name) === 'shared';
   const multiplier = unilateral ? 2 : handHeld && !shared ? 2 : 1;
   const benchmark=RANK_BENCHMARKS.get(name);

@@ -163,6 +163,10 @@ export function workingRowVolume(exercise, row) {
   const reps = Number(row?.r), weight = Number(row?.w);
   if (!row?.done || measurement(exercise, false) === 'seconds' || !Number.isSafeInteger(reps) || reps <= 0 ||
       !Number.isFinite(weight) || weight < 0) return 0;
-  const load = effectiveLoadKg({ ...exercise, unilateral: row.setup?.unilateral ?? exercise.unilateral }, row.w);
+  const unilateral = row.setup?.unilateral ?? exercise.unilateral;
+  // Previously unclassified rows were entered as a total. A new dumbbell
+  // equipment label must never double their historical volume.
+  if (!unilateral && entries.get(exerciseId(exercise.name))?.legacyTotalLoad) return weight * reps;
+  const load = effectiveLoadKg({ ...exercise, unilateral }, row.w);
   return load * reps;
 }

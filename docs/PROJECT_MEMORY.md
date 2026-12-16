@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Exercise setup and catalog review, 16 December 2026
+
+- Preview branch `codex/setup-options` keeps new equipment menus separate from the vocabulary used to read old logs. Choose the appropriate attachment and grip before confirming. Fixed cable handles and one-arm variants skip redundant grip questions. A grip change does not replace hardware. Keep straps separate.
+- Scanned 1,124 catalog records and checked every selectable title in guide search. Corrected equipment, side defaults, cardio timers and technique text. Preserve unpaired historical rows, explicit logged units and previously recorded grip IDs. Do not assign palm orientation to an older width-only set.
+- The [artwork handoff](exercise-art/README.md) lists the 32 entries with grip choices, 233 attachment combinations and the full catalog. No artwork was redrawn. Review the 59 generic previews and the 19 existing grip studies before replacing media. Equipment varies by model and 110 selectable entries still lack written steps.
+- Validation used synthetic data. All 91 unit tests and 58 local Chrome UI tests passed, including Plan cancellation, setup changes, history recall and narrow screens. Lint and preview hash checks passed. Physical device and individual two-pose form checks remain open.
+
 ## Phone preview updates on 2026-12-11
 
 - The in-app preview update notice now follows a waiting service worker, even when two builds share the same app version. Installation still waits for the user and the notice stays hidden during a workout.

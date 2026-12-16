@@ -2,7 +2,7 @@ import { ARM_SIDE_BASES, LEG_SIDE_BASES, SIDE_VARIANTS } from './side-variants.j
 import { BODY_REGION_GROUPS, liftBodyRegions } from './body-regions.js';
 import { IMPORTED_EXERCISES, CURATED_EXERCISES } from './catalog-details.js';
 import { exerciseDisplayName, exerciseId, exerciseName } from './exercises.js';
-import { CARDIO_MACHINE_ALIASES, isTimedCardioExercise } from './measurement.js';
+import { CARDIO_MACHINE_ALIASES, isCardioMachine } from './measurement.js';
 import { EXERCISE_SEARCH_ALIASES } from './exercise-aliases.js';
 // Original exercise identities plus the pinned offline catalogue expansion.
 
@@ -430,14 +430,55 @@ for (const x of [...IMPORTED_EXERCISES, ...CURATED_EXERCISES]) {
   const id = exerciseId(x.name);
   if (!known.has(id)) { base.push({ ...x, unilateral: x.unilateral ?? looksUnilateral(x.name) }); known.add(id); }
 }
+// Equipment describes the station in the guide, not every implement that
+// could be used for a similarly named movement. Preserve the stored names.
+const equipmentReview = new Map();
+function classify(equipment, names) {
+  for (const name of names) equipmentReview.set(name,equipment);
+}
+classify('barbell', [
+  'Back Squat','High-Bar Back Squat','Low-Bar Back Squat','Pause Squat','Safety Bar Squat',
+  'Landmine Squat','Cyclist Squat','Pendlay Row','Seal Row','Meadows Row','Snatch-Grip Deadlift',
+  'Landmine Press','Push Press','Reverse Curl','Wrist Curl','Reverse Wrist Curl',
+]);
+classify('smith machine',['JM Press','Chair Squat','Lunge Sprint']);
+classify('machine',['Assisted Pull-Up','Assisted Pull-Ups','Assisted Dip','Assisted Triceps Dip']);
+classify('plate-loaded machine',[
+  'Lying T-Bar Row','V-Squat Machine','Narrow-Stance Leg Press','Wide-Stance Leg Press',
+  'Leg Press Calf Raise','Narrow Stance Hack Squats',
+]);
+classify('dumbbell',[
+  'Chest-supported Row','Single-Arm Chest-Supported Row','Incline Bench Pull','Single-Arm Reverse Fly',
+  'Single-Arm Shrug','Single-Arm Preacher Curl','Single-Arm Concentration Curl',
+  'Rear Delt Fly','Bent-Over Rear Delt Raise','Lean-Away Lateral Raise',
+]);
+classify('e-z curl bar',['Close-Grip EZ Bar Curl','Decline EZ Bar Triceps Extension','Skull Crusher']);
+classify('weight plate',['Plate Front Raise','Car Drivers','Svend Press','Reverse Plate Curls','Plate Pinch',
+  'Plate Twist','Standing Olympic Plate Hand Squeeze','Lying Face Down Plate Neck Resistance','Lying Face Up Plate Neck Resistance']);
+classify('bands',['Band Assisted Pull-Up','Seated Band Hamstring Curl','Weighted Sit-Ups - With Bands','Spanish Squat']);
+classify('exercise ball',['Stability Ball Rollout','Crunch - Legs On Exercise Ball']);
+
+// Earlier versions logged one undifferentiated row for these movements.
+// New entries explicitly save both sides. A missing flag on old logs still
+// means unpaired rows, including when a previous performance is repeated.
+const pairedDefaults = new Set([
+  'Cable Hip Adduction','Cable Hip Abduction','Cable Glute Kickback','Standing Leg Curl',
+  'Cable Internal Rotation','Cable External Rotation','Shotgun Row','Bent Over Low-Pulley Side Lateral',
+  'Cable Front Raise','Meadows Row','Lean-Away Lateral Raise','Kettlebell Pistol Squat',
+  'Kettlebell Clean and Press','Kettlebell Dead Clean','Bottoms-Up Clean From The Hang Position',
+  'Kettlebell Turkish Get-Up (Lunge style)','Kettlebell Turkish Get-Up (Squat style)',
+  'Turkish Get-Up','Smith Machine Pistol Squat','Kettlebell Seesaw Press',
+  'Front-Foot Elevated Split Squat','Rear-Foot Elevated Split Squat','Bodyweight Split Squat',
+]);
 export const CATALOG = base.map(x => {
   const original = details.get(exerciseId(x.name));
   // The imported Air Bike record is a floor crunch. This app tracks Air Bike as timed cardio.
   const detail = x.name === 'Air Bike' ? { ...details.get('assault bike'), images: [], sourceName: 'Fan bike',
     instructions: ['Use the fan-resistance cycle with moving handles.', 'Pedal while alternating the push and pull of the handles.'] } : original;
-  // JM Press is the Smith machine version (the chest press one is its own exercise).
-  const equipment = x.name === 'Lying T-Bar Row' ? 'plate-loaded machine' : x.name === 'JM Press' ? 'smith machine' : detail?.equipment || x.equipment;
-  return { ...detail, ...x, equipment: isTimedCardioExercise(x.name) && x.name !== 'Outdoor Run' ? 'machine' : equipment,
+  const equipment = equipmentReview.get(x.name) || detail?.equipment || x.equipment;
+  return { ...detail, ...x, equipment: isCardioMachine(x.name) ? 'machine' : equipment,
+    ...(!x.unilateral && pairedDefaults.has(x.name) ? {unilateral:true, legacyUnpaired:true} : {}),
+    ...(equipment==='dumbbell' && equipmentReview.has(x.name) ? {legacyTotalLoad:true} : {}),
     aliases: [...(detail?.aliases || []), ...(detail?.sourceName ? [detail.sourceName] : []), ...(CARDIO_MACHINE_ALIASES[x.name] || []), ...(extraSearchAliases.get(x.name) || [])],
     instructions: detail?.instructions || [], images: detail?.images || [],
     primaryMuscles: detail?.primaryMuscles || [x.cat], secondaryMuscles: detail?.secondaryMuscles || [],

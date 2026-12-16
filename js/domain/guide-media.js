@@ -18,6 +18,11 @@ const url = path => new URL(path, ROOT).href;
  */
 export function getGuideMedia(kind, key, attachment, grip) {
   if (typeof kind !== 'string' || typeof key !== 'string') return null;
+  // The generic held pulldown uses one central cable. The dedicated figure
+  // already has the two high pulleys and separate handles this version uses.
+  if (kind==='exercise' && key==='full range of motion lat pulldown' && attachment==='handles') {
+    attachment=undefined;
+  }
   const entry = (kind === 'exercise' && typeof attachment === 'string' && HELD_BY.get(key)?.get(attachment)) || MEDIA.get(kind)?.get(key);
   if (!entry) return null;
   if (kind === 'exercise' && (!attachment || attachment === 'none') && GRIP_ART.get(key)?.has(grip)) {

@@ -732,9 +732,9 @@ test('single-arm pulldown preview follows its attachment and keeps straps separa
   await expect(artwork).toBeVisible();
   expect((await artwork.boundingBox()).width).toBeGreaterThan(108);
   await expect(image).toHaveCSS('opacity','0');
-  await setup.getByRole('button',{name:'More attachments'}).click();
-  await expect(artwork).toBeVisible();
-  await setup.getByRole('button',{name:'Show fewer attachments'}).click();
+  await expect(setup.locator('[name=setup-grip]')).toHaveCount(0);
+  await expect(setup.locator('[name=setup-attachment]')).toHaveCount(2);
+  await expect(setup.getByRole('radio',{name:'Soft handle'})).toBeVisible();
   await setup.getByLabel('Use lifting straps').check();
   await setup.getByRole('button',{name:'Back',exact:true}).click();
   await expect(setup.getByRole('heading',{name:'Choose a variant'})).toBeVisible();
@@ -802,13 +802,13 @@ test('grip artwork recolors in place and preserves transparent pixels', async ({
   await page.setViewportSize({width:320,height:680});
   await enter(page);
   await page.locator('[data-empty]').click();
-  await page.locator('#quickExerciseSearch').fill('Lat Pulldown');
+  await page.locator('#quickExerciseSearch').fill('Plate-Loaded Pulldown');
   await page.locator('[data-quick-pick]').first().click();
-  await page.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
+  await page.getByRole('button',{name:/^Plate-Loaded Lat Pulldown.*Both arms/i}).click();
   const setup = page.locator('.exercise-setup-sheet');
   const tile = setup.locator('label').filter({has:page.locator('[name="setup-grip"][value="neutral"]')});
   await tile.getByRole('radio').check();
-  await expect(tile.locator('img')).toHaveAttribute('src',/grips\/single-arm-lat-pulldown--neutral-t.webp/);
+  await expect(tile.locator('img')).toHaveAttribute('src',/grips\/plate-loaded-pulldown--neutral-t.webp/);
   const art = tile.locator('canvas');
   await expect(art).toBeVisible();
   const before = await art.evaluate(c=>c.toDataURL());
@@ -816,4 +816,287 @@ test('grip artwork recolors in place and preserves transparent pixels', async ({
   await expect.poll(()=>art.evaluate(c=>c.toDataURL())).not.toBe(before);
   expect(await art.evaluate(c=>c.getContext('2d').getImageData(0,0,1,1).data[3])).toBe(0);
   expect(await setup.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
+});
+
+test('two-arm pulldown keeps its selected bar and hides grip for fixed handles', async ({page}) => {
+  await enter(page);
+  await page.locator('[data-empty]').click();
+  await page.locator('#quickExerciseSearch').fill('Lat Pulldown');
+  await page.locator('[data-quick-pick]').first().click();
+  await page.getByRole('button',{name:/^Lat Pulldown.*Both arms/i}).click();
+  const setup = page.locator('.exercise-setup-sheet');
+  const artwork = setup.locator('[data-setup-picture] canvas');
+  await setup.locator('[value=latbar]').check();
+  await setup.locator('[value=underhand]').check();
+  await expect(setup.locator('[value=latbar]')).toBeChecked();
+  await setup.getByRole('button',{name:'More attachments'}).click();
+  await expect(artwork).toBeVisible();
+  await setup.getByRole('button',{name:'Show fewer attachments'}).click();
+  await setup.locator('[value=neutralhandle]').check();
+  await expect(setup.locator('[name=setup-grip]')).toHaveCount(0);
+  await setup.locator('[value=latbar]').check();
+  await expect(setup.locator('[name=setup-grip][value=default]')).toHaveCount(0);
+  await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeDisabled();
+  await setup.locator('[value=overhand]').check();
+  await setup.getByRole('button',{name:'Confirm exercise'}).click();
+  await page.locator('[data-session-setup]').first().click();
+  const change = page.locator('.setup-sheet');
+  await change.locator('[name=mode][value=single]').check();
+  await expect(change.locator('[name=grip]')).toHaveCount(0);
+  await expect(change.locator('[name=attachment][value=latbar]')).toHaveCount(0);
+  await expect(change.getByRole('button',{name:'Apply'})).toBeDisabled();
+  await change.locator('[name=attachment][value=handle]').check();
+  await change.getByRole('button',{name:'Apply'}).click();
+  await expect(page.locator('#session [data-exercise-guide] img').first()).toHaveAttribute('src', /pulldown-one--handle-t\.webp/);
+});
+
+test('row handle buttons preserve completed sets when changing width', async ({page}) => {
+  await page.setViewportSize({width:360,height:780});
+  await enter(page);
+  await page.locator('[data-empty]').click();
+  await page.locator('#quickExerciseSearch').fill('Machine Low Row');
+  await page.locator('[data-quick-pick]').first().click();
+  const setup = page.locator('.exercise-setup-sheet');
+  await setup.locator('[data-setup-version]').filter({hasText:'Both arms'}).first().click();
+  await expect(setup.locator('legend',{hasText:'Grip'})).toHaveCount(1);
+  await expect(setup.locator('[name=setup-grip]:checked')).toHaveCount(0);
+  await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeDisabled();
+  await setup.getByRole('radio',{name:'Close',exact:true}).check();
+  await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeEnabled();
+  await expect(setup.locator('[name=setup-attachment]')).toHaveCount(0);
+  await expect(setup.locator('[name=setup-grip] ~ .setup-art')).toHaveCount(0);
+  await expect(setup.getByRole('radio',{name:'Wide',exact:true})).toBeVisible();
+  await setup.getByRole('button',{name:'Confirm exercise'}).click();
+  await expect(page.locator('#session .ex-card')).toHaveCount(1);
+  const skip = page.locator('[data-skip-warmup]');
+  await skip.click();
+  const sets = page.locator('#session .work-sets tbody tr');
+  const log = async (index,kg) => {
+    const row = sets.nth(index);
+    await row.locator('.w').fill(kg);
+    await row.locator('.r').fill('8');
+    await row.locator('.d').check();
+  };
+  await log(0,'50');
+  await page.locator('[data-session-setup]').first().click();
+  const change = page.locator('.setup-sheet');
+  await expect(change.locator('[name=grip][value=close]')).toBeChecked();
+  await change.locator('[name=grip][value=wide]').check();
+  await change.getByRole('button',{name:'Apply'}).click();
+  await expect(sets.first().locator('.d')).toBeChecked();
+  await log(1,'35');
+  await page.locator('#sessionMain').click();
+  await page.getByRole('button',{name:'Save workout',exact:true}).click();
+  await expect(page.locator('#session')).toBeHidden();
+  const result = await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    const {comparableRows} = await import('/js/domain/set-setup.js');
+    const lift = Object.values(state.logs).flat().at(-1).exercises[0];
+    return ['close','wide'].map(grip => comparableRows(state.logs,{...lift,grip}).map(row => Number(row.w)));
+  });
+  expect(result).toEqual([[50],[35]]);
+});
+
+test('shoulder press requires grip in quick add and after a machine swap',async ({page})=>{
+  await page.setViewportSize({width:320,height:710});
+  await enter(page);
+  await page.locator('[data-empty]').click();
+  await page.locator('#quickExerciseSearch').fill('Machine Shoulder Press');
+  await page.locator('[data-quick-pick]').first().click();
+  const setup = page.locator('.exercise-setup-sheet');
+  const version = setup.locator('[data-setup-version]').filter({hasText:'Machine Shoulder Press'});
+  await expect(setup).toBeVisible();
+  if (await version.count()) await version.first().click();
+  const confirm = setup.getByRole('button',{name:'Confirm exercise'});
+  await expect(confirm).toBeDisabled();
+  await setup.getByRole('radio',{name:'Neutral',exact:true}).check();
+  await confirm.click();
+  await page.locator('[data-session-setup]').first().click();
+  const change = page.locator('.setup-sheet');
+  await change.locator('[name=version][value="Plate-Loaded Shoulder Press"]').check();
+  const apply = change.getByRole('button',{name:'Apply'});
+  await expect(apply).toBeDisabled();
+  await change.locator('[name=grip][value=overhand]').check();
+  await apply.click();
+  await expect(page.locator('#session .ex-meta').first()).toContainText('Overhand');
+});
+
+test('Plan keeps a chest press out of the routine until a grip is selected',async ({page})=>{
+  await enter(page);
+  await page.evaluate(async () => {
+    const {state,savePlan}=await import('/js/state.js');
+    state.workouts.Push=[{name:'Leg Press',sets:3,target:'8–12'}];
+    savePlan();
+  });
+  const workout = () => page.evaluate(async () => (await import('/js/state.js')).state.workouts.Push);
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('[data-edit=Push]').click();
+  await page.locator('#exSearch').fill('Chest Press Machine');
+  await page.locator('[data-add="Chest Press Machine"]').first().click();
+  const sheet = page.locator('.exercise-setup-sheet');
+  await sheet.locator('[data-setup-version]').filter({hasText:'Both arms'}).first().click();
+  const confirm = sheet.getByRole('button',{name:'Confirm exercise'});
+  await expect(confirm).toBeDisabled();
+  await expect(sheet.locator('[name=setup-grip]:checked')).toHaveCount(0);
+  expect(await workout()).toHaveLength(1);
+  await sheet.getByRole('radio',{name:'Overhand',exact:true}).check();
+  await confirm.click();
+  await expect.poll(async () => (await workout())[1]?.grip).toBe('overhand');
+  await page.locator('[data-open-exercise]').last().click();
+  await page.locator('[data-choice=grip]').click();
+  await expect(page.getByRole('option',{name:'Default'})).toHaveCount(0);
+  await page.getByRole('option',{name:'Neutral',exact:true}).click();
+  await expect.poll(async () => (await workout())[1]?.grip).toBe('neutral');
+});
+
+test('starter workout waits for both machine grips and supports cancel', async ({page})=>{
+  await enter(page);
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('[data-plan-pane=schedule]').click();
+  const start = async () => {
+    await page.locator('[data-schedule-setup]').click();
+    await page.getByRole('button',{name:'Save schedule'}).click();
+    await page.getByRole('option',{name:'Overhand',exact:true}).click();
+    await expect(page.getByRole('option',{name:'Close',exact:true})).toBeVisible();
+  };
+  const saved = () => page.evaluate(async ()=>(await import('/js/state.js')).state.workouts['Full body']);
+  await start();
+  await page.getByRole('dialog',{name:'Grip'}).getByRole('button',{name:'Close',exact:true}).click();
+  expect(await saved()).toBeUndefined();
+  await start();
+  await page.getByRole('option',{name:'Close',exact:true}).click();
+  await expect.poll(async ()=>(await saved())?.map(e=>e.grip || '')).toEqual(['','overhand','close']);
+});
+
+test('Plan changes cable hardware and grip together or cancels both',async({page})=>{
+  await enter(page);
+  await page.evaluate(async () => {
+    const {state,savePlan}=await import('/js/state.js');
+    state.workouts.Pull=[{name:'Seated Cable Row',attachment:'neutralhandle',sets:3,target:'8-12'}];
+    savePlan();
+  });
+  const saved=()=>page.evaluate(async()=>(await import('/js/state.js')).state.workouts.Pull[0]);
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('[data-edit=Pull]').click();
+  await page.locator('[data-open-exercise]').first().click();
+  const selectBar=async()=>{
+    await page.locator('[data-choice=attachment]').click();
+    await expect(page.getByRole('option',{name:'None',exact:true})).toHaveCount(0);
+    await page.getByRole('option',{name:'Straight bar',exact:true}).click();
+  };
+  await selectBar();
+  await page.getByRole('dialog',{name:'Grip'}).getByRole('button',{name:'Close',exact:true}).click();
+  expect((await saved()).attachment).toBe('neutralhandle');
+  await selectBar();
+  await page.getByRole('option',{name:'Underhand',exact:true}).click();
+  await expect.poll(saved).toMatchObject({attachment:'bar',grip:'underhand'});
+  await page.locator('[data-choice=variant]').click();
+  await page.getByRole('option',{name:'One arm',exact:true}).click();
+  await page.getByRole('option',{name:'Soft handle',exact:true}).click();
+  await expect.poll(saved).toMatchObject({name:'Single-Arm Seated Cable Row',unilateral:true,attachment:'softhandle'});
+  expect((await saved()).grip).toBeUndefined();
+  await expect(page.locator('[data-choice=grip]')).toHaveCount(0);
+});
+
+test('every selectable attachment survives the picker, plan and history vocabulary',async({page})=>{
+  await enter(page);
+  const checked=await page.evaluate(async()=>{
+    const {setupAttachments,setupGrips,needsSetup,setupShortcut}=await import('/js/domain/attachments.js');
+    const {defaultExerciseSetup,canAddExercise}=await import('/js/ui/exercise-picker.js');
+    const {sanitizeExercise}=await import('/js/domain/plan.js');
+    const {sanitizeLogs}=await import('/js/domain/logs.js');
+    const {CATALOG}=await import('/js/domain/catalog.js');
+    const errors=[];
+    let pairs=0;
+    for (const entry of CATALOG.filter(canAddExercise)){
+      for (const attachment of setupAttachments(entry.name,entry.unilateral).slice(1)){
+        pairs++;
+        const name=setupShortcut(entry.name)?.name||entry.name;
+        const grips=setupGrips(name,attachment,entry.unilateral);
+        for(const grip of grips.length ? grips : [undefined]){
+          const draft=defaultExerciseSetup({...entry,attachment,grip});
+          const plan=sanitizeExercise(draft);
+          const log=sanitizeLogs([{
+            day:'Test',date:'2026-01-02',exercises:[{...plan,sets:[{w:'20',r:'10',done:true}]}],
+          }])['2026-01-02'][0].exercises[0];
+          for(const data of [draft,plan,log]){
+            if(data.name!==name || data.attachment!==attachment || data.grip!==grip || needsSetup(data)){
+              errors.push([entry.name,attachment,grip,data.name,data.attachment,data.grip]);
+            }
+          }
+        }
+      }
+    }
+    return {pairs,errors};
+  });
+  expect(checked.pairs).toBeGreaterThan(200);
+  expect(checked.errors).toEqual([]);
+});
+
+test('catalog grip check at 320px',async({page})=>{
+  test.setTimeout(120000);
+  await page.setViewportSize({width:320,height:680});
+  await enter(page);
+  const items = await page.evaluate(async () => {
+    const {CATALOG}=await import('/js/domain/catalog.js');
+    const {setupAttachments,setupGrips}=await import('/js/domain/attachments.js');
+    const {isSelectableGuideExercise}=await import('/js/domain/exercise-guide-data.js');
+    return CATALOG.filter(isSelectableGuideExercise).flatMap(e=>{
+      const hardware=setupAttachments(e.name,e.unilateral).slice(1);
+      return (hardware.length ? hardware : [undefined]).map(a=>[e.name,setupGrips(e.name,a,e.unilateral),a]);
+    }).filter(x=>x[1].length);
+  });
+  expect(items.length).toBeGreaterThanOrEqual(32);
+  const errors=[];
+  for(const [name,ids,attachment] of items){
+    await page.evaluate(async name=>{
+      const {exactEntry,configureLibraryExercise}=await import('/js/ui/exercise-picker.js');
+      const {CATALOG}=await import('/js/domain/catalog.js');
+      const entry=exactEntry(CATALOG.find(e=>e.name===name));
+      window.choice=configureLibraryExercise(document.querySelector('[data-empty]'),entry);
+    },name);
+    const sheet=page.locator('.exercise-setup-sheet');
+    await expect(sheet).toBeVisible();
+    if(await sheet.locator('[data-setup-version]').count())await sheet.locator('[data-setup-version]').first().click();
+    if(attachment){
+      const choice=sheet.locator('[name=setup-attachment][value='+attachment+']');
+      if(!await choice.count())await sheet.locator('[data-setup-more]').click();
+      await choice.check();
+      if(name==='Seated Cable Row'){
+        await sheet.locator('[value=underhand]').check();
+        await sheet.locator('[value=neutralhandle]').check();
+        await expect(sheet.locator('[name=setup-grip]')).toHaveCount(0);
+        await expect(sheet.locator('[data-sheet-action="1"]')).toBeEnabled();
+        await choice.check();
+      }
+    }
+    const check=await sheet.evaluate((el,ids)=>{
+      const radios=[...el.querySelectorAll('[name=setup-grip]')];
+      const confirm=el.querySelector('[data-sheet-action="1"]');
+      const problems=[];
+      if(!confirm.disabled || radios.some(r=>r.checked))problems.push('initial selection');
+      if(JSON.stringify(ids)!==JSON.stringify(radios.map(x=>x.value)))problems.push(radios.map(x=>x.value));
+      const buttons=radios.map(r=>r.closest('label').getBoundingClientRect());
+      if(buttons.some(b=>b.height<44 || b.left<0 || b.right>window.innerWidth))problems.push('touch target');
+      if(buttons.length===4 && (buttons[0].top!==buttons[1].top || buttons[2].top!==buttons[3].top ||
+          buttons[0].left!==buttons[2].left))problems.push('unbalanced grid');
+      for(const r of radios) {
+        r.click();
+        if(!r.checked || confirm.disabled)problems.push('blocked '+r.value);
+        if(el.scrollWidth>el.clientWidth+1)problems.push('overflow');
+      }
+      return problems;
+    },ids);
+    if(check.length)errors.push([name,check]);
+    await sheet.locator('[data-sheet-action="1"]').click();
+    const saved=await page.evaluate(async()=>{
+      const {defaultExerciseSetup}=await import('/js/ui/exercise-picker.js');
+      const {sanitizeExercise}=await import('/js/domain/plan.js');
+      return sanitizeExercise(defaultExerciseSetup(await window.choice));
+    });
+    expect(saved.grip,name).toBe(ids.at(-1));
+    if(attachment)expect(saved.attachment,name).toBe(attachment);
+    await expect(sheet).toHaveCount(0);
+  }
+  expect(errors).toEqual([]);
 });

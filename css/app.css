@@ -5181,3 +5181,23 @@ html:root .schedule-type-sheet .choice-option[aria-selected="false"] {
 [data-calorie-status] .calorie-status { color: var(--calorie-meter, var(--muted)); }
 .fuel-item[data-calorie-status] progress::-webkit-progress-value { background: var(--calorie-meter, var(--accent)); }
 .fuel-item[data-calorie-status] progress::-moz-progress-bar { background: var(--calorie-meter, var(--accent)); }
+
+/* Setup fields change with the selected arm mode and attachment. */
+html:root body .setup-sheet fieldset + [data-this-version]:not(:empty):not([hidden]),
+html:root body .setup-sheet [data-this-version]:not(:empty):not([hidden]) + fieldset { margin-top: 18px; }
+html:root body .setup-sheet .setup-choices.setup-grip,
+.exercise-setup-sheet .setup-attachment-grid:has([name="setup-grip"]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html:root body .setup-sheet .setup-choices.setup-grip:has(> label:nth-child(3):last-child),
+.exercise-setup-sheet .setup-attachment-grid:has([name="setup-grip"]):has(> label:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+html:root body .setup-sheet .setup-grip span {
+  padding-inline: 3px;
+  min-height: 48px;
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+html:root body .setup-sheet .setup-grip b { font-size: 13px; }
+.exercise-setup-sheet .setup-attachment:has([name="setup-grip"]):not(:has(.setup-art)) { min-height: 48px; }

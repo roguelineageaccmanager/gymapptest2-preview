@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { icons } from './icons.js';
-import { GRIPS, ATTACHMENTS, attachmentArms, attachmentFor, attachmentOptions, gripFor, gripOptions, needsAttachment, setupShortcut } from '../domain/attachments.js';
+import { gripLabel, attachmentLabel, attachmentArms, attachmentFor, attachmentOptions, gripFor, setupAttachments, setupGrips, showGripArtwork, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
 import { exerciseId, exerciseDisplayName, exerciseName } from '../domain/exercises.js';
 import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-families.js';
 import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
@@ -19,12 +19,34 @@ const entries = new Map(CATALOG.filter(entry => exerciseName(entry.name) === ent
   .map(entry => [exerciseId(entry.name), entry]));
 export const libraryEntry = name => entries.get(exerciseId(name));
 
+export function chooseGrip(trigger, exercise) {
+  const {name, attachment, unilateral, grip} = exercise;
+  const iconsAvailable = showGripArtwork(name, attachment);
+  return chooseOption({
+    trigger, title:'Grip', subtitle:exerciseDisplayName(name), selected:grip,
+    options:setupGrips(name,attachment,unilateral).map(value => ({
+      value, label:gripLabel({name,grip:value}),
+      badge:iconsAvailable ? setupArtwork('exercise',name,attachment,{grip:value}) : undefined,
+    })),
+  });
+}
+
+// Ask before writing the edited exercise. Cancel leaves the previous setup untouched.
+export async function completeGrip(trigger, exercise) {
+  if (!needsGrip(exercise)) return true;
+  const grip = await chooseGrip(trigger,exercise);
+  if (!grip) return false;
+  exercise.grip = grip;
+  return true;
+}
+
 export function defaultExerciseSetup(entry) {
   const shortcut = setupShortcut(entry.name);
   const {name, cat, unilateral, defaultSets = DEFAULT_SETS} = entry;
   const storedName = shortcut?.name || name;
   const attachment = attachmentFor(storedName, entry.attachment ?? shortcut?.attachment ?? entry.defaultAttachment);
-  const grip = gripFor(storedName, entry.grip ?? shortcut?.grip);
+  const selected = entry.grip ?? shortcut?.grip;
+  const grip = setupGrips(storedName, attachment, unilateral).includes(selected) ? gripFor(storedName, selected) : undefined;
   return {
     name:storedName, cat, ...(attachment ? {attachment} : {}), ...(grip ? {grip} : {}),
     ...(typeof entry.straps === 'boolean' ? {straps:entry.straps} : {}), sets: unilateral ? defaultSets * 2 : defaultSets,
@@ -74,7 +96,7 @@ export function libraryRowDetail(item) {
   const gear = versions.length <= 1 || item.exact ? equipmentLabel(item.equipment, item.movement)
     : equipmentOptions(item.movement).length > 1 ? equipmentOptions(item.movement).length + ' equipment types'
       : equipmentLabel(item.equipment, item.movement) + ' · ' + versions.length + ' versions';
-  return [catalogueRegionLabels(item).join(' / '), gear, ATTACHMENTS[item.attachment], GRIPS[item.grip]].filter(Boolean).join(' · ');
+  return [catalogueRegionLabels(item).join(' / '), gear, item.attachment && attachmentLabel(item), gripLabel(item)].filter(Boolean).join(' · ');
 }
 
 export function libraryNeedsChoice(item) {
@@ -97,7 +119,7 @@ export async function chooseLibraryExercise(trigger, item, allowed = canAddExerc
     if (!name || !trigger.isConnected) return null;
     entry = choices.find(version => version.name === name);
   }
-  if (item.attachment && attachmentFor(entry.name, item.attachment)) return {...entry, attachment: item.attachment};
+  if (item.attachment && setupAttachments(entry.name,entry.unilateral).includes(item.attachment)) return {...entry, attachment: item.attachment};
   if (item.exact && entry.unilateral) return entry;
   return chooseSides(trigger, entry, entry, allowed);
 }
@@ -115,13 +137,17 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
   if (!versions.length) return null;
   let entry = versions.find(version => version.name === item.name) || versions[0];
   const options = () => attachmentOptions(setupShortcut(entry.name)?.name || entry.name);
-  const handleOptions = () => options().filter(id => {
+  const handleOptions = () => setupAttachments(setupShortcut(entry.name)?.name || entry.name, entry.unilateral).filter(id => {
     if (id === 'none' || id === 'liftingstraps') return false;
     const arms = attachmentArms(entry.name, id);
     const family = exerciseFamily(entry.name);
     return !arms || !(family?.variants.length > 1) || (arms === 'one') === Boolean(entry.unilateral);
   });
-  const grips = () => gripOptions(setupShortcut(entry.name)?.name || entry.name);
+  const gripName = () => {
+    const shortcut = setupShortcut(entry.name);
+    return shortcut?.attachment ? shortcut.name : entry.name;
+  };
+  const grips = () => setupGrips(gripName(), attachment, entry.unilateral);
   const allowsStraps = () => options().includes('liftingstraps');
   const drafts = new Map();
   let attachment, grip, straps, expandedAttachments = false, settingUp = versions.length === 1;
@@ -132,12 +158,12 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     if (draft) { ({attachment, grip, straps} = draft); return; }
     const defaults = defaultExerciseSetup({...version, attachment:startingAttachment || version.attachment});
     attachment = handleOptions().includes(defaults.attachment) ? defaults.attachment : '';
-    grip = defaults.grip || 'default';
+    grip = '';
     straps = defaults.attachment === 'liftingstraps' || defaults.straps === true;
   }
   select(entry, item.attachment);
   const preview = (value, attachment, detail = false) =>
-    setupArtwork('exercise', value.name, attachment, {detail, grip:detail ? grip : undefined});
+    setupArtwork('exercise', detail ? gripName() : value.name, attachment, {detail, grip:detail ? grip : undefined});
   const versionBody = () => html`<div class="setup-variants" aria-label="Exercise variants">${versions.map((value, i) => {
     const family = exerciseFamily(value.name);
     return html`<button type="button" class="setup-variant" data-setup-version="${i}">${preview(value)}
@@ -150,19 +176,22 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     return html`<div class="setup-preview" data-setup-picture>${preview(entry, attachment, true)}</div>
     ${handles.length ? html`<fieldset class="setup-attachments"><legend>Attachment</legend><div class="setup-attachment-grid">
       ${visible.map(id => html`<label class="setup-attachment"><input type="radio" name="setup-attachment" value="${id}" ${id === attachment ? 'checked' : ''}>
-        ${setupArtwork('attachment', id)}<span>${ATTACHMENTS[id]}</span></label>`)}</div>
+        ${setupArtwork('attachment', id)}<span>${attachmentLabel({...entry,name:gripName()},id)}</span></label>`)}</div>
       ${handles.length > 3 ? html`<button type="button" class="link-btn setup-more" data-setup-more aria-expanded="${expandedAttachments}">${expandedAttachments ? 'Show fewer attachments' : 'More attachments'}</button>` : ''}</fieldset>` : ''}
     ${grips().length ? html`<fieldset class="setup-attachments"><legend>Grip</legend>
       <div class="setup-attachment-grid">${grips().map(id => html`<label class="setup-attachment">
         <input type="radio" name="setup-grip" value="${id}" ${id === grip ? 'checked' : ''}>
-        ${setupArtwork('exercise',entry.name,undefined,{grip:id})}<span>${GRIPS[id]}</span></label>`)}</div></fieldset>` : ''}
+        ${showGripArtwork(gripName(),attachment) ? setupArtwork('exercise',entry.name,attachment,{grip:id}) : ''}<span>${gripLabel({name:gripName(),grip:id})}</span></label>`)}</div></fieldset>` : ''}
     ${allowsStraps() ? html`<label class="toggle setup-straps"><input type="checkbox" name="setup-straps" ${straps ? 'checked' : ''}><span>Use lifting straps</span></label>` : ''}`;
   }
   const picked = () => ({...entry, ...(handleOptions().length ? {attachment} : {}),
-    grip, ...(allowsStraps() ? {straps} : {})});
+    grip:grips().includes(grip) ? grip : undefined, ...(allowsStraps() ? {straps} : {})});
+  // A named preset may supply a historical grip. Confirm only a button
+  // actually selected in this draft, even when a shortcut supplies a default.
+  const incomplete = () => needsSetup({...defaultExerciseSetup(picked()), grip});
   trigger.focus({preventScroll:true});
   return openSheet({
-    title:settingUp ? exerciseDisplayName(entry.name) : 'Choose a variant',
+    title:settingUp ? exerciseDisplayName(gripName()) : 'Choose a variant',
     className:'exercise-setup-sheet', settleHistory:true,
     body:html`<div data-setup-content>${settingUp ? setupBody() : versionBody()}</div>`,
     actions:[{label:versions.length > 1 ? 'Back' : 'Cancel', tone:'ghost', onClick(close, sheet) {
@@ -170,7 +199,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       else sheet.dispatchEvent(new Event('setup-back'));
     }}, {label:'Confirm exercise', tone:'primary', onClick(close) {
       const value = picked();
-      if (settingUp && allowed(value) && !needsAttachment(defaultExerciseSetup(value))) close(value);
+      if (settingUp && allowed(value) && !incomplete()) close(value);
     }}],
     onMount(sheet) {
       const content = sheet.querySelector('[data-setup-content]');
@@ -179,11 +208,11 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       const back = sheet.querySelector('[data-sheet-action="0"]');
       function actions() {
         confirm.hidden = !settingUp;
-        confirm.disabled = needsAttachment(defaultExerciseSetup(picked()));
+        confirm.disabled = incomplete();
         back.textContent = settingUp && versions.length > 1 ? 'Back' : 'Cancel';
       }
       function paint() {
-        title.textContent = settingUp ? exerciseDisplayName(entry.name) : 'Choose a variant';
+        title.textContent = settingUp ? exerciseDisplayName(gripName()) : 'Choose a variant';
         render(content, settingUp ? setupBody() : versionBody());
         actions();
         sheet.querySelector('.sheet-body').scrollTop = 0;
@@ -208,11 +237,13 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       });
       on(content, 'change', '[name="setup-attachment"]', (_, input) => {
         attachment = input.value;
-        render(content.querySelector('[data-setup-picture]'), preview(entry, attachment, true));
+        if (!grips().includes(grip)) grip = '';
+        render(content, setupBody());
         actions();
       });
       on(content, 'change', '[name="setup-grip"]', (_, input) => {
         grip = input.value;
+        actions();
         render(content.querySelector('[data-setup-picture]'), preview(entry, attachment, true));
       });
       on(content, 'change', '[name="setup-straps"]', (_, input) => { straps = input.checked; });

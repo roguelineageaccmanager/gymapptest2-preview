@@ -103,7 +103,7 @@ export function warmupPlan(load, profile, step, setup = {}) {
     return { w: pick.total, detail: platesText(pick.plates) + (sides === 2 && !exercise.unilateral ? '/side' : '') };
   }
   if (profile.equipment === 'machine') return stackPick(working, fraction, setup.stack);
-  if (profile.equipment === 'barbell' && working > 20 && !/\bez\b|curl|skull|preacher|landmine|t-bar|trap bar/i.test(exercise.name || '')) {
+  if (profile.equipment === 'barbell' && working > 20 && !/\bez\b|curl|skull|preacher|landmine|meadows row|safety bar|t-bar|trap bar/i.test(exercise.name || '')) {
     const pick = platePick(side => 20 + side * 2, working * fraction, working);
     if (pick) return { w: pick.total, detail: pick.plates.length ? platesText(pick.plates) + '/side + bar' : 'bar only' };
   }

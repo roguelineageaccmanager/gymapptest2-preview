@@ -1,6 +1,6 @@
-import { ATTACHMENTS, attachmentArms, attachmentFor } from './attachments.js';
-import { GROUP_FILTERS, MUSCLE_GROUPS, catalogueRegionLabels, searchCatalog } from './catalog.js';
-import { exerciseId } from './exercises.js';
+import { ATTACHMENTS, attachmentArms, attachmentFor, setupAttachments, isMenuAttachment } from './attachments.js';
+import { CATALOG, GROUP_FILTERS, MUSCLE_GROUPS, catalogueRegionLabels, searchCatalog } from './catalog.js';
+import { exerciseDisplayName, exerciseId } from './exercises.js';
 import { guideCatalogEntry, isSelectableGuideExercise } from './exercise-guide-data.js';
 
 // Keep the heavily tested catalogue ranking for names, aliases and typos.
@@ -23,19 +23,27 @@ export function normalizeGuideQuery(query) {
 
 const attachmentTerms = [
   ['handle','single handle'], ['handle','single d handle'],
-  ...Object.entries(ATTACHMENTS).filter(([id]) => id !== 'none').map(([id,label]) => [id,normalizeGuideQuery(label)]),
+  ...Object.entries(ATTACHMENTS).filter(([id]) => isMenuAttachment(id)).map(([id,label]) => [id,normalizeGuideQuery(label)]),
 ].sort((a,b) => b[1].length-a[1].length);
 
+// A literal title such as Jump Rope or EZ-Bar Curl is not a request for a
+// cable setup. A real shortcut such as Rope Triceps Pushdown still selects it.
+const exerciseTitles = new Map(CATALOG.filter(isSelectableGuideExercise)
+  .map(entry=>[normalizeGuideQuery(exerciseDisplayName(entry.name)),entry]));
+
 export function guideAttachmentQuery(query) {
-  const text = ' ' + normalizeGuideQuery(query) + ' ';
+  const normalized = normalizeGuideQuery(query);
+  const text = ' ' + normalized + ' ';
   const found = attachmentTerms.find(([,term]) => text.includes(' ' + term + ' '));
   if (!found) return null;
   const [id, term] = found;
+  const exact = exerciseTitles.get(normalized);
+  if (exact && !acceptsGuideAttachment(exact,id)) return null;
   return { id, rest:text.replace(' ' + term + ' ',' ').replace(/\b(?:with|using|attachment)\b/g,' ').trim() };
 }
 
 export function acceptsGuideAttachment(entry, id) {
-  if (!attachmentFor(entry.name,id)) return false;
+  if (!isMenuAttachment(id) || !setupAttachments(entry.name,entry.unilateral).includes(id)) return false;
   const arms = attachmentArms(entry.name,id);
   return arms === null || (arms === 'one') === !!entry.unilateral;
 }
@@ -69,6 +77,8 @@ function ranked(query, group, equipment, attachments) {
       Number(attachmentFor(b.name) === requested.id) - Number(attachmentFor(a.name) === requested.id));
     candidates = [...direct.filter(compatible), ...matches];
   }
+  const exact = exerciseTitles.get(query);
+  if (exact && matchesFilters(exact,group,equipment)) candidates = [exact,...candidates];
   const seen = new Set();
   const ids = candidates.map(entry => exerciseId(entry.name)).filter(id => !seen.has(id) && seen.add(id));
   cache.set(key, ids);

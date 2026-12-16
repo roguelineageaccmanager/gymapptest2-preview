@@ -338,8 +338,8 @@ export const ATTACHMENT_GUIDE = [
     'A fixed-width bar for a cable pull, curl or pushdown.', 'Typically two hands on the same straight bar.', ['ezbar', 'latbar', 'vbar']),
   attachment('ezbar', 'zigzag', ['ez cable bar', 'curl attachment', 'wavy cable bar'], ['W-shaped or angled grip', 'Cable eyelet and no plate sleeves'],
     'An angled-grip attachment for cable curls and similar movements.', 'Typically two hands on the angled grip sections.', ['bar', 'angledlatbar'], { relatedEquipment: ['cable', 'e-z-curl-bar'] }),
-  attachment('vbar', 'vbar', ['v handle', 'triangle handle', 'double d row handle', 'close grip triangle'], ['Compact V or triangle frame', 'Grips close to the middle'],
-    'Keeps both hands close together for rows or pulldowns.', 'Typically two hands. Palm direction depends on the attachment.', ['neutralhandle', 'mediumhandle', 'parallelbar']),
+  attachment('vbar', 'vbar', ['v handle', 'triangle handle', 'double d row handle', 'close grip triangle'], ['Short V-shaped bar', 'Two angled grips'],
+    'An angled bar for close-grip pushdowns and some pulldowns.', 'Hold one angled end in each hand. For parallel grips, choose the close-grip neutral handle.', ['neutralhandle', 'mediumhandle', 'parallelbar']),
   attachment('cuff', 'cuff', ['wrist strap', 'wrist cable cuff', 'padded wrist strap'], ['Padded wrap with a closure', 'A metal ring for clipping onto the cable'],
     'Transfers the pull to a wrap around the wrist instead of a handgrip.', 'One wrap per working wrist, when specified.', ['forearmcuff', 'upperarmcuff', 'strap']),
   attachment('ankle', 'cuff', ['ankle strap', 'ankle attachment', 'foot cuff'], ['Wide padded wrap sized for an ankle', 'Clip ring on the outside'],
@@ -358,7 +358,7 @@ export const ATTACHMENT_GUIDE = [
     'Changes the hand angle on a wide bar pull.', 'Typically two hands on the angled sections.', ['latbar', 'parallelbar', 'widehandle']),
   attachment('parallelbar', 'parallel', ['multi grip pull down bar', 'parallel grip bar', 'multi-grip cable bar'], ['Several paired grips', 'Parallel handles mounted to one frame'],
     'Offers more than one hand spacing for neutral-grip pulls.', 'Both hands on a matching pair of grips.', ['neutralhandle', 'mediumhandle', 'widehandle']),
-  attachment('neutralhandle', 'vbar', ['close neutral row handle', 'narrow neutral handle'], ['Two close, parallel grips', 'One center clip point'],
+  attachment('neutralhandle', 'vbar', ['close neutral row handle', 'narrow neutral handle', 'triangle handle', 'double d row handle', 'close grip triangle'], ['Two close, parallel grips', 'One center clip point'],
     'Sets a close, palms-facing grip for compatible rows or pulldowns.', 'Two hands with palms facing each other.', ['vbar', 'mediumhandle']),
   attachment('mediumhandle', 'parallel', ['medium neutral row handle', 'mid-width neutral grip'], ['Two parallel handgrips', 'Spacing between the close and wide versions'],
     'Sets a middle-width, palms-facing grip.', 'Two hands with palms facing each other.', ['neutralhandle', 'widehandle', 'parallelbar']),
@@ -396,12 +396,12 @@ export function getEquipmentGuide(kind, id) {
   return equipById.get(key) ?? equipById.get(equipmentKeys[key]) ?? null;
 }
 
-export function getEquipmentExercises(record) {
+export function getEquipmentExercises(record, options = attachmentOptions) {
   if (!record) return [];
   const items = [];
   for (const id of record.exerciseIds ?? orderedExamples) {
     const name = canonicalExercises.get(id);
-    if (!name || (record.kind === 'attachment' && !attachmentOptions(name).includes(record.id))) continue;
+    if (!name || (record.kind === 'attachment' && !options(name).includes(record.id))) continue;
     items.push({ id, name: exerciseDisplayName(name) });
     if (items.length === 6) break;
   }

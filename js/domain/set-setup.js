@@ -21,11 +21,18 @@ export function recordedSetup(exercise, row = {}) {
   const shortcut = setupShortcut(exercise.name);
   const selected = row.setup?.attachment ?? exercise.attachment;
   const attachment = selected && selected !== 'none' ? selected : shortcut?.attachment ?? selected ?? attachmentFor(exercise.name) ?? '';
-  const unilateral = row.setup?.unilateral ?? exercise.unilateral ??
+  const exerciseMode = exercise.unilateral ??
     (exercise.sides === 'both' || /^single.arm /i.test(exercise.name) ? true : undefined);
-  const grip = row.setup?.grip ?? exercise.grip;
+  const unilateral = row.setup?.unilateral ?? exerciseMode;
+  // Older rows recorded the attachment and arm mode before grip was stored.
+  // Do not copy the final setup onto a set done with different equipment.
+  const exerciseAttachment = exercise.attachment ?? shortcut?.attachment ?? attachmentFor(exercise.name);
+  const sameSetup = !row.setup || (!!unilateral === !!exerciseMode &&
+    (attachment || 'none') === (exerciseAttachment || 'none'));
+  const grip = row.setup?.grip ?? (sameSetup ? exercise.grip : undefined);
+  const preset = sameSetup && (!shortcut?.attachment || shortcut.attachment === attachment) ? shortcut?.grip : undefined;
   const straps = row.setup?.straps ?? exercise.straps;
-  return {attachment, unilateral, grip: grip && grip !== 'default' ? grip : shortcut?.grip ?? 'default',
+  return {attachment, unilateral, grip: grip && grip !== 'default' ? grip : preset ?? 'default',
     ...(typeof straps === 'boolean' ? {straps} : {})};
 }
 export function setupText(setup) {

@@ -25,9 +25,11 @@ export const CARDIO_MACHINE_ALIASES = {
   'Variable-Stride Elliptical': ['variable stride cross trainer', 'variable stride machine'],
   'Upper Body Ergometer': ['arm bike', 'upper body bike', 'arm crank ergometer'],
 };
-const otherTimedCardioIds = new Set(['Outdoor Run'].map(exerciseId));
+const otherTimedCardioIds = new Set(['Outdoor Run','Outdoor Cycling','Trail Running/Walking','Skating'].map(exerciseId));
 const cardioMachineIds = new Set(Object.keys(CARDIO_MACHINE_ALIASES).map(exerciseId));
-export const isTimedCardioExercise = name => cardioMachineIds.has(exerciseId(name)) || otherTimedCardioIds.has(exerciseId(name));
+const treadmillModes = new Set(['Treadmill Jog','Walking, Treadmill'].map(exerciseId));
+export const isCardioMachine = name => cardioMachineIds.has(exerciseId(name)) || treadmillModes.has(exerciseId(name));
+export const isTimedCardioExercise = name => isCardioMachine(name) || otherTimedCardioIds.has(exerciseId(name));
 
 // Units live in the existing target string, which old clients already preserve.
 // The set's numeric r value is seconds only when its logged target says so.
@@ -41,6 +43,10 @@ export function isHoldExercise(name) {
 export function measurement(exercise, infer = true) {
   if (isSecondsTarget(exercise.target)) return 'seconds';
   if (explicitReps(exercise.target)) return 'reps';
+  // These entries used to default to an unlabelled rep range. Do not
+  // reinterpret a saved workout when changing the defaults for new ones.
+  const id = exerciseId(exercise.name);
+  if (exercise.target && (treadmillModes.has(id) || (id!=='outdoor run' && otherTimedCardioIds.has(id)))) return 'reps';
   return infer && (isHoldExercise(exercise.name) || isTimedCardioExercise(exercise.name)) ? 'seconds' : 'reps';
 }
 export const defaultTarget = name => isTimedCardioExercise(name) ? '600 s' : isHoldExercise(name) ? '30 s' : '8–12';
