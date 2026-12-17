@@ -22,7 +22,7 @@ Both preferences use the existing account preference store and synchronization. 
 | Hamstrings and conditioning | Single-Arm Kettlebell Swing is categorized under conditioning, while Kettlebell Swing lists hamstrings. Vertical Swing is a confusing title. | Group swing instruction and search where the hinge pattern matches. Review posterior-chain muscles for single-arm swings and retain distinct kettlebell and dumbbell load semantics. |
 | Chest and triceps | Assisted Dip and Assisted Triceps Dip look similar in search. Chest emphasis and arm path can matter. | Use explanatory display text and common dip navigation. Keep exercise IDs until comparison confirms equivalent tracking. |
 | Abs and fitness skills | Otis-Up is opaque, and Sledgehammer Swings need a tire and space. | Add plain-language aliases and prerequisites. Keep unusual drills lower in search instead of deleting them. |
-| Coverage | Dedicated equipment is sometimes represented by a generic exercise or closely related variant. | Cross-check machine tibialis raise, standing selectorized leg curl and selectorized belt squat against current aliases and real gym inventory before adding separate exercises. |
+| Coverage | Dedicated equipment is sometimes represented by a generic exercise or closely related variant. | The generic tibialis raise and Belt Squat entries leave machine setup ambiguous. Consider dedicated plate-loaded tibialis and selectorized belt squat entries only if their logging or setup differs. Standing Leg Curl is already available in machine and plate-loaded versions. |
 
 The scan checks metadata across the full selectable catalog. It does not establish form correctness or definitive real-world usefulness for every exercise.
 
@@ -33,4 +33,3 @@ The scan checks metadata across the full selectable catalog. It does not establi
 For future Gym Dates, keep a stable branch ID separate from its display name and permit an explicit custom venue. Preserve the chosen address in a date so catalog updates do not silently move a meetup. The dataset is documentation only and does not request device location.
 
 [Notification audit](notifications.md) · [Localization plan](localization.md)
-

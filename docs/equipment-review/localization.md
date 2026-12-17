@@ -13,4 +13,3 @@ Start with stable message keys and a small formatter around English and German m
 | Notifications and native | Use the recipient’s locale for server push and Android channels. Translate permission explanations and accessibility labels alongside delivery copy. Preserve the stable channel identifiers. |
 
 Begin with Settings and shared actions. Add Today and workouts after measuring wrapping at 320, 360, 390 and 430 px. Then add exercise display and search, social and messages. Test German compound words, zero/one/many messages, decimal precision, DST boundaries, multilingual history lookup, fallback keys and offline startup. Do not translate user-entered routine or exercise labels automatically.
-

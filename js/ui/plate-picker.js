@@ -18,4 +18,3 @@ export function readPlateFields(form) {
   if (custom.length>23 || custom.some(size=>!cleanPlates([size]).length)) return null;
   return cleanPlates([...data.getAll('plate').map(Number), ...custom]);
 }
-

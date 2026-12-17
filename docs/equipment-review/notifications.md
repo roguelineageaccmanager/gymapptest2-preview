@@ -16,4 +16,3 @@
 3. For scheduled reminders, use an account and occurrence key, cancel obsolete alarms, and deduplicate on retries. Test two tabs, device restart, sign-out/other account, reschedule and crash recovery.
 4. Save the intended wall-clock policy separately from instants. Recompute pending times after timezone/DST changes and verify both repeated and skipped hours. Gym Dates are shared events and should keep their scheduled instant.
 5. Pilot only planned workouts once rest, evening checklist and invitation delivery pass. Defer missed workouts and additional meal or weigh-in pushes until there is evidence of demand.
-
