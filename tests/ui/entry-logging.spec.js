@@ -710,6 +710,33 @@ for (const clearBackgrounds of [true,false]) test('current set follows taps, ski
   expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).toBe(before);
 });
 
+test('equipment library and exercise menus expose the same 18 attachments and hide legacy gear', async ({page}) => {
+  await enter(page);
+  const expected = [
+    'handle','handles','rope','bar','ezbar','vbar','cuff','ankle','latbar','neutralhandle',
+    'mediumhandle','widehandle','longrope','ergowideover','softhandle','singlerope','hipbelt','headharness',
+  ].sort();
+  const offered = await page.evaluate(async () => {
+    const { CATALOG } = await import('/js/domain/catalog.js');
+    const { isSelectableGuideExercise } = await import('/js/domain/exercise-guide-data.js');
+    const { setupAttachments } = await import('/js/domain/attachments.js');
+    const { showExerciseGuide } = await import('/js/ui/guide-library.js');
+    void showExerciseGuide(document.querySelector('[data-empty]'));
+    return [...new Set(CATALOG.filter(isSelectableGuideExercise)
+      .flatMap(e => setupAttachments(e.name, e.unilateral).slice(1)))].sort();
+  });
+  expect(offered).toEqual(expected);
+  const tiles = page.locator('[data-equipment-results] [data-guide-kind="attachment"]');
+  await expect(tiles).toHaveCount(expected.length);
+  expect(await tiles.evaluateAll(nodes => nodes.map(n => n.dataset.guideId).sort())).toEqual(expected);
+  const search = page.locator('[data-guide-search=equipment]');
+  await search.fill('ball grips');
+  await expect(tiles).toHaveCount(0);
+  await search.fill('D-handle');
+  await expect(tiles).toHaveCount(1);
+  await expect(tiles).toHaveAttribute('data-guide-id','handle');
+});
+
 test('single-arm pulldown preview follows its attachment and keeps straps separate', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
   await enter(page);

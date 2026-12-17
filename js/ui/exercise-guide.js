@@ -180,17 +180,20 @@ function cutout(img) {
   for (let i = 0; i < count; i++) {
     const p = i*4;
     if (!data[p+3]) continue;
-    const exposed = (i%w && !data[p-1]) || (i%w < w-1 && !data[p+7]) ||
-      (i >= w && !data[p-4*w+3]) || (i < count-w && !data[p+4*w+3]);
+    // Keep the renderer's antialiasing. A soft rim on dark pages follows
+    // partial pixel coverage, including fine cables and the inside of a grip.
+    const neighbours = dark ? (i%w ? data[p-1] : 255) + (i%w < w-1 ? data[p+7] : 255) +
+      (i >= w ? data[p-4*w+3] : 255) + (i < count-w ? data[p+4*w+3] : 255) : 1020;
+    const edge = Math.min(1, (1020 - neighbours) / 420);
     const v = data[p];
-    if (exposed && v > 140) data[p+3] = Math.min(data[p+3], 255 - (v-140)*2);
     if (data[p+3] >= 100) {
       const x = i % w, y = Math.floor(i / w);
       left = Math.min(left,x); right = Math.max(right,x);
       top = Math.min(top,y); bottom = Math.max(bottom,y);
     }
-    const tone = dark ? (exposed ? 201 + v*.16 : 28 + v*.82) : v;
-    const strength = dark && exposed ? .32 : .12 + .48 * Math.sin(Math.PI * v / 255);
+    const base = dark ? 27 + v*.87 : v;
+    const tone = base + edge * Math.max(0, 205 - base);
+    const strength = .07 + .46 * Math.sin(Math.PI * v / 255) + .12 * edge;
     for (let channel = 0; channel < 3; channel++) {
       data[p+channel] = tone * (1-strength) + accent[channel] * strength;
     }

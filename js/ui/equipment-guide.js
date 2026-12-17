@@ -187,11 +187,20 @@ function basicsPanel() {
     </details>`)}</div>`;
 }
 
+// Keep related handles, ropes and bars adjacent regardless of the order art was added.
+const attachmentOrder = [
+  'handle','softhandle','handles','rope','longrope','singlerope',
+  'bar','ezbar','vbar','latbar','ergowideover','neutralhandle','mediumhandle','widehandle',
+  'cuff','ankle','hipbelt','headharness',
+];
+
 function renderEquipment(sheet, integrations) {
   const results = sheet.querySelector('[data-equipment-results]');
   const query = sheet.querySelector('[data-guide-search=equipment]').value;
   const category = sheet.querySelector('[data-guide-category][aria-pressed=true]').dataset.guideCategory;
   const records = searchEquipmentGuide(query, category).filter(item => item.kind !== 'attachment' || isMenuAttachment(item.id));
+  const rank = item => item.kind === 'attachment' ? attachmentOrder.indexOf(item.id) : -1;
+  records.sort((a,b) => rank(a) - rank(b));
   const prefix = sheet.querySelector('.sheet-body').id;
   replaceContent(results, records.length ? html`<ul class="guide-grid">${records.map(record => {
     const cueId = prefix + '-' + record.kind + '-' + record.id;

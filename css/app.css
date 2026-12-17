@@ -867,15 +867,7 @@ html:root body #session .ex-card.complete {
 /* ---------- chrome ---------- */
 /* Keep scrolling labels out of the glass navigation and active workout bar. */
 html { scroll-padding-bottom: calc(var(--nav-h) + var(--nav-safe-b) + 38px); }
-body:not(.keyboard-open,[data-page="settings"]) #app::after {
-  content: "";
-  position: fixed;
-  inset: auto 0 0;
-  height: calc(var(--nav-h) + var(--nav-float-gap) + var(--nav-safe-b) + var(--active-space,0px) + 22px);
-  z-index: 19;
-  pointer-events: none;
-  background: linear-gradient(transparent, var(--page-bg,var(--bg)) 20px);
-}
+/* Only the floating controls tint the page. Keep their surrounding space clear. */
 body:has(#activeBar:not([hidden])) { --active-space: 64px; }
 .bottom-nav { position: fixed; overflow: clip; isolation: isolate; inset-inline: var(--float-gutter); bottom: calc(var(--nav-float-gap) + var(--nav-safe-b)); z-index: 20; display: flex; gap: 2px; max-width: 460px; margin-inline: auto; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: 0 7px 24px #0004; }
 body[data-page="settings"] .bottom-nav { display: none; }
@@ -1897,7 +1889,7 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); 
 .exercise-library-versions { margin-left: 10px; min-height: 30px; padding: 0 0 6px; font-size: 11px; text-align: left; }
 .exercise-library-empty { padding: 18px 4px; font-size: 14px; }
 .exercise-library-empty p { font-size: 12px; margin: 4px 0 0; }
-@media (hover: hover) { .exercise-library-row:not(.added):hover { background: color-mix(in srgb, var(--text) 7%, transparent); } }
+
 html:root[data-keep-outlines] .exercise-library-row:not(:focus-visible) { outline: 0; }
 .library-more { width: 100%; min-height: 44px; margin-top: 4px; }
 
@@ -4937,7 +4929,6 @@ body[data-page="plan"].has-active:not(.keyboard-open) #app {
   clip-path: inset(0 0 max(0px,100% - var(--list-edge)) 0);
   mask-image: linear-gradient(black calc(var(--list-edge) - 16px), transparent var(--list-edge));
 }
-body[data-page="plan"].has-active:not(.keyboard-open) #app::after { content: none; }
 body[data-page="plan"] #activeBar .active-btn > span { min-width: 0; margin-inline-end: 12px; }
 body[data-page="plan"] #activeBar .active-btn > span b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html:root body[data-page="plan"].has-active #activeBar .active-btn,
@@ -4945,6 +4936,8 @@ html:root:not([data-nav-solid]) body[data-page="plan"].has-active #bottomNav {
   background: transparent !important;
   box-shadow: none !important;
   border-color: transparent;
+}
+html:root body[data-page="plan"].has-active #activeBar .active-btn {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -5056,13 +5049,29 @@ html:root body :is(.bottom-nav, .app-section-tabs, .sheet, .session-top, .evenin
 html:root body :is(.strength-hero, .rank-ladder .current)::before { background-image: none; }
 html:root body .teaser, html:root body .date-card.live { background-color: var(--panel-fill); }
 html:root[data-keep-outlines] body :is(#session .ex-card, #page-plan .plan-summary-row):not(:focus-visible) {
-  background-color: var(--surface);
+  background-color: var(--panel-fill);
   outline: 1px solid var(--keep-outline);
   outline-offset: -1px;
 }
 html:root[data-keep-outlines] body #session .ex-card.complete:not(:focus-visible) {
-  background-color: color-mix(in srgb, var(--set-rank, var(--accent)) 7%, var(--surface));
+  background-color: color-mix(in srgb, var(--set-rank, var(--accent)) 7%, var(--panel-fill));
   outline-color: var(--accent);
+}
+/* Clear backgrounds leaves the page wallpaper, selection and focus intact. */
+html:root[data-no-backgrounds] body .friend-cards > .has-strength-rank::before,
+html:root[data-no-backgrounds] body :is(.strength-hero,.rank-ladder .current)::before,
+html:root[data-no-backgrounds] body :is(.app-section-tabs,.preview-nav,.bottom-nav,.sheet,.session-top,
+  .analytics-overview,.strength-hero,.rank-ladder > div,.muscle-rank-card summary,.lift-rank-heading) {
+  background-image: none !important;
+}
+html:root[data-no-backgrounds] body ol.exercise-guide-instructions li::before,
+html:root[data-no-backgrounds] body :is(.exercise-library-result.best-match,.exercise-library-action,
+  .setup-sheet .setup-choices,.setup-sheet .toggle,.setup-sheet .setup-version small,
+  .session-edit-plan,.equip-tag,.member-profile .profile-stats > div,.post-stats li,
+  .rank-ladder > div,.lift-rank-heading,
+  .analytics-overview,.muscle-rank-card summary) {
+  background: transparent !important;
+  box-shadow: none !important;
 }
 #page-plan .schedule-type {
   display: grid;
@@ -5105,19 +5114,26 @@ html:root .schedule-type-sheet .choice-option[aria-selected="false"] {
 #page-plan .routine-title .routine-mark { flex: none; width: auto; min-width: 24px; height: 23px; padding-inline: 5px; font-size: 11px; }
 #page-plan .routine-missing { color: var(--accent-text, var(--text)); }
 #page-plan .routine-badge-input { width: 48px; min-height: 44px; padding: 4px; text-align: center; flex: none; }
-#page-plan .plan-summary-row::after {
+
+/* Keep the thumbnail and text under one non-interactive highlight. */
+.exercise-guide-result-line, .setup-variant, .exercise-guide-version, #session .ex-head {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--r-md);
+}
+:is(.plan-summary-row,.exercise-guide-result-line,.setup-variant,.exercise-guide-version,#session .ex-head)::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   border-radius: inherit;
   pointer-events: none;
 }
-#page-plan .plan-summary-row:has(:focus-visible)::after {
+:is(.plan-summary-row,.exercise-guide-result-line,.setup-variant,.exercise-guide-version,#session .ex-head):is(:focus-visible,:has(:focus-visible),:active)::after {
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
-@media (hover: hover) {
-  #page-plan .plan-summary-row:hover::after {
+@media (any-hover: hover) {
+  :is(.plan-summary-row,.exercise-guide-result-line,.setup-variant,.exercise-guide-version,#session .ex-head):hover::after {
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 36%, transparent);
   }

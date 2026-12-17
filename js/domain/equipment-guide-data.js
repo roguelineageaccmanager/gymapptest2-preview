@@ -409,11 +409,17 @@ export function getEquipmentExercises(record, options = attachmentOptions) {
 }
 
 export function searchEquipmentGuide(query = '', category = '') {
-  const terms = normal(query).split(' ').filter(term => term && !searchConnectors.has(term));
+  const phrase = normal(query);
+  const terms = phrase.split(' ').filter(term => term && !searchConnectors.has(term));
+  // A named attachment can also appear in other handles' instructions.
+  const exact = terms.length > 1 && ATTACHMENT_GUIDE.find(item => normal(item.name) === phrase);
   return [...EQUIPMENT_GUIDE, ...ATTACHMENT_GUIDE].filter(item => {
     if (category && item.category !== category) return false;
+    if (exact && item.kind === 'attachment') return item === exact;
     if (!terms.length) return true;
     const text = normal([item.name, ...item.aliases, ...item.cues, EQUIPMENT_GUIDE_CATEGORIES[item.category]].join(' '));
-    return terms.every(term => text.includes(term));
+    // A shape such as the D in D-handle must match a word, not any letter in a cue.
+    return terms.every(term => terms.length > 1 && term.length === 1
+      ? text.split(' ').includes(term) : text.includes(term));
   });
 }
