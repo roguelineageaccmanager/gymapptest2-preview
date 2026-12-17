@@ -1218,6 +1218,9 @@ for (const width of [320,360,390,430]) test('plate prompt is optional and fits a
   await page.locator('[data-start-now=Push]').click();
   const dialog = page.getByRole('dialog',{name:'Which plates does your gym have?'});
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByText('Pick the sizes you can use for warm-up sets.')).toHaveCount(0);
+  const diameters = await dialog.locator('.plate-disc').evaluateAll(discs=>discs.map(disc=>disc.offsetWidth));
+  expect(diameters).toEqual([16,20,23,28,34,39,44,49,54]);
   expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   if(width===320){
     await dialog.getByRole('checkbox',{name:'1.25 kg',exact:true}).check();

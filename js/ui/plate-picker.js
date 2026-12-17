@@ -2,10 +2,10 @@ import { html, raw } from '../core/dom.js';
 import { COMMON_PLATES, cleanPlates } from '../domain/auto-warmup.js';
 
 export function plateFields(values = []) {
-  return html`<div class="plate-options">${COMMON_PLATES.map(size=>html`
+  return html`<div class="plate-options">${COMMON_PLATES.map((size,index)=>html`
     <label class="plate-option">
       <input type="checkbox" name="plate" value="${size}" ${values.includes(size)?raw('checked'):''}>
-      <span class="plate-disc" data-size="${size < 5 ? 'small' : size < 15 ? 'medium' : 'large'}" aria-hidden="true"></span><span>${size} kg</span>
+      <span class="plate-disc-slot" aria-hidden="true"><span class="plate-disc" data-size="${index}"></span></span><span>${size} kg</span>
     </label>`)}</div>
     <label>Other sizes in kg
       <input class="input" name="custom" placeholder="3.75, 7.5" value="${values.filter(size=>!COMMON_PLATES.includes(size)).join(', ')}">

@@ -5353,17 +5353,26 @@ html:root body .app-section-tabs > button[role=tab] { position: relative; }
 .plate-option input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .plate-option:has(input:checked) { background: var(--selected-bg); color: var(--selected-ink); }
 .plate-option:focus-within { outline: 2px solid currentColor; outline-offset: -3px; }
+.plate-disc-slot { display: grid; place-items: center; height: 54px; }
 .plate-disc {
   display: block;
-  width: 29px;
+  width: var(--plate-diameter);
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid currentColor;
   background: radial-gradient(circle,transparent 11%, currentColor 12% 16%, transparent 17% 39%, currentColor 40% 43%, transparent 44%);
   box-shadow: inset 0 0 0 3px color-mix(in srgb,currentColor 28%,transparent);
 }
-.plate-disc[data-size=small] { width: 23px; margin-block: 3px; }
-.plate-disc[data-size=medium] { width: 26px; margin-block: 1.5px; }
+/* Illustrative diameters distinguish change plates from full-size plates. */
+.plate-disc[data-size="0"] { --plate-diameter: 16px; }
+.plate-disc[data-size="1"] { --plate-diameter: 20px; }
+.plate-disc[data-size="2"] { --plate-diameter: 23px; }
+.plate-disc[data-size="3"] { --plate-diameter: 28px; }
+.plate-disc[data-size="4"] { --plate-diameter: 34px; }
+.plate-disc[data-size="5"] { --plate-diameter: 39px; }
+.plate-disc[data-size="6"] { --plate-diameter: 44px; }
+.plate-disc[data-size="7"] { --plate-diameter: 49px; }
+.plate-disc[data-size="8"] { --plate-diameter: 54px; }
 [data-machine-load] label, [data-gym-plates] label:has(.input) {
   display: grid;
   gap: 4px;

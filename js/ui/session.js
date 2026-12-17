@@ -421,7 +421,6 @@ async function askAboutPlates() {
   try {
     const plates = await openSheet({
       title:'Which plates does your gym have?',
-      subtitle:'Pick the sizes you can use for warm-up sets.',
       body:plateFields(),
       actions:[
         {label:'Use defaults',onClick:close=>close([])},
