@@ -1,5 +1,10 @@
 # Gym app project memory
 
+## Continuous Stars wallpaper
+
+- In Stars mode, the page and workout use the same animated field. Exercise and equipment sheets use a translucent theme surface, and stacked sheets leave the single shared dim layer in place. Reduced Motion keeps the field static. The startup screen retains its own loading presentation.
+- Phone checks cover opening an exercise guide from a workout, opening the equipment detail over it, resizing to a shorter viewport and returning with Escape. The Android APK still needs device profiling to measure frame times and identify any causes beyond the wallpaper layers.
+
 ## Optional gym loading preferences, 17 December 2026
 
 - Gym plate sizes and per-exercise stack/empty-bar profiles use synchronized preferences. Keep historic setup and weights as recorded. An empty plate inventory retains the legacy calculation and dismisses first-use setup. The prompt applies only during live logging when an automatic plate warm-up is available.

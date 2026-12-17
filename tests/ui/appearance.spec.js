@@ -651,3 +651,51 @@ test.describe('Plan exercise pointer hover', () => {
     }
   });
 });
+
+for (const reducedMotion of ['no-preference','reduce']) test('exercise panels share the page wallpaper with motion '+reducedMotion, async ({page})=>{
+  await page.setViewportSize({width:320,height:700});
+  await page.emulateMedia({reducedMotion});
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await expect(page.locator('#page-today')).toBeVisible();
+  await page.evaluate(async ()=>{
+    const {state} = await import('/js/state.js');
+    Object.assign(state.settings,{glassSurfaces:true,clearBackgrounds:true,starBackground:true});
+    (await import('/js/ui/theme.js')).applyTheme();
+    state.workouts.Push=[{name:'Barbell Bench Press',sets:2,warmupSets:1,target:'10',rest:60}];
+    (await import('/js/ui/session.js')).openSession('Push',undefined,{autoStart:true,fresh:true});
+  });
+  const workout=page.locator('#session');
+  await workout.locator('[data-exercise-guide]').click();
+  const sheet = page.locator('.exercise-guide-sheet');
+  await expect(sheet).toBeVisible();
+  const style = await sheet.evaluate(el=>({
+    before:getComputedStyle(el,'::before').content, after:getComputedStyle(el,'::after').content,
+    backdrop:getComputedStyle(el.parentElement).backgroundColor,
+    session:getComputedStyle(document.getElementById('session')).backgroundColor,
+    sessionStars:getComputedStyle(document.getElementById('session'),'::before').content,
+  }));
+  expect(style).toEqual({before:'none',after:'none',backdrop:'rgba(0, 0, 0, 0)',session:'rgba(0, 0, 0, 0)',sessionStars:'none'});
+  const transform=()=>page.evaluate(()=>getComputedStyle(document.body,'::before').transform);
+  if(reducedMotion==='reduce') expect(await transform()).toBe('none');
+  else {
+    const initial=await transform();
+    expect(initial).not.toBe('none');
+    await expect.poll(transform).not.toBe(initial);
+  }
+  await page.getByRole('tab',{name:'Equipment',exact:true}).click();
+  await sheet.locator('[data-guide-gear]').first().click();
+  const detail = page.locator('.guide-sheet.guide-detail').last();
+  await expect(detail).toBeVisible();
+  await page.setViewportSize({width:320,height:480});
+  await expect.poll(async ()=>{
+    const box = await detail.boundingBox();
+    return box && box.x>=0 && box.y>=0 && box.x+box.width<=321 && box.y+box.height<=481;
+  }).toBe(true);
+  if(reducedMotion==='no-preference') {
+    const initial=await transform();
+    await expect.poll(transform).not.toBe(initial);
+  }
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeVisible();
+});

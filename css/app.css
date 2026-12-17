@@ -3792,9 +3792,6 @@ html:root[data-no-backgrounds] #diet-panel .meal-add { color: var(--text); }
 @media (prefers-reduced-motion: no-preference) {
   :root[data-star-background] body::before { animation: star-twinkle 6.5s ease-in-out infinite alternate; }
   :root[data-star-background] body::after { animation: star-twinkle 9.7s ease-in-out -4s infinite alternate-reverse; }
-  /* Nothing to see behind a workout screen. */
-  :root[data-star-background] body.session-open::before,
-  :root[data-star-background] body.session-open::after { animation-play-state: paused; }
 }
 @keyframes star-twinkle {
   from { opacity: var(--twinkle-low, .12); }
@@ -3808,8 +3805,6 @@ html:root[data-no-backgrounds] #diet-panel .meal-add { color: var(--text); }
 @media (prefers-reduced-motion: no-preference) {
   :root[data-star-background] body::before { animation: star-fall-a 38s linear infinite, star-twinkle 6.5s ease-in-out infinite alternate; }
   :root[data-star-background] body::after { animation: star-fall-b 22s linear infinite, star-twinkle 9.7s ease-in-out -4s infinite alternate-reverse; }
-  :root[data-star-background] body.session-open::before,
-  :root[data-star-background] body.session-open::after { animation-play-state: paused; }
 }
 @keyframes star-fall-a { from { transform: translateY(0); } to { transform: translateY(211px); } }
 @keyframes star-fall-b { from { transform: translateY(0); } to { transform: translateY(281px); } }
@@ -3826,18 +3821,6 @@ html:root [data-key="appearance"] .theme-tile { min-width: 0; overflow: hidden; 
 /* The leaderboard header sits flush on the page: no square frame around it. */
 :root[data-keep-outlines] .leaderboard-controls:not(:focus-visible) { outline: 0; }
 
-/* Stars inside sheets too, behind the sheet's content. */
-:root[data-star-background] .sheet { position: relative; isolation: isolate; }
-:root[data-star-background] .sheet::before {
-  content: ''; position: absolute; inset: -211px 0 0 0; z-index: -1; pointer-events: none;
-  background-image:
-    radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 131px 17px, var(--star) 0 .8px, transparent 1.4px),
-    radial-gradient(circle at 87px 152px, var(--star) 0 1.1px, transparent 1.7px),
-    radial-gradient(circle at 168px 109px, var(--star) 0 .7px, transparent 1.3px),
-    radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px);
-  background-size: 197px 211px; background-repeat: repeat; opacity: .5;
-}
 /* The appearance preview shows the clear look: no solid screen behind it, so the
    stars and wallpaper show through like on the real pages. Pinned, it blurs what scrolls under it. */
 :root[data-no-backgrounds]:not([data-wallpaper]):is([data-keep-outlines], [data-star-background]) .appearance-preview .preview-screen { background: transparent; }
@@ -4028,20 +4011,19 @@ html:has(.coach) body::before, html:has(.coach) body::after { animation-play-sta
 :root[data-keep-outlines] .coach-card .btn:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; background: transparent; color: var(--text); }
 :root[data-no-backgrounds] .warmup-sets tbody td { background: color-mix(in srgb, var(--text) 4%, transparent); }
 /* One composited star layer moves without live blur or twinkling. */
-:root[data-star-background] :is(#loadingScreen,#session)::before {
+:root[data-star-background] #loadingScreen::before {
   content: ''; position: absolute; inset: -211px 0 0 0; z-index: -1; pointer-events: none;
   background: var(--star-pattern) 0 0 / 197px 211px repeat;
   opacity: .55;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-star-background] :is(#loadingScreen,#session:not([hidden]))::before { animation: star-fall-a 42s linear infinite; }
+  :root[data-star-background] #loadingScreen::before { animation: star-fall-a 42s linear infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root[data-star-background][data-full-visual-effects] #loadingScreen::before { animation: star-fall-a 42s linear infinite !important; }
 }
 :root[data-star-background] body:has(#loadingScreen)::before,
 :root[data-star-background] body:has(#loadingScreen)::after { animation-play-state: paused; }
-:root.sheet-open[data-star-background] #session:not([hidden])::before { animation-play-state: paused; }
 /* Smaller "!" on the Plan tab. */
 .nav-btn .nav-attn { width: 13px; height: 13px; font-size: 8px; top: 3px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
 /* Clear mode: the workout header is clear like the cards, outlined with Keep outlines. */
@@ -4247,26 +4229,18 @@ html:root body #page-diet .diet-energy, html:root body #page-diet .water-log { p
 html:root body .profile-workouts .routine-list { gap: 8px; }
 html:root body .profile-workouts .routine { min-height: 58px; padding: 10px 14px; }
 html:root body .sheet .routine-list .routine:not(:last-child) { border-bottom: 0; }
-/* A second, fainter star layer in sheets so the field matches the page. */
-:root[data-star-background] .sheet::after {
-  content: ''; position: absolute; inset: -281px 0 0 0; z-index: -1; pointer-events: none;
-  background-image:
-    radial-gradient(circle at 61px 73px, var(--star) 0 1.2px, transparent 1.9px),
-    radial-gradient(circle at 211px 29px, var(--star) 0 .8px, transparent 1.4px),
-    radial-gradient(circle at 149px 231px, var(--star) 0 .9px, transparent 1.5px),
-    radial-gradient(circle at 17px 247px, var(--star) 0 .7px, transparent 1.3px);
-  background-size: 263px 281px; background-position: 31px 47px; background-repeat: repeat; opacity: .4;
-}
-html:root[data-star-background] .sheet::before { opacity: .65; }
 /* Performance (5.3): no live blur over moving stars. A blur over an animated
    background is redrawn every frame, which made sheets and the Stats tab lag on phones. */
 html:root body .sheet-backdrop .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html:root[data-no-backgrounds] body .sheet-backdrop .sheet { background: var(--page-bg, var(--bg)) !important; }
-/* The page's stars stop while a sheet covers it; the sheet has its own. */
-html:root.sheet-open[data-star-background] body::before,
-html:root.sheet-open[data-star-background] body::after,
-html:root.sheet-open[data-star-background] body #page-stats .rank-in-view::before,
-html:root.sheet-open[data-star-background] body #page-stats .rank-in-view::after { animation-play-state: paused !important; }
+/* Stars stay on the page canvas while workouts and dialogs change above it. */
+html:root[data-star-background] #session { background: transparent; }
+:root[data-star-background] body.session-open > #app { visibility: hidden; }
+:root[data-star-background] #sheetRoot::before { background: color-mix(in srgb, var(--page-bg, var(--bg)) 22%, transparent); }
+html:root[data-star-background][data-no-backgrounds] body .sheet-backdrop .sheet {
+  background: color-mix(in srgb, var(--page-bg, var(--bg)) 78%, transparent) !important;
+}
+:root[data-star-background] #sheetRoot > .sheet-backdrop[inert]:not(.closing) { visibility: hidden; }
 /* A hidden toast keeps no blur layer. */
 html:root body #toast:not(.show) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 /* Compact pass exceptions: cards whose image or content runs edge to edge keep zero padding. */
