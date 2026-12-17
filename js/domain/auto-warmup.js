@@ -58,7 +58,7 @@ export function cleanMachineLoads(input) {
   }
   return Object.fromEntries(profiles);
 }
-const ONE_HORN = /t-bar|belt squat|leg extension|leg curl|preacher|pullover|crunch|triceps dip|lateral raise|rear delt/i;
+const ONE_HORN = /t[ -]bar|belt squat|leg extension|leg curl|preacher|pullover|crunch|triceps dip|lateral raise|rear delt/i;
 
 /** Per-side plate loads using at most `max` plates, lightest first. */
 function plateLoads(max = 2) {

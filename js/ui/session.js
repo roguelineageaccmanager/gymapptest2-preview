@@ -410,13 +410,14 @@ function warmupSuggestion(exercise,profile,index,draftRows = []) {
 let plateQuestionOpen = false;
 async function askAboutPlates() {
   const current = s;
-  if (!current || current.preview || current.retro || current.existing || plateQuestionOpen ||
+  if (!current || current.preview || current.retro || current.existing || current.platePromptSeen || plateQuestionOpen ||
       Array.isArray(state.settings.gymPlates) || state.settings.autoWarmup === false ||
       ![...$('sessionList').querySelectorAll('.ex-card')].some(card=>
         card.querySelector('.warmup-sets tr[data-auto="1"]:not([data-manual-weight]) .d:not(:checked)') &&
         ['plate-loaded machine','barbell','smith machine'].includes(
           warmupProfile(current.exercises[Number(card.dataset.index)])?.equipment))) return;
   plateQuestionOpen = true;
+  current.platePromptSeen = true;
   try {
     const plates = await openSheet({
       title:'Which plates does your gym have?',
@@ -544,6 +545,7 @@ function swapSessionExercise(index, name, draft, routine, selection) {
   if (s.selected === old.name) s.selected = next.name;
   renderSession(draft); saveDraft();
   toast('Swapped to ' + exerciseDisplayName(next.name) + '.');
+  void askAboutPlates();
 }
 
 // One quiet line: setup and target.
@@ -1654,6 +1656,7 @@ export function initSession() {
     s.skippedWarmups=s.skippedWarmups.filter(name=>name!==exercise.name);
     draft.warmups[exercise.name]=Array.from({length:exercise.unilateral ? 2 : 1},(_,i)=>warmupSuggestion(exercise,profile,i,draft.ex[exercise.name]));
     renderSession(draft);saveDraft();
+    void askAboutPlates();
   });
   on(list,'click','[data-skip-warmup]',(_,button) => {
     const card = button.closest('.ex-card');
