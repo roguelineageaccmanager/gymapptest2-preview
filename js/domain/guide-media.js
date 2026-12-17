@@ -1321,7 +1321,7 @@ const EQUIPMENT = [
 ];
 // [ATTACHMENTS ID, name, description]
 const ATTACHMENT_ART = [
-  ["handle","D-handle","Single D-shaped handle: one short straight grip hanging from a steel stirrup."],
+  ["handle","D-handle","Single D-handle with a molded plastic frame and a short ribbed grip."],
   ["rotatinghandle","Rotating D-handle","Single D-shaped handle with round bearings at both ends of the grip. The sleeve rotates between the bearings."],
   ["handles","Handles","Two separate D-shaped handles, one on each cable."],
   ["shortrope","Short rope","Short rope with two ends and a rubber stopper on each end."],
