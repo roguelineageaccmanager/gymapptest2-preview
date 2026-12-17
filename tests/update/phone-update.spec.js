@@ -5,6 +5,37 @@ test.use({ viewport: { width: 1000, height: 900 } });
 
 const appFrame = async page => (await page.locator('iframe').first().elementHandle()).contentFrame();
 
+test('one signed-out phone updates without closing a different Preview window', async ({page,context}) => {
+  const site = await server(build('A'));
+  try {
+    await page.setViewportSize({width:410,height:904});
+    await page.goto(site.url + 'phone.html');
+    const app = await appFrame(page);
+    await workerReady(app);
+    await expect(app.locator('#accountGateTitle')).toBeVisible();
+    expect(await app.evaluate(() => innerWidth)).toBe(390);
+    const other = await context.newPage();
+    await other.goto(site.url + 'phone.html');
+    const peer = await appFrame(other);
+    await workerReady(peer);
+    await peer.evaluate(() => {
+      const field = document.createElement('input');
+      field.id = 'unsaved-test';
+      field.value = 'unfinished set';
+      document.body.append(field);
+    });
+    await page.bringToFront();
+    site.publish(build('B'));
+    await page.locator('#checkPreview').click();
+    await openOffer(app);
+    await applyOffer(app);
+    await expect(page.locator('meta[name=test-revision]')).toHaveAttribute('content','B');
+    await expectRevision(await appFrame(page),'B');
+    await expectRevision(peer,'A');
+    await expect(peer.locator('#unsaved-test')).toHaveValue('unfinished set');
+  } finally { await site.close(); }
+});
+
 test('phone wrapper upgrades both documents and preserves the preview account and checked workout', async ({ page }) => {
   const site = await server(build('A'));
   try {

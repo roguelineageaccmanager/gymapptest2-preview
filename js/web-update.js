@@ -155,7 +155,8 @@ export function createWebUpdates(environment, workoutRunning) {
     document.body.inert = true;
     try {
       if (workers.controller !== worker) {
-        const result = await workerMessage(worker, { type: 'gym-activate', build: published.build, pair });
+        const singlePhone = preview && window.parent !== window && window.parent.frames.length === 1;
+        const result = await workerMessage(worker, { type: 'gym-activate', build: published.build, pair, singlePhone });
         if (result === 'busy') return 'busy';
         if (result !== 'accepted') throw new Error('Web update was not accepted');
         await waitForWorker(worker, 'activated');

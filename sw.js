@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '0181fda1753c14e2';
-const SHELL_HASH = 'ad2bbf4f699e3c6d083b2a371a9e6fb10af5438416b1e0647a4d0f7bc8be0139';
+const BUILD = 'd58cc83ef109488a';
+const SHELL_HASH = '83082979360327944940236d2bd1692de99e4dc80cb227fed2fdc0e830a5c8c0';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -296,6 +296,13 @@ self.addEventListener('message', event => {
       // A frame may have detached during navigation. Re-enumerate once.
       await new Promise(resolve => setTimeout(resolve, 200));
       others = await otherApps();
+    }
+    if (others.length && preview && !recovering && !event.data.pair && source.frameType === 'nested') {
+      // Only the requesting single-phone wrapper reloads. Older Preview frames
+      // predate singlePhone, but the second phone already carries a URL marker.
+      const single = event.data.singlePhone ?? ![source, ...others].some(client =>
+        new URL(client.url).searchParams.get('preview-phone') === 'b');
+      if (single) others = [];
     }
     if (others.length) {
       const pair = preview && event.data.pair;
