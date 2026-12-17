@@ -926,6 +926,14 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   await setup.getByRole('radio',{name:'Close',exact:true}).check();
   await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeEnabled();
   await expect(setup.locator('[name=setup-attachment]')).toHaveCount(0);
+  const focus = setup.locator('.setup-focus');
+  await expect(focus.locator('.focus-map')).toBeHidden();
+  await focus.locator('summary').click();
+  await expect(focus.locator('.focus-map svg')).toHaveCount(2);
+  await expect(focus.locator('.focus-map')).toBeVisible();
+  await expect(focus.locator('span.focus-main')).toContainText('Lats');
+  await page.evaluate(()=>document.documentElement.style.setProperty('--accent','#ff8040'));
+  await expect(focus.locator('g.focus-main').first()).toHaveCSS('fill','rgb(255, 128, 64)');
   const gripArt = setup.locator('[name=setup-grip] ~ .setup-art img');
   await expect(gripArt).toHaveCount(2);
   await expect(gripArt.first()).toHaveAttribute('src',/machine-low-row--close-t.webp/);
@@ -947,6 +955,8 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   const change = page.locator('.setup-sheet');
   await expect(change.locator('[name=grip][value=close]')).toBeChecked();
   await change.locator('[name=grip][value=wide]').check();
+  await change.locator('.setup-focus summary').click();
+  await expect(change.locator('.setup-focus span.focus-main')).toContainText('Mid-back');
   await change.getByRole('button',{name:'Apply'}).click();
   await expect(sets.first().locator('.d')).toBeChecked();
   await log(1,'35');

@@ -1,5 +1,5 @@
 // App-owned single-choice controls, sharing the sheet's focus/Back behaviour.
-import { html, on } from '../core/dom.js';
+import { html, on, render } from '../core/dom.js';
 import { openSheet } from './sheet.js';
 import { icons } from './icons.js';
 
@@ -11,13 +11,13 @@ export function choiceField({ label, value, field, context = '', id = '', attent
     </button></div>`;
 }
 
-export async function chooseOption({ trigger, title, subtitle = '', options, selected, layout = 'list', className = '', onPreview }) {
+export async function chooseOption({ trigger, title, subtitle = '', options, selected, layout = 'list', className = '', onPreview, detail }) {
   if (trigger.getAttribute('aria-expanded') === 'true') return null;
   trigger.setAttribute('aria-expanded', 'true');
   try {
     return await openSheet({
       title, subtitle, className: 'choice-sheet ' + className, settleHistory: true,
-      body: html`<div class="choice-options choice-${layout}" role="listbox" aria-label="${title}">
+      body: html`${detail ? html`<div data-choice-detail>${detail(selected)}</div>` : ''}<div class="choice-options choice-${layout}" role="listbox" aria-label="${title}">
         ${options.map((option, i) => html`<button type="button" class="choice-option${option.wide ? ' setup-wide' : ''}" role="option" aria-selected="${option.value === selected ? 'true' : 'false'}" data-choice-index="${i}" tabindex="${option.value === selected ? '0' : '-1'}"${option.value === selected ? html` autofocus` : ''}>
           ${option.badge ? html`<span class="choice-badge" aria-hidden="true">${option.badge}</span>` : ''}
           <span class="choice-copy"><b>${option.label}</b>${option.description ? html`<small>${option.description}</small>` : ''}</span>
@@ -34,6 +34,18 @@ export async function chooseOption({ trigger, title, subtitle = '', options, sel
           requestAnimationFrame(() => current.scrollIntoView({ block: 'nearest' }));
         }
         buttons.forEach((button, i) => button.addEventListener('click', () => close(options[i].value)));
+        if (detail) {
+          const panel = sheet.querySelector('[data-choice-detail]');
+          for (const [i,button] of buttons.entries()) {
+            const show = () => {
+              const expanded = panel.querySelector('details[open]');
+              render(panel,detail(options[i].value));
+              if (expanded) panel.querySelector('details')?.setAttribute('open','');
+            };
+            button.addEventListener('pointerenter',event => { if (event.pointerType === 'mouse') show(); });
+            button.addEventListener('focus',() => { if (button.matches(':focus-visible')) show(); });
+          }
+        }
         const preview = sheet.querySelector('[data-choice-preview]');
         if (preview && current) {
           let index = +current.dataset.choiceIndex;

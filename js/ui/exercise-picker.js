@@ -1,3 +1,4 @@
+import { focusPanel, renderSetup } from './setup-focus.js';
 import { state } from '../state.js';
 import { icons } from './icons.js';
 import { gripLabel, attachmentLabel, attachmentArms, attachmentFor, attachmentOptions, gripFor, setupAttachments, setupPositions, positionTitle, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
@@ -34,6 +35,7 @@ export function attachmentTiles(exercise, ids) {
 export function chooseAttachment(trigger, exercise, ids = setupAttachments(exercise.name,exercise.unilateral).filter(id=>id !== 'none')) {
   return chooseOption({
     trigger, title:'Attachment', subtitle:exerciseDisplayName(exercise.name), selected:exercise.attachment,
+    detail:value => focusPanel({...exercise,attachment:value,grip:undefined},ids,true),
     layout:'equipment', options:attachmentTiles(exercise,ids),
   });
 }
@@ -42,6 +44,7 @@ export function chooseGrip(trigger, exercise) {
   const {name, attachment, unilateral, grip} = exercise;
   return chooseOption({
     trigger, title:positionTitle(name), subtitle:exerciseDisplayName(name), selected:grip, layout:'equipment',
+    detail:value => focusPanel({...exercise,grip:value}),
     options:setupPositions(name,attachment,unilateral).map(value => ({
       value, label:gripLabel({name,grip:value}),
       badge:setupArtwork('exercise',name,attachment,{grip:value, closeup:true}),
@@ -187,6 +190,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     return html`<button type="button" class="setup-variant" data-setup-version="${i}">${preview(value)}
       <span><b>${exerciseDisplayName(value.name)}</b><small>${[equipmentLabel(value.equipment), family && sideLabel(value, family)].filter(Boolean).join(' · ')}</small></span>${icons.chevron}</button>`;
   })}</div>`;
+  const focus = () => focusPanel({name:gripName(),attachment,grip,unilateral:entry.unilateral}, handleOptions());
   function setupBody() {
     const handles = handleOptions();
     const tiles = attachmentTiles({...entry,name:gripName(),attachment},handles);
@@ -203,7 +207,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       while (columns + (selected.wide ? 2 : 1) > 4) columns -= visible.pop().wide ? 2 : 1;
       visible.push(selected);
     }
-    return html`<div class="setup-preview" data-setup-picture>${preview(entry, attachment, true)}</div>
+    return html`<div class="setup-preview" data-setup-picture>${preview(entry, attachment, true)}</div><div data-live-focus>${focus()}</div>
     ${handles.length ? html`<fieldset class="setup-attachments"><legend>Attachment</legend><div class="setup-attachment-grid">
       ${visible.map(tile => html`<label class="setup-attachment${tile.wide ? ' setup-wide' : ''}"><input type="radio" name="setup-attachment" value="${tile.value}" ${tile.value === attachment ? 'checked' : ''}>
         ${tile.badge}<span>${tile.label}</span></label>`)}</div>
@@ -262,19 +266,20 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       });
       on(content, 'click', '[data-setup-more]', () => {
         expandedAttachments = !expandedAttachments;
-        render(content, setupBody());
+        renderSetup(content, setupBody());
         content.querySelector('[data-setup-more]')?.focus({preventScroll:true});
       });
       on(content, 'change', '[name="setup-attachment"]', (_, input) => {
         attachment = input.value;
         if (!grips().includes(grip)) grip = '';
-        render(content, setupBody());
+        renderSetup(content, setupBody());
         actions();
       });
       on(content, 'change', '[name="setup-grip"]', (_, input) => {
         grip = input.value;
         actions();
         render(content.querySelector('[data-setup-picture]'), preview(entry, attachment, true));
+        renderSetup(content.querySelector('[data-live-focus]'),focus());
       });
       on(content, 'change', '[name="setup-straps"]', (_, input) => { straps = input.checked; });
     },

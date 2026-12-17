@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '73f7d54a9590ec86';
-const SHELL_HASH = '8bfd1eddb25988460dc35fbab2db88a50e7e6e374a2b707f9f378ccaf3b13a9d';
+const BUILD = '55c52af5560ec765';
+const SHELL_HASH = '83ff75eb8c66275a86872de8546d222d25af40597d3085859792e5cc4e92b1af';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -168,6 +168,8 @@ const FILES = [
   'vendor/meal/squeezenet11.bin',
   'js/ui/strength.js',
   'js/ui/body-geometry.js',
+  'js/ui/body-map.js',
+  'js/ui/setup-focus.js',
   'js/domain/ranks.js',
   'js/domain/shared-ranks.js',
   'js/domain/rank-models.js',

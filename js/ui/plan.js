@@ -1,3 +1,4 @@
+import { focusPanel } from './setup-focus.js';
 import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
 import { exactEntry, canAddExercise, configureLibraryExercise, chooseMovementVersion, chooseAttachment, chooseGrip, completeGrip, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
 import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
@@ -596,6 +597,7 @@ function exerciseEditorView(e) {
     </details>
     <h2 class="plan-setup-title">Setup</h2>
     <div class="exercise-setup">${setupFields}</div>
+    ${attachment || grip ? focusPanel(e) : ''}
     <div class="exercise-options">${sideChoice ? executionControl(e) : ''}${warmup}</div>
     ${hasStraps ? html`<label class="toggle setup-straps"><input type="checkbox" data-field="straps" ${e.straps || e.attachment === 'liftingstraps' ? 'checked' : ''}><span>Use lifting straps</span></label>` : ''}
     ${e.warmupSets > 0 ? html`<div class="warmup-count field compact"><span>Warm-up sets${e.unilateral ? ' / side' : ''}</span><div class="stepper"><button type="button" data-warmup-count="-1" aria-label="Fewer warm-up sets for ${e.name}">${icons.minus}</button><output>${e.unilateral ? e.warmupSets / 2 : e.warmupSets}</output><button type="button" data-warmup-count="1" aria-label="More warm-up sets for ${e.name}">${icons.plus}</button></div></div>` : ''}
