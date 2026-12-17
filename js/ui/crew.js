@@ -183,7 +183,7 @@ export function renderCrew() {
   const unread = account.user && unreadAnnouncements();
   // Signed in: add a friend and announcements sit in the header instead of taking a tab.
   const extra = (view) => view === 'crew' ? html`<button type="button" class="icon-btn crew-bell" id="crew-tab-announcements" data-crew-tab="announcements" aria-pressed="${crew.tab === 'announcements' ? 'true' : 'false'}" aria-label="Announcements${unread ? ', new posts' : ''}">${icons.announcement}${unread ? html`<span class="ann-dot" aria-hidden="true"></span>` : ''}</button>` : '';
-  const head = (view) => html`<header class="top" data-view="${view}"><h1>Friends</h1>
+  const head = (view) => html`<header class="top" data-view="${view}"><h1>${navIcons.crew}<span>Friends</span></h1>
     <div class="top-actions">${extra(view)}${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>`;
   if (!cloudConfigured()) {
     render(page, html`${head('none')}${previewDemoProfile
@@ -205,7 +205,7 @@ export function renderCrew() {
   if (crew.tab === 'announcements') {
     render(page, html`<header class="top editor-top" data-view="announcements">
       <button type="button" class="icon-btn" data-back-announcements aria-label="Back to Friends">${icons.back}</button>
-      <h1 class="h1-sm" tabindex="-1">Announcements</h1>
+      <h1 class="h1-sm" tabindex="-1">${icons.announcement}<span>Announcements</span></h1>
     </header>${announcementsPanel()}`);
     paintProfileBanners(page);
     return;

@@ -53,7 +53,7 @@ export function announcementsPanel(){
  const shownTab=tab;
  queueMicrotask(()=>{if(posts&&tab===shownTab&&document.querySelector('#page-crew.active .announcements-panel'))markSeen(shownTab);});
  return html`<section class="announcements-panel" aria-label="Announcements">
-  <div class="ann-tabs" role="tablist" data-section-tabs="announcements" aria-label="Announcement type">${KINDS.map(([id,label])=>{const n=id===tab?0:unreadAnnouncements(id);return html`<button type="button" role="tab" id="ann-tab-${id}" aria-controls="ann-panel" aria-selected="${id===tab?'true':'false'}" tabindex="${id===tab?'0':'-1'}" data-ann-tab="${id}">${label}${n?html`<span class="ann-dot" aria-hidden="true"></span><span class="sr-only">, ${n} new</span>`:''}</button>`;})}</div>
+  <div class="ann-tabs" role="tablist" data-section-tabs="announcements" aria-label="Announcement type">${KINDS.map(([id,label])=>{const n=id===tab?0:unreadAnnouncements(id);return html`<button type="button" role="tab" id="ann-tab-${id}" aria-controls="ann-panel" aria-selected="${id===tab?'true':'false'}" tabindex="${id===tab?'0':'-1'}" data-ann-tab="${id}">${id === 'news' ? icons.announcement : icons.download}<span>${label}</span>${n?html`<span class="ann-dot" aria-hidden="true"></span><span class="sr-only">, ${n} new</span>`:''}</button>`;})}</div>
   <div id="ann-panel" data-key="ann-${tab}" role="tabpanel" aria-labelledby="ann-tab-${tab}">
   ${announcementBody(tab)}
   </div>

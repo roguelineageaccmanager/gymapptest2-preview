@@ -130,7 +130,7 @@ function openAccountSettings() {
 function renderAccountSettings() {
   const p=account.profile;
   render($('page-settings'),html`<div class="account-full-page" data-account-page>
-    <header class="top editor-top" data-view="account-settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">Account settings</h1></header>
+    <header class="top editor-top" data-view="account-settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${navIcons.crew}<span>Account settings</span></h1></header>
     <div class="account-page-identity"><div><strong>${p?.display_name||p?.username||'…'}</strong><small class="muted">@${p?.username||'…'}</small></div><button type="button" class="icon-btn account-name-edit" data-edit-names aria-label="Edit names">${icons.edit}</button></div>
     <div class="card account-security-fields">
       <section class="account-security-field"><h2>Email</h2><p class="account-value" data-account-email>${account.user.email}</p>${account.user.new_email && account.user.new_email!==account.user.email?html`<p class="muted small">Pending confirmation: ${account.user.new_email}</p>`:''}<button type="button" class="link-btn" data-change-email aria-label="Change email">Change</button></section>
@@ -165,8 +165,8 @@ export function renderAccountGate() {
   const signup = authMode === 'signup';
   render(panel, html`<form class="auth account-entry" id="authForm" novalidate>
       <div class="segmented small app-section-tabs" role="tablist" aria-label="Account">
-        <button type="button" role="tab" id="auth-tab-signin" aria-controls="authPanel" aria-selected="${!signup ? 'true' : 'false'}" tabindex="${!signup ? '0' : '-1'}" data-auth-mode="signin">Sign in</button>
-        <button type="button" role="tab" id="auth-tab-signup" aria-controls="authPanel" aria-selected="${signup ? 'true' : 'false'}" tabindex="${signup ? '0' : '-1'}" data-auth-mode="signup">Create account</button>
+        <button type="button" role="tab" id="auth-tab-signin" aria-controls="authPanel" aria-selected="${!signup ? 'true' : 'false'}" tabindex="${!signup ? '0' : '-1'}" data-auth-mode="signin">${navIcons.crew}<span>Sign in</span></button>
+        <button type="button" role="tab" id="auth-tab-signup" aria-controls="authPanel" aria-selected="${signup ? 'true' : 'false'}" tabindex="${signup ? '0' : '-1'}" data-auth-mode="signup">${icons.plus}<span>Create account</span></button>
       </div>
       <div id="authPanel" role="tabpanel" aria-labelledby="auth-tab-${authMode}">
       ${confirmationEmail && !signup ? html`<p class="account-entry-note" role="status"><b>Check your email.</b> We sent a confirmation link to ${confirmationEmail}. Confirm your account, then sign in here to bring over data on this device.</p>` : ''}
@@ -284,7 +284,7 @@ let customizeTab = 'theme';
 const customizeGroup = (key, title, hint, body) => html`<section class="card theme-section" data-customize-group="${key}"><h3>${title}</h3>${hint ? html`<p class="hint">${hint}</p>` : ''}${body}</section>`;
 
 function customizeTabs() {
-  return html`<div class="section-tabs app-section-tabs customize-tabs" role="tablist" data-section-tabs="appearance" aria-label="Customize sections">${CUSTOMIZE_TABS.map(([id, label]) => html`<button type="button" role="tab" id="customize-tab-${id}" data-key="customize-tab-${id}" data-customize-tab="${id}" aria-controls="customize-panel-${id}" aria-selected="${customizeTab === id ? 'true' : 'false'}" tabindex="${customizeTab === id ? '0' : '-1'}">${label}</button>`)}</div>`;
+  return html`<div class="section-tabs app-section-tabs customize-tabs" role="tablist" data-section-tabs="appearance" aria-label="Customize sections">${CUSTOMIZE_TABS.map(([id, label]) => html`<button type="button" role="tab" id="customize-tab-${id}" data-key="customize-tab-${id}" data-customize-tab="${id}" aria-controls="customize-panel-${id}" aria-selected="${customizeTab === id ? 'true' : 'false'}" tabindex="${customizeTab === id ? '0' : '-1'}">${({theme:icons.sparkle,background:icons.image,colors:icons.edit,calendar:navIcons.calendar})[id]}<span>${label}</span></button>`)}</div>`;
 }
 
 function calendarPanel() {
@@ -486,11 +486,11 @@ export function renderSettings() {
   const accountKey = document.activeElement?.closest?.('#page-settings [data-key^="account-"], #page-settings [data-key="danger"]')?.dataset.key;
   const section = SETTINGS_SECTIONS.find(([id]) => id === settingsSection && (id !== 'privacy' || account.user));
   render($('page-settings'), section ? html`
-    <header class="top editor-top" data-view="${settingsSection === 'appearance' ? 'customize' : settingsSection}"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${section[1]}</h1></header>
+    <header class="top editor-top" data-view="${settingsSection === 'appearance' ? 'customize' : settingsSection}"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${section[3]}<span>${section[1]}</span></h1></header>
     ${settingsSectionBody(settingsSection)}
   ` : html`
     <header class="top editor-top" data-view="settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button>
-      <div class="grow"><h1 class="h1-sm">Settings</h1></div></header>
+      <div class="grow"><h1 class="h1-sm">${icons.settings}<span>Settings</span></h1></div></header>
     <div data-key="settings-search">
       <input class="input" type="search" aria-label="Search settings" placeholder="Search settings" autocomplete="off" data-search-settings>
       <div data-search-results aria-live="polite"></div>

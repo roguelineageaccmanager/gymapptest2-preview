@@ -1,10 +1,10 @@
 import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
-import { exactEntry, canAddExercise, configureLibraryExercise, chooseMovementVersion, chooseGrip, completeGrip, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
+import { exactEntry, canAddExercise, configureLibraryExercise, chooseMovementVersion, chooseAttachment, chooseGrip, completeGrip, defaultExerciseSetup, libraryMatches, libraryNeedsChoice, libraryRowDetail, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
 import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
-import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentOptions, attachmentFor, attachmentLabel, attachmentHint, positionTitle, needsGrip, needsSetup, setupPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentOptions, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, setupPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
 import { dayUnset, setRestDay, missingAttachments, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
@@ -364,11 +364,7 @@ function deferScheduleSetup() {
 // never persist a half-configured version or carry a grip to another bar.
 async function completePlanSetup(trigger, exercise) {
   if (needsNewAttachment(exercise)) {
-    const {name,unilateral} = exercise;
-    const value = await chooseOption({trigger, title:'Attachment', subtitle:exerciseDisplayName(name),
-      options:setupAttachments(name,unilateral).filter(id=>id!=='none').map(id=>({
-        value:id, label:attachmentLabel(exercise,id), description:attachmentHint(exercise,id),
-      }))});
+    const value = await chooseAttachment(trigger,exercise);
     if (!value || !trigger.isConnected) return false;
     exercise.attachment = value;
     delete exercise.grip;
@@ -495,11 +491,11 @@ function planPaneBody(pane) {
 
 function weekView() {
   return html`
-    <header class="top" data-view="week"><h1>Plan</h1>
+    <header class="top" data-view="week"><h1>${navIcons.plan}<span>Plan</span></h1>
       <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div class="section-tabs app-section-tabs plan-section-tabs" role="tablist" data-section-tabs="plan" aria-label="Plan sections" data-key="plan-tabs">
       ${[['workouts','My workouts',icons.dumbbell],['schedule','Schedule',navIcons.calendar],['training','Training',icons.bolt]].map(([id,label,icon])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
-        data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${icon}${label}</button>`)}
+        data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${icon}<span>${label}</span></button>`)}
     </div>
     ${['schedule','workouts','training'].map(pane => html`<section class="plan-pane" id="plan-pane-${pane}" role="tabpanel"
       aria-labelledby="plan-tab-${pane}" data-key="${pane}-pane"${planPane === pane ? '': raw(' hidden')}>
@@ -578,7 +574,7 @@ function exerciseEditorView(e) {
 
   return html`<header class="top editor-top plan-exercise-top" data-view="exercise"><button type="button" class="icon-btn" data-close-exercise aria-label="Back to ${editing}">${icons.back}</button><div class="grow">
       <small>${editing}</small>
-      <h1 class="h1-sm" tabindex="-1" title="${name}"><span>${name}</span></h1>
+      <h1 class="h1-sm" tabindex="-1" title="${name}">${icons.dumbbell}<span>${name}</span></h1>
       ${muscles ? html`<p class="plan-exercise-muscles muted">${muscles}</p>` : ''}
     </div></header>
     <section class="ex-edit plan-exercise-detail" data-ex="${e.name}" data-key="exercise-detail">
@@ -696,7 +692,7 @@ function editorView() {
   editorCopy = { name, list: JSON.parse(JSON.stringify(list)) };
   return html`
     <header class="top editor-top plan-routine-top" data-view="editor-${name}"><button type="button" class="icon-btn" data-routine-back aria-label="Back">${icons.back}</button>
-      <div class="grow"><h1 class="h1-sm">${name}</h1></div>
+      <div class="grow"><h1 class="h1-sm">${navIcons.plan}<span>${name}</span></h1></div>
       <input class="input routine-badge-input" aria-label="Workout badge" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}">
     </header>
     <div class="plan-routine-actions" aria-label="Workout actions">
@@ -1257,7 +1253,7 @@ export function initPlan() {
       const field=button.dataset.choice;
       let result;
       if(field==='attachment'){
-        const value=await chooseOption({trigger:button,title:'Attachment',selected:ex.attachment === 'liftingstraps' ? 'none' : ex.attachment || 'none',options:setupAttachments(ex.name,ex.unilateral).filter(id => id !== 'none').map(value=>({value,label:attachmentLabel(ex,value),description:attachmentHint(ex,value)}))});
+        const value=await chooseAttachment(button,ex);
         if(!value)return;
         const family = exerciseFamily(ex.name);
         // One-hand attachments (D-handle, cuffs, cable strap) mean the one-arm version;

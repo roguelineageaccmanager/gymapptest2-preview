@@ -19,10 +19,29 @@ const entries = new Map(CATALOG.filter(entry => exerciseName(entry.name) === ent
   .map(entry => [exerciseId(entry.name), entry]));
 export const libraryEntry = name => entries.get(exerciseId(name));
 
+export function attachmentTiles(exercise, ids) {
+  const combined = ids.includes('handle') && ids.includes('softhandle');
+  return ids.filter(id => !(combined && id === 'softhandle')).map(id => {
+    const pair = combined && id === 'handle';
+    const value = pair && exercise.attachment === 'softhandle' ? 'softhandle' : id;
+    return {
+      value, wide:pair, label:pair ? 'D-handle / Soft handle' : attachmentLabel(exercise,id),
+      badge:pair ? html`<span class="attachment-pair-art">${setupArtwork('attachment','handle')}${setupArtwork('attachment','softhandle')}</span>` : setupArtwork('attachment',id),
+    };
+  });
+}
+
+export function chooseAttachment(trigger, exercise, ids = setupAttachments(exercise.name,exercise.unilateral).filter(id=>id !== 'none')) {
+  return chooseOption({
+    trigger, title:'Attachment', subtitle:exerciseDisplayName(exercise.name), selected:exercise.attachment,
+    layout:'equipment', options:attachmentTiles(exercise,ids),
+  });
+}
+
 export function chooseGrip(trigger, exercise) {
   const {name, attachment, unilateral, grip} = exercise;
   return chooseOption({
-    trigger, title:positionTitle(name), subtitle:exerciseDisplayName(name), selected:grip,
+    trigger, title:positionTitle(name), subtitle:exerciseDisplayName(name), selected:grip, layout:'equipment',
     options:setupPositions(name,attachment,unilateral).map(value => ({
       value, label:gripLabel({name,grip:value}),
       badge:setupArtwork('exercise',name,attachment,{grip:value, closeup:true}),
@@ -170,13 +189,25 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
   })}</div>`;
   function setupBody() {
     const handles = handleOptions();
-    const visible = expandedAttachments || !handles.length ? handles : handles.slice(0, 3);
-    if (!expandedAttachments && attachment && !visible.includes(attachment)) visible[2] = attachment;
+    const tiles = attachmentTiles({...entry,name:gripName(),attachment},handles);
+    const visible = [];
+    let columns = 0;
+    for (const tile of tiles) {
+      const width = tile.wide ? 2 : 1;
+      if (!expandedAttachments && columns + width > 4) break;
+      visible.push(tile);
+      columns += width;
+    }
+    const selected = tiles.find(tile => tile.value === attachment);
+    if (!expandedAttachments && selected && !visible.includes(selected)) {
+      while (columns + (selected.wide ? 2 : 1) > 4) columns -= visible.pop().wide ? 2 : 1;
+      visible.push(selected);
+    }
     return html`<div class="setup-preview" data-setup-picture>${preview(entry, attachment, true)}</div>
     ${handles.length ? html`<fieldset class="setup-attachments"><legend>Attachment</legend><div class="setup-attachment-grid">
-      ${visible.map(id => html`<label class="setup-attachment"><input type="radio" name="setup-attachment" value="${id}" ${id === attachment ? 'checked' : ''}>
-        ${setupArtwork('attachment', id)}<span>${attachmentLabel({...entry,name:gripName()},id)}</span></label>`)}</div>
-      ${handles.length > 3 ? html`<button type="button" class="link-btn setup-more" data-setup-more aria-expanded="${expandedAttachments}">${expandedAttachments ? 'Show fewer attachments' : 'More attachments'}</button>` : ''}</fieldset>` : ''}
+      ${visible.map(tile => html`<label class="setup-attachment${tile.wide ? ' setup-wide' : ''}"><input type="radio" name="setup-attachment" value="${tile.value}" ${tile.value === attachment ? 'checked' : ''}>
+        ${tile.badge}<span>${tile.label}</span></label>`)}</div>
+      ${tiles.reduce((sum,tile)=>sum+(tile.wide ? 2 : 1),0) > 4 ? html`<button type="button" class="link-btn setup-more" data-setup-more aria-expanded="${expandedAttachments}">${expandedAttachments ? 'Show fewer attachments' : 'More attachments'}</button>` : ''}</fieldset>` : ''}
     ${grips().length ? html`<fieldset class="setup-attachments"><legend>${positionTitle(gripName())}</legend>
       <div class="setup-attachment-grid">${grips().map(id => html`<label class="setup-attachment">
         <input type="radio" name="setup-grip" value="${id}" ${id === grip ? 'checked' : ''}>

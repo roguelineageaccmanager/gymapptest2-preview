@@ -710,6 +710,34 @@ for (const clearBackgrounds of [true,false]) test('current set follows taps, ski
   expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).toBe(before);
 });
 
+test('main and inner tab headers use consistent icon and tab sizes at phone widths', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await enter(page);
+  for (const width of [320,375,430]) {
+    await page.setViewportSize({width,height:800});
+    const dimensions = [];
+    for (const tab of ['today','plan','stats','diet','crew']) {
+      await page.locator(`[data-page="${tab}"].nav-btn`).click();
+      const current = page.locator(`#page-${tab}`);
+      await expect(current).toBeVisible();
+      const header = current.locator('header.top').first();
+      const sizes = await header.evaluate(el => {
+        const title = el.querySelector('h1');
+        const icon = title.querySelector('svg');
+        return [el.offsetHeight, getComputedStyle(title).fontSize, getComputedStyle(icon).width];
+      });
+      dimensions.push(sizes);
+      for (const button of await current.locator('.app-section-tabs > [role=tab]:visible').all()) {
+        await expect(button.locator(':scope > svg')).toBeVisible();
+        const box = await button.boundingBox();
+        expect(box.height).toBeGreaterThanOrEqual(52);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+      }
+    }
+    expect(dimensions).toEqual(dimensions.map(()=>dimensions[0]));
+  }
+});
+
 test('equipment library and exercise menus expose the same 18 attachments and hide legacy gear', async ({page}) => {
   await enter(page);
   const expected = [
@@ -726,6 +754,13 @@ test('equipment library and exercise menus expose the same 18 attachments and hi
       .flatMap(e => setupAttachments(e.name, e.unilateral).slice(1)))].sort();
   });
   expect(offered).toEqual(expected);
+  const grouped = await page.evaluate(async () => {
+    const {attachmentTiles} = await import('/js/ui/exercise-picker.js');
+    return ['handle','softhandle'].map(attachment => attachmentTiles(
+      {name:'Single-Arm Lat Pulldown',unilateral:true,attachment},['handle','softhandle']
+    ).map(({value,wide})=>({value,wide})));
+  });
+  expect(grouped).toEqual([[{value:'handle',wide:true}],[{value:'softhandle',wide:true}]]);
   const tiles = page.locator('[data-equipment-results] [data-guide-kind="attachment"]');
   await expect(tiles).toHaveCount(expected.length);
   expect(await tiles.evaluateAll(nodes => nodes.map(n => n.dataset.guideId).sort())).toEqual(expected);
@@ -751,7 +786,7 @@ test('single-arm pulldown preview follows its attachment and keeps straps separa
   const image = setup.locator('[data-setup-picture] img');
   const artwork = setup.locator('[data-setup-picture] canvas');
   try {
-    await setup.getByRole('radio',{name:'D-handle',exact:true}).check();
+    await setup.getByRole('radio',{name:'D-handle / Soft handle',exact:true}).check();
     await expect(image).toHaveAttribute('src', /pulldown-one--handle-1\.webp/);
     await expect(image).toHaveCSS('opacity','0');
     await expect(artwork).toHaveCount(0);
@@ -760,13 +795,13 @@ test('single-arm pulldown preview follows its attachment and keeps straps separa
   expect((await artwork.boundingBox()).width).toBeGreaterThan(108);
   await expect(image).toHaveCSS('opacity','0');
   await expect(setup.locator('[name=setup-grip]')).toHaveCount(0);
-  await expect(setup.locator('[name=setup-attachment]')).toHaveCount(2);
-  await expect(setup.getByRole('radio',{name:'Soft handle'})).toBeVisible();
+  await expect(setup.locator('[name=setup-attachment]')).toHaveCount(1);
+  await expect(setup.locator('.setup-wide img')).toHaveCount(2);
   await setup.getByLabel('Use lifting straps').check();
   await setup.getByRole('button',{name:'Back',exact:true}).click();
   await expect(setup.getByRole('heading',{name:'Choose a variant'})).toBeVisible();
   await setup.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
-  await expect(setup.getByRole('radio',{name:'D-handle',exact:true})).toBeChecked();
+  await expect(setup.getByRole('radio',{name:'D-handle / Soft handle',exact:true})).toBeChecked();
   await expect(setup.getByLabel('Use lifting straps')).toBeChecked();
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   const guide = page.locator('#session [data-exercise-guide]').first();
@@ -1022,8 +1057,8 @@ test('Plan changes cable hardware and grip together or cancels both',async({page
   await expect.poll(saved).toMatchObject({attachment:'bar',grip:'underhand'});
   await page.locator('[data-choice=variant]').click();
   await page.getByRole('option',{name:'One arm',exact:true}).click();
-  await page.getByRole('option',{name:'Soft handle',exact:true}).click();
-  await expect.poll(saved).toMatchObject({name:'Single-Arm Seated Cable Row',unilateral:true,attachment:'softhandle'});
+  await page.getByRole('option',{name:'D-handle / Soft handle',exact:true}).click();
+  await expect.poll(saved).toMatchObject({name:'Single-Arm Seated Cable Row',unilateral:true,attachment:'handle'});
   expect((await saved()).grip).toBeUndefined();
   await expect(page.locator('[data-choice=grip]')).toHaveCount(0);
 });
@@ -1108,8 +1143,7 @@ test('catalog grip and foot placement check at 320px',async({page})=>{
       if(JSON.stringify(ids)!==JSON.stringify(radios.map(x=>x.value)))problems.push(radios.map(x=>x.value));
       const buttons=radios.map(r=>r.closest('label').getBoundingClientRect());
       if(buttons.some(b=>b.height<44 || b.left<0 || b.right>window.innerWidth))problems.push('touch target');
-      if(buttons.length===4 && (buttons[0].top!==buttons[1].top || buttons[2].top!==buttons[3].top ||
-          buttons[0].left!==buttons[2].left))problems.push('unbalanced grid');
+      if(buttons.length>=4 && buttons.slice(0,4).some(b=>b.top!==buttons[0].top))problems.push('four-column grid');
       for(const r of radios) {
         r.click();
         const preview=el.querySelector('[data-setup-picture] img');

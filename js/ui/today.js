@@ -11,7 +11,7 @@ import { isSecondsTarget, measurement } from '../domain/measurement.js';
 import { openSession, getActive, isOpen } from './session.js';
 import { openDay, rankOn } from './calendar.js';
 import { rankBadge } from './strength.js';
-import { icons } from './icons.js';
+import { icons, navIcons } from './icons.js';
 import { gymDatesTeaser } from './gym-dates.js';
 import { sessionKey, workingSetProgress, bestCompletedWeight } from '../domain/logs.js';
 import { account, refreshCalendarData } from '../cloud/sync.js';
@@ -353,7 +353,7 @@ function upcoming() {
 export function renderToday() {
   const today = ymd();
   render($('page-today'), html`
-    <header class="top" data-key="top"><div><h1>Today</h1><p class="today-date">${fmtLong(today)}</p></div>
+    <header class="top" data-key="top"><div><h1>${navIcons.today}<span>Today</span></h1><p class="today-date">${fmtLong(today)}</p></div>
       <div class="top-actions">${streakBadge()}
       <button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     ${weekStrip()}

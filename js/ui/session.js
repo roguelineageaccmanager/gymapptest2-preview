@@ -21,7 +21,7 @@ import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, working
 import { restState, muscleGroup } from '../domain/rest-timer.js';
 import { CATALOG } from '../domain/catalog.js';
 import { confirmDialog, openSheet, promptDialog } from './sheet.js';
-import { canAddExercise, completeGrip, defaultExerciseSetup, libraryEntry, pickWorkoutExercise } from './exercise-picker.js';
+import { attachmentTiles, chooseAttachment, canAddExercise, completeGrip, defaultExerciseSetup, libraryEntry, pickWorkoutExercise } from './exercise-picker.js';
 import { exerciseGuideButton, openExerciseGuide, setupArtwork } from './exercise-guide.js';
 import { ITEMS, TIMES, NOTE_MAX, sanitizeEntry, sanitizeNutrition, entrySummary } from '../domain/nutrition.js';
 import { icons } from './icons.js';
@@ -1658,9 +1658,9 @@ export function initSession() {
     const canChangeMode = !!family;
     const oneSideAtATime = needsLoggingSides(exercise.name)
       ? rankModelEntry(exercise.name)?.unilateral ?? false : exercise.unilateral;
-    const choices = (name, items, selected) => html`<div class="setup-choices setup-${name}">${items.map(([value,label,note]) => {
-      const option = html`<label><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}>
-        <span>${name === 'grip' ? label : html`<b>${label}</b>`}${note ? html`<small>${note}</small>` : ''}</span></label>`;
+    const choices = (name, items, selected) => html`<div class="setup-choices setup-${name === 'attachment' ? 'hardware' : name}">${items.map(([value,label,note,wide]) => {
+      const option = html`<label class="${wide ? 'setup-wide' : ''}"><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}>
+        <span>${name === 'grip' || name === 'attachment' ? label : html`<b>${label}</b>`}${note ? html`<small>${note}</small>` : ''}</span></label>`;
       return name === 'version' ? html`<div class="exercise-guide-version">${option}${exerciseGuideButton(value)}</div>` : option;
     })}</div>`;
     // The fields and the saved values must describe the same equipment and side mode.
@@ -1681,7 +1681,7 @@ export function initSession() {
       const hardware = setupAttachments(name,unilateral).filter(key => key !== 'none');
       const positions = setupPositions(name,attachment,unilateral);
       return html`${positions.length ? html`<div class="setup-preview" data-position-preview>${setupArtwork('exercise',name,attachment,{detail:true,grip})}</div>` : ''}
-        ${hardware.length ? html`<fieldset><legend>Attachment</legend>${choices('attachment', hardware.map(key => [key, attachmentLabel({name,unilateral},key)]), attachment)}</fieldset>` : ''}
+        ${hardware.length ? html`<fieldset><legend>Attachment</legend>${choices('attachment', attachmentTiles({name,unilateral,attachment},hardware).map(tile => [tile.value,html`${tile.badge}<b>${tile.label}</b>`,undefined,tile.wide]), attachment)}</fieldset>` : ''}
         ${positions.length ? html`<fieldset><legend>${positionTitle(name)}</legend>${choices('grip', positions.map(key => [key, html`${setupArtwork('exercise',name,attachment,{grip:key,closeup:true})}<b>${gripLabel({name,grip:key})}</b>`]), grip)}</fieldset>` : ''}`;
     };
     const selectedSetup = sheet => {
@@ -1779,8 +1779,7 @@ export function initSession() {
       const arms = attachmentArms(exercise.name,value);
       return !arms || (arms === 'one') === !!exercise.unilateral;
     });
-    const value = await chooseOption({trigger:button, title:'Attachment', selected:exercise.attachment || 'none',
-      options:options.map(value => ({value,label:attachmentLabel(exercise,value)}))});
+    const value = await chooseAttachment(button,exercise,options);
     if (!value || current !== s || !button.isConnected || value === exercise.attachment) return;
     // Editing a past workout must not leave the old bar grip on a fixed
     // handle or silently assign today's grip to a different completed set.
