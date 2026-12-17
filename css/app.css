@@ -5189,7 +5189,6 @@ html:root .schedule-type-sheet .choice-option[aria-selected="false"] {
 .setup-attachment:has([name="setup-grip"]) .setup-art { width: 54px; height: 54px; }
 .setup-attachments { min-inline-size: 0; }
 .setup-attachment > span { overflow-wrap: anywhere; }
-.setup-straps { min-height: 44px; margin-top: 4px; }
 
 [data-calorie-status="near"] { --calorie-meter: light-dark(#237047, #77d7a2); }
 [data-calorie-status="behind"] { --calorie-meter: light-dark(#795900, #edc36a); }

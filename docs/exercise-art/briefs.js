@@ -2,7 +2,7 @@
 import { CATALOG } from '../../js/domain/catalog.js';
 import { exerciseId, exerciseDisplayName } from '../../js/domain/exercises.js';
 import { isSelectableGuideExercise, getExerciseGuide } from '../../js/domain/exercise-guide-data.js';
-import { attachmentArms, attachmentLabel, attachmentOptions, setupAttachments, setupShortcut, setupPositions, gripLabel, positionTitle } from '../../js/domain/attachments.js';
+import { attachmentArms, attachmentLabel, setupAttachments, setupShortcut, setupPositions, gripLabel, positionTitle } from '../../js/domain/attachments.js';
 import { exerciseFamily } from '../../js/domain/exercise-families.js';
 import { getGuideMedia, guideAttachments } from '../../js/domain/guide-media.js';
 import { isTimedCardioExercise } from '../../js/domain/measurement.js';
@@ -169,7 +169,6 @@ export function buildBriefs(references) {
       focusNotes(name),
       shortcut && 'Shortcut. Save as '+base+' and use the selected setup. A changed attachment overrides the shortcut name.',
       station.includes('M5800') && 'The Kinesis reference applies only with integrated handles. Use an adjustable pulley for removable accessories.',
-      attachmentOptions(base).includes('liftingstraps') && 'Straps are optional. If enabled, wrap each working wrist to its actual grip.',
       needsStation && 'Reference missing. Verify the station before drawing.',
       media?.representative && 'Equipment placeholder. This mode needs its own pose check.',
       pose,

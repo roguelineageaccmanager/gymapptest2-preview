@@ -772,7 +772,7 @@ test('equipment library and exercise menus expose the same 18 attachments and hi
   await expect(tiles).toHaveAttribute('data-guide-id','handle');
 });
 
-test('single-arm pulldown preview follows its attachment and keeps straps separate', async ({page}) => {
+test('single-arm pulldown preview follows its attachment without offering lifting straps', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
   await enter(page);
   await page.locator('[data-empty]').click();
@@ -798,12 +798,12 @@ test('single-arm pulldown preview follows its attachment and keeps straps separa
   await expect(setup.locator('[name=setup-grip]')).toHaveCount(0);
   await expect(setup.locator('[name=setup-attachment]')).toHaveCount(1);
   await expect(setup.locator('.setup-wide img')).toHaveCount(2);
-  await setup.getByLabel('Use lifting straps').check();
+  await expect(setup.getByLabel('Use lifting straps')).toHaveCount(0);
   await setup.getByRole('button',{name:'Back',exact:true}).click();
   await expect(setup.getByRole('heading',{name:'Choose a variant'})).toBeVisible();
   await setup.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
   await expect(setup.getByRole('radio',{name:'D-handle / Soft handle',exact:true})).toBeChecked();
-  await expect(setup.getByLabel('Use lifting straps')).toBeChecked();
+  await expect(setup.locator('[name=setup-straps]')).toHaveCount(0);
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   const guide = page.locator('#session [data-exercise-guide]').first();
   await expect(guide.locator('img')).toHaveAttribute('src', /pulldown-one--handle-t\.webp/);
@@ -821,7 +821,8 @@ test('single-arm pulldown preview follows its attachment and keeps straps separa
     const {state} = await import('/js/state.js');
     return Object.values(state.logs).flat().at(-1)?.exercises[0];
   });
-  expect(logged).toMatchObject({name:'Single-Arm Lat Pulldown',attachment:'handle',straps:true});
+  expect(logged).toMatchObject({name:'Single-Arm Lat Pulldown',attachment:'handle'});
+  expect(logged).not.toHaveProperty('straps');
 });
 
 test('breakfast reminder appears once when no breakfast has been logged', async ({page}) => {
@@ -1049,13 +1050,15 @@ test('Plan changes cable hardware and grip together or cancels both',async({page
   await enter(page);
   await page.evaluate(async () => {
     const {state,savePlan}=await import('/js/state.js');
-    state.workouts.Pull=[{name:'Seated Cable Row',attachment:'neutralhandle',sets:3,target:'8-12'}];
+    state.workouts.Pull=[{name:'Seated Cable Row',attachment:'neutralhandle',straps:true,sets:3,target:'8-12'}];
     savePlan();
   });
   const saved=()=>page.evaluate(async()=>(await import('/js/state.js')).state.workouts.Pull[0]);
   await page.locator('.nav-btn[data-page=plan]').click();
   await page.locator('[data-edit=Pull]').click();
   await page.locator('[data-open-exercise]').first().click();
+  await expect(page.getByLabel('Use lifting straps')).toHaveCount(0);
+  await expect(page.locator('[data-field=straps]')).toHaveCount(0);
   const selectBar=async()=>{
     await page.locator('[data-choice=attachment]').click();
     await expect(page.getByRole('option',{name:'None',exact:true})).toHaveCount(0);
@@ -1066,7 +1069,7 @@ test('Plan changes cable hardware and grip together or cancels both',async({page
   expect((await saved()).attachment).toBe('neutralhandle');
   await selectBar();
   await page.getByRole('option',{name:'Underhand',exact:true}).click();
-  await expect.poll(saved).toMatchObject({attachment:'bar',grip:'underhand'});
+  await expect.poll(saved).toMatchObject({attachment:'bar',grip:'underhand',straps:true});
   await page.locator('[data-choice=variant]').click();
   await page.getByRole('option',{name:'One arm',exact:true}).click();
   await page.getByRole('option',{name:'D-handle / Soft handle',exact:true}).click();

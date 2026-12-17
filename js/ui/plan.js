@@ -5,7 +5,7 @@ import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
-import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentOptions, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, setupPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, setupPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
 import { dayUnset, setRestDay, missingAttachments, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
@@ -567,7 +567,6 @@ function exerciseEditorView(e) {
   const warmup=html`<label class="toggle compact side-toggle warmup-toggle"><input type="checkbox" data-field="warmup" aria-label="Warm-up sets for ${e.name}"${e.warmupSets>0?' checked':''}><span>Warm-up</span></label>`;
   const grip = setupPositions(e.name,e.attachment,e.unilateral).length
     ? choiceField({ label: positionTitle(e.name), value: gripLabel(e) || 'Choose…', field: 'grip', context: name, attention:needsGrip(e) ? 'Pick a '+positionTitle(e.name).toLowerCase() : '' }) : '';
-  const hasStraps = attachmentOptions(e.name).includes('liftingstraps');
   const attachment=setupAttachments(e.name,e.unilateral).some(id => !['none','liftingstraps'].includes(id))?choiceField({label:'Attachment',value:needsNewAttachment(e)&&!e.attachment?'Choose…':attachmentLabel(e)||ATTACHMENTS.none,field:'attachment',context:e.name,attention:needsNewAttachment(e)?'Pick the one you use':''}):'';
   const equipment = entry ? choiceField({ label: 'Equipment', value: equipmentLabel(entry.equipment, movementFor(e.name)), field: 'exercise-equipment', context: name }) : '';
   const setupFields = [equipment, attachment, grip];
@@ -599,7 +598,6 @@ function exerciseEditorView(e) {
     <div class="exercise-setup">${setupFields}</div>
     ${attachment || grip ? focusPanel(e) : ''}
     <div class="exercise-options">${sideChoice ? executionControl(e) : ''}${warmup}</div>
-    ${hasStraps ? html`<label class="toggle setup-straps"><input type="checkbox" data-field="straps" ${e.straps || e.attachment === 'liftingstraps' ? 'checked' : ''}><span>Use lifting straps</span></label>` : ''}
     ${e.warmupSets > 0 ? html`<div class="warmup-count field compact"><span>Warm-up sets${e.unilateral ? ' / side' : ''}</span><div class="stepper"><button type="button" data-warmup-count="-1" aria-label="Fewer warm-up sets for ${e.name}">${icons.minus}</button><output>${e.unilateral ? e.warmupSets / 2 : e.warmupSets}</output><button type="button" data-warmup-count="1" aria-label="More warm-up sets for ${e.name}">${icons.plus}</button></div></div>` : ''}
     ${planExtras(e)}
     <label class="field compact plan-exercise-note"><span>Exercise note</span><input class="input input-note" data-field="note" value="${e.note}" maxlength="200" placeholder="Seat height, grip…"></label>
@@ -1441,14 +1439,6 @@ export function initPlan() {
     toast(exerciseDisplayName(name) + ' added.');
   };
 
-  on(page, 'change', '[data-field="straps"]', (_, input) => {
-    const exercise = list()?.find(entry => entry.name === input.closest('[data-ex]').dataset.ex);
-    if (!exercise) return;
-    exercise.straps = input.checked;
-    if (exercise.attachment === 'liftingstraps') delete exercise.attachment;
-    savePlan();
-    renderPlan();
-  });
   on(page, 'click', '[data-exercise-guide]', async (_,button) => {
     const guideName = button.dataset.exerciseGuide;
     const selectedRow = button.closest('[data-ex]');

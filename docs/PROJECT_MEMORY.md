@@ -1,5 +1,10 @@
 # Gym app project memory
 
+## Preview lifting straps, 17 December 2026
+
+- Removed the lifting-straps toggle from quick setup and the Plan editor, and retired the optional strap instruction in the artwork briefs. Keep existing values readable for older plans and logs. New picks omit the flag. ESLint, 103 unit tests and five focused browser tests passed.
+
+
 ## Preview machine review and timed cardio, 17 December 2026
 
 - `machine-types.html` is the equipment review page. It keeps decisions in browser storage by model code and links manufacturer references. The 96 entries include 24 cardio designs, with other gyms labelled separately. Omitted M310 and MQ0A. Use MN6P only for Preacher Curls. Keep the standalone triceps exercise and distinct MNBC and MNZP records.

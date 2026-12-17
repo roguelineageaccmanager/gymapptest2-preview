@@ -1,7 +1,7 @@
 import { focusPanel, suggestedSetup } from './setup-focus.js';
 import { state } from '../state.js';
 import { icons } from './icons.js';
-import { gripLabel, attachmentLabel, attachmentArms, attachmentFor, attachmentOptions, gripFor, setupAttachments, setupPositions, positionTitle, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
+import { gripLabel, attachmentLabel, attachmentArms, attachmentFor, gripFor, setupAttachments, setupPositions, positionTitle, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
 import { exerciseId, exerciseDisplayName, exerciseName } from '../domain/exercises.js';
 import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-families.js';
 import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
@@ -161,7 +161,7 @@ export async function chooseLibraryExercise(trigger, item, allowed = canAddExerc
   return chooseSides(trigger, entry, entry, allowed);
 }
 
-// Keep version, cable hardware and grip aid independent. Nothing is written
+// Keep the chosen hardware and grip with each version. Nothing is written
 // until the workout owner confirms a still-available catalogue entry.
 export function configureLibraryExercise(trigger, item, allowed = canAddExercise) {
   if (!trigger.isConnected || trigger.closest('[inert]')) return null;
@@ -173,7 +173,6 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
   }).filter(allowed).map(entry => [entry.name, entry])).values()];
   if (!versions.length) return null;
   let entry = versions.find(version => version.name === item.name) || versions[0];
-  const options = () => attachmentOptions(setupShortcut(entry.name)?.name || entry.name);
   const handleOptions = () => setupAttachments(setupShortcut(entry.name)?.name || entry.name, entry.unilateral).filter(id => {
     if (id === 'none' || id === 'liftingstraps') return false;
     const arms = attachmentArms(entry.name, id);
@@ -185,17 +184,15 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     return shortcut?.attachment ? shortcut.name : entry.name;
   };
   const grips = () => setupPositions(gripName(), attachment, entry.unilateral);
-  const allowsStraps = () => options().includes('liftingstraps');
   const drafts = new Map();
-  let attachment, grip, straps, expandedAttachments = false, settingUp = versions.length === 1;
+  let attachment, grip, expandedAttachments = false, settingUp = versions.length === 1;
   function select(version, startingAttachment) {
     entry = version;
     expandedAttachments = false;
     const draft = drafts.get(version.name);
-    if (draft) { ({attachment, grip, straps} = draft); return; }
+    if (draft) { ({attachment, grip} = draft); return; }
     const defaults = defaultExerciseSetup({...version, attachment:startingAttachment || version.attachment});
     ({attachment,grip} = suggestedSetup({...defaults,name:gripName()},handleOptions()));
-    straps = defaults.attachment === 'liftingstraps' || defaults.straps === true;
   }
   select(entry, item.attachment);
   const preview = (value, attachment, detail = false) =>
@@ -230,11 +227,10 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     ${grips().length ? html`<fieldset class="setup-attachments"><legend>${positionTitle(gripName())}</legend>
       <div class="setup-attachment-grid">${grips().map(id => html`<label class="setup-attachment">
         <input type="radio" name="setup-grip" value="${id}" ${id === grip ? 'checked' : ''}>
-        ${setupArtwork('exercise',gripName(),attachment,{grip:id,closeup:true})}<span>${gripLabel({name:gripName(),grip:id})}</span></label>`)}</div></fieldset>` : ''}
-    ${allowsStraps() ? html`<label class="toggle setup-straps"><input type="checkbox" name="setup-straps" ${straps ? 'checked' : ''}><span>Use lifting straps</span></label>` : ''}`;
+        ${setupArtwork('exercise',gripName(),attachment,{grip:id,closeup:true})}<span>${gripLabel({name:gripName(),grip:id})}</span></label>`)}</div></fieldset>` : ''}`;
   }
   const picked = () => ({...entry, ...(handleOptions().length ? {attachment} : {}),
-    grip:grips().includes(grip) ? grip : undefined, ...(allowsStraps() ? {straps} : {})});
+    grip:grips().includes(grip) ? grip : undefined});
   // A named preset may supply a historical grip. Confirm only a button
   // actually selected in this draft, even when a shortcut supplies a default.
   const incomplete = () => (grips().length > 0 && !grips().includes(grip)) || needsSetup({...defaultExerciseSetup(picked()), grip});
@@ -270,7 +266,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       }
       actions();
       sheet.addEventListener('setup-back', () => {
-        drafts.set(entry.name, {attachment, grip, straps});
+        drafts.set(entry.name, {attachment, grip});
         settingUp = false;
         paint();
       });
@@ -296,7 +292,6 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
         render(content.querySelector('[data-setup-picture]'), preview(entry, attachment, true));
         render(content.querySelector('[data-live-focus]'),focus());
       });
-      on(content, 'change', '[name="setup-straps"]', (_, input) => { straps = input.checked; });
     },
   });
 }
