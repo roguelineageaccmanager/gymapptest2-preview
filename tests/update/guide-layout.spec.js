@@ -31,9 +31,14 @@ for (const [width,theme] of [[320,'Midnight'],[360,'Graphite'],[375,'Ultra White
       await row.click();
       const detail = page.locator('.exercise-guide-sheet');
       const select = detail.locator('[data-guide-attachment]');
-      await expect(select.locator('option')).toHaveCount(34);
-      await select.selectOption('rope');
-      await expect(detail.locator('[data-guide-photo="1"] img')).toHaveJSProperty('naturalWidth',320);
+      // The setup menu excludes legacy-only hardware and single-arm handles.
+      const options = ['', 'latbar', 'neutralhandle', 'ergowideover', 'mediumhandle', 'widehandle', 'vbar'];
+      await expect(select.locator('option')).toHaveCount(options.length);
+      expect(await select.locator('option').evaluateAll(nodes => nodes.map(node => node.value).sort()))
+        .toEqual(options.sort());
+      await select.selectOption('latbar');
+      await expect(detail.locator('[data-guide-photo="1"] img')).toHaveAttribute('src', /held\/pulldown--latbar-2\.webp$/);
+      await expect(detail.locator('[data-guide-photo="1"] img')).toHaveJSProperty('naturalWidth',360);
       await expect(detail.locator('[data-guide-photo] canvas')).toHaveCount(2);
       await capture('overview');
       await detail.locator('[data-guide-photo="1"]').click();
@@ -43,7 +48,7 @@ for (const [width,theme] of [[320,'Midnight'],[360,'Graphite'],[375,'Ultra White
       await page.locator('.exercise-guide-track').press('Home');
       await expect(page.locator('[data-guide-photo-count]')).toHaveText('1 of 2');
       await page.goBack();
-      await expect(select).toHaveValue('rope');
+      await expect(select).toHaveValue('latbar');
       await detail.getByRole('tab',{name:'Variants'}).click();
       await expect(detail.locator('[data-guide-variant]').first().locator('canvas')).toHaveCount(1);
       expect(await detail.locator('[data-guide-variant]').first().evaluate(el => el.offsetHeight)).toBeLessThan(110);

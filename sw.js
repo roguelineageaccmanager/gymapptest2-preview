@@ -2,7 +2,7 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '5c9da98b0824d72e';
+const BUILD = '0181fda1753c14e2';
 const SHELL_HASH = 'ad2bbf4f699e3c6d083b2a371a9e6fb10af5438416b1e0647a4d0f7bc8be0139';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
@@ -342,7 +342,9 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(caches.open(CACHE).then(async cache => {
       const match = await cache.match(event.request);
       if (match) return match;
-      const response = await fetch(event.request);
+      // Revalidate the unchanged position URL once on a new Preview build.
+      const position = url.pathname.startsWith(SCOPE.pathname + 'assets/guide/positions/');
+      const response = await fetch(event.request, position ? { cache: 'no-cache' } : undefined);
       if (response.ok) {
         try { await cache.put(event.request, response.clone()); } catch { /* Optional illustration cache. */ }
       }

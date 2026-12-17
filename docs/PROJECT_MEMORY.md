@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview position artwork, 17 December 2026
+
+- Started from Agent A's published Preview commit `41d3753c` after the stance and grip branch reached main. The review branch is `codex/position-art-fixes`. Preserve the 18-item attachment menu, single-arm exclusions, separate straps setting, old IDs and per-set positions.
+- Rebuilt 390 transparent WebPs using the original flat figure. The 78 grip choices and 15 foot placements each have two poses, a thumbnail and a close-up. Four leg extensions and two fixed stance presses use the same generator without a selector. See [position artwork](exercise-art/positions.md) for the external source requirements and rebuild commands.
+- Standing T-bar, supported T-bar and Kelso motions use separate paths. Assisted stations support the knees. Rows and presses use linked levers, and the extension roller follows the working shin. The grip camera and footplate use the same contacts as the full figure.
+- Preview's build fingerprint now includes the bytes and paths of optional position images. The shell still installs without downloading these images. A new build revalidates the first request before serving the cached WebP offline. Display version 5.5.2 is unchanged.
+- Checked the 99 pairs at 320, 375 and 430 CSS pixels with extra phone samples, including themed selectors. Verified dimensions, transparency and clear edges on every export. Lint, the metadata check, 96 unit tests, 59 UI tests and eight guide layout and offline tests passed. Browser checks used simulated devices. Actual machine dimensions and handle availability vary by manufacturer.
+
 ## Exercise setup and catalog review, 16 December 2026
 
 - Preview branch `codex/setup-options` keeps new equipment menus separate from the vocabulary used to read old logs. Choose the appropriate attachment and grip before confirming. Fixed cable handles and one-arm variants skip redundant grip questions. A grip change does not replace hardware. Keep straps separate.

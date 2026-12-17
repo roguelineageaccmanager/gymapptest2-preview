@@ -1,5 +1,5 @@
 // Generate the worker's shell fingerprint and the published update metadata.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
@@ -23,7 +23,17 @@ export function updateArtifacts(source, readAsset = readFileSync) {
     throw new Error('Invalid service worker metadata or offline file list');
   }
   const template = sw.replace(hashLine, "const SHELL_HASH = '" + shellHash + "';");
-  const build = sha256(template.replace(buildLine, "const BUILD = '';")).slice(0, 16);
+  // Preview loads these WebPs on demand. Rotate its cache on an artwork-only
+  // update without adding hundreds of images to the verified offline shell.
+  let fingerprint = template.replace(buildLine, "const BUILD = '';");
+  if (environment === 'preview') {
+    const root = 'assets/guide/positions/';
+    const paths = readdirSync(new URL('../' + root, import.meta.url), {recursive:true})
+      .filter(path => path.endsWith('.webp'))
+      .map(path => root + path.replaceAll('\\', '/')).sort();
+    fingerprint += paths.map(path => path + '\0' + sha256(readAsset(path)) + '\n').join('');
+  }
+  const build = sha256(fingerprint).slice(0, 16);
   return {
     worker: template.replace(buildLine, "const BUILD = '" + build + "';"),
     manifest: JSON.stringify({ version, build, environment }) + '\n',

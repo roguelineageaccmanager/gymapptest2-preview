@@ -1,220 +1,517 @@
-// Rebuild the transparent position sprites with node tools/position-art.mjs.
-// Orthographic exercise plates. All geometry is in viewBox units.
-import fs from 'node:fs';
-import { chromium } from 'playwright';
-import { CATALOG } from '../js/domain/catalog.js';
-import { exerciseId } from '../js/domain/exercises.js';
-import { setupAttachments, setupPositions } from '../js/domain/attachments.js';
-import { getGuideMedia } from '../js/domain/guide-media.js';
+// Position guide geometry, metres. X spans the station, Y points up, Z forward.
+// Run node tools/position-art.mjs --rig PATH (see docs/exercise-art/positions.md).
+const X = [1, 0, 0],
+  Y = [0, 1, 0],
+  Z = [0, 0, 1],
+  DOWN = [0, -1, 0];
+const sides = [-1, 1];
+const rad = Math.PI / 180;
+const offset = (a, v, d) => a.map((n, i) => n + d * v[i]);
+const flip = ([x, y, z], s) => [s * x, y, z];
+const unit = (v) => v.map((n) => n / Math.hypot(...v));
+const mid = (a, b, f = 0.5) => a.map((v, i) => v + (b[i] - v) * f);
+const across = (k, w, y, z, t = 0.055) => k.beam([-w, y, z], [w, y, z], t);
+const feet = { to: [0.155, 0.082, 0.424], toe: Z };
+const sit = { hip: [0, 0.6, 0], l: feet, fixed: true };
 
-const ink='#1c2024', steel='#dadcdf', rubber='#505459', pad='#83878b', skin='#fff';
-const path=(d,fill=skin,w=1.6)=>`<path d="${d}" fill="${fill}" stroke-width="${w}"/>`;
-const line=(d,w=1.25)=>path(d,'none',w);
-const group=(transform,s)=>`<g transform="${transform}">${s}</g>`;
-const place=(x,y,s,angle=0,k=1)=>group(`translate(${x} ${y}) rotate(${angle}) scale(${k})`,s);
-const mirror=s=>s+group('scale(-1 1)',s);
-const oval=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
-const rect=(x,y,w,h,c,r=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
-const beam=(d,w=9,c=steel)=>line(d,w+3)+`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
-const plate=(x,y)=>oval(x+5,y,16,27,rubber)+oval(x,y,16,27,pad)+oval(x,y,11,21,rubber)+oval(x,y,5,7,steel);
-const stack=(x,y)=>place(x,y,rect(-15,0,30,199,steel)+rect(-10,6,20,183,'#f3f3f3')+
-  line('M-5 8V186M5 8V186')+oval(0,10,7,7,pad)+Array.from({length:11},(_,i)=>rect(-17,112+i*7,34,7,rubber)+oval(0,116+i*7,1.7,1.7,steel)).join(''));
-const svg=(body,view='-160 0 320 320')=>`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="${view}" stroke="${ink}" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
-
-// Tapered limbs with separate muscle contours and a round joint.
-function limb([x,y],[u,v],r=10,fore=false){
-  const length=Math.hypot(u-x,v-y);
-  const a=fore ? .56 : .82;
-  return group(`translate(${x} ${y}) rotate(${Math.atan2(v-y,u-x)*180/Math.PI}) scale(${length/60} ${r/10})`,
-    `<g vector-effect="non-scaling-stroke">`+
-    path(`M0 -9 Q16 -14 34 -9 L59 ${-9*a} Q68 0 59 ${9*a} Q44 ${7*a} 26 10 Q7 14 -3 8 Q-12 0 0 -9Z`)+
-    path('M4 8 Q14 8 23 4 L44 6 Q17 12 4 8','#d2d4d6',0)+line('M7 -6 Q16 -9 29 -6 M14 6 Q26 6 36 2',1.1)+'</g>');
+// The centre of the finger curl in the original rig is 60 mm past the wrist.
+// Each grip is a real rail with two endpoints. The button reuses it verbatim.
+function rail(center, axis, hand, pole, under = false, half = 0.095) {
+  const grip = unit(axis),
+    dot = hand.reduce((d, n, i) => d + n * grip[i], 0);
+  const palm = unit(offset(hand, grip, -dot));
+  const arm = { to: offset(center, palm, -0.06), hand: palm, grip, el: pole, under, thick: 0.016 };
+  const at = (d) => offset(center, grip, d);
+  return { center, axis: grip, arm, inner: at(-half), outer: at(half), half };
 }
-const shorts=path('M-23 -4 Q0 0 23 -4 L28 18 L5 23 L0 14 L-5 23 L-28 18Z',rubber)+line('M-20 1Q0 6 20 1');
-function torso(back=false){
-  const side=back ? line('M1 -83Q10 -75 29 -75 M2 -74Q6 -50 24 -57 M22 -53L9 -28 M3 -35L2 -15') :
-    line('M1 -72 Q19 -81 30 -69 M1 -70L2 -56 Q15 -48 27 -57 M3 -46Q10 -50 16 -45 M3 -36Q10 -39 15 -35 M3 -25Q8 -28 13 -24 M21 -47L16 -38 M18 -32L12 -18');
-  return path('M-11 -98L-12 -84L-32 -77 Q-47 -71 -37 -52L-30 -54Q-20 -32 -21 -8Q0 2 21 -8Q20 -32 30 -54L37 -52Q47 -71 32 -77L12 -84L11 -98Z')+
-    mirror(side+path('M29 -75 Q40 -69 35 -59L28 -55Q35 -62 29 -75','#c6c8ca',0))+
-    path('M-14 -104Q-16 -123 0 -123Q16 -123 14 -104L12 -96Q7 -85 0 -85Q-7 -85 -12 -96Z')+
-    (back ? line('M-9 -93Q0 -96 9 -93') : line('M-11 -104Q-15 -109 -14 -101L-11 -99M10 -99L12 -106'))+
-    shorts;
+function pair(k, h) {
+  for (const s of sides) k.grip(flip(h.inner, s), flip(h.outer, s), 0.016);
 }
-
-// The same finger wrap is used on the machine and in the magnified selector.
-function hand(angle,under=false){
-  const fingers=[-10,-5,0,5].map((x,i)=>rect(x,under?-6:-10+(i===3?2:0),5,under?13:12,skin,2.4)).join('');
-  return group('rotate('+angle+')',
-    rect(-10,-6,20,19,skin,5)+rect(-19,-5,38,10,rubber,3)+line('M-17 -2H-12M12 -2H17')+
-    (under ? fingers+path('M-10 5Q-10 14 2 13L9 9L10 0Q7 -3 4 4L-1 6Z') :
-      path('M-10 7L-10 -3Q-7 -7 -4 -2L0 5Z')+fingers+line('M-5 6L5 5M-6 10L0 9')));
-}
-function gripPose(name,g){
-  const wide=/^wide/.test(g),close=/^close/.test(g),under=/underhand/i.test(g);
-  const dip=name.includes('dip'), vertical=/pulldown|pull up|traction/.test(name);
-  const angle=g==='angled'?-33:g==='semiUnderhand'?33:/neutral/i.test(g)||dip||g==='close'?79:0;
-  const span=wide?85:close?34:under?43:angle===79?50:63;
-  return {angle,span,under,dip,vertical,wide,close};
-}
-function detail(p){
-  const gap=p.wide?69:p.close?26:44;
-  const handle=p.angle===0 ? beam('M-94 0H94',9,rubber) :
-    mirror(beam(`M${gap} 0v-37h20`,7));
-  return svg(place(0,0,handle+mirror(
-    path(`M${gap-11} 9l-7 32 26 4 3 -36Z`)+place(gap,0,hand(p.angle,p.under),0,1.32))),'-102 -102 204 204');
-}
-
-// Oblique view keeps the near elbow in silhouette, including short row pulls.
-function horizontal(name,p,finish){
-  const row=/row|pec deck|shrug/.test(name), fly=name.includes('pec deck');
-  const tbar=name.includes('t bar'), cable=name==='seated cable row';
-  const loaded=/plate loaded|iso lateral/.test(name);
-  const tilt=tbar?-34:name.includes('incline')?24:name.includes('decline')?-9:5;
-  const reach=fly?(finish?4:92):name.includes('shrug')?(finish?79:92):(row!==finish?94:42);
-  const spread=fly&&finish?104:p.span;
-  const h=name.includes('high row')?-40:name.includes('low row')?32:
-    name.includes('incline')?-34:name.includes('decline')?27:tbar?62:cable?14:0;
-  const sx=49+Math.sin(tilt*Math.PI/180)*63, sy=178-Math.cos(tilt*Math.PI/180)*65;
-  const target=i=>[sx-reach+i*spread*.46,sy+h*(reach/94)+i*spread*.24];
-  const frame=beam('M-137 278L-85 258H121L75 285H-112M53 282V195')+
-    (tbar?beam('M9 269L13 176L-14 129')+place(1,151,rect(-9,-32,18,64,rubber,5),-34):
-      rect(9,188,88,15,rubber,6)+place(row?14:81,159,rect(-8,-70,16,87,pad,6),tilt))+
-    (loaded?beam('M-85 258V36L-9 50H24')+plate(-97,finish?80:111):
-      tbar?'':stack(-121,66)+beam('M-111 73L-89 36L-9 50H96L103 267'));
-  function side(i){
-    const [x,y]=target(i);
-    const arm=[sx+i*23,sy+i*7];
-    const elbow=[reach>70?(arm[0]+x)/2+4:arm[0]+(row?28:12),reach>70?(arm[1]+y)/2+13:arm[1]+43];
-    const lever=tbar||cable?'':beam(`M${-49+i*40} ${name.includes('low')?258:43+i*7}L${x} ${y}`,7);
-    return lever+limb(arm,elbow,10)+limb(elbow,[x,y],8,true)+place(x,y,hand(p.angle,p.under),0,.76);
+function seat(k, hip = 0.6, back = 0, depth = 0.46) {
+  const y = hip - 0.129;
+  k.seat([0, y, 0.098], { backH: 0, d: depth });
+  if (back !== null) {
+    const mount = [0, y, -0.15],
+      top = offset(mount, [0, Math.cos(back * rad), -Math.sin(back * rad)], 0.73);
+    k.beam(mount, [0, y, 0.12]).beam(mount, top, 0.06);
+    k.pad(mid(mount, top), [0.33, 0.75, 0.084], [-back, 0, 0]);
   }
-  function leg(i){
-    const hip=[49+i*12,181+i*6],knee=[(tbar?38:-8)+i*17,198+i*8];
-    const foot=[(cable?-78:tbar?65:-12)+i*17,252+i*9];
-    return limb(hip,knee,14)+limb(knee,foot,10,true)+
-      place(...foot,path('M-6 -4L-19 6Q-27 13 -15 13H6L6 -3Z'));
-  }
-  const link=cable||tbar?beam(`M-105 265L${sx-reach} ${sy+h*reach/94}`,cable?2:9)+
-    beam('M'+target(-1).join(' ')+'L'+target(1).join(' '),7,rubber)+
-    (cable?rect(-88,223,13,48,pad):plate(sx-reach-17,sy+h*reach/94+25)):'';
-  return svg(frame+link+leg(-1)+leg(1)+side(-1)+place(49,178,group('scale(.8 1)',torso()),tilt)+side(1));
 }
-
-function upper(name,g,finish){
-  const p=gripPose(name,g), {angle,span,under,dip,vertical}=p;
-
-  const overhead=/shoulder|viking/.test(name), assisted=name.includes('assisted'), loaded=/plate loaded|iso lateral|viking/.test(name);
-  const cable=name==='lat pulldown'||name==='seated cable row';
-  if(!vertical&&!overhead&&!dip)return horizontal(name,p,finish);
-  const base=vertical ? (assisted&&finish?151:221) : overhead?210:dip?(finish?157:187):188;
-  const hx=span;
-  const hy=vertical?(assisted?47:finish?138:44):overhead?(finish?30:128):192;
-  const shoulder=[33,base-65], grip=[hx,hy];
-  const elbow=vertical?[finish?71:46,assisted&&finish?100:finish?base-23:base-121]:
-    overhead?[finish?48:85,finish?89:161]:[finish?40:76,finish?147:155];
-  let machine=mirror(beam('M12 289H122L103 272V64',8)+oval(103,64,6,6,pad))+
-    beam('M-110 286H110M0 286V197')+rect(-39,base-88,78,97,pad,9)+rect(-43,base+8,86,13,rubber,5);
-  if(!loaded)machine+=stack(-123,76);
-  if(assisted)machine+=mirror(beam('M104 264V26H42V46')+rect(74,249,48,9,pad));
-  if(vertical||overhead)machine+=beam('M-101 65L-80 17H80L101 65');
-  if(cable&&vertical)machine+=line('M-124 85L-90 17H0V'+(hy-9),2.6)+oval(0,17,7,7,pad);
-  if(loaded)machine+=mirror(plate(115,finish?109:140)+beam('M98 65L115 '+(finish?109:140),6));
-  const legs=mirror(limb([16,base+8],[30,base+29],13)+limb([30,base+29],[33,base+79],9,true)+
-    path(`M27 ${base+76}q-2 14 2 15h19q3 -4 -6 -8l-5 -7Z`));
-  const body=legs+place(0,base,torso(vertical));
-  const arms=mirror(limb(shoulder,elbow,10)+limb(elbow,grip,8,true));
-  let hardware=mirror(beam(`M103 ${dip?230:64}L${hx} ${hy}`,7)+oval(103,dip?230:64,5,5,rubber));
-  if(cable||assisted&&vertical){
-    hardware=vertical?beam(`M-109 ${hy+10}l18 -10H91l18 10`,7,rubber)+oval(0,hy,5,5,pad):
-      line(`M0 283V${hy}`,3)+beam(`M-81 ${hy}H81`,7,rubber);
-  }
-  const hands=mirror(place(hx,hy,hand(angle,under),0,.76));
-  return svg(machine+hardware+body+arms+hands);
+function seatGrip(k, y, z = 0.112) {
+  const h = rail([0.258, y, z], Z, DOWN, [0.4, -0.1, -1]);
+  for (const s of sides) k.bent([[0, y - 0.123, 0.02], [s * 0.258, y - 0.123, 0.02], flip(h.inner, s)], 0.022);
+  pair(k, h);
+  return { ...h.arm, el: [0.35, 0, -1] };
 }
-
-const shoe=path('M-8 22Q-12 13 -10 3L-13 -12Q-14 -27 0 -29Q14 -29 12 -15L9 7L8 22Q0 28 -8 22Z')+
-  line('M-11 -12Q0 -17 11 -12M-7 -7L7 -5M-6 -1L6 1M-6 5H6M-8 16Q0 12 8 16');
-function press(name,g,finish,zoom){
-  const gap=g==='feetWide'?48:g==='feetNarrow'?15:31;
-  const height=g==='feetHigh'?-27:g==='feetLow'?27:0;
-  const board=rect(-76,-63,152,126,pad,8)+rect(-72,-59,144,118,rubber,6)+
-    Array.from({length:11},(_,i)=>line('M-65 '+(i*10-50)+'h130',1)).join('');
-  const feet=mirror(place(gap,height,shoe,gap/4));
-  if(zoom)return svg(board+feet,'-85 -85 170 170');
-  const incline=name!=='leg press';
-  const anchor=finish?[-92,incline?101:187]:[-55,incline?135:187];
-  const pitch=incline?-39:0;
-  const machine=beam('M-138 278H133L106 253H-104L-138 278M74 262V212L125 109',10)+
-    beam(incline?'M-137 136L13 272M-98 97L56 235':'M-129 249H75M-120 268H75',7)+
-    (incline?plate(anchor[0]-18,anchor[1]+47):stack(131,63))+
-    rect(17,212,83,16,rubber,5)+place(79,212,rect(-6,-108,17,115,pad,6),25);
-  const footplate=place(...anchor,group('scale(.47 .72) skewY(16)',board),pitch);
-  function leg(i){
-    const a=pitch*Math.PI/180;
-    const px=i*gap*.47,py=(height+12+i*gap*.28)*.72;
-    const ankle=[anchor[0]+px*Math.cos(a)-py*Math.sin(a)+9,anchor[1]+px*Math.sin(a)+py*Math.cos(a)+4];
-    const hip=[54+i*10,200+i*6];
-    const dx=ankle[0]-hip[0],dy=ankle[1]-hip[1],d=Math.hypot(dx,dy);
-    const bend=Math.sqrt(Math.max(100,82*82-d*d/4));
-    const knee=[hip[0]+dx/2-dy*bend/d,hip[1]+dy/2+dx*bend/d];
-    return limb(hip,knee,14)+limb(knee,ankle,10,true)+place(...ankle,
-      path('M7 6L-6 10Q-13 9 -12 2L-15 -24Q-12 -30 -7 -23L1 -8L8 -5Z')+
-      line('M-10 -13L-5 -14 M-9 -9L-3 -10'),pitch);
-  }
-  return svg(machine+beam(`M${anchor[0]} ${anchor[1]}v${incline?43:62}`,8)+footplate+leg(-1)+place(55,199,group('scale(.81 1)',torso()),25)+leg(1)+
-    beam('M74 216H108V200',7)+limb([104,149],[106,183],9)+limb([106,183],[88,215],7,true)+place(88,215,hand(0),0,.64));
+function chest(k) {
+  k.beam([0, 0.04, 0.29], [0, 0.91, 0.29], 0.053).beam([0, 0.91, 0.29], [0, 0.91, 0.18], 0.05);
+  k.pad([0, 0.918, 0.155], [0.211, 0.34, 0.077]);
 }
-
-function extension(name,finish){
-  const single=name.startsWith('single'), loaded=name.includes('plate loaded');
-  const frame=beam('M-121 289H125M29 285V169H102L121 282M-26 174H92L113 56',10)+
-    rect(-42,157,120,17,rubber,6)+place(71,150,rect(-9,-115,20,118,pad,7),14)+
-    (loaded?plate(104,195):stack(123,86));
-  const upperBody=limb([32,78],[13,112],9)+limb([13,112],[18,148],7,true)+place(18,148,hand(0),0,.7)+
-    place(48,144,group('skewX(-11) scale(.8 1)',torso()),0,1.02)+
-    beam('M40 166H83V143',6)+limb([87,77],[86,111],9)+limb([86,111],[64,150],7,true)+place(64,150,hand(0),0,.68);
-  const lower=(x,y,lift)=>{
-    const angle=lift?87:0;
-    return limb([x+72,y],[x,y],14)+place(x,y,
-      limb([0,0],[0,70],10,true)+path('M-6 68Q-10 73 -27 78Q-34 83 -25 85H4Q10 82 5 69Z')+line('M-23 80Q-13 80 -6 76'),angle);
-  };
-  return svg(frame+upperBody+lower(-33,139,finish&&!single)+lower(-12,150,finish)+
-    place(-12,150,group(`rotate(${finish?87:0})`,beam('M0 0L10 53L-10 57',7))+oval(0,0,7,7,pad)+
-      place(finish?-58:-10,finish?-7:57,beam('M-21 -11L0 0',17,rubber)+oval(0,0,9,10,pad)+oval(0,0,4,4,steel))));
+function tower(k, z, h, x = 0) {
+  k.stack([x, 0, z], { h, face: 'x' });
+  k.beam([0, 0.04, z], [x || 0.185, 0.04, z]);
 }
-
-const browser=await chromium.launch({channel:process.env.GYM_TEST_BROWSER_CHANNEL||'chrome'});
-const page=await browser.newPage();
-async function save(url,markup,size){
-  const filename=new URL(url);
-  if(!filename.pathname.includes('/positions/'))throw Error(url);
-  fs.mkdirSync(new URL('./',filename),{recursive:true});
-  const data=await page.evaluate(async ({markup,size})=>{
-    const img=new Image();
-    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup);
-    await img.decode();
-    const canvas=document.createElement('canvas');
-    canvas.width=canvas.height=size;
-    canvas.getContext('2d').drawImage(img,0,0,size,size);
-    return canvas.toDataURL('image/webp',.94).split(',')[1];
-  },{markup,size});
-  fs.writeFileSync(filename,Buffer.from(data,'base64'));
+// Choose the second hand centre on a circle about the same axle. A horn fixed
+// to the lever and its counterweight follow the moving arm, never the frame.
+function arc([ay, az], [y, z], end, byY = false) {
+  const r2 = (ay - y) ** 2 + (az - z) ** 2;
+  const root = Math.sqrt(r2 - (end - (byY ? ay : az)) ** 2);
+  if (!Number.isFinite(root)) throw Error('Lever outside arc');
+  return byY ? [end, az + Math.sign(z - az) * root] : [ay + Math.sign(y - ay) * root, end];
 }
-try{
-  for(const entry of CATALOG){
-    const name=exerciseId(entry.name);
-    const fixed={'narrow stance leg press':'feetNarrow','wide stance leg press':'feetWide'}[name];
-    const ext=name.endsWith('leg extension');
-    for(const a of [undefined,...setupAttachments(name).slice(1)]){
-      for(const grip of ext||fixed?[undefined]:setupPositions(name,a,entry.unilateral)){
-        const art=getGuideMedia('exercise',name,a,grip);
-        const feet=fixed||grip?.startsWith('feet');
-        const pose=end=>ext?extension(name,end):feet?press(name,fixed||grip,end):upper(name,grip,end);
-        await save(art.images[0],pose(false),480);
-        await save(art.images[1],pose(true),480);
-        await save(art.thumbnail,pose(false),160);
-        if(art.closeup)await save(art.closeup,feet?press(name,grip,false,true):detail(gripPose(name,grip)),192);
-      }
+function handles(
+  k,
+  h,
+  axle,
+  { plates = false, reverse = false, post = true, horn = 0.54, dogleg = false, low = false } = {},
+) {
+  const [x, y, z] = axle;
+  if (low) {
+    // Keep the central mast beyond the far grip in the oblique view.
+    k.beam([0, 0.04, z + 0.202], [0, y, z + 0.202]).beam([0, y, z + 0.202], [0, y, z]);
+  } else if (post) k.beam([0, 0.04, z], [0, y, z]);
+  across(k, x, y, z);
+  for (const s of sides) {
+    const pivot = flip(axle, s),
+      end = flip(dogleg && h.axis[1] === 1 ? h.inner : h.outer, s);
+    const knuckle = [s * x, dogleg ? h.center[1] - 0.118 : low || !post ? h.center[1] + 0.131 : end[1], end[2]];
+    k.roller(pivot, 0.1, 0.048, 'x', 'steel');
+    // Offset low-pivot levers to leave the athlete's fingers in view.
+    const delta = offset(knuckle, pivot, -1);
+    const bend = offset(
+      mid(pivot, knuckle, post ? 0.7 : 0.476),
+      [0, -delta[2], delta[1]],
+      low ? -0.265 : post ? 0.216 : z < 0 ? -0.63 : -0.45,
+    );
+    if (dogleg || low || !post) k.beam(pivot, bend, 0.052).beam(bend, knuckle, 0.052);
+    else k.beam(pivot, knuckle, 0.052);
+    if (Math.hypot(end[0] - knuckle[0], end[1] - knuckle[1], end[2] - knuckle[2]) > 0.002)
+      k.rod(knuckle, end, 0.021, 'steel');
+    if (plates) {
+      const hub = low
+        ? mid(pivot, bend, 0.414)
+        : !post
+          ? mid(pivot, bend, 0.81)
+          : dogleg
+            ? mid(pivot, bend, 0.654)
+            : mid(pivot, knuckle, reverse ? -horn : horn);
+      if (reverse) k.beam(pivot, hub, 0.052);
+      k.pegs(hub, s, 2, 0.157);
     }
   }
-}finally{await browser.close();}
+  pair(k, h);
+}
+function tbar(k, name, g, end) {
+  const free = name === 't bar row',
+    shrug = name.includes('shrug'),
+    wide = g === 'wide';
+  const pivot = [0, 0.1, -0.925],
+    hip = [0, free ? 0.817 : 1.04, -0.125],
+    lean = free ? 58 : 62;
+  const y = hip[1] + 0.485 * Math.cos(lean * rad),
+    z = hip[2] + 0.485 * Math.sin(lean * rad);
+  const first = [y - (wide ? 0.567 : 0.6) - (shrug ? 0.036 : 0), z + 0.036];
+  const [hy, hz] = end ? arc(pivot.slice(1), first, first[0] + (shrug ? 0.07 : 0.295), true) : first;
+  const axis = wide ? X : Z,
+    h = rail([wide ? 0.38 : 0.145, hy, hz], axis, DOWN, [wide ? 0.82 : 0.27, 0.3, -1]);
+  k.base(0.79, 1.44, -0.205);
+  k.beam([0, 0.04, pivot[2]], pivot).roller(pivot, 0.18, 0.048);
+  const cross = [0, hy - 0.126, hz],
+    tip = offset(cross, unit(offset(cross, pivot, -1)), 0.407);
+  k.rod(pivot, tip, 0.027, 'steel');
+  across(k, 0.29, cross[1], hz, 0.044);
+  for (const s of sides) {
+    k.bent(
+      [
+        [s * 0.145, hy - 0.126, hz],
+        [s * 0.145, hy - 0.126, hz - 0.095],
+        [s * 0.145, hy, hz - 0.095],
+      ],
+      0.017,
+    );
+    k.rod([s * 0.29, hy - 0.126, hz], [s * 0.29, hy, hz], 0.019);
+  }
+  for (const other of [true, false]) pair(k, rail([other ? 0.38 : 0.145, hy, hz], other ? X : Z, DOWN, Z));
+  k.place(cross, X, unit([0, tip[2] - cross[2], cross[1] - tip[1]]), (q) => {
+    for (const d of [0.227, 0.285]) q.plate([0, 0, d], 0.2, 0.048, 'z');
+  });
+  const footY = free ? 0.084 : 0.335;
+  if (!free) {
+    const pad = [
+      0,
+      hip[1] + 0.3 * Math.cos(lean * rad) - 0.139 * Math.sin(lean * rad),
+      hip[2] + 0.3 * Math.sin(lean * rad) + 0.139 * Math.cos(lean * rad),
+    ];
+    // The two side uprights leave a channel for the centre lever.
+    for (const s of sides) {
+      const base = [s * 0.071, 0.05, -0.362];
+      k.beam([0, 0.05, -0.362], base, 0.05).beam(base, [s * 0.071, pad[1] - 0.12, pad[2] - 0.16], 0.05);
+      k.beam([s * 0.071, pad[1] - 0.12, pad[2] - 0.16], flip([0.071, ...pad.slice(1)], s), 0.04);
+      k.box([s * 0.225, footY - 0.11, -0.503], [0.215, 0.055, 0.34], 'dark');
+      k.beam([0, 0.044, -0.5], [s * 0.225, footY - 0.15, -0.5]);
+    }
+    k.pad(pad, [0.255, 0.466, 0.069], [lean, 0, 0]);
+  }
+  return {
+    pose: {
+      hip,
+      fixed: true,
+      lean,
+      head: 16,
+      protract: shrug ? (end ? -0.04 : 0.04) : 0,
+      l: { to: [0.213, footY, free ? -0.115 : -0.535], toe: Z },
+    },
+    h,
+    view: [66, 14],
+  };
+}
+
+function assisted(k, name, g, end) {
+  const dip = name.includes('dip'),
+    triceps = name.includes('triceps');
+  const lean = triceps ? 3 : dip ? (end ? 19 : 7) : 0;
+  const x = dip ? (g === 'wide' ? 0.356 : 0.258) : g === 'neutral' ? 0.217 : g === 'underhand' ? 0.223 : 0.316;
+  const horizontal = dip || g === 'neutral';
+  const hip = [0, dip ? (end ? 0.864 : 1.175) : end ? 1.281 : 0.906, dip && end ? -0.068 : 0];
+  const h = rail(
+    [x, dip ? 1.09 : 1.972, dip ? 0.035 : 0.105],
+    horizontal ? Z : X,
+    dip ? DOWN : Y,
+    dip ? [triceps ? 0.16 : 0.52, 0, -1] : [0.6, -1, 0.48],
+    g === 'underhand',
+    horizontal ? 0.116 : 0.105,
+  );
+  k.base(1.09, 1.44, 0.024);
+  tower(k, 0.747, 2.185);
+  across(k, 0.477, 2.185, 0.747);
+  for (const s of sides) {
+    const post = s * 0.477;
+    k.beam([post, 0.034, 0.744], [post, 2.185, 0.744]).beam([post, 2.185, 0.744], [post, 2.185, 0.06]);
+    k.beam([post, 2.185, 0.06], [post, 1.972, 0.06]);
+    k.beam([post, 0.035, -0.696], [post, 0.035, 0.744]);
+    k.box([post, 0.318, 0.04], [0.189, 0.06, 0.37], 'dark').beam([post, 0.035, 0.07], [post, 0.31, 0.07]);
+    if (dip) k.bent([[post, 1.09, 0.744], [post, 1.09, 0.151], flip(h.outer, s)], 0.028);
+    else if (horizontal) k.bent([[post, 1.972, 0.06], [post, 1.972, 0.221], flip(h.outer, s)], 0.024);
+    else k.rod([post, 1.972, 0.06], flip(h.outer, s), 0.023);
+  }
+  if (!dip && !horizontal) k.rod(flip(h.inner, -1), h.inner, 0.016, 'steel');
+  pair(k, h);
+  const padY = hip[1] - 0.54,
+    padZ = hip[2] + 0.006;
+  k.pad([0, padY, padZ], [0.428, 0.084, 0.331]);
+  k.beam([0, 0.12, 0.485], [0, 2.185, 0.485], 0.055).beam([0, 2.185, 0.485], [0, 2.185, 0.744]);
+  k.box([0, padY - 0.074, 0.485], [0.106, 0.151, 0.114], 'dark');
+  k.beam([0, padY - 0.074, 0.485], [0, padY - 0.074, padZ]);
+  k.pulley([0, 2.088, 0.611], 0.111);
+  k.cable([
+    [0, padY - 0.04, 0.5],
+    [0, 2.088, 0.5],
+    [0, 2.19, 0.565],
+    [0, 2.19, 0.657],
+    [0, 2.088, 0.722],
+    [0, 0.76, 0.722],
+  ]);
+  return {
+    pose: { hip, lean, fixed: true, l: { u: [0.055, -1, 0.055], f: [0.04, -0.1, -1], toe: [0, -1, -0.12] } },
+    h,
+    view: dip ? [74, 13] : [137, 9],
+  };
+}
+
+function leverStation(k, name, g, end) {
+  const high = name.includes('high row'),
+    low = name.includes('low row'),
+    rear = name.includes('rear delt');
+  const row = name.includes('row'),
+    shrug = name.includes('shrug'),
+    dip = name.includes('dip');
+  const pull = /pulldown|traction/.test(name),
+    overhead = /shoulder|viking/.test(name);
+  const incline = name.includes('incline'),
+    decline = name.includes('decline'),
+    standing = name === 'viking press';
+  const loaded = /plate loaded|iso lateral|viking/.test(name);
+  const neutral = /neutral/i.test(g) || g === 'close' || (low && g === 'wide') || dip;
+  const wide = g.startsWith('wide'),
+    close = g.startsWith('close'),
+    under = /underhand/i.test(g);
+  const lean = incline ? -24 : decline ? 4 : overhead && !standing ? -7 : pull ? -5 : 0;
+  const lift = standing ? 0.319 : 0;
+  // Pivot (y,z), extended reach (y,z) and the other end of the travel.
+  const [ay, az, y0, z0, last, vertical] = low
+    ? [1.73, 0.63, 0.837, 0.5, 0.188]
+    : high
+      ? [0.69, 0.978, 1.403, 0.452, 0.185]
+      : row
+        ? [0.26, 0.581, rear ? 1.102 : 1.027, wide ? 0.546 : 0.573, shrug ? 0.46 : 0.18]
+        : dip
+          ? [0.9, -0.464, 0.52, 0.113, 0.877, true]
+          : pull
+            ? [1.42, 0.72, 1.627, 0.131, 1.18, true]
+            : overhead
+              ? [
+                  1.302 + lift,
+                  standing ? 1.53 : -0.546,
+                  1.636 + lift,
+                  0.012,
+                  (standing ? 1.248 : 1.181) + lift,
+                  true,
+                ]
+              : incline
+                ? [1.891, -0.495, 1.281, 0.321, -0.061]
+                : decline
+                  ? [1.75, 0.531, 0.927, 0.51, 0.135]
+                  : [1.87, 0.226, 1.057, 0.547, 0.138];
+  const extended = (row || pull) !== end;
+  const [y, z] = extended ? [y0, z0] : arc([ay, az], [y0, z0], last, vertical);
+  const x = dip ? (wide ? 0.355 : 0.249) : wide ? 0.399 : close ? 0.213 : under ? 0.218 : neutral ? 0.254 : 0.324;
+  const axis = neutral
+    ? overhead || pull || dip
+      ? Z
+      : Y
+    : g === 'angled'
+      ? overhead || pull
+        ? [0.83, 0, -0.56]
+        : [0.86, 0.51, 0]
+      : g === 'semiUnderhand'
+        ? [0.86, -0.51, 0]
+        : X;
+  const palm = dip
+    ? DOWN
+    : pull || overhead
+      ? Y
+      : row
+        ? [0, high ? 0.46 : low ? -0.34 : 0.0, 1]
+        : [0, incline ? 0.446 : decline ? -0.26 : 0, 1];
+  const pole = dip
+    ? [0.35, 0, -1]
+    : pull
+      ? [0.68, -1, -0.38]
+      : overhead
+        ? [1, -0.6, -0.27]
+        : row
+          ? [wide || rear ? 1.35 : 0.31, wide || rear ? -0.22 : -1, -1]
+          : [1, -0.63, -0.82];
+  const h = rail([x, y, z], axis, palm, pole, under);
+  const overhang = !row && !dip && !overhead && !pull;
+  const support = overhang ? -0.46 : az;
+  const front = support > 0;
+  const clearance = low ? (loaded ? 0.202 : 0.55) : loaded ? 0 : rear || shrug ? 0.63 : 0.28;
+  const z1 = front ? az + clearance : 0.75,
+    z2 = front ? -0.458 : support - (loaded ? 0 : 0.28);
+  k.base(standing ? 1.12 : 0.9, z1 - z2, (z1 + z2) / 2);
+  if (overhang) k.beam([0, 0.04, support], [0, ay, support]).beam([0, ay, support], [0, ay, az]);
+  if (!standing) seat(k, 0.6, row || pull ? null : -lean);
+  if (row) chest(k);
+  if (pull) {
+    k.beam([0, 0.045, 0.3], [0, 0.765, 0.3], 0.049).roller([0, 0.755, 0.3], 0.491, 0.069);
+  }
+  if (!loaded) {
+    const stackZ = front ? z1 : z2;
+    tower(k, stackZ, ay < 1 ? 1.484 : ay);
+    k.beam([0, ay, low ? support + 0.202 : support], [0, ay, stackZ], 0.057);
+  }
+  if (standing) for (const s of sides) k.beam([s * 0.47, 0.035, z2], [s * 0.47, 0.035, z1]);
+  handles(k, h, [wide ? 0.533 : 0.47, ay, az], {
+    post: !overhang,
+    low,
+    dogleg: row && !low,
+    plates: loaded,
+    reverse: dip || pull,
+    horn: dip ? 0.56 : pull ? 0.39 : 0.57,
+  });
+  return {
+    pose: standing
+      ? { hip: [0, 0.942, 0], fixed: true, l: { to: [0.169, 0.082, 0.0], toe: Z } }
+      : { ...sit, lean, protract: shrug ? (end ? -0.05 : 0.05) : 0 },
+    h,
+    view: standing
+      ? [117, 14]
+      : pull
+        ? [142, 12]
+        : row
+          ? low
+            ? [71, 15]
+            : rear || shrug ? [69, 14] : [63, 13]
+          : overhang
+            ? [incline ? 74 : 69, 12]
+            : [50, 12],
+  };
+}
+
+function fly(k, g, end) {
+  const x = end ? 0.746 : 0.225,
+    z = end ? 0.056 : 0.572;
+  const h = rail([x, 1.071, z], g === 'neutral' ? Y : end ? Z : X, end ? X : Z, [0.41, -1, -0.31]);
+  k.base(1.02, 1.405, 0.245);
+  seat(k, 0.6, null);
+  chest(k);
+  tower(k, 0.948, 1.64);
+  k.beam([0, 1.64, 0.948], [0, 1.64, 0]);
+  across(k, 0.18, 1.64, 0);
+  for (const s of sides) {
+    const a = flip([0.18, 1.64, 0], s),
+      b = flip(h.outer, s);
+    k.roller(a, 0.12, 0.064, 'y', 'steel').beam(a, [b[0], 1.64, b[2]], 0.048).rod([b[0], 1.64, b[2]], b, 0.022);
+  }
+  pair(k, h);
+  return { pose: sit, h, view: [127, 23] };
+}
+
+function cable(k, name, g, end) {
+  const lat = name === 'lat pulldown';
+  const x = g === 'wide' ? 0.45 : g === 'underhand' ? 0.206 : 0.303;
+  const [y, z] = lat
+    ? end
+      ? [1.159, 0.216]
+      : [g === 'wide' ? 1.6 : 1.628, 0.112]
+    : end
+      ? [0.747, 0.173]
+      : [0.815, 0.536];
+  const h = rail(
+    [x, y, z],
+    g === 'wide' ? [1, -0.31, 0] : X,
+    lat ? Y : Z,
+    lat ? [0.66, -1, -0.35] : [0.28, -1, -1],
+    g === 'underhand',
+  );
+  const towerZ = lat ? 0.81 : 1.52;
+  k.base(0.84, towerZ + 0.405, (towerZ - 0.405) / 2);
+  tower(k, towerZ, 1.981);
+  const center = [0, y, z],
+    lip = offset(center, lat ? Y : Z, 0.047);
+  k.rod(flip(h.inner, -1), h.inner, 0.015, 'steel');
+  k.ring(offset(center, lat ? Y : Z, 0.023), 0.024, 0.007, 'steel', lat ? [0, 0, 0] : [90, 0, 0]);
+  pair(k, h);
+  k.pulley([0, 1.891, towerZ - 0.065], 0.065);
+  if (lat) {
+    seat(k, 0.6, null);
+    k.beam([0, 0.04, 0.3], [0, 0.76, 0.3], 0.049).roller([0, 0.754, 0.3], 0.487, 0.067);
+    k.beam([0, 1.98, 0.81], [0, 1.98, 0.129]).pulley([0, 1.891, 0.181], 0.065);
+    k.cable([lip, [0, 1.891, 0.116], [0, 1.956, 0.181], [0, 1.956, 0.745], [0, 1.891, 0.81], [0, 0.752, 0.81]]);
+  } else {
+    seat(k, 0.4, null, 0.62);
+    k.beam([0, 0.04, 1.39], [0, 1.98, 1.39], 0.055).pulley([0, 0.672, 1.325], 0.065);
+    k.cable([
+      lip,
+      [0, 0.607, 1.325],
+      [0, 0.672, 1.39],
+      [0, 1.891, 1.39],
+      [0, 1.956, 1.455],
+      [0, 1.891, 1.52],
+      [0, 0.752, 1.52],
+    ]);
+    for (const s of sides) {
+      k.box([s * 0.182, 0.242, 0.934], [0.219, 0.352, 0.04], 'dark', [-16, 0, 0]);
+      k.beam([0, 0.038, 0.99], [s * 0.182, 0.125, 0.99], 0.052);
+    }
+  }
+  return {
+    pose: lat
+      ? { ...sit, lean: -6 }
+      : { hip: [0, 0.4, 0], l: { to: [0.17, 0.179, 0.812], el: [0.12, 1, 0], toe: [0, 1, -0.286] }, fixed: true },
+    h,
+    view: lat ? [153, 11] : [74, 14],
+  };
+}
+
+function extension(k, name, end) {
+  const single = name.startsWith('single'),
+    loaded = name.includes('plate loaded');
+  const y = 0.673;
+  const a = seatGrip(k, y - 0.025);
+  const shin = (raised) => ({ u: [0, 0, 1], f: raised ? [0, -0.058, 1] : DOWN, toe: raised ? [0, 1, 0.058] : Z });
+  const pose = { hip: [0, y, 0], fixed: true, lean: -8, a, ln: shin(end), lf: shin(end && !single) };
+  k.base(0.88, 1.236, 0.008);
+  seat(k, y, 8, 0.525);
+  const pivot = [0.295, y - 0.02 * Math.cos(8 * rad), 0.43 + 0.02 * Math.sin(8 * rad)];
+  k.beam([0, y - 0.167, 0.225], [0.295, y - 0.167, 0.225]).beam([0.295, y - 0.167, 0.225], pivot, 0.053);
+  k.roller(pivot, 0.096, 0.06, 'x', 'steel');
+  if (!loaded) {
+    tower(k, -0.61, 1.37, -0.323);
+    k.pulley([0.295, 0.14, -0.522], 0.062);
+    k.beam([0.295, 0.035, -0.522], [0.295, 0.14, -0.522]);
+    k.beam([0.295, 0.035, -0.522], [0, 0.035, -0.61]);
+    k.cable([pivot, [0.295, 0.14, -0.584], [-0.323, 0.14, -0.61], [-0.323, 0.7, -0.61]]);
+  }
+  function roller(j) {
+    const along = j.anklen.clone().sub(j.kneen).normalize();
+    const pad = j.kneen.clone().addScaledVector(along, 0.331);
+    pad.y += along.z * 0.094;
+    pad.z -= along.y * 0.094;
+    const axle = [pivot[0], pad.y, pad.z];
+    k.beam(pivot, axle, 0.045);
+    k.rod(axle, [single ? 0.023 : -0.23, pad.y, pad.z], 0.021, 'steel');
+    k.roller([single ? 0.095 : 0, pad.y, pad.z], single ? 0.168 : 0.45, 0.061, 'x', 'grip');
+    if (loaded) k.pegs(mid(pivot, axle, 0.45), 1, 2, 0.128);
+  }
+  return { pose, view: [68, 12], after: roller };
+}
+
+function legPress(k, name, g, end) {
+  const flat = name === 'leg press' || name === 'linear leg press',
+    loaded = name !== 'leg press';
+  const gap = g === 'feetWide' ? 0.239 : g === 'feetNarrow' ? 0.066 : 0.15;
+  const height = g === 'feetHigh' ? 0.11 : g === 'feetLow' ? -0.11 : 0;
+  const angle = (flat ? 7 : 45) * rad,
+    normal = [0, Math.sin(angle), Math.cos(angle)],
+    up = [0, normal[2], -normal[1]];
+  const hip = [0, 0.462, 0],
+    d = end ? 0.803 : 0.502;
+  const centre = offset(hip, normal, d + 0.082);
+  const target = offset(offset(hip, normal, d), up, height - 0.061);
+  target[0] = gap;
+  const pose = {
+    hip,
+    lean: flat ? -29 : -43,
+    head: 13,
+    fixed: true,
+    sole: normal,
+    a: seatGrip(k, 0.449, 0.047),
+    l: { to: target, el: [gap > 0.2 ? 0.42 : 0.06, ...up.slice(1)], toe: up },
+  };
+  k.base(0.994, 2.104, 0.233);
+  seat(k, hip[1], -pose.lean);
+  const board = (q) =>
+    q.place(centre, X, up, (t) => {
+      t.box([0, 0, 0.027], [0.703, 0.568, 0.054], 'grip');
+      for (let i = -5; i <= 5; i++) t.box([0, i * 0.05, -0.001], [0.653, 0.006, 0.003], 'pad');
+    });
+  board(k);
+  const rail = (t) => offset(offset(hip, normal, t), up, -0.35);
+  for (const s of sides) {
+    const point = (t) => offset(rail(t), X, s * 0.366);
+    const rear = point(0.225),
+      front = point(1.14),
+      truck = point(d + 0.123);
+    k.beam(rear, front, 0.054).beam(front, [front[0], 0.035, front[2]]).beam(rear, [rear[0], 0.035, rear[2]]);
+    for (const p of [front, rear]) k.beam([0, 0.035, p[2]], [s * 0.366, 0.035, p[2]], 0.052);
+    const hub = offset(centre, X, s * 0.329);
+    k.beam(truck, offset(hub, normal, 0.041), 0.068);
+    k.place(truck, X, up, (t) => t.box([0, 0, 0], [0.083, 0.085, 0.179], 'dark'));
+    if (loaded) k.pegs(mid(truck, hub, 0.53), s, 2, 0.151);
+  }
+  if (!loaded) {
+    tower(k, 1.401, 1.29);
+    k.beam([0, 0.04, 1.275], [0, 0.04, 1.401]);
+    k.pulley([0, 0.212, 1.254], 0.065);
+    across(k, 0.366, ...rail(d + 0.123).slice(1));
+    k.cable([rail(d + 0.123), [0, 0.147, 1.254], [0, 0.212, 1.319], [0, 0.69, 1.401]]);
+  }
+  return { pose, view: flat ? [119, 19] : [123, 9], board, centre, normal, up, gap, height };
+}
+
+export function station(k, name, g, end) {
+  if (name.endsWith('leg extension')) return extension(k, name, end);
+  if (name.endsWith('leg press')) return legPress(k, name, g, end);
+  if (name.includes('t bar')) return tbar(k, name, g, end);
+  if (name.includes('assisted')) return assisted(k, name, g, end);
+  if (name === 'lat pulldown' || name === 'seated cable row') return cable(k, name, g, end);
+  if (name === 'reverse pec deck') return fly(k, g, end);
+  return leverStation(k, name, g, end);
+}
+
+if (typeof process !== 'undefined' && process.argv[1]?.endsWith('position-art.mjs')) {
+  const { renderPositions } = await import('./render-positions.mjs');
+  await renderPositions();
+}
