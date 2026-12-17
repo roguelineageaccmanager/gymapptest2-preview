@@ -1205,3 +1205,50 @@ test('treadmill modes open before setup and save a timed activity at phone width
   await expect(card.locator('.hold-clock').first()).toHaveAttribute('data-goal','30');
   await expect(card.locator('input.r').first()).toHaveAttribute('placeholder','sec');
 });
+
+for (const width of [320,360,390,430]) test('plate prompt is optional and fits at '+width,async ({page})=>{
+  await page.setViewportSize({width,height:800});
+  await enter(page);
+  await page.evaluate(async ()=>{
+    const {state,savePlan}=await import('/js/state.js');
+    state.workouts.Push=[{name:'T-Bar Row',grip:'close',sets:2,target:'8–12',rest:60}];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    savePlan();
+  });
+  await page.locator('[data-start-now=Push]').click();
+  const dialog = page.getByRole('dialog',{name:'Which plates does your gym have?'});
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  if(width===320){
+    await dialog.getByRole('checkbox',{name:'1.25 kg',exact:true}).check();
+    await dialog.getByRole('button',{name:'Save plates'}).click();
+  } else await dialog.getByRole('button',{name:'Use defaults'}).click();
+  await expect(dialog).toBeHidden();
+  const saved = await page.evaluate(async()=> (await import('/js/state.js')).state.settings.gymPlates);
+  expect(saved).toEqual(width===320?[1.25]:[]);
+});
+
+test('Training saves a stack and clears it independently of the plate inventory', async ({page})=>{
+  await enter(page);
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.locator('[data-search-settings]').fill('picker');
+  await page.locator('[data-settings-jump]').first().click();
+  const panel = page.locator('#plan-pane-training');
+  await panel.getByText('Gym weight plates',{exact:true}).click();
+  await panel.getByRole('checkbox',{name:'15 kg',exact:true}).check();
+  await panel.getByRole('button',{name:'Save plates'}).click();
+  await panel.getByText('Stack and bar loading',{exact:true}).click();
+  await panel.locator('[data-machine-load] select').selectOption({label:'Leg Press'});
+  await panel.getByLabel('First stack weight in kg').fill('7');
+  await panel.getByLabel('Increment in kg').fill('5');
+  await panel.getByRole('button',{name:'Save loading'}).click();
+  const load = () => page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    return [state.settings.gymPlates,state.settings.machineLoads];
+  });
+  expect(await load()).toEqual([[15],{'leg press':{start:7,increment:5}}]);
+  await panel.getByLabel('First stack weight in kg').fill('');
+  await panel.getByLabel('Increment in kg').fill('');
+  await panel.getByRole('button',{name:'Save loading'}).click();
+  expect(await load()).toEqual([[15],{}]);
+});

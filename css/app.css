@@ -5332,3 +5332,41 @@ html:root body .app-section-tabs > button[role=tab] { position: relative; }
 .setup-attachments legend .setup-more { margin:0; min-width:48px; min-height:44px; }
 .setup-attachment-grid:has(> :nth-child(3):last-child):not(:has(.setup-wide)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .setup-attachment-grid:has(> :nth-child(2):last-child):not(:has(.setup-wide)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.plate-options {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin-block: 10px 16px;
+}
+.plate-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  min-height: 65px;
+  padding: 6px;
+  border: 1px solid var(--form-edge);
+  border-radius: 12px;
+  font-size: .82rem;
+  cursor: pointer;
+}
+.plate-option input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.plate-option:has(input:checked) { background: var(--selected-bg); color: var(--selected-ink); }
+.plate-option:focus-within { outline: 2px solid currentColor; outline-offset: -3px; }
+.plate-disc {
+  display: block;
+  width: 29px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: radial-gradient(circle,transparent 11%, currentColor 12% 16%, transparent 17% 39%, currentColor 40% 43%, transparent 44%);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb,currentColor 28%,transparent);
+}
+.plate-disc[data-size=small] { width: 23px; margin-block: 3px; }
+.plate-disc[data-size=medium] { width: 26px; margin-block: 1.5px; }
+[data-machine-load] label, [data-gym-plates] label:has(.input) {
+  display: grid;
+  gap: 4px;
+  margin-block: 8px;
+}
+[data-machine-load] .input, [data-gym-plates] .input { min-width: 0; width: 100%; }

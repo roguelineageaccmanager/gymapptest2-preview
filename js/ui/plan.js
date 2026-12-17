@@ -10,7 +10,7 @@ import { streakBadge } from './streak.js';
 import { dayUnset, setRestDay, missingAttachments, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
 import { exerciseFamily, sideLabel, changeExerciseVariant, variantAlreadyIn } from '../domain/exercise-families.js';
-import { exerciseDisplayName, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
+import { exerciseDisplayName, exerciseId, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
 // Plan: weekly schedule, routine library and the routine editor.
 import { sharedRoutinesPanel, loadSharing } from './sharing.js';
 import { $, html, raw, render, replaceContent, on, toast, busyAttr } from '../core/dom.js';
@@ -26,6 +26,9 @@ import { baseLift, comparableRows } from '../domain/set-setup.js';
 import { catalogueRegionLabels, CATALOG, GROUP_FILTERS, EQUIPMENT_FILTERS } from '../domain/catalog.js';
 import { account } from '../cloud/sync.js';
 import { PROGRESSION_INCREMENTS, trainingIncrease } from '../domain/settings.js';
+import { plateFields, readPlateFields } from './plate-picker.js';
+import { cleanMachineLoads } from '../domain/auto-warmup.js';
+import { isSelectableGuideExercise } from '../domain/exercise-guide-data.js';
 import { confirmDialog, promptDialog, openSheet } from './sheet.js';
 import { rotationOn, saveRotation } from './rotation.js';
 import { MAX_ROTATION } from '../domain/rotation.js';
@@ -654,6 +657,24 @@ function searchResults(list) {
     ${!hits.length ? html`<div class="exercise-library-empty"><b>No matching exercises</b><p class="muted">${filtered ? 'Reset the filters to search the full library.' : 'Try a shorter name or the equipment you use.'}</p></div>` : ''}`;
 }
 
+const equipmentExercises = CATALOG.filter(e=>isSelectableGuideExercise(e) &&
+  ['machine','cable','barbell','smith machine'].includes(e.equipment))
+  .sort((a,b)=>a.name.localeCompare(b.name));
+
+function machineLoadFields(id) {
+  const entry = equipmentExercises.find(e=>exerciseId(e.name)===id);
+  if (!entry) return '';
+  const saved = state.settings.machineLoads?.[id] || {};
+  const bar = ['barbell','smith machine'].includes(entry.equipment);
+  return html`${bar ? html`<label>Empty bar weight in kg
+      <input class="input" type="number" min="0" max="1000" step=".01" name="bar" value="${saved.bar ?? ''}">
+    </label>` : html`
+    <label>First stack weight in kg <input class="input" name="start" type="number" min=".01" max="1000" step=".01" value="${saved.start ?? ''}"></label>
+    <label>Increment in kg <input class="input" name="increment" type="number" min=".01" max="1000" step=".01" value="${saved.increment ?? ''}" placeholder="2.5, 5 or 10"></label>
+    <label>Or list the available weights in kg <input class="input" name="stack" value="${saved.stack?.join(', ') || ''}" placeholder="8, 16, 24, 32"></label>`}
+    <button class="btn btn-soft" type="submit">Save loading</button>`;
+}
+
 function trainingSettings() {
   const warmupsOn = state.settings.autoWarmup !== false;
   const warmup = state.settings.warmupEveryLift ? 'all' : 'first';
@@ -667,6 +688,26 @@ function trainingSettings() {
       <label class="toggle"><input type="checkbox" role="switch" data-warmup-enabled ${warmupsOn?raw('checked'):''}><span><b>Automatic warm-ups</b></span></label>
       ${formChoice('Apply to','warmup',[['first','First lift'],['all','Each lift']],warmup,html` data-plan-warmup`,!warmupsOn)}
     </div>
+    <details class="training-setting" data-key="gym-plates">
+      <summary>Gym weight plates</summary>
+      <form data-gym-plates>
+        <p class="muted">Select the sizes you can load for automatic warm-ups. Leave all sizes blank to use the defaults.</p>
+        ${plateFields(state.settings.gymPlates)}
+        <button class="btn btn-soft" type="submit">Save plates</button>
+      </form>
+    </details>
+    <details class="training-setting" data-key="machine-loading">
+      <summary>Stack and bar loading</summary>
+      <form data-machine-load>
+        <p class="muted">Set the loads for an individual exercise. Clear its fields to use the default.</p>
+        <label>Exercise
+          <select class="input" name="exercise"><option value="">Choose an exercise</option>
+            ${equipmentExercises.map(e=>html`<option value="${exerciseId(e.name)}">${e.name}</option>`)}
+          </select>
+        </label>
+        <div data-machine-fields></div>
+      </form>
+    </details>
     <div class="training-setting" data-key="progression">
       <label class="toggle"><input type="checkbox" role="switch" data-increase-enabled ${increaseOn?raw('checked'):''}><span><b>Weight increase</b><small>Suggest more weight when all sets reach the rep target.</small></span></label>
       ${formChoice('Increase by','increase',[['saved','Use exercise settings'],...PROGRESSION_INCREMENTS.filter(Boolean).map(value=>[value,'+' + value + ' kg'])],increase,html` data-plan-increase`,!increaseOn)}
@@ -1116,6 +1157,41 @@ export function initPlan() {
   on(page, 'change', '[data-plan-warmup]', (_, input) => {
     state.settings.warmupEveryLift = input.value === 'all';
     saveSettings();
+  });
+  on(page, 'submit', '[data-gym-plates]', (event, form) => {
+    event.preventDefault();
+    const plates = readPlateFields(form);
+    if (!plates) {
+      toast('Enter plate sizes from 0.1 to 100 kg, with up to two decimal places.');
+      return;
+    }
+    state.settings.gymPlates = plates;
+    saveSettings();
+    toast('Gym plates saved.');
+  });
+  on(page,'change','[data-machine-load] select',(event,select)=>{
+    render(select.form.querySelector('[data-machine-fields]'),machineLoadFields(select.value));
+  });
+  on(page,'submit','[data-machine-load]',(event,form)=>{
+    event.preventDefault();
+    const data = new FormData(form);
+    const id = data.get('exercise');
+    if (!id) return;
+    const rawStack = String(data.get('stack') || '').trim();
+    const stack = rawStack.split(/[,;\s]+/).filter(Boolean).map(Number);
+    const bar = data.get('bar');
+    const start = data.get('start');
+    const increment = data.get('increment');
+    const value = bar!=null && bar!=='' ? {bar:Number(bar)} : {start:Number(start),increment:Number(increment),stack};
+    const profile = cleanMachineLoads({[id]:value})[id];
+    if (((rawStack || bar || start || increment) && !profile) || profile?.stack && stack.some(n=>!profile.stack.includes(n))) {
+      toast('Enter a first weight and increment, or list the available weights.'); return;
+    }
+    const profiles = {...state.settings.machineLoads};
+    if (profile) profiles[id] = profile; else delete profiles[id];
+    state.settings.machineLoads = profiles;
+    saveSettings();
+    toast('Exercise loading saved.');
   });
   on(page, 'change', '[data-plan-increase]', (_, input) => {
     if (input.value === 'saved') delete state.settings.progressIncreaseKg;

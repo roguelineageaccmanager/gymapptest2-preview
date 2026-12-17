@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = 'd6951928cc00aff2';
-const SHELL_HASH = 'e28939a95470640e24a7a7ede451aef97e21a27df406ac43e034af8fd435cef7';
+const BUILD = 'bea5c690946f112c';
+const SHELL_HASH = '58d3f1f223adbcdee9160af6ddecb35d878edcaf7ed0f018d4e3c0ea9f3b11d7';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -138,6 +138,7 @@ const FILES = [
   'vendor/bls-foods.json',
   'vendor/BLS-NOTICE.txt',
   'js/ui/plan.js',
+  'js/ui/plate-picker.js',
   'js/ui/exercise-picker.js',
   'js/ui/choice.js',
   'js/ui/session.js',

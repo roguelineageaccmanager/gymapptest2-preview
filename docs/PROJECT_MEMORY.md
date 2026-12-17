@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Optional gym loading preferences, 17 December 2026
+
+- Gym plate sizes and per-exercise stack/empty-bar profiles use synchronized preferences. Keep historic setup and weights as recorded. An empty plate inventory retains the legacy calculation and dismisses first-use setup. The prompt applies only during live logging when an automatic plate warm-up is available.
+- The plate selector uses theme-aware illustrations. The warm-up search works in hundredths of a kilo, with a 1,000 kg per-horn search limit and the fewest plates used for any reachable load. A stack can specify exact weights or a first weight and an increment. Use exact weights to reflect an upper limit or uneven stack.
+- See [equipment review](equipment-review/README.md) for the catalog audit, Graz directory, notification checklist and localization plan. Integrate with Preview's normal review flow and re-run the service-worker hash after rebasing.
+
 ## Preview lifting straps, 17 December 2026
 
 - Removed the lifting-straps toggle from quick setup and the Plan editor, and retired the optional strap instruction in the artwork briefs. Keep existing values readable for older plans and logs. New picks omit the flag. ESLint, 103 unit tests and five focused browser tests passed.

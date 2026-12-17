@@ -1,0 +1,291 @@
+[
+  {
+    "id": "mcfit-center-west",
+    "chain": "McFIT",
+    "branch": "Graz Center West",
+    "address": {
+      "street": "Weblinger Gürtel",
+      "houseNumber": "25",
+      "postalCode": "8054",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Straßgang",
+    "coordinates": {
+      "latitude": 47.03327,
+      "longitude": 15.41737
+    },
+    "officialWebsite": "https://www.mcfit.com/at/studio/graz",
+    "sourceUrl": "https://centerwest.at/shops/mc-fit/",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Weblinger+G%C3%BCrtel%27+AND+%28HNR+%3D+%2725%27+OR+HNR+%3D+%2725%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": {
+      "rule": "Plan-dependent. Basic is home studio only. Other advertised plans include participating McFIT clubs.",
+      "source": "https://www.mcfit.com/at/studio/graz"
+    },
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "fitinn-steirerhof",
+    "chain": "FITINN",
+    "branch": "Steirerhof–Jakominiplatz",
+    "address": {
+      "street": "Jakominiplatz",
+      "houseNumber": "12",
+      "postalCode": "8010",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "St. Leonhard",
+    "coordinates": {
+      "latitude": 47.06738,
+      "longitude": 15.4438
+    },
+    "officialWebsite": "https://fitinn.at/fitnessstudios/graz-steirerhof-jakominiplatz/",
+    "sourceUrl": "https://fitinn.at/fitnessstudios/graz-steirerhof-jakominiplatz/",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Jakominiplatz%27+AND+%28HNR+%3D+%2712%27+OR+HNR+%3D+%2712%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "fitinn-liebenau",
+    "chain": "FITINN",
+    "branch": "Graz Liebenau",
+    "address": {
+      "street": "Ivica-Osim-Platz",
+      "houseNumber": "1",
+      "postalCode": "8041",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Liebenau",
+    "coordinates": {
+      "latitude": 47.04717,
+      "longitude": 15.45473
+    },
+    "officialWebsite": "https://fitinn.at/fitnessstudios/graz-liebenau/",
+    "sourceUrl": "https://fitinn.at/fitnessstudios/graz-liebenau/",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Ivica-Osim-Platz%27+AND+%28HNR+%3D+%271%27+OR+HNR+%3D+%271%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "clever-fit-europaplatz",
+    "chain": "clever fit",
+    "branch": "Graz-Europaplatz",
+    "address": {
+      "street": "Europaplatz",
+      "houseNumber": "12",
+      "postalCode": "8020",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Lend",
+    "coordinates": {
+      "latitude": 47.07427,
+      "longitude": 15.41742
+    },
+    "officialWebsite": "https://www.clever-fit.com/de-AT/fitnessstudio/graz-europaplatz/",
+    "sourceUrl": "https://www.clever-fit.com/de-AT/fitnessstudio/graz-europaplatz/",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Europaplatz%27+AND+%28HNR+%3D+%2712%27+OR+HNR+%3D+%2712%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "clever-fit-wetzelsdorf",
+    "chain": "clever fit",
+    "branch": "Graz-Wetzelsdorf",
+    "address": {
+      "street": "Peter-Rosegger-Straße",
+      "houseNumber": "25",
+      "postalCode": "8053",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Wetzelsdorf",
+    "coordinates": {
+      "latitude": 47.05378,
+      "longitude": 15.40971
+    },
+    "officialWebsite": "https://www.clever-fit.com/de-AT/fitnessstudio/graz-wetzelsdorf/anfrage/",
+    "sourceUrl": "https://www.clever-fit.com/de-AT/fitnessstudio/graz-wetzelsdorf/anfrage/",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Peter-Rosegger-Stra%C3%9Fe%27+AND+%28HNR+%3D+%2725%27+OR+HNR+%3D+%2725%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "injoy-nord",
+    "chain": "INJOY",
+    "branch": "Graz Nord",
+    "address": {
+      "street": "Wiener Straße",
+      "houseNumber": "343",
+      "postalCode": "8051",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Gösting",
+    "coordinates": {
+      "latitude": 47.10365,
+      "longitude": 15.40155
+    },
+    "officialWebsite": "https://www.graz-fitnessstudio.at/",
+    "sourceUrl": "https://www.graz-fitnessstudio.at/",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Wiener+Stra%C3%9Fe%27+AND+%28HNR+%3D+%27343%27+OR+HNR+%3D+%27343%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "injoy-ost",
+    "chain": "INJOY",
+    "branch": "Graz Ost",
+    "address": {
+      "street": "Rettenbacher Straße",
+      "houseNumber": "4b",
+      "postalCode": "8044",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Mariatrost",
+    "coordinates": {
+      "latitude": 47.09761,
+      "longitude": 15.47265
+    },
+    "officialWebsite": "https://www.injoy.at/studio/graz-ost",
+    "sourceUrl": "https://www.injoy.at/studio/graz-ost",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Rettenbacher+Stra%C3%9Fe%27+AND+%28HNR+%3D+%274b%27+OR+HNR+%3D+%274B%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "injoy-sued",
+    "chain": "INJOY",
+    "branch": "Graz Süd",
+    "address": {
+      "street": "Triester Straße",
+      "houseNumber": "391",
+      "postalCode": "8055",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Puntigam",
+    "coordinates": {
+      "latitude": 47.02593,
+      "longitude": 15.43533
+    },
+    "officialWebsite": "https://www.injoy.at/studio/graz-sued",
+    "sourceUrl": "https://www.injoy.at/studio/graz-sued",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Triester+Stra%C3%9Fe%27+AND+%28HNR+%3D+%27391%27+OR+HNR+%3D+%27391%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "champions-gym",
+    "chain": null,
+    "branch": "Champions Gym",
+    "address": {
+      "street": "Kasernstraße",
+      "houseNumber": "86a",
+      "postalCode": "8041",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Liebenau",
+    "coordinates": {
+      "latitude": 47.04644,
+      "longitude": 15.44796
+    },
+    "officialWebsite": "https://champions-gym.at/kontakt/",
+    "sourceUrl": "https://champions-gym.at/kontakt/",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Kasernstra%C3%9Fe%27+AND+%28HNR+%3D+%2786a%27+OR+HNR+%3D+%2786A%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "best-fitness-graz",
+    "chain": "BEST FITNESS",
+    "branch": "Graz",
+    "address": {
+      "street": "Abstallerstraße",
+      "houseNumber": "18",
+      "postalCode": "8053",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Wetzelsdorf",
+    "coordinates": {
+      "latitude": 47.04774,
+      "longitude": 15.40433
+    },
+    "officialWebsite": "https://www.bestfitness.at/studios/graz/",
+    "sourceUrl": "https://www.bestfitness.at/studios/graz/",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Abstallerstra%C3%9Fe%27+AND+%28HNR+%3D+%2718%27+OR+HNR+%3D+%2718%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "speedfit-graz",
+    "chain": "SPEEDFIT",
+    "branch": "Graz",
+    "address": {
+      "street": "Lazarettgürtel",
+      "houseNumber": "55",
+      "postalCode": "8020",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Gries",
+    "coordinates": {
+      "latitude": 47.06039,
+      "longitude": 15.42589
+    },
+    "officialWebsite": "https://speedfit.club/at/fitnessstudio/graz",
+    "sourceUrl": "https://speedfit.club/at/fitnessstudio/graz",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Lazarettg%C3%BCrtel%27+AND+%28HNR+%3D+%2755%27+OR+HNR+%3D+%2755%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "vibes-leechgasse",
+    "chain": "VIBES Fitness",
+    "branch": "Leechgasse",
+    "address": {
+      "street": "Leechgasse",
+      "houseNumber": "25",
+      "postalCode": "8010",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Geidorf",
+    "coordinates": {
+      "latitude": 47.07754,
+      "longitude": 15.45488
+    },
+    "officialWebsite": "https://www.vibes-fitness.at/standorte-oeffnungszeiten/",
+    "sourceUrl": "https://www.vibes-fitness.at/standorte-oeffnungszeiten/",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27Leechgasse%27+AND+%28HNR+%3D+%2725%27+OR+HNR+%3D+%2725%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  },
+  {
+    "id": "vibes-suedtiroler-platz",
+    "chain": "VIBES Fitness",
+    "branch": "Südtiroler Platz",
+    "address": {
+      "street": "Südtiroler Platz",
+      "houseNumber": "13",
+      "postalCode": "8020",
+      "city": "Graz",
+      "country": "AT"
+    },
+    "district": "Gries",
+    "coordinates": {
+      "latitude": 47.07085,
+      "longitude": 15.43266
+    },
+    "officialWebsite": "https://www.vibes-fitness.at/fitnessstudio-graz-suedtiroler-platz/",
+    "sourceUrl": "https://www.vibes-fitness.at/fitnessstudio-graz-suedtiroler-platz/",
+    "geodataSource": "https://geodaten.graz.at/server/rest/services/Adresssuche/MapServer/0/query?where=STRASSENNAME+%3D+%27S%C3%BCdtiroler+Platz%27+AND+%28HNR+%3D+%2713%27+OR+HNR+%3D+%2713%27%29&outFields=STRASSENNAME%2CHNR%2CBEZIRKS_NR%2CPOSTLEITZAHL&outSR=4326&returnGeometry=true&f=json",
+    "multiBranchMembership": null,
+    "verifiedOn": "2026-12-17"
+  }
+]

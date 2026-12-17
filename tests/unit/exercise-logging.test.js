@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, test } from 'vitest';
 import { CATALOG, EQUIPMENT_FILTERS, GROUP_FILTERS, catalogueRegionLabels, searchCatalog } from '../../js/domain/catalog.js';
 import { bodyLoadMode, bodyWeightOn, effectiveLoadKg, loggingHint, loggingWeightLabel,
   withLoggingSides, workingRowVolume } from '../../js/domain/exercise-logging.js';
@@ -301,4 +301,23 @@ it('preserves leg ranks in a full rotation or partially planned week and keeps r
     }
     expect(shared.exercises.some(exercise => exercise.name === retired.name)).toBe(false);
   }
+});
+
+test('custom plate inventories use exact decimal sums without unavailable plates', () => {
+  const profile = {equipment:'plate-loaded machine', name:'Leg Press', fraction:0.7};
+  expect(warmupPlan(73,profile,2.5,{plates:[7.5,2.5]})).toEqual({w:50,detail:'3×7.5+2.5/side'});
+  expect(warmupPlan(30,{...profile,name:'Plate-Loaded Leg Extension'},2.5,{plates:[7,3.5]})).toEqual({w:21,detail:'3×7'});
+  const smith = {equipment:'smith machine', fraction:0.7};
+  expect(warmupPlan(47.5,smith,2.5,{bar:12.5,plates:[10,1.25]})).toEqual({w:32.5,detail:'10/side + bar'});
+  expect(warmupPlan(12.5,smith,2.5,{bar:12.5,plates:[10]}).w).toBe('');
+  expect(warmupPlan(50,smith,2.5,{plates:[10]}).w).toBe('');
+  expect(preferredWarmup(50,smith,2.5,{w:25},{bar:12.5,plates:[10]}).w).toBe(25);
+});
+
+test('stack loading respects the individual machine starting weight or exact stack', () => {
+  const profile = {equipment:'machine',fraction:0.65};
+  expect(warmupPlan(42,profile,2.5,{start:7,increment:5}).w).toBe(27);
+  expect(warmupPlan(42,profile,2.5,{start:12,increment:10}).w).toBe(32);
+  expect(warmupPlan(42,profile,2.5,{stack:[8,16,24,32]}).w).toBe(24);
+  expect(warmupPlan(7,profile,2.5,{start:7,increment:5}).w).toBe('');
 });

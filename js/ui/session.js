@@ -15,7 +15,8 @@ import { $, html, render, replaceContent, appendContent, on, toast, haptic, dism
 import { KEYS, read, write, remove, emit, listen, previewSession } from '../core/store.js';
 import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core/dates.js';
 import { animateAddedRows, pushLayer } from '../core/router.js';
-import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan, currentStrengthStats } from '../state.js';
+import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan, saveSettings, currentStrengthStats } from '../state.js';
+import { plateFields, readPlateFields } from './plate-picker.js';
 import { sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang, deloadWorkout, progressionHint } from '../domain/plan.js';
 import { trainingIncrease } from '../domain/settings.js';
 import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, workingSetProgress, sessionKey, newSessionId } from '../domain/logs.js';
@@ -64,6 +65,7 @@ function setActive(a) {
   if (a) write(KEYS.active, a); else remove(KEYS.active);
   if (!a) publishWorkoutStatus(null);
   emit('gym:active-changed');
+
 }
 
 // Only the running session contributes status; previews/old logs cannot replace it.
@@ -263,6 +265,7 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
   if (addedFromPlan) saveDraft();
   $('sessionTitle').focus({ preventScroll: true });
   if (started) showGap(resume?.lastExercise || s.selected);
+  if (!autoStart || s.started) void askAboutPlates();
   // Today's one-tap Start already asked to start: skip the plain confirmation.
   if (autoStart && !s.started && !s.retro) {
     unlockAudio();
@@ -270,6 +273,7 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
     start({ confirmed: true }).then(ok => {
       if (ok && s === current && current.quick && !current.exercises.length)
         $('sessionList').querySelector('[data-quick-exercise]')?.click();
+      else if (ok && s === current) void askAboutPlates();
     });
   }
   emit('gym:active-changed');
@@ -398,8 +402,43 @@ function warmupSuggestion(exercise,profile,index,draftRows = []) {
     (!side || (row.setup?.side || (i%2 ? 'R' : 'L')) === side));
   const kg = working?.w ?? comparableRows(state.logs,{...exercise,side}).find(hasWeight)?.w;
   const saved = read(warmupPreferenceKey(exercise,side),{});
-  const plan = preferredWarmup(kg,profile,state.settings.weightStep,saved);
+  const plan = preferredWarmup(kg,profile,state.settings.weightStep,saved,{
+    plates:state.settings.gymPlates,...state.settings.machineLoads?.[exerciseId(exercise.name)],
+  });
   return {w:plan.w,r:saved.r ?? profile.reps,auto:true,...(plan.detail ? {load:plan.detail} : {}),...(kg ? {from:Number(kg)} : {})};
+}
+let plateQuestionOpen = false;
+async function askAboutPlates() {
+  const current = s;
+  if (!current || current.preview || current.retro || current.existing || plateQuestionOpen ||
+      Array.isArray(state.settings.gymPlates) || state.settings.autoWarmup === false ||
+      ![...$('sessionList').querySelectorAll('.ex-card')].some(card=>
+        card.querySelector('.warmup-sets tr[data-auto="1"]:not([data-manual-weight]) .d:not(:checked)') &&
+        ['plate-loaded machine','barbell','smith machine'].includes(
+          warmupProfile(current.exercises[Number(card.dataset.index)])?.equipment))) return;
+  plateQuestionOpen = true;
+  try {
+    const plates = await openSheet({
+      title:'Which plates does your gym have?',
+      subtitle:'Pick the sizes you can use for warm-up sets.',
+      body:plateFields(),
+      actions:[
+        {label:'Use defaults',onClick:close=>close([])},
+        {label:'Save plates',tone:'primary',onClick:(close,sheet)=>{
+          const values = readPlateFields(sheet);
+          if (values?.length) close(values);
+          else sheet.querySelector('.form-status').textContent = 'Select a plate size or use the defaults.';
+        }},
+      ],
+    });
+    if (s !== current || !plates) return;
+    state.settings.gymPlates = plates;
+    saveSettings();
+    for (const card of $('sessionList').querySelectorAll('.ex-card')) {
+      if (card.querySelector('.warmup-sets tr[data-auto="1"]'))
+        card.querySelector('.work-sets .w')?.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+  } finally { plateQuestionOpen = false; }
 }
 function warmupRows(e, resume) {
   const logged=s.existing?.exercises.find(x=>x.name===e.name)?.warmups;
@@ -1831,6 +1870,7 @@ export function initSession() {
     renderSession(draft);
     saveDraft();
     list.querySelector('[data-quick-exercise]')?.focus({ preventScroll: true });
+    void askAboutPlates();
     list.querySelector('.ex-card:last-of-type')?.scrollIntoView({ block: 'nearest' });
   });
   list.addEventListener('focusin', (e) => {
