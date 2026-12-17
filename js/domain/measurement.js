@@ -1,7 +1,22 @@
 import { exerciseId, normalizedExerciseName } from './exercises.js';
 
 export const CARDIO_MACHINE_ALIASES = {
-  'Treadmill Run': ['treadmill', 'flat treadmill'],
+  'Incline Treadmill Jog': ['uphill jog'],
+  'Incline Treadmill Run': ['hill run', 'uphill treadmill'],
+  'Decline Treadmill Walk': ['downhill walk'],
+  'Decline Treadmill Run': ['downhill run'],
+  'Treadmill Sprint': ['speed training'],
+  'Treadmill Intervals': ['treadmill hiit', 'run walk'],
+  'Treadmill Sled Push': ['skillrun push', 'skillrun sled push', 'resisted treadmill push'],
+  'Treadmill Parachute Run': ['skillrun parachute', 'resisted run'],
+  'Curved Treadmill Walk': ['skillmill walk'],
+  'Curved Treadmill Jog': ['skillmill jog'],
+  'Curved Treadmill Sprint': ['skillmill sprint'],
+  'Curved Treadmill Sled Push': ['skillmill push', 'skillmill sled push'],
+  'Manual Treadmill Walk': ['flat manual walk'],
+  'Manual Treadmill Run': ['flat manual run'],
+  'Indoor Cycling': ['spin bike', 'studio bike', 'skillbike', 'Technogym Ride', 'MyCycling', 'bike trainer', 'spinning', 'indoor cycle'],
+  'Treadmill Run': ['treadmill', 'flat treadmill', 'skillrun'],
   'Incline Treadmill Walk': ['incline treadmill', 'treadmill incline', 'incline walk'],
   'Stair Climber': ['stair stepper', 'independent pedal stepper'],
   'Revolving Stair Mill': ["StairMaster", "StepMill", "8Gx"],
@@ -13,7 +28,7 @@ export const CARDIO_MACHINE_ALIASES = {
   'Arc Trainer': ["total body arc trainer"],
   'Continuous Rope Pull': ["Ropeflex", "endless rope", "Marpo"],
 
-  'Cycling': ['stationary bike', 'exercise bike', 'spin bike'],
+  'Cycling': ['stationary bike', 'exercise bike', 'upright bike'],
   'Elliptical': ['cross trainer'],
   'Rowing Machine': ['row erg', 'rower', 'rowing ergometer'],
   'Alternating Ski Erg': ['alternating skierg', 'single stick ski'],
@@ -21,7 +36,7 @@ export const CARDIO_MACHINE_ALIASES = {
   'Air Bike': ['fan bike'],
   'Assault Bike': [],
   'Recumbent Bike': ['recumbent exercise bike', 'recline bike'],
-  'Curved Treadmill Run': ['manual treadmill', 'non motorized treadmill', 'curved treadmill'],
+  'Curved Treadmill Run': ['manual treadmill', 'non motorized treadmill', 'curved treadmill', 'skillmill run'],
   'Variable-Stride Elliptical': ['variable stride cross trainer', 'variable stride machine'],
   'Upper Body Ergometer': ['arm bike', 'upper body bike', 'arm crank ergometer'],
 };
@@ -49,7 +64,8 @@ export function measurement(exercise, infer = true) {
   if (exercise.target && (treadmillModes.has(id) || (id!=='outdoor run' && otherTimedCardioIds.has(id)))) return 'reps';
   return infer && (isHoldExercise(exercise.name) || isTimedCardioExercise(exercise.name)) ? 'seconds' : 'reps';
 }
-export const defaultTarget = name => isTimedCardioExercise(name) ? '600 s' : isHoldExercise(name) ? '30 s' : '8–12';
+export const defaultTarget = name => isTimedCardioExercise(name) && /treadmill (sprint|sled push|parachute run)$/i.test(name) ? '30 s'
+  : isTimedCardioExercise(name) ? '600 s' : isHoldExercise(name) ? '30 s' : '8–12';
 function stripUnit(value) {
   const text = String(value || '').trim();
   return isSecondsTarget(text) ? text.replace(/(?:seconds?|secs?|s)$/i,'').trim() : explicitReps(text) ? text.replace(/\sreps?$/i,'').trim() : text;

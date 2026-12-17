@@ -1,11 +1,17 @@
 // Reviewed picker groups, never identity/rank aliases. Different angles, grips,
 // assistance and machine types remain concrete selectable versions underneath.
-import { CATALOG, searchCatalog, matchesCatalogueName, matchesCataloguePhrase, matchesCatalogueSpelling } from './catalog.js';
+import { CATALOG, searchCatalog, matchesCatalogueName, matchesCataloguePhrase, matchesCatalogueSpelling, usesWeightStack } from './catalog.js';
 import { exerciseId, exerciseDisplayName, exerciseName } from './exercises.js';
 import { exerciseFamily, changeExerciseVariant, variantAlreadyIn } from './exercise-families.js';
 import { attachmentFor, gripFor, setupExerciseId, setupShortcut } from './attachments.js';
 
 const definitions = [
+ ['Treadmill',[
+   'Walking, Treadmill','Treadmill Jog','Treadmill Run','Treadmill Sprint','Treadmill Intervals',
+   'Incline Treadmill Walk','Incline Treadmill Jog','Incline Treadmill Run','Decline Treadmill Walk','Decline Treadmill Run',
+   'Treadmill Sled Push','Treadmill Parachute Run','Curved Treadmill Walk','Curved Treadmill Jog','Curved Treadmill Run',
+   'Curved Treadmill Sprint','Curved Treadmill Sled Push','Manual Treadmill Walk','Manual Treadmill Run',
+ ]],
  ['Lateral raise',['Dumbbell Lateral Raise','Cable Lateral Raise','Machine Lateral Raise','Plate-Loaded Lateral Raise','Lean-Away Lateral Raise','Lean-Away Cable Lateral Raise','Cable Seated Lateral Raise','Seated Side Lateral Raise','Lateral Raise - With Bands']],
  ['Rear delt fly',['Rear Delt Fly','Cable Rear Delt Fly','Reverse Pec Deck','Plate-Loaded Rear Delt Fly','Bent-Over Rear Delt Raise','Reverse Flyes','Dumbbell Lying Rear Lateral Raise','Lying Rear Delt Raise','Seated Dumbbell Rear Delt Raise','Band Reverse Fly']],
  ['Front raise',['Cable Front Raise','Dumbbell Front Raise','Plate Front Raise','Front Two-Dumbbell Raise','Single Dumbbell Raise']],
@@ -89,7 +95,7 @@ for(const e of CATALOG){
  if(indexed.has(exerciseId(e.name))) continue;
  const family=exerciseFamily(e.name);
  const variants=family ? family.members.map(id=>entries.get(id)).filter(Boolean) : [e];
- const movement={id:family?.id||exerciseId(e.name),name:family?.name||e.name,variants};
+ const movement={id:family?.id||exerciseId(e.name),name:family?.name||exerciseDisplayName(e.name),variants};
  MOVEMENTS.push(movement);
  for(const v of variants)indexed.set(exerciseId(v.name),movement);
 }
@@ -101,6 +107,12 @@ export function pickerMovement(name, query, matches, equipment) {
   const names = matches || new Set(searchCatalog(query).map(entry => exerciseId(entry.name)));
   const variants = movement.variants.filter(entry => names.has(exerciseId(entry.name)));
   if (!searching) return {...movement, variants};
+  if (movement.name === 'Preacher curl' && /^preacher curls?$/i.test(query.trim())) return {...movement, variants};
+  // A station query should open the mode list even when an older alias points at Run.
+  if (movement.id === 'treadmill' && /^(?:(?:curved|incline|decline|manual) )?treadmill$/i.test(query.trim())) {
+    const prefix = query.trim().toLowerCase().split(' ')[0];
+    return {...movement, variants:prefix === 'treadmill' ? variants : variants.filter(v=>v.name.toLowerCase().startsWith(prefix+' treadmill'))};
+  }
   const exact = variants.filter(entry => matchesCatalogueName(entry.name, query, equipment));
   if (exact.length) return {...movement, variants: exact};
   const spelling = variants.filter(entry => matchesCatalogueSpelling(entry.name, query));
@@ -110,9 +122,9 @@ export function pickerMovement(name, query, matches, equipment) {
 }
 export const equipmentLabel=(value,movement)=>{
  if(movement?.id==='t bar row')return value==='barbell'?'Barbell / landmine':value==='plate-loaded machine'?'Chest-supported machine':value;
- if(value==='machine' && ['hip abduction','hip adduction'].includes(movement?.id))return 'Weight stack';
+ if(value==='machine' && movement?.variants?.some(usesWeightStack))return 'Stack';
  if(value==='machine' && movement?.id==='jm press')return 'Chest press machine';
- return ({'body only':'Bodyweight','plate-loaded machine':'Plate-loaded machine','smith machine':'Smith machine',kettlebells:'Kettlebell','weight plate':'Weight plate',dumbbell:'Dumbbell',barbell:'Barbell',cable:'Cable',machine:'Machine',bands:'Resistance band',other:'Other equipment'}[value]||value);
+ return ({'body only':'Bodyweight','plate-loaded machine':'Plate loaded','smith machine':'Smith machine',kettlebells:'Kettlebell','weight plate':'Weight plate',dumbbell:'Dumbbell',barbell:'Barbell',cable:'Cable',machine:'Machine',bands:'Resistance band',other:'Other equipment'}[value]||value);
 };
 export const equipmentOptions=movement=>[...new Set(movement.variants.map(e=>e.equipment))];
 export function movementVersions(movement,equipment){

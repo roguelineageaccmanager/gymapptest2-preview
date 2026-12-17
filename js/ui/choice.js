@@ -37,11 +37,7 @@ export async function chooseOption({ trigger, title, subtitle = '', options, sel
         if (detail) {
           const panel = sheet.querySelector('[data-choice-detail]');
           for (const [i,button] of buttons.entries()) {
-            const show = () => {
-              const expanded = panel.querySelector('details[open]');
-              render(panel,detail(options[i].value));
-              if (expanded) panel.querySelector('details')?.setAttribute('open','');
-            };
+            const show = () => render(panel,detail(options[i].value));
             button.addEventListener('pointerenter',event => { if (event.pointerType === 'mouse') show(); });
             button.addEventListener('focus',() => { if (button.matches(':focus-visible')) show(); });
           }

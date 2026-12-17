@@ -13,7 +13,7 @@ const root = resolve('.');
 const port = Number(process.env.PORT || 4173);
 const basePath = process.env.BASE_PATH || '/';
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.woff': 'font/woff', '.svg': 'image/svg+xml', '': 'application/json' };
-const shipped = /^(index\.html|phone\.html|refresh-preview\.html|dev-panel\.(?:css|js)|sw\.js|firebase-messaging-sw\.js|manifest\.json|Version|cloud-config\.js|[\w-]+\.(png|gif)|assets\/guide\/[\w/-]+\.webp|(css|js|vendor|fonts)\/[\w./-]+)$/;
+const shipped = /^(index\.html|phone\.html|machine-types\.html|icon-briefs\.html|docs\/exercise-art\/(?:briefs\.js|positions\.md)|refresh-preview\.html|dev-panel\.(?:css|js)|sw\.js|firebase-messaging-sw\.js|manifest\.json|Version|cloud-config\.js|[\w-]+\.(png|gif)|assets\/guide\/[\w/-]+\.webp|(css|js|vendor|fonts)\/[\w./-]+)$/;
 const hosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
 const local = new Map();
 if (process.env.GYM_CLOUD_URL) {

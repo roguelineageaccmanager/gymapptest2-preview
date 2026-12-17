@@ -2,7 +2,7 @@ import { ARM_SIDE_BASES, LEG_SIDE_BASES, SIDE_VARIANTS } from './side-variants.j
 import { BODY_REGION_GROUPS, liftBodyRegions } from './body-regions.js';
 import { IMPORTED_EXERCISES, CURATED_EXERCISES } from './catalog-details.js';
 import { exerciseDisplayName, exerciseId, exerciseName } from './exercises.js';
-import { CARDIO_MACHINE_ALIASES, isCardioMachine } from './measurement.js';
+import { CARDIO_MACHINE_ALIASES, isCardioMachine, isTimedCardioExercise } from './measurement.js';
 import { EXERCISE_SEARCH_ALIASES } from './exercise-aliases.js';
 // Original exercise identities plus the pinned offline catalogue expansion.
 
@@ -362,6 +362,21 @@ for (const x of CURATED_EXERCISES) {
 }
 // Keep new guide entries separate from the pinned import.
 for (const [name, cat, equipment, terms, setup, motion] of [
+  ["Incline Treadmill Jog","conditioning","machine","","Set a positive treadmill incline.","Jog on a raised belt with a short, steady stride."],
+  ["Incline Treadmill Run","conditioning","machine","","Set a positive treadmill incline.","Run uphill with alternating arm drive and a slight forward lean."],
+  ["Decline Treadmill Walk","conditioning","machine","","Use a treadmill that supports a negative grade.","Walk downhill with short steps on a gently descending belt."],
+  ["Decline Treadmill Run","conditioning","machine","","Use a treadmill that supports a negative grade.","Run at a controlled pace down the slope."],
+  ["Treadmill Sprint","conditioning","machine","","Start on a level treadmill at a comfortable pace.","Use a brief fast running interval followed by recovery."],
+  ["Treadmill Intervals","conditioning","machine","","Start on a level treadmill at a comfortable pace.","Alternate work and recovery speeds. Record the full block."],
+  ["Treadmill Sled Push","conditioning","machine","","Use a treadmill with a dedicated resisted push mode.","Hold both push bars and drive the resisted belt back."],
+  ["Treadmill Parachute Run","conditioning","machine","","Use the dedicated parachute mode and its compatible harness.","Run against the resistance of the waist tether."],
+  ["Curved Treadmill Walk","conditioning","machine","","Stand on the curved, self-powered treadmill.","Walk at a steady cadence, powering the belt with each step."],
+  ["Curved Treadmill Jog","conditioning","machine","","Stand on the curved, self-powered treadmill.","Jog at an easy pace on the self-powered belt."],
+  ["Curved Treadmill Sprint","conditioning","machine","","Stand on the curved, self-powered treadmill.","Drive the belt through a short sprint and recover."],
+  ["Curved Treadmill Sled Push","conditioning","machine","","Use a treadmill with a dedicated resisted push mode.","Brace both hands on the push bars and drive the resisted belt back."],
+  ["Manual Treadmill Walk","conditioning","machine","","Use a non-motorized flat-belt treadmill rated for this activity.","Walk on the straight, self-powered belt."],
+  ["Manual Treadmill Run","conditioning","machine","","Use a non-motorized flat-belt treadmill rated for this activity.","Run on the straight, self-powered belt."],
+  ["Indoor Cycling","conditioning","machine","","Adjust the saddle and secure both feet on the pedals.","Pedal on the studio bike with hands on the forward bars."],
   ["Revolving Stair Mill", "conditioning", "machine", "StairMaster,StepMill,8Gx", "Stand on the revolving stairs facing the console.", "Step onto consecutive treads as the staircase descends."],
   ["Vertical Climber", "conditioning", "machine", "VersaClimber,vertical climbing", "Place each foot on a pedal and hold both sliding grips.", "Alternate the high and low positions in a steady climbing rhythm."],
   ["Inclined Ladder Climber", "conditioning", "machine", "Jacobs Ladder,JLX", "Face the inclined ladder with both feet supported on rungs.", "Alternate hands and feet as the ladder moves."],
@@ -383,22 +398,26 @@ for (const [name, cat, equipment, terms, setup, motion] of [
   ["Medicine Ball Clean", "conditioning", "medicine ball", "med ball clean", "Stand over the ball and take it with both hands.", "Extend the hips, receive the ball at chest level in a squat and stand."],
   ["Copenhagen Adduction", "hips", "body only", "Copenhagen plank", "Support the upper leg on the bench and rest on the lower forearm.", "Lift the hips into a side plank and draw the lower leg up. Repeat on both sides."],
 ]) {
-  const entry = { name, cat, equipment, aliases: terms.split(','), instructions: [setup, motion],
+  const entry = { name, cat, equipment, aliases: terms ? terms.split(',') : [], instructions: [setup, motion],
     unilateral: ['Kneeling Machine Leg Curl', 'Copenhagen Adduction'].includes(name) };
   base.push(entry);
   details.set(exerciseId(name), entry);
 }
 const known = new Set(base.map(x => exerciseId(x.name)));
 const extraSearchAliases = new Map([
+  ['Machine Preacher Curls', ['stack preacher curl','preacher machine','preacher curl machine']],
+  ['Abdominal Crunch Machine', ['ab crunch machine','fixed pelvis crunch']],
+  ['Total Abdominal Machine', ['dual action total abdominal']],
+  ['Walking, Treadmill', ['walk on treadmill']],
   ['Reverse Chest Fly Machine', ['reverse fly', 'reverse fly machine', 'pec deck reverse fly', 'reverse pec deck', 'reverse pec deck fly', 'rear delt machine', 'rear delt fly machine']],
   ['Reverse Pec Deck', ['reverse fly', 'reverse fly machine', 'pec deck reverse fly', 'reverse pec deck fly', 'rear delt machine', 'rear delt fly machine']],
-  ['Cable Rear Delt Fly', ['cable reverse fly', 'reverse fly']],
+  ['Cable Rear Delt Fly', ['cable reverse fly', 'reverse fly', 'Kinesis One rear delt fly', 'M5800']],
   ['Chest Press Machine', ['machine chest press']],
   ['Machine Incline Chest Press', ['incline chest press machine']],
   ['Cable Shrug', ['standing cable shrug', 'low cable shrug']],
   ['Cable Curl', ['cable biceps curl']],
   ['Single-Arm Tricep Pushdowns', ['single arm cable triceps pushdown']],
-  ['Seated Lumbar Extension Machine', ['seated back extension']],
+  ['Seated Lumbar Extension Machine', ['seated back extension', 'Lower Back Machine', 'stack back extension', 'lumbar extension']],
   ['Lying Leg Curl', ['lying hamstring curl', 'lying hamstring machine', 'lying hamstring']],
   ['Reverse Cable Bicep Curls', ['reverse cable curl']],
   ['Cable Wrist Flexion', ['supported cable wrist flexion']],
@@ -420,7 +439,7 @@ const extraSearchAliases = new Map([
   ['Machine Biceps Curl', ['arm curl machine', 'selectorized arm curl']],
   ['Machine Triceps Extension', ['arm extension machine', 'selectorized arm extension']],
   ['Lying Leg Curl', ['prone leg curl', 'prone hamstring curl']],
-  ['Plate-Loaded Decline Chest Press', ['plate loaded wide chest press', 'decline path wide chest press']],
+  ['Plate-Loaded Decline Chest Press', ['wide chest press', 'plate loaded wide chest press', 'decline path wide chest press']],
   ['Plate-Loaded Preacher Curl', ['plate loaded biceps machine']],
   ['Plate-Loaded Standing Calf Raise', ['plate loaded calf machine']],
   ['Chest Press Machine', ['selectorized chest press']],
@@ -470,6 +489,12 @@ const pairedDefaults = new Set([
   'Turkish Get-Up','Smith Machine Pistol Squat','Kettlebell Seesaw Press',
   'Front-Foot Elevated Split Squat','Rear-Foot Elevated Split Squat','Bodyweight Split Squat',
 ]);
+const cardioSteps = {
+  'Incline Treadmill Walk':['Select an uphill grade on a powered treadmill.', 'Walk at a steady pace with alternating strides.'],
+  'Ski Erg':['Face the station with one overhead handle in each hand.', 'Pull both handles down together, then let both cables retract.'],
+  'Assault Bike':['Sit on the fan bike with both feet on the pedals.', 'Pedal while alternating the push and pull of the handles.'],
+  'Outdoor Run':['Choose a clear route.', 'Run at a steady pace and record elapsed time.'],
+};
 export const CATALOG = base.map(x => {
   const original = details.get(exerciseId(x.name));
   // The imported Air Bike record is a floor crunch. This app tracks Air Bike as timed cardio.
@@ -480,7 +505,7 @@ export const CATALOG = base.map(x => {
     ...(!x.unilateral && pairedDefaults.has(x.name) ? {unilateral:true, legacyUnpaired:true} : {}),
     ...(equipment==='dumbbell' && equipmentReview.has(x.name) ? {legacyTotalLoad:true} : {}),
     aliases: [...(detail?.aliases || []), ...(detail?.sourceName ? [detail.sourceName] : []), ...(CARDIO_MACHINE_ALIASES[x.name] || []), ...(extraSearchAliases.get(x.name) || [])],
-    instructions: detail?.instructions || [], images: detail?.images || [],
+    instructions: cardioSteps[x.name] || detail?.instructions || [], images: detail?.images || [],
     primaryMuscles: detail?.primaryMuscles || [x.cat], secondaryMuscles: detail?.secondaryMuscles || [],
   };
 });
@@ -500,6 +525,20 @@ for(const name of LEG_SIDE_BASES){
   aliases:['one leg '+name,'single legged '+name],images:[],
   instructions:['Use a machine that supports single-leg execution. Keep your hips supported, move through a controlled range without bouncing, and repeat the same working sets on each leg.']});
 }
+// Only call a station a stack if the movement has a known stack version.
+// "machine" also covers benches, assisted stations and cardio in old plans.
+const stackStations = new Set([
+  'Leg Press','Single-Leg Press','Leg Extension','Single-Leg Extension','Seated Leg Curl','Lying Leg Curl',
+  'Hip Abduction','Hip Adduction','Hip Thrust Machine','Stack Calf Raise','Pec Deck','Reverse Pec Deck',
+  'Chest Press Machine','Machine Incline Chest Press','Machine Shoulder Press','Machine Lateral Raise',
+  'Abdominal Crunch Machine','Total Abdominal Machine','Seated Lumbar Extension Machine','Machine Preacher Curls',
+  'Machine Low Row','Machine Lat Pulldown','Vertical Traction Machine','Rear Delt Row Machine','Rotary Torso Machine',
+  'Selectorized Squat','Glute Press Machine','Standing Hip Abduction Machine','Standing Hip Adduction Machine',
+  'Standing Hip Flexion Machine','Standing Hip Extension Machine',
+]);
+export const usesWeightStack = entry => entry.equipment === 'machine' &&
+  (stackStations.has(entry.name) || stackStations.has(entry.name.replace(/^Single-(?:Arm|Leg) /,'')));
+
 export const EQUIPMENT_FILTERS = ['All equipment', ...new Set(CATALOG.map(x => x.equipment))];
 
 // Legacy broad search terms remain supported; visible filters follow the bodygraph.
@@ -532,7 +571,7 @@ const searchIndex = CATALOG.map(entry => {
   const broadGroup = MUSCLE_GROUPS[entry.cat];
   const groups = catalogueRegionLabels(entry);
   if (broadGroup && !GROUP_FILTERS.includes(broadGroup)) groups.push(broadGroup);
-  const tags = [entry.kind, ...groups, ...[entry.cat, ...entry.primaryMuscles, ...entry.secondaryMuscles]
+  const tags = [entry.kind, usesWeightStack(entry) ? 'stack' : '', isTimedCardioExercise(entry.name) ? 'cardio' : '', ...groups, ...[entry.cat, ...entry.primaryMuscles, ...entry.secondaryMuscles]
     .flatMap(muscle => [muscle, categoryLabel(muscle), MUSCLE_GROUPS[muscle]])].map(searchText);
   const display = searchText(exerciseDisplayName(entry.name));
   const preferred = (EXERCISE_SEARCH_ALIASES.get(entry.name) || []).map(searchText);

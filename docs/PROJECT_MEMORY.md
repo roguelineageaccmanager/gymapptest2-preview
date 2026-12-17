@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview machine review and timed cardio, 17 December 2026
+
+- `machine-types.html` is the equipment review page. It keeps decisions in browser storage by model code and links manufacturer references. The 96 entries include 24 cardio designs, with other gyms labelled separately. Omitted M310 and MQ0A. Use MN6P only for Preacher Curls. Keep the standalone triceps exercise and distinct MNBC and MNZP records.
+- `icon-briefs.html` derives the searchable drawing brief from the live library and the reference page. Start with three samples (MNHC, MG25, MG75) and await approval before drawing the rest. No new artwork this pass. The 1,127 selectable exercises cover 78 unique grip poses, 15 foot placements and 18 attachment types. Verify the 29 unresolved machine entries before drawing. Never reinterpret saved widths as wrist orientations.
+- Preview now has 19 treadmill modes, a separate indoor cycle, shorter display names and a stack search term on identified stations. Old exercise IDs remain stable. New cardio modes show equipment examples pending individual art. Keep the live muscle map, compatible default selections and compact selectors. Descriptive copy is deferred. Cardio clocks use the stored time unit.
+- Verified 103 unit tests, 61 browser tests and the local reference pages, export and phone widths of 320, 375 and 430 px. A final screenshot pass led to smaller variant rows and a fix to keep Confirm hidden until setup. Browser tests use synthetic sessions. No physical equipment or Android device verification.
+
+
 ## Preview position artwork, 17 December 2026
 
 - Started from Agent A's published Preview commit `41d3753c` after the stance and grip branch reached main. The review branch is `codex/position-art-fixes`. Preserve the 18-item attachment menu, single-arm exclusions, separate straps setting, old IDs and per-set positions.

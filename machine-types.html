@@ -1,0 +1,1834 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gym Tracker — machine types</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#142c26;background:#f3f5f0;font:15px/1.45 system-ui}header{background:#183a30;padding:22px max(16px,calc((100vw - 1200px)/2));color:#fff}h1{font-size:clamp(28px,4vw,48px);margin:4px 0;letter-spacing:-.04em}header p{max-width:760px;margin:6px 0}main{max-width:1230px;margin:auto;padding:16px}h2{font-size:23px;margin:12px 0}h3{font-size:18px;margin:5px 0 0;line-height:1.2}nav,.filters{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}button,input,select{min-height:44px;font:inherit;color:#153a2d;background:white;border:1px solid #becdc3;border-radius:10px;padding:8px 11px}button:hover,button.active{background:#183a30;color:white}input{flex:1;min-width:100px}nav button{line-height:1.2}.modes{font-size:13px;margin:6px 0;color:#37594e}a{color:#176550;font-weight:650}button,select{cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px}.card{background:white;border:1px solid #dce5db;border-radius:14px;min-width:0;overflow-wrap:anywhere;overflow:hidden;padding:12px;display:flex;flex-direction:column}.photo{display:block;width:100%;height:174px;object-fit:contain}.placeholder{height:174px;display:grid;place-items:center;background:#e6ece3;border-radius:10px;text-align:center;padding:12px}.meta{font-size:12px;color:#527065;margin:5px 0 8px}.flag{font-size:12px;color:#97601d}.card select,.card input{width:100%;margin-top:5px}.card .end{margin-top:auto}details{font-size:13px;margin:7px 0}summary{cursor:pointer;color:#285d49}textarea{width:100%;min-height:120px;border-radius:10px;border:1px solid #c0cdc4;padding:9px;font:13px monospace}#message{font-size:13px}.note{background:#e2eee4;border:1px solid #c5dbcd;border-radius:12px;padding:12px;margin:12px 0}footer{margin:20px 0;font-size:13px;color:#4f625b}small{font-size:12px} @media(max-width:600px){main{padding:10px}.photo{height:175px}.filters select{max-width:100%}}</style>
+<body><header><small>Gym Tracker • equipment inventory</small><h1>Machine types</h1><p>One reference per design. Compare the machine and its contact points before approving any artwork.</p></header>
+<main><div class="note"><a href="icon-briefs.html">Open exercise briefs &amp; improvements ↗</a> · Read the notes under each machine for its movement and grip checks. Cardio includes powered, manual and curved treadmills. Other gyms are marked separately.</div>
+<nav id="tabs"></nav><div class="filters"><input id="q" placeholder="Search machine type, model or movement" aria-label="Search"><select id="group" aria-label="Category"></select><select id="filter" aria-label="Decision"><option value="">All decisions</option><option>My gym</option><option>Keep for other gyms</option><option>Remove</option><option>Unsure</option><option value="unreviewed">Unreviewed</option></select></div><p id="count"></p><div id="grid" class="grid"></div>
+<h2>Your decisions</h2><p>Use the notes field for grip, mechanism or model corrections. The selection list is saved locally when supported by the browser.</p><textarea id="out" readonly aria-label="Decisions"></textarea><nav><button id="copy">Copy decisions</button><button id="save">Download decisions</button></nav><p id="message"></p>
+<footer><p>Manufacturer photos are external identification references. Open Source for the full model. Omit digital displays, marks and labels from future illustrations. Older equipment requires verification.</p><button id="data">Download references</button></footer></main>
+<script type="application/json" id="references">
+[
+  {
+    "type": "Low Row · Stack",
+    "name": "Low Row",
+    "code": "MNHC",
+    "group": "Back",
+    "family": "Selection 700",
+    "note": "Use screen-free Selection 700. Arms rise from below, both moving grips and stationary central brace visible. Off-hand on centre support during unilateral work.",
+    "names": [
+      "Machine Low Row",
+      "Single-Arm Machine Low Row"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-700-low-row_MNHC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw6ac78576/product/MNHC/selection_700_low_row_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Machine Low Row",
+      "Single-Arm Machine Low Row"
+    ]
+  },
+  {
+    "type": "Low Row · Plate Loaded",
+    "name": "Low Row",
+    "code": "MG25",
+    "group": "Back",
+    "family": "Pure Strength",
+    "note": "Show two moving arms, prominent discs and the fixed centre support. The reference has neutral and overhand positions. Close and Wide in the existing picker describe spacing. Confirm the rails before changing any IDs.",
+    "names": [
+      "Plate-Loaded Low Row",
+      "Single-Arm Plate-Loaded Low Row"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-low-row_MG25.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwbcc89723/product/MG25/pure-strength-low-row_MG25_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Low Row",
+      "Single-Arm Plate-Loaded Low Row"
+    ]
+  },
+  {
+    "type": "Row · Plate Loaded",
+    "name": "Row",
+    "code": "MG30",
+    "group": "Back",
+    "family": "Pure Strength",
+    "note": "Compare the real two grip positions to the four offered now. Fixed centre support for unilateral pulling. Keep a distinct wide-row entry only when actual geometry differs.",
+    "names": [
+      "Plate-Loaded Row",
+      "Iso-Lateral Row Machine",
+      "Plate-Loaded Wide Row",
+      "Single-Arm Plate-Loaded Row",
+      "Single-Arm Iso-Lateral Row Machine"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-row_MG30.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw55f86a34/product/MG30/pure-strength-row_MG30_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Row",
+      "Iso-Lateral Row Machine",
+      "Plate-Loaded Wide Row",
+      "Single-Arm Plate-Loaded Row",
+      "Single-Arm Iso-Lateral Row Machine"
+    ]
+  },
+  {
+    "type": "Supported T-Bar Row",
+    "name": "T-Bar Row",
+    "code": "PG12",
+    "group": "Back",
+    "family": "Pure Strength",
+    "note": "Chest-supported T-bar, foot platforms and realistic sleeve position. Standing T-Bar Row needs separate landmine geometry.",
+    "names": [
+      "Lying T-Bar Row",
+      "T-Bar Row Kelso Shrug"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/t-bar-row_PG12.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwe741e131/product/PG12/t-bar-row-pg02_related.jpg",
+    "screen": false,
+    "exercises": [
+      "Lying T-Bar Row",
+      "T-Bar Row Kelso Shrug"
+    ]
+  },
+  {
+    "type": "Lat Pulldown · Plate Loaded",
+    "name": "Pulldown",
+    "code": "MG20",
+    "group": "Back",
+    "family": "Pure Strength",
+    "note": "Two independent arms with load sleeves and thigh restraints. Check palm-down, neutral and underhand compatibility against actual bars.",
+    "names": [
+      "Plate-Loaded Lat Pulldown",
+      "Single-Arm Plate-Loaded Lat Pulldown"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-pulldown_MG20.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw71c6726b/product/MG20/pure-strength-pulldown_MG20_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Pulldown",
+      "Single-Arm Plate-Loaded Pulldown"
+    ]
+  },
+  {
+    "type": "Pullover · Plate Loaded",
+    "name": "Pullover",
+    "code": "MG90",
+    "group": "Back",
+    "family": "Pure Strength",
+    "note": "Supported pullover uses curved movement around shoulders. Keep elbow/arm pad contact and seat geometry consistent.",
+    "names": [
+      "Plate-Loaded Pullover"
+    ],
+    "url": "https://www.technogym.com/en-US/product/pure-strength-pullover_MG90.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw13a92d80/product/MG90/pure-strength-pullover_MG90_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Pullover"
+    ]
+  },
+  {
+    "type": "Cable Lat Pulldown",
+    "name": "Lat Machine",
+    "code": "MNLC",
+    "group": "Back",
+    "family": "Selection 700",
+    "note": "High cable outlet, covered side stack, thigh roller, removable wide bar. Straight-arm pulldown may need a standing cable station instead.",
+    "names": [
+      "Lat Pulldown",
+      "Single-Arm Lat Pulldown",
+      "Wide-Grip Lat Pulldown",
+      "Underhand Lat Pulldown",
+      "V-Bar Pulldown"
+    ],
+    "url": "https://www.technogym.com/en-US/product/selection-700-lat-machine_MNLC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw59a92b75/product/MNLC/selection_700_lat_machine_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Lat Pulldown",
+      "Single-Arm Lat Pulldown",
+      "Wide-Grip Lat Pulldown",
+      "Underhand Lat Pulldown",
+      "V-Bar Pulldown"
+    ]
+  },
+  {
+    "type": "Vertical Pull · Stack",
+    "name": "Vertical Traction",
+    "code": "MNGC",
+    "group": "Back",
+    "family": "Selection 700",
+    "note": "Fixed overhead lever machine with a movement arc. Keep separate from the removable lat bar and independent-arm pulldown.",
+    "names": [
+      "Vertical Pull",
+      "Single-Arm Vertical Pull"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/selection-700-vertical-traction_MNGC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw49061eaa/product/MNGC/selection_700_vertical_traction_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Vertical Traction Machine",
+      "Single-Arm Vertical Traction Machine"
+    ]
+  },
+  {
+    "type": "Lat Pulldown · Stack",
+    "name": "Pulldown",
+    "code": "MNVP",
+    "group": "Back",
+    "family": "Selection 900",
+    "note": "Distinct overhead lever and roller geometry. Use screen-free configuration. Check one-arm model availability and grip axes.",
+    "names": [
+      "Machine Lat Pulldown",
+      "Single-Arm Machine Lat Pulldown"
+    ],
+    "url": "https://www.technogym.com/en-US/product/selection-900-pulldown_MNVP.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw1e7c822e/product/MNVP/selection_900_pulldown_related.jpg",
+    "screen": false,
+    "exercises": [
+      "Machine Lat Pulldown",
+      "Single-Arm Machine Lat Pulldown"
+    ]
+  },
+  {
+    "type": "Upper Back Row · Stack",
+    "name": "Upper Back",
+    "code": "MN1P",
+    "group": "Back",
+    "family": "Selection 900",
+    "note": "Upper Back machine is a high-elbow row station. Inspect actual grip rails and chest pad. Do not equate it with reverse fly or machine high row automatically.",
+    "names": [
+      "Rear Delt Row Machine",
+      "Wide Row Machine Kelso Shrug"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/selection-900-upper-back_MN1P.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwaab4bb56/product/MN1P/selection_900_upper_back_related.jpg",
+    "screen": true,
+    "exercises": [
+      "Rear Delt Row Machine",
+      "Wide Row Machine Kelso Shrug"
+    ]
+  },
+  {
+    "type": "Seated Cable Row",
+    "name": "Pulley",
+    "code": "MNWP",
+    "group": "Back",
+    "family": "Selection 900",
+    "note": "Low pulley points toward seated athlete and shoes contact both foot supports. Both moving cable ends must remain clear when equipped.",
+    "names": [
+      "Seated Cable Row",
+      "Single-Arm Seated Cable Row"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-900-pulley_MNWP.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb86095e2/product/MNWP/selection_900_pulley_related.jpg",
+    "screen": true,
+    "exercises": [
+      "Seated Cable Row",
+      "Single-Arm Seated Cable Row"
+    ]
+  },
+  {
+    "type": "Chest Press · Plate Loaded",
+    "name": "Chest Press",
+    "code": "MG05",
+    "group": "Chest & shoulders",
+    "family": "Pure Strength",
+    "note": "Flat press, loading sleeves above leverage arms. Show both real grip branches. Confirm angles on the same station before adding selectors.",
+    "names": [
+      "Plate-Loaded Chest Press",
+      "Single-Arm Plate-Loaded Chest Press"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-chest-press_MG05.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc98c1663/product/MG05/pure-strength-chest-press_MG05_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Chest Press",
+      "Single-Arm Plate-Loaded Chest Press"
+    ]
+  },
+  {
+    "type": "Wide Chest Press · Plate Loaded",
+    "name": "Wide Chest Press",
+    "code": "MG10",
+    "group": "Chest & shoulders",
+    "family": "Pure Strength",
+    "note": "Wide Chest Press has broad handles and a downward press path. Match the plate horns and moving arms to the reference. Keep decline as a search term.",
+    "names": [
+      "Wide Chest Press",
+      "Single-Arm Wide Chest Press"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-wide-chest-press_MG10.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw559c2618/product/MG10/pure-strength-wide-chest-press_MG10_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Decline Chest Press",
+      "Single-Arm Plate-Loaded Decline Chest Press"
+    ]
+  },
+  {
+    "type": "Incline Chest Press · Plate Loaded",
+    "name": "Incline Chest Press",
+    "code": "MG15",
+    "group": "Chest & shoulders",
+    "family": "Pure Strength",
+    "note": "Inclined pad and upward lever trajectory. Match grip placement, plate sleeve and wrist clearance.",
+    "names": [
+      "Plate-Loaded Incline Chest Press",
+      "Single-Arm Plate-Loaded Incline Chest Press"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-incline-chest-press_MG15.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw4ab411ae/product/MG15/pure-strength-incline-chest-press_MG15_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Incline Chest Press",
+      "Single-Arm Plate-Loaded Incline Chest Press"
+    ]
+  },
+  {
+    "type": "Chest Press · Stack",
+    "name": "Chest Press",
+    "code": "MNFC",
+    "group": "Chest & shoulders",
+    "family": "Selection 700",
+    "note": "Covered stack, backrest and real press handles. Only depict unilateral on a station with independent arms.",
+    "names": [
+      "Chest Press Machine",
+      "Single-Arm Chest Press Machine"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-700-chest-press_MNFC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw8e2910d0/product/MNFC/selection_700_chest_press_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Chest Press Machine",
+      "Single-Arm Chest Press Machine"
+    ]
+  },
+  {
+    "type": "Chest Fly & Reverse Fly · Stack",
+    "name": "Dual Pectoral Reverse Fly",
+    "code": "MNNC",
+    "group": "Chest & shoulders",
+    "family": "Selection 700",
+    "note": "Dual-use seated fly machine. Both neutral and overhand handpieces are provided by this product. Use the same enclosure, frame and pivot arms for both directions. Check if chest fly needs a grip selector just as reverse fly does. Show continuous hand and handle contact.",
+    "names": [
+      "Pec Deck",
+      "Reverse Pec Deck"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-700-dual-pectoral-reverse-fly_MNNC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw9e21dafb/product/MNNC/selection_700_dual_pectoral_reverse_fly_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Pec Deck",
+      "Reverse Pec Deck"
+    ]
+  },
+  {
+    "type": "Chest Fly · Stack",
+    "name": "Pectoral",
+    "code": "MNTP",
+    "group": "Chest & shoulders",
+    "family": "Selection 900",
+    "note": "Dedicated descending chest fly. Match its frame and forearm path separately from the reversible station.",
+    "names": [
+      "Pec Deck"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-900-pectoral_MNTP.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw68779118/product/MNTP/selection_900_pectoral_related.jpg",
+    "screen": false,
+    "exercises": [
+      "Pec Deck"
+    ]
+  },
+  {
+    "type": "Padded Reverse Fly · Stack",
+    "name": "Reverse Fly",
+    "code": "MNXP",
+    "group": "Rear-delt candidates",
+    "family": "Selection 900",
+    "note": "Dedicated reverse fly uses broad arm rollers rather than the dual fly station's normal grip cluster. Distinct from cable rear delt fly. Verify pad contact before adding a separate hardware option.",
+    "names": [
+      "Reverse Pec Deck"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-900-reverse-fly_MNXP.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc84ee5a7/product/MNXP/selection_pro_reverse_fly_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Reverse Pec Deck"
+    ]
+  },
+  {
+    "type": "Multi Flight",
+    "name": "Multi Flight",
+    "code": "MN3P",
+    "group": "Rear-delt candidates",
+    "family": "Selection 900",
+    "note": "Compact platform with height-adjustable outlets. Keep cables continuous and omit the optional console.",
+    "names": [
+      "Cable Rear Delt Fly",
+      "Cable Lateral Raise",
+      "Cable Fly",
+      "Single-Arm Cable Rear Delt Fly"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-900-multi-flight_MN3P.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwac8c59c4/product/MN3P/selection-900-multi-flight-MN3-white.jpg",
+    "screen": true,
+    "exercises": [
+      "Cable Rear Delt Fly",
+      "Cable Lateral Raise",
+      "Cable Fly",
+      "Single-Arm Cable Rear Delt Fly"
+    ]
+  },
+  {
+    "type": "Dual Cable Station",
+    "name": "Dual Adjustable Pulley Performance",
+    "code": "MB43",
+    "group": "Rear-delt candidates",
+    "family": "Cable stations",
+    "note": "Dual Adjustable Pulley Performance. Two close towers and adjustable pulleys. A compact reverse crossover uses crossed cables and neutral hands. Keep each cable continuous from hand to its opposite pulley.",
+    "names": [
+      "Cable Rear Delt Fly",
+      "Cable Fly"
+    ],
+    "url": "https://www.technogym.com/en-US/product/dual-adjustable-pulley-performance_MB43.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw420b5015/product/MB430N0-AN00GGGP/dual_adjustable_pulley_performance_anthracite_black.jpg",
+    "screen": false,
+    "exercises": [
+      "Cable Rear Delt Fly",
+      "Cable Fly"
+    ]
+  },
+  {
+    "type": "Cable Crossover",
+    "name": "Cable Crossover",
+    "code": "MQ0C",
+    "group": "Rear-delt candidates",
+    "family": "Cable stations",
+    "note": "Wide cable crossover frame. Same exercise family but wider frame and larger distance from athlete to tower. Normal and reversed cable paths need separate poses.",
+    "names": [
+      "Cable Rear Delt Fly",
+      "Cable Crossover",
+      "Cable Fly"
+    ],
+    "url": "https://www.technogym.com/en-US/product/cable-crossover_MQ0C.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw07adeab4/product/MQ0C/MQ0C_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Cable Rear Delt Fly",
+      "Cable Crossover",
+      "Cable Fly"
+    ]
+  },
+  {
+    "type": "Kinesis One",
+    "name": "Kinesis One",
+    "code": "M5800",
+    "group": "Rear-delt candidates",
+    "family": "Kinesis",
+    "note": "Two covered stacks, rotating outlets, integrated grips. Preserve the actual outlet positions and trace each cable. Use a separate pose for the rear delt fly. Do not invent a slider or interchangeable bar.",
+    "names": [
+      "Cable Rear Delt Fly",
+      "Single-Arm Cable Rear Delt Fly",
+      "Cable Fly",
+      "High-to-Low Cable Fly",
+      "Standing Cable Chest Press",
+      "Cable Curl",
+      "Single-Arm Cable Curl",
+      "Cable Lateral Raise",
+      "Cable Front Raise"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/kinesis-one_M5800.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw68908b6c/product/M5800-AN19GZ/kinesis_one_bg_white.jpg",
+    "screen": false,
+    "exercises": [
+      "Cable Rear Delt Fly",
+      "Single-Arm Cable Rear Delt Fly",
+      "Cable Fly",
+      "High-to-Low Cable Fly",
+      "Standing Cable Chest Press",
+      "Cable Curl",
+      "Single-Arm Cable Curl",
+      "Cable Lateral Raise",
+      "Cable Front Raise"
+    ]
+  },
+  {
+    "type": "Shoulder Press · Plate Loaded",
+    "name": "Shoulder Press",
+    "code": "MG35",
+    "group": "Chest & shoulders",
+    "family": "Pure Strength",
+    "note": "Show both overhead handgrips and discs without obscuring head. Verify neutral and overhand positions before offering angled.",
+    "names": [
+      "Plate-Loaded Shoulder Press",
+      "Single-Arm Plate-Loaded Shoulder Press"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-shoulder-press_MG35.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb14a8e40/product/MG35/pure-strength-shoulder-press_MG35_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Shoulder Press",
+      "Single-Arm Plate-Loaded Shoulder Press"
+    ]
+  },
+  {
+    "type": "Shoulder Press · Stack",
+    "name": "Shoulder Press",
+    "code": "MNEC",
+    "group": "Chest & shoulders",
+    "family": "Selection 700",
+    "note": "Screen-free stack shoulder press. Seat/back pad, two handpieces, curved frame and housing.",
+    "names": [
+      "Machine Shoulder Press"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-700-shoulder-press_MNEC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwbb4fed3b/product/MNEC/selection_700_shoulder_press_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Machine Shoulder Press"
+    ]
+  },
+  {
+    "type": "Lateral Raise · Stack",
+    "name": "Delts Machine",
+    "code": "MNKC",
+    "group": "Chest & shoulders",
+    "family": "Selection 700",
+    "note": "Elbow pad or hand contact depends on station. Show locked and moving parts, shoulder axis and both arms.",
+    "names": [
+      "Machine Lateral Raise",
+      "Single-Arm Machine Lateral Raise"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/selection-700-delts-machine_MNKC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw520ec294/product/MNKC/selection_700_delts_machine_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Machine Lateral Raise",
+      "Single-Arm Machine Lateral Raise"
+    ]
+  },
+  {
+    "type": "Linear Leg Press · Plate Loaded",
+    "name": "Linear Leg Press",
+    "code": "MG75",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Sled travels along rails. Plates mounted to moving sled. Wide, narrow, standard, high and low feet stay fully on surface.",
+    "names": [
+      "Linear Leg Press"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-linear-leg-press_MG75.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwd4809b6d/product/MG75/pure-strength-linear-leg-press_MG75_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Linear Leg Press"
+    ]
+  },
+  {
+    "type": "Lever Leg Press · Plate Loaded",
+    "name": "Leg Press",
+    "code": "MG50",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Lever leg press. Show the pivot, linkage and foot supports. Keep the linear sled on MG75.",
+    "names": [
+      "Plate-Loaded Leg Press",
+      "Single-Leg Plate-Loaded Leg Press",
+      "Narrow-Stance Leg Press",
+      "Wide-Stance Leg Press"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-leg-press_MG50.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc1fa9f19/product/MG50/pure-strength-leg-press_MG50_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Leg Press",
+      "Single-Leg Plate-Loaded Leg Press",
+      "Narrow-Stance Leg Press",
+      "Wide-Stance Leg Press"
+    ]
+  },
+  {
+    "type": "Leg Press · Stack",
+    "name": "Leg Press",
+    "code": "MNAC",
+    "group": "Legs & hips",
+    "family": "Selection 700",
+    "note": "Stack leg press has distinct platform and seat travel. Show linkage/rail and enclosure. Verify which moves on the real station.",
+    "names": [
+      "Leg Press",
+      "Single-Leg Press"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-700-leg-press_MNAC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwe74ed273/product/MNAC/selection_700_leg_press_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Leg Press",
+      "Single-Leg Press"
+    ]
+  },
+  {
+    "type": "Hack Squat · Plate Loaded",
+    "name": "Hack Squat",
+    "code": "MG85",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Track, angled back pad, shoulder pads and footplate. Loaded sleeve travels with sled. Keep feet planted.",
+    "names": [
+      "Plate-Loaded Hack Squat"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-hack-squat_MG85.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw0b108c90/product/MG85/pure-strength-hack-squat_MG85_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Hack Squat"
+    ]
+  },
+  {
+    "type": "Belt Squat · Plate Loaded",
+    "name": "Belt Squat",
+    "code": "MG86",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Belt attachment and lever travel are different from cable belt squat. Keep the waist connector and upright support grips visible.",
+    "names": [
+      "Plate-Loaded Belt Squat",
+      "Belt Squat"
+    ],
+    "url": "https://www.technogym.com/en-US/product/pure-strength-belt-squat_MG86.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwfefadb97/product/MG86/pure-strength-belt-squat_MG86_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Belt Squat",
+      "Belt Squat"
+    ]
+  },
+  {
+    "type": "Hip Thrust · Plate Loaded",
+    "name": "Hip Thrust",
+    "code": "MG80",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Show supported upper back, footboard and moving load pad. Verify thigh/hip contact and actual pivot.",
+    "names": [
+      "Plate-Loaded Hip Thrust"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-hip-thrust_MG80.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwfc127aef/product/MG80/pure-strength-hip-thrust_MG80_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Hip Thrust"
+    ]
+  },
+  {
+    "type": "Hip Thrust · Stack",
+    "name": "Hip Thrust",
+    "code": "MN2P",
+    "group": "Legs & hips",
+    "family": "Selection 900",
+    "note": "Stack version with covered enclosure. Different mechanism from MG80. Verify seat/hip restraint.",
+    "names": [
+      "Hip Thrust Machine"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-900-hip-thrust_MN2P.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw8bef9e2c/product/MNP2/selection-900-hip-thrust-MN2-white.jpg",
+    "screen": false,
+    "exercises": [
+      "Hip Thrust Machine"
+    ]
+  },
+  {
+    "type": "Glute Press · Stack",
+    "name": "Glute Press",
+    "code": "MN4P",
+    "group": "Legs & hips",
+    "family": "Selection 900",
+    "note": "Torso support and one moving leg surface. Check this exact version and stay with one-arm/one-leg constraints.",
+    "names": [
+      "Glute Press Machine"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-900-glute-press_MN4P.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwaebfc338/product/MN4P/selection-900-glute-press-MN4-white.jpg",
+    "screen": false,
+    "exercises": [
+      "Glute Press Machine"
+    ]
+  },
+  {
+    "type": "Rear Kick · Plate Loaded",
+    "name": "Rear Kick",
+    "code": "MG40",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Distinct plate-loaded kickback station with torso support. Keep the other foot supported and active foot on the moving pad.",
+    "names": [
+      "Plate-Loaded Rear Kick"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-rear-kick_MG40.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb8c6bdfb/product/MG40/pure-strength-rear-kick_MG40_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Rear Kick"
+    ]
+  },
+  {
+    "type": "Leg Extension · Stack",
+    "name": "Leg Extension",
+    "code": "MNJC",
+    "group": "Legs & hips",
+    "family": "Selection 700",
+    "note": "Seat/pad, lower shin roller and knee pivot. Covered side tower. Both shins visible. Single-leg leaves unused limb at rest.",
+    "names": [
+      "Leg Extension",
+      "Single-Leg Extension"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-700-leg-extension_MNJC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw4d3f1b94/product/MNJC/selection_700_leg_extension_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Leg Extension",
+      "Single-Leg Extension"
+    ]
+  },
+  {
+    "type": "Seated Leg Curl · Stack",
+    "name": "Leg Curl",
+    "code": "MNIC",
+    "group": "Legs & hips",
+    "family": "Selection 700",
+    "note": "Stable thigh restraint and moving ankle roller. Use seated curl geometry.",
+    "names": [
+      "Seated Leg Curl",
+      "Single-Leg Seated Leg Curl"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-700-leg-curl_MNIC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwfc1b8586/product/MNIC/selection_700_leg_curl_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Seated Leg Curl",
+      "Single-Leg Seated Leg Curl"
+    ]
+  },
+  {
+    "type": "Leg Curl & Extension · Stack",
+    "name": "Dual Leg Curl Extension",
+    "code": "MNMC",
+    "group": "Legs & hips",
+    "family": "Selection 700",
+    "note": "Dual station changes pad positions and direction. Same movements, so reuse IDs unless equipment-specific history becomes a requirement.",
+    "names": [
+      "Leg Extension",
+      "Seated Leg Curl"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-700-dual-leg-curl-extension_MNMC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw05a89f19/product/MNMC/selection_700_dual_leg_curl_extension_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Leg Extension",
+      "Seated Leg Curl"
+    ]
+  },
+  {
+    "type": "Lying Leg Curl · Stack",
+    "name": "Prone Leg Curl",
+    "code": "MNUP",
+    "group": "Legs & hips",
+    "family": "Selection 900",
+    "note": "Prone leg curl with hip support, moving ankle roller and a stack. Keep the torso angle in both poses.",
+    "names": [
+      "Lying Leg Curl",
+      "Single-Leg Lying Leg Curl"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-900-prone-leg-curl_MNUP.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw4f66349c/product/MNUP/selection_pro_prone_leg_curl_related_2.jpg",
+    "screen": true,
+    "exercises": [
+      "Lying Leg Curl",
+      "Single-Leg Lying Leg Curl"
+    ]
+  },
+  {
+    "type": "Leg Extension · Plate Loaded",
+    "name": "Leg Extension",
+    "code": "MG65",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Side load horn connected to shin roller lever. Realistic discs, pad alignment and complete lower limbs.",
+    "names": [
+      "Plate-Loaded Leg Extension",
+      "Single-Leg Plate-Loaded Leg Extension"
+    ],
+    "url": "https://www.technogym.com/en-US/product/pure-strength-leg-extension_MG65.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dweaa271d0/product/MG65/pure-strength-leg-extension_MG65_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Leg Extension",
+      "Single-Leg Plate-Loaded Leg Extension"
+    ]
+  },
+  {
+    "type": "Standing Leg Curl · Plate Loaded",
+    "name": "Standing Leg Curl",
+    "code": "MG70",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Standing curl is one leg at a time on this design. Verify naming and sets reflect unilateral use. One foot supported, other against roller.",
+    "names": [
+      "Plate-Loaded Standing Leg Curl",
+      "Standing Leg Curl"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-standing-leg-curl_MG70.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb63d3d2a/product/MG70/pure-strength-standing-leg-curl_MG70_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Standing Leg Curl",
+      "Standing Leg Curl"
+    ]
+  },
+  {
+    "type": "Hip Abduction & Adduction · Stack",
+    "name": "Dual Abductor Adductor",
+    "code": "MNOC",
+    "group": "Legs & hips",
+    "family": "Selection 700",
+    "note": "Dual inner/outer thigh machine. Switch pad orientation and moving travel for the two directions.",
+    "names": [
+      "Hip Abduction Machine",
+      "Hip Adduction Machine"
+    ],
+    "url": "https://www.technogym.com/en-US/product/selection-700-dual-abductor-adductor_MNOC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw21d3441c/product/MNOC/selection_700_dual_abductor_adductor_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Hip Abduction",
+      "Hip Adduction"
+    ]
+  },
+  {
+    "type": "Multi Hip · Stack",
+    "name": "Multi Hip",
+    "code": "MNDC",
+    "group": "Legs & hips",
+    "family": "Selection 700",
+    "note": "Multi Hip uses a rotating side roller and stationary handles. Illustrate each direction with the same frame and correct roller contact. Verify every supported motion.",
+    "names": [
+      "Standing Hip Abduction Machine",
+      "Standing Hip Adduction Machine",
+      "Standing Hip Flexion Machine",
+      "Standing Hip Extension Machine"
+    ],
+    "url": "https://www.technogym.com/en-US/product/selection-700-multi-hip_MNDC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw848fa9f3/product/MNDC/selection_700_multi_hip_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Standing Hip Abduction Machine",
+      "Standing Hip Adduction Machine",
+      "Standing Hip Flexion Machine",
+      "Standing Hip Extension Machine"
+    ]
+  },
+  {
+    "type": "Standing Hip Abduction · Plate Loaded",
+    "name": "Standing Abductor",
+    "code": "MG95",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Standing abductor machine with outward knee/hip pads and support grips. Different stance from seated abduction.",
+    "names": [
+      "Plate-Loaded Standing Abductor"
+    ],
+    "url": "https://www.technogym.com/en-AU/product/pure-strength-standing-abductor_MG95.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw0833bd97/product/MG95/pure-strength-standing-abductor_MG95_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Standing Abductor"
+    ]
+  },
+  {
+    "type": "Calf Press · Plate Loaded",
+    "name": "Calf",
+    "code": "MG45",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Reference for a reclined calf press with a foot platform. Verify the resistance type in the app. A standing calf station with shoulder pads requires a different drawing.",
+    "names": [
+      "Calf Press Machine"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-calf_MG45.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw41c332bc/product/MG45/pure-strength-calf_MG45_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Calf Press Machine"
+    ]
+  },
+  {
+    "type": "Seated Calf Raise · Plate Loaded",
+    "name": "Seated Calf",
+    "code": "MG46",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Classic seated calf raise with thigh pad and loading sleeve. Separate from MG45 foot-platform design.",
+    "names": [
+      "Plate-Loaded Seated Calf Raise",
+      "Single-Leg Plate-Loaded Seated Calf Raise",
+      "Seated Calf Raise"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/pure-strength-seated-calf_MG46.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw282d9ddd/product/MG46/pure-strength-seated-calf_MG46_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Seated Calf Raise",
+      "Single-Leg Plate-Loaded Seated Calf Raise",
+      "Seated Calf Raise"
+    ]
+  },
+  {
+    "type": "Standing Calf Raise · Stack",
+    "name": "Standing Calf",
+    "code": "MN5P",
+    "group": "Legs & hips",
+    "family": "Selection 900",
+    "note": "Stack standing calf machine. Keep pads on shoulders and foot platform under ball of foot. No plate sleeves.",
+    "names": [
+      "Stack Calf Raise",
+      "Standing Calf Raise"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/selection-900-standing-calf_MN5P.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw5e85e382/product/MN5P/selection-900-standing-calf-MN5-white.jpg",
+    "screen": false,
+    "exercises": [
+      "Stack Calf Raise",
+      "Standing Calf Raise"
+    ]
+  },
+  {
+    "type": "Deadlift · Plate Loaded",
+    "name": "Deadlift",
+    "code": "MG87",
+    "group": "Legs & hips",
+    "family": "Pure Strength",
+    "note": "Draw the linked levers and both grip positions. The manufacturer also supports Romanian deadlifts and Bulgarian split squats. Hold those variants for a separate exercise review.",
+    "names": [
+      "Deadlift"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-deadlift_MG87.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw50134927/product/MG87/pure-strength-deadlift_MG87_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Leverage Deadlift"
+    ]
+  },
+  {
+    "type": "Preacher Curls · Plate Loaded",
+    "name": "Biceps",
+    "code": "MG60",
+    "group": "Arms",
+    "family": "Pure Strength",
+    "note": "Supported biceps curl with moving lever, forearm and wrist clear from plate. Match loaded version only.",
+    "names": [
+      "Preacher Curls"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-biceps_MG60.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc0e64b7e/product/MG60/pure-strength-biceps_MG60_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Preacher Curl"
+    ]
+  },
+  {
+    "type": "Preacher Curls · Stack",
+    "name": "Preacher Curls",
+    "code": "MN6P",
+    "group": "Arms",
+    "family": "Selection 700",
+    "note": "Preacher curls only. Seat, supported upper arms, padded bench and a moving curl lever. Cover the stack. Keep the separate triceps machine independent.",
+    "names": [
+      "Preacher Curls"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/selection-700-dual-bicepstriceps_MN6P.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw9825278b/product/MN6P/selection-700-dual-biceps-triceps-MN6-white.jpg",
+    "screen": false,
+    "exercises": [
+      "Machine Preacher Curls"
+    ]
+  },
+  {
+    "type": "Seated Dip · Plate Loaded",
+    "name": "Seated Dip",
+    "code": "MG55",
+    "group": "Arms",
+    "family": "Pure Strength",
+    "note": "Seated press-down station with seat/restraint and large lever plates. Verify grip width availability.",
+    "names": [
+      "Plate-Loaded Triceps Dip"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-seated-dip_MG55.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwa29d391c/product/MG55/pure-strength-seated-dip_MG55_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Plate-Loaded Triceps Dip"
+    ]
+  },
+  {
+    "type": "Assisted Pull-Up & Dip",
+    "name": "Kneeling Easy Chin Dip",
+    "code": "MB91",
+    "group": "Arms",
+    "family": "Other",
+    "note": "Kneeling assistance station. Load provides assistance rather than added weight. Both knees remain supported and arms have visible grip contact.",
+    "names": [
+      "Assisted Pull-Up",
+      "Assisted Dip",
+      "Assisted Triceps Dip",
+      "Assisted Pull-Ups"
+    ],
+    "url": "https://www.technogym.com/en-US/product/kneeling-easy-chin-dip_MB91.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwabbb4fff/product/MB910N0-ANV0GGGK/kneeling_element_related.jpg",
+    "screen": false,
+    "exercises": [
+      "Assisted Pull-Up",
+      "Assisted Dip",
+      "Assisted Triceps Dip",
+      "Assisted Pull-Ups"
+    ]
+  },
+  {
+    "type": "Abdominal Machine Crunch · Stack",
+    "name": "Abdominal Crunch",
+    "code": "MNBC",
+    "group": "Core",
+    "family": "Selection 700",
+    "note": "Pelvis stays supported while the torso curls forward. Match feet, seat and upper pads. Keep its load history separate from Total Abdominal.",
+    "names": [
+      "Abdominal Machine Crunch"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/selection-700-abdominal-crunch_MNBC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw53d75faa/product/MNBC/selection_700_abdominal_crunch_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Abdominal Crunch Machine"
+    ]
+  },
+  {
+    "type": "Back Extensions · Stack",
+    "name": "Lower Back",
+    "code": "MNCC",
+    "group": "Core",
+    "family": "Selection 700",
+    "note": "Stable lower body and moving back pad. Do not confuse with inverted back-extension bench.",
+    "names": [
+      "Back Extensions"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/selection-700-lower-back_MNCC.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc478d790/product/MNCC/selection_700_lower_back_related_2.jpg",
+    "screen": false,
+    "exercises": [
+      "Seated Lumbar Extension Machine"
+    ]
+  },
+  {
+    "type": "Torso Rotation · Stack",
+    "name": "Rotary Torso",
+    "code": "MNYP",
+    "group": "Core",
+    "family": "Selection 900",
+    "note": "Same tower throughout. Verify moving seat or upper assembly, show two directions appropriately.",
+    "names": [
+      "Rotary Torso Machine"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-900-rotary-torso_MNYP.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw61aa4404/product/MNYP/selection_900_rotary_torso_related.jpg",
+    "screen": false,
+    "exercises": [
+      "Rotary Torso Machine"
+    ]
+  },
+  {
+    "type": "Total Abdominal · Stack",
+    "name": "Total Abdominal",
+    "code": "MNZP",
+    "group": "Core",
+    "family": "Selection 900",
+    "note": "Upper and lower supports move together. Show the hip pad and leg contribution in the finish. Track separately from the seated crunch.",
+    "names": [
+      "Total Abdominal"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/selection-900-total-abdominal_MNZP.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwfb50d134/product/MNZP/selection_900_total_abdominal_related.jpg",
+    "screen": false,
+    "exercises": [
+      "Total Abdominal Machine"
+    ]
+  },
+  {
+    "type": "Smith Machine",
+    "name": "Multipower",
+    "code": "MB82",
+    "group": "Other",
+    "family": "Racks",
+    "note": "Smith bar attached to guided rails with proper stops and both plates. Reuse frame across compatible movements.",
+    "names": [
+      "Smith Machine Squat",
+      "Smith Machine Bench Press",
+      "Smith Machine Shoulder Press"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/multipower_MB82.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc6540271/product/MB82/MB82-packshot01.jpg",
+    "screen": false,
+    "exercises": [
+      "Smith Machine Squat",
+      "Smith Machine Bench Press",
+      "Smith Machine Shoulder Press"
+    ]
+  },
+  {
+    "type": "Adjustable Bench",
+    "name": "Adjustable Bench",
+    "code": "PG04",
+    "group": "Other",
+    "family": "Benches",
+    "note": "Adjustable flat/incline bench with visible pad geometry. Use as neutral equipment reference for applicable free-weight illustrations.",
+    "names": [
+      "Incline Dumbbell Press",
+      "Incline Dumbbell Fly"
+    ],
+    "url": "https://www.technogym.com/en-US/product/adjustable-bench_PG04.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw4fc53483/product/PG04-NBV000/PG04_purestrength_adjustablebench_related_01_6.jpg",
+    "screen": false,
+    "exercises": [
+      "Incline Dumbbell Press",
+      "Incline Dumbbell Fly"
+    ]
+  },
+  {
+    "type": "Half Rack",
+    "name": "Olympic Half Rack",
+    "code": "PG10",
+    "group": "Other",
+    "family": "Racks",
+    "note": "Half rack with hooks and adjustable safeties. Draw a safe contact/clearance position for each movement.",
+    "names": [
+      "Back Squat",
+      "Bench Press"
+    ],
+    "url": "https://www.technogym.com/en-US/product/olympic-half-rack_PG10.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwf4549a68/product/PG10-NB0000/olympic-half-rack-gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Back Squat",
+      "Barbell Bench Press"
+    ]
+  },
+  {
+    "type": "Squat · Stack",
+    "name": "Squat",
+    "code": "MK16EH",
+    "group": "Legs & hips",
+    "family": "Artis",
+    "note": "Distinct squat station with guided resistance. Use this baseline for stack squat, not the plate-loaded hack squat.",
+    "names": [
+      "Squat"
+    ],
+    "url": "https://www.technogym.com/en-US/product/artis-squat_MK16EH.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw8aba0929/product/MK16EH/squat_artis_related_9.jpg",
+    "screen": true,
+    "exercises": [
+      "Selectorized Squat"
+    ]
+  },
+  {
+    "type": "Adjustable Cable Station",
+    "name": "Adjustable Pulley",
+    "code": "MQ0B",
+    "group": "Cables & multi",
+    "family": "Cable stations",
+    "note": "One covered tower with an adjustable cable exit. Show the pulley at the height required for the selected movement.",
+    "names": [
+      "Cable Curl",
+      "Cable Lateral Raise",
+      "Cable Rear Delt Fly"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+    "screen": false,
+    "exercises": [
+      "Cable Curl",
+      "Cable Lateral Raise",
+      "Cable Rear Delt Fly"
+    ]
+  },
+  {
+    "type": "Back Extension Bench",
+    "name": "Lower Back Bench",
+    "code": "PG05",
+    "group": "Other",
+    "family": "Benches",
+    "note": "Free-weight support bench for back extensions. Separate from seated stack lumbar extension.",
+    "names": [
+      "45-Degree Back Extension"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/lower-back-bench_PG05.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw79ef26b5/product/PG05-NBV000/PG05_purestrength_lowerbackbench_related_01_5.jpg",
+    "screen": false,
+    "exercises": [
+      "45-Degree Back Extension"
+    ]
+  },
+  {
+    "type": "Decline Bench",
+    "name": "Olympic Decline Bench",
+    "code": "PG23",
+    "group": "Other",
+    "family": "Benches",
+    "note": "Fixed decline pressing bench with supports.",
+    "names": [
+      "Decline Barbell Bench Press"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/olympic-decline-bench_PG23.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw795195e0/product/PG23-NBV000/PG23_purestrength_olympicdeclinebench_related_01_5.jpg",
+    "screen": false,
+    "exercises": [
+      "Decline Barbell Bench Press"
+    ]
+  },
+  {
+    "type": "Preacher Bench",
+    "name": "Scott Bench",
+    "code": "PG06",
+    "group": "Other",
+    "family": "Benches",
+    "note": "Supported free-weight curl bench, separate from moving biceps machines.",
+    "names": [
+      "Preacher Curl"
+    ],
+    "url": "https://www.technogym.com/en-US/product/scott-bench_PG06.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw425600bb/product/PG06-NBV000/PG06_purestrength_scottbench_related_01_4.jpg",
+    "screen": false,
+    "exercises": [
+      "Preacher Curl"
+    ]
+  },
+  {
+    "type": "Flat Bench",
+    "name": "Olympic Flat Bench",
+    "code": "PG07",
+    "group": "Other",
+    "family": "Benches",
+    "note": "Fixed flat pressing station with bar supports.",
+    "names": [
+      "Bench Press"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/olympic-flat-bench_PG07.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw91f11dd1/product/PG07-NBV000/PG07_purestrength_olympicflatbench_related_01_4.jpg",
+    "screen": false,
+    "exercises": [
+      "Barbell Bench Press"
+    ]
+  },
+  {
+    "type": "Incline Bench",
+    "name": "Olympic Incline Bench",
+    "code": "PG01",
+    "group": "Other",
+    "family": "Benches",
+    "note": "Fixed incline pressing station.",
+    "names": [
+      "Incline Barbell Bench Press"
+    ],
+    "url": "https://www.technogym.com/en-GB/product/olympic-incline-bench_PG01.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwd02f6ccd/product/PG01/packshot_1_1_white.jpg",
+    "screen": false,
+    "exercises": [
+      "Incline Barbell Press"
+    ]
+  },
+  {
+    "type": "Shoulder Press Bench",
+    "name": "Olympic Military Bench",
+    "code": "PG08",
+    "group": "Other",
+    "family": "Benches",
+    "note": "Upright pressing bench with bar supports.",
+    "names": [
+      "Seated Barbell Press"
+    ],
+    "url": "https://www.technogym.com/en-IE/product/olympic-military-bench_PG08.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw6a0b360c/product/PG08-NBV000/PG08_purestrength_olympicmilitarybench_related_01_4.jpg",
+    "screen": false,
+    "exercises": [
+      "Seated Barbell Press"
+    ]
+  },
+  {
+    "type": "Treadmill",
+    "name": "Run",
+    "code": "DFK-DGE",
+    "group": "Cardio",
+    "family": "Excite+",
+    "note": "Powered belt. Show positive slope for uphill variants. Speed changes alone can reuse a frame. Keep the console simple.",
+    "names": [
+      "Treadmill Walk",
+      "Treadmill Jog",
+      "Treadmill Run",
+      "Treadmill Sprint",
+      "Treadmill Intervals",
+      "Incline Treadmill Walk",
+      "Incline Treadmill Jog",
+      "Incline Treadmill Run"
+    ],
+    "url": "https://www.technogym.com/en-CH/product/excite-run_DFK-DGE.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw7010bf63/product/DFKDAQ5T0BA0AAX1/DFKDAQ5T0BA0AAX1-gallery01.jpg",
+    "screen": true,
+    "exercises": [
+      "Walking, Treadmill",
+      "Treadmill Jog",
+      "Treadmill Run",
+      "Treadmill Sprint",
+      "Treadmill Intervals",
+      "Incline Treadmill Walk",
+      "Incline Treadmill Jog",
+      "Incline Treadmill Run"
+    ]
+  },
+  {
+    "type": "Performance Treadmill",
+    "name": "Skillrun",
+    "code": "DJJ-SKR",
+    "group": "Cardio",
+    "family": "Skill",
+    "note": "Negative grade, push bars and a resistance tether are different modes. Use the actual hardware for each. Check the installed model.",
+    "names": [
+      "Decline Treadmill Walk",
+      "Decline Treadmill Run",
+      "Treadmill Sled Push",
+      "Treadmill Parachute Run"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/skillrun_DJJ-SKR.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw7acc91d4/product/DJJ-SKR/skillrun-5000-hero-white-4-3.jpg",
+    "screen": true,
+    "exercises": [
+      "Decline Treadmill Walk",
+      "Decline Treadmill Run",
+      "Treadmill Sled Push",
+      "Treadmill Parachute Run"
+    ]
+  },
+  {
+    "type": "Curved Treadmill",
+    "name": "Skillmill",
+    "code": "DJK0",
+    "group": "Cardio",
+    "family": "Skill",
+    "note": "Curved, self-powered belt. Hands contact both push bars only on the resisted variant.",
+    "names": [
+      "Curved Treadmill Walk",
+      "Curved Treadmill Jog",
+      "Curved Treadmill Run",
+      "Curved Treadmill Sprint",
+      "Curved Treadmill Sled Push"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/skillmill_DJK0.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw5a5122a9/product/DJK0/skillmill-schermo-connect.jpg",
+    "screen": true,
+    "exercises": [
+      "Curved Treadmill Walk",
+      "Curved Treadmill Jog",
+      "Curved Treadmill Run",
+      "Curved Treadmill Sprint",
+      "Curved Treadmill Sled Push"
+    ]
+  },
+  {
+    "type": "Upright Bike",
+    "name": "Bike",
+    "code": "DFC-DGE",
+    "group": "Cardio",
+    "family": "Excite+",
+    "note": "Upright seated cycle.",
+    "names": [
+      "Cycling"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/excite-bike_DFC-DGE.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw49e276a1/product/DFC-DGE/excite%2B-bike-hero.jpg",
+    "screen": true,
+    "exercises": [
+      "Cycling"
+    ]
+  },
+  {
+    "type": "Recumbent Bike",
+    "name": "Recline",
+    "code": "DFD-DGE",
+    "group": "Cardio",
+    "family": "Excite+",
+    "note": "Backrest and forward pedals.",
+    "names": [
+      "Recumbent Bike"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/excite-recline_DFD-DGE.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwe3a20493/product/DFD-DGE/DFDD3Q3A0BAAAAX0-gallery01.jpg",
+    "screen": true,
+    "exercises": [
+      "Recumbent Bike"
+    ]
+  },
+  {
+    "type": "Spin Bike",
+    "name": "Group Cycle Ride",
+    "code": "D92RNN",
+    "group": "Cardio",
+    "family": "Other",
+    "note": "Sport position and flywheel.",
+    "names": [
+      "Indoor Cycling"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/group-cycle-ride_D92RNN.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw6ebcd4d2/product/D92RNN/group_cycle_ride.jpg",
+    "screen": true,
+    "exercises": [
+      "Indoor Cycling"
+    ]
+  },
+  {
+    "type": "Road Bike Trainer",
+    "name": "Technogym Ride",
+    "code": "DGC03U",
+    "group": "Cardio",
+    "family": "Other",
+    "note": "Road-style bars and a forward riding position. Group geared bikes such as Skillbike here.",
+    "names": [
+      "Indoor Cycling"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/technogym-ride_DGC03U.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw26ae9e46/product/DGC03U/DGC03U-gallery01.jpg",
+    "screen": true,
+    "exercises": [
+      "Indoor Cycling"
+    ]
+  },
+  {
+    "type": "Bike Trainer",
+    "name": "MyCycling",
+    "code": "MYCYCLING",
+    "group": "Cardio",
+    "family": "Other",
+    "note": "Existing bike on a stationary resistance unit. Confirm dimensions and rear wheel interface before drawing.",
+    "names": [
+      "Indoor Cycling"
+    ],
+    "url": "https://www.technogym.com/en-US/support/product/mycycling/",
+    "photo": "",
+    "screen": false,
+    "exercises": [
+      "Indoor Cycling"
+    ]
+  },
+  {
+    "type": "Elliptical",
+    "name": "Synchro",
+    "code": "DFH-DGE",
+    "group": "Cardio",
+    "family": "Excite+",
+    "note": "Fixed elliptical pedal trajectory.",
+    "names": [
+      "Elliptical"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/excite-synchro_DFH-DGE.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwa2fe804f/product/DFH-DGE/excite%2B-synchro-hero.jpg",
+    "screen": true,
+    "exercises": [
+      "Elliptical"
+    ]
+  },
+  {
+    "type": "Variable Stride Elliptical",
+    "name": "Vario",
+    "code": "DFF-DGE",
+    "group": "Cardio",
+    "family": "Excite+",
+    "note": "Variable step length.",
+    "names": [
+      "Variable-Stride Elliptical"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/excite-vario_DFF-DGE.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw0b3e7601/product/DFF-DGE/excite%2B-vario-hero.jpg",
+    "screen": true,
+    "exercises": [
+      "Variable-Stride Elliptical"
+    ]
+  },
+  {
+    "type": "Stair Mill",
+    "name": "Climb",
+    "code": "DFE-DGE",
+    "group": "Cardio",
+    "family": "Excite+",
+    "note": "Revolving steps.",
+    "names": [
+      "Stair Mill"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/excite-climb_DFE-DGE.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw7b59a723/product/DFE-DGE/DFED3Q3T0BA0AAX0-gallery01.jpg",
+    "screen": true,
+    "exercises": [
+      "Revolving Stair Mill"
+    ]
+  },
+  {
+    "type": "Rowing Machine",
+    "name": "Skillrow",
+    "code": "DJR0NDT",
+    "group": "Cardio",
+    "family": "Skill",
+    "note": "Sliding seat and tethered handle.",
+    "names": [
+      "Rowing Machine"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/skillrow_DJR0NDT.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw84b23594/product/DJR0NDT/skillrow-gallery-1.jpg",
+    "screen": true,
+    "exercises": [
+      "Rowing Machine"
+    ]
+  },
+  {
+    "type": "Ski Erg",
+    "name": "Skillup",
+    "code": "DJAA",
+    "group": "Cardio",
+    "family": "Skill",
+    "note": "Two overhead cables.",
+    "names": [
+      "Ski Erg",
+      "Alternating Ski Erg"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/skillup_DJAA.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw273259f1/product/DJAA/skillup-hero-grey-4-3.jpg",
+    "screen": true,
+    "exercises": [
+      "Ski Erg",
+      "Alternating Ski Erg"
+    ]
+  },
+  {
+    "type": "Arm Bike",
+    "name": "Top",
+    "code": "DF7-DGE",
+    "group": "Cardio",
+    "family": "Excite+",
+    "note": "Crank driven by arms.",
+    "names": [
+      "Arm Bike"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/excite-top_DF7-DGE.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw3d92bc9d/product/DF7-DGE/DF7-DGE-gallery01.jpg",
+    "screen": true,
+    "exercises": [
+      "Upper Body Ergometer"
+    ]
+  },
+  {
+    "type": "Pilates Reformer",
+    "name": "Technogym Reform",
+    "code": "MSAA-SLS",
+    "group": "Mobility",
+    "family": "Other",
+    "note": "Spring resistance and sliding carriage. Optional.",
+    "names": [
+      "Pilates"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/technogym-reform_MSAA-SLS.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwee058fa3/product/MSAA-SLS/MSAA-SLS_gallery01-2.jpg",
+    "screen": false,
+    "exercises": [
+      "Pilates"
+    ]
+  },
+  {
+    "type": "Front Stretch",
+    "name": "Flexability Anterior",
+    "code": "ME05",
+    "group": "Mobility",
+    "family": "Flexability",
+    "note": "Dedicated stretching station. Optional.",
+    "names": [
+      "Stretching"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/flexability-anterior_ME05.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb44743f7/product/ME05/flexability_anterior_black_related.jpg",
+    "screen": false,
+    "exercises": [
+      "Stretching"
+    ]
+  },
+  {
+    "type": "Back Stretch",
+    "name": "Flexability Posterior",
+    "code": "ME10",
+    "group": "Mobility",
+    "family": "Flexability",
+    "note": "Different support geometry for posterior chain. Optional.",
+    "names": [
+      "Stretching"
+    ],
+    "url": "https://www.technogym.com/en-INT/product/flexability-posterior_ME10.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc400d054/product/ME10/flexability_posterior_black_related.jpg",
+    "screen": false,
+    "exercises": [
+      "Stretching"
+    ]
+  },
+  {
+    "type": "Incline Chest Press · Stack",
+    "name": "Chest Incline",
+    "code": "M965",
+    "group": "Chest & shoulders",
+    "family": "Older Selection",
+    "note": "Archived original Selection model. Confirm the machine badge and find a primary reference before illustration.",
+    "names": [
+      "Machine Incline Chest Press"
+    ],
+    "url": "https://usedtechnogym.com/products/selection-chest-incline/",
+    "photo": "",
+    "screen": false,
+    "status": "Legacy · verify",
+    "exercises": [
+      "Machine Incline Chest Press"
+    ]
+  },
+  {
+    "type": "Glute & Hamstring Machine",
+    "name": "Hamstring Gluteus Machine",
+    "code": "M030/M422",
+    "group": "Legacy candidates",
+    "family": "Older Isotonic",
+    "note": "Legacy parts listing verifies the model names. Mechanism and exercise remain unverified. Leave outside the initial lineup.",
+    "names": [
+      "Verify actual movement"
+    ],
+    "url": "https://www.fitnessrepairparts.com/equipment/Select/7353/Technogym/Hamstring-Gluteus-Machine-M422-M030",
+    "photo": "",
+    "screen": false,
+    "status": "Legacy · verify",
+    "exercises": [
+      "Verify actual movement"
+    ]
+  },
+  {
+    "type": "Kinesis Stations",
+    "name": "Kinesis Stations",
+    "code": "MH-series",
+    "group": "Legacy candidates",
+    "family": "Older Kinesis",
+    "note": "Legacy stations with distinct arm paths. Hold for physical verification.",
+    "names": [
+      "Press",
+      "Overhead Press",
+      "Low Pull",
+      "High Pull",
+      "Core",
+      "Step/Squat"
+    ],
+    "url": "https://www.innovativefit.com/pdfs/903/Brochure%20-%20Technogym%20Kinesis.pdf#page=24",
+    "photo": "",
+    "screen": false,
+    "status": "Legacy · verify",
+    "exercises": [
+      "Press",
+      "Overhead Press",
+      "Low Pull",
+      "High Pull",
+      "Core",
+      "Step/Squat"
+    ]
+  },
+  {
+    "type": "Manual Treadmill",
+    "name": "Manual Treadmill",
+    "code": "OTHER-MANUAL-TREADMILL",
+    "group": "Other cardio",
+    "family": "Other gyms",
+    "note": "Straight self-powered belt. Check whether a model is rated for running.",
+    "names": [
+      "Manual Treadmill Walk",
+      "Manual Treadmill Run"
+    ],
+    "url": "https://ca.repfitness.com/blogs/guides/what-is-a-manual-treadmill",
+    "photo": "",
+    "exercises": [
+      "Manual Treadmill Walk",
+      "Manual Treadmill Run"
+    ]
+  },
+  {
+    "type": "Air Bike",
+    "name": "Air Bike",
+    "code": "OTHER-AIR-BIKE",
+    "group": "Other cardio",
+    "family": "Other gyms",
+    "note": "Fan wheel, pedals and moving handles. Keep both names searchable.",
+    "names": [
+      "Air Bike",
+      "Assault Bike"
+    ],
+    "url": "https://shop.assaultfitness.com/bikes/assault-bike-pro-x/",
+    "photo": "",
+    "exercises": [
+      "Air Bike",
+      "Assault Bike"
+    ]
+  },
+  {
+    "type": "Vertical Climber",
+    "name": "Vertical Climber",
+    "code": "OTHER-VERTICAL-CLIMBER",
+    "group": "Other cardio",
+    "family": "Other gyms",
+    "note": "Alternating sliding grips and foot platforms on a vertical rail.",
+    "names": [
+      "Vertical Climber"
+    ],
+    "url": "https://versaclimber.com/product/tsa-versaclimber/",
+    "photo": "",
+    "exercises": [
+      "Vertical Climber"
+    ]
+  },
+  {
+    "type": "Ladder Climber",
+    "name": "Ladder Climber",
+    "code": "OTHER-LADDER-CLIMBER",
+    "group": "Other cardio",
+    "family": "Other gyms",
+    "note": "Inclined moving rungs with alternating hands and feet.",
+    "names": [
+      "Ladder Climber"
+    ],
+    "url": "https://www.balancefitout.com/products/stairmaster-jacobs-ladder-jlx",
+    "photo": "",
+    "exercises": [
+      "Inclined Ladder Climber"
+    ]
+  },
+  {
+    "type": "Seated Stepper",
+    "name": "Seated Stepper",
+    "code": "OTHER-SEATED-STEPPER",
+    "group": "Other cardio",
+    "family": "Other gyms",
+    "note": "Supported back with pedals moving along straight paths.",
+    "names": [
+      "Recumbent Stepper"
+    ],
+    "url": "https://www.nustep.com/cross-trainer-comparison/",
+    "photo": "",
+    "exercises": [
+      "Recumbent Stepper"
+    ]
+  },
+  {
+    "type": "Seated Elliptical",
+    "name": "Seated Elliptical",
+    "code": "OTHER-SEATED-ELLIPTICAL",
+    "group": "Other cardio",
+    "family": "Other gyms",
+    "note": "Supported back, feet trace an oval path.",
+    "names": [
+      "Recumbent Elliptical"
+    ],
+    "url": "https://shop.octanefitness.com/products/recumbent-ellipticals/xride-xr6x/",
+    "photo": "",
+    "exercises": [
+      "Recumbent Elliptical"
+    ]
+  },
+  {
+    "type": "Lateral Elliptical",
+    "name": "Lateral Elliptical",
+    "code": "OTHER-LATERAL-ELLIPTICAL",
+    "group": "Other cardio",
+    "family": "Other gyms",
+    "note": "Feet travel out to the sides with moving handles.",
+    "names": [
+      "Lateral Elliptical"
+    ],
+    "url": "https://octanefitness.com/products/lateral-ellipticals/lateralx/",
+    "photo": "",
+    "exercises": [
+      "Lateral Elliptical"
+    ]
+  },
+  {
+    "type": "Arc Trainer",
+    "name": "Arc Trainer",
+    "code": "OTHER-ARC-TRAINER",
+    "group": "Other cardio",
+    "family": "Other gyms",
+    "note": "Each foot moves through a suspended arc.",
+    "names": [
+      "Arc Trainer"
+    ],
+    "url": "https://www.lifefitness.com/en-us/catalog/cardio/arc-trainers/total-body-arc-trainer",
+    "photo": "",
+    "exercises": [
+      "Arc Trainer"
+    ]
+  },
+  {
+    "type": "Rope Pull",
+    "name": "Rope Pull",
+    "code": "OTHER-ROPE-PULL",
+    "group": "Other cardio",
+    "family": "Other gyms",
+    "note": "Alternating hands pull an endless loop.",
+    "names": [
+      "Continuous Rope Pull"
+    ],
+    "url": "https://www.ropeflex.com/shop/category/rope-stations-1",
+    "photo": "",
+    "exercises": [
+      "Continuous Rope Pull"
+    ]
+  },
+  {
+    "type": "Stair Stepper",
+    "name": "Stair Stepper",
+    "code": "OTHER-STAIR-STEPPER",
+    "group": "Other cardio",
+    "family": "Other gyms",
+    "note": "Independent pedals move vertically. Use the Stair Mill for revolving stairs.",
+    "names": [
+      "Stair Climber"
+    ],
+    "url": "https://www.spiritfitness.com/commercial/cs800",
+    "photo": "",
+    "exercises": [
+      "Stair Climber"
+    ]
+  }
+]
+</script>
+<script>
+const db=JSON.parse(document.getElementById("references").textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+const key='gym-tracker-machine-review-2026-12-17';
+let decisions={};try{decisions=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+const options=['','My gym','Keep for other gyms','Remove','Unsure'];
+const categories=['Strength machines','Support equipment','Cardio','Mobility','Older equipment'];
+function kind(d){if(d.group==='Legacy candidates'||d.status==='Legacy · verify')return 'Older equipment';return d.group==='Other'&&d.code!=='MB82'?'Support equipment':['Cardio','Other cardio'].includes(d.group)?'Cardio':d.group==='Mobility'?'Mobility':'Strength machines'}
+let tab=location.hash==='#cardio'?'Cardio':categories[0];for(let cat of categories){let b=document.createElement('button');b.textContent=cat+' ('+db.filter(d=>kind(d)===cat).length+')';b.dataset.cat=cat;b.onclick=()=>{tab=cat;$('q').value='';$('filter').value='';setGroups();draw()};$('tabs').appendChild(b)}
+function setGroups(){let el=$('group');el.replaceChildren(new Option('All groups',''));for(let g of [...new Set(db.filter(d=>kind(d)===tab).map(d=>d.group))].sort())el.add(new Option(g,g))}
+function store(){try{localStorage.setItem(key,JSON.stringify(decisions))}catch{}summary()}
+function draw(){for(let b of $('tabs').children)b.classList.toggle('active',b.dataset.cat===tab);
+let q=$('q').value.trim().toLowerCase(),group=$('group').value,f=$('filter').value;
+let list=db.filter(d=>(q||kind(d)===tab)&&(!group||group===d.group)&&(!q||[d.type,d.name,d.code,d.family,...d.names,...d.exercises].join(' ').toLowerCase().includes(q))&&(!f||(f==='unreviewed'?!decisions[d.code]?.choice:decisions[d.code]?.choice===f)));
+$('count').textContent=list.length+' types shown';
+$('grid').innerHTML=list.map(d=>{let v=decisions[d.code]||{};return '<article class="card">'+(d.photo?'<a href="'+esc(d.photo)+'" target="_blank" rel="noopener"><img class="photo" src="'+esc(d.photo)+'" alt="'+esc(d.type)+'" loading="lazy"></a>':'<a class="placeholder" href="'+esc(d.url)+'" target="_blank" rel="noopener">View equipment reference ↗</a>')+'<h3>'+esc(d.type)+'</h3><div class="meta">'+esc(d.family+' · '+d.code)+'</div>'+(d.screen?'<small class="flag">Display visible in reference</small>':'')+(kind(d)==='Cardio'?'<p class="modes">'+esc(d.names.join(' · '))+'</p>':'')+'<details><summary>Movements and design notes</summary>'+(kind(d)!=='Cardio'?'<p>'+esc(d.names.join(' · '))+'</p>':'')+'<p>'+esc(d.note)+'</p><a href="'+esc(d.url)+'" target="_blank" rel="noopener">Source ↗</a></details><div class="end"><select aria-label="Decision for '+esc(d.type)+'" data-code="'+esc(d.code)+'">'+options.map(o=>'<option value="'+esc(o)+'"'+((v.choice||'')===o?' selected':'')+'>'+esc(o||'Choose decision…')+'</option>').join('')+'</select><input aria-label="Notes for '+esc(d.type)+'" data-note="'+esc(d.code)+'" placeholder="Your notes" value="'+esc(v.note||'')+'"></div></article>'}).join('')||'<p>No matching types.</p>'}
+$('grid').addEventListener('change',e=>{let c=e.target.dataset.code;if(c){decisions[c]={...decisions[c],choice:e.target.value};store();if($('filter').value)draw()}});
+$('grid').addEventListener('input',e=>{let c=e.target.dataset.note;if(c){decisions[c]={...decisions[c],note:e.target.value};store()}});
+for(let id of ['q','group','filter'])$(id).oninput=draw;
+function summary(){let lines=['Gym Tracker machine types'];for(let choice of options.slice(1)){lines.push('',choice.toUpperCase());for(let d of db.filter(x=>decisions[x.code]?.choice===choice))lines.push(d.code+' | '+d.type+(decisions[d.code].note?' | '+decisions[d.code].note:''))};let todo=db.filter(d=>!decisions[d.code]?.choice);lines.push('','UNREVIEWED ('+todo.length+')',...todo.map(d=>d.code+' | '+d.type));$('out').value=lines.join('\n')}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('message').textContent='Copied'}catch{$('out').select();$('message').textContent='Text selected. Press Ctrl+C.'}};
+$('save').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([$('out').value],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='GymTracker-Machine-Type-Decisions.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+$('data').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='GymTracker-Machine-Types.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+setGroups();draw();summary();
+</script></body></html>

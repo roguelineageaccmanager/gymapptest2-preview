@@ -100,7 +100,7 @@ export function setupArtwork(kind, key, attachment, { detail = false, closeup = 
   const id = guide ? guide.mediaKey : key;
   const showAttachmentOnly = kind === 'exercise' && attachment && !attachmentsFor?.(id).includes(attachment);
   const art = showAttachmentOnly ? getGuideMedia?.('attachment', attachment) : getGuideMedia?.(kind, id, attachment, grip);
-  const src = sourceUrl((closeup && art?.closeup) || (detail && art?.images?.[0]) || art?.thumbnail);
+  const src = sourceUrl((closeup && art?.closeup) || (detail && !art?.representative && art?.images?.[0]) || art?.thumbnail);
   const hands = closeup && art?.closeup && positionTitle(key) === 'Grip';
   return html`<span class="setup-art${hands ? ' setup-hand-detail' : ''}" data-key="art-${kind}-${id}-${attachment || 'standard'}-${grip || 'default'}" aria-hidden="true">${icons.dumbbell}${src
     ? html`<img data-setup-art${localGuideSource(src)} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
@@ -124,6 +124,7 @@ function mediaFor(guide,attachment,grip) {
     const alt = item?.alt || supply.alt;
     return src ? [{ src, alt:typeof alt === 'string' ? alt : '' }] : [];
   });
+  if (supply.representative) return {images:pictures([supply.thumbnail]), equipmentOnly:true, video:''};
   const supplied = pictures(supply.images);
   const images = supplied.length ? supplied : pictures(guideCatalogueImages(guide.id));
   return { images, setup:supply.setup, video:sourceUrl(supply.video,true) };
@@ -261,7 +262,7 @@ function mediaOverview(media, name) {
       <p class="exercise-guide-media-error" hidden>Video unavailable</p>
     </div>` : ''}
     ${media.images.length ? html`<div class="exercise-guide-images">${media.images.length === 2 ? html`<span class="guide-direction" aria-hidden="true">${icons.chevron}</span>` : ''}${media.images.map((image,index) => {
-      const label = media.setup ? (index ? 'Position' : 'Setup') : positionLabel(index,media.images.length);
+      const label = media.equipmentOnly ? 'Equipment example' : media.setup ? (index ? 'Position' : 'Setup') : positionLabel(index,media.images.length);
       return html`<button type="button" class="btn exercise-guide-photo" data-guide-photo="${index}" data-guide-frame
         aria-label="Enlarge ${label.toLowerCase()} for ${name}">
         ${exercisePhoto(image, name + ' · ' + label)}<span class="exercise-guide-caption">${media.setup ? label : media.images.length === 2 ? (index ? 'Finish' : 'Start') : label}</span>

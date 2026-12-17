@@ -1,5 +1,4 @@
-import { icons } from './icons.js';
-import { html, render } from '../core/dom.js';
+import { html } from '../core/dom.js';
 import { BODY_GEOMETRY } from './body-geometry.js';
 import { bodyGroups, halfBody, musclePaths } from './body-map.js';
 import { BODY_REGION_GROUPS, liftBodyRegion } from '../domain/body-regions.js';
@@ -44,6 +43,22 @@ const cues = {
   feetLow:'Lower feet can allow more knee bend. Keep heels down.',
 };
 
+function recommendations(name,hardware,positions) {
+  const prefer = (choices, ...ids) => ids.find(id => choices.includes(id)) || choices[0];
+  const startingPosition = prefer(positions, 'feetStandard', /dip/i.test(name) && guideCatalogEntry(name)?.cat === 'chest' ? 'wide' : 'closeNeutral', 'neutral', 'overhand');
+  const startingKit = /seated cable row/i.test(name) ? prefer(hardware,'neutralhandle')
+    : /lat pulldown/i.test(name) ? prefer(hardware,'latbar')
+    : /face pull|triceps pushdown/i.test(name) ? prefer(hardware,'rope') : hardware[0];
+  return {startingPosition,startingKit};
+}
+
+export function suggestedSetup({name,unilateral,attachment,grip}, available) {
+  const hardware = available ?? setupAttachments(name,unilateral).filter(id => id !== 'none');
+  const kit = hardware.includes(attachment) ? attachment : recommendations(name,hardware,[]).startingKit;
+  const positions = setupPositions(name,kit,unilateral);
+  return {attachment:kit, grip:positions.includes(grip) ? grip : recommendations(name,hardware,positions).startingPosition};
+}
+
 // Relative emphasis only. A change of wrist orientation alone need not change the map.
 export function setupFocus({name, attachment, grip, unilateral}, available, hardwareOnly = false) {
   const entry = guideCatalogEntry(name);
@@ -53,11 +68,7 @@ export function setupFocus({name, attachment, grip, unilateral}, available, hard
   const positions = hardwareOnly ? [] : setupPositions(name,kit,unilateral);
   if (!hardware.length && !positions.length) return null;
   const position = positions.includes(grip) ? grip : undefined;
-  const prefer = (choices, ...ids) => ids.find(id => choices.includes(id)) || choices[0];
-  const startingPosition = prefer(positions, 'feetStandard', /dip/i.test(name) && entry.cat === 'chest' ? 'wide' : 'closeNeutral', 'neutral', 'overhand');
-  const startingKit = /seated cable row/i.test(name) ? prefer(hardware,'neutralhandle')
-    : /lat pulldown/i.test(name) ? prefer(hardware,'latbar')
-    : /face pull|triceps pushdown/i.test(name) ? prefer(hardware,'rope') : hardware[0];
+  const {startingPosition,startingKit} = recommendations(name,hardware,positions);
   const pick = position || startingPosition || kit || startingKit;
   const suggested = !position && (positions.length > 0 || !kit);
   const title = positions.length ? gripLabel({name,grip:pick})
@@ -116,20 +127,11 @@ export function focusPanel(exercise, available, hardwareOnly) {
   const focus = setupFocus(exercise,available,hardwareOnly);
   if (!focus) return '';
   const names = groups => groups.map(id => labels.get(id)).join(' · ');
-  return html`<details class="setup-focus">
-    <summary><span aria-live="polite">${focus.suggested ? 'Suggested · ' + focus.title : 'Targets · ' + names(focus.main)}</span>${icons.chevron}</summary>
-    <div class="focus-content">
+  return html`<div class="setup-focus">
     ${focus.main.includes('other') ? '' : html`<div class="focus-map">${figure('front',focus)}${figure('back',focus)}</div>`}
-    <div><strong>${focus.title}</strong>
-      <span class="focus-main">Main · ${names(focus.main)}</span>
-      ${focus.assist.length ? html`<span class="focus-assist">Also · ${names(focus.assist)}</span>` : ''}
-      <div class="focus-cue">${focus.cue}</div>
-    </div></div></details>`;
-}
-
-// Keep the user's disclosure choice while replacing grip or attachment controls.
-export function renderSetup(container, markup) {
-  const expanded = container.querySelector('.setup-focus[open]');
-  render(container,markup);
-  if (expanded) container.querySelector('.setup-focus')?.setAttribute('open','');
+    <div class="focus-copy" aria-live="polite">
+      ${focus.suggested ? html`<strong>Suggested · ${focus.title}</strong>` : ''}
+      <span class="focus-main">${names(focus.main)}</span>
+      ${focus.assist.length ? html`<span class="focus-assist">${names(focus.assist)}</span>` : ''}
+    </div></div>`;
 }

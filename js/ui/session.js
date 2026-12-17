@@ -1,4 +1,4 @@
-import { focusPanel, renderSetup } from './setup-focus.js';
+import { focusPanel, suggestedSetup } from './setup-focus.js';
 import { plannedOn } from '../domain/workout-launch.js';
 import { warmupProfile, preferredWarmup } from '../domain/auto-warmup.js';
 import { baseLift, comparableRows, recordedSetup, setupKey, timerElapsed } from '../domain/set-setup.js';
@@ -512,7 +512,7 @@ function exerciseMeta(e, setup, target) {
   const recorded = recordedSetup(e);
   const kit = [setup, recorded.attachment !== 'none' ? attachmentLabel(e,recorded.attachment) : '',
     gripLabel({name:e.name,grip:recorded.grip})].filter(Boolean).join(' · ');
-  const reps = target ? (isSecondsTarget(target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
+  const reps = target ? (isSecondsTarget(e.target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
   return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}</p>`;
 }
 
@@ -1681,8 +1681,8 @@ export function initSession() {
     const setupFields = ({name,unilateral,attachment,grip}) => {
       const hardware = setupAttachments(name,unilateral).filter(key => key !== 'none');
       const positions = setupPositions(name,attachment,unilateral);
-      return html`${positions.length ? html`<div class="setup-preview" data-position-preview>${setupArtwork('exercise',name,attachment,{detail:true,grip})}</div>` : ''}
-        <div data-live-focus>${focusPanel({name,unilateral,attachment,grip},hardware)}</div>
+      return html`<div class="setup-overview">${positions.length || hardware.length ? html`<div class="setup-preview" data-position-preview>${setupArtwork('exercise',name,attachment,{detail:true,grip})}</div>` : ''}
+        <div data-live-focus>${focusPanel({name,unilateral,attachment,grip},hardware)}</div></div>
         ${hardware.length ? html`<fieldset><legend>Attachment</legend>${choices('attachment', attachmentTiles({name,unilateral,attachment},hardware).map(tile => [tile.value,html`${tile.badge}<b>${tile.label}</b>`,undefined,tile.wide]), attachment)}</fieldset>` : ''}
         ${positions.length ? html`<fieldset><legend>${positionTitle(name)}</legend>${choices('grip', positions.map(key => [key, html`${setupArtwork('exercise',name,attachment,{grip:key,closeup:true})}<b>${gripLabel({name,grip:key})}</b>`]), grip)}</fieldset>` : ''}`;
     };
@@ -1708,7 +1708,7 @@ export function initSession() {
         sheet.addEventListener('change', ({target}) => {
           if (target.name === 'grip') {
             const next = selectedSetup(sheet);
-            renderSetup(sheet.querySelector('[data-live-focus]'),focusPanel(next));
+            render(sheet.querySelector('[data-live-focus]'),focusPanel(next));
             render(sheet.querySelector('[data-position-preview]'),setupArtwork('exercise',next.name,next.attachment,{detail:true,grip:next.grip}));
           }
           if (['version','mode','attachment'].includes(target.name)) {
@@ -1721,7 +1721,8 @@ export function initSession() {
               if (mode) mode.hidden = !pair || pair.variants.length < 2;
             }
             if (!setupAttachments(next.name,next.unilateral).includes(next.attachment)) next.attachment = undefined;
-            renderSetup(sheet.querySelector('[data-this-version]'),setupFields(next));
+            Object.assign(next,suggestedSetup(next));
+            render(sheet.querySelector('[data-this-version]'),setupFields(next));
           }
           validate();
         });

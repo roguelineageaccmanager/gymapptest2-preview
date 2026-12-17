@@ -778,15 +778,16 @@ test('single-arm pulldown preview follows its attachment and keeps straps separa
   await page.locator('[data-empty]').click();
   await page.locator('#quickExerciseSearch').fill('Lat Pulldown');
   await page.locator('[data-quick-pick]').first().click();
-  await page.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
+
   const setup = page.locator('.exercise-setup-sheet');
   let releaseImage;
   const imageReady = new Promise(resolve => { releaseImage = resolve; });
   await page.route('**/pulldown-one--handle-1.webp', async route => { await imageReady; await route.continue(); });
+  await page.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
   const image = setup.locator('[data-setup-picture] img');
   const artwork = setup.locator('[data-setup-picture] canvas');
   try {
-    await setup.getByRole('radio',{name:'D-handle / Soft handle',exact:true}).check();
+    await expect(setup.getByRole('radio',{name:'D-handle / Soft handle',exact:true})).toBeChecked();
     await expect(image).toHaveAttribute('src', /pulldown-one--handle-1\.webp/);
     await expect(image).toHaveCSS('opacity','0');
     await expect(artwork).toHaveCount(0);
@@ -888,7 +889,8 @@ test('two-arm pulldown keeps its selected bar and hides grip for fixed handles',
   await page.getByRole('button',{name:/^Lat Pulldown.*Both arms/i}).click();
   const setup = page.locator('.exercise-setup-sheet');
   const artwork = setup.locator('[data-setup-picture] canvas');
-  await setup.locator('[value=latbar]').check();
+  await expect(setup.locator('[value=latbar]')).toBeChecked();
+  await expect(setup.locator('[value=overhand]')).toBeChecked();
   await setup.locator('[value=underhand]').check();
   await expect(setup.locator('[value=latbar]')).toBeChecked();
   await setup.getByRole('button',{name:'More attachments'}).click();
@@ -898,7 +900,7 @@ test('two-arm pulldown keeps its selected bar and hides grip for fixed handles',
   await expect(setup.locator('[name=setup-grip]')).toHaveCount(0);
   await setup.locator('[value=latbar]').check();
   await expect(setup.locator('[name=setup-grip][value=default]')).toHaveCount(0);
-  await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeDisabled();
+  await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeEnabled();
   await setup.locator('[value=overhand]').check();
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   await page.locator('[data-session-setup]').first().click();
@@ -906,8 +908,8 @@ test('two-arm pulldown keeps its selected bar and hides grip for fixed handles',
   await change.locator('[name=mode][value=single]').check();
   await expect(change.locator('[name=grip]')).toHaveCount(0);
   await expect(change.locator('[name=attachment][value=latbar]')).toHaveCount(0);
-  await expect(change.getByRole('button',{name:'Apply'})).toBeDisabled();
-  await change.locator('[name=attachment][value=handle]').check();
+  await expect(change.getByRole('button',{name:'Apply'})).toBeEnabled();
+  await expect(change.locator('[name=attachment][value=handle]')).toBeChecked();
   await change.getByRole('button',{name:'Apply'}).click();
   await expect(page.locator('#session [data-exercise-guide] img').first()).toHaveAttribute('src', /pulldown-one--handle-t\.webp/);
 });
@@ -921,14 +923,13 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   const setup = page.locator('.exercise-setup-sheet');
   await setup.locator('[data-setup-version]').filter({hasText:'Both arms'}).first().click();
   await expect(setup.locator('legend',{hasText:'Grip'})).toHaveCount(1);
-  await expect(setup.locator('[name=setup-grip]:checked')).toHaveCount(0);
-  await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeDisabled();
+  await expect(setup.locator('[name=setup-grip]:checked')).toHaveValue('close');
+  await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeEnabled();
   await setup.getByRole('radio',{name:'Close',exact:true}).check();
   await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeEnabled();
   await expect(setup.locator('[name=setup-attachment]')).toHaveCount(0);
   const focus = setup.locator('.setup-focus');
-  await expect(focus.locator('.focus-map')).toBeHidden();
-  await focus.locator('summary').click();
+  await expect(focus.locator('summary')).toHaveCount(0);
   await expect(focus.locator('.focus-map svg')).toHaveCount(2);
   await expect(focus.locator('.focus-map')).toBeVisible();
   await expect(focus.locator('span.focus-main')).toContainText('Lats');
@@ -955,7 +956,7 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   const change = page.locator('.setup-sheet');
   await expect(change.locator('[name=grip][value=close]')).toBeChecked();
   await change.locator('[name=grip][value=wide]').check();
-  await change.locator('.setup-focus summary').click();
+  await expect(change.locator('.focus-map')).toBeVisible();
   await expect(change.locator('.setup-focus span.focus-main')).toContainText('Mid-back');
   await change.getByRole('button',{name:'Apply'}).click();
   await expect(sets.first().locator('.d')).toBeChecked();
@@ -972,7 +973,7 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   expect(result).toEqual([[50],[35]]);
 });
 
-test('shoulder press requires grip in quick add and after a machine swap',async ({page})=>{
+test('shoulder press preselects grip in quick add and after a machine swap',async ({page})=>{
   await page.setViewportSize({width:320,height:710});
   await enter(page);
   await page.locator('[data-empty]').click();
@@ -983,20 +984,21 @@ test('shoulder press requires grip in quick add and after a machine swap',async 
   await expect(setup).toBeVisible();
   if (await version.count()) await version.first().click();
   const confirm = setup.getByRole('button',{name:'Confirm exercise'});
-  await expect(confirm).toBeDisabled();
-  await setup.getByRole('radio',{name:'Neutral',exact:true}).check();
+  await expect(confirm).toBeEnabled();
+  await expect(setup.getByRole('radio',{name:'Neutral',exact:true})).toBeChecked();
   await confirm.click();
   await page.locator('[data-session-setup]').first().click();
   const change = page.locator('.setup-sheet');
   await change.locator('[name=version][value="Plate-Loaded Shoulder Press"]').check();
   const apply = change.getByRole('button',{name:'Apply'});
-  await expect(apply).toBeDisabled();
+  await expect(apply).toBeEnabled();
+  await expect(change.locator('[name=grip][value=neutral]')).toBeChecked();
   await change.locator('[name=grip][value=overhand]').check();
   await apply.click();
   await expect(page.locator('#session .ex-meta').first()).toContainText('Overhand');
 });
 
-test('Plan keeps a chest press out of the routine until a grip is selected',async ({page})=>{
+test('Plan keeps a chest press out of the routine until the suggested or edited grip is confirmed',async ({page})=>{
   await enter(page);
   await page.evaluate(async () => {
     const {state,savePlan}=await import('/js/state.js');
@@ -1011,8 +1013,8 @@ test('Plan keeps a chest press out of the routine until a grip is selected',asyn
   const sheet = page.locator('.exercise-setup-sheet');
   await sheet.locator('[data-setup-version]').filter({hasText:'Both arms'}).first().click();
   const confirm = sheet.getByRole('button',{name:'Confirm exercise'});
-  await expect(confirm).toBeDisabled();
-  await expect(sheet.locator('[name=setup-grip]:checked')).toHaveCount(0);
+  await expect(confirm).toBeEnabled();
+  await expect(sheet.locator('[name=setup-grip]:checked')).toHaveValue('neutral');
   expect(await workout()).toHaveLength(1);
   await sheet.getByRole('radio',{name:'Overhand',exact:true}).check();
   await confirm.click();
@@ -1149,11 +1151,12 @@ test('catalog grip and foot placement check at 320px',async({page})=>{
       const radios=[...el.querySelectorAll('[name=setup-grip]')];
       const confirm=el.querySelector('[data-sheet-action="1"]');
       const problems=[];
-      if(!confirm.disabled || radios.some(r=>r.checked))problems.push('initial selection');
+      if(confirm.disabled || radios.filter(r=>r.checked).length!==1)problems.push('initial selection');
       if(JSON.stringify(ids)!==JSON.stringify(radios.map(x=>x.value)))problems.push(radios.map(x=>x.value));
       const buttons=radios.map(r=>r.closest('label').getBoundingClientRect());
       if(buttons.some(b=>b.height<44 || b.left<0 || b.right>window.innerWidth))problems.push('touch target');
       if(buttons.length>=4 && buttons.slice(0,4).some(b=>b.top!==buttons[0].top))problems.push('four-column grid');
+      if(ids.includes('feetStandard') && buttons.some(b=>b.top!==buttons[0].top || b.width<44))problems.push('foot grid');
       for(const r of radios) {
         r.click();
         const preview=el.querySelector('[data-setup-picture] img');
@@ -1177,4 +1180,25 @@ test('catalog grip and foot placement check at 320px',async({page})=>{
     await expect(sheet).toHaveCount(0);
   }
   expect(errors).toEqual([]);
+});
+
+test('treadmill modes open before setup and save a timed activity at phone width', async ({page})=>{
+  await page.setViewportSize({width:320,height:710});
+  await enter(page);
+  await page.locator('[data-empty]').click();
+  await page.locator('#quickExerciseSearch').fill('treadmill');
+  await page.locator('[data-quick-pick]').first().click();
+  const setup=page.locator('.exercise-setup-sheet');
+  await expect(setup.locator('[data-setup-version]')).toHaveCount(19);
+  await expect(setup.locator('[data-sheet-action="1"]')).toBeHidden();
+  await setup.locator('[data-setup-version]').filter({hasText:'Curved Treadmill Sled Push'}).click();
+  await expect(setup.locator('[name=setup-grip],[name=setup-attachment]')).toHaveCount(0);
+  await expect(setup.locator('[data-setup-picture] img')).toHaveAttribute('src',/curved-treadmill/);
+  expect(await setup.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+  await setup.getByRole('button',{name:'Confirm exercise'}).click();
+  const card=page.locator('#session .ex-card').first();
+  await expect(card).toContainText('Curved Treadmill Sled Push');
+  await expect(card.locator('.ex-meta')).toHaveText('0:30');
+  await expect(card.locator('.hold-clock').first()).toHaveAttribute('data-goal','30');
+  await expect(card.locator('input.r').first()).toHaveAttribute('placeholder','sec');
 });

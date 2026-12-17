@@ -1,4 +1,4 @@
-import { focusPanel, renderSetup } from './setup-focus.js';
+import { focusPanel, suggestedSetup } from './setup-focus.js';
 import { state } from '../state.js';
 import { icons } from './icons.js';
 import { gripLabel, attachmentLabel, attachmentArms, attachmentFor, attachmentOptions, gripFor, setupAttachments, setupPositions, positionTitle, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
@@ -7,7 +7,7 @@ import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-
 import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
 import { defaultTarget, isTimedCardioExercise } from '../domain/measurement.js';
 import { DEFAULT_REST, DEFAULT_SETS } from '../domain/plan.js';
-import { CATALOG, catalogueRegionLabels } from '../domain/catalog.js';
+import { CATALOG, catalogueRegionLabels, usesWeightStack } from '../domain/catalog.js';
 import { POPULAR_EXERCISES } from '../domain/exercise-aliases.js';
 import { html, on, render } from '../core/dom.js';
 import { chooseOption } from './choice.js';
@@ -112,10 +112,26 @@ export function libraryMatches(query, group, equipment, allowed) {
   return query.trim() ? hits : hits.sort((a, b) => a.displayName.localeCompare(b.displayName));
 }
 
+function stationLabel(entry, movement) {
+  const {name, equipment} = entry;
+  if (isTimedCardioExercise(name)) {
+    if (/sled push|parachute/i.test(name)) return 'Resistance mode';
+    if (/curved treadmill/i.test(name)) return 'Curved belt';
+    if (/manual treadmill/i.test(name)) return 'Flat manual belt';
+    if (/treadmill/i.test(name)) return 'Motorized';
+    return 'Timed';
+  }
+  if (equipment === 'plate-loaded machine') return 'Plate loaded';
+  if (usesWeightStack(entry)) return 'Stack';
+  return equipmentLabel(equipment, movement);
+}
+
 export function libraryRowDetail(item) {
   const versions = movementVersions(item.movement);
-  const gear = versions.length <= 1 || item.exact ? equipmentLabel(item.equipment, item.movement)
-    : equipmentOptions(item.movement).length > 1 ? equipmentOptions(item.movement).length + ' equipment types'
+  const gear = versions.length === 1 && / · (Stack|Plate Loaded)$/.test(item.displayName) ? ''
+    : versions.length <= 1 || item.exact ? stationLabel(item, item.movement)
+    : item.movement.id === 'treadmill' ? versions.length + ' modes'
+      : equipmentOptions(item.movement).length > 1 ? equipmentOptions(item.movement).length + ' equipment types'
       : equipmentLabel(item.equipment, item.movement) + ' · ' + versions.length + ' versions';
   return [catalogueRegionLabels(item).join(' / '), gear, item.attachment && attachmentLabel(item), gripLabel(item)].filter(Boolean).join(' · ');
 }
@@ -135,7 +151,7 @@ export async function chooseLibraryExercise(trigger, item, allowed = canAddExerc
   let entry = choices.find(e => e.name === item.name) || choices[0];
   if (choices.length > 1) {
     const name = await chooseOption({trigger, title: item.movement.name, selected: entry.name, onPreview:previewVersion, options: choices.map(version => ({
-      value: version.name, label: exerciseDisplayName(version.name), description: equipmentLabel(version.equipment, item.movement),
+      value: version.name, label: exerciseDisplayName(version.name).replace(/ · (Stack|Plate Loaded)$/,''), description: stationLabel(version, item.movement),
     }))});
     if (!name || !trigger.isConnected) return null;
     entry = choices.find(version => version.name === name);
@@ -178,8 +194,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     const draft = drafts.get(version.name);
     if (draft) { ({attachment, grip, straps} = draft); return; }
     const defaults = defaultExerciseSetup({...version, attachment:startingAttachment || version.attachment});
-    attachment = handleOptions().includes(defaults.attachment) ? defaults.attachment : '';
-    grip = '';
+    ({attachment,grip} = suggestedSetup({...defaults,name:gripName()},handleOptions()));
     straps = defaults.attachment === 'liftingstraps' || defaults.straps === true;
   }
   select(entry, item.attachment);
@@ -188,7 +203,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
   const versionBody = () => html`<div class="setup-variants" aria-label="Exercise variants">${versions.map((value, i) => {
     const family = exerciseFamily(value.name);
     return html`<button type="button" class="setup-variant" data-setup-version="${i}">${preview(value)}
-      <span><b>${exerciseDisplayName(value.name)}</b><small>${[equipmentLabel(value.equipment), family && sideLabel(value, family)].filter(Boolean).join(' · ')}</small></span>${icons.chevron}</button>`;
+      <span><b>${exerciseDisplayName(value.name).replace(/ · (Stack|Plate Loaded)$/,'')}</b><small>${[stationLabel(value), family && sideLabel(value, family)].filter(Boolean).join(' · ')}</small></span>${icons.chevron}</button>`;
   })}</div>`;
   const focus = () => focusPanel({name:gripName(),attachment,grip,unilateral:entry.unilateral}, handleOptions());
   function setupBody() {
@@ -207,11 +222,11 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       while (columns + (selected.wide ? 2 : 1) > 4) columns -= visible.pop().wide ? 2 : 1;
       visible.push(selected);
     }
-    return html`<div class="setup-preview" data-setup-picture>${preview(entry, attachment, true)}</div><div data-live-focus>${focus()}</div>
-    ${handles.length ? html`<fieldset class="setup-attachments"><legend>Attachment</legend><div class="setup-attachment-grid">
+    return html`<div class="setup-overview"><div class="setup-preview" data-setup-picture>${preview(entry, attachment, true)}</div><div data-live-focus>${focus()}</div></div>
+    ${handles.length ? html`<fieldset class="setup-attachments"><legend>Attachment${tiles.reduce((sum,tile)=>sum+(tile.wide ? 2 : 1),0) > 4 ? html`<button type="button" class="link-btn setup-more" data-setup-more aria-label="${expandedAttachments ? 'Show fewer attachments' : 'More attachments'}" aria-expanded="${expandedAttachments}">${expandedAttachments ? 'Less' : 'More'}</button>` : ''}</legend><div class="setup-attachment-grid">
       ${visible.map(tile => html`<label class="setup-attachment${tile.wide ? ' setup-wide' : ''}"><input type="radio" name="setup-attachment" value="${tile.value}" ${tile.value === attachment ? 'checked' : ''}>
         ${tile.badge}<span>${tile.label}</span></label>`)}</div>
-      ${tiles.reduce((sum,tile)=>sum+(tile.wide ? 2 : 1),0) > 4 ? html`<button type="button" class="link-btn setup-more" data-setup-more aria-expanded="${expandedAttachments}">${expandedAttachments ? 'Show fewer attachments' : 'More attachments'}</button>` : ''}</fieldset>` : ''}
+      </fieldset>` : ''}
     ${grips().length ? html`<fieldset class="setup-attachments"><legend>${positionTitle(gripName())}</legend>
       <div class="setup-attachment-grid">${grips().map(id => html`<label class="setup-attachment">
         <input type="radio" name="setup-grip" value="${id}" ${id === grip ? 'checked' : ''}>
@@ -225,7 +240,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
   const incomplete = () => (grips().length > 0 && !grips().includes(grip)) || needsSetup({...defaultExerciseSetup(picked()), grip});
   trigger.focus({preventScroll:true});
   return openSheet({
-    title:settingUp ? exerciseDisplayName(gripName()) : 'Choose a variant',
+    title:settingUp ? exerciseDisplayName(gripName()) : item.movement.id === 'treadmill' ? 'Treadmill' : 'Choose a variant',
     className:'exercise-setup-sheet', settleHistory:true,
     body:html`<div data-setup-content>${settingUp ? setupBody() : versionBody()}</div>`,
     actions:[{label:versions.length > 1 ? 'Back' : 'Cancel', tone:'ghost', onClick(close, sheet) {
@@ -246,7 +261,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
         back.textContent = settingUp && versions.length > 1 ? 'Back' : 'Cancel';
       }
       function paint() {
-        title.textContent = settingUp ? exerciseDisplayName(gripName()) : 'Choose a variant';
+        title.textContent = settingUp ? exerciseDisplayName(gripName()) : item.movement.id === 'treadmill' ? 'Treadmill' : 'Choose a variant';
         render(content, settingUp ? setupBody() : versionBody());
         actions();
         sheet.querySelector('.sheet-body').scrollTop = 0;
@@ -266,20 +281,20 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       });
       on(content, 'click', '[data-setup-more]', () => {
         expandedAttachments = !expandedAttachments;
-        renderSetup(content, setupBody());
+        render(content, setupBody());
         content.querySelector('[data-setup-more]')?.focus({preventScroll:true});
       });
       on(content, 'change', '[name="setup-attachment"]', (_, input) => {
         attachment = input.value;
-        if (!grips().includes(grip)) grip = '';
-        renderSetup(content, setupBody());
+        ({grip} = suggestedSetup({name:gripName(),unilateral:entry.unilateral,attachment,grip},handleOptions()));
+        render(content, setupBody());
         actions();
       });
       on(content, 'change', '[name="setup-grip"]', (_, input) => {
         grip = input.value;
         actions();
         render(content.querySelector('[data-setup-picture]'), preview(entry, attachment, true));
-        renderSetup(content.querySelector('[data-live-focus]'),focus());
+        render(content.querySelector('[data-live-focus]'),focus());
       });
       on(content, 'change', '[name="setup-straps"]', (_, input) => { straps = input.checked; });
     },
@@ -399,7 +414,7 @@ async function chooseSides(trigger, entry, preferred, allowed) {
  const knownFamily=exerciseFamily(entry.name),family=knownFamily?{...knownFamily,variants:knownFamily.variants.filter(allowed)}:null;
  if(knownFamily?.name==='Cable Curl')return family.variants.find(v=>v.name==='Cable Curl') || entry;
  if(knownFamily?.variants.length>1){
-  const selected=await chooseOption({trigger,title:family.name,subtitle:equipmentLabel(entry.equipment),onPreview:previewVersion,selected:family.variants.find(v=>v.name===preferred.name)?.name||entry.name,options:family.variants.map(v=>({value:v.name,label:sideLabel(v,family),description:v.unilateral&&['machine','plate-loaded machine'].includes(v.equipment)?(family.limb==='leg'?'Machine must support single-leg use':'Independent arms required'):''}))});
+  const selected=await chooseOption({trigger,title:family.name,subtitle:stationLabel(entry),onPreview:previewVersion,selected:family.variants.find(v=>v.name===preferred.name)?.name||entry.name,options:family.variants.map(v=>({value:v.name,label:sideLabel(v,family),description:v.unilateral&&['machine','plate-loaded machine'].includes(v.equipment)?(family.limb==='leg'?'Machine must support single-leg use':'Independent arms required'):''}))});
   if(!selected)return null;
   entry=family.variants.find(v=>v.name===selected);
  }else if(family?.variants.length===1)entry=family.variants[0];

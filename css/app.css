@@ -5139,10 +5139,11 @@ html:root .schedule-type-sheet .choice-option[aria-selected="false"] {
   }
 }
 .exercise-setup-sheet .sheet-body { padding-top: 2px; }
+.exercise-setup-sheet .sheet-actions .btn[hidden] { display:none; }
 .setup-variants { display: grid; gap: 6px; }
 .setup-variant {
   display: grid;
-  grid-template-columns: 82px minmax(0, 1fr) 16px;
+  grid-template-columns: clamp(50px, 15vw, 62px) minmax(0, 1fr) 16px;
   align-items: center;
   gap: 10px;
   padding: 4px 8px 4px 3px;
@@ -5281,21 +5282,20 @@ html:root body .app-section-tabs > button[role=tab] .dot-badge { position: absol
 html:root body .app-section-tabs > button[role=tab] { position: relative; }
 
 /* Setup guidance shares the Stats silhouette but has no rank controls. */
-.setup-focus { margin:2px 0 6px; }
-.setup-focus > summary {
-  display:flex; align-items:center; justify-content:center; gap:5px; list-style:none;
-  min-height:44px; cursor:pointer; color:var(--accent); font-size:13px; font-weight:600;
-}
-.setup-focus > summary::-webkit-details-marker { display:none; }
-.setup-focus > summary svg { width:15px; height:15px; flex:none; transform:rotate(90deg); }
-.setup-focus[open] > summary svg { transform:rotate(-90deg); }
-.focus-content {
-  display:flex; align-items:center; gap:12px; margin:0 0 12px; padding:10px;
-  background:color-mix(in srgb,var(--accent) 6%,transparent); border-radius:16px;
-  font-size:12px; line-height:1.35; overflow-wrap:anywhere; text-align:left;
-}
-.setup-focus strong { display:block; font-size:13px; margin-bottom:4px; }
-.focus-map { display:flex; flex:0 0 clamp(80px,25vw,110px); }
+.setup-focus { display:flex; align-items:center; gap:12px; margin-block:8px; }
+.focus-map { display:flex; width:clamp(94px,27vw,112px); flex:none; }
+.focus-copy { font-size:12px; line-height:1.4; overflow-wrap:anywhere; text-align:left; }
+.focus-copy strong { display:block; margin-bottom:4px; }
+.setup-overview { display:grid; grid-template-columns:1fr 1fr; align-items:center; justify-items:center; margin-bottom:10px; }
+.setup-overview .setup-preview { margin:0; }
+.setup-overview .setup-preview .setup-art { width:clamp(110px,30vw,124px); }
+.setup-overview [data-live-focus], .setup-overview .setup-focus { display:contents; }
+.setup-overview:not(:has(.focus-map)) .setup-preview { grid-column:1/-1; }
+.setup-overview .focus-map { width:clamp(108px,30vw,124px); }
+.setup-overview .focus-copy { grid-column:1/-1; text-align:center; margin-top:5px; }
+.setup-overview .focus-copy span { display:inline-block; margin-inline:5px; }
+.focus-main { font-weight:700; }
+.focus-assist { color:var(--muted); }
 .focus-map svg { width:50%; height:auto; fill:color-mix(in srgb,currentColor 10%,transparent); }
 .setup-focus .focus-main { --target:var(--accent); }
 .setup-focus .focus-assist { --target:color-mix(in srgb,var(--accent) 48%,transparent); }
@@ -5303,4 +5303,33 @@ html:root body .app-section-tabs > button[role=tab] { position: relative; }
 .focus-map g:is(.focus-main,.focus-assist) { opacity:1; }
 .setup-focus span { display:block; }
 .setup-focus span::before { content:""; display:inline-block; background:var(--target); width:8px; height:8px; margin-right:5px; border-radius:50%; }
-.focus-cue { margin-top:4px; color:var(--muted); }
+
+.setup-attachment-grid:has([value="feetStandard"]) {
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1.1fr) repeat(3,minmax(0,1fr));
+  gap:4px;
+}
+.setup-attachment-grid:has([value="feetStandard"]) .setup-attachment {
+  grid-template-columns:minmax(0,1fr);
+  padding-inline:1px;
+}
+.setup-attachment-grid .setup-attachment:has([value^="feet"]) .setup-art {
+  width:min(100%,40px);
+  height:auto;
+}
+.setup-attachment-grid .setup-attachment:has(input:checked) {
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 15%,transparent);
+  box-shadow:inset 0 0 0 1px var(--accent);
+  font-weight:700;
+}
+
+.exercise-setup-sheet .sheet-actions:has([data-sheet-action="1"]:not([hidden])) {
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px;
+}
+.exercise-setup-sheet .sheet-actions .btn { padding-inline:12px; }
+.setup-attachments legend:has(.setup-more) {
+  display:flex; width:100%; align-items:center; justify-content:space-between; margin-block:0 2px;
+}
+.setup-attachments legend .setup-more { margin:0; min-width:48px; min-height:44px; }
+.setup-attachment-grid:has(> :nth-child(3):last-child):not(:has(.setup-wide)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.setup-attachment-grid:has(> :nth-child(2):last-child):not(:has(.setup-wide)) { grid-template-columns:repeat(2,minmax(0,1fr)); }

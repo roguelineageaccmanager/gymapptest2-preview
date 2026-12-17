@@ -1,6 +1,8 @@
 # Exercise artwork handoff
 
-The setup work is on `codex/setup-options` in the preview repository. Start the illustration branch from this branch. The current images are references and placeholders. This pass changed no WebP files.
+Start from the latest Preview main. Open the [live exercise briefs](https://roguelineageaccmanager.github.io/gymapptest2-preview/icon-briefs.html) and the [machine references](https://roguelineageaccmanager.github.io/gymapptest2-preview/machine-types.html). Produce only the three example studies requested on that page and wait for approval before any batch work. Use the export for current stored IDs, setup options, model codes and paths. Review [the position workflow](positions.md) before touching any shared assets. Keep the existing app assets intact during review.
+
+The CSVs below are an older snapshot from the setup branch. Current options and paths come from the live export. A reference marks a drawing candidate. It does not certify every possible grip, stance or compatible machine.
 
 ## Find the assets
 

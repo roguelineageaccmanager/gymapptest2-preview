@@ -106,3 +106,41 @@ test('classifying dumbbell rows does not multiply the weights of older sets',()=
     expect(workingRowVolume(withLoggingSides(prior),row)).toBe(200);
   }
 });
+
+test('short machine titles keep independent log IDs and match the original search terms',()=>{
+  for (const [name, title] of [
+    ['Abdominal Crunch Machine','Abdominal Machine Crunch'], ['Total Abdominal Machine','Total Abdominal'],
+    ['Machine Preacher Curls','Preacher Curls · Stack'], ['Seated Lumbar Extension Machine','Back Extensions'],
+    ['Plate-Loaded Decline Chest Press','Wide Chest Press · Plate Loaded'],
+  ]) {
+    expect(exerciseDisplayName(name)).toBe(title);
+    expect(searchExerciseGuide(title)[0]).toBe(exerciseId(name));
+    expect(searchExerciseGuide(name)).toContain(exerciseId(name));
+  }
+  expect(searchExerciseGuide('stack low row')).toContain('machine low row');
+  expect(searchExerciseGuide('stack')).not.toContain('treadmill run');
+  expect(searchExerciseGuide('M5800')[0]).toBe('cable rear delt fly');
+  expect(searchExerciseGuide('Lower Back Machine')[0]).toBe('seated lumbar extension machine');
+  expect(searchExerciseGuide('spin bike')[0]).toBe('indoor cycling');
+});
+
+test('each treadmill mode can be picked, logged by time and recalled separately',async()=>{
+  const {searchMovements, movementVersions} = await import('../../js/domain/movement-groups.js');
+  const modes = query => movementVersions(searchMovements(query)[0].movement).map(x=>x.name);
+  const names = modes('treadmill');
+  expect(new Set(names)).toEqual(new Set(CATALOG.filter(e=>/treadmill/i.test(e.name)).map(e=>e.name)));
+  expect(names).toHaveLength(19);
+  expect(searchExerciseGuide('cardio')).toEqual(expect.arrayContaining(names.map(exerciseId)));
+  expect(modes('curved treadmill')).toHaveLength(5);
+  expect(modes('incline treadmill')).toHaveLength(3);
+  expect(modes('manual treadmill')).toHaveLength(2);
+  for (const name of names) {
+    expect(modes(exerciseDisplayName(name)),name).toEqual([name]);
+    expect(measurement({name})).toBe('seconds');
+    expect(getExerciseGuide(name).steps.length).toBeGreaterThan(0);
+    expect(getGuideMedia('exercise',exerciseId(name)).thumbnail).toBeTruthy();
+  }
+  expect(defaultTarget('Treadmill Sprint')).toBe('30 s');
+  expect(defaultTarget('Walking, Treadmill')).toBe('600 s');
+  expect(modes('preacher curls')).toEqual(expect.arrayContaining(['Machine Preacher Curls','Plate-Loaded Preacher Curl','Preacher Curl']));
+});

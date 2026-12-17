@@ -265,7 +265,7 @@ export const EQUIPMENT_GUIDE = [
     'A station for indoor walking or running.',
     'Powered models can offer speed and incline. Manual models work differently.',
     'The machine uses pace, incline or a model-specific resistance setting.',
-    ['Treadmill Run', 'Incline Treadmill Walk', 'Curved Treadmill Run'], ['exercise-bike', 'rowing-ergometer'], [],
+    CATALOG.filter(entry=>/treadmill/i.test(entry.name)).map(entry=>entry.name), ['exercise-bike', 'rowing-ergometer'], [],
     'Log elapsed seconds for the timed entry. Use a set note for speed, incline or distance.'),
   equipment('exercise-bike', 'Exercise bike', 'other', 'bike',
     ['stationary bike', 'spin bike', 'air bike', 'assault bike', 'recumbent bike', 'fan bike'],
@@ -273,7 +273,7 @@ export const EQUIPMENT_GUIDE = [
     'A fixed cycling station. Air, spin and recumbent bikes are different versions.',
     'Seat height or distance and handlebar positions vary.',
     'A control may change resistance. On a fan bike, faster pedaling typically increases air resistance.',
-    ['Air Bike', 'Assault Bike', 'Recumbent Bike'], ['treadmill', 'rowing-ergometer'], [],
+    ['Cycling', 'Indoor Cycling', 'Air Bike', 'Assault Bike', 'Recumbent Bike'], ['treadmill', 'rowing-ergometer'], [],
     'Log elapsed seconds for the timed entry. Use a set note for distance, speed or resistance.'),
   equipment('rowing-ergometer', 'Rowing machine', 'other', 'rower',
     ['rower', 'rowing ergometer', 'rowing erg', 'indoor rower', 'cardio rower'],
@@ -403,7 +403,7 @@ export function getEquipmentExercises(record, options = attachmentOptions) {
     const name = canonicalExercises.get(id);
     if (!name || (record.kind === 'attachment' && !options(name).includes(record.id))) continue;
     items.push({ id, name: exerciseDisplayName(name) });
-    if (items.length === 6) break;
+    if (items.length === 6 && record.id !== 'treadmill') break;
   }
   return items;
 }

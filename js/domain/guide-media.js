@@ -8,6 +8,19 @@ import { setupPositions, GRIPS } from './attachments.js';
 const ROOT = new URL('../../assets/guide/', import.meta.url);
 const url = path => new URL(path, ROOT).href;
 
+// Representative poses until the new cardio modes have dedicated artwork.
+// Keep the mode's own guide, name, timer and history. Actual art always wins.
+const sharedCardioPoses = new Map([
+  ['incline treadmill jog','treadmill jog'], ['incline treadmill run','treadmill run'],
+  ['decline treadmill walk','walking, treadmill'], ['decline treadmill run','treadmill run'],
+  ['treadmill sprint','treadmill run'], ['treadmill intervals','treadmill jog'],
+  ['treadmill sled push','treadmill run'], ['treadmill parachute run','treadmill run'],
+  ['curved treadmill walk','curved treadmill run'], ['curved treadmill jog','curved treadmill run'],
+  ['curved treadmill sprint','curved treadmill run'], ['curved treadmill sled push','curved treadmill run'],
+  ['manual treadmill walk','walking, treadmill'], ['manual treadmill run','treadmill run'],
+  ['indoor cycling','cycling'],
+]);
+
 /**
  * @param {'exercise'|'equipment'|'attachment'} kind
  * @param {string} key exact key: exerciseId(name), an equipment key or an ATTACHMENTS id
@@ -26,6 +39,12 @@ export function getGuideMedia(kind, key, attachment, grip) {
     attachment=undefined;
   }
   const entry = (kind === 'exercise' && typeof attachment === 'string' && HELD_BY.get(key)?.get(attachment)) || MEDIA.get(kind)?.get(key);
+  if (!entry && kind === 'exercise' && sharedCardioPoses.has(key)) {
+    const sample = getGuideMedia(kind, sharedCardioPoses.get(key));
+    const machine = getGuideMedia('equipment', key === 'indoor cycling' ? 'spin-bike'
+      : key.startsWith('curved ') ? 'curved-treadmill' : 'treadmill');
+    return sample && {...sample, representative:true, thumbnail:machine.thumbnail, alt:machine.alt};
+  }
   if (!entry) return null;
   if (kind === 'exercise' && /^(?:single leg extension|(?:single leg )?(?:plate loaded )?leg extension|(?:narrow|wide) stance leg press)$/.test(key)) {
     const frame = suffix => url('positions/' + key.replaceAll(' ','-') + '-' + suffix + '.webp');
