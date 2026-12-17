@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { icons } from './icons.js';
-import { gripLabel, attachmentLabel, attachmentArms, attachmentFor, attachmentOptions, gripFor, setupAttachments, setupGrips, showGripArtwork, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
+import { gripLabel, attachmentLabel, attachmentArms, attachmentFor, attachmentOptions, gripFor, setupAttachments, setupPositions, positionTitle, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
 import { exerciseId, exerciseDisplayName, exerciseName } from '../domain/exercises.js';
 import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-families.js';
 import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
@@ -21,12 +21,11 @@ export const libraryEntry = name => entries.get(exerciseId(name));
 
 export function chooseGrip(trigger, exercise) {
   const {name, attachment, unilateral, grip} = exercise;
-  const iconsAvailable = showGripArtwork(name, attachment);
   return chooseOption({
-    trigger, title:'Grip', subtitle:exerciseDisplayName(name), selected:grip,
-    options:setupGrips(name,attachment,unilateral).map(value => ({
+    trigger, title:positionTitle(name), subtitle:exerciseDisplayName(name), selected:grip,
+    options:setupPositions(name,attachment,unilateral).map(value => ({
       value, label:gripLabel({name,grip:value}),
-      badge:iconsAvailable ? setupArtwork('exercise',name,attachment,{grip:value}) : undefined,
+      badge:setupArtwork('exercise',name,attachment,{grip:value, closeup:true}),
     })),
   });
 }
@@ -46,7 +45,7 @@ export function defaultExerciseSetup(entry) {
   const storedName = shortcut?.name || name;
   const attachment = attachmentFor(storedName, entry.attachment ?? shortcut?.attachment ?? entry.defaultAttachment);
   const selected = entry.grip ?? shortcut?.grip;
-  const grip = setupGrips(storedName, attachment, unilateral).includes(selected) ? gripFor(storedName, selected) : undefined;
+  const grip = setupPositions(storedName, attachment, unilateral).includes(selected) ? gripFor(storedName, selected) : undefined;
   return {
     name:storedName, cat, ...(attachment ? {attachment} : {}), ...(grip ? {grip} : {}),
     ...(typeof entry.straps === 'boolean' ? {straps:entry.straps} : {}), sets: unilateral ? defaultSets * 2 : defaultSets,
@@ -147,7 +146,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     const shortcut = setupShortcut(entry.name);
     return shortcut?.attachment ? shortcut.name : entry.name;
   };
-  const grips = () => setupGrips(gripName(), attachment, entry.unilateral);
+  const grips = () => setupPositions(gripName(), attachment, entry.unilateral);
   const allowsStraps = () => options().includes('liftingstraps');
   const drafts = new Map();
   let attachment, grip, straps, expandedAttachments = false, settingUp = versions.length === 1;
@@ -178,17 +177,17 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       ${visible.map(id => html`<label class="setup-attachment"><input type="radio" name="setup-attachment" value="${id}" ${id === attachment ? 'checked' : ''}>
         ${setupArtwork('attachment', id)}<span>${attachmentLabel({...entry,name:gripName()},id)}</span></label>`)}</div>
       ${handles.length > 3 ? html`<button type="button" class="link-btn setup-more" data-setup-more aria-expanded="${expandedAttachments}">${expandedAttachments ? 'Show fewer attachments' : 'More attachments'}</button>` : ''}</fieldset>` : ''}
-    ${grips().length ? html`<fieldset class="setup-attachments"><legend>Grip</legend>
+    ${grips().length ? html`<fieldset class="setup-attachments"><legend>${positionTitle(gripName())}</legend>
       <div class="setup-attachment-grid">${grips().map(id => html`<label class="setup-attachment">
         <input type="radio" name="setup-grip" value="${id}" ${id === grip ? 'checked' : ''}>
-        ${showGripArtwork(gripName(),attachment) ? setupArtwork('exercise',entry.name,attachment,{grip:id}) : ''}<span>${gripLabel({name:gripName(),grip:id})}</span></label>`)}</div></fieldset>` : ''}
+        ${setupArtwork('exercise',gripName(),attachment,{grip:id,closeup:true})}<span>${gripLabel({name:gripName(),grip:id})}</span></label>`)}</div></fieldset>` : ''}
     ${allowsStraps() ? html`<label class="toggle setup-straps"><input type="checkbox" name="setup-straps" ${straps ? 'checked' : ''}><span>Use lifting straps</span></label>` : ''}`;
   }
   const picked = () => ({...entry, ...(handleOptions().length ? {attachment} : {}),
     grip:grips().includes(grip) ? grip : undefined, ...(allowsStraps() ? {straps} : {})});
   // A named preset may supply a historical grip. Confirm only a button
   // actually selected in this draft, even when a shortcut supplies a default.
-  const incomplete = () => needsSetup({...defaultExerciseSetup(picked()), grip});
+  const incomplete = () => (grips().length > 0 && !grips().includes(grip)) || needsSetup({...defaultExerciseSetup(picked()), grip});
   trigger.focus({preventScroll:true});
   return openSheet({
     title:settingUp ? exerciseDisplayName(gripName()) : 'Choose a variant',

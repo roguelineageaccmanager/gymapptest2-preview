@@ -36,7 +36,7 @@ export function recordedSetup(exercise, row = {}) {
     ...(typeof straps === 'boolean' ? {straps} : {})};
 }
 export function setupText(setup) {
-  return [ATTACHMENTS[setup.attachment], setup.grip && setup.grip !== 'default' ? GRIPS[setup.grip] : '', setup.unilateral === undefined ? '' : setup.unilateral ? 'Single arm' : 'Both arms', setup.straps ? 'Lifting straps' : ''].filter(Boolean).join(' · ') || 'Setup unknown';
+  return [ATTACHMENTS[setup.attachment], setup.grip && setup.grip !== 'default' ? GRIPS[setup.grip] : '', setup.grip?.startsWith('feet') || setup.unilateral === undefined ? '' : setup.unilateral ? 'Single arm' : 'Both arms', setup.straps ? 'Lifting straps' : ''].filter(Boolean).join(' · ') || 'Setup unknown';
 }
 export const setupKey = setup => JSON.stringify([setup.attachment || '', setup.unilateral ?? null, setup.grip || '']);
 function comparisonSetup(exercise) {

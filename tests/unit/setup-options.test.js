@@ -4,10 +4,30 @@ import { comparableRows, recordedSetup } from '../../js/domain/set-setup.js';
 import { expect, test } from 'vitest';
 import { CATALOG } from '../../js/domain/catalog.js';
 import { exerciseId } from '../../js/domain/exercises.js';
-import { setupAttachments, setupGrips, attachmentFor, gripFor, needsGrip, needsSetup, GRIPS, attachmentArms, isMenuAttachment } from '../../js/domain/attachments.js';
+import { setupAttachments, setupGrips, setupPositions, positionTitle, attachmentFor, gripFor, needsGrip, needsSetup, GRIPS, attachmentArms, isMenuAttachment } from '../../js/domain/attachments.js';
 import { guideAttachments } from '../../js/domain/guide-media.js';
 import { isSelectableGuideExercise, getExerciseGuide } from '../../js/domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../../js/domain/exercise-guide-search.js';
+
+test('foot placements survive saving without mixing different leg press sets', () => {
+  for (const name of ['Leg Press','Linear Leg Press','Plate-Loaded Leg Press']) {
+    const options = setupPositions(name);
+    expect(options).toEqual(['feetStandard','feetNarrow','feetWide','feetHigh','feetLow']);
+    expect(positionTitle(name)).toBe('Foot placement');
+    expect(setupPositions(name,undefined,true)).toEqual([]);
+    expect(needsSetup({name})).toBe(false);
+    const sets = options.map((grip,i)=>({w:80+i,r:8,done:true,setup:{grip,attachment:'',unilateral:false}}));
+    const logs = sanitizeLogs({'2026-01-02':[{day:'Legs',exercises:[{name,sets}]}]});
+    for (const [i,grip] of options.entries()) {
+      const saved = sanitizeExercise({name,sets:3,grip});
+      expect(saved.grip).toBe(grip);
+      expect(comparableRows(logs,saved).map(row=>row.w)).toEqual([String(80+i)]);
+    }
+  }
+  for (const name of ['Leg Extension','Single-Leg Press','Leg Press Calf Raise','Wide-Stance Leg Press']) {
+    expect(setupPositions(name)).toEqual([]);
+  }
+});
 
 test('every suggested setup has matching media, arm mode and a saved ID', () => {
   for (const {name, unilateral, defaultAttachment} of CATALOG) {

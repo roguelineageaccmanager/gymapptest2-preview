@@ -187,6 +187,7 @@ export function attachmentHint(exercise,value){
 
 export const GRIPS = {
   default: 'Default',
+  feetStandard:'Standard', feetNarrow:'Narrow', feetWide:'Wide', feetHigh:'High', feetLow:'Low',
   high: 'High handles',
   low: 'Low handles',
   neutral: 'Neutral',
@@ -254,6 +255,10 @@ gripsFor('Seated Triceps Dip Machine|Plate-Loaded Triceps Dip|Assisted Dip|Assis
 gripsFor('Lat Pulldown', 'overhand wide underhand');
 gripsFor('Seated Cable Row', 'overhand underhand');
 
+// Foot placements use the same mutually exclusive position slot in saved sets.
+gripsFor('Leg Press|Plate-Loaded Leg Press|Linear Leg Press', 'feetStandard feetNarrow feetWide feetHigh feetLow');
+export const positionTitle = name => gripMenus.get(exerciseId(name))?.includes('feetStandard') ? 'Foot placement' : 'Grip';
+
 const gripHardware = new Map([['lat pulldown','latbar'], ['seated cable row','bar']]);
 // Preserve recorded positions even when a narrower menu replaces them.
 // Never guess hand orientation from the width in an existing workout.
@@ -274,13 +279,6 @@ export function gripFor(name, value) {
   return gripOptions(name).includes(value) ? value : undefined;
 }
 
-// Avoid repeating a generic exercise picture on several different grip buttons.
-export function showGripArtwork(name, attachment) {
-  const illustrated = gripOptions(name);
-  const choices = setupGrips(name, attachment);
-  return (!attachment || attachment === 'none') && choices.length > 0 &&
-    choices.every(id => illustrated.includes(id));
-}
 export const gripLabel = exercise => {
   const grip = gripFor(exercise.name, exercise.grip);
   if (grip === 'wide' && exerciseId(exercise.name) === 'lat pulldown') return 'Wide overhand';
@@ -336,6 +334,9 @@ export function setupAttachments(name, unilateral) {
 }
 
 export function setupGrips(name, attachment, unilateral) {
+  return positionTitle(name) === 'Grip' ? setupPositions(name,attachment,unilateral) : [];
+}
+export function setupPositions(name, attachment, unilateral) {
   if (unilateral || singleArm(name)) return [];
   const id = exerciseId(name);
   if (gripHardware.has(id) && gripHardware.get(id) !== attachment) return [];
@@ -343,8 +344,9 @@ export function setupGrips(name, attachment, unilateral) {
 }
 
 export function needsGrip(exercise) {
-  const choices = setupGrips(exercise.name, exercise.attachment, exercise.unilateral);
-  return choices.length > 0 && !choices.includes(exercise.grip);
+  const choices = setupPositions(exercise.name, exercise.attachment, exercise.unilateral);
+  // Existing plans and the starter workout can keep unspecified foot placement.
+  return choices.length > 0 && !choices.includes('feetStandard') && !choices.includes(exercise.grip);
 }
 
 export const needsSetup = exercise => needsNewAttachment(exercise) || needsGrip(exercise);

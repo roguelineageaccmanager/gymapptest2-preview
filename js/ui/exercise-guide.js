@@ -1,5 +1,5 @@
 import { html, on, raw, render, reducedMotion } from '../core/dom.js';
-import { ATTACHMENTS, attachmentLabel, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentLabel, positionTitle, gripLabel } from '../domain/attachments.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import {
   getExerciseGuide, guideCatalogueImages, guideCatalogEntry, guideEquipmentId, guideInstructionSource,
@@ -95,13 +95,14 @@ function readMedia(key,attachment,grip) {
   catch { return {}; }
 }
 
-export function setupArtwork(kind, key, attachment, { detail = false, grip } = {}) {
+export function setupArtwork(kind, key, attachment, { detail = false, closeup = false, grip } = {}) {
   const guide = kind === 'exercise' && getExerciseGuide(key);
   const id = guide ? guide.mediaKey : key;
   const showAttachmentOnly = kind === 'exercise' && attachment && !attachmentsFor?.(id).includes(attachment);
   const art = showAttachmentOnly ? getGuideMedia?.('attachment', attachment) : getGuideMedia?.(kind, id, attachment, grip);
-  const src = sourceUrl((detail && art?.images?.[0]) || art?.thumbnail);
-  return html`<span class="setup-art" data-key="art-${kind}-${id}-${attachment || 'standard'}-${grip || 'default'}" aria-hidden="true">${icons.dumbbell}${src
+  const src = sourceUrl((closeup && art?.closeup) || (detail && art?.images?.[0]) || art?.thumbnail);
+  const hands = closeup && art?.closeup && positionTitle(key) === 'Grip';
+  return html`<span class="setup-art${hands ? ' setup-hand-detail' : ''}" data-key="art-${kind}-${id}-${attachment || 'standard'}-${grip || 'default'}" aria-hidden="true">${icons.dumbbell}${src
     ? html`<img data-setup-art${localGuideSource(src)} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
 }
 
@@ -208,7 +209,8 @@ function cutout(img) {
   const inkSize = Math.max(right - left + 1, bottom - top + 1);
   // Keep the whole drawing, including handles and cables. Keep the guide's
   // paired start/finish frames at their original scale.
-  const crop = thumbnail && inkSize > 0 ? Math.min(w, Math.max(w * .55, inkSize + w * .09)) : w;
+  // Keep the same scale for close and wide hands so their spacing stays comparable.
+  const crop = thumbnail && inkSize > 0 && !img.closest('.setup-hand-detail') ? Math.min(w, Math.max(w * .55, inkSize + w * .09)) : w;
   const x = Math.max(0, Math.min(w - crop, (left + right + 1 - crop) / 2));
   const y = Math.max(0, Math.min(h - crop, (top + bottom + 1 - crop) / 2));
   const size = Math.min(w, Math.ceil(target * window.devicePixelRatio));
@@ -338,7 +340,7 @@ function equipmentPanel(guide, actual) {
   if (!guide.equipmentIds.length && !guide.attachmentIds.length && !attachment && !grip && !related.size) return '';
   return html`<dl class="exercise-guide-facts">
       ${attachment && attachment !== ATTACHMENTS.none ? html`<div><dt>Current attachment</dt><dd>${attachment}</dd></div>` : ''}
-      ${grip ? html`<div><dt>Current grip</dt><dd class="guide-current-grip">${setupArtwork('exercise',guide.name,undefined,{grip:actual.grip})}${grip}</dd></div>` : ''}
+      ${grip ? html`<div><dt>Current ${positionTitle(guide.name).toLowerCase()}</dt><dd class="guide-current-grip">${setupArtwork('exercise',guide.name,actual.attachment,{grip:actual.grip,closeup:true})}${grip}</dd></div>` : ''}
     </dl>
     ${guide.equipmentIds.length ? html`<h3>Equipment</h3><ul class="exercise-guide-equipment">
       ${guide.equipmentIds.map(id => openEquipmentGuide ? html`<li>${equipmentRow('equipment',id,gear)}</li>` : equipmentRow('equipment',id,gear))}

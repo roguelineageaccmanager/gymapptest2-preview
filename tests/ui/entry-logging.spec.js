@@ -891,7 +891,10 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   await setup.getByRole('radio',{name:'Close',exact:true}).check();
   await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeEnabled();
   await expect(setup.locator('[name=setup-attachment]')).toHaveCount(0);
-  await expect(setup.locator('[name=setup-grip] ~ .setup-art')).toHaveCount(0);
+  const gripArt = setup.locator('[name=setup-grip] ~ .setup-art img');
+  await expect(gripArt).toHaveCount(2);
+  await expect(gripArt.first()).toHaveAttribute('src',/machine-low-row--close-t.webp/);
+  await expect(gripArt.last()).toHaveAttribute('src',/machine-low-row--wide-t.webp/);
   await expect(setup.getByRole('radio',{name:'Wide',exact:true})).toBeVisible();
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   await expect(page.locator('#session .ex-card')).toHaveCount(1);
@@ -1060,20 +1063,20 @@ test('every selectable attachment survives the picker, plan and history vocabula
   expect(checked.errors).toEqual([]);
 });
 
-test('catalog grip check at 320px',async({page})=>{
+test('catalog grip and foot placement check at 320px',async({page})=>{
   test.setTimeout(120000);
   await page.setViewportSize({width:320,height:680});
   await enter(page);
   const items = await page.evaluate(async () => {
     const {CATALOG}=await import('/js/domain/catalog.js');
-    const {setupAttachments,setupGrips}=await import('/js/domain/attachments.js');
+    const {setupAttachments,setupPositions}=await import('/js/domain/attachments.js');
     const {isSelectableGuideExercise}=await import('/js/domain/exercise-guide-data.js');
     return CATALOG.filter(isSelectableGuideExercise).flatMap(e=>{
       const hardware=setupAttachments(e.name,e.unilateral).slice(1);
-      return (hardware.length ? hardware : [undefined]).map(a=>[e.name,setupGrips(e.name,a,e.unilateral),a]);
+      return (hardware.length ? hardware : [undefined]).map(a=>[e.name,setupPositions(e.name,a,e.unilateral),a]);
     }).filter(x=>x[1].length);
   });
-  expect(items.length).toBeGreaterThanOrEqual(32);
+  expect(items.length).toBeGreaterThanOrEqual(35);
   const errors=[];
   for(const [name,ids,attachment] of items){
     await page.evaluate(async name=>{
@@ -1109,6 +1112,10 @@ test('catalog grip check at 320px',async({page})=>{
           buttons[0].left!==buttons[2].left))problems.push('unbalanced grid');
       for(const r of radios) {
         r.click();
+        const preview=el.querySelector('[data-setup-picture] img');
+        const tile=r.closest('label').querySelector('img');
+        if(!tile?.src.endsWith('--'+r.value+'-t.webp') || !preview?.src.endsWith('--'+r.value+'-1.webp'))problems.push('art '+r.value);
+        if(r.value.startsWith('feet') && r.closest('fieldset').querySelector('legend').textContent!=='Foot placement')problems.push('foot label');
         if(!r.checked || confirm.disabled)problems.push('blocked '+r.value);
         if(el.scrollWidth>el.clientWidth+1)problems.push('overflow');
       }

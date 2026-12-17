@@ -1,11 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { CATALOG } from '../../js/domain/catalog.js';
 import { exerciseId } from '../../js/domain/exercises.js';
-import { gripOptions } from '../../js/domain/attachments.js';
+import { gripOptions, setupAttachments, setupPositions } from '../../js/domain/attachments.js';
 import { getGuideMedia, guideAttachments, GUIDE_MEDIA_KEYS } from '../../js/domain/guide-media.js';
 
 describe('transparent exercise library', () => {
+  it('uses distinct hand or foot close-ups and both poses for every selectable position', () => {
+    let count = 0;
+    for (const {name,unilateral} of CATALOG) {
+      for (const attachment of [undefined,...setupAttachments(name,unilateral).slice(1)]) {
+        const options = setupPositions(name,attachment,unilateral);
+        const frames = options.map(option => {
+          const art = getGuideMedia('exercise',exerciseId(name),attachment,option);
+          expect(art.images).toHaveLength(2);
+          count++;
+          return [art.closeup,art.thumbnail,...art.images].map(url => readFileSync(new URL(url)).toString('base64'));
+        });
+        for (const [i,row] of frames.entries()) {
+          expect(row[2] !== row[3],name).toBe(true);
+          for (const other of frames.slice(0,i)) {
+            expect(row.every((data,j) => data !== other[j]),name).toBe(true);
+          }
+        }
+      }
+    }
+    expect(count).toBeGreaterThanOrEqual(93);
+  });
+
   it('resolves both positions, the thumbnail and every supported grip and attachment', () => {
     const paths = new Set();
     function check(art) {

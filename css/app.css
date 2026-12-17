@@ -5209,11 +5209,46 @@ html:root body .setup-sheet .setup-choices.setup-grip:has(> label:nth-child(3):l
 .exercise-setup-sheet .setup-attachment-grid:has([name="setup-grip"]):has(> label:nth-child(3):last-child) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-html:root body .setup-sheet .setup-grip span {
+html:root body .setup-sheet .setup-grip input {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+html:root body .setup-sheet .setup-grip label > span {
+  flex-direction: column;
+  gap: 2px;
   padding-inline: 3px;
   min-height: 48px;
   height: 100%;
   overflow-wrap: anywhere;
 }
+html:root body .setup-sheet .setup-grip .setup-art {
+  display: grid;
+  width: 52px;
+  min-height: 0;
+  height: 52px;
+  padding: 0;
+  pointer-events: none;
+}
+.setup-sheet .setup-preview .setup-art { width: 106px; }
+.setup-grip:has(> label:nth-child(5)) label:first-child,
+.setup-attachment-grid:has([name=setup-grip]):has(> label:nth-child(5)) label:first-child {
+  grid-column: 1 / -1;
+}
 html:root body .setup-sheet .setup-grip b { font-size: 13px; }
+.setup-attachment:has([name="setup-grip"]) .setup-hand-detail,
+html:root body .setup-sheet .setup-grip .setup-hand-detail {
+  width: min(100%, 90px);
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+.setup-attachment .setup-hand-detail > :is(img,canvas),
+.setup-grip .setup-hand-detail > :is(img,canvas) {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
 .exercise-setup-sheet .setup-attachment:has([name="setup-grip"]):not(:has(.setup-art)) { min-height: 48px; }
