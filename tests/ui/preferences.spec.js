@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 
-test.beforeEach(async ({page,baseURL})=>{
+test.beforeEach(async ({page,baseURL,browserName})=>{
   const origin = new URL(baseURL).origin;
   expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:/);
   const user = {id:'00000000-0000-4000-8000-000000000022',email:'fixture@example.invalid',user_metadata:{username:'fixture'},app_metadata:{}};
@@ -14,6 +14,17 @@ test.beforeEach(async ({page,baseURL})=>{
     return route.continue();
   });
   await page.context().routeWebSocket(/.*/,socket=>socket.close());
+  // WebKit can cancel an intercepted heartbeat during navigation. Presence is
+  // outside these tests, so return the same mock result within the document.
+  if (browserName==='webkit') await page.addInitScript(()=>{
+    const fetchResource = window.fetch.bind(window);
+    window.fetch = (input, ...options) => {
+      const url = new URL(input instanceof Request ? input.url : input, location.href);
+      if (url.origin===location.origin && url.pathname==='/rest/v1/rpc/touch_activity')
+        return Promise.resolve(new Response('[]',{headers:{'Content-Type':'application/json'}}));
+      return fetchResource(input,...options);
+    };
+  });
   page.on('pageerror',error=>{throw error;});
   await page.goto('/');
   await page.locator('#authForm [name=email]').fill(user.email);
