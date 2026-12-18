@@ -1,0 +1,20 @@
+{
+  "name": "artwork-lab",
+  "version": "1.0.0",
+  "description": "Offline Gym Tracker Lat Pulldown art lab",
+  "scripts": {
+    "start": "node serve.mjs",
+    "build": "node renderer/build.mjs",
+    "test": "node renderer/qa.mjs",
+    "phone": "node renderer/check-phone.mjs",
+    "review": "node renderer/check-review.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  },
+  "private": true
+}

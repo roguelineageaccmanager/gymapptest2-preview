@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Local artwork study · Lat Pulldown · 18 December 2026
+
+- The user stopped implementation to hand off the work on the Preview branch `codex/exercise-art-rebuild`. The [next-agent prompt](../artwork-lab/handoff/START-HERE.md) includes the two full briefs, final artist choices, technical playbook and approval status. A requested picker redesign with larger main art and compact attachments is paused. The app picker remains as shipped.
+- Preview 5.5.2 at `a05c48a4`. The [isolated lab](../artwork-lab/README.md) contains only the bilateral cable Lat Pulldown and wide lat bar study. The original source archive and rig were absent from the branches inspected. The new offline renderer uses fixed geometry, paired framing, arm IK and a character-inclusive grip view. The MNLC planning model places the tower ahead of the athlete on the centre plane.
+- The candidate uses a rear 35° camera elevated 23° and a centred 60° grip camera. Check the far arm, far foot and small-screen palm direction during approval. Geometry checks sampled 303 positions. All 18 app-sized WebPs passed size, alpha and duplicate checks. The simulated picker passed 72 width, theme and grip combinations. No shipped assets, selectors, stored exercise data, version or service worker changed.
+- The user retained both approval checkpoints. Await the Lat Pulldown decision before MNHC, MG25 and MG75. Wait again before wider generation. Publish only to Preview once the requested work and approvals are complete. Keep reference photos and supplier models out of Git.
+
 ## Preview Glass highlights
 
 - Glass defaults to 32% button glow when the appearance has no saved glow value. Keep custom values, including zero. The Background slider displays the effective value.

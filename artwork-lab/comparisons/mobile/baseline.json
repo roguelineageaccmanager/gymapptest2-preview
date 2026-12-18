@@ -1,0 +1,32 @@
+{
+  "browser": "159.0.8154.112",
+  "deviceScaleFactor": 2,
+  "screenshotScale": "css",
+  "height": 780,
+  "substituted": [],
+  "measurements": [
+    {
+      "width": 390,
+      "theme": "dark",
+      "mode": "original",
+      "grip": "overhand",
+      "attachment": "latbar",
+      "tinted": 8,
+      "choices": 3,
+      "overflowX": false,
+      "visible": true,
+      "minHit": 81,
+      "viewport": [
+        90,
+        54
+      ],
+      "inkOutside": [
+        0,
+        0,
+        0
+      ],
+      "source": 192,
+      "clipped": true
+    }
+  ]
+}

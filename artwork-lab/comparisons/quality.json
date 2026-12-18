@@ -1,0 +1,149 @@
+{
+  "inventory": {
+    "exercises": 1127,
+    "references": 96,
+    "photoLinks": 82,
+    "unresolved": 29,
+    "grips": 78,
+    "stances": 15,
+    "attachments": 18
+  },
+  "geometry": {
+    "overhand": {
+      "samples": 101,
+      "travel": 607.2849977183683,
+      "maxWrist": 22.94443763119891,
+      "minFlex": 20.427244894644318,
+      "maxFlex": 144.42876488840517,
+      "minGap": 39.2895097203581
+    },
+    "wide": {
+      "samples": 101,
+      "travel": 578.5678656756237,
+      "maxWrist": 24.281428225064243,
+      "minFlex": 19.313597692945677,
+      "maxFlex": 118.6539532547218,
+      "minGap": 39.2895097203581
+    },
+    "underhand": {
+      "samples": 101,
+      "travel": 607.0175251447423,
+      "maxWrist": 15.34103412196971,
+      "minFlex": 19.69084142080665,
+      "maxFlex": 147.35023525073643,
+      "minGap": 39.2895097203581
+    }
+  },
+  "images": [
+    {
+      "path": "exports/overhand-start.webp",
+      "px": 480,
+      "partial": 6784,
+      "bytes": 44438
+    },
+    {
+      "path": "exports/overhand-finish.webp",
+      "px": 480,
+      "partial": 6073,
+      "bytes": 41632
+    },
+    {
+      "path": "exports/overhand-thumb.webp",
+      "px": 160,
+      "partial": 2107,
+      "bytes": 10678
+    },
+    {
+      "path": "exports/overhand-grip45.webp",
+      "px": 288,
+      "partial": 4540,
+      "bytes": 16710
+    },
+    {
+      "path": "exports/overhand-grip60.webp",
+      "px": 288,
+      "partial": 4080,
+      "bytes": 14160
+    },
+    {
+      "path": "exports/overhand-grip75.webp",
+      "px": 288,
+      "partial": 3454,
+      "bytes": 11144
+    },
+    {
+      "path": "exports/wide-start.webp",
+      "px": 480,
+      "partial": 6883,
+      "bytes": 45052
+    },
+    {
+      "path": "exports/wide-finish.webp",
+      "px": 480,
+      "partial": 6301,
+      "bytes": 42880
+    },
+    {
+      "path": "exports/wide-thumb.webp",
+      "px": 160,
+      "partial": 2119,
+      "bytes": 10678
+    },
+    {
+      "path": "exports/wide-grip45.webp",
+      "px": 288,
+      "partial": 4763,
+      "bytes": 16854
+    },
+    {
+      "path": "exports/wide-grip60.webp",
+      "px": 288,
+      "partial": 4317,
+      "bytes": 14458
+    },
+    {
+      "path": "exports/wide-grip75.webp",
+      "px": 288,
+      "partial": 3904,
+      "bytes": 12096
+    },
+    {
+      "path": "exports/underhand-start.webp",
+      "px": 480,
+      "partial": 6548,
+      "bytes": 44230
+    },
+    {
+      "path": "exports/underhand-finish.webp",
+      "px": 480,
+      "partial": 5893,
+      "bytes": 40752
+    },
+    {
+      "path": "exports/underhand-thumb.webp",
+      "px": 160,
+      "partial": 2032,
+      "bytes": 10482
+    },
+    {
+      "path": "exports/underhand-grip45.webp",
+      "px": 288,
+      "partial": 4515,
+      "bytes": 16478
+    },
+    {
+      "path": "exports/underhand-grip60.webp",
+      "px": 288,
+      "partial": 4059,
+      "bytes": 13910
+    },
+    {
+      "path": "exports/underhand-grip75.webp",
+      "px": 288,
+      "partial": 3338,
+      "bytes": 10970
+    }
+  ],
+  "views": 78,
+  "bytes": 417602
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+    Source sheet · Lat Pulldown</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 1230px;
+      padding: 22px 4%;
+      font: 14px/1.45 system-ui;
+      color: #172222;
+      background: #f2f4f3;
+    }
+    header,
+    section,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: clamp(22px, 3vw, 34px);
+      margin: 0;
+      letter-spacing: -0.04em;
+    }
+    b,
+    h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: #196557;
+    }
+    a {
+      color: inherit;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 14px;
+      margin: 17px 0;
+    }
+    article {
+      background: white;
+      border: 1px solid #dfe4e1;
+      padding: 13px;
+      border-radius: 12px;
+      min-width: 0;
+    }
+    h3 {
+      margin: 0 0 8px;
+    }
+    img {
+      width: 100%;
+      display: block;
+      object-fit: contain;
+      min-width: 0;
+    }
+    p {
+      margin: 8px 0 0;
+    }
+    section {
+      align-items: flex-start;
+    }
+    section > div {
+      flex: 1;
+    }
+    section p,
+    article p {
+      font-size: 13px;
+    }
+    section {
+      border-top: 1px solid #c8d1cf;
+      padding-top: 12px;
+      gap: 22px;
+    }
+    .row {
+      gap: 0;
+    }
+    .row img {
+      height: 185px;
+      width: 33%;
+    }
+    .grips img {
+      height: 83px;
+    }
+    .photo {
+      height: 254px;
+    }
+    .crop {
+      height: 83px;
+      overflow: hidden;
+    }
+    .crop img {
+      width: 218%;
+      transform: translate(-35%, -11%);
+    }
+    .hand {
+      height: 111px;
+      object-fit: cover;
+      object-position: 50% 3%;
+      margin-bottom: 5px;
+      border-radius: 4px;
+    }
+    small {
+      color: #5d6665;
+    }
+    footer {
+      margin-top: 22px;
+    }
+    details img {
+      max-width: 100%;
+    }
+    summary {
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      section {
+        display: block;
+      }
+      section > div {
+        margin-bottom: 12px;
+      }
+      .crop {
+        display: none;
+      }
+      .hand {
+        height: 160px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <b>Gym Tracker &nbsp; / &nbsp; Source sheet &nbsp; 01</b>
+      <h1>Cable Lat Pulldown</h1>
+    </div>
+    <small>Preview 5.5.2 &nbsp; · &nbsp; a05c48a4</small>
+  </header>
+  <p id="cache-note" hidden>
+    Third-party images are local research copies. For missing images, use the original links below or the
+    <a href="../documentation/machine.md">machine</a> and <a href="../documentation/anatomy.md">hand references</a>.
+    See the <a href="../documentation/reference-cache.md">cache instructions</a> for filenames.
+  </p>
+  <script>
+    document.addEventListener('error', (event) => {
+      const img = event.target
+      if (!img.matches?.('img[src*="/references/private/"]')) return
+      document.getElementById('cache-note').hidden = false
+      const box = img.closest('a, .crop') || img
+      box.style.display = 'none'
+    }, true)
+  </script>
+  <main>
+    <article>
+      <h3>01 &nbsp; Original ink and poses</h3>
+      <div class="row">
+        <img alt="Original pull-up figure" src="../../assets/guide/figures/pull-up-1.webp" /><img
+          alt="Current start"
+          src="../../assets/guide/positions/grips/lat-pulldown--overhand-1.webp"
+        /><img alt="Current finish" src="../../assets/guide/positions/grips/lat-pulldown--overhand-2.webp" />
+      </div>
+      <div class="row grips">
+        <img alt="Overhand" src="../../assets/guide/positions/grips/lat-pulldown--overhand-t.webp" /><img
+          alt="Wide"
+          src="../../assets/guide/positions/grips/lat-pulldown--wide-t.webp"
+        /><img alt="Underhand" src="../../assets/guide/positions/grips/lat-pulldown--underhand-t.webp" />
+      </div>
+      <p>
+        Keep the white figure, charcoal shorts, plain head and tapered anatomical lines. Restore the athlete and
+        true spacing in all three grip tiles.
+      </p>
+    </article>
+    <article>
+      <h3>02 &nbsp; Selection 700 · MNLC</h3>
+      <a href="../references/private/machine/ref.jpg"
+        ><img class="photo" alt="Manufacturer photo" src="../references/private/machine/ref.jpg"
+      /></a>
+      <div class="crop">
+        <img alt="Connection and double bend" src="../references/private/machine/packshot.jpg" />
+      </div>
+      <p>
+        <a href="https://www.technogym.com/en-US/product/selection-700-lat-machine_MNLC.html">Technogym</a> · 1,201
+        mm bar, recessed eye, two fixed pulleys and centred tower.
+      </p>
+    </article>
+    <article>
+      <h3>03 &nbsp; Hand placement</h3>
+      <a href="../references/private/hands/starting.jpg"
+        ><img class="hand" alt="Pronated" src="../references/private/hands/starting.jpg" /></a
+      ><a href="../references/private/hands/wide-start.jpg"
+        ><img class="hand" alt="Wide" src="../references/private/hands/wide-start.jpg" /></a
+      ><a href="../references/private/hands/underhand.gif"
+        ><img class="hand" alt="Supinated" src="../references/private/hands/underhand.gif"
+      /></a>
+      <p>
+        <a href="https://www.strengthlog.com/lat-pulldown-with-pronated-grip/">Overhand</a> ·
+        <a href="https://musqle.fr/tirage-a-la-poulie-prise-large">Wide</a> ·
+        <a href="https://www.strengthlog.com/lat-pulldown-with-supinated-grip/">Underhand</a><br />Study wrist
+        rotation and elbow path. Use the MNLC for the bar profile.
+      </p>
+    </article>
+  </main>
+  <section>
+    <div>
+      <b>Exercise cameras</b>
+      <p>
+        Rear 28–39° / 12–23° high, front three-quarter / 18° and near side / 22°. Fit all six poses together. Check
+        orthographic against a long lens.
+      </p>
+    </div>
+    <div>
+      <b>Grip cameras</b>
+      <p>
+        Look down from behind at 45°, 60° and 75°. Check a small horizontal offset. Frame the complete shaft, clip,
+        arms, shoulders and head.
+      </p>
+    </div>
+    <div>
+      <b>Mechanical corrections</b>
+      <p>
+        Use a swept hoop, covered selector, split thigh pads and floor support. Keep the centreline cable taut and
+        lift the stack one unit for each unit pulled.
+      </p>
+    </div>
+  </section>
+  <footer>
+    <details>
+      <summary>Additional evidence and original attachment</summary>
+      <div class="row">
+        <img src="../../assets/guide/attachments/latbar.webp" alt="Existing lat bar" /><img
+          src="../../assets/guide/held/pulldown-one--handle-1.webp"
+          alt="Legacy single arm reference"
+        /><img src="../references/private/hands/bottom.jpg" alt="Finish reference" />
+      </div>
+      <img src="../references/private/hands/grips.jpg" alt="Comparison of widths and palm orientations" /><a
+        href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12452428/#jfmk-10-00345-f002"
+        >Buonsenso et al., 2025. Figure 2 · CC BY 4.0</a
+      ><img alt="Reference model inspection" src="../references/private/machine/inspection.png" />
+    </details>
+  </footer>
+</html>

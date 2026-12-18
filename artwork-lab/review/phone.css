@@ -1,0 +1,140 @@
+/* The wrapper lives in the lab. Only the iframe imports Gym Tracker CSS. */
+.phone-review {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.phone-review .phone-tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: inherit;
+  font:
+    500 12px/1.2 system-ui,
+    sans-serif;
+}
+.phone-review .phone-tools button {
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 8px;
+  padding: 7px 10px;
+  min-height: 34px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+.phone-review .phone-tools button[aria-pressed='true'] {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+  border-color: currentColor;
+}
+.phone-review .phone-tools label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  cursor: pointer;
+  padding-inline: 5px;
+  min-height: 34px;
+}
+.phone-review .phone-tools label:has(:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+.phone-review .phone-tools input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+}
+.phone-review .phone-viewport {
+  width: 100%;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+}
+.phone-review iframe {
+  display: block;
+  margin-inline: auto;
+  border: 0;
+  border-radius: 22px;
+  max-width: none;
+}
+.phone-review .phone-status {
+  color: inherit;
+  font:
+    400 12px/1.4 system-ui,
+    sans-serif;
+  text-align: center;
+  max-width: 45ch;
+}
+/* Inside the preview. Keep the three-column grip and four-column hardware
+   grids as shipped. Only the hand-detail viewport needs to change. */
+html[data-lab-grip] {
+  scrollbar-gutter: auto;
+}
+html[data-lab-grip='whole'] .exercise-setup-sheet .setup-attachment:has(.setup-hand-detail) {
+  grid-template-rows: auto 1fr;
+  line-height: 1.15;
+  padding: 2px 2px 6px;
+  gap: 0;
+}
+/* The selected label is heavier. Reserve the second line before it wraps so
+   tapping Wide overhand at 320px doesn't move the entire sheet. */
+@media (max-width: 349px) {
+  html[data-lab-grip='whole'] .exercise-setup-sheet .setup-hand-detail + span {
+    display: grid;
+    place-items: center;
+    min-height: 2lh;
+  }
+}
+html[data-lab-grip='whole'] .exercise-setup-sheet .setup-attachment .setup-hand-detail {
+  width: min(100%, 96px);
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+html[data-lab-grip='whole'] .exercise-setup-sheet .setup-attachment .setup-hand-detail > :is(img, canvas) {
+  position: static;
+  transform: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+html[data-lab-grip='whole'] .exercise-setup-sheet .setup-attachment .setup-hand-detail > img[data-cutout='ready'] {
+  display: none;
+}
+html[data-lab-grip] .sheet-body {
+  scrollbar-width: none;
+}
+html[data-lab-grip] .sheet-body::-webkit-scrollbar {
+  display: none;
+}
+html[data-lab-grip] .setup-preview {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+html[data-lab-grip] .sheet .phone-context {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 8px 0;
+}
+html[data-lab-grip] .sheet .phone-zoom {
+  width: 100%;
+}
+html[data-lab-grip] .sheet .phone-zoom :is(canvas, img) {
+  width: 100%;
+  height: auto;
+}
+html[data-lab-grip] .sheet .phone-zoom img[data-cutout='ready'] {
+  display: none;
+}
+html[data-lab-grip] .sheet :is(button, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

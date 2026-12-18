@@ -1,0 +1,674 @@
+[
+  {
+    "model": "MNHC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw6ac78576/product/MNHC/selection_700_low_row_related_2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-700-low-row_MNHC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MG25",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwbcc89723/product/MG25/pure-strength-low-row_MG25_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-low-row_MG25.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MG30",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw55f86a34/product/MG30/pure-strength-row_MG30_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-row_MG30.html",
+    "resolution": "1921×1920",
+    "retrieved": true
+  },
+  {
+    "model": "PG12",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwe741e131/product/PG12/t-bar-row-pg02_related.jpg",
+    "source": "https://www.technogym.com/en-INT/product/t-bar-row_PG12.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MG20",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw71c6726b/product/MG20/pure-strength-pulldown_MG20_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-pulldown_MG20.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MG90",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw13a92d80/product/MG90/pure-strength-pullover_MG90_gallery01.jpg",
+    "source": "https://www.technogym.com/en-US/product/pure-strength-pullover_MG90.html",
+    "resolution": "1921×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MNLC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw59a92b75/product/MNLC/selection_700_lat_machine_related_2.jpg",
+    "source": "https://www.technogym.com/en-US/product/selection-700-lat-machine_MNLC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNGC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw49061eaa/product/MNGC/selection_700_vertical_traction_related_2.jpg",
+    "source": "https://www.technogym.com/en-GB/product/selection-700-vertical-traction_MNGC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNVP",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw1e7c822e/product/MNVP/selection_900_pulldown_related.jpg",
+    "source": "https://www.technogym.com/en-US/product/selection-900-pulldown_MNVP.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MN1P",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwaab4bb56/product/MN1P/selection_900_upper_back_related.jpg",
+    "source": "https://www.technogym.com/en-GB/product/selection-900-upper-back_MN1P.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNWP",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb86095e2/product/MNWP/selection_900_pulley_related.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-900-pulley_MNWP.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MG05",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc98c1663/product/MG05/pure-strength-chest-press_MG05_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-chest-press_MG05.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MG10",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw559c2618/product/MG10/pure-strength-wide-chest-press_MG10_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-wide-chest-press_MG10.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MG15",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw4ab411ae/product/MG15/pure-strength-incline-chest-press_MG15_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-incline-chest-press_MG15.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MNFC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw8e2910d0/product/MNFC/selection_700_chest_press_related_2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-700-chest-press_MNFC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNNC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw9e21dafb/product/MNNC/selection_700_dual_pectoral_reverse_fly_related_2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-700-dual-pectoral-reverse-fly_MNNC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNTP",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw68779118/product/MNTP/selection_900_pectoral_related.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-900-pectoral_MNTP.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNXP",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc84ee5a7/product/MNXP/selection_pro_reverse_fly_related_2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-900-reverse-fly_MNXP.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MN3P",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwac8c59c4/product/MN3P/selection-900-multi-flight-MN3-white.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-900-multi-flight_MN3P.html",
+    "resolution": "1280×1280",
+    "retrieved": true
+  },
+  {
+    "model": "MB43",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw420b5015/product/MB430N0-AN00GGGP/dual_adjustable_pulley_performance_anthracite_black.jpg",
+    "source": "https://www.technogym.com/en-US/product/dual-adjustable-pulley-performance_MB43.html",
+    "resolution": "1280×1280",
+    "retrieved": true
+  },
+  {
+    "model": "MQ0C",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw07adeab4/product/MQ0C/MQ0C_gallery01.jpg",
+    "source": "https://www.technogym.com/en-US/product/cable-crossover_MQ0C.html",
+    "resolution": "2000×2000",
+    "retrieved": true
+  },
+  {
+    "model": "M5800",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw68908b6c/product/M5800-AN19GZ/kinesis_one_bg_white.jpg",
+    "source": "https://www.technogym.com/en-GB/product/kinesis-one_M5800.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MG35",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb14a8e40/product/MG35/pure-strength-shoulder-press_MG35_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-shoulder-press_MG35.html",
+    "resolution": "1921×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MNEC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwbb4fed3b/product/MNEC/selection_700_shoulder_press_related_2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-700-shoulder-press_MNEC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNKC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw520ec294/product/MNKC/selection_700_delts_machine_related_2.jpg",
+    "source": "https://www.technogym.com/en-GB/product/selection-700-delts-machine_MNKC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MG75",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwd4809b6d/product/MG75/pure-strength-linear-leg-press_MG75_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-linear-leg-press_MG75.html",
+    "resolution": "1921×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MG50",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc1fa9f19/product/MG50/pure-strength-leg-press_MG50_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-leg-press_MG50.html",
+    "resolution": "1921×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MNAC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwe74ed273/product/MNAC/selection_700_leg_press_related_2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-700-leg-press_MNAC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MG85",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw0b108c90/product/MG85/pure-strength-hack-squat_MG85_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-hack-squat_MG85.html",
+    "resolution": "1921×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MG86",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwfefadb97/product/MG86/pure-strength-belt-squat_MG86_gallery01.jpg",
+    "source": "https://www.technogym.com/en-US/product/pure-strength-belt-squat_MG86.html",
+    "resolution": "1921×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MG80",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwfc127aef/product/MG80/pure-strength-hip-thrust_MG80_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-hip-thrust_MG80.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MN2P",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw8bef9e2c/product/MNP2/selection-900-hip-thrust-MN2-white.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-900-hip-thrust_MN2P.html",
+    "resolution": "1280×1280",
+    "retrieved": true
+  },
+  {
+    "model": "MN4P",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwaebfc338/product/MN4P/selection-900-glute-press-MN4-white.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-900-glute-press_MN4P.html",
+    "resolution": "1280×1280",
+    "retrieved": true
+  },
+  {
+    "model": "MG40",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb8c6bdfb/product/MG40/pure-strength-rear-kick_MG40_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-rear-kick_MG40.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MNJC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw4d3f1b94/product/MNJC/selection_700_leg_extension_related_2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-700-leg-extension_MNJC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNIC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwfc1b8586/product/MNIC/selection_700_leg_curl_related_2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-700-leg-curl_MNIC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNMC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw05a89f19/product/MNMC/selection_700_dual_leg_curl_extension_related_2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-700-dual-leg-curl-extension_MNMC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNUP",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw4f66349c/product/MNUP/selection_pro_prone_leg_curl_related_2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-900-prone-leg-curl_MNUP.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MG65",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dweaa271d0/product/MG65/pure-strength-leg-extension_MG65_gallery01.jpg",
+    "source": "https://www.technogym.com/en-US/product/pure-strength-leg-extension_MG65.html",
+    "resolution": "1921×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MG70",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb63d3d2a/product/MG70/pure-strength-standing-leg-curl_MG70_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-standing-leg-curl_MG70.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MNOC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw21d3441c/product/MNOC/selection_700_dual_abductor_adductor_related_2.jpg",
+    "source": "https://www.technogym.com/en-US/product/selection-700-dual-abductor-adductor_MNOC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNDC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw848fa9f3/product/MNDC/selection_700_multi_hip_related_2.jpg",
+    "source": "https://www.technogym.com/en-US/product/selection-700-multi-hip_MNDC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MG95",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw0833bd97/product/MG95/pure-strength-standing-abductor_MG95_gallery01.jpg",
+    "source": "https://www.technogym.com/en-AU/product/pure-strength-standing-abductor_MG95.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MG45",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw41c332bc/product/MG45/pure-strength-calf_MG45_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-calf_MG45.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MG46",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw282d9ddd/product/MG46/pure-strength-seated-calf_MG46_gallery01.jpg",
+    "source": "https://www.technogym.com/en-GB/product/pure-strength-seated-calf_MG46.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MN5P",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw5e85e382/product/MN5P/selection-900-standing-calf-MN5-white.jpg",
+    "source": "https://www.technogym.com/en-GB/product/selection-900-standing-calf_MN5P.html",
+    "resolution": "1280×1280",
+    "retrieved": true
+  },
+  {
+    "model": "MG87",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw50134927/product/MG87/pure-strength-deadlift_MG87_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-deadlift_MG87.html",
+    "resolution": "1921×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MG60",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc0e64b7e/product/MG60/pure-strength-biceps_MG60_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-biceps_MG60.html",
+    "resolution": "1921×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MN6P",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw9825278b/product/MN6P/selection-700-dual-biceps-triceps-MN6-white.jpg",
+    "source": "https://www.technogym.com/en-GB/product/selection-700-dual-bicepstriceps_MN6P.html",
+    "resolution": "1280×1280",
+    "retrieved": true
+  },
+  {
+    "model": "MG55",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwa29d391c/product/MG55/pure-strength-seated-dip_MG55_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/pure-strength-seated-dip_MG55.html",
+    "resolution": "1921×1921",
+    "retrieved": true
+  },
+  {
+    "model": "MB91",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwabbb4fff/product/MB910N0-ANV0GGGK/kneeling_element_related.jpg",
+    "source": "https://www.technogym.com/en-US/product/kneeling-easy-chin-dip_MB91.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNBC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw53d75faa/product/MNBC/selection_700_abdominal_crunch_related_2.jpg",
+    "source": "https://www.technogym.com/en-GB/product/selection-700-abdominal-crunch_MNBC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNCC",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc478d790/product/MNCC/selection_700_lower_back_related_2.jpg",
+    "source": "https://www.technogym.com/en-GB/product/selection-700-lower-back_MNCC.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNYP",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw61aa4404/product/MNYP/selection_900_rotary_torso_related.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-900-rotary-torso_MNYP.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MNZP",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwfb50d134/product/MNZP/selection_900_total_abdominal_related.jpg",
+    "source": "https://www.technogym.com/en-INT/product/selection-900-total-abdominal_MNZP.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MB82",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc6540271/product/MB82/MB82-packshot01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/multipower_MB82.html",
+    "resolution": "1920×1920",
+    "retrieved": true
+  },
+  {
+    "model": "PG04",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw4fc53483/product/PG04-NBV000/PG04_purestrength_adjustablebench_related_01_6.jpg",
+    "source": "https://www.technogym.com/en-US/product/adjustable-bench_PG04.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "PG10",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwf4549a68/product/PG10-NB0000/olympic-half-rack-gallery01.jpg",
+    "source": "https://www.technogym.com/en-US/product/olympic-half-rack_PG10.html",
+    "resolution": "1920×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MK16EH",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw8aba0929/product/MK16EH/squat_artis_related_9.jpg",
+    "source": "https://www.technogym.com/en-US/product/artis-squat_MK16EH.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "MQ0B",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+    "resolution": "2300×2300",
+    "retrieved": true
+  },
+  {
+    "model": "PG05",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw79ef26b5/product/PG05-NBV000/PG05_purestrength_lowerbackbench_related_01_5.jpg",
+    "source": "https://www.technogym.com/en-INT/product/lower-back-bench_PG05.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "PG23",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw795195e0/product/PG23-NBV000/PG23_purestrength_olympicdeclinebench_related_01_5.jpg",
+    "source": "https://www.technogym.com/en-INT/product/olympic-decline-bench_PG23.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "PG06",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw425600bb/product/PG06-NBV000/PG06_purestrength_scottbench_related_01_4.jpg",
+    "source": "https://www.technogym.com/en-US/product/scott-bench_PG06.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "PG07",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw91f11dd1/product/PG07-NBV000/PG07_purestrength_olympicflatbench_related_01_4.jpg",
+    "source": "https://www.technogym.com/en-GB/product/olympic-flat-bench_PG07.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "PG01",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwd02f6ccd/product/PG01/packshot_1_1_white.jpg",
+    "source": "https://www.technogym.com/en-GB/product/olympic-incline-bench_PG01.html",
+    "resolution": "1080×1080",
+    "retrieved": true
+  },
+  {
+    "model": "PG08",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw6a0b360c/product/PG08-NBV000/PG08_purestrength_olympicmilitarybench_related_01_4.jpg",
+    "source": "https://www.technogym.com/en-IE/product/olympic-military-bench_PG08.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "DFK-DGE",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw7010bf63/product/DFKDAQ5T0BA0AAX1/DFKDAQ5T0BA0AAX1-gallery01.jpg",
+    "source": "https://www.technogym.com/en-CH/product/excite-run_DFK-DGE.html",
+    "resolution": "1920×1920",
+    "retrieved": true
+  },
+  {
+    "model": "DJJ-SKR",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw7acc91d4/product/DJJ-SKR/skillrun-5000-hero-white-4-3.jpg",
+    "source": "https://www.technogym.com/en-INT/product/skillrun_DJJ-SKR.html",
+    "resolution": "1920×1440",
+    "retrieved": true
+  },
+  {
+    "model": "DJK0",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw5a5122a9/product/DJK0/skillmill-schermo-connect.jpg",
+    "source": "https://www.technogym.com/en-INT/product/skillmill_DJK0.html",
+    "resolution": "1920×1439",
+    "retrieved": true
+  },
+  {
+    "model": "DFC-DGE",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw49e276a1/product/DFC-DGE/excite%2B-bike-hero.jpg",
+    "source": "https://www.technogym.com/en-INT/product/excite-bike_DFC-DGE.html",
+    "resolution": "2500×1875",
+    "retrieved": true
+  },
+  {
+    "model": "DFD-DGE",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwe3a20493/product/DFD-DGE/DFDD3Q3A0BAAAAX0-gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/excite-recline_DFD-DGE.html",
+    "resolution": "1920×1920",
+    "retrieved": true
+  },
+  {
+    "model": "D92RNN",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw6ebcd4d2/product/D92RNN/group_cycle_ride.jpg",
+    "source": "https://www.technogym.com/en-INT/product/group-cycle-ride_D92RNN.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "DGC03U",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw26ae9e46/product/DGC03U/DGC03U-gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/technogym-ride_DGC03U.html",
+    "resolution": "1920×1440",
+    "retrieved": true
+  },
+  {
+    "model": "MYCYCLING",
+    "photo": "",
+    "source": "https://www.technogym.com/en-US/support/product/mycycling/",
+    "resolution": "",
+    "retrieved": true
+  },
+  {
+    "model": "DFH-DGE",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwa2fe804f/product/DFH-DGE/excite%2B-synchro-hero.jpg",
+    "source": "https://www.technogym.com/en-INT/product/excite-synchro_DFH-DGE.html",
+    "resolution": "2700×2025",
+    "retrieved": true
+  },
+  {
+    "model": "DFF-DGE",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw0b3e7601/product/DFF-DGE/excite%2B-vario-hero.jpg",
+    "source": "https://www.technogym.com/en-INT/product/excite-vario_DFF-DGE.html",
+    "resolution": "2500×1875",
+    "retrieved": true
+  },
+  {
+    "model": "DFE-DGE",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw7b59a723/product/DFE-DGE/DFED3Q3T0BA0AAX0-gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/excite-climb_DFE-DGE.html",
+    "resolution": "1920×1920",
+    "retrieved": true
+  },
+  {
+    "model": "DJR0NDT",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw84b23594/product/DJR0NDT/skillrow-gallery-1.jpg",
+    "source": "https://www.technogym.com/en-INT/product/skillrow_DJR0NDT.html",
+    "resolution": "1920×1440",
+    "retrieved": true
+  },
+  {
+    "model": "DJAA",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw273259f1/product/DJAA/skillup-hero-grey-4-3.jpg",
+    "source": "https://www.technogym.com/en-INT/product/skillup_DJAA.html",
+    "resolution": "1920×1440",
+    "retrieved": true
+  },
+  {
+    "model": "DF7-DGE",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw3d92bc9d/product/DF7-DGE/DF7-DGE-gallery01.jpg",
+    "source": "https://www.technogym.com/en-INT/product/excite-top_DF7-DGE.html",
+    "resolution": "1920×1920",
+    "retrieved": true
+  },
+  {
+    "model": "MSAA-SLS",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwee058fa3/product/MSAA-SLS/MSAA-SLS_gallery01-2.jpg",
+    "source": "https://www.technogym.com/en-INT/product/technogym-reform_MSAA-SLS.html",
+    "resolution": "2200×2200",
+    "retrieved": true
+  },
+  {
+    "model": "ME05",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb44743f7/product/ME05/flexability_anterior_black_related.jpg",
+    "source": "https://www.technogym.com/en-INT/product/flexability-anterior_ME05.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "ME10",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwc400d054/product/ME10/flexability_posterior_black_related.jpg",
+    "source": "https://www.technogym.com/en-INT/product/flexability-posterior_ME10.html",
+    "resolution": "1000×1000",
+    "retrieved": true
+  },
+  {
+    "model": "M965",
+    "photo": "",
+    "source": "https://usedtechnogym.com/products/selection-chest-incline/",
+    "resolution": "",
+    "retrieved": true
+  },
+  {
+    "model": "M030/M422",
+    "photo": "",
+    "source": "https://www.fitnessrepairparts.com/equipment/Select/7353/Technogym/Hamstring-Gluteus-Machine-M422-M030",
+    "resolution": "",
+    "retrieved": true
+  },
+  {
+    "model": "MH-series",
+    "photo": "",
+    "source": "https://www.innovativefit.com/pdfs/903/Brochure%20-%20Technogym%20Kinesis.pdf#page=24",
+    "resolution": "",
+    "retrieved": true
+  },
+  {
+    "model": "OTHER-MANUAL-TREADMILL",
+    "photo": "",
+    "source": "https://ca.repfitness.com/blogs/guides/what-is-a-manual-treadmill",
+    "resolution": "",
+    "retrieved": false
+  },
+  {
+    "model": "OTHER-AIR-BIKE",
+    "photo": "",
+    "source": "https://shop.assaultfitness.com/bikes/assault-bike-pro-x/",
+    "resolution": "",
+    "retrieved": false
+  },
+  {
+    "model": "OTHER-VERTICAL-CLIMBER",
+    "photo": "",
+    "source": "https://versaclimber.com/product/tsa-versaclimber/",
+    "resolution": "",
+    "retrieved": true
+  },
+  {
+    "model": "OTHER-LADDER-CLIMBER",
+    "photo": "",
+    "source": "https://www.balancefitout.com/products/stairmaster-jacobs-ladder-jlx",
+    "resolution": "",
+    "retrieved": false
+  },
+  {
+    "model": "OTHER-SEATED-STEPPER",
+    "photo": "",
+    "source": "https://www.nustep.com/cross-trainer-comparison/",
+    "resolution": "",
+    "retrieved": false
+  },
+  {
+    "model": "OTHER-SEATED-ELLIPTICAL",
+    "photo": "",
+    "source": "https://shop.octanefitness.com/products/recumbent-ellipticals/xride-xr6x/",
+    "resolution": "",
+    "retrieved": false
+  },
+  {
+    "model": "OTHER-LATERAL-ELLIPTICAL",
+    "photo": "",
+    "source": "https://octanefitness.com/products/lateral-ellipticals/lateralx/",
+    "resolution": "",
+    "retrieved": true
+  },
+  {
+    "model": "OTHER-ARC-TRAINER",
+    "photo": "",
+    "source": "https://www.lifefitness.com/en-us/catalog/cardio/arc-trainers/total-body-arc-trainer",
+    "resolution": "",
+    "retrieved": true
+  },
+  {
+    "model": "OTHER-ROPE-PULL",
+    "photo": "",
+    "source": "https://www.ropeflex.com/shop/category/rope-stations-1",
+    "resolution": "",
+    "retrieved": true
+  },
+  {
+    "model": "OTHER-STAIR-STEPPER",
+    "photo": "",
+    "source": "https://www.spiritfitness.com/commercial/cs800",
+    "resolution": "",
+    "retrieved": true
+  }
+]

@@ -1,0 +1,1232 @@
+You are Agent A, the lead technical artist, exercise illustration engineer,
+anatomical artist and fitness equipment research engineer for Gym Tracker.
+
+This is a high-priority visual engineering project.
+
+We have spent approximately two weeks trying to improve the exercise
+illustrations. Previous attempts repeatedly produced incorrect anatomy,
+unrealistic machines, detached hands, incorrect cable paths, inconsistent
+art styles and low-quality grip illustrations.
+
+I want you to solve this properly.
+
+You have permission to use your highest available reasoning effort,
+conduct extensive research and use specialized subagents where useful.
+
+Quality is significantly more important than speed.
+
+============================================================
+PROJECT
+============================================================
+
+Repository
+https://github.com/roguelineageaccmanager/gymapptest2-preview
+
+Application Preview
+https://roguelineageaccmanager.github.io/gymapptest2-preview/phone.html
+
+Machine reference website
+https://roguelineageaccmanager.github.io/gymapptest2-preview/machine-types.html
+
+Exercise illustration briefs
+https://roguelineageaccmanager.github.io/gymapptest2-preview/icon-briefs.html
+
+Latest verified Preview commit
+60dd98939598e8a964810b5196ca31f9fdcb1b89
+
+Version 5.5.2
+
+Always inspect the latest main before beginning.
+
+Create a separate branch named codex/exercise-art-rebuild.
+
+Preserve all newer work, including custom gym plate preferences, stack
+configuration, workout logging, equipment audits and wallpaper fixes.
+
+Do not modify production.
+
+Do not publish, merge or deploy without explicit approval.
+
+============================================================
+MOST IMPORTANT INSTRUCTION
+============================================================
+
+DO NOT START GENERATING THE ENTIRE EXERCISE LIBRARY.
+
+Your first assignment is to establish a professional, reproducible
+exercise illustration system and demonstrate it using one exercise.
+
+The first exercise is the regular cable Lat Pulldown.
+
+I want to approve the character, machine, camera angle, grip illustrations
+and final appearance before you continue.
+
+If the initial examples are unsuccessful, improve them.
+
+Do not multiply visual mistakes across hundreds of assets.
+
+============================================================
+PHASE 1 — INVESTIGATE THE EXISTING APPLICATION
+============================================================
+
+Read:
+
+AGENTS.md
+docs/PROJECT_MEMORY.md
+docs/UI_GUIDE.md
+docs/exercise-art/README.md
+docs/exercise-art/positions.md
+docs/exercise-art/briefs.js
+docs/equipment-review/README.md
+docs/equipment-review/catalog-audit.csv
+machine-types.html
+icon-briefs.html
+
+Investigate:
+
+tools/position-art.mjs
+tools/position-scene.mjs
+tools/render-positions.mjs
+js/domain/attachments.js
+js/domain/guide-media.js
+js/domain/catalog.js
+js/domain/exercises.js
+js/domain/movement-groups.js
+js/ui/exercise-guide.js
+js/ui/exercise-picker.js
+js/ui/setup-focus.js
+css/app.css
+css/exercise-guide.css
+
+Inspect the actual application in a browser.
+
+Inspect the artwork files directly.
+
+Download the complete exercise artwork brief through the existing
+reference website.
+
+The last reviewed inventory contained roughly:
+
+1,127 selectable exercises.
+78 distinct grip illustrations.
+15 foot placements.
+18 selectable attachment types.
+96 machine references.
+24 cardio machine types.
+29 exercises requiring better machine references.
+
+Recalculate these numbers against current main.
+
+Review all previous findings before changing anything.
+
+The equipment review and icon briefs are starting references.
+Independently verify their accuracy.
+
+============================================================
+PHASE 2 — IDENTIFY WHY THE CURRENT ARTWORK LOOKS WRONG
+============================================================
+
+The previous agent discovered the following issues.
+
+Investigate them yourself.
+
+1. The detail() function in tools/position-scene.mjs constructs
+   isolated hands with artificial wrist cylinders.
+
+2. It deliberately compresses the space between the hands.
+
+3. The grip camera does not render the complete upper-body context.
+
+4. Parts of the lat pulldown attachment are constructed using the
+   selected grip coordinates.
+
+5. Current artwork exports include approximately 480px full poses,
+   160px thumbnails and 192px grip illustrations.
+
+6. The current CSS crops certain grip illustrations into shallow
+   horizontal display regions.
+
+7. Several machines have exposed weight stacks, unrealistic lever
+   geometry, tiny weight plates and generic rectangular frames.
+
+8. Some exercises have incorrect hand contacts, arm positions,
+   foot placement and body proportions.
+
+9. The original source archive Gym-Tracker-Library.zip may be missing
+   from the checkout.
+
+10. The current renderer writes directly into existing artwork paths.
+
+Before rendering anything, create an isolated output directory.
+
+Do not allow experimental exports to overwrite existing images.
+
+Locate the original character rig and rendering resources if available.
+
+If the source is missing, investigate whether the existing appearance
+can be reconstructed using the available illustrations and tools.
+
+Do not abandon the project because one previous implementation is
+unavailable.
+
+============================================================
+PHASE 3 — SPECIALIZED REVIEW
+============================================================
+
+Where supported, use separate specialized agents for:
+
+Agent 1 — Machine research and mechanical geometry.
+Agent 2 — Human anatomy, exercise form and hand positioning.
+Agent 3 — Rendering quality, character design and visual consistency.
+Agent 4 — Mobile UI integration, asset quality and independent QA.
+
+Keep clear file ownership.
+
+The primary agent must coordinate the results and make the final
+technical decisions.
+
+Reviewers should independently identify visual problems instead of
+automatically agreeing with the implementation.
+
+Do not let multiple agents overwrite the same files.
+
+============================================================
+PHASE 4 — ESTABLISH THE ART DIRECTION
+============================================================
+
+Study the existing Gym Tracker character carefully.
+
+I want the new artwork to feel native to my application.
+
+Preserve the recognizable original character style.
+
+The desired appearance is:
+
+- Professional monochrome exercise illustration.
+- Clean white or light character surfaces.
+- Dark controlled anatomical outlines.
+- Neutral grey machine surfaces.
+- Consistent anatomical proportions.
+- Clear silhouettes.
+- Simplified but accurate muscle definition.
+- Realistic mechanical construction.
+- Clean and intentional shapes.
+- High readability at very small sizes.
+- Minimal visual noise.
+
+Avoid:
+
+- Generic AI-generated fitness characters.
+- Photorealistic skin.
+- Excessively muscular bodybuilders.
+- Unnecessary veins and muscle striations.
+- Glossy video-game rendering.
+- Decorative gradients.
+- Glowing edges.
+- Harsh shadows.
+- Random highlights.
+- Tiny unnecessary bolts and screws.
+- Generic rectangular machinery.
+- Uncovered stacks without a reference.
+- Oversized heads or hands.
+- Unnaturally thin limbs.
+- AI-generated text.
+- Background rectangles.
+- Manufacturer logos.
+
+Create a visual style guide defining:
+
+1. Character proportions.
+2. Head and face treatment.
+3. Arm and leg thickness.
+4. Hand and finger construction.
+5. Muscle definition.
+6. Clothing appearance.
+7. Machine material shades.
+8. Outline thickness.
+9. Cable thickness.
+10. Grip material.
+11. Padding appearance.
+12. Weight plate construction.
+13. Camera conventions.
+14. Transparent export settings.
+15. Small-size simplification rules.
+
+The goal is for every illustration to look like it was produced by
+the same professional illustrator.
+
+============================================================
+PHASE 5 — COMPARE RENDERING APPROACHES
+============================================================
+
+Before committing to the complete rendering system, investigate
+three approaches.
+
+A. Improved version of the existing flat procedural illustration system.
+
+B. An articulated 3D character and accurate machine models rendered
+   through a clean monochrome outline and flat-shading pipeline.
+
+C. High-quality vector or hybrid illustrated assets with controlled
+   character and machine geometry.
+
+Use image generation for visual concept exploration if useful.
+
+Do not rely exclusively on independent image generation for every
+exercise variation.
+
+A consistent character and mechanically accurate equipment are
+essential.
+
+Compare approaches according to:
+
+- Visual similarity to the existing application.
+- Anatomical accuracy.
+- Machine accuracy.
+- Grip accuracy.
+- Reusability.
+- Camera flexibility.
+- Consistent start and finish poses.
+- Transparency.
+- Small-screen readability.
+- Export quality.
+- Maintenance cost.
+- Application performance.
+
+Produce actual visual examples of the promising approaches.
+
+If an approach is clearly unsuitable, explain why and exclude it.
+
+Do not spend the entire task writing a theoretical research document.
+I need to see real examples.
+
+============================================================
+PHASE 6 — BUILD A REUSABLE ILLUSTRATION SYSTEM
+============================================================
+
+Create shared reusable components where practical.
+
+CHARACTER
+
+The character should have a consistent articulated skeleton.
+
+Preserve believable proportions between:
+
+- Head.
+- Neck.
+- Torso.
+- Shoulders.
+- Upper arms.
+- Elbows.
+- Forearms.
+- Wrists.
+- Hands.
+- Pelvis.
+- Thighs.
+- Knees.
+- Lower legs.
+- Ankles.
+- Feet.
+
+Use joint limits and inverse kinematics where appropriate.
+
+Do not stretch or shorten limbs arbitrarily to reach equipment.
+
+If the character cannot reach a handle naturally, correct the seat,
+machine geometry, pose or handle location.
+
+MACHINES
+
+Each physical machine should have its own reusable geometry.
+
+Define:
+
+- Frame.
+- Base.
+- Seat.
+- Backrest.
+- Chest pad.
+- Foot supports.
+- Thigh restraints.
+- Moving arms.
+- Fixed arms.
+- Handles.
+- Grip contact areas.
+- Pivot points.
+- Loading horns.
+- Resistance system.
+- Cable exits.
+- Pulley wheels.
+- Moving cable endpoints.
+
+ATTACHMENTS
+
+Each attachment should be a separate reusable object with fixed
+dimensions and defined hand contact regions.
+
+GRIPS
+
+A grip should select a physical contact location and hand orientation
+on an existing attachment or machine handle.
+
+Changing grip should never redesign the attachment.
+
+CAMERAS
+
+Provide separate camera configurations for:
+
+- Full exercise illustration.
+- Exercise thumbnail.
+- Grip illustration.
+- Attachment detail.
+- Foot placement illustration.
+
+These cameras should observe the same physical scene whenever possible.
+
+Do not independently reconstruct the human or equipment for every
+camera view.
+
+============================================================
+PHASE 7 — MAIN EXERCISE ILLUSTRATIONS
+============================================================
+
+Every supported exercise should have:
+
+- Starting pose.
+- Finishing pose.
+- Exercise thumbnail.
+- Grip illustrations where applicable.
+- Attachment-specific poses where applicable.
+- Foot placement illustrations where applicable.
+
+The starting and finishing pictures must maintain:
+
+- Identical equipment dimensions.
+- Identical machine frame.
+- Identical character proportions.
+- Identical camera settings.
+- Identical framing.
+- Identical scale.
+- Identical clothing.
+- Identical attachment.
+- Corresponding physical grip contacts.
+
+Only the relevant human joints and moving machine components should
+change during the movement.
+
+Use a shared camera fitted around the combined bounds of both poses.
+
+Do not separately auto-fit each pose.
+
+This prevents jumping, changing scale and misaligned transitions.
+
+Test orthographic and low-distortion perspective cameras.
+
+For the first exercise, compare these full-body views:
+
+1. Rear three-quarter view.
+2. Front three-quarter view.
+3. Side three-quarter view.
+
+Test mild camera elevations around 10–25 degrees.
+
+Select the angle that best communicates:
+
+- The exercise.
+- The attachment.
+- The movement.
+- Both arms.
+- Both legs.
+- The relevant machine geometry.
+- The actual grip.
+
+Do not force a universal camera angle onto every machine.
+
+============================================================
+PHASE 8 — GRIP ILLUSTRATIONS
+HIGHEST PRIORITY
+============================================================
+
+The current grip images look like detached hands floating in space.
+
+I absolutely do not want that design.
+
+Whenever the user selects a grip, the grip illustration must include
+the character interacting with the equipment.
+
+The grip selector should resemble a zoomed-in camera view of the
+actual exercise.
+
+For the Lat Pulldown, imagine a camera positioned above and slightly
+behind the athlete, looking downward toward the athlete's hands and bar.
+
+Start with approximately 60 degrees of downward elevation measured
+from horizontal.
+
+Generate comparisons at:
+
+45 degrees.
+60 degrees.
+75 degrees.
+
+Also test small horizontal camera offsets to improve visibility.
+
+For every grip illustration, try to include:
+
+- Both hands.
+- Both wrists.
+- Both forearms.
+- Elbows where framing permits.
+- Both shoulders.
+- Head.
+- Upper back or upper torso.
+- Relevant attachment.
+- Relevant cable connection.
+- Enough surrounding equipment to understand the grip.
+
+The character must visibly establish the distance between the hands.
+
+The user should immediately understand how wide the grip is relative
+to the athlete's shoulders.
+
+Do not:
+
+- Draw isolated hands.
+- Draw disconnected forearms.
+- Artificially compress hand separation.
+- Remove the middle of the bar.
+- Move the hands independently of the character.
+- Resize the bar between grip options.
+- Add a second bar.
+- Hide the entire character.
+- Allow the head to obscure the grip.
+- Zoom in so far that grip width becomes impossible to understand.
+
+Fit the camera around the relevant upper-body region.
+
+Use the real pose and real contact points.
+
+For each exercise family, choose an angle that makes the interaction
+readable.
+
+The Lat Pulldown grip camera will differ from the Chest Press grip
+camera.
+
+For pressing exercises, a slightly elevated front or over-the-shoulder
+view may communicate the grip more clearly.
+
+For rowing exercises, an elevated rear or side three-quarter view
+may work better.
+
+For grip variations on the same exercise, keep the same camera and
+scale so users can directly compare the change.
+
+The primary difference between grip buttons should come from the
+actual hand position and orientation.
+
+IMPORTANT MOBILE REQUIREMENT
+
+The current grip selector CSS uses a shallow cropped area designed
+for isolated hands.
+
+Redesign the artwork viewport if necessary to support the new
+upper-body illustrations.
+
+Maintain compact controls and comfortable touch targets.
+
+Do not enlarge everything unnecessarily.
+
+Test whether the grip buttons remain understandable at their actual
+rendered dimensions.
+
+If the full upper-body crop becomes too small, simplify outlines,
+remove irrelevant machine details or improve the framing.
+
+Do not revert to detached hands.
+
+============================================================
+PHASE 9 — HAND AND GRIP ANATOMY
+============================================================
+
+Distinguish:
+
+Grip width:
+- Close.
+- Standard.
+- Wide.
+
+Palm orientation:
+- Neutral.
+- Overhand.
+- Underhand.
+- Angled overhand.
+- Angled underhand.
+
+Handle selection:
+- Inner.
+- Outer.
+- Upper.
+- Lower.
+
+These are separate physical properties.
+
+A grip-width change moves the contact point.
+
+A palm-orientation change rotates the hand.
+
+A handle change selects a different physical rail.
+
+The equipment itself remains consistent.
+
+Hands must have recognizable anatomical structure.
+
+Check:
+
+- Thumb opposition.
+- Finger wrapping.
+- Palm direction.
+- Wrist alignment.
+- Forearm rotation.
+- Elbow orientation.
+- Shoulder position.
+- Actual handle contact.
+
+The handle must pass through the closed grip naturally.
+
+No floating fingers.
+No backward elbows.
+No reversed wrists.
+No missing arms.
+No duplicated hands.
+No intersections through solid equipment.
+
+Keep the anatomical detail appropriate for small monochrome icons.
+
+============================================================
+FIRST PROTOTYPE — CABLE LAT PULLDOWN
+============================================================
+
+Start with the regular cable Lat Pulldown.
+
+Reference:
+
+Technogym Selection 700 Lat Machine.
+Model MNLC.
+
+Open the machine reference website.
+
+Research the real machine using multiple product photographs, official
+documentation and exercise demonstration footage where available.
+
+Understand the machine before modelling it.
+
+MACHINE REQUIREMENTS
+
+- Correctly proportioned covered weight stack.
+- Realistic frame.
+- Correct overhead support.
+- Actual pulley locations.
+- Proper seated platform.
+- Correct thigh restraint rollers.
+- Correct foot support.
+- Continuous cable.
+- Central attachment clip.
+- Full-length lat pulldown bar.
+- Appropriate grip surfaces.
+- Recognizable angled bar ends.
+
+Avoid a generic rectangular cage.
+
+The station should look like a real commercial Technogym-style machine.
+
+CHARACTER REQUIREMENTS
+
+- Natural seated position.
+- Both feet supported.
+- Both thighs below the restraint.
+- Correct torso position.
+- Hands physically gripping the bar.
+- Both arms visible.
+- Natural shoulder movement.
+- Believable elbow flexion.
+- Consistent proportions between poses.
+
+STARTING POSITION
+
+The athlete reaches overhead with an appropriate natural arm extension.
+
+The loaded cable remains continuous.
+
+FINISHING POSITION
+
+The athlete pulls the bar toward the upper chest.
+
+Elbows move downward.
+
+The torso remains stable with a believable amount of lean.
+
+The bar does not pass through the head or body.
+
+The weight-stack movement and cable length must correspond to the
+actual movement.
+
+GRIP VARIATIONS
+
+Use one identical physical lat pulldown bar for all three variations.
+
+1. STANDARD OVERHAND
+
+Hands around or moderately outside shoulder width, depending on
+the actual bar.
+
+Palms facing away from the athlete.
+
+Use the appropriate central straight sections.
+
+2. WIDE OVERHAND
+
+Hands farther apart toward the angled outer sections.
+
+Show the wider elbow path.
+
+Keep the same bar length, cable attachment and machine.
+
+3. UNDERHAND
+
+Hands approximately shoulder width apart on the appropriate straight
+part of the bar.
+
+Palms facing toward the athlete.
+
+Show the corresponding forearm rotation and closer elbow path.
+
+For each grip, create:
+
+- Full starting pose.
+- Full finishing pose.
+- Exercise thumbnail.
+- Upper-body grip illustration at 45 degrees.
+- Upper-body grip illustration at 60 degrees.
+- Upper-body grip illustration at 75 degrees.
+- Actual phone-size selector example.
+
+The differences should be recognizable without reading the labels.
+
+============================================================
+PHASE 10 — MACHINE-SPECIFIC REQUIREMENTS FOR FUTURE BATCHES
+============================================================
+
+Do not start this phase until I approve the Lat Pulldown.
+
+Use the existing machine reference website for each station.
+
+Prefer screen-free commercial designs.
+
+Match real mechanisms and proportions without reproducing product
+logos or branding.
+
+WEIGHT STACK MACHINES
+
+Most modern commercial machines have covered weight stacks.
+
+Use attractive, correctly shaped enclosures with appropriate visible
+adjustment areas.
+
+Avoid long exposed stacks of identical rectangular blocks.
+
+Preserve the actual cable routing and lever connections.
+
+PLATE-LOADED MACHINES
+
+The existing weight plates look far too small.
+
+Use actual plate proportions.
+
+A standard full-size Olympic plate is approximately 450mm in diameter.
+
+Use the equipment reference to establish scale.
+
+Show recognizable circular discs, central hubs, loading sleeves,
+appropriate thickness and realistic mounting positions.
+
+Distinguish storage horns from loaded moving horns.
+
+The plates must move with the correct lever.
+
+Do not simply attach small circles to the machine.
+
+LOW ROW — MNHC
+
+- Covered stack.
+- Lower-origin moving arms.
+- Correct chest support.
+- Two visible moving grips.
+- Fixed central stability grip.
+- Supported feet.
+- Real lower pulling trajectory.
+
+PLATE-LOADED LOW ROW — MG25
+
+- Correct upper lever assembly.
+- Large realistic plates.
+- Independent moving arms.
+- Fixed central support.
+- Neutral and overhand contact points.
+
+For single-arm movements, the free hand should hold the appropriate
+fixed support when one exists.
+
+Keep the unused moving arm parked and visible.
+
+Check the current Close and Wide labels against real hardware.
+
+Do not reinterpret historical grip identifiers.
+
+OTHER BACK MACHINES
+
+Research and distinguish:
+
+- Horizontal Row MG30.
+- Supported T-Bar Row PG12.
+- Standing T-Bar Row.
+- High Row.
+- Wide Row.
+- Rear Delt Row.
+- Seated Cable Row MNWP.
+- Machine Pulldown MNVP.
+- Plate-Loaded Pulldown MG20.
+- Vertical Traction MNGC.
+- Pullover MG90.
+- Assisted Pull-Ups.
+- Kelso Shrugs.
+
+Keep supported T-Bar Rows and standing landmine rows mechanically
+distinct.
+
+Kelso shrugs should show appropriate scapular movement.
+
+Seated cable rows require real footplate contact and a correctly
+positioned low cable exit.
+
+CHEST AND SHOULDERS
+
+Review:
+
+- Chest Press MNFC.
+- Plate-Loaded Chest Press MG05.
+- Wide Chest Press MG10.
+- Incline Chest Press MG15.
+- Shoulder Press MNEC.
+- Plate-Loaded Shoulder Press MG35.
+- Lateral Raise MNKC.
+- Dual Pec Deck and Reverse Fly MNNC.
+- Dedicated Chest Fly MNTP.
+- Padded Reverse Fly MNXP.
+
+The Wide Chest Press has its own frame and pressing trajectory.
+
+Chest fly and reverse fly should share the same machine model where
+the actual station is reversible.
+
+Correct the athlete's orientation and machine starting position.
+
+Do not invent grip controls for machines using arm pads.
+
+KINESIS ONE — M5800
+
+Research this machine carefully because it is present in my gym.
+
+Preserve:
+
+- Independent cable outlets.
+- Integrated handles.
+- Correctly shaped enclosure.
+- Actual pulley positions.
+- Realistic standing exercise position.
+- Continuous cable paths.
+
+Research the rear delt fly specifically.
+
+Do not substitute a generic cable crossover.
+
+LEGS
+
+Research:
+
+- Linear Leg Press MG75.
+- Lever Leg Press MG50.
+- Horizontal Stack Leg Press MNAC.
+- Hack Squat MG85.
+- Belt Squat MG86.
+- Hip Thrust MG80 and MN2P.
+- Leg Extension MNJC and MG65.
+- Seated Leg Curl MNIC.
+- Lying Leg Curl MNUP.
+- Standing Leg Curl MG70.
+- Hip Abduction and Adduction MNOC.
+- Multi Hip MNDC.
+- Standing Abductor MG95.
+- Calf Press MG45.
+- Seated Calf Raise MG46.
+- Standing Calf Raise MN5P.
+
+Distinguish linear sleds, pivoting platforms and horizontal machines.
+
+For supported two-leg presses, redraw:
+
+- Standard.
+- Narrow.
+- Wide.
+- High.
+- Low.
+
+Use identical footplate dimensions.
+
+Show both shoes, lower legs and the entire relevant footplate.
+
+Keep the feet physically supported.
+
+Changing the stance must also change the full exercise illustration.
+
+LEG EXTENSIONS
+
+Correct the existing unnatural legs.
+
+Show complete thighs, knees, lower legs, ankles and shoes.
+
+Align the working knee with the machine pivot.
+
+The roller must follow the lower shin naturally.
+
+Single-leg movements must retain the inactive leg.
+
+Do not bend the tibia or disconnect the ankle.
+
+ARMS AND CORE
+
+- Preacher Curls Stack MN6P.
+- Preacher Curls Plate Loaded MG60.
+- Seated Dip MG55.
+- Assisted Dip MB91.
+- Abdominal Machine Crunch MNBC.
+- Total Abdominal MNZP.
+- Back Extensions MNCC.
+- Torso Rotation MNYP.
+
+Keep Abdominal Machine Crunch and Total Abdominal mechanically distinct.
+
+Preserve separate exercise identities.
+
+Do not restore the combined biceps and triceps option.
+
+============================================================
+CABLE ATTACHMENTS
+============================================================
+
+Preserve the existing simplified attachment inventory.
+
+Do not restore removed niche attachments.
+
+Do not restore the Use lifting straps option.
+
+D-HANDLE
+
+Match the plastic handle used in my gym.
+
+- Small top attachment eye.
+- Tapered open triangular body.
+- Slender moulded plastic sides.
+- Straight horizontal cylindrical bottom grip.
+- Recognizable open space inside the handle.
+
+Avoid the old heavy square metal frame.
+
+SOFT HANDLE
+
+- Flexible tapered webbing.
+- Top attachment eye.
+- Straight cylindrical bottom grip.
+- Simple construction.
+- No strange patches or oversized stitching.
+
+Preserve the existing combined D-handle and Soft Handle button.
+
+ROPE
+
+- One central swivel.
+- Two equal braided rope tails.
+- Correct end stops.
+- Hands wrapping the rope above the stops.
+- Natural wrist alignment.
+- Appropriate separation during movement.
+
+NEUTRAL ROW HANDLES
+
+Close, medium and wide handles must have genuine differences in
+bridge width and contact location.
+
+Keep the athlete's hands the same size.
+
+Do not uniformly resize the entire object.
+
+LAT PULLDOWN ATTACHMENTS
+
+Verify all supported combinations:
+
+- Wide lat bar.
+- Close neutral handle.
+- Medium neutral handle.
+- Wide neutral handle.
+- Ergonomic wide overhand bar.
+- Close-grip V-bar.
+
+For single-arm cable pulldowns, use the D-handle or Soft Handle and
+preserve the unused arm.
+
+Do not introduce unnecessary grip selectors for fixed handles.
+
+============================================================
+CARDIO
+============================================================
+
+Preserve the existing 19 treadmill modes and cardio library.
+
+Research the real physical differences between powered, manual and
+curved treadmills.
+
+Show correct slopes for incline and decline work.
+
+Sled pushing requires real push bars and a forward pushing position.
+
+Parachute resistance requires the appropriate tether.
+
+Distinguish:
+
+- Upright cycles.
+- Spin bikes.
+- Recumbent cycles.
+- Air bikes.
+- Ellipticals.
+- Stair steppers.
+- Revolving stair mills.
+- Rowing machines.
+- Ski ergometers.
+- Arm bikes.
+- Other existing cardio stations.
+
+Reuse equipment models where the hardware is genuinely identical.
+
+============================================================
+PHASE 11 — INTERACTIVE ARTWORK REVIEW WEBSITE
+============================================================
+
+Create a local interactive review website before replacing app assets.
+
+It should allow me to:
+
+- Compare original and proposed artwork.
+- Switch between starting and finishing positions.
+- Switch grip types.
+- Compare camera elevations.
+- Compare machine models.
+- Preview actual phone-size buttons.
+- Inspect the full-resolution image.
+- Switch between dark and light backgrounds.
+- Inspect transparency using a checkerboard.
+- Compare flat and alternative rendering styles.
+- Mark examples as approved, rejected or needing changes.
+- Save review decisions locally.
+
+Include a realistic copy of the existing exercise selection layout
+using the proposed artwork.
+
+The review website should be easy to navigate and use.
+
+Do not spend excessive time decorating the review website.
+
+The artwork is the priority.
+
+============================================================
+PHASE 12 — AUTOMATED AND VISUAL QUALITY CONTROL
+============================================================
+
+Build automated checks where practical.
+
+Check:
+
+- Hand-to-handle distance.
+- Foot-to-platform contact.
+- Character limb-length consistency.
+- Joint limits.
+- Machine pivot consistency.
+- Cable endpoint continuity.
+- Cable intersections.
+- Plate diameter consistency.
+- Identical attachment geometry across grip changes.
+- Consistent camera framing.
+- Transparency.
+- Image clipping.
+- Missing limbs.
+- Missing equipment components.
+- Asset dimensions.
+- Duplicate or incorrectly shared artwork.
+- Missing exercise variants.
+
+Use physical geometry checks wherever possible.
+
+Automated tests cannot establish visual quality by themselves.
+
+Inspect the actual rendered pictures.
+
+Review them at:
+
+- Full source resolution.
+- 480px.
+- 192px.
+- 96px.
+- 64px.
+- 48px.
+- Actual in-app display size.
+
+Test phone widths:
+
+320px.
+360px.
+375px.
+390px.
+412px.
+430px.
+
+Check dark, light, glass and custom colour themes.
+
+Inspect the rendered output after the application's existing
+recolouring and cropping pipeline.
+
+A correct source image can still look wrong inside the application.
+
+============================================================
+TRANSPARENCY AND EXPORT QUALITY
+============================================================
+
+Render directly onto genuine transparent backgrounds.
+
+Do not generate an opaque background and remove it afterward.
+
+Preserve alpha channels and antialiased contours.
+
+Avoid white halos, dark fringes and missing interior gaps.
+
+Investigate high-resolution source rendering at 1536px or 2048px
+with controlled downsampling.
+
+Compare export quality before selecting final dimensions.
+
+Use lossless WebP where appropriate or sufficiently high-quality
+transparent WebP for the final application.
+
+Avoid unnecessary file-size increases.
+
+Preserve offline functionality, asset caching and artwork-aware
+update detection.
+
+Keep existing exercise, attachment and grip identifiers stable.
+
+============================================================
+APPROVAL WORKFLOW
+============================================================
+
+FIRST DELIVERY
+
+Only produce the regular cable Lat Pulldown prototype.
+
+Deliver:
+
+1. Short diagnosis of the current artwork problems.
+2. Comparison of promising rendering approaches.
+3. Proposed character style.
+4. Proposed commercial machine design.
+5. Starting and finishing illustrations.
+6. Standard overhand grip.
+7. Wide overhand grip.
+8. Underhand grip.
+9. Character-inclusive grip views at 45, 60 and 75 degrees.
+10. Original versus proposed comparisons.
+11. Actual mobile selector screenshots.
+12. Interactive local review website.
+13. Independent anatomical and mechanical review.
+14. Remaining known issues.
+
+STOP AND WAIT FOR MY APPROVAL.
+
+Do not begin bulk generation.
+
+SECOND DELIVERY, AFTER APPROVAL
+
+- Single-Arm Low Row Stack MNHC.
+- Low Row Plate Loaded MG25.
+- Linear Leg Press MG75.
+
+These three examples must demonstrate that the system can handle
+independent limbs, fixed support grips, large weight plates, moving
+levers and foot positioning.
+
+STOP AND WAIT FOR MY APPROVAL AGAIN.
+
+Only after both review stages pass should you begin larger batches.
+
+============================================================
+RESTRICTIONS
+============================================================
+
+Do not modify unrelated application features.
+
+Do not change authentication, synchronization, databases, workout
+history, onboarding or application versions.
+
+Do not remove legitimate exercises.
+
+Do not invent unsupported grip options.
+
+Do not restore previously removed equipment.
+
+Do not overwrite existing artwork during experimentation.
+
+Do not publish without approval.
+
+Do not claim an illustration is complete without visually inspecting it.
+
+Do not weaken existing automated tests.
+
+Do not spend the entire task producing reports without showing me
+actual artwork.
+
+If usage becomes limited, save the working renderer, prototypes,
+review website and a detailed continuation document.
+
+Preserve all progress for the next agent.
+
+============================================================
+FINAL OBJECTIVE
+============================================================
+
+I want Gym Tracker to have a recognizable, polished, professional
+exercise illustration library.
+
+The character must look consistent across every exercise.
+
+The machines must look realistic and mechanically believable.
+
+The plates must be properly proportioned.
+
+The grip illustrations must include the character and clearly
+communicate the user's hand placement.
+
+Every exercise variation must represent a meaningful physical change.
+
+Think like a professional fitness illustrator, mechanical designer
+and software engineer working together.
+
+Begin immediately with the investigation and first Lat Pulldown
+prototype.
+
+Show me the results before continuing.

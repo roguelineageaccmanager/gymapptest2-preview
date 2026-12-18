@@ -1,0 +1,1034 @@
+[
+  {
+    "view": "mid",
+    "style": "ink",
+    "master": "prototypes/overhand-start.webp",
+    "px": 1536,
+    "grip": "overhand",
+    "t": 0,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ],
+    "asset": "exports/overhand-start.webp",
+    "thumb": "exports/overhand-thumb.webp"
+  },
+  {
+    "view": "mid",
+    "style": "ink",
+    "master": "prototypes/overhand-finish.webp",
+    "px": 1536,
+    "grip": "overhand",
+    "t": 1,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ],
+    "asset": "exports/overhand-finish.webp"
+  },
+  {
+    "view": "mid",
+    "style": "ink",
+    "master": "prototypes/wide-start.webp",
+    "px": 1536,
+    "grip": "wide",
+    "t": 0,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ],
+    "asset": "exports/wide-start.webp",
+    "thumb": "exports/wide-thumb.webp"
+  },
+  {
+    "view": "mid",
+    "style": "ink",
+    "master": "prototypes/wide-finish.webp",
+    "px": 1536,
+    "grip": "wide",
+    "t": 1,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ],
+    "asset": "exports/wide-finish.webp"
+  },
+  {
+    "view": "mid",
+    "style": "ink",
+    "master": "prototypes/underhand-start.webp",
+    "px": 1536,
+    "grip": "underhand",
+    "t": 0,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ],
+    "asset": "exports/underhand-start.webp",
+    "thumb": "exports/underhand-thumb.webp"
+  },
+  {
+    "view": "mid",
+    "style": "ink",
+    "master": "prototypes/underhand-finish.webp",
+    "px": 1536,
+    "grip": "underhand",
+    "t": 1,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ],
+    "asset": "exports/underhand-finish.webp"
+  },
+  {
+    "view": "grip45",
+    "style": "ink",
+    "master": "prototypes/overhand-grip45.webp",
+    "px": 1536,
+    "grip": "overhand",
+    "t": 0.062,
+    "framing": [
+      0,
+      120.53121090278094,
+      1304
+    ],
+    "asset": "exports/overhand-grip45.webp"
+  },
+  {
+    "view": "grip45",
+    "style": "ink",
+    "master": "prototypes/wide-grip45.webp",
+    "px": 1536,
+    "grip": "wide",
+    "t": 0.062,
+    "framing": [
+      0,
+      120.53121090278094,
+      1304
+    ],
+    "asset": "exports/wide-grip45.webp"
+  },
+  {
+    "view": "grip45",
+    "style": "ink",
+    "master": "prototypes/underhand-grip45.webp",
+    "px": 1536,
+    "grip": "underhand",
+    "t": 0.062,
+    "framing": [
+      0,
+      120.53121090278094,
+      1304
+    ],
+    "asset": "exports/underhand-grip45.webp"
+  },
+  {
+    "view": "grip60",
+    "style": "ink",
+    "master": "prototypes/overhand-grip60.webp",
+    "px": 1536,
+    "grip": "overhand",
+    "t": 0.062,
+    "framing": [
+      0,
+      191.8872300754377,
+      1304
+    ],
+    "asset": "exports/overhand-grip60.webp"
+  },
+  {
+    "view": "grip60",
+    "style": "ink",
+    "master": "prototypes/wide-grip60.webp",
+    "px": 1536,
+    "grip": "wide",
+    "t": 0.062,
+    "framing": [
+      0,
+      191.8872300754377,
+      1304
+    ],
+    "asset": "exports/wide-grip60.webp"
+  },
+  {
+    "view": "grip60",
+    "style": "ink",
+    "master": "prototypes/underhand-grip60.webp",
+    "px": 1536,
+    "grip": "underhand",
+    "t": 0.062,
+    "framing": [
+      0,
+      191.8872300754377,
+      1304
+    ],
+    "asset": "exports/underhand-grip60.webp"
+  },
+  {
+    "view": "grip75",
+    "style": "ink",
+    "master": "prototypes/overhand-grip75.webp",
+    "px": 1536,
+    "grip": "overhand",
+    "t": 0.062,
+    "framing": [
+      0,
+      250.16645162709455,
+      1304
+    ],
+    "asset": "exports/overhand-grip75.webp"
+  },
+  {
+    "view": "grip75",
+    "style": "ink",
+    "master": "prototypes/wide-grip75.webp",
+    "px": 1536,
+    "grip": "wide",
+    "t": 0.062,
+    "framing": [
+      0,
+      250.16645162709455,
+      1304
+    ],
+    "asset": "exports/wide-grip75.webp"
+  },
+  {
+    "view": "grip75",
+    "style": "ink",
+    "master": "prototypes/underhand-grip75.webp",
+    "px": 1536,
+    "grip": "underhand",
+    "t": 0.062,
+    "framing": [
+      0,
+      250.16645162709455,
+      1304
+    ],
+    "asset": "exports/underhand-grip75.webp"
+  },
+  {
+    "view": "low",
+    "style": "ink",
+    "master": "prototypes/low-overhand-start.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0,
+    "framing": [
+      17.99766087739141,
+      15.367776382478837,
+      2663.53807927459
+    ]
+  },
+  {
+    "view": "low",
+    "style": "ink",
+    "master": "prototypes/low-overhand-finish.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 1,
+    "framing": [
+      17.99766087739141,
+      15.367776382478837,
+      2663.53807927459
+    ]
+  },
+  {
+    "view": "low",
+    "style": "ink",
+    "master": "prototypes/low-wide-start.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0,
+    "framing": [
+      17.99766087739141,
+      15.367776382478837,
+      2663.53807927459
+    ]
+  },
+  {
+    "view": "low",
+    "style": "ink",
+    "master": "prototypes/low-wide-finish.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 1,
+    "framing": [
+      17.99766087739141,
+      15.367776382478837,
+      2663.53807927459
+    ]
+  },
+  {
+    "view": "low",
+    "style": "ink",
+    "master": "prototypes/low-underhand-start.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0,
+    "framing": [
+      17.99766087739141,
+      15.367776382478837,
+      2663.53807927459
+    ]
+  },
+  {
+    "view": "low",
+    "style": "ink",
+    "master": "prototypes/low-underhand-finish.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 1,
+    "framing": [
+      17.99766087739141,
+      15.367776382478837,
+      2663.53807927459
+    ]
+  },
+  {
+    "view": "near",
+    "style": "ink",
+    "master": "prototypes/near-overhand-start.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0,
+    "framing": [
+      30.21159815828156,
+      15.137940141573381,
+      2660.295429900949
+    ]
+  },
+  {
+    "view": "near",
+    "style": "ink",
+    "master": "prototypes/near-overhand-finish.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 1,
+    "framing": [
+      30.21159815828156,
+      15.137940141573381,
+      2660.295429900949
+    ]
+  },
+  {
+    "view": "near",
+    "style": "ink",
+    "master": "prototypes/near-wide-start.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0,
+    "framing": [
+      30.21159815828156,
+      15.137940141573381,
+      2660.295429900949
+    ]
+  },
+  {
+    "view": "near",
+    "style": "ink",
+    "master": "prototypes/near-wide-finish.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 1,
+    "framing": [
+      30.21159815828156,
+      15.137940141573381,
+      2660.295429900949
+    ]
+  },
+  {
+    "view": "near",
+    "style": "ink",
+    "master": "prototypes/near-underhand-start.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0,
+    "framing": [
+      30.21159815828156,
+      15.137940141573381,
+      2660.295429900949
+    ]
+  },
+  {
+    "view": "near",
+    "style": "ink",
+    "master": "prototypes/near-underhand-finish.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 1,
+    "framing": [
+      30.21159815828156,
+      15.137940141573381,
+      2660.295429900949
+    ]
+  },
+  {
+    "view": "high",
+    "style": "ink",
+    "master": "prototypes/high-overhand-start.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0,
+    "framing": [
+      3.102700608764792,
+      12.21594801527408,
+      2624.3564879352407
+    ]
+  },
+  {
+    "view": "high",
+    "style": "ink",
+    "master": "prototypes/high-overhand-finish.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 1,
+    "framing": [
+      3.102700608764792,
+      12.21594801527408,
+      2624.3564879352407
+    ]
+  },
+  {
+    "view": "high",
+    "style": "ink",
+    "master": "prototypes/high-wide-start.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0,
+    "framing": [
+      3.102700608764792,
+      12.21594801527408,
+      2624.3564879352407
+    ]
+  },
+  {
+    "view": "high",
+    "style": "ink",
+    "master": "prototypes/high-wide-finish.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 1,
+    "framing": [
+      3.102700608764792,
+      12.21594801527408,
+      2624.3564879352407
+    ]
+  },
+  {
+    "view": "high",
+    "style": "ink",
+    "master": "prototypes/high-underhand-start.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0,
+    "framing": [
+      3.102700608764792,
+      12.21594801527408,
+      2624.3564879352407
+    ]
+  },
+  {
+    "view": "high",
+    "style": "ink",
+    "master": "prototypes/high-underhand-finish.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 1,
+    "framing": [
+      3.102700608764792,
+      12.21594801527408,
+      2624.3564879352407
+    ]
+  },
+  {
+    "view": "rear",
+    "style": "ink",
+    "master": "prototypes/rear-overhand-start.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0,
+    "framing": [
+      20.489224351484552,
+      9.672204020222125,
+      2603.706435748658
+    ]
+  },
+  {
+    "view": "rear",
+    "style": "ink",
+    "master": "prototypes/rear-overhand-finish.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 1,
+    "framing": [
+      20.489224351484552,
+      9.672204020222125,
+      2603.706435748658
+    ]
+  },
+  {
+    "view": "rear",
+    "style": "ink",
+    "master": "prototypes/rear-wide-start.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0,
+    "framing": [
+      20.489224351484552,
+      9.672204020222125,
+      2603.706435748658
+    ]
+  },
+  {
+    "view": "rear",
+    "style": "ink",
+    "master": "prototypes/rear-wide-finish.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 1,
+    "framing": [
+      20.489224351484552,
+      9.672204020222125,
+      2603.706435748658
+    ]
+  },
+  {
+    "view": "rear",
+    "style": "ink",
+    "master": "prototypes/rear-underhand-start.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0,
+    "framing": [
+      20.489224351484552,
+      9.672204020222125,
+      2603.706435748658
+    ]
+  },
+  {
+    "view": "rear",
+    "style": "ink",
+    "master": "prototypes/rear-underhand-finish.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 1,
+    "framing": [
+      20.489224351484552,
+      9.672204020222125,
+      2603.706435748658
+    ]
+  },
+  {
+    "view": "front",
+    "style": "ink",
+    "master": "prototypes/front-overhand-start.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0,
+    "framing": [
+      -6.982603456095319,
+      91.55834819987513,
+      2535.2016478057612
+    ]
+  },
+  {
+    "view": "front",
+    "style": "ink",
+    "master": "prototypes/front-overhand-finish.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 1,
+    "framing": [
+      -6.982603456095319,
+      91.55834819987513,
+      2535.2016478057612
+    ]
+  },
+  {
+    "view": "front",
+    "style": "ink",
+    "master": "prototypes/front-wide-start.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0,
+    "framing": [
+      -6.982603456095319,
+      91.55834819987513,
+      2535.2016478057612
+    ]
+  },
+  {
+    "view": "front",
+    "style": "ink",
+    "master": "prototypes/front-wide-finish.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 1,
+    "framing": [
+      -6.982603456095319,
+      91.55834819987513,
+      2535.2016478057612
+    ]
+  },
+  {
+    "view": "front",
+    "style": "ink",
+    "master": "prototypes/front-underhand-start.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0,
+    "framing": [
+      -6.982603456095319,
+      91.55834819987513,
+      2535.2016478057612
+    ]
+  },
+  {
+    "view": "front",
+    "style": "ink",
+    "master": "prototypes/front-underhand-finish.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 1,
+    "framing": [
+      -6.982603456095319,
+      91.55834819987513,
+      2535.2016478057612
+    ]
+  },
+  {
+    "view": "side",
+    "style": "ink",
+    "master": "prototypes/side-overhand-start.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0,
+    "framing": [
+      -13.37381462009364,
+      3.397489027237043,
+      2475.655147129844
+    ]
+  },
+  {
+    "view": "side",
+    "style": "ink",
+    "master": "prototypes/side-overhand-finish.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 1,
+    "framing": [
+      -13.37381462009364,
+      3.397489027237043,
+      2475.655147129844
+    ]
+  },
+  {
+    "view": "side",
+    "style": "ink",
+    "master": "prototypes/side-wide-start.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0,
+    "framing": [
+      -13.37381462009364,
+      3.397489027237043,
+      2475.655147129844
+    ]
+  },
+  {
+    "view": "side",
+    "style": "ink",
+    "master": "prototypes/side-wide-finish.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 1,
+    "framing": [
+      -13.37381462009364,
+      3.397489027237043,
+      2475.655147129844
+    ]
+  },
+  {
+    "view": "side",
+    "style": "ink",
+    "master": "prototypes/side-underhand-start.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0,
+    "framing": [
+      -13.37381462009364,
+      3.397489027237043,
+      2475.655147129844
+    ]
+  },
+  {
+    "view": "side",
+    "style": "ink",
+    "master": "prototypes/side-underhand-finish.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 1,
+    "framing": [
+      -13.37381462009364,
+      3.397489027237043,
+      2475.655147129844
+    ]
+  },
+  {
+    "view": "lens",
+    "style": "ink",
+    "master": "prototypes/lens-overhand-start.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0,
+    "framing": [
+      17.90321812749977,
+      12.789028466183254,
+      2648.8986905105503
+    ]
+  },
+  {
+    "view": "lens",
+    "style": "ink",
+    "master": "prototypes/lens-overhand-finish.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 1,
+    "framing": [
+      17.90321812749977,
+      12.789028466183254,
+      2648.8986905105503
+    ]
+  },
+  {
+    "view": "lens",
+    "style": "ink",
+    "master": "prototypes/lens-wide-start.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0,
+    "framing": [
+      17.90321812749977,
+      12.789028466183254,
+      2648.8986905105503
+    ]
+  },
+  {
+    "view": "lens",
+    "style": "ink",
+    "master": "prototypes/lens-wide-finish.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 1,
+    "framing": [
+      17.90321812749977,
+      12.789028466183254,
+      2648.8986905105503
+    ]
+  },
+  {
+    "view": "lens",
+    "style": "ink",
+    "master": "prototypes/lens-underhand-start.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0,
+    "framing": [
+      17.90321812749977,
+      12.789028466183254,
+      2648.8986905105503
+    ]
+  },
+  {
+    "view": "lens",
+    "style": "ink",
+    "master": "prototypes/lens-underhand-finish.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 1,
+    "framing": [
+      17.90321812749977,
+      12.789028466183254,
+      2648.8986905105503
+    ]
+  },
+  {
+    "view": "offset",
+    "style": "ink",
+    "master": "prototypes/offset-overhand-offset.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0.062,
+    "framing": [
+      28.00693718077025,
+      190.05798152931143,
+      1304
+    ]
+  },
+  {
+    "view": "offset",
+    "style": "ink",
+    "master": "prototypes/offset-wide-offset.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0.062,
+    "framing": [
+      28.00693718077025,
+      190.05798152931143,
+      1304
+    ]
+  },
+  {
+    "view": "offset",
+    "style": "ink",
+    "master": "prototypes/offset-underhand-offset.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0.062,
+    "framing": [
+      28.00693718077025,
+      190.05798152931143,
+      1304
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "flat",
+    "master": "prototypes/flat-overhand-start.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "flat",
+    "master": "prototypes/flat-overhand-finish.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 1,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "flat",
+    "master": "prototypes/flat-wide-start.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "flat",
+    "master": "prototypes/flat-wide-finish.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 1,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "flat",
+    "master": "prototypes/flat-underhand-start.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "flat",
+    "master": "prototypes/flat-underhand-finish.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 1,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "grip60",
+    "style": "flat",
+    "master": "prototypes/flat-overhand-grip60.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0.062,
+    "framing": [
+      0,
+      191.8872300754377,
+      1304
+    ]
+  },
+  {
+    "view": "grip60",
+    "style": "flat",
+    "master": "prototypes/flat-wide-grip60.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0.062,
+    "framing": [
+      0,
+      191.8872300754377,
+      1304
+    ]
+  },
+  {
+    "view": "grip60",
+    "style": "flat",
+    "master": "prototypes/flat-underhand-grip60.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0.062,
+    "framing": [
+      0,
+      191.8872300754377,
+      1304
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "tone",
+    "master": "prototypes/tone-overhand-start.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "tone",
+    "master": "prototypes/tone-overhand-finish.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 1,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "tone",
+    "master": "prototypes/tone-wide-start.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "tone",
+    "master": "prototypes/tone-wide-finish.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 1,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "tone",
+    "master": "prototypes/tone-underhand-start.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "mid",
+    "style": "tone",
+    "master": "prototypes/tone-underhand-finish.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 1,
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ]
+  },
+  {
+    "view": "grip60",
+    "style": "tone",
+    "master": "prototypes/tone-overhand-grip60.webp",
+    "px": 960,
+    "grip": "overhand",
+    "t": 0.062,
+    "framing": [
+      0,
+      191.8872300754377,
+      1304
+    ]
+  },
+  {
+    "view": "grip60",
+    "style": "tone",
+    "master": "prototypes/tone-wide-grip60.webp",
+    "px": 960,
+    "grip": "wide",
+    "t": 0.062,
+    "framing": [
+      0,
+      191.8872300754377,
+      1304
+    ]
+  },
+  {
+    "view": "grip60",
+    "style": "tone",
+    "master": "prototypes/tone-underhand-grip60.webp",
+    "px": 960,
+    "grip": "underhand",
+    "t": 0.062,
+    "framing": [
+      0,
+      191.8872300754377,
+      1304
+    ]
+  }
+]

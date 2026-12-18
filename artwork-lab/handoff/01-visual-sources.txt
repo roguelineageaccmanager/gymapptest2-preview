@@ -1,0 +1,227 @@
+============================================================
+MANDATORY VISUAL SOURCES AND REFERENCE LOCATIONS
+============================================================
+
+Use all the following resources before producing artwork.
+
+1. ORIGINAL APPLICATION
+
+https://roguelineageaccmanager.github.io/gymapptest2-preview/phone.html
+
+Inspect the actual exercise selection screens, exercise guides,
+grip buttons, attachments and existing character style.
+
+2. MACHINE PHOTOGRAPH LIBRARY
+
+https://roguelineageaccmanager.github.io/gymapptest2-preview/machine-types.html
+
+This is a custom equipment reference website created specifically
+for this project.
+
+It contains 96 equipment references, including 82 direct photo links.
+
+Open the photographs at full resolution.
+
+Expand the machine notes.
+
+Follow the individual manufacturer source links.
+
+Use the Download references button to retrieve the complete dataset.
+
+The repository file machine-types.html also contains the structured
+reference data inside the script element with ID "references".
+
+Each record contains information such as:
+
+- Machine name.
+- Manufacturer model code.
+- Equipment family.
+- Manufacturer product URL.
+- Direct photograph URL where available.
+- Compatible exercises.
+- Mechanical design notes.
+
+Extract this data programmatically if useful.
+
+3. COMPLETE EXERCISE ARTWORK INVENTORY
+
+https://roguelineageaccmanager.github.io/gymapptest2-preview/icon-briefs.html
+
+Use the Download all briefs button.
+
+This provides exercise-specific drawing instructions, grip descriptions,
+machine references, current artwork paths and attachment variations.
+
+Read the improvement recommendations on this page as well.
+
+4. ORIGINAL APPLICATION ARTWORK
+
+https://github.com/roguelineageaccmanager/gymapptest2-preview/tree/main/assets/guide
+
+Inspect these directories:
+
+assets/guide/figures/
+Original exercise character illustrations.
+
+assets/guide/positions/
+Updated exercise positions.
+
+assets/guide/positions/grips/
+Current grip-specific full exercise illustrations and grip details.
+
+assets/guide/attachments/
+Existing cable attachment illustrations.
+
+assets/guide/held/
+Exercise illustrations with selected attachments.
+
+assets/guide/equipment/
+Existing equipment illustrations.
+
+assets/guide/grips/
+Older grip artwork where available.
+
+Use the original character artwork as the primary stylistic reference.
+
+Do not blindly reproduce existing mechanical or anatomical mistakes.
+
+5. FIRST EXERCISE — EXACT REFERENCES
+
+Technogym Selection 700 Lat Machine MNLC
+
+Official manufacturer page:
+https://www.technogym.com/en-US/product/selection-700-lat-machine_MNLC.html
+
+Direct manufacturer photograph:
+https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw59a92b75/product/MNLC/selection_700_lat_machine_related_2.jpg
+
+Current application starting pose:
+https://roguelineageaccmanager.github.io/gymapptest2-preview/assets/guide/positions/grips/lat-pulldown--overhand-1.webp
+
+Current finishing pose:
+https://roguelineageaccmanager.github.io/gymapptest2-preview/assets/guide/positions/grips/lat-pulldown--overhand-2.webp
+
+Current overhand grip:
+https://roguelineageaccmanager.github.io/gymapptest2-preview/assets/guide/positions/grips/lat-pulldown--overhand-t.webp
+
+Current wide grip:
+https://roguelineageaccmanager.github.io/gymapptest2-preview/assets/guide/positions/grips/lat-pulldown--wide-t.webp
+
+Current underhand grip:
+https://roguelineageaccmanager.github.io/gymapptest2-preview/assets/guide/positions/grips/lat-pulldown--underhand-t.webp
+
+Current lat bar attachment:
+https://roguelineageaccmanager.github.io/gymapptest2-preview/assets/guide/attachments/latbar.webp
+
+Current single-arm pulldown:
+https://roguelineageaccmanager.github.io/gymapptest2-preview/assets/guide/held/pulldown-one--handle-1.webp
+
+OPEN AND VISUALLY INSPECT EVERY ONE OF THESE IMAGES.
+
+6. SECOND REVIEW BATCH — OFFICIAL MANUFACTURER REFERENCES
+
+Stack Low Row MNHC:
+https://www.technogym.com/en-INT/product/selection-700-low-row_MNHC.html
+
+Plate-Loaded Low Row MG25:
+https://www.technogym.com/en-INT/product/pure-strength-low-row_MG25.html
+
+Linear Leg Press MG75:
+https://www.technogym.com/en-INT/product/pure-strength-linear-leg-press_MG75.html
+
+7. ADDITIONAL RESEARCH
+
+The supplied photographs are starting references.
+
+For every machine, independently search for additional photographs
+from different angles using its exact manufacturer model code.
+
+Prioritize:
+
+- Official Technogym product galleries.
+- Official Technogym exercise demonstrations.
+- Manufacturer technical documentation.
+- Equipment manuals.
+- Real commercial gym photographs.
+- Reliable equipment demonstration videos.
+
+Inspect front, rear and side views wherever available.
+
+Do not assume the hidden side of a machine looks a particular way.
+
+Verify actual equipment dimensions where documentation exists.
+
+Do not invent missing moving parts.
+
+Use the references to understand the equipment and create original,
+simplified illustrations matching Gym Tracker.
+
+8. ORIGINAL RENDERING SOURCE
+
+The historical project references Gym-Tracker-Library.zip.
+
+Investigate the repository history, available workspace files and
+previous rendering resources.
+
+The previous agent could not find this archive in the checkout.
+
+The existing renderer expects resources including:
+
+figure.mjs
+man.mjs
+flesh.mjs
+kit.mjs
+lines.mjs
+
+If unavailable, document the missing resources and develop a
+reproducible alternative that preserves the original character style.
+
+9. EXPERIMENTAL OUTPUT LOCATION
+
+Keep all experimental work separate from production artwork.
+
+Suggested directory structure:
+
+artwork-lab/
+    references/
+    character/
+    machines/
+    attachments/
+    poses/
+    cameras/
+    renderer/
+    prototypes/
+    comparisons/
+    exports/
+    review/
+    documentation/
+
+Do not commit third-party reference photographs without appropriate
+rights. Preserve source URLs and provenance.
+
+Create a local interactive review page at:
+
+artwork-lab/review/index.html
+
+Show me this review website directly in the browser.
+
+10. REQUIRED SOURCE VERIFICATION
+
+Before generating the first final prototype, show a reference sheet
+containing:
+
+- Existing application character.
+- Existing lat pulldown illustration.
+- Existing grip illustrations.
+- Actual Technogym machine.
+- Actual attachment.
+- Correct human hand placement references.
+- Proposed camera angles.
+
+Explain which elements will be preserved and which will be corrected.
+
+Then proceed autonomously with the first visual prototypes.
+
+The first artwork approval checkpoint remains the Lat Pulldown.
+
+Do not start the remaining library without approval.

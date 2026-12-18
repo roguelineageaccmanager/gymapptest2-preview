@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lat Pulldown · Gym Tracker artwork review</title>
+    <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="phone.css" />
+    <script defer src="phone.js"></script>
+    <script defer src="review.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="page brand">
+        <span class="logo"
+          ><svg
+            width="26"
+            height="24"
+            viewBox="0 0 26 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          >
+            <path d="M2 9v6m4-10v14m0-7h14m0-7v14m4-10v6" /></svg
+        ></span>
+        <strong>Gym Tracker</strong><span class="muted">/</span><span class="muted">Artwork review</span>
+        <a href="sources.html" target="_blank" rel="noopener">Reference sheet ↗</a>
+      </div>
+    </header>
+    <main class="page">
+      <div class="headline">
+        <div>
+          <h1>Lat Pulldown</h1>
+          <p id="subtitle">Cable · Selection 700 MNLC · Wide lat bar</p>
+        </div>
+        <div class="row">
+          <button id="reviewCount">Decisions</button><button class="primary" id="rate">Review example</button>
+        </div>
+      </div>
+      <div class="bar">
+        <nav id="tabs" aria-label="Review sections"></nav>
+        <div class="row" id="surfaces"></div>
+      </div>
+      <div id="tools"></div>
+      <div id="board"></div>
+      <div id="mobile" hidden>
+        <div id="phone"></div>
+        <div id="phoneInfo"></div>
+      </div>
+      <footer>
+        <span>Review 01 &nbsp; / &nbsp; Local study · Preview 5.5.2</span
+        ><span>Decisions stay in this browser</span>
+      </footer>
+    </main>
+    <dialog id="zoom">
+      <header class="row">
+        <strong id="zoomTitle"></strong><button id="pixel">Actual size</button
+        ><a id="open" target="_blank" rel="noopener">Open source ↗</a
+        ><button type="button" class="dismiss" aria-label="Close">×</button>
+      </header>
+      <div class="big surface"><img id="zoomImage" alt="" /></div>
+    </dialog>
+    <dialog id="decisions">
+      <div class="row">
+        <h2 id="decisionTitle"></h2>
+        <button class="dismiss" aria-label="Close">×</button>
+      </div>
+      <div id="entries"></div>
+    </dialog>
+  </body>
+</html>
