@@ -1,4 +1,4 @@
-import { ymd } from '../core/dates.js';
+import { ymd, parseYmd, isYmd, addDays } from '../core/dates.js';
 
 export const macroKeys = ['kcal', 'protein', 'carbs', 'fat'];
 const mealNames = ['Breakfast','Lunch','Dinner','Snacks'];
@@ -160,6 +160,37 @@ export function labelProduct(product, code) {
 // goal does not rewrite how earlier days compare. `history` maps the date a goal
 // started to that goal; '0000-00-00' holds the goal from before history began.
 const isGoalSet = goals => goals && typeof goals === 'object' && !Array.isArray(goals);
+export const goalKeys = [...macroKeys,'trainingCarbs','restCarbs'];
+
+// Keep older v2 backups readable, including the baseline before the first change.
+export function validateGoalBackup(goals, history = {}) {
+  const valid = value => isGoalSet(value) && Object.entries(value).every(([key,target]) =>
+    goalKeys.includes(key) && Number.isFinite(target) && target > 0 && target <= 10000);
+  if (!valid(goals) || !isGoalSet(history) || Object.entries(history).some(([date,value]) =>
+    !(date === '0000-00-00' || (isYmd(date) && ymd(parseYmd(date)) === date)) || !valid(value))) {
+    throw Error('Invalid goals.');
+  }
+}
+
+// Missing days are unknown. A food with no macro information still contributes calories.
+export function diaryWeek(entries, end) {
+  const days = Array.from({length:7},(_,i)=>({
+    date:ymd(addDays(parseYmd(end),i-6)), count:0, kcal:0, complete:true
+  }));
+  const byDate = new Map(days.map(day=>[day.date,day]));
+  for (const row of entries) {
+    const day = byDate.get(row.date);
+    if (!day) continue;
+    day.count++;
+    if (row.kcal == null) day.complete = false;
+    else day.kcal += row.kcal * row.portions;
+  }
+  const logged = days.filter(day=>day.count);
+  const known = logged.filter(day=>day.complete);
+  return {days, logged:logged.length, known:known.length,
+    average:known.length ? Math.round(known.reduce((sum,day)=>sum+day.kcal,0)/known.length) : null};
+}
+
 export function goalsOn(history, current, date, today) {
   if (date >= today || !isGoalSet(history)) return current || {};
   const start = Object.keys(history).filter(day => day <= date).sort().at(-1);

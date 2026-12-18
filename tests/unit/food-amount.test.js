@@ -1,4 +1,4 @@
-import { calorieStatus, dueMealReminder } from '../../js/domain/food-diary.js';
+import { calorieStatus, dueMealReminder, diaryWeek, validateGoalBackup } from '../../js/domain/food-diary.js';
 import { expect, it } from 'vitest';
 import { labelProduct, productAmount } from '../../js/domain/food-diary.js';
 
@@ -40,4 +40,27 @@ it('prompts only for an unlogged meal in its local time window', () => {
   expect(dueMealReminder([{date:'2026-12-12', meal:'Breakfast'}], now)).toBe('Breakfast');
   expect(dueMealReminder([{date:'2026-12-13', meal:'Breakfast'}], now)).toBe('');
   expect(dueMealReminder([], new Date(2026, 11, 13, 15))).toBe('Lunch');
+});
+
+it('averages only logged days with known calories and applies portions across a year boundary',()=>{
+  const week=diaryWeek([
+    {date:'2026-12-24',kcal:1000,portions:1},
+    {date:'2026-12-26',kcal:100,portions:1.5},
+    {date:'2026-12-26',kcal:50,portions:1},
+    {date:'2026-12-28',kcal:null,portions:1},
+    {date:'2027-01-01',kcal:0,portions:1}
+  ],'2027-01-01');
+  expect(week).toMatchObject({logged:3,known:2,average:100});
+  expect(week.days[0]).toMatchObject({date:'2026-12-26',kcal:200,count:2});
+  expect(diaryWeek([],'2027-01-01').average).toBeNull();
+});
+
+it('accepts legacy goals and dated carb overrides but rejects malformed backup values',()=>{
+  expect(()=>validateGoalBackup({carbs:140})).not.toThrow();
+  expect(()=>validateGoalBackup({trainingCarbs:240,restCarbs:120},{'0000-00-00':{},'2026-12-18':{protein:105}})).not.toThrow();
+  for(const goals of [{trainingCarbs:-1},{restCarbs:'150'},{other:10},[],null]){
+    expect(()=>validateGoalBackup(goals)).toThrow();
+    expect(()=>validateGoalBackup({},{'2026-12-18':goals})).toThrow();
+  }
+  expect(()=>validateGoalBackup({},{'2026-02-31':{}})).toThrow();
 });

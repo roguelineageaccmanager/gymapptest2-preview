@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview Meals, 18 December 2026
+
+- Quick log records the selected diary date, meal and calories. Food name and macros are optional. Missing macro values stay unknown. The seven-day summary ignores unlogged days and incomplete calorie totals in its average. The default meal follows the device clock and is editable.
+- Nutrition targets remain optional. Training and rest carb targets override the daily value independently. Local goal edits restore prior values if a write fails. The version 2 JSON backup now includes goal history and accepts both carb overrides. An import leaves an existing target timeline intact. CSV remains food-only.
+- Existing meal logging, quick entries, undo, target changes, backup round-trip, quota failure and retry passed in a local focused run with 14 simulated phone cases, including visual review. Checked widths of 320, 390 and 430 pixels, ESLint, 112 unit tests and the service worker metadata. No live sync or physical device checks. Remaining German copy includes recipe, scanning and chat flows.
+
 ## Preview personal setup, 18 December 2026
 
 - Settings and the new-account welcome offer resumable setup. Language, setup answers, pass coverage and gym inventories use account preferences. The selected inventory remains compatible with gymPlates. Machine profiles still apply across locations. Keep profile privacy in profiles and require explicit selection to share a gym on a date.

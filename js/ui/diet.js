@@ -1,7 +1,7 @@
 import {packageCanvas,scanPackage} from './package-scan.js';
 import {labelColumns,parseLabel} from '../domain/food-label.js';
 import { libraryFields, mountLibrary } from './food-library.js';
-import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount, calorieStatus, CALORIE_STATUS_TEXT, dueMealReminder } from '../domain/food-diary.js';
+import { validateGoalBackup, goalKeys, diaryWeek, validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount, calorieStatus, CALORIE_STATUS_TEXT, dueMealReminder } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons, navIcons } from './icons.js';
 import { switchSectionTab, animateViewArrival, refresh, go } from '../core/router.js';
@@ -10,7 +10,7 @@ import { isQuiet, trainingDue } from '../domain/reminders.js';
 import { plannedOn } from '../domain/workout-launch.js';
 import { state, saveSettings } from '../state.js';
 import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
-import { read, readText, write, listen, previewStorageEventKey } from '../core/store.js';
+import { read, readText, write, writeText, remove, listen, previewStorageEventKey } from '../core/store.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
 import { account, retryFoodBackup } from '../cloud/sync.js';
 import { foodBackupStatus, hasDeferredGuestFood, setGuestFoodDecision } from '../cloud/food-diary.js';
@@ -58,35 +58,47 @@ function gauge(progress) {
 }
 
 // Whole numbers for calories, and for grams once they're above 10 (0.3 g of fat stays readable).
-const kcalText = value => Math.round(value || 0).toLocaleString();
-const gramText = value => (Math.abs(value) >= 10 ? Math.round(value) : Math.round(value * 10) / 10).toLocaleString();
-const rowAmount = row => row.gramsPerServing ? gramText(row.portions * row.gramsPerServing)+' g' : row.mlPerServing ? gramText(row.portions * row.mlPerServing)+' ml' : amount(row.portions)+(row.portions===1?' serving':' servings');
+const numberText = value => value.toLocaleString(tr('en-GB','de-AT'));
+const kcalText = value => numberText(Math.round(value || 0));
+const gramText = value => numberText(Math.abs(value) >= 10 ? Math.round(value) : Math.round(value * 10) / 10);
+const rowAmount = row => row.gramsPerServing ? gramText(row.portions * row.gramsPerServing)+' g' : row.mlPerServing ? gramText(row.portions * row.mlPerServing)+' ml' : numberText(amount(row.portions))+(row.portions===1?tr(' serving',' Portion'):tr(' servings',' Portionen'));
 
-function overview(entries,goals,past,date) {
+const dateLabel = date => date === ymd() ? tr('Today','Heute') :
+  parseYmd(date).toLocaleDateString(tr('en-GB','de-AT'),{weekday:'short',day:'numeric',month:'short'});
+
+function overview(entries,goals,past,date,dayTarget) {
   const calories = Math.round(total(entries,'kcal'));
   const goal = goals.kcal, fraction = goal ? Math.min(calories/goal,1) : 0, over = goal && calories > goal;
   const status = calorieStatus(calories,goal,date);
-  return html`<section class="card diet-energy meals-summary${goal ? '' : ' no-energy-goal'}" data-calorie-status="${status}"><header class="card-head"><h2>${tr('Daily energy','Tagesenergie')}</h2>
-    ${past || !goal ? '' : html`<button type="button" class="link-btn" data-diet-goals>${tr('Edit goal','Ziel ändern')}</button>`}</header>
+  const partial = nutrients.slice(1).some(([id])=>entries.some(row=>row[id]==null) && entries.some(row=>row[id]!=null));
+  return html`<div class="diary-actions">
+    <button class="btn btn-primary" type="button" data-quick-entry>${tr('Quick log','Schnelleintrag')}</button>
+    <button class="btn btn-soft" type="button" data-diary-week>${tr('Last 7 days','Letzte 7 Tage')}</button>
+  </div>
+  <section class="card diet-energy meals-summary${goal ? '' : ' no-energy-goal'}" data-calorie-status="${status}"><header class="card-head"><h2>${tr('Daily energy','Tagesenergie')}</h2>
+    ${past ? '' : html`<button type="button" class="link-btn" data-diet-goals>${goal || goalKeys.some(id=>goals[id]) ? tr('Edit goal','Ziel ändern') : tr('Set goals','Ziele setzen')}</button>`}</header>
     <div class="energy-total">
       <div class="energy-dial">${goal ? gauge(fraction) : ''}<div class="dial-value">${goal
         ? html`<strong>${kcalText(Math.abs(goal-calories))}</strong><small>kcal ${over ? tr('over','darüber') : tr('left','übrig')}</small>`
         : html`<strong>${kcalText(calories)}</strong><small>${tr('kcal eaten','kcal gegessen')}</small>`}</div></div>
       <div class="energy-summary">
-        ${goal ? html`<b>${kcalText(calories)} ${tr('eaten','gegessen')}</b><small>${tr('Goal','Ziel')} · ${goal.toLocaleString()} kcal</small>
+        ${goal ? html`<b>${kcalText(calories)} ${tr('eaten','gegessen')}</b><small>${tr('Goal','Ziel')} · ${numberText(goal)} kcal</small>
           ${status ? html`<small class="calorie-status">${tr(CALORIE_STATUS_TEXT[status],{over:'Über dem Zielbereich',near:'Nahe am Kalorienziel',behind:'Unter dem Tagesverlauf'}[status])}</small>` : ''}`
           : past ? html`<small>${tr('No goal that day','Kein Tagesziel')}</small>`
-          : html`<button type="button" class="btn btn-primary btn-sm" data-diet-goals>${tr('Set calorie goal','Tagesziele festlegen')}</button>`}
+          : html`<small>${entries.length ? tr('Foods logged','Einträge')+' · '+entries.length : tr('No goal needed to log food','Auch ohne Ziel eintragen')}</small>`}
       </div>
     </div>
     <div class="diet-macros">${nutrients.slice(1).map(([id,label])=>{
       const grams=total(entries,id),missing=entries.some(row=>row[id]==null),goal=goals[id];
       const value=missing && entries.every(row=>row[id]==null)?'–':gramText(grams)+' g';
-      return html`<div class="macro-meter" data-macro="${id}"><div class="macro-line"><b>${nutrientName(label)}</b><span>${value}${goal?html`<small> / ${goal} g</small>`:''}</span></div>
+      return html`<div class="macro-meter" data-macro="${id}"><div class="macro-line"><b>${nutrientName(label)}</b><span>${missing && value!=='–' ? '≥ ' : ''}${value}${goal?html`<small> / ${goal} g</small>`:''}</span></div>
         ${goal ? html`<progress class="macro-track" aria-label="${nutrientName(label)} ${tr('goal','Ziel')}" max="100" value="${Math.min(100,grams/goal*100)}"></progress>` : ''}</div>`;
-    })}</div></section>
-    ${waterPanel(date)}
+    })}</div>
+    ${dayTarget ? html`<small class="diary-target-note">${dayTarget}</small>` : ''}
+    ${partial ? html`<small class="diary-target-note">${tr('≥ shows the known amount when some values are missing.','≥ zeigt die bekannte Menge bei fehlenden Angaben.')}</small>` : ''}
+    </section>
     ${mealDiary(entries,date)}
+    ${waterPanel(date)}
     `;
 }
 function mealDiary(entries,date) {
@@ -258,10 +270,10 @@ const checklist=()=>read(checklistKey(),[]);
 
 function checklistPanel(date){
   const items=checklist();
-  return html`<section class="card water-log" data-key="checklist-${date}"><header class="card-head"><h2>Daily checklist</h2><small>${items.filter(item=>item.days.includes(date)).length} / ${items.length}</small></header>
+  return html`<section class="card water-log" data-key="checklist-${date}"><header class="card-head"><h2>${tr('Daily checklist','Tagescheckliste')}</h2><small>${items.filter(item=>item.days.includes(date)).length} / ${items.length}</small></header>
     ${items.length ? html`<div class="check-list">${items.map(item=>html`<div class="meal-check-row" data-key="${item.id}"><label><span class="check"><input type="checkbox" data-meal-check="${item.id}" ${item.days.includes(date)?html`checked`:''}><span aria-hidden="true">${icons.check}</span></span><span>${item.label}</span></label>
       <button class="icon-btn" type="button" data-remove-check="${item.id}" aria-label="Remove ${item.label}">${icons.trash}</button></div>`)}</div>` : ''}
-    <form data-add-check><label class="sr-only" for="meal-check-name">Daily checklist item</label><input class="input" id="meal-check-name" data-section-draft name="label" maxlength="100" required placeholder="Add a daily item"><button class="btn btn-soft" type="submit">Add</button></form></section>`;
+    <form data-add-check><label class="sr-only" for="meal-check-name">${tr('Daily checklist item','Täglicher Eintrag')}</label><input class="input" id="meal-check-name" data-section-draft name="label" maxlength="100" required placeholder="${tr('Add a daily item','Neuer Eintrag')}"><button class="btn btn-soft" type="submit">${tr('Add','Hinzufügen')}</button></form></section>`;
 }
 
 // Water lives on Overview (no tab of its own): total, quick adds, a custom amount and undo.
@@ -269,11 +281,11 @@ function waterPanel(date) {
   const drinks=waterEntries().filter(entry=>entry.date===date);
   const consumed=drinks.reduce((sum,entry)=>sum+entry.ml,0), goal=waterGoal();
   return html`<section class="card water-log meals-water">
-    <header class="card-head"><h2>Water</h2><p class="water-total"><strong>${consumed.toLocaleString()}</strong> / ${goal.toLocaleString()} ml</p></header>
-    <progress aria-label="Daily water goal" value="${Math.min(consumed,goal)}" max="${goal}"></progress>
+    <header class="card-head"><h2>${tr('Water','Wasser')}</h2><p class="water-total"><strong>${numberText(consumed)}</strong> / ${numberText(goal)} ml</p></header>
+    <progress aria-label="${tr('Daily water goal','Tägliches Trinkziel')}" value="${Math.min(consumed,goal)}" max="${goal}"></progress>
     <div class="water-quick">${[250,500,750].map(ml=>html`<button class="chip" type="button" data-water-add="${ml}">+ ${ml} ml</button>`)}</div>
-    <form data-custom-water class="water-custom"><label class="sr-only" for="custom-water">Custom amount in ml</label><input id="custom-water" name="ml" class="input" type="number" inputmode="numeric" min="1" max="10000" step="1" required placeholder="Other amount (ml)"><button class="btn btn-soft" type="submit">Add</button></form>
-    <div class="water-links">${drinks.length?html`<button type="button" class="link-btn" data-remove-water="${drinks.at(-1).id}">Undo last drink · ${drinks.at(-1).ml} ml</button>`:html`<span></span>`}</div></section>`;
+    <form data-custom-water class="water-custom"><label class="sr-only" for="custom-water">Custom amount in ml</label><input id="custom-water" name="ml" class="input" type="number" inputmode="numeric" min="1" max="10000" step="1" required placeholder="${tr('Other amount (ml)','Andere Menge (ml)')}"><button class="btn btn-soft" type="submit">${tr('Add','Hinzufügen')}</button></form>
+    <div class="water-links">${drinks.length?html`<button type="button" class="link-btn" data-remove-water="${drinks.at(-1).id}">${tr('Undo last drink','Letzten Eintrag entfernen')} · ${drinks.at(-1).ml} ml</button>`:html`<span></span>`}</div></section>`;
 }
 
 export function foodBackupControls() {
@@ -346,8 +358,10 @@ function dietSection(name) {
   const entries = diary().filter(row => row.date === date);
   const goals = goalsOn(read(goalKey()+':history',null), read(goalKey(),{}) || {}, date, ymd());
   const training = state.logs[date]?.length || (!state.bypass[date] && plannedOn(state,date));
-  const carbs = (training ? goals.trainingCarbs : goals.restCarbs) || goals.carbs;
-  return overview(entries,{...goals,carbs},date<ymd(),date);
+  const override = training ? goals.trainingCarbs : goals.restCarbs;
+  const dayTarget = override ? (training ? tr('Training day carbs','Kohlenhydrate am Trainingstag') :
+    tr('Rest day carbs','Kohlenhydrate am Ruhetag'))+' · '+override+' g' : '';
+  return overview(entries,{...goals,carbs:override || goals.carbs},date<ymd(),date,dayTarget);
 }
 
 export function renderDiet() {
@@ -360,8 +374,8 @@ export function renderDiet() {
   const date = selected || ymd();
   render($('page-diet'),html`<header class="top"><h1>${navIcons.diet}<span>${tr('Meals','Mahlzeiten')}</span></h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     ${hasDeferredGuestFood(account.user?.id) ? html`<button class="link-btn" type="button" data-import-device-meals>Bring over meals saved on this device</button>` : ''}
-    <div role="tablist" data-section-tabs="meals" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name === 'Overview' ? navIcons.diet : navIcons.plan}<span>${name}</span></button>`)}</div>
-    <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="Previous day">${icons.back}</button><b class="diet-day-label" data-key="diet-day-label-${date}">${date === ymd() ? 'Today' : fmtLong(date)}</b><button class="icon-btn" data-diet-action="next" aria-label="Next day">${icons.chevron}</button></div>
+    <div role="tablist" data-section-tabs="meals" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name === 'Overview' ? navIcons.diet : navIcons.plan}<span>${name==='Overview'?tr('Overview','Übersicht'):tr('Checklist','Checkliste')}</span></button>`)}</div>
+    <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="${tr('Previous day','Vorheriger Tag')}">${icons.back}</button><b class="diet-day-label" data-key="diet-day-label-${date}">${dateLabel(date)}</b><button class="icon-btn" data-diet-action="next" aria-label="${tr('Next day','Nächster Tag')}">${icons.chevron}</button></div>
     <div role="tabpanel" id="diet-panel" data-key="diet-${section}" aria-labelledby="diet-tab-${section}">
     <div class="diet-day" data-key="diet-day">${dietSection(section)}</div></div>`);
   syncEveningReminder();
@@ -373,21 +387,21 @@ const field = (name,label,value,attributes) => html`<label class="field"><span>$
 function foodFields(row={}, removable=false, compact=false) {
   const measured = row.gramsPerServing || row.mlPerServing;
   const measure = row.mlPerServing ? 'ml' : row.gramsPerServing ? 'g' : '';
-  const basis = measure ? `per ${measured} ${measure}` : 'per serving';
+  const basis = measure ? `per ${measured} ${measure}` : tr('per serving','pro Portion');
   const chooseBasis = !compact && (!measured || measured===100) && !['Open Food Facts','BLS 4.0'].includes(row.source);
   const portions = row.portions === '' ? '' : Math.round((row.portions ?? 1)*(measured || 1)*1e6)/1e6;
   const sizes = [['One item',row.itemAmount],['Pack',row.packAmount],['Serving',row.servingAmount],['Drained pack',row.drainedAmount]]
     .filter(([,n])=>Number.isFinite(n)&&n>0);
-  return html`<fieldset class="diet-food-fields${compact ? ' diet-food-card' : ''}" data-grams="${row.gramsPerServing || ''}" data-ml="${row.mlPerServing || ''}"><legend>Food</legend>
+  return html`<fieldset class="diet-food-fields${compact ? ' diet-food-card' : ''}" data-grams="${row.gramsPerServing || ''}" data-ml="${row.mlPerServing || ''}"><legend>${tr('Food','Lebensmittel')}</legend>
     ${field('food','Name',row.name || '',html`required maxlength="100" placeholder="e.g. oats"`)}
-    ${field('portions',measure ? `Amount (${measure})` : 'Servings',portions,html`type="number" inputmode="decimal" step="any" min="0.01" max="100000" required`)}
+    ${field('portions',measure ? tr('Amount','Menge')+' ('+measure+')' : tr('Servings','Portionen'),portions,html`type="number" inputmode="decimal" step="any" min="0.01" max="100000" required`)}
     ${sizes.length && measure ? html`<div class="food-amounts" data-amount-unit="${measure}">${sizes.map(([label,n])=>html`<button type="button" class="btn btn-soft btn-sm" data-food-amount="${n}">${label} · ${n} ${measure}</button>`)}</div>` : ''}
-    ${chooseBasis ? html`<label class="field diet-basis-field"><span>Nutrition values</span><select class="input" name="foodBasis">
-      ${[['','Per serving'],['g','Per 100 g'],['ml','Per 100 ml']].map(([value,label])=>html`<option value="${value}"${value===measure ? html` selected` : ''}>${label}</option>`)}
+    ${chooseBasis ? html`<label class="field diet-basis-field"><span>${tr('Nutrition values','Nährwerte')}</span><select class="input" name="foodBasis">
+      ${[['',tr('Per serving','Pro Portion')],['g',tr('Per 100 g','Pro 100 g')],['ml',tr('Per 100 ml','Pro 100 ml')]].map(([value,label])=>html`<option value="${value}"${value===measure ? html` selected` : ''}>${label}</option>`)}
     </select></label>` : ''}
     ${compact ? html`<details class="diet-values"><summary>Values ${basis}${icons.chevron}</summary>` : ''}
     <div class="diet-nutrients">${!chooseBasis && !compact ? html`<p class="diet-nutrients-basis" aria-hidden="true">${basis[0].toUpperCase()+basis.slice(1)}</p>` : ''}
-      ${nutrients.map(([key,label,unit])=>html`<label class="field"><span>${label}<span class="sr-only" data-nutrient-basis> ${basis}</span> (${unit})</span>
+      ${nutrients.map(([key,label,unit])=>html`<label class="field"><span>${nutrientName(label)}<span class="sr-only" data-nutrient-basis> ${basis}</span> (${unit})</span>
   <input class="input" name="${key}" value="${row[key] ?? ''}" type="number" step="any" min="0" max="10000" inputmode="decimal" placeholder="${key === 'kcal' ? '0' : 'Optional'}"></label>`)}</div>${compact ? html`</details>` : ''}
     <p class="diet-row-total" data-row-total aria-live="polite"></p>
     ${removable ? html`<button type="button" class="link-btn" data-remove-food>Remove food</button>` : ''}</fieldset>`;
@@ -403,7 +417,7 @@ function updateFoodTotals(sheet){
     kcal+=rowKcal; protein+=rowProtein; count++;
     const line=group.querySelector('[data-row-total]');
     if(line) {
-      const label = Number.isFinite(value('kcal')) ? kcalText(rowKcal)+' kcal for this amount'+(rowProtein?' · '+gramText(rowProtein)+' g protein':'') : '';
+      const label = Number.isFinite(value('kcal')) ? kcalText(rowKcal)+tr(' kcal for this amount',' kcal für diese Menge')+(rowProtein?' · '+gramText(rowProtein)+tr(' g protein',' g Eiweiß'):'') : '';
       if (line.textContent !== label) line.textContent=label;
     }
   }
@@ -412,20 +426,16 @@ function updateFoodTotals(sheet){
 }
 
 const MEAL_EXAMPLES = [
-  'yes i eat 1 big donner with everything its very yummy i yes hungry',
-  'abhandumilah i want eat horse how much calorie does horse have',
-  'i had 2 eggs and toast with a suspicious amount of butter',
-  'i ate a mountain of rice and like 6 chicken nuggets',
-  'one big bowl of cereal and a banana that looked at me funny',
-  'i ate 2 slices of pizza and the second one was basically all cheese',
-  'i had fries and then i ate three bites of someone elses burger',
-  'i drank a whole iced coffee and forgot to eat breakfast',
+  ['Two eggs, a slice of toast and 10 g butter','Zwei Eier, eine Scheibe Toast und 10 g Butter'],
+  ['A chicken döner with yogurt sauce','Ein Hühnerdöner mit Joghurtsauce'],
+  ['200 g plain yogurt, a banana and 40 g oats','200 g Naturjoghurt, eine Banane und 40 g Haferflocken'],
+  ['A bowl of lentil soup and a bread roll','Eine Schüssel Linsensuppe und eine Semmel'],
 ];
 let mealExampleIndex = Math.floor(Math.random() * MEAL_EXAMPLES.length);
 function nextMealExample() {
   const offset = 1 + Math.floor(Math.random() * (MEAL_EXAMPLES.length - 1));
   mealExampleIndex = (mealExampleIndex + offset) % MEAL_EXAMPLES.length;
-  return MEAL_EXAMPLES[mealExampleIndex];
+  return tr(...MEAL_EXAMPLES[mealExampleIndex]);
 }
 
 // Backing out of a scan or form (say Barcode instead of Label) returns to this menu.
@@ -435,8 +445,8 @@ export async function chooseFoodMethod(meal) {
 async function chooseFoodMethodOnce(meal) {
   const owner=key();
   const methods=[
-    ['barcode','Barcode',icons.barcode],['label','Nutrition label',icons.label],
-    ['manual','Create food',icons.edit],
+    ['barcode','Barcode',icons.barcode],['label',tr('Nutrition label','Nährwerte'),icons.label],
+    ['manual',tr('Create food','Manuell'),icons.edit],
   ];
   // One tap logs the same food and amount again: this meal's usual foods first, then the rest.
   const seen=new Set(), quick=[], entries=diary();
@@ -451,19 +461,19 @@ async function chooseFoodMethodOnce(meal) {
   const ai=foodVisionStatus(), favoriteCount=favorites().length;
   const unavailable={disabled:'Gemini is unavailable in this build.', offline:'Go online to talk with Gemini.',
     signedOut:'Sign in to talk with Gemini.', connecting:'Finish signing in to talk with Gemini.'};
-  const choice=await openSheet({title:'Add food',subtitle:meal,settleHistory:true,className:'food-add-sheet',navigation:'close',
-    body:html`<button type="button" class="btn btn-primary btn-block food-talk" data-food-method="chat"${ai !== 'ready' ? html` disabled` : ''} aria-label="Talk with Gemini">
-        <span class="food-talk-icon">${icons.sparkle}</span><span class="food-talk-copy"><strong>Talk with Gemini</strong><small>Describe your meal or add a photo</small></span>${icons.chevron}</button>
+  const choice=await openSheet({title:tr('Add food','Essen hinzufügen'),subtitle:mealName(meal),settleHistory:true,className:'food-add-sheet',navigation:'close',
+    body:html`<button type="button" class="btn btn-primary btn-block food-talk" data-food-method="chat"${ai !== 'ready' ? html` disabled` : ''} aria-label="${tr('Talk with Gemini','Mit Gemini sprechen')}">
+        <span class="food-talk-icon">${icons.sparkle}</span><span class="food-talk-copy"><strong>${tr('Talk with Gemini','Mit Gemini sprechen')}</strong><small>${tr('Describe your meal or add a photo','Beschreibe dein Essen oder füge ein Foto hinzu')}</small></span>${icons.chevron}</button>
       ${ai !== 'ready' ? html`<p class="muted small">${unavailable[ai]}</p>` : ''}
       <div class="food-methods">${methods.map(([id,label,icon])=>html`<button type="button" class="btn btn-soft" data-food-method="${id}">${icon}<span>${label}</span></button>`)}</div>
-      <div class="food-saved-links"><button type="button" class="food-library-link" data-food-method="favorite">${icons.star}<b>Favorite foods</b>${favoriteCount ? html`<small>${favoriteCount} saved</small>` : ''}${icons.chevron}</button>
-        ${diary().length || recipes().length ? html`<button type="button" class="food-library-link" data-food-method="saved">${icons.clock}<b>Recent &amp; recipes</b>${icons.chevron}</button>` : ''}</div>
-      ${quick.length ? html`<h3 class="food-quick-title">Quick add</h3><div class="food-quick">${quick.map((row,i)=>html`<button type="button" class="row row-btn" data-quick-food="${i}" aria-label="Add ${row.name}, ${rowAmount(row)}"><span class="row-main"><b>${row.name}</b><small>${rowAmount(row)} · ${kcalText(row.kcal*row.portions)} kcal</small></span><span class="food-quick-plus" aria-hidden="true">${icons.plus}</span></button>`)}</div>` : ''}`,
+      <div class="food-saved-links"><button type="button" class="food-library-link" data-food-method="favorite">${icons.star}<b>${tr('Favorite foods','Favoriten')}</b>${favoriteCount ? html`<small>${favoriteCount} saved</small>` : ''}${icons.chevron}</button>
+        ${diary().length || recipes().length ? html`<button type="button" class="food-library-link" data-food-method="saved">${icons.clock}<b>${tr('Recent & recipes','Zuletzt und Rezepte')}</b>${icons.chevron}</button>` : ''}</div>
+      ${quick.length ? html`<h3 class="food-quick-title">${tr('Quick add','Schnell hinzufügen')}</h3><div class="food-quick">${quick.map((row,i)=>html`<button type="button" class="row row-btn" data-quick-food="${i}" aria-label="Add ${row.name}, ${rowAmount(row)}"><span class="row-main"><b>${row.name}</b><small>${rowAmount(row)} · ${kcalText(row.kcal*row.portions)} kcal</small></span><span class="food-quick-plus" aria-hidden="true">${icons.plus}</span></button>`)}</div>` : ''}`,
     onMount(sheet,close){
       on(sheet,'click','[data-food-method]',(_,button)=>close(button.dataset.foodMethod));
       on(sheet,'click','[data-quick-food]',(_,button)=>close({quick:quick[+button.dataset.quickFood]}));
     },
-    actions:[{label:'Cancel'}]});
+    actions:[{label:tr('Cancel','Abbrechen')}]});
   if(!choice || owner!==key())return false;
   if(choice.quick){
     const row={...choice.quick,id:newSessionId(),date:selected||ymd(),meal};
@@ -666,13 +676,13 @@ export async function editFood(meal, existing, mode='manual') {
   const picking = mode === 'saved' || mode === 'favorite';
   const lifetime=new AbortController();
   const stopAccount=listen('gym:account',()=>{if(key()!==accountKey)lifetime.abort();});
-  const title = {chat:'Talk with Gemini',barcode:'Scan barcode',label:'Scan nutrition label',favorite:'Favorite foods',saved:'Recent & recipes',manual:existing?'Edit food':'Create food'}[mode];
-  const saved=await openSheet({title, settleHistory:true, subtitle:meal, navigation:'back',
+  const title = {chat:'Talk with Gemini',barcode:'Scan barcode',label:'Scan nutrition label',favorite:'Favorite foods',saved:'Recent & recipes',manual:existing?tr('Edit food','Eintrag bearbeiten'):tr('Create food','Essen eintragen')}[mode];
+  const saved=await openSheet({title, settleHistory:true, subtitle:mealName(meal), navigation:'back',
     className:'food-sheet'+(chat?' meal-chat-sheet':''), body:html`
     ${scanning ? packageScanFields(mode, foodVisionReady()) : ''}
     ${chat ? html`<div class="meal-chat">
       <ol class="meal-chat-messages" data-chat-log role="log" aria-label="Meal conversation" aria-live="polite">
-        <li class="meal-chat-gemini"><b>Gemini</b><p>alright, what did you eat? send me a photo, type it out, or both.</p></li>
+        <li class="meal-chat-gemini"><b>Gemini</b><p>${tr('What did you eat? Add a photo or describe the food and portion.','Was hast du gegessen? Füge ein Foto hinzu oder beschreibe das Essen und die Menge.')}</p></li>
       </ol>
       <div class="meal-chat-composer">
         <label class="sr-only" for="mealChatMessage">Message Gemini</label>
@@ -707,7 +717,7 @@ export async function editFood(meal, existing, mode='manual') {
         const basis=unit ? 'per 100 '+unit : 'per serving';
         group.dataset.grams=unit==='g' ? '100' : '';
         group.dataset.ml=unit==='ml' ? '100' : '';
-        amount.closest('label').querySelector('span').textContent=unit ? 'Amount ('+unit+')' : 'Servings';
+        amount.closest('label').querySelector('span').textContent=unit ? tr('Amount','Menge')+' ('+unit+')' : tr('Servings','Portionen');
         if (!amount.dataset.entered) amount.value=unit ? 100 : 1;
         group.querySelectorAll('[data-nutrient-basis]').forEach(label=>{label.textContent=' '+basis;});
         const sizes=group.querySelector('[data-amount-unit]');
@@ -978,12 +988,12 @@ export async function editFood(meal, existing, mode='manual') {
       });
       if (chat) mountMealChat(sheet, list, accountKey, lifetime.signal);
     },
-    actions:[...(!chat ? [{label:'Cancel'}] : []),...(existing ? [{label:'Remove',tone:'ghost',onClick:close=>{
+    actions:[...(!chat ? [{label:tr('Cancel','Abbrechen')}] : []),...(existing ? [{label:tr('Remove','Entfernen'),tone:'ghost',onClick:close=>{
       if(accountKey===key() && write(accountKey,diary().filter(row=>row.id!==existing.id))){
         close(true);
         toast('Food removed.',{action:{label:'Undo',onClick:()=>{if(key()===accountKey && !diary().some(r=>r.id===existing.id)){write(accountKey,[...diary(),existing]);renderDiet();}}}});
       }
-    }}] : []),{label:chat?'Log meal':existing?'Save food':'Log food',tone:'primary',submit:true,onClick:(close,sheet)=>{
+    }}] : []),{label:chat?tr('Log meal','Mahlzeit eintragen'):existing?tr('Save food','Speichern'):tr('Log food','Eintragen'),tone:'primary',submit:true,onClick:(close,sheet)=>{
       if(accountKey!==key()){close();return;}
       const groups=[...sheet.querySelectorAll('fieldset')];
       if(!groups.length){sheet.querySelector('.form-error').textContent='Add a food first.';return;}
@@ -1003,7 +1013,7 @@ export async function editFood(meal, existing, mode='manual') {
         if (group.dataset.ml) row.mlPerServing=base;
         if(changedUnit) for(const key of ['basis','packAmount','itemAmount','servingAmount','drainedAmount']) delete row[key];
         for(const [key] of nutrients)row[key]=field(key).value === '' ? null : field(key).valueAsNumber;
-        if(row.kcal == null){sheet.querySelector('.form-error').textContent='Enter calories.';return;}
+        if(row.kcal == null){sheet.querySelector('.form-error').textContent=tr('Enter calories.','Kalorien eingeben.');return;}
         rows.push(row);
         if ((chat ? group : sheet).querySelector('[data-save-favorite]')?.checked) pinned.push(row);
       }
@@ -1029,7 +1039,7 @@ const favorites = () => [...new Map(read(key()+':favorites',[]).map(row=>[favori
 
 function favoriteCheckbox(row,pinned) {
   const checked = row && (pinned?.get(favoriteKey(row)) ?? favorites().some(item=>favoriteKey(item)===favoriteKey(row)));
-  return html`<label class="toggle compact food-favorite-toggle"><span>${icons.star} Save as favorite</span><input type="checkbox" aria-label="Save as favorite" data-save-favorite${checked ? html` checked` : ''}></label>`;
+  return html`<label class="toggle compact food-favorite-toggle"><span>${icons.star} ${tr('Save as favorite','Als Favorit speichern')}</span><input type="checkbox" aria-label="${tr('Save as favorite','Als Favorit speichern')}" data-save-favorite${checked ? html` checked` : ''}></label>`;
 }
 
 function favoriteList(query = '', selectedFavorite) {
@@ -1126,11 +1136,105 @@ function checkMealReminder() {
   else void show();
 }
 
+// Write the current goals last so sync observes one complete change. Revert earlier
+// local writes if a full device prevents a later value from being saved.
+function saveTargets(goals, history, water) {
+  const changes = [];
+  if (history) changes.push([goalKey()+':history',history]);
+  if (water != null) changes.push([waterKey()+':goal',water]);
+  const restore = [];
+  for (const [name,value] of changes) {
+    const old = readText(name);
+    if (!write(name,value,{silent:true})) {
+      restore.forEach(undo=>undo());
+      return false;
+    }
+    restore.unshift(()=>old===null ? remove(name) : writeText(name,old));
+  }
+  if (write(goalKey(),goals)) return true;
+  restore.forEach(undo=>undo());
+  return false;
+}
+
+async function quickEntry(date) {
+  const accountKey = key(), hour = new Date().getHours();
+  const meal = hour < 11 ? 'Breakfast' : hour < 16 ? 'Lunch' : hour < 22 ? 'Dinner' : 'Snacks';
+  const fallback = tr('Quick entry','Schnelleintrag');
+  const optional = html`inputmode="decimal" placeholder="Optional" maxlength="10"`;
+  await openSheet({
+    title:tr('Quick log','Schnelleintrag'),subtitle:dateLabel(date),className:'diary-quick-sheet',
+    body:html`<div class="diary-quick-fields">
+      <label class="field"><span>${tr('Meal','Mahlzeit')}</span>
+        <select class="input" name="meal">${meals.map(item=>html`<option value="${item}"${item===meal ? html` selected` : ''}>${mealName(item)}</option>`)}</select>
+      </label>
+      ${field('kcal',tr('Energy (kcal)','Energie (kcal)'),'',html`inputmode="decimal" maxlength="10" required autofocus placeholder="0"`)}
+      ${field('food',tr('Food name (optional)','Name (optional)'),'',html`maxlength="100" placeholder="${fallback}"`)}
+      <details><summary>${tr('Add macros (optional)','Makros ergänzen (optional)')}</summary>
+        <div class="diary-macro-fields">${nutrients.slice(1).map(([id,label])=>field(id,nutrientName(label)+' (g)','',optional))}</div>
+      </details>
+      <p class="muted small">${tr('Enter totals for the portion you ate.','Gib die Werte für die gegessene Portion ein.')}</p>
+      <p class="form-error" role="alert"></p>
+    </div>`,
+    actions:[{label:tr('Cancel','Abbrechen')},{label:tr('Log food','Eintragen'),submit:true,tone:'primary',
+      onClick(close,sheet) {
+        if (accountKey !== key()) return close();
+        const form=sheet.elements, error=sheet.querySelector('.form-error');
+        const row={schemaVersion:2,id:newSessionId(),date,meal:form.meal.value,
+          name:form.food.value.trim() || fallback,portions:1};
+        for (const [id] of nutrients) {
+          const input=form[id], text=input.value.trim().replace(',','.');
+          if (!text && id !== 'kcal') { row[id]=null; continue; }
+          if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(text) || Number(text)>10000) {
+            if (input.closest('details')) input.closest('details').open=true;
+            error.textContent=tr('Enter a number from 0 to 10000.','Gib eine Zahl zwischen 0 und 10000 ein.');
+            input.focus();
+            return;
+          }
+          row[id]=Number(text);
+        }
+        if (!write(accountKey,[...diary(),row])) {
+          error.textContent=tr('Could not save food. Please retry.','Eintrag nicht gespeichert. Bitte erneut versuchen.');
+          return;
+        }
+        close(true);
+        renderDiet();
+        toast(mealName(row.meal)+' · '+kcalText(row.kcal)+' kcal',{action:{label:tr('Undo','Rückgängig'),onClick() {
+          if (accountKey===key() && write(accountKey,diary().filter(item=>item.id!==row.id))) renderDiet();
+        }}});
+      }}]
+  });
+}
+
+async function openDiaryWeek(end) {
+  const accountKey=key(), week=diaryWeek(diary(),end);
+  const max=Math.max(1,...week.days.map(day=>day.kcal));
+  const result=await openSheet({
+    title:tr('Last 7 days','Letzte 7 Tage'),subtitle:dateLabel(week.days[0].date)+' – '+dateLabel(end),
+    settleHistory:true,
+    body:html`<div class="diary-week">
+      <b>${week.logged} / 7 ${tr('days logged','Tage erfasst')}</b>
+      <p class="muted small">${week.known ? tr('Average for days with calorie data','Durchschnitt für Tage mit Kalorienangaben')+' · '+kcalText(week.average)+' kcal' : tr('Choose a day to log food.','Wähle einen Tag für einen Eintrag.')}</p>
+      ${week.days.map(day=>html`<button type="button" class="row row-btn" data-diary-date="${day.date}">
+        <span class="row-main"><b>${dateLabel(day.date)}</b>
+          <progress class="macro-track" max="${max}" value="${day.kcal}" aria-hidden="true"></progress></span>
+        <span class="row-end">${day.count ? (day.complete ? kcalText(day.kcal)+' kcal' : tr('Incomplete','Unvollständig')) : tr('No entries','Keine Einträge')}</span>
+      </button>`)}
+    </div>`,
+    onMount(sheet,close){on(sheet,'click','[data-diary-date]',(_,btn)=>close(btn.dataset.diaryDate));},
+    actions:[{label:tr('Close','Schließen')},...(end!==ymd()?[{label:tr('Today','Heute'),value:ymd(),tone:'primary'}]:[])]
+  });
+  if (accountKey!==key() || !result) return;
+  selected=result===ymd()?null:result;
+  renderDiet();
+}
+
 export function initDiet() {
   setInterval(checkMealReminder, 60000);
   document.addEventListener('visibilitychange', checkMealReminder);
   listen('gym:account', checkMealReminder);
   const page=$('page-diet');
+  on(page,'click','[data-quick-entry]',()=>quickEntry(selected || ymd()));
+  on(page,'click','[data-diary-week]',()=>openDiaryWeek(selected || ymd()));
   on(page,'click','[data-diet-tab]',(_,tab)=>switchSectionTab(tab,()=>{
     section=tab.dataset.dietTab;renderDiet();
   }));
@@ -1165,27 +1269,36 @@ export function initDiet() {
   });
   on(page,'click','[data-diet-goals]',async()=>{
     const ownerKey=key(), goals=read(goalKey(),{});
-    await openSheet({title:tr('Daily goals','Tagesziele'),body:html`<div class="diet-goals">${nutrients.map(([id,label,unit])=>field(id,nutrientName(label)+' ('+unit+')',goals[id]??'',html`type="number" step="any" min="0" max="10000" placeholder="Optional" inputmode="numeric"`))}
-      ${field('trainingCarbs',tr('Training day carbs (g)','Kohlenhydrate am Trainingstag (g)'),goals.trainingCarbs??'',html`type="number" min="0" max="10000" inputmode="numeric"`)}
-      ${field('restCarbs',tr('Rest day carbs (g)','Kohlenhydrate am Ruhetag (g)'),goals.restCarbs??'',html`type="number" min="0" max="10000" inputmode="numeric"`)}
-      <p class="muted small">${tr('Scheduled or logged workouts count as training. Leave blank for the daily carb goal.','Geplante oder erfasste Trainings zählen als Trainingstag. Leer lassen für das Tagesziel.')}</p>
-      ${field('water',tr('Water (ml)','Wasser (ml)'),waterGoal(),html`type="number" step="any" min="0" max="10000" inputmode="numeric"`)}</div>`,
+    await openSheet({title:tr('Daily goals','Tagesziele'),subtitle:tr('Changes apply from today.','Änderungen gelten ab heute.'),className:'diary-goal-sheet',
+      body:html`<p class="muted small">${tr('Leave a field blank to skip that nutrient.','Lass nicht benötigte Nährwertfelder leer.')}</p>
+      <div class="diet-goals">${nutrients.map(([id,label,unit])=>field(id,nutrientName(label)+' ('+unit+')',goals[id]??'',html`type="number" step="any" min="0" max="10000" placeholder="Optional" inputmode="numeric"`))}
+      <h2>${tr('Carbs by day','Kohlenhydrate nach Tag')}</h2>
+      <p class="muted small">${tr('Scheduled or logged workouts count as training. Leave blank for the daily target.','Geplantes oder erfasstes Training zählt. Leer lassen für das Tagesziel.')}</p>
+      ${field('trainingCarbs','Training (g)',goals.trainingCarbs??'',html`type="number" min="0" max="10000" inputmode="numeric"`)}
+      ${field('restCarbs',tr('Rest day (g)','Ruhetag (g)'),goals.restCarbs??'',html`type="number" min="0" max="10000" inputmode="numeric"`)}
+      <h2>${tr('Hydration','Flüssigkeit')}</h2>
+      ${field('water',tr('Water (ml)','Wasser (ml)'),waterGoal(),html`type="number" step="1" min="1" max="10000" required inputmode="numeric"`)}</div><p class="form-error" role="alert"></p>`,
       actions:[{label:tr('Cancel','Abbrechen')},{label:tr('Save goals','Ziele speichern'),tone:'primary',submit:true,onClick:(close,sheet)=>{
         if(key()!==ownerKey)return close();
-        // Whole numbers; an empty or 0 field means no goal. Never fail silently: say what's wrong.
-        const number=input=>input.value.trim()==='' ? 0 : Math.round(Number(input.value.replace(',','.')));
-        const bad=[...sheet.querySelectorAll('.diet-goals input')].find(input=>{const n=number(input);return !Number.isFinite(n) || n<0 || n>10000;});
-        if(bad){bad.focus();toast('Enter a number from 0 to 10000.',{tone:'error'});return;}
+        // Blank or zero nutrition fields clear the goal. Water needs a positive whole number.
+        const number=input=>input.value.trim()==='' ? 0 : Number(input.value.replace(',','.'));
+        const bad=[...sheet.querySelectorAll('.diet-goals input')].find(input=>{const n=number(input);return !input.validity.valid || !Number.isFinite(n) || n<0 || n>10000;});
+        if(bad){
+          sheet.querySelector('.form-error').textContent=bad.name==='water'
+            ? tr('Enter 1 to 10000 ml.','Gib 1 bis 10000 ml ein.')
+            : tr('Enter a value between 0 and 10000.','Gib einen Wert zwischen 0 und 10000 ein.');
+          bad.focus();return;
+        }
         const water=number(sheet.querySelector('[name="water"]'));
         const updated={};
-        for(const id of [...nutrients.map(([key])=>key),'trainingCarbs','restCarbs']){
+        for(const id of goalKeys){
           const value=number(sheet.querySelector('[name="'+id+'"]'));
           if(value>0)updated[id]=value;
         }
         // Days before today keep the goal they had; the new one applies from today.
         const history=recordGoalChange(read(goalKey()+':history',null), read(goalKey(),{}) || {}, updated, ymd());
-        if(write(goalKey()+':history',history) && write(goalKey(),updated) && (!water || write(waterKey()+':goal',water)))close();
-        else toast('Could not save goals. Try again.',{tone:'error'});
+        if(saveTargets(updated,history,water))close();
+        else sheet.querySelector('.form-error').textContent=tr('Could not save goals. Try again.','Ziele nicht gespeichert. Bitte erneut versuchen.');
       }}]});
     renderDiet();
   });
@@ -1260,12 +1373,17 @@ export function bindFoodBackup(page){
             (r.yieldGrams!==null && (!Number.isFinite(r.yieldGrams)||r.yieldGrams<=0)))throw Error('Invalid recipe.');
         r.food=recipeFood(r.name,r.ingredients,r.yieldGrams,r.servings);
       }
-      if(Object.entries(data.goals).some(([k,v])=>!nutrients.some(([id])=>id===k)||!Number.isFinite(v)||v<=0||v>10000))throw Error('Invalid goals.');
+      validateGoalBackup(data.goals,data.goalHistory);
       if(data.water!==undefined && (!Array.isArray(data.water)||data.water.some(r=>!r||typeof r.id!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!validWaterAmount(r.ml))))throw Error('Invalid water entries.');
       if(data.waterGoal!==undefined && !validWaterAmount(data.waterGoal))throw Error('Invalid water goal.');
       if(data.checklist!==undefined && (!Array.isArray(data.checklist)||data.checklist.some(item=>!item||typeof item.id!=='string'||typeof item.label!=='string'||!item.label.trim()||item.label.length>100||!Array.isArray(item.days)||item.days.some(day=>typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day)))))throw Error('Invalid checklist.');
       const merge=(existing,incoming)=>[...new Map([...incoming,...existing].map(r=>[r.id,r])).values()];
-      if(!write(accountKey+':favorites',merge(favorites(),data.favorites || []))||!write(accountKey,merge(diary(),data.entries))||!write(accountKey+':recipes',merge(recipes(),data.recipes))||!write(goalKey(),{...data.goals,...read(goalKey(),{})}))throw Error('Storage full. Free space and retry.');
+      if(!write(accountKey+':favorites',merge(favorites(),data.favorites || []))||!write(accountKey,merge(diary(),data.entries))||!write(accountKey+':recipes',merge(recipes(),data.recipes)))throw Error('Storage full. Free space and retry.');
+      // Restore dated goals together. Never change an existing timeline or re-enable cleared targets.
+      if (read(goalKey(),null) === null && read(goalKey()+':history',null) === null &&
+          (Object.keys(data.goals).length || Object.keys(data.goalHistory || {}).length)) {
+        if (!saveTargets(data.goals,data.goalHistory)) throw Error('Could not save goals.');
+      }
       if(data.checklist && !write(checklistKey(),merge(checklist(),data.checklist)))throw Error('Could not save checklist.');
       if(data.water && !write(waterKey(),merge(waterEntries(),data.water)))throw Error('Could not save water entries.');
       if(data.waterGoal && read(waterKey()+':goal',null)===null && !write(waterKey()+':goal',data.waterGoal))throw Error('Could not save water goal.');
@@ -1276,7 +1394,7 @@ export function bindFoodBackup(page){
     const action=btn.dataset.dietAction, date=ymd();
     if(action==='import'){page.querySelector('[data-diet-import]').click();return;}
     if(action==='json'||action==='csv'){
-      const json=action==='json', data=json?JSON.stringify({version:2,owner:key(),entries:diary(),checklist:checklist(),water:waterEntries(),waterGoal:waterGoal(),recipes:recipes(),favorites:favorites(),goals:read(goalKey(),{})}):diaryCSV(diary(),key());
+      const json=action==='json', data=json?JSON.stringify({version:2,owner:key(),entries:diary(),checklist:checklist(),water:waterEntries(),waterGoal:waterGoal(),recipes:recipes(),favorites:favorites(),goals:read(goalKey(),{}),goalHistory:read(goalKey()+':history',{})}):diaryCSV(diary(),key());
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:json?'application/json':'text/csv'}));
       a.download='food-diary-'+date+'.'+action;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return;
     }

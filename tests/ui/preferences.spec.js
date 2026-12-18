@@ -165,3 +165,132 @@ test('disabling updates retains gym date alerts and quiet hours survive reload',
   await expect(page.locator('#page-today')).toBeVisible();
   expect(await settings(page)).toMatchObject({dateAlerts:true,updateAlerts:false,quietStart:'22:00',quietEnd:'07:30'});
 });
+
+for(const [width,theme,language] of [[320,'graphite','en'],[390,'ultra-white-glass','de'],[430,'midnight','en']]){
+  test('quick food, dated summary and goals at '+width,async({page})=>{
+    await page.setViewportSize({width,height:760});
+    await page.evaluate(async({theme,language})=>{
+      const {state,saveSettings}=await import('/js/state.js');
+      const {applyAppearance,THEME_SETS}=await import('/js/domain/appearance.js');
+      applyAppearance(state.settings,THEME_SETS.find(t=>t.id===theme).appearance);
+      state.settings.language=language;
+      saveSettings();
+      (await import('/js/ui/theme.js')).applyTheme();
+    },{theme,language});
+    await page.locator('.nav-btn[data-page=diet]').click();
+    const sheet=page.getByRole('dialog');
+    const submit=()=>sheet.locator('[type=submit]').click();
+    const fits=async locator=>expect(await locator.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+    await fits(page.locator('#page-diet'));
+    await page.locator('[data-quick-entry]').click();
+    await submit();
+    await expect(sheet.locator('.form-error')).not.toBeEmpty();
+    await sheet.locator('[name=meal]').selectOption('Lunch');
+    await sheet.locator('[name=kcal]').fill('325');
+    await sheet.locator('[name=food]').fill('Oats');
+    await sheet.locator('summary').click();
+    await sheet.locator('[name=protein]').fill('12,5');
+    await fits(sheet.locator('.sheet-body'));
+    await submit();
+    await expect(page.locator('[data-meal=Lunch]')).toContainText('Oats');
+    await expect(page.locator('[data-macro=carbs]')).toContainText('–');
+    await page.locator('[data-diet-goals]').click();
+    await sheet.locator('[name=restCarbs]').fill('155');
+    await sheet.locator('[name=water]').fill('0');
+    await submit();
+    await expect(sheet.locator('.form-error')).not.toBeEmpty();
+    await sheet.locator('[name=water]').fill('1900');
+    await fits(sheet.locator('.sheet-body'));
+    await submit();
+    await expect(page.locator('[data-macro=carbs]')).toContainText('155 g');
+    await page.locator('[data-diary-week]').click();
+    await expect(sheet.locator('[data-diary-date]')).toHaveCount(7);
+    await expect(sheet.locator('.diary-week > p')).toContainText('325 kcal');
+    await sheet.locator('[data-diary-date]').nth(5).click();
+    await expect(page.locator('[data-diet-goals]')).toHaveCount(0);
+    await page.locator('[data-quick-entry]').click();
+    await sheet.locator('[name=kcal]').fill('180');
+    await submit();
+    await expect(page.locator('.meal-row')).toHaveCount(1);
+    await page.locator('#toast .toast-action').click();
+    await expect(page.locator('.meal-row')).toHaveCount(0);
+    await page.reload();
+    await page.locator('.nav-btn[data-page=diet]').click();
+    await expect(page.locator('[data-meal=Lunch]')).toContainText('Oats');
+    await expect(page.locator('.water-total')).toContainText(/1\D?900/);
+    await fits(page.locator('#diet-panel'));
+  });
+}
+
+test('food JSON restores dated carb targets and preserves newer goals on reimport',async({page})=>{
+  await page.locator('.nav-btn[data-page=diet]').click();
+  const sheet=page.getByRole('dialog');
+  await page.locator('[data-quick-entry]').click();
+  await sheet.locator('[name=kcal]').fill('120');
+  await sheet.locator('[type=submit]').click();
+  await page.locator('[data-diet-goals]').click();
+  await sheet.locator('[name=trainingCarbs]').fill('250');
+  await sheet.locator('[name=restCarbs]').fill('150');
+  await sheet.locator('[type=submit]').click();
+  await page.locator('#page-diet [data-open-settings]').click();
+  await page.locator('[data-settings-section=backup]').click();
+  await page.locator('[data-key=food-backup] summary').click();
+  const download=page.waitForEvent('download');
+  await page.locator('[data-diet-action=json]').click();
+  const file=await (await download).path();
+  const before=await page.evaluate(async()=>{
+    const store=await import('/js/core/store.js');
+    const key='dietDiary:'+(await import('/js/cloud/sync.js')).account.user.id;
+    const history=store.read(key+':goals:history',null);
+    for(const suffix of ['',':goals',':goals:history']) store.remove(key+suffix);
+    return history;
+  });
+  const restore=async()=>{
+    await page.locator('[data-diet-import]').setInputFiles(file);
+    await expect(page.locator('#toast')).toContainText('Food backup imported.');
+  };
+  await restore();
+  const snapshot=()=>page.evaluate(async()=>{
+    const {read}=await import('/js/core/store.js');
+    const key='dietDiary:'+(await import('/js/cloud/sync.js')).account.user.id;
+    return {goals:read(key+':goals',{}),history:read(key+':goals:history',{}),count:read(key,[]).length};
+  });
+  expect(before).toHaveProperty('0000-00-00');
+  expect(await snapshot()).toEqual({goals:{trainingCarbs:250,restCarbs:150},history:before,count:1});
+  await page.evaluate(async()=>{
+    const {write}=await import('/js/core/store.js');
+    const key='dietDiary:'+(await import('/js/cloud/sync.js')).account.user.id;
+    write(key+':goals',{protein:90});
+    (await import('/js/core/dom.js')).toast('New goal');
+  });
+  await restore();
+  expect(await snapshot()).toEqual({goals:{protein:90},history:before,count:1});
+});
+
+test('a failed goal save rolls back history and water and keeps edits for retry',async({page})=>{
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await page.locator('[data-diet-goals]').click();
+  const sheet=page.getByRole('dialog');
+  await sheet.locator('[name=water]').fill('1800');
+  await sheet.locator('[name=protein]').fill('100');
+  await page.evaluate(()=>{
+    const original=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(name,value){
+      if(name.endsWith(':goals')){
+        Storage.prototype.setItem=original;
+        throw new DOMException('Synthetic quota failure','QuotaExceededError');
+      }
+      return original.call(this,name,value);
+    };
+  });
+  await sheet.locator('[type=submit]').click();
+  await expect(sheet.locator('.form-error')).toContainText('Could not save goals');
+  expect(await page.evaluate(async()=>{
+    const {read}=await import('/js/core/store.js');
+    const key='dietDiary:'+(await import('/js/cloud/sync.js')).account.user.id;
+    return [':goals',':goals:history',':water:goal'].map(suffix=>read(key+suffix,null));
+  })).toEqual([null,null,null]);
+  await expect(sheet.locator('[name=protein]')).toHaveValue('100');
+  await sheet.locator('[type=submit]').click();
+  await expect(page.locator('[data-macro=protein]')).toContainText('100 g');
+});

@@ -5353,3 +5353,41 @@ html:root body .app-section-tabs > button[role=tab] { position: relative; }
   margin-block: 8px;
 }
 [data-machine-load] .input, [data-gym-plates] .input { min-width: 0; width: 100%; }
+
+/* Meal diary actions and optional targets */
+#diet-panel .diary-actions, .diary-quick-fields, .diary-macro-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#diet-panel .diary-actions .btn { padding-inline: 8px; min-height: 44px; white-space: normal; }
+#diet-panel .diary-target-note, .diary-goal-sheet .diet-goals > :is(h2,p),
+.diary-quick-fields > :nth-child(n+3) { grid-column: 1 / -1; }
+#diet-panel .diary-target-note { margin-top: 4px; color: var(--muted); line-height: 1.4; }
+#diet-panel .no-energy-goal .diet-macros {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+}
+#diet-panel .no-energy-goal .macro-line {
+  padding: 0;
+  border: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#diet-panel .no-energy-goal .energy-summary { min-width: 0; margin: 0; text-align: start; }
+.diary-quick-fields .field, .diary-goal-sheet .field { margin: 0; min-width: 0; display: grid; align-content: end; gap: 5px; }
+.diary-quick-fields summary { min-height: 44px; line-height: 1.4; padding-block: 12px; cursor: pointer; }
+.diary-goal-sheet .diet-goals { gap: 12px; margin-top: 12px; }
+.diary-goal-sheet .diet-goals h2 { font-size: 16px; margin: 6px 0 0; }
+.diary-goal-sheet p, .diary-quick-fields p, .diary-week p { margin: 0; line-height: 1.45; }
+.diary-week p { margin: 5px 0 12px; }
+.diary-week .row-main { display: grid; gap: 6px; flex: 1; }
+.diary-week progress { display: block; width: 100%; height: 5px; border: 0; border-radius: 6px; overflow: hidden; appearance: none; }
+.diary-week .row-end { font-variant-numeric: tabular-nums; font-size: 13px; }
+@media (max-width: 370px) {
+  #diet-panel .no-energy-goal .diet-macros { grid-template-columns: 1fr; }
+  #diet-panel .no-energy-goal .macro-line { display: flex; }
+  .diary-macro-fields { grid-template-columns: 1fr; }
+}
