@@ -1,5 +1,10 @@
 # Gym app project memory
 
+## Preview Glass highlights
+
+- Glass defaults to 32% button glow when the appearance has no saved glow value. Keep custom values, including zero. The Background slider displays the effective value.
+- Completed workouts on Today and completed exercise cards use a themed tint in Glass, including Clear Glass with outlines disabled. The other panel fills still follow Clear interface backgrounds.
+
 ## Preview update pill
 
 - The floating Update action starts the existing verified update flow in one tap, displays progress, and prevents duplicate activation while it runs. The separate Later button postpones only that build. Settings still offers postponed builds.

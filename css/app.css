@@ -5016,8 +5016,15 @@ html:root[data-keep-outlines] body :is(#session .ex-card, #page-plan .plan-summa
   outline-offset: -1px;
 }
 html:root[data-keep-outlines] body #session .ex-card.complete:not(:focus-visible) {
-  background-color: color-mix(in srgb, var(--set-rank, var(--accent)) 7%, var(--panel-fill));
   outline-color: var(--accent);
+}
+html:root[data-keep-outlines]:not([data-glass-surfaces]) body #session .ex-card.complete:not(:focus-visible) {
+  background-color: color-mix(in srgb, var(--set-rank, var(--accent)) 7%, var(--panel-fill));
+}
+/* Completion is a status highlight, including when Glass clears panel fills. */
+html:root[data-glass-surfaces] body :is(#session .ex-card.complete, #page-today .hero-card.done) {
+  --completion-highlight: color-mix(in srgb, var(--selected-bg, var(--accent)), var(--accent-text));
+  background-color: color-mix(in srgb, var(--completion-highlight) 16%, var(--panel-fill));
 }
 /* Clear backgrounds leaves the page wallpaper, selection and focus intact. */
 html:root[data-no-backgrounds] body .friend-cards > .has-strength-rank::before,

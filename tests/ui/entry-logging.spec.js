@@ -695,6 +695,13 @@ for (const clearBackgrounds of [true,false]) test('current set follows taps, ski
   await expect(card).toHaveCSS('outline-width','1px');
   await expect(card).toHaveCSS('background-image','none');
   expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).not.toBe(before);
+  if (clearBackgrounds) {
+    await page.evaluate(async () => {
+      const {state} = await import('./js/state.js');
+      (await import('./js/ui/theme.js')).applyTheme({...state.settings,keepOutlines:false});
+    });
+    await expect(card).not.toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  }
   await expect(page.locator('.ex-card').last().locator('[aria-current=step]')).toHaveCount(1);
   await expect(page.locator('#restEx')).toContainText('Leg Press');
   expect(await card.evaluate(exercise => {

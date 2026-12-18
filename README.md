@@ -48,9 +48,10 @@ Choose **Settings → pencil → Display name** to edit the name shown on your p
 and leaderboard; unique @usernames still identify accounts and find friends.
 Gym Dates is removed from Today, Calendar and Friends. Existing records remain stored for older clients; current screens no longer request or display bookings.
 
-A **Preview update available** banner appears above the page headers and opens
-the update confirmation. App & updates in Settings also shows the available
-action. The banner uses the saved update and button colors.
+A **Preview update available** banner appears above the page headers. **Update**
+starts the update and shows its progress. **Later** dismisses the banner for that
+build, which remains available under App & updates in Settings. The banner uses
+the saved update and button colors.
 **Patch notes** under the update row opens release changes, including previous-release notes.
 
 **Rest timers** can be turned off in Settings → Training, separately per account.

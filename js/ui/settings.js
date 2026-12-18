@@ -27,7 +27,7 @@ import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
 import { APP_VERSION } from '../version.js';
 import { PRESETS, sanitizeTheme, themeColors, inkFor, contrast } from '../domain/theme.js';
-import { applyTheme, changeAppearance, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces } from './theme.js';
+import { applyTheme, buttonGlow, changeAppearance, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces } from './theme.js';
 import { storeUpdateLink, previewBuilds, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
@@ -391,7 +391,7 @@ function appearanceCard() {
         : html`<p class="hint customize-unlock">Turn on Clear interface backgrounds to use stars.</p>`}`)}
     ${customizeGroup('opacity', 'Opacity and glow', 'How much of the wallpaper shows through.', html`
       ${slider('surfaceAlpha', 'Surface opacity', 77)}
-      ${slider('outlineAlpha', 'Button glow', 0)}
+      ${slider('outlineAlpha', 'Button glow', buttonGlow(state.settings))}
       ${toggle(' data-wallpaper-toggle="clearBadgeBackgrounds"', 'Clear Plan and leaderboard icon backgrounds', state.settings.clearBadgeBackgrounds !== false)}`)}
     ${customizeGroup('nav', 'Bottom bar', 'The tab bar at the bottom of the screen.', html`
       ${toggle(' data-nav-glass', 'Glass bottom bar', glass)}

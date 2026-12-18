@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { build, server } from './fixture.js';
 
-for (const [width,theme] of [[320,'Midnight'],[360,'Graphite'],[375,'Ultra White Glass'],[390,'Graphite'],[412,'Midnight'],[430,'Ultra White Glass']]) {
+for (const [width,theme,glass] of [[320,'Midnight'],[360,'Graphite'],[375,'Ultra White',true],[390,'Graphite'],[412,'Midnight'],[430,'Ultra White',true]]) {
   test('guide navigation and positions at ' + width, async ({page}) => {
     const site = await server(build('positions'));
     const capture = async name => {
@@ -14,6 +14,7 @@ for (const [width,theme] of [[320,'Midnight'],[360,'Graphite'],[375,'Ultra White
       await page.setViewportSize({width,height:780});
       await page.goto(site.url);
       await page.getByRole('button',{name:theme,exact:true}).click();
+      if (glass) await page.locator('[data-entry-glass]').check();
       await page.getByRole('button',{name:'Try a demo account'}).click();
       await page.locator('[data-create-demo="lab"]').click();
       await page.locator('#page-today [data-open-settings]').click();

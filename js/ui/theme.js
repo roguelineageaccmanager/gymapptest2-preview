@@ -29,6 +29,7 @@ export function currentTheme(settings = activeAppearance()) {
 }
 
 export const usesGlassSurfaces = settings => settings.glassSurfaces ?? (settings.wallpaperGlass === true);
+export const buttonGlow = settings => settings.outlineAlpha ?? (usesGlassSurfaces(settings) ? 32 : 0);
 
 export function applyTheme(appearance = activeAppearance()) {
   const t = currentTheme(appearance);
@@ -92,7 +93,7 @@ export function applyTheme(appearance = activeAppearance()) {
   const validColor = (value) => /^#[0-9a-f]{6}$/i.test(value || '');
   const border = validColor(settings.borderColor) ? settings.borderColor : '';
   root.style.setProperty('--glow-color', border || t.accent);
-  root.style.setProperty('--glow-opacity', (settings.outlineAlpha ?? 0) + '%');
+  root.style.setProperty('--glow-opacity', buttonGlow(settings) + '%');
   if (settings.keepOutlines === true && border) {
     root.style.setProperty('--outline-color', border);
   } else {

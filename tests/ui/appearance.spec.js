@@ -165,6 +165,7 @@ test('saved workout tiles and the current-day highlight stay visible in Ultra Wh
   await page.getByRole('button', {name:'Finish workout', exact:true}).click();
   const tile = page.locator('.post-stats li').first();
   await expect(tile).toHaveCSS('background-color', clear);
+  await expect(page.locator('#page-today .hero-card.done')).not.toHaveCSS('background-color', clear);
   await expect(tile).toBeVisible();
   await expect(tile).not.toHaveCSS('border-radius', '0px');
   await expect(page.locator('#page-today .week-day.today')).not.toHaveCSS('background-color', clear);
@@ -175,6 +176,27 @@ test('saved workout tiles and the current-day highlight stay visible in Ultra Wh
   await expect(fuel).toHaveCSS('background-color', clear);
   await expect(fuel).toHaveCSS('outline-style', 'solid');
   await expect(fuel.locator('progress')).toBeVisible();
+});
+
+test('Glass look defaults to a visible button glow and keeps a saved 0% glow', async ({page}) => {
+  await page.setViewportSize({width:320,height:680});
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  const root = page.locator('html');
+  await expect(root).toHaveCSS('--glow-opacity','0%');
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.getByRole('button',{name:/^Customize/}).click();
+  await page.getByRole('checkbox',{name:'Glass look'}).check();
+  await expect(root).toHaveAttribute('data-glass-surfaces','');
+  await expect(root).toHaveCSS('--glow-opacity','32%');
+  await page.getByRole('tab',{name:'Background'}).click();
+  const glow = page.getByRole('slider',{name:'Button glow'});
+  await expect(glow).toHaveValue('32');
+  await glow.press('Home');
+  await expect(root).toHaveCSS('--glow-opacity','0%');
+  await page.reload();
+  await expect(root).toHaveAttribute('data-glass-surfaces','');
+  await expect(root).toHaveCSS('--glow-opacity','0%');
 });
 
 test('body maps have accessible view names without visible captions', async ({page})=>{
