@@ -93,7 +93,11 @@ export function applyTheme(appearance = activeAppearance()) {
   const border = validColor(settings.borderColor) ? settings.borderColor : '';
   root.style.setProperty('--glow-color', border || t.accent);
   root.style.setProperty('--glow-opacity', (settings.outlineAlpha ?? 0) + '%');
-  for (const variable of ['--line', '--line-strong']) root.style.setProperty(variable, 'transparent');
+  if (settings.keepOutlines === true && border) {
+    root.style.setProperty('--outline-color', border);
+  } else {
+    root.style.removeProperty('--outline-color');
+  }
   if (validColor(settings.buttonTextColor)) root.style.setProperty('--button-text', settings.buttonTextColor);
   else root.style.removeProperty('--button-text');
   for (const [key, variable] of [['bodyColor', '--body-color'], ['updateColor', '--update-bg'], ['buttonColor', '--control-bg'], ['selectedColor', '--selected-bg'], ['selectedTextColor', '--selected-ink'], ['inputColor', '--field-bg'], ['badgeColor', '--badge-bg'], ['streakColor', '--streak-bg'], ['navColor', '--nav-selected-bg'], ['navTextColor', '--nav-selected-ink']]) {

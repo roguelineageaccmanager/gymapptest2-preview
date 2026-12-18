@@ -168,10 +168,27 @@ test('saved workout tiles and the current-day highlight stay visible in Ultra Wh
   await expect(tile).toBeVisible();
   await expect(tile).not.toHaveCSS('border-radius', '0px');
   await expect(page.locator('#page-today .week-day.today')).not.toHaveCSS('background-color', clear);
+  await expect(page.locator('#page-today .week-day.today .wd-letter')).toHaveCSS('text-decoration-line','none');
+  await expect(page.locator('#page-today .week-day.today')).toHaveCSS('outline-style','solid');
+  await expect(page.locator('#page-today .up-row').first()).toHaveCSS('outline-style','solid');
   const fuel = page.locator('#page-today .fuel-item').first();
   await expect(fuel).toHaveCSS('background-color', clear);
   await expect(fuel).toHaveCSS('outline-style', 'solid');
   await expect(fuel.locator('progress')).toBeVisible();
+});
+
+test('body maps have accessible view names without visible captions', async ({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await selectWhiteGlass(page);
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await page.locator('.nav-btn[data-page=stats]').click();
+  const map = page.locator('#page-stats .bodygraph-panel');
+  await expect(map).toBeVisible();
+  await expect(map).toHaveCSS('outline-style','solid');
+  await expect(map.locator('figcaption')).toHaveCount(0);
+  await expect(map.getByRole('group',{name:'Front muscle ranks'})).toBeVisible();
+  await expect(map.getByRole('group',{name:'Back muscle ranks'})).toBeVisible();
 });
 
 test('timed exercises fit on a narrow phone and specific sets can be removed and undone', async ({page}) => {
@@ -265,6 +282,7 @@ test('food entry uses transparent inputs, defaults scanned amounts and scales ma
 test('workout backgrounds and outlines respect their settings and leave room between rows', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
   await page.getByRole('button',{name:'Lagoon',exact:true}).click();
+  await page.locator('[data-entry-glass]').check();
   await page.getByRole('button',{name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   const today = page.locator('#page-today');
@@ -550,7 +568,8 @@ test('clear Glass removes workout and equipment fills but keeps labels and selec
   await expect(page.locator('.exercise-guide-content .segmented')).toHaveCSS('background-color',clear);
   await expect(page.locator('.exercise-guide-equipment').first()).toHaveCSS('background-color',clear);
   await expect(page.locator('[data-guide-gear="barbell"]')).toBeVisible();
-  expect(await tab.evaluate(el=>getComputedStyle(el,'::before').maskImage)).toContain('data:image/svg+xml');
+  await expect(tab.locator('svg')).toHaveCount(1);
+  expect(await tab.evaluate(el=>getComputedStyle(el,'::before').content)).toBe('none');
   await page.keyboard.press('Escape');
   await workout.locator('#sessionEditPlan').click();
   const bar = page.locator('#activeBar .active-btn');
@@ -678,11 +697,14 @@ for (const reducedMotion of ['no-preference','reduce']) test('exercise panels sh
   await expect(sheet).toBeVisible();
   const style = await sheet.evaluate(el=>({
     before:getComputedStyle(el,'::before').content, after:getComputedStyle(el,'::after').content,
+    panel:getComputedStyle(el).backgroundColor,
+    scrim:getComputedStyle(document.getElementById('sheetRoot'),'::before').backgroundColor,
     backdrop:getComputedStyle(el.parentElement).backgroundColor,
     session:getComputedStyle(document.getElementById('session')).backgroundColor,
     sessionStars:getComputedStyle(document.getElementById('session'),'::before').content,
   }));
-  expect(style).toEqual({before:'none',after:'none',backdrop:'rgba(0, 0, 0, 0)',session:'rgba(0, 0, 0, 0)',sessionStars:'none'});
+  expect(style).toEqual({before:'none',after:'none',panel:clear,scrim:clear,backdrop:clear,session:clear,sessionStars:'none'});
+  await expect(workout).toBeHidden();
   const transform=()=>page.evaluate(()=>getComputedStyle(document.body,'::before').transform);
   if(reducedMotion==='reduce') expect(await transform()).toBe('none');
   else {
@@ -694,6 +716,8 @@ for (const reducedMotion of ['no-preference','reduce']) test('exercise panels sh
   await sheet.locator('[data-guide-gear]').first().click();
   const detail = page.locator('.guide-sheet.guide-detail').last();
   await expect(detail).toBeVisible();
+  await expect(detail).toHaveCSS('background-color',clear);
+  await expect(sheet).toBeHidden();
   await page.setViewportSize({width:320,height:480});
   await expect.poll(async ()=>{
     const box = await detail.boundingBox();
@@ -705,4 +729,6 @@ for (const reducedMotion of ['no-preference','reduce']) test('exercise panels sh
   }
   await page.keyboard.press('Escape');
   await expect(sheet).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(workout).toBeVisible();
 });

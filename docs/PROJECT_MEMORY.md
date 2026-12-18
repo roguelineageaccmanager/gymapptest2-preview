@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Preview outlines, highlights and Stars dialogs, 18 December 2026
+
+- Keep outlines uses the selected border color across shared surfaces and restores frames on Today’s weekday and upcoming-workout rows, Stats body maps, and exercise and equipment lists. The selected weekday uses its existing fill and ring without underlined text.
+- Named theme highlights now track palette colors separately from Glass, star and outline preferences. Toggling Glass in Settings keeps the selected colors and the existing outline and star options.
+- Stars dialogs show the live wallpaper through the whole viewport. Hide covered foreground content while a sheet is open so it does not show through the clear dialog, and restore it on close. Keep the standard dimmer in other looks and honor Reduced Motion.
+- Removed visible Front and Back captions while keeping the accessible muscle map names. Meals uses the existing day arrows for history after removal of the Last 7 days shortcut.
+
 ## Preview carb cycling and unified palettes, 18 December 2026
 
 - Meals opens Carb cycling directly with a live seven-day forecast. Scheduled or logged workouts select training carbs, bypassed days without logs use rest carbs. The daily fallback and existing goal timeline remain available.

@@ -1,7 +1,7 @@
 import {packageCanvas,scanPackage} from './package-scan.js';
 import {labelColumns,parseLabel} from '../domain/food-label.js';
 import { libraryFields, mountLibrary } from './food-library.js';
-import { validateGoalBackup, goalKeys, diaryWeek, validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount, calorieStatus, CALORIE_STATUS_TEXT, dueMealReminder } from '../domain/food-diary.js';
+import { validateGoalBackup, goalKeys, validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount, calorieStatus, CALORIE_STATUS_TEXT, dueMealReminder } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons, navIcons } from './icons.js';
 import { switchSectionTab, animateViewArrival, refresh, go } from '../core/router.js';
@@ -73,7 +73,6 @@ function overview(entries,goals,past,date,dayTarget) {
   const partial = nutrients.slice(1).some(([id])=>entries.some(row=>row[id]==null) && entries.some(row=>row[id]!=null));
   return html`<div class="diary-actions">
     <button class="btn btn-primary" type="button" data-quick-entry>${tr('Quick log','Schnelleintrag')}</button>
-    <button class="btn btn-soft" type="button" data-diary-week>${tr('Last 7 days','Letzte 7 Tage')}</button>
   </div>
   <section class="card diet-energy meals-summary${goal ? '' : ' no-energy-goal'}" data-calorie-status="${status}"><header class="card-head"><h2>${tr('Daily energy','Tagesenergie')}</h2>
     ${past ? '' : html`<button type="button" class="link-btn" data-diet-goals>${goal || goalKeys.some(id=>goals[id]) ? tr('Edit goal','Ziel ändern') : tr('Set goals','Ziele setzen')}</button>`}</header>
@@ -1242,36 +1241,12 @@ async function quickEntry(date) {
   });
 }
 
-async function openDiaryWeek(end) {
-  const accountKey=key(), week=diaryWeek(diary(),end);
-  const max=Math.max(1,...week.days.map(day=>day.kcal));
-  const result=await openSheet({
-    title:tr('Last 7 days','Letzte 7 Tage'),subtitle:dateLabel(week.days[0].date)+' – '+dateLabel(end),
-    settleHistory:true,
-    body:html`<div class="diary-week">
-      <b>${week.logged} / 7 ${tr('days logged','Tage erfasst')}</b>
-      <p class="muted small">${week.known ? tr('Average for days with calorie data','Durchschnitt für Tage mit Kalorienangaben')+' · '+kcalText(week.average)+' kcal' : tr('Choose a day to log food.','Wähle einen Tag für einen Eintrag.')}</p>
-      ${week.days.map(day=>html`<button type="button" class="row row-btn" data-diary-date="${day.date}">
-        <span class="row-main"><b>${dateLabel(day.date)}</b>
-          <progress class="macro-track" max="${max}" value="${day.kcal}" aria-hidden="true"></progress></span>
-        <span class="row-end">${day.count ? (day.complete ? kcalText(day.kcal)+' kcal' : tr('Incomplete','Unvollständig')) : tr('No entries','Keine Einträge')}</span>
-      </button>`)}
-    </div>`,
-    onMount(sheet,close){on(sheet,'click','[data-diary-date]',(_,btn)=>close(btn.dataset.diaryDate));},
-    actions:[{label:tr('Close','Schließen')},...(end!==ymd()?[{label:tr('Today','Heute'),value:ymd(),tone:'primary'}]:[])]
-  });
-  if (accountKey!==key() || !result) return;
-  selected=result===ymd()?null:result;
-  renderDiet();
-}
-
 export function initDiet() {
   setInterval(checkMealReminder, 60000);
   document.addEventListener('visibilitychange', checkMealReminder);
   listen('gym:account', checkMealReminder);
   const page=$('page-diet');
   on(page,'click','[data-quick-entry]',()=>quickEntry(selected || ymd()));
-  on(page,'click','[data-diary-week]',()=>openDiaryWeek(selected || ymd()));
   on(page,'click','[data-diet-tab]',(_,tab)=>switchSectionTab(tab,()=>{
     section=tab.dataset.dietTab;renderDiet();
   }));

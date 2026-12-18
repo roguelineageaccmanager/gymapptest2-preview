@@ -116,6 +116,19 @@ export const PALETTES = [
   'plum','orchid','mulberry','blossom'
 ].map(id => THEME_SETS.find(p => p.id === id));
 
+/** Glass, outlines and wallpaper are presentation choices for the same palette. */
+export function activePalette(settings) {
+  const appearance = cleanAppearance(settings);
+  if (!appearance) return undefined;
+  const { theme } = appearance;
+  if (!appearance.backgroundColor && theme.preset === 'graphite' && theme.base === 'dark')
+    return PALETTES.find(p => p.id === 'graphite');
+  const preset = THEME_SETS.find(({appearance: candidate}) =>
+    candidate.theme.base === theme.base && candidate.theme.color === theme.color &&
+    ['backgroundColor','surfaceColor','textColor'].every(key => candidate[key] === appearance[key]));
+  return preset && PALETTES.find(p => p.id === preset.id.replace(/-glass$/, ''));
+}
+
 export function withGlass(appearance, glass) {
   // Preserve the original neutral glass palettes, including their outlines.
   if (glass) {

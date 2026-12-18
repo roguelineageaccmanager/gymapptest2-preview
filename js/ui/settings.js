@@ -21,7 +21,7 @@ import {
   deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData, setPublicProfile, setScoreSharing, setShareWeight,
 } from '../cloud/sync.js';
 import { shareTheme } from '../cloud/themes.js';
-import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, withGlass, cleanAppearance, cleanThemePresets } from '../domain/appearance.js';
+import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, activePalette, withGlass, cleanAppearance, cleanThemePresets } from '../domain/appearance.js';
 import { MIN_NAV_OPACITY, navOpacity } from '../domain/settings.js';
 import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
@@ -416,11 +416,7 @@ function appearanceCard() {
 
 
 function currentPreset() {
-  const appearance = cleanAppearance(state.settings);
-  if (!appearance.backgroundColor && appearance.theme.preset === 'graphite' && appearance.theme.base === 'dark') return PALETTES.find(p=>p.id==='graphite');
-  const current = JSON.stringify(appearance);
-  const preset = THEME_SETS.find(p=>current===JSON.stringify(cleanAppearance(withGlass(p.appearance, usesGlassSurfaces(appearance)))));
-  return preset && PALETTES.find(p=>p.id===preset.id.replace(/-glass$/, ''));
+  return activePalette(state.settings);
 }
 
 function themeGrid() {
@@ -847,7 +843,7 @@ export function initSettings() {
     page.querySelector('[data-customize-tab][aria-selected=true]')?.focus({ preventScroll: true });
   });
   on(page, 'change', '[data-glass-look]', (_, input) => {
-    const appearance = currentPreset()?.appearance || cleanAppearance(state.settings);
+    const appearance = cleanAppearance(state.settings);
     useTheme(withGlass(appearance, input.checked), input.checked ? tr('Glass on.', 'Glas an.') : tr('Glass off.', 'Glas aus.'));
   });
   on(page, 'click', '[data-theme-set]', (_, button) => {

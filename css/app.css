@@ -497,7 +497,6 @@ textarea.input { resize: vertical; min-height: 64px; }
   border-radius: var(--r-sm);
 }
 .week:not(.week-boxes) .week-day.today :is(.wd-letter,.wd-initial) { color: var(--text); }
-.week-day.today .wd-letter { text-decoration: underline; text-underline-offset: 3px; }
 .week-boxes .week-day.bypass:not(.done) { border: 1px dotted currentColor; }
 .week-boxes .wd-workout { display: block; max-width: calc(100% - 4px); min-width: 21px; min-height: 17px; padding: 2px 3px; border-radius: 5px; line-height: 13px; background: var(--badge-bg, var(--control-bg, var(--accent-soft))); color: var(--button-text, var(--badge-ink, var(--control-ink, var(--accent-text)))); font-size: 9px; font-weight: 800; letter-spacing: .02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .week-boxes .wd-workout.wd-rest { background: transparent; color: inherit; opacity: .45; }
@@ -1240,7 +1239,6 @@ html[data-theme="light"] .strength-hero .rank-help { color: color-mix(in srgb, v
   :root[data-glass-surfaces] :is([data-stats-panel="rank"],.member-profile) .body-outline { opacity: .44; }
   :root[data-glass-surfaces] :is([data-stats-panel="rank"],.member-profile) .body-glass-reflection { display: block; }
 }
-.bodygraph-figures figcaption { text-align: center; font-size: 9px; font-weight: 800; letter-spacing: 2px; color: var(--dim); margin-top: 9px; }
 .bodygraph-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 12px; max-width: 340px; margin: 8px auto 0; }
 .bodygraph-legend span { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 9px; }
 .bodygraph-legend i { width: 6px; height: 6px; background: var(--rank-color); border-radius: 50%; }
@@ -1668,7 +1666,6 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); 
 .body-explorer-figure { max-width: 340px; margin: 16px auto; }
 .body-explorer-figure figure { margin: 0; }
 .body-explorer-figure .rank-body { height: min(56dvh, 580px); }
-.body-explorer-figure figcaption { display: none; }
 .body-explorer-figure [aria-pressed=true] path { stroke: var(--text); stroke-width: 10px; filter: brightness(1.15); }
 .body-explorer-region { padding: 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .body-explorer-region > header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -3729,7 +3726,12 @@ html:root .food-camera-controls .food-camera-torch[hidden], .food-camera-sheet [
    --line is transparent in this app, so the outline is a faint mix of the
    saved text color. outline + negative offset follows each element's radius
    without changing layout, and focus rings still win. */
-:root[data-keep-outlines] { --keep-outline: color-mix(in srgb, var(--text) 17%, transparent); }
+:root:not([data-keep-outlines]) { --line: transparent; --line-strong: transparent; }
+html:root[data-keep-outlines] {
+  --keep-outline: var(--outline-color, color-mix(in srgb, var(--text) 24%, transparent));
+  --line: var(--keep-outline);
+  --line-strong: color-mix(in srgb, var(--keep-outline) 80%, var(--text));
+}
 :root[data-keep-outlines] :where(.rest-bar,.active-btn,.btn:not(.btn-primary,.btn-ghost),.input,
   .chip:not(.on,[aria-checked=true],[aria-pressed=true])):not(:focus-visible),
 :root[data-keep-outlines] #diet-panel .meal-add:not(:focus-visible) {
@@ -3739,7 +3741,7 @@ html:root .food-camera-controls .food-camera-torch[hidden], .food-camera-sheet [
 :root[data-keep-outlines] #diet-panel .meal-add:not(:focus-visible) { border-color: transparent; }
  /* No second frame inside an outlined card; text-style buttons, tabs and the
    appearance groups (which sit flush on the page) stay unframed. */
-:root[data-keep-outlines] :where(.card, .ex-card, .muscle-rank-card) :where(.card, .routine):not(:focus-visible),
+:root[data-keep-outlines] :where(.card, .ex-card, .muscle-rank-card) .card:not(:focus-visible),
 :root[data-keep-outlines] :where(.btn-ghost, .link-btn, .nav-btn, .section-tabs button, .segmented button):not(:focus-visible),
 :root[data-keep-outlines] :is([data-key="appearance"], :is([data-key="appearance"], .customize-panel) > .theme-section):not(:focus-visible) {
   outline: 0;
@@ -4233,11 +4235,14 @@ html:root[data-no-backgrounds] body .sheet-backdrop .sheet { background: var(--p
 /* Stars stay on the page canvas while workouts and dialogs change above it. */
 html:root[data-star-background] #session { background: transparent; }
 :root[data-star-background] body.session-open > #app { visibility: hidden; }
-:root[data-star-background] #sheetRoot::before { background: color-mix(in srgb, var(--page-bg, var(--bg)) 22%, transparent); }
+:root[data-star-background] #sheetRoot::before { background: transparent; }
 html:root[data-star-background][data-no-backgrounds] body .sheet-backdrop .sheet {
-  background: color-mix(in srgb, var(--page-bg, var(--bg)) 78%, transparent) !important;
+  background: transparent !important;
+  box-shadow: none;
 }
-:root[data-star-background] #sheetRoot > .sheet-backdrop[inert]:not(.closing) { visibility: hidden; }
+/* Hide covered content so the dialog can share the unobstructed wallpaper. */
+:root[data-star-background]:has(#sheetRoot > .sheet-backdrop.open:not(.closing)) body > :is(#app,#accountGate,#session,#bottomNav,#activeBar),
+:root[data-star-background] #sheetRoot > .sheet-backdrop[inert] { visibility: hidden; }
 /* A hidden toast keeps no blur layer. */
 html:root body #toast:not(.show) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 /* Compact pass exceptions: cards whose image or content runs edge to edge keep zero padding. */
@@ -4245,10 +4250,7 @@ html:root body #page-today .hero-card.rest, html:root body .card.hero-card.rest 
 /* Workout editor exercise rows keep room for the name and details. */
 html:root body #page-plan .plan-exercise-open { padding-block: 10px; }
 html:root body #page-plan .plan-exercise-open .row-main small { margin-top: 3px; }
-/* One glass for the workout header, the Start button and the bottom nav (5.3):
-   the header's light tint and thin outline, no gradient or shadow. With stars on,
-   each surface carries its own falling star layer above the blur, so the stars
-   read straight through the glass. */
+/* Shared glass tint for the workout bar and bottom navigation. */
 html:root[data-glass-surfaces][data-glass-surfaces] body :is(.bottom-nav, #activeBar .active-btn) {
   background-color: color-mix(in srgb, var(--text) 7%, transparent) !important;
   background-image: none !important;
@@ -4260,19 +4262,6 @@ html:root[data-glass-surfaces][data-glass-surfaces] body :is(.bottom-nav, #activ
 }
 html:root[data-glass-surfaces][data-glass-surfaces] body #session #sessionMain { border-radius: 22px; }
 html:root[data-glass-surfaces][data-glass-surfaces] body #session #sessionMain:disabled { opacity: 1; color: color-mix(in srgb, var(--text) 55%, transparent); }
-html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body .bottom-nav { isolation: isolate; overflow: hidden; }
-html:root[data-star-background][data-glass-surfaces][data-glass-surfaces] body .bottom-nav::after {
-  content: ''; position: absolute; inset: -211px 0 0 0; z-index: -1; pointer-events: none; border-radius: inherit;
-  background-image:
-    radial-gradient(circle at 23px 41px, var(--star) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 131px 17px, var(--star) 0 .8px, transparent 1.4px),
-    radial-gradient(circle at 87px 152px, var(--star) 0 1.1px, transparent 1.7px),
-    radial-gradient(circle at 168px 109px, var(--star) 0 .7px, transparent 1.3px),
-    radial-gradient(circle at 52px 188px, var(--star) 0 .8px, transparent 1.4px),
-    radial-gradient(circle at 61px 73px, var(--star) 0 1.2px, transparent 1.9px),
-    radial-gradient(circle at 149px 200px, var(--star) 0 .9px, transparent 1.5px);
-  background-size: 197px 211px; background-repeat: repeat; opacity: .6;
-}
 /* The update banner stays tappable above the app tour (.coach is z-index 200). */
 html:root body .update-banner:not([hidden]) { z-index: 210; }
 /* Workout screen: no scrollbar in the list, so the cards line up with the header and buttons. */
@@ -4820,13 +4809,7 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
   display: flex; align-items: center; justify-content: center; gap: 5px;
   min-height: 46px; border-radius: 12px; padding-inline: 2px; font-size: clamp(.75rem,3.4vw,.875rem); box-shadow: none; min-width: 0;
 }
-#session:not([hidden]) + #sheetRoot .exercise-guide-content [role=tab]::before {
-  content: ""; width: 17px; height: 17px; flex: none; background: currentColor;
-  mask: var(--tab-icon) center / contain no-repeat;
-}
-#session:not([hidden]) + #sheetRoot .exercise-guide-content [data-seg-tab="0"] { --tab-icon: var(--workout-overview); }
-#session:not([hidden]) + #sheetRoot .exercise-guide-content .seg-tabs:has([aria-label="Equipment"]) [data-seg-tab="1"] { --tab-icon: var(--workout-gear); }
-#session:not([hidden]) + #sheetRoot .exercise-guide-content [data-seg-tab]:last-child { --tab-icon: var(--workout-variants); }
+#session:not([hidden]) + #sheetRoot .exercise-guide-content [role=tab] > .icon { width: 17px; height: 17px; flex: none; }
 @media (max-width: 479px) {
   #session:not([hidden]) + #sheetRoot .exercise-guide-content [role=tab],
   html:root body #page-plan .plan-section-tabs > button { flex-direction: column; gap: 3px; min-height: 52px; font-size: clamp(.74rem,3.2vw,.82rem); }
@@ -5352,12 +5335,12 @@ html:root body .app-section-tabs > button[role=tab] { position: relative; }
 [data-machine-load] .input, [data-gym-plates] .input { min-width: 0; width: 100%; }
 
 /* Meal diary actions and optional targets */
-#diet-panel .diary-actions, .diary-quick-fields, .diary-macro-fields {
+.diary-quick-fields, .diary-macro-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-#diet-panel .diary-actions .btn { padding-inline: 8px; min-height: 44px; white-space: normal; }
+#diet-panel .diary-actions .btn { width: 100%; min-height: 44px; }
 #diet-panel .diary-target-note, .diary-goal-sheet .diet-goals > :is(h2,p),
 .diary-quick-fields > :nth-child(n+3) { grid-column: 1 / -1; }
 #diet-panel .diary-target-note { margin-top: 4px; color: var(--muted); line-height: 1.4; }
@@ -5378,11 +5361,7 @@ html:root body .app-section-tabs > button[role=tab] { position: relative; }
 .diary-quick-fields summary { min-height: 44px; line-height: 1.4; padding-block: 12px; cursor: pointer; }
 .diary-goal-sheet .diet-goals { gap: 12px; margin-top: 12px; }
 .diary-goal-sheet .diet-goals h2 { font-size: 16px; margin: 6px 0 0; }
-.diary-goal-sheet p, .diary-quick-fields p, .diary-week p { margin: 0; line-height: 1.45; }
-.diary-week p { margin: 5px 0 12px; }
-.diary-week .row-main { display: grid; gap: 6px; flex: 1; }
-.diary-week progress { display: block; width: 100%; height: 5px; border: 0; border-radius: 6px; overflow: hidden; appearance: none; }
-.diary-week .row-end { font-variant-numeric: tabular-nums; font-size: 13px; }
+.diary-goal-sheet p, .diary-quick-fields p { margin: 0; line-height: 1.45; }
 @media (max-width: 370px) {
   #diet-panel .no-energy-goal .diet-macros { grid-template-columns: 1fr; }
   #diet-panel .no-energy-goal .macro-line { display: flex; }
@@ -5426,6 +5405,17 @@ html:root #page-settings .theme-grid .theme-tile[aria-pressed=true] {
   background: color-mix(in srgb,var(--text) 10%,transparent);
 }
 #page-settings .theme-tile:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+/* Shared outlines for selectable rows and panels that do not use .card. */
+html:root[data-keep-outlines] body :is(.week-day,.up-row,.week-slot,.row-btn,
+  .bodygraph-panel,.rank-exercise,.guide-tile,.guide-exercise,.sheet):not(:focus-visible) {
+  outline: var(--panel-frame);
+  outline-offset: -1px;
+}
+:root[data-keep-outlines] :is(.week-day,.up-row,.bodygraph-panel) { border-radius: var(--r-md); }
+/* Keep the selected state distinct on light and dark parts of the wallpaper. */
+html:root[data-glass-surfaces] body :is(.nav-btn.active,.app-section-tabs [aria-selected=true]):not(:focus-visible) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 50%, transparent);
+}
 #page-settings .settings-search { margin-bottom: 12px; }
 #page-settings [data-search-results]:not(:empty) { padding: 6px 0; color: var(--muted); }
 #page-settings [data-key="personal-setup"] .btn { width: 100%; margin-top: 6px; }
