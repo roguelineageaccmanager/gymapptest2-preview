@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview personal setup, 18 December 2026
+
+- Settings and the new-account welcome offer resumable setup. Language, setup answers, pass coverage and gym inventories use account preferences. The selected inventory remains compatible with gymPlates. Machine profiles still apply across locations. Keep profile privacy in profiles and require explicit selection to share a gym on a date.
+- Graz locations come from the offline draft. Pass coverage is user-entered. Training and rest carb targets use dated diary goals. Workout and meal reminders respect local quiet hours while visible. Gym date and update push switches are independent. Server-side push quiet hours, native background delivery and remaining German translations need follow-up.
+- Preview only. No artwork, Plan editor, exercise setup, LP, release or production changes. The split answer records intent only. Lint, 110 unit tests, 68 existing browser cases and six focused simulated phone cases passed across the work. The focused cases use mocked account traffic and include 320, 390 and 430 px.
+
 ## Continuous Stars wallpaper
 
 - In Stars mode, the page and workout use the same animated field. Exercise and equipment sheets use a translucent theme surface, and stacked sheets leave the single shared dim layer in place. Reduced Motion keeps the field static. The startup screen retains its own loading presentation.

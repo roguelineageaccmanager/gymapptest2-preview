@@ -256,9 +256,14 @@ export async function welcomeNewAccount(id) {
     body: html`<p>Build a workout, then log your sets as you train. You can set your schedule whenever you’re ready.</p>`,
     actions: [
       {label:'Create my first workout', value:'plan', tone:'primary'},
+      {label:'Personal setup', value:'setup', tone:'secondary'},
       {label:'Look around', value:'browse', tone:'secondary'},
     ],
   });
+  if (choice === 'setup' && account.user?.id === id) {
+    const { editPreferences } = await import('./preferences.js');
+    if (account.user?.id === id) await editPreferences();
+  }
   if (choice === 'plan' && account.user?.id === id) {
     go('plan');
     document.querySelector('#page-plan [data-new]')?.click();

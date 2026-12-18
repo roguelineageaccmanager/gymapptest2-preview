@@ -11,11 +11,11 @@ const INSTALL_KEY = 'gymUpdatePushInstall', ASKED_KEY = 'gymPushAsked';
 // On by default: notifications are part of the app unless someone turns them off.
 // On the web a browser still has to allow them, so the switch shows on only once it has.
 export const updateAlertsOn = () => state.settings.updateAlerts !== false && (native() || state.settings.updateAlerts === true || globalThis.Notification?.permission === 'granted');
-// Gym dates follow the same switch (no separate setting).
-export const dateAlertsOn = updateAlertsOn;
+export const dateAlertsOn = () => state.settings.dateAlerts === undefined ? updateAlertsOn()
+  : state.settings.dateAlerts && (native() || globalThis.Notification?.permission === 'granted');
 const anyAlertsOn = () => updateAlertsOn() || dateAlertsOn();
 // The server flags as this phone has them: a kind that is off here stays off there.
-const flags = () => ({ update_alerts: updateAlertsOn(), date_alerts: updateAlertsOn() });
+const flags = () => ({ update_alerts: updateAlertsOn(), date_alerts: dateAlertsOn() });
 const native = () => !!window.Capacitor?.isNativePlatform?.();
 function nativePlugin(name) {
   const c = window.Capacitor;
@@ -68,7 +68,8 @@ async function register(owner, wanted) {
 async function setAlerts(kind, on) {
   const owner = account.user?.id;
   if (!owner || !account.ready) return 'Sign in to get notifications.';
-  const wanted = { update_alerts: on, date_alerts: on };
+  const wanted = flags();
+  wanted[kind === 'dateAlerts' ? 'date_alerts' : 'update_alerts'] = on;
   try {
     if (on) {
       const support = updateAlertsSupport();
@@ -84,10 +85,14 @@ async function setAlerts(kind, on) {
         if (native()) await nativePlugin('ChatPush')?.unregister?.().catch(() => {}); else await webPushBridge.unregister().catch(() => {});
       }
     }
-    state.settings[kind] = on; saveSettings();
+    if (account.user?.id !== owner) return 'Account changed.';
+    state.settings.dateAlerts = wanted.date_alerts;
+    state.settings.updateAlerts = wanted.update_alerts;
+    saveSettings();
     return '';
   } catch (error) { return error?.message && !/fetch|network/i.test(error.message) ? error.message : 'Could not change notifications. Check your connection.'; }
 }
+export const setDateAlerts = on => setAlerts('dateAlerts', on);
 export const setUpdateAlerts = on => setAlerts('updateAlerts', on);
 export { anyAlertsOn };
 // Tokens can change: refresh this phone's registration once per signed-in start.

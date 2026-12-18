@@ -1,6 +1,7 @@
 import { showExerciseGuide } from './guide-library.js';
 import { formChoice } from './choice.js';
-import { updateAlertsOn, setUpdateAlerts, updateAlertsSupport } from '../update-push.js';
+import { applyLanguage, editPreferences, preferenceCard, tr } from './preferences.js';
+import { dateAlertsOn, setDateAlerts, updateAlertsOn, setUpdateAlerts, updateAlertsSupport } from '../update-push.js';
 import { foodBackupControls, bindFoodBackup, setMealReminders } from './diet.js';
 // Settings: account, privacy, training options, rest-day image, backup, about.
 import { $, html, raw, render, on, toast, toastLater, busyAttr } from '../core/dom.js';
@@ -35,6 +36,13 @@ import { isAppOwner, loadOwnerRole } from '../cloud/owner.js';
 import { openOwnerTools } from './owner-tools.js';
 
 const MIN_AGE = 14;
+const sectionDE = {
+  appearance:['Darstellung','Design, Hintergrund, Farben und Kalender'],
+  training:['Training und Ranglisten','Pausen, Wiegen und Ranglisten'],
+  privacy:['Datenschutz und Mitteilungen','Profilsichtbarkeit und Erinnerungen'],
+  backup:['Synchronisierung und Sicherungen','Training und Ernährung sichern'],
+  app:['App und Updates','Version, Änderungen und Einführung']
+};
 const SETTINGS_SECTIONS = [
   ['appearance', 'Customize', 'Theme, background, colors and calendar', icons.settings],
   ['training', 'Training & rankings', 'Rest timers, weigh-in reminders and leaderboards', icons.dumbbell],
@@ -450,16 +458,23 @@ function settingsSectionBody(section) {
   if (section === 'training') return html`${trainingCard()}${account.user ? exerciseLeaderboardsCard() : ''}`;
   if (section === 'backup') return html`${backupCard()}${foodBackupControls()}`;
   if (section === 'privacy') return html`<section class="card settings-privacy" data-key="privacy-options">
-    <div><label class="toggle"><input type="checkbox" data-public-profile${account.profile?.public_profile !== false ? raw(' checked') : ''}><span>Public profile</span></label>
-      <p class="muted small">${account.profile?.public_profile !== false ? 'Signed-in members can find your profile.' : 'Only accepted friends can find and open your profile. You can still invite others.'}</p></div>
-    <div><label class="toggle"><input type="checkbox" data-score-sharing${account.profile?.share_scores === true ? raw(' checked') : ''}><span>Join friends leaderboard</span></label>
-      <p class="muted small">Accepted friends can see your rank and published workout totals.</p></div>
-    <div><label class="toggle"><input type="checkbox" data-share-weight${account.profile?.share_latest_weight === true ? raw(' checked') : ''}><span>Share latest weigh-in</span></label>
-      <p class="muted small">Shares one weigh-in with accepted friends.</p></div>
-    <div><label class="toggle"><input type="checkbox" data-meal-reminders${state.settings.mealReminders === true ? raw(' checked') : ''}><span>Meal reminders</span></label>
-      <p class="muted small">Remind me about unlogged meals while the app is open.</p></div>
-    <div><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>Notifications</span></label>
-      <p class="muted small">${updateAlertsSupport().supported ? 'New versions of the app, and when friends plan to train.' : updateAlertsSupport().hint}</p></div>
+    <div><label class="toggle"><input type="checkbox" data-public-profile${account.profile?.public_profile !== false ? raw(' checked') : ''}><span>${tr('Public profile','Öffentliches Profil')}</span></label>
+      <p class="muted small">${account.profile?.public_profile !== false ? tr('Signed-in members can find your profile.','Angemeldete Mitglieder können dein Profil finden.') : tr('Only accepted friends can find and open your profile. You can still invite others.','Nur Freunde können dein Profil finden und öffnen. Du kannst weiterhin andere einladen.')}</p></div>
+    <div><label class="toggle"><input type="checkbox" data-score-sharing${account.profile?.share_scores === true ? raw(' checked') : ''}><span>${tr('Join friends leaderboard','An der Rangliste teilnehmen')}</span></label>
+      <p class="muted small">${tr('Accepted friends can see your rank and published workout totals.','Freunde sehen deinen Rang und veröffentlichte Trainingssummen.')}</p></div>
+    <div><label class="toggle"><input type="checkbox" data-share-weight${account.profile?.share_latest_weight === true ? raw(' checked') : ''}><span>${tr('Share latest weigh-in','Letztes Gewicht teilen')}</span></label>
+      <p class="muted small">${tr('Shares one weigh-in with accepted friends.','Teilt nur das letzte Gewicht mit Freunden.')}</p></div>
+    <div><label class="field"><span>${tr('Workout reminder','Trainingserinnerung')}</span>
+      <input class="input" type="time" data-alert-time="trainingReminder" value="${state.settings.trainingReminder || ''}"></label>
+      <button class="link-btn" data-clear-training>${tr('Turn off workout reminders','Trainingserinnerungen ausschalten')}</button>
+      <p class="muted small">${tr('For scheduled days while open. Quiet hours apply to workout and meal reminders only.','An Trainingstagen bei geöffneter App. Ruhezeiten gelten für Training und Mahlzeiten.')}</p>
+      ${[['quietStart',tr('Quiet from','Ruhe ab')],['quietEnd',tr('Until','Bis')]].map(([key,title])=>html`<label class="field"><span>${title}</span><input class="input" type="time" data-alert-time="${key}" value="${state.settings[key] || ''}"></label>`)}
+    </div>
+    <div><label class="toggle"><input type="checkbox" data-meal-reminders${state.settings.mealReminders === true ? raw(' checked') : ''}><span>${tr('Meal reminders','Mahlzeitenerinnerungen')}</span></label>
+      <p class="muted small">${tr('Remind me about unlogged meals while the app is open.','Bei geöffneter App an fehlende Mahlzeiten erinnern.')}</p></div>
+    <div><label class="toggle"><input type="checkbox" data-date-alerts${dateAlertsOn() ? raw(' checked') : ''}><span>${tr('Friends’ gym dates','Studiotreffen mit Freunden')}</span></label></div>
+    <div><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>${tr('App updates','App-Updates')}</span></label>
+      <p class="muted small">${updateAlertsSupport().supported ? tr('New versions of the app.','Neue App-Versionen.') : updateAlertsSupport().hint}</p></div>
   </section>`;
   return html`
     <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${storeUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${storeUpdateLink().url}" target="_blank" rel="noopener">${storeUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div>
@@ -486,21 +501,22 @@ export function renderSettings() {
   const accountKey = document.activeElement?.closest?.('#page-settings [data-key^="account-"], #page-settings [data-key="danger"]')?.dataset.key;
   const section = SETTINGS_SECTIONS.find(([id]) => id === settingsSection && (id !== 'privacy' || account.user));
   render($('page-settings'), section ? html`
-    <header class="top editor-top" data-view="${settingsSection === 'appearance' ? 'customize' : settingsSection}"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${section[3]}<span>${section[1]}</span></h1></header>
+    <header class="top editor-top" data-view="${settingsSection === 'appearance' ? 'customize' : settingsSection}"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${section[3]}<span>${tr(section[1],sectionDE[section[0]][0])}</span></h1></header>
     ${settingsSectionBody(settingsSection)}
   ` : html`
     <header class="top editor-top" data-view="settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button>
-      <div class="grow"><h1 class="h1-sm">${icons.settings}<span>Settings</span></h1></div></header>
+      <div class="grow"><h1 class="h1-sm">${icons.settings}<span>${tr('Settings','Einstellungen')}</span></h1></div></header>
     <div data-key="settings-search">
-      <input class="input" type="search" aria-label="Search settings" placeholder="Search settings" autocomplete="off" data-search-settings>
+      <input class="input" type="search" aria-label="${tr('Search settings','Einstellungen suchen')}" placeholder="${tr('Search settings','Einstellungen suchen')}" autocomplete="off" data-search-settings>
       <div data-search-results aria-live="polite"></div>
     </div>
     <div data-key="account-${account.user ? 'in' : 'out'}">${accountCard()}</div>
     ${account.user && isAppOwner() ? html`<section class="settings-destinations" aria-labelledby="owner-title" data-key="owner-tools"><h2 id="owner-title">Owner</h2>
       <button type="button" class="row row-btn" data-owner-tools><span>${icons.users} Manage members</span> ${icons.chevron}</button></section>` : ''}
+    ${preferenceCard()}
     <section class="settings-destinations settings-menu" aria-label="Settings sections" data-key="settings-menu">
       ${SETTINGS_SECTIONS.filter(([id]) => id !== 'privacy' || account.user).map(([id,title,help,icon]) => html`
-        <button type="button" class="row row-btn" data-settings-section="${id}" data-key="settings-${id}"><span>${icon}<span class="settings-menu-text"><b>${title}</b><small>${help}</small></span></span>${icons.chevron}</button>`)}
+        <button type="button" class="row row-btn" data-settings-section="${id}" data-key="settings-${id}"><span>${icon}<span class="settings-menu-text"><b>${tr(title,sectionDE[id][0])}</b><small>${tr(help,sectionDE[id][1])}</small></span></span>${icons.chevron}</button>`)}
     </section>`);
   // Color dots as they are shown in this theme (set through the CSS object model; inline styles are blocked).
   const shown = currentTheme().shown;
@@ -651,8 +667,14 @@ async function submitAccountForm(event) {
 }
 
 export function initSettings() {
+  applyLanguage();
+  listen('gym:preferences-updated', applyLanguage);
   const page = $('page-settings');
   bindFoodBackup(page);
+  on(page,'click','[data-pref]',async (_,button)=>{
+    await editPreferences(button.dataset.pref);
+    renderSettings();
+  });
   on(page,'input','[data-search-settings]',(_,input)=>{
     const query=input.value.trim().toLowerCase();
     const matches=settingsLinks.flatMap(([label],index)=>label.toLowerCase().includes(query)
@@ -719,14 +741,27 @@ export function initSettings() {
   on(page, 'click', '[data-plan-update-tour]', () => tourFromSettings(openWhatsNew));
   on(page, 'click', '[data-guide-library]', (_, button) => void showExerciseGuide(button));
   on(page, 'click', '[data-show-tutorial]', () => tourFromSettings(openTutorial));
-  on(page, 'change', '[data-update-alerts]', async (event, input) => {
+  on(page, 'change', '[data-update-alerts],[data-date-alerts]', async (event, input) => {
     const on = input.checked;
-    const pending = setUpdateAlerts(on); // starts the permission prompt straight from the tap
-    input.disabled = true;
+    const pending = input.hasAttribute('data-date-alerts') ? setDateAlerts(on) : setUpdateAlerts(on); // starts the permission prompt straight from the tap
+    const switches = page.querySelectorAll('[data-update-alerts],[data-date-alerts]');
+    switches.forEach(control=>{ control.disabled = true; });
     const problem = await pending;
-    input.disabled = false;
+    switches.forEach(control=>{ control.disabled = false; });
     if (problem) { input.checked = !on; toast(problem, { tone: 'error' }); return; }
-    toast(on ? 'Notifications are on.' : 'Notifications are off.');
+    toast(tr('Notification setting saved.','Benachrichtigungseinstellung gespeichert.'));
+  });
+  on(page,'click','[data-clear-training]',()=>{
+    state.settings.trainingReminder = '';
+    saveSettings();
+    renderSettings();
+  });
+  on(page,'change','[data-alert-time]',(_,input)=>{
+    state.settings[input.dataset.alertTime] = input.value;
+    saveSettings();
+    if (input.dataset.alertTime === 'trainingReminder' && input.value && globalThis.Notification?.permission === 'default') {
+      void Notification.requestPermission().catch(()=>{});
+    }
   });
   on(page, 'change', '[data-meal-reminders]', async (_, input) => {
     input.disabled = true;

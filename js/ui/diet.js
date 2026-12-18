@@ -5,6 +5,9 @@ import { validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalC
 import { streakBadge } from './streak.js';
 import { icons, navIcons } from './icons.js';
 import { switchSectionTab, animateViewArrival, refresh, go } from '../core/router.js';
+import { tr } from './preferences.js';
+import { isQuiet, trainingDue } from '../domain/reminders.js';
+import { plannedOn } from '../domain/workout-launch.js';
 import { state, saveSettings } from '../state.js';
 import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
 import { read, readText, write, listen, previewStorageEventKey } from '../core/store.js';
@@ -19,6 +22,8 @@ import { scheduleChecklistReminder } from '../workout-notification.js';
 import { nativeCameraAvailable, takeNativePhoto } from '../native.js';
 
 const meals = ['Breakfast','Lunch','Dinner','Snacks'];
+const mealName = name => tr(name, {Breakfast:'Frühstück',Lunch:'Mittagessen',Dinner:'Abendessen',Snacks:'Snacks'}[name] || name);
+const nutrientName = label => tr(label, {Energy:'Energie',Protein:'Eiweiß',Carbs:'Kohlenhydrate',Fat:'Fett'}[label] || label);
 const nutrients = [['kcal','Energy','kcal'],['protein','Protein','g'],['carbs','Carbs','g'],['fat','Fat','g']];
 let selected, owner;
 const key = () => 'dietDiary:' + (account.user?.id || 'guest');
@@ -61,24 +66,24 @@ function overview(entries,goals,past,date) {
   const calories = Math.round(total(entries,'kcal'));
   const goal = goals.kcal, fraction = goal ? Math.min(calories/goal,1) : 0, over = goal && calories > goal;
   const status = calorieStatus(calories,goal,date);
-  return html`<section class="card diet-energy meals-summary${goal ? '' : ' no-energy-goal'}" data-calorie-status="${status}"><header class="card-head"><h2>Daily energy</h2>
-    ${past || !goal ? '' : html`<button type="button" class="link-btn" data-diet-goals>Edit goal</button>`}</header>
+  return html`<section class="card diet-energy meals-summary${goal ? '' : ' no-energy-goal'}" data-calorie-status="${status}"><header class="card-head"><h2>${tr('Daily energy','Tagesenergie')}</h2>
+    ${past || !goal ? '' : html`<button type="button" class="link-btn" data-diet-goals>${tr('Edit goal','Ziel ändern')}</button>`}</header>
     <div class="energy-total">
       <div class="energy-dial">${goal ? gauge(fraction) : ''}<div class="dial-value">${goal
-        ? html`<strong>${kcalText(Math.abs(goal-calories))}</strong><small>kcal ${over ? 'over' : 'left'}</small>`
-        : html`<strong>${kcalText(calories)}</strong><small>kcal eaten</small>`}</div></div>
+        ? html`<strong>${kcalText(Math.abs(goal-calories))}</strong><small>kcal ${over ? tr('over','darüber') : tr('left','übrig')}</small>`
+        : html`<strong>${kcalText(calories)}</strong><small>${tr('kcal eaten','kcal gegessen')}</small>`}</div></div>
       <div class="energy-summary">
-        ${goal ? html`<b>${kcalText(calories)} eaten</b><small>Goal · ${goal.toLocaleString()} kcal</small>
-          ${status ? html`<small class="calorie-status">${CALORIE_STATUS_TEXT[status]}</small>` : ''}`
-          : past ? html`<small>No goal that day</small>`
-          : html`<button type="button" class="btn btn-primary btn-sm" data-diet-goals>Set calorie goal</button>`}
+        ${goal ? html`<b>${kcalText(calories)} ${tr('eaten','gegessen')}</b><small>${tr('Goal','Ziel')} · ${goal.toLocaleString()} kcal</small>
+          ${status ? html`<small class="calorie-status">${tr(CALORIE_STATUS_TEXT[status],{over:'Über dem Zielbereich',near:'Nahe am Kalorienziel',behind:'Unter dem Tagesverlauf'}[status])}</small>` : ''}`
+          : past ? html`<small>${tr('No goal that day','Kein Tagesziel')}</small>`
+          : html`<button type="button" class="btn btn-primary btn-sm" data-diet-goals>${tr('Set calorie goal','Tagesziele festlegen')}</button>`}
       </div>
     </div>
     <div class="diet-macros">${nutrients.slice(1).map(([id,label])=>{
       const grams=total(entries,id),missing=entries.some(row=>row[id]==null),goal=goals[id];
       const value=missing && entries.every(row=>row[id]==null)?'–':gramText(grams)+' g';
-      return html`<div class="macro-meter" data-macro="${id}"><div class="macro-line"><b>${label}</b><span>${value}${goal?html`<small> / ${goal} g</small>`:''}</span></div>
-        ${goal ? html`<progress class="macro-track" aria-label="${label} goal" max="100" value="${Math.min(100,grams/goal*100)}"></progress>` : ''}</div>`;
+      return html`<div class="macro-meter" data-macro="${id}"><div class="macro-line"><b>${nutrientName(label)}</b><span>${value}${goal?html`<small> / ${goal} g</small>`:''}</span></div>
+        ${goal ? html`<progress class="macro-track" aria-label="${nutrientName(label)} ${tr('goal','Ziel')}" max="100" value="${Math.min(100,grams/goal*100)}"></progress>` : ''}</div>`;
     })}</div></section>
     ${waterPanel(date)}
     ${mealDiary(entries,date)}
@@ -88,11 +93,11 @@ function mealDiary(entries,date) {
   const earlier = meal => diary().some(row=>row.meal===meal && row.date<date);
   return meals.map(meal=>{
     const rows=entries.filter(row=>row.meal===meal), kcal=total(rows,'kcal'), protein=total(rows,'protein');
-    return html`<section class="card meal-card" data-meal="${meal}"><header class="card-head"><div class="meal-title"><h2>${meal}</h2>
-        <small>${rows.length ? html`${kcalText(kcal)} kcal${protein ? html` · ${gramText(protein)} g protein` : ''}` : 'Nothing yet'}</small></div>
-        <button class="icon-btn meal-add" type="button" data-diet-action="add" aria-label="Add food to ${meal}">${icons.plus}</button></header>
+    return html`<section class="card meal-card" data-meal="${meal}"><header class="card-head"><div class="meal-title"><h2>${mealName(meal)}</h2>
+        <small>${rows.length ? html`${kcalText(kcal)} kcal${protein ? html` · ${gramText(protein)} g protein` : ''}` : tr('Nothing yet','Noch keine Einträge')}</small></div>
+        <button class="icon-btn meal-add" type="button" data-diet-action="add" aria-label="${tr('Add food to '+meal,mealName(meal)+' hinzufügen')}">${icons.plus}</button></header>
       ${rows.length ? html`<div class="meal-rows">${rows.map(row=>html`<button type="button" class="row row-btn meal-row" data-edit-food="${row.id}"><span class="row-main"><b>${row.name}</b><small>${rowAmount(row)}${row.protein!=null ? html` · P ${gramText(row.protein*row.portions)} g` : ''}${row.source==='AI estimate' ? ' · AI estimate' : ''}</small></span><span class="meal-row-kcal">${kcalText(row.kcal*row.portions)}<small>kcal</small></span></button>`)}</div>` : ''}
-      ${rows.length || earlier(meal) ? html`<div class="meal-actions">${earlier(meal) ? html`<button class="link-btn" type="button" data-diet-action="repeat">Repeat meal</button>` : ''}${rows.length ? html`<button class="link-btn" type="button" data-diet-action="recipe">Save as recipe</button>` : ''}</div>` : ''}</section>`;
+      ${rows.length || earlier(meal) ? html`<div class="meal-actions">${earlier(meal) ? html`<button class="link-btn" type="button" data-diet-action="repeat">${tr('Repeat meal','Mahlzeit wiederholen')}</button>` : ''}${rows.length ? html`<button class="link-btn" type="button" data-diet-action="recipe">${tr('Save as recipe','Als Rezept speichern')}</button>` : ''}</div>` : ''}</section>`;
   });
 }
 async function takeFoodPhoto(mode) {
@@ -340,7 +345,9 @@ function dietSection(name) {
   if (name !== 'Overview') return checklistPanel(date);
   const entries = diary().filter(row => row.date === date);
   const goals = goalsOn(read(goalKey()+':history',null), read(goalKey(),{}) || {}, date, ymd());
-  return overview(entries,goals,date<ymd(),date);
+  const training = state.logs[date]?.length || (!state.bypass[date] && plannedOn(state,date));
+  const carbs = (training ? goals.trainingCarbs : goals.restCarbs) || goals.carbs;
+  return overview(entries,{...goals,carbs},date<ymd(),date);
 }
 
 export function renderDiet() {
@@ -351,7 +358,7 @@ export function renderDiet() {
     else try{validateDiary(raw);if(write(key(),raw.map(row=>({...row,schemaVersion:2}))))write(key()+':schema',2);}catch{/* Keep unreadable legacy data for backup. */}
   }
   const date = selected || ymd();
-  render($('page-diet'),html`<header class="top"><h1>${navIcons.diet}<span>Meals</span></h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
+  render($('page-diet'),html`<header class="top"><h1>${navIcons.diet}<span>${tr('Meals','Mahlzeiten')}</span></h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     ${hasDeferredGuestFood(account.user?.id) ? html`<button class="link-btn" type="button" data-import-device-meals>Bring over meals saved on this device</button>` : ''}
     <div role="tablist" data-section-tabs="meals" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name === 'Overview' ? navIcons.diet : navIcons.plan}<span>${name}</span></button>`)}</div>
     <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="Previous day">${icons.back}</button><b class="diet-day-label" data-key="diet-day-label-${date}">${date === ymd() ? 'Today' : fmtLong(date)}</b><button class="icon-btn" data-diet-action="next" aria-label="Next day">${icons.chevron}</button></div>
@@ -1066,30 +1073,53 @@ export async function setMealReminders(on) {
   checkMealReminder();
 }
 
+function checkTrainingReminder() {
+  const owner = key(), date = ymd(), storage = owner + ':training-shown';
+  const due = () => account.ready && account.user && key() === owner && date === ymd() && !document.hidden &&
+    trainingDue(state) && read(storage,'') !== date;
+  if (!due()) return;
+  const show = async () => {
+    let registration;
+    if (globalThis.Notification?.permission === 'granted') {
+      try { registration = await navigator.serviceWorker?.getRegistration(); } catch { /* use toast */ }
+    }
+    if (!due() || !write(storage,date)) return;
+    const body = tr('You have a workout scheduled today.','Heute steht ein Training an.');
+    if (registration) {
+      try { await registration.showNotification('Gym Tracker',{body,tag:'gym-training'}); return; } catch { /* use toast */ }
+    }
+    if (owner === key()) toast(body,{action:{label:tr('Today','Heute'),onClick:()=>go('today')}});
+  };
+  if (navigator.locks?.request) void navigator.locks.request(storage,show).catch(()=>{});
+  else void show();
+}
+
 function checkMealReminder() {
+  checkTrainingReminder();
+  if (isQuiet(state.settings)) return;
   if (!account.user || !account.ready || !state.settings.mealReminders || document.hidden) return;
   const owner = key(), date = ymd(), storage = owner + ':meal-reminders-shown';
   const show = async () => {
-    if (owner !== key() || date !== ymd() || !state.settings.mealReminders || document.hidden) return;
+    if (owner !== key() || date !== ymd() || !state.settings.mealReminders || document.hidden || isQuiet(state.settings)) return;
     const meal = dueMealReminder(diary());
     if (!meal) return;
     const receipt = read(storage, null);
     const mealsShown = receipt?.date === date && Array.isArray(receipt.meals) ? receipt.meals : [];
     if (mealsShown.includes(meal)) return;
     if (!write(storage, {date, meals:[...mealsShown, meal]})) return;
-    const message = 'What did you eat for ' + meal.toLowerCase() + '?';
+    const message = tr('What did you eat for ' + meal.toLowerCase() + '?','Was hast du zum ' + mealName(meal) + ' gegessen?');
     if ('Notification' in window && Notification.permission === 'granted') {
       try {
         const registration = await navigator.serviceWorker?.getRegistration();
-        if (owner !== key() || !state.settings.mealReminders) return;
+        if (owner !== key() || !state.settings.mealReminders || date !== ymd() || isQuiet(state.settings)) return;
         if (registration && dueMealReminder(diary()) === meal) {
           await registration.showNotification('Gym Tracker', {body:message, tag:'gym-meal-' + meal});
           return;
         }
       } catch { /* Show the same message inside the app. */ }
     }
-    if (owner === key() && state.settings.mealReminders && dueMealReminder(diary()) === meal) {
-      toast(message,{action:{label:'Open Meals', onClick:() => { showDietSection('Overview'); go('diet'); }}});
+    if (owner === key() && date === ymd() && !isQuiet(state.settings) && state.settings.mealReminders && dueMealReminder(diary()) === meal) {
+      toast(message,{action:{label:tr('Open Meals','Mahlzeiten öffnen'), onClick:() => { showDietSection('Overview'); go('diet'); }}});
     }
   };
   if (navigator.locks?.request) void navigator.locks.request(storage, show).catch(() => {});
@@ -1135,9 +1165,12 @@ export function initDiet() {
   });
   on(page,'click','[data-diet-goals]',async()=>{
     const ownerKey=key(), goals=read(goalKey(),{});
-    await openSheet({title:'Daily goals',body:html`<div class="diet-goals">${nutrients.map(([id,label,unit])=>field(id,label+' ('+unit+')',goals[id]??'',html`type="number" step="any" min="0" max="10000" placeholder="Optional" inputmode="numeric"`))}
-      ${field('water','Water (ml)',waterGoal(),html`type="number" step="any" min="0" max="10000" inputmode="numeric"`)}</div>`,
-      actions:[{label:'Cancel'},{label:'Save goals',tone:'primary',submit:true,onClick:(close,sheet)=>{
+    await openSheet({title:tr('Daily goals','Tagesziele'),body:html`<div class="diet-goals">${nutrients.map(([id,label,unit])=>field(id,nutrientName(label)+' ('+unit+')',goals[id]??'',html`type="number" step="any" min="0" max="10000" placeholder="Optional" inputmode="numeric"`))}
+      ${field('trainingCarbs',tr('Training day carbs (g)','Kohlenhydrate am Trainingstag (g)'),goals.trainingCarbs??'',html`type="number" min="0" max="10000" inputmode="numeric"`)}
+      ${field('restCarbs',tr('Rest day carbs (g)','Kohlenhydrate am Ruhetag (g)'),goals.restCarbs??'',html`type="number" min="0" max="10000" inputmode="numeric"`)}
+      <p class="muted small">${tr('Scheduled or logged workouts count as training. Leave blank for the daily carb goal.','Geplante oder erfasste Trainings zählen als Trainingstag. Leer lassen für das Tagesziel.')}</p>
+      ${field('water',tr('Water (ml)','Wasser (ml)'),waterGoal(),html`type="number" step="any" min="0" max="10000" inputmode="numeric"`)}</div>`,
+      actions:[{label:tr('Cancel','Abbrechen')},{label:tr('Save goals','Ziele speichern'),tone:'primary',submit:true,onClick:(close,sheet)=>{
         if(key()!==ownerKey)return close();
         // Whole numbers; an empty or 0 field means no goal. Never fail silently: say what's wrong.
         const number=input=>input.value.trim()==='' ? 0 : Math.round(Number(input.value.replace(',','.')));
@@ -1145,7 +1178,7 @@ export function initDiet() {
         if(bad){bad.focus();toast('Enter a number from 0 to 10000.',{tone:'error'});return;}
         const water=number(sheet.querySelector('[name="water"]'));
         const updated={};
-        for(const [id] of nutrients){
+        for(const id of [...nutrients.map(([key])=>key),'trainingCarbs','restCarbs']){
           const value=number(sheet.querySelector('[name="'+id+'"]'));
           if(value>0)updated[id]=value;
         }

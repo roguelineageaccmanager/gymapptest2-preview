@@ -9,6 +9,8 @@ import { emit, listen } from '../core/store.js';
 import { fmtTime, relativeDay, relativeFromNow } from '../core/dates.js';
 import { state } from '../state.js';
 import { account } from '../cloud/sync.js';
+import { locationField } from './preferences.js';
+import { locationById } from '../domain/locations.js';
 import * as api from '../cloud/gym-dates.js';
 import { DURATIONS, phase, canCheckIn, startOf, endOf, quickStartTime, validateDraft, groupDates, unanswered } from '../domain/gym-dates.js';
 import { openSheet, confirmDialog } from './sheet.js';
@@ -100,6 +102,7 @@ function dateCard(d) {
       ${mine ? html`<button type="button" class="icon-btn sm" data-gd-cancel="${d.id}" aria-label="Cancel this gym date">${icons.x}</button>` : ''}
     </header>
     <div class="gd-host">${profileAvatar(hostName(d).replace(/^@/, ''), 'sm', d.host_id)}<span>${mine ? 'You’re hosting' : hostName(d) + ' is going'}${d.workout ? html` · <b>${d.workout}</b>` : ''}</span></div>
+    ${d.gym ? html`<p class="gd-note">${d.gym}</p>` : ''}
     ${d.note ? html`<p class="gd-note">${d.note}</p>` : ''}
     <div class="gd-answers">${answers(d, c)}${d.invite_only ? html`<small class="muted">Invite only</small>` : ''}</div>
     ${checkIn ? html`<button type="button" class="btn btn-primary btn-block gd-checkin" data-gd-checkin="${d.id}">${icons.check} I’m at the gym</button>` : ''}
@@ -167,6 +170,7 @@ async function openDateSheet(quick, inviteId = '') {
         <div class="gd-times">${TIMES.map(([m, label]) => html`<button type="button" class="gd-tchip${m === minutes ? ' on' : ''}" data-gd-time="${m}"${tooEarly(day, m) ? html` disabled` : ''}><small>${label}</small><b>${fmtTime(new Date(2000, 0, 1, 0, m))}</b></button>`)}</div></div>`}
       <div class="field"><span>How long</span><div class="chips wrap">${DURATIONS.map(m => chip('data-gd-duration', m, m < 60 ? m + ' min' : m / 60 + ' h', m === duration))}</div></div>
       ${formChoice('Workout','workout',[['','Just training'],...Object.keys(state.workouts).map(w=>[w,w])],today || '')}
+      ${locationField(true)}
       <label class="field"><span>Note</span><input class="input" name="note" maxlength="200" placeholder="Meet at the entrance…" autocomplete="off"></label>
       ${friends.length ? html`<fieldset class="field gd-who"><legend>Who can see it</legend>
         <div class="chips wrap">${chip('data-gd-who', 'all', 'All friends', true)}${chip('data-gd-who', 'some', 'Pick friends', false)}</div>
@@ -206,7 +210,7 @@ async function openDateSheet(quick, inviteId = '') {
   async function submit(finish, sheet, button) {
     const field = n => sheet.querySelector(`[name=${n}]`), err = sheet.querySelector('.form-error');
     const startsAt = quick === 0 ? new Date() : startAt();
-    const draft = { startsAt, duration, note: field('note').value };
+    const draft = { startsAt, duration, gym: locationById(field('locationId').value)?.name, note: field('note').value };
     const some = sheet.querySelector('[data-gd-who="some"]')?.getAttribute('aria-pressed') === 'true';
     const inviteIds = some ? [...sheet.querySelectorAll('[name=invite]:checked')].map(x => x.value) : [];
     const problem = validateDraft(draft) || (some && !inviteIds.length ? 'Pick at least one friend.' : '');

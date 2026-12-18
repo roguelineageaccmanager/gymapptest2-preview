@@ -1,3 +1,5 @@
+import { locationById } from './locations.js';
+import { validTime } from './reminders.js';
 import { exerciseId, exerciseName } from './exercises.js';
 import { restSound } from './rest-sounds.js';
 import { cleanPlates, cleanMachineLoads } from './auto-warmup.js';
@@ -8,7 +10,10 @@ import { cleanRotation } from './rotation.js';
 import { cleanWeekPlan } from './week-plan.js';
 
 const COLORS = ['wallpaperMiddle', 'wallpaperEnd', 'updateColor', 'backgroundColor', 'surfaceColor', 'textColor', 'borderColor', 'buttonTextColor', 'buttonColor', 'selectedColor', 'selectedTextColor', 'inputColor', 'badgeColor', 'streakColor', 'navColor', 'navTextColor', 'bodyColor'];
-export const SETTING_KEYS = ['gymPlates', 'machineLoads', 'autoWarmup', 'warmupEveryLift', 'progressSuggestions', 'progressIncreaseKg', 'weightPicker', 'weighInReminder', 'mealReminders', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, ...APPEARANCE_OPTIONS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
+export const SETTING_KEYS = [
+  'language', 'locationId', 'plateInventories', 'passLocations', 'setupStep', 'experience', 'dietExperience',
+  'splitStatus', 'ageGroup', 'quietStart', 'quietEnd', 'trainingReminder', 'dateAlerts', 'updateAlerts',
+  'gymPlates', 'machineLoads', 'autoWarmup', 'warmupEveryLift', 'progressSuggestions', 'progressIncreaseKg', 'weightPicker', 'weighInReminder', 'mealReminders', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, ...APPEARANCE_OPTIONS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
 export const PROGRESSION_INCREMENTS = [0, 1, 1.25, 2.5, 5];
 export const trainingIncrease = (settings, exercise) => settings.progressSuggestions === false
   ? 0 : settings.progressIncreaseKg ?? exercise.progressKg ?? 0;
@@ -28,6 +33,21 @@ export function cleanHiddenStatsExercises(input) {
 export function cleanSettings(input) {
   const out = {};
   if (!input || typeof input !== 'object') return out;
+  const choices = {
+    language:['en','de'], experience:['new','regular','experienced'], dietExperience:['new','regular'],
+    splitStatus:['existing','none','unsure'], ageGroup:['skip','14–17','18–24','25–34','35–44','45–54','55+']
+  };
+  for (const [key, values] of Object.entries(choices)) if (values.includes(input[key])) out[key] = input[key];
+  if (Number.isInteger(input.setupStep) && input.setupStep >= 0 && input.setupStep <= 9) out.setupStep = input.setupStep;
+  for (const key of ['dateAlerts','updateAlerts']) if (typeof input[key] === 'boolean') out[key] = input[key];
+  for (const key of ['quietStart','quietEnd','trainingReminder']) if (input[key] === '' || validTime(input[key])) out[key] = input[key];
+  if (input.locationId === '' || locationById(input.locationId)) out.locationId = input.locationId;
+  if (Array.isArray(input.passLocations)) out.passLocations = [...new Set(input.passLocations.filter(locationById))];
+  if (input.plateInventories && typeof input.plateInventories === 'object') {
+    out.plateInventories = Object.fromEntries(Object.entries(input.plateInventories)
+      .filter(([id, sizes]) => (id === 'other' || locationById(id)) && Array.isArray(sizes))
+      .map(([id, sizes]) => [id, cleanPlates(sizes)]));
+  }
   if (Array.isArray(input.gymPlates)) out.gymPlates = cleanPlates(input.gymPlates);
   if (input.machineLoads && typeof input.machineLoads === 'object') out.machineLoads = cleanMachineLoads(input.machineLoads);
   for (const key of ['autoWarmup','warmupEveryLift','progressSuggestions','weightPicker','weighInReminder','mealReminders']) if (typeof input[key] === 'boolean') out[key] = input[key];
@@ -94,6 +114,13 @@ export function mergePreferences(local, remote) {
     if (!Object.hasOwn(a.times, key) && !Object.hasOwn(b.times, key)) continue;
     const at = a.times[key] ?? -1, bt = b.times[key] ?? -1;
     // Deterministic tie resolution makes simultaneous edits converge.
+    // A plate list from a different selected gym must never overwrite this one.
+    if (key === 'gymPlates' && a.values.locationId !== b.values.locationId) {
+      const current = values.locationId === a.values.locationId ? a : b;
+      if (Object.hasOwn(current.times,key)) times[key] = current.times[key];
+      if (Object.hasOwn(current.values,key)) values[key] = current.values[key];
+      continue;
+    }
     const winner = at > bt || (at === bt && JSON.stringify(a.values[key] ?? null) > JSON.stringify(b.values[key] ?? null)) ? a : b;
     times[key] = winner.times[key];
     if (Object.hasOwn(winner.values, key)) values[key] = winner.values[key];
