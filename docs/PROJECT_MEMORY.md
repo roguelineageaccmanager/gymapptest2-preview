@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview themes and phone UI, 18 December 2026
+
+- Added four Classic and four Glass presets for 28 total, with All/New/Light/Dark filters. Settings search supports English and German keywords and focuses a preset without applying it.
+- Improved phone spacing, macro layout, navigation translations and Stats name wrapping. Meals Undo now appears above navigation.
+- Lint, worker hash, 112 unit tests and 13 targeted Chrome tests passed, including 112 theme combinations per tested screen. Local Preview only.
+
 ## Preview Meals, 18 December 2026
 
 - Quick log records the selected diary date, meal and calories. Food name and macros are optional. Missing macro values stay unknown. The seven-day summary ignores unlogged days and incomplete calorie totals in its average. The default meal follows the device clock and is editable.

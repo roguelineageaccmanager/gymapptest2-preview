@@ -10,6 +10,11 @@ import { plateFields, readPlateFields } from './plate-picker.js';
 export const tr = (en,de) => state.settings.language === 'de' ? de : en;
 export function applyLanguage() {
   document.documentElement.lang = tr('en','de-AT');
+  const labels = {today:tr('Today','Heute'),stats:tr('Stats','Statistik'),diet:tr('Meals','Essen'),crew:tr('Friends','Freunde')};
+  for (const [tab,label] of Object.entries(labels)) {
+    const node = document.querySelector('#bottomNav [data-page="'+tab+'"] > span:not(.badge)');
+    if (node) node.textContent=label;
+  }
 }
 const selected = yes => yes ? raw(' selected') : '';
 const option = (id,name,value) => html`<option value="${id}"${selected(id === value)}>${name}</option>`;

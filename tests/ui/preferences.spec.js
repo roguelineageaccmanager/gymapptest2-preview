@@ -294,3 +294,59 @@ test('a failed goal save rolls back history and water and keeps edits for retry'
   await sheet.locator('[type=submit]').click();
   await expect(page.locator('[data-macro=protein]')).toContainText('100 g');
 });
+
+test('search locates presets without applying them, and filters work on a small phone',async({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.locator('#page-today [data-open-settings]').click();
+  const search=page.locator('[data-search-settings]');
+  await search.fill('Sprache');
+  await page.locator('[data-settings-jump]').first().click();
+  await expect(page.getByRole('dialog').locator('[name=language]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await search.fill('skyline');
+  await page.locator('[data-find-theme=skyline]').click();
+  const skyline=page.locator('[data-theme-set=skyline]');
+  await expect(skyline).toBeFocused();
+  await expect(skyline).toHaveAttribute('aria-pressed','false');
+  await expect(page.locator('[data-theme-set]')).toHaveCount(28);
+  const filter=async(name,count)=>{
+    const button=page.locator('[data-theme-filter='+name+']');
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('[data-theme-set]')).toHaveCount(count);
+  };
+  await filter('light',6);
+  await filter('dark',22);
+  await filter('new',8);
+  await skyline.click();
+  await expect(skyline).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('[data-current-theme]')).toHaveText('Skyline');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await page.reload();
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.locator('[data-settings-section=appearance]').click();
+  await expect(skyline).toHaveAttribute('aria-pressed','true');
+  expect(await page.locator('#page-settings').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+});
+
+test('meal undo sits above navigation, and unranked names wrap at 320px',async({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await page.locator('[data-quick-entry]').click();
+  const sheet=page.getByRole('dialog');
+  await sheet.locator('[name=kcal]').fill('210');
+  await sheet.locator('[type=submit]').click();
+  const undo=page.locator('#toast .toast-action');
+  await expect(undo).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>{
+    const rect=q=>document.querySelector(q).getBoundingClientRect();
+    const box=rect('#toast');
+    return box.top>rect('#page-diet .top').bottom && box.bottom<=rect('#bottomNav').top;
+  })).toBe(true);
+  await undo.click();
+  await page.locator('.nav-btn[data-page=stats]').click();
+  const names=page.locator('.muscle-unranked-names');
+  await expect(names).toBeVisible();
+  expect(await names.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+});

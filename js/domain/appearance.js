@@ -81,3 +81,28 @@ const whiteGlass = palette('ultra-white-glass','Ultra White Glass','light','#ccd
 Object.assign(whiteGlass.appearance,{wallpaperGlass:true,glassSurfaces:true,clearBackgrounds:true,keepOutlines:true,starBackground:true,
   thirdWallpaperColor:true,wallpaperMiddle:'#edf3f9',wallpaperEnd:'#ffffff',surfaceAlpha:65,outlineAlpha:24});
 THEME_SETS.push(whiteGlass);
+
+// Additional presets share the same saved appearance format as the original collection.
+const additions = [
+  palette('volt', 'Volt', 'dark', '#c4f657', '#0d100c', '#191f17', '#f0f7e8', '#2a3425', '#637552', '#687e59'),
+  palette('espresso', 'Espresso', 'dark', '#efc39e', '#181210', '#2b211e', '#fff2e9', '#41302a', '#85665a', '#946e58'),
+  palette('linen', 'Linen', 'light', '#edbd80', '#f7f1e7', '#fffcf6', '#33271c', '#f1e4d1', '#a99070', '#ad9378'),
+  palette('sage', 'Sage', 'light', '#95d5b3', '#edf5ee', '#fafffa', '#142f26', '#dcece0', '#709985', '#83a68c'),
+  palette('neon-tide', 'Neon Tide', 'dark', '#54f1f5', '#051522', '#11334e', '#ebfaff', '#163951', '#569fa9', '#528ca6'),
+  palette('orchid', 'Orchid', 'dark', '#ff9fd6', '#1d0d24', '#442040', '#fff2fc', '#4b284b', '#a36599', '#9c6798'),
+  palette('blossom', 'Blossom', 'light', '#f5aec6', '#fff7fa', '#fff9fb', '#401c32', '#f7dfea', '#bd829b', '#be8ca0'),
+  palette('skyline', 'Skyline', 'light', '#92c9fc', '#f4fbff', '#f7fbff', '#112944', '#dfedff', '#7197bd', '#8caacf'),
+];
+const gradients = {
+  'neon-tide':['#093843','#232057'], orchid:['#49213f','#27194d'],
+  blossom:['#f9dce6','#eae3ff'], skyline:['#cde9ff','#cff3eb']
+};
+for (const preset of additions) {
+  const stops = gradients[preset.id], glass = !!stops;
+  Object.assign(preset.appearance, {
+    wallpaperGlass:glass, glassSurfaces:glass, thirdWallpaperColor:glass, clearBackgrounds:glass,
+    surfaceAlpha:glass ? 68 : 100, outlineAlpha:glass ? 28 : 35,
+    ...(glass ? {keepOutlines:true, starBackground:false, wallpaperMiddle:stops[0], wallpaperEnd:stops[1]} : {})
+  });
+  THEME_SETS.push({...preset, isNew:true});
+}

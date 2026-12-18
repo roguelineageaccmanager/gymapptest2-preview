@@ -5391,3 +5391,90 @@ html:root body .app-section-tabs > button[role=tab] { position: relative; }
   #diet-panel .no-energy-goal .macro-line { display: flex; }
   .diary-macro-fields { grid-template-columns: 1fr; }
 }
+
+/* Appearance picker. Swatches reflect each preset even on a transparent page. */
+#page-settings .theme-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 3px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  border-radius: 15px;
+}
+#page-settings .theme-filters button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 3px;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text);
+  cursor: pointer;
+}
+#page-settings .theme-filters button[aria-pressed=true] {
+  background: var(--selected-bg, var(--accent));
+  color: var(--selected-ink, var(--accent-ink));
+}
+#page-settings .theme-family h4 { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 9px; color: var(--text); }
+#page-settings .theme-family h4 small { color: var(--muted); font-weight: 500; font-size: 12px; }
+#page-settings .theme-grid { gap: 8px; }
+html:root #page-settings .theme-grid[data-count="4"], html:root #page-settings .theme-grid[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+#page-settings .theme-grid .theme-tile {
+  display: grid;
+  grid-template-rows: 36px auto;
+  align-content: start;
+  gap: 6px;
+  padding: 5px;
+  text-align: center;
+  border-radius: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+#page-settings .theme-grid .theme-palette {
+  display: flex;
+  align-items: flex-end;
+  height: 36px;
+  border-radius: 9px;
+  padding: 6px;
+  margin: 0;
+  background: linear-gradient(120deg,var(--swatch-start),var(--swatch-middle),var(--swatch-end));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--text) 16%,transparent);
+}
+#page-settings .theme-palette::after {
+  content: "";
+  background: var(--swatch-accent);
+  width: 42%;
+  height: 9px;
+  border-radius: 10px;
+}
+#page-settings .theme-grid .theme-tile b { line-height: 1.25; padding-bottom: 3px; }
+html:root #page-settings .theme-grid .theme-tile[aria-pressed=true] {
+  box-shadow: inset 0 0 0 2px var(--text);
+  background: color-mix(in srgb,var(--text) 10%,transparent);
+}
+#page-settings .theme-filters button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+#page-settings .settings-search { margin-bottom: 12px; }
+#page-settings [data-search-results]:not(:empty) { padding: 6px 0; color: var(--muted); }
+#page-settings [data-key="personal-setup"] .btn { width: 100%; margin-top: 6px; }
+#page-stats .muscle-unranked-names { white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+@media (max-width: 360px) {
+  html:root #page-settings [data-key="appearance"] .theme-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #page-settings .customize-tabs button { font-size: 11px; }
+  #diet-panel .macro-line { display: grid; gap: 1px; }
+  #diet-panel .no-energy-goal .macro-line { display: flex; }
+}
+
+/* Leave the diary header and date controls reachable during Undo. */
+body:has(#page-diet.active):not(.session-open, .keyboard-open) #toast.has-action {
+  top: auto;
+  bottom: calc(var(--nav-h) + var(--nav-float-gap) + var(--nav-safe-b) + var(--active-space, 0px) + 12px);
+}
+
+body:has(#page-diet.active):has(#toast.has-action.show):not(.session-open, .keyboard-open) #toastStack {
+  top: auto;
+  bottom: calc(var(--nav-h) + var(--nav-float-gap) + var(--nav-safe-b) + var(--active-space, 0px) + 82px);
+}

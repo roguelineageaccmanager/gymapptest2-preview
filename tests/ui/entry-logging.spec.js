@@ -255,7 +255,7 @@ test('all built-in themes pair visible foregrounds with their own backing and cl
       return {errors:errors.slice(0,5),count,lowest};
     },view);
     expect(report.errors,view).toEqual([]);
-    expect(report.count).toBe(80);
+    expect(report.count).toBe(28 * 4);
     if(view!=='session') console.log(view,report.count,'minimum contrast',report.lowest);
   }
   await matrix('gate');

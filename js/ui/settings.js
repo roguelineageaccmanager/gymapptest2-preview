@@ -56,11 +56,17 @@ const openColorGroups = new Set();
 let accentOpen = false;
 let settingsSection = '';
 const settingsLinks = [
-  ['Rest timers','[data-rest-timers]'],
+  ['Rest timers','[data-rest-timers]','Pausentimer'],
   ['Rest alert sound','#plan-pane-training [data-edit-rest-sound]'],
   ['Weight picker','#plan-pane-training [data-plan-weight-picker]'],
-  ['Backup files','[data-backup-file]'],
-  ['Customize appearance and calendar','[data-settings-section="appearance"]'],
+  ['Backup files','[data-backup-file]','Sicherungen'],
+  ['Themes and colors','[data-settings-section="appearance"]','Designs und Farben','customize appearance wallpaper background glass themes hintergrund glas'],
+  ['Calendar','[data-settings-section="calendar"]','Kalender'],
+  ['Gym and plates','[data-pref="gym"]','Studio und Scheiben','graz gym membership equipment gewichte platten fitnessstudio'],
+  ['Language','[data-pref="language"]','Sprache','english deutsch german englisch'],
+  ['Personal setup','[data-pref="setup"]','Persönliche Einrichtung','onboarding resume fortsetzen'],
+  ['Privacy and notifications','[data-settings-section="privacy"]','Datenschutz und Mitteilungen','quiet hours alerts reminders meals ruhezeiten erinnerungen'],
+  ['App and updates','[data-settings-section="app"]','App und Updates','version'],
 ];
 let closeSectionLayer = null;
 let closeSettingsLayer = null;
@@ -238,7 +244,7 @@ function boardSuggestions(value, options = [...new Set([...exerciseNames(state.l
 
 function appearancePreview() {
   return html`<div class="preview-slot" data-key="appearance-preview"><div class="appearance-preview">
-    <div class="preview-caption"><b>Preview</b></div>
+    <div class="preview-caption"><b>${tr('Preview','Vorschau')}</b><span aria-live="polite" data-current-theme>${currentPreset()?.name || tr('Custom','Individuell')}</span></div>
     <div class="preview-screen" role="img" aria-label="Live theme preview showing a workout badge, streak, button, input field and selected navigation tab">
       <div class="preview-card" aria-hidden="true">
         <div class="preview-workout"><span class="preview-badge">P</span><div class="grow"><b>Push day</b></div><span class="preview-streak">${icons.flame} 3</span></div>
@@ -349,7 +355,7 @@ function appearanceCard() {
   const slider = (key, label, fallback) => html`<label class="field nav-opacity-control"><span>${label} <output>${state.settings[key] ?? fallback}%</output></span><input type="range" min="0" max="100" data-alpha="${key}" value="${state.settings[key] ?? fallback}" aria-label="${label}"></label>`;
   const panel = (id, body) => html`<div class="customize-panel" role="tabpanel" id="customize-panel-${id}" data-customize-panel="${id}" aria-labelledby="customize-tab-${id}"${customizeTab === id ? '' : raw(' hidden')}>${body}</div>`;
 
-  const themePanel = html`${customizeGroup('themes', 'Themes', 'Tap a theme to use it. Glass themes have see-through cards.', html`${themeFamilies()}
+  const themePanel = html`${customizeGroup('themes', tr('Themes','Designs'), tr('Tap a theme to apply it.','Tippe auf ein Design, um es anzuwenden.'), html`${themeFamilies()}
       <button type="button" class="btn btn-soft" data-reset-appearance>Reset appearance</button>`)}
     ${customizeGroup('saved', 'Your themes', 'Themes save colors and surface styles. Bottom bar opacity and glass, badge visibility and calendar outlines stay separate.', savedThemes())}
     <details class="card theme-section accent-options" data-customize-group="accent"${accentOpen ? raw(' open') : ''}><summary>Accent color</summary>
@@ -407,10 +413,30 @@ function appearanceCard() {
   </section>`;
 }
 
+let themeFilter = 'all';
+function currentPreset() {
+  const appearance = cleanAppearance(state.settings);
+  if (Object.keys(appearance).length === 1 && appearance.theme.preset === 'graphite' && appearance.theme.base === 'dark') return THEME_SETS.find(p=>p.id==='graphite');
+  const current = JSON.stringify(appearance);
+  return THEME_SETS.find(p=>current===JSON.stringify(cleanAppearance(p.appearance)));
+}
+
 function themeFamilies() {
-  const activeAppearance = JSON.stringify(cleanAppearance(state.settings));
-  const tiles = presets => html`<div class="theme-grid">${presets.map(p => html`<button type="button" class="theme-tile" data-theme-set="${p.id}" aria-pressed="${activeAppearance === JSON.stringify(cleanAppearance(p.appearance)) ? 'true' : 'false'}"><span class="theme-palette" aria-hidden="true">${['backgroundColor', 'buttonColor', 'selectedColor'].map(key => html`<i data-theme-swatch="${p.id}" data-theme-tone="${key}"></i>`)}</span><b>${p.name}</b></button>`)}</div>`;
-  return html`${['Classic', 'Glass'].map((name, index) => html`<section class="theme-family"><h4>${name}</h4>${tiles(THEME_SETS.filter(p => Number(p.appearance.glassSurfaces) === index))}</section>`)}`;
+  const active = currentPreset();
+  const filters = [['all',tr('All','Alle')],['new',tr('New','Neu')],['light',tr('Light','Hell')],['dark',tr('Dark','Dunkel')]];
+  const matches = THEME_SETS.filter(p=>themeFilter==='all' || (themeFilter==='new' ? p.isNew : p.appearance.theme.base===themeFilter));
+  const tiles = presets => html`<div class="theme-grid" data-count="${presets.length}">${presets.map(p => html`
+    <button type="button" class="theme-tile" data-key="preset-${p.id}" data-theme-set="${p.id}" aria-pressed="${active===p?'true':'false'}">
+      <span class="theme-palette" data-theme-swatch="${p.id}" aria-hidden="true"></span>
+      <b>${p.name}</b>
+    </button>`)}</div>`;
+  return html`<div class="theme-filters" role="group" aria-label="${tr('Filter themes','Designs filtern')}">
+    ${filters.map(([id,label])=>html`<button type="button" data-key="filter-${id}" data-theme-filter="${id}" aria-pressed="${id===themeFilter?'true':'false'}">${label}</button>`)}
+  </div>
+  ${[tr('Classic','Klassisch'),tr('Glass','Glas')].map((name,index)=>{
+    const presets=matches.filter(p=>Number(p.appearance.glassSurfaces)===index);
+    return presets.length ? html`<section class="theme-family" data-key="family-${index}"><h4>${name} <small>${presets.length}</small></h4>${tiles(presets)}</section>` : '';
+  })}`;
 }
 
 function savedThemes() {
@@ -506,7 +532,7 @@ export function renderSettings() {
   ` : html`
     <header class="top editor-top" data-view="settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button>
       <div class="grow"><h1 class="h1-sm">${icons.settings}<span>${tr('Settings','Einstellungen')}</span></h1></div></header>
-    <div data-key="settings-search">
+    <div data-key="settings-search" class="settings-search">
       <input class="input" type="search" aria-label="${tr('Search settings','Einstellungen suchen')}" placeholder="${tr('Search settings','Einstellungen suchen')}" autocomplete="off" data-search-settings>
       <div data-search-results aria-live="polite"></div>
     </div>
@@ -523,7 +549,11 @@ export function renderSettings() {
   $('page-settings').querySelectorAll('[data-swatch]').forEach((el) => { el.style.setProperty('background', themeColors({ preset: el.dataset.swatch }, shown).accent); });
   $('page-settings').querySelectorAll('[data-theme-swatch]').forEach(el => {
     const theme = THEME_SETS.find(p => p.id === el.dataset.themeSwatch);
-    el.style.backgroundColor = theme.appearance[el.dataset.themeTone];
+    const a=theme.appearance;
+    el.style.setProperty('--swatch-start', a.backgroundColor);
+    el.style.setProperty('--swatch-middle', a.wallpaperMiddle || a.surfaceColor);
+    el.style.setProperty('--swatch-end', a.wallpaperEnd || a.buttonColor);
+    el.style.setProperty('--swatch-accent', a.selectedColor);
   });
   paintProfileBanners($('page-settings'));
   // Signed in or out from within the account card: focus its new heading.
@@ -677,13 +707,38 @@ export function initSettings() {
   });
   on(page,'input','[data-search-settings]',(_,input)=>{
     const query=input.value.trim().toLowerCase();
-    const matches=settingsLinks.flatMap(([label],index)=>label.toLowerCase().includes(query)
-      ? [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${label} ${icons.chevron}</button>`] : []);
-    render(page.querySelector('[data-search-results]'),html`${!query ? '' : matches.length ? matches : 'No matching settings'}`);
+    const matches=settingsLinks.flatMap(([label,selector,de,keywords],index)=>
+      (account.user || !selector.includes('"privacy"')) && [label,de,keywords].join(' ').toLowerCase().includes(query)
+      ? [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${tr(label,de || label)} ${icons.chevron}</button>`] : []);
+    if(query.length>=2) {
+      for (const preset of THEME_SETS.filter(item=>item.name.toLowerCase().includes(query))) {
+        matches.push(html`<button type="button" class="row row-btn" data-find-theme="${preset.id}">${tr('Theme','Design')} · ${preset.name} ${icons.chevron}</button>`);
+      }
+    }
+    render(page.querySelector('[data-search-results]'),html`${!query ? '' : matches.length ? matches : tr('No matching settings','Keine passenden Einstellungen')}`);
+  });
+  on(page,'click','[data-find-theme]',(_,button)=>{
+    const id=button.dataset.findTheme;
+    customizeTab='theme';
+    themeFilter='all';
+    openSettingsSection('appearance');
+    const target=page.querySelector('[data-theme-set="'+id+'"]');
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:'center'});
   });
   on(page,'click','[data-settings-jump]',async (_,button)=>{
     const [,selector]=settingsLinks[Number(button.dataset.settingsJump)];
     const owner=account.user?.id;
+    if(selector.startsWith('[data-pref=')) {
+      page.querySelector(selector)?.click();
+      return;
+    }
+    if(selector.startsWith('[data-settings-section=')) {
+      const section=selector.split('"')[1];
+      if(section==='appearance') { customizeTab='theme'; themeFilter='all'; }
+      openSettingsSection(section);
+      return;
+    }
     if(selector.startsWith('#plan-pane-training')){
       await closeSettingsLayer?.();
       if(owner!==account.user?.id || currentPage()!=='settings')return;
@@ -799,7 +854,15 @@ export function initSettings() {
     useTheme(next, 'Text colors adjusted.');
     page.querySelector('[data-customize-tab][aria-selected=true]')?.focus({ preventScroll: true });
   });
-  on(page, 'click', '[data-theme-set]', (e, button) => useTheme(THEME_SETS.find(p => p.id === button.dataset.themeSet)?.appearance));
+  on(page,'click','[data-theme-filter]',(_,button)=>{
+    themeFilter=button.dataset.themeFilter;
+    renderSettings();
+    page.querySelector('[data-theme-filter="'+themeFilter+'"]')?.focus({preventScroll:true});
+  });
+  on(page, 'click', '[data-theme-set]', (_, button) => {
+    const preset=THEME_SETS.find(p=>p.id===button.dataset.themeSet);
+    if(preset && currentPreset()!==preset) useTheme(preset.appearance,tr(preset.name+' applied.',preset.name+' aktiviert.'));
+  });
   on(page, 'click', '[data-use-theme]', (e, button) => useTheme(cleanThemePresets(state.settings.themePresets).find(p => p.id === button.dataset.useTheme)?.appearance));
   on(page, 'click', '[data-save-theme]', async () => {
     const uid = account.user?.id, appearance = cleanAppearance(state.settings), presets = cleanThemePresets(state.settings.themePresets);
