@@ -3,7 +3,7 @@ import { build, server, workerReady, manualCheck, environment } from './fixture.
 
 test.use({viewport:{width:320,height:640}});
 
-test('keyboard update confirmation fits light, dark and custom themes and restores focus',async ({page})=>{
+test('update pill fits light, dark and custom themes and Later restores focus',async ({page})=>{
   const site=await server(build('A'));
   try {
     await page.goto(site.url);
@@ -33,12 +33,9 @@ test('keyboard update confirmation fits light, dark and custom themes and restor
         applyTheme(mode==='custom'?{theme:{base:'dark',preset:'custom',color:'#87d7cc'},backgroundColor:'#172928',clearBackgrounds:true}:preset.appearance);
         for(const a of document.getAnimations()) if(a instanceof CSSTransition)a.finish();
       },mode);
-      colors.add(await banner.evaluate(b=>getComputedStyle(b).backgroundColor));
-      await banner.focus();
-      await page.keyboard.press('Enter');
+      colors.add(await page.locator('#updateNotice').evaluate(el=>getComputedStyle(el).backgroundColor));
       const later=page.getByRole('button',{name:'Later',exact:true});
-      const apply=page.getByRole('button',{name:'Update now',exact:true}).last();
-      for(const control of [banner,later,apply,...(environment==='preview'?[settings]:[])]){
+      for(const control of [banner,later,...(environment==='preview'?[settings]:[])]){
         await expect(control).toBeVisible();
         const rect=await control.boundingBox();
         expect(rect.x).toBeGreaterThanOrEqual(-1);
@@ -49,10 +46,6 @@ test('keyboard update confirmation fits light, dark and custom themes and restor
         await page.keyboard.press('Enter');
         await expect(banner).toBeHidden();
         await expect.poll(()=>page.evaluate(()=>document.activeElement!==document.body && document.activeElement.getClientRects().length>0)).toBe(true);
-      }else{
-        await page.keyboard.press('Escape');
-        await expect(later).toHaveCount(0);
-        await expect(banner).toBeFocused();
       }
     }
     expect(colors.size).toBeGreaterThan(1);
@@ -65,4 +58,37 @@ test('keyboard update confirmation fits light, dark and custom themes and restor
     await expect(settings).toBeEnabled();
     await page.context().setOffline(false);
   }finally{await site.close();}
+});
+
+test('pressing Update once shows progress and reloads the verified build',async ({page})=>{
+  const site=await server(build('A'));
+  let releaseCheck;
+  const waitForCheck = new Promise(resolve=>{ releaseCheck=resolve; });
+  try {
+    await page.goto(site.url);
+    await workerReady(page);
+    site.publish(build('B'));
+    await manualCheck(page);
+    const banner=page.locator('#updateBanner');
+    await expect(banner).toBeVisible();
+    const notice=page.locator('#updateNotice');
+    await expect.poll(async ()=>{
+      const noticeBox=await notice.boundingBox();
+      const headingBox=await page.locator('#accountGate h1').boundingBox();
+      return !!noticeBox && !!headingBox && noticeBox.y+noticeBox.height<=headingBox.y;
+    }).toBe(true);
+    site.override(async ({path,query})=>{
+      if(path==='Version' && query.has('check')) await waitForCheck;
+    });
+    await banner.focus();
+    await page.keyboard.press('Enter');
+    await expect(banner).toHaveAttribute('aria-busy','true');
+    await expect(banner).toContainText('Updating…');
+    await expect(page.getByRole('button',{name:'Later',exact:true})).toBeDisabled();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    releaseCheck();
+    await expect(page.locator('meta[name=test-revision]')).toHaveAttribute('content','B');
+    await workerReady(page);
+    await expect(banner).toBeHidden();
+  } finally { releaseCheck(); await site.close(); }
 });

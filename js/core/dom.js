@@ -284,7 +284,7 @@ function positionTopToast() {
   }
   const anchor = document.body.classList.contains('session-open')
     ? document.querySelector('#session .session-top')
-    : document.querySelector('.page.active .editor-top') || $('updateBanner');
+    : document.querySelector('.page.active .editor-top') || $('updateNotice');
   const bottom = anchor?.getClientRects().length ? Math.max(0, anchor.getBoundingClientRect().bottom) : 0;
   el.style.setProperty('--toast-anchor-bottom', bottom + 'px');
   // Never cover the control that was just pressed (e.g. Install latest update):
@@ -399,10 +399,10 @@ export function toast(message, options = {}) {
   toastLayoutObserver?.disconnect();
   if (typeof ResizeObserver !== 'undefined') {
     toastLayoutObserver ||= new ResizeObserver(positionTopToast);
-    document.querySelectorAll('#updateBanner, #session .session-top').forEach(element => toastLayoutObserver.observe(element));
+    document.querySelectorAll('#updateNotice, #session .session-top').forEach(element => toastLayoutObserver.observe(element));
   }
   // The update pill pops in from slightly higher; measure again once it has settled.
-  $('updateBanner')?.addEventListener('animationend', positionTopToast, { once: true });
+  $('updateNotice')?.addEventListener('animationend', positionTopToast, { once: true });
   shown++;
   const duration = tone === 'error' ? Math.max(ms, 6000) : action ? Math.max(ms, 10000) : ms;
   if (tone === 'error') errorUntil = Date.now() + duration;

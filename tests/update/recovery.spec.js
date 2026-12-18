@@ -177,7 +177,6 @@ test('blocked recovery opens a verified phone without switching the old app cont
     const reloaded=recovery.frames()[1];
     await expect(reloaded.locator('#updateBanner')).toBeVisible();
     await reloaded.locator('#updateBanner').click();
-    await reloaded.getByRole('button',{name:'Update now',exact:true}).click();
     await expect(marker).toHaveAttribute('content','C');
     await expect(old.locator('#unsaved-test')).toHaveValue('unfinished set');
     expect(await old.evaluate(()=>window.oldController===navigator.serviceWorker.controller)).toBe(true);

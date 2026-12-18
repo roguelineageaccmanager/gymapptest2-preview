@@ -99,9 +99,8 @@ export const decline = surface => surface.getByRole('button', { name: 'Later', e
 export async function openOffer(surface) {
   const banner = surface.locator('#updateBanner');
   await expect(banner).toBeVisible();
-  await banner.click();
 }
-export const applyOffer = surface => surface.getByRole('button', { name: 'Update now', exact: true }).click();
+export const applyOffer = surface => surface.locator('#updateBanner').click();
 
 export async function expectRevision(surface, revision) {
   await expect(surface.locator('meta[name=test-revision]')).toHaveAttribute('content', revision);

@@ -890,8 +890,6 @@ body[data-page="settings"] .active-bar { bottom: calc(14px + var(--nav-safe-b));
 .install-banner { margin: 0 0 12px; }
 .install-banner[hidden] { display: none; }
 .update-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--update-bg, var(--surface)); border: 1px solid var(--line); }
-.update-banner { position: sticky; top: var(--top-panel-inset); z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; margin: 0 0 12px; padding: 12px 16px; border: 1px solid var(--line); background: var(--update-bg, var(--control-bg, var(--surface))); color: var(--button-text, var(--update-ink, var(--control-ink, var(--text)))); font: inherit; font-size: 13px; font-weight: 600; text-align: left; }
-.update-banner[hidden] { display: none; }
 .chat-room { display: flex; flex-direction: column; height: max(240px, calc(var(--view-height, 100dvh) - 245px - var(--safe-t) - var(--safe-b))); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
 .chat-heading { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); }
 .chat-heading h2 { margin: 0; font-size: 16px; }
@@ -2721,20 +2719,6 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .day-meal li span { min-width: 0; overflow-wrap: anywhere; }
 .day-meal li small { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* Update notice: a small floating pill like the toasts, centered under the top of the screen. */
-.update-banner {
-  width: max-content; max-width: min(420px, calc(100% - 2 * var(--float-gutter, 16px)));
-  min-height: 44px; margin: 0 auto 12px; padding: 6px 6px 6px 14px; gap: 10px;
-  border: 1px solid var(--line-strong); border-radius: 999px;
-  box-shadow: 0 8px 26px #0004; font-size: 14px; font-weight: 600;
-  animation: update-pop .32s var(--ease) both;
-}
-.update-banner .update-text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.update-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
-.update-chip { flex: none; padding: 7px 12px; border-radius: 999px; background: var(--accent); color: var(--accent-ink, #fff); font-size: 12px; font-weight: 700; }
-.update-banner:active { scale: .97; }
-@keyframes update-pop { from { opacity: 0; transform: translateY(-8px) scale(.96); } }
-@media (prefers-reduced-motion: reduce) { .update-banner { animation: none; } }
 /* Calendar rank: small emblem above the day number, "Gold 1" under it. */
 .rank-emblem.cal { width: 17px; height: 19px; margin-bottom: 1px; filter: none; }
 .rank-emblem.cal::after { display: none; }
@@ -3025,35 +3009,61 @@ html:root[data-no-backgrounds] #toast .toast-action { background: var(--selected
 /* Appearance settings sit straight on the sheet: no second panel behind them. */
 html:root :is([data-key="appearance"], .customize-panel) > .theme-section { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 4px 0; }
 
-/* Reserve a row above the header when the floating update pill is present. */
-#app:has(> #updateBanner:not([hidden]))::before { content: ''; display: block; height: 74px; }
-html:root .update-banner { position: fixed; top: calc(var(--view-top, 0px) + var(--safe-t, 0px) + 12px); left: 50%; translate: -50% 0; z-index: 95;
-  width: max-content; max-width: min(440px, calc(100% - 2 * var(--float-gutter, 16px))); min-height: 58px; margin: 0;
-  padding: 8px 8px 8px 18px; gap: 12px; border-radius: 999px; font-size: 15px;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 28px #0005; }
-html:root .update-banner .update-chip { display: grid; place-items: center; min-height: 42px; padding: 0 16px; font-size: 14px; }
-html:root .update-banner[hidden] { display: none; }
-
 /* No divider lines in the checklist, and no outline around the tab bar in no-backgrounds mode. */
 html:root .check-list, html:root[data-no-backgrounds] .check-list { border: 0; }
 html:root .check-list .meal-check-row + .meal-check-row { border-top: 0; }
 html:root[data-no-backgrounds] :is(.segmented, .section-tabs) { border-color: transparent !important; }
 
-/* Update pill, redesigned: an accent arrow badge, a two-line message and a
-   clear Update button, on the same frosted pill as the toasts. */
-html:root .update-banner { min-height: 62px; padding: 8px 8px 8px 10px; gap: 12px; text-align: left;
+/* Floating update pill above the sign-in and signed-in headers. */
+.update-notice-pill {
+  position: fixed; top: calc(var(--view-top, 0px) + var(--safe-t, 0px) + 12px);
+  left: 50%; translate: -50% 0; z-index: 210;
+  display: flex; align-items: center; width: max-content;
+  max-width: min(440px, calc(100% - 16px)); min-height: 62px; padding: 4px;
+  border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line-strong));
-  background: color-mix(in srgb, var(--accent) 8%, var(--update-bg, var(--control-bg, var(--surface)))); }
-.update-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  background: var(--accent); color: var(--accent-ink, #fff); animation: update-nudge 2.4s ease-in-out infinite; }
-@keyframes update-nudge { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-3px); } 90% { transform: translateY(1px); } }
-.update-copy { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
-html:root .update-banner .update-text { font-size: 15px; font-weight: 800; line-height: 1.2; }
-.update-sub { color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html:root .update-banner .update-chip { min-height: 44px; padding: 0 18px; font-size: 14px; font-weight: 800; }
+  background: color-mix(in srgb, var(--accent) 8%, var(--update-bg, var(--control-bg, var(--surface))));
+  color: var(--update-ink, var(--control-ink, var(--text)));
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 28px #0005;
+  animation: update-pop .32s var(--ease) both;
+}
+.update-notice-pill[hidden], body.session-open .update-notice-pill,
+.sheet-open .update-notice-pill { display: none; }
+:root:not(.sheet-open) #updateNotice:not([hidden]) ~ #app::before { content: ""; display: block; height: var(--update-banner-stack,74px); }
+:root:not(.sheet-open) #updateNotice:not([hidden]) ~ #accountGate { padding-top: calc(var(--safe-t,0px) + var(--update-banner-stack,74px) + 20px); }
+.update-banner {
+  display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 52px;
+  padding: 2px 0 2px 6px; border: 0; border-radius: 999px; background: transparent;
+  text-align: start;
+}
+.update-icon, .update-chip {
+  flex: none; display: grid; place-items: center; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+}
+.update-icon { width: 36px; height: 36px; animation: update-nudge 2.4s ease-in-out infinite; }
+.update-copy { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.update-text { font-size: 15px; font-weight: 800; line-height: 1.2; }
+.update-sub { font-size: 12px; font-weight: 600; opacity: .84; line-height: 1.2; }
+.update-chip { min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 800; }
+.update-later {
+  display: grid; place-items: center; flex: 0 0 44px; min-height: 44px;
+  border: 0; border-radius: 50%; background: transparent;
+}
+.update-later:disabled { opacity: .5; }
+.update-banner:focus-visible, .update-later:focus-visible { outline-offset: -2px; }
 .update-banner[data-busy] .update-icon { animation: update-spin 1s linear infinite; }
+@keyframes update-pop { from { opacity: 0; transform: translateY(-8px) scale(.96); } }
+@keyframes update-nudge { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-3px); } 90% { transform: translateY(1px); } }
 @keyframes update-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .update-icon, .update-banner[data-busy] .update-icon { animation: none; } }
+@media (max-width: 360px) {
+  .update-banner { gap: 7px; }
+  .update-icon { width: 34px; height: 34px; }
+  .update-text { font-size: 14px; }
+  .update-chip { padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .update-notice-pill, .update-icon, .update-banner[data-busy] .update-icon { animation: none; }
+}
 
 /* Announcements: News / Updates tabs, unread dots, and the latest update card. */
 .ann-tabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--text) 6%, transparent); }
@@ -3297,7 +3307,6 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 
 /* The update pill waits while a workout is open, so it never covers the exercise
    list; it shows again when the workout closes (Settings still lists the update). */
-html:root body.session-open .update-banner { display: none; }
 
 /* Meals, redesigned (Dec 2026): the energy card leads with what's left, water sits
    under it, and each meal is one card with a single + and compact food rows. */
@@ -4263,7 +4272,6 @@ html:root[data-glass-surfaces][data-glass-surfaces] body :is(.bottom-nav, #activ
 html:root[data-glass-surfaces][data-glass-surfaces] body #session #sessionMain { border-radius: 22px; }
 html:root[data-glass-surfaces][data-glass-surfaces] body #session #sessionMain:disabled { opacity: 1; color: color-mix(in srgb, var(--text) 55%, transparent); }
 /* The update banner stays tappable above the app tour (.coach is z-index 200). */
-html:root body .update-banner:not([hidden]) { z-index: 210; }
 /* Workout screen: no scrollbar in the list, so the cards line up with the header and buttons. */
 #session, #session * { scrollbar-width: none; }
 #session::-webkit-scrollbar, #session *::-webkit-scrollbar { display: none; width: 0; height: 0; }

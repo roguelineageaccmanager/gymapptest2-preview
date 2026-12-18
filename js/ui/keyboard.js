@@ -2,10 +2,11 @@
 export function initKeyboard() {
   const root = document.documentElement;
   const ios = root.hasAttribute('data-ios-web');
-  const banner = document.getElementById('updateBanner');
+  const banner = document.getElementById('updateNotice');
   if (banner && typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(() => {
-      root.style.setProperty('--update-banner-stack', banner.hidden ? '0px' : `${banner.offsetHeight + 8}px`);
+      const height = banner.offsetHeight;
+      root.style.setProperty('--update-banner-stack', height ? `${height + 8}px` : '0px');
     }).observe(banner);
   }
   const viewport = window.visualViewport;

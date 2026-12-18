@@ -6,7 +6,6 @@ import { handleNativeBack } from './core/router.js';
 import { APP_VERSION, isBundledVersion, isPreviewSite } from './version.js';
 import { validBuild, parseRelease, releaseIsNewer } from './domain/release.js';
 import { createWebUpdates, fetchUpdateMetadata, withTimeout } from './web-update.js';
-import { openSheet } from './ui/sheet.js';
 
 
 const APK_REPO = 'roguelineageaccmanager/gymapptest2';
@@ -64,13 +63,17 @@ export const updateOffer = () => offer;
 export const previewBuilds = () => webUpdates?.builds() || '';
 
 function renderOffer() {
+  const notice = $('updateNotice');
   const banner = $('updateBanner');
-  if (!banner) return;
-  banner.hidden = !offer || workoutRunning() || offer.id === dismissal();
+  if (!notice || !banner) return;
+  notice.hidden = !offer || workoutRunning() || offer.id === dismissal();
+  banner.toggleAttribute('data-busy', applying);
+  banner.setAttribute('aria-busy', String(applying));
+  banner.setAttribute('aria-disabled', String(applying));
+  $('updateLater').disabled = applying;
   if (!offer) return;
-  banner.querySelector('.update-text').textContent = offer.title;
-  banner.querySelector('.update-sub').textContent = offer.description;
-  banner.querySelector('.update-chip').textContent = 'Update';
+  banner.querySelector('.update-text').textContent = applying ? 'Updating…' : offer.title;
+  banner.querySelector('.update-sub').textContent = applying ? 'Getting the latest version' : offer.description;
 }
 
 function setOffer(next) {
@@ -131,8 +134,8 @@ async function findWeb() {
   if (!candidate) return null;
   return {
     id: 'web:' + candidate.published.build,
-    title: isPreviewSite() ? 'Preview update available' : 'Update available',
-    description: 'Reload with the latest version',
+    title: 'Update available',
+    description: isPreviewSite() ? 'Reload Preview' : 'Reload the app',
     action: 'Update now',
     apply: both => webUpdates.apply(candidate, both),
   };
@@ -158,6 +161,7 @@ export async function installLatestUpdate(both = false) {
   if (workoutRunning()) { toast(finishWorkout); return; }
   const notify = toastLater();
   applying = true;
+  renderOffer();
   try {
     // Revalidate so a superseded deployment or release cannot be applied from
     // an old offer retained while the network was unavailable.
@@ -170,7 +174,7 @@ export async function installLatestUpdate(both = false) {
     if (result === 'workout') notify(finishWorkout);
   } catch {
     notify('Could not apply the update. Try again when online.', { tone: 'error' });
-  } finally { applying = false; }
+  } finally { applying = false; renderOffer(); }
 }
 
 let initialized = false;
@@ -210,27 +214,22 @@ export function initNative() {
   });
 
   const update = $('updateBanner');
-  if (update) update.onclick = async () => {
+  if (update) update.onclick = () => {
+    if (offer && !applying && !workoutRunning()) void installLatestUpdate();
+  };
+  const later = $('updateLater');
+  if (later) later.onclick = () => {
     const selected = offer;
     if (!selected || applying || workoutRunning()) return;
-    const choice = await openSheet({
-      title: selected.title,
-      actions: [{ label: selected.action, tone: 'primary', value: 'apply' },
-        { label: 'Later', tone: 'ghost', value: 'later' }],
-    });
-    if (choice === 'later') {
-      dismissal(selected.id);
-      renderOffer();
-      // The dismissing button is hidden now. Keep keyboard navigation in the visible view.
-      if (document.activeElement === document.body || document.activeElement === update) {
-        const target = Array.from(document.querySelectorAll(
-          '#accountGate h1, .page.active [data-apply-update], .page.active h1, .nav-btn[aria-current=page]'
-        )).find(el => el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
-        if (target?.matches('h1')) target.tabIndex = -1;
-        target?.focus({preventScroll:true});
-      }
+    dismissal(selected.id);
+    renderOffer();
+    if (document.activeElement === document.body || $('updateNotice').contains(document.activeElement)) {
+      const target = Array.from(document.querySelectorAll(
+        '#accountGate h1, .page.active [data-apply-update], .page.active h1, .nav-btn[aria-current=page]'
+      )).find(el => el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+      if (target?.matches('h1')) target.tabIndex = -1;
+      target?.focus({preventScroll:true});
     }
-    else if (choice === 'apply') await installLatestUpdate();
   };
 
   // Suggest the Android app to Android browser users (once per session).

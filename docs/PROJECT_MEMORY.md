@@ -1,5 +1,10 @@
 # Gym app project memory
 
+## Preview update pill
+
+- The floating Update action starts the existing verified update flow in one tap, displays progress, and prevents duplicate activation while it runs. The separate Later button postpones only that build. Settings still offers postponed builds.
+- Keep the workout, storage and other-window protections in the updater. The floating pill leaves space above the sign-in or signed-in header and stays out of open dialogs. Preview continues to reload through its service worker.
+
 ## Preview outlines, highlights and Stars dialogs, 18 December 2026
 
 - Keep outlines uses the selected border color across shared surfaces and restores frames on Today’s weekday and upcoming-workout rows, Stats body maps, and exercise and equipment lists. The selected weekday uses its existing fill and ring without underlined text.
