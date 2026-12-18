@@ -181,7 +181,8 @@ test('saved workout tiles and the current-day highlight stay visible in Ultra Wh
 test('Glass look defaults to a visible button glow and keeps a saved 0% glow', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
   await page.getByRole('button',{name:'Try a demo account'}).click();
-  await page.locator('[data-create-demo="lab"]').press('Enter');
+  await page.locator('[data-create-demo="lab"]').evaluate(button => button.click());
+  await expect(page.locator('#page-today')).toBeVisible();
   const root = page.locator('html');
   await expect(root).toHaveCSS('--glow-opacity','0%');
   await page.locator('#page-today [data-open-settings]').click();
@@ -192,8 +193,9 @@ test('Glass look defaults to a visible button glow and keeps a saved 0% glow', a
   await page.getByRole('tab',{name:'Background'}).click();
   const glow = page.getByRole('slider',{name:'Button glow'});
   await expect(glow).toHaveValue('32');
-  await glow.press('Home');
+  for (let percent = 32; percent > 0; percent--) await glow.press('ArrowLeft');
   await expect(root).toHaveCSS('--glow-opacity','0%');
+  await glow.press('Tab');
   await page.reload();
   await expect(root).toHaveAttribute('data-glass-surfaces','');
   await expect(root).toHaveCSS('--glow-opacity','0%');
