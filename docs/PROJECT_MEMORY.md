@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview carb cycling and unified palettes, 18 December 2026
+
+- Meals opens Carb cycling directly with a live seven-day forecast. Scheduled or logged workouts select training carbs, bypassed days without logs use rest carbs. The daily fallback and existing goal timeline remain available.
+- Settings, onboarding and the entry page offer 26 colors with a separate Glass look switch. Preserve legacy neutral glass IDs for saved previews. Superseded theme actions no longer leave stale Undo buttons, and plain confirmations no longer stack blank cards.
+- Local Preview only. Lint, worker hash, 112 unit tests and 18 focused browser checks passed.
+
 ## Preview themes and phone UI, 18 December 2026
 
 - Added four Classic and four Glass presets for 28 total, with All/New/Light/Dark filters. Settings search supports English and German keywords and focuses a preset without applying it.

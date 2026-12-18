@@ -21,7 +21,7 @@ import {
   deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData, setPublicProfile, setScoreSharing, setShareWeight,
 } from '../cloud/sync.js';
 import { shareTheme } from '../cloud/themes.js';
-import { APPEARANCE_CHOICES, THEME_SETS, cleanAppearance, cleanThemePresets } from '../domain/appearance.js';
+import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, withGlass, cleanAppearance, cleanThemePresets } from '../domain/appearance.js';
 import { MIN_NAV_OPACITY, navOpacity } from '../domain/settings.js';
 import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
@@ -355,7 +355,8 @@ function appearanceCard() {
   const slider = (key, label, fallback) => html`<label class="field nav-opacity-control"><span>${label} <output>${state.settings[key] ?? fallback}%</output></span><input type="range" min="0" max="100" data-alpha="${key}" value="${state.settings[key] ?? fallback}" aria-label="${label}"></label>`;
   const panel = (id, body) => html`<div class="customize-panel" role="tabpanel" id="customize-panel-${id}" data-customize-panel="${id}" aria-labelledby="customize-tab-${id}"${customizeTab === id ? '' : raw(' hidden')}>${body}</div>`;
 
-  const themePanel = html`${customizeGroup('themes', tr('Themes','Designs'), tr('Tap a theme to apply it.','Tippe auf ein Design, um es anzuwenden.'), html`${themeFamilies()}
+  const themePanel = html`${customizeGroup('themes', tr('Themes','Designs'), tr('Tap a theme to apply it.','Tippe auf ein Design, um es anzuwenden.'), html`${themeGrid()}
+      ${toggle(' data-glass-look', tr('Glass look','Glasoptik'), usesGlassSurfaces(state.settings))}
       <button type="button" class="btn btn-soft" data-reset-appearance>Reset appearance</button>`)}
     ${customizeGroup('saved', 'Your themes', 'Themes save colors and surface styles. Bottom bar opacity and glass, badge visibility and calendar outlines stay separate.', savedThemes())}
     <details class="card theme-section accent-options" data-customize-group="accent"${accentOpen ? raw(' open') : ''}><summary>Accent color</summary>
@@ -413,30 +414,22 @@ function appearanceCard() {
   </section>`;
 }
 
-let themeFilter = 'all';
+
 function currentPreset() {
   const appearance = cleanAppearance(state.settings);
-  if (Object.keys(appearance).length === 1 && appearance.theme.preset === 'graphite' && appearance.theme.base === 'dark') return THEME_SETS.find(p=>p.id==='graphite');
+  if (!appearance.backgroundColor && appearance.theme.preset === 'graphite' && appearance.theme.base === 'dark') return PALETTES.find(p=>p.id==='graphite');
   const current = JSON.stringify(appearance);
-  return THEME_SETS.find(p=>current===JSON.stringify(cleanAppearance(p.appearance)));
+  const preset = THEME_SETS.find(p=>current===JSON.stringify(cleanAppearance(withGlass(p.appearance, usesGlassSurfaces(appearance)))));
+  return preset && PALETTES.find(p=>p.id===preset.id.replace(/-glass$/, ''));
 }
 
-function themeFamilies() {
+function themeGrid() {
   const active = currentPreset();
-  const filters = [['all',tr('All','Alle')],['new',tr('New','Neu')],['light',tr('Light','Hell')],['dark',tr('Dark','Dunkel')]];
-  const matches = THEME_SETS.filter(p=>themeFilter==='all' || (themeFilter==='new' ? p.isNew : p.appearance.theme.base===themeFilter));
-  const tiles = presets => html`<div class="theme-grid" data-count="${presets.length}">${presets.map(p => html`
+  return html`<div class="theme-grid">${PALETTES.map(p => html`
     <button type="button" class="theme-tile" data-key="preset-${p.id}" data-theme-set="${p.id}" aria-pressed="${active===p?'true':'false'}">
       <span class="theme-palette" data-theme-swatch="${p.id}" aria-hidden="true"></span>
       <b>${p.name}</b>
     </button>`)}</div>`;
-  return html`<div class="theme-filters" role="group" aria-label="${tr('Filter themes','Designs filtern')}">
-    ${filters.map(([id,label])=>html`<button type="button" data-key="filter-${id}" data-theme-filter="${id}" aria-pressed="${id===themeFilter?'true':'false'}">${label}</button>`)}
-  </div>
-  ${[tr('Classic','Klassisch'),tr('Glass','Glas')].map((name,index)=>{
-    const presets=matches.filter(p=>Number(p.appearance.glassSurfaces)===index);
-    return presets.length ? html`<section class="theme-family" data-key="family-${index}"><h4>${name} <small>${presets.length}</small></h4>${tiles(presets)}</section>` : '';
-  })}`;
 }
 
 function savedThemes() {
@@ -711,7 +704,7 @@ export function initSettings() {
       (account.user || !selector.includes('"privacy"')) && [label,de,keywords].join(' ').toLowerCase().includes(query)
       ? [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${tr(label,de || label)} ${icons.chevron}</button>`] : []);
     if(query.length>=2) {
-      for (const preset of THEME_SETS.filter(item=>item.name.toLowerCase().includes(query))) {
+      for (const preset of PALETTES.filter(item=>item.name.toLowerCase().includes(query))) {
         matches.push(html`<button type="button" class="row row-btn" data-find-theme="${preset.id}">${tr('Theme','Design')} · ${preset.name} ${icons.chevron}</button>`);
       }
     }
@@ -720,7 +713,6 @@ export function initSettings() {
   on(page,'click','[data-find-theme]',(_,button)=>{
     const id=button.dataset.findTheme;
     customizeTab='theme';
-    themeFilter='all';
     openSettingsSection('appearance');
     const target=page.querySelector('[data-theme-set="'+id+'"]');
     target?.focus({preventScroll:true});
@@ -735,7 +727,7 @@ export function initSettings() {
     }
     if(selector.startsWith('[data-settings-section=')) {
       const section=selector.split('"')[1];
-      if(section==='appearance') { customizeTab='theme'; themeFilter='all'; }
+      if(section==='appearance') { customizeTab='theme'; }
       openSettingsSection(section);
       return;
     }
@@ -854,14 +846,13 @@ export function initSettings() {
     useTheme(next, 'Text colors adjusted.');
     page.querySelector('[data-customize-tab][aria-selected=true]')?.focus({ preventScroll: true });
   });
-  on(page,'click','[data-theme-filter]',(_,button)=>{
-    themeFilter=button.dataset.themeFilter;
-    renderSettings();
-    page.querySelector('[data-theme-filter="'+themeFilter+'"]')?.focus({preventScroll:true});
+  on(page, 'change', '[data-glass-look]', (_, input) => {
+    const appearance = currentPreset()?.appearance || cleanAppearance(state.settings);
+    useTheme(withGlass(appearance, input.checked), input.checked ? tr('Glass on.', 'Glas an.') : tr('Glass off.', 'Glas aus.'));
   });
   on(page, 'click', '[data-theme-set]', (_, button) => {
     const preset=THEME_SETS.find(p=>p.id===button.dataset.themeSet);
-    if(preset && currentPreset()!==preset) useTheme(preset.appearance,tr(preset.name+' applied.',preset.name+' aktiviert.'));
+    if(preset && currentPreset()!==preset) useTheme(withGlass(preset.appearance, usesGlassSurfaces(state.settings)),tr(preset.name+' applied.',preset.name+' aktiviert.'));
   });
   on(page, 'click', '[data-use-theme]', (e, button) => useTheme(cleanThemePresets(state.settings.themePresets).find(p => p.id === button.dataset.useTheme)?.appearance));
   on(page, 'click', '[data-save-theme]', async () => {

@@ -56,7 +56,8 @@ test('Graz, German, interruption, weight preview and switching gyms at 320px',as
   await save();
   await expect(dialog.locator('[name=dietExperience]')).toBeVisible();
   await save();
-  await dialog.locator('[name=themeChoice]').selectOption('ultra-white-glass');
+  await dialog.locator('[name=themeChoice]').selectOption('ultra-white');
+  await dialog.locator('[name=glassLook]').check();
   await save();
   await expect(dialog).toHaveCount(0);
   for(const id of ['injoy-nord','fitinn-liebenau']){
@@ -295,7 +296,7 @@ test('a failed goal save rolls back history and water and keeps edits for retry'
   await expect(page.locator('[data-macro=protein]')).toContainText('100 g');
 });
 
-test('search locates presets without applying them, and filters work on a small phone',async({page})=>{
+test('search locates presets without applying them, and glass works on a small phone',async({page})=>{
   await page.setViewportSize({width:320,height:680});
   await page.locator('#page-today [data-open-settings]').click();
   const search=page.locator('[data-search-settings]');
@@ -309,18 +310,18 @@ test('search locates presets without applying them, and filters work on a small 
   const skyline=page.locator('[data-theme-set=skyline]');
   await expect(skyline).toBeFocused();
   await expect(skyline).toHaveAttribute('aria-pressed','false');
-  await expect(page.locator('[data-theme-set]')).toHaveCount(28);
-  const filter=async(name,count)=>{
-    const button=page.locator('[data-theme-filter='+name+']');
-    await button.click();
-    await expect(button).toHaveAttribute('aria-pressed','true');
-    await expect(page.locator('[data-theme-set]')).toHaveCount(count);
-  };
-  await filter('light',6);
-  await filter('dark',22);
-  await filter('new',8);
+  await expect(page.locator('.theme-grid')).toHaveCount(1);
+  await expect(page.locator('[data-theme-set]')).toHaveCount(26);
+  const glass=page.locator('[data-glass-look]');
+  await glass.check();
+  await page.locator('[data-theme-set=volt]').click();
+  await expect(glass).toBeChecked();
   await skyline.click();
   await expect(skyline).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#toastStack .toast-action')).toHaveCount(0);
+  await expect(page.locator('html')).toHaveAttribute('data-glass-surfaces','');
+  await glass.uncheck();
+  await expect(page.locator('html')).not.toHaveAttribute('data-glass-surfaces','');
   await expect(page.locator('[data-current-theme]')).toHaveText('Skyline');
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
   await page.reload();
@@ -349,4 +350,33 @@ test('meal undo sits above navigation, and unranked names wrap at 320px',async({
   const names=page.locator('.muscle-unranked-names');
   await expect(names).toBeVisible();
   expect(await names.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+});
+
+test('carb cycling previews scheduled days, respects skipped workouts and restores daily fallback',async({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.evaluate(async()=>{
+    const {state}=await import('/js/state.js');
+    const {ymd,addDays,parseYmd}=await import('/js/core/dates.js');
+    state.schedule=Array(7).fill('sample');
+    state.bypass[ymd(addDays(parseYmd(ymd()),1))]=true;
+  });
+  await page.locator('.nav-btn[data-page=diet]').click();
+  const button=page.locator('[data-carb-cycle]');
+  await button.click();
+  const dialog=page.getByRole('dialog');
+  const days=dialog.locator('[data-cycle-week] > div');
+  await expect(days).toHaveCount(7);
+  await dialog.locator('[name=carbs]').fill('180');
+  await dialog.locator('[name=trainingCarbs]').fill('220');
+  await expect(days.first()).toContainText('220 g');
+  await expect(days.nth(1)).toContainText('180 g');
+  await dialog.locator('[name=restCarbs]').fill('155');
+  await expect(days.nth(1)).toContainText('155 g');
+  await dialog.locator('[type=submit]').click();
+  await expect(button).toContainText('220 g');
+  await button.click();
+  await dialog.locator('[data-clear-cycle]').click();
+  await expect(days.first()).toContainText('180 g');
+  await dialog.locator('[type=submit]').click();
+  await expect(page.locator('[data-macro=carbs]')).toContainText('180 g');
 });

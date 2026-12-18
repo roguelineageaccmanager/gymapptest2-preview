@@ -2,8 +2,8 @@ import { html, raw, replaceContent } from '../core/dom.js';
 import { state, saveSettings } from '../state.js';
 import { account, setPublicProfile } from '../cloud/sync.js';
 import { locations, locationById, switchLocation } from '../domain/locations.js';
-import { THEME_SETS, applyAppearance } from '../domain/appearance.js';
-import { applyTheme } from './theme.js';
+import { PALETTES, withGlass, applyAppearance } from '../domain/appearance.js';
+import { applyTheme, usesGlassSurfaces } from './theme.js';
 import { openSheet, markBusy, confirmDialog } from './sheet.js';
 import { plateFields, readPlateFields } from './plate-picker.js';
 
@@ -110,10 +110,21 @@ function steps() {
       }},
     choices('privacy',tr('Profile visibility','Profilsichtbarkeit'),[['keep',tr('Keep current setting','Unverändert')],['private',tr('Friends only','Nur Freunde')],['public',tr('All members','Alle Mitglieder')]],'keep'),
     choices('dietExperience',tr('Food logging experience','Erfahrung mit Ernährungstagebüchern'),experience),
-    {...choices('themeChoice',tr('Theme','Design'),[['',tr('Keep current theme','Aktuelles Design')],...THEME_SETS.map(t=>[t.id,t.name])]),mount(sheet) {
-      sheet.elements.themeChoice.onchange = e => applyTheme(THEME_SETS.find(t=>t.id===e.target.value)?.appearance);
+    {...choices('themeChoice',tr('Theme','Design'),[['',tr('Keep current theme','Aktuelles Design')],...PALETTES.map(t=>[t.id,t.name])]),mount(sheet) {
+      const controls = document.createElement('div');
+      replaceContent(controls,html`<label class="toggle"><input type="checkbox" name="glassLook"><span>${tr('Glass look','Glasoptik')}</span></label>`);
+      sheet.querySelector('.sheet-body').append(controls);
+      sheet.elements.glassLook.checked = usesGlassSurfaces(state.settings);
+      sheet.addEventListener('change',()=>applyTheme(setupAppearance(sheet) || state.settings));
     }}
   ];
+}
+
+function setupAppearance(sheet) {
+  const palette = PALETTES.find(p=>p.id === sheet.elements.themeChoice.value);
+  const glass = sheet.elements.glassLook.checked;
+  if (!palette && glass === usesGlassSurfaces(state.settings)) return null;
+  return withGlass(palette?.appearance || state.settings, glass);
 }
 
 export async function editPreferences(mode = 'setup') {
@@ -145,7 +156,8 @@ export async function editPreferences(mode = 'setup') {
                 if (problem) { error.textContent = problem; return; }
               }
             } else if (key === 'themeChoice') {
-              if (value) applyAppearance(s,THEME_SETS.find(t=>t.id===value).appearance);
+              const appearance = setupAppearance(sheet);
+              if (appearance) applyAppearance(s,appearance);
             } else s[key] = value;
             if (wizard) state.settings.setupStep = index + 1;
             saveSettings();

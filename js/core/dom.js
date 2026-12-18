@@ -302,7 +302,7 @@ function positionTopToast() {
 // own time there instead of being replaced.
 function toastStack() {
   let stack = $('toastStack');
-  if (!stack) { stack = document.createElement('div'); stack.id = 'toastStack'; stack.className = 'toast-stack'; stack.setAttribute('aria-hidden', 'true'); document.body.append(stack); }
+  if (!stack) { stack = document.createElement('div'); stack.id = 'toastStack'; stack.className = 'toast-stack'; document.body.append(stack); }
   return stack;
 }
 function placeToastStack() {
@@ -310,16 +310,18 @@ function placeToastStack() {
   if (!stack || !el) return;
   const box = el.classList.contains('show') ? el.getBoundingClientRect() : null;
   stack.style.setProperty('--stack-top', (box ? box.bottom + 8 : parseFloat(getComputedStyle(el).top) || 12) + 'px');
-  // An older message without a button tucks behind the new one, showing only its lower edge.
-  stack.style.setProperty('--peek-top', (box ? box.bottom - 44 : 12) + 'px'); if (box) stack.style.setProperty('--peek-w', Math.round(box.width) + 'px');
 }
-function pushDownCurrent(el) {
-  if (!current || !el.classList.contains('show') || el.classList.contains('under-sheet')) return;
+function pushDownCurrent(el, group) {
+  // Plain confirmations expire on replacement. Never offer an obsolete Undo.
+  if (group && $('toastStack')?.firstElementChild?.dataset.group === group) $('toastStack').replaceChildren();
+  if (!current?.options.action || (group && group === current.options.group) ||
+      !el.classList.contains('show') || el.classList.contains('under-sheet')) return;
   const left = (current.until || 0) - Date.now();
   if (left < 400) return;
   const stack = toastStack();
   const ghost = el.cloneNode(true);
-  ghost.removeAttribute('id'); ghost.removeAttribute('aria-hidden'); ghost.className = 'toast toast-ghost';
+  ghost.removeAttribute('id'); ghost.removeAttribute('aria-hidden'); ghost.className = 'toast toast-ghost has-action';
+  if (current.options.group) ghost.dataset.group = current.options.group;
   const action = current.options?.action, button = ghost.querySelector('.toast-action');
   if (button) { button.removeAttribute('aria-keyshortcuts'); button.onclick = () => { ghost.remove(); action?.onClick?.(); }; }
   swipeAway(ghost, () => ghost, () => ghost.remove());
@@ -362,7 +364,7 @@ export function toast(message, options = {}) {
   if (current?.waited && el.classList.contains('show') && Date.now() - current.at < 2000 && current.message !== message) {
     waiting.unshift({ message: current.message, options: current.options });
   }
-  if (current?.message !== message) pushDownCurrent(el);
+  if (options.group || current?.message !== message) pushDownCurrent(el, options.group);
   current = { message, options, waited: !!options.waited, at: Date.now() };
   if (!background && tone !== 'error') errorUntil = 0; // the user moved on: their new result replaces the error
   if (el.contains(document.activeElement)) returnFocus(el); // replacing a toast the user is on
@@ -434,6 +436,7 @@ export function updateToastReach() {
   const open = sheetOpen(), was = el.classList.contains('under-sheet');
   const b = el.querySelector('.toast-action');
   if (b) b.inert = open;
+  if ($('toastStack')) $('toastStack').inert = open;
   el.classList.toggle('under-sheet', open);
   if (open === was) return;
   const shown = el.classList.contains('show'), undo = el.classList.contains('has-action');

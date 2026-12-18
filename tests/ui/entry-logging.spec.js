@@ -283,12 +283,12 @@ test('Graphite round trip, Undo, independent glass and themed field',async ({pag
   await page.locator('[data-settings-section=appearance]').click();
   const graphite=page.locator('[data-theme-set=graphite]');
   await graphite.click();
-  await page.locator('[data-theme-set=ultra-dark-glass]').click();
+  await page.locator('[data-theme-set=ultra-dark]').click();
   await graphite.click();
   await expect(graphite).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('html')).not.toHaveAttribute('data-keep-outlines','');
   await page.locator('#toast .toast-action').click();
-  await expect(page.locator('[data-theme-set=ultra-dark-glass]')).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('[data-theme-set=ultra-dark]')).toHaveAttribute('aria-pressed','true');
   await page.locator('[data-reset-appearance]').click();
   await page.locator('[data-customize-tab=background]').click();
   await page.locator('[data-glass-surfaces][type=checkbox]').check();

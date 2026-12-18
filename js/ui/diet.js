@@ -94,7 +94,11 @@ function overview(entries,goals,past,date,dayTarget) {
       return html`<div class="macro-meter" data-macro="${id}"><div class="macro-line"><b>${nutrientName(label)}</b><span>${missing && value!=='–' ? '≥ ' : ''}${value}${goal?html`<small> / ${goal} g</small>`:''}</span></div>
         ${goal ? html`<progress class="macro-track" aria-label="${nutrientName(label)} ${tr('goal','Ziel')}" max="100" value="${Math.min(100,grams/goal*100)}"></progress>` : ''}</div>`;
     })}</div>
-    ${dayTarget ? html`<small class="diary-target-note">${dayTarget}</small>` : ''}
+    ${past ? (dayTarget ? html`<small class="diary-target-note">${dayTarget}</small>` : '') : html`
+      <button type="button" class="carb-cycle" data-carb-cycle>
+        <b>${tr('Carb cycling','Carb Cycling')}</b>
+        <span>${dayTarget || tr('Set up','Einrichten')}</span>
+      </button>`}
     ${partial ? html`<small class="diary-target-note">${tr('≥ shows the known amount when some values are missing.','≥ zeigt die bekannte Menge bei fehlenden Angaben.')}</small>` : ''}
     </section>
     ${mealDiary(entries,date)}
@@ -352,16 +356,49 @@ function dietBackupText() {
   return status === 'pending' ? 'Waiting to sync diary…' : 'Checking diary backup…';
 }
 
+function carbTarget(date, goals) {
+  const training = state.logs[date]?.length || (!state.bypass[date] && plannedOn(state,date));
+  const override = training ? goals.trainingCarbs : goals.restCarbs;
+  const label = training ? tr('Training','Training') : tr('Rest','Ruhetag');
+  const grams = override || goals.carbs;
+  return {label, grams, value:grams ? numberText(grams)+' g' : tr('No goal','Kein Ziel')};
+}
+
+function mountCarbPreview(sheet) {
+  const input = id => sheet.querySelector('[name="'+id+'"]');
+  const preview = sheet.querySelector('[data-cycle-week]');
+  const dayName = new Intl.DateTimeFormat(tr('en','de'), {weekday:'short',day:'numeric',month:'short'});
+  function update() {
+    const goals = {};
+    for (const id of ['carbs','trainingCarbs','restCarbs']) {
+      const field = input(id);
+      if (field.validity.valid && field.valueAsNumber > 0) goals[id] = field.valueAsNumber;
+    }
+    const start = parseYmd(ymd());
+    render(preview,html`${Array.from({length:7},(_,i)=>{
+      const day = addDays(start,i);
+      const target = carbTarget(ymd(day), goals);
+      return html`<div><time datetime="${ymd(day)}">${i ? dayName.format(day) : tr('Today','Heute')}</time>
+        <span>${target.label}</span><b>${target.value}</b></div>`;
+    })}`);
+  }
+  sheet.addEventListener('input',update);
+  sheet.querySelector('[data-clear-cycle]').onclick=()=>{
+    input('trainingCarbs').value='';
+    input('restCarbs').value='';
+    update();
+  };
+  update();
+}
+
 function dietSection(name) {
   const date = selected || ymd();
   if (name !== 'Overview') return checklistPanel(date);
   const entries = diary().filter(row => row.date === date);
   const goals = goalsOn(read(goalKey()+':history',null), read(goalKey(),{}) || {}, date, ymd());
-  const training = state.logs[date]?.length || (!state.bypass[date] && plannedOn(state,date));
-  const override = training ? goals.trainingCarbs : goals.restCarbs;
-  const dayTarget = override ? (training ? tr('Training day carbs','Kohlenhydrate am Trainingstag') :
-    tr('Rest day carbs','Kohlenhydrate am Ruhetag'))+' · '+override+' g' : '';
-  return overview(entries,{...goals,carbs:override || goals.carbs},date<ymd(),date,dayTarget);
+  const target = carbTarget(date,goals);
+  const dayTarget = goals.trainingCarbs || goals.restCarbs ? target.label+' · '+target.value : '';
+  return overview(entries,{...goals,carbs:target.grams},date<ymd(),date,dayTarget);
 }
 
 export function renderDiet() {
@@ -1267,17 +1304,23 @@ export function initDiet() {
   on(page,'click','[data-remove-water]',(_,button)=>{
     if(write(waterKey(),waterEntries().filter(entry=>entry.id!==button.dataset.removeWater)))renderDiet();
   });
-  on(page,'click','[data-diet-goals]',async()=>{
+  on(page,'click','[data-diet-goals], [data-carb-cycle]',async(_,button)=>{
+    const cycle = button.hasAttribute('data-carb-cycle');
     const ownerKey=key(), goals=read(goalKey(),{});
-    await openSheet({title:tr('Daily goals','Tagesziele'),subtitle:tr('Changes apply from today.','Änderungen gelten ab heute.'),className:'diary-goal-sheet',
-      body:html`<p class="muted small">${tr('Leave a field blank to skip that nutrient.','Lass nicht benötigte Nährwertfelder leer.')}</p>
-      <div class="diet-goals">${nutrients.map(([id,label,unit])=>field(id,nutrientName(label)+' ('+unit+')',goals[id]??'',html`type="number" step="any" min="0" max="10000" placeholder="Optional" inputmode="numeric"`))}
-      <h2>${tr('Carbs by day','Kohlenhydrate nach Tag')}</h2>
+    await openSheet({title:cycle ? tr('Carb cycling','Carb Cycling') : tr('Daily goals','Tagesziele'),subtitle:tr('Changes apply from today.','Änderungen gelten ab heute.'),className:'diary-goal-sheet',
+      onMount: mountCarbPreview,
+      body:html`${cycle ? '' : html`<p class="muted small">${tr('Leave a field blank to skip that nutrient.','Lass nicht benötigte Nährwertfelder leer.')}</p>`}
+      <div class="diet-goals">${cycle ? '' : html`${nutrients.map(([id,label,unit])=>field(id,nutrientName(label)+' ('+unit+')',goals[id]??'',html`type="number" step="any" min="0" max="10000" placeholder="Optional" inputmode="numeric"`))}
+      <h2>${tr('Carb cycling','Carb Cycling')}</h2>`}
       <p class="muted small">${tr('Scheduled or logged workouts count as training. Leave blank for the daily target.','Geplantes oder erfasstes Training zählt. Leer lassen für das Tagesziel.')}</p>
       ${field('trainingCarbs','Training (g)',goals.trainingCarbs??'',html`type="number" min="0" max="10000" inputmode="numeric"`)}
       ${field('restCarbs',tr('Rest day (g)','Ruhetag (g)'),goals.restCarbs??'',html`type="number" min="0" max="10000" inputmode="numeric"`)}
-      <h2>${tr('Hydration','Flüssigkeit')}</h2>
-      ${field('water',tr('Water (ml)','Wasser (ml)'),waterGoal(),html`type="number" step="1" min="1" max="10000" required inputmode="numeric"`)}</div><p class="form-error" role="alert"></p>`,
+      ${cycle ? html`${field('carbs',tr('Daily fallback (g)','Tagesziel (g)'),goals.carbs??'',html`type="number" step="any" min="0" max="10000" inputmode="decimal"`)}` : ''}
+      <button type="button" class="link-btn" data-clear-cycle>${tr('Use daily target every day','Jeden Tag das Tagesziel nutzen')}</button>
+      <h2>${tr('Next 7 days','Nächste 7 Tage')}</h2>
+      <div class="cycle-week" data-cycle-week></div>
+      ${cycle ? '' : html`<h2>${tr('Hydration','Flüssigkeit')}</h2>
+      ${field('water',tr('Water (ml)','Wasser (ml)'),waterGoal(),html`type="number" step="1" min="1" max="10000" required inputmode="numeric"`)}`}</div><p class="form-error" role="alert"></p>`,
       actions:[{label:tr('Cancel','Abbrechen')},{label:tr('Save goals','Ziele speichern'),tone:'primary',submit:true,onClick:(close,sheet)=>{
         if(key()!==ownerKey)return close();
         // Blank or zero nutrition fields clear the goal. Water needs a positive whole number.
@@ -1289,11 +1332,14 @@ export function initDiet() {
             : tr('Enter a value between 0 and 10000.','Gib einen Wert zwischen 0 und 10000 ein.');
           bad.focus();return;
         }
-        const water=number(sheet.querySelector('[name="water"]'));
-        const updated={};
+        const water=cycle ? undefined : number(sheet.querySelector('[name="water"]'));
+        const updated={...read(goalKey(),{})};
         for(const id of goalKeys){
-          const value=number(sheet.querySelector('[name="'+id+'"]'));
+          const input=sheet.querySelector('[name="'+id+'"]');
+          if (!input) continue;
+          const value=number(input);
           if(value>0)updated[id]=value;
+          else delete updated[id];
         }
         // Days before today keep the goal they had; the new one applies from today.
         const history=recordGoalChange(read(goalKey()+':history',null), read(goalKey(),{}) || {}, updated, ymd());

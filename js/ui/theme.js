@@ -1,5 +1,5 @@
 import { toast } from '../core/dom.js';
-import { THEME_SETS, cleanAppearance, applyAppearance } from '../domain/appearance.js';
+import { withGlass, THEME_SETS, cleanAppearance, applyAppearance } from '../domain/appearance.js';
 // Applies the chosen theme (Settings → Appearance) to the page.
 import { state, saveSettings } from '../state.js';
 import { listen, emit, previewDemoProfile, readPreviewEntryTheme, read, write } from '../core/store.js';
@@ -10,7 +10,8 @@ const light = typeof matchMedia === 'function' ? matchMedia('(prefers-color-sche
 const graphite = THEME_SETS.find(p => p.id === 'graphite');
 export function previewEntryPalette() {
   const choice = readPreviewEntryTheme();
-  return THEME_SETS.find(p => p.id === choice?.id) || graphite;
+  const preset = THEME_SETS.find(p => p.id === choice?.id) || graphite;
+  return typeof choice?.glass === 'boolean' ? {...preset, appearance:withGlass(preset.appearance, choice.glass)} : preset;
 }
 
 function activeAppearance() {
@@ -145,7 +146,7 @@ export function initTheme() {
   const appliedKey = 'previewAppliedEntryTheme';
   const preset = choice && THEME_SETS.find(p => p.id === choice.id);
   if (preset && choice.revision && choice.revision !== read(appliedKey, null)) {
-    if (applyAppearance(state.settings, preset.appearance)) {
+    if (applyAppearance(state.settings, previewEntryPalette().appearance)) {
       saveSettings();
       write(appliedKey, choice.revision);
     }
@@ -169,7 +170,7 @@ export function changeAppearance(appearance, refreshView, message = 'Theme appli
   saveSettings();
   applyTheme();
   refreshView();
-  toast(message, { ms: 6000, action: { label: 'Undo', onClick() {
+  toast(message, { group:'appearance', ms: 6000, action: { label: 'Undo', onClick() {
     if (owner !== state.sync.accountId || revision !== id || JSON.stringify(cleanAppearance(state.settings)) !== after) return;
     revision++;
     applyAppearance(state.settings, before);

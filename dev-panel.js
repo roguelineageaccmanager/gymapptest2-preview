@@ -20,7 +20,7 @@ import { pickWorkoutExercise } from './js/ui/exercise-picker.js';
 import { exerciseDisplayName, exerciseId } from './js/domain/exercises.js';
 import { CATALOG } from './js/domain/catalog.js';
 import { sanitizeExercise } from './js/domain/plan.js';
-import { THEME_SETS } from './js/domain/appearance.js';
+import { PALETTES } from './js/domain/appearance.js';
 import { isSecondsTarget } from './js/domain/measurement.js';
 import { saveRotation } from './js/ui/rotation.js';
 import { segTabs } from './js/ui/seg-tabs.js';
@@ -435,27 +435,27 @@ function mountPreviewEntry() {
   $('previewEntryTest').addEventListener('click', openPanel);
   $('previewEntryDemo').addEventListener('click', demoAccounts);
 
-  render(themeList, html`${['Classic', 'Glass'].map((name, index) => html`
-    <div class="preview-theme-family">
-      <h3>${name}</h3>
-      <div class="preview-theme-grid">
-        ${THEME_SETS.filter(({appearance}) => Number(appearance.glassSurfaces) === index).map(({id, name}) => html`
+  render(themeList, html`<div class="preview-theme-grid">
+        ${PALETTES.map(({id, name}) => html`
           <button type="button" class="preview-theme-tile" data-entry-theme="${id}" aria-pressed="false">
             <span class="preview-theme-swatch" aria-hidden="true"></span><span>${name}</span>
           </button>`)}
       </div>
-    </div>`)}`);
+      <label class="toggle"><input type="checkbox" data-entry-glass><span>Glass look</span></label>`);
+  const glass = themeList.querySelector('[data-entry-glass]');
 
   const tiles = [...themeList.querySelectorAll('[data-entry-theme]')];
   for (const tile of tiles) {
-    const {appearance} = THEME_SETS.find(({id}) => id === tile.dataset.entryTheme);
+    const {appearance} = PALETTES.find(({id}) => id === tile.dataset.entryTheme);
     const swatch = tile.firstElementChild;
     swatch.style.setProperty('--swatch-start', appearance.backgroundColor);
     swatch.style.setProperty('--swatch-middle', appearance.wallpaperMiddle || appearance.surfaceColor);
     swatch.style.setProperty('--swatch-end', appearance.wallpaperEnd || appearance.buttonColor);
     swatch.style.setProperty('--swatch-accent', appearance.selectedColor);
   }
-  function markTheme({id}) {
+  function markTheme({id, appearance}) {
+    id = id.replace(/-glass$/, '');
+    glass.checked = !!appearance.glassSurfaces;
     for (const tile of tiles) tile.setAttribute('aria-pressed', String(tile.dataset.entryTheme === id));
   }
   markTheme(previewEntryPalette());
@@ -463,11 +463,14 @@ function mountPreviewEntry() {
   themeList.addEventListener('click', event => {
     const tile = event.target.closest('[data-entry-theme]');
     if (!tile) return;
-    const theme = THEME_SETS.find(({id}) => id === tile.dataset.entryTheme);
-    if (!write('previewEntryTheme', {id:theme.id, revision:crypto.randomUUID()})) return;
-    markTheme(theme);
-    applyTheme();
+    choose(tile.dataset.entryTheme);
   });
+  glass.addEventListener('change', () => choose(previewEntryPalette().id.replace(/-glass$/, '')));
+  function choose(id) {
+    write('previewEntryTheme', {id, glass:glass.checked, revision:crypto.randomUUID()});
+    markTheme(previewEntryPalette());
+    applyTheme();
+  }
   $('previewEntryThemes').hidden = false;
 }
 

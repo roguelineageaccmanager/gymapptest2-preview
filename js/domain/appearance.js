@@ -106,3 +106,22 @@ for (const preset of additions) {
   });
   THEME_SETS.push({...preset, isNew:true});
 }
+
+// Keep legacy IDs readable for saved previews. The picker offers each color once.
+export const PALETTES = [
+  'ultra-white','graphite','ultra-dark',
+  'crimson','afterglow','espresso','copper','ember','linen',
+  'volt','moss','forest','sage','aurora','borealis','lagoon',
+  'neon-tide','icy-blue','skyline','abyss','midnight','amethyst',
+  'plum','orchid','mulberry','blossom'
+].map(id => THEME_SETS.find(p => p.id === id));
+
+export function withGlass(appearance, glass) {
+  // Preserve the original neutral glass palettes, including their outlines.
+  if (glass) {
+    const neutral = PALETTES.find(p => p.appearance === appearance && p.id.startsWith('ultra-'));
+    if (neutral) return THEME_SETS.find(p => p.id === neutral.id+'-glass').appearance;
+  }
+  return {...appearance, wallpaperGlass:glass, glassSurfaces:glass, clearBackgrounds:glass,
+    surfaceAlpha:glass ? (appearance.surfaceAlpha < 100 ? appearance.surfaceAlpha : 68) : 100};
+}

@@ -10,10 +10,17 @@ test.beforeEach(async ({page, baseURL}) => {
   await expect(page.getByRole('heading', {name:'Track workouts. Get stronger.'})).toBeVisible();
 });
 
+async function selectWhiteGlass(page) {
+  await page.getByRole('button', {name:'Ultra White', exact:true}).click();
+  await page.locator('[data-entry-glass]').check();
+  await expect(page.locator('html')).toHaveAttribute('data-glass-surfaces','');
+}
+
 for (const [theme, width] of [['Graphite', 390], ['Midnight', 320], ['Ultra White Glass', 390]]) {
   test(`${theme} keeps button, tab and row appearances distinct at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height:760});
-    await page.getByRole('button', {name:theme, exact:true}).click();
+    if (theme === 'Ultra White Glass') await selectWhiteGlass(page);
+    else await page.getByRole('button', {name:theme, exact:true}).click();
     const signIn = page.getByRole('button', {name:'Sign in', exact:true});
     await expect(signIn).toBeVisible();
     await expect(signIn).not.toHaveCSS('background-color', clear);
@@ -149,7 +156,7 @@ test('a stale cloud schedule does not trigger a write back or exclude the active
 });
 
 test('saved workout tiles and the current-day highlight stay visible in Ultra White Glass', async ({page}) => {
-  await page.getByRole('button', {name:'Ultra White Glass', exact:true}).click();
+  await selectWhiteGlass(page);
   await page.getByRole('button', {name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   await expect(page.locator('#bottomNav')).toBeVisible();
@@ -169,7 +176,7 @@ test('saved workout tiles and the current-day highlight stay visible in Ultra Wh
 
 test('timed exercises fit on a narrow phone and specific sets can be removed and undone', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
-  await page.getByRole('button', {name:'Ultra White Glass', exact:true}).click();
+  await selectWhiteGlass(page);
   await page.evaluate(async () => {
     (await import('./js/ui/session.js')).openExerciseTest([
       {name:'Plank',cat:'abs',sets:2,target:'30 s'},
@@ -217,7 +224,7 @@ test('timed exercises fit on a narrow phone and specific sets can be removed and
 
 test('food entry uses transparent inputs, defaults scanned amounts and scales manual drinks', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
-  await page.getByRole('button', {name:'Ultra White Glass', exact:true}).click();
+  await selectWhiteGlass(page);
   await expect(page.getByLabel('Email',{exact:true})).toHaveCSS('background-color',clear);
   await page.getByRole('button', {name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
