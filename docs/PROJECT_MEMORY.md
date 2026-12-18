@@ -4,6 +4,7 @@
 
 - Glass defaults to 32% button glow when the appearance has no saved glow value. Keep custom values, including zero. The Background slider displays the effective value.
 - Completed workouts on Today and completed exercise cards use a themed tint in Glass, including Clear Glass with outlines disabled. The other panel fills still follow Clear interface backgrounds.
+- All Glass looks and the eight new named palettes default to Keep outlines. The setting preserves an explicit choice when switching built-in palettes in Settings or setup. Existing saved copies of a new palette use the same default when no choice is stored.
 
 ## Preview update pill
 

@@ -38,7 +38,7 @@ export function applyAppearance(settings, appearance) {
   const safe = cleanAppearance(appearance);
   if (!safe) return false;
   for (const key of [...APPEARANCE_COLORS, ...APPEARANCE_OPTIONS, 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'wallpaperGlass', 'glassSurfaces', 'thirdWallpaperColor', 'keepOutlines', 'starBackground']) delete settings[key];
-  // Omitted outlines and stars default to off. Device, calendar and nav options stay independent.
+  // Keep omitted options unset so the look can supply its defaults.
   Object.assign(settings, safe);
   return true;
 }
@@ -100,9 +100,9 @@ const gradients = {
 for (const preset of additions) {
   const stops = gradients[preset.id], glass = !!stops;
   Object.assign(preset.appearance, {
-    wallpaperGlass:glass, glassSurfaces:glass, thirdWallpaperColor:glass, clearBackgrounds:glass,
+    wallpaperGlass:glass, glassSurfaces:glass, thirdWallpaperColor:glass, clearBackgrounds:glass, keepOutlines:true,
     surfaceAlpha:glass ? 68 : 100, outlineAlpha:glass ? 28 : 35,
-    ...(glass ? {keepOutlines:true, starBackground:false, wallpaperMiddle:stops[0], wallpaperEnd:stops[1]} : {})
+    ...(glass ? {starBackground:false, wallpaperMiddle:stops[0], wallpaperEnd:stops[1]} : {})
   });
   THEME_SETS.push({...preset, isNew:true});
 }
@@ -129,12 +129,15 @@ export function activePalette(settings) {
   return preset && PALETTES.find(p => p.id === preset.id.replace(/-glass$/, ''));
 }
 
-export function withGlass(appearance, glass) {
+export const usesGlassSurfaces = settings => settings.glassSurfaces ?? (settings.wallpaperGlass === true);
+export const keepsOutlines = settings => settings.keepOutlines
+  ?? (usesGlassSurfaces(settings) || activePalette(settings)?.isNew === true);
+
+export function withGlass(appearance, glass, keepOutlines = appearance.keepOutlines) {
   // Preserve the original neutral glass palettes, including their outlines.
-  if (glass) {
-    const neutral = PALETTES.find(p => p.appearance === appearance && p.id.startsWith('ultra-'));
-    if (neutral) return THEME_SETS.find(p => p.id === neutral.id+'-glass').appearance;
-  }
-  return {...appearance, wallpaperGlass:glass, glassSurfaces:glass, clearBackgrounds:glass,
-    surfaceAlpha:glass ? (appearance.surfaceAlpha < 100 ? appearance.surfaceAlpha : 68) : 100};
+  const neutral = glass && PALETTES.find(p => p.appearance === appearance && p.id.startsWith('ultra-'));
+  const next = neutral ? THEME_SETS.find(p => p.id === neutral.id+'-glass').appearance
+    : {...appearance, wallpaperGlass:glass, glassSurfaces:glass, clearBackgrounds:glass,
+      surfaceAlpha:glass ? (appearance.surfaceAlpha < 100 ? appearance.surfaceAlpha : 68) : 100};
+  return typeof keepOutlines === 'boolean' ? {...next, keepOutlines} : next;
 }

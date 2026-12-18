@@ -2,8 +2,8 @@ import { html, raw, replaceContent } from '../core/dom.js';
 import { state, saveSettings } from '../state.js';
 import { account, setPublicProfile } from '../cloud/sync.js';
 import { locations, locationById, switchLocation } from '../domain/locations.js';
-import { PALETTES, withGlass, applyAppearance } from '../domain/appearance.js';
-import { applyTheme, usesGlassSurfaces } from './theme.js';
+import { PALETTES, withGlass, applyAppearance, usesGlassSurfaces } from '../domain/appearance.js';
+import { applyTheme } from './theme.js';
 import { openSheet, markBusy, confirmDialog } from './sheet.js';
 import { plateFields, readPlateFields } from './plate-picker.js';
 
@@ -124,7 +124,7 @@ function setupAppearance(sheet) {
   const palette = PALETTES.find(p=>p.id === sheet.elements.themeChoice.value);
   const glass = sheet.elements.glassLook.checked;
   if (!palette && glass === usesGlassSurfaces(state.settings)) return null;
-  return withGlass(palette?.appearance || state.settings, glass);
+  return withGlass(palette?.appearance || state.settings, glass, state.settings.keepOutlines);
 }
 
 export async function editPreferences(mode = 'setup') {

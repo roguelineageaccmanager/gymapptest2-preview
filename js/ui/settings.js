@@ -21,13 +21,13 @@ import {
   deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData, setPublicProfile, setScoreSharing, setShareWeight,
 } from '../cloud/sync.js';
 import { shareTheme } from '../cloud/themes.js';
-import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, activePalette, withGlass, cleanAppearance, cleanThemePresets } from '../domain/appearance.js';
+import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, activePalette, withGlass, cleanAppearance, cleanThemePresets, keepsOutlines, usesGlassSurfaces } from '../domain/appearance.js';
 import { MIN_NAV_OPACITY, navOpacity } from '../domain/settings.js';
 import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
 import { APP_VERSION } from '../version.js';
 import { PRESETS, sanitizeTheme, themeColors, inkFor, contrast } from '../domain/theme.js';
-import { applyTheme, buttonGlow, changeAppearance, currentTheme, fullVisualEffects, setVisualEffects, usesGlassSurfaces } from './theme.js';
+import { applyTheme, buttonGlow, changeAppearance, currentTheme, fullVisualEffects, setVisualEffects } from './theme.js';
 import { storeUpdateLink, previewBuilds, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
@@ -386,7 +386,7 @@ function appearanceCard() {
     ${customizeGroup('glass', 'Glass, outlines and stars', '', html`
       ${toggle(' data-glass-surfaces', 'Glass surfaces', usesGlassSurfaces(state.settings))}
       ${toggle(' data-wallpaper-toggle="clearBackgrounds"', 'Clear interface backgrounds', state.settings.clearBackgrounds)}
-      ${toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', state.settings.keepOutlines === true)}
+      ${toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', keepsOutlines(state.settings))}
       ${state.settings.clearBackgrounds ? toggle(' data-wallpaper-toggle="starBackground"', 'Animated stars', state.settings.starBackground === true)
         : html`<p class="hint customize-unlock">Turn on Clear interface backgrounds to use stars.</p>`}`)}
     ${customizeGroup('opacity', 'Opacity and glow', 'How much of the wallpaper shows through.', html`
@@ -848,7 +848,10 @@ export function initSettings() {
   });
   on(page, 'click', '[data-theme-set]', (_, button) => {
     const preset=THEME_SETS.find(p=>p.id===button.dataset.themeSet);
-    if(preset && currentPreset()!==preset) useTheme(withGlass(preset.appearance, usesGlassSurfaces(state.settings)),tr(preset.name+' applied.',preset.name+' aktiviert.'));
+    if (preset && currentPreset() !== preset) {
+      const { keepOutlines } = state.settings;
+      useTheme(withGlass(preset.appearance, usesGlassSurfaces(state.settings), keepOutlines), tr(preset.name+' applied.',preset.name+' aktiviert.'));
+    }
   });
   on(page, 'click', '[data-use-theme]', (e, button) => useTheme(cleanThemePresets(state.settings.themePresets).find(p => p.id === button.dataset.useTheme)?.appearance));
   on(page, 'click', '[data-save-theme]', async () => {

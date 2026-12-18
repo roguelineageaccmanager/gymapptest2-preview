@@ -1,5 +1,5 @@
 import { toast } from '../core/dom.js';
-import { withGlass, THEME_SETS, cleanAppearance, applyAppearance } from '../domain/appearance.js';
+import { withGlass, THEME_SETS, cleanAppearance, applyAppearance, keepsOutlines, usesGlassSurfaces } from '../domain/appearance.js';
 // Applies the chosen theme (Settings → Appearance) to the page.
 import { state, saveSettings } from '../state.js';
 import { listen, emit, previewDemoProfile, readPreviewEntryTheme, read, write } from '../core/store.js';
@@ -28,7 +28,6 @@ export function currentTheme(settings = activeAppearance()) {
   return { ...theme, shown: base, ...themeColors(theme, base) };
 }
 
-export const usesGlassSurfaces = settings => settings.glassSurfaces ?? (settings.wallpaperGlass === true);
 export const buttonGlow = settings => settings.outlineAlpha ?? (usesGlassSurfaces(settings) ? 32 : 0);
 
 export function applyTheme(appearance = activeAppearance()) {
@@ -44,10 +43,11 @@ export function applyTheme(appearance = activeAppearance()) {
   const root = document.documentElement;
   if (t.shown === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
   const glass = usesGlassSurfaces(settings);
+  const outlines = keepsOutlines(appearance);
   root.toggleAttribute('data-glass-surfaces', glass);
   root.toggleAttribute('data-clear-badges', settings.clearBadgeBackgrounds !== false);
   root.toggleAttribute('data-no-backgrounds', settings.clearBackgrounds === true);
-  root.toggleAttribute('data-keep-outlines', settings.keepOutlines === true);
+  root.toggleAttribute('data-keep-outlines', outlines);
   root.toggleAttribute('data-star-background', settings.clearBackgrounds === true && settings.starBackground === true);
   root.style.setProperty('--calendar-outline', (settings.calendarOutline ?? 65) + '%');
   root.toggleAttribute('data-wallpaper', settings.wallpaperGlass ?? glass);
@@ -94,7 +94,7 @@ export function applyTheme(appearance = activeAppearance()) {
   const border = validColor(settings.borderColor) ? settings.borderColor : '';
   root.style.setProperty('--glow-color', border || t.accent);
   root.style.setProperty('--glow-opacity', buttonGlow(settings) + '%');
-  if (settings.keepOutlines === true && border) {
+  if (outlines && border) {
     root.style.setProperty('--outline-color', border);
   } else {
     root.style.removeProperty('--outline-color');

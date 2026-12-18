@@ -41,7 +41,7 @@
     root.style.setProperty('--button-alpha', (Number.isInteger(alpha) && alpha >= 0 && alpha <= 100 ? alpha : 55) + '%');
     root.toggleAttribute('data-workout-docked', settings.workoutDock === 'docked' ||
       (!settings.workoutDock || settings.workoutDock === 'auto') && clear && !glass);
-    root.toggleAttribute('data-keep-outlines', settings.keepOutlines === true);
+    root.toggleAttribute('data-keep-outlines', settings.keepOutlines ?? glass);
     root.toggleAttribute('data-star-background', clear && settings.starBackground === true);
     try {
       root.toggleAttribute('data-full-visual-effects', JSON.parse(localStorage.getItem(prefix + 'gymFullVisualEffects') || 'false') === true);
@@ -67,7 +67,7 @@
     // loading text. The module theme applies derived contrast colors later.
     var savedColors = {
       bodyColor: ['--body-color'], surfaceColor: ['--surface'], textColor: ['--text'],
-      borderColor: ['--glow-color'], buttonTextColor: ['--button-text'],
+      borderColor: ['--glow-color', '--outline-color'], buttonTextColor: ['--button-text'],
       updateColor: ['--update-bg'], buttonColor: ['--control-bg'], selectedColor: ['--selected-bg'],
       selectedTextColor: ['--selected-ink'], inputColor: ['--field-bg'], badgeColor: ['--badge-bg'], streakColor: ['--streak-bg'], navColor: ['--nav-selected-bg'], navTextColor: ['--nav-selected-ink']
     };

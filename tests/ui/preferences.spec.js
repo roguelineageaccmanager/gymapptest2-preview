@@ -322,8 +322,11 @@ test('search locates presets without applying them, and glass works on a small p
   await expect(page.locator('.theme-grid')).toHaveCount(1);
   await expect(page.locator('[data-theme-set]')).toHaveCount(26);
   const glass=page.locator('[data-glass-look]');
-  await glass.check();
+  const root=page.locator('html');
   await page.locator('[data-theme-set=volt]').click();
+  await expect(glass).not.toBeChecked();
+  await expect(root).toHaveAttribute('data-keep-outlines','');
+  await glass.check();
   await expect(glass).toBeChecked();
   await skyline.click();
   await expect(skyline).toHaveAttribute('aria-pressed','true');
@@ -331,9 +334,12 @@ test('search locates presets without applying them, and glass works on a small p
   await expect(page.locator('html')).toHaveAttribute('data-glass-surfaces','');
   const outlines = page.locator('[data-wallpaper-toggle=keepOutlines]');
   await page.locator('[data-customize-tab=background]').click();
-  await expect(outlines).toBeVisible();
+  await expect(outlines).toBeChecked();
   await outlines.uncheck();
   await page.locator('[data-customize-tab=theme]').click();
+  await page.locator('[data-theme-set=ultra-white]').click();
+  await expect(root).not.toHaveAttribute('data-keep-outlines','');
+  await skyline.click();
   await expect(skyline).toHaveAttribute('aria-pressed','true');
   await expect(skyline).not.toHaveCSS('box-shadow','none');
   await glass.uncheck();
@@ -342,6 +348,7 @@ test('search locates presets without applying them, and glass works on a small p
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
   await expect(page.locator('html')).not.toHaveAttribute('data-keep-outlines','');
   await page.reload();
+  await expect(root).not.toHaveAttribute('data-keep-outlines','');
   await page.locator('#page-today [data-open-settings]').click();
   await page.locator('[data-settings-section=appearance]').click();
   await expect(skyline).toHaveAttribute('aria-pressed','true');
