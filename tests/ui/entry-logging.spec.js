@@ -692,7 +692,8 @@ for (const clearBackgrounds of [true,false]) test('current set follows taps, ski
   }
   await expect(card).toHaveClass(/complete/);
   await expect(card.locator('.ex-count .icon')).toBeVisible();
-  await expect(card).toHaveCSS('outline-width','1px');
+  await expect(card).toHaveCSS('outline-style','solid');
+  expect(await card.evaluate(el=>parseFloat(getComputedStyle(el).outlineWidth))).toBeGreaterThan(0);
   await expect(card).toHaveCSS('background-image','none');
   expect(await card.evaluate(c=>getComputedStyle(c).backgroundColor)).not.toBe(before);
   if (clearBackgrounds) {

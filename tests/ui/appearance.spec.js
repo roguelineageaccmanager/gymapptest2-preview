@@ -181,7 +181,7 @@ test('saved workout tiles and the current-day highlight stay visible in Ultra Wh
 test('Glass look defaults to a visible button glow and keeps a saved 0% glow', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
   await page.getByRole('button',{name:'Try a demo account'}).click();
-  await page.locator('[data-create-demo="lab"]').click();
+  await page.locator('[data-create-demo="lab"]').press('Enter');
   const root = page.locator('html');
   await expect(root).toHaveCSS('--glow-opacity','0%');
   await page.locator('#page-today [data-open-settings]').click();
