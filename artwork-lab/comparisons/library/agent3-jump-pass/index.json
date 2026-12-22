@@ -1,0 +1,294 @@
+{
+  "family": "agent3-jump-pass",
+  "records": [
+    {
+      "id": "chest push (multiple response)",
+      "variant": "chest-push-multiple-response",
+      "base": "exports/library/agent3-jump-pass/chest-push-multiple-response",
+      "view": {
+        "yaw": 69,
+        "elevation": 13,
+        "pad": 1.085
+      },
+      "framing": [
+        369.92213475405305,
+        -830.6540996158129,
+        2402.7952910356566
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-multiple-response-start.webp",
+          "px": 480,
+          "sha256": "687806b90ffb5606504532704c568c919b2763daa27d2c0f4d0b48f7396e25fc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-multiple-response-finish.webp",
+          "px": 480,
+          "sha256": "945072baacce744b4fa9be5237410c7dc75f59f40d963dc520f5f95b4e4f1d90",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-multiple-response-thumb.webp",
+          "px": 160,
+          "sha256": "faa92e2e067c01366bb0a2f34906d9a538bc4b864cb5edc61bef06229ff5c88f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "chest push (single response)",
+      "variant": "chest-push-single-response",
+      "base": "exports/library/agent3-jump-pass/chest-push-single-response",
+      "view": {
+        "yaw": 123,
+        "elevation": 13,
+        "pad": 1.085
+      },
+      "framing": [
+        297.17252474871674,
+        -592.0631556210274,
+        2212.7598173439587
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-single-response-start.webp",
+          "px": 480,
+          "sha256": "61b092b5e5132e360f9f15cbbbde0e338b9760ffc4b5fc33a73acb0f57b13357",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-single-response-finish.webp",
+          "px": 480,
+          "sha256": "a71dc586a12e7bf0b1ea2699822b1390a83fd1db24ef21fa7d608fcea243806c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-single-response-thumb.webp",
+          "px": 160,
+          "sha256": "663b3ed21b9223761983b4e3932c10810299f5c7f04ac8e957a4975b381261c2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "chest push from 3 point stance",
+      "variant": "chest-push-from-3-point-stance",
+      "base": "exports/library/agent3-jump-pass/chest-push-from-3-point-stance",
+      "view": {
+        "yaw": 118,
+        "elevation": 12,
+        "pad": 1.085
+      },
+      "framing": [
+        830.3870316148773,
+        -743.3386357102088,
+        2284.0877362988917
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-from-3-point-stance-start.webp",
+          "px": 480,
+          "sha256": "df67a046ff47e2b6313f63fe2e929d53f0be1e089405687680361b4d925e3d8a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-from-3-point-stance-finish.webp",
+          "px": 480,
+          "sha256": "02d9ad8f182f643474fbf30d338dd66f67758225207f1b5ad3628d2e95e1f735",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-from-3-point-stance-thumb.webp",
+          "px": 160,
+          "sha256": "b2fdee3f3ae953eb377127b27168e6b7aa5686dd88021dc48b50ed7ca2f03d69",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "chest push with run release",
+      "variant": "chest-push-with-run-release",
+      "base": "exports/library/agent3-jump-pass/chest-push-with-run-release",
+      "view": {
+        "yaw": 113,
+        "elevation": 11,
+        "pad": 1.085
+      },
+      "framing": [
+        845.7780990320841,
+        -767.7397327142102,
+        2411.5749157848895
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-with-run-release-start.webp",
+          "px": 480,
+          "sha256": "df9f65fa538f712fad80bbca155adf6e71e0612e5ca8912ca2c7d2f348ead3e8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-with-run-release-finish.webp",
+          "px": 480,
+          "sha256": "53dac8f2eafcd65c8c6760b603054817f505bc469e6f370bd8260d992dde7596",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/chest-push-with-run-release-thumb.webp",
+          "px": 160,
+          "sha256": "c0ebd23291d3a642d5db2a4bbe6bd2df04aff9cb14408791e054b57fbef321ad",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "medicine ball chest pass",
+      "variant": "medicine-ball-chest-pass",
+      "base": "exports/library/agent3-jump-pass/medicine-ball-chest-pass",
+      "view": {
+        "yaw": 127,
+        "elevation": 10,
+        "pad": 1.085
+      },
+      "framing": [
+        458.54495591789566,
+        -842.8069651366907,
+        1975.3863487332717
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-pass/medicine-ball-chest-pass-start.webp",
+          "px": 480,
+          "sha256": "b36cf84b3c4c3fc1472411a6368fc19fb940cb22ba5deada97cb779f7a83b9ee",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/medicine-ball-chest-pass-finish.webp",
+          "px": 480,
+          "sha256": "fb33de39639935c3f4e6722bfb20a3b5d7c321e5c1db421ead38e2f4034809f9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/medicine-ball-chest-pass-thumb.webp",
+          "px": 160,
+          "sha256": "2e52b3db4718e4e8fafabf67864f5276de129f9c30029f502696877e9242f31f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "medicine ball clean",
+      "variant": "medicine-ball-clean",
+      "base": "exports/library/agent3-jump-pass/medicine-ball-clean",
+      "view": {
+        "yaw": 124,
+        "elevation": 14,
+        "pad": 1.085
+      },
+      "framing": [
+        104.09707895111364,
+        -827.2447650315323,
+        1982.7635018075885
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-pass/medicine-ball-clean-start.webp",
+          "px": 480,
+          "sha256": "b13e0e7785e60015f534813384f65f0ca9dbe73ff0fd179a1e2172eea1e8e383",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/medicine-ball-clean-finish.webp",
+          "px": 480,
+          "sha256": "3e00b4d3003c687c4018e9cf750b405caab2ca6ea1566033fbbbc77b1d39a383",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/medicine-ball-clean-thumb.webp",
+          "px": 160,
+          "sha256": "e273eeb753685ea5ad81ad69d75a8cee102793bb03b1d6ac03e0b3b03967642c",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "return push from stance",
+      "variant": "return-push-from-stance",
+      "base": "exports/library/agent3-jump-pass/return-push-from-stance",
+      "view": {
+        "yaw": 118,
+        "elevation": 10,
+        "pad": 1.085
+      },
+      "framing": [
+        446.9255339618785,
+        -859.1343250588362,
+        1978.078651717336
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-pass/return-push-from-stance-start.webp",
+          "px": 480,
+          "sha256": "f6e6663555c770b8b6e0e1fad5da9f5b33a6c4b6f43767d10d822caf7b7143d7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/return-push-from-stance-finish.webp",
+          "px": 480,
+          "sha256": "21a143f7c11163d23ce9c7a6f2f9d0eb075709196cb7c598e348face0c979938",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/return-push-from-stance-thumb.webp",
+          "px": 160,
+          "sha256": "d30f7654220f91101e293c0da19aae92e6a415cf7e36412f5f51cadb3c323b00",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "wall ball shot",
+      "variant": "wall-ball-shot",
+      "base": "exports/library/agent3-jump-pass/wall-ball-shot",
+      "view": {
+        "yaw": 73,
+        "elevation": 8,
+        "pad": 1.085
+      },
+      "framing": [
+        361.22722965689013,
+        -1442.5922915608046,
+        3205.6161653971762
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-pass/wall-ball-shot-start.webp",
+          "px": 480,
+          "sha256": "a418d4c97c57d731ed038dc867068128e6143eee0dde62ea41c68c4579be35d4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/wall-ball-shot-finish.webp",
+          "px": 480,
+          "sha256": "af6e91e15ab7addc42604fff317af3911484588da0ab2e34fbf35ec7deab5f1e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-pass/wall-ball-shot-thumb.webp",
+          "px": 160,
+          "sha256": "172348eb28b0652768a2bb053b10842cfeb87f0e98789f01ab9db95227f0b8d2",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

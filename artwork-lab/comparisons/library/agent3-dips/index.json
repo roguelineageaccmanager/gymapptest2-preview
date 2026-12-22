@@ -1,0 +1,146 @@
+{
+  "family": "agent3-dips",
+  "records": [
+    {
+      "id": "dips",
+      "variant": "dips",
+      "base": "exports/library/agent3-dips/dips",
+      "view": {
+        "yaw": 126,
+        "elevation": 13
+      },
+      "framing": [
+        -312.2673807248716,
+        -1057.421255239366,
+        2460.3940919375723
+      ],
+      "maxBend": 25.054872629044223,
+      "files": [
+        {
+          "asset": "exports/library/agent3-dips/dips-start.webp",
+          "px": 480,
+          "sha256": "68187eca590fba34ac407004e9054ea7835be4a86389fca66a886a78d2678baa",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-dips/dips-finish.webp",
+          "px": 480,
+          "sha256": "603abb5ac09b0fac5f6b4eba1c280752b5e001505863d7df62bdf172937d406b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-dips/dips-thumb.webp",
+          "px": 160,
+          "sha256": "a34a0fa50a7d7601bca60b6d2cb9f02ef2594effd8a81a7345bbaf9042e4ba8d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "triceps dip",
+      "variant": "triceps-dip",
+      "base": "exports/library/agent3-dips/triceps-dip",
+      "view": {
+        "yaw": 118,
+        "elevation": 12
+      },
+      "framing": [
+        -321.9379027992001,
+        -1065.079606793896,
+        2467.4363588546835
+      ],
+      "maxBend": 15.52152106565962,
+      "files": [
+        {
+          "asset": "exports/library/agent3-dips/triceps-dip-start.webp",
+          "px": 480,
+          "sha256": "fd856f36c50e27bd12fb6220b536b9fe73d33b03de4bcb2ea0aa1b711ebcb582",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-dips/triceps-dip-finish.webp",
+          "px": 480,
+          "sha256": "4202edc3b0b0cee39b0e06bffd3d6ecd2fe019195f6e9354fc5caf7342725c26",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-dips/triceps-dip-thumb.webp",
+          "px": 160,
+          "sha256": "8e1181f34c1ee29c0497f29a3eb7c4044d3235589c311d175c0c40f64cabb381",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "parallel bar dip",
+      "variant": "parallel-bar-dip",
+      "base": "exports/library/agent3-dips/parallel-bar-dip",
+      "view": {
+        "yaw": -139,
+        "elevation": 15
+      },
+      "framing": [
+        286.7773953397603,
+        -1042.9517723629626,
+        2441.2363907802633
+      ],
+      "maxBend": 17.996589886198752,
+      "files": [
+        {
+          "asset": "exports/library/agent3-dips/parallel-bar-dip-start.webp",
+          "px": 480,
+          "sha256": "eab868d41e0b439596401b9fa8031eea1ee413fe0dfcd0107bbe1b35ba55146b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-dips/parallel-bar-dip-finish.webp",
+          "px": 480,
+          "sha256": "07bd6c89109dc5dc73276b659bf2765b4dd8c2c0200b9e09ead5f14e2d403e48",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-dips/parallel-bar-dip-thumb.webp",
+          "px": 160,
+          "sha256": "e2a8adc5229745defa46189d2549be7b80f4936d9f8ecf7ee6470bcfe10cf8d0",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "weighted dip",
+      "variant": "weighted-dip",
+      "base": "exports/library/agent3-dips/weighted-dip",
+      "view": {
+        "yaw": 137,
+        "elevation": 13
+      },
+      "framing": [
+        -290.06672560011094,
+        -1058.1618708025132,
+        2453.1613601983363
+      ],
+      "maxBend": 18.112511572007307,
+      "files": [
+        {
+          "asset": "exports/library/agent3-dips/weighted-dip-start.webp",
+          "px": 480,
+          "sha256": "5d74b20169008486d84040146c5cadc5d78cd0c0459d3a7706fa046418e9edab",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-dips/weighted-dip-finish.webp",
+          "px": 480,
+          "sha256": "88c82127b9effb95148d11278a703333477d73778a837f6afe58d50dec048e33",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-dips/weighted-dip-thumb.webp",
+          "px": 160,
+          "sha256": "6c68ff2a723fbab644568db541191a7a59770746dc36f00b24e74cdf4aa2421d",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

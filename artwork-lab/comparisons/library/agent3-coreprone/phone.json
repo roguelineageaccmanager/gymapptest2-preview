@@ -1,0 +1,1323 @@
+{
+  "family": "agent3-coreprone",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "browser": "159.0.8154.112",
+  "deviceScaleFactor": 2,
+  "height": 780,
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    430
+  ],
+  "themes": [
+    {
+      "name": "Light",
+      "preset": "ultra-white",
+      "capture": 320
+    },
+    {
+      "name": "Dark",
+      "preset": "graphite",
+      "capture": 375
+    },
+    {
+      "name": "Glass",
+      "preset": "ultra-white-glass",
+      "capture": 430
+    }
+  ],
+  "method": "Isolated local exercise guide. The proof strip below the unchanged pose pair uses the app list thumbnail cutout at 48 CSS pixels. One capture per theme per record.",
+  "records": [
+    {
+      "id": "superman",
+      "name": "Superman",
+      "shipped": [
+        "assets/guide/figures/superman-1.webp",
+        "assets/guide/figures/superman-2.webp",
+        "assets/guide/figures/superman-t.webp"
+      ],
+      "sha256": [
+        "b498227f9b3e398d3411b946f269c6b8280bba3fecf0eb736c3a65492b329de6",
+        "18cef8edfa41c8bb646c105eb54f96fb70d943f249b2e4e6ef969e92b0549aab",
+        "e6aa15b3901b3e6c01f64cf50dfc66129d4c2622c7f6bd9fa388c509ce537ded"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "lower back curl",
+      "name": "Lower Back Curl",
+      "shipped": [
+        "assets/guide/figures/lower-back-curl-1.webp",
+        "assets/guide/figures/lower-back-curl-2.webp",
+        "assets/guide/figures/lower-back-curl-t.webp"
+      ],
+      "sha256": [
+        "9fd2265af8afe4f14f80d7f9b1061e8584013e588364a09bec066b0450f48f8a",
+        "f06e93f4cedb549def7bcf965850bc2cee8197a294ebc3c149f3222f28b1747a",
+        "572aaf18766c45a799aeaa416cd636ec1c609474c291669cde7b2759405e6d3a"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "iron crosses (stretch)",
+      "name": "Iron Crosses (stretch)",
+      "shipped": [
+        "assets/guide/figures/iron-crosses-stretch-1.webp",
+        "assets/guide/figures/iron-crosses-stretch-2.webp",
+        "assets/guide/figures/iron-crosses-stretch-t.webp"
+      ],
+      "sha256": [
+        "963ae41a5b24ea620a923498dcd4d62c544d44ae7ca85d7f32d8fad071a40968",
+        "de649510de9a514de6252bbe10db6e7764d698cb449ecec4531675d5c7da926f",
+        "b2cfb1cad94d326676f85586e8b6bd991e917f6e93886cefad83c9d730c2b372"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "one half locust",
+      "name": "One Half Locust",
+      "shipped": [
+        "assets/guide/figures/one-half-locust-setup.webp",
+        "assets/guide/figures/one-half-locust-1.webp",
+        "assets/guide/figures/one-half-locust-t.webp"
+      ],
+      "sha256": [
+        "81643b46739d9f2a966567f6341e5eea9e4063dcc26269331420559904d608bb",
+        "c47f59a23df8be0f7335f2e27cd64288d20480e288bedffe188b0034a7db3d50",
+        "0c7c1787c1784b620c9a7dfa6651161a5bb33d4417b0520e5b5e6516152e017e"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "lying prone quadriceps",
+      "name": "Lying Prone Quadriceps",
+      "shipped": [
+        "assets/guide/figures/lying-prone-quadriceps-setup.webp",
+        "assets/guide/figures/lying-prone-quadriceps-1.webp",
+        "assets/guide/figures/lying-prone-quadriceps-t.webp"
+      ],
+      "sha256": [
+        "466e4eac918e8f87cf937ce36adc6baed41e56e20d9e4ec14d72bc70973587a9",
+        "9fb7ef901ed59080a7a8593c0ab9a245439df6dfa41d776fce1277c6034ece35",
+        "251483242138f5e658f98963dbe44411dbbe4f8c64d42998da817d0639587b72"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "isometric wipers",
+      "name": "Isometric Wipers",
+      "shipped": [
+        "assets/guide/figures/isometric-wipers-1.webp",
+        "assets/guide/figures/isometric-wipers-2.webp",
+        "assets/guide/figures/isometric-wipers-t.webp"
+      ],
+      "sha256": [
+        "2f600b8dcdd9fa37a81f21e16525de89073015ee64afdb7acc5ec478a019f7b5",
+        "105c82a34d3e5f6de31ec94463a3c74d8b939b7f88bd4fefbc2be886289e6541",
+        "a1f7060ce7d569efef5a7b981c1a611f85fc109be6f4242c16062071f4c3cabd"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "sheets": [
+    "phones-01.png"
+  ]
+}

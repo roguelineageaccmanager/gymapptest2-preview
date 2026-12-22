@@ -1,0 +1,27 @@
+{
+  "family": "agent3-coretucks",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "source": "library/agent3-coretucks.mjs",
+  "sourceHash": "80964a00cd3e8e716fd6d8eaa943e8c8b8d6d02f95fbfddfd5971de7aa5c1c39",
+  "checked": true,
+  "ids": [
+    "russian twist"
+  ],
+  "scope": "Selected exercises only",
+  "samplesPerId": 17,
+  "testedStates": 18,
+  "review": "Reviewed full pairs, travel, 48 px and Light, Dark and Glass phone proofs.",
+  "details": [
+    {
+      "id": "russian twist",
+      "status": "inspected",
+      "note": null,
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-coretucks/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-05.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-coretucks/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-05-phones.png"
+    }
+  ],
+  "resume": "Completed. Recheck with agent3-check.mjs after restoring this package on the pinned lab."
+}

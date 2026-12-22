@@ -1,0 +1,111 @@
+{
+  "family": "agent3-pilot",
+  "records": [
+    {
+      "id": "glute bridge",
+      "variant": "glute-bridge",
+      "base": "exports/library/agent3-pilot/glute-bridge",
+      "view": {
+        "yaw": 114,
+        "elevation": 16
+      },
+      "framing": [
+        -150.73500051102917,
+        -185.84768626298467,
+        1940.7131810679896
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-pilot/glute-bridge-start.webp",
+          "px": 480,
+          "sha256": "45e21c261a3d103c9d6e50602f5869f0fd612e1a9a0d7f2e25615f60224bfba1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pilot/glute-bridge-finish.webp",
+          "px": 480,
+          "sha256": "5a9c560f188401dc825ed0f9790117e2fe73f27c7acc24d09ad32fdc88dc6724",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pilot/glute-bridge-thumb.webp",
+          "px": 160,
+          "sha256": "15e09b86c6c445d863f6a1a58e94a3dac4a7c38fca5ff26bdab35f2db7eb82c3",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hanging knee raise",
+      "variant": "hanging-knee-raise",
+      "base": "exports/library/agent3-pilot/hanging-knee-raise",
+      "view": {
+        "yaw": 144,
+        "elevation": 6
+      },
+      "framing": [
+        77.5876533026065,
+        -1155.8001327905565,
+        2739.29789805355
+      ],
+      "maxBend": 6.392103865016786,
+      "files": [
+        {
+          "asset": "exports/library/agent3-pilot/hanging-knee-raise-start.webp",
+          "px": 480,
+          "sha256": "f3357f6e88f25f33f5a73afc9fb3bf8fe6dc85c47847091877c55ce9941f254e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pilot/hanging-knee-raise-finish.webp",
+          "px": 480,
+          "sha256": "2f1dddc2876300b0dd22e49ed207e3b8e4643f6cabe8a517de30ab69a23b5977",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pilot/hanging-knee-raise-thumb.webp",
+          "px": 160,
+          "sha256": "be16a8aef9d7f41b0cda2f17350218e118a1b0f2c616581b621cfd23d1a6ba7f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "lateral raise with bands",
+      "variant": "lateral-raise-with-bands",
+      "base": "exports/library/agent3-pilot/lateral-raise-with-bands",
+      "view": {
+        "yaw": 163,
+        "elevation": 9
+      },
+      "framing": [
+        45.00282739542837,
+        -877.3537849780333,
+        1986.2751891145747
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-pilot/lateral-raise-with-bands-start.webp",
+          "px": 480,
+          "sha256": "11ce81c7c6a59ddf6bc7f16c4d7488693c05ace5307496bf2e6274bc743f0a92",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pilot/lateral-raise-with-bands-finish.webp",
+          "px": 480,
+          "sha256": "93a0896f9c12ef95ae124aeeac49c377114dbb4eb0ae65d2ff291d97219f8b64",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pilot/lateral-raise-with-bands-thumb.webp",
+          "px": 160,
+          "sha256": "fcd4b51af7823ab8b35189e3f65e538d281e8ab65d12b6582ae8a1d59b860af8",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

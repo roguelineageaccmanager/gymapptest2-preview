@@ -1,0 +1,632 @@
+{
+  "family": "agent3-pg05",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "records": [
+    {
+      "id": "45 degree back extension",
+      "motion": {
+        "id": "45 degree back extension",
+        "framing": [
+          535.30913,
+          -754.93966,
+          1831.39635
+        ],
+        "samples": 17,
+        "smallestMargin": 10.72519,
+        "maxFlex": {
+          "elbow": 113.94433,
+          "knee": 10.40329,
+          "wrist": 0
+        },
+        "contacts": [
+          {
+            "t": 0,
+            "lean": 104,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.0625,
+            "lean": 100.3125,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.125,
+            "lean": 96.625,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.1875,
+            "lean": 92.9375,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.25,
+            "lean": 89.25,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.3125,
+            "lean": 85.5625,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.375,
+            "lean": 81.875,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.4375,
+            "lean": 78.1875,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.5,
+            "lean": 74.5,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.5625,
+            "lean": 70.8125,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.625,
+            "lean": 67.125,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.6875,
+            "lean": 63.4375,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.75,
+            "lean": 59.75,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.8125,
+            "lean": 56.0625,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.875,
+            "lean": 52.375,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 0.9375,
+            "lean": 48.6875,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          },
+          {
+            "t": 1,
+            "lean": 45,
+            "rollerGap": -1.75305,
+            "padGap": -2.10744,
+            "hip": [
+              0,
+              665.38748,
+              887.38748
+            ],
+            "plates": [
+              [
+                -121,
+                0,
+                222
+              ],
+              [
+                121,
+                0,
+                222
+              ]
+            ]
+          }
+        ]
+      },
+      "phone": {
+        "id": "45 degree back extension",
+        "name": "45-Degree Back Extension",
+        "shipped": [
+          "assets/guide/figures/back-extension-1.webp",
+          "assets/guide/figures/back-extension-2.webp",
+          "assets/guide/figures/back-extension-t.webp"
+        ],
+        "sha256": [
+          "ccf37e2c464d74d9e9a801d9cdc05e88653524ff6d8ee950eebd459072b855bb",
+          "54bcda3d79a7ff2142ed23e338baca5ee1924a8b24fe6e148d88e837d618cb05",
+          "a7989d2609de7bdc4303106f9fe89fdea4f63b3d40561ab4a2c7bc2fedd38471"
+        ],
+        "states": [
+          {
+            "width": 320,
+            "theme": "Light",
+            "pose": [
+              128.203125,
+              128.203125
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 360,
+            "theme": "Light",
+            "pose": [
+              146.609375,
+              146.609375
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 375,
+            "theme": "Light",
+            "pose": [
+              153.5,
+              153.5
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "theme": "Light",
+            "pose": [
+              160.40625,
+              160.40625
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 412,
+            "theme": "Light",
+            "pose": [
+              170.53125,
+              170.53125
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 430,
+            "theme": "Light",
+            "pose": [
+              178.8125,
+              178.8125
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 320,
+            "theme": "Dark",
+            "pose": [
+              128.203125,
+              128.203125
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 360,
+            "theme": "Dark",
+            "pose": [
+              146.609375,
+              146.609375
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 375,
+            "theme": "Dark",
+            "pose": [
+              153.5,
+              153.5
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "theme": "Dark",
+            "pose": [
+              160.40625,
+              160.40625
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 412,
+            "theme": "Dark",
+            "pose": [
+              170.53125,
+              170.53125
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 430,
+            "theme": "Dark",
+            "pose": [
+              178.8125,
+              178.8125
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 320,
+            "theme": "Glass",
+            "pose": [
+              128.203125,
+              128.203125
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 360,
+            "theme": "Glass",
+            "pose": [
+              146.609375,
+              146.609375
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 375,
+            "theme": "Glass",
+            "pose": [
+              153.5,
+              153.5
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "theme": "Glass",
+            "pose": [
+              160.40625,
+              160.40625
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 412,
+            "theme": "Glass",
+            "pose": [
+              170.53125,
+              170.53125
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          },
+          {
+            "width": 430,
+            "theme": "Glass",
+            "pose": [
+              178.8125,
+              178.8125
+            ],
+            "thumb": 48,
+            "contained": true,
+            "overflow": false
+          }
+        ]
+      }
+    }
+  ]
+}

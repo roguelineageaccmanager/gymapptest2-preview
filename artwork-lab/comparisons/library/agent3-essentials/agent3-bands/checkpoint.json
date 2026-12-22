@@ -1,0 +1,37 @@
+{
+  "family": "agent3-bands",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "source": "library/agent3-bands.mjs",
+  "sourceHash": "a29a7b11f6bbba0843fbeae73ee21076e9e8ce4f79c38e7ab81e10c36fe10608",
+  "checked": true,
+  "ids": [
+    "band pull apart",
+    "banded lateral walk"
+  ],
+  "scope": "Selected exercises only",
+  "samplesPerId": 17,
+  "testedStates": 36,
+  "review": "Reviewed full pairs, travel, 48 px and Light, Dark and Glass phone proofs.",
+  "details": [
+    {
+      "id": "band pull apart",
+      "status": "inspected",
+      "note": null,
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-bands/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-07.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-bands/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-07-phones.png"
+    },
+    {
+      "id": "banded lateral walk",
+      "status": "inspected",
+      "note": null,
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-bands/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-06.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-bands/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-06-phones.png"
+    }
+  ],
+  "resume": "Completed. Recheck with agent3-check.mjs after restoring this package on the pinned lab."
+}

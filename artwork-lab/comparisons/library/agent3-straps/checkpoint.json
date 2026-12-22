@@ -1,0 +1,28 @@
+{
+  "family": "agent3-straps",
+  "source": "library/agent3-straps.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "inverted row",
+    "suspension inverted row",
+    "suspension row",
+    "trx row",
+    "suspended push up",
+    "suspended fallout",
+    "suspended reverse crunch",
+    "suspended split squat",
+    "ring dip"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "phone": "phone.json",
+  "testedStates": 162,
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "review": "Inspected both poses at 480 px, five motion views, 48 px thumbnails and tinted phone proof sheets. Candidate for Agent 1 review.",
+  "findings": "PG10 frame and fixed bar. Strap lengths and ring suspension spans remain constant through 17 poses per ID. The rear sling on the split squat is clear of the posts in the final framing. One hand partly overlaps a post in the suspended fallout. Use larger images to inspect the loops.",
+  "refs": [
+    "https://www.technogym.com/en-IE/product/olympic-half-rack_PG10.html"
+  ],
+  "resume": "Keep these IDs out of new batches. Run the assignment guard, geometry check, family build, motion and phone scripts in order after changes. Reinspect all images."
+}

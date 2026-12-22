@@ -1,0 +1,15 @@
+{
+  "node": "v24.22.1",
+  "framing": [
+    13.12932535429502,
+    13.630745386463218,
+    2642.267762755482
+  ],
+  "original": "a08577be8de6bf7ee4499a51a9c67f6672ed37f09b8afcb2422066713a390934",
+  "reproduction": "a08577be8de6bf7ee4499a51a9c67f6672ed37f09b8afcb2422066713a390934",
+  "sheet": "f1b4b06598ae1b72ede1646a0aa523a77ee84c74209e98d3d1cbc5772550dad7",
+  "rgb": "f1b4b06598ae1b72ede1646a0aa523a77ee84c74209e98d3d1cbc5772550dad7",
+  "unequalChannels": 0,
+  "maxError": 0,
+  "region": "320 x 460 at 15,60 in contact.png aligned with 0,20 on composited reproduction. Excludes type and overlapping neighbour."
+}

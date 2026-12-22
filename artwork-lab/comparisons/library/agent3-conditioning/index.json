@@ -1,0 +1,78 @@
+{
+  "family": "agent3-conditioning",
+  "records": [
+    {
+      "id": "burpee",
+      "variant": "burpee",
+      "base": "exports/library/agent3-conditioning/burpee",
+      "view": {
+        "yaw": 119,
+        "elevation": 11,
+        "pad": 1.085
+      },
+      "framing": [
+        738.4042326370211,
+        -1099.3804143945263,
+        2814.858491250771
+      ],
+      "maxBend": 11.864353754173324,
+      "files": [
+        {
+          "asset": "exports/library/agent3-conditioning/burpee-start.webp",
+          "px": 480,
+          "sha256": "7aba37ecf4d6278de1ced44e5978036ef201122699bbceac426dc3e3d2fd0a2e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-conditioning/burpee-finish.webp",
+          "px": 480,
+          "sha256": "8ede586880882b1b2b187e60a35122d18503e583375ea5840b8a6fb33e786763",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-conditioning/burpee-thumb.webp",
+          "px": 160,
+          "sha256": "649472a0cb241903542ce34deade45c1634b596bd6659eeaef9c643c1f6d3020",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "jump rope",
+      "variant": "jump-rope",
+      "base": "exports/library/agent3-conditioning/jump-rope",
+      "view": {
+        "yaw": 162,
+        "elevation": 9,
+        "pad": 1.11
+      },
+      "framing": [
+        60.924325973671614,
+        -988.652571487071,
+        2274.838121071492
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent3-conditioning/jump-rope-start.webp",
+          "px": 480,
+          "sha256": "dc060a65d9f95e684cf941aec7e41e17d761928511d16c1ee4cdeff8f2b604eb",
+          "border": 38
+        },
+        {
+          "asset": "exports/library/agent3-conditioning/jump-rope-finish.webp",
+          "px": 480,
+          "sha256": "ce6296e2c5b01288e3a3b9e4446884f46634d138e26dd94c0765d91112fc4ab1",
+          "border": 20
+        },
+        {
+          "asset": "exports/library/agent3-conditioning/jump-rope-thumb.webp",
+          "px": 160,
+          "sha256": "68d87cb9be0029a1c1edb0741a9a357f5467e6a9db85db1e3872ceaddbdb8574",
+          "border": 11
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

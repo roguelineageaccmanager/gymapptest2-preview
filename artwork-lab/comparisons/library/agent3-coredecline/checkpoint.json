@@ -1,0 +1,26 @@
+{
+  "family": "agent3-coredecline",
+  "source": "library/agent3-coredecline.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "decline crunch",
+    "decline oblique crunch",
+    "decline sit up",
+    "weighted sit ups with bands",
+    "decline reverse crunch"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "phone": "phone.json",
+  "testedStates": 90,
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "review": "Inspected both poses at 480 px, 48 px thumbnails and tinted phone proof sheets. Candidate for Agent 1 review.",
+  "findings": "Technogym PG03 inspired the curved dual posts, twin padded roller shafts, center assist grip, handles below the rollers, split pad, plate storage and angled support. The catalog -20° setting is used. Hardware size and location fit the rig. The oblique crunch shows trunk rotation, without literal elbow to knee contact. Arms partly obscure the head in some projections. The band starts on both rear base ends and the far line partly disappears behind the bench in projection.",
+  "refs": [
+    "https://www.technogym.com/en-GB/product/adjustable-declineab-crunch_PG03.html",
+    "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwfcb68313/product/PG03-NBV000/PG03_purestrength_adjustabledeclineabcrunch_related_01_5.jpg",
+    "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=A74BAA8B-1898-438E-B300-65D581389EB9#page=75"
+  ],
+  "resume": "Keep these IDs out of new batches. Run the assignment guard, geometry check, family build, motion and phone scripts in order after changes. Reinspect all images."
+}
