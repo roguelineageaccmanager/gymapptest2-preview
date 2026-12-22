@@ -360,7 +360,7 @@ warm-ups, drafts and saved history keep their units; old rep logs stay as reps.
 Timed sets have separate duration records and do not add strength LP or lifting
 volume. See [timed-set compatibility](docs/TIMED_SETS.md).
 
-LP follows the saved equipment/side version and keeps attachment best sets separate. See [reference sources and limits](docs/RANK_CALIBRATION.md); FreeExerciseDB supplies no LP values.
+LP tracks each exercise, side mode, attachment and grip separately. In Stats, use the rank calculator to compare setups at the same load and reps. For bilateral plate-loaded rows, enter the total on both sides. See [how LP is calculated](docs/RANK_CALIBRATION.md) and [the setup-by-setup audit](docs/RANK_SETUPS.csv).
 
 Plan’s exercise library uses paired Muscle/Equipment filters, searchable movement cards and a reset action. New custom-exercise creation is removed; previously saved custom exercises and history remain usable.
 

@@ -923,6 +923,43 @@ test('two-arm pulldown keeps its selected bar and hides grip for fixed handles',
   await expect(page.locator('#session [data-exercise-guide] img').first()).toHaveAttribute('src', /pulldown-one--handle-t\.webp/);
 });
 
+test('one-arm row handles can be recorded in the session and matched to the saved LP benchmark', async ({page}) => {
+  await enter(page);
+  await page.evaluate(async () => {
+    const {state,savePlan,saveSettings} = await import('/js/state.js');
+    state.workouts.Push = [{name:'Single-Arm Plate-Loaded Row',cat:'back',unilateral:true,sides:'both',sets:4,target:'8',rest:90}];
+    state.schedule[(new Date().getDay()+6)%7] = 'Push';
+    Object.assign(state.settings,{autoWarmup:false,weightPicker:false});
+    saveSettings();
+    savePlan();
+  });
+  await page.locator('[data-start-now=Push]').click();
+  await page.locator('[data-session-setup]').first().click();
+  const change = page.locator('.setup-sheet');
+  await change.locator('[name=grip][value=wideNeutral]').check();
+  await change.locator('[name=routine]').check();
+  // A background sync can replace the routine objects with equivalent copies.
+  await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    state.workouts.Push = structuredClone(state.workouts.Push);
+  });
+  await change.getByRole('button',{name:'Apply'}).click();
+  await expect(change).toHaveCount(0);
+  const first = page.locator('.work-sets tbody tr').first();
+  await expect(first).toHaveAttribute('data-setup', /wideNeutral/);
+  const score = await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    const {strengthStats} = await import('/js/domain/ranks.js');
+    const exercise = state.workouts.Push[0];
+    const sets = [...document.querySelectorAll('.work-sets tbody tr')].slice(0,2).map(tr => ({
+      w:80,r:8,done:true,setup:JSON.parse(tr.dataset.setup)
+    }));
+    const logs = {'2026-03-04':[{day:'Push',exercises:[{...exercise,sets}]}]};
+    return strengthStats(logs, {}, state.workouts, '2026-03-04', {mon:'Push'}).overall?.score;
+  });
+  expect(score).toBe(840);
+});
+
 test('row handle buttons preserve completed sets when changing width', async ({page}) => {
   await page.setViewportSize({width:360,height:780});
   await enter(page);

@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '85a79372c1b194a6';
-const SHELL_HASH = '152f3fda4713e7ae5342e9b9cc115fb1fad17b6a88a6304c25458996d05ad52e';
+const BUILD = 'ea235fec53f56e4f';
+const SHELL_HASH = '2865a5bc2fecd0feb5e8e9d425c6d620ae0609e6039b01dd0ecad6818253d8b3';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -178,6 +178,7 @@ const FILES = [
   'js/domain/shared-ranks.js',
   'js/domain/rank-models.js',
   'js/domain/rank-benchmarks.js',
+  'js/domain/rank-setups.js',
   'vendor/body-highlighter-LICENSE.txt',
   'js/ui/progress.js',
   'js/ui/progress-comments.js',

@@ -5,7 +5,7 @@ import { exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
-import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, setupPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, rankPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
 import { dayUnset, setRestDay, missingAttachments, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
@@ -509,7 +509,7 @@ function weekView() {
 // A one-arm exercise can't keep a bar, and a two-arm one can't keep a single
 // handle or cuff: clear it so the Plan reminder asks for a fitting one.
 function dropMismatchedAttachment(ex) {
-  if (!setupPositions(ex.name,ex.attachment,ex.unilateral).includes(ex.grip)) delete ex.grip;
+  if (!rankPositions(ex.name,ex.attachment,ex.unilateral).includes(ex.grip)) delete ex.grip;
   const arms = ex.attachment ? attachmentArms(ex.name, ex.attachment) : null;
   if ((arms === 'one' && !ex.unilateral) || (arms === 'two' && ex.unilateral) || (ex.attachment && !attachmentFor(ex.name, ex.attachment))) delete ex.attachment;
 }
@@ -568,7 +568,7 @@ function exerciseEditorView(e) {
   const entry=CATALOG.find(x=>sameExercise(x.name,e.name));
   const sideChoice=exerciseFamily(e.name)?.variants.length>1||!entry;
   const warmup=html`<label class="toggle compact side-toggle warmup-toggle"><input type="checkbox" data-field="warmup" aria-label="Warm-up sets for ${e.name}"${e.warmupSets>0?' checked':''}><span>Warm-up</span></label>`;
-  const grip = setupPositions(e.name,e.attachment,e.unilateral).length
+  const grip = rankPositions(e.name,e.attachment,e.unilateral).length
     ? choiceField({ label: positionTitle(e.name), value: gripLabel(e) || 'Choose…', field: 'grip', context: name, attention:needsGrip(e) ? 'Pick a '+positionTitle(e.name).toLowerCase() : '' }) : '';
   const attachment=setupAttachments(e.name,e.unilateral).some(id => !['none','liftingstraps'].includes(id))?choiceField({label:'Attachment',value:needsNewAttachment(e)&&!e.attachment?'Choose…':attachmentLabel(e)||ATTACHMENTS.none,field:'attachment',context:e.name,attention:needsNewAttachment(e)?'Pick the one you use':''}):'';
   const equipment = entry ? choiceField({ label: 'Equipment', value: equipmentLabel(entry.equipment, movementFor(e.name)), field: 'exercise-equipment', context: name }) : '';
@@ -1356,7 +1356,7 @@ export function initPlan() {
         }
         if (!result.error) {
           result.exercise.attachment = attachmentFor(result.exercise.name, value);
-          if (!setupPositions(result.exercise.name,value,result.exercise.unilateral).includes(ex.grip)) delete result.exercise.grip;
+          if (!rankPositions(result.exercise.name,value,result.exercise.unilateral).includes(ex.grip)) delete result.exercise.grip;
           if (ex.attachment === 'liftingstraps') result.exercise.straps = true;
         }
       }else if(field==='grip'){

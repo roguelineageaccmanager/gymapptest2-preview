@@ -1,5 +1,14 @@
 # Gym app project memory
 
+## Preview LP by exercise setup
+
+- Current ranks, planned eligibility, analytics, per-set colors and shared snapshots identify a lift by exercise ID, attachment, side mode and recorded grip or foot placement. The calculator previews the same setup. One-arm lever rows can record the station handles through Plan or session Setup. An equivalent routine refresh while Setup is open no longer drops the saved grip.
+- The fixed kg benchmark can change once per setup. Displayed load, e1RM, volume, raw history, side-pair rules and tier boundaries stay intact. Old shared scores retain their supplied benchmark until resynced. The database contract remains unchanged.
+- See [calibration and sources](RANK_CALIBRATION.md) for what the data supports. The Technogym seated cable row comparison is an estimate on plate-loaded levers. A missing grip never implies close or wide unless a named preset provides it. Uncalibrated grips keep independent histories at the base benchmark.
+- Regenerate both CSVs with `node tools/rank-audit.mjs`. The current catalogue has 1,135 IDs and 1,470 distinct setups. Tests compare all 1,066 scoreable setups through the calculator, saved plans and sessions, and shared results. L-Sit is timed and excluded from strength scoring.
+- Validation included lint, the Preview hash check, 122 unit tests and phone calculator checks at 320, 390 and 430 px. A service-worker reload in offline Chromium preserved the 693 close and 840 wide scores for 160 kg total × 8 on Plate-Loaded Row.
+- The browser suite passed 87 of 88 cases in one run. The stack and plate settings case timed out and passed unchanged on a focused rerun alongside all four new LP cases. The schedule test now targets the Undo button on the current weekly-plan notification to avoid selecting an earlier notification.
+
 ## Preview Glass highlights
 
 - Glass defaults to 32% button glow when the appearance has no saved glow value. Keep custom values, including zero. The Background slider displays the effective value.
