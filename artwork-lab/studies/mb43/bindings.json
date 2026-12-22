@@ -1,0 +1,11 @@
+[
+  {"id":"cable fly","attachment":"handle","variant":"fly-handle"},
+  {"id":"cable fly","attachment":"softhandle","variant":"fly-softhandle"},
+  {"id":"cable fly","attachment":"cuff","variant":"fly-cuff"},
+  {"id":"low to high cable fly","variant":"low-handle"},
+  {"id":"low to high cable fly","attachment":"handle","variant":"low-handle"},
+  {"id":"low to high cable fly","attachment":"softhandle","variant":"low-softhandle"},
+  {"id":"low to high cable fly","attachment":"cuff","variant":"low-cuff"},
+  {"id":"low cable crossover","variant":"cross-handles"},
+  {"id":"low cable crossover","attachment":"handles","variant":"cross-handles"}
+]

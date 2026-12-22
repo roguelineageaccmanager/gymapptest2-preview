@@ -1,0 +1,188 @@
+{
+  "id": "ellipticals",
+  "variants": [
+    "synchro",
+    "vario"
+  ],
+  "views": {
+    "full": {
+      "yaw": 77,
+      "elevation": 12,
+      "pad": 1.074
+    }
+  },
+  "frames": [
+    {
+      "variant": "synchro",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/ellipticals/synchro-start.webp",
+      "master": "prototypes/ellipticals/synchro-start.webp",
+      "px": 480,
+      "framing": [
+        -55.5271678633942,
+        -963.0792955910708,
+        2413.3075993411107
+      ],
+      "audit": {
+        "machine": "DFH-DGE",
+        "pedals": [
+          [
+            -133,
+            -60.763112745575015,
+            321.5298036607136
+          ],
+          [
+            133,
+            390.8463914966115,
+            465.3828693017423
+          ]
+        ]
+      },
+      "thumb": "exports/ellipticals/synchro-thumb.webp"
+    },
+    {
+      "variant": "synchro",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/ellipticals/synchro-finish.webp",
+      "master": "prototypes/ellipticals/synchro-finish.webp",
+      "px": 480,
+      "framing": [
+        -55.5271678633942,
+        -963.0792955910708,
+        2413.3075993411107
+      ],
+      "audit": {
+        "machine": "DFH-DGE",
+        "pedals": [
+          [
+            -133,
+            390.8463914966115,
+            465.3828693017423
+          ],
+          [
+            133,
+            -60.763112745575015,
+            321.5298036607136
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "vario",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/ellipticals/vario-start.webp",
+      "master": "prototypes/ellipticals/vario-start.webp",
+      "px": 480,
+      "framing": [
+        -55.5271678633942,
+        -963.0792955910708,
+        2413.3075993411107
+      ],
+      "audit": {
+        "machine": "DFF-DGE",
+        "pedals": [
+          [
+            -125,
+            -125.05410844439317,
+            384.46994663131824
+          ],
+          [
+            125,
+            95.37742368612236,
+            380.1060269235664
+          ]
+        ]
+      },
+      "thumb": "exports/ellipticals/vario-thumb.webp"
+    },
+    {
+      "variant": "vario",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/ellipticals/vario-finish.webp",
+      "master": "prototypes/ellipticals/vario-finish.webp",
+      "px": 480,
+      "framing": [
+        -55.5271678633942,
+        -963.0792955910708,
+        2413.3075993411107
+      ],
+      "audit": {
+        "machine": "DFF-DGE",
+        "pedals": [
+          [
+            -125,
+            228.10939537298964,
+            411.63084314833344
+          ],
+          [
+            125,
+            -257.7860801312606,
+            415.9947628560853
+          ]
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 402,
+    "maxError": 9.796565336728236e-9,
+    "stats": {
+      "synchro": {
+        "kneeDegrees": [
+          40.098,
+          69.279
+        ],
+        "ankleDegrees": [
+          63.919,
+          97.902
+        ],
+        "elbowDegrees": [
+          65.898,
+          88.372
+        ],
+        "wristDegrees": [
+          0.048,
+          23
+        ],
+        "jointTravelMm": [
+          0.013,
+          9.191
+        ],
+        "footSeparationMm": [
+          451.6095042421865,
+          451.6095042421865
+        ]
+      },
+      "vario": {
+        "kneeDegrees": [
+          33.967,
+          80.012
+        ],
+        "ankleDegrees": [
+          70.908,
+          106.213
+        ],
+        "elbowDegrees": [
+          45.561,
+          84.662
+        ],
+        "wristDegrees": [
+          0.017,
+          20
+        ],
+        "jointTravelMm": [
+          0.001,
+          10.719
+        ],
+        "footSeparationMm": [
+          220.4315321305155,
+          485.8954755042502
+        ]
+      }
+    }
+  }
+}

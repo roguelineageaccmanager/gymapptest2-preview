@@ -1,0 +1,603 @@
+{
+  "id": "mndc",
+  "variants": [
+    "abduction",
+    "adduction",
+    "extension",
+    "flexion"
+  ],
+  "views": {
+    "full": {
+      "yaw": 23,
+      "elevation": 14
+    }
+  },
+  "frames": [
+    {
+      "variant": "abduction",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mndc/abduction-start.webp",
+      "master": "prototypes/mndc/abduction-start.webp",
+      "px": 480,
+      "framing": [
+        24.57086839601726,
+        -940.4161619451672,
+        2296.0097962474683
+      ],
+      "audit": {
+        "thighDeg": 7,
+        "contact": "outer",
+        "workingSide": "right",
+        "roller": [
+          167.844,
+          150,
+          835.216
+        ],
+        "pivot": [
+          0,
+          150,
+          1119.883
+        ],
+        "hands": [
+          [
+            -530,
+            -15,
+            1377
+          ],
+          [
+            530,
+            -15,
+            1377
+          ]
+        ],
+        "wristBend": [
+          17,
+          8.826
+        ],
+        "feet": [
+          [
+            -188,
+            150,
+            177
+          ],
+          [
+            112.85,
+            22.818,
+            200.793
+          ]
+        ],
+        "kneeFlex": [
+          8,
+          17
+        ]
+      },
+      "thumb": "exports/mndc/abduction-thumb.webp"
+    },
+    {
+      "variant": "abduction",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mndc/abduction-finish.webp",
+      "master": "prototypes/mndc/abduction-finish.webp",
+      "px": 480,
+      "framing": [
+        24.57086839601726,
+        -940.4161619451672,
+        2296.0097962474683
+      ],
+      "audit": {
+        "thighDeg": 41,
+        "contact": "outer",
+        "workingSide": "right",
+        "roller": [
+          298.332,
+          150,
+          977.741
+        ],
+        "pivot": [
+          0,
+          150,
+          1119.883
+        ],
+        "hands": [
+          [
+            -530,
+            -15,
+            1377
+          ],
+          [
+            530,
+            -15,
+            1377
+          ]
+        ],
+        "wristBend": [
+          17,
+          8.826
+        ],
+        "feet": [
+          [
+            -188,
+            150,
+            177
+          ],
+          [
+            607.506,
+            22.818,
+            421.028
+          ]
+        ],
+        "kneeFlex": [
+          8,
+          17
+        ]
+      }
+    },
+    {
+      "variant": "adduction",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mndc/adduction-start.webp",
+      "master": "prototypes/mndc/adduction-start.webp",
+      "px": 480,
+      "framing": [
+        24.57086839601726,
+        -940.4161619451672,
+        2296.0097962474683
+      ],
+      "audit": {
+        "thighDeg": 41,
+        "contact": "inner",
+        "workingSide": "right",
+        "roller": [
+          99.239,
+          150,
+          804.672
+        ],
+        "pivot": [
+          0,
+          150,
+          1119.883
+        ],
+        "hands": [
+          [
+            -530,
+            -15,
+            1377
+          ],
+          [
+            530,
+            -15,
+            1377
+          ]
+        ],
+        "wristBend": [
+          17,
+          8.826
+        ],
+        "feet": [
+          [
+            -188,
+            150,
+            177
+          ],
+          [
+            607.506,
+            22.818,
+            421.028
+          ]
+        ],
+        "kneeFlex": [
+          8,
+          17
+        ]
+      },
+      "thumb": "exports/mndc/adduction-thumb.webp"
+    },
+    {
+      "variant": "adduction",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mndc/adduction-finish.webp",
+      "master": "prototypes/mndc/adduction-finish.webp",
+      "px": 480,
+      "framing": [
+        24.57086839601726,
+        -940.4161619451672,
+        2296.0097962474683
+      ],
+      "audit": {
+        "thighDeg": 16,
+        "contact": "inner",
+        "workingSide": "right",
+        "roller": [
+          -43.273,
+          150,
+          792.264
+        ],
+        "pivot": [
+          0,
+          150,
+          1119.883
+        ],
+        "hands": [
+          [
+            -530,
+            -15,
+            1377
+          ],
+          [
+            530,
+            -15,
+            1377
+          ]
+        ],
+        "wristBend": [
+          17,
+          8.826
+        ],
+        "feet": [
+          [
+            -188,
+            150,
+            177
+          ],
+          [
+            255.238,
+            22.818,
+            229.762
+          ]
+        ],
+        "kneeFlex": [
+          8,
+          17
+        ]
+      }
+    },
+    {
+      "variant": "extension",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mndc/extension-start.webp",
+      "master": "prototypes/mndc/extension-start.webp",
+      "px": 480,
+      "framing": [
+        24.57086839601726,
+        -940.4161619451672,
+        2296.0097962474683
+      ],
+      "audit": {
+        "thighDeg": 5,
+        "contact": "posterior",
+        "workingSide": "right",
+        "roller": [
+          109.271,
+          150,
+          806.166
+        ],
+        "pivot": [
+          0,
+          150,
+          1119.883
+        ],
+        "hands": [
+          [
+            -530,
+            -92,
+            1377
+          ],
+          [
+            -530,
+            204,
+            1377
+          ]
+        ],
+        "wristBend": [
+          15.338,
+          15.338
+        ],
+        "feet": [
+          [
+            0,
+            -38,
+            177
+          ],
+          [
+            194.696,
+            150,
+            236.313
+          ]
+        ],
+        "kneeFlex": [
+          8,
+          35
+        ]
+      },
+      "thumb": "exports/mndc/extension-thumb.webp"
+    },
+    {
+      "variant": "extension",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mndc/extension-finish.webp",
+      "master": "prototypes/mndc/extension-finish.webp",
+      "px": 480,
+      "framing": [
+        24.57086839601726,
+        -940.4161619451672,
+        2296.0097962474683
+      ],
+      "audit": {
+        "thighDeg": -23,
+        "contact": "posterior",
+        "workingSide": "right",
+        "roller": [
+          243.762,
+          150,
+          894.187
+        ],
+        "pivot": [
+          0,
+          150,
+          1119.883
+        ],
+        "hands": [
+          [
+            -530,
+            -92,
+            1377
+          ],
+          [
+            -530,
+            204,
+            1377
+          ]
+        ],
+        "wristBend": [
+          15.338,
+          15.338
+        ],
+        "feet": [
+          [
+            0,
+            -38,
+            177
+          ],
+          [
+            522.142,
+            150,
+            362.976
+          ]
+        ],
+        "kneeFlex": [
+          8,
+          26
+        ]
+      }
+    },
+    {
+      "variant": "flexion",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mndc/flexion-start.webp",
+      "master": "prototypes/mndc/flexion-start.webp",
+      "px": 480,
+      "framing": [
+        24.57086839601726,
+        -940.4161619451672,
+        2296.0097962474683
+      ],
+      "audit": {
+        "thighDeg": 1,
+        "contact": "anterior",
+        "workingSide": "left",
+        "roller": [
+          141.465,
+          150,
+          819.306
+        ],
+        "pivot": [
+          0,
+          150,
+          1119.883
+        ],
+        "hands": [
+          [
+            530,
+            204,
+            1377
+          ],
+          [
+            530,
+            -92,
+            1377
+          ]
+        ],
+        "wristBend": [
+          15.338,
+          15.338
+        ],
+        "feet": [
+          [
+            -259.415,
+            150,
+            255.657
+          ],
+          [
+            0,
+            -38,
+            177
+          ]
+        ],
+        "kneeFlex": [
+          36,
+          8
+        ]
+      },
+      "thumb": "exports/mndc/flexion-thumb.webp"
+    },
+    {
+      "variant": "flexion",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mndc/flexion-finish.webp",
+      "master": "prototypes/mndc/flexion-finish.webp",
+      "px": 480,
+      "framing": [
+        24.57086839601726,
+        -940.4161619451672,
+        2296.0097962474683
+      ],
+      "audit": {
+        "thighDeg": 61,
+        "contact": "anterior",
+        "workingSide": "left",
+        "roller": [
+          331.04,
+          150,
+          1092.107
+        ],
+        "pivot": [
+          0,
+          150,
+          1119.883
+        ],
+        "hands": [
+          [
+            530,
+            204,
+            1377
+          ],
+          [
+            530,
+            -92,
+            1377
+          ]
+        ],
+        "wristBend": [
+          15.338,
+          15.338
+        ],
+        "feet": [
+          [
+            387.681,
+            150,
+            398.544
+          ],
+          [
+            0,
+            -38,
+            177
+          ]
+        ],
+        "kneeFlex": [
+          60,
+          8
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 404,
+    "meshSamples": 20,
+    "variants": {
+      "abduction": {
+        "armLengthMm": 330.464,
+        "padClearanceMm": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "restingThighGapMm": [
+          219.828,
+          257.085,
+          289.673,
+          316.51,
+          337.762
+        ],
+        "shoeLiftMm": [
+          18.683,
+          37.931,
+          76.688,
+          134.394,
+          209.547
+        ]
+      },
+      "adduction": {
+        "armLengthMm": 330.464,
+        "padClearanceMm": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "restingThighGapMm": [
+          155.574,
+          122.199,
+          87.669,
+          52.148,
+          16.298
+        ],
+        "shoeLiftMm": [
+          209.547,
+          152.62,
+          104.982,
+          67.119,
+          39.667
+        ]
+      },
+      "extension": {
+        "armLengthMm": 332.203,
+        "padClearanceMm": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "restingThighGapMm": [
+          29.473,
+          46.443,
+          64.466,
+          86.776,
+          109.26
+        ],
+        "shoeLiftMm": [
+          18.793,
+          30.911,
+          52.07,
+          82.051,
+          120.522
+        ]
+      },
+      "flexion": {
+        "armLengthMm": 332.203,
+        "padClearanceMm": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "restingThighGapMm": [
+          27.829,
+          60.207,
+          109.232,
+          151.956,
+          176.911
+        ],
+        "shoeLiftMm": [
+          31.496,
+          24.672,
+          56.298,
+          123.87,
+          221.086
+        ]
+      }
+    }
+  }
+}

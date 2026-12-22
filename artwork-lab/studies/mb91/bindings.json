@@ -1,0 +1,38 @@
+[
+  {
+    "id": "assisted pull up",
+    "variant": "overhand"
+  },
+  {
+    "id": "assisted pull up",
+    "position": "overhand",
+    "variant": "overhand"
+  },
+  {
+    "id": "assisted pull up",
+    "position": "neutral",
+    "variant": "neutral"
+  },
+  {
+    "id": "assisted pull ups",
+    "variant": "overhand"
+  },
+  {
+    "id": "assisted pull ups",
+    "position": "overhand",
+    "variant": "overhand"
+  },
+  {
+    "id": "assisted pull ups",
+    "position": "neutral",
+    "variant": "neutral"
+  },
+  {
+    "id": "assisted dip",
+    "variant": "dip"
+  },
+  {
+    "id": "assisted triceps dip",
+    "variant": "triceps"
+  }
+]

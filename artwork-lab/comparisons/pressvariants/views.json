@@ -1,0 +1,520 @@
+{
+  "id": "pressvariants",
+  "variants": [
+    "calves",
+    "single"
+  ],
+  "views": {
+    "full": {
+      "yaw": -42,
+      "elevation": 29
+    },
+    "detail": {
+      "yaw": -50,
+      "elevation": 14,
+      "groups": [
+        "plate",
+        "shin"
+      ],
+      "t": 1
+    }
+  },
+  "frames": [
+    {
+      "variant": "calves",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/pressvariants/calves-start.webp",
+      "master": "prototypes/pressvariants/calves-start.webp",
+      "px": 480,
+      "framing": [
+        -471.2081863152672,
+        -815.1697195400243,
+        2501.539409472911
+      ],
+      "audit": {
+        "headRecline": 18.294,
+        "feet": [
+          [
+            -155,
+            798.852,
+            837.654
+          ],
+          [
+            155,
+            798.852,
+            837.654
+          ]
+        ],
+        "kneeFlex": [
+          17,
+          17
+        ],
+        "hands": [
+          [
+            -264,
+            15,
+            190
+          ],
+          [
+            264,
+            15,
+            190
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          668,
+          484
+        ],
+        "plateCenter": [
+          0,
+          654.316,
+          1147.611
+        ],
+        "trackDeg": 40,
+        "sledTravelMm": 0,
+        "strokeMm": 47.147,
+        "discDiameterMm": 450,
+        "discCenters": [
+          [
+            -418,
+            759.316,
+            1032.611
+          ],
+          [
+            418,
+            759.316,
+            1032.611
+          ]
+        ],
+        "heelLiftMm": [
+          0,
+          0
+        ],
+        "forefootHeightMm": -205,
+        "provisional": true
+      },
+      "thumb": "exports/pressvariants/calves-thumb.webp"
+    },
+    {
+      "variant": "calves",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/pressvariants/calves-finish.webp",
+      "master": "prototypes/pressvariants/calves-finish.webp",
+      "px": 480,
+      "framing": [
+        -471.2081863152672,
+        -815.1697195400243,
+        2501.539409472911
+      ],
+      "audit": {
+        "headRecline": 18.294,
+        "feet": [
+          [
+            -155,
+            769.9,
+            855.312
+          ],
+          [
+            155,
+            769.9,
+            855.312
+          ]
+        ],
+        "kneeFlex": [
+          17,
+          17
+        ],
+        "hands": [
+          [
+            -264,
+            15,
+            190
+          ],
+          [
+            264,
+            15,
+            190
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          668,
+          484
+        ],
+        "plateCenter": [
+          0,
+          690.433,
+          1177.917
+        ],
+        "trackDeg": 40,
+        "sledTravelMm": 47.147,
+        "strokeMm": 47.147,
+        "discDiameterMm": 450,
+        "discCenters": [
+          [
+            -418,
+            795.433,
+            1062.917
+          ],
+          [
+            418,
+            795.433,
+            1062.917
+          ]
+        ],
+        "heelLiftMm": [
+          96.711,
+          96.711
+        ],
+        "forefootHeightMm": -205,
+        "provisional": true
+      }
+    },
+    {
+      "variant": "calves",
+      "role": "detail",
+      "t": 1,
+      "asset": "exports/pressvariants/calves-detail.webp",
+      "master": "prototypes/pressvariants/calves-detail.webp",
+      "px": 288,
+      "framing": [
+        -493.03332756670756,
+        -1082.738367230494,
+        1030.4562908370985
+      ],
+      "audit": {
+        "headRecline": 18.294,
+        "feet": [
+          [
+            -155,
+            769.9,
+            855.312
+          ],
+          [
+            155,
+            769.9,
+            855.312
+          ]
+        ],
+        "kneeFlex": [
+          17,
+          17
+        ],
+        "hands": [
+          [
+            -264,
+            15,
+            190
+          ],
+          [
+            264,
+            15,
+            190
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          668,
+          484
+        ],
+        "plateCenter": [
+          0,
+          690.433,
+          1177.917
+        ],
+        "trackDeg": 40,
+        "sledTravelMm": 47.147,
+        "strokeMm": 47.147,
+        "discDiameterMm": 450,
+        "discCenters": [
+          [
+            -418,
+            795.433,
+            1062.917
+          ],
+          [
+            418,
+            795.433,
+            1062.917
+          ]
+        ],
+        "heelLiftMm": [
+          96.711,
+          96.711
+        ],
+        "forefootHeightMm": -205,
+        "provisional": true
+      }
+    },
+    {
+      "variant": "single",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/pressvariants/single-start.webp",
+      "master": "prototypes/pressvariants/single-start.webp",
+      "px": 480,
+      "framing": [
+        -471.2081863152672,
+        -815.1697195400243,
+        2501.539409472911
+      ],
+      "audit": {
+        "headRecline": 18.294,
+        "feet": [
+          [
+            -184,
+            378.932,
+            62.197
+          ],
+          [
+            120,
+            800.225,
+            838.807
+          ]
+        ],
+        "kneeFlex": [
+          112.984,
+          17
+        ],
+        "hands": [
+          [
+            -264,
+            15,
+            190
+          ],
+          [
+            264,
+            15,
+            190
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          668,
+          484
+        ],
+        "plateCenter": [
+          0,
+          655.69,
+          1148.764
+        ],
+        "trackDeg": 40,
+        "sledTravelMm": 0,
+        "strokeMm": 47.132,
+        "discDiameterMm": 450,
+        "discCenters": [
+          [
+            -418,
+            760.69,
+            1033.764
+          ],
+          [
+            418,
+            760.69,
+            1033.764
+          ]
+        ],
+        "heelLiftMm": [
+          0,
+          0
+        ],
+        "forefootHeightMm": -205,
+        "provisional": true
+      },
+      "thumb": "exports/pressvariants/single-thumb.webp"
+    },
+    {
+      "variant": "single",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/pressvariants/single-finish.webp",
+      "master": "prototypes/pressvariants/single-finish.webp",
+      "px": 480,
+      "framing": [
+        -471.2081863152672,
+        -815.1697195400243,
+        2501.539409472911
+      ],
+      "audit": {
+        "headRecline": 18.294,
+        "feet": [
+          [
+            -184,
+            378.932,
+            62.197
+          ],
+          [
+            120,
+            771.262,
+            856.455
+          ]
+        ],
+        "kneeFlex": [
+          112.984,
+          17
+        ],
+        "hands": [
+          [
+            -264,
+            15,
+            190
+          ],
+          [
+            264,
+            15,
+            190
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          668,
+          484
+        ],
+        "plateCenter": [
+          0,
+          691.796,
+          1179.06
+        ],
+        "trackDeg": 40,
+        "sledTravelMm": 47.132,
+        "strokeMm": 47.132,
+        "discDiameterMm": 450,
+        "discCenters": [
+          [
+            -418,
+            796.795,
+            1064.06
+          ],
+          [
+            418,
+            796.795,
+            1064.06
+          ]
+        ],
+        "heelLiftMm": [
+          0,
+          96.711
+        ],
+        "forefootHeightMm": -205,
+        "provisional": true
+      }
+    },
+    {
+      "variant": "single",
+      "role": "detail",
+      "t": 1,
+      "asset": "exports/pressvariants/single-detail.webp",
+      "master": "prototypes/pressvariants/single-detail.webp",
+      "px": 288,
+      "framing": [
+        -493.03332756670756,
+        -1082.738367230494,
+        1030.4562908370985
+      ],
+      "audit": {
+        "headRecline": 18.294,
+        "feet": [
+          [
+            -184,
+            378.932,
+            62.197
+          ],
+          [
+            120,
+            771.262,
+            856.455
+          ]
+        ],
+        "kneeFlex": [
+          112.984,
+          17
+        ],
+        "hands": [
+          [
+            -264,
+            15,
+            190
+          ],
+          [
+            264,
+            15,
+            190
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          668,
+          484
+        ],
+        "plateCenter": [
+          0,
+          691.796,
+          1179.06
+        ],
+        "trackDeg": 40,
+        "sledTravelMm": 47.132,
+        "strokeMm": 47.132,
+        "discDiameterMm": 450,
+        "discCenters": [
+          [
+            -418,
+            796.795,
+            1064.06
+          ],
+          [
+            418,
+            796.795,
+            1064.06
+          ]
+        ],
+        "heelLiftMm": [
+          0,
+          96.711
+        ],
+        "forefootHeightMm": -205,
+        "provisional": true
+      }
+    }
+  ],
+  "checks": {
+    "samples": 202,
+    "meshSamples": 10,
+    "variants": {
+      "calves": {
+        "ankleAngleDeg": [
+          88.22,
+          120.505
+        ],
+        "travelMm": 47.147
+      },
+      "single": {
+        "ankleAngleDeg": [
+          88.187,
+          120.499
+        ],
+        "travelMm": 47.132
+      }
+    }
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "id": "mb91",
+  "variants": [
+    "overhand",
+    "neutral",
+    "dip",
+    "triceps"
+  ],
+  "views": {
+    "full": {
+      "yaw": -29,
+      "elevation": 16,
+      "pad": 1.088
+    },
+    "detail": {
+      "yaw": -6,
+      "elevation": 54,
+      "pad": 1.112,
+      "t": 0.33,
+      "groups": [
+        "body",
+        "arm",
+        "hand",
+        "bar",
+        "shorts"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "variant": "overhand",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mb91/overhand-start.webp",
+      "master": "prototypes/mb91/overhand-start.webp",
+      "px": 480,
+      "framing": [
+        107.7293429173954,
+        -1157.4184972152907,
+        3002.509809073094
+      ],
+      "audit": {
+        "machine": "MB91",
+        "pad": [
+          0,
+          85.57626508962323,
+          598
+        ],
+        "contacts": [
+          [
+            -443.4936525587809,
+            68,
+            2240.305421826833
+          ],
+          [
+            443.4936525587809,
+            68,
+            2240.305421826833
+          ]
+        ]
+      },
+      "thumb": "exports/mb91/overhand-thumb.webp"
+    },
+    {
+      "variant": "overhand",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mb91/overhand-finish.webp",
+      "master": "prototypes/mb91/overhand-finish.webp",
+      "px": 480,
+      "framing": [
+        107.7293429173954,
+        -1157.4184972152907,
+        3002.509809073094
+      ],
+      "audit": {
+        "machine": "MB91",
+        "pad": [
+          0,
+          -1.712034514455695,
+          1127
+        ],
+        "contacts": [
+          [
+            -443.4936525587809,
+            68,
+            2240.305421826833
+          ],
+          [
+            443.4936525587809,
+            68,
+            2240.305421826833
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "overhand",
+      "role": "detail",
+      "t": 0.33,
+      "asset": "exports/mb91/overhand-detail.webp",
+      "master": "prototypes/mb91/overhand-detail.webp",
+      "px": 288,
+      "framing": [
+        -7.107935502200405,
+        -1100.2700563318367,
+        1232.2884923442762
+      ],
+      "audit": {
+        "machine": "MB91",
+        "pad": [
+          0,
+          5.503745092196482,
+          772.57
+        ],
+        "contacts": [
+          [
+            -443.4936525587809,
+            68,
+            2240.305421826833
+          ],
+          [
+            443.4936525587809,
+            68,
+            2240.305421826833
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "neutral",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mb91/neutral-start.webp",
+      "master": "prototypes/mb91/neutral-start.webp",
+      "px": 480,
+      "framing": [
+        107.7293429173954,
+        -1157.4184972152907,
+        3002.509809073094
+      ],
+      "audit": {
+        "machine": "MB91",
+        "pad": [
+          0,
+          16.72561142672646,
+          738
+        ],
+        "contacts": [
+          [
+            -172,
+            151,
+            2411
+          ],
+          [
+            172,
+            151,
+            2411
+          ]
+        ]
+      },
+      "thumb": "exports/mb91/neutral-thumb.webp"
+    },
+    {
+      "variant": "neutral",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mb91/neutral-finish.webp",
+      "master": "prototypes/mb91/neutral-finish.webp",
+      "px": 480,
+      "framing": [
+        107.7293429173954,
+        -1157.4184972152907,
+        3002.509809073094
+      ],
+      "audit": {
+        "machine": "MB91",
+        "pad": [
+          0,
+          60.03045763762077,
+          1285
+        ],
+        "contacts": [
+          [
+            -172,
+            151,
+            2411
+          ],
+          [
+            172,
+            151,
+            2411
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "neutral",
+      "role": "detail",
+      "t": 0.33,
+      "asset": "exports/mb91/neutral-detail.webp",
+      "master": "prototypes/mb91/neutral-detail.webp",
+      "px": 288,
+      "framing": [
+        -7.107935502200405,
+        -1100.2700563318367,
+        1232.2884923442762
+      ],
+      "audit": {
+        "machine": "MB91",
+        "pad": [
+          0,
+          -20.527840003673987,
+          918.51
+        ],
+        "contacts": [
+          [
+            -172,
+            151,
+            2411
+          ],
+          [
+            172,
+            151,
+            2411
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "dip",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mb91/dip-start.webp",
+      "master": "prototypes/mb91/dip-start.webp",
+      "px": 480,
+      "framing": [
+        107.7293429173954,
+        -1157.4184972152907,
+        3002.509809073094
+      ],
+      "audit": {
+        "machine": "MB91",
+        "pad": [
+          0,
+          -21.999257057539353,
+          962
+        ],
+        "contacts": [
+          [
+            -321,
+            -118,
+            1375
+          ],
+          [
+            321,
+            -118,
+            1375
+          ]
+        ]
+      },
+      "thumb": "exports/mb91/dip-thumb.webp"
+    },
+    {
+      "variant": "dip",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mb91/dip-finish.webp",
+      "master": "prototypes/mb91/dip-finish.webp",
+      "px": 480,
+      "framing": [
+        107.7293429173954,
+        -1157.4184972152907,
+        3002.509809073094
+      ],
+      "audit": {
+        "machine": "MB91",
+        "pad": [
+          0,
+          25.757646987985936,
+          714
+        ],
+        "contacts": [
+          [
+            -321,
+            -118,
+            1375
+          ],
+          [
+            321,
+            -118,
+            1375
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "triceps",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mb91/triceps-start.webp",
+      "master": "prototypes/mb91/triceps-start.webp",
+      "px": 480,
+      "framing": [
+        107.7293429173954,
+        -1157.4184972152907,
+        3002.509809073094
+      ],
+      "audit": {
+        "machine": "MB91",
+        "pad": [
+          0,
+          -21.893007840027963,
+          975
+        ],
+        "contacts": [
+          [
+            -321,
+            -118,
+            1375
+          ],
+          [
+            321,
+            -118,
+            1375
+          ]
+        ]
+      },
+      "thumb": "exports/mb91/triceps-thumb.webp"
+    },
+    {
+      "variant": "triceps",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mb91/triceps-finish.webp",
+      "master": "prototypes/mb91/triceps-finish.webp",
+      "px": 480,
+      "framing": [
+        107.7293429173954,
+        -1157.4184972152907,
+        3002.509809073094
+      ],
+      "audit": {
+        "machine": "MB91",
+        "pad": [
+          0,
+          26.557848956366456,
+          712
+        ],
+        "contacts": [
+          [
+            -321,
+            -118,
+            1375
+          ],
+          [
+            321,
+            -118,
+            1375
+          ]
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 404,
+    "maxError": 1.7053025658242404e-13,
+    "stats": {
+      "overhand": {
+        "elbowDegrees": [
+          21.247,
+          123.088
+        ],
+        "wristDegrees": [
+          0.39,
+          22
+        ],
+        "jointTravelMm": [
+          0,
+          13.561
+        ],
+        "cushionOffsetMm": [
+          0,
+          0
+        ],
+        "padTravelMm": [
+          598,
+          1127
+        ]
+      },
+      "neutral": {
+        "elbowDegrees": [
+          23.454,
+          136.847
+        ],
+        "wristDegrees": [
+          0.353,
+          17.7
+        ],
+        "jointTravelMm": [
+          0,
+          7.619
+        ],
+        "cushionOffsetMm": [
+          0,
+          0
+        ],
+        "padTravelMm": [
+          738,
+          1285
+        ]
+      },
+      "dip": {
+        "elbowDegrees": [
+          18.428,
+          99.096
+        ],
+        "wristDegrees": [
+          0.039,
+          13.483
+        ],
+        "jointTravelMm": [
+          0,
+          6.651
+        ],
+        "cushionOffsetMm": [
+          0,
+          0
+        ],
+        "padTravelMm": [
+          714,
+          962
+        ]
+      },
+      "triceps": {
+        "elbowDegrees": [
+          17.469,
+          83.69
+        ],
+        "wristDegrees": [
+          0.133,
+          13.285
+        ],
+        "jointTravelMm": [
+          0,
+          5.712
+        ],
+        "cushionOffsetMm": [
+          0,
+          0
+        ],
+        "padTravelMm": [
+          712,
+          975
+        ]
+      }
+    }
+  }
+}

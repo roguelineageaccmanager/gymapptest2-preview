@@ -1,0 +1,324 @@
+{
+  "id": "mnup",
+  "variants": [
+    "bilateral",
+    "single"
+  ],
+  "views": {
+    "full": {
+      "yaw": -115,
+      "elevation": 18
+    }
+  },
+  "frames": [
+    {
+      "variant": "bilateral",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnup/bilateral-start.webp",
+      "master": "prototypes/mnup/bilateral-start.webp",
+      "px": 480,
+      "framing": [
+        -18.016457672917852,
+        -769.7195429885192,
+        2078.2120286619847
+      ],
+      "audit": {
+        "pivotMm": [
+          0,
+          -419.212,
+          742.673
+        ],
+        "rollerMm": [
+          0,
+          -759.155,
+          849.722
+        ],
+        "rollerRadiusMm": 76,
+        "knees": [
+          [
+            -94,
+            -419.212,
+            742.673
+          ],
+          [
+            94,
+            -419.212,
+            742.673
+          ]
+        ],
+        "kneeFlex": [
+          13,
+          13
+        ],
+        "ankleCenters": [
+          [
+            -94,
+            -853.947,
+            727.491
+          ],
+          [
+            94,
+            -853.947,
+            727.491
+          ]
+        ],
+        "hands": [
+          [
+            -272,
+            887,
+            414
+          ],
+          [
+            272,
+            887,
+            414
+          ]
+        ],
+        "wristBend": [
+          13.327,
+          13.327
+        ],
+        "selectorRiseMm": 0
+      },
+      "thumb": "exports/mnup/bilateral-thumb.webp"
+    },
+    {
+      "variant": "bilateral",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnup/bilateral-finish.webp",
+      "master": "prototypes/mnup/bilateral-finish.webp",
+      "px": 480,
+      "framing": [
+        -18.016457672917852,
+        -769.7195429885192,
+        2078.2120286619847
+      ],
+      "audit": {
+        "pivotMm": [
+          0,
+          -419.212,
+          742.673
+        ],
+        "rollerMm": [
+          0,
+          -312.162,
+          1082.616
+        ],
+        "rollerRadiusMm": 76,
+        "knees": [
+          [
+            -94,
+            -419.212,
+            742.673
+          ],
+          [
+            94,
+            -419.212,
+            742.673
+          ]
+        ],
+        "kneeFlex": [
+          103,
+          103
+        ],
+        "ankleCenters": [
+          [
+            -94,
+            -434.393,
+            1177.408
+          ],
+          [
+            94,
+            -434.393,
+            1177.408
+          ]
+        ],
+        "hands": [
+          [
+            -272,
+            887,
+            414
+          ],
+          [
+            272,
+            887,
+            414
+          ]
+        ],
+        "wristBend": [
+          13.327,
+          13.327
+        ],
+        "selectorRiseMm": 109
+      }
+    },
+    {
+      "variant": "single",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnup/single-start.webp",
+      "master": "prototypes/mnup/single-start.webp",
+      "px": 480,
+      "framing": [
+        -18.016457672917852,
+        -769.7195429885192,
+        2078.2120286619847
+      ],
+      "audit": {
+        "pivotMm": [
+          0,
+          -419.212,
+          742.673
+        ],
+        "rollerMm": [
+          0,
+          -759.155,
+          849.722
+        ],
+        "rollerRadiusMm": 76,
+        "knees": [
+          [
+            -94,
+            -419.212,
+            742.673
+          ],
+          [
+            94,
+            -419.212,
+            742.673
+          ]
+        ],
+        "kneeFlex": [
+          13,
+          6
+        ],
+        "ankleCenters": [
+          [
+            -94,
+            -853.947,
+            727.491
+          ],
+          [
+            94,
+            -848.856,
+            674.624
+          ]
+        ],
+        "hands": [
+          [
+            -272,
+            887,
+            414
+          ],
+          [
+            272,
+            887,
+            414
+          ]
+        ],
+        "wristBend": [
+          13.327,
+          13.327
+        ],
+        "selectorRiseMm": 0
+      },
+      "thumb": "exports/mnup/single-thumb.webp"
+    },
+    {
+      "variant": "single",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnup/single-finish.webp",
+      "master": "prototypes/mnup/single-finish.webp",
+      "px": 480,
+      "framing": [
+        -18.016457672917852,
+        -769.7195429885192,
+        2078.2120286619847
+      ],
+      "audit": {
+        "pivotMm": [
+          0,
+          -419.212,
+          742.673
+        ],
+        "rollerMm": [
+          0,
+          -312.162,
+          1082.616
+        ],
+        "rollerRadiusMm": 76,
+        "knees": [
+          [
+            -94,
+            -419.212,
+            742.673
+          ],
+          [
+            94,
+            -419.212,
+            742.673
+          ]
+        ],
+        "kneeFlex": [
+          103,
+          6
+        ],
+        "ankleCenters": [
+          [
+            -94,
+            -434.393,
+            1177.408
+          ],
+          [
+            94,
+            -848.856,
+            674.624
+          ]
+        ],
+        "hands": [
+          [
+            -272,
+            887,
+            414
+          ],
+          [
+            272,
+            887,
+            414
+          ]
+        ],
+        "wristBend": [
+          13.327,
+          13.327
+        ],
+        "selectorRiseMm": 109
+      }
+    }
+  ],
+  "checks": {
+    "samples": 202,
+    "meshSamples": 10,
+    "minShinGapMm": 0.01,
+    "maxShinGapMm": 0.01,
+    "minShoeGapMm": 37.895,
+    "variants": {
+      "bilateral": {
+        "kneeFlexionDeg": [
+          13,
+          103
+        ],
+        "rollerArmLengthMm": 356.4
+      },
+      "single": {
+        "kneeFlexionDeg": [
+          13,
+          103
+        ],
+        "rollerArmLengthMm": 356.4
+      }
+    }
+  }
+}

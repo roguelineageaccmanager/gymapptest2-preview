@@ -1,8 +1,14 @@
-# Gym Tracker · first artwork review
+# Gym Tracker · exercise illustration lab
+
+**[Full library review](http://127.0.0.1:4278/artwork-lab/review/library.html)** · [Working notes and reproduction](documentation/library.md) · [Current coverage and setup map](comparisons/library/catalog.json). The gallery separates proposed drawings from the original Preview assets. The two approvals are complete.
 
 **[Start here, next agent](handoff/START-HERE.md)** · [Original brief](handoff/02-original-brief.txt) · [Required visual sources](handoff/01-visual-sources.txt) · [Technical playbook](documentation/production-playbook.md)
 
-**Decision pending.** Only the regular bilateral cable Lat Pulldown with the wide lat bar has new images. [Open the review](http://127.0.0.1:4275/artwork-lab/review/) or see the [pose and grip sheet](comparisons/contact.png), [three phones](comparisons/phone-comparison.png) and [selector tests](comparisons/phones.png).
+**MNLC approved on 18 December 2026.** The user accepted the illustrated character, machine, mid camera, centred 60° grip and finish. The second approval covers [the two rows and linear press](review/checkpoint-2.html). Keep the app UI and production assets unchanged. The earlier handoff and original review notes below describe the first checkpoint.
+
+**Second review approved on 19 December 2026.** See the [reproduction commands, test results and remaining decisions](documentation/checkpoint-2.md) and [movement study](review/travel.html). Both checkpoints are approved. Continue through the library in reviewed families while keeping the app untouched.
+
+[Open the original MNLC review](http://127.0.0.1:4275/artwork-lab/review/) or see the [pose and grip sheet](comparisons/contact.png), [three phones](comparisons/phone-comparison.png) and [selector tests](comparisons/phones.png).
 
 ![Lat Pulldown start and finish](comparisons/pose-pair.png)
 
@@ -56,4 +62,4 @@ The renderer and all app screenshots are local. The phone fixture intercepts req
 
 ## Remaining work
 
-The rear view partially hides the far foot and the far forearm at the finish. Inspect the 5° rear and side studies as complementary checks. At the smallest selectors, identify underhand by elbow position and hand spacing as well as the label. Individual finger direction is difficult to see. Confirm the proposed character, machine, rear camera, grip crops and final line weight before further exercises. The user retained both checkpoints. After the first approval the next review covers MNHC, MG25 and MG75 only. A second approval is needed before expanding to the library. Publication to Preview is requested only after completion. No deployment, merge to main, release or production change is part of this checkpoint.
+The rear view partially hides the far foot and the far forearm at the finish. Inspect the 5° rear and side studies as complementary checks. At the smallest selectors, identify underhand by elbow position and hand spacing as well as the label. Individual finger direction is difficult to see. The user accepted the proposed character, machine, rear camera, grip crops and final line weight. The current review covers MNHC, MG25 and MG75 only. The user approved expanding to the full library. Publication to Preview is requested only after completion. No deployment, merge to main, release or production change is part of this checkpoint.

@@ -1,0 +1,12 @@
+[
+  {"id":"seated cable row","variant":"neutralhandle"},
+  {"id":"seated cable row","attachment":"neutralhandle","variant":"neutralhandle"},
+  {"id":"seated cable row","attachment":"mediumhandle","variant":"mediumhandle"},
+  {"id":"seated cable row","attachment":"widehandle","variant":"widehandle"},
+  {"id":"seated cable row","attachment":"bar","position":"overhand","variant":"overhand"},
+  {"id":"seated cable row","attachment":"bar","position":"underhand","variant":"underhand"},
+  {"id":"seated cable row","attachment":"rope","variant":"rope"},
+  {"id":"single arm seated cable row","variant":"handle"},
+  {"id":"single arm seated cable row","attachment":"handle","variant":"handle"},
+  {"id":"single arm seated cable row","attachment":"softhandle","variant":"softhandle"}
+]

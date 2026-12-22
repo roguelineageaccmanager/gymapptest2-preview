@@ -1,0 +1,2958 @@
+[
+  {
+    "file": "assets/guide/figures/machine-crunch-1.webp",
+    "targets": [
+      {
+        "id": "abdominal crunch machine",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "machine crunch",
+        "owner": "1",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/machine-crunch-2.webp",
+    "targets": [
+      {
+        "id": "abdominal crunch machine",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "machine crunch",
+        "owner": "1",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/machine-crunch-t.webp",
+    "targets": [
+      {
+        "id": "abdominal crunch machine",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "machine crunch",
+        "owner": "1",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/assisted-pull-up-1.webp",
+    "targets": [
+      {
+        "id": "assisted pull up",
+        "owner": "1",
+        "proposed": "exports/mb91/overhand-start.webp"
+      },
+      {
+        "id": "assisted pull ups",
+        "owner": "1",
+        "proposed": "exports/mb91/overhand-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/assisted-pull-up-2.webp",
+    "targets": [
+      {
+        "id": "assisted pull up",
+        "owner": "1",
+        "proposed": "exports/mb91/overhand-finish.webp"
+      },
+      {
+        "id": "assisted pull ups",
+        "owner": "1",
+        "proposed": "exports/mb91/overhand-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/assisted-pull-up-t.webp",
+    "targets": [
+      {
+        "id": "assisted pull up",
+        "owner": "1",
+        "proposed": "exports/mb91/overhand-thumb.webp"
+      },
+      {
+        "id": "assisted pull ups",
+        "owner": "1",
+        "proposed": "exports/mb91/overhand-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/barbell-back-squat-1.webp",
+    "targets": [
+      {
+        "id": "back squat",
+        "owner": "1",
+        "proposed": "exports/library/squats/back-squat-start.webp"
+      },
+      {
+        "id": "barbell back squat",
+        "owner": "1",
+        "proposed": "exports/library/squats/barbell-back-squat-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/barbell-back-squat-2.webp",
+    "targets": [
+      {
+        "id": "back squat",
+        "owner": "1",
+        "proposed": "exports/library/squats/back-squat-finish.webp"
+      },
+      {
+        "id": "barbell back squat",
+        "owner": "1",
+        "proposed": "exports/library/squats/barbell-back-squat-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/barbell-back-squat-t.webp",
+    "targets": [
+      {
+        "id": "back squat",
+        "owner": "1",
+        "proposed": "exports/library/squats/back-squat-thumb.webp"
+      },
+      {
+        "id": "barbell back squat",
+        "owner": "1",
+        "proposed": "exports/library/squats/barbell-back-squat-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/good-morning-1.webp",
+    "targets": [
+      {
+        "id": "barbell good morning",
+        "owner": "1",
+        "proposed": "exports/library/squats/barbell-good-morning-start.webp"
+      },
+      {
+        "id": "good morning",
+        "owner": "1",
+        "proposed": "exports/library/squats/good-morning-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/good-morning-2.webp",
+    "targets": [
+      {
+        "id": "barbell good morning",
+        "owner": "1",
+        "proposed": "exports/library/squats/barbell-good-morning-finish.webp"
+      },
+      {
+        "id": "good morning",
+        "owner": "1",
+        "proposed": "exports/library/squats/good-morning-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/good-morning-t.webp",
+    "targets": [
+      {
+        "id": "barbell good morning",
+        "owner": "1",
+        "proposed": "exports/library/squats/barbell-good-morning-thumb.webp"
+      },
+      {
+        "id": "good morning",
+        "owner": "1",
+        "proposed": "exports/library/squats/good-morning-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/belt-squat-1.webp",
+    "targets": [
+      {
+        "id": "belt squat",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-start.webp"
+      },
+      {
+        "id": "plate loaded belt squat",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/belt-squat-2.webp",
+    "targets": [
+      {
+        "id": "belt squat",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-finish.webp"
+      },
+      {
+        "id": "plate loaded belt squat",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/belt-squat-t.webp",
+    "targets": [
+      {
+        "id": "belt squat",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-thumb.webp"
+      },
+      {
+        "id": "plate loaded belt squat",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/belt-squat--hipbelt-1.webp",
+    "targets": [
+      {
+        "id": "belt squat",
+        "attachment": "hipbelt",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-start.webp"
+      },
+      {
+        "id": "plate loaded belt squat",
+        "attachment": "hipbelt",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/belt-squat--hipbelt-2.webp",
+    "targets": [
+      {
+        "id": "belt squat",
+        "attachment": "hipbelt",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-finish.webp"
+      },
+      {
+        "id": "plate loaded belt squat",
+        "attachment": "hipbelt",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/belt-squat--hipbelt-t.webp",
+    "targets": [
+      {
+        "id": "belt squat",
+        "attachment": "hipbelt",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-thumb.webp"
+      },
+      {
+        "id": "plate loaded belt squat",
+        "attachment": "hipbelt",
+        "owner": "1",
+        "proposed": "exports/mg86/belt-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/rear-delt-fly-1.webp",
+    "targets": [
+      {
+        "id": "bent over rear delt raise",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/bent-over-rear-delt-raise-start.webp"
+      },
+      {
+        "id": "rear delt fly",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/rear-delt-fly-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/rear-delt-fly-2.webp",
+    "targets": [
+      {
+        "id": "bent over rear delt raise",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/bent-over-rear-delt-raise-finish.webp"
+      },
+      {
+        "id": "rear delt fly",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/rear-delt-fly-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/rear-delt-fly-t.webp",
+    "targets": [
+      {
+        "id": "bent over rear delt raise",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/bent-over-rear-delt-raise-thumb.webp"
+      },
+      {
+        "id": "rear delt fly",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/rear-delt-fly-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/bulgarian-split-squat-1.webp",
+    "targets": [
+      {
+        "id": "bulgarian split squat",
+        "owner": "1",
+        "proposed": "exports/library/stride/bulgarian-split-squat-start.webp"
+      },
+      {
+        "id": "rear foot elevated split squat",
+        "owner": "1",
+        "proposed": "exports/library/stride/rear-foot-elevated-split-squat-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/bulgarian-split-squat-2.webp",
+    "targets": [
+      {
+        "id": "bulgarian split squat",
+        "owner": "1",
+        "proposed": "exports/library/stride/bulgarian-split-squat-finish.webp"
+      },
+      {
+        "id": "rear foot elevated split squat",
+        "owner": "1",
+        "proposed": "exports/library/stride/rear-foot-elevated-split-squat-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/bulgarian-split-squat-t.webp",
+    "targets": [
+      {
+        "id": "bulgarian split squat",
+        "owner": "1",
+        "proposed": "exports/library/stride/bulgarian-split-squat-thumb.webp"
+      },
+      {
+        "id": "rear foot elevated split squat",
+        "owner": "1",
+        "proposed": "exports/library/stride/rear-foot-elevated-split-squat-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/cable-face-pull-1.webp",
+    "targets": [
+      {
+        "id": "cable face pull",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-start.webp"
+      },
+      {
+        "id": "face pull",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/cable-face-pull-2.webp",
+    "targets": [
+      {
+        "id": "cable face pull",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-finish.webp"
+      },
+      {
+        "id": "face pull",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/cable-face-pull-t.webp",
+    "targets": [
+      {
+        "id": "cable face pull",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-thumb.webp"
+      },
+      {
+        "id": "face pull",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/face-pull--rope-1.webp",
+    "targets": [
+      {
+        "id": "cable face pull",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-start.webp"
+      },
+      {
+        "id": "face pull",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/face-pull--rope-2.webp",
+    "targets": [
+      {
+        "id": "cable face pull",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-finish.webp"
+      },
+      {
+        "id": "face pull",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/face-pull--rope-t.webp",
+    "targets": [
+      {
+        "id": "cable face pull",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-thumb.webp"
+      },
+      {
+        "id": "face pull",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-rope-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/face-pull--longrope-1.webp",
+    "targets": [
+      {
+        "id": "cable face pull",
+        "attachment": "longrope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-longrope-start.webp"
+      },
+      {
+        "id": "face pull",
+        "attachment": "longrope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-longrope-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/face-pull--longrope-2.webp",
+    "targets": [
+      {
+        "id": "cable face pull",
+        "attachment": "longrope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-longrope-finish.webp"
+      },
+      {
+        "id": "face pull",
+        "attachment": "longrope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-longrope-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/face-pull--longrope-t.webp",
+    "targets": [
+      {
+        "id": "cable face pull",
+        "attachment": "longrope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-longrope-thumb.webp"
+      },
+      {
+        "id": "face pull",
+        "attachment": "longrope",
+        "owner": "1",
+        "proposed": "exports/cablework/face-longrope-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/single-leg-cable-kickback-1.webp",
+    "targets": [
+      {
+        "id": "cable glute kickback",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-start.webp"
+      },
+      {
+        "id": "single leg cable kickback",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/single-leg-cable-kickback-2.webp",
+    "targets": [
+      {
+        "id": "cable glute kickback",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-finish.webp"
+      },
+      {
+        "id": "single leg cable kickback",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/single-leg-cable-kickback-t.webp",
+    "targets": [
+      {
+        "id": "cable glute kickback",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-thumb.webp"
+      },
+      {
+        "id": "single leg cable kickback",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/glute-kickback--ankle-1.webp",
+    "targets": [
+      {
+        "id": "cable glute kickback",
+        "attachment": "ankle",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-start.webp"
+      },
+      {
+        "id": "single leg cable kickback",
+        "attachment": "ankle",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/glute-kickback--ankle-2.webp",
+    "targets": [
+      {
+        "id": "cable glute kickback",
+        "attachment": "ankle",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-finish.webp"
+      },
+      {
+        "id": "single leg cable kickback",
+        "attachment": "ankle",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/glute-kickback--ankle-t.webp",
+    "targets": [
+      {
+        "id": "cable glute kickback",
+        "attachment": "ankle",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-thumb.webp"
+      },
+      {
+        "id": "single leg cable kickback",
+        "attachment": "ankle",
+        "owner": "1",
+        "proposed": "exports/anklecable/kickback-ankle-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/overhead-extension--rope-1.webp",
+    "targets": [
+      {
+        "id": "cable overhead triceps extension",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/reversecable/extend-rope-start.webp"
+      },
+      {
+        "id": "rope overhead cable triceps extension",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/reversecable/extend-rope-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/overhead-extension--rope-2.webp",
+    "targets": [
+      {
+        "id": "cable overhead triceps extension",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/reversecable/extend-rope-finish.webp"
+      },
+      {
+        "id": "rope overhead cable triceps extension",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/reversecable/extend-rope-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/overhead-extension--rope-t.webp",
+    "targets": [
+      {
+        "id": "cable overhead triceps extension",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/reversecable/extend-rope-thumb.webp"
+      },
+      {
+        "id": "rope overhead cable triceps extension",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/reversecable/extend-rope-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/straight-arm-pulldown--bar-1.webp",
+    "targets": [
+      {
+        "id": "cable pullover",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-bar-start.webp"
+      },
+      {
+        "id": "straight arm pulldown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-bar-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/straight-arm-pulldown--bar-2.webp",
+    "targets": [
+      {
+        "id": "cable pullover",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-bar-finish.webp"
+      },
+      {
+        "id": "straight arm pulldown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-bar-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/straight-arm-pulldown--bar-t.webp",
+    "targets": [
+      {
+        "id": "cable pullover",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-bar-thumb.webp"
+      },
+      {
+        "id": "straight arm pulldown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-bar-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/straight-arm-pulldown--rope-1.webp",
+    "targets": [
+      {
+        "id": "cable pullover",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-rope-start.webp"
+      },
+      {
+        "id": "rope straight arm pulldown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-rope-start.webp"
+      },
+      {
+        "id": "straight arm pulldown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-rope-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/straight-arm-pulldown--rope-2.webp",
+    "targets": [
+      {
+        "id": "cable pullover",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-rope-finish.webp"
+      },
+      {
+        "id": "rope straight arm pulldown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-rope-finish.webp"
+      },
+      {
+        "id": "straight arm pulldown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-rope-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/straight-arm-pulldown--rope-t.webp",
+    "targets": [
+      {
+        "id": "cable pullover",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-rope-thumb.webp"
+      },
+      {
+        "id": "rope straight arm pulldown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-rope-thumb.webp"
+      },
+      {
+        "id": "straight arm pulldown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/straight-rope-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pulldown--neutralhandle-1.webp",
+    "targets": [
+      {
+        "id": "close grip front lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/neutralhandle-start.webp"
+      },
+      {
+        "id": "close grip lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/neutralhandle-start.webp"
+      },
+      {
+        "id": "lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-start.webp"
+      },
+      {
+        "id": "neutral grip lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/neutralhandle-start.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-start.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-start.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/held/pulldown--neutralhandle-2.webp",
+    "targets": [
+      {
+        "id": "close grip front lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/neutralhandle-finish.webp"
+      },
+      {
+        "id": "close grip lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/neutralhandle-finish.webp"
+      },
+      {
+        "id": "lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-finish.webp"
+      },
+      {
+        "id": "neutral grip lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/neutralhandle-finish.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-finish.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-finish.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/held/pulldown--neutralhandle-t.webp",
+    "targets": [
+      {
+        "id": "close grip front lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/neutralhandle-thumb.webp"
+      },
+      {
+        "id": "close grip lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/neutralhandle-thumb.webp"
+      },
+      {
+        "id": "lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-thumb.webp"
+      },
+      {
+        "id": "neutral grip lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/neutralhandle-thumb.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-thumb.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-thumb.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "neutralhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/neutralhandle-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/held/pulldown--vbar-1.webp",
+    "targets": [
+      {
+        "id": "close grip front lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/mq0b/vbar-start.webp"
+      },
+      {
+        "id": "close grip lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/mq0b/vbar-start.webp"
+      },
+      {
+        "id": "lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-start.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-start.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-start.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/held/pulldown--vbar-2.webp",
+    "targets": [
+      {
+        "id": "close grip front lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/mq0b/vbar-finish.webp"
+      },
+      {
+        "id": "close grip lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/mq0b/vbar-finish.webp"
+      },
+      {
+        "id": "lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-finish.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-finish.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-finish.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/held/pulldown--vbar-t.webp",
+    "targets": [
+      {
+        "id": "close grip front lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/mq0b/vbar-thumb.webp"
+      },
+      {
+        "id": "close grip lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/mq0b/vbar-thumb.webp"
+      },
+      {
+        "id": "lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-thumb.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-thumb.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-thumb.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/pulldowns/vbar-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/equipment/curved-treadmill-t.webp",
+    "targets": [
+      {
+        "id": "curved treadmill jog",
+        "owner": "1",
+        "proposed": "exports/treadmill/curved-jog-thumb.webp"
+      },
+      {
+        "id": "curved treadmill sled push",
+        "owner": "1",
+        "proposed": "exports/treadmill/curved-sled-thumb.webp"
+      },
+      {
+        "id": "curved treadmill sprint",
+        "owner": "1",
+        "proposed": "exports/treadmill/curved-sprint-thumb.webp"
+      },
+      {
+        "id": "curved treadmill walk",
+        "owner": "1",
+        "proposed": "exports/treadmill/curved-walk-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/equipment/treadmill-t.webp",
+    "targets": [
+      {
+        "id": "decline treadmill run",
+        "owner": "1",
+        "proposed": "exports/treadmill/decline-run-thumb.webp"
+      },
+      {
+        "id": "decline treadmill walk",
+        "owner": "1",
+        "proposed": "exports/treadmill/decline-walk-thumb.webp"
+      },
+      {
+        "id": "incline treadmill jog",
+        "owner": "1",
+        "proposed": "exports/treadmill/incline-jog-thumb.webp"
+      },
+      {
+        "id": "incline treadmill run",
+        "owner": "1",
+        "proposed": "exports/treadmill/incline-run-thumb.webp"
+      },
+      {
+        "id": "manual treadmill run",
+        "owner": "1",
+        "proposed": "exports/treadmill/manual-run-thumb.webp"
+      },
+      {
+        "id": "manual treadmill walk",
+        "owner": "1",
+        "proposed": "exports/treadmill/manual-walk-thumb.webp"
+      },
+      {
+        "id": "treadmill intervals",
+        "owner": "1",
+        "proposed": "exports/treadmill/intervals-thumb.webp"
+      },
+      {
+        "id": "treadmill parachute run",
+        "owner": "1",
+        "proposed": "exports/treadmill/parachute-thumb.webp"
+      },
+      {
+        "id": "treadmill sled push",
+        "owner": "1",
+        "proposed": "exports/treadmill/sled-thumb.webp"
+      },
+      {
+        "id": "treadmill sprint",
+        "owner": "1",
+        "proposed": "exports/treadmill/sprint-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/dumbbell-bicep-curl-1.webp",
+    "targets": [
+      {
+        "id": "dumbbell bicep curl",
+        "owner": "1",
+        "proposed": "exports/library/curls/dumbbell-bicep-curl-start.webp"
+      },
+      {
+        "id": "dumbbell curl",
+        "owner": "1",
+        "proposed": "exports/library/curls/dumbbell-curl-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/dumbbell-bicep-curl-2.webp",
+    "targets": [
+      {
+        "id": "dumbbell bicep curl",
+        "owner": "1",
+        "proposed": "exports/library/curls/dumbbell-bicep-curl-finish.webp"
+      },
+      {
+        "id": "dumbbell curl",
+        "owner": "1",
+        "proposed": "exports/library/curls/dumbbell-curl-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/dumbbell-bicep-curl-t.webp",
+    "targets": [
+      {
+        "id": "dumbbell bicep curl",
+        "owner": "1",
+        "proposed": "exports/library/curls/dumbbell-bicep-curl-thumb.webp"
+      },
+      {
+        "id": "dumbbell curl",
+        "owner": "1",
+        "proposed": "exports/library/curls/dumbbell-curl-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/dumbbell-shoulder-press-1.webp",
+    "targets": [
+      {
+        "id": "dumbbell shoulder press",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/dumbbell-shoulder-press-start.webp"
+      },
+      {
+        "id": "seated dumbbell shoulder press",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/seated-dumbbell-shoulder-press-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/dumbbell-shoulder-press-2.webp",
+    "targets": [
+      {
+        "id": "dumbbell shoulder press",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/dumbbell-shoulder-press-finish.webp"
+      },
+      {
+        "id": "seated dumbbell shoulder press",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/seated-dumbbell-shoulder-press-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/dumbbell-shoulder-press-t.webp",
+    "targets": [
+      {
+        "id": "dumbbell shoulder press",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/dumbbell-shoulder-press-thumb.webp"
+      },
+      {
+        "id": "seated dumbbell shoulder press",
+        "owner": "1",
+        "proposed": "exports/library/shoulders/seated-dumbbell-shoulder-press-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/full-range-of-motion-lat-pulldown-1.webp",
+    "targets": [
+      {
+        "id": "full range of motion lat pulldown",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "full range of motion lat pulldown",
+        "attachment": "handles",
+        "owner": "1",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/full-range-of-motion-lat-pulldown-2.webp",
+    "targets": [
+      {
+        "id": "full range of motion lat pulldown",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "full range of motion lat pulldown",
+        "attachment": "handles",
+        "owner": "1",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/full-range-of-motion-lat-pulldown-t.webp",
+    "targets": [
+      {
+        "id": "full range of motion lat pulldown",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "full range of motion lat pulldown",
+        "attachment": "handles",
+        "owner": "1",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/plate-loaded-hack-squat-1.webp",
+    "targets": [
+      {
+        "id": "hack squat",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "plate loaded hack squat",
+        "owner": "1",
+        "proposed": "exports/mg85/standard-start.webp"
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/plate-loaded-hack-squat-2.webp",
+    "targets": [
+      {
+        "id": "hack squat",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "plate loaded hack squat",
+        "owner": "1",
+        "proposed": "exports/mg85/standard-finish.webp"
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/plate-loaded-hack-squat-t.webp",
+    "targets": [
+      {
+        "id": "hack squat",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "plate loaded hack squat",
+        "owner": "1",
+        "proposed": "exports/mg85/standard-thumb.webp"
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/held/overhead-curl--handles-1.webp",
+    "targets": [
+      {
+        "id": "high cable curls",
+        "attachment": "handles",
+        "owner": "1",
+        "proposed": "exports/crosscable/high-handles-start.webp"
+      },
+      {
+        "id": "overhead cable curl",
+        "attachment": "handles",
+        "owner": "1",
+        "proposed": "exports/crosscable/high-handles-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/overhead-curl--handles-2.webp",
+    "targets": [
+      {
+        "id": "high cable curls",
+        "attachment": "handles",
+        "owner": "1",
+        "proposed": "exports/crosscable/high-handles-finish.webp"
+      },
+      {
+        "id": "overhead cable curl",
+        "attachment": "handles",
+        "owner": "1",
+        "proposed": "exports/crosscable/high-handles-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/overhead-curl--handles-t.webp",
+    "targets": [
+      {
+        "id": "high cable curls",
+        "attachment": "handles",
+        "owner": "1",
+        "proposed": "exports/crosscable/high-handles-thumb.webp"
+      },
+      {
+        "id": "overhead cable curl",
+        "attachment": "handles",
+        "owner": "1",
+        "proposed": "exports/crosscable/high-handles-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/hip-thrust-machine-1.webp",
+    "targets": [
+      {
+        "id": "hip thrust machine",
+        "owner": "1",
+        "proposed": "exports/mn2p/thrust-start.webp"
+      },
+      {
+        "id": "plate loaded hip thrust",
+        "owner": "1",
+        "proposed": "exports/mg80/thrust-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/hip-thrust-machine-2.webp",
+    "targets": [
+      {
+        "id": "hip thrust machine",
+        "owner": "1",
+        "proposed": "exports/mn2p/thrust-finish.webp"
+      },
+      {
+        "id": "plate loaded hip thrust",
+        "owner": "1",
+        "proposed": "exports/mg80/thrust-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/hip-thrust-machine-t.webp",
+    "targets": [
+      {
+        "id": "hip thrust machine",
+        "owner": "1",
+        "proposed": "exports/mn2p/thrust-thumb.webp"
+      },
+      {
+        "id": "plate loaded hip thrust",
+        "owner": "1",
+        "proposed": "exports/mg80/thrust-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/wide-grip-lat-pulldown-1.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "owner": "1",
+        "proposed": "exports/overhand-start.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "owner": "1",
+        "proposed": "exports/wide-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/wide-grip-lat-pulldown-2.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "owner": "1",
+        "proposed": "exports/overhand-finish.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "owner": "1",
+        "proposed": "exports/wide-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/wide-grip-lat-pulldown-t.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "owner": "1",
+        "proposed": "exports/overhand-thumb.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "owner": "1",
+        "proposed": "exports/wide-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--overhand-1.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-start.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-start.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-start.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--overhand-2.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-finish.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-finish.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-finish.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--overhand-p.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-grip60.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-grip60.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-grip60.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-grip60.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--overhand-t.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-thumb.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-thumb.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-thumb.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "overhand",
+        "owner": "1",
+        "proposed": "exports/overhand-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--wide-1.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-start.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-start.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-start.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--wide-2.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-finish.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-finish.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-finish.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--wide-p.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-grip60.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-grip60.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-grip60.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-grip60.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--wide-t.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-thumb.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-thumb.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-thumb.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "wide",
+        "owner": "1",
+        "proposed": "exports/wide-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--underhand-1.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-start.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-start.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-start.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--underhand-2.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-finish.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-finish.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-finish.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--underhand-p.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-grip60.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-grip60.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-grip60.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-grip60.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/positions/grips/lat-pulldown--underhand-t.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-thumb.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-thumb.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-thumb.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "latbar",
+        "position": "underhand",
+        "owner": "1",
+        "proposed": "exports/underhand-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pulldown--ergowideover-1.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-start.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-start.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-start.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pulldown--ergowideover-2.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-finish.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-finish.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-finish.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pulldown--ergowideover-t.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-thumb.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-thumb.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-thumb.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "ergowideover",
+        "owner": "1",
+        "proposed": "exports/pulldowns/ergowideover-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pulldown--mediumhandle-1.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-start.webp"
+      },
+      {
+        "id": "neutral grip lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/mediumhandle-start.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-start.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-start.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/held/pulldown--mediumhandle-2.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-finish.webp"
+      },
+      {
+        "id": "neutral grip lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/mediumhandle-finish.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-finish.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-finish.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/held/pulldown--mediumhandle-t.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-thumb.webp"
+      },
+      {
+        "id": "neutral grip lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/mediumhandle-thumb.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-thumb.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-thumb.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "mediumhandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/mediumhandle-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/held/pulldown--widehandle-1.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-start.webp"
+      },
+      {
+        "id": "neutral grip lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/widehandle-start.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-start.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-start.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-start.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/held/pulldown--widehandle-2.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-finish.webp"
+      },
+      {
+        "id": "neutral grip lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/widehandle-finish.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-finish.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-finish.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-finish.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/held/pulldown--widehandle-t.webp",
+    "targets": [
+      {
+        "id": "lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-thumb.webp"
+      },
+      {
+        "id": "neutral grip lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/mq0b/widehandle-thumb.webp"
+      },
+      {
+        "id": "underhand lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-thumb.webp"
+      },
+      {
+        "id": "v bar pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-thumb.webp"
+      },
+      {
+        "id": "wide grip lat pulldown",
+        "attachment": "widehandle",
+        "owner": "1",
+        "proposed": "exports/pulldowns/widehandle-thumb.webp"
+      }
+    ],
+    "review": "multiple target paths"
+  },
+  {
+    "file": "assets/guide/figures/leg-curl-1.webp",
+    "targets": [
+      {
+        "id": "leg curl",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "lying leg curl",
+        "owner": "1",
+        "proposed": "exports/mnup/bilateral-start.webp"
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/leg-curl-2.webp",
+    "targets": [
+      {
+        "id": "leg curl",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "lying leg curl",
+        "owner": "1",
+        "proposed": "exports/mnup/bilateral-finish.webp"
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/leg-curl-t.webp",
+    "targets": [
+      {
+        "id": "leg curl",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "lying leg curl",
+        "owner": "1",
+        "proposed": "exports/mnup/bilateral-thumb.webp"
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/pendulum-squat-1.webp",
+    "targets": [
+      {
+        "id": "plate loaded pendulum squat",
+        "owner": "1",
+        "proposed": "exports/pendulum/arc-start.webp"
+      },
+      {
+        "id": "pendulum squat",
+        "owner": "1",
+        "proposed": "exports/pendulum/arc-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/pendulum-squat-2.webp",
+    "targets": [
+      {
+        "id": "plate loaded pendulum squat",
+        "owner": "1",
+        "proposed": "exports/pendulum/arc-finish.webp"
+      },
+      {
+        "id": "pendulum squat",
+        "owner": "1",
+        "proposed": "exports/pendulum/arc-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/pendulum-squat-t.webp",
+    "targets": [
+      {
+        "id": "plate loaded pendulum squat",
+        "owner": "1",
+        "proposed": "exports/pendulum/arc-thumb.webp"
+      },
+      {
+        "id": "pendulum squat",
+        "owner": "1",
+        "proposed": "exports/pendulum/arc-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pushdown--rope-1.webp",
+    "targets": [
+      {
+        "id": "rope triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-start.webp"
+      },
+      {
+        "id": "straight bar triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-start.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-start.webp"
+      },
+      {
+        "id": "v bar triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pushdown--rope-2.webp",
+    "targets": [
+      {
+        "id": "rope triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-finish.webp"
+      },
+      {
+        "id": "straight bar triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-finish.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-finish.webp"
+      },
+      {
+        "id": "v bar triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pushdown--rope-t.webp",
+    "targets": [
+      {
+        "id": "rope triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-thumb.webp"
+      },
+      {
+        "id": "straight bar triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-thumb.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-thumb.webp"
+      },
+      {
+        "id": "v bar triceps pushdown",
+        "attachment": "rope",
+        "owner": "1",
+        "proposed": "exports/cablework/push-rope-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pushdown--bar-1.webp",
+    "targets": [
+      {
+        "id": "rope triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-start.webp"
+      },
+      {
+        "id": "straight bar triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-start.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-start.webp"
+      },
+      {
+        "id": "v bar triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pushdown--bar-2.webp",
+    "targets": [
+      {
+        "id": "rope triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-finish.webp"
+      },
+      {
+        "id": "straight bar triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-finish.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-finish.webp"
+      },
+      {
+        "id": "v bar triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pushdown--bar-t.webp",
+    "targets": [
+      {
+        "id": "rope triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-thumb.webp"
+      },
+      {
+        "id": "straight bar triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-thumb.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-thumb.webp"
+      },
+      {
+        "id": "v bar triceps pushdown",
+        "attachment": "bar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pushdown--vbar-1.webp",
+    "targets": [
+      {
+        "id": "rope triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-start.webp"
+      },
+      {
+        "id": "straight bar triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-start.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-start.webp"
+      },
+      {
+        "id": "v bar triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pushdown--vbar-2.webp",
+    "targets": [
+      {
+        "id": "rope triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-finish.webp"
+      },
+      {
+        "id": "straight bar triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-finish.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-finish.webp"
+      },
+      {
+        "id": "v bar triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/held/pushdown--vbar-t.webp",
+    "targets": [
+      {
+        "id": "rope triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-thumb.webp"
+      },
+      {
+        "id": "straight bar triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-thumb.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-thumb.webp"
+      },
+      {
+        "id": "v bar triceps pushdown",
+        "attachment": "vbar",
+        "owner": "1",
+        "proposed": "exports/cablework/push-vbar-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/single-arm-chest-press-machine-1.webp",
+    "targets": [
+      {
+        "id": "single arm chest press machine",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "single arm machine chest press",
+        "owner": "1",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/single-arm-chest-press-machine-2.webp",
+    "targets": [
+      {
+        "id": "single arm chest press machine",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "single arm machine chest press",
+        "owner": "1",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/single-arm-chest-press-machine-t.webp",
+    "targets": [
+      {
+        "id": "single arm chest press machine",
+        "owner": "1",
+        "proposed": null
+      },
+      {
+        "id": "single arm machine chest press",
+        "owner": "1",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/standing-calf-raise-1.webp",
+    "targets": [
+      {
+        "id": "stack calf raise",
+        "owner": "1",
+        "proposed": "exports/mn5p/bilateral-start.webp"
+      },
+      {
+        "id": "standing calf raise",
+        "owner": "1",
+        "proposed": "exports/mn5p/bilateral-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/standing-calf-raise-2.webp",
+    "targets": [
+      {
+        "id": "stack calf raise",
+        "owner": "1",
+        "proposed": "exports/mn5p/bilateral-finish.webp"
+      },
+      {
+        "id": "standing calf raise",
+        "owner": "1",
+        "proposed": "exports/mn5p/bilateral-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/standing-calf-raise-t.webp",
+    "targets": [
+      {
+        "id": "stack calf raise",
+        "owner": "1",
+        "proposed": "exports/mn5p/bilateral-thumb.webp"
+      },
+      {
+        "id": "standing calf raise",
+        "owner": "1",
+        "proposed": "exports/mn5p/bilateral-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/triceps-pushdown-1.webp",
+    "targets": [
+      {
+        "id": "straight bar triceps pushdown",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-start.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-start.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/triceps-pushdown-2.webp",
+    "targets": [
+      {
+        "id": "straight bar triceps pushdown",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-finish.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-finish.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/triceps-pushdown-t.webp",
+    "targets": [
+      {
+        "id": "straight bar triceps pushdown",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-thumb.webp"
+      },
+      {
+        "id": "triceps pushdown",
+        "owner": "1",
+        "proposed": "exports/cablework/push-bar-thumb.webp"
+      }
+    ],
+    "review": "shared candidate"
+  },
+  {
+    "file": "assets/guide/figures/one-arm-dumbbell-row-1.webp",
+    "targets": [
+      {
+        "id": "one arm dumbbell row",
+        "owner": "2",
+        "proposed": null
+      },
+      {
+        "id": "single arm dumbbell row",
+        "owner": "2",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/one-arm-dumbbell-row-2.webp",
+    "targets": [
+      {
+        "id": "one arm dumbbell row",
+        "owner": "2",
+        "proposed": null
+      },
+      {
+        "id": "single arm dumbbell row",
+        "owner": "2",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/one-arm-dumbbell-row-t.webp",
+    "targets": [
+      {
+        "id": "one arm dumbbell row",
+        "owner": "2",
+        "proposed": null
+      },
+      {
+        "id": "single arm dumbbell row",
+        "owner": "2",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/back-extension-1.webp",
+    "targets": [
+      {
+        "id": "45 degree back extension",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "back extension",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "hyperextensions (back extensions)",
+        "owner": "3",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/back-extension-2.webp",
+    "targets": [
+      {
+        "id": "45 degree back extension",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "back extension",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "hyperextensions (back extensions)",
+        "owner": "3",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/back-extension-t.webp",
+    "targets": [
+      {
+        "id": "45 degree back extension",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "back extension",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "hyperextensions (back extensions)",
+        "owner": "3",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/incline-push-up-1.webp",
+    "targets": [
+      {
+        "id": "incline push up",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "incline push up medium",
+        "owner": "3",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/incline-push-up-2.webp",
+    "targets": [
+      {
+        "id": "incline push up",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "incline push up medium",
+        "owner": "3",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/incline-push-up-t.webp",
+    "targets": [
+      {
+        "id": "incline push up",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "incline push up medium",
+        "owner": "3",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/suitcase-carry-1.webp",
+    "targets": [
+      {
+        "id": "single arm farmer carry",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "suitcase carry",
+        "owner": "3",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/suitcase-carry-2.webp",
+    "targets": [
+      {
+        "id": "single arm farmer carry",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "suitcase carry",
+        "owner": "3",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  },
+  {
+    "file": "assets/guide/figures/suitcase-carry-t.webp",
+    "targets": [
+      {
+        "id": "single arm farmer carry",
+        "owner": "3",
+        "proposed": null
+      },
+      {
+        "id": "suitcase carry",
+        "owner": "3",
+        "proposed": null
+      }
+    ],
+    "review": "pending consumers"
+  }
+]

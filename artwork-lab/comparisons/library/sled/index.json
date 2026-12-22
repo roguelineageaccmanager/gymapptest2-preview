@@ -1,0 +1,330 @@
+{
+  "family": "sled",
+  "records": [
+    {
+      "id": "sled push",
+      "variant": "sled-push",
+      "base": "exports/library/sled/sled-push",
+      "view": {
+        "yaw": 59,
+        "elevation": 15,
+        "pad": 1.074
+      },
+      "framing": [
+        588.8661963101354,
+        -678.1218092827282,
+        2590.0655671909058
+      ],
+      "maxBend": 14.2677947897373,
+      "files": [
+        {
+          "asset": "exports/library/sled/sled-push-start.webp",
+          "px": 480,
+          "sha256": "2f2ea773a92139ccf0755c66e5b7c088fe21c745b0775c2dc0a8d1a47dcaf1ed",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-push-finish.webp",
+          "px": 480,
+          "sha256": "82d4415824e6110bf346e2a35159f488f71c8f86b3c04add6c430e509acf4fb0",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-push-thumb.webp",
+          "px": 160,
+          "sha256": "4e5ff0ca273682f49e4716354d53689527e94cb90732c51ec40100f2158460cc",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "sled sprint",
+      "variant": "sled-sprint",
+      "base": "exports/library/sled/sled-sprint",
+      "view": {
+        "yaw": 116,
+        "elevation": 16,
+        "pad": 1.074
+      },
+      "framing": [
+        620.6790345046542,
+        -406.5074717803057,
+        2774.2658331053176
+      ],
+      "maxBend": 17.73853929288281,
+      "files": [
+        {
+          "asset": "exports/library/sled/sled-sprint-start.webp",
+          "px": 480,
+          "sha256": "9c8beb1fe6c35be7629999c4455d3ba03e3102583bb545aa0de73c3804b49351",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-sprint-finish.webp",
+          "px": 480,
+          "sha256": "c2e80b1d8ae3dba463f97755f09f67608acf3446612cc3d884c7795696d691a9",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-sprint-thumb.webp",
+          "px": 160,
+          "sha256": "1d23f8c12911ea9d8a0301e201ab7cb73e3a6b0de006adcc3f142db07d9eab1b",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "sled drag",
+      "variant": "sled-drag",
+      "base": "exports/library/sled/sled-drag",
+      "view": {
+        "yaw": 129,
+        "elevation": 18,
+        "pad": 1.074
+      },
+      "framing": [
+        1015.2266959772728,
+        -517.5994432613506,
+        2820.801262682124
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/sled/sled-drag-start.webp",
+          "px": 480,
+          "sha256": "6bc058b9b611bac032e7446cbb6bcbd3be20829cd83060bcf05b7ab6aefff8d7",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-drag-finish.webp",
+          "px": 480,
+          "sha256": "7dbb182a1badb4d2f5da4c6598ae88c5be2c5f54d288f6046dfac3f833feb18a",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-drag-thumb.webp",
+          "px": 160,
+          "sha256": "2efa45f08698a7e1571b0263fc6bc084617f77487f7a011b815a9e8db5418602",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "sled drag harness",
+      "variant": "sled-drag-harness",
+      "base": "exports/library/sled/sled-drag-harness",
+      "view": {
+        "yaw": 65,
+        "elevation": 15,
+        "pad": 1.074
+      },
+      "framing": [
+        -800.2818538994725,
+        -648.4065190038579,
+        3377.2995526992245
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/sled/sled-drag-harness-start.webp",
+          "px": 480,
+          "sha256": "8683360efc13b1cb270002f315b060e1921699a55ac43e2860aea85e65b78797",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-drag-harness-finish.webp",
+          "px": 480,
+          "sha256": "8b8e1ac4ae058a2cab100cf1f1ec6ee2233acb7e67e04ec57ef0503572e390bb",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/sled/sled-drag-harness-thumb.webp",
+          "px": 160,
+          "sha256": "0b2b21c4b5c265e0bfb6cf27780bc0894e89ca05926ab2dcf2ebe7b0fd3c6c99",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bear crawl sled drags",
+      "variant": "bear-crawl-sled-drags",
+      "base": "exports/library/sled/bear-crawl-sled-drags",
+      "view": {
+        "yaw": 67,
+        "elevation": 22,
+        "pad": 1.074
+      },
+      "framing": [
+        -733.1349520359531,
+        -158.86423028992195,
+        3395.9906552198527
+      ],
+      "maxBend": 7.393806959062398,
+      "files": [
+        {
+          "asset": "exports/library/sled/bear-crawl-sled-drags-start.webp",
+          "px": 480,
+          "sha256": "a6e00ce0188926436afc8981f179f77ca46458827753b932847a85c58920ed91",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/bear-crawl-sled-drags-finish.webp",
+          "px": 480,
+          "sha256": "b886f943223a9732a5ed148135d6a2c72889fdd870ca5a3f2947eae0603ce4b9",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/bear-crawl-sled-drags-thumb.webp",
+          "px": 160,
+          "sha256": "d014403f30a0dd7e74f967b7c8e73ae3a6f3d580ffd96379aab0f9f01105de49",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "sled overhead backward walk",
+      "variant": "sled-overhead-backward-walk",
+      "base": "exports/library/sled/sled-overhead-backward-walk",
+      "view": {
+        "yaw": 129,
+        "elevation": 13,
+        "pad": 1.074
+      },
+      "framing": [
+        826.3210966737342,
+        -842.8250721839013,
+        2583.9410444291866
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/sled/sled-overhead-backward-walk-start.webp",
+          "px": 480,
+          "sha256": "48fcdd66240aaa652a282048e6a9f6161412ea830aebeaffb3c9387585ddf9fc",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/sled/sled-overhead-backward-walk-finish.webp",
+          "px": 480,
+          "sha256": "6565c24e4e14dc368cb335779584c680cf4814530f4dcf61b391dec704e0c99f",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/sled/sled-overhead-backward-walk-thumb.webp",
+          "px": 160,
+          "sha256": "e025211849553c9f864d75b3245ed7a90917cd53652e5aa642aa388de40ec768",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "sled row",
+      "variant": "sled-row",
+      "base": "exports/library/sled/sled-row",
+      "view": {
+        "yaw": 123,
+        "elevation": 19,
+        "pad": 1.074
+      },
+      "framing": [
+        1165.3205012695641,
+        -520.8119099766125,
+        3030.7037222395907
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/sled/sled-row-start.webp",
+          "px": 480,
+          "sha256": "6d8bd2ba7b924854f8c6edca988036b58092afdcae3949932466e440be75642d",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-row-finish.webp",
+          "px": 480,
+          "sha256": "b7e659975af3f1131b19a71d513650eee7f3f61aeccaef10c06b4221db924b07",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-row-thumb.webp",
+          "px": 160,
+          "sha256": "b577703e3e2fc566ec31cb3fee2465537c49113863b0c825b65b8cfa6cf002d7",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "sled reverse flye",
+      "variant": "sled-reverse-flye",
+      "base": "exports/library/sled/sled-reverse-flye",
+      "view": {
+        "yaw": 139,
+        "elevation": 25,
+        "pad": 1.074
+      },
+      "framing": [
+        833.0597575484348,
+        -274.3813381372442,
+        2819.0901860043223
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/sled/sled-reverse-flye-start.webp",
+          "px": 480,
+          "sha256": "6abe766f4b69fbcc006598c50cbccba0db6e86c8509ada7e55df0e359617126c",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-reverse-flye-finish.webp",
+          "px": 480,
+          "sha256": "c188e61ca0b3f34d3ce56fb5e29f77ed9964be6f6f1480897c30e8c39f6813a2",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/sled/sled-reverse-flye-thumb.webp",
+          "px": 160,
+          "sha256": "5a657c3a276274baa8a0608fe047fa43d023e733d3ae3938b63d247f07f3687d",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "sled overhead triceps extension",
+      "variant": "sled-overhead-triceps-extension",
+      "base": "exports/library/sled/sled-overhead-triceps-extension",
+      "view": {
+        "yaw": 55,
+        "elevation": 16,
+        "pad": 1.074
+      },
+      "framing": [
+        -1086.668868299984,
+        -759.6752347049196,
+        3112.1345217753387
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/sled/sled-overhead-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "0ef8b2901c05f91ea69b658324651d5f286f3a918f8f6bb4d52480a969a285fb",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/sled/sled-overhead-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "2c37af6c722f1e2cb010eb041974c2719c773d134c5e800d529b95fbdd398f05",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/sled/sled-overhead-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "fd6ec64ff035b8022bee3b8967ac942fb03b4ff20a586508ab27c76b4d664b20",
+          "border": 2
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

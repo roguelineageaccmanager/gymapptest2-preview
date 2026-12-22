@@ -1,0 +1,881 @@
+{
+  "family": "stride",
+  "records": [
+    {
+      "id": "barbell lunge",
+      "variant": "barbell-lunge",
+      "base": "exports/library/stride/barbell-lunge",
+      "view": {
+        "yaw": 57,
+        "elevation": 13
+      },
+      "framing": [
+        204.43586355931018,
+        -900.1775421405714,
+        2037.1217702213155
+      ],
+      "maxBend": 13.720030218473472,
+      "files": [
+        {
+          "asset": "exports/library/stride/barbell-lunge-start.webp",
+          "px": 480,
+          "sha256": "dbda1364c83f33ce5b603058bb9d08139665e6c001a6f238f268904d713087b4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/barbell-lunge-finish.webp",
+          "px": 480,
+          "sha256": "e696f83399389f657d667c49dc0b3d18410567002d467146d006ad2a16540a33",
+          "border": 26
+        },
+        {
+          "asset": "exports/library/stride/barbell-lunge-thumb.webp",
+          "px": 160,
+          "sha256": "1e967eb23844d7ff5b44bca0df06097778dc1f2499a8f814d9f426ab07149f28",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell walking lunge",
+      "variant": "barbell-walking-lunge",
+      "base": "exports/library/stride/barbell-walking-lunge",
+      "view": {
+        "yaw": 57,
+        "elevation": 13
+      },
+      "framing": [
+        204.43586355931018,
+        -900.1775421405714,
+        2037.1217702213155
+      ],
+      "maxBend": 13.720030218473472,
+      "files": [
+        {
+          "asset": "exports/library/stride/barbell-walking-lunge-start.webp",
+          "px": 480,
+          "sha256": "dbda1364c83f33ce5b603058bb9d08139665e6c001a6f238f268904d713087b4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/barbell-walking-lunge-finish.webp",
+          "px": 480,
+          "sha256": "49d8728b33c43428e37f662c45f12c37ac1935ce6b5cf35368d158fd2ba7eee0",
+          "border": 26
+        },
+        {
+          "asset": "exports/library/stride/barbell-walking-lunge-thumb.webp",
+          "px": 160,
+          "sha256": "1e967eb23844d7ff5b44bca0df06097778dc1f2499a8f814d9f426ab07149f28",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell lunges",
+      "variant": "dumbbell-lunges",
+      "base": "exports/library/stride/dumbbell-lunges",
+      "view": {
+        "yaw": 119,
+        "elevation": 13
+      },
+      "framing": [
+        344.31118995431456,
+        -804.8666807838866,
+        2080.2964507159236
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/stride/dumbbell-lunges-start.webp",
+          "px": 480,
+          "sha256": "102f22f4c0553275a606e8eea28628321c27c4801478160fef053c44797e5156",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/dumbbell-lunges-finish.webp",
+          "px": 480,
+          "sha256": "08a1224f9c11c7e518eec16fe774d182ed6169a49b1a92b6b82c3af56fe62398",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/dumbbell-lunges-thumb.webp",
+          "px": 160,
+          "sha256": "c2131b26ca69d982fd10ee53221b85fd4004001261677a3822fb23ba9ad2bf5d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell reverse lunge",
+      "variant": "dumbbell-reverse-lunge",
+      "base": "exports/library/stride/dumbbell-reverse-lunge",
+      "view": {
+        "yaw": 119,
+        "elevation": 13
+      },
+      "framing": [
+        -130.64117641820468,
+        -852.0889832386767,
+        1977.8240543890288
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/stride/dumbbell-reverse-lunge-start.webp",
+          "px": 480,
+          "sha256": "8f1031d431b8db0c8aed3a088c3ed06a30bb29360086b7d0f5e379c89caa1cbd",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/dumbbell-reverse-lunge-finish.webp",
+          "px": 480,
+          "sha256": "c1effb972a88bc349c0cf7b83d6934219424227339a5dc089e109a776e591223",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/dumbbell-reverse-lunge-thumb.webp",
+          "px": 160,
+          "sha256": "60dff5c3a4ac31a5835249b8c76a357cac2405d2dd07000d1f47aba6139d9749",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse lunge",
+      "variant": "reverse-lunge",
+      "base": "exports/library/stride/reverse-lunge",
+      "view": {
+        "yaw": 119,
+        "elevation": 13
+      },
+      "framing": [
+        -93.64533967934557,
+        -852.0889832386767,
+        1977.8240543890288
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/stride/reverse-lunge-start.webp",
+          "px": 480,
+          "sha256": "b4519ab1643edab5ccfbd9caf4afe2494b3bd35563c0cd471f6d03f120b74f00",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/reverse-lunge-finish.webp",
+          "px": 480,
+          "sha256": "f40497e82e0f0d31b95d7c028ad118d2744d5e57eae46af40d129c07d62a906a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/reverse-lunge-thumb.webp",
+          "px": 160,
+          "sha256": "5efa8b4945bee24eb9d2ae288ef654157a684df299dadf1d81cf365cea7df4dd",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "walking lunge",
+      "variant": "walking-lunge",
+      "base": "exports/library/stride/walking-lunge",
+      "view": {
+        "yaw": 63,
+        "elevation": 13
+      },
+      "framing": [
+        403.4384065965584,
+        -869.4399373154183,
+        1972.363770313748
+      ],
+      "maxBend": 27.000000000000025,
+      "files": [
+        {
+          "asset": "exports/library/stride/walking-lunge-start.webp",
+          "px": 480,
+          "sha256": "f7947bf825825f313a90e0056c8b1ee56382e754f6969dd93ca6bfa2c6d1c389",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/walking-lunge-finish.webp",
+          "px": 480,
+          "sha256": "4b93cda9bc595095d9ef69373c394ac9798d370cb88c788054e5a36bffa6635a",
+          "border": 35
+        },
+        {
+          "asset": "exports/library/stride/walking-lunge-thumb.webp",
+          "px": 160,
+          "sha256": "f8e0b7d94232bf7504f898e1f2221fd2289d94189def88931ef16f60c20d1507",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bodyweight split squat",
+      "variant": "bodyweight-split-squat",
+      "base": "exports/library/stride/bodyweight-split-squat",
+      "view": {
+        "yaw": 119,
+        "elevation": 13
+      },
+      "framing": [
+        60.77053223076257,
+        -786.0266108716271,
+        1911.8554814077147
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/stride/bodyweight-split-squat-start.webp",
+          "px": 480,
+          "sha256": "f6e0cd9d7a4e96aca44efafda47fc0b2198c0763b222bf3fcbfa0a2decdd437f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/bodyweight-split-squat-finish.webp",
+          "px": 480,
+          "sha256": "c09dca5f277a56311b13d054319c7dd32a473e806cef453ef91819f1ed0c24d9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/bodyweight-split-squat-thumb.webp",
+          "px": 160,
+          "sha256": "4a83f6d9b53d5aa17fc0ec2eb8c0769554f9b84e3504831e32a5b080dadb7302",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "front foot elevated split squat",
+      "variant": "front-foot-elevated-split-squat",
+      "base": "exports/library/stride/front-foot-elevated-split-squat",
+      "view": {
+        "yaw": 119,
+        "elevation": 13
+      },
+      "framing": [
+        118.00364880852118,
+        -772.0813925753273,
+        1918.8583916642615
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/stride/front-foot-elevated-split-squat-start.webp",
+          "px": 480,
+          "sha256": "dce6c10f43b5dad34c33b5994c1594a4d5546685f736dfec9f7e95490cbbb74d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/front-foot-elevated-split-squat-finish.webp",
+          "px": 480,
+          "sha256": "68d30001556e33ee3f9315c365b390b426abd472a6225404e52e829df3f22d80",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/front-foot-elevated-split-squat-thumb.webp",
+          "px": 160,
+          "sha256": "2b03618a4d9b15cd5aa3b1dbc58d4774a336f0a0e5692da096258e6370f2e5af",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "elevated back lunge",
+      "variant": "elevated-back-lunge",
+      "base": "exports/library/stride/elevated-back-lunge",
+      "view": {
+        "yaw": 57,
+        "elevation": 13
+      },
+      "framing": [
+        -158.70849236105852,
+        -945.9500818369283,
+        2183.0637917879603
+      ],
+      "maxBend": 13.720030218473472,
+      "files": [
+        {
+          "asset": "exports/library/stride/elevated-back-lunge-start.webp",
+          "px": 480,
+          "sha256": "c174ead71696073011000ad6d3e02a070be3b5c91d98f479cc58c901fa8460e7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/elevated-back-lunge-finish.webp",
+          "px": 480,
+          "sha256": "c6606fc5792ece494611127a7c06797cfc34cec01aeb09a27e60342542b41c38",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/elevated-back-lunge-thumb.webp",
+          "px": 160,
+          "sha256": "0034bd7b725657d92b6f03af98ef115e8899eabd3857dbc96ba3ef3bac0b1d81",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bulgarian split squat",
+      "variant": "bulgarian-split-squat",
+      "base": "exports/library/stride/bulgarian-split-squat",
+      "view": {
+        "yaw": 110,
+        "elevation": 13
+      },
+      "framing": [
+        -14.37459955734181,
+        -801.735090512154,
+        1918.0623464670289
+      ],
+      "maxBend": 27.00000000000001,
+      "files": [
+        {
+          "asset": "exports/library/stride/bulgarian-split-squat-start.webp",
+          "px": 480,
+          "sha256": "8464d23ad95dd85ece06e38a6e5fbe36de1065268892b03539e53b4e553e56a0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/bulgarian-split-squat-finish.webp",
+          "px": 480,
+          "sha256": "71a157148fa1309aa2ce59c9efeef18b5bc0e59bd906429bdb36a2812a434f72",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/bulgarian-split-squat-thumb.webp",
+          "px": 160,
+          "sha256": "35fb1aa3523802f36ef7b265a0871abf5110ad1b60fa8578d66d5d1c47400296",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "rear foot elevated split squat",
+      "variant": "rear-foot-elevated-split-squat",
+      "base": "exports/library/stride/rear-foot-elevated-split-squat",
+      "view": {
+        "yaw": 110,
+        "elevation": 13
+      },
+      "framing": [
+        -14.37459955734181,
+        -801.735090512154,
+        1918.0623464670289
+      ],
+      "maxBend": 27.00000000000001,
+      "files": [
+        {
+          "asset": "exports/library/stride/rear-foot-elevated-split-squat-start.webp",
+          "px": 480,
+          "sha256": "a0c8eae32d431b0a7ed0480aafd100ace8bd8a76c16c330b41d86c4d358ad7ef",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/rear-foot-elevated-split-squat-finish.webp",
+          "px": 480,
+          "sha256": "68adc50102ce8e9acc4429fa0fbc74c5df4f6d9cf4c1f8280ae4b5b395e24b65",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/rear-foot-elevated-split-squat-thumb.webp",
+          "px": 160,
+          "sha256": "0f1bfc285c9856c8e06fdb6391c85dd1883dc71907c57b769097d6b74108cf56",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "split squat with dumbbells",
+      "variant": "split-squat-with-dumbbells",
+      "base": "exports/library/stride/split-squat-with-dumbbells",
+      "view": {
+        "yaw": 110,
+        "elevation": 13
+      },
+      "framing": [
+        2.2605193376707007,
+        -801.735090512154,
+        1918.0623464670289
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/stride/split-squat-with-dumbbells-start.webp",
+          "px": 480,
+          "sha256": "d02450671a5cd9cca281e02b843de9fafd776f5a40bd4d2645205fedb7217a6a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/split-squat-with-dumbbells-finish.webp",
+          "px": 480,
+          "sha256": "aa57d6ab2ee136bc9b9ae3ea058fee90ba49ff6c7e6d0a07bb4b1bd9309566a9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/split-squat-with-dumbbells-thumb.webp",
+          "px": 160,
+          "sha256": "ebb727949415335d7847c9eff0320150edf2d8e0087cd9186fef0232f3a7f238",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "crossover reverse lunge",
+      "variant": "crossover-reverse-lunge",
+      "base": "exports/library/stride/crossover-reverse-lunge",
+      "view": {
+        "yaw": -28,
+        "elevation": 13
+      },
+      "framing": [
+        108.1028173058371,
+        -852.5249371706765,
+        2025.7549547125755
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/stride/crossover-reverse-lunge-start.webp",
+          "px": 480,
+          "sha256": "0995041443a116cf9fde51942a4f95376624ed70b8ee46363d4c2dcf81d2afdb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/crossover-reverse-lunge-finish.webp",
+          "px": 480,
+          "sha256": "69dc8f9c9f3913e11bda7ef524b7ab16b23487db85d7ee2af818e290fcff9972",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/crossover-reverse-lunge-thumb.webp",
+          "px": 160,
+          "sha256": "3eb41247f7ea8c50cb4a206ab575d4a857bb146c73d04e0dfedbca935eca1751",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "curtsy lunge",
+      "variant": "curtsy-lunge",
+      "base": "exports/library/stride/curtsy-lunge",
+      "view": {
+        "yaw": -16,
+        "elevation": 13
+      },
+      "framing": [
+        42.81434709596212,
+        -842.1878922140053,
+        2051.0897239086216
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/stride/curtsy-lunge-start.webp",
+          "px": 480,
+          "sha256": "3acfaec26b1ee018cd35d4d9c4b27594d25306bf1fafca28e0966a21d8f1e229",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/curtsy-lunge-finish.webp",
+          "px": 480,
+          "sha256": "dbd8273afa0b39c18f6684bcf5d29c7cdfb93cbfeb9cd6462dd3586772f18f13",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/curtsy-lunge-thumb.webp",
+          "px": 160,
+          "sha256": "b28eb40fd45926cee6c88ca13d93c928a0d0c6c87f75ea9e9c1dfdb0492845e2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell side split squat",
+      "variant": "barbell-side-split-squat",
+      "base": "exports/library/stride/barbell-side-split-squat",
+      "view": {
+        "yaw": 158,
+        "elevation": 14
+      },
+      "framing": [
+        -6.1941393205274835,
+        -833.1535218558886,
+        2278.2455816884476
+      ],
+      "maxBend": 13.720030218473523,
+      "files": [
+        {
+          "asset": "exports/library/stride/barbell-side-split-squat-start.webp",
+          "px": 480,
+          "sha256": "7b162433d19a3195ce5e14eacaa433b4b8b1de669e406264875692ffba33f1b2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/barbell-side-split-squat-finish.webp",
+          "px": 480,
+          "sha256": "3c7befab91b96dc687d1a558b6d7442f3cc10667c5d1a152dd4f846b4a8e97d1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/barbell-side-split-squat-thumb.webp",
+          "px": 160,
+          "sha256": "f3f90c456ae3b6dfbcec45d39bef16202329faac0bda44eb10ad5d39da91d0b3",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "lateral lunge",
+      "variant": "lateral-lunge",
+      "base": "exports/library/stride/lateral-lunge",
+      "view": {
+        "yaw": 158,
+        "elevation": 14
+      },
+      "framing": [
+        51.21103396225533,
+        -814.4600844734067,
+        1979.334289257548
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/stride/lateral-lunge-start.webp",
+          "px": 480,
+          "sha256": "f61029013f2bd7ec866906774e5336d4b68d9bf303de31efdd6bfb4846652ab6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/lateral-lunge-finish.webp",
+          "px": 480,
+          "sha256": "465381836c4018f2eef1239da1e3e6086f0c8b415603ac75eeb18dfb0069ebe1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/lateral-lunge-thumb.webp",
+          "px": 160,
+          "sha256": "61772bff4b233d7944b7508a7693d0a3732af4936f3910e10cd989e394a873f7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "cossack squat",
+      "variant": "cossack-squat",
+      "base": "exports/library/stride/cossack-squat",
+      "view": {
+        "yaw": 158,
+        "elevation": 14
+      },
+      "framing": [
+        48.03023581916989,
+        -750.334664678983,
+        1846.8715675550081
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/stride/cossack-squat-start.webp",
+          "px": 480,
+          "sha256": "ae89d3a4170889c395ff20277d68e82b7efa804dddca1a0f8be047263bbe2622",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/cossack-squat-finish.webp",
+          "px": 480,
+          "sha256": "39ba5656a22f74caba187d2c0f19eb4563c3da041aebe4c443f49ab6c12aeec7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/cossack-squat-thumb.webp",
+          "px": 160,
+          "sha256": "c480f661f122703eeff115932054f6fdd5852028c3adb66dc5bb85e49e59e0bf",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell step up",
+      "variant": "barbell-step-up",
+      "base": "exports/library/stride/barbell-step-up",
+      "view": {
+        "yaw": 57,
+        "elevation": 17
+      },
+      "framing": [
+        113.41409400292622,
+        -1108.8330937197377,
+        2506.633284072047
+      ],
+      "maxBend": 13.720030218473523,
+      "files": [
+        {
+          "asset": "exports/library/stride/barbell-step-up-start.webp",
+          "px": 480,
+          "sha256": "daf541ab3fc52ea5143bc6784c51ca683d035279676d990bbfa681cda0435357",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/barbell-step-up-finish.webp",
+          "px": 480,
+          "sha256": "6e0caf303f55139a671b83ebb522b12f4dfb53e000edae9136c886a882c627a4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/barbell-step-up-thumb.webp",
+          "px": 160,
+          "sha256": "564242eeaf57021d81b2118daee2db241bfea7bf0959b7431bc45fcbcdca6943",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell step ups",
+      "variant": "dumbbell-step-ups",
+      "base": "exports/library/stride/dumbbell-step-ups",
+      "view": {
+        "yaw": 119,
+        "elevation": 17
+      },
+      "framing": [
+        263.50539955487557,
+        -949.7649204741485,
+        2439.7587887620452
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/stride/dumbbell-step-ups-start.webp",
+          "px": 480,
+          "sha256": "25cb97f3480e4fff36e8edee078cefd857fd180239a31f724a1060bcfef56964",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/dumbbell-step-ups-finish.webp",
+          "px": 480,
+          "sha256": "a9edb319b630bc98f95a88c5fa12be1fe00a0f26a0c169f38901aeb4f9c4e3a8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/dumbbell-step-ups-thumb.webp",
+          "px": 160,
+          "sha256": "b2c3461f67c5f0b7f15a26e60c30e2731e4fd5f2b72fb448fb37d427f4e925ea",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "step up",
+      "variant": "step-up",
+      "base": "exports/library/stride/step-up",
+      "view": {
+        "yaw": 119,
+        "elevation": 17
+      },
+      "framing": [
+        370.15117810358464,
+        -927.2917587090171,
+        2390.99202773171
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/stride/step-up-start.webp",
+          "px": 480,
+          "sha256": "a59a37ec98eea3a41efef4cedc3119c7505c4f938ec9ff6785975130f229875a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/step-up-finish.webp",
+          "px": 480,
+          "sha256": "6822e834e1ce6c53413c6395235400c197398a5fee1ac87f1fad6489642e044d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/step-up-thumb.webp",
+          "px": 160,
+          "sha256": "e02cf9cdf112134982478c627b80cef94085838fa8e88b7a444826126656d612",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single leg box step up",
+      "variant": "single-leg-box-step-up",
+      "base": "exports/library/stride/single-leg-box-step-up",
+      "view": {
+        "yaw": 119,
+        "elevation": 17
+      },
+      "framing": [
+        370.1673611399541,
+        -981.8011297989101,
+        2509.277362996778
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/stride/single-leg-box-step-up-start.webp",
+          "px": 480,
+          "sha256": "f4f07a85c02ac788d9c4c041fd620eba7029bfa7209dcdab2d23815616992156",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/single-leg-box-step-up-finish.webp",
+          "px": 480,
+          "sha256": "5a726c401bec52577047592d4bf87166b84d4b041a1f686e7aa182246fde4864",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/single-leg-box-step-up-thumb.webp",
+          "px": 160,
+          "sha256": "f58530e7d1ea4c188bc114c697a065828361460b0eb7850931da6936ee83ec20",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "step up with knee raise",
+      "variant": "step-up-with-knee-raise",
+      "base": "exports/library/stride/step-up-with-knee-raise",
+      "view": {
+        "yaw": 119,
+        "elevation": 17
+      },
+      "framing": [
+        370.27839256739225,
+        -952.6338347420376,
+        2445.984332723365
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/stride/step-up-with-knee-raise-start.webp",
+          "px": 480,
+          "sha256": "4792aed79a5828179802dbf47c7f79c9b8f4b98ce571eee59955384aecf8da34",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/step-up-with-knee-raise-finish.webp",
+          "px": 480,
+          "sha256": "0ce3bbc326379c6c244ca6d7aa9a7e59671e23a6c8ef9313d04b5db97cf2fc55",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/step-up-with-knee-raise-thumb.webp",
+          "px": 160,
+          "sha256": "637ee37a5611a60becfc458066ab2e4040a83f60de29576c0c3f39b56cd12a73",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "scissors jump",
+      "variant": "scissors-jump",
+      "base": "exports/library/stride/scissors-jump",
+      "view": {
+        "yaw": 119,
+        "elevation": 13
+      },
+      "framing": [
+        97.6171861598533,
+        -857.927991286913,
+        2067.881476908885
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/stride/scissors-jump-start.webp",
+          "px": 480,
+          "sha256": "497eed13d6e145ca45c949e84043af09ddc6e39a0d6a3e842b559ffdb3750fbf",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/scissors-jump-finish.webp",
+          "px": 480,
+          "sha256": "ee19de3403634b3d1e5cf931827becd55b053af47794a71b0f606353ea153813",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/scissors-jump-thumb.webp",
+          "px": 160,
+          "sha256": "e3c1d14f556fc38342ff497901cc0a7896d5d33b71622f20564fc1c0a33901d0",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "split jump",
+      "variant": "split-jump",
+      "base": "exports/library/stride/split-jump",
+      "view": {
+        "yaw": 119,
+        "elevation": 13
+      },
+      "framing": [
+        139.0788317861784,
+        -857.927991286913,
+        2067.881476908885
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/stride/split-jump-start.webp",
+          "px": 480,
+          "sha256": "fa92b62c65fd080e3df70ccb021d8bfaba0c3a7499a3de5407fec84bfff2ab01",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/split-jump-finish.webp",
+          "px": 480,
+          "sha256": "69c8209ee689984470d3d20eef84ce05803a799c6009398cb3117ee8faac7cf2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/split-jump-thumb.webp",
+          "px": 160,
+          "sha256": "3ce2369d3546a1cdf91ba30d17a0159b238ae07c5728e282d790a902714bdf56",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "split squats",
+      "variant": "split-squats",
+      "base": "exports/library/stride/split-squats",
+      "view": {
+        "yaw": 119,
+        "elevation": 13
+      },
+      "framing": [
+        298.79909893116417,
+        -804.8666807838866,
+        2080.2964507159236
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/stride/split-squats-start.webp",
+          "px": 480,
+          "sha256": "a878ecb2453d3cdb062488a2f9f321cd0bdf889c25e3e36c492f1aca1d0a7604",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/split-squats-finish.webp",
+          "px": 480,
+          "sha256": "614347d33d3aa1138a073a45c3a715b7d3d7010e2b3bfd70e4ec6dc3db78c47b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/stride/split-squats-thumb.webp",
+          "px": 160,
+          "sha256": "065f2520a4e62c5faee5dca81a9a1117bd32ea57eee9fc9039a70caac85d01d5",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

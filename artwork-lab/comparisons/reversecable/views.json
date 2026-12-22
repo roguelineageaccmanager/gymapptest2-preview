@@ -1,0 +1,852 @@
+{
+  "id": "reversecable",
+  "variants": [
+    "bayes-handles",
+    "bayes-handle",
+    "bayes-softhandle",
+    "extend-rope",
+    "extend-bar",
+    "extend-ezbar"
+  ],
+  "views": {
+    "full": {
+      "yaw": 131,
+      "elevation": 9,
+      "pad": 1.074
+    },
+    "detail": {
+      "yaw": 149,
+      "elevation": 11,
+      "groups": [
+        "body",
+        "arm",
+        "hand",
+        "link",
+        "lead",
+        "bar",
+        "shorts"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "variant": "bayes-handles",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/reversecable/bayes-handles-start.webp",
+      "master": "prototypes/reversecable/bayes-handles-start.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          251,
+          251
+        ],
+        "eyes": [
+          [
+            -317,
+            -218.75931912101922,
+            729.4948940371324
+          ],
+          [
+            317,
+            -218.75931912101922,
+            729.4948940371324
+          ]
+        ],
+        "contacts": [
+          [
+            -317,
+            -103.10650381333708,
+            849.9665766493014
+          ],
+          [
+            317,
+            -103.10650381333711,
+            849.9665766493014
+          ]
+        ],
+        "loadRise": [
+          419.7288037050488,
+          419.7288037050488
+        ]
+      },
+      "thumb": "exports/reversecable/bayes-handles-thumb.webp"
+    },
+    {
+      "variant": "bayes-handles",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/reversecable/bayes-handles-finish.webp",
+      "master": "prototypes/reversecable/bayes-handles-finish.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          251,
+          251
+        ],
+        "eyes": [
+          [
+            -317,
+            113.40933307653526,
+            1162.385509643451
+          ],
+          [
+            317,
+            113.40933307653523,
+            1162.385509643451
+          ]
+        ],
+        "contacts": [
+          [
+            -317,
+            229.06214838421738,
+            1282.85719225562
+          ],
+          [
+            317,
+            229.06214838421738,
+            1282.85719225562
+          ]
+        ],
+        "loadRise": [
+          678.0935640928766,
+          678.0935640928766
+        ]
+      }
+    },
+    {
+      "variant": "bayes-handles",
+      "role": "detail",
+      "t": 0.62,
+      "asset": "exports/reversecable/bayes-handles-detail.webp",
+      "master": "prototypes/reversecable/bayes-handles-detail.webp",
+      "px": 288,
+      "framing": [
+        1.3004006250787938,
+        -1367.3179339231565,
+        1400.6212470882388
+      ],
+      "audit": {
+        "outlets": [
+          251,
+          251
+        ],
+        "eyes": [
+          [
+            -317,
+            103.08784224385951,
+            923.1096105512697
+          ],
+          [
+            317,
+            103.08784224385948,
+            923.1096105512697
+          ]
+        ],
+        "contacts": [
+          [
+            -317,
+            218.74065755154163,
+            1043.5812931634387
+          ],
+          [
+            317,
+            218.74065755154163,
+            1043.5812931634387
+          ]
+        ],
+        "loadRise": [
+          606.4608187638114,
+          606.4608187638114
+        ]
+      }
+    },
+    {
+      "variant": "bayes-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/reversecable/bayes-handle-start.webp",
+      "master": "prototypes/reversecable/bayes-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          251
+        ],
+        "eyes": [
+          [
+            257,
+            -219.23567927277247,
+            722.6826264889123
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            257,
+            -103.58286396509035,
+            843.1543091010813
+          ]
+        ],
+        "loadRise": [
+          314.77306863958864
+        ]
+      },
+      "thumb": "exports/reversecable/bayes-handle-thumb.webp"
+    },
+    {
+      "variant": "bayes-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/reversecable/bayes-handle-finish.webp",
+      "master": "prototypes/reversecable/bayes-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          251
+        ],
+        "eyes": [
+          [
+            257,
+            119.86618715735035,
+            1164.608782798458
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            257,
+            235.5190024650325,
+            1285.0804654106269
+          ]
+        ],
+        "loadRise": [
+          588.956560378095
+        ]
+      }
+    },
+    {
+      "variant": "bayes-handle",
+      "role": "detail",
+      "t": 0.62,
+      "asset": "exports/reversecable/bayes-handle-detail.webp",
+      "master": "prototypes/reversecable/bayes-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        1.3004006250787938,
+        -1367.3179339231565,
+        1400.6212470882388
+      ],
+      "audit": {
+        "outlets": [
+          251
+        ],
+        "eyes": [
+          [
+            257,
+            109.32926026028686,
+            920.3385801856966
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            257,
+            224.982075567969,
+            1040.8102627978656
+          ]
+        ],
+        "loadRise": [
+          505.2573851708156
+        ]
+      }
+    },
+    {
+      "variant": "bayes-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/reversecable/bayes-softhandle-start.webp",
+      "master": "prototypes/reversecable/bayes-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          251
+        ],
+        "eyes": [
+          [
+            257,
+            -246.936952400361,
+            693.8271336476743
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            257,
+            -103.58286396509035,
+            843.1543091010813
+          ]
+        ],
+        "loadRise": [
+          294.9357585062759
+        ]
+      },
+      "thumb": "exports/reversecable/bayes-softhandle-thumb.webp"
+    },
+    {
+      "variant": "bayes-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/reversecable/bayes-softhandle-finish.webp",
+      "master": "prototypes/reversecable/bayes-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          251
+        ],
+        "eyes": [
+          [
+            257,
+            92.16491402976182,
+            1135.75328995722
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            257,
+            235.5190024650325,
+            1285.0804654106269
+          ]
+        ],
+        "loadRise": [
+          568.9617119455036
+        ]
+      }
+    },
+    {
+      "variant": "bayes-softhandle",
+      "role": "detail",
+      "t": 0.62,
+      "asset": "exports/reversecable/bayes-softhandle-detail.webp",
+      "master": "prototypes/reversecable/bayes-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        1.3004006250787938,
+        -1367.3179339231565,
+        1400.6212470882388
+      ],
+      "audit": {
+        "outlets": [
+          251
+        ],
+        "eyes": [
+          [
+            257,
+            81.62798713269832,
+            891.4830873444586
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            257,
+            224.982075567969,
+            1040.8102627978656
+          ]
+        ],
+        "loadRise": [
+          485.5644960433034
+        ]
+      }
+    },
+    {
+      "variant": "extend-rope",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/reversecable/extend-rope-start.webp",
+      "master": "prototypes/reversecable/extend-rope-start.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          326
+        ],
+        "eyes": [
+          [
+            -6.310887241768095e-30,
+            -357.3142208559984,
+            1488.2767081757506
+          ]
+        ],
+        "contacts": [
+          [
+            -125,
+            -262.5439599633539,
+            1706.661738180115
+          ],
+          [
+            125,
+            -262.5439599633539,
+            1706.661738180115
+          ]
+        ],
+        "loadRise": [
+          633.6143132407087
+        ]
+      },
+      "thumb": "exports/reversecable/extend-rope-thumb.webp"
+    },
+    {
+      "variant": "extend-rope",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/reversecable/extend-rope-finish.webp",
+      "master": "prototypes/reversecable/extend-rope-finish.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          326
+        ],
+        "eyes": [
+          [
+            -3.1554436208840472e-30,
+            -174.61794940345507,
+            1985.519461932585
+          ]
+        ],
+        "contacts": [
+          [
+            -170.99999999999997,
+            -34.703760016847646,
+            2125.060996456562
+          ],
+          [
+            171.00000000000003,
+            -34.70376001684763,
+            2125.060996456562
+          ]
+        ],
+        "loadRise": [
+          894.0402570015467
+        ]
+      }
+    },
+    {
+      "variant": "extend-rope",
+      "role": "detail",
+      "t": 0.35,
+      "asset": "exports/reversecable/extend-rope-detail.webp",
+      "master": "prototypes/reversecable/extend-rope-detail.webp",
+      "px": 288,
+      "framing": [
+        1.3004006250787938,
+        -1367.3179339231565,
+        1400.6212470882388
+      ],
+      "audit": {
+        "outlets": [
+          326
+        ],
+        "eyes": [
+          [
+            -6.310887241768095e-30,
+            -387.00024902961,
+            1681.292555259896
+          ]
+        ],
+        "contacts": [
+          [
+            -141.1,
+            -267.8534370922396,
+            1889.5367730254666
+          ],
+          [
+            141.1,
+            -267.8534370922396,
+            1889.5367730254666
+          ]
+        ],
+        "loadRise": [
+          709.7264043428752
+        ]
+      }
+    },
+    {
+      "variant": "extend-bar",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/reversecable/extend-bar-start.webp",
+      "master": "prototypes/reversecable/extend-bar-start.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          326
+        ],
+        "eyes": [
+          [
+            0,
+            -295.08027371606,
+            1664.8436856847006
+          ]
+        ],
+        "contacts": [
+          [
+            -208,
+            -267.5270826671034,
+            1705.3630842861076
+          ],
+          [
+            208,
+            -267.5270826671033,
+            1705.3630842861076
+          ]
+        ],
+        "loadRise": [
+          725.0601563521814
+        ]
+      },
+      "thumb": "exports/reversecable/extend-bar-thumb.webp"
+    },
+    {
+      "variant": "extend-bar",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/reversecable/extend-bar-finish.webp",
+      "master": "prototypes/reversecable/extend-bar-finish.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          326
+        ],
+        "eyes": [
+          [
+            0,
+            -62.27815793980079,
+            2084.8298200732993
+          ]
+        ],
+        "contacts": [
+          [
+            -208,
+            -34.724966890844115,
+            2125.349218674706
+          ],
+          [
+            208,
+            -34.724966890844115,
+            2125.349218674706
+          ]
+        ],
+        "loadRise": [
+          965.0475825865942
+        ]
+      }
+    },
+    {
+      "variant": "extend-bar",
+      "role": "detail",
+      "t": 0.35,
+      "asset": "exports/reversecable/extend-bar-detail.webp",
+      "master": "prototypes/reversecable/extend-bar-detail.webp",
+      "px": 288,
+      "framing": [
+        1.3004006250787938,
+        -1367.3179339231565,
+        1400.6212470882388
+      ],
+      "audit": {
+        "outlets": [
+          326
+        ],
+        "eyes": [
+          [
+            -6.310887241768095e-30,
+            -297.98801953145005,
+            1849.941308422403
+          ]
+        ],
+        "contacts": [
+          [
+            -208,
+            -270.4348284824934,
+            1890.4607070238098
+          ],
+          [
+            208,
+            -270.4348284824933,
+            1890.4607070238098
+          ]
+        ],
+        "loadRise": [
+          805.0747664677775
+        ]
+      }
+    },
+    {
+      "variant": "extend-ezbar",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/reversecable/extend-ezbar-start.webp",
+      "master": "prototypes/reversecable/extend-ezbar-start.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          326
+        ],
+        "eyes": [
+          [
+            0,
+            -288.9700653395256,
+            1671.3698579390912
+          ]
+        ],
+        "contacts": [
+          [
+            -231.99999999999997,
+            -265.85020878861536,
+            1705.3696469845474
+          ],
+          [
+            232.00000000000003,
+            -265.8502087886153,
+            1705.3696469845474
+          ]
+        ],
+        "loadRise": [
+          729.4308907003552
+        ]
+      },
+      "thumb": "exports/reversecable/extend-ezbar-thumb.webp"
+    },
+    {
+      "variant": "extend-ezbar",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/reversecable/extend-ezbar-finish.webp",
+      "master": "prototypes/reversecable/extend-ezbar-finish.webp",
+      "px": 480,
+      "framing": [
+        -702.4417672834977,
+        -1274.755886478464,
+        2830.868838085577
+      ],
+      "audit": {
+        "outlets": [
+          326
+        ],
+        "eyes": [
+          [
+            0,
+            -57.098208281903474,
+            2088.092395913718
+          ]
+        ],
+        "contacts": [
+          [
+            -232,
+            -33.97835173099321,
+            2122.0921849591746
+          ],
+          [
+            232,
+            -33.97835173099321,
+            2122.0921849591746
+          ]
+        ],
+        "loadRise": [
+          967.7687910790671
+        ]
+      }
+    },
+    {
+      "variant": "extend-ezbar",
+      "role": "detail",
+      "t": 0.35,
+      "asset": "exports/reversecable/extend-ezbar-detail.webp",
+      "master": "prototypes/reversecable/extend-ezbar-detail.webp",
+      "px": 288,
+      "framing": [
+        1.3004006250787938,
+        -1367.3179339231565,
+        1400.6212470882388
+      ],
+      "audit": {
+        "outlets": [
+          326
+        ],
+        "eyes": [
+          [
+            -6.310887241768095e-30,
+            -293.23893880868707,
+            1855.8740965210445
+          ]
+        ],
+        "contacts": [
+          [
+            -231.99999999999997,
+            -270.11908225777677,
+            1889.8738855665008
+          ],
+          [
+            232.00000000000003,
+            -270.1190822577767,
+            1889.8738855665008
+          ]
+        ],
+        "loadRise": [
+          808.8047885849178
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 606,
+    "checks": [
+      {
+        "id": "bayes-handles",
+        "samples": 101,
+        "travel": [
+          258.3647603878278,
+          258.3647603878278
+        ],
+        "step": 0,
+        "error": 1.0120629667653702e-8,
+        "margin": 159.31483667519194,
+        "flex": [
+          17.754017399185088,
+          125.88852063020096
+        ],
+        "bend": 12.986360854565142
+      },
+      {
+        "id": "bayes-handle",
+        "samples": 101,
+        "travel": [
+          274.18349173850635
+        ],
+        "step": 0,
+        "error": 4.982592827218468e-8,
+        "margin": 107.53833432150083,
+        "flex": [
+          20.86859088949616,
+          130.13336354252368
+        ],
+        "bend": 7.963451425152037
+      },
+      {
+        "id": "bayes-softhandle",
+        "samples": 101,
+        "travel": [
+          274.0259534392277
+        ],
+        "step": 0,
+        "error": 4.982592827218468e-8,
+        "margin": 102.20820902098272,
+        "flex": [
+          20.86859088949616,
+          130.13336354252368
+        ],
+        "bend": 7.963451425152037
+      },
+      {
+        "id": "extend-rope",
+        "samples": 101,
+        "travel": [
+          260.425943760838
+        ],
+        "step": 0,
+        "error": 4.929160013489309e-8,
+        "margin": 278.76899890007167,
+        "flex": [
+          13.991495442221211,
+          105.32359973606255
+        ],
+        "bend": 0.0000014787793334710982
+      },
+      {
+        "id": "extend-bar",
+        "samples": 101,
+        "travel": [
+          239.98742623441285
+        ],
+        "step": 0,
+        "error": 2.3318534658756107e-8,
+        "margin": 259.9205349146505,
+        "flex": [
+          14.193791113169073,
+          105.9860517035211
+        ],
+        "bend": 2.3611685430133598
+      },
+      {
+        "id": "extend-ezbar",
+        "samples": 101,
+        "travel": [
+          238.33790037871188
+        ],
+        "step": 0,
+        "error": 4.8865160806599306e-8,
+        "margin": 257.3977377679252,
+        "flex": [
+          13.474144185053337,
+          106.4973394124029
+        ],
+        "bend": 18.03187885909831
+      }
+    ]
+  }
+}

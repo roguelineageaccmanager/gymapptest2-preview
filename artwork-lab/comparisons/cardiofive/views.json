@@ -1,0 +1,350 @@
+{
+  "id": "cardiofive",
+  "variants": [
+    "arc",
+    "lateralx",
+    "rope",
+    "jlx",
+    "tsa"
+  ],
+  "views": {
+    "full": {
+      "yaw": 0,
+      "elevation": 0,
+      "pad": 1.074
+    }
+  },
+  "frames": [
+    {
+      "variant": "arc",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cardiofive/arc-start.webp",
+      "master": "prototypes/cardiofive/arc-start.webp",
+      "px": 480,
+      "framing": [
+        0,
+        0,
+        2298.3600000000006
+      ],
+      "audit": {
+        "id": "arc trainer",
+        "yaw": 76,
+        "elevation": 16,
+        "scale": 1.019953773661565
+      },
+      "thumb": "exports/cardiofive/arc-thumb.webp"
+    },
+    {
+      "variant": "arc",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cardiofive/arc-finish.webp",
+      "master": "prototypes/cardiofive/arc-finish.webp",
+      "px": 480,
+      "framing": [
+        0,
+        0,
+        2298.3600000000006
+      ],
+      "audit": {
+        "id": "arc trainer",
+        "yaw": 76,
+        "elevation": 16,
+        "scale": 1.019953773661565
+      }
+    },
+    {
+      "variant": "lateralx",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cardiofive/lateralx-start.webp",
+      "master": "prototypes/cardiofive/lateralx-start.webp",
+      "px": 480,
+      "framing": [
+        0,
+        0,
+        2298.3600000000006
+      ],
+      "audit": {
+        "id": "lateral elliptical",
+        "yaw": -10,
+        "elevation": 23,
+        "scale": 1.0115772782503412
+      },
+      "thumb": "exports/cardiofive/lateralx-thumb.webp"
+    },
+    {
+      "variant": "lateralx",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cardiofive/lateralx-finish.webp",
+      "master": "prototypes/cardiofive/lateralx-finish.webp",
+      "px": 480,
+      "framing": [
+        0,
+        0,
+        2298.3600000000006
+      ],
+      "audit": {
+        "id": "lateral elliptical",
+        "yaw": -10,
+        "elevation": 23,
+        "scale": 1.0115772782503412
+      }
+    },
+    {
+      "variant": "rope",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cardiofive/rope-start.webp",
+      "master": "prototypes/cardiofive/rope-start.webp",
+      "px": 480,
+      "framing": [
+        0,
+        0,
+        2298.3600000000006
+      ],
+      "audit": {
+        "id": "continuous rope pull",
+        "yaw": 78,
+        "elevation": 14,
+        "scale": 0.8624506978464305
+      },
+      "thumb": "exports/cardiofive/rope-thumb.webp"
+    },
+    {
+      "variant": "rope",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cardiofive/rope-finish.webp",
+      "master": "prototypes/cardiofive/rope-finish.webp",
+      "px": 480,
+      "framing": [
+        0,
+        0,
+        2298.3600000000006
+      ],
+      "audit": {
+        "id": "continuous rope pull",
+        "yaw": 78,
+        "elevation": 14,
+        "scale": 0.8624506978464305
+      }
+    },
+    {
+      "variant": "jlx",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cardiofive/jlx-start.webp",
+      "master": "prototypes/cardiofive/jlx-start.webp",
+      "px": 480,
+      "framing": [
+        0,
+        0,
+        2298.3600000000006
+      ],
+      "audit": {
+        "id": "inclined ladder climber",
+        "yaw": 41,
+        "elevation": 20,
+        "scale": 0.9138530342432977
+      },
+      "thumb": "exports/cardiofive/jlx-thumb.webp"
+    },
+    {
+      "variant": "jlx",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cardiofive/jlx-finish.webp",
+      "master": "prototypes/cardiofive/jlx-finish.webp",
+      "px": 480,
+      "framing": [
+        0,
+        0,
+        2298.3600000000006
+      ],
+      "audit": {
+        "id": "inclined ladder climber",
+        "yaw": 41,
+        "elevation": 20,
+        "scale": 0.9138530342432977
+      }
+    },
+    {
+      "variant": "tsa",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cardiofive/tsa-start.webp",
+      "master": "prototypes/cardiofive/tsa-start.webp",
+      "px": 480,
+      "framing": [
+        0,
+        0,
+        2298.3600000000006
+      ],
+      "audit": {
+        "id": "vertical climber",
+        "yaw": 69,
+        "elevation": 14,
+        "scale": 0.8523380761035564
+      },
+      "thumb": "exports/cardiofive/tsa-thumb.webp"
+    },
+    {
+      "variant": "tsa",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cardiofive/tsa-finish.webp",
+      "master": "prototypes/cardiofive/tsa-finish.webp",
+      "px": 480,
+      "framing": [
+        0,
+        0,
+        2298.3600000000006
+      ],
+      "audit": {
+        "id": "vertical climber",
+        "yaw": 69,
+        "elevation": 14,
+        "scale": 0.8523380761035564
+      }
+    }
+  ],
+  "checks": {
+    "samples": 505,
+    "maxError": 9.908092124533141e-9,
+    "stats": {
+      "arc": {
+        "kneeDegrees": [
+          44.482,
+          64.635
+        ],
+        "ankleDegrees": [
+          72.624,
+          87.902
+        ],
+        "elbowDegrees": [
+          52.154,
+          106.076
+        ],
+        "wristDegrees": [
+          0.114,
+          22
+        ],
+        "jointTravelMm": [
+          0.067,
+          12.108
+        ],
+        "fingerRadiiMm": [
+          14.237,
+          15.06
+        ]
+      },
+      "lateralx": {
+        "kneeDegrees": [
+          45.617,
+          92.808
+        ],
+        "ankleDegrees": [
+          72.759,
+          87.157
+        ],
+        "elbowDegrees": [
+          64.373,
+          124.136
+        ],
+        "wristDegrees": [
+          15.317,
+          22
+        ],
+        "jointTravelMm": [
+          0.036,
+          8.236
+        ],
+        "fingerRadiiMm": [
+          14.237,
+          15.06
+        ]
+      },
+      "rope": {
+        "kneeDegrees": [
+          23.014,
+          25.598
+        ],
+        "ankleDegrees": [
+          74.062,
+          85.141
+        ],
+        "elbowDegrees": [
+          74.111,
+          119.057
+        ],
+        "wristDegrees": [
+          9.249,
+          22
+        ],
+        "jointTravelMm": [
+          0,
+          18.27
+        ],
+        "fingerRadiiMm": [
+          14.237,
+          15.06
+        ]
+      },
+      "jlx": {
+        "kneeDegrees": [
+          68.957,
+          107.947
+        ],
+        "ankleDegrees": [
+          60.626,
+          83.143
+        ],
+        "elbowDegrees": [
+          45.984,
+          82.643
+        ],
+        "wristDegrees": [
+          10.947,
+          14.082
+        ],
+        "jointTravelMm": [
+          0.04,
+          5.02
+        ],
+        "fingerRadiiMm": [
+          23.437,
+          24.26
+        ]
+      },
+      "tsa": {
+        "kneeDegrees": [
+          50.14,
+          104.996
+        ],
+        "ankleDegrees": [
+          62.686,
+          75.339
+        ],
+        "elbowDegrees": [
+          51.47,
+          98.327
+        ],
+        "wristDegrees": [
+          13.664,
+          16.88
+        ],
+        "jointTravelMm": [
+          0.069,
+          4.804
+        ],
+        "fingerRadiiMm": [
+          14.237,
+          15.06
+        ]
+      }
+    }
+  }
+}

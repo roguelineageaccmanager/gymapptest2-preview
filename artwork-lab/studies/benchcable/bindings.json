@@ -1,0 +1,9 @@
+[
+  {"id":"cable internal rotation","variant":"internal-handle"},
+  {"id":"cable internal rotation","attachment":"handle","variant":"internal-handle"},
+  {"id":"cable internal rotation","attachment":"cuff","variant":"internal-cuff"},
+  {"id":"seated single arm cable lateral raise","variant":"seated-handle"},
+  {"id":"seated single arm cable lateral raise","attachment":"handle","variant":"seated-handle"},
+  {"id":"seated single arm cable lateral raise","attachment":"softhandle","variant":"seated-softhandle"},
+  {"id":"seated single arm cable lateral raise","attachment":"cuff","variant":"seated-cuff"}
+]

@@ -1,0 +1,155 @@
+{
+  "uniqueFiles": 25,
+  "bounds": [
+    {
+      "file": "prototypes/cycles/upright-start.webp",
+      "inset": 99,
+      "coverage": 427321,
+      "soft": 23546
+    },
+    {
+      "file": "exports/cycles/upright-start.webp",
+      "inset": 29,
+      "coverage": 44138,
+      "soft": 7162
+    },
+    {
+      "file": "exports/cycles/upright-thumb.webp",
+      "inset": 8,
+      "coverage": 5695,
+      "soft": 2290
+    },
+    {
+      "file": "prototypes/cycles/upright-finish.webp",
+      "inset": 99,
+      "coverage": 434744,
+      "soft": 22918
+    },
+    {
+      "file": "exports/cycles/upright-finish.webp",
+      "inset": 29,
+      "coverage": 44810,
+      "soft": 6971
+    },
+    {
+      "file": "prototypes/cycles/recline-start.webp",
+      "inset": 50,
+      "coverage": 536438,
+      "soft": 27023
+    },
+    {
+      "file": "exports/cycles/recline-start.webp",
+      "inset": 14,
+      "coverage": 55190,
+      "soft": 8248
+    },
+    {
+      "file": "exports/cycles/recline-thumb.webp",
+      "inset": 3,
+      "coverage": 7052,
+      "soft": 2661
+    },
+    {
+      "file": "prototypes/cycles/recline-finish.webp",
+      "inset": 50,
+      "coverage": 523057,
+      "soft": 25793
+    },
+    {
+      "file": "exports/cycles/recline-finish.webp",
+      "inset": 14,
+      "coverage": 53757,
+      "soft": 7842
+    },
+    {
+      "file": "prototypes/cycles/studio-start.webp",
+      "inset": 99,
+      "coverage": 475950,
+      "soft": 23724
+    },
+    {
+      "file": "exports/cycles/studio-start.webp",
+      "inset": 29,
+      "coverage": 48825,
+      "soft": 7100
+    },
+    {
+      "file": "exports/cycles/studio-thumb.webp",
+      "inset": 8,
+      "coverage": 6106,
+      "soft": 2186
+    },
+    {
+      "file": "prototypes/cycles/studio-finish.webp",
+      "inset": 99,
+      "coverage": 484621,
+      "soft": 22427
+    },
+    {
+      "file": "exports/cycles/studio-finish.webp",
+      "inset": 29,
+      "coverage": 49533,
+      "soft": 6706
+    },
+    {
+      "file": "prototypes/cycles/fan-start.webp",
+      "inset": 50,
+      "coverage": 536838,
+      "soft": 27326
+    },
+    {
+      "file": "exports/cycles/fan-start.webp",
+      "inset": 14,
+      "coverage": 55185,
+      "soft": 8360
+    },
+    {
+      "file": "exports/cycles/fan-thumb.webp",
+      "inset": 3,
+      "coverage": 6983,
+      "soft": 2601
+    },
+    {
+      "file": "prototypes/cycles/fan-finish.webp",
+      "inset": 50,
+      "coverage": 563087,
+      "soft": 28106
+    },
+    {
+      "file": "exports/cycles/fan-finish.webp",
+      "inset": 14,
+      "coverage": 57644,
+      "soft": 8437
+    },
+    {
+      "file": "prototypes/cycles/arm-start.webp",
+      "inset": 99,
+      "coverage": 560222,
+      "soft": 25945
+    },
+    {
+      "file": "exports/cycles/arm-start.webp",
+      "inset": 29,
+      "coverage": 57383,
+      "soft": 7834
+    },
+    {
+      "file": "exports/cycles/arm-thumb.webp",
+      "inset": 8,
+      "coverage": 7313,
+      "soft": 2634
+    },
+    {
+      "file": "prototypes/cycles/arm-finish.webp",
+      "inset": 99,
+      "coverage": 578922,
+      "soft": 28514
+    },
+    {
+      "file": "exports/cycles/arm-finish.webp",
+      "inset": 29,
+      "coverage": 59435,
+      "soft": 8608
+    }
+  ]
+}

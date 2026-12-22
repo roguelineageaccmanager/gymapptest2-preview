@@ -1,0 +1,6 @@
+[
+ {"id":"pec deck","variant":"chest"},
+ {"id":"reverse pec deck","variant":"neutral"},
+ {"id":"reverse pec deck","position":"neutral","variant":"neutral"},
+ {"id":"reverse pec deck","position":"overhand","variant":"overhand"}
+]

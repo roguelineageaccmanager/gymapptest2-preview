@@ -1,0 +1,669 @@
+{
+  "id": "kneelingcable",
+  "variants": [
+    "lat-handle",
+    "lat-softhandle",
+    "row-handle",
+    "row-softhandle",
+    "high-rope",
+    "high-handles"
+  ],
+  "views": {
+    "full": {
+      "yaw": 68,
+      "elevation": 24,
+      "pad": 1.074
+    },
+    "detail": {
+      "yaw": -159,
+      "elevation": 23,
+      "t": 0.43,
+      "groups": [
+        "body",
+        "arm",
+        "hand",
+        "link",
+        "lead",
+        "bar",
+        "shorts"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "variant": "lat-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/kneelingcable/lat-handle-start.webp",
+      "master": "prototypes/kneelingcable/lat-handle-start.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          2010
+        ],
+        "contacts": [
+          null,
+          [
+            226,
+            401.10207979596,
+            1552.6208673705376
+          ]
+        ],
+        "loadRise": [
+          127.49705799572078
+        ]
+      },
+      "thumb": "exports/kneelingcable/lat-handle-thumb.webp"
+    },
+    {
+      "variant": "lat-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/kneelingcable/lat-handle-finish.webp",
+      "master": "prototypes/kneelingcable/lat-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          2010
+        ],
+        "contacts": [
+          null,
+          [
+            226,
+            182.25143246526196,
+            874.8885178057433
+          ]
+        ],
+        "loadRise": [
+          498.4086499863315
+        ]
+      }
+    },
+    {
+      "variant": "lat-handle",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/kneelingcable/lat-handle-detail.webp",
+      "master": "prototypes/kneelingcable/lat-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -134.1015921645617,
+        -741.9866539623116,
+        1109.4030191716438
+      ],
+      "audit": {
+        "outlets": [
+          2010
+        ],
+        "contacts": [
+          null,
+          [
+            226,
+            522.0242495635654,
+            1167.9623705266433
+          ]
+        ],
+        "loadRise": [
+          304.9893177767415
+        ]
+      }
+    },
+    {
+      "variant": "lat-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/kneelingcable/lat-softhandle-start.webp",
+      "master": "prototypes/kneelingcable/lat-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          2010
+        ],
+        "contacts": [
+          null,
+          [
+            226,
+            401.10207979596,
+            1552.6208673705376
+          ]
+        ],
+        "loadRise": [
+          107.67840857828207
+        ]
+      },
+      "thumb": "exports/kneelingcable/lat-softhandle-thumb.webp"
+    },
+    {
+      "variant": "lat-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/kneelingcable/lat-softhandle-finish.webp",
+      "master": "prototypes/kneelingcable/lat-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          2010
+        ],
+        "contacts": [
+          null,
+          [
+            226,
+            182.25143246526193,
+            874.8885178057433
+          ]
+        ],
+        "loadRise": [
+          483.7625644057799
+        ]
+      }
+    },
+    {
+      "variant": "lat-softhandle",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/kneelingcable/lat-softhandle-detail.webp",
+      "master": "prototypes/kneelingcable/lat-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -134.1015921645617,
+        -741.9866539623116,
+        1109.4030191716438
+      ],
+      "audit": {
+        "outlets": [
+          2010
+        ],
+        "contacts": [
+          null,
+          [
+            226,
+            522.0242495635654,
+            1167.9623705266433
+          ]
+        ],
+        "loadRise": [
+          289.6872490460215
+        ]
+      }
+    },
+    {
+      "variant": "row-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/kneelingcable/row-handle-start.webp",
+      "master": "prototypes/kneelingcable/row-handle-start.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          1850
+        ],
+        "contacts": [
+          null,
+          [
+            245,
+            587.4118113388026,
+            1326.752293302596
+          ]
+        ],
+        "loadRise": [
+          237.98919184948483
+        ]
+      },
+      "thumb": "exports/kneelingcable/row-handle-thumb.webp"
+    },
+    {
+      "variant": "row-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/kneelingcable/row-handle-finish.webp",
+      "master": "prototypes/kneelingcable/row-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          1850
+        ],
+        "contacts": [
+          null,
+          [
+            268,
+            161.04182558596153,
+            876.0713738843654
+          ]
+        ],
+        "loadRise": [
+          552.5538832026176
+        ]
+      }
+    },
+    {
+      "variant": "row-handle",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/kneelingcable/row-handle-detail.webp",
+      "master": "prototypes/kneelingcable/row-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -134.1015921645617,
+        -741.9866539623116,
+        1109.4030191716438
+      ],
+      "audit": {
+        "outlets": [
+          1850
+        ],
+        "contacts": [
+          null,
+          [
+            254.89,
+            524.4511773109803,
+            1013.1279720510004
+          ]
+        ],
+        "loadRise": [
+          382.90016631022877
+        ]
+      }
+    },
+    {
+      "variant": "row-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/kneelingcable/row-softhandle-start.webp",
+      "master": "prototypes/kneelingcable/row-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          1850
+        ],
+        "contacts": [
+          null,
+          [
+            245,
+            587.4118113388026,
+            1326.752293302596
+          ]
+        ],
+        "loadRise": [
+          218.06334353935642
+        ]
+      },
+      "thumb": "exports/kneelingcable/row-softhandle-thumb.webp"
+    },
+    {
+      "variant": "row-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/kneelingcable/row-softhandle-finish.webp",
+      "master": "prototypes/kneelingcable/row-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          1850
+        ],
+        "contacts": [
+          null,
+          [
+            268,
+            161.04182558596156,
+            876.0713738843654
+          ]
+        ],
+        "loadRise": [
+          533.8583884604304
+        ]
+      }
+    },
+    {
+      "variant": "row-softhandle",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/kneelingcable/row-softhandle-detail.webp",
+      "master": "prototypes/kneelingcable/row-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -134.1015921645617,
+        -741.9866539623116,
+        1109.4030191716438
+      ],
+      "audit": {
+        "outlets": [
+          1850
+        ],
+        "contacts": [
+          null,
+          [
+            254.89,
+            524.4511773109801,
+            1013.1279720510004
+          ]
+        ],
+        "loadRise": [
+          364.6300819037248
+        ]
+      }
+    },
+    {
+      "variant": "high-rope",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/kneelingcable/high-rope-start.webp",
+      "master": "prototypes/kneelingcable/high-rope-start.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          1850
+        ],
+        "contacts": [
+          [
+            -118,
+            569,
+            1320
+          ],
+          [
+            118,
+            569,
+            1320
+          ]
+        ],
+        "loadRise": [
+          222.8926880243
+        ]
+      },
+      "thumb": "exports/kneelingcable/high-rope-thumb.webp"
+    },
+    {
+      "variant": "high-rope",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/kneelingcable/high-rope-finish.webp",
+      "master": "prototypes/kneelingcable/high-rope-finish.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          1850
+        ],
+        "contacts": [
+          [
+            -168,
+            225,
+            1003.9999999999999
+          ],
+          [
+            168,
+            225,
+            1003.9999999999999
+          ]
+        ],
+        "loadRise": [
+          480.02728767124256
+        ]
+      }
+    },
+    {
+      "variant": "high-rope",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/kneelingcable/high-rope-detail.webp",
+      "master": "prototypes/kneelingcable/high-rope-detail.webp",
+      "px": 288,
+      "framing": [
+        -134.1015921645617,
+        -741.9866539623116,
+        1109.4030191716438
+      ],
+      "audit": {
+        "outlets": [
+          1850
+        ],
+        "contacts": [
+          [
+            -139.5,
+            421.08000000000004,
+            1184.12
+          ],
+          [
+            139.5,
+            421.08000000000004,
+            1184.12
+          ]
+        ],
+        "loadRise": [
+          331.2814365843799
+        ]
+      }
+    },
+    {
+      "variant": "high-handles",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/kneelingcable/high-handles-start.webp",
+      "master": "prototypes/kneelingcable/high-handles-start.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          1850,
+          1850
+        ],
+        "contacts": [
+          [
+            -278,
+            580.8854086864488,
+            1325.0035489824174
+          ],
+          [
+            278,
+            580.8854086864488,
+            1325.0035489824174
+          ]
+        ],
+        "loadRise": [
+          251.36044348525252,
+          251.36044348525252
+        ]
+      },
+      "thumb": "exports/kneelingcable/high-handles-thumb.webp"
+    },
+    {
+      "variant": "high-handles",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/kneelingcable/high-handles-finish.webp",
+      "master": "prototypes/kneelingcable/high-handles-finish.webp",
+      "px": 480,
+      "framing": [
+        708.1002254298437,
+        -1237.295327069894,
+        2986.6359841088356
+      ],
+      "audit": {
+        "outlets": [
+          1850,
+          1850
+        ],
+        "contacts": [
+          [
+            -316,
+            166.3710752347422,
+            889.9545438674272
+          ],
+          [
+            316,
+            166.3710752347422,
+            889.9545438674272
+          ]
+        ],
+        "loadRise": [
+          548.3626630492071,
+          548.3626630492071
+        ]
+      }
+    },
+    {
+      "variant": "high-handles",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/kneelingcable/high-handles-detail.webp",
+      "master": "prototypes/kneelingcable/high-handles-detail.webp",
+      "px": 288,
+      "framing": [
+        -134.1015921645617,
+        -741.9866539623116,
+        1109.4030191716438
+      ],
+      "audit": {
+        "outlets": [
+          1850,
+          1850
+        ],
+        "contacts": [
+          [
+            -294.34000000000003,
+            516.8400436964127,
+            1019.331038411209
+          ],
+          [
+            294.34000000000003,
+            516.8400436964127,
+            1019.331038411209
+          ]
+        ],
+        "loadRise": [
+          387.9797091637228,
+          387.9797091637228
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 606,
+    "checks": [
+      {
+        "id": "lat-handle",
+        "samples": 101,
+        "travel": 370.91159199061076,
+        "step": 8.834248716413622,
+        "error": 3.410605131648481e-13,
+        "flex": [
+          20.630216625243488,
+          134.7676291474413
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "lat-softhandle",
+        "samples": 101,
+        "travel": 376.08415582749785,
+        "step": 8.834248716413622,
+        "error": 2.8421709430404007e-13,
+        "flex": [
+          20.630216625243488,
+          134.7676291474413
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "row-handle",
+        "samples": 101,
+        "travel": 314.5646913531328,
+        "step": 7.438173800701541,
+        "error": 2.8421709430404007e-13,
+        "flex": [
+          26.33940234263248,
+          136.45672904820591
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "row-softhandle",
+        "samples": 101,
+        "travel": 315.795044921074,
+        "step": 7.438173800701541,
+        "error": 2.8421709430404007e-13,
+        "flex": [
+          26.33940234263248,
+          136.45672904820591
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "high-rope",
+        "samples": 101,
+        "travel": 257.13459964694255,
+        "step": 6.453203041674086,
+        "error": 9.458119620830985e-9,
+        "flex": [
+          36.75458182836429,
+          136.41535823224154
+        ],
+        "bend": 11.216429466096171
+      },
+      {
+        "id": "high-handles",
+        "samples": 101,
+        "travel": 297.00221956395455,
+        "step": 7.1950843060012435,
+        "error": 1.7053025658242404e-13,
+        "flex": [
+          28.697851428774975,
+          133.67237346584176
+        ],
+        "bend": 0.0000014787793334710982
+      }
+    ]
+  }
+}

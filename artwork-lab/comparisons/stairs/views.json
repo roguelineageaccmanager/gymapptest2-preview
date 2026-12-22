@@ -1,0 +1,136 @@
+{
+  "id": "stairs",
+  "variants": [
+    "mill",
+    "stepper"
+  ],
+  "views": {
+    "full": {
+      "yaw": 14,
+      "elevation": 23,
+      "pad": 1.077
+    }
+  },
+  "frames": [
+    {
+      "variant": "mill",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/stairs/mill-start.webp",
+      "master": "prototypes/stairs/mill-start.webp",
+      "px": 480,
+      "framing": [
+        -0.9676875823986961,
+        -927.1291210931762,
+        2479.9338208125055
+      ],
+      "audit": {
+        "machine": "DFE-DGE",
+        "configuration": "consecutive treads"
+      },
+      "thumb": "exports/stairs/mill-thumb.webp"
+    },
+    {
+      "variant": "mill",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/stairs/mill-finish.webp",
+      "master": "prototypes/stairs/mill-finish.webp",
+      "px": 480,
+      "framing": [
+        -0.9676875823986961,
+        -927.1291210931762,
+        2479.9338208125055
+      ],
+      "audit": {
+        "machine": "DFE-DGE",
+        "configuration": "consecutive treads"
+      }
+    },
+    {
+      "variant": "stepper",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/stairs/stepper-start.webp",
+      "master": "prototypes/stairs/stepper-start.webp",
+      "px": 480,
+      "framing": [
+        -0.9676875823986961,
+        -927.1291210931762,
+        2479.9338208125055
+      ],
+      "audit": {
+        "machine": "OTHER-STAIR-STEPPER",
+        "configuration": "two independently level pedals"
+      },
+      "thumb": "exports/stairs/stepper-thumb.webp"
+    },
+    {
+      "variant": "stepper",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/stairs/stepper-finish.webp",
+      "master": "prototypes/stairs/stepper-finish.webp",
+      "px": 480,
+      "framing": [
+        -0.9676875823986961,
+        -927.1291210931762,
+        2479.9338208125055
+      ],
+      "audit": {
+        "machine": "OTHER-STAIR-STEPPER",
+        "configuration": "two independently level pedals"
+      }
+    }
+  ],
+  "checks": {
+    "samples": 402,
+    "maxError": 2.086778749799123e-9,
+    "stats": {
+      "mill": {
+        "kneeDegrees": [
+          37.213,
+          110.625
+        ],
+        "ankleDegrees": [
+          64.992,
+          80.679
+        ],
+        "elbowDegrees": [
+          86.525,
+          96.251
+        ],
+        "wristDegrees": [
+          13.587,
+          17
+        ],
+        "ankleStepMm": [
+          1.403,
+          6.094
+        ]
+      },
+      "stepper": {
+        "kneeDegrees": [
+          26.778,
+          86.453
+        ],
+        "ankleDegrees": [
+          68.467,
+          92.482
+        ],
+        "elbowDegrees": [
+          83.11,
+          89.06
+        ],
+        "wristDegrees": [
+          17,
+          17
+        ],
+        "ankleStepMm": [
+          0.008,
+          2.04
+        ]
+      }
+    }
+  }
+}

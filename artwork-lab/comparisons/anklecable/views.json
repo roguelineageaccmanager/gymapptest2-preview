@@ -1,0 +1,703 @@
+{
+  "id": "anklecable",
+  "variants": [
+    "kickback-ankle",
+    "abduction-ankle",
+    "adduction-ankle"
+  ],
+  "views": {
+    "full": {
+      "yaw": -71,
+      "elevation": 16,
+      "pad": 1.074
+    },
+    "detail": {
+      "yaw": -99,
+      "elevation": 12,
+      "groups": [
+        "shin",
+        "band",
+        "link",
+        "lead"
+      ],
+      "pad": 1.096
+    }
+  },
+  "frames": [
+    {
+      "variant": "kickback-ankle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/anklecable/kickback-ankle-start.webp",
+      "master": "prototypes/anklecable/kickback-ankle-start.webp",
+      "px": 480,
+      "framing": [
+        -282.0608802517194,
+        -1093.3983388640709,
+        2748.002358557333
+      ],
+      "audit": {
+        "workingSide": "left",
+        "outletMm": 238,
+        "loadRiseMm": 165.903,
+        "pulley": [
+          -137,
+          457.971,
+          237.254
+        ],
+        "eye": [
+          -144.881,
+          4.54,
+          161.789
+        ],
+        "cuff": [
+          -143.741,
+          -54.789,
+          185.737
+        ],
+        "ankle": [
+          -148.964,
+          -80.143,
+          104.472
+        ],
+        "support": [
+          [
+            -375.726,
+            850.116,
+            1297.85
+          ],
+          [
+            101.726,
+            850.116,
+            1297.85
+          ]
+        ],
+        "feet": [
+          [
+            -148.964,
+            -86.767,
+            28.761
+          ],
+          [
+            149,
+            -69,
+            0
+          ]
+        ],
+        "wristBend": [
+          1.985,
+          7.219
+        ],
+        "kneeFlex": [
+          33,
+          16.007
+        ],
+        "inset": false
+      },
+      "thumb": "exports/anklecable/kickback-ankle-thumb.webp"
+    },
+    {
+      "variant": "kickback-ankle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/anklecable/kickback-ankle-finish.webp",
+      "master": "prototypes/anklecable/kickback-ankle-finish.webp",
+      "px": 480,
+      "framing": [
+        -282.0608802517194,
+        -1093.3983388640709,
+        2748.002358557333
+      ],
+      "audit": {
+        "workingSide": "left",
+        "outletMm": 238,
+        "loadRiseMm": 351.777,
+        "pulley": [
+          -137,
+          466.725,
+          238.001
+        ],
+        "eye": [
+          -139.814,
+          -373.539,
+          242.196
+        ],
+        "cuff": [
+          -137.241,
+          -420.337,
+          285.762
+        ],
+        "ankle": [
+          -141.36,
+          -473.193,
+          218.954
+        ],
+        "support": [
+          [
+            -375.726,
+            850.116,
+            1297.85
+          ],
+          [
+            101.726,
+            850.116,
+            1297.85
+          ]
+        ],
+        "feet": [
+          [
+            -141.36,
+            -497.936,
+            147.094
+          ],
+          [
+            149,
+            -69,
+            0
+          ]
+        ],
+        "wristBend": [
+          1.985,
+          7.219
+        ],
+        "kneeFlex": [
+          19,
+          16.007
+        ],
+        "inset": false
+      }
+    },
+    {
+      "variant": "kickback-ankle",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/anklecable/kickback-ankle-detail.webp",
+      "master": "prototypes/anklecable/kickback-ankle-detail.webp",
+      "px": 288,
+      "framing": [
+        -81.12378987648637,
+        -95.4328470753496,
+        652.8065381477497
+      ],
+      "audit": {
+        "workingSide": "left",
+        "outletMm": 238,
+        "loadRiseMm": 247.899,
+        "pulley": [
+          5.568,
+          678.257,
+          33.297
+        ],
+        "eye": [
+          -1.812,
+          54.832,
+          -32.938
+        ],
+        "cuff": [
+          0,
+          0,
+          0
+        ],
+        "ankle": [
+          -4.827,
+          -37.822,
+          -76.29
+        ],
+        "support": [
+          [
+            -233.159,
+            1067.183,
+            1093.455
+          ],
+          [
+            244.294,
+            1067.183,
+            1093.455
+          ]
+        ],
+        "feet": [
+          [
+            -4.827,
+            -52.349,
+            -150.889
+          ],
+          [
+            291.568,
+            148.067,
+            -204.395
+          ]
+        ],
+        "wristBend": [
+          1.985,
+          7.219
+        ],
+        "kneeFlex": [
+          26.98,
+          16.007
+        ],
+        "inset": true
+      }
+    },
+    {
+      "variant": "abduction-ankle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/anklecable/abduction-ankle-start.webp",
+      "master": "prototypes/anklecable/abduction-ankle-start.webp",
+      "px": 480,
+      "framing": [
+        -282.0608802517194,
+        -1093.3983388640709,
+        2748.002358557333
+      ],
+      "audit": {
+        "workingSide": "left",
+        "outletMm": 238,
+        "loadRiseMm": 195.565,
+        "pulley": [
+          -410.284,
+          299.488,
+          237.813
+        ],
+        "eye": [
+          -197.222,
+          -176.854,
+          194.717
+        ],
+        "cuff": [
+          -169.489,
+          -234.377,
+          198.802
+        ],
+        "ankle": [
+          -188.215,
+          -249.085,
+          116.906
+        ],
+        "support": [
+          null,
+          [
+            -349.918,
+            750.879,
+            1385.105
+          ]
+        ],
+        "feet": [
+          [
+            -186.059,
+            -253.929,
+            41.091
+          ],
+          [
+            2.431,
+            164.183,
+            0
+          ]
+        ],
+        "wristBend": [
+          7.901,
+          0.847
+        ],
+        "kneeFlex": [
+          15,
+          16.007
+        ],
+        "inset": false
+      },
+      "thumb": "exports/anklecable/abduction-ankle-thumb.webp"
+    },
+    {
+      "variant": "abduction-ankle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/anklecable/abduction-ankle-finish.webp",
+      "master": "prototypes/anklecable/abduction-ankle-finish.webp",
+      "px": 480,
+      "framing": [
+        -282.0608802517194,
+        -1093.3983388640709,
+        2748.002358557333
+      ],
+      "audit": {
+        "workingSide": "left",
+        "outletMm": 238,
+        "loadRiseMm": 402.91,
+        "pulley": [
+          -410.312,
+          299.551,
+          238.181
+        ],
+        "eye": [
+          -34.21,
+          -556.766,
+          314.23
+        ],
+        "cuff": [
+          -6.658,
+          -600.283,
+          352.203
+        ],
+        "ankle": [
+          -6.79,
+          -656.573,
+          288.129
+        ],
+        "support": [
+          null,
+          [
+            -349.918,
+            750.879,
+            1385.105
+          ]
+        ],
+        "feet": [
+          [
+            12.242,
+            -699.318,
+            228.24
+          ],
+          [
+            2.431,
+            164.183,
+            0
+          ]
+        ],
+        "wristBend": [
+          7.901,
+          0.847
+        ],
+        "kneeFlex": [
+          15,
+          16.007
+        ],
+        "inset": false
+      }
+    },
+    {
+      "variant": "abduction-ankle",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/anklecable/abduction-ankle-detail.webp",
+      "master": "prototypes/anklecable/abduction-ankle-detail.webp",
+      "px": 288,
+      "framing": [
+        -81.12378987648637,
+        -95.4328470753496,
+        652.8065381477497
+      ],
+      "audit": {
+        "workingSide": "left",
+        "outletMm": 238,
+        "loadRiseMm": 287.915,
+        "pulley": [
+          -2.821,
+          771.528,
+          2.625
+        ],
+        "eye": [
+          -4.312,
+          60.765,
+          -19.589
+        ],
+        "cuff": [
+          0,
+          0,
+          0
+        ],
+        "ankle": [
+          -23.076,
+          -26.641,
+          -77.664
+        ],
+        "support": [
+          null,
+          [
+            235.923,
+            1156.532,
+            1149.756
+          ]
+        ],
+        "feet": [
+          [
+            -23.076,
+            -50.907,
+            -149.686
+          ],
+          [
+            319.179,
+            477.246,
+            -235.349
+          ]
+        ],
+        "wristBend": [
+          7.901,
+          0.847
+        ],
+        "kneeFlex": [
+          15,
+          16.007
+        ],
+        "inset": true
+      }
+    },
+    {
+      "variant": "adduction-ankle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/anklecable/adduction-ankle-start.webp",
+      "master": "prototypes/anklecable/adduction-ankle-start.webp",
+      "px": 480,
+      "framing": [
+        -282.0608802517194,
+        -1093.3983388640709,
+        2748.002358557333
+      ],
+      "audit": {
+        "workingSide": "right",
+        "outletMm": 238,
+        "loadRiseMm": 18.729,
+        "pulley": [
+          -409.263,
+          297.195,
+          237.548
+        ],
+        "eye": [
+          -339.575,
+          146.502,
+          216.133
+        ],
+        "cuff": [
+          -313.453,
+          88.966,
+          206.035
+        ],
+        "ankle": [
+          -339.853,
+          91.5,
+          124.975
+        ],
+        "support": [
+          null,
+          [
+            -349.918,
+            750.879,
+            1385.105
+          ]
+        ],
+        "feet": [
+          [
+            123.638,
+            -108.053,
+            0
+          ],
+          [
+            -344.689,
+            102.361,
+            49.911
+          ]
+        ],
+        "wristBend": [
+          7.901,
+          0.847
+        ],
+        "kneeFlex": [
+          16.007,
+          15
+        ],
+        "inset": false
+      },
+      "thumb": "exports/anklecable/adduction-ankle-thumb.webp"
+    },
+    {
+      "variant": "adduction-ankle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/anklecable/adduction-ankle-finish.webp",
+      "master": "prototypes/anklecable/adduction-ankle-finish.webp",
+      "px": 480,
+      "framing": [
+        -282.0608802517194,
+        -1093.3983388640709,
+        2748.002358557333
+      ],
+      "audit": {
+        "workingSide": "right",
+        "outletMm": 238,
+        "loadRiseMm": 250.92,
+        "pulley": [
+          -411.572,
+          302.381,
+          238.017
+        ],
+        "eye": [
+          -154.984,
+          -280.968,
+          253.777
+        ],
+        "cuff": [
+          -126.712,
+          -330.541,
+          282.724
+        ],
+        "ankle": [
+          -131.841,
+          -375.704,
+          210.557
+        ],
+        "support": [
+          null,
+          [
+            -349.918,
+            750.879,
+            1385.105
+          ]
+        ],
+        "feet": [
+          [
+            123.638,
+            -108.053,
+            0
+          ],
+          [
+            -117.328,
+            -408.299,
+            143.453
+          ]
+        ],
+        "wristBend": [
+          7.901,
+          0.847
+        ],
+        "kneeFlex": [
+          16.007,
+          15
+        ],
+        "inset": false
+      }
+    },
+    {
+      "variant": "adduction-ankle",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/anklecable/adduction-ankle-detail.webp",
+      "master": "prototypes/anklecable/adduction-ankle-detail.webp",
+      "px": 288,
+      "framing": [
+        -81.12378987648637,
+        -95.4328470753496,
+        652.8065381477497
+      ],
+      "audit": {
+        "workingSide": "right",
+        "outletMm": 238,
+        "loadRiseMm": 120.591,
+        "pulley": [
+          -2.833,
+          432.988,
+          35.303
+        ],
+        "eye": [
+          -2.851,
+          63.526,
+          -7.14
+        ],
+        "cuff": [
+          0,
+          0,
+          0
+        ],
+        "ankle": [
+          -23.088,
+          -10.038,
+          -81.487
+        ],
+        "support": [
+          null,
+          [
+            235.911,
+            822.551,
+            1182.767
+          ]
+        ],
+        "feet": [
+          [
+            319.167,
+            -154.735,
+            -202.338
+          ],
+          [
+            -23.088,
+            -19.182,
+            -156.935
+          ]
+        ],
+        "wristBend": [
+          7.901,
+          0.847
+        ],
+        "kneeFlex": [
+          16.007,
+          15
+        ],
+        "inset": true
+      }
+    }
+  ],
+  "checks": {
+    "samples": 303,
+    "meshSamples": 24,
+    "checks": [
+      {
+        "v": "kickback-ankle",
+        "travel": 185.874,
+        "minimumClearance": 13.298,
+        "minimumShoeLift": 7.43,
+        "maximumEyeOffset": 8.002,
+        "ankleRadii": [
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961
+        ]
+      },
+      {
+        "v": "abduction-ankle",
+        "travel": 207.346,
+        "minimumClearance": 15.252,
+        "minimumShoeLift": 38.46,
+        "maximumEyeOffset": 4.709,
+        "ankleRadii": [
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961
+        ]
+      },
+      {
+        "v": "adduction-ankle",
+        "travel": 232.192,
+        "minimumClearance": 15.283,
+        "minimumShoeLift": 38.277,
+        "maximumEyeOffset": 2.865,
+        "ankleRadii": [
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961,
+          31.961
+        ]
+      }
+    ]
+  }
+}

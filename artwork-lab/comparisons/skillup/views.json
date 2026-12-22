@@ -1,0 +1,214 @@
+{
+  "id": "skillup",
+  "variants": [
+    "double",
+    "alternate"
+  ],
+  "views": {
+    "full": {
+      "yaw": 68,
+      "elevation": 16,
+      "pad": 1.074
+    }
+  },
+  "frames": [
+    {
+      "variant": "double",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/skillup/double-start.webp",
+      "master": "prototypes/skillup/double-start.webp",
+      "px": 480,
+      "framing": [
+        237.35906676909758,
+        -1064.8405712059289,
+        2496.384566475834
+      ],
+      "audit": {
+        "machine": "DJAA",
+        "cables": [
+          {
+            "outlet": [
+              -201,
+              660,
+              2136
+            ],
+            "end": [
+              -296.74284216203,
+              294.96849025251186,
+              1728.905652722939
+            ],
+            "length": 555.1040465703077
+          },
+          {
+            "outlet": [
+              201,
+              660,
+              2136
+            ],
+            "end": [
+              296.74284216203,
+              294.96849025251186,
+              1728.905652722939
+            ],
+            "length": 555.1040465703077
+          }
+        ]
+      },
+      "thumb": "exports/skillup/double-thumb.webp"
+    },
+    {
+      "variant": "double",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/skillup/double-finish.webp",
+      "master": "prototypes/skillup/double-finish.webp",
+      "px": 480,
+      "framing": [
+        237.35906676909758,
+        -1064.8405712059289,
+        2496.384566475834
+      ],
+      "audit": {
+        "machine": "DJAA",
+        "cables": [
+          {
+            "outlet": [
+              -201,
+              660,
+              2136
+            ],
+            "end": [
+              -296.74284216203,
+              39.137612891946056,
+              689.9861007938315
+            ],
+            "length": 1576.5763515441306
+          },
+          {
+            "outlet": [
+              201,
+              660,
+              2136
+            ],
+            "end": [
+              296.74284216203,
+              39.137612891946056,
+              689.9861007938315
+            ],
+            "length": 1576.5763515441306
+          }
+        ]
+      }
+    },
+    {
+      "variant": "alternate",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/skillup/alternate-start.webp",
+      "master": "prototypes/skillup/alternate-start.webp",
+      "px": 480,
+      "framing": [
+        237.35906676909758,
+        -1064.8405712059289,
+        2496.384566475834
+      ],
+      "audit": {
+        "machine": "DJAA",
+        "cables": [
+          {
+            "outlet": [
+              -201,
+              660,
+              2136
+            ],
+            "end": [
+              -296.74284216203,
+              -28.8295192398774,
+              854.1660395624997
+            ],
+            "length": 1458.338472554431
+          },
+          {
+            "outlet": [
+              201,
+              660,
+              2136
+            ],
+            "end": [
+              296.74284216203,
+              392.2891351639006,
+              1678.524982348892
+            ],
+            "length": 538.627135179279
+          }
+        ]
+      },
+      "thumb": "exports/skillup/alternate-thumb.webp"
+    },
+    {
+      "variant": "alternate",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/skillup/alternate-finish.webp",
+      "master": "prototypes/skillup/alternate-finish.webp",
+      "px": 480,
+      "framing": [
+        237.35906676909758,
+        -1064.8405712059289,
+        2496.384566475834
+      ],
+      "audit": {
+        "machine": "DJAA",
+        "cables": [
+          {
+            "outlet": [
+              -201,
+              660,
+              2136
+            ],
+            "end": [
+              -296.74284216203,
+              392.2891351639006,
+              1678.524982348892
+            ],
+            "length": 538.627135179279
+          },
+          {
+            "outlet": [
+              201,
+              660,
+              2136
+            ],
+            "end": [
+              296.74284216203,
+              -28.8295192398774,
+              854.1660395624997
+            ],
+            "length": 1458.338472554431
+          }
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 202,
+    "maxError": 2.2737367544323206e-13,
+    "kneeDegrees": [
+      15.716,
+      44.375
+    ],
+    "elbowDegrees": [
+      37.182,
+      92.981
+    ],
+    "ankleDegrees": [
+      81.221,
+      87.077
+    ],
+    "payoutMm": [
+      538.627,
+      1576.576
+    ]
+  }
+}

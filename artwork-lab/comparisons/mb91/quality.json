@@ -1,0 +1,173 @@
+{
+  "uniqueFiles": 24,
+  "bounds": [
+    {
+      "file": "prototypes/mb91/overhand-start.webp",
+      "borderInk": 0,
+      "inset": 56,
+      "coverage": 632461,
+      "soft": 42333
+    },
+    {
+      "file": "exports/mb91/overhand-start.webp",
+      "borderInk": 0,
+      "inset": 16,
+      "coverage": 65624,
+      "soft": 12487
+    },
+    {
+      "file": "exports/mb91/overhand-thumb.webp",
+      "borderInk": 0,
+      "inset": 3,
+      "coverage": 8385,
+      "soft": 3635
+    },
+    {
+      "file": "prototypes/mb91/overhand-finish.webp",
+      "borderInk": 0,
+      "inset": 56,
+      "coverage": 618069,
+      "soft": 43009
+    },
+    {
+      "file": "exports/mb91/overhand-finish.webp",
+      "borderInk": 0,
+      "inset": 16,
+      "coverage": 64455,
+      "soft": 12694
+    },
+    {
+      "file": "prototypes/mb91/overhand-detail.webp",
+      "borderInk": 0,
+      "inset": 71,
+      "coverage": 638768,
+      "soft": 29288
+    },
+    {
+      "file": "exports/mb91/overhand-detail.webp",
+      "borderInk": 0,
+      "inset": 11,
+      "coverage": 24999,
+      "soft": 5415
+    },
+    {
+      "file": "prototypes/mb91/neutral-start.webp",
+      "borderInk": 0,
+      "inset": 56,
+      "coverage": 625494,
+      "soft": 40739
+    },
+    {
+      "file": "exports/mb91/neutral-start.webp",
+      "borderInk": 0,
+      "inset": 16,
+      "coverage": 64805,
+      "soft": 11994
+    },
+    {
+      "file": "exports/mb91/neutral-thumb.webp",
+      "borderInk": 0,
+      "inset": 3,
+      "coverage": 8272,
+      "soft": 3493
+    },
+    {
+      "file": "prototypes/mb91/neutral-finish.webp",
+      "borderInk": 0,
+      "inset": 56,
+      "coverage": 610053,
+      "soft": 42365
+    },
+    {
+      "file": "exports/mb91/neutral-finish.webp",
+      "borderInk": 0,
+      "inset": 16,
+      "coverage": 63624,
+      "soft": 12481
+    },
+    {
+      "file": "prototypes/mb91/neutral-detail.webp",
+      "borderInk": 0,
+      "inset": 71,
+      "coverage": 588348,
+      "soft": 24763
+    },
+    {
+      "file": "exports/mb91/neutral-detail.webp",
+      "borderInk": 0,
+      "inset": 11,
+      "coverage": 22843,
+      "soft": 4580
+    },
+    {
+      "file": "prototypes/mb91/dip-start.webp",
+      "borderInk": 0,
+      "inset": 56,
+      "coverage": 627763,
+      "soft": 42822
+    },
+    {
+      "file": "exports/mb91/dip-start.webp",
+      "borderInk": 0,
+      "inset": 16,
+      "coverage": 65232,
+      "soft": 12565
+    },
+    {
+      "file": "exports/mb91/dip-thumb.webp",
+      "borderInk": 0,
+      "inset": 3,
+      "coverage": 8339,
+      "soft": 3597
+    },
+    {
+      "file": "prototypes/mb91/dip-finish.webp",
+      "borderInk": 0,
+      "inset": 56,
+      "coverage": 622582,
+      "soft": 41777
+    },
+    {
+      "file": "exports/mb91/dip-finish.webp",
+      "borderInk": 0,
+      "inset": 16,
+      "coverage": 64616,
+      "soft": 12281
+    },
+    {
+      "file": "prototypes/mb91/triceps-start.webp",
+      "borderInk": 0,
+      "inset": 56,
+      "coverage": 624857,
+      "soft": 43529
+    },
+    {
+      "file": "exports/mb91/triceps-start.webp",
+      "borderInk": 0,
+      "inset": 16,
+      "coverage": 65082,
+      "soft": 12790
+    },
+    {
+      "file": "exports/mb91/triceps-thumb.webp",
+      "borderInk": 0,
+      "inset": 3,
+      "coverage": 8335,
+      "soft": 3652
+    },
+    {
+      "file": "prototypes/mb91/triceps-finish.webp",
+      "borderInk": 0,
+      "inset": 56,
+      "coverage": 625828,
+      "soft": 42099
+    },
+    {
+      "file": "exports/mb91/triceps-finish.webp",
+      "borderInk": 0,
+      "inset": 16,
+      "coverage": 64918,
+      "soft": 12335
+    }
+  ]
+}

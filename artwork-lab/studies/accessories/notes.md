@@ -1,0 +1,11 @@
+# Attachment catalogue
+
+[Hardware sheet](../../comparisons/accessories/sheet.png) · [Manifest](../../comparisons/accessories/views.json)
+
+The 18 keys exactly match the attachment IDs in the exercise briefs. These object views are for choosing hardware. Exercise selectors use the corresponding body-inclusive contact detail. D and webbing handles remain individual files for the existing combined control.
+
+- [Pulldown and row hardware](../pulldowns/handles.mjs) provides the two single handles, three parallel spans, curved wide bar and flanged V. See the [commercial examples and measured choices](../pulldowns/notes.md). The [original long bar](../../attachments/latbar.mjs) retains the approved profile. “Handles” shows two independent moulded grips.
+- [Bar and rope geometry](cable.mjs) places the fixed rails and defines straight centre sections for the hand solver. A rope in use has a closed knuckle section, braided load segment and stop. A free-hanging preview continues the same braid to the stop. The paired tails have equal lengths. The long version increases each tail by 143 mm. Compare [Origin's 710 mm rope](https://originfitness.com/products/tricep-rope). The angled lat-bar helper is available to model earlier equipment and has no current catalogue ID.
+- [Wearable equipment](wearable.mjs) provides open bands with an axis and load direction. Wrist and ankle variants have separate widths, padding and closure layers. Compare the [twin-loop cable cuffs](https://mirafit.co.uk/mirafit-gym-ankle-wrist-straps.html). The hip belt has a front buckle and low central connection. The harness has a crown arch, brow band and side drops to keep the joining clip below and in front of the face. See [Iron Neck's head harness reference](https://www.iron-neck.com/blogs/articles/head-harness-neck-training-guide). These are isolated object previews. Fitting any band to a joint and the actual load path remains exercise-specific.
+
+Run `node artwork-lab/studies/accessories/catalog.mjs` from the repository root. The output sizes are 480, 160 and 1,536 px. All 54 files passed unique-pixel, alpha, dimension and edge checks. The two paired ropes use the same camera extent. Other object views are fitted independently. The larger details are needed to distinguish webbing, crown and hardware construction at small sizes.

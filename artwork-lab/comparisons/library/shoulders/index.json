@@ -1,0 +1,1266 @@
+{
+  "family": "shoulders",
+  "records": [
+    {
+      "id": "dumbbell lateral raise",
+      "variant": "dumbbell-lateral-raise",
+      "base": "exports/library/shoulders/dumbbell-lateral-raise",
+      "view": {
+        "yaw": 158,
+        "elevation": 13
+      },
+      "framing": [
+        40.862611864139126,
+        -855.0420514250375,
+        1979.9150957672698
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/dumbbell-lateral-raise-start.webp",
+          "px": 480,
+          "sha256": "89d84c40ffb7ba489a321b25d325f8e98f27ad859f87c1967fb21226c1e59f73",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-lateral-raise-finish.webp",
+          "px": 480,
+          "sha256": "07599efc36b62f6b1d33c2a69ccd459267eac5aeae3a2b521537349d3ba3816b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-lateral-raise-thumb.webp",
+          "px": 160,
+          "sha256": "f2490e11d5a83d365db2ef0e5a399796a554dcc18cb464a34bcbc27f84fae8fb",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell raise",
+      "variant": "dumbbell-raise",
+      "base": "exports/library/shoulders/dumbbell-raise",
+      "view": {
+        "yaw": 158,
+        "elevation": 13
+      },
+      "framing": [
+        85.09615972538631,
+        -855.0420514250375,
+        1979.9150957672698
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/dumbbell-raise-start.webp",
+          "px": 480,
+          "sha256": "0d3fc2ce81c150e83f630698e79c66a339bd0a3a857357e9d3d9560dc54b5892",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-raise-finish.webp",
+          "px": 480,
+          "sha256": "b8cd21a088e11526fda8fb3e13d978fe5ddfe54c9bbf65a73a99394182dbe425",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-raise-thumb.webp",
+          "px": 160,
+          "sha256": "b5ac6078f1248cdd8a5fffd9a7470520ea19287321e94097ff9df7cbca5cce1e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated side lateral raise",
+      "variant": "seated-side-lateral-raise",
+      "base": "exports/library/shoulders/seated-side-lateral-raise",
+      "view": {
+        "yaw": 158,
+        "elevation": 13
+      },
+      "framing": [
+        -120.48961211255715,
+        -716.56887196003,
+        1890.6649083513942
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/seated-side-lateral-raise-start.webp",
+          "px": 480,
+          "sha256": "49a4580afbe0214a66eae2a57ee56ad0ecf11bc6f1cac5446221d19cf2e0b70f",
+          "border": 39
+        },
+        {
+          "asset": "exports/library/shoulders/seated-side-lateral-raise-finish.webp",
+          "px": 480,
+          "sha256": "03b175707aef7d5f49a7a10dfc09b2fc38d5849f1b402ec2a539f6f7a39d7f74",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/seated-side-lateral-raise-thumb.webp",
+          "px": 160,
+          "sha256": "e05f61e6ffa32d2ea10a010790536a1bd06f63328d9de069e9526f0e702bb9a8",
+          "border": 11
+        }
+      ]
+    },
+    {
+      "id": "dumbbell scaption",
+      "variant": "dumbbell-scaption",
+      "base": "exports/library/shoulders/dumbbell-scaption",
+      "view": {
+        "yaw": 158,
+        "elevation": 13
+      },
+      "framing": [
+        185.2812673631388,
+        -855.0420514250375,
+        1979.9150957672698
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/dumbbell-scaption-start.webp",
+          "px": 480,
+          "sha256": "3bf5c9840cf6fc8ac6cc0824ebd01ea30bcdd995280cc070718f356f7a754d37",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-scaption-finish.webp",
+          "px": 480,
+          "sha256": "7e18806b8ca513fad0f839c90b1787bb1617c2e33cf9b13b8040f7a4c55bdc38",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-scaption-thumb.webp",
+          "px": 160,
+          "sha256": "a973621c729b1ac4a71437a6b36444fbff2368abd9e6cc6d3cd7dac9694c66ef",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell front raise",
+      "variant": "dumbbell-front-raise",
+      "base": "exports/library/shoulders/dumbbell-front-raise",
+      "view": {
+        "yaw": 118,
+        "elevation": 13
+      },
+      "framing": [
+        192.64579856100312,
+        -855.4818554561512,
+        1987.597786284591
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/dumbbell-front-raise-start.webp",
+          "px": 480,
+          "sha256": "e5574ba2bb9ede9a063b2432e4c69d5c0547149debd50933b4b38a9421627e48",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-front-raise-finish.webp",
+          "px": 480,
+          "sha256": "e540be4510eee37e404e90395d15f71a22c15253115f2e23ed81c23b70546ee8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-front-raise-thumb.webp",
+          "px": 160,
+          "sha256": "cc9c1e7526c3acd24b22e1ee87f39b62bef9729a3bfed5d23358375bdfe96234",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "front two dumbbell raise",
+      "variant": "front-two-dumbbell-raise",
+      "base": "exports/library/shoulders/front-two-dumbbell-raise",
+      "view": {
+        "yaw": 118,
+        "elevation": 13
+      },
+      "framing": [
+        329.73149489448326,
+        -855.4818554561512,
+        1987.597786284591
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/front-two-dumbbell-raise-start.webp",
+          "px": 480,
+          "sha256": "4baee520ddc3ef6f5dedc79196485c5a446aa45d65190af7f28e0c0334d84e5c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/front-two-dumbbell-raise-finish.webp",
+          "px": 480,
+          "sha256": "3db70ae1ed3e1fd649ccdc7fb56713de6d258d7452162a3b79f758099a5e15ec",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/front-two-dumbbell-raise-thumb.webp",
+          "px": 160,
+          "sha256": "3757f4301218095c1ba3b1d3f593224b3de9765095aef5826a74dfa628012bbc",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "front incline dumbbell raise",
+      "variant": "front-incline-dumbbell-raise",
+      "base": "exports/library/shoulders/front-incline-dumbbell-raise",
+      "view": {
+        "yaw": 118,
+        "elevation": 13
+      },
+      "framing": [
+        -378.8818057816255,
+        -731.5006445650102,
+        1726.747660918666
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/front-incline-dumbbell-raise-start.webp",
+          "px": 480,
+          "sha256": "5d9f128e208660a6a80b8228278b9d2549808f157bbae43c0eb91540b4669bca",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/front-incline-dumbbell-raise-finish.webp",
+          "px": 480,
+          "sha256": "9cc7bcc42c2288127df9d919301e20a72a469557b1f06567ce402ce015bf975d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/front-incline-dumbbell-raise-thumb.webp",
+          "px": 160,
+          "sha256": "c0b03995215846ce64ff248c4ced12060bc32647e856785d67b1b3b17483295c",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing dumbbell straight arm front delt raise above head",
+      "variant": "standing-dumbbell-straight-arm-front-delt-raise-above-head",
+      "base": "exports/library/shoulders/standing-dumbbell-straight-arm-front-delt-raise-above-head",
+      "view": {
+        "yaw": 118,
+        "elevation": 13
+      },
+      "framing": [
+        98.094110086308,
+        -1082.5113202485736,
+        2480.251724884148
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/standing-dumbbell-straight-arm-front-delt-raise-above-head-start.webp",
+          "px": 480,
+          "sha256": "67256e26538b435c8fa1afcb93076187af28d762df3eb520a5b18ffa55063de2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-dumbbell-straight-arm-front-delt-raise-above-head-finish.webp",
+          "px": 480,
+          "sha256": "6309e494e9bb09e29a884d83f919ae21bc81e3b2a964a53f4463500358b2fb28",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-dumbbell-straight-arm-front-delt-raise-above-head-thumb.webp",
+          "px": 160,
+          "sha256": "b63fa34157404129c741f415ada67a7f0bce85404845c895898ab92072929dd0",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing front barbell raise over head",
+      "variant": "standing-front-barbell-raise-over-head",
+      "base": "exports/library/shoulders/standing-front-barbell-raise-over-head",
+      "view": {
+        "yaw": 118,
+        "elevation": 13
+      },
+      "framing": [
+        144.01455831102922,
+        -1124.3526815899384,
+        2571.0474789949094
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/standing-front-barbell-raise-over-head-start.webp",
+          "px": 480,
+          "sha256": "e0f5db15295ebbcde4b537428600fa534aaf6904877d80d0bf50ec7130e91346",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-front-barbell-raise-over-head-finish.webp",
+          "px": 480,
+          "sha256": "5ca73e1747bb1c3e4bf4ec3a0c349cec30bad52963756810984aeeaf2a15b06c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-front-barbell-raise-over-head-thumb.webp",
+          "px": 160,
+          "sha256": "2b48f81ad42e122c5ded8e20a845fbf6720eba61939d9097cc88ea21fdcadf85",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "power partials",
+      "variant": "power-partials",
+      "base": "exports/library/shoulders/power-partials",
+      "view": {
+        "yaw": 158,
+        "elevation": 13
+      },
+      "framing": [
+        32.23387840005637,
+        -855.0420514250375,
+        1979.9150957672698
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/power-partials-start.webp",
+          "px": 480,
+          "sha256": "2797c0c415ff21f6c045ca54eb23669bcc062ffee3a6eb0cbd4ca45069231742",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/power-partials-finish.webp",
+          "px": 480,
+          "sha256": "bae4a59e9770b50d10ab76d433bbd6b3a362ed6db1f7bccceaa8cc94535ae056",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/power-partials-thumb.webp",
+          "px": 160,
+          "sha256": "ace98a9680b6552deff70b9c2cbfce627473817cf8c3e5e4af442db95fcca115",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "side laterals to front raise",
+      "variant": "side-laterals-to-front-raise",
+      "base": "exports/library/shoulders/side-laterals-to-front-raise",
+      "view": {
+        "yaw": 139,
+        "elevation": 28
+      },
+      "framing": [
+        91.22928114217575,
+        -738.9885271026537,
+        1888.288249524987
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/side-laterals-to-front-raise-start.webp",
+          "px": 480,
+          "sha256": "30ce3c0aebbaa6772b126fbbb08e72382b6df03da4a94b74119439a12f942490",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/side-laterals-to-front-raise-finish.webp",
+          "px": 480,
+          "sha256": "b9a390c62ec88b20133aa6cb59026b373ab9668fd59d6b7dd920364842ee51e5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/side-laterals-to-front-raise-thumb.webp",
+          "px": 160,
+          "sha256": "e4ad72753c00b15edd334eb7076131da668108dd40f9fbbcbd39464d22d92f1f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "alternating deltoid raise",
+      "variant": "alternating-deltoid-raise",
+      "base": "exports/library/shoulders/alternating-deltoid-raise",
+      "view": {
+        "yaw": 139,
+        "elevation": 28
+      },
+      "framing": [
+        91.22928114217575,
+        -738.9885271026537,
+        1888.288249524987
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/alternating-deltoid-raise-start.webp",
+          "px": 480,
+          "sha256": "b9a390c62ec88b20133aa6cb59026b373ab9668fd59d6b7dd920364842ee51e5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/alternating-deltoid-raise-finish.webp",
+          "px": 480,
+          "sha256": "30ce3c0aebbaa6772b126fbbb08e72382b6df03da4a94b74119439a12f942490",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/alternating-deltoid-raise-thumb.webp",
+          "px": 160,
+          "sha256": "292997b8ab5fce58cc8d02c91426d974c750ed42b757c7b564523adf51115106",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single arm dumbbell lateral raise",
+      "variant": "single-arm-dumbbell-lateral-raise",
+      "base": "exports/library/shoulders/single-arm-dumbbell-lateral-raise",
+      "view": {
+        "yaw": 158,
+        "elevation": 13
+      },
+      "framing": [
+        -68.3689474867083,
+        -843.4213262402104,
+        1954.698122116195
+      ],
+      "maxBend": 17.999999999999947,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/single-arm-dumbbell-lateral-raise-start.webp",
+          "px": 480,
+          "sha256": "a6cd14f091436e7a516c7fc51cb7f4d55bd3f95631a563a4ef86aba25a8d02d5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/single-arm-dumbbell-lateral-raise-finish.webp",
+          "px": 480,
+          "sha256": "26c451990bb4d18d754feb60dc6c0815a72de9efc151396459a9a3b3ca7bfd28",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/single-arm-dumbbell-lateral-raise-thumb.webp",
+          "px": 160,
+          "sha256": "105604aa2bf42d2df543d3c243d89d60afec8524c477e0156bcc96aabf64f9f5",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "lean away lateral raise",
+      "variant": "lean-away-lateral-raise",
+      "base": "exports/library/shoulders/lean-away-lateral-raise",
+      "view": {
+        "yaw": 158,
+        "elevation": 13
+      },
+      "framing": [
+        -110.23545596058256,
+        -823.1562626636742,
+        1910.7229341551113
+      ],
+      "maxBend": 17.999999999999947,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/lean-away-lateral-raise-start.webp",
+          "px": 480,
+          "sha256": "1ea3e45c3e96d1248e9d623aac5cfd48b2632c170a9b8e4ad6f3b9df71492a2e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/lean-away-lateral-raise-finish.webp",
+          "px": 480,
+          "sha256": "7339e078f5ed84774fdae06198c264cb652e0f728f3777319e37104136d24359",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/lean-away-lateral-raise-thumb.webp",
+          "px": 160,
+          "sha256": "fd1e86f2d7450b5b37806c81f965aa9218f9e8976ad510868ebfc5ffb4419370",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bent over rear delt raise",
+      "variant": "bent-over-rear-delt-raise",
+      "base": "exports/library/shoulders/bent-over-rear-delt-raise",
+      "view": {
+        "yaw": 53,
+        "elevation": 29
+      },
+      "framing": [
+        354.077671348729,
+        -632.6285747450312,
+        1553.737399433328
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/bent-over-rear-delt-raise-start.webp",
+          "px": 480,
+          "sha256": "5e35226fa361efd788d9eac22112cac2269502b30821cb251fb82d70377f652c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/bent-over-rear-delt-raise-finish.webp",
+          "px": 480,
+          "sha256": "159b5bed8e54a1bd00e57dbe60cb99d4258dfbc1786acbff7575f14b9e958d83",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/bent-over-rear-delt-raise-thumb.webp",
+          "px": 160,
+          "sha256": "828ab20568db75c63ceec9c897656d25f6009af1eb1c2bf3b3b7b14d803ecdc1",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "rear delt fly",
+      "variant": "rear-delt-fly",
+      "base": "exports/library/shoulders/rear-delt-fly",
+      "view": {
+        "yaw": 53,
+        "elevation": 29
+      },
+      "framing": [
+        342.7927111922893,
+        -656.9520568630414,
+        1606.5193556294103
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/rear-delt-fly-start.webp",
+          "px": 480,
+          "sha256": "54e9bd3e1afb85c833bc890e9898ab23e7dc08bbf96ca024d46040122846c7f7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/rear-delt-fly-finish.webp",
+          "px": 480,
+          "sha256": "c2e78f6876e7bc16edfb62125908fb9aa049c1969c29f24aa212fe719504259b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/rear-delt-fly-thumb.webp",
+          "px": 160,
+          "sha256": "9bd3f7f74bf7e56ebd866da8a408eab33552cf685d3c7d11fd8c1696bcab116b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated dumbbell rear delt raise",
+      "variant": "seated-dumbbell-rear-delt-raise",
+      "base": "exports/library/shoulders/seated-dumbbell-rear-delt-raise",
+      "view": {
+        "yaw": 53,
+        "elevation": 29
+      },
+      "framing": [
+        18.217910166909917,
+        -383.21462133290095,
+        1649.1945260759794
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/seated-dumbbell-rear-delt-raise-start.webp",
+          "px": 480,
+          "sha256": "153c7182a573ef9b8d40d4fca9bdcdfc694447d7db6e3fa4f6c2b238b019e730",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/seated-dumbbell-rear-delt-raise-finish.webp",
+          "px": 480,
+          "sha256": "701337c25fa92c86eb2df34640e8231a5008c704ec5a17940044aa1da526b4b9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/seated-dumbbell-rear-delt-raise-thumb.webp",
+          "px": 160,
+          "sha256": "4aef0026161080ab8a7bd7eb7129db445bd15f4ce4249dbca9a583b76816857e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single arm reverse fly",
+      "variant": "single-arm-reverse-fly",
+      "base": "exports/library/shoulders/single-arm-reverse-fly",
+      "view": {
+        "yaw": 53,
+        "elevation": 29
+      },
+      "framing": [
+        354.077671348729,
+        -589.8030493733152,
+        1460.8060093767042
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/single-arm-reverse-fly-start.webp",
+          "px": 480,
+          "sha256": "d57ddef9406b58b134f231d28df5f8aba0c1d87462b16f20f53d7a038fcc0761",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/single-arm-reverse-fly-finish.webp",
+          "px": 480,
+          "sha256": "7804b94e29870c604904e26d39928ef015c1d0f3dc387b6aa2206276609f95eb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/single-arm-reverse-fly-thumb.webp",
+          "px": 160,
+          "sha256": "834649fe4101c803a8371f61faef1cfceabcb56056d724478a3972ced7628c47",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell shoulder press",
+      "variant": "dumbbell-shoulder-press",
+      "base": "exports/library/shoulders/dumbbell-shoulder-press",
+      "view": {
+        "yaw": 146,
+        "elevation": 13
+      },
+      "framing": [
+        -178.2490831575568,
+        -939.0521093045982,
+        2176.0492341814147
+      ],
+      "maxBend": 22.25939718804136,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/dumbbell-shoulder-press-start.webp",
+          "px": 480,
+          "sha256": "2fcf559ba91ce56f17f9ba748365d3735e2ff4eb29d8c158c2af09ae834259b6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-shoulder-press-finish.webp",
+          "px": 480,
+          "sha256": "32e4f993f3a1b3e6fc27412353483b2e311bf9ee4d7cc085517d78f3f8baf360",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-shoulder-press-thumb.webp",
+          "px": 160,
+          "sha256": "a66ab58dc45948ae472e00b4ab46bc048a4d3af62386d09419e01b5cbf923e62",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated dumbbell shoulder press",
+      "variant": "seated-dumbbell-shoulder-press",
+      "base": "exports/library/shoulders/seated-dumbbell-shoulder-press",
+      "view": {
+        "yaw": 146,
+        "elevation": 13
+      },
+      "framing": [
+        -136.66066510504606,
+        -943.1322680393322,
+        2184.9031786357873
+      ],
+      "maxBend": 13.132532217813763,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/seated-dumbbell-shoulder-press-start.webp",
+          "px": 480,
+          "sha256": "81a4ae3769dad0378367521a42e696ebfd8d62e45fbc839a2e2b6b8c88608666",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/seated-dumbbell-shoulder-press-finish.webp",
+          "px": 480,
+          "sha256": "410176c742996749a6c4e3642f2fbb96a6e3f8a093283a23f09bcbe5feeef4bb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/seated-dumbbell-shoulder-press-thumb.webp",
+          "px": 160,
+          "sha256": "463fbe3772d0a1b4f20ec0bc559a25cf698378df8418ecf19624458aa80468a5",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing dumbbell shoulder press",
+      "variant": "standing-dumbbell-shoulder-press",
+      "base": "exports/library/shoulders/standing-dumbbell-shoulder-press",
+      "view": {
+        "yaw": 146,
+        "elevation": 13
+      },
+      "framing": [
+        75.49104196855086,
+        -1078.9639665462773,
+        2474.471600096307
+      ],
+      "maxBend": 22.25939718804136,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/standing-dumbbell-shoulder-press-start.webp",
+          "px": 480,
+          "sha256": "69aa0742f6065e710005d93d592c20b9999c867618ddcb526225694c5e659878",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-dumbbell-shoulder-press-finish.webp",
+          "px": 480,
+          "sha256": "7550c2932e99ffa941430239063c796c12ecc7a66d759ece5e0715891eba05c3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-dumbbell-shoulder-press-thumb.webp",
+          "px": 160,
+          "sha256": "40a70b9140e79d7e25edc99c4bc4a2c6fb48a3ecb9d44db23cc3b7faa4a2087e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing palms in dumbbell press",
+      "variant": "standing-palms-in-dumbbell-press",
+      "base": "exports/library/shoulders/standing-palms-in-dumbbell-press",
+      "view": {
+        "yaw": 146,
+        "elevation": 13
+      },
+      "framing": [
+        130.85113941215477,
+        -1083.0441252810112,
+        2483.3255445506798
+      ],
+      "maxBend": 13.132532217813734,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/standing-palms-in-dumbbell-press-start.webp",
+          "px": 480,
+          "sha256": "9c3341ce7d9acf571d2ecafff86934415be894eb1050adf814a645446e0769e0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-palms-in-dumbbell-press-finish.webp",
+          "px": 480,
+          "sha256": "b625ad4e98d6d8d00477e851faca81bce61cf7b15ab19453ae586f06d560f7ef",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-palms-in-dumbbell-press-thumb.webp",
+          "px": 160,
+          "sha256": "bfecb5a444529a4e800b88d92fe8e4de3f1628e85184b30de1209dac7da5a60a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "arnold press",
+      "variant": "arnold-press",
+      "base": "exports/library/shoulders/arnold-press",
+      "view": {
+        "yaw": 146,
+        "elevation": 13
+      },
+      "framing": [
+        -159.7912709567058,
+        -939.0521093045982,
+        2176.0492341814147
+      ],
+      "maxBend": 15.033992957386207,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/arnold-press-start.webp",
+          "px": 480,
+          "sha256": "f70520a341e9ddb807f3b64d2638dbc3689378cb024fe2e9ca08287894ec7d11",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/arnold-press-finish.webp",
+          "px": 480,
+          "sha256": "5564bafaa68fe3659c72972a25c16791ffb042b82999f97023d525d5c14eccb7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/arnold-press-thumb.webp",
+          "px": 160,
+          "sha256": "d78364415bb9f1b5385d2ff7d6494d44ab77f1209aa7a829ce5324d6a8eb83ff",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing alternating dumbbell press",
+      "variant": "standing-alternating-dumbbell-press",
+      "base": "exports/library/shoulders/standing-alternating-dumbbell-press",
+      "view": {
+        "yaw": 146,
+        "elevation": 13
+      },
+      "framing": [
+        75.49104196855086,
+        -1052.422058537416,
+        2416.8756597170777
+      ],
+      "maxBend": 22.25939718804136,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/standing-alternating-dumbbell-press-start.webp",
+          "px": 480,
+          "sha256": "989c8c1c003e88208e14a6aaacbc15583859c1c76b9f9d10603b0b686337d498",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-alternating-dumbbell-press-finish.webp",
+          "px": 480,
+          "sha256": "1783e24987ce69e6984607185e1e2692d7c2df31d81cd99593468d11479b9151",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-alternating-dumbbell-press-thumb.webp",
+          "px": 160,
+          "sha256": "8c112dfa6161e73e1fed6f17210d844785666a61c9858b3a70e5d7f5a0e7e305",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "see saw press (alternating side press)",
+      "variant": "see-saw-press-alternating-side-press",
+      "base": "exports/library/shoulders/see-saw-press-alternating-side-press",
+      "view": {
+        "yaw": 146,
+        "elevation": 13
+      },
+      "framing": [
+        105.7654730171798,
+        -1068.2458958336397,
+        2451.2133866498834
+      ],
+      "maxBend": 15.033992957386207,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/see-saw-press-alternating-side-press-start.webp",
+          "px": 480,
+          "sha256": "eeea90688b1793a2621dbe301ad2e3f5a4f09218e4944703afb2b2345c0149de",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/see-saw-press-alternating-side-press-finish.webp",
+          "px": 480,
+          "sha256": "a544e2d0353271369dda62bc1a63eb510edda0d94b0e5f833dbfb757defcd23f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/see-saw-press-alternating-side-press-thumb.webp",
+          "px": 160,
+          "sha256": "dcd3699c2063ee4795ae0ebd53f9293e476860a76b0d3e9110bfb7831faaeecd",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell one arm shoulder press",
+      "variant": "dumbbell-one-arm-shoulder-press",
+      "base": "exports/library/shoulders/dumbbell-one-arm-shoulder-press",
+      "view": {
+        "yaw": 146,
+        "elevation": 13
+      },
+      "framing": [
+        -95.31467797163305,
+        -1052.422058537416,
+        2416.8756597170777
+      ],
+      "maxBend": 22.25939718804136,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/dumbbell-one-arm-shoulder-press-start.webp",
+          "px": 480,
+          "sha256": "c6830546c1cad68e511d84120e40936e9ebb854cd25f4e481357aae8a4251ee1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-one-arm-shoulder-press-finish.webp",
+          "px": 480,
+          "sha256": "4f58ddb76c6d389ea818582fc31084f6f9d771559f0c012955ec870b5c79dea8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-one-arm-shoulder-press-thumb.webp",
+          "px": 160,
+          "sha256": "838639fb4ab1b233f68f144af84d847c71a89bd6d4f6c9256deaeebceec06587",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing palm in one arm dumbbell press",
+      "variant": "standing-palm-in-one-arm-dumbbell-press",
+      "base": "exports/library/shoulders/standing-palm-in-one-arm-dumbbell-press",
+      "view": {
+        "yaw": 146,
+        "elevation": 13
+      },
+      "framing": [
+        -20.262753270808247,
+        -1056.5022172721501,
+        2425.7296041714512
+      ],
+      "maxBend": 13.132532217813734,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/standing-palm-in-one-arm-dumbbell-press-start.webp",
+          "px": 480,
+          "sha256": "bbdfdd9016834d6f0486c7ae28d7f93f73c081ae69cdb709aa33664bfed125ed",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-palm-in-one-arm-dumbbell-press-finish.webp",
+          "px": 480,
+          "sha256": "7058ac45a8fceeee031f5a423d97238715262e60db3a3bd7fe0b1457282e5ebe",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/standing-palm-in-one-arm-dumbbell-press-thumb.webp",
+          "px": 160,
+          "sha256": "b29a1766165f5a6b570dcb0e4147e220f64511f11efdb2313eaaa9976fcba60e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell shrug",
+      "variant": "dumbbell-shrug",
+      "base": "exports/library/shoulders/dumbbell-shrug",
+      "view": {
+        "yaw": 140,
+        "elevation": 13
+      },
+      "framing": [
+        28.446505202704884,
+        -853.2837054542738,
+        1986.9261952193112
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/dumbbell-shrug-start.webp",
+          "px": 480,
+          "sha256": "da5c090fdc81701c8a842a743a30e7eeba6592d5763c62dac7aca5175f74cda2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-shrug-finish.webp",
+          "px": 480,
+          "sha256": "b64cc94482e9c53f4323e2e514ef3702458522d54009a3a0c95acd0913cc1a35",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-shrug-thumb.webp",
+          "px": 160,
+          "sha256": "94599c86405abd21c15ddc59cf9fc1428947e11a57488664c5492865741a8d67",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single arm shrug",
+      "variant": "single-arm-shrug",
+      "base": "exports/library/shoulders/single-arm-shrug",
+      "view": {
+        "yaw": 140,
+        "elevation": 13
+      },
+      "framing": [
+        -37.61838501057426,
+        -853.2837054542738,
+        1986.9261952193112
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/single-arm-shrug-start.webp",
+          "px": 480,
+          "sha256": "709d28ac2e4da2a25afe14b75202e3823107dcdcc0534caf1f9f16ffbd14744d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/single-arm-shrug-finish.webp",
+          "px": 480,
+          "sha256": "4885cfdc5750b559f258998c6c8fcea38363adf529b64384357327a392b1bf01",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/single-arm-shrug-thumb.webp",
+          "px": 160,
+          "sha256": "99b64cd2cc2a918860d6cc3d12171265242a4be42ccdb99787af605fc1365eac",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "shrug",
+      "variant": "shrug",
+      "base": "exports/library/shoulders/shrug",
+      "view": {
+        "yaw": 140,
+        "elevation": 13
+      },
+      "framing": [
+        111.32915410635974,
+        -853.2837054542738,
+        1986.9261952193112
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/shrug-start.webp",
+          "px": 480,
+          "sha256": "4bbf182cd1eb1c4954b8561f0e2398a1582f6be9ba8d88cac5543806703ece84",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/shrug-finish.webp",
+          "px": 480,
+          "sha256": "6e0e021992cad3f11102258e298d540b4b0c935f17c3f97ddb0d57c7cedda8c7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/shrug-thumb.webp",
+          "px": 160,
+          "sha256": "9c7e05c3c14d3a938758d10ec3a5310ab612fabc6f83e5ff94d3b004dcbd87cf",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell shrug behind the back",
+      "variant": "barbell-shrug-behind-the-back",
+      "base": "exports/library/shoulders/barbell-shrug-behind-the-back",
+      "view": {
+        "yaw": 39,
+        "elevation": 13
+      },
+      "framing": [
+        -103.9555136540863,
+        -875.8847479336805,
+        1974.0993323303483
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/barbell-shrug-behind-the-back-start.webp",
+          "px": 480,
+          "sha256": "3f72b9360e5ead2413b81d0ee880f37e30b616e6c8d62aef30772d40b1bbb814",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/barbell-shrug-behind-the-back-finish.webp",
+          "px": 480,
+          "sha256": "3faef811b651586138f4b0fb8a2c914e21e20a2560d2d367c9b1329e91269ddc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/barbell-shrug-behind-the-back-thumb.webp",
+          "px": 160,
+          "sha256": "9b2d5849b66af25f0ceae9b107f375d6b75d70a07735192941a2f63c7a82f5c0",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "snatch shrug",
+      "variant": "snatch-shrug",
+      "base": "exports/library/shoulders/snatch-shrug",
+      "view": {
+        "yaw": 140,
+        "elevation": 13
+      },
+      "framing": [
+        94.48977862392132,
+        -853.2837054542738,
+        1986.9261952193112
+      ],
+      "maxBend": 25.389651069726945,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/snatch-shrug-start.webp",
+          "px": 480,
+          "sha256": "6ad156d830090e2c0d0a264a047b2de5c4991536baa7f6ad265dc75554e56986",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/snatch-shrug-finish.webp",
+          "px": 480,
+          "sha256": "b2e14d991f39b0fc2c63a7b6234fa5aa043550973115830d3c02ca9d8b0930bf",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/snatch-shrug-thumb.webp",
+          "px": 160,
+          "sha256": "747c0d9cbf5b5ca3512cba94e32a716484eba26d4cdc81a80772045b943bd6d7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "clean shrug",
+      "variant": "clean-shrug",
+      "base": "exports/library/shoulders/clean-shrug",
+      "view": {
+        "yaw": 140,
+        "elevation": 13
+      },
+      "framing": [
+        197.17552946778682,
+        -820.7632790710711,
+        1916.3568699677614
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/clean-shrug-start.webp",
+          "px": 480,
+          "sha256": "e9cf7c6e02c123fc114508a72593e680f2a7d805659584304c517f314a20f6a2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/clean-shrug-finish.webp",
+          "px": 480,
+          "sha256": "ce1e7fbe9c1d3896a19e944e60b1b73418d1d1f9f54ade044fee2faac2079de4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/clean-shrug-thumb.webp",
+          "px": 160,
+          "sha256": "a04a3be490de63008176d80fcdee5b99b1954305ec24e8c167510e5542bfca30",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "upright row",
+      "variant": "upright-row",
+      "base": "exports/library/shoulders/upright-row",
+      "view": {
+        "yaw": 146,
+        "elevation": 7
+      },
+      "framing": [
+        131.4103323156255,
+        -884.9628921821219,
+        1992.1419250263075
+      ],
+      "maxBend": 32,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/upright-row-start.webp",
+          "px": 480,
+          "sha256": "d4c79490802240beecaf4de6b6fc8f54fde5bd917323a320298a92a4bcf1b058",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/upright-row-finish.webp",
+          "px": 480,
+          "sha256": "ffbe1a0fa7194178e23576f847ddb6ef46cefb8b65a1d11e9ff136fd1be5a2f6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/upright-row-thumb.webp",
+          "px": 160,
+          "sha256": "cdb21a51d7b0d69668e1fec31a319c6e58d2db0f341e8b81f0f1ae7a74fda44e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell upright row",
+      "variant": "dumbbell-upright-row",
+      "base": "exports/library/shoulders/dumbbell-upright-row",
+      "view": {
+        "yaw": 146,
+        "elevation": 7
+      },
+      "framing": [
+        130.40524713752444,
+        -884.9628921821219,
+        1992.1419250263075
+      ],
+      "maxBend": 32.000000000000014,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/dumbbell-upright-row-start.webp",
+          "px": 480,
+          "sha256": "e78e0f8a64245af164af3a11181f38c40665b14002a8aecb8a718157a4bf55e1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-upright-row-finish.webp",
+          "px": 480,
+          "sha256": "3f44cd3d8cf5b1644f76fdb2701c198ff958ea7ae12073daeba8144d2465c0e2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-upright-row-thumb.webp",
+          "px": 160,
+          "sha256": "dfaeee86729cac0195cba3042126d20c9d5b6d79d91683265721fc5dad0c9f0a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell one arm upright row",
+      "variant": "dumbbell-one-arm-upright-row",
+      "base": "exports/library/shoulders/dumbbell-one-arm-upright-row",
+      "view": {
+        "yaw": 146,
+        "elevation": 7
+      },
+      "framing": [
+        28.793681478560316,
+        -884.9628921821219,
+        1992.1419250263075
+      ],
+      "maxBend": 32.000000000000014,
+      "files": [
+        {
+          "asset": "exports/library/shoulders/dumbbell-one-arm-upright-row-start.webp",
+          "px": 480,
+          "sha256": "dffd13d5b2004ff5cbcd637963d225619afb2f4a58f2022d5432f349e3c4cc68",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-one-arm-upright-row-finish.webp",
+          "px": 480,
+          "sha256": "5daff5d90c2ab4e3accfe607624bb1f02f982a5a5c80defe0e3fc5d87252f34c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/shoulders/dumbbell-one-arm-upright-row-thumb.webp",
+          "px": 160,
+          "sha256": "614110d8ce5e87d46b0d3e8ac82fff1c64d91c550c6715aa4a880f1caf74897c",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

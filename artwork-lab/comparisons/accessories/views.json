@@ -1,0 +1,185 @@
+{
+  "entries": [
+    {
+      "id": "latbar",
+      "name": "Wide lat bar",
+      "asset": "exports/accessories/latbar.webp",
+      "yaw": -7,
+      "elevation": 19,
+      "extentMm": 1334.4490436103702,
+      "thumb": "exports/accessories/latbar-thumb.webp",
+      "master": "prototypes/accessories/latbar.webp"
+    },
+    {
+      "id": "bar",
+      "name": "Straight bar",
+      "asset": "exports/accessories/bar.webp",
+      "yaw": -12,
+      "elevation": 19,
+      "extentMm": 643.7903624193989,
+      "thumb": "exports/accessories/bar-thumb.webp",
+      "master": "prototypes/accessories/bar.webp"
+    },
+    {
+      "id": "ezbar",
+      "name": "EZ bar",
+      "asset": "exports/accessories/ezbar.webp",
+      "yaw": -12,
+      "elevation": 19,
+      "extentMm": 824.8357018392189,
+      "thumb": "exports/accessories/ezbar-thumb.webp",
+      "master": "prototypes/accessories/ezbar.webp"
+    },
+    {
+      "id": "vbar",
+      "name": "Close-grip V-bar",
+      "asset": "exports/accessories/vbar.webp",
+      "yaw": 4,
+      "elevation": -29,
+      "extentMm": 380.17807966837,
+      "thumb": "exports/accessories/vbar-thumb.webp",
+      "master": "prototypes/accessories/vbar.webp"
+    },
+    {
+      "id": "ergowideover",
+      "name": "Ergo wide, overhand",
+      "asset": "exports/accessories/ergowideover.webp",
+      "yaw": 10,
+      "elevation": 37,
+      "extentMm": 892.4291007125992,
+      "thumb": "exports/accessories/ergowideover-thumb.webp",
+      "master": "prototypes/accessories/ergowideover.webp"
+    },
+    {
+      "id": "neutralhandle",
+      "name": "Close-grip neutral handle",
+      "asset": "exports/accessories/neutralhandle.webp",
+      "yaw": -27,
+      "elevation": 34,
+      "extentMm": 360.02331562602035,
+      "thumb": "exports/accessories/neutralhandle-thumb.webp",
+      "master": "prototypes/accessories/neutralhandle.webp"
+    },
+    {
+      "id": "mediumhandle",
+      "name": "Medium neutral handle",
+      "asset": "exports/accessories/mediumhandle.webp",
+      "yaw": -27,
+      "elevation": 34,
+      "extentMm": 482.6953133293678,
+      "thumb": "exports/accessories/mediumhandle-thumb.webp",
+      "master": "prototypes/accessories/mediumhandle.webp"
+    },
+    {
+      "id": "widehandle",
+      "name": "Wide neutral handle",
+      "asset": "exports/accessories/widehandle.webp",
+      "yaw": -27,
+      "elevation": 34,
+      "extentMm": 913.8622804493609,
+      "thumb": "exports/accessories/widehandle-thumb.webp",
+      "master": "prototypes/accessories/widehandle.webp"
+    },
+    {
+      "id": "rope",
+      "name": "Rope",
+      "asset": "exports/accessories/rope.webp",
+      "yaw": -4,
+      "elevation": 7,
+      "extentMm": 781,
+      "thumb": "exports/accessories/rope-thumb.webp",
+      "master": "prototypes/accessories/rope.webp"
+    },
+    {
+      "id": "longrope",
+      "name": "Long rope",
+      "asset": "exports/accessories/longrope.webp",
+      "yaw": -4,
+      "elevation": 7,
+      "extentMm": 781,
+      "thumb": "exports/accessories/longrope-thumb.webp",
+      "master": "prototypes/accessories/longrope.webp"
+    },
+    {
+      "id": "singlerope",
+      "name": "Single rope",
+      "asset": "exports/accessories/singlerope.webp",
+      "yaw": -4,
+      "elevation": 7,
+      "extentMm": 601.1180204586632,
+      "thumb": "exports/accessories/singlerope-thumb.webp",
+      "master": "prototypes/accessories/singlerope.webp"
+    },
+    {
+      "id": "handle",
+      "name": "D-handle",
+      "asset": "exports/accessories/handle.webp",
+      "yaw": -12,
+      "elevation": 8,
+      "extentMm": 364.3684408773956,
+      "thumb": "exports/accessories/handle-thumb.webp",
+      "master": "prototypes/accessories/handle.webp"
+    },
+    {
+      "id": "softhandle",
+      "name": "Soft handle",
+      "asset": "exports/accessories/softhandle.webp",
+      "yaw": -12,
+      "elevation": 8,
+      "extentMm": 408.60335256461883,
+      "thumb": "exports/accessories/softhandle-thumb.webp",
+      "master": "prototypes/accessories/softhandle.webp"
+    },
+    {
+      "id": "handles",
+      "name": "Handles",
+      "asset": "exports/accessories/handles.webp",
+      "yaw": -12,
+      "elevation": 19,
+      "extentMm": 424.6940904440114,
+      "thumb": "exports/accessories/handles-thumb.webp",
+      "master": "prototypes/accessories/handles.webp"
+    },
+    {
+      "id": "cuff",
+      "name": "Wrist cuff",
+      "asset": "exports/accessories/cuff.webp",
+      "yaw": -116,
+      "elevation": 25,
+      "extentMm": 231.46482984755704,
+      "thumb": "exports/accessories/cuff-thumb.webp",
+      "master": "prototypes/accessories/cuff.webp"
+    },
+    {
+      "id": "ankle",
+      "name": "Ankle cuff",
+      "asset": "exports/accessories/ankle.webp",
+      "yaw": 114,
+      "elevation": 41,
+      "extentMm": 258.93240098689705,
+      "thumb": "exports/accessories/ankle-thumb.webp",
+      "master": "prototypes/accessories/ankle.webp"
+    },
+    {
+      "id": "hipbelt",
+      "name": "Hip belt",
+      "asset": "exports/accessories/hipbelt.webp",
+      "yaw": 149,
+      "elevation": 25,
+      "extentMm": 584.214398148511,
+      "thumb": "exports/accessories/hipbelt-thumb.webp",
+      "master": "prototypes/accessories/hipbelt.webp"
+    },
+    {
+      "id": "headharness",
+      "name": "Head harness",
+      "asset": "exports/accessories/headharness.webp",
+      "yaw": 149,
+      "elevation": 15,
+      "extentMm": 625.5984378733095,
+      "thumb": "exports/accessories/headharness-thumb.webp",
+      "master": "prototypes/accessories/headharness.webp"
+    }
+  ],
+  "verified": 54
+}

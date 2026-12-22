@@ -1,0 +1,202 @@
+{
+  "id": "flypads",
+  "variants": [
+    "mntp",
+    "mnxp"
+  ],
+  "views": {
+    "full": {
+      "yaw": 142,
+      "elevation": 19,
+      "pad": 1.074
+    }
+  },
+  "frames": [
+    {
+      "variant": "mntp",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/flypads/mntp-start.webp",
+      "master": "prototypes/flypads/mntp-start.webp",
+      "px": 480,
+      "framing": [
+        122.29435447923726,
+        -778.2046882928394,
+        2109.9995452594894
+      ],
+      "audit": {
+        "gaps": [
+          -2.8691998476081793,
+          -2.869199847608151
+        ],
+        "machine": "MNTP",
+        "interface": "elbow pads and fixed rails",
+        "pivot": [
+          [
+            -197,
+            -113.93560656813212,
+            274
+          ],
+          [
+            197,
+            -113.93560656813212,
+            274
+          ]
+        ],
+        "arms": [
+          86.5428644943348,
+          86.5428644943348
+        ]
+      },
+      "thumb": "exports/flypads/mntp-thumb.webp"
+    },
+    {
+      "variant": "mntp",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/flypads/mntp-finish.webp",
+      "master": "prototypes/flypads/mntp-finish.webp",
+      "px": 480,
+      "framing": [
+        122.29435447923726,
+        -778.2046882928394,
+        2109.9995452594894
+      ],
+      "audit": {
+        "gaps": [
+          -0.8999609169145799,
+          -0.8999609169145799
+        ],
+        "machine": "MNTP",
+        "interface": "elbow pads and fixed rails",
+        "pivot": [
+          [
+            -197,
+            -113.93560656813212,
+            274
+          ],
+          [
+            197,
+            -113.93560656813212,
+            274
+          ]
+        ],
+        "arms": [
+          86.5428644943348,
+          86.5428644943348
+        ]
+      }
+    },
+    {
+      "variant": "mnxp",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/flypads/mnxp-start.webp",
+      "master": "prototypes/flypads/mnxp-start.webp",
+      "px": 480,
+      "framing": [
+        122.29435447923726,
+        -778.2046882928394,
+        2109.9995452594894
+      ],
+      "audit": {
+        "gaps": [
+          -1.5571081872279535,
+          -1.5571081872279535
+        ],
+        "machine": "MNXP",
+        "interface": "rollers",
+        "pivot": [
+          [
+            -197,
+            104.56332946634656,
+            1713
+          ],
+          [
+            197,
+            104.56332946634656,
+            1713
+          ]
+        ],
+        "arms": [
+          6.484979748573696,
+          6.484979748573696
+        ]
+      },
+      "thumb": "exports/flypads/mnxp-thumb.webp"
+    },
+    {
+      "variant": "mnxp",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/flypads/mnxp-finish.webp",
+      "master": "prototypes/flypads/mnxp-finish.webp",
+      "px": 480,
+      "framing": [
+        122.29435447923726,
+        -778.2046882928394,
+        2109.9995452594894
+      ],
+      "audit": {
+        "gaps": [
+          -2.7381518628107813,
+          -2.7381518628108097
+        ],
+        "machine": "MNXP",
+        "interface": "rollers",
+        "pivot": [
+          [
+            -197,
+            104.56332946634656,
+            1713
+          ],
+          [
+            197,
+            104.56332946634656,
+            1713
+          ]
+        ],
+        "arms": [
+          6.484979748573583,
+          6.484979748573583
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "mntp",
+      "samples": 101,
+      "drift": 0,
+      "compression": [
+        2.8691998476081793,
+        2.869199847608151,
+        2.367515231680521,
+        2.367515231680521,
+        1.6258601129332106,
+        1.6258601129332249,
+        0.9775447880234793,
+        0.9775447880234793,
+        0.8999609169145799,
+        0.8999609169145799
+      ]
+    },
+    {
+      "id": "mnxp",
+      "samples": 101,
+      "drift": 1.1368683772161603e-13,
+      "compression": [
+        1.5571081872279535,
+        1.5571081872279535,
+        1.5723637666110193,
+        1.5723637666110193,
+        1.5070049649465176,
+        1.5070049649465176,
+        1.5490307296869048,
+        1.5490307296869048,
+        2.7381518628107813,
+        2.7381518628108097
+      ]
+    }
+  ]
+}

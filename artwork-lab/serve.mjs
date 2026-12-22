@@ -1,4 +1,4 @@
-/* global URL, console */
+/* global URL, console, process */
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
@@ -17,6 +17,7 @@ const types = {
   md: 'text/plain',
 }
 const base = new URL('../', import.meta.url)
+const port = Number(process.env.ART_LAB_PORT || 4275)
 createServer(async (req, res) => {
   try {
     if (!/^127\.0\.0\.1:\d+$/.test(req.headers.host)) throw Error()
@@ -39,4 +40,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end()
   }
-}).listen(4275, '127.0.0.1', () => console.log('http://127.0.0.1:4275/artwork-lab/review/'))
+}).listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}/artwork-lab/review/`))

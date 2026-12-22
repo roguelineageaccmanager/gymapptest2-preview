@@ -1,0 +1,21 @@
+{
+  "browser": "159.0.8154.112",
+  "deviceScaleFactor": 2,
+  "checks": 384,
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    430
+  ],
+  "themes": [
+    "dark",
+    "light",
+    "glass",
+    "custom"
+  ],
+  "shippedStatesWithClipping": 72,
+  "wholeStatesWithClipping": 0
+}

@@ -1,0 +1,65 @@
+{
+  "uniqueFiles": 10,
+  "bounds": [
+    {
+      "file": "prototypes/ellipticals/synchro-start.webp",
+      "inset": 47,
+      "coverage": 754768,
+      "soft": 44995
+    },
+    {
+      "file": "exports/ellipticals/synchro-start.webp",
+      "inset": 13,
+      "coverage": 78068,
+      "soft": 13412
+    },
+    {
+      "file": "exports/ellipticals/synchro-thumb.webp",
+      "inset": 2,
+      "coverage": 10050,
+      "soft": 4112
+    },
+    {
+      "file": "prototypes/ellipticals/synchro-finish.webp",
+      "inset": 47,
+      "coverage": 736022,
+      "soft": 39348
+    },
+    {
+      "file": "exports/ellipticals/synchro-finish.webp",
+      "inset": 13,
+      "coverage": 75701,
+      "soft": 11789
+    },
+    {
+      "file": "prototypes/ellipticals/vario-start.webp",
+      "inset": 69,
+      "coverage": 752929,
+      "soft": 37810
+    },
+    {
+      "file": "exports/ellipticals/vario-start.webp",
+      "inset": 20,
+      "coverage": 77274,
+      "soft": 11207
+    },
+    {
+      "file": "exports/ellipticals/vario-thumb.webp",
+      "inset": 5,
+      "coverage": 9714,
+      "soft": 3490
+    },
+    {
+      "file": "prototypes/ellipticals/vario-finish.webp",
+      "inset": 69,
+      "coverage": 762173,
+      "soft": 38538
+    },
+    {
+      "file": "exports/ellipticals/vario-finish.webp",
+      "inset": 20,
+      "coverage": 78229,
+      "soft": 11429
+    }
+  ]
+}

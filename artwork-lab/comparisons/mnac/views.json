@@ -1,0 +1,1208 @@
+{
+  "id": "mnac",
+  "variants": [
+    "feetStandard",
+    "feetNarrow",
+    "feetWide",
+    "feetHigh",
+    "feetLow",
+    "single"
+  ],
+  "views": {
+    "full": {
+      "yaw": -56,
+      "elevation": 33
+    },
+    "detail": {
+      "yaw": 0,
+      "elevation": 45,
+      "groups": [
+        "plate",
+        "shin"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "variant": "feetStandard",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnac/feetStandard-start.webp",
+      "master": "prototypes/mnac/feetStandard-start.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          88,
+          88
+        ],
+        "hands": [
+          [
+            -266,
+            -53.138,
+            565.263
+          ],
+          [
+            266,
+            -53.138,
+            565.263
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -80.138,
+          649.263
+        ],
+        "headRecline": 18.199,
+        "travelMm": 0,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 80.926
+      },
+      "thumb": "exports/mnac/feetStandard-thumb.webp"
+    },
+    {
+      "variant": "feetStandard",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnac/feetStandard-finish.webp",
+      "master": "prototypes/mnac/feetStandard-finish.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          19,
+          19
+        ],
+        "hands": [
+          [
+            -266,
+            -297.144,
+            599.555
+          ],
+          [
+            266,
+            -297.144,
+            599.555
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -324.144,
+          683.555
+        ],
+        "headRecline": 18.199,
+        "travelMm": 246.404,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 327.329
+      }
+    },
+    {
+      "variant": "feetStandard",
+      "role": "detail",
+      "t": 0.76,
+      "asset": "exports/mnac/feetStandard-detail.webp",
+      "master": "prototypes/mnac/feetStandard-detail.webp",
+      "px": 288,
+      "framing": [
+        0,
+        -976.9557939457613,
+        748.6042990385539
+      ],
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          45.762,
+          45.762
+        ],
+        "hands": [
+          [
+            -266,
+            -238.582,
+            591.325
+          ],
+          [
+            266,
+            -238.582,
+            591.325
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -265.582,
+          675.325
+        ],
+        "headRecline": 18.199,
+        "travelMm": 187.267,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 268.193
+      }
+    },
+    {
+      "variant": "feetNarrow",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnac/feetNarrow-start.webp",
+      "master": "prototypes/mnac/feetNarrow-start.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -89,
+            597.192,
+            795.033
+          ],
+          [
+            89,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          88,
+          88
+        ],
+        "hands": [
+          [
+            -266,
+            -55.267,
+            565.562
+          ],
+          [
+            266,
+            -55.267,
+            565.562
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -82.267,
+          649.562
+        ],
+        "headRecline": 18.199,
+        "travelMm": 0,
+        "strokeMm": 245.76,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 83.076
+      },
+      "thumb": "exports/mnac/feetNarrow-thumb.webp"
+    },
+    {
+      "variant": "feetNarrow",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnac/feetNarrow-finish.webp",
+      "master": "prototypes/mnac/feetNarrow-finish.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -89,
+            597.192,
+            795.033
+          ],
+          [
+            89,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          19,
+          19
+        ],
+        "hands": [
+          [
+            -266,
+            -298.635,
+            599.765
+          ],
+          [
+            266,
+            -298.635,
+            599.765
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -325.635,
+          683.765
+        ],
+        "headRecline": 18.199,
+        "travelMm": 245.76,
+        "strokeMm": 245.76,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 328.836
+      }
+    },
+    {
+      "variant": "feetNarrow",
+      "role": "detail",
+      "t": 0.76,
+      "asset": "exports/mnac/feetNarrow-detail.webp",
+      "master": "prototypes/mnac/feetNarrow-detail.webp",
+      "px": 288,
+      "framing": [
+        0,
+        -976.9557939457613,
+        748.6042990385539
+      ],
+      "audit": {
+        "feet": [
+          [
+            -89,
+            597.192,
+            795.033
+          ],
+          [
+            89,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          45.75,
+          45.75
+        ],
+        "hands": [
+          [
+            -266,
+            -240.227,
+            591.556
+          ],
+          [
+            266,
+            -240.227,
+            591.556
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -267.227,
+          675.556
+        ],
+        "headRecline": 18.199,
+        "travelMm": 186.778,
+        "strokeMm": 245.76,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 269.853
+      }
+    },
+    {
+      "variant": "feetWide",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnac/feetWide-start.webp",
+      "master": "prototypes/mnac/feetWide-start.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -180,
+            597.192,
+            795.033
+          ],
+          [
+            180,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          88,
+          88
+        ],
+        "hands": [
+          [
+            -266,
+            -48.903,
+            564.667
+          ],
+          [
+            266,
+            -48.903,
+            564.667
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -75.903,
+          648.667
+        ],
+        "headRecline": 18.199,
+        "travelMm": 0,
+        "strokeMm": 247.693,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 76.649
+      },
+      "thumb": "exports/mnac/feetWide-thumb.webp"
+    },
+    {
+      "variant": "feetWide",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnac/feetWide-finish.webp",
+      "master": "prototypes/mnac/feetWide-finish.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -180,
+            597.192,
+            795.033
+          ],
+          [
+            180,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          19,
+          19
+        ],
+        "hands": [
+          [
+            -266,
+            -294.185,
+            599.14
+          ],
+          [
+            266,
+            -294.185,
+            599.14
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -321.185,
+          683.14
+        ],
+        "headRecline": 18.199,
+        "travelMm": 247.693,
+        "strokeMm": 247.693,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 324.342
+      }
+    },
+    {
+      "variant": "feetWide",
+      "role": "detail",
+      "t": 0.76,
+      "asset": "exports/mnac/feetWide-detail.webp",
+      "master": "prototypes/mnac/feetWide-detail.webp",
+      "px": 288,
+      "framing": [
+        0,
+        -976.9557939457613,
+        748.6042990385539
+      ],
+      "audit": {
+        "feet": [
+          [
+            -180,
+            597.192,
+            795.033
+          ],
+          [
+            180,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          45.787,
+          45.787
+        ],
+        "hands": [
+          [
+            -266,
+            -235.318,
+            590.866
+          ],
+          [
+            266,
+            -235.318,
+            590.866
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -262.318,
+          674.866
+        ],
+        "headRecline": 18.199,
+        "travelMm": 188.247,
+        "strokeMm": 247.693,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 264.896
+      }
+    },
+    {
+      "variant": "feetHigh",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnac/feetHigh-start.webp",
+      "master": "prototypes/mnac/feetHigh-start.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -144,
+            613.862,
+            889.575
+          ],
+          [
+            144,
+            613.862,
+            889.575
+          ]
+        ],
+        "kneeFlex": [
+          88,
+          88
+        ],
+        "hands": [
+          [
+            -266,
+            0.213,
+            557.765
+          ],
+          [
+            266,
+            0.213,
+            557.765
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -26.787,
+          641.765
+        ],
+        "headRecline": 18.199,
+        "travelMm": 0,
+        "strokeMm": 262.398,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 27.05
+      },
+      "thumb": "exports/mnac/feetHigh-thumb.webp"
+    },
+    {
+      "variant": "feetHigh",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnac/feetHigh-finish.webp",
+      "master": "prototypes/mnac/feetHigh-finish.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -144,
+            613.862,
+            889.575
+          ],
+          [
+            144,
+            613.862,
+            889.575
+          ]
+        ],
+        "kneeFlex": [
+          19,
+          19
+        ],
+        "hands": [
+          [
+            -266,
+            -259.631,
+            594.283
+          ],
+          [
+            266,
+            -259.631,
+            594.283
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -286.631,
+          678.283
+        ],
+        "headRecline": 18.199,
+        "travelMm": 262.398,
+        "strokeMm": 262.398,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 289.448
+      }
+    },
+    {
+      "variant": "feetHigh",
+      "role": "detail",
+      "t": 0.76,
+      "asset": "exports/mnac/feetHigh-detail.webp",
+      "master": "prototypes/mnac/feetHigh-detail.webp",
+      "px": 288,
+      "framing": [
+        0,
+        -976.9557939457613,
+        748.6042990385539
+      ],
+      "audit": {
+        "feet": [
+          [
+            -144,
+            613.862,
+            889.575
+          ],
+          [
+            144,
+            613.862,
+            889.575
+          ]
+        ],
+        "kneeFlex": [
+          46.076,
+          46.076
+        ],
+        "hands": [
+          [
+            -266,
+            -197.269,
+            585.519
+          ],
+          [
+            266,
+            -197.269,
+            585.519
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -224.269,
+          669.519
+        ],
+        "headRecline": 18.199,
+        "travelMm": 199.423,
+        "strokeMm": 262.398,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 226.473
+      }
+    },
+    {
+      "variant": "feetLow",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnac/feetLow-start.webp",
+      "master": "prototypes/mnac/feetLow-start.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -144,
+            582.779,
+            713.294
+          ],
+          [
+            144,
+            582.779,
+            713.294
+          ]
+        ],
+        "kneeFlex": [
+          88,
+          88
+        ],
+        "hands": [
+          [
+            -266,
+            -83.89,
+            569.585
+          ],
+          [
+            266,
+            -83.89,
+            569.585
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -110.89,
+          653.585
+        ],
+        "headRecline": 18.199,
+        "travelMm": 0,
+        "strokeMm": 238.193,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 111.98
+      },
+      "thumb": "exports/mnac/feetLow-thumb.webp"
+    },
+    {
+      "variant": "feetLow",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnac/feetLow-finish.webp",
+      "master": "prototypes/mnac/feetLow-finish.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -144,
+            582.779,
+            713.294
+          ],
+          [
+            144,
+            582.779,
+            713.294
+          ]
+        ],
+        "kneeFlex": [
+          19,
+          19
+        ],
+        "hands": [
+          [
+            -266,
+            -319.765,
+            602.735
+          ],
+          [
+            266,
+            -319.765,
+            602.735
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -346.765,
+          686.735
+        ],
+        "headRecline": 18.199,
+        "travelMm": 238.193,
+        "strokeMm": 238.193,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 350.172
+      }
+    },
+    {
+      "variant": "feetLow",
+      "role": "detail",
+      "t": 0.76,
+      "asset": "exports/mnac/feetLow-detail.webp",
+      "master": "prototypes/mnac/feetLow-detail.webp",
+      "px": 288,
+      "framing": [
+        0,
+        -976.9557939457613,
+        748.6042990385539
+      ],
+      "audit": {
+        "feet": [
+          [
+            -144,
+            582.779,
+            713.294
+          ],
+          [
+            144,
+            582.779,
+            713.294
+          ]
+        ],
+        "kneeFlex": [
+          45.608,
+          45.608
+        ],
+        "hands": [
+          [
+            -266,
+            -263.155,
+            594.779
+          ],
+          [
+            266,
+            -263.155,
+            594.779
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -290.155,
+          678.779
+        ],
+        "headRecline": 18.199,
+        "travelMm": 181.026,
+        "strokeMm": 238.193,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 293.006
+      }
+    },
+    {
+      "variant": "single",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnac/single-start.webp",
+      "master": "prototypes/mnac/single-start.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -115,
+            415,
+            346
+          ],
+          [
+            104,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          101.945,
+          88
+        ],
+        "hands": [
+          [
+            -266,
+            -55.203,
+            565.553
+          ],
+          [
+            266,
+            -55.203,
+            565.553
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -82.203,
+          649.553
+        ],
+        "headRecline": 18.199,
+        "travelMm": 0,
+        "strokeMm": 245.779,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 83.011
+      },
+      "thumb": "exports/mnac/single-thumb.webp"
+    },
+    {
+      "variant": "single",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnac/single-finish.webp",
+      "master": "prototypes/mnac/single-finish.webp",
+      "px": 480,
+      "framing": [
+        243.23248973709968,
+        -512.5051425598174,
+        2273.9347859505206
+      ],
+      "audit": {
+        "feet": [
+          [
+            -115,
+            411.28,
+            368.35
+          ],
+          [
+            104,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          59.883,
+          19
+        ],
+        "hands": [
+          [
+            -266,
+            -298.59,
+            599.759
+          ],
+          [
+            266,
+            -298.59,
+            599.759
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -325.59,
+          683.759
+        ],
+        "headRecline": 18.199,
+        "travelMm": 245.779,
+        "strokeMm": 245.779,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 328.79
+      }
+    }
+  ],
+  "checks": {
+    "samples": 606,
+    "meshSamples": 18,
+    "variants": {
+      "feetStandard": {
+        "ankleAngleDeg": [
+          71.207,
+          99.163
+        ],
+        "edgeClearanceMm": 66.902
+      },
+      "feetNarrow": {
+        "ankleAngleDeg": [
+          70.714,
+          98.777
+        ],
+        "edgeClearanceMm": 38.628
+      },
+      "feetWide": {
+        "ankleAngleDeg": [
+          71.879,
+          99.619
+        ],
+        "edgeClearanceMm": 25.1
+      },
+      "feetHigh": {
+        "ankleAngleDeg": [
+          81.093,
+          105.928
+        ],
+        "edgeClearanceMm": 66.902
+      },
+      "feetLow": {
+        "ankleAngleDeg": [
+          63.227,
+          93.504
+        ],
+        "edgeClearanceMm": 66.902
+      },
+      "single": {
+        "ankleAngleDeg": [
+          70.785,
+          98.843
+        ],
+        "edgeClearanceMm": 52.795,
+        "restingKneeFlexDeg": [
+          59.883,
+          101.945
+        ],
+        "heelGapMm": 0
+      }
+    }
+  }
+}

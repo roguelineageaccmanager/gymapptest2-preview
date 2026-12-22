@@ -1,0 +1,11 @@
+[
+  {"id":"kneeling high pulley row","variant":"high-rope"},
+  {"id":"kneeling high pulley row","attachment":"handles","variant":"high-handles"},
+  {"id":"kneeling high pulley row","attachment":"rope","variant":"high-rope"},
+  {"id":"kneeling single arm high pulley row","variant":"row-handle"},
+  {"id":"kneeling single arm high pulley row","attachment":"handle","variant":"row-handle"},
+  {"id":"kneeling single arm high pulley row","attachment":"softhandle","variant":"row-softhandle"},
+  {"id":"single arm kneeling lat pulldown","variant":"lat-handle"},
+  {"id":"single arm kneeling lat pulldown","attachment":"handle","variant":"lat-handle"},
+  {"id":"single arm kneeling lat pulldown","attachment":"softhandle","variant":"lat-softhandle"}
+]

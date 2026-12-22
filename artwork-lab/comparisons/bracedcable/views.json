@@ -1,0 +1,892 @@
+{
+  "id": "bracedcable",
+  "variants": [
+    "standing-handle",
+    "standing-softhandle",
+    "standing-cuff",
+    "lean-handle",
+    "lean-softhandle",
+    "lean-cuff"
+  ],
+  "views": {
+    "full": {
+      "yaw": 192,
+      "elevation": 16,
+      "pad": 1.074
+    },
+    "detail": {
+      "yaw": 209,
+      "elevation": 12,
+      "groups": [
+        "brace",
+        "body",
+        "arm",
+        "hand",
+        "band",
+        "link",
+        "lead",
+        "bar",
+        "shorts"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "variant": "standing-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/bracedcable/standing-handle-start.webp",
+      "master": "prototypes/bracedcable/standing-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -8.91345814911147,
+            299.4332932545616,
+            763.905567292889
+          ]
+        ],
+        "contacts": [
+          [
+            -100.0020317678494,
+            266.82,
+            900.0240629472112
+          ],
+          null
+        ],
+        "loadRise": [
+          255.3039769858803
+        ],
+        "cuff": null,
+        "support": [
+          722.14,
+          185.27125000000007,
+          1310.315
+        ]
+      },
+      "thumb": "exports/bracedcable/standing-handle-thumb.webp"
+    },
+    {
+      "variant": "standing-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/bracedcable/standing-handle-finish.webp",
+      "master": "prototypes/bracedcable/standing-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -687.3851707005224,
+            226.6319782134764,
+            1333.4371520095156
+          ]
+        ],
+        "contacts": [
+          [
+            -800.9193617135218,
+            204.80000000000004,
+            1453.945874508387
+          ],
+          null
+        ],
+        "loadRise": [
+          688.9984286309473
+        ],
+        "cuff": null,
+        "support": [
+          722.14,
+          185.27125000000007,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "standing-handle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/bracedcable/standing-handle-detail.webp",
+      "master": "prototypes/bracedcable/standing-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -144.87611048153582,
+        -1144.6743473273768,
+        1360.4354025227804
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -414.41402442987066,
+            264.8538808272398,
+            882.8414359678009
+          ]
+        ],
+        "contacts": [
+          [
+            -540.1663690759983,
+            238.29080000000002,
+            989.4704683790867
+          ],
+          null
+        ],
+        "loadRise": [
+          433.60894262778265
+        ],
+        "cuff": null,
+        "support": [
+          722.14,
+          185.27125000000007,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "standing-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/bracedcable/standing-softhandle-start.webp",
+      "master": "prototypes/bracedcable/standing-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            12.904164274538338,
+            307.2448605011631,
+            731.3023348008358
+          ]
+        ],
+        "contacts": [
+          [
+            -100.0020317678494,
+            266.82,
+            900.0240629472112
+          ],
+          null
+        ],
+        "loadRise": [
+          235.32680517136566
+        ],
+        "cuff": null,
+        "support": [
+          722.14,
+          185.27125000000007,
+          1310.315
+        ]
+      },
+      "thumb": "exports/bracedcable/standing-softhandle-thumb.webp"
+    },
+    {
+      "variant": "standing-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/bracedcable/standing-softhandle-finish.webp",
+      "master": "prototypes/bracedcable/standing-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -660.191352493816,
+            231.86119455203357,
+            1304.5727873391272
+          ]
+        ],
+        "contacts": [
+          [
+            -800.9193617135218,
+            204.79999999999998,
+            1453.9458745083873
+          ],
+          null
+        ],
+        "loadRise": [
+          669.0000678552688
+        ],
+        "cuff": null,
+        "support": [
+          722.14,
+          185.27125000000007,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "standing-softhandle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/bracedcable/standing-softhandle-detail.webp",
+      "master": "prototypes/bracedcable/standing-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -144.87611048153582,
+        -1144.6743473273768,
+        1360.4354025227804
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -384.29370235894186,
+            271.21629539663854,
+            857.3015479650977
+          ]
+        ],
+        "contacts": [
+          [
+            -540.1663690759983,
+            238.29080000000005,
+            989.4704683790867
+          ],
+          null
+        ],
+        "loadRise": [
+          413.61144861281207
+        ],
+        "cuff": null,
+        "support": [
+          722.14,
+          185.27125000000007,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "standing-cuff",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/bracedcable/standing-cuff-start.webp",
+      "master": "prototypes/bracedcable/standing-cuff-start.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -95.8407968094186,
+            173.00877092651768,
+            967.1386889488762
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          377.70292280849253
+        ],
+        "cuff": [
+          -133.5019570166356,
+          217.32,
+          978.944941099483
+        ],
+        "support": [
+          722.14,
+          185.27125000000007,
+          1310.315
+        ]
+      },
+      "thumb": "exports/bracedcable/standing-cuff-thumb.webp"
+    },
+    {
+      "variant": "standing-cuff",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/bracedcable/standing-cuff-finish.webp",
+      "master": "prototypes/bracedcable/standing-cuff-finish.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -692.0159765196281,
+            181.16139018546968,
+            1423.8875242651213
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          727.3473161881756
+        ],
+        "cuff": [
+          -714.1942716202038,
+          162.23,
+          1475.568868017749
+        ],
+        "support": [
+          722.14,
+          185.27125000000007,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "standing-cuff",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/bracedcable/standing-cuff-detail.webp",
+      "master": "prototypes/bracedcable/standing-cuff-detail.webp",
+      "px": 288,
+      "framing": [
+        -144.87611048153582,
+        -1144.6743473273768,
+        1360.4354025227804
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -451.82108893507893,
+            191.9641187210441,
+            1047.5323808389817
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          509.72611571274115
+        ],
+        "cuff": [
+          -506.625293363992,
+          191.9786,
+          1070.2861622215667
+        ],
+        "support": [
+          722.14,
+          185.27125000000007,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "lean-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/bracedcable/lean-handle-start.webp",
+      "master": "prototypes/bracedcable/lean-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -69.34697763867261,
+            302.2360168444685,
+            733.459932381028
+          ]
+        ],
+        "contacts": [
+          [
+            -149.1429643457554,
+            266.82000000000005,
+            875.8232220884361
+          ],
+          null
+        ],
+        "loadRise": [
+          224.75148404970258
+        ],
+        "cuff": null,
+        "support": [
+          588.14,
+          185.27125000000004,
+          1310.315
+        ]
+      },
+      "thumb": "exports/bracedcable/lean-handle-thumb.webp"
+    },
+    {
+      "variant": "lean-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/bracedcable/lean-handle-finish.webp",
+      "master": "prototypes/bracedcable/lean-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -807.8108847867311,
+            228.06723342773276,
+            1199.7780102233853
+          ]
+        ],
+        "contacts": [
+          [
+            -928.0833011198595,
+            204.8,
+            1313.2777094212688
+          ],
+          null
+        ],
+        "loadRise": [
+          636.8124903658945
+        ],
+        "cuff": null,
+        "support": [
+          588.14,
+          185.27125000000004,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "lean-handle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/bracedcable/lean-handle-detail.webp",
+      "master": "prototypes/bracedcable/lean-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -144.87611048153582,
+        -1144.6743473273768,
+        1360.4354025227804
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -470.23138853174896,
+            267.8165359182809,
+            791.7600979280503
+          ]
+        ],
+        "contacts": [
+          [
+            -597.8806488343066,
+            238.29080000000002,
+            895.311521205057
+          ],
+          null
+        ],
+        "loadRise": [
+          374.94627323539333
+        ],
+        "cuff": null,
+        "support": [
+          588.14,
+          185.27125000000004,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "lean-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/bracedcable/lean-softhandle-start.webp",
+      "master": "prototypes/bracedcable/lean-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -50.23416645134741,
+            310.71889513056874,
+            699.3609408343435
+          ]
+        ],
+        "contacts": [
+          [
+            -149.1429643457554,
+            266.82000000000005,
+            875.8232220884361
+          ],
+          null
+        ],
+        "loadRise": [
+          204.79037955690728
+        ],
+        "cuff": null,
+        "support": [
+          588.14,
+          185.27125000000004,
+          1310.315
+        ]
+      },
+      "thumb": "exports/bracedcable/lean-softhandle-thumb.webp"
+    },
+    {
+      "variant": "lean-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/bracedcable/lean-softhandle-finish.webp",
+      "master": "prototypes/bracedcable/lean-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -779.0031203955625,
+            233.64022347030348,
+            1172.5924535292813
+          ]
+        ],
+        "contacts": [
+          [
+            -928.0833011198595,
+            204.8,
+            1313.2777094212686
+          ],
+          null
+        ],
+        "loadRise": [
+          616.8139792625095
+        ],
+        "cuff": null,
+        "support": [
+          588.14,
+          185.27125000000004,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "lean-softhandle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/bracedcable/lean-softhandle-detail.webp",
+      "master": "prototypes/bracedcable/lean-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -144.87611048153582,
+        -1144.6743473273768,
+        1360.4354025227804
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -439.65671540538784,
+            274.8885684735577,
+            766.9573618137972
+          ]
+        ],
+        "contacts": [
+          [
+            -597.8806488343066,
+            238.29080000000002,
+            895.311521205057
+          ],
+          null
+        ],
+        "loadRise": [
+          354.94938824408996
+        ],
+        "cuff": null,
+        "support": [
+          588.14,
+          185.27125000000004,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "lean-cuff",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/bracedcable/lean-cuff-start.webp",
+      "master": "prototypes/bracedcable/lean-cuff-start.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -186.63756652850918,
+            166.52001617170794,
+            918.9080645646642
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          348.86726620666144
+        ],
+        "cuff": [
+          -194.57639527904604,
+          217.32,
+          948.5319103837829
+        ],
+        "support": [
+          588.14,
+          185.27125000000004,
+          1310.315
+        ]
+      },
+      "thumb": "exports/bracedcable/lean-cuff-thumb.webp"
+    },
+    {
+      "variant": "lean-cuff",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/bracedcable/lean-cuff-finish.webp",
+      "master": "prototypes/bracedcable/lean-cuff-finish.webp",
+      "px": 480,
+      "framing": [
+        -134.91412828145212,
+        -1029.6707810114485,
+        2633.651629017144
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -816.4696925603115,
+            178.88452610827096,
+            1299.3843226029614
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          678.6500757424819
+        ],
+        "cuff": [
+          -845.808522219832,
+          162.23000000000002,
+          1348.2012810735437
+        ],
+        "support": [
+          588.14,
+          185.27125000000004,
+          1310.315
+        ]
+      }
+    },
+    {
+      "variant": "lean-cuff",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/bracedcable/lean-cuff-detail.webp",
+      "master": "prototypes/bracedcable/lean-cuff-detail.webp",
+      "px": 288,
+      "framing": [
+        -144.87611048153582,
+        -1144.6743473273768,
+        1360.4354025227804
+      ],
+      "audit": {
+        "outlets": [
+          244
+        ],
+        "eyes": [
+          [
+            -520.0757399956407,
+            189.49998791811487,
+            965.2263866987205
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          458.8334637368266
+        ],
+        "cuff": [
+          -577.3948792556426,
+          191.9786,
+          980.3792199862623
+        ],
+        "support": [
+          588.14,
+          185.27125000000004,
+          1310.315
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 606,
+    "checks": [
+      {
+        "id": "standing-handle",
+        "samples": 101,
+        "travel": [
+          433.694451645067
+        ],
+        "step": 5.365817425031348,
+        "error": 7.859625839046203e-9,
+        "margin": 243.70365709080278,
+        "flex": [
+          26.48734748085392,
+          57.21863064114167
+        ],
+        "bend": 9.70090944104052
+      },
+      {
+        "id": "standing-softhandle",
+        "samples": 101,
+        "travel": [
+          433.6732626839031
+        ],
+        "step": 5.365817425031348,
+        "error": 7.859625839046203e-9,
+        "margin": 271.0490982837865,
+        "flex": [
+          26.48734748085392,
+          57.21863064114167
+        ],
+        "bend": 9.70090944104052
+      },
+      {
+        "id": "lean-handle",
+        "samples": 101,
+        "travel": [
+          412.06100631619194
+        ],
+        "step": 5.365817425031474,
+        "error": 4.024855115858372e-9,
+        "margin": 258.3117973927146,
+        "flex": [
+          26.48734748085392,
+          51.46696935686278
+        ],
+        "bend": 2.116043232603149
+      },
+      {
+        "id": "lean-softhandle",
+        "samples": 101,
+        "travel": [
+          412.02359970560224
+        ],
+        "step": 5.365817425031474,
+        "error": 4.024855115858372e-9,
+        "margin": 288.55640284180873,
+        "flex": [
+          26.48734748085392,
+          51.46696935686278
+        ],
+        "bend": 2.116043232603149
+      },
+      {
+        "id": "standing-cuff",
+        "samples": 101,
+        "travel": [
+          349.64439337968304
+        ],
+        "step": 9.322679182055735,
+        "error": 2.2914314707516465e-13,
+        "clearance": 69.58986259914664,
+        "flex": [
+          26.48734748085392,
+          26.943825968950716
+        ],
+        "bend": 0.0000014787793334710982
+      },
+      {
+        "id": "lean-cuff",
+        "samples": 101,
+        "travel": [
+          329.7828095358205
+        ],
+        "step": 9.322679182055735,
+        "error": 2.2914314707516465e-13,
+        "clearance": 79.1370249444371,
+        "flex": [
+          26.48734748085392,
+          26.9438259689507
+        ],
+        "bend": 0.0000017075472925031877
+      }
+    ]
+  }
+}

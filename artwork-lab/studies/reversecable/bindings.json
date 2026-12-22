@@ -1,0 +1,13 @@
+[
+  {"id":"bayesian cable curl","variant":"bayes-handles"},
+  {"id":"bayesian cable curl","attachment":"handles","variant":"bayes-handles"},
+  {"id":"single arm bayesian cable curl","variant":"bayes-handle"},
+  {"id":"single arm bayesian cable curl","attachment":"handle","variant":"bayes-handle"},
+  {"id":"single arm bayesian cable curl","attachment":"softhandle","variant":"bayes-softhandle"},
+  {"id":"cable overhead triceps extension","variant":"extend-rope"},
+  {"id":"cable overhead triceps extension","attachment":"rope","variant":"extend-rope"},
+  {"id":"cable overhead triceps extension","attachment":"ezbar","variant":"extend-ezbar"},
+  {"id":"cable overhead triceps extension","attachment":"bar","variant":"extend-bar"},
+  {"id":"rope overhead cable triceps extension","variant":"extend-rope"},
+  {"id":"rope overhead cable triceps extension","attachment":"rope","variant":"extend-rope"}
+]

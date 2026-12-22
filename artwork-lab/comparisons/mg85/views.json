@@ -1,0 +1,281 @@
+{
+  "id": "mg85",
+  "variants": [
+    "standard",
+    "narrow"
+  ],
+  "views": {
+    "full": {
+      "yaw": -125,
+      "elevation": 35
+    }
+  },
+  "frames": [
+    {
+      "variant": "standard",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mg85/standard-start.webp",
+      "master": "prototypes/mg85/standard-start.webp",
+      "px": 480,
+      "framing": [
+        71.35346055411617,
+        -630.4070800574735,
+        2658.655035028618
+      ],
+      "audit": {
+        "feet": [
+          [
+            -167,
+            702,
+            412
+          ],
+          [
+            167,
+            702,
+            412
+          ]
+        ],
+        "kneeFlex": [
+          16,
+          16
+        ],
+        "hands": [
+          [
+            -272,
+            -180.212,
+            1620.212
+          ],
+          [
+            272,
+            -180.212,
+            1620.212
+          ]
+        ],
+        "wristBend": [
+          2.891,
+          2.891
+        ],
+        "sledOffsetMm": -9.6,
+        "discCenters": [
+          [
+            -453,
+            -457.074,
+            1302.155
+          ],
+          [
+            453,
+            -457.074,
+            1302.155
+          ]
+        ],
+        "discDiameterMm": 450
+      },
+      "thumb": "exports/mg85/standard-thumb.webp"
+    },
+    {
+      "variant": "standard",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mg85/standard-finish.webp",
+      "master": "prototypes/mg85/standard-finish.webp",
+      "px": 480,
+      "framing": [
+        71.35346055411617,
+        -630.4070800574735,
+        2658.655035028618
+      ],
+      "audit": {
+        "feet": [
+          [
+            -167,
+            702,
+            412
+          ],
+          [
+            167,
+            702,
+            412
+          ]
+        ],
+        "kneeFlex": [
+          93,
+          93
+        ],
+        "hands": [
+          [
+            -272,
+            7.273,
+            1432.727
+          ],
+          [
+            272,
+            7.273,
+            1432.727
+          ]
+        ],
+        "wristBend": [
+          2.891,
+          2.891
+        ],
+        "sledOffsetMm": -274.744,
+        "discCenters": [
+          [
+            -453,
+            -269.589,
+            1114.67
+          ],
+          [
+            453,
+            -269.589,
+            1114.67
+          ]
+        ],
+        "discDiameterMm": 450
+      }
+    },
+    {
+      "variant": "narrow",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mg85/narrow-start.webp",
+      "master": "prototypes/mg85/narrow-start.webp",
+      "px": 480,
+      "framing": [
+        71.35346055411617,
+        -630.4070800574735,
+        2658.655035028618
+      ],
+      "audit": {
+        "feet": [
+          [
+            -84,
+            702,
+            412
+          ],
+          [
+            84,
+            702,
+            412
+          ]
+        ],
+        "kneeFlex": [
+          16,
+          16
+        ],
+        "hands": [
+          [
+            -272,
+            -182.372,
+            1622.372
+          ],
+          [
+            272,
+            -182.372,
+            1622.372
+          ]
+        ],
+        "wristBend": [
+          2.891,
+          2.891
+        ],
+        "sledOffsetMm": -6.545,
+        "discCenters": [
+          [
+            -453,
+            -459.234,
+            1304.316
+          ],
+          [
+            453,
+            -459.234,
+            1304.316
+          ]
+        ],
+        "discDiameterMm": 450
+      },
+      "thumb": "exports/mg85/narrow-thumb.webp"
+    },
+    {
+      "variant": "narrow",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mg85/narrow-finish.webp",
+      "master": "prototypes/mg85/narrow-finish.webp",
+      "px": 480,
+      "framing": [
+        71.35346055411617,
+        -630.4070800574735,
+        2658.655035028618
+      ],
+      "audit": {
+        "feet": [
+          [
+            -84,
+            702,
+            412
+          ],
+          [
+            84,
+            702,
+            412
+          ]
+        ],
+        "kneeFlex": [
+          93,
+          93
+        ],
+        "hands": [
+          [
+            -272,
+            4.147,
+            1435.853
+          ],
+          [
+            272,
+            4.147,
+            1435.853
+          ]
+        ],
+        "wristBend": [
+          2.891,
+          2.891
+        ],
+        "sledOffsetMm": -270.323,
+        "discCenters": [
+          [
+            -453,
+            -272.715,
+            1117.796
+          ],
+          [
+            453,
+            -272.715,
+            1117.796
+          ]
+        ],
+        "discDiameterMm": 450
+      }
+    }
+  ],
+  "checks": {
+    "samples": 202,
+    "meshSamples": 6,
+    "variants": {
+      "standard": {
+        "ankleAngleDeg": [
+          65.663,
+          101.467
+        ],
+        "travelMm": 265.144
+      },
+      "narrow": {
+        "ankleAngleDeg": [
+          64.481,
+          100.783
+        ],
+        "travelMm": 263.778
+      }
+    }
+  }
+}

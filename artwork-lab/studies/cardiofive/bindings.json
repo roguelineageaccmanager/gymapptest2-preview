@@ -1,0 +1,22 @@
+[
+  {
+    "id": "arc trainer",
+    "variant": "arc"
+  },
+  {
+    "id": "lateral elliptical",
+    "variant": "lateralx"
+  },
+  {
+    "id": "continuous rope pull",
+    "variant": "rope"
+  },
+  {
+    "id": "inclined ladder climber",
+    "variant": "jlx"
+  },
+  {
+    "id": "vertical climber",
+    "variant": "tsa"
+  }
+]

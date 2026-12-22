@@ -1,0 +1,65 @@
+{
+  "uniqueFiles": 10,
+  "bounds": [
+    {
+      "file": "prototypes/stairs/mill-start.webp",
+      "inset": 48,
+      "coverage": 714346,
+      "soft": 19820
+    },
+    {
+      "file": "exports/stairs/mill-start.webp",
+      "inset": 13,
+      "coverage": 71665,
+      "soft": 5848
+    },
+    {
+      "file": "exports/stairs/mill-thumb.webp",
+      "inset": 2,
+      "coverage": 8572,
+      "soft": 1812
+    },
+    {
+      "file": "prototypes/stairs/mill-finish.webp",
+      "inset": 48,
+      "coverage": 714346,
+      "soft": 19820
+    },
+    {
+      "file": "exports/stairs/mill-finish.webp",
+      "inset": 13,
+      "coverage": 71665,
+      "soft": 5848
+    },
+    {
+      "file": "prototypes/stairs/stepper-start.webp",
+      "inset": 90,
+      "coverage": 409080,
+      "soft": 24291
+    },
+    {
+      "file": "exports/stairs/stepper-start.webp",
+      "inset": 26,
+      "coverage": 42289,
+      "soft": 7176
+    },
+    {
+      "file": "exports/stairs/stepper-thumb.webp",
+      "inset": 7,
+      "coverage": 5456,
+      "soft": 2116
+    },
+    {
+      "file": "prototypes/stairs/stepper-finish.webp",
+      "inset": 90,
+      "coverage": 405753,
+      "soft": 25121
+    },
+    {
+      "file": "exports/stairs/stepper-finish.webp",
+      "inset": 26,
+      "coverage": 41984,
+      "soft": 7360
+    }
+  ]
+}

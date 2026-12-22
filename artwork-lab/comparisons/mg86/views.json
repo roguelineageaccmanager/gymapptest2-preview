@@ -1,0 +1,165 @@
+{
+  "id": "mg86",
+  "variants": [
+    "belt"
+  ],
+  "views": {
+    "full": {
+      "yaw": -115,
+      "elevation": 15
+    }
+  },
+  "frames": [
+    {
+      "variant": "belt",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mg86/belt-start.webp",
+      "master": "prototypes/mg86/belt-start.webp",
+      "px": 480,
+      "framing": [
+        -441.21383817610445,
+        -805.9736724308709,
+        2262.3993180194498
+      ],
+      "audit": {
+        "feet": [
+          [
+            -225,
+            0,
+            140
+          ],
+          [
+            225,
+            0,
+            140
+          ]
+        ],
+        "kneeFlex": [
+          18.215,
+          18.215
+        ],
+        "hands": [
+          [
+            -176,
+            537,
+            1340
+          ],
+          [
+            176,
+            537,
+            1340
+          ]
+        ],
+        "wristBend": [
+          9.927,
+          9.927
+        ],
+        "leverAngleDeg": -9.002,
+        "discCenters": [
+          [
+            -330,
+            624.726,
+            610.435
+          ],
+          [
+            330,
+            624.726,
+            610.435
+          ]
+        ],
+        "discDiameterMm": 450,
+        "beltPoint": [
+          0,
+          102.203,
+          1114.195
+        ],
+        "lowerHook": [
+          0,
+          24.215,
+          705.571
+        ],
+        "connectionMm": 416
+      },
+      "thumb": "exports/mg86/belt-thumb.webp"
+    },
+    {
+      "variant": "belt",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mg86/belt-finish.webp",
+      "master": "prototypes/mg86/belt-finish.webp",
+      "px": 480,
+      "framing": [
+        -441.21383817610445,
+        -805.9736724308709,
+        2262.3993180194498
+      ],
+      "audit": {
+        "feet": [
+          [
+            -225,
+            0,
+            140
+          ],
+          [
+            225,
+            0,
+            140
+          ]
+        ],
+        "kneeFlex": [
+          101.585,
+          101.585
+        ],
+        "hands": [
+          [
+            -176,
+            537,
+            1340
+          ],
+          [
+            176,
+            537,
+            1340
+          ]
+        ],
+        "wristBend": [
+          13.984,
+          13.984
+        ],
+        "leverAngleDeg": 9.352,
+        "discCenters": [
+          [
+            -330,
+            625.258,
+            436.272
+          ],
+          [
+            330,
+            625.258,
+            436.272
+          ]
+        ],
+        "discDiameterMm": 450,
+        "beltPoint": [
+          0,
+          -42.5,
+          747.899
+        ],
+        "lowerHook": [
+          0,
+          25.339,
+          337.468
+        ],
+        "connectionMm": 416
+      }
+    }
+  ],
+  "checks": {
+    "samples": 101,
+    "meshSamples": 5,
+    "connectionMm": 416,
+    "armMm": 1154
+  }
+}

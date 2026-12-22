@@ -1,0 +1,188 @@
+{
+  "id": "seatedcardio",
+  "variants": [
+    "xride",
+    "t4r"
+  ],
+  "views": {
+    "full": {
+      "yaw": 108,
+      "elevation": 14,
+      "pad": 1.074
+    }
+  },
+  "frames": [
+    {
+      "variant": "xride",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/seatedcardio/xride-start.webp",
+      "master": "prototypes/seatedcardio/xride-start.webp",
+      "px": 480,
+      "framing": [
+        477.728124307262,
+        -698.000520768655,
+        2065.2807812490278
+      ],
+      "audit": {
+        "machine": "OTHER-SEATED-ELLIPTICAL",
+        "pedals": [
+          [
+            -128,
+            580.7725300184477,
+            571.3639046936975
+          ],
+          [
+            128,
+            879.2274699815523,
+            490.63609530630254
+          ]
+        ]
+      },
+      "thumb": "exports/seatedcardio/xride-thumb.webp"
+    },
+    {
+      "variant": "xride",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/seatedcardio/xride-finish.webp",
+      "master": "prototypes/seatedcardio/xride-finish.webp",
+      "px": 480,
+      "framing": [
+        477.728124307262,
+        -698.000520768655,
+        2065.2807812490278
+      ],
+      "audit": {
+        "machine": "OTHER-SEATED-ELLIPTICAL",
+        "pedals": [
+          [
+            -128,
+            879.2274699815523,
+            490.63609530630254
+          ],
+          [
+            128,
+            580.7725300184477,
+            571.3639046936975
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "t4r",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/seatedcardio/t4r-start.webp",
+      "master": "prototypes/seatedcardio/t4r-start.webp",
+      "px": 480,
+      "framing": [
+        477.728124307262,
+        -698.000520768655,
+        2065.2807812490278
+      ],
+      "audit": {
+        "machine": "OTHER-SEATED-STEPPER",
+        "pedals": [
+          [
+            -121,
+            664,
+            396
+          ],
+          [
+            121,
+            856,
+            312
+          ]
+        ]
+      },
+      "thumb": "exports/seatedcardio/t4r-thumb.webp"
+    },
+    {
+      "variant": "t4r",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/seatedcardio/t4r-finish.webp",
+      "master": "prototypes/seatedcardio/t4r-finish.webp",
+      "px": 480,
+      "framing": [
+        477.728124307262,
+        -698.000520768655,
+        2065.2807812490278
+      ],
+      "audit": {
+        "machine": "OTHER-SEATED-STEPPER",
+        "pedals": [
+          [
+            -121,
+            856,
+            312
+          ],
+          [
+            121,
+            664,
+            396
+          ]
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 402,
+    "maxError": 9.092730124393711e-9,
+    "stats": {
+      "xride": {
+        "cushionOffsetMm": {
+          "seat": 0,
+          "back": -1.6289798755346467
+        },
+        "kneeDegrees": [
+          32.701,
+          110.559
+        ],
+        "ankleDegrees": [
+          77.801,
+          92.937
+        ],
+        "elbowDegrees": [
+          34.663,
+          120.416
+        ],
+        "wristDegrees": [
+          21,
+          21
+        ],
+        "jointTravelMm": [
+          0.007,
+          2.836
+        ]
+      },
+      "t4r": {
+        "cushionOffsetMm": {
+          "seat": -6.184771980866913,
+          "back": -0.9641890440916114
+        },
+        "kneeDegrees": [
+          36.62,
+          89.793
+        ],
+        "ankleDegrees": [
+          66.451,
+          92.942
+        ],
+        "elbowDegrees": [
+          23.924,
+          81.519
+        ],
+        "wristDegrees": [
+          0.526,
+          21
+        ],
+        "jointTravelMm": [
+          0.009,
+          5.941
+        ]
+      }
+    }
+  }
+}

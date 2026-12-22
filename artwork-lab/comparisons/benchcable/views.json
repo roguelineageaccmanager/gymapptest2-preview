@@ -1,0 +1,698 @@
+{
+  "id": "benchcable",
+  "variants": [
+    "internal-handle",
+    "internal-cuff",
+    "seated-handle",
+    "seated-softhandle",
+    "seated-cuff"
+  ],
+  "views": {
+    "full": {
+      "yaw": 152,
+      "elevation": 21,
+      "pad": 1.074
+    },
+    "detail": {
+      "yaw": 131,
+      "elevation": 17,
+      "groups": [
+        "body",
+        "arm",
+        "hand",
+        "band",
+        "link",
+        "lead",
+        "bar",
+        "shorts",
+        "leg"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "variant": "internal-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/benchcable/internal-handle-start.webp",
+      "master": "prototypes/benchcable/internal-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -337.5597079940036,
+        -671.3857626476226,
+        2793.2373701696542
+      ],
+      "audit": {
+        "outlets": [
+          765
+        ],
+        "eyes": [
+          [
+            651.0477184637859,
+            260.097065829053,
+            765.38292999582
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            484.4281057095805,
+            248.83301061064572,
+            765.5432598910756
+          ]
+        ],
+        "loadRise": [
+          130.93045721018478
+        ],
+        "cuff": null,
+        "supportHeight": 447
+      },
+      "thumb": "exports/benchcable/internal-handle-thumb.webp"
+    },
+    {
+      "variant": "internal-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/benchcable/internal-handle-finish.webp",
+      "master": "prototypes/benchcable/internal-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -337.5597079940036,
+        -671.3857626476226,
+        2793.2373701696542
+      ],
+      "audit": {
+        "outlets": [
+          765
+        ],
+        "eyes": [
+          [
+            118.04155647602627,
+            238.84184490329594,
+            765.4607233852785
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            -48.735428209570955,
+            230.2145297412494,
+            765.5432598910756
+          ]
+        ],
+        "loadRise": [
+          397.6016819066495
+        ],
+        "cuff": null,
+        "supportHeight": 447
+      }
+    },
+    {
+      "variant": "internal-handle",
+      "role": "detail",
+      "t": 0.53,
+      "asset": "exports/benchcable/internal-handle-detail.webp",
+      "master": "prototypes/benchcable/internal-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        238.6903090895592,
+        -828.6557547338099,
+        1162.817417211952
+      ],
+      "audit": {
+        "outlets": [
+          765
+        ],
+        "eyes": [
+          [
+            360.89942860383474,
+            354.88100093330183,
+            765.437574794457
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            194.7061828030914,
+            371.2759355435415,
+            765.5432598910756
+          ]
+        ],
+        "loadRise": [
+          277.22049830035195
+        ],
+        "cuff": null,
+        "supportHeight": 447
+      }
+    },
+    {
+      "variant": "internal-cuff",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/benchcable/internal-cuff-start.webp",
+      "master": "prototypes/benchcable/internal-cuff-start.webp",
+      "px": 480,
+      "framing": [
+        -337.5597079940036,
+        -671.3857626476226,
+        2793.2373701696542
+      ],
+      "audit": {
+        "outlets": [
+          765
+        ],
+        "eyes": [
+          [
+            444.8344755616619,
+            140.41451471970177,
+            765.4442626426335
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          242.34759156891045
+        ],
+        "cuff": [
+          407.49065552534046,
+          186.5302918967118,
+          765.5432598910756
+        ],
+        "supportHeight": 447
+      },
+      "thumb": "exports/benchcable/internal-cuff-thumb.webp"
+    },
+    {
+      "variant": "internal-cuff",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/benchcable/internal-cuff-finish.webp",
+      "master": "prototypes/benchcable/internal-cuff-finish.webp",
+      "px": 480,
+      "framing": [
+        -337.5597079940036,
+        -671.3857626476226,
+        2793.2373701696542
+      ],
+      "audit": {
+        "outlets": [
+          765
+        ],
+        "eyes": [
+          [
+            66.39663892219133,
+            222.0389291610863,
+            765.4955826321002
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          423.87426581249474
+        ],
+        "cuff": [
+          32.360624175039234,
+          173.43046254249586,
+          765.5432598910756
+        ],
+        "supportHeight": 447
+      }
+    },
+    {
+      "variant": "internal-cuff",
+      "role": "detail",
+      "t": 0.53,
+      "asset": "exports/benchcable/internal-cuff-detail.webp",
+      "master": "prototypes/benchcable/internal-cuff-detail.webp",
+      "px": 288,
+      "framing": [
+        238.6903090895592,
+        -828.6557547338099,
+        1162.817417211952
+      ],
+      "audit": {
+        "outlets": [
+          765
+        ],
+        "eyes": [
+          [
+            262.74203407422874,
+            278.03776160105696,
+            765.5050279321828
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          324.65460361191214
+        ],
+        "cuff": [
+          203.64439240251124,
+          272.68025405009655,
+          765.5432598910756
+        ],
+        "supportHeight": 447
+      }
+    },
+    {
+      "variant": "seated-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/benchcable/seated-handle-start.webp",
+      "master": "prototypes/benchcable/seated-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -337.5597079940036,
+        -671.3857626476226,
+        2793.2373701696542
+      ],
+      "audit": {
+        "outlets": [
+          236
+        ],
+        "eyes": [
+          [
+            57.01395750296473,
+            575.2195296090504,
+            669.2560720691246
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            208.8477258825977,
+            541.98,
+            730.3350410437972
+          ]
+        ],
+        "loadRise": [
+          524.2657357352407
+        ],
+        "cuff": null,
+        "supportHeight": 447,
+        "viewMirror": true
+      },
+      "thumb": "exports/benchcable/seated-handle-thumb.webp"
+    },
+    {
+      "variant": "seated-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/benchcable/seated-handle-finish.webp",
+      "master": "prototypes/benchcable/seated-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -337.5597079940036,
+        -671.3857626476226,
+        2793.2373701696542
+      ],
+      "audit": {
+        "outlets": [
+          236
+        ],
+        "eyes": [
+          [
+            646.6942674266786,
+            283.25594559862145,
+            1018.2405798991091
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            792.0194721349246,
+            237.24000000000012,
+            1086.447013812422
+          ]
+        ],
+        "loadRise": [
+          889.9862945840679
+        ],
+        "cuff": null,
+        "supportHeight": 447,
+        "viewMirror": true
+      }
+    },
+    {
+      "variant": "seated-handle",
+      "role": "detail",
+      "t": 0.53,
+      "asset": "exports/benchcable/seated-handle-detail.webp",
+      "master": "prototypes/benchcable/seated-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        238.6903090895592,
+        -828.6557547338099,
+        1162.817417211952
+      ],
+      "audit": {
+        "outlets": [
+          236
+        ],
+        "eyes": [
+          [
+            430.30693956031877,
+            421.8876485773911,
+            690.4329992919367
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            584.6877851122633,
+            380.4678,
+            738.8060358980114
+          ]
+        ],
+        "loadRise": [
+          716.3176286072951
+        ],
+        "cuff": null,
+        "supportHeight": 447,
+        "viewMirror": true
+      }
+    },
+    {
+      "variant": "seated-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/benchcable/seated-softhandle-start.webp",
+      "master": "prototypes/benchcable/seated-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -337.5597079940036,
+        -671.3857626476226,
+        2793.2373701696542
+      ],
+      "audit": {
+        "outlets": [
+          236
+        ],
+        "eyes": [
+          [
+            20.646587831196356,
+            583.1810935872661,
+            654.6263789015383
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            208.8477258825977,
+            541.98,
+            730.3350410437972
+          ]
+        ],
+        "loadRise": [
+          504.2660570492412
+        ],
+        "cuff": null,
+        "supportHeight": 447,
+        "viewMirror": true
+      },
+      "thumb": "exports/benchcable/seated-softhandle-thumb.webp"
+    },
+    {
+      "variant": "seated-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/benchcable/seated-softhandle-finish.webp",
+      "master": "prototypes/benchcable/seated-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -337.5597079940036,
+        -671.3857626476226,
+        2793.2373701696542
+      ],
+      "audit": {
+        "outlets": [
+          236
+        ],
+        "eyes": [
+          [
+            611.8858351612304,
+            294.27772897553666,
+            1001.9037095007109
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            792.0194721349246,
+            237.24,
+            1086.447013812422
+          ]
+        ],
+        "loadRise": [
+          869.9865594636965
+        ],
+        "cuff": null,
+        "supportHeight": 447,
+        "viewMirror": true
+      }
+    },
+    {
+      "variant": "seated-softhandle",
+      "role": "detail",
+      "t": 0.53,
+      "asset": "exports/benchcable/seated-softhandle-detail.webp",
+      "master": "prototypes/benchcable/seated-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        238.6903090895592,
+        -828.6557547338099,
+        1162.817417211952
+      ],
+      "audit": {
+        "outlets": [
+          236
+        ],
+        "eyes": [
+          [
+            393.3294915239249,
+            431.80857039233496,
+            678.8466432186253
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            584.6877851122633,
+            380.46779999999995,
+            738.8060358980114
+          ]
+        ],
+        "loadRise": [
+          696.3177660400731
+        ],
+        "cuff": null,
+        "supportHeight": 447,
+        "viewMirror": true
+      }
+    },
+    {
+      "variant": "seated-cuff",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/benchcable/seated-cuff-start.webp",
+      "master": "prototypes/benchcable/seated-cuff-start.webp",
+      "px": 480,
+      "framing": [
+        -337.5597079940036,
+        -671.3857626476226,
+        2793.2373701696542
+      ],
+      "audit": {
+        "outlets": [
+          236
+        ],
+        "eyes": [
+          [
+            161.23839685629036,
+            442.0279796444862,
+            762.9721520758073
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          604.8068717488604
+        ],
+        "cuff": [
+          218.23287872070242,
+          453.87,
+          774.4887136680017
+        ],
+        "supportHeight": 447,
+        "viewMirror": true
+      },
+      "thumb": "exports/benchcable/seated-cuff-thumb.webp"
+    },
+    {
+      "variant": "seated-cuff",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/benchcable/seated-cuff-finish.webp",
+      "master": "prototypes/benchcable/seated-cuff-finish.webp",
+      "px": 480,
+      "framing": [
+        -337.5597079940036,
+        -671.3857626476226,
+        2793.2373701696542
+      ],
+      "audit": {
+        "outlets": [
+          236
+        ],
+        "eyes": [
+          [
+            678.2624102218444,
+            230.4946866289267,
+            1068.1148777549504
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          921.6038506763134
+        ],
+        "cuff": [
+          705.5416120298428,
+          192.69000000000003,
+          1104.8284504169394
+        ],
+        "supportHeight": 447,
+        "viewMirror": true
+      }
+    },
+    {
+      "variant": "seated-cuff",
+      "role": "detail",
+      "t": 0.53,
+      "asset": "exports/benchcable/seated-cuff-detail.webp",
+      "master": "prototypes/benchcable/seated-cuff-detail.webp",
+      "px": 288,
+      "framing": [
+        238.6903090895592,
+        -828.6557547338099,
+        1162.817417211952
+      ],
+      "audit": {
+        "outlets": [
+          236
+        ],
+        "eyes": [
+          [
+            487.88752324474547,
+            332.79247776858546,
+            779.7817427559874
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          768.4635394930015
+        ],
+        "cuff": [
+          541.1250228831101,
+          315.4446,
+          799.4300345184114
+        ],
+        "supportHeight": 447,
+        "viewMirror": true
+      }
+    }
+  ],
+  "checks": {
+    "samples": 505,
+    "checks": [
+      {
+        "id": "internal-handle",
+        "samples": 101,
+        "travel": [
+          266.6712246964647
+        ],
+        "step": 0,
+        "error": 3.410605131648481e-13,
+        "margin": 125.9899094606545,
+        "flex": [
+          44.57838168916243,
+          90.11738384289228
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "seated-handle",
+        "samples": 101,
+        "travel": [
+          365.7205588488272
+        ],
+        "step": 5.13540613037241,
+        "error": 3.410605131648481e-13,
+        "margin": 337.0373664115704,
+        "flex": [
+          18.71623556983639,
+          44.57838168916243
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "seated-softhandle",
+        "samples": 101,
+        "travel": [
+          365.72050241445527
+        ],
+        "step": 5.13540613037241,
+        "error": 3.410605131648481e-13,
+        "margin": 336.9142658635367,
+        "flex": [
+          18.71623556983639,
+          44.57838168916243
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "internal-cuff",
+        "samples": 101,
+        "travel": [
+          181.5266742435843
+        ],
+        "step": 4.939560404369667,
+        "error": 1.2710574864626038e-13,
+        "clearance": 97.00452591786706,
+        "flex": [
+          81.4925129462626,
+          90.11738384289228
+        ],
+        "bend": 0.0000019090959104164224
+      },
+      {
+        "id": "seated-cuff",
+        "samples": 101,
+        "travel": [
+          316.796978927453
+        ],
+        "step": 8.863154938490261,
+        "error": 1.7053025658242404e-13,
+        "clearance": 304.84841064618604,
+        "flex": [
+          18.71623556983639,
+          24.902885792245264
+        ],
+        "bend": 0.0000014787793334710982
+      }
+    ]
+  }
+}

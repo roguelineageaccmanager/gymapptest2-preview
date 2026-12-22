@@ -1,0 +1,289 @@
+{
+  "id": "mg46",
+  "variants": [
+    "bilateral",
+    "single"
+  ],
+  "views": {
+    "full": {
+      "yaw": -116,
+      "elevation": 23
+    }
+  },
+  "frames": [
+    {
+      "variant": "bilateral",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mg46/bilateral-start.webp",
+      "master": "prototypes/mg46/bilateral-start.webp",
+      "px": 480,
+      "framing": [
+        -428.1907627160797,
+        -505.59171564797407,
+        1792.943932520565
+      ],
+      "audit": {
+        "hands": [
+          [
+            -128,
+            306.132,
+            923.785
+          ],
+          [
+            128,
+            306.132,
+            923.785
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "hip": [
+          0,
+          0,
+          622
+        ],
+        "kneeFlex": [
+          102.85,
+          102.85
+        ],
+        "ankleCenters": [
+          [
+            -110,
+            396.145,
+            252.651
+          ],
+          [
+            110,
+            396.145,
+            252.651
+          ]
+        ],
+        "heelLiftMm": [
+          17.954,
+          17.954
+        ],
+        "leverAngleDeg": -0.298,
+        "discDiameterMm": 400,
+        "padCenter": [
+          0,
+          322.393,
+          781.699
+        ]
+      },
+      "thumb": "exports/mg46/bilateral-thumb.webp"
+    },
+    {
+      "variant": "bilateral",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mg46/bilateral-finish.webp",
+      "master": "prototypes/mg46/bilateral-finish.webp",
+      "px": 480,
+      "framing": [
+        -428.1907627160797,
+        -505.59171564797407,
+        1792.943932520565
+      ],
+      "audit": {
+        "hands": [
+          [
+            -128,
+            261.143,
+            953.359
+          ],
+          [
+            128,
+            261.143,
+            953.359
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "hip": [
+          0,
+          0,
+          622
+        ],
+        "kneeFlex": [
+          101.781,
+          101.781
+        ],
+        "ankleCenters": [
+          [
+            -110,
+            440.716,
+            296.422
+          ],
+          [
+            110,
+            440.716,
+            296.422
+          ]
+        ],
+        "heelLiftMm": [
+          96.711,
+          96.711
+        ],
+        "leverAngleDeg": 3.887,
+        "discDiameterMm": 400,
+        "padCenter": [
+          0,
+          287.731,
+          812.838
+        ]
+      }
+    },
+    {
+      "variant": "single",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mg46/single-start.webp",
+      "master": "prototypes/mg46/single-start.webp",
+      "px": 480,
+      "framing": [
+        -428.1907627160797,
+        -505.59171564797407,
+        1792.943932520565
+      ],
+      "audit": {
+        "hands": [
+          [
+            -128,
+            306.132,
+            923.785
+          ],
+          [
+            128,
+            306.132,
+            923.785
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "hip": [
+          0,
+          0,
+          622
+        ],
+        "kneeFlex": [
+          97.505,
+          102.85
+        ],
+        "ankleCenters": [
+          [
+            -190,
+            417,
+            241
+          ],
+          [
+            110,
+            396.145,
+            252.651
+          ]
+        ],
+        "heelLiftMm": [
+          0,
+          17.954
+        ],
+        "leverAngleDeg": -0.298,
+        "discDiameterMm": 400,
+        "padCenter": [
+          0,
+          322.393,
+          781.699
+        ]
+      },
+      "thumb": "exports/mg46/single-thumb.webp"
+    },
+    {
+      "variant": "single",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mg46/single-finish.webp",
+      "master": "prototypes/mg46/single-finish.webp",
+      "px": 480,
+      "framing": [
+        -428.1907627160797,
+        -505.59171564797407,
+        1792.943932520565
+      ],
+      "audit": {
+        "hands": [
+          [
+            -128,
+            261.143,
+            953.359
+          ],
+          [
+            128,
+            261.143,
+            953.359
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "hip": [
+          0,
+          0,
+          622
+        ],
+        "kneeFlex": [
+          97.505,
+          101.781
+        ],
+        "ankleCenters": [
+          [
+            -190,
+            417,
+            241
+          ],
+          [
+            110,
+            440.716,
+            296.422
+          ]
+        ],
+        "heelLiftMm": [
+          0,
+          96.711
+        ],
+        "leverAngleDeg": 3.887,
+        "discDiameterMm": 400,
+        "padCenter": [
+          0,
+          287.731,
+          812.838
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 202,
+    "meshSamples": 10,
+    "variants": {
+      "bilateral": {
+        "ankleAngleDeg": [
+          90.67,
+          120.74
+        ],
+        "heelLiftMm": 96.711
+      },
+      "single": {
+        "ankleAngleDeg": [
+          90.67,
+          120.74
+        ],
+        "heelLiftMm": 96.711
+      }
+    }
+  }
+}

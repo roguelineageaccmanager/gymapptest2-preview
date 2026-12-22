@@ -1,0 +1,9 @@
+[
+  {"id":"leg press","variant":"feetStandard"},
+  {"id":"leg press","position":"feetStandard","variant":"feetStandard"},
+  {"id":"leg press","position":"feetNarrow","variant":"feetNarrow"},
+  {"id":"leg press","position":"feetWide","variant":"feetWide"},
+  {"id":"leg press","position":"feetHigh","variant":"feetHigh"},
+  {"id":"leg press","position":"feetLow","variant":"feetLow"},
+  {"id":"single leg press","variant":"single"}
+]

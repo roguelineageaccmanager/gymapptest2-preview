@@ -1,0 +1,1231 @@
+{
+  "family": "press",
+  "records": [
+    {
+      "id": "barbell bench press",
+      "variant": "barbell-bench-press",
+      "base": "exports/library/press/barbell-bench-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -717.9821885300736,
+        2098.820350756962
+      ],
+      "maxBend": 25.000000000000036,
+      "files": [
+        {
+          "asset": "exports/library/press/barbell-bench-press-start.webp",
+          "px": 480,
+          "sha256": "a3f8c727832287078d9c91db6a67bd37037804ed875be897a9f9c55c08fc39a3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/barbell-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "1ee0ddd830b8367037ce3fd95ef0948c423b01ef615a37b5f01a1486bdf5482d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/barbell-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "c2485699b7691fb2a7618d69f392d417e9d7d3bae2df1994a28aedb94fa0c07d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "wide grip barbell bench press",
+      "variant": "wide-grip-barbell-bench-press",
+      "base": "exports/library/press/wide-grip-barbell-bench-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -717.9821885300736,
+        2098.820350756962
+      ],
+      "maxBend": 19.421259040974782,
+      "files": [
+        {
+          "asset": "exports/library/press/wide-grip-barbell-bench-press-start.webp",
+          "px": 480,
+          "sha256": "0fb5f7defe25ba4689aa755071e57a44f76e09caf41883a594c5fc9b7ae13121",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/wide-grip-barbell-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "86979efd3ff9318d5f061da86a94ac96ab7557e622f1427f4ff2013072be984b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/wide-grip-barbell-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "577d3063fd85abbc3efe6ed054f091d025ebf67c53b625ca17314a0d80070538",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "close grip bench press",
+      "variant": "close-grip-bench-press",
+      "base": "exports/library/press/close-grip-bench-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -717.9821885300736,
+        2098.820350756962
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/close-grip-bench-press-start.webp",
+          "px": 480,
+          "sha256": "984f6d7bf31cce3ed23e2d192008ae521f114af98a0d1cdd96c160da33e2356c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/close-grip-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "d9e62d9aeb5217f845d6916d3618861c7d30d658a4ececfb50520172cc5994b1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/close-grip-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "9e349298d0b3c35939eb307a60ef937a9674d3d5aead986ba1b567dba5600f5a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse triceps bench press",
+      "variant": "reverse-triceps-bench-press",
+      "base": "exports/library/press/reverse-triceps-bench-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -717.9821885300736,
+        2098.820350756962
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/reverse-triceps-bench-press-start.webp",
+          "px": 480,
+          "sha256": "46c76f5a90fa2876d7b2e746a3cececf260e38eaeca38caba2b61a93697fcd8c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/reverse-triceps-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "5a8dfccc9859e65fe27730feb6e1513714688bdd7ef62a03e80d59cb4a45fc54",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/reverse-triceps-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "6ce91604eec4c377ca5994d0b56138c584f1113f4c0f483e4ac5855d9302e84e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell floor press",
+      "variant": "barbell-floor-press",
+      "base": "exports/library/press/barbell-floor-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -454.91226226936055,
+        2095.816897662485
+      ],
+      "maxBend": 25.000000000000036,
+      "files": [
+        {
+          "asset": "exports/library/press/barbell-floor-press-start.webp",
+          "px": 480,
+          "sha256": "8116b6477af38927090c4d926fc0f8b14083a58ee84a2a7f81dd1dde981cbc64",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/barbell-floor-press-finish.webp",
+          "px": 480,
+          "sha256": "2bf498b5e24e47e90292e7dee427aaadc19bf61743c58872399176838ca184f2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/barbell-floor-press-thumb.webp",
+          "px": 160,
+          "sha256": "2a70c15563148b07fbeb3c2234347d906de0ae2b5b59c2a29d291c781ea2c811",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "floor press with chains",
+      "variant": "floor-press-with-chains",
+      "base": "exports/library/press/floor-press-with-chains",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -456.30175477760645,
+        2095.816897662485
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/floor-press-with-chains-start.webp",
+          "px": 480,
+          "sha256": "5fa076aea36afa2f37a857dd3cad76804695b64ae0bfa63d197c5c3bbb648668",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/floor-press-with-chains-finish.webp",
+          "px": 480,
+          "sha256": "2bc37b1b15f33569f3c0f69392cbf3f735f4839d0422767f208fb59423a16a99",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/floor-press-with-chains-thumb.webp",
+          "px": 160,
+          "sha256": "83f717fb38c0d2ab1e3e6418481d4883c1cb7791fd5b2f30d1c59495ae377722",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bench press with chains",
+      "variant": "bench-press-with-chains",
+      "base": "exports/library/press/bench-press-with-chains",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -717.9821885300736,
+        2098.820350756962
+      ],
+      "maxBend": 25.00000000000005,
+      "files": [
+        {
+          "asset": "exports/library/press/bench-press-with-chains-start.webp",
+          "px": 480,
+          "sha256": "2504864bcbac23fe968a7fb50978cc9b24a3e23160203ffd9210ecadea640868",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/bench-press-with-chains-finish.webp",
+          "px": 480,
+          "sha256": "f0fd5d9473d1055e6141e744a36dfbbcddfa793b14bf165523550b9eae0c6c6b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/bench-press-with-chains-thumb.webp",
+          "px": 160,
+          "sha256": "436861319a08ebd9f312e35556e3275419a49c1f9c93a7d324f209abef5a0ca7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bench press with bands",
+      "variant": "bench-press-with-bands",
+      "base": "exports/library/press/bench-press-with-bands",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -717.9821885300736,
+        2098.820350756962
+      ],
+      "maxBend": 25.00000000000005,
+      "files": [
+        {
+          "asset": "exports/library/press/bench-press-with-bands-start.webp",
+          "px": 480,
+          "sha256": "ff5fbbb513aecd0c3f35ca855723436c28fc3002a3e8d17c1d30fcef271b1b1b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/bench-press-with-bands-finish.webp",
+          "px": 480,
+          "sha256": "02a871ac4aa9bc351e635ee987ccc203b3c6def74d0d2ec7f19627070b83d773",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/bench-press-with-bands-thumb.webp",
+          "px": 160,
+          "sha256": "f473217345aef8ba8f1f649547686b1480efd9212e234112d38a52addf548c15",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse band bench press",
+      "variant": "reverse-band-bench-press",
+      "base": "exports/library/press/reverse-band-bench-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -827.888489373507,
+        2337.3170235872126
+      ],
+      "maxBend": 25.000000000000004,
+      "files": [
+        {
+          "asset": "exports/library/press/reverse-band-bench-press-start.webp",
+          "px": 480,
+          "sha256": "f68fb416345cbd602eac08ad69e3b5751da812a3305245100ea82a6789631311",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/reverse-band-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "f585e183166d3476c941eda8bd97f950b49ce0382c748662fc0b3d14b106a29a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/reverse-band-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "e53636326d719ab51a6183f23bd6cb05802141ceb10ab52fc2987ed114def46c",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "feet off barbell bench press",
+      "variant": "feet-off-barbell-bench-press",
+      "base": "exports/library/press/feet-off-barbell-bench-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -771.8463801917322,
+        2095.816897662485
+      ],
+      "maxBend": 25.000000000000004,
+      "files": [
+        {
+          "asset": "exports/library/press/feet-off-barbell-bench-press-start.webp",
+          "px": 480,
+          "sha256": "4e7295f895fafe403b06f0b1ae2a417d3b0a6565149b7da77e54aea9f09fc9bd",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/feet-off-barbell-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "4635130942a293c6847f12ea98f533a469a434d8f657adafb9aebe8f61c64f95",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/feet-off-barbell-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "684f74cc9c4bd551b719160b6025a3abe75a898d8438f93d06c6a01c8288db3e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell guillotine bench press",
+      "variant": "barbell-guillotine-bench-press",
+      "base": "exports/library/press/barbell-guillotine-bench-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -284.03672562899783,
+        -717.9821885300736,
+        2098.820350756962
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/barbell-guillotine-bench-press-start.webp",
+          "px": 480,
+          "sha256": "8e42761740eab8ec7ed0efc5ece9900679fd40b14003dbb7845007e9fc5a3a23",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/barbell-guillotine-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "a769342fbc814b7c344b0ed1183cc1cd92f73c26a48d58846b6213433f7dc206",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/barbell-guillotine-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "0d5f0380145af2340abcabc183970f47c0d0af0988533f52603c2278371a2215",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "neck press",
+      "variant": "neck-press",
+      "base": "exports/library/press/neck-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -284.03672562899783,
+        -717.9821885300736,
+        2098.820350756962
+      ],
+      "maxBend": 25.000000000000036,
+      "files": [
+        {
+          "asset": "exports/library/press/neck-press-start.webp",
+          "px": 480,
+          "sha256": "310567f5f152f08896b89b7dcfc389c4f8e4ec9011e3bf8559e93a8e258ac657",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/neck-press-finish.webp",
+          "px": 480,
+          "sha256": "50d814be80e2610fcb54098cf263e0b26b535cb9f52dea45b9a259b2ac601531",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/neck-press-thumb.webp",
+          "px": 160,
+          "sha256": "0f31094f02307e2e0732f46f930f4757f7e4042aaa6e0815c5cc17efa3aa97d5",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hover pause barbell bench press",
+      "variant": "hover-pause-barbell-bench-press",
+      "base": "exports/library/press/hover-pause-barbell-bench-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -717.9821885300736,
+        2098.820350756962
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/hover-pause-barbell-bench-press-start.webp",
+          "px": 480,
+          "sha256": "33a7449b6e1b9977d8132d703222055182c6f22b35c450cb5c60fe298bd65227",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/hover-pause-barbell-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "12c1f64bafa3d1518d4d0353787829b7f8cddeb14be5e4b55985b7c399826e34",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/hover-pause-barbell-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "9b4421c6ca5556d5094c9dfbf4fed952fe41cfcafdc7197f26969baa9a2779ed",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "board press",
+      "variant": "board-press",
+      "base": "exports/library/press/board-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -717.9821885300736,
+        2098.820350756962
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/board-press-start.webp",
+          "px": 480,
+          "sha256": "7ca67cfb9c5617c374237103ed88d77c13e33ffed9a651d5421f0a2108d78d57",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/board-press-finish.webp",
+          "px": 480,
+          "sha256": "5e6b194d6c58b726c8d09f6609e3e608d791ef08e14358fe7e4c12da20d46270",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/board-press-thumb.webp",
+          "px": 160,
+          "sha256": "780a7f082d0c93660c9499edfe02e47154983d86571e7f98858e0d0576c5b42d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bench press powerlifting",
+      "variant": "bench-press-powerlifting",
+      "base": "exports/library/press/bench-press-powerlifting",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -249.06205418960633,
+        -740.5132565325091,
+        2095.816897662485
+      ],
+      "maxBend": 23.73184081764461,
+      "files": [
+        {
+          "asset": "exports/library/press/bench-press-powerlifting-start.webp",
+          "px": 480,
+          "sha256": "ef937b74a10b09bdcfe1a5b568351602a64f286be1d2cf850cdabfffffcd79f6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/bench-press-powerlifting-finish.webp",
+          "px": 480,
+          "sha256": "3e14b08bfc79d29963551b36c51b16d5fc64f52ab6356539d280b5eb6dfa0947",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/bench-press-powerlifting-thumb.webp",
+          "px": 160,
+          "sha256": "e0eba5874ef59e2d716af362b87d3c4e9599ef4af1e405affee13c734d61e339",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "incline barbell press",
+      "variant": "incline-barbell-press",
+      "base": "exports/library/press/incline-barbell-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -208.78727519028058,
+        -831.2926427377583,
+        2317.3701509811895
+      ],
+      "maxBend": 24.99999999999999,
+      "files": [
+        {
+          "asset": "exports/library/press/incline-barbell-press-start.webp",
+          "px": 480,
+          "sha256": "95473117f58524aaaea18cfb02198d3367ee78c11a8283ce5a8cf39af7940f4b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/incline-barbell-press-finish.webp",
+          "px": 480,
+          "sha256": "d5cbc27c211b4bae46130dab704e60436a6350733ed025451daad7e86e403b34",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/incline-barbell-press-thumb.webp",
+          "px": 160,
+          "sha256": "7eff286fc5cf9b783aa53eda1f1d402171c45b05ed5a04f9ac720c35e09c15af",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "decline barbell bench press",
+      "variant": "decline-barbell-bench-press",
+      "base": "exports/library/press/decline-barbell-bench-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -265.16140581968006,
+        -808.5718339721103,
+        2108.2815709369343
+      ],
+      "maxBend": 25.00000000000005,
+      "files": [
+        {
+          "asset": "exports/library/press/decline-barbell-bench-press-start.webp",
+          "px": 480,
+          "sha256": "4356adfa838e789edb333c07997944f10189c2cf03be455c4c04965e8b0c099b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/decline-barbell-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "788ef540722906cb3cd3973651cb51bd9e803e085496ff1e977085e873456a82",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/decline-barbell-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "1fae491224f08323ecf7797c2b64fc0c8fda6f5743cb5a3ced5ba6c9a55859e6",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "wide grip decline barbell bench press",
+      "variant": "wide-grip-decline-barbell-bench-press",
+      "base": "exports/library/press/wide-grip-decline-barbell-bench-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -265.16140581968006,
+        -808.5718339721103,
+        2108.2815709369343
+      ],
+      "maxBend": 22.019999378103957,
+      "files": [
+        {
+          "asset": "exports/library/press/wide-grip-decline-barbell-bench-press-start.webp",
+          "px": 480,
+          "sha256": "d6979b155fa0e47c3cf9be65927777fc988ce396acd6cb56088b4b8a702169c4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/wide-grip-decline-barbell-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "7289153ae48c33d0220e244adc751b0ef780ec85318369ab8e9506376a15449e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/wide-grip-decline-barbell-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "a70fe72cabe62dff7b40f15db79107702c7644600027e77cc5c2af3c4bbf7277",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "close grip ez bar press",
+      "variant": "close-grip-ez-bar-press",
+      "base": "exports/library/press/close-grip-ez-bar-press",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -139.55708101753868,
+        -619.9901769172429,
+        1886.1776855571195
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/close-grip-ez-bar-press-start.webp",
+          "px": 480,
+          "sha256": "ad0a4325fbfc2ad8ee4b362f67baf59965726044dfe608742055d87bbdf60773",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/close-grip-ez-bar-press-finish.webp",
+          "px": 480,
+          "sha256": "54f7fb6b87bd82f1bf6a9cfd311472a033a95490c6e8b40df152fbef5c695af3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/close-grip-ez-bar-press-thumb.webp",
+          "px": 160,
+          "sha256": "c742b19841b57851f389fcb35e9dffc620a3e719f35cf980462d51d86fe6c27a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "flat dumbbell bench press",
+      "variant": "flat-dumbbell-bench-press",
+      "base": "exports/library/press/flat-dumbbell-bench-press",
+      "view": {
+        "yaw": 129,
+        "elevation": 21
+      },
+      "framing": [
+        -158.5674513746808,
+        -612.4042282574547,
+        1762.6438221404233
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/flat-dumbbell-bench-press-start.webp",
+          "px": 480,
+          "sha256": "ca6978c33314879ddb9142cb196bc943c769729cdf4e8a12415298a724abe329",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/flat-dumbbell-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "fcb771b1f6dc7d6893d518732fbbf1001f6b03e82c6d7d0eb41eac62bf3c1f09",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/flat-dumbbell-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "2258a13bef89a64329c8ab91f9996c08ccad8f5666c7a3c21a3dd2461e15dd1f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell bench press with neutral grip",
+      "variant": "dumbbell-bench-press-with-neutral-grip",
+      "base": "exports/library/press/dumbbell-bench-press-with-neutral-grip",
+      "view": {
+        "yaw": 129,
+        "elevation": 21
+      },
+      "framing": [
+        -158.5674513746808,
+        -603.0050777346606,
+        1742.24766550596
+      ],
+      "maxBend": 25.00000000000005,
+      "files": [
+        {
+          "asset": "exports/library/press/dumbbell-bench-press-with-neutral-grip-start.webp",
+          "px": 480,
+          "sha256": "fdbde8b395ea0884f43cd97331e3a82b58578f3b00a48bb647a4392f9fcb4e3b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/dumbbell-bench-press-with-neutral-grip-finish.webp",
+          "px": 480,
+          "sha256": "cb7560b6f1bf7f15709f5849347de0fd6594e7af3e4521c0206bdab62b6a5f4f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/dumbbell-bench-press-with-neutral-grip-thumb.webp",
+          "px": 160,
+          "sha256": "0d61ddee2f98e3a688be07335cdbe4fcf3a1b158f366ef727841c3384e2b3005",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "close grip dumbbell press",
+      "variant": "close-grip-dumbbell-press",
+      "base": "exports/library/press/close-grip-dumbbell-press",
+      "view": {
+        "yaw": 129,
+        "elevation": 21
+      },
+      "framing": [
+        -158.5674513746808,
+        -594.6768438799422,
+        1724.175398041221
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/close-grip-dumbbell-press-start.webp",
+          "px": 480,
+          "sha256": "8b76a78ed42ff243b16d17d88b398290f49731dd2fa42d6dc3d17e4d47a509c7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/close-grip-dumbbell-press-finish.webp",
+          "px": 480,
+          "sha256": "4b2e3b03a7890a30511ece15cd021594fa1d1d71985da41b211353c1e21b9eb8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/close-grip-dumbbell-press-thumb.webp",
+          "px": 160,
+          "sha256": "7f2453eac258fde598578cf8b74f18a6ffe8392c5e9522ba15a5ef2d46274227",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm dumbbell bench press",
+      "variant": "one-arm-dumbbell-bench-press",
+      "base": "exports/library/press/one-arm-dumbbell-bench-press",
+      "view": {
+        "yaw": 129,
+        "elevation": 21
+      },
+      "framing": [
+        -158.5674513746808,
+        -563.3874882294194,
+        1656.2774962795866
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/one-arm-dumbbell-bench-press-start.webp",
+          "px": 480,
+          "sha256": "317ce782c3687e3b9d58fd6472fb805bfafb8df44963ce0504dd11e25547b25b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/one-arm-dumbbell-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "bd77ccb07379b7f8f5cd761f8f444e8e5ff5439b38e83136ebf4ff700ae710a1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/one-arm-dumbbell-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "b714f8077d075daaec5a3be4a57f2af953344cfe0aac04c9dccb91b71275ad39",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell floor press",
+      "variant": "dumbbell-floor-press",
+      "base": "exports/library/press/dumbbell-floor-press",
+      "view": {
+        "yaw": 129,
+        "elevation": 21
+      },
+      "framing": [
+        19.64639172855931,
+        -375.28261306747544,
+        1723.1549870455644
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/dumbbell-floor-press-start.webp",
+          "px": 480,
+          "sha256": "65f3ec5979d6b7eef395867f0dbad07d3476d78b24dd5db38c22b37c71458eae",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/dumbbell-floor-press-finish.webp",
+          "px": 480,
+          "sha256": "4da539b8d9525d920379ab4b3abf0a81f12c01d032c264d7d83a67af9ffb16b8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/dumbbell-floor-press-thumb.webp",
+          "px": 160,
+          "sha256": "2b590ac06923e3d878171fe0864b8f0a6d957d990e2665422bee6a4c269bffb2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "incline dumbbell press",
+      "variant": "incline-dumbbell-press",
+      "base": "exports/library/press/incline-dumbbell-press",
+      "view": {
+        "yaw": 129,
+        "elevation": 21
+      },
+      "framing": [
+        -89.03674100138642,
+        -726.4243384227656,
+        2010.0674611991476
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/incline-dumbbell-press-start.webp",
+          "px": 480,
+          "sha256": "a9ff655258e342d09825829c5d8ed2200c927dafdd66e136fd0132d90ddcd849",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/incline-dumbbell-press-finish.webp",
+          "px": 480,
+          "sha256": "996806082527cae0f8b09011cef9472ee93e7d5f04f2944ff5f5c2e0fe978b6d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/incline-dumbbell-press-thumb.webp",
+          "px": 160,
+          "sha256": "4a68406c679677aefb8047f35c631694b19f9275acf94a26f94d9cb5f83ce449",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "neutral grip incline dumbbell bench press",
+      "variant": "neutral-grip-incline-dumbbell-bench-press",
+      "base": "exports/library/press/neutral-grip-incline-dumbbell-bench-press",
+      "view": {
+        "yaw": 129,
+        "elevation": 21
+      },
+      "framing": [
+        -89.03674100138642,
+        -717.0251878999713,
+        1989.671304564684
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/neutral-grip-incline-dumbbell-bench-press-start.webp",
+          "px": 480,
+          "sha256": "ad4cf9f5d979ef2aca388a38b44427635ecd73343d320f254480481fb4a53eb4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/neutral-grip-incline-dumbbell-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "ecdae1822c89bd0e2715d2e28d5ef93eaeeae22d11800b93e4bb89f328cfbda4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/neutral-grip-incline-dumbbell-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "f3b62e37f2b1950a8040c11c10319b1ccb7dc272e8e80615f7196408425c4d85",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "decline dumbbell press",
+      "variant": "decline-dumbbell-press",
+      "base": "exports/library/press/decline-dumbbell-press",
+      "view": {
+        "yaw": 129,
+        "elevation": 21
+      },
+      "framing": [
+        -136.35719129688334,
+        -691.2637139405947,
+        1807.9271143365047
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/press/decline-dumbbell-press-start.webp",
+          "px": 480,
+          "sha256": "051193f36a0b49df67ab736ff2ffac796977ad0552d1273dd45fc6188f07755f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/decline-dumbbell-press-finish.webp",
+          "px": 480,
+          "sha256": "698229811ebc5617fdcd32a37e93b16683c1d6cbf223f4937a1600a578a86448",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/decline-dumbbell-press-thumb.webp",
+          "px": 160,
+          "sha256": "9cb84195c3d21e63b3e3ec7ce57796cc0e1b68abccd5662ab95860c710f5d210",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell fly",
+      "variant": "dumbbell-fly",
+      "base": "exports/library/press/dumbbell-fly",
+      "view": {
+        "yaw": 162,
+        "elevation": 31
+      },
+      "framing": [
+        -163.1660139971856,
+        -563.9475332996263,
+        1962.6836517538936
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/press/dumbbell-fly-start.webp",
+          "px": 480,
+          "sha256": "1ca7ec5d7e754adbd536ebbefd5f93137f7844138a7fb4b02341f40811320e5a",
+          "border": 21
+        },
+        {
+          "asset": "exports/library/press/dumbbell-fly-finish.webp",
+          "px": 480,
+          "sha256": "7469195cb94b904d93cd1ec80717d45937928c001fc544211621be62f784f3bc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/dumbbell-fly-thumb.webp",
+          "px": 160,
+          "sha256": "63360a1581719d392ff382af64e18cffbbc5ab35c95791b04f7e98d47cfb483d",
+          "border": 5
+        }
+      ]
+    },
+    {
+      "id": "one arm flat bench dumbbell flye",
+      "variant": "one-arm-flat-bench-dumbbell-flye",
+      "base": "exports/library/press/one-arm-flat-bench-dumbbell-flye",
+      "view": {
+        "yaw": 162,
+        "elevation": 31
+      },
+      "framing": [
+        -310.8593782476657,
+        -541.4054679809468,
+        1857.9883089953555
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/press/one-arm-flat-bench-dumbbell-flye-start.webp",
+          "px": 480,
+          "sha256": "42ffb6a479ff058ab58c6a607928ba13d756a6fb205171e6a14c8009cb43b7a1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/one-arm-flat-bench-dumbbell-flye-finish.webp",
+          "px": 480,
+          "sha256": "9d693939c6679398ea1abe85135027a5348d421fcd9510ab8b1192bbdce561ef",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/one-arm-flat-bench-dumbbell-flye-thumb.webp",
+          "px": 160,
+          "sha256": "fa49492a21e71bbd82af8f99d633eca8bd24a5eab4a8b45283e5e8acd6cf4420",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "incline dumbbell fly",
+      "variant": "incline-dumbbell-fly",
+      "base": "exports/library/press/incline-dumbbell-fly",
+      "view": {
+        "yaw": 162,
+        "elevation": 31
+      },
+      "framing": [
+        -140.47857997645434,
+        -658.2552492932277,
+        2111.552334443005
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/press/incline-dumbbell-fly-start.webp",
+          "px": 480,
+          "sha256": "7aada18501ce876a0e8b884ac9bb25fbc6089ceea210a08b636417404659b8ff",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/incline-dumbbell-fly-finish.webp",
+          "px": 480,
+          "sha256": "c9ea23808805664805ac4afc4a8f6d17a45b97901927b984610dbf969b24d0d6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/incline-dumbbell-fly-thumb.webp",
+          "px": 160,
+          "sha256": "80575c9009698acc0b4905c12351b20580a202558bb544212891db54e0def9e0",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "incline dumbbell flyes",
+      "variant": "incline-dumbbell-flyes",
+      "base": "exports/library/press/incline-dumbbell-flyes",
+      "view": {
+        "yaw": 162,
+        "elevation": 31
+      },
+      "framing": [
+        -113.56709177869135,
+        -685.5681176377616,
+        2170.8212587506437
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/press/incline-dumbbell-flyes-start.webp",
+          "px": 480,
+          "sha256": "e6bc7bf4a64afd7ee690072b972e8564ba8197751df8de18324631ab6a2d1f81",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/incline-dumbbell-flyes-finish.webp",
+          "px": 480,
+          "sha256": "7a64eca473703b2b708c863b5ddb717338404f29a0294f4fbbe53547d8b72fba",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/incline-dumbbell-flyes-thumb.webp",
+          "px": 160,
+          "sha256": "d0279fb9249222ec2fdec5df3c58b4235628629428f7836227649087f87f9e00",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "incline dumbbell flyes with a twist",
+      "variant": "incline-dumbbell-flyes-with-a-twist",
+      "base": "exports/library/press/incline-dumbbell-flyes-with-a-twist",
+      "view": {
+        "yaw": 162,
+        "elevation": 31
+      },
+      "framing": [
+        -126.82317871277758,
+        -658.2552492932277,
+        2111.552334443005
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/press/incline-dumbbell-flyes-with-a-twist-start.webp",
+          "px": 480,
+          "sha256": "279f9f0f13f52c42afdfc0f1891d5c1e0560180d8f168b930ed09743c9f19f84",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/incline-dumbbell-flyes-with-a-twist-finish.webp",
+          "px": 480,
+          "sha256": "f5749a7ed42b5b683e5ac689a42f676f2fc87ba76eaa8cfde5eef64dd4a3add1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/incline-dumbbell-flyes-with-a-twist-thumb.webp",
+          "px": 160,
+          "sha256": "ba10df82452688998bff1db118b104628c7ba3974934d2031048be9c9db4ca4a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "decline dumbbell fly",
+      "variant": "decline-dumbbell-fly",
+      "base": "exports/library/press/decline-dumbbell-fly",
+      "view": {
+        "yaw": 162,
+        "elevation": 31
+      },
+      "framing": [
+        -156.60601872718428,
+        -640.2921602363276,
+        1962.6836517538936
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/press/decline-dumbbell-fly-start.webp",
+          "px": 480,
+          "sha256": "7dc51e52f2ae4a80b661b42a5faf45381ecc6649300090e00b1b3b863f720ecf",
+          "border": 19
+        },
+        {
+          "asset": "exports/library/press/decline-dumbbell-fly-finish.webp",
+          "px": 480,
+          "sha256": "f11c6e1304e9d742dbe86ae9f911ad2f9a60a2a0759d79fd3ecac3efb71a5926",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/decline-dumbbell-fly-thumb.webp",
+          "px": 160,
+          "sha256": "31cb26b2ba5522875bba221ac4eea5a91b3212291fd03a655344b58d847a9df9",
+          "border": 4
+        }
+      ]
+    },
+    {
+      "id": "dumbbell incline shoulder raise",
+      "variant": "dumbbell-incline-shoulder-raise",
+      "base": "exports/library/press/dumbbell-incline-shoulder-raise",
+      "view": {
+        "yaw": 129,
+        "elevation": 21
+      },
+      "framing": [
+        -89.03674100138642,
+        -756.298912070676,
+        2074.8952860151135
+      ],
+      "maxBend": 13.307915412196097,
+      "files": [
+        {
+          "asset": "exports/library/press/dumbbell-incline-shoulder-raise-start.webp",
+          "px": 480,
+          "sha256": "b63b589b2453a01a766dbed7613525c2820b419cc5b92365a36b29aa1b9c6110",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/dumbbell-incline-shoulder-raise-finish.webp",
+          "px": 480,
+          "sha256": "deb3c931445c391cffcc07dee5149d1c5645e278e93b401e499e0b3d098adbd6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/dumbbell-incline-shoulder-raise-thumb.webp",
+          "px": 160,
+          "sha256": "96072bd18b307111f37b560163dc2bd441e4e40d5963c41b2fd680bbdff485df",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell incline shoulder raise",
+      "variant": "barbell-incline-shoulder-raise",
+      "base": "exports/library/press/barbell-incline-shoulder-raise",
+      "view": {
+        "yaw": 148,
+        "elevation": 24
+      },
+      "framing": [
+        -228.17365491357026,
+        -860.5260973823215,
+        2380.8067475598914
+      ],
+      "maxBend": 2.59455383086841,
+      "files": [
+        {
+          "asset": "exports/library/press/barbell-incline-shoulder-raise-start.webp",
+          "px": 480,
+          "sha256": "32b78290c6022163935811393478174f98a5d546ef4ee92c0daacd868e805bba",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/barbell-incline-shoulder-raise-finish.webp",
+          "px": 480,
+          "sha256": "77729697b28605c615a9920087da647d10e802f94644f53290340cc81e6e7e12",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/press/barbell-incline-shoulder-raise-thumb.webp",
+          "px": 160,
+          "sha256": "24ebd2dcd1420582641d47aa906f44cd9aa28521190a579cc6b5cca10b62ccaa",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,951 @@
+{
+  "family": "curls",
+  "records": [
+    {
+      "id": "dumbbell bicep curl",
+      "variant": "dumbbell-bicep-curl",
+      "base": "exports/library/curls/dumbbell-bicep-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        84.02381223000654,
+        -854.363644483056,
+        1983.6858760750738
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/dumbbell-bicep-curl-start.webp",
+          "px": 480,
+          "sha256": "0d21dde24a8f9eb5a00fde64118b2408b9a242948aab2d111f71ae2240e5495c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/dumbbell-bicep-curl-finish.webp",
+          "px": 480,
+          "sha256": "78f676266bf140bd88cb57595cdc8ff36264eafe46358b5864d7523fda6cd3f5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/dumbbell-bicep-curl-thumb.webp",
+          "px": 160,
+          "sha256": "df275a5c8ed5e072def7cb8e2281f00f06c8ea401d3e31398cac119487e03fe7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell curl",
+      "variant": "dumbbell-curl",
+      "base": "exports/library/curls/dumbbell-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        94.77655107292304,
+        -854.363644483056,
+        1983.6858760750738
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/dumbbell-curl-start.webp",
+          "px": 480,
+          "sha256": "9d5f2a89a7a2f677b638389a75702b84117c4958c171a073adacb342ee728c9f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/dumbbell-curl-finish.webp",
+          "px": 480,
+          "sha256": "88e6d85e6334525963a5aa9a5f26fea9a8cfe927dd854e8748b3c31da65909a2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/dumbbell-curl-thumb.webp",
+          "px": 160,
+          "sha256": "a8b4252489696ae26adb1de8ee8d0a686701a664e0e175b3c648a38bd92a929d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "supinating dumbbell curl",
+      "variant": "supinating-dumbbell-curl",
+      "base": "exports/library/curls/supinating-dumbbell-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        110.21061892724347,
+        -854.363644483056,
+        1983.6858760750738
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/curls/supinating-dumbbell-curl-start.webp",
+          "px": 480,
+          "sha256": "51c391e3d5f9c252a04af73f591114018ff3c92b5094d5b1dc091996df6b89bc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/supinating-dumbbell-curl-finish.webp",
+          "px": 480,
+          "sha256": "afb2e3648bc4ef3873ba732e8fc90bf1f926b70231e176a563fcaaf5c19e0034",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/supinating-dumbbell-curl-thumb.webp",
+          "px": 160,
+          "sha256": "76e6fcb979e63407273f887f237cd81586a8508ad8192f3e2b7f7a76661c1888",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hammer curl",
+      "variant": "hammer-curl",
+      "base": "exports/library/curls/hammer-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        88.1979596494167,
+        -854.363644483056,
+        1983.6858760750738
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/curls/hammer-curl-start.webp",
+          "px": 480,
+          "sha256": "705359e65ac949fbc4782bcaf7671f586c51d588aebb946e275a71126530309f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/hammer-curl-finish.webp",
+          "px": 480,
+          "sha256": "32f8bf6821f69a7ff70704ca94a843bda7b4029a14a2413d8414cf07719bef6b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/hammer-curl-thumb.webp",
+          "px": 160,
+          "sha256": "49a94b1fda9b954fcda63f80023312d416528ab66b3e23db5a0c8b3e51a91c03",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "alternate hammer curl",
+      "variant": "alternate-hammer-curl",
+      "base": "exports/library/curls/alternate-hammer-curl",
+      "view": {
+        "yaw": 132,
+        "elevation": 13
+      },
+      "framing": [
+        72.11820234918744,
+        -854.3525583633437,
+        1987.290919399289
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/curls/alternate-hammer-curl-start.webp",
+          "px": 480,
+          "sha256": "084991639621c488b78057765d039062df13d01699a8e3cf0f965601f823cd97",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/alternate-hammer-curl-finish.webp",
+          "px": 480,
+          "sha256": "e52b7c237327b4f7c28e284cf9eba191ffd01ff6c006391f17a8cd27e3b428b9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/alternate-hammer-curl-thumb.webp",
+          "px": 160,
+          "sha256": "6a3e65e25fe19b08d78067d2c68dd2e9a50ca5bc00fac7d5b1a416c1af55010d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell alternate bicep curl",
+      "variant": "dumbbell-alternate-bicep-curl",
+      "base": "exports/library/curls/dumbbell-alternate-bicep-curl",
+      "view": {
+        "yaw": 132,
+        "elevation": 13
+      },
+      "framing": [
+        71.9378272399417,
+        -854.3525583633437,
+        1987.290919399289
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/dumbbell-alternate-bicep-curl-start.webp",
+          "px": 480,
+          "sha256": "f74682d94b8e2e3959cbd07d0530dd3d7e4e8039e4d515c5b823dee255ac3d33",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/dumbbell-alternate-bicep-curl-finish.webp",
+          "px": 480,
+          "sha256": "33bf9e8eb678350764406066e5a435caf8932f4e037fc657e982110e73837867",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/dumbbell-alternate-bicep-curl-thumb.webp",
+          "px": 160,
+          "sha256": "d4fe175b91dd38c33dc233d8a039918f5dd6e0290d296596501ee5bc265c09ba",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing dumbbell reverse curl",
+      "variant": "standing-dumbbell-reverse-curl",
+      "base": "exports/library/curls/standing-dumbbell-reverse-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        84.02381223000654,
+        -854.363644483056,
+        1983.6858760750738
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/standing-dumbbell-reverse-curl-start.webp",
+          "px": 480,
+          "sha256": "c0cbe72137645036c3503afe68b682f9821b6f90729e21da3ed949469eebcd1f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/standing-dumbbell-reverse-curl-finish.webp",
+          "px": 480,
+          "sha256": "6dc05455749489d456141aa722a78e7c97695048c49fd134cd12941ec2c6972b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/standing-dumbbell-reverse-curl-thumb.webp",
+          "px": 160,
+          "sha256": "f892fa059725917f42099125d34981f3b9937d2a7b5b49b4ff857f873d78710f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "cross body hammer curl",
+      "variant": "cross-body-hammer-curl",
+      "base": "exports/library/curls/cross-body-hammer-curl",
+      "view": {
+        "yaw": 132,
+        "elevation": 13
+      },
+      "framing": [
+        115.01182902375146,
+        -854.3525583633437,
+        1987.290919399289
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/curls/cross-body-hammer-curl-start.webp",
+          "px": 480,
+          "sha256": "f2ceb55640ad508ea9f6b94f7b2be2b27d7db56a904a486947ad8eda109ab4fc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/cross-body-hammer-curl-finish.webp",
+          "px": 480,
+          "sha256": "15e843f859d3ce3ebabac3b64ecc797568fbff3ec4749d3a32c41c5ccf60078d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/cross-body-hammer-curl-thumb.webp",
+          "px": 160,
+          "sha256": "bd8a5d1609e88ab6ecac779c112383666a1b2aa30e504aefc1d71a2b38b936db",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing inner biceps curl",
+      "variant": "standing-inner-biceps-curl",
+      "base": "exports/library/curls/standing-inner-biceps-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        57.44882987103597,
+        -854.363644483056,
+        1983.6858760750738
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/curls/standing-inner-biceps-curl-start.webp",
+          "px": 480,
+          "sha256": "8848abc27dbaf6b51f342f4c509dd84322d15363d8bc2d19aef513c0d408adab",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/standing-inner-biceps-curl-finish.webp",
+          "px": 480,
+          "sha256": "21f887f1af7c616a90570c0da478b801536df94744fcdb2990b711822938dd3e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/standing-inner-biceps-curl-thumb.webp",
+          "px": 160,
+          "sha256": "af7198d0ee74da44eb916eaa299792fee572ebbe521b648a95197ac18e9ecc34",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated dumbbell curl",
+      "variant": "seated-dumbbell-curl",
+      "base": "exports/library/curls/seated-dumbbell-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        -119.21981858473359,
+        -718.4245800087306,
+        1698.7546116382998
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/seated-dumbbell-curl-start.webp",
+          "px": 480,
+          "sha256": "134bc7910d5c10adedb42f0cfd47a45fb71ddcc8848096598ec0579a41a7aac9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/seated-dumbbell-curl-finish.webp",
+          "px": 480,
+          "sha256": "a1a9e706b94b74a0ebb225f22ca7f6a0c1c04abd843e3213c37810f3e59c47d1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/seated-dumbbell-curl-thumb.webp",
+          "px": 160,
+          "sha256": "7c3bd452e1d282011e8db23c0059fadcf7b3498a557aa7ea09afa440b8c7baa3",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated dumbbell inner biceps curl",
+      "variant": "seated-dumbbell-inner-biceps-curl",
+      "base": "exports/library/curls/seated-dumbbell-inner-biceps-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        -145.47617164352528,
+        -709.8320556358583,
+        1680.108833749167
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/curls/seated-dumbbell-inner-biceps-curl-start.webp",
+          "px": 480,
+          "sha256": "e963c750b1696d3e70b8eb74199dda2f3a02357dc192aaba1d86b59c6c0daf33",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/seated-dumbbell-inner-biceps-curl-finish.webp",
+          "px": 480,
+          "sha256": "81c6ef5f82434bc404988d34db4a1aa3183d249f7dbf2f46d2aa1f57441102b3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/seated-dumbbell-inner-biceps-curl-thumb.webp",
+          "px": 160,
+          "sha256": "30170757d7776eba2984e5dfd1e3f4d3930fcbc28563bebc6275d4adcc0b5d36",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "incline dumbbell curl",
+      "variant": "incline-dumbbell-curl",
+      "base": "exports/library/curls/incline-dumbbell-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        -209.79600221031734,
+        -695.8777508242514,
+        1649.82799230798
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/incline-dumbbell-curl-start.webp",
+          "px": 480,
+          "sha256": "5b29cb2861f9925e8a0a7089d39d5462702ce6b161678080574e6dc0e4ff41b5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/incline-dumbbell-curl-finish.webp",
+          "px": 480,
+          "sha256": "6c534d90e7f745688d0d7240962b9eb23fbdc3321deea77ae1c710a6006307cc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/incline-dumbbell-curl-thumb.webp",
+          "px": 160,
+          "sha256": "32a36bdd66d768ea4c95d677bdc797ae8d094efe260f64ff00b18ca636bc5f07",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "alternate incline dumbbell curl",
+      "variant": "alternate-incline-dumbbell-curl",
+      "base": "exports/library/curls/alternate-incline-dumbbell-curl",
+      "view": {
+        "yaw": 132,
+        "elevation": 13
+      },
+      "framing": [
+        -276.97253382720316,
+        -676.9774050120569,
+        1616.8972978304478
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/alternate-incline-dumbbell-curl-start.webp",
+          "px": 480,
+          "sha256": "3de9837805a61ad94f33535a181a71e1832cface53daafc39169f81057d0cd1f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/alternate-incline-dumbbell-curl-finish.webp",
+          "px": 480,
+          "sha256": "0b589f7462b1599776655128bea54b05525904f20d9bcd1aead7d7ee3d83730a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/alternate-incline-dumbbell-curl-thumb.webp",
+          "px": 160,
+          "sha256": "a4a8349e9864100d5928e7e290575a5618261dec38b2365898bc08dcbd0739bf",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "incline hammer curls",
+      "variant": "incline-hammer-curls",
+      "base": "exports/library/curls/incline-hammer-curls",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        -202.01899183072146,
+        -695.8777508242514,
+        1649.82799230798
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/curls/incline-hammer-curls-start.webp",
+          "px": 480,
+          "sha256": "97f3e359ce4a11da041bdfc7b03cf8b437839cfaa7ce32723decc68af1924c13",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/incline-hammer-curls-finish.webp",
+          "px": 480,
+          "sha256": "0e6c66bd3f296ea986cad607bd03e0840fb4e1c130e2b148689ca5537f15fd17",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/incline-hammer-curls-thumb.webp",
+          "px": 160,
+          "sha256": "d6deb6ef5bf16af2fd92270722e8ecd68d277de014d4c273da5742df95966aa3",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "incline inner biceps curl",
+      "variant": "incline-inner-biceps-curl",
+      "base": "exports/library/curls/incline-inner-biceps-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        -266.7605358094039,
+        -695.8777508242514,
+        1649.82799230798
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/curls/incline-inner-biceps-curl-start.webp",
+          "px": 480,
+          "sha256": "333e6c473b15d4fcf5470cfa16b56192661b746e1adcce8d6a946fced7d658a1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/incline-inner-biceps-curl-finish.webp",
+          "px": 480,
+          "sha256": "8d39598c9243eebe469ef408a1202abe11f66122252789d3b93bec8305a2c87d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/incline-inner-biceps-curl-thumb.webp",
+          "px": 160,
+          "sha256": "2c79a57fc28330c2542607b5042b7b5c9a38add0f547b585e56c5ed2c6f39797",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "flexor incline dumbbell curls",
+      "variant": "flexor-incline-dumbbell-curls",
+      "base": "exports/library/curls/flexor-incline-dumbbell-curls",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        -203.85226201639438,
+        -712.1260390255768,
+        1685.086777704856
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/flexor-incline-dumbbell-curls-start.webp",
+          "px": 480,
+          "sha256": "c09b221559b40436739febb8dd1bf8059aaa8a780a93b8e643b65419749ab3b1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/flexor-incline-dumbbell-curls-finish.webp",
+          "px": 480,
+          "sha256": "df090424dc0b4776f45558d856772c7889c8edafa3526e2f5b76a9871f110612",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/flexor-incline-dumbbell-curls-thumb.webp",
+          "px": 160,
+          "sha256": "134c09adb345075ef74483be4d1e553aedc8a462ee9f6f610c634037033fa3ee",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "zottman curl",
+      "variant": "zottman-curl",
+      "base": "exports/library/curls/zottman-curl",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        84.02381223000654,
+        -854.363644483056,
+        1983.6858760750738
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/zottman-curl-start.webp",
+          "px": 480,
+          "sha256": "0d21dde24a8f9eb5a00fde64118b2408b9a242948aab2d111f71ae2240e5495c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/zottman-curl-finish.webp",
+          "px": 480,
+          "sha256": "6dc05455749489d456141aa722a78e7c97695048c49fd134cd12941ec2c6972b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/zottman-curl-thumb.webp",
+          "px": 160,
+          "sha256": "df275a5c8ed5e072def7cb8e2281f00f06c8ea401d3e31398cac119487e03fe7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single arm dumbbell zottman curl",
+      "variant": "single-arm-dumbbell-zottman-curl",
+      "base": "exports/library/curls/single-arm-dumbbell-zottman-curl",
+      "view": {
+        "yaw": 132,
+        "elevation": 13
+      },
+      "framing": [
+        -3.690282473254797,
+        -854.3525583633437,
+        1987.290919399289
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/single-arm-dumbbell-zottman-curl-start.webp",
+          "px": 480,
+          "sha256": "1293adb8d0c7461992f1e64b7607f3d48cc5611c4860d3ccff74202e04d707fb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/single-arm-dumbbell-zottman-curl-finish.webp",
+          "px": 480,
+          "sha256": "97c26c9d9817c1e39b31a11431d938e95c53e428ea97a59482d244b8e66da14b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/single-arm-dumbbell-zottman-curl-thumb.webp",
+          "px": 160,
+          "sha256": "be4d4e86ed82a3ab58980d7466548a585a74d7564745ab24f2682a6c53e73a68",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell curl",
+      "variant": "barbell-curl",
+      "base": "exports/library/curls/barbell-curl",
+      "view": {
+        "yaw": 136,
+        "elevation": 11
+      },
+      "framing": [
+        140.85310399707782,
+        -865.4508502297784,
+        1991.1676065305655
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/barbell-curl-start.webp",
+          "px": 480,
+          "sha256": "d2fe8d29c972ff3797ba0cde3c451033d5f445d281cd7f13f4b2ed20133bd233",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/barbell-curl-finish.webp",
+          "px": 480,
+          "sha256": "b9f75921131a043a1e5772dbd99bf7aff60ee307139ec0ac51f25be273017e27",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/barbell-curl-thumb.webp",
+          "px": 160,
+          "sha256": "6c48779ce1c4c2fb580b1e5adaf20817818d4c9fd557028119c32b64955e1f1b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell reverse curl",
+      "variant": "barbell-reverse-curl",
+      "base": "exports/library/curls/barbell-reverse-curl",
+      "view": {
+        "yaw": 136,
+        "elevation": 11
+      },
+      "framing": [
+        140.85310399707782,
+        -865.4508502297784,
+        1991.1676065305655
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/barbell-reverse-curl-start.webp",
+          "px": 480,
+          "sha256": "581f9fda3c2ed37d8508d76b67c3fad77bf577cff2adea008dc11d6fd9050b6c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/barbell-reverse-curl-finish.webp",
+          "px": 480,
+          "sha256": "cba4ee173a443759352eea3ab585cd7681ac4ae6300da58e13bd4203239cfceb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/barbell-reverse-curl-thumb.webp",
+          "px": 160,
+          "sha256": "36a2156ebc3ac1e28563b0063fb7e9fd8c2940ff70d943197db536ec56577c5e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse curl",
+      "variant": "reverse-curl",
+      "base": "exports/library/curls/reverse-curl",
+      "view": {
+        "yaw": 136,
+        "elevation": 11
+      },
+      "framing": [
+        141.02595834025567,
+        -865.4508502297784,
+        1991.1676065305655
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/reverse-curl-start.webp",
+          "px": 480,
+          "sha256": "18d483da0a6e57b8dc21ca7fd4487b2215c40c16a1b722c04423982bde974fed",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/reverse-curl-finish.webp",
+          "px": 480,
+          "sha256": "4dca94e975c14767c3b9c998ccf81549d0f988f14cf419d6d887426970317581",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/reverse-curl-thumb.webp",
+          "px": 160,
+          "sha256": "3921121f0758f837d03362964b91d0d546318e56b1c5ea53c7f7aec7323a1a16",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "wide grip standing barbell curl",
+      "variant": "wide-grip-standing-barbell-curl",
+      "base": "exports/library/curls/wide-grip-standing-barbell-curl",
+      "view": {
+        "yaw": 136,
+        "elevation": 11
+      },
+      "framing": [
+        138.01322117617627,
+        -865.4508502297784,
+        1991.1676065305655
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/wide-grip-standing-barbell-curl-start.webp",
+          "px": 480,
+          "sha256": "4e66c7375c1e8d1a1c86b47e2ad0469c3a0c0b8ad2bb32039daa6a9a816bbafc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/wide-grip-standing-barbell-curl-finish.webp",
+          "px": 480,
+          "sha256": "da985d48cdc2d923df6123c4064ffe68b601eb47429ac9ac734531d1956aaee1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/wide-grip-standing-barbell-curl-thumb.webp",
+          "px": 160,
+          "sha256": "4105f965a1e0aab9497c258f7ff003e202364566e9f10f3502b86e15c83c22a1",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "close grip standing barbell curl",
+      "variant": "close-grip-standing-barbell-curl",
+      "base": "exports/library/curls/close-grip-standing-barbell-curl",
+      "view": {
+        "yaw": 136,
+        "elevation": 11
+      },
+      "framing": [
+        140.8381668855332,
+        -865.4508502297784,
+        1991.1676065305655
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/close-grip-standing-barbell-curl-start.webp",
+          "px": 480,
+          "sha256": "47b125fa678ea91f688aec5f21d23f4b6187c1e5bca3fb0cde1d757f95efcad2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/close-grip-standing-barbell-curl-finish.webp",
+          "px": 480,
+          "sha256": "ca03f36a3323050a68b0c6c482b89e88169c04d431323938c9ff28f6c8712911",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/close-grip-standing-barbell-curl-thumb.webp",
+          "px": 160,
+          "sha256": "8b407a34b637b8cfca9c002f7dabb4b6c568629260408b0bc8f074bca0437310",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "ez bar curl",
+      "variant": "ez-bar-curl",
+      "base": "exports/library/curls/ez-bar-curl",
+      "view": {
+        "yaw": 136,
+        "elevation": 11
+      },
+      "framing": [
+        140.66668163461645,
+        -865.4508502297784,
+        1991.1676065305655
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/ez-bar-curl-start.webp",
+          "px": 480,
+          "sha256": "14f37d3dde414d1fff0f8be6c739f18b6aa9e552fd0a067800c31c58ea1cce65",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/ez-bar-curl-finish.webp",
+          "px": 480,
+          "sha256": "e60db2838f3a0a96ff1153d09e793fff4f9594d607853fc0410c646c67e450a5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/ez-bar-curl-thumb.webp",
+          "px": 160,
+          "sha256": "45d981646fe9d43adf1516ce06bf3ac386dd1c77d573f98b926b5878882786e2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "close grip ez bar curl",
+      "variant": "close-grip-ez-bar-curl",
+      "base": "exports/library/curls/close-grip-ez-bar-curl",
+      "view": {
+        "yaw": 136,
+        "elevation": 11
+      },
+      "framing": [
+        140.69327493893888,
+        -865.4508502297784,
+        1991.1676065305655
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/close-grip-ez-bar-curl-start.webp",
+          "px": 480,
+          "sha256": "76d46861e4041f694f3f306d950de8ee13414cb3397b8a9da78ce21200d697a1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/close-grip-ez-bar-curl-finish.webp",
+          "px": 480,
+          "sha256": "8f1248cf128fbe6cb47eb45eeaed392aed42a1f54ab219c62ccc64e49091a025",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/close-grip-ez-bar-curl-thumb.webp",
+          "px": 160,
+          "sha256": "7b3b705e6629434a341b1c88aac4854caafe64acab7ffa02fd27a86324144d60",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "close grip ez bar curl with band",
+      "variant": "close-grip-ez-bar-curl-with-band",
+      "base": "exports/library/curls/close-grip-ez-bar-curl-with-band",
+      "view": {
+        "yaw": 136,
+        "elevation": 11
+      },
+      "framing": [
+        140.69327493893888,
+        -865.4508502297784,
+        1991.1676065305655
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/curls/close-grip-ez-bar-curl-with-band-start.webp",
+          "px": 480,
+          "sha256": "c8ce44d36331d8f190b77323e6b83d37904d47c2fcfdaef4d9dccad327480533",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/close-grip-ez-bar-curl-with-band-finish.webp",
+          "px": 480,
+          "sha256": "9da8d36eb899ef253ee8ea6a1ac0de7106b7e8bcac3ffd41c78dd16393ac6202",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/close-grip-ez-bar-curl-with-band-thumb.webp",
+          "px": 160,
+          "sha256": "f3e15cbb61e93b35e9b813337aa8e7c9e5d673f0a9cfc503a19f7a915a605c16",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "drag curl",
+      "variant": "drag-curl",
+      "base": "exports/library/curls/drag-curl",
+      "view": {
+        "yaw": 136,
+        "elevation": 11
+      },
+      "framing": [
+        110.07546801800544,
+        -865.4508502297784,
+        1991.1676065305655
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/curls/drag-curl-start.webp",
+          "px": 480,
+          "sha256": "e39cb2d38d63eff37484db3f2bb40549beea80ad62a40be88e60101c93a92e3c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/drag-curl-finish.webp",
+          "px": 480,
+          "sha256": "d5aded2461c7a55555226fad5c25616ae8e3f4e75c4a33d7d8edf00b4128a954",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/curls/drag-curl-thumb.webp",
+          "px": 160,
+          "sha256": "519f005ad2579bef6f0bc428b3f171af6d14d96f10a0fa4837fdeaa0f0c8d480",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

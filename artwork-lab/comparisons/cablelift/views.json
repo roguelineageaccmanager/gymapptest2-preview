@@ -1,0 +1,1395 @@
+{
+  "id": "cablelift",
+  "variants": [
+    "dead-handles",
+    "dead-bar",
+    "rdl-handle",
+    "through-rope",
+    "through-longrope",
+    "upright-bar",
+    "upright-rope"
+  ],
+  "views": {
+    "full": {
+      "yaw": 0,
+      "elevation": 15,
+      "pad": 1.074
+    },
+    "detail": {
+      "yaw": 0,
+      "elevation": 14,
+      "groups": [
+        "body",
+        "shorts",
+        "arm",
+        "hand",
+        "bar",
+        "link",
+        "lead"
+      ],
+      "pad": 1.105
+    }
+  },
+  "frames": [
+    {
+      "variant": "dead-handles",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cablelift/dead-handles-start.webp",
+      "master": "prototypes/cablelift/dead-handles-start.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          238,
+          238
+        ],
+        "eyes": [
+          [
+            458.266,
+            129.598,
+            290.996
+          ],
+          [
+            -402.95,
+            -253.84,
+            290.996
+          ]
+        ],
+        "loadRise": [
+          59.145,
+          59.145
+        ],
+        "contacts": [
+          [
+            309.03,
+            63.154,
+            325.676
+          ],
+          [
+            -253.714,
+            -187.396,
+            325.676
+          ]
+        ],
+        "feet": [
+          [
+            114.193,
+            50.842,
+            0
+          ],
+          [
+            -114.193,
+            -50.842,
+            0
+          ]
+        ],
+        "wristBend": [
+          5.249,
+          5.249
+        ],
+        "kneeFlex": [
+          88.949,
+          88.949
+        ],
+        "inset": false
+      },
+      "thumb": "exports/cablelift/dead-handles-thumb.webp"
+    },
+    {
+      "variant": "dead-handles",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cablelift/dead-handles-finish.webp",
+      "master": "prototypes/cablelift/dead-handles-finish.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          238,
+          238
+        ],
+        "eyes": [
+          [
+            394.634,
+            101.267,
+            709.018
+          ],
+          [
+            -339.318,
+            -225.509,
+            709.018
+          ]
+        ],
+        "loadRise": [
+          220.351,
+          220.351
+        ],
+        "contacts": [
+          [
+            309.03,
+            63.154,
+            847.251
+          ],
+          [
+            -253.714,
+            -187.396,
+            847.251
+          ]
+        ],
+        "feet": [
+          [
+            114.193,
+            50.842,
+            0
+          ],
+          [
+            -114.193,
+            -50.842,
+            0
+          ]
+        ],
+        "wristBend": [
+          17.403,
+          17.403
+        ],
+        "kneeFlex": [
+          19.412,
+          19.412
+        ],
+        "inset": false
+      }
+    },
+    {
+      "variant": "dead-handles",
+      "role": "detail",
+      "t": 0.52,
+      "asset": "exports/cablelift/dead-handles-detail.webp",
+      "master": "prototypes/cablelift/dead-handles-detail.webp",
+      "px": 288,
+      "framing": [
+        131.60948206580213,
+        -288.52199238517915,
+        1465.7637241801265
+      ],
+      "audit": {
+        "outlets": [
+          238,
+          238
+        ],
+        "eyes": [
+          [
+            384.086,
+            187.331,
+            -116.825
+          ],
+          [
+            -384.086,
+            -187.331,
+            -116.825
+          ]
+        ],
+        "loadRise": [
+          139.214,
+          139.214
+        ],
+        "contacts": [
+          [
+            276.829,
+            135.018,
+            0
+          ],
+          [
+            -276.829,
+            -135.018,
+            0
+          ]
+        ],
+        "feet": [
+          [
+            82.54,
+            115.914,
+            -642.312
+          ],
+          [
+            -142.158,
+            6.322,
+            -642.312
+          ]
+        ],
+        "wristBend": [
+          9.461,
+          9.461
+        ],
+        "kneeFlex": [
+          68.203,
+          68.203
+        ],
+        "inset": true
+      }
+    },
+    {
+      "variant": "dead-bar",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cablelift/dead-bar-start.webp",
+      "master": "prototypes/cablelift/dead-bar-start.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -242.794,
+            -147.006,
+            319.337
+          ]
+        ],
+        "loadRise": [
+          172.226
+        ],
+        "contacts": [
+          [
+            -184.616,
+            57.42,
+            328.024
+          ],
+          [
+            -385.328,
+            -304.673,
+            328.024
+          ]
+        ],
+        "feet": [
+          [
+            -447.399,
+            109.327,
+            0
+          ],
+          [
+            -568.601,
+            -109.327,
+            0
+          ]
+        ],
+        "wristBend": [
+          4.046,
+          4.046
+        ],
+        "kneeFlex": [
+          88.949,
+          88.949
+        ],
+        "inset": false
+      },
+      "thumb": "exports/cablelift/dead-bar-thumb.webp"
+    },
+    {
+      "variant": "dead-bar",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cablelift/dead-bar-finish.webp",
+      "master": "prototypes/cablelift/dead-bar-finish.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -342.9,
+            -91.516,
+            818.176
+          ]
+        ],
+        "loadRise": [
+          348.217
+        ],
+        "contacts": [
+          [
+            -272.953,
+            106.386,
+            852.704
+          ],
+          [
+            -473.664,
+            -255.707,
+            852.704
+          ]
+        ],
+        "feet": [
+          [
+            -447.399,
+            109.327,
+            0
+          ],
+          [
+            -568.601,
+            -109.327,
+            0
+          ]
+        ],
+        "wristBend": [
+          4.052,
+          4.052
+        ],
+        "kneeFlex": [
+          19.412,
+          19.412
+        ],
+        "inset": false
+      }
+    },
+    {
+      "variant": "dead-bar",
+      "role": "detail",
+      "t": 0.52,
+      "asset": "exports/cablelift/dead-bar-detail.webp",
+      "master": "prototypes/cablelift/dead-bar-detail.webp",
+      "px": 288,
+      "framing": [
+        131.60948206580213,
+        -288.52199238517915,
+        1465.7637241801265
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            17.481,
+            -35.841,
+            -28.475
+          ]
+        ],
+        "loadRise": [
+          261.092
+        ],
+        "contacts": [
+          [
+            186.05,
+            90.743,
+            0
+          ],
+          [
+            -186.05,
+            -90.743,
+            0
+          ]
+        ],
+        "feet": [
+          [
+            23.588,
+            236.784,
+            -644.244
+          ],
+          [
+            -201.111,
+            127.191,
+            -644.244
+          ]
+        ],
+        "wristBend": [
+          4.045,
+          4.045
+        ],
+        "kneeFlex": [
+          68.203,
+          68.203
+        ],
+        "inset": true
+      }
+    },
+    {
+      "variant": "rdl-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cablelift/rdl-handle-start.webp",
+      "master": "prototypes/cablelift/rdl-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          238
+        ],
+        "eyes": [
+          [
+            -218.031,
+            -333.291,
+            742.291
+          ]
+        ],
+        "loadRise": [
+          315.787
+        ],
+        "contacts": [
+          null,
+          [
+            -335.282,
+            -288.282,
+            852.362
+          ]
+        ],
+        "feet": [
+          [
+            -365.129,
+            119.498,
+            0
+          ],
+          [
+            -694.37,
+            8.088,
+            30.24
+          ]
+        ],
+        "wristBend": [
+          0,
+          0.245
+        ],
+        "kneeFlex": [
+          19.205,
+          15
+        ],
+        "inset": false
+      },
+      "thumb": "exports/cablelift/rdl-handle-thumb.webp"
+    },
+    {
+      "variant": "rdl-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cablelift/rdl-handle-finish.webp",
+      "master": "prototypes/cablelift/rdl-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          238
+        ],
+        "eyes": [
+          [
+            -42.004,
+            -400.861,
+            352.413
+          ]
+        ],
+        "loadRise": [
+          133.322
+        ],
+        "contacts": [
+          null,
+          [
+            -191.511,
+            -343.471,
+            399.775
+          ]
+        ],
+        "feet": [
+          [
+            -365.129,
+            119.498,
+            0
+          ],
+          [
+            -1483.124,
+            310.862,
+            527.47
+          ]
+        ],
+        "wristBend": [
+          0,
+          0.183
+        ],
+        "kneeFlex": [
+          44.285,
+          13
+        ],
+        "inset": false
+      }
+    },
+    {
+      "variant": "rdl-handle",
+      "role": "detail",
+      "t": 0.52,
+      "asset": "exports/cablelift/rdl-handle-detail.webp",
+      "master": "prototypes/cablelift/rdl-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        131.60948206580213,
+        -288.52199238517915,
+        1465.7637241801265
+      ],
+      "audit": {
+        "outlets": [
+          238
+        ],
+        "eyes": [
+          [
+            59.752,
+            -122.51,
+            -96.488
+          ]
+        ],
+        "loadRise": [
+          229.469
+        ],
+        "contacts": [
+          null,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "feet": [
+          [
+            221.172,
+            390.563,
+            -677.536
+          ],
+          [
+            -319.387,
+            992.453,
+            -464.523
+          ]
+        ],
+        "wristBend": [
+          0,
+          0.183
+        ],
+        "kneeFlex": [
+          37.832,
+          13.96
+        ],
+        "inset": true
+      }
+    },
+    {
+      "variant": "through-rope",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cablelift/through-rope-start.webp",
+      "master": "prototypes/cablelift/through-rope-start.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -324.954,
+            308.828,
+            502.144
+          ]
+        ],
+        "loadRise": [
+          199.938
+        ],
+        "contacts": [
+          [
+            -486.845,
+            109.019,
+            560.78
+          ],
+          [
+            -549.838,
+            184.092,
+            560.78
+          ]
+        ],
+        "feet": [
+          [
+            -479.595,
+            -254.327,
+            0
+          ],
+          [
+            -906.405,
+            254.327,
+            0
+          ]
+        ],
+        "wristBend": [
+          10.991,
+          10.991
+        ],
+        "kneeFlex": [
+          42.717,
+          42.717
+        ],
+        "inset": false
+      },
+      "thumb": "exports/cablelift/through-rope-thumb.webp"
+    },
+    {
+      "variant": "through-rope",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cablelift/through-rope-finish.webp",
+      "master": "prototypes/cablelift/through-rope-finish.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -633.899,
+            49.592,
+            709.755
+          ]
+        ],
+        "loadRise": [
+          426.496
+        ],
+        "contacts": [
+          [
+            -794.795,
+            -149.381,
+            847.666
+          ],
+          [
+            -857.788,
+            -74.309,
+            847.666
+          ]
+        ],
+        "feet": [
+          [
+            -479.595,
+            -254.327,
+            0
+          ],
+          [
+            -906.405,
+            254.327,
+            0
+          ]
+        ],
+        "wristBend": [
+          22,
+          22
+        ],
+        "kneeFlex": [
+          14.038,
+          14.038
+        ],
+        "inset": false
+      }
+    },
+    {
+      "variant": "through-rope",
+      "role": "detail",
+      "t": 0.61,
+      "asset": "exports/cablelift/through-rope-detail.webp",
+      "master": "prototypes/cablelift/through-rope-detail.webp",
+      "px": 288,
+      "framing": [
+        131.60948206580213,
+        -288.52199238517915,
+        1465.7637241801265
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -138.073,
+            220.963,
+            -106.499
+          ]
+        ],
+        "loadRise": [
+          334.116
+        ],
+        "contacts": [
+          [
+            41.554,
+            25.966,
+            0
+          ],
+          [
+            -41.554,
+            -25.966,
+            0
+          ]
+        ],
+        "feet": [
+          [
+            272.427,
+            190.537,
+            -734.774
+          ],
+          [
+            -290.677,
+            -161.33,
+            -734.774
+          ]
+        ],
+        "wristBend": [
+          19.602,
+          19.602
+        ],
+        "kneeFlex": [
+          35.903,
+          35.903
+        ],
+        "inset": true
+      }
+    },
+    {
+      "variant": "through-longrope",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cablelift/through-longrope-start.webp",
+      "master": "prototypes/cablelift/through-longrope-start.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -224.536,
+            393.088,
+            442.317
+          ]
+        ],
+        "loadRise": [
+          128.508
+        ],
+        "contacts": [
+          [
+            -486.845,
+            109.019,
+            560.78
+          ],
+          [
+            -549.838,
+            184.092,
+            560.78
+          ]
+        ],
+        "feet": [
+          [
+            -479.595,
+            -254.327,
+            0
+          ],
+          [
+            -906.405,
+            254.327,
+            0
+          ]
+        ],
+        "wristBend": [
+          10.991,
+          10.991
+        ],
+        "kneeFlex": [
+          42.717,
+          42.717
+        ],
+        "inset": false
+      },
+      "thumb": "exports/cablelift/through-longrope-thumb.webp"
+    },
+    {
+      "variant": "through-longrope",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cablelift/through-longrope-finish.webp",
+      "master": "prototypes/cablelift/through-longrope-finish.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -537.136,
+            130.785,
+            640.422
+          ]
+        ],
+        "loadRise": [
+          354.452
+        ],
+        "contacts": [
+          [
+            -794.795,
+            -149.381,
+            847.666
+          ],
+          [
+            -857.788,
+            -74.309,
+            847.666
+          ]
+        ],
+        "feet": [
+          [
+            -479.595,
+            -254.327,
+            0
+          ],
+          [
+            -906.405,
+            254.327,
+            0
+          ]
+        ],
+        "wristBend": [
+          22,
+          22
+        ],
+        "kneeFlex": [
+          14.038,
+          14.038
+        ],
+        "inset": false
+      }
+    },
+    {
+      "variant": "through-longrope",
+      "role": "detail",
+      "t": 0.61,
+      "asset": "exports/cablelift/through-longrope-detail.webp",
+      "master": "prototypes/cablelift/through-longrope-detail.webp",
+      "px": 288,
+      "framing": [
+        131.60948206580213,
+        -288.52199238517915,
+        1465.7637241801265
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -205.791,
+            329.335,
+            -173.074
+          ]
+        ],
+        "loadRise": [
+          262.145
+        ],
+        "contacts": [
+          [
+            41.554,
+            25.966,
+            0
+          ],
+          [
+            -41.554,
+            -25.966,
+            0
+          ]
+        ],
+        "feet": [
+          [
+            272.427,
+            190.537,
+            -734.774
+          ],
+          [
+            -290.677,
+            -161.33,
+            -734.774
+          ]
+        ],
+        "wristBend": [
+          19.602,
+          19.602
+        ],
+        "kneeFlex": [
+          35.903,
+          35.903
+        ],
+        "inset": true
+      }
+    },
+    {
+      "variant": "upright-bar",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cablelift/upright-bar-start.webp",
+      "master": "prototypes/cablelift/upright-bar-start.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -347.382,
+            -172.242,
+            835.215
+          ]
+        ],
+        "loadRise": [
+          357.222
+        ],
+        "contacts": [
+          [
+            -236.349,
+            -21.514,
+            870
+          ],
+          [
+            -505.487,
+            -272.49,
+            870
+          ]
+        ],
+        "feet": [
+          [
+            -396.103,
+            104.346,
+            0
+          ],
+          [
+            -619.897,
+            -104.346,
+            0
+          ]
+        ],
+        "wristBend": [
+          12.806,
+          12.806
+        ],
+        "kneeFlex": [
+          15.538,
+          15.538
+        ],
+        "inset": false
+      },
+      "thumb": "exports/cablelift/upright-bar-thumb.webp"
+    },
+    {
+      "variant": "upright-bar",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cablelift/upright-bar-finish.webp",
+      "master": "prototypes/cablelift/upright-bar-finish.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -354.691,
+            -164.403,
+            1327.165
+          ]
+        ],
+        "loadRise": [
+          562.122
+        ],
+        "contacts": [
+          [
+            -236.349,
+            -21.514,
+            1370
+          ],
+          [
+            -505.487,
+            -272.49,
+            1370
+          ]
+        ],
+        "feet": [
+          [
+            -396.103,
+            104.346,
+            0
+          ],
+          [
+            -619.897,
+            -104.346,
+            0
+          ]
+        ],
+        "wristBend": [
+          32,
+          32
+        ],
+        "kneeFlex": [
+          15.538,
+          15.538
+        ],
+        "inset": false
+      }
+    },
+    {
+      "variant": "upright-bar",
+      "role": "detail",
+      "t": 0.41,
+      "asset": "exports/cablelift/upright-bar-detail.webp",
+      "master": "prototypes/cablelift/upright-bar-detail.webp",
+      "px": 288,
+      "framing": [
+        131.60948206580213,
+        -288.52199238517915,
+        1465.7637241801265
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            12.891,
+            -26.431,
+            -39.194
+          ]
+        ],
+        "loadRise": [
+          436.325
+        ],
+        "contacts": [
+          [
+            165.378,
+            80.66,
+            0
+          ],
+          [
+            -165.378,
+            -80.66,
+            0
+          ]
+        ],
+        "feet": [
+          [
+            49.403,
+            247.728,
+            -1075
+          ],
+          [
+            -225.628,
+            113.587,
+            -1075
+          ]
+        ],
+        "wristBend": [
+          32,
+          32
+        ],
+        "kneeFlex": [
+          15.538,
+          15.538
+        ],
+        "inset": true
+      }
+    },
+    {
+      "variant": "upright-rope",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cablelift/upright-rope-start.webp",
+      "master": "prototypes/cablelift/upright-rope-start.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -270.768,
+            -254.4,
+            785.822
+          ]
+        ],
+        "loadRise": [
+          301.4
+        ],
+        "contacts": [
+          [
+            -236.349,
+            -21.514,
+            870
+          ],
+          [
+            -505.487,
+            -272.49,
+            870
+          ]
+        ],
+        "feet": [
+          [
+            -396.103,
+            104.346,
+            0
+          ],
+          [
+            -619.897,
+            -104.346,
+            0
+          ]
+        ],
+        "wristBend": [
+          10.103,
+          10.103
+        ],
+        "kneeFlex": [
+          15.538,
+          15.538
+        ],
+        "inset": false
+      },
+      "thumb": "exports/cablelift/upright-rope-thumb.webp"
+    },
+    {
+      "variant": "upright-rope",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cablelift/upright-rope-finish.webp",
+      "master": "prototypes/cablelift/upright-rope-finish.webp",
+      "px": 480,
+      "framing": [
+        -19.77710704753588,
+        -1116.4856901462613,
+        3240.5439080435476
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            -289.884,
+            -233.9,
+            1264.767
+          ]
+        ],
+        "loadRise": [
+          513.101
+        ],
+        "contacts": [
+          [
+            -236.349,
+            -21.514,
+            1370
+          ],
+          [
+            -505.487,
+            -272.49,
+            1370
+          ]
+        ],
+        "feet": [
+          [
+            -396.103,
+            104.346,
+            0
+          ],
+          [
+            -619.897,
+            -104.346,
+            0
+          ]
+        ],
+        "wristBend": [
+          7.661,
+          7.661
+        ],
+        "kneeFlex": [
+          15.538,
+          15.538
+        ],
+        "inset": false
+      }
+    },
+    {
+      "variant": "upright-rope",
+      "role": "detail",
+      "t": 0.41,
+      "asset": "exports/cablelift/upright-rope-detail.webp",
+      "master": "prototypes/cablelift/upright-rope-detail.webp",
+      "px": 288,
+      "framing": [
+        131.60948206580213,
+        -288.52199238517915,
+        1465.7637241801265
+      ],
+      "audit": {
+        "outlets": [
+          234
+        ],
+        "eyes": [
+          [
+            58.523,
+            -119.99,
+            -95.71
+          ]
+        ],
+        "loadRise": [
+          383.855
+        ],
+        "contacts": [
+          [
+            165.378,
+            80.66,
+            0
+          ],
+          [
+            -165.378,
+            -80.66,
+            0
+          ]
+        ],
+        "feet": [
+          [
+            49.403,
+            247.728,
+            -1075
+          ],
+          [
+            -225.628,
+            113.587,
+            -1075
+          ]
+        ],
+        "wristBend": [
+          0.8,
+          0.8
+        ],
+        "kneeFlex": [
+          15.538,
+          15.538
+        ],
+        "inset": true
+      }
+    }
+  ],
+  "checks": {
+    "samples": 707,
+    "meshSamples": 35,
+    "checks": [
+      {
+        "v": "dead-handles",
+        "travel": 161.205,
+        "minStep": 0.759,
+        "margin": 150.014,
+        "elbow": 6.942,
+        "bend": 17.403
+      },
+      {
+        "v": "dead-bar",
+        "travel": 175.991,
+        "minStep": 1.12,
+        "margin": 71.062,
+        "elbow": 6.944,
+        "bend": 4.052
+      },
+      {
+        "v": "rdl-handle",
+        "travel": -182.464,
+        "minStep": 1.218,
+        "margin": 162.097,
+        "elbow": 6.764,
+        "bend": 0.245,
+        "shoe": 12.373
+      },
+      {
+        "v": "through-rope",
+        "travel": 226.558,
+        "minStep": 2.152,
+        "margin": 65.787,
+        "elbow": 5.672,
+        "bend": 22
+      },
+      {
+        "v": "through-longrope",
+        "travel": 225.943,
+        "minStep": 2.145,
+        "margin": 171.881,
+        "elbow": 5.672,
+        "bend": 22
+      },
+      {
+        "v": "upright-bar",
+        "travel": 204.899,
+        "minStep": 1.811,
+        "margin": 75.687,
+        "elbow": 12.602,
+        "bend": 32
+      },
+      {
+        "v": "upright-rope",
+        "travel": 211.702,
+        "minStep": 1.904,
+        "margin": 173.894,
+        "elbow": 12.889,
+        "bend": 10.103
+      }
+    ]
+  }
+}

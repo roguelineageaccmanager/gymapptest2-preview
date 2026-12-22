@@ -1,0 +1,35 @@
+{
+  "uniqueFiles": 5,
+  "bounds": [
+    {
+      "file": "prototypes/skillrow/row-start.webp",
+      "inset": 47,
+      "coverage": 475553,
+      "soft": 30009
+    },
+    {
+      "file": "exports/skillrow/row-start.webp",
+      "inset": 13,
+      "coverage": 49408,
+      "soft": 8936
+    },
+    {
+      "file": "exports/skillrow/row-thumb.webp",
+      "inset": 2,
+      "coverage": 6428,
+      "soft": 2797
+    },
+    {
+      "file": "prototypes/skillrow/row-finish.webp",
+      "inset": 47,
+      "coverage": 483102,
+      "soft": 31106
+    },
+    {
+      "file": "exports/skillrow/row-finish.webp",
+      "inset": 13,
+      "coverage": 50181,
+      "soft": 8899
+    }
+  ]
+}

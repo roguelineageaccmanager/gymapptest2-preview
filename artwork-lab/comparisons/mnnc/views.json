@@ -1,0 +1,382 @@
+{
+  "id": "mnnc",
+  "variants": [
+    "chest",
+    "neutral",
+    "overhand"
+  ],
+  "views": {
+    "full": {
+      "yaw": 139,
+      "elevation": 21,
+      "pad": 1.074
+    },
+    "detail": {
+      "yaw": 40,
+      "elevation": 55,
+      "t": 0.23,
+      "groups": [
+        "body",
+        "arm",
+        "bar",
+        "hand"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "variant": "chest",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnnc/chest-start.webp",
+      "master": "prototypes/mnnc/chest-start.webp",
+      "px": 480,
+      "framing": [
+        21.240601077259555,
+        -910.216007102805,
+        2435.910846137887
+      ],
+      "audit": {
+        "machine": "MNNC",
+        "configuration": "facing away from pad",
+        "contact": [
+          [
+            -811.415883259413,
+            -15.050353805834291,
+            1097
+          ],
+          [
+            811.415883259413,
+            -15.050353805834291,
+            1097
+          ]
+        ],
+        "pivot": [
+          [
+            -201,
+            -90,
+            1870
+          ],
+          [
+            201,
+            -90,
+            1870
+          ]
+        ]
+      },
+      "thumb": "exports/mnnc/chest-thumb.webp"
+    },
+    {
+      "variant": "chest",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnnc/chest-finish.webp",
+      "master": "prototypes/mnnc/chest-finish.webp",
+      "px": 480,
+      "framing": [
+        21.240601077259555,
+        -910.216007102805,
+        2435.910846137887
+      ],
+      "audit": {
+        "machine": "MNNC",
+        "configuration": "facing away from pad",
+        "contact": [
+          [
+            -104.79280400025802,
+            517.4283294660097,
+            1097
+          ],
+          [
+            104.79280400025802,
+            517.4283294660097,
+            1097
+          ]
+        ],
+        "pivot": [
+          [
+            -201,
+            -90,
+            1870
+          ],
+          [
+            201,
+            -90,
+            1870
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "neutral",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnnc/neutral-start.webp",
+      "master": "prototypes/mnnc/neutral-start.webp",
+      "px": 480,
+      "framing": [
+        21.240601077259555,
+        -910.216007102805,
+        2435.910846137887
+      ],
+      "audit": {
+        "machine": "MNNC",
+        "configuration": "facing pad",
+        "contact": [
+          [
+            222.4631904720381,
+            -704.6253586167439,
+            1097
+          ],
+          [
+            -222.4631904720381,
+            -704.6253586167439,
+            1097
+          ]
+        ],
+        "pivot": [
+          [
+            -201,
+            -90,
+            1870
+          ],
+          [
+            201,
+            -90,
+            1870
+          ]
+        ]
+      },
+      "thumb": "exports/mnnc/neutral-thumb.webp"
+    },
+    {
+      "variant": "neutral",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnnc/neutral-finish.webp",
+      "master": "prototypes/mnnc/neutral-finish.webp",
+      "px": 480,
+      "framing": [
+        21.240601077259555,
+        -910.216007102805,
+        2435.910846137887
+      ],
+      "audit": {
+        "machine": "MNNC",
+        "configuration": "facing pad",
+        "contact": [
+          [
+            812.630965651488,
+            -154.28500490960687,
+            1097
+          ],
+          [
+            -812.630965651488,
+            -154.28500490960687,
+            1097
+          ]
+        ],
+        "pivot": [
+          [
+            -201,
+            -90,
+            1870
+          ],
+          [
+            201,
+            -90,
+            1870
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "neutral",
+      "role": "detail",
+      "t": 0.23,
+      "asset": "exports/mnnc/neutral-detail.webp",
+      "master": "prototypes/mnnc/neutral-detail.webp",
+      "px": 288,
+      "framing": [
+        -316.5258274861635,
+        -320.39614120088686,
+        1040.3622743567287
+      ],
+      "audit": {
+        "machine": "MNNC",
+        "configuration": "facing pad",
+        "contact": [
+          [
+            419.9927145276895,
+            -664.688777499434,
+            1097
+          ],
+          [
+            -419.9927145276895,
+            -664.688777499434,
+            1097
+          ]
+        ],
+        "pivot": [
+          [
+            -201,
+            -90,
+            1870
+          ],
+          [
+            201,
+            -90,
+            1870
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "overhand",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnnc/overhand-start.webp",
+      "master": "prototypes/mnnc/overhand-start.webp",
+      "px": 480,
+      "framing": [
+        21.240601077259555,
+        -910.216007102805,
+        2435.910846137887
+      ],
+      "audit": {
+        "machine": "MNNC",
+        "configuration": "facing pad",
+        "contact": [
+          [
+            188.60558484972933,
+            -711.140385479066,
+            1206
+          ],
+          [
+            -188.60558484972933,
+            -711.140385479066,
+            1206
+          ]
+        ],
+        "pivot": [
+          [
+            -201,
+            -90,
+            1870
+          ],
+          [
+            201,
+            -90,
+            1870
+          ]
+        ]
+      },
+      "thumb": "exports/mnnc/overhand-thumb.webp"
+    },
+    {
+      "variant": "overhand",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnnc/overhand-finish.webp",
+      "master": "prototypes/mnnc/overhand-finish.webp",
+      "px": 480,
+      "framing": [
+        21.240601077259555,
+        -910.216007102805,
+        2435.910846137887
+      ],
+      "audit": {
+        "machine": "MNNC",
+        "configuration": "facing pad",
+        "contact": [
+          [
+            818.696514326564,
+            -156.48320230564235,
+            1206
+          ],
+          [
+            -818.696514326564,
+            -156.48320230564235,
+            1206
+          ]
+        ],
+        "pivot": [
+          [
+            -201,
+            -90,
+            1870
+          ],
+          [
+            201,
+            -90,
+            1870
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "overhand",
+      "role": "detail",
+      "t": 0.23,
+      "asset": "exports/mnnc/overhand-detail.webp",
+      "master": "prototypes/mnnc/overhand-detail.webp",
+      "px": 288,
+      "framing": [
+        -316.5258274861635,
+        -320.39614120088686,
+        1040.3622743567287
+      ],
+      "audit": {
+        "machine": "MNNC",
+        "configuration": "facing pad",
+        "contact": [
+          [
+            397.1719234069933,
+            -679.4790721194441,
+            1206
+          ],
+          [
+            -397.1719234069933,
+            -679.4790721194441,
+            1206
+          ]
+        ],
+        "pivot": [
+          [
+            -201,
+            -90,
+            1870
+          ],
+          [
+            201,
+            -90,
+            1870
+          ]
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "chest",
+      "samples": 101,
+      "radius": 615,
+      "maxWrist": 10.595770072118466,
+      "maxStep": 5.166785761657849
+    },
+    {
+      "id": "neutral",
+      "samples": 101,
+      "radius": 615,
+      "maxWrist": 11.936818372803605,
+      "maxStep": 4.4880298002821055
+    },
+    {
+      "id": "overhand",
+      "samples": 101,
+      "radius": 615,
+      "maxWrist": 25.887071886123042,
+      "maxStep": 4.742934560374331
+    }
+  ]
+}

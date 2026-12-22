@@ -1,0 +1,96 @@
+{
+  "id": "skillrow",
+  "variants": [
+    "row"
+  ],
+  "views": {
+    "full": {
+      "yaw": 117,
+      "elevation": 16,
+      "roll": -3.4,
+      "pad": 1.074
+    }
+  },
+  "frames": [
+    {
+      "variant": "row",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/skillrow/row-start.webp",
+      "master": "prototypes/skillrow/row-start.webp",
+      "px": 480,
+      "framing": [
+        -30.925742243824402,
+        -627.8197052922083,
+        2509.9266010093065
+      ],
+      "audit": {
+        "machine": "DJR0NDT",
+        "outlet": [
+          0,
+          811,
+          824
+        ],
+        "center": [
+          0,
+          358.8062826545393,
+          859
+        ],
+        "seatY": -435.3206997084548
+      },
+      "thumb": "exports/skillrow/row-thumb.webp"
+    },
+    {
+      "variant": "row",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/skillrow/row-finish.webp",
+      "master": "prototypes/skillrow/row-finish.webp",
+      "px": 480,
+      "framing": [
+        -30.925742243824402,
+        -627.8197052922083,
+        2509.9266010093065
+      ],
+      "audit": {
+        "machine": "DJR0NDT",
+        "outlet": [
+          0,
+          811,
+          824
+        ],
+        "center": [
+          0,
+          -810,
+          860
+        ],
+        "seatY": -830
+      }
+    }
+  ],
+  "checks": {
+    "samples": 101,
+    "maxError": 8.781626092968509e-9,
+    "elbowDegrees": [
+      12.684,
+      122.445
+    ],
+    "kneeDegrees": [
+      19.664,
+      113.324
+    ],
+    "wristDegrees": [
+      0.366,
+      17
+    ],
+    "ankleDegrees": [
+      63.106,
+      119.386
+    ],
+    "tetherMm": [
+      453.546,
+      1621.4
+    ],
+    "maxJointStepMm": 24.85891146340207
+  }
+}

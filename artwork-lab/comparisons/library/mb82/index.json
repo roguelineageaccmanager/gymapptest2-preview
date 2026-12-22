@@ -1,0 +1,798 @@
+{
+  "family": "mb82",
+  "records": [
+    {
+      "id": "smith machine bench press",
+      "variant": "smith-machine-bench-press",
+      "base": "exports/library/mb82/smith-machine-bench-press",
+      "view": {
+        "yaw": 141,
+        "elevation": 29,
+        "pad": 1.074
+      },
+      "framing": [
+        -247.0680855318099,
+        -949.7022692529217,
+        3026.6965894588684
+      ],
+      "maxBend": 24.000000000000004,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-bench-press-start.webp",
+          "px": 480,
+          "sha256": "84de01575ed73d2d8b751c4f010fd0432aa2cc6b9e6908b1bf6c2dcf1ab63ee1",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "730801e4b6a104f2fa82cf59bfc123de85a3cf7c986a3968d5a6224f10334817",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "9c2104400641653b6d65336c05b629657763c8cd1c60d24f7896d6a6ab9daebc",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine close grip bench press",
+      "variant": "smith-machine-close-grip-bench-press",
+      "base": "exports/library/mb82/smith-machine-close-grip-bench-press",
+      "view": {
+        "yaw": 141,
+        "elevation": 29,
+        "pad": 1.074
+      },
+      "framing": [
+        -247.0680855318099,
+        -949.7022692529217,
+        3026.6965894588684
+      ],
+      "maxBend": 23.99999999999999,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-close-grip-bench-press-start.webp",
+          "px": 480,
+          "sha256": "8f98f862bb364f14cd5f06e7f3cd27a624c9a177eb9a4b6d3360aa3f3b1d4e8c",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-close-grip-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "0b26906004d91f087a09ac6294c635d84a2d2ff13abe506762001385d850dbee",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-close-grip-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "4d0e7e43ef34c1e5585bf4c06615c1eef4b27ffbc1eb1bdb8a154fd0baae163c",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine decline press",
+      "variant": "smith-machine-decline-press",
+      "base": "exports/library/mb82/smith-machine-decline-press",
+      "view": {
+        "yaw": 141,
+        "elevation": 29,
+        "pad": 1.074
+      },
+      "framing": [
+        -233.22944440103515,
+        -992.0365284742435,
+        2935.7626006514697
+      ],
+      "maxBend": 24.000000000000036,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-decline-press-start.webp",
+          "px": 480,
+          "sha256": "fff0538e9a0e0974f7a4d42676204d52fe57496baeb18beff66262fbf6e3273c",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-decline-press-finish.webp",
+          "px": 480,
+          "sha256": "03689e552048c4ec220043335889ca75c52ef51cec22b3583837f906afc0bed6",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-decline-press-thumb.webp",
+          "px": 160,
+          "sha256": "557a43881957a55897fbae45c6a2532202d8c491611a9a4c0c058b41343d9f3e",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine incline bench press",
+      "variant": "smith-machine-incline-bench-press",
+      "base": "exports/library/mb82/smith-machine-incline-bench-press",
+      "view": {
+        "yaw": 141,
+        "elevation": 29,
+        "pad": 1.074
+      },
+      "framing": [
+        -250.34624022076724,
+        -951.6648677541439,
+        3022.480927878243
+      ],
+      "maxBend": 24.00000000000002,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-incline-bench-press-start.webp",
+          "px": 480,
+          "sha256": "8099d97da2c1833a3b672de385b295a6cc814f7d282304446373c852d14a569a",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-incline-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "a1bc6d5c676c3281c9fcb9184fb70531aadb362c331e941780e3c654a80b042e",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-incline-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "a0bff6c073d66dbb0841576b0d7f4dd6b023a8d25d60d7ddcb8639a705c09aaf",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith incline shoulder raise",
+      "variant": "smith-incline-shoulder-raise",
+      "base": "exports/library/mb82/smith-incline-shoulder-raise",
+      "view": {
+        "yaw": 141,
+        "elevation": 29,
+        "pad": 1.074
+      },
+      "framing": [
+        -250.34624022076724,
+        -951.6648677541439,
+        3022.480927878243
+      ],
+      "maxBend": 2.3167064814569667,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-incline-shoulder-raise-start.webp",
+          "px": 480,
+          "sha256": "8099d97da2c1833a3b672de385b295a6cc814f7d282304446373c852d14a569a",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-incline-shoulder-raise-finish.webp",
+          "px": 480,
+          "sha256": "2c86ef97ee71d4348f9684b0c2f742d2784c8b56bb967fda91daf4b6a6e06858",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-incline-shoulder-raise-thumb.webp",
+          "px": 160,
+          "sha256": "a0bff6c073d66dbb0841576b0d7f4dd6b023a8d25d60d7ddcb8639a705c09aaf",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "jm press",
+      "variant": "jm-press",
+      "base": "exports/library/mb82/jm-press",
+      "view": {
+        "yaw": 141,
+        "elevation": 29,
+        "pad": 1.074
+      },
+      "framing": [
+        -209.62352226434456,
+        -927.2845828651509,
+        3074.8497798198
+      ],
+      "maxBend": 24.00000000000002,
+      "files": [
+        {
+          "asset": "exports/library/mb82/jm-press-start.webp",
+          "px": 480,
+          "sha256": "c0ca06f5cc3af3efd597a207299318860d8472506ec1653ca583637a9e1f2af4",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/mb82/jm-press-finish.webp",
+          "px": 480,
+          "sha256": "d41ca29f457556d5b4b723225140a6d5aed1ec0706523c152ce2d4e07fc115eb",
+          "border": 13
+        },
+        {
+          "asset": "exports/library/mb82/jm-press-thumb.webp",
+          "px": 160,
+          "sha256": "9e35cf0becbba59a2084e0cc36b887837ebf3bea90a2bd4d04224df6e9690a8e",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine shoulder press",
+      "variant": "smith-machine-shoulder-press",
+      "base": "exports/library/mb82/smith-machine-shoulder-press",
+      "view": {
+        "yaw": 150,
+        "elevation": 17,
+        "pad": 1.074
+      },
+      "framing": [
+        -189.50192780926187,
+        -1083.158144252774,
+        2733.15871910137
+      ],
+      "maxBend": 24.961308601171943,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-shoulder-press-start.webp",
+          "px": 480,
+          "sha256": "efd2e61bc954e18ded02d7b9387ee864324200003bff104d043a1e57c290c2c0",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-shoulder-press-finish.webp",
+          "px": 480,
+          "sha256": "6831c5656b3ddd97145052cef3c07396804d71dedc0ab83a488d66988e3afbc0",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-shoulder-press-thumb.webp",
+          "px": 160,
+          "sha256": "8770af03d8cf44fc01ad9c9e9069be8af3a1796309bdc6a736e25de2b71c537b",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine squat",
+      "variant": "smith-machine-squat",
+      "base": "exports/library/mb82/smith-machine-squat",
+      "view": {
+        "yaw": 144,
+        "elevation": 15,
+        "pad": 1.074
+      },
+      "framing": [
+        -234.3755363172636,
+        -1087.8796345724345,
+        2718.3506877210966
+      ],
+      "maxBend": 23.279760290972163,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-squat-start.webp",
+          "px": 480,
+          "sha256": "326bb3373aa4c24e07e8da12accc8789243102b48de4f05d43286843b773c599",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-squat-finish.webp",
+          "px": 480,
+          "sha256": "9b31a6b40f538bab2db40fc83820a40e3a409d665dd48e89bb323eee7a1abaca",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-squat-thumb.webp",
+          "px": 160,
+          "sha256": "439f321691de22045ea3ea4a6bf447f40219a226e4a8ed5a01045ee4de85e259",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "chair squat",
+      "variant": "chair-squat",
+      "base": "exports/library/mb82/chair-squat",
+      "view": {
+        "yaw": 144,
+        "elevation": 15,
+        "pad": 1.074
+      },
+      "framing": [
+        -234.3755363172636,
+        -1087.8796345724345,
+        2718.3506877210966
+      ],
+      "maxBend": 23.279760290972163,
+      "files": [
+        {
+          "asset": "exports/library/mb82/chair-squat-start.webp",
+          "px": 480,
+          "sha256": "334c4ec46fab131c04604f1f1eb375cea1cbf64cbd28bfefaf42aa7f357ecc53",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/chair-squat-finish.webp",
+          "px": 480,
+          "sha256": "b49b44e7378fd163ac57578b646d8e2e5a93d72179d7f1974c47c1d18fb3af63",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/chair-squat-thumb.webp",
+          "px": 160,
+          "sha256": "418ddd0e6bc88e9aa2dc16b11f57a5173edb179f487515d3bf9d9e01340d5f4a",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine hack squat",
+      "variant": "smith-machine-hack-squat",
+      "base": "exports/library/mb82/smith-machine-hack-squat",
+      "view": {
+        "yaw": 144,
+        "elevation": 15,
+        "pad": 1.074
+      },
+      "framing": [
+        -234.3755363172636,
+        -1086.6644629089405,
+        2720.9608764542813
+      ],
+      "maxBend": 27.674580947251822,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-hack-squat-start.webp",
+          "px": 480,
+          "sha256": "062d99e398fb1f5a9241da6d96b85d1c3ccb5f07921c76e06335f023c878a98a",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-hack-squat-finish.webp",
+          "px": 480,
+          "sha256": "6f1ef98b3a6ebe047aea2453833073da0483cb9adb87a058499293e00349314a",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-hack-squat-thumb.webp",
+          "px": 160,
+          "sha256": "f1085f6176db43ed42c1a32dbd56d6638da270c07b9a1933c45de733edd28957",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine calf raise",
+      "variant": "smith-machine-calf-raise",
+      "base": "exports/library/mb82/smith-machine-calf-raise",
+      "view": {
+        "yaw": 132,
+        "elevation": 11,
+        "pad": 1.074
+      },
+      "framing": [
+        -314.2628471967475,
+        -1096.5660622749865,
+        2660.387196263758
+      ],
+      "maxBend": 23.279760290972163,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-calf-raise-start.webp",
+          "px": 480,
+          "sha256": "efa8e36836ba4fb928b72c12949b85bf4c26da4755004a755e0d0f1ca4045911",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-calf-raise-finish.webp",
+          "px": 480,
+          "sha256": "908c5561a3ab0c63a82e5deb2875a996755cee5674584c5e2c453f01bc104f87",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-calf-raise-thumb.webp",
+          "px": 160,
+          "sha256": "c5e99f8d5c479c72e070c71b32c672740842b7c643ee4bcd990ec1af90824502",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine reverse calf raises",
+      "variant": "smith-machine-reverse-calf-raises",
+      "base": "exports/library/mb82/smith-machine-reverse-calf-raises",
+      "view": {
+        "yaw": 132,
+        "elevation": 11,
+        "pad": 1.074
+      },
+      "framing": [
+        -314.2628471967475,
+        -1096.5660622749865,
+        2660.387196263758
+      ],
+      "maxBend": 23.279760290972163,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-reverse-calf-raises-start.webp",
+          "px": 480,
+          "sha256": "3d0b9ebc37577763bca03851a364180e90103c7da68cdc5d8024cc691a271165",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-reverse-calf-raises-finish.webp",
+          "px": 480,
+          "sha256": "2e562fb23c8a428e3c6b3c780096ea585878297df9821c97dcf50a3861cb0911",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-reverse-calf-raises-thumb.webp",
+          "px": 160,
+          "sha256": "517ab74e7e693d07a51a453db1df22b9465c27eb2334b68794e9ec926b71fbeb",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith single leg split squat",
+      "variant": "smith-single-leg-split-squat",
+      "base": "exports/library/mb82/smith-single-leg-split-squat",
+      "view": {
+        "yaw": -157,
+        "elevation": 24,
+        "pad": 1.074
+      },
+      "framing": [
+        134.5611070896402,
+        -1052.2037420851061,
+        2778.0953616804804
+      ],
+      "maxBend": 23.279760290972163,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-single-leg-split-squat-start.webp",
+          "px": 480,
+          "sha256": "524f45f60055116c4fa3add7987b471d9333cc583dc04017331b8410c0ae852c",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-single-leg-split-squat-finish.webp",
+          "px": 480,
+          "sha256": "b13cc4a1d70a55e59ac2d4441c734714762b90b49db4a449cc97508fe41e1b69",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-single-leg-split-squat-thumb.webp",
+          "px": 160,
+          "sha256": "69a70099c98aa8b3e0917fda08f136eb1d6799149a192d9d4a6d320c4d7fcb9f",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine pistol squat",
+      "variant": "smith-machine-pistol-squat",
+      "base": "exports/library/mb82/smith-machine-pistol-squat",
+      "view": {
+        "yaw": 124,
+        "elevation": 23,
+        "pad": 1.074
+      },
+      "framing": [
+        -218.70287315188773,
+        -1037.3019614094846,
+        2870.7309740426717
+      ],
+      "maxBend": 23.279760290972163,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-pistol-squat-start.webp",
+          "px": 480,
+          "sha256": "d531746e465c50fc25c7dfa22961bf60a4b14a051e8b528c84c58bce4be961b5",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-pistol-squat-finish.webp",
+          "px": 480,
+          "sha256": "400b656653ceb532a61cf02ec1c62072d1f6cf13a3563495f9de669e9cafe5c6",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-pistol-squat-thumb.webp",
+          "px": 160,
+          "sha256": "d42f63c5787c6b04be141ccd906c76510e68680de22fb28f18a9bbcd9bc4b46f",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "lunge sprint",
+      "variant": "lunge-sprint",
+      "base": "exports/library/mb82/lunge-sprint",
+      "view": {
+        "yaw": -157,
+        "elevation": 24,
+        "pad": 1.074
+      },
+      "framing": [
+        134.5611070896402,
+        -1052.2037420851061,
+        2778.0953616804804
+      ],
+      "maxBend": 23.279760290972163,
+      "files": [
+        {
+          "asset": "exports/library/mb82/lunge-sprint-start.webp",
+          "px": 480,
+          "sha256": "d4f82d6cbcd186646ef4e86b3fcdbd2158b5b37f601a6d040f1d46107bf59a6b",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/lunge-sprint-finish.webp",
+          "px": 480,
+          "sha256": "9e760433c6e7362593bc279aa009ed82af1902f25c4bf4019d6888caa8b230c0",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/lunge-sprint-thumb.webp",
+          "px": 160,
+          "sha256": "55db6d920a0e112a445b0536c53a551a06f639ee1ac60271e451e3c3ea27d1fa",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine behind the back shrug",
+      "variant": "smith-machine-behind-the-back-shrug",
+      "base": "exports/library/mb82/smith-machine-behind-the-back-shrug",
+      "view": {
+        "yaw": 150,
+        "elevation": 17,
+        "pad": 1.074
+      },
+      "framing": [
+        -189.50192780926187,
+        -1083.158144252774,
+        2733.15871910137
+      ],
+      "maxBend": 5.340643072293544,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-behind-the-back-shrug-start.webp",
+          "px": 480,
+          "sha256": "e1d3be0a983951e17cd59d85089f36c67432324c0213d63eb0c6bacd109e2d10",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-behind-the-back-shrug-finish.webp",
+          "px": 480,
+          "sha256": "83dec8e03a1d3ade59f786e42e4543ec598f6fce91cc693d0760e7be9d8313cd",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-behind-the-back-shrug-thumb.webp",
+          "px": 160,
+          "sha256": "b19a26d65ccf3306efc67278eec4eae8a8a76d7935df0dad62af115a24569905",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine upright row",
+      "variant": "smith-machine-upright-row",
+      "base": "exports/library/mb82/smith-machine-upright-row",
+      "view": {
+        "yaw": 150,
+        "elevation": 17,
+        "pad": 1.074
+      },
+      "framing": [
+        -189.50192780926187,
+        -1083.158144252774,
+        2733.15871910137
+      ],
+      "maxBend": 32.000000000000014,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-upright-row-start.webp",
+          "px": 480,
+          "sha256": "054b26510260cde7554a717cc8512bc083a1dee11981765e35158335f62d2309",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-upright-row-finish.webp",
+          "px": 480,
+          "sha256": "3d2b1a8f1d2cff486e3aac5784868d861fc227ca4bf81cb73b869635fdb60d20",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-upright-row-thumb.webp",
+          "px": 160,
+          "sha256": "1cece4aafe247297aa436ec1c2aa00576957ac04486430c1e370b7b199baa02f",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine one arm upright row",
+      "variant": "smith-machine-one-arm-upright-row",
+      "base": "exports/library/mb82/smith-machine-one-arm-upright-row",
+      "view": {
+        "yaw": 150,
+        "elevation": 17,
+        "pad": 1.074
+      },
+      "framing": [
+        -189.50192780926187,
+        -1083.158144252774,
+        2733.15871910137
+      ],
+      "maxBend": 32.000000000000014,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-one-arm-upright-row-start.webp",
+          "px": 480,
+          "sha256": "69446ec739a8ff89783576f18bc715ee1092df580bb6ca655a87c6eba705da67",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-one-arm-upright-row-finish.webp",
+          "px": 480,
+          "sha256": "8c8f46cfc5d04fe94778594b63b7a451f3229800354c23e401e54b58fec97f0b",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-one-arm-upright-row-thumb.webp",
+          "px": 160,
+          "sha256": "ab243aac562f2fa997f432db1064e153d42f85d48de92be8f815d7439242554a",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine bent over row",
+      "variant": "smith-machine-bent-over-row",
+      "base": "exports/library/mb82/smith-machine-bent-over-row",
+      "view": {
+        "yaw": 137,
+        "elevation": 21,
+        "pad": 1.074
+      },
+      "framing": [
+        -283.44957502136623,
+        -1058.598025728289,
+        2830.967846235208
+      ],
+      "maxBend": 18.790660762469546,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-bent-over-row-start.webp",
+          "px": 480,
+          "sha256": "b4a0e6cce569daa88085b3b6144a7e17598f966cb7970fc646cf88cd846b43ad",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-bent-over-row-finish.webp",
+          "px": 480,
+          "sha256": "31aabd28cd1895a2cb1fe8b12a7d01bdfeb1e5c1621cd7fb26ba044d5d677f13",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-bent-over-row-thumb.webp",
+          "px": 160,
+          "sha256": "b067d7c9043c5b6bc0144d8591897879d6366f6d53ac951e727c069125a45efd",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine stiff legged deadlift",
+      "variant": "smith-machine-stiff-legged-deadlift",
+      "base": "exports/library/mb82/smith-machine-stiff-legged-deadlift",
+      "view": {
+        "yaw": 150,
+        "elevation": 17,
+        "pad": 1.074
+      },
+      "framing": [
+        -189.50192780926187,
+        -1083.158144252774,
+        2733.15871910137
+      ],
+      "maxBend": 3.8584680948161147,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-stiff-legged-deadlift-start.webp",
+          "px": 480,
+          "sha256": "f7e648d09a00b814920ff01402cc61e81e4414e39882ee39cc68b344aa1e6314",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-stiff-legged-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "8fedee73fa5453ecbda8785778ce6e9755eebf74bc06a94b1afcda1971e0033b",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-stiff-legged-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "4fb0150697a3562d7533f4f1ec8ca25280d2f0a75f0f93b8ccc80ab6c82fbdb0",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine hang power clean",
+      "variant": "smith-machine-hang-power-clean",
+      "base": "exports/library/mb82/smith-machine-hang-power-clean",
+      "view": {
+        "yaw": 133,
+        "elevation": 14,
+        "pad": 1.074
+      },
+      "framing": [
+        -309.63913195876887,
+        -1086.3752062991573,
+        2718.307013770815
+      ],
+      "maxBend": 32.000000000000014,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-hang-power-clean-start.webp",
+          "px": 480,
+          "sha256": "842692f3ce3e1874609eeab28b18194371ab8df2c37161b44b4ecc2039e7d6dc",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-hang-power-clean-finish.webp",
+          "px": 480,
+          "sha256": "e3529203ceb1318288430c2c22e063d72e2769d2f5efa46d9388239166223b6f",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-hang-power-clean-thumb.webp",
+          "px": 160,
+          "sha256": "c0c9d8032a1e38647141393da137b12fe621336dee47bc7292348521592c4b81",
+          "border": 2
+        }
+      ]
+    },
+    {
+      "id": "smith machine hip raise",
+      "variant": "smith-machine-hip-raise",
+      "base": "exports/library/mb82/smith-machine-hip-raise",
+      "view": {
+        "yaw": 152,
+        "elevation": 34,
+        "pad": 1.074
+      },
+      "framing": [
+        -174.0576882651289,
+        -976.3144107864723,
+        2857.1137954458422
+      ],
+      "maxBend": 28.000000000000007,
+      "files": [
+        {
+          "asset": "exports/library/mb82/smith-machine-hip-raise-start.webp",
+          "px": 480,
+          "sha256": "92bf02cbc2c8a065c5ee1749d641c0e0a4a5740f8ef1f86c4d330afcfd6d659e",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-hip-raise-finish.webp",
+          "px": 480,
+          "sha256": "bd1cef4970b913764cf6053100a1eb9aaef763c0c104654112db5769707fed35",
+          "border": 12
+        },
+        {
+          "asset": "exports/library/mb82/smith-machine-hip-raise-thumb.webp",
+          "px": 160,
+          "sha256": "d29e635111c5c8b2ee0e198a43a66386f8ca2807873136f80d2d2248aef7170e",
+          "border": 2
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

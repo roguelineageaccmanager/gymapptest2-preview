@@ -1,0 +1,1072 @@
+{
+  "id": "sidecable",
+  "variants": [
+    "external-handle",
+    "external-cuff",
+    "fly-handle",
+    "fly-softhandle",
+    "fly-cuff",
+    "behind-handle",
+    "behind-softhandle",
+    "behind-cuff"
+  ],
+  "views": {
+    "full": {
+      "yaw": 157,
+      "elevation": 16,
+      "pad": 1.074
+    },
+    "detail": {
+      "yaw": 132,
+      "elevation": 17,
+      "groups": [
+        "body",
+        "arm",
+        "hand",
+        "band",
+        "link",
+        "lead",
+        "bar",
+        "shorts"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "variant": "external-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/sidecable/external-handle-start.webp",
+      "master": "prototypes/sidecable/external-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          1155
+        ],
+        "eyes": [
+          [
+            -169.91311557945238,
+            284.9929224545391,
+            1154.6218824254647
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            -2.9260976779221446,
+            282.91213634080293,
+            1154.5432598910756
+          ]
+        ],
+        "loadRise": [
+          333.0746604720135
+        ],
+        "cuff": null,
+        "viewMirror": true
+      },
+      "thumb": "exports/sidecable/external-handle-thumb.webp"
+    },
+    {
+      "variant": "external-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/sidecable/external-handle-finish.webp",
+      "master": "prototypes/sidecable/external-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          1155
+        ],
+        "eyes": [
+          [
+            298.1447779017906,
+            273.4824195709439,
+            1154.5962906697534
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            465.12084789606183,
+            270.6558957333051,
+            1154.5432598910756
+          ]
+        ],
+        "loadRise": [
+          567.1634766129531
+        ],
+        "cuff": null,
+        "viewMirror": true
+      }
+    },
+    {
+      "variant": "external-handle",
+      "role": "detail",
+      "t": 0.61,
+      "asset": "exports/sidecable/external-handle-detail.webp",
+      "master": "prototypes/sidecable/external-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        178.0383364175915,
+        -1206.927969269451,
+        1181.5614648252645
+      ],
+      "audit": {
+        "outlets": [
+          1155
+        ],
+        "eyes": [
+          [
+            123.51466722302345,
+            356.78214747201434,
+            1154.603544707276
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            290.2502018154639,
+            366.17671344996313,
+            1154.5432598910756
+          ]
+        ],
+        "loadRise": [
+          480.62696062245345
+        ],
+        "cuff": null,
+        "viewMirror": true
+      }
+    },
+    {
+      "variant": "external-cuff",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/sidecable/external-cuff-start.webp",
+      "master": "prototypes/sidecable/external-cuff-start.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          1155
+        ],
+        "eyes": [
+          [
+            21.193220520175267,
+            170.03834577912252,
+            1154.5819108525932
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          432.50801176837615
+        ],
+        "cuff": [
+          64.59173996826519,
+          210.50811988050506,
+          1154.5432598910756
+        ],
+        "viewMirror": true
+      },
+      "thumb": "exports/sidecable/external-cuff-thumb.webp"
+    },
+    {
+      "variant": "external-cuff",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/sidecable/external-cuff-finish.webp",
+      "master": "prototypes/sidecable/external-cuff-finish.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          1155
+        ],
+        "eyes": [
+          [
+            352.6851841205205,
+            244.5703365010955,
+            1154.5699225297806
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          594.822051786038
+        ],
+        "cuff": [
+          393.9062076625354,
+          201.88471705786438,
+          1154.5432598910756
+        ],
+        "viewMirror": true
+      }
+    },
+    {
+      "variant": "external-cuff",
+      "role": "detail",
+      "t": 0.61,
+      "asset": "exports/sidecable/external-cuff-detail.webp",
+      "master": "prototypes/sidecable/external-cuff-detail.webp",
+      "px": 288,
+      "framing": [
+        178.0383364175915,
+        -1206.927969269451,
+        1181.5614648252645
+      ],
+      "audit": {
+        "outlets": [
+          1155
+        ],
+        "eyes": [
+          [
+            212.67677935771036,
+            280.7097652268187,
+            1154.5653870973392
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          524.381486529898
+        ],
+        "cuff": [
+          270.86847763576736,
+          269.09247802617165,
+          1154.5432598910756
+        ],
+        "viewMirror": true
+      }
+    },
+    {
+      "variant": "fly-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/sidecable/fly-handle-start.webp",
+      "master": "prototypes/sidecable/fly-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          1420
+        ],
+        "eyes": [
+          [
+            901.7428977081101,
+            160.89603444322347,
+            1439.193284613703
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            776.2739661948974,
+            270.8473511392755,
+            1446.76
+          ]
+        ],
+        "loadRise": [
+          143.71662272068005
+        ],
+        "cuff": null
+      },
+      "thumb": "exports/sidecable/fly-handle-thumb.webp"
+    },
+    {
+      "variant": "fly-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/sidecable/fly-handle-finish.webp",
+      "master": "prototypes/sidecable/fly-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          1420
+        ],
+        "eyes": [
+          [
+            124.94299659018138,
+            536.2350914112566,
+            1443.6626629824862
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            -18.395079748036213,
+            621.8715461198633,
+            1446.76
+          ]
+        ],
+        "loadRise": [
+          569.4974840045817
+        ],
+        "cuff": null
+      }
+    },
+    {
+      "variant": "fly-handle",
+      "role": "detail",
+      "t": 0.62,
+      "asset": "exports/sidecable/fly-handle-detail.webp",
+      "master": "prototypes/sidecable/fly-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        178.0383364175915,
+        -1206.927969269451,
+        1181.5614648252645
+      ],
+      "audit": {
+        "outlets": [
+          1420
+        ],
+        "eyes": [
+          [
+            457.7002218147678,
+            527.197056588967,
+            1442.9271504813369
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            330.26265209703655,
+            635.057962801578,
+            1446.76
+          ]
+        ],
+        "loadRise": [
+          431.1723775563163
+        ],
+        "cuff": null
+      }
+    },
+    {
+      "variant": "fly-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/sidecable/fly-softhandle-start.webp",
+      "master": "prototypes/sidecable/fly-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          1420
+        ],
+        "eyes": [
+          [
+            931.7953363939096,
+            134.56038972560623,
+            1437.3808976948294
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            776.2739661948973,
+            270.8473511392755,
+            1446.76
+          ]
+        ],
+        "loadRise": [
+          123.71715286022695
+        ],
+        "cuff": null
+      },
+      "thumb": "exports/sidecable/fly-softhandle-thumb.webp"
+    },
+    {
+      "variant": "fly-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/sidecable/fly-softhandle-finish.webp",
+      "master": "prototypes/sidecable/fly-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          1420
+        ],
+        "eyes": [
+          [
+            159.27546996460478,
+            515.7233657325485,
+            1442.9207858525426
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            -18.395079748036213,
+            621.8715461198633,
+            1446.76
+          ]
+        ],
+        "loadRise": [
+          549.4974878483802
+        ],
+        "cuff": null
+      }
+    },
+    {
+      "variant": "fly-softhandle",
+      "role": "detail",
+      "t": 0.62,
+      "asset": "exports/sidecable/fly-softhandle-detail.webp",
+      "master": "prototypes/sidecable/fly-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        178.0383364175915,
+        -1206.927969269451,
+        1181.5614648252645
+      ],
+      "audit": {
+        "outlets": [
+          1420
+        ],
+        "eyes": [
+          [
+            488.224190609434,
+            501.362108993132,
+            1442.0091026924356
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            330.26265209703655,
+            635.057962801578,
+            1446.76
+          ]
+        ],
+        "loadRise": [
+          411.17239843600703
+        ],
+        "cuff": null
+      }
+    },
+    {
+      "variant": "fly-cuff",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/sidecable/fly-cuff-start.webp",
+      "master": "prototypes/sidecable/fly-cuff-start.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          1420
+        ],
+        "eyes": [
+          [
+            731.0284142368557,
+            164.67751233728205,
+            1448.5038339287012
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          214.476759272342
+        ],
+        "cuff": [
+          696.2453835479148,
+          212.70318239025073,
+          1450.72
+        ]
+      },
+      "thumb": "exports/sidecable/fly-cuff-thumb.webp"
+    },
+    {
+      "variant": "fly-cuff",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/sidecable/fly-cuff-finish.webp",
+      "master": "prototypes/sidecable/fly-cuff-finish.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          1420
+        ],
+        "eyes": [
+          [
+            85.03068462811343,
+            570.7404788227836,
+            1443.4492870449558
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          595.4855202077625
+        ],
+        "cuff": [
+          35.48103203889652,
+          538.9096091926077,
+          1450.72
+        ]
+      }
+    },
+    {
+      "variant": "fly-cuff",
+      "role": "detail",
+      "t": 0.62,
+      "asset": "exports/sidecable/fly-cuff-detail.webp",
+      "master": "prototypes/sidecable/fly-cuff-detail.webp",
+      "px": 288,
+      "framing": [
+        178.0383364175915,
+        -1206.927969269451,
+        1181.5614648252645
+      ],
+      "audit": {
+        "outlets": [
+          1420
+        ],
+        "eyes": [
+          [
+            389.3784350701008,
+            535.9240844092095,
+            1446.9442779656638
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          460.4341422576023
+        ],
+        "cuff": [
+          330.159062529649,
+          536.137248746323,
+          1450.72
+        ]
+      }
+    },
+    {
+      "variant": "behind-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/sidecable/behind-handle-start.webp",
+      "master": "prototypes/sidecable/behind-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          247
+        ],
+        "eyes": [
+          [
+            59.34452194995949,
+            -247.62729047837365,
+            781.8741342580881
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            206.48426178587036,
+            -215.7,
+            854.1205534339201
+          ]
+        ],
+        "loadRise": [
+          550.3579877640974
+        ],
+        "cuff": null,
+        "viewTurn": 180
+      },
+      "thumb": "exports/sidecable/behind-handle-thumb.webp"
+    },
+    {
+      "variant": "behind-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/sidecable/behind-handle-finish.webp",
+      "master": "prototypes/sidecable/behind-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          247
+        ],
+        "eyes": [
+          [
+            675.8059542874269,
+            -235.94610640441576,
+            1349.319246642834
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            815.0334759972654,
+            -215.70000000000005,
+            1439.2903107356717
+          ]
+        ],
+        "loadRise": [
+          955.5098212462365
+        ],
+        "cuff": null,
+        "viewTurn": 180
+      }
+    },
+    {
+      "variant": "behind-handle",
+      "role": "detail",
+      "t": 0.47,
+      "asset": "exports/sidecable/behind-handle-detail.webp",
+      "master": "prototypes/sidecable/behind-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        178.0383364175915,
+        -1206.927969269451,
+        1181.5614648252645
+      ],
+      "audit": {
+        "outlets": [
+          247
+        ],
+        "eyes": [
+          [
+            455.7285760103403,
+            -240.26862197093263,
+            938.3042147792747
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            605.4930586575308,
+            -215.70000000000005,
+            1007.9890951470329
+          ]
+        ],
+        "loadRise": [
+          760.3642160617067
+        ],
+        "cuff": null,
+        "viewTurn": 180
+      }
+    },
+    {
+      "variant": "behind-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/sidecable/behind-softhandle-start.webp",
+      "master": "prototypes/sidecable/behind-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          247
+        ],
+        "eyes": [
+          [
+            24.10147049225629,
+            -255.27454568277452,
+            764.5696027189667
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            206.48426178587036,
+            -215.7,
+            854.1205534339201
+          ]
+        ],
+        "loadRise": [
+          530.3584505519525
+        ],
+        "cuff": null,
+        "viewTurn": 180
+      },
+      "thumb": "exports/sidecable/behind-softhandle-thumb.webp"
+    },
+    {
+      "variant": "behind-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/sidecable/behind-softhandle-finish.webp",
+      "master": "prototypes/sidecable/behind-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          247
+        ],
+        "eyes": [
+          [
+            642.4580448958487,
+            -240.79547320786864,
+            1327.7692911714958
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            815.0334759972654,
+            -215.70000000000005,
+            1439.290310735672
+          ]
+        ],
+        "loadRise": [
+          935.5100678665565
+        ],
+        "cuff": null,
+        "viewTurn": 180
+      }
+    },
+    {
+      "variant": "behind-softhandle",
+      "role": "detail",
+      "t": 0.47,
+      "asset": "exports/sidecable/behind-softhandle-detail.webp",
+      "master": "prototypes/sidecable/behind-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        178.0383364175915,
+        -1206.927969269451,
+        1181.5614648252645
+      ],
+      "audit": {
+        "outlets": [
+          247
+        ],
+        "eyes": [
+          [
+            419.85684363975577,
+            -246.1533218442099,
+            921.613225469632
+          ]
+        ],
+        "contacts": [
+          null,
+          [
+            605.4930586575308,
+            -215.70000000000005,
+            1007.9890951470329
+          ]
+        ],
+        "loadRise": [
+          740.3643873041523
+        ],
+        "cuff": null,
+        "viewTurn": 180
+      }
+    },
+    {
+      "variant": "behind-cuff",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/sidecable/behind-cuff-start.webp",
+      "master": "prototypes/sidecable/behind-cuff-start.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          247
+        ],
+        "eyes": [
+          [
+            160.86096065909499,
+            -185.7701214843954,
+            955.830692389369
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          641.3245002092676
+        ],
+        "cuff": [
+          219.5836403085008,
+          -185.01000000000002,
+          947.3274747558952
+        ],
+        "viewTurn": 180
+      },
+      "thumb": "exports/sidecable/behind-cuff-thumb.webp"
+    },
+    {
+      "variant": "behind-cuff",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/sidecable/behind-cuff-finish.webp",
+      "master": "prototypes/sidecable/behind-cuff-finish.webp",
+      "px": 480,
+      "framing": [
+        -517.5779594464943,
+        -916.5624662920604,
+        3122.986498536001
+      ],
+      "audit": {
+        "outlets": [
+          247
+        ],
+        "eyes": [
+          [
+            704.0942187101632,
+            -209.25683699244897,
+            1408.09411797046
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          985.0315665798043
+        ],
+        "cuff": [
+          722.9673685050456,
+          -185.01000000000002,
+          1458.8595659905607
+        ],
+        "viewTurn": 180
+      }
+    },
+    {
+      "variant": "behind-cuff",
+      "role": "detail",
+      "t": 0.47,
+      "asset": "exports/sidecable/behind-cuff-detail.webp",
+      "master": "prototypes/sidecable/behind-cuff-detail.webp",
+      "px": 288,
+      "framing": [
+        178.0383364175915,
+        -1206.927969269451,
+        1181.5614648252645
+      ],
+      "audit": {
+        "outlets": [
+          247
+        ],
+        "eyes": [
+          [
+            503.983219715638,
+            -195.17915195129083,
+            1058.9487163519907
+          ]
+        ],
+        "contacts": [
+          null,
+          null
+        ],
+        "loadRise": [
+          811.9487848040482
+        ],
+        "cuff": [
+          555.0317391792718,
+          -185.01,
+          1087.4420946908708
+        ],
+        "viewTurn": 180
+      }
+    }
+  ],
+  "checks": {
+    "samples": 808,
+    "checks": [
+      {
+        "id": "external-handle",
+        "samples": 101,
+        "travel": [
+          234.08881614093963
+        ],
+        "step": 0,
+        "error": 3.410605131648481e-13,
+        "margin": 163.6219060362478,
+        "flex": [
+          44.57838168916243,
+          88.35241093816433
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "fly-handle",
+        "samples": 101,
+        "travel": [
+          425.78086128390163
+        ],
+        "step": 4.838754151568119,
+        "error": 3.410605131648481e-13,
+        "margin": 358.7148940969343,
+        "flex": [
+          19.983829263272664,
+          44.57838168916243
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "fly-softhandle",
+        "samples": 101,
+        "travel": [
+          425.7803349881532
+        ],
+        "step": 4.838754151568119,
+        "error": 3.410605131648481e-13,
+        "margin": 358.7304717565267,
+        "flex": [
+          19.983829263272643,
+          44.57838168916243
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "behind-handle",
+        "samples": 101,
+        "travel": [
+          405.15183348213907
+        ],
+        "step": 4.639795578629104,
+        "error": 3.410605131648481e-13,
+        "margin": 216.67442908331455,
+        "flex": [
+          17.28549940070166,
+          44.57838168916243
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "behind-softhandle",
+        "samples": 101,
+        "travel": [
+          405.151617314604
+        ],
+        "step": 4.639795578629104,
+        "error": 3.410605131648481e-13,
+        "margin": 232.5017876935108,
+        "flex": [
+          17.28549940070164,
+          44.57838168916243
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "external-cuff",
+        "samples": 101,
+        "travel": [
+          162.3140400176618
+        ],
+        "step": 4.147384204896067,
+        "error": 2.360884497795176e-13,
+        "clearance": 39.81410823752174,
+        "flex": [
+          81.49256405592543,
+          88.35241093816433
+        ],
+        "bend": 0.0000017075472925031877
+      },
+      {
+        "id": "fly-cuff",
+        "samples": 101,
+        "travel": [
+          381.0087609354205
+        ],
+        "step": 8.738650416447843,
+        "error": 2.604892696897332e-13,
+        "clearance": 365.55560854042784,
+        "flex": [
+          19.983829263272664,
+          26.977982897659817
+        ],
+        "bend": 0.0000017075472925031877
+      },
+      {
+        "id": "behind-cuff",
+        "samples": 101,
+        "travel": [
+          343.7070663705367
+        ],
+        "step": 8.346931499462993,
+        "error": 2.5421149729252077e-13,
+        "clearance": 105.79583332534855,
+        "flex": [
+          17.28549940070166,
+          17.28549940070181
+        ],
+        "bend": 0.0000014787793334710982
+      }
+    ]
+  }
+}

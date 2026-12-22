@@ -1,0 +1,155 @@
+{
+  "uniqueFiles": 25,
+  "bounds": [
+    {
+      "file": "prototypes/cardiofive/arc-start.webp",
+      "inset": 47,
+      "coverage": 828228,
+      "soft": 45940
+    },
+    {
+      "file": "exports/cardiofive/arc-start.webp",
+      "inset": 13,
+      "coverage": 85454,
+      "soft": 13870
+    },
+    {
+      "file": "exports/cardiofive/arc-thumb.webp",
+      "inset": 2,
+      "coverage": 10843,
+      "soft": 4211
+    },
+    {
+      "file": "prototypes/cardiofive/arc-finish.webp",
+      "inset": 47,
+      "coverage": 815902,
+      "soft": 46904
+    },
+    {
+      "file": "exports/cardiofive/arc-finish.webp",
+      "inset": 13,
+      "coverage": 84277,
+      "soft": 14043
+    },
+    {
+      "file": "prototypes/cardiofive/lateralx-start.webp",
+      "inset": 47,
+      "coverage": 599828,
+      "soft": 20752
+    },
+    {
+      "file": "exports/cardiofive/lateralx-start.webp",
+      "inset": 12,
+      "coverage": 60704,
+      "soft": 6289
+    },
+    {
+      "file": "exports/cardiofive/lateralx-thumb.webp",
+      "inset": 2,
+      "coverage": 7454,
+      "soft": 1993
+    },
+    {
+      "file": "prototypes/cardiofive/lateralx-finish.webp",
+      "inset": 47,
+      "coverage": 552174,
+      "soft": 20524
+    },
+    {
+      "file": "exports/cardiofive/lateralx-finish.webp",
+      "inset": 12,
+      "coverage": 55999,
+      "soft": 6195
+    },
+    {
+      "file": "prototypes/cardiofive/rope-start.webp",
+      "inset": 47,
+      "coverage": 516688,
+      "soft": 51334
+    },
+    {
+      "file": "exports/cardiofive/rope-start.webp",
+      "inset": 12,
+      "coverage": 55893,
+      "soft": 15311
+    },
+    {
+      "file": "exports/cardiofive/rope-thumb.webp",
+      "inset": 2,
+      "coverage": 7431,
+      "soft": 4015
+    },
+    {
+      "file": "prototypes/cardiofive/rope-finish.webp",
+      "inset": 47,
+      "coverage": 518343,
+      "soft": 51416
+    },
+    {
+      "file": "exports/cardiofive/rope-finish.webp",
+      "inset": 12,
+      "coverage": 56084,
+      "soft": 15362
+    },
+    {
+      "file": "prototypes/cardiofive/jlx-start.webp",
+      "inset": 47,
+      "coverage": 994383,
+      "soft": 17940
+    },
+    {
+      "file": "exports/cardiofive/jlx-start.webp",
+      "inset": 13,
+      "coverage": 98936,
+      "soft": 5455
+    },
+    {
+      "file": "exports/cardiofive/jlx-thumb.webp",
+      "inset": 2,
+      "coverage": 11624,
+      "soft": 1720
+    },
+    {
+      "file": "prototypes/cardiofive/jlx-finish.webp",
+      "inset": 47,
+      "coverage": 989293,
+      "soft": 18161
+    },
+    {
+      "file": "exports/cardiofive/jlx-finish.webp",
+      "inset": 13,
+      "coverage": 98458,
+      "soft": 5519
+    },
+    {
+      "file": "prototypes/cardiofive/tsa-start.webp",
+      "inset": 47,
+      "coverage": 412599,
+      "soft": 26263
+    },
+    {
+      "file": "exports/cardiofive/tsa-start.webp",
+      "inset": 12,
+      "coverage": 42989,
+      "soft": 7962
+    },
+    {
+      "file": "exports/cardiofive/tsa-thumb.webp",
+      "inset": 2,
+      "coverage": 5611,
+      "soft": 2501
+    },
+    {
+      "file": "prototypes/cardiofive/tsa-finish.webp",
+      "inset": 47,
+      "coverage": 400322,
+      "soft": 23748
+    },
+    {
+      "file": "exports/cardiofive/tsa-finish.webp",
+      "inset": 12,
+      "coverage": 41510,
+      "soft": 7163
+    }
+  ]
+}

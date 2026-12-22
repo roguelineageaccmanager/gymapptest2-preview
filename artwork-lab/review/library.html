@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Tracker · Exercise library</title>
+<link rel="stylesheet" href="library.css">
+<script defer src="library.js"></script>
+</head><body>
+<header><div class="brand">GYM TRACKER <span>/</span> ARTWORK LAB</div>
+<nav><a href="index.html">Grip cameras &amp; styles</a><a href="checkpoint-2.html">Machines</a><a href="travel.html">Motion</a></nav></header>
+<main><aside>
+ <h1>Exercise library</h1><p id="count"></p>
+ <input id="q" type="search" placeholder="Find an exercise, grip or model" aria-label="Search">
+ <div class="tools"><select id="group" aria-label="Filter by status"><option value="drawn">Drawn</option><option value="all">All exercises</option><option value="queue">Remaining</option><option value="marks">My reviews</option></select>
+ <select id="type" aria-label="Filter by family"><option value="">All families</option></select></div>
+ <button id="hardware">View all 18 attachments</button>
+ <div id="list"></div>
+ <div id="result"></div>
+</aside>
+<section id="viewer" hidden>
+ <div class="meta"><span id="label"></span><span id="links"></span></div>
+ <h2></h2>
+ <div id="choices" class="tools"></div>
+ <p id="notice"></p>
+ <div class="tools surface">
+ <div class="tools" id="background"><button data-mode="paper" class="on">Light</button><button data-mode="ink">Dark</button><button data-mode="grid">Alpha</button></div>
+ <label id="old"><input type="checkbox" id="before"> Compare original</label>
+ <select id="size" aria-label="Artwork size"><option value="">Fit</option><option>192</option><option>96</option><option>64</option><option>48</option></select>
+ </div>
+ <div id="art"></div>
+ <div id="oldart"></div>
+ <div id="info"></div>
+ <div id="decision">
+  <select id="mark" aria-label="Local decision"><option value="">Unreviewed</option><option>Approved</option><option>Needs changes</option><option>Rejected</option></select>
+  <input id="note" aria-label="Review notes" placeholder="Private review note">
+  <button id="save">Export reviews</button>
+ </div>
+ <p id="hint"></p>
+</section>
+<section id="parts" hidden><div class="meta">Hardware · 18 attachment IDs<button id="return">Back to exercises</button></div>
+ <h2>Attachments</h2><p>Select a drawing to zoom in. Each count shows how many exercise options have a matching pose. D-handle and Soft Handle share a control in the app.</p>
+ <div id="hardwaregrid"></div></section>
+</main>
+<dialog><div class="tools"><button id="zoom">Native size</button><button id="dismiss">Close</button></div><div class="stage"><img alt=""></div></dialog>
+</body></html>

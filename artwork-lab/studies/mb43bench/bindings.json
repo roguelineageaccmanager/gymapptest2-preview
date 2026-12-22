@@ -1,0 +1,18 @@
+[
+  {"id":"cable chest press","variant":"press-handles"},
+  {"id":"cable chest press","attachment":"handles","variant":"press-handles"},
+  {"id":"incline cable chest press","variant":"rising-handles"},
+  {"id":"incline cable chest press","attachment":"handles","variant":"rising-handles"},
+  {"id":"flat bench cable flyes","variant":"flat-handle"},
+  {"id":"flat bench cable flyes","attachment":"handle","variant":"flat-handle"},
+  {"id":"flat bench cable flyes","attachment":"softhandle","variant":"flat-softhandle"},
+  {"id":"flat bench cable flyes","attachment":"cuff","variant":"flat-cuff"},
+  {"id":"incline cable flye","variant":"incline-handle"},
+  {"id":"incline cable flye","attachment":"handle","variant":"incline-handle"},
+  {"id":"incline cable flye","attachment":"softhandle","variant":"incline-softhandle"},
+  {"id":"incline cable flye","attachment":"cuff","variant":"incline-cuff"},
+  {"id":"seated cable fly","variant":"seated-handle"},
+  {"id":"seated cable fly","attachment":"handle","variant":"seated-handle"},
+  {"id":"seated cable fly","attachment":"softhandle","variant":"seated-softhandle"},
+  {"id":"seated cable fly","attachment":"cuff","variant":"seated-cuff"}
+]

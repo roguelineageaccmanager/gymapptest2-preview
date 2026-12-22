@@ -1,0 +1,43 @@
+[
+  {
+    "id": "cable fly",
+    "variant": "fly"
+  },
+  {
+    "id": "high to low cable fly",
+    "variant": "adduction"
+  },
+  {
+    "id": "standing cable chest press",
+    "variant": "press"
+  },
+  {
+    "id": "standing cable chest press",
+    "variant": "press",
+    "attachment": "handles"
+  },
+  {
+    "id": "cable curl",
+    "variant": "curl"
+  },
+  {
+    "id": "single arm cable curl",
+    "variant": "curl-one"
+  },
+  {
+    "id": "cable lateral raise",
+    "variant": "lateral"
+  },
+  {
+    "id": "cable front raise",
+    "variant": "front"
+  },
+  {
+    "id": "cable rear delt fly",
+    "variant": "reverse"
+  },
+  {
+    "id": "single arm cable rear delt fly",
+    "variant": "reverse-one"
+  }
+]

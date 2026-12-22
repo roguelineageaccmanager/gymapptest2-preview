@@ -1,0 +1,9 @@
+# Stair mill and pedal stepper
+
+Run `node artwork-lab/studies/build.mjs stairs` followed by `node artwork-lab/studies/cycles/review.mjs stairs` from the repository root. See the [paired illustrations](../../comparisons/stairs/sheet.png), [size reductions](../../comparisons/stairs/sizes.png), [motion checks](../../comparisons/stairs/views.json) and [image checks](../../comparisons/stairs/quality.json).
+
+The [Technogym Excite Live Climb spec](https://media.wpd.digital/qicraft/uploads/sites/13/2020/12/Excite-live-Climb-specs.pdf#page=1) and the [DFE-DGE product view](https://www.technogym.com/en-US/product/excite-climb_DFE-DGE.html) informed the hood, side guards, handrails, 470 × 280 mm tread and 265 mm approach. Use the engineering sheet's 1300 mm length and 1900 mm height. The 200 mm riser is estimated. During the half-stride, the planted shoe rides down with a tread while the other toe and heel clear both rising edges. The moving return below the housing is omitted.
+
+The other-gym Stair Climber brief asks for independent pedals but links the [Spirit CS800](https://www.spiritfitness.com/commercial/climbers-steppers/cs800), whose maker describes a dependent system. The drawing uses the [StairMaster 8FC](https://shop.corehandf.com/cdn/shop/files/8FC_StairMaster_Product_Sheet.pdf?v=4871051592383236123#page=1) as an independent-pedal example. Two separate four-bar linkages keep the pedals level as specified. A 447 mm link and about 220 mm of vertical stroke are illustrative setup choices. The two exercise IDs remain distinct.
+
+The rear camera prioritizes visible feet on each tread. It partly hides the high thigh and places some of the console behind the athlete. Checks cover 402 motion samples across two machines and ten transparent files. They verify fixed supports, sole and rail contacts, link closure and limb lengths. The model does not certify real clearances or exact hidden link dimensions.

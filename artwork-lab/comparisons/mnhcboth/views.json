@@ -1,0 +1,166 @@
+{
+  "id": "mnhcboth",
+  "variants": [
+    "bilateral"
+  ],
+  "views": {
+    "full": {
+      "yaw": 141,
+      "elevation": 24
+    },
+    "detail": {
+      "yaw": 43,
+      "elevation": 60,
+      "groups": [
+        "body",
+        "arm",
+        "hand",
+        "bar",
+        "link",
+        "carrier"
+      ],
+      "t": 0.2
+    }
+  },
+  "frames": [
+    {
+      "variant": "bilateral",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnhcboth/bilateral-start.webp",
+      "master": "prototypes/mnhcboth/bilateral-start.webp",
+      "px": 480,
+      "framing": [
+        389.09921492596294,
+        -580.3234978738757,
+        1927.823803782551
+      ],
+      "audit": {
+        "pivot": [
+          395,
+          595,
+          131
+        ],
+        "angle": 4.65,
+        "right": [
+          141.70779935465,
+          714.5455480822275,
+          922.8282604365392
+        ],
+        "left": [
+          -141.70779935465,
+          714.5455480822275,
+          922.8282604365392
+        ],
+        "brace": [
+          0,
+          609,
+          857
+        ],
+        "loadRise": 42.89688021053186
+      },
+      "thumb": "exports/mnhcboth/bilateral-thumb.webp"
+    },
+    {
+      "variant": "bilateral",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnhcboth/bilateral-finish.webp",
+      "master": "prototypes/mnhcboth/bilateral-finish.webp",
+      "px": 480,
+      "framing": [
+        389.09921492596294,
+        -580.3234978738757,
+        1927.823803782551
+      ],
+      "audit": {
+        "pivot": [
+          395,
+          595,
+          131
+        ],
+        "angle": 40.15,
+        "right": [
+          243.13474351279766,
+          233.84913027110127,
+          873.9313993674895
+        ],
+        "left": [
+          -243.13474351279766,
+          233.84913027110127,
+          873.9313993674895
+        ],
+        "brace": [
+          0,
+          609,
+          857
+        ],
+        "loadRise": 357.13799500446066
+      }
+    },
+    {
+      "variant": "bilateral",
+      "role": "detail",
+      "t": 0.2,
+      "asset": "exports/mnhcboth/bilateral-detail.webp",
+      "master": "prototypes/mnhcboth/bilateral-detail.webp",
+      "px": 288,
+      "framing": [
+        309.5127625239868,
+        -584.039065687106,
+        984.7728460394466
+      ],
+      "audit": {
+        "pivot": [
+          395,
+          595,
+          131
+        ],
+        "angle": 11.75,
+        "right": [
+          162.18167599576213,
+          617.5129573660562,
+          937.6776715383239
+        ],
+        "left": [
+          -162.18167599576213,
+          617.5129573660562,
+          937.6776715383239
+        ],
+        "brace": [
+          0,
+          609,
+          857
+        ],
+        "loadRise": 108.02152576205
+      }
+    }
+  ],
+  "checks": {
+    "samples": 101,
+    "meshSamples": 5,
+    "motion": "Both hands draw together, central brace unused",
+    "flexionDegrees": [
+      18.801,
+      123.348
+    ],
+    "maxWristBendDegrees": 22,
+    "padCompressionMm": 1.739,
+    "leverRadiusMm": 839.905,
+    "liftRangeMm": [
+      42.897,
+      357.138
+    ],
+    "maxArmError": 7.1638623921899125e-9,
+    "maxLegError": 5.684341886080802e-14,
+    "maxContactError": 1.1368683772161603e-13,
+    "maxRadiusError": 3.410605131648481e-13,
+    "maxCableError": 5.684341886080802e-14,
+    "maxTangentError": 1.3877787807814457e-15,
+    "maxRouteDifference": 0.015537960483015922,
+    "maxElbowStep": 17.584276673243103,
+    "pegTopMm": 86,
+    "minimumBraceGapMm": 93.547,
+    "minimumGripRadiusMm": 14.237
+  }
+}

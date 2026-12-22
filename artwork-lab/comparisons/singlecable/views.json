@@ -1,0 +1,2120 @@
+{
+  "id": "singlecable",
+  "variants": [
+    "push-handle",
+    "push-softhandle",
+    "push-singlerope",
+    "reversepush-handle",
+    "reversepush-softhandle",
+    "curl-handle",
+    "curl-softhandle",
+    "straight-handle",
+    "straight-softhandle",
+    "straight-singlerope",
+    "face-handle",
+    "face-softhandle",
+    "face-singlerope",
+    "row-handle",
+    "row-softhandle",
+    "across-handle",
+    "across-softhandle",
+    "across-singlerope"
+  ],
+  "views": {
+    "full": {
+      "yaw": -113,
+      "elevation": 19,
+      "pad": 1.074
+    },
+    "detail": {
+      "yaw": -154,
+      "elevation": 15,
+      "groups": [
+        "body",
+        "arm",
+        "hand",
+        "link",
+        "lead",
+        "bar",
+        "shorts"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "variant": "push-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/push-handle-start.webp",
+      "master": "prototypes/singlecable/push-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          514.2078250857483,
+          1407.6963721894133
+        ],
+        "contacts": [
+          [
+            224,
+            426.20890038584844,
+            1265.762622673446
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 275.756824462314
+      },
+      "thumb": "exports/singlecable/push-handle-thumb.webp"
+    },
+    {
+      "variant": "push-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/push-handle-finish.webp",
+      "master": "prototypes/singlecable/push-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          328.9088177509938,
+          991.5079875476081
+        ],
+        "contacts": [
+          [
+            224,
+            240.90989305109406,
+            849.5742380316407
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 503.42319117488023
+      }
+    },
+    {
+      "variant": "push-handle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/push-handle-detail.webp",
+      "master": "prototypes/singlecable/push-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          511.130470600323,
+          1181.659793260676
+        ],
+        "contacts": [
+          [
+            224,
+            423.13154590042325,
+            1039.7260437447087
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 380.5085651666534
+      }
+    },
+    {
+      "variant": "push-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/push-softhandle-start.webp",
+      "master": "prototypes/singlecable/push-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          535.2854118402151,
+          1441.6924798579087
+        ],
+        "contacts": [
+          [
+            224,
+            426.20890038584844,
+            1265.762622673446
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 255.8496679363089
+      },
+      "thumb": "exports/singlecable/push-softhandle-thumb.webp"
+    },
+    {
+      "variant": "push-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/push-softhandle-finish.webp",
+      "master": "prototypes/singlecable/push-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          349.9864045054608,
+          1025.5040952161032
+        ],
+        "contacts": [
+          [
+            224,
+            240.90989305109406,
+            849.5742380316407
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 483.55168201111474
+      }
+    },
+    {
+      "variant": "push-softhandle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/push-softhandle-detail.webp",
+      "master": "prototypes/singlecable/push-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          532.2080573547901,
+          1215.6559009291711
+        ],
+        "contacts": [
+          [
+            224,
+            423.13154590042325,
+            1039.7260437447085
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 360.97435708846933
+      }
+    },
+    {
+      "variant": "push-singlerope",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/push-singlerope-start.webp",
+      "master": "prototypes/singlecable/push-singlerope-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          533.5900964397308,
+          1522.7839248018659
+        ],
+        "contacts": [
+          [
+            224,
+            426.2089003858484,
+            1265.762622673446
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 220.4769740178021
+      },
+      "thumb": "exports/singlecable/push-singlerope-thumb.webp"
+    },
+    {
+      "variant": "push-singlerope",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/push-singlerope-finish.webp",
+      "master": "prototypes/singlecable/push-singlerope-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          419.31725055582353,
+          1074.972655674788
+        ],
+        "contacts": [
+          [
+            224,
+            240.90989305109406,
+            849.5742380316407
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 446.8692330572924
+      }
+    },
+    {
+      "variant": "push-singlerope",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/push-singlerope-detail.webp",
+      "master": "prototypes/singlecable/push-singlerope-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          569.0878467415453,
+          1296.2221686106457
+        ],
+        "contacts": [
+          [
+            224,
+            423.1315459004232,
+            1039.7260437447087
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 316.90045255988093
+      }
+    },
+    {
+      "variant": "reversepush-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/reversepush-handle-start.webp",
+      "master": "prototypes/singlecable/reversepush-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          514.2078250857483,
+          1407.6963721894133
+        ],
+        "contacts": [
+          [
+            224,
+            426.20890038584844,
+            1265.762622673446
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 275.756824462314
+      },
+      "thumb": "exports/singlecable/reversepush-handle-thumb.webp"
+    },
+    {
+      "variant": "reversepush-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/reversepush-handle-finish.webp",
+      "master": "prototypes/singlecable/reversepush-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          328.9088177509938,
+          991.5079875476081
+        ],
+        "contacts": [
+          [
+            224,
+            240.90989305109406,
+            849.5742380316407
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 503.42319117488023
+      }
+    },
+    {
+      "variant": "reversepush-handle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/reversepush-handle-detail.webp",
+      "master": "prototypes/singlecable/reversepush-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          511.130470600323,
+          1181.659793260676
+        ],
+        "contacts": [
+          [
+            224,
+            423.13154590042325,
+            1039.7260437447087
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 380.5085651666534
+      }
+    },
+    {
+      "variant": "reversepush-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/reversepush-softhandle-start.webp",
+      "master": "prototypes/singlecable/reversepush-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          535.2854118402151,
+          1441.6924798579087
+        ],
+        "contacts": [
+          [
+            224,
+            426.20890038584844,
+            1265.762622673446
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 255.8496679363089
+      },
+      "thumb": "exports/singlecable/reversepush-softhandle-thumb.webp"
+    },
+    {
+      "variant": "reversepush-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/reversepush-softhandle-finish.webp",
+      "master": "prototypes/singlecable/reversepush-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          349.9864045054608,
+          1025.5040952161032
+        ],
+        "contacts": [
+          [
+            224,
+            240.90989305109406,
+            849.5742380316407
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 483.55168201111474
+      }
+    },
+    {
+      "variant": "reversepush-softhandle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/reversepush-softhandle-detail.webp",
+      "master": "prototypes/singlecable/reversepush-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          532.2080573547901,
+          1215.6559009291711
+        ],
+        "contacts": [
+          [
+            224,
+            423.13154590042325,
+            1039.7260437447085
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 360.97435708846933
+      }
+    },
+    {
+      "variant": "curl-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/curl-handle-start.webp",
+      "master": "prototypes/singlecable/curl-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 260,
+        "eye": [
+          224,
+          274.941966739481,
+          708.3877539777656
+        ],
+        "contacts": [
+          [
+            224,
+            201.4594203613928,
+            858.3521343412109
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 194.91185187186625
+      },
+      "thumb": "exports/singlecable/curl-handle-thumb.webp"
+    },
+    {
+      "variant": "curl-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/curl-handle-finish.webp",
+      "master": "prototypes/singlecable/curl-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 260,
+        "eye": [
+          224,
+          337.2621804518229,
+          1255.365249787053
+        ],
+        "contacts": [
+          [
+            224,
+            263.7796340737347,
+            1405.3296301504984
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 449.882467795131
+      }
+    },
+    {
+      "variant": "curl-handle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/curl-handle-detail.webp",
+      "master": "prototypes/singlecable/curl-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 260,
+        "eye": [
+          224,
+          446.0685023711065,
+          939.9054182507407
+        ],
+        "contacts": [
+          [
+            224,
+            372.5859559930183,
+            1089.869798614186
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 287.48383972847455
+      }
+    },
+    {
+      "variant": "curl-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/curl-softhandle-start.webp",
+      "master": "prototypes/singlecable/curl-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 260,
+        "eye": [
+          224,
+          292.54257665040035,
+          672.4681419146649
+        ],
+        "contacts": [
+          [
+            224,
+            201.4594203613928,
+            858.3521343412109
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 174.91189676089994
+      },
+      "thumb": "exports/singlecable/curl-softhandle-thumb.webp"
+    },
+    {
+      "variant": "curl-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/curl-softhandle-finish.webp",
+      "master": "prototypes/singlecable/curl-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 260,
+        "eye": [
+          224,
+          354.86279036274226,
+          1219.4456377239524
+        ],
+        "contacts": [
+          [
+            224,
+            263.7796340737347,
+            1405.3296301504984
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 430.8812369578892
+      }
+    },
+    {
+      "variant": "curl-softhandle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/curl-softhandle-detail.webp",
+      "master": "prototypes/singlecable/curl-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 260,
+        "eye": [
+          224,
+          463.6691122820258,
+          903.98580618764
+        ],
+        "contacts": [
+          [
+            224,
+            372.5859559930183,
+            1089.869798614186
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 269.2442602652148
+      }
+    },
+    {
+      "variant": "straight-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/straight-handle-start.webp",
+      "master": "prototypes/singlecable/straight-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          825.9719166288246,
+          1743.1348190663314
+        ],
+        "contacts": [
+          [
+            224,
+            724.9230109507205,
+            1610.1757326477732
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 132.16581717702954
+      },
+      "thumb": "exports/singlecable/straight-handle-thumb.webp"
+    },
+    {
+      "variant": "straight-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/straight-handle-finish.webp",
+      "master": "prototypes/singlecable/straight-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          332.6958319426913,
+          963.3915926906784
+        ],
+        "contacts": [
+          [
+            224,
+            231.64692626458714,
+            830.4325062721202
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 588.8426463053024
+      }
+    },
+    {
+      "variant": "straight-handle",
+      "role": "detail",
+      "t": 0.34,
+      "asset": "exports/singlecable/straight-handle-detail.webp",
+      "master": "prototypes/singlecable/straight-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          812.196648993475,
+          1398.3594543578804
+        ],
+        "contacts": [
+          [
+            224,
+            711.1477433153709,
+            1265.4003679393222
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 277.5664014325446
+      }
+    },
+    {
+      "variant": "straight-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/straight-softhandle-start.webp",
+      "master": "prototypes/singlecable/straight-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          850.1752473301669,
+          1774.9813068312556
+        ],
+        "contacts": [
+          [
+            224,
+            724.9230109507205,
+            1610.1757326477732
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 112.54300264936006
+      },
+      "thumb": "exports/singlecable/straight-softhandle-thumb.webp"
+    },
+    {
+      "variant": "straight-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/straight-softhandle-finish.webp",
+      "master": "prototypes/singlecable/straight-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          356.89916264403365,
+          995.2380804556025
+        ],
+        "contacts": [
+          [
+            224,
+            231.64692626458717,
+            830.4325062721202
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 568.8439449918344
+      }
+    },
+    {
+      "variant": "straight-softhandle",
+      "role": "detail",
+      "t": 0.34,
+      "asset": "exports/singlecable/straight-softhandle-detail.webp",
+      "master": "prototypes/singlecable/straight-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          836.3999796948174,
+          1430.2059421228046
+        ],
+        "contacts": [
+          [
+            224,
+            711.1477433153709,
+            1265.4003679393222
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 258.03677768070304
+      }
+    },
+    {
+      "variant": "straight-singlerope",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/straight-singlerope-start.webp",
+      "master": "prototypes/singlecable/straight-singlerope-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          848.1853360665339,
+          1853.3079767535016
+        ],
+        "contacts": [
+          [
+            224,
+            724.9230109507204,
+            1610.1757326477732
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 90.88767630956443
+      },
+      "thumb": "exports/singlecable/straight-singlerope-thumb.webp"
+    },
+    {
+      "variant": "straight-singlerope",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/straight-singlerope-finish.webp",
+      "master": "prototypes/singlecable/straight-singlerope-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          429.475911515448,
+          1041.1422437916237
+        ],
+        "contacts": [
+          [
+            224,
+            231.64692626458717,
+            830.4325062721202
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 528.9986601984132
+      }
+    },
+    {
+      "variant": "straight-singlerope",
+      "role": "detail",
+      "t": 0.34,
+      "asset": "exports/singlecable/straight-singlerope-detail.webp",
+      "master": "prototypes/singlecable/straight-singlerope-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          224,
+          864.6204485105347,
+          1511.9906744919576
+        ],
+        "contacts": [
+          [
+            224,
+            711.1477433153709,
+            1265.4003679393222
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 214.99788501466804
+      }
+    },
+    {
+      "variant": "face-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/face-handle-start.webp",
+      "master": "prototypes/singlecable/face-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 1630,
+        "eye": [
+          209,
+          764,
+          1490
+        ],
+        "contacts": [
+          [
+            209,
+            597,
+            1490
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 165.48516034347563
+      },
+      "thumb": "exports/singlecable/face-handle-thumb.webp"
+    },
+    {
+      "variant": "face-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/face-handle-finish.webp",
+      "master": "prototypes/singlecable/face-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 1630,
+        "eye": [
+          209,
+          341,
+          1586
+        ],
+        "contacts": [
+          [
+            209,
+            174,
+            1586
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 366.6220498372078
+      }
+    },
+    {
+      "variant": "face-handle",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/singlecable/face-handle-detail.webp",
+      "master": "prototypes/singlecable/face-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 1630,
+        "eye": [
+          209,
+          582.11,
+          1531.28
+        ],
+        "contacts": [
+          [
+            209,
+            415.11,
+            1531.28
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 249.40886380334655
+      }
+    },
+    {
+      "variant": "face-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/face-softhandle-start.webp",
+      "master": "prototypes/singlecable/face-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 1630,
+        "eye": [
+          209,
+          804,
+          1490
+        ],
+        "contacts": [
+          [
+            209,
+            597,
+            1490
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 146.5392093905332
+      },
+      "thumb": "exports/singlecable/face-softhandle-thumb.webp"
+    },
+    {
+      "variant": "face-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/face-softhandle-finish.webp",
+      "master": "prototypes/singlecable/face-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 1630,
+        "eye": [
+          209,
+          381,
+          1586
+        ],
+        "contacts": [
+          [
+            209,
+            174,
+            1586
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 346.65210148824303
+      }
+    },
+    {
+      "variant": "face-softhandle",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/singlecable/face-softhandle-detail.webp",
+      "master": "prototypes/singlecable/face-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 1630,
+        "eye": [
+          209,
+          622.11,
+          1531.28
+        ],
+        "contacts": [
+          [
+            209,
+            415.11,
+            1531.28
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 229.6776610409322
+      }
+    },
+    {
+      "variant": "face-singlerope",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/face-singlerope-start.webp",
+      "master": "prototypes/singlecable/face-singlerope-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 1630,
+        "eye": [
+          209,
+          836,
+          1547
+        ],
+        "contacts": [
+          [
+            209,
+            597,
+            1490
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 123.24993339566282
+      },
+      "thumb": "exports/singlecable/face-singlerope-thumb.webp"
+    },
+    {
+      "variant": "face-singlerope",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/face-singlerope-finish.webp",
+      "master": "prototypes/singlecable/face-singlerope-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 1630,
+        "eye": [
+          209,
+          413,
+          1643
+        ],
+        "contacts": [
+          [
+            209,
+            174,
+            1586
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 330.1236687235666
+      }
+    },
+    {
+      "variant": "face-singlerope",
+      "role": "detail",
+      "t": 0.43,
+      "asset": "exports/singlecable/face-singlerope-detail.webp",
+      "master": "prototypes/singlecable/face-singlerope-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 1630,
+        "eye": [
+          209,
+          654.11,
+          1588.28
+        ],
+        "contacts": [
+          [
+            209,
+            415.11,
+            1531.28
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 210.33025781176275
+      }
+    },
+    {
+      "variant": "row-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/row-handle-start.webp",
+      "master": "prototypes/singlecable/row-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 1110,
+        "eye": [
+          214,
+          798,
+          1280
+        ],
+        "contacts": [
+          [
+            214,
+            631,
+            1280
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 140.97084216843567
+      },
+      "thumb": "exports/singlecable/row-handle-thumb.webp"
+    },
+    {
+      "variant": "row-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/row-handle-finish.webp",
+      "master": "prototypes/singlecable/row-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 1110,
+        "eye": [
+          214,
+          350,
+          1148
+        ],
+        "contacts": [
+          [
+            214,
+            183,
+            1148
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 346.9653313292771
+      }
+    },
+    {
+      "variant": "row-handle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/row-handle-detail.webp",
+      "master": "prototypes/singlecable/row-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 1110,
+        "eye": [
+          214,
+          591.92,
+          1219.28
+        ],
+        "contacts": [
+          [
+            214,
+            424.91999999999996,
+            1219.28
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 230.64491058791054
+      }
+    },
+    {
+      "variant": "row-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/row-softhandle-start.webp",
+      "master": "prototypes/singlecable/row-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 1110,
+        "eye": [
+          214,
+          838,
+          1280
+        ],
+        "contacts": [
+          [
+            214,
+            631,
+            1280
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 122.99912584507743
+      },
+      "thumb": "exports/singlecable/row-softhandle-thumb.webp"
+    },
+    {
+      "variant": "row-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/row-softhandle-finish.webp",
+      "master": "prototypes/singlecable/row-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 1110,
+        "eye": [
+          214,
+          390,
+          1148
+        ],
+        "contacts": [
+          [
+            214,
+            183,
+            1148
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 326.98892203502476
+      }
+    },
+    {
+      "variant": "row-softhandle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/row-softhandle-detail.webp",
+      "master": "prototypes/singlecable/row-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 1110,
+        "eye": [
+          214,
+          631.92,
+          1219.28
+        ],
+        "contacts": [
+          [
+            214,
+            424.91999999999996,
+            1219.28
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 211.01516296563494
+      }
+    },
+    {
+      "variant": "across-handle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/across-handle-start.webp",
+      "master": "prototypes/singlecable/across-handle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          10.01747293097634,
+          452.8493228156964,
+          1407.6963721894133
+        ],
+        "contacts": [
+          [
+            56.64979836126042,
+            378.2220022601337,
+            1265.762622673446
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 442.82106121843026
+      },
+      "thumb": "exports/singlecable/across-handle-thumb.webp"
+    },
+    {
+      "variant": "across-handle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/across-handle-finish.webp",
+      "master": "prototypes/singlecable/across-handle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          108.21098656095262,
+          295.70685242578236,
+          991.5079875476081
+        ],
+        "contacts": [
+          [
+            154.8433119912367,
+            221.07953187021965,
+            849.5742380316407
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 646.9774519591538
+      }
+    },
+    {
+      "variant": "across-handle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/across-handle-detail.webp",
+      "master": "prototypes/singlecable/across-handle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          11.648222355677603,
+          450.2395782031332,
+          1181.659793260676
+        ],
+        "contacts": [
+          [
+            58.28054778596169,
+            375.6122576475705,
+            1039.7260437447087
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 517.9255824631973
+      }
+    },
+    {
+      "variant": "across-softhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/across-softhandle-start.webp",
+      "master": "prototypes/singlecable/across-softhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          -1.1519463337623677,
+          470.72413013439404,
+          1441.6924798579087
+        ],
+        "contacts": [
+          [
+            56.64979836126042,
+            378.2220022601337,
+            1265.762622673446
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 424.7795899331601
+      },
+      "thumb": "exports/singlecable/across-softhandle-thumb.webp"
+    },
+    {
+      "variant": "across-softhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/across-softhandle-finish.webp",
+      "master": "prototypes/singlecable/across-softhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          97.04156729621391,
+          313.58165974447996,
+          1025.5040952161032
+        ],
+        "contacts": [
+          [
+            154.8433119912367,
+            221.07953187021965,
+            849.5742380316407
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 627.7198780955943
+      }
+    },
+    {
+      "variant": "across-softhandle",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/across-softhandle-detail.webp",
+      "master": "prototypes/singlecable/across-softhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          0.4788030909388965,
+          468.11438552183085,
+          1215.6559009291711
+        ],
+        "contacts": [
+          [
+            58.28054778596169,
+            375.6122576475705,
+            1039.7260437447085
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 498.8333057336838
+      }
+    },
+    {
+      "variant": "across-singlerope",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/singlecable/across-singlerope-start.webp",
+      "master": "prototypes/singlecable/across-singlerope-start.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          -0.253566044094498,
+          469.28642113662863,
+          1522.7839248018659
+        ],
+        "contacts": [
+          [
+            56.64979836126045,
+            378.22200226013365,
+            1265.762622673446
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 403.2713319970321
+      },
+      "thumb": "exports/singlecable/across-singlerope-thumb.webp"
+    },
+    {
+      "variant": "across-singlerope",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/singlecable/across-singlerope-finish.webp",
+      "master": "prototypes/singlecable/across-singlerope-finish.webp",
+      "px": 480,
+      "framing": [
+        -878.5398520648515,
+        -859.3082556847272,
+        3032.1165070185093
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          60.3018163685401,
+          372.3775517424043,
+          1074.972655674788
+        ],
+        "contacts": [
+          [
+            154.8433119912367,
+            221.07953187021965,
+            849.5742380316407
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 586.7055757975561
+      }
+    },
+    {
+      "variant": "across-singlerope",
+      "role": "detail",
+      "t": 0.46,
+      "asset": "exports/singlecable/across-singlerope-detail.webp",
+      "master": "prototypes/singlecable/across-singlerope-detail.webp",
+      "px": 288,
+      "framing": [
+        -152.16375005154185,
+        -1164.6426032734894,
+        1308.1339652509546
+      ],
+      "audit": {
+        "outlet": 2000,
+        "eye": [
+          -19.064507765966,
+          499.3902206979186,
+          1296.2221686106457
+        ],
+        "contacts": [
+          [
+            58.280547785961716,
+            375.61225764757046,
+            1039.7260437447087
+          ]
+        ],
+        "rest": [
+          -216,
+          27.838617664643397,
+          861.0044591463117
+        ],
+        "loadRise": 458.34750759539395
+      }
+    }
+  ],
+  "checks": {
+    "samples": 1818,
+    "checks": [
+      {
+        "id": "push-handle",
+        "samples": 101,
+        "travel": 227.66636671256623,
+        "step": 0,
+        "error": 1.7053025658242404e-13,
+        "flex": [
+          11.086033316130168,
+          95.97879268925175
+        ],
+        "bend": 8.134858754770832
+      },
+      {
+        "id": "push-softhandle",
+        "samples": 101,
+        "travel": 227.70201407480585,
+        "step": 0,
+        "error": 1.7053025658242404e-13,
+        "flex": [
+          11.086033316130168,
+          95.97879268925175
+        ],
+        "bend": 8.134858754770832
+      },
+      {
+        "id": "push-singlerope",
+        "samples": 101,
+        "travel": 226.39225903949028,
+        "step": 0,
+        "error": 2.2737367544323206e-13,
+        "flex": [
+          11.086033316130168,
+          95.97879268925175
+        ],
+        "bend": 8.134858754770832
+      },
+      {
+        "id": "reversepush-handle",
+        "samples": 101,
+        "travel": 227.66636671256623,
+        "step": 0,
+        "error": 1.7053025658242404e-13,
+        "flex": [
+          11.086033316130168,
+          95.97879268925175
+        ],
+        "bend": 8.134858754770832
+      },
+      {
+        "id": "reversepush-softhandle",
+        "samples": 101,
+        "travel": 227.70201407480585,
+        "step": 0,
+        "error": 1.7053025658242404e-13,
+        "flex": [
+          11.086033316130168,
+          95.97879268925175
+        ],
+        "bend": 8.134858754770832
+      },
+      {
+        "id": "curl-handle",
+        "samples": 101,
+        "travel": 254.97061592326475,
+        "step": 0,
+        "error": 3.410605131648481e-13,
+        "flex": [
+          20.547209473085008,
+          130.8248295570032
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "curl-softhandle",
+        "samples": 101,
+        "travel": 255.96934019698926,
+        "step": 0,
+        "error": 3.410605131648481e-13,
+        "flex": [
+          20.547209473085008,
+          130.8248295570032
+        ],
+        "bend": 10.327852093701377
+      },
+      {
+        "id": "straight-handle",
+        "samples": 101,
+        "travel": 456.67682912827286,
+        "step": 5.096099708786237,
+        "error": 1.7053025658242404e-13,
+        "flex": [
+          18.61099410734295,
+          45.27322940001905
+        ],
+        "bend": 7.591614155397239
+      },
+      {
+        "id": "straight-softhandle",
+        "samples": 101,
+        "travel": 456.30094234247434,
+        "step": 5.096099708786237,
+        "error": 2.2737367544323206e-13,
+        "flex": [
+          18.61099410734295,
+          45.27322940001905
+        ],
+        "bend": 7.591614155397239
+      },
+      {
+        "id": "straight-singlerope",
+        "samples": 101,
+        "travel": 438.11098388884875,
+        "step": 5.096099708786237,
+        "error": 2.8421709430404007e-13,
+        "flex": [
+          18.61099410734295,
+          45.27322940001905
+        ],
+        "bend": 7.591614155397239
+      },
+      {
+        "id": "face-handle",
+        "samples": 101,
+        "travel": 201.13688949373216,
+        "step": 6.334034858728165,
+        "error": 9.870120720734121e-9,
+        "flex": [
+          34.52200290845694,
+          127.83793107706542
+        ],
+        "bend": 18.533210935444718
+      },
+      {
+        "id": "face-softhandle",
+        "samples": 101,
+        "travel": 200.11289209770985,
+        "step": 6.334034858728165,
+        "error": 9.870120720734121e-9,
+        "flex": [
+          34.52200290845694,
+          127.83793107706542
+        ],
+        "bend": 18.533210935444718
+      },
+      {
+        "id": "face-singlerope",
+        "samples": 101,
+        "travel": 206.87373532790377,
+        "step": 6.334034858728165,
+        "error": 9.870120720734121e-9,
+        "flex": [
+          34.52200290845694,
+          127.83793107706542
+        ],
+        "bend": 18.533210935444718
+      },
+      {
+        "id": "row-handle",
+        "samples": 101,
+        "travel": 205.99448916084143,
+        "step": 7.858214808375884,
+        "error": 9.7138013188669e-9,
+        "flex": [
+          29.778881618610125,
+          107.07549973308788
+        ],
+        "bend": 10.946601277638937
+      },
+      {
+        "id": "row-softhandle",
+        "samples": 101,
+        "travel": 203.98979618994733,
+        "step": 7.858214808375884,
+        "error": 9.7138013188669e-9,
+        "flex": [
+          29.778881618610125,
+          107.07549973308788
+        ],
+        "bend": 10.946601277638937
+      },
+      {
+        "id": "across-handle",
+        "samples": 101,
+        "travel": 204.1563907407235,
+        "step": 0,
+        "error": 1.7053025658242404e-13,
+        "flex": [
+          18.071731790287142,
+          100.27537762881015
+        ],
+        "bend": 8.134858754770832
+      },
+      {
+        "id": "across-softhandle",
+        "samples": 101,
+        "travel": 202.94028816243417,
+        "step": 0,
+        "error": 2.2737367544323206e-13,
+        "flex": [
+          18.071731790287142,
+          100.27537762881015
+        ],
+        "bend": 8.134858754770832
+      },
+      {
+        "id": "across-singlerope",
+        "samples": 101,
+        "travel": 183.43424380052397,
+        "step": 0,
+        "error": 2.2737367544323206e-13,
+        "flex": [
+          18.071731790287142,
+          100.27537762881015
+        ],
+        "bend": 8.134858754770832
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 import { X, Y, Z, add, sub, mul, cross, unit, ortho, mix, spline } from '../renderer/geometry.mjs'
 const W = 255
-function torso(m, t) {
+export function torso(m, t) {
   m.group = 'body'
   // Circumferences taper at waist and sweep up into the scapular plane.
   const rows = [
@@ -81,7 +81,7 @@ function torso(m, t) {
     m.line([skull(0.32, 90 - s * 59), skull(0.255, 90 - s * 37), skull(0.16, 90 - s * 21)], 6)
   }
 }
-function arm(m, a) {
+export function arm(m, a) {
   const { s, S, elbow: E, wrist: R } = a
   m.group = 'arm'
   const U = unit(sub(E, S)),
@@ -297,11 +297,11 @@ function hand(m, { s, rail, direction, hand: H, palm }) {
   m.line([pt(-43, -32, -20), pt(-32, -42, -14), pt(-23, -43, -12), pt(-13, -38, -6)], 4, 24, 5)
   m.line([palmSurf(0.21, 91), palmSurf(0.34, 79), palmSurf(0.48, 69)], 4, 42, 4)
 }
-function leg(m, { s, hip, knee, ankle }) {
+export function leg(m, { s, hip, knee, ankle, normal, toe, sole }) {
   const P = (f, x = 0, y = 0, z = 0) => add(mix(hip, knee, f), [s * x, y, z])
   const axis = unit(sub(knee, hip)),
     out = ortho([s, 0, 0], axis),
-    up = ortho(Z, axis)
+    up = normal ? unit(mul(cross(out, axis), s)) : ortho(Z, axis)
   m.group = 'leg'
   const thigh = m.skin(
     spline(
@@ -322,6 +322,10 @@ function leg(m, { s, hip, knee, ankle }) {
     W,
   )
   m.line([thigh(0.23, 43), thigh(0.36, 31), thigh(0.48, 25), thigh(0.58, 17)], 10)
+  const shinAxis = unit(sub(knee, ankle))
+  const lateral = normal ? ortho([s, 0, 0], shinAxis) : [s, 0, 0]
+  const anterior = normal ? mul(unit(cross(shinAxis, lateral)), s) : Y
+  if (normal) m.group = 'shin'
   const shin = m.skin(
     spline(
       [
@@ -335,15 +339,16 @@ function leg(m, { s, hip, knee, ankle }) {
         [0.92, 27, 30, -5],
         [1.04, 28, 34, -1],
         [1.1, 20, 25, -2],
-      ].map(([f, w, h, d]) => [...add(mix(knee, ankle, f), Y, d), w, h]),
+      ].map(([f, w, h, d]) => [...add(mix(knee, ankle, f), anterior, d), w, h]),
     ),
-    [s, 0, 0],
-    Y,
+    lateral,
+    anterior,
     W,
   )
   m.line([shin(0.21, -30), shin(0.29, -42), shin(0.43, -39), shin(0.55, -22), shin(0.62, -17)], 11)
   m.line([shin(0.16, 42), shin(0.29, 40), shin(0.46, 47), shin(0.72, 38)], 8)
-  const foot = (d, z) => [s * (183 + 0.16 * d), 293 + d, z]
+  const foot = (d, z) => normal ? add(add(sole, toe, d), normal, z) : [s * (183 + 0.16 * d), 293 + d, z]
+  const across = normal ? unit(cross(toe, normal)) : X
   m.skin(
     spline(
       [
@@ -358,8 +363,8 @@ function leg(m, { s, hip, knee, ankle }) {
         [199, 23, 22, 10],
       ].map(([d, z, w, h]) => [...foot(d, z), w, h]),
     ),
-    X,
-    Z,
+    across,
+    normal || Z,
     W,
     0.81,
   )
@@ -373,14 +378,14 @@ function leg(m, { s, hip, knee, ankle }) {
     [202, 32],
     [205, 9],
   ].map(([d, w]) => [...foot(d, 8), w, 8])
-  m.skin(soleRows, X, Z, 173, 0.38, 24)
+  m.skin(soleRows, across, normal || Z, 173, 0.38, 24)
   m.line(
     [
       [s * 222, 281, 55],
       [s * 225, 302, 47],
       [s * 235, 350, 28],
       [s * 247, 397, 32],
-    ],
+    ].map(([x,y,z]) => normal ? add(foot(y-293,z),across,x-s*183) : [x,y,z]),
     6,
     32,
     7,
@@ -404,8 +409,7 @@ function leg(m, { s, hip, knee, ankle }) {
   )
   m.line([shorts(0.33, -14), shorts(0.59, 0), shorts(0.77, 5), shorts(0.99, 8)], 6, 33, 4)
 }
-export function athlete(m, p) {
-  torso(m, p.t)
+export function pelvis(m) {
   m.group = 'shorts'
   m.skin(
     spline([
@@ -434,6 +438,10 @@ export function athlete(m, p) {
     0.84,
     40,
   )
+}
+export function athlete(m, p) {
+  torso(m, p.t)
+  pelvis(m)
   for (const l of p.legs) leg(m, l)
   for (const a of p.arms) arm(m, a)
 }

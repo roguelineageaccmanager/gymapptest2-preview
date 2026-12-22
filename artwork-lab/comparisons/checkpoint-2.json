@@ -1,0 +1,528 @@
+{
+  "machines": {
+    "mnhc": {
+      "variants": [
+        "single"
+      ],
+      "full": [
+        213.74105193344138,
+        -839.606583879565,
+        1829.7621966786157
+      ],
+      "detail": [
+        303.4865766578722,
+        -616.6671736792222,
+        1055.5758403823386
+      ],
+      "checks": {
+        "samples": 101,
+        "motion": "Right arm draws, left hand stays on fixed support",
+        "flexionDegrees": [
+          18.801,
+          123.348
+        ],
+        "maxWristBendDegrees": 22,
+        "padCompressionMm": 1.739,
+        "leverRadiusMm": 839.905,
+        "liftRangeMm": [
+          21.448,
+          178.569
+        ],
+        "maxArmError": 7.1638623921899125e-9,
+        "maxLegError": 5.684341886080802e-14,
+        "maxContactError": 1.1368683772161603e-13,
+        "maxRadiusError": 3.410605131648481e-13,
+        "maxCableError": 2.842170943040401e-14,
+        "maxTangentError": 1.3877787807814457e-15,
+        "maxRouteDifference": 0.00776898023832473,
+        "maxElbowStep": 17.584276673243103,
+        "pegTopMm": 86
+      }
+    },
+    "mg25": {
+      "variants": [
+        "neutral",
+        "overhand"
+      ],
+      "full": [
+        -316.34661528670716,
+        -853.3825158471677,
+        2455.978142873202
+      ],
+      "detail": [
+        0,
+        -397.7328445188347,
+        965.0665765020788
+      ],
+      "checks": {
+        "neutral": {
+          "samples": 101,
+          "meshChecks": 6,
+          "minFlex": 20.479425934979695,
+          "maxFlex": 95.0374946360295,
+          "maxWrist": 22.559551712666224,
+          "maxSkew": 18,
+          "chestGap": -0.0055731430796228665,
+          "plateRise": 158.3542623839421,
+          "startDegrees": 10.9,
+          "endDegrees": 27
+        },
+        "overhand": {
+          "samples": 101,
+          "meshChecks": 6,
+          "minFlex": 18.46558791305705,
+          "maxFlex": 103.83840022094543,
+          "maxWrist": 6.533691298368854,
+          "maxSkew": 0,
+          "chestGap": -0.0055731430796228665,
+          "plateRise": 234.52008163464393,
+          "startDegrees": 10.9,
+          "endDegrees": 34.9
+        }
+      }
+    },
+    "mg75": {
+      "variants": [
+        "feetStandard",
+        "feetNarrow",
+        "feetWide",
+        "feetHigh",
+        "feetLow"
+      ],
+      "full": [
+        -484.4990337686683,
+        -807.124942310774,
+        2599.9417811707467
+      ],
+      "detail": [
+        0,
+        -1052.1934210836246,
+        742.3321416228462
+      ],
+      "checks": {
+        "samples": 505,
+        "meshSamples": 15,
+        "discDiameterMm": 450,
+        "panelMm": [
+          668,
+          484
+        ],
+        "trackDeg": 40,
+        "headGapMm": 0,
+        "backGapMm": 0.131,
+        "seatGapMm": -1.143,
+        "variants": {
+          "feetStandard": {
+            "travelMm": 244.301,
+            "edgeClearanceMm": 87.988,
+            "minStopClearanceMm": 185.473,
+            "kneeFlexionDeg": [
+              89,
+              18
+            ],
+            "ankleAngleDeg": [
+              74.467,
+              105.953
+            ],
+            "solePenetrationMm": 0
+          },
+          "feetNarrow": {
+            "travelMm": 243.135,
+            "edgeClearanceMm": 28.795,
+            "minStopClearanceMm": 189.517,
+            "kneeFlexionDeg": [
+              89,
+              18
+            ],
+            "ankleAngleDeg": [
+              73.624,
+              105.345
+            ],
+            "solePenetrationMm": 0
+          },
+          "feetWide": {
+            "travelMm": 246.874,
+            "edgeClearanceMm": 25.402,
+            "minStopClearanceMm": 176.668,
+            "kneeFlexionDeg": [
+              89,
+              18
+            ],
+            "ankleAngleDeg": [
+              75.601,
+              106.719
+            ],
+            "solePenetrationMm": 0
+          },
+          "feetHigh": {
+            "travelMm": 250.899,
+            "edgeClearanceMm": 27.481,
+            "minStopClearanceMm": 143.53,
+            "kneeFlexionDeg": [
+              89,
+              18
+            ],
+            "ankleAngleDeg": [
+              81.545,
+              110.927
+            ],
+            "solePenetrationMm": 0
+          },
+          "feetLow": {
+            "travelMm": 240.662,
+            "edgeClearanceMm": 27.782,
+            "minStopClearanceMm": 217.874,
+            "kneeFlexionDeg": [
+              89,
+              18
+            ],
+            "ankleAngleDeg": [
+              67.613,
+              101.056
+            ],
+            "solePenetrationMm": 0
+          }
+        }
+      }
+    }
+  },
+  "approvedReproduced": 18,
+  "files": [
+    {
+      "path": "exports/mg25/neutral-detail.webp",
+      "px": 288,
+      "margin": 8,
+      "sha256": "7346b0cd0fc302b4584a605a232e7e593b7fc1262fc63e00932db6e34f7d67bb"
+    },
+    {
+      "path": "exports/mg25/neutral-finish.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "04fd022c310a880d053deb4e5a70f1679ee63fc57f0daf92cdb8f078fada32ac"
+    },
+    {
+      "path": "exports/mg25/neutral-start.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "e3312385dee895ac3d10e7678c9acba950baae6dbb44ae47b053ce9141817468"
+    },
+    {
+      "path": "exports/mg25/neutral-thumb.webp",
+      "px": 160,
+      "margin": 3,
+      "sha256": "8fa824313b6e79ccf4ef4542d242144e18e4101e140289d299f67cde50cfd570"
+    },
+    {
+      "path": "exports/mg25/overhand-detail.webp",
+      "px": 288,
+      "margin": 8,
+      "sha256": "0903aea69b6d980321e63e2c3d1e96d46dbaa7953c303f80afb0813a0d14f938"
+    },
+    {
+      "path": "exports/mg25/overhand-finish.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "55c9009c9c9cd642ea961c40b4f50fed3281463b7b3e2bdae6dddff42b1c6d0b"
+    },
+    {
+      "path": "exports/mg25/overhand-start.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "c0ba430c2a697e56837e02261ab48993a7cae1037d1f66fef61e25761eb75355"
+    },
+    {
+      "path": "exports/mg25/overhand-thumb.webp",
+      "px": 160,
+      "margin": 3,
+      "sha256": "4459c8ab6eae559ee020684dcfa251df7c15ceca2905b31f6d2bf744c14e04ee"
+    },
+    {
+      "path": "exports/mg75/feetHigh-detail.webp",
+      "px": 288,
+      "margin": 8,
+      "sha256": "1765fdb4a62553a09616016a91d84f41d6f0d43bb0d080dba603370aec5e4e86"
+    },
+    {
+      "path": "exports/mg75/feetHigh-finish.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "2c40839e443fe56c78e9cb67c95f0e014e06078f686d7c2f7517f578f08e23ed"
+    },
+    {
+      "path": "exports/mg75/feetHigh-start.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "8ed617ae5f457ebc2cc354aeb81f657a66fe98e539b429eee1cafdc369f2e1d2"
+    },
+    {
+      "path": "exports/mg75/feetHigh-thumb.webp",
+      "px": 160,
+      "margin": 3,
+      "sha256": "b81df2e4965c1adde02b69a0eb2b446b604029f54ba2df112244a5b0edcdf416"
+    },
+    {
+      "path": "exports/mg75/feetLow-detail.webp",
+      "px": 288,
+      "margin": 8,
+      "sha256": "171ab319a7cdd6416339c9bca996ff07078318f53f67541a8bcb8d70aa54b343"
+    },
+    {
+      "path": "exports/mg75/feetLow-finish.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "3da5bedd2be3a4688d7cf32e2f0dad2f5d2d3112618a6c3c4a0b19940640698b"
+    },
+    {
+      "path": "exports/mg75/feetLow-start.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "7786f611da1b456ae37bf91d12d24ef7511b0131ca5ec7664c8ece5ae99d3c53"
+    },
+    {
+      "path": "exports/mg75/feetLow-thumb.webp",
+      "px": 160,
+      "margin": 3,
+      "sha256": "5b11e49a11a5d1f9d6bf8bf32a2541cfd2d802540717df984d6e253b547fc609"
+    },
+    {
+      "path": "exports/mg75/feetNarrow-detail.webp",
+      "px": 288,
+      "margin": 8,
+      "sha256": "afdaf3cbeadce970fa7022d7039797f420c1edeb7861d383336164f544e78b04"
+    },
+    {
+      "path": "exports/mg75/feetNarrow-finish.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "83aef3e59cc419af8347d26706ee0f8321b7650331da78a7f59b25233cefebb3"
+    },
+    {
+      "path": "exports/mg75/feetNarrow-start.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "6226e81a3f5775f0a942541e3c03b6e0f72be0f97af3b970a1fe03aa27323104"
+    },
+    {
+      "path": "exports/mg75/feetNarrow-thumb.webp",
+      "px": 160,
+      "margin": 3,
+      "sha256": "476448a3deaeade958900e4ac1ec69321d42ce529d124a294a81c49b055f5f4e"
+    },
+    {
+      "path": "exports/mg75/feetStandard-detail.webp",
+      "px": 288,
+      "margin": 8,
+      "sha256": "e2640ed8d77d9fc9a2986eb59bfa2a6676c0cb979e1744f889c1133a532fd1f0"
+    },
+    {
+      "path": "exports/mg75/feetStandard-finish.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "808172f471b015b087c72e880ec7047204c3109f3eccfc0c3126f7e015dda45e"
+    },
+    {
+      "path": "exports/mg75/feetStandard-start.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "b324cd76b00097b85faae8f13a9a33313fcc22d6b2f03e1484b306ffec45ce88"
+    },
+    {
+      "path": "exports/mg75/feetStandard-thumb.webp",
+      "px": 160,
+      "margin": 3,
+      "sha256": "de32290056b3ea00aa82c78e90ab1f474cee780d145f146100d2202f88240c60"
+    },
+    {
+      "path": "exports/mg75/feetWide-detail.webp",
+      "px": 288,
+      "margin": 8,
+      "sha256": "e99e07ad94ccb800664afeefd2f9ebb7ff39d104e4dc2604eea4be97815f3866"
+    },
+    {
+      "path": "exports/mg75/feetWide-finish.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "e61fa39a44854f57923db29359e382526cb38927d580aee16a13c577dc97da83"
+    },
+    {
+      "path": "exports/mg75/feetWide-start.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "a1125e6d2dddfb7976854a5f09785d491c8f30165d0cc544d1d2e8b11f9eed7e"
+    },
+    {
+      "path": "exports/mg75/feetWide-thumb.webp",
+      "px": 160,
+      "margin": 3,
+      "sha256": "6d3513005a2515469274b18967e65a22c72bb7d2c58ec46bb6aaafa53fc9bd57"
+    },
+    {
+      "path": "exports/mnhc/single-detail.webp",
+      "px": 288,
+      "margin": 8,
+      "sha256": "ae8e0c1341a15fafc964052cba785ae4c0a5bbc08ad9067f160a10a17147cafa"
+    },
+    {
+      "path": "exports/mnhc/single-finish.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "c91ff1720bf6178bc8a375b8c4801cf28662b7eb540d386c21a2a0bdf62d15eb"
+    },
+    {
+      "path": "exports/mnhc/single-start.webp",
+      "px": 480,
+      "margin": 15,
+      "sha256": "0fd866ab3bc1c071372c7d57ff0ab0ea01cc526db4b0d4991a664edf97eba42e"
+    },
+    {
+      "path": "exports/mnhc/single-thumb.webp",
+      "px": 160,
+      "margin": 3,
+      "sha256": "495402e60b9f9b5ce990ad11c06f8471725054ba3ea8c5537ead53f2710916c4"
+    },
+    {
+      "path": "prototypes/mg25/neutral-detail.webp",
+      "px": 1536,
+      "margin": 56,
+      "sha256": "290b996d4bd544dfad26b1ff35800f432b3e499f46b0f7e779f63d3b5096d945"
+    },
+    {
+      "path": "prototypes/mg25/neutral-finish.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "bdf5c54e558f97823d27483d7fa4d522942f22cd6f6294a9777b9e3385525d50"
+    },
+    {
+      "path": "prototypes/mg25/neutral-start.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "4113a430b7f1fe9c49b80a2f491471138f6b336577858dcab77fd4a85f68e026"
+    },
+    {
+      "path": "prototypes/mg25/overhand-detail.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "87b763962d95a2384ad3e210cd2fdbc71db085afe19a5e55bd99325bfde786d8"
+    },
+    {
+      "path": "prototypes/mg25/overhand-finish.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "6eef143fed1a50ededb809f906c0937e86672717156f987c6b3f649f14ddc9f0"
+    },
+    {
+      "path": "prototypes/mg25/overhand-start.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "23a4e0f6c99a77717a9836153111c560b306afa118f0da54309abd83b81e5611"
+    },
+    {
+      "path": "prototypes/mg75/feetHigh-detail.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "589d4e953e98fe54c2c1fdae449cdd0fb087629cfcc76e7b1b2b6389fc3f5400"
+    },
+    {
+      "path": "prototypes/mg75/feetHigh-finish.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "346697d0d936f6a3820f317689ae61e218d3895f49fb6a2cb9233a5a8e9d7f48"
+    },
+    {
+      "path": "prototypes/mg75/feetHigh-start.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "06a7de74f5ef31c41cd67133e982c07a0823df4c1a671cba0670f8702076c228"
+    },
+    {
+      "path": "prototypes/mg75/feetLow-detail.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "6d02abc365ceccf484ca3d5f2e00d9f680ffd3987a3c15f7deb32e9799d553fd"
+    },
+    {
+      "path": "prototypes/mg75/feetLow-finish.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "54136b64b799f703dfd17910ea18544a38ad5d0ceac0ca12ad19711bffa7627d"
+    },
+    {
+      "path": "prototypes/mg75/feetLow-start.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "c841e875b403e6d97a8fe94c9bff6248af8e84e2ed610aebdfaf58ac7dd4ecca"
+    },
+    {
+      "path": "prototypes/mg75/feetNarrow-detail.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "7c0375c1e017b19e61bd17ac09056fe29993b3f769d00bf7805211628e03b239"
+    },
+    {
+      "path": "prototypes/mg75/feetNarrow-finish.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "26ed12b852d4df985176ec3fa2bf8ab82585a8eb2b6d7a1d421b77f666b1c97d"
+    },
+    {
+      "path": "prototypes/mg75/feetNarrow-start.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "bef216d41289109b79fbb3b6af97cdc23ccc54eccba469704f5fca9506740726"
+    },
+    {
+      "path": "prototypes/mg75/feetStandard-detail.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "bb2f3fece9609dd04b3de45aadba261e6dd873ece197a2ae33a2441d0d472291"
+    },
+    {
+      "path": "prototypes/mg75/feetStandard-finish.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "f668092c548cd00106dd04944ea9270a5c80a3eb065a171f9c6dafaae21d95a5"
+    },
+    {
+      "path": "prototypes/mg75/feetStandard-start.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "068ab843c57ee896f04ceebf161a3cc5d1113d4d7b6addec8c1a640caa2ef63c"
+    },
+    {
+      "path": "prototypes/mg75/feetWide-detail.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "7e38a1bcda329bf81141e08c09525f424c043e87e7a531e5c43a8e57e260168f"
+    },
+    {
+      "path": "prototypes/mg75/feetWide-finish.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "0903a0b64bf61547980b0030a9f892759fddee8838efbc5f1ae2703e28a627b7"
+    },
+    {
+      "path": "prototypes/mg75/feetWide-start.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "0f86a2385f9878486ff31d65d5876dc3cb08abdf318347da614126823b797e81"
+    },
+    {
+      "path": "prototypes/mnhc/single-detail.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "f15f148db1e9fccf76097cd263fd7c1522d86c6d44b7297efba615c1b08ba1a0"
+    },
+    {
+      "path": "prototypes/mnhc/single-finish.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "edc812b6acb40056cfad085fa8619ccbb73da2a080b01217c641b6282537d4e7"
+    },
+    {
+      "path": "prototypes/mnhc/single-start.webp",
+      "px": 1536,
+      "margin": 54,
+      "sha256": "dcf45d21465f87cfd3b2e303c96d7ee2a0b4ba6926c25ed5b20c4eecc6f78722"
+    }
+  ]
+}

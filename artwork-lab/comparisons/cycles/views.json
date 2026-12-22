@@ -1,0 +1,360 @@
+{
+  "id": "cycles",
+  "variants": [
+    "upright",
+    "recline",
+    "studio",
+    "fan",
+    "arm"
+  ],
+  "views": {
+    "full": {
+      "yaw": 111,
+      "elevation": 13,
+      "pad": 1.079
+    }
+  },
+  "frames": [
+    {
+      "variant": "upright",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cycles/upright-start.webp",
+      "master": "prototypes/cycles/upright-start.webp",
+      "px": 480,
+      "framing": [
+        -161.44054593163548,
+        -878.3145703170084,
+        2277.5559247296874
+      ],
+      "audit": {
+        "machine": "DFC-DGE",
+        "radiusMm": 168,
+        "center": [
+          0,
+          0,
+          322
+        ]
+      },
+      "thumb": "exports/cycles/upright-thumb.webp"
+    },
+    {
+      "variant": "upright",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cycles/upright-finish.webp",
+      "master": "prototypes/cycles/upright-finish.webp",
+      "px": 480,
+      "framing": [
+        -161.44054593163548,
+        -878.3145703170084,
+        2277.5559247296874
+      ],
+      "audit": {
+        "machine": "DFC-DGE",
+        "radiusMm": 168,
+        "center": [
+          0,
+          0,
+          322
+        ]
+      }
+    },
+    {
+      "variant": "recline",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cycles/recline-start.webp",
+      "master": "prototypes/cycles/recline-start.webp",
+      "px": 480,
+      "framing": [
+        -161.44054593163548,
+        -878.3145703170084,
+        2277.5559247296874
+      ],
+      "audit": {
+        "machine": "DFD-DGE",
+        "radiusMm": 166,
+        "center": [
+          0,
+          0,
+          421
+        ]
+      },
+      "thumb": "exports/cycles/recline-thumb.webp"
+    },
+    {
+      "variant": "recline",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cycles/recline-finish.webp",
+      "master": "prototypes/cycles/recline-finish.webp",
+      "px": 480,
+      "framing": [
+        -161.44054593163548,
+        -878.3145703170084,
+        2277.5559247296874
+      ],
+      "audit": {
+        "machine": "DFD-DGE",
+        "radiusMm": 166,
+        "center": [
+          0,
+          0,
+          421
+        ]
+      }
+    },
+    {
+      "variant": "studio",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cycles/studio-start.webp",
+      "master": "prototypes/cycles/studio-start.webp",
+      "px": 480,
+      "framing": [
+        -161.44054593163548,
+        -878.3145703170084,
+        2277.5559247296874
+      ],
+      "audit": {
+        "machine": "D92RNN",
+        "radiusMm": 172.5,
+        "center": [
+          0,
+          0,
+          333
+        ]
+      },
+      "thumb": "exports/cycles/studio-thumb.webp"
+    },
+    {
+      "variant": "studio",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cycles/studio-finish.webp",
+      "master": "prototypes/cycles/studio-finish.webp",
+      "px": 480,
+      "framing": [
+        -161.44054593163548,
+        -878.3145703170084,
+        2277.5559247296874
+      ],
+      "audit": {
+        "machine": "D92RNN",
+        "radiusMm": 172.5,
+        "center": [
+          0,
+          0,
+          333
+        ]
+      }
+    },
+    {
+      "variant": "fan",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cycles/fan-start.webp",
+      "master": "prototypes/cycles/fan-start.webp",
+      "px": 480,
+      "framing": [
+        -161.44054593163548,
+        -878.3145703170084,
+        2277.5559247296874
+      ],
+      "audit": {
+        "machine": "OTHER-AIR-BIKE",
+        "radiusMm": 170,
+        "center": [
+          0,
+          0,
+          370
+        ]
+      },
+      "thumb": "exports/cycles/fan-thumb.webp"
+    },
+    {
+      "variant": "fan",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cycles/fan-finish.webp",
+      "master": "prototypes/cycles/fan-finish.webp",
+      "px": 480,
+      "framing": [
+        -161.44054593163548,
+        -878.3145703170084,
+        2277.5559247296874
+      ],
+      "audit": {
+        "machine": "OTHER-AIR-BIKE",
+        "radiusMm": 170,
+        "center": [
+          0,
+          0,
+          370
+        ]
+      }
+    },
+    {
+      "variant": "arm",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/cycles/arm-start.webp",
+      "master": "prototypes/cycles/arm-start.webp",
+      "px": 480,
+      "framing": [
+        -161.44054593163548,
+        -878.3145703170084,
+        2277.5559247296874
+      ],
+      "audit": {
+        "machine": "DF7-DGE",
+        "radiusMm": 152,
+        "center": [
+          0,
+          0,
+          1375
+        ]
+      },
+      "thumb": "exports/cycles/arm-thumb.webp"
+    },
+    {
+      "variant": "arm",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/cycles/arm-finish.webp",
+      "master": "prototypes/cycles/arm-finish.webp",
+      "px": 480,
+      "framing": [
+        -161.44054593163548,
+        -878.3145703170084,
+        2277.5559247296874
+      ],
+      "audit": {
+        "machine": "DF7-DGE",
+        "radiusMm": 152,
+        "center": [
+          0,
+          0,
+          1375
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 1005,
+    "maxError": 9.057600891537732e-9,
+    "stats": {
+      "upright": {
+        "kneeDegrees": [
+          35.949,
+          115.478
+        ],
+        "ankleDegrees": [
+          70.408,
+          84.191
+        ],
+        "elbowDegrees": [
+          63.122,
+          63.122
+        ],
+        "wristDegrees": [
+          17,
+          17
+        ],
+        "jointTravelPerStepMm": [
+          0,
+          6.574
+        ]
+      },
+      "recline": {
+        "kneeDegrees": [
+          22.35,
+          108.247
+        ],
+        "ankleDegrees": [
+          83.341,
+          105.015
+        ],
+        "elbowDegrees": [
+          54.395,
+          54.395
+        ],
+        "wristDegrees": [
+          17,
+          17
+        ],
+        "jointTravelPerStepMm": [
+          0,
+          6.726
+        ]
+      },
+      "studio": {
+        "kneeDegrees": [
+          34.939,
+          116.684
+        ],
+        "ankleDegrees": [
+          68.708,
+          84.054
+        ],
+        "elbowDegrees": [
+          80.102,
+          80.102
+        ],
+        "wristDegrees": [
+          17,
+          17
+        ],
+        "jointTravelPerStepMm": [
+          0,
+          6.736
+        ]
+      },
+      "fan": {
+        "kneeDegrees": [
+          34.967,
+          115.306
+        ],
+        "ankleDegrees": [
+          71.097,
+          84.565
+        ],
+        "elbowDegrees": [
+          65.462,
+          97.954
+        ],
+        "wristDegrees": [
+          13.735,
+          17
+        ],
+        "jointTravelPerStepMm": [
+          0.015,
+          6.662
+        ]
+      },
+      "arm": {
+        "kneeDegrees": [
+          20.105,
+          20.105
+        ],
+        "ankleDegrees": [
+          81.723,
+          81.723
+        ],
+        "elbowDegrees": [
+          49.015,
+          127.159
+        ],
+        "wristDegrees": [
+          9.017,
+          17
+        ],
+        "jointTravelPerStepMm": [
+          0,
+          5.605
+        ]
+      }
+    }
+  }
+}

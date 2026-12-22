@@ -1,0 +1,6 @@
+[
+  { "id": "standing hip abduction machine", "variant": "abduction" },
+  { "id": "standing hip adduction machine", "variant": "adduction" },
+  { "id": "standing hip extension machine", "variant": "extension" },
+  { "id": "standing hip flexion machine", "variant": "flexion" }
+]

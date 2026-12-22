@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gym Tracker · Movement study</title>
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    main.page {max-width:1070px}
+    .columns {display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
+    .plate {border:1px solid var(--edge);background:var(--card);border-radius:14px;min-width:0;padding:14px}
+    .plate h2 {margin-bottom:6px}
+    #box {width:min(100%,520px);margin:auto;position:relative;aspect-ratio:1}
+    #box canvas,#trace,#detail {width:100%;height:auto;display:block}
+    #trace {position:absolute;inset:0}
+    #detail {margin:auto;max-width:345px}
+    #range {display:block;width:100%;accent-color:var(--selected-bg);margin:10px 0}
+    .label {display:flex;justify-content:space-between;font-size:13px;font-weight:600;align-items:center}
+    #keys {display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:600;margin-top:12px}
+    #keys b {display:inline-block;width:10px;height:10px;border-radius:100%;margin-right:5px}
+    nav {gap:0;flex-wrap:wrap}
+    nav button {padding:9px 14px}
+    #variants {display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+    #variants button[aria-pressed=true] {background:var(--selected-bg);color:var(--selected-ink)}
+    #status {min-height:20px}
+    #thumb {background:var(--page-bg);border-radius:8px;display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+    #thumb img {display:block;width:100%;height:auto}
+    #thumb figure {text-align:center;padding:0 6px 6px;font-size:12px}
+    @media(max-width:680px){.columns{display:block}.plate{margin-bottom:10px}nav button{padding:9px 5px}}
+  </style>
+  <script type="module" src="travel.js"></script>
+</head>
+<body>
+  <header><div class="page brand"><strong>Gym Tracker</strong><span class="muted">/ Movement study</span><a id="back" href="checkpoint-2.html">All studies</a></div></header>
+  <main class="page">
+    <div class="headline"><div><h1 id="title">Modelled travel</h1><p id="status"></p></div></div>
+    <div class="bar"><nav aria-label="Machine"></nav></div>
+    <div id="variants"></div>
+    <div class="columns">
+      <section class="plate">
+        <div class="label"><label for="range">Start</label><output id="percent"></output><span>Finish</span></div>
+        <input id="range" type="range" min="0" max="12" value="6" step="1" aria-label="Movement from start to finish">
+        <div id="box"><canvas width="480" height="480" aria-label="Exercise position"></canvas><svg id="trace" viewBox="0 0 480 480" aria-hidden="true"></svg></div>
+        <label><input id="guides" type="checkbox" checked> Show paths and fixed points</label>
+        <div id="keys"></div>
+      </section>
+      <section class="plate">
+        <h2 id="heading"></h2>
+        <img id="detail" alt="Contact study">
+        <div id="thumb"><figure><img id="start" alt="Starting position">Start</figure><figure><img id="finish" alt="Finishing position">Finish</figure></div>
+        <p id="note"></p>
+      </section>
+    </div>
+    <footer>Drag the slider to inspect 13 positions. Dots follow the modelled points, including those behind the frame. The contact study stays fixed.</footer>
+  </main>
+</body></html>

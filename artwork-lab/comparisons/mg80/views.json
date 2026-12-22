@@ -1,0 +1,162 @@
+{
+  "id": "mg80",
+  "variants": [
+    "thrust"
+  ],
+  "views": {
+    "full": {
+      "yaw": -119,
+      "elevation": 21
+    }
+  },
+  "frames": [
+    {
+      "variant": "thrust",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mg80/thrust-start.webp",
+      "master": "prototypes/mg80/thrust-start.webp",
+      "px": 480,
+      "framing": [
+        -60.21052530017573,
+        -560.5053903983838,
+        1992.4082941349357
+      ],
+      "audit": {
+        "leverAngleDeg": -6.522,
+        "hip": [
+          0,
+          8.039,
+          610.378
+        ],
+        "pivot": [
+          0,
+          -396,
+          916
+        ],
+        "roller": [
+          0,
+          80.894,
+          861.481
+        ],
+        "padClearanceMm": 0,
+        "backClearanceMm": -0.213,
+        "hands": [
+          [
+            -126,
+            2.892,
+            989.167
+          ],
+          [
+            126,
+            2.892,
+            989.167
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "kneeFlex": [
+          112.557,
+          112.557
+        ],
+        "feet": [
+          [
+            -144,
+            465,
+            388
+          ],
+          [
+            144,
+            465,
+            388
+          ]
+        ],
+        "discCenter": [
+          427,
+          643.231,
+          797.194
+        ],
+        "discDiameterMm": 400
+      },
+      "thumb": "exports/mg80/thrust-thumb.webp"
+    },
+    {
+      "variant": "thrust",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mg80/thrust-finish.webp",
+      "master": "prototypes/mg80/thrust-finish.webp",
+      "px": 480,
+      "framing": [
+        -60.21052530017573,
+        -560.5053903983838,
+        1992.4082941349357
+      ],
+      "audit": {
+        "leverAngleDeg": 17.588,
+        "hip": [
+          0,
+          -1.209,
+          890.842
+        ],
+        "pivot": [
+          0,
+          -396,
+          916
+        ],
+        "roller": [
+          0,
+          61.561,
+          1061.043
+        ],
+        "padClearanceMm": 0,
+        "backClearanceMm": -0.213,
+        "hands": [
+          [
+            -126,
+            -61.794,
+            1145.727
+          ],
+          [
+            126,
+            -61.794,
+            1145.727
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "kneeFlex": [
+          86.285,
+          86.285
+        ],
+        "feet": [
+          [
+            -144,
+            465,
+            388
+          ],
+          [
+            144,
+            465,
+            388
+          ]
+        ],
+        "discCenter": [
+          427,
+          601.102,
+          1232.074
+        ],
+        "discDiameterMm": 400
+      }
+    }
+  ],
+  "checks": {
+    "samples": 101,
+    "meshSamples": 5,
+    "leverMm": 480
+  }
+}

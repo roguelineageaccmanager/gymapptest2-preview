@@ -1,0 +1,152 @@
+{
+  "id": "pendulum",
+  "variants": [
+    "arc"
+  ],
+  "views": {
+    "full": {
+      "yaw": 106,
+      "elevation": 37,
+      "pad": 1.074
+    }
+  },
+  "frames": [
+    {
+      "variant": "arc",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/pendulum/arc-start.webp",
+      "master": "prototypes/pendulum/arc-start.webp",
+      "px": 480,
+      "framing": [
+        505.86391577513837,
+        -524.1529342651602,
+        2848.547205568222
+      ],
+      "audit": {
+        "degrees": 0,
+        "pivot": [
+          0,
+          1200,
+          1742
+        ],
+        "load": [
+          0,
+          -536,
+          1395
+        ],
+        "balance": [
+          0,
+          1657,
+          1505
+        ],
+        "hip": [
+          0,
+          0,
+          950
+        ],
+        "knee": [
+          17.062,
+          17.062
+        ],
+        "feet": [
+          [
+            -162,
+            710,
+            350
+          ],
+          [
+            162,
+            710,
+            350
+          ]
+        ],
+        "hands": [
+          [
+            -261,
+            214.664,
+            1513.379
+          ],
+          [
+            261,
+            214.664,
+            1513.379
+          ]
+        ]
+      },
+      "thumb": "exports/pendulum/arc-thumb.webp"
+    },
+    {
+      "variant": "arc",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/pendulum/arc-finish.webp",
+      "master": "prototypes/pendulum/arc-finish.webp",
+      "px": 480,
+      "framing": [
+        505.86391577513837,
+        -524.1529342651602,
+        2848.547205568222
+      ],
+      "audit": {
+        "degrees": 13.4,
+        "pivot": [
+          0,
+          1200,
+          1742
+        ],
+        "load": [
+          0,
+          -408.322,
+          1002.132
+        ],
+        "balance": [
+          0,
+          1699.483,
+          1617.361
+        ],
+        "hip": [
+          0,
+          216.213,
+          693.464
+        ],
+        "knee": [
+          103.89,
+          103.89
+        ],
+        "feet": [
+          [
+            -162,
+            710,
+            350
+          ],
+          [
+            162,
+            710,
+            350
+          ]
+        ],
+        "hands": [
+          [
+            -261,
+            294.471,
+            1291.253
+          ],
+          [
+            261,
+            294.471,
+            1291.253
+          ]
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 101,
+    "meshSamples": 5,
+    "ankleMin": 62.966643344249015,
+    "ankleMax": 99.11434289958596,
+    "arc": 13.4,
+    "diameter": 450
+  }
+}

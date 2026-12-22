@@ -1,0 +1,65 @@
+{
+  "uniqueFiles": 10,
+  "bounds": [
+    {
+      "file": "prototypes/seatedcardio/xride-start.webp",
+      "inset": 47,
+      "coverage": 879146,
+      "soft": 40905
+    },
+    {
+      "file": "exports/seatedcardio/xride-start.webp",
+      "inset": 12,
+      "coverage": 89957,
+      "soft": 12353
+    },
+    {
+      "file": "exports/seatedcardio/xride-thumb.webp",
+      "inset": 2,
+      "coverage": 11273,
+      "soft": 3865
+    },
+    {
+      "file": "prototypes/seatedcardio/xride-finish.webp",
+      "inset": 47,
+      "coverage": 844792,
+      "soft": 35915
+    },
+    {
+      "file": "exports/seatedcardio/xride-finish.webp",
+      "inset": 12,
+      "coverage": 86131,
+      "soft": 10848
+    },
+    {
+      "file": "prototypes/seatedcardio/t4r-start.webp",
+      "inset": 116,
+      "coverage": 706877,
+      "soft": 33178
+    },
+    {
+      "file": "exports/seatedcardio/t4r-start.webp",
+      "inset": 34,
+      "coverage": 72256,
+      "soft": 9948
+    },
+    {
+      "file": "exports/seatedcardio/t4r-thumb.webp",
+      "inset": 10,
+      "coverage": 9048,
+      "soft": 3134
+    },
+    {
+      "file": "prototypes/seatedcardio/t4r-finish.webp",
+      "inset": 116,
+      "coverage": 705992,
+      "soft": 33695
+    },
+    {
+      "file": "exports/seatedcardio/t4r-finish.webp",
+      "inset": 34,
+      "coverage": 72247,
+      "soft": 10147
+    }
+  ]
+}

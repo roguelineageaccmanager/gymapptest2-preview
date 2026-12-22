@@ -1,0 +1,480 @@
+{
+  "id": "mq0b",
+  "variants": [
+    "neutralhandle",
+    "vbar",
+    "mediumhandle",
+    "widehandle"
+  ],
+  "views": {
+    "full": {
+      "yaw": -48,
+      "elevation": 21,
+      "pad": 1.074
+    },
+    "detail": {
+      "yaw": 0,
+      "elevation": 60,
+      "t": 0.062,
+      "groups": [
+        "body",
+        "arm",
+        "hand",
+        "bar",
+        "link",
+        "lead"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "variant": "neutralhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mq0b/neutralhandle-start.webp",
+      "master": "prototypes/mq0b/neutralhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -317.448813213912,
+        -1163.9372105648476,
+        2807.967769444048
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          0,
+          1883.0587219421286
+        ],
+        "contacts": [
+          [
+            -89,
+            0,
+            1730.0587219421286
+          ],
+          [
+            89,
+            0,
+            1730.0587219421286
+          ]
+        ],
+        "loadRise": 139.08974026139805
+      },
+      "thumb": "exports/mq0b/neutralhandle-thumb.webp"
+    },
+    {
+      "variant": "neutralhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mq0b/neutralhandle-finish.webp",
+      "master": "prototypes/mq0b/neutralhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -317.448813213912,
+        -1163.9372105648476,
+        2807.967769444048
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          -28.502009859588757,
+          1248.9770969488723
+        ],
+        "contacts": [
+          [
+            -89,
+            -33.17940764495446,
+            1096.0486105574955
+          ],
+          [
+            89,
+            -33.17940764495446,
+            1096.0486105574955
+          ]
+        ],
+        "loadRise": 372.40728331447275
+      }
+    },
+    {
+      "variant": "neutralhandle",
+      "role": "detail",
+      "t": 0.062,
+      "asset": "exports/mq0b/neutralhandle-detail.webp",
+      "master": "prototypes/mq0b/neutralhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        0,
+        -625.1403040839074,
+        1180.9749135122554
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          2.533402254592832,
+          1843.745688776662
+        ],
+        "contacts": [
+          [
+            -89,
+            3.686823904425096,
+            1690.7500364904035
+          ],
+          [
+            89,
+            3.686823904425096,
+            1690.7500364904035
+          ]
+        ],
+        "loadRise": 144.91836495938935
+      }
+    },
+    {
+      "variant": "vbar",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mq0b/vbar-start.webp",
+      "master": "prototypes/mq0b/vbar-start.webp",
+      "px": 480,
+      "framing": [
+        -317.448813213912,
+        -1163.9372105648476,
+        2807.967769444048
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          0,
+          1754.3177336335648
+        ],
+        "contacts": [
+          [
+            -97.58033725843494,
+            76.11266306157925,
+            1697.51130665289
+          ],
+          [
+            97.58033725843494,
+            76.11266306157925,
+            1697.51130665289
+          ]
+        ],
+        "loadRise": 167.6639362953676
+      },
+      "thumb": "exports/mq0b/vbar-thumb.webp"
+    },
+    {
+      "variant": "vbar",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mq0b/vbar-finish.webp",
+      "master": "prototypes/mq0b/vbar-finish.webp",
+      "px": 480,
+      "framing": [
+        -317.448813213912,
+        -1163.9372105648476,
+        2807.967769444048
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          -66.75244756063744,
+          1176.8922632238844
+        ],
+        "contacts": [
+          [
+            -97.58033725843492,
+            5.427930124362305,
+            1115.1662500536897
+          ],
+          [
+            97.58033725843492,
+            5.427930124362305,
+            1115.1662500536897
+          ]
+        ],
+        "loadRise": 413.2057602130782
+      }
+    },
+    {
+      "variant": "vbar",
+      "role": "detail",
+      "t": 0.062,
+      "asset": "exports/mq0b/vbar-detail.webp",
+      "master": "prototypes/mq0b/vbar-detail.webp",
+      "px": 288,
+      "framing": [
+        0,
+        -625.1403040839074,
+        1180.9749135122554
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          2.623545684765424,
+          1718.523241769366
+        ],
+        "contacts": [
+          [
+            -97.58033725843494,
+            79.05803491080174,
+            1662.150584555153
+          ],
+          [
+            97.58033725843494,
+            79.05803491080174,
+            1662.150584555153
+          ]
+        ],
+        "loadRise": 177.13196612927976
+      }
+    },
+    {
+      "variant": "mediumhandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mq0b/mediumhandle-start.webp",
+      "master": "prototypes/mq0b/mediumhandle-start.webp",
+      "px": 480,
+      "framing": [
+        -317.448813213912,
+        -1163.9372105648476,
+        2807.967769444048
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          0,
+          1907.8718872179743
+        ],
+        "contacts": [
+          [
+            -187,
+            0,
+            1738.8718872179743
+          ],
+          [
+            187,
+            0,
+            1738.8718872179743
+          ]
+        ],
+        "loadRise": 135.57051941231748
+      },
+      "thumb": "exports/mq0b/mediumhandle-thumb.webp"
+    },
+    {
+      "variant": "mediumhandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mq0b/mediumhandle-finish.webp",
+      "master": "prototypes/mq0b/mediumhandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -317.448813213912,
+        -1163.9372105648476,
+        2807.967769444048
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          -39.79234004118914,
+          1298.9502424662664
+        ],
+        "contacts": [
+          [
+            -187,
+            -47.40651418484292,
+            1130.121855184654
+          ],
+          [
+            187,
+            -47.40651418484292,
+            1130.121855184654
+          ]
+        ],
+        "loadRise": 353.0872765754056
+      }
+    },
+    {
+      "variant": "mediumhandle",
+      "role": "detail",
+      "t": 0.062,
+      "asset": "exports/mq0b/mediumhandle-detail.webp",
+      "master": "prototypes/mq0b/mediumhandle-detail.webp",
+      "px": 288,
+      "framing": [
+        0,
+        -625.1403040839074,
+        1180.9749135122554
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          2.5060699831090236,
+          1870.12022556135
+        ],
+        "contacts": [
+          [
+            -187,
+            3.8737677776106083,
+            1701.1257599633816
+          ],
+          [
+            187,
+            3.8737677776106083,
+            1701.1257599633816
+          ]
+        ],
+        "loadRise": 140.02660203126376
+      }
+    },
+    {
+      "variant": "widehandle",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mq0b/widehandle-start.webp",
+      "master": "prototypes/mq0b/widehandle-start.webp",
+      "px": 480,
+      "framing": [
+        -317.448813213912,
+        -1163.9372105648476,
+        2807.967769444048
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          0,
+          1894.5253745231312
+        ],
+        "contacts": [
+          [
+            -404,
+            0,
+            1700.5253745231312
+          ],
+          [
+            404,
+            0,
+            1700.5253745231312
+          ]
+        ],
+        "loadRise": 137.37459227430662
+      },
+      "thumb": "exports/mq0b/widehandle-thumb.webp"
+    },
+    {
+      "variant": "widehandle",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mq0b/widehandle-finish.webp",
+      "master": "prototypes/mq0b/widehandle-finish.webp",
+      "px": 480,
+      "framing": [
+        -317.448813213912,
+        -1163.9372105648476,
+        2807.967769444048
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          -39.79234004118914,
+          1298.9502424662664
+        ],
+        "contacts": [
+          [
+            -404,
+            -48.532871306685195,
+            1105.1472416814568
+          ],
+          [
+            404,
+            -48.532871306685195,
+            1105.1472416814568
+          ]
+        ],
+        "loadRise": 353.0872765754056
+      }
+    },
+    {
+      "variant": "widehandle",
+      "role": "detail",
+      "t": 0.062,
+      "asset": "exports/mq0b/widehandle-detail.webp",
+      "master": "prototypes/mq0b/widehandle-detail.webp",
+      "px": 288,
+      "framing": [
+        0,
+        -625.1403040839074,
+        1180.9749135122554
+      ],
+      "audit": {
+        "outlet": 2010,
+        "eye": [
+          0,
+          2.5194521315474865,
+          1857.6013031297985
+        ],
+        "contacts": [
+          [
+            -404,
+            4.036489701385505,
+            1663.6072346714777
+          ],
+          [
+            404,
+            4.036489701385505,
+            1663.6072346714777
+          ]
+        ],
+        "loadRise": 142.25499793945875
+      }
+    }
+  ],
+  "checks": {
+    "samples": 404,
+    "checks": [
+      {
+        "v": "neutralhandle",
+        "samples": 101,
+        "travel": 233.3175430530747,
+        "step": 15.358072458400876,
+        "error": 9.210680218529887e-9,
+        "bend": 17.061938969478486
+      },
+      {
+        "v": "vbar",
+        "samples": 101,
+        "travel": 245.5418239177106,
+        "step": 16.639297644161772,
+        "error": 8.72756800163188e-9,
+        "bend": 23.000000000000057
+      },
+      {
+        "v": "mediumhandle",
+        "samples": 101,
+        "travel": 217.51675716308813,
+        "step": 15.316886180701578,
+        "error": 9.467214567848714e-9,
+        "bend": 16.209232733655657
+      },
+      {
+        "v": "widehandle",
+        "samples": 101,
+        "travel": 215.712684301099,
+        "step": 15.041948506905898,
+        "error": 8.814652119326638e-9,
+        "bend": 23.000000000000057
+      }
+    ]
+  }
+}

@@ -1,0 +1,951 @@
+{
+  "family": "hinge",
+  "records": [
+    {
+      "id": "conventional deadlift",
+      "variant": "conventional-deadlift",
+      "base": "exports/library/hinge/conventional-deadlift",
+      "view": {
+        "yaw": 130,
+        "elevation": 15
+      },
+      "framing": [
+        108.77831092289489,
+        -785.4134925169834,
+        2102.625176480261
+      ],
+      "maxBend": 5.013573619458711,
+      "files": [
+        {
+          "asset": "exports/library/hinge/conventional-deadlift-start.webp",
+          "px": 480,
+          "sha256": "c915a97a725ee4d7122def5f12513461547b200a2abf8e6d21c52519a82cfb89",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/conventional-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "8fe220e1b5b770f91155368e5d8728c64bf908636821f8a00ff20861aa840bde",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/conventional-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "38531c7e34a8f20d0e9b540cf59b28e5095cfd8fd2b85e3610b14ef20928578f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "clean deadlift",
+      "variant": "clean-deadlift",
+      "base": "exports/library/hinge/clean-deadlift",
+      "view": {
+        "yaw": 130,
+        "elevation": 15
+      },
+      "framing": [
+        108.77831092289489,
+        -785.621573889209,
+        2103.0767130579907
+      ],
+      "maxBend": 6.591500801558883,
+      "files": [
+        {
+          "asset": "exports/library/hinge/clean-deadlift-start.webp",
+          "px": 480,
+          "sha256": "19fb12bd891ec4f90ea8f86effabf7297595da88a5cb42b54f54d1f0d3c2fc26",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/clean-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "b028433ed9b485af3cc8fce38a82fa83ed92e61e3923b7f737cebccaeb00d29d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/clean-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "213ffb3efcc1de0725a3b4f48b64f82b291a41b8e5669c00563401c7243be6d9",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "deficit deadlift",
+      "variant": "deficit-deadlift",
+      "base": "exports/library/hinge/deficit-deadlift",
+      "view": {
+        "yaw": 130,
+        "elevation": 15
+      },
+      "framing": [
+        108.77831092289489,
+        -816.8060818713782,
+        2170.7470953792977
+      ],
+      "maxBend": 5.013573619458711,
+      "files": [
+        {
+          "asset": "exports/library/hinge/deficit-deadlift-start.webp",
+          "px": 480,
+          "sha256": "da0bde270e15d90bb5bfcd12fee9f2349012c0dc59db1754381bca15d949387f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/deficit-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "98a9a197ee686da91c5a265be19694e27c08d3512656426e63452168746239ca",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/deficit-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "83bfbeead4084c105b5070d882613c48c39254cc8502a3b91279b550e59ef209",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "sumo deadlift",
+      "variant": "sumo-deadlift",
+      "base": "exports/library/hinge/sumo-deadlift",
+      "view": {
+        "yaw": 151,
+        "elevation": 15
+      },
+      "framing": [
+        62.78284582190071,
+        -782.2490896697738,
+        2136.224657697941
+      ],
+      "maxBend": 2.4127342688413056,
+      "files": [
+        {
+          "asset": "exports/library/hinge/sumo-deadlift-start.webp",
+          "px": 480,
+          "sha256": "a179e158fe65f5245f89996d0f256d0a7c904d011bf77602c4aca78938948f4d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/sumo-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "57c933f70391680c934492a5244955131703a667c421c9e906728ef96ac4c958",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/sumo-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "3fb210a5dca4a811d49a4d9a3373d34046f7384200c9c049ba1f6fdef4664eb0",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "deadlift with bands",
+      "variant": "deadlift-with-bands",
+      "base": "exports/library/hinge/deadlift-with-bands",
+      "view": {
+        "yaw": 130,
+        "elevation": 15
+      },
+      "framing": [
+        108.77831092289489,
+        -785.4134925169834,
+        2102.625176480261
+      ],
+      "maxBend": 5.013573619458711,
+      "files": [
+        {
+          "asset": "exports/library/hinge/deadlift-with-bands-start.webp",
+          "px": 480,
+          "sha256": "f147889b4726c82d59764bf25b69c99c8a14cc3c98d6b4b26c52e659b7a77f96",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/deadlift-with-bands-finish.webp",
+          "px": 480,
+          "sha256": "5ee663e11512a0cf00fa8fb12fb45117fdbd69b1fb613d28174ff47cad771d2e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/deadlift-with-bands-thumb.webp",
+          "px": 160,
+          "sha256": "a5d04873a93af9a71f5e215bd6d68c9e7966f879931f6b61ace6122b2310f45b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "sumo deadlift with bands",
+      "variant": "sumo-deadlift-with-bands",
+      "base": "exports/library/hinge/sumo-deadlift-with-bands",
+      "view": {
+        "yaw": 151,
+        "elevation": 15
+      },
+      "framing": [
+        62.78284582190071,
+        -782.2490896697738,
+        2136.224657697941
+      ],
+      "maxBend": 2.4127342688413056,
+      "files": [
+        {
+          "asset": "exports/library/hinge/sumo-deadlift-with-bands-start.webp",
+          "px": 480,
+          "sha256": "66cd1e8be8810dc5e9914103a44f8b960e01bfef7831291783a6ed35a4ef77db",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/sumo-deadlift-with-bands-finish.webp",
+          "px": 480,
+          "sha256": "23535c0fcba19dc6e601b160ca9fef797f74b35365db99613e08ee371212972f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/sumo-deadlift-with-bands-thumb.webp",
+          "px": 160,
+          "sha256": "23e5b1a6a70a9a6bd6a555b4e963555cd3a4c4b4b6574a2ec30d9ea4c89995a7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "deadlift with chains",
+      "variant": "deadlift-with-chains",
+      "base": "exports/library/hinge/deadlift-with-chains",
+      "view": {
+        "yaw": 130,
+        "elevation": 15
+      },
+      "framing": [
+        194.491303478669,
+        -745.2701894365749,
+        2189.736144164747
+      ],
+      "maxBend": 5.013573619458711,
+      "files": [
+        {
+          "asset": "exports/library/hinge/deadlift-with-chains-start.webp",
+          "px": 480,
+          "sha256": "02abb2e60f7e4abc313f9ecc5049b47f0d4b131d4fcce63d0ab02418b21d908e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/deadlift-with-chains-finish.webp",
+          "px": 480,
+          "sha256": "a5b31581b3bf666b3f5bc1ea95fe5d2c887db323ee7ebff80a6bd8406af02e8a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/deadlift-with-chains-thumb.webp",
+          "px": 160,
+          "sha256": "a5a63ee89ae54810eaf95f9bf68b7154cd04b6796506a534cc331da26cbfe149",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "sumo deadlift with chains",
+      "variant": "sumo-deadlift-with-chains",
+      "base": "exports/library/hinge/sumo-deadlift-with-chains",
+      "view": {
+        "yaw": 151,
+        "elevation": 15
+      },
+      "framing": [
+        62.78284582190071,
+        -733.4848102048345,
+        2136.224657697941
+      ],
+      "maxBend": 2.4127342688413056,
+      "files": [
+        {
+          "asset": "exports/library/hinge/sumo-deadlift-with-chains-start.webp",
+          "px": 480,
+          "sha256": "5ab131779d84188f592170a37e078ee3cd6921bedcfe893c62fb2a54adeb035a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/sumo-deadlift-with-chains-finish.webp",
+          "px": 480,
+          "sha256": "22fbc7aeb484adc6878bc475cc8c0502c923fc480d5e8c59e4ca925a57af452b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/sumo-deadlift-with-chains-thumb.webp",
+          "px": 160,
+          "sha256": "4e8906cfb83d32ae07fff89c68e5c13e8687ab65585a9f160ce9c627cdc416b8",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse band deadlift",
+      "variant": "reverse-band-deadlift",
+      "base": "exports/library/hinge/reverse-band-deadlift",
+      "view": {
+        "yaw": 160,
+        "elevation": 15
+      },
+      "framing": [
+        48.566860352245044,
+        -915.0870736263513,
+        2427.1419214975967
+      ],
+      "maxBend": 5.013573619458711,
+      "files": [
+        {
+          "asset": "exports/library/hinge/reverse-band-deadlift-start.webp",
+          "px": 480,
+          "sha256": "e99ce2a661ca909945425eda5ae8bbff7d9e5f96ae20e2aedd521eca6964a7e4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/reverse-band-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "88299f151c3ba80444401044507b4d133631de0d7f81aacc0c7ef466f41ad3af",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/reverse-band-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "5fdd80504d1eb9cec4cb915308534efb0cd215b0544a9fddac75b529b611a3c5",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse band sumo deadlift",
+      "variant": "reverse-band-sumo-deadlift",
+      "base": "exports/library/hinge/reverse-band-sumo-deadlift",
+      "view": {
+        "yaw": 160,
+        "elevation": 15
+      },
+      "framing": [
+        44.29160856067415,
+        -915.0870736263513,
+        2427.1419214975967
+      ],
+      "maxBend": 2.4127342688413056,
+      "files": [
+        {
+          "asset": "exports/library/hinge/reverse-band-sumo-deadlift-start.webp",
+          "px": 480,
+          "sha256": "547c2832645d9d5610b2c0ce6535f787aa2a6f2c922ec505dcf5eb22b5eca7f6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/reverse-band-sumo-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "e07ae78f7d5064504474cad4f652614b35fc7ef97543b07e87e310634273de26",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/reverse-band-sumo-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "3837922872a254bce7234a403ae6cd2f1636b69a8454cb2d290acab1d00459e1",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "snatch grip deadlift",
+      "variant": "snatch-grip-deadlift",
+      "base": "exports/library/hinge/snatch-grip-deadlift",
+      "view": {
+        "yaw": 130,
+        "elevation": 15
+      },
+      "framing": [
+        108.77831092289489,
+        -785.4134925169833,
+        2102.6251764802614
+      ],
+      "maxBend": 30.999999999999993,
+      "files": [
+        {
+          "asset": "exports/library/hinge/snatch-grip-deadlift-start.webp",
+          "px": 480,
+          "sha256": "a3441edd66360d05c7ff184d5ba22c0a8e32d827f706789fbf1dc35f2329240c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/snatch-grip-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "31e6927289803a644f51eaf0ceab34e171d41f0359a2a448cca5ce7a37310e87",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/snatch-grip-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "2fe68f0a5ae26a38dbc960d51b98e6533d38b46bb149241ddd917a1080f3a356",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "snatch deadlift",
+      "variant": "snatch-deadlift",
+      "base": "exports/library/hinge/snatch-deadlift",
+      "view": {
+        "yaw": 130,
+        "elevation": 15
+      },
+      "framing": [
+        114.52364424628723,
+        -784.373831324138,
+        2105.7843144241947
+      ],
+      "maxBend": 28.607997282072304,
+      "files": [
+        {
+          "asset": "exports/library/hinge/snatch-deadlift-start.webp",
+          "px": 480,
+          "sha256": "f2d9bd6c2b60c6ff4960db10c0916e6b61150899181836f63346b823377ee38d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/snatch-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "46e275e8fc0151e902bd741550cfd5194b35fdd5c2d064d2f4ec10b250d5e6c7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/snatch-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "7433d605f6ce3ee2ad3f56bd70f4bd85cdb4353b4a3c2286fda165296a731472",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "trap bar deadlift",
+      "variant": "trap-bar-deadlift",
+      "base": "exports/library/hinge/trap-bar-deadlift",
+      "view": {
+        "yaw": 136,
+        "elevation": 28
+      },
+      "framing": [
+        13.545838223950454,
+        -658.6423555493719,
+        2048.7936474735757
+      ],
+      "maxBend": 9.87646708639832,
+      "files": [
+        {
+          "asset": "exports/library/hinge/trap-bar-deadlift-start.webp",
+          "px": 480,
+          "sha256": "0924bb17311a4bfaa0ec74fafd5247e7c33f60de1895d78b5db1ce25117db260",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/trap-bar-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "b7de8c5883b0ce9b263779a9405ecb08c1b03d568318876de2580ee3e7a24000",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/trap-bar-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "6c08a4d5ff1ce014bb84d87cb7215ebc11928700d2367fa8b9978a72643857da",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "rack pull",
+      "variant": "rack-pull",
+      "base": "exports/library/hinge/rack-pull",
+      "view": {
+        "yaw": 160,
+        "elevation": 15
+      },
+      "framing": [
+        53.868172573792776,
+        -915.0870736263513,
+        2427.1419214975967
+      ],
+      "maxBend": 4.975744347405685,
+      "files": [
+        {
+          "asset": "exports/library/hinge/rack-pull-start.webp",
+          "px": 480,
+          "sha256": "ac5f3c92cb6a02082b4ed7914976534f48ce8f716c239214b87c3a1ced65911f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/rack-pull-finish.webp",
+          "px": 480,
+          "sha256": "56c66503a9374d6ce696da8029fbd208693624b135baf4fe72744daad24edcb5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/rack-pull-thumb.webp",
+          "px": 160,
+          "sha256": "800ae358e4b64ee511899fec1598fcb78fcc3348171ecb761ae82606b09cbe61",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "rack pull with bands",
+      "variant": "rack-pull-with-bands",
+      "base": "exports/library/hinge/rack-pull-with-bands",
+      "view": {
+        "yaw": 160,
+        "elevation": 15
+      },
+      "framing": [
+        53.868172573792776,
+        -915.0870736263513,
+        2427.1419214975967
+      ],
+      "maxBend": 4.975744347405685,
+      "files": [
+        {
+          "asset": "exports/library/hinge/rack-pull-with-bands-start.webp",
+          "px": 480,
+          "sha256": "85a51d239aa81cc220c2132d57559420ca500c3330734b980117c5f88b87d4da",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/rack-pull-with-bands-finish.webp",
+          "px": 480,
+          "sha256": "2aaba71c13c2e960d44246300ae68f6d095129a9254e54212d24efe8f5db3c27",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/rack-pull-with-bands-thumb.webp",
+          "px": 160,
+          "sha256": "4160f90a76f3659a6cdfe8a7d0b84dc1361f96c84e08391adf8882d6ff7ed367",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "romanian deadlift",
+      "variant": "romanian-deadlift",
+      "base": "exports/library/hinge/romanian-deadlift",
+      "view": {
+        "yaw": 130,
+        "elevation": 15
+      },
+      "framing": [
+        108.77831092289489,
+        -842.8175056517968,
+        1978.058467977716
+      ],
+      "maxBend": 5.0260944850597475,
+      "files": [
+        {
+          "asset": "exports/library/hinge/romanian-deadlift-start.webp",
+          "px": 480,
+          "sha256": "85bbb0bdbbd2df231a90d458517d3ec8650ea77c6e4871608280b80bffdd7ced",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/romanian-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "02dd1b839bdefc89e3c829a7c40bdaa456f3cdee30932c640e9d279b900fcc73",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/romanian-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "3322a8cc091cc927fefe2b615efe8dd35b51a0e165c66107fe2a031b16257b42",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "romanian deadlift from deficit",
+      "variant": "romanian-deadlift-from-deficit",
+      "base": "exports/library/hinge/romanian-deadlift-from-deficit",
+      "view": {
+        "yaw": 130,
+        "elevation": 15
+      },
+      "framing": [
+        108.77831092289489,
+        -866.1243484432729,
+        2093.071283520948
+      ],
+      "maxBend": 5.026198412842034,
+      "files": [
+        {
+          "asset": "exports/library/hinge/romanian-deadlift-from-deficit-start.webp",
+          "px": 480,
+          "sha256": "59be3b14238506c26794abe278e1f35dcb18e827b4f7efbb5a0c8daf026213cf",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/romanian-deadlift-from-deficit-finish.webp",
+          "px": 480,
+          "sha256": "df387a0f0babe03702d65e30d652d4f419779240d30a5a98f1f049d53f175c0d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/romanian-deadlift-from-deficit-thumb.webp",
+          "px": 160,
+          "sha256": "5b14ec5f2c5db027acc2b86d43e2538de7bad46539fed007a321ab7f2583b3b0",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell romanian deadlift",
+      "variant": "dumbbell-romanian-deadlift",
+      "base": "exports/library/hinge/dumbbell-romanian-deadlift",
+      "view": {
+        "yaw": 114,
+        "elevation": 15
+      },
+      "framing": [
+        29.54684853199487,
+        -845.8893981604464,
+        1976.392662823438
+      ],
+      "maxBend": 11.624610210160562,
+      "files": [
+        {
+          "asset": "exports/library/hinge/dumbbell-romanian-deadlift-start.webp",
+          "px": 480,
+          "sha256": "fea7a83f8ab031a2402dbe088ff2ad604214fa93217e0f08860781083faf4912",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/dumbbell-romanian-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "dd78e092c17611dfcfc548adef410cc810c271237f3b949d65964309244aa0a3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/dumbbell-romanian-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "f543c6f37d6730240ea98df0da74461ce304ef21a9a473366f154d49c21db65e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell stiff leg deadlift",
+      "variant": "dumbbell-stiff-leg-deadlift",
+      "base": "exports/library/hinge/dumbbell-stiff-leg-deadlift",
+      "view": {
+        "yaw": 114,
+        "elevation": 15
+      },
+      "framing": [
+        152.20963354164007,
+        -845.8893981604464,
+        1976.392662823438
+      ],
+      "maxBend": 11.764531004936098,
+      "files": [
+        {
+          "asset": "exports/library/hinge/dumbbell-stiff-leg-deadlift-start.webp",
+          "px": 480,
+          "sha256": "1a87dbf95006d92c2562e2aa79888b52436b32ad3f4727feaa46dd4924e72472",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/dumbbell-stiff-leg-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "bc2d46f5f8575f5fb05e5fa2d5c56fb2bbe63a1adac84ef390aa0210c81228ce",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/dumbbell-stiff-leg-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "5fd9a1688101e03714ec0e8fdefe6c3e7506e17a1585f14fa73bf785eb3fe1fd",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "stiff leg deadlift",
+      "variant": "stiff-leg-deadlift",
+      "base": "exports/library/hinge/stiff-leg-deadlift",
+      "view": {
+        "yaw": 130,
+        "elevation": 15
+      },
+      "framing": [
+        108.77831092289489,
+        -842.8175056517968,
+        1978.058467977716
+      ],
+      "maxBend": 5.026289098892276,
+      "files": [
+        {
+          "asset": "exports/library/hinge/stiff-leg-deadlift-start.webp",
+          "px": 480,
+          "sha256": "85bbb0bdbbd2df231a90d458517d3ec8650ea77c6e4871608280b80bffdd7ced",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/stiff-leg-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "d47506be26a8adacc8edc244175debbbf8e507591ad25a7d8dcb4a27b93c6f72",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/stiff-leg-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "3322a8cc091cc927fefe2b615efe8dd35b51a0e165c66107fe2a031b16257b42",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "wide stance stiff legs",
+      "variant": "wide-stance-stiff-legs",
+      "base": "exports/library/hinge/wide-stance-stiff-legs",
+      "view": {
+        "yaw": 151,
+        "elevation": 15
+      },
+      "framing": [
+        62.78284582190071,
+        -789.6655571276979,
+        2136.224657697941
+      ],
+      "maxBend": 2.749222588365115,
+      "files": [
+        {
+          "asset": "exports/library/hinge/wide-stance-stiff-legs-start.webp",
+          "px": 480,
+          "sha256": "3ea7c3be8558bd77a2551fc8b6f1b3429663a4befc058b7fab8a68ad5f8cddf9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/wide-stance-stiff-legs-finish.webp",
+          "px": 480,
+          "sha256": "10d6b60e3f8974f45277eb5205d21e2e4330586f14958626696c986f6266a9ec",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/wide-stance-stiff-legs-thumb.webp",
+          "px": 160,
+          "sha256": "a562dec15721961727e1ceec2b6bcbe86dd6d4a1ad0ed91c7c9287622783ad2b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell row",
+      "variant": "barbell-row",
+      "base": "exports/library/hinge/barbell-row",
+      "view": {
+        "yaw": 52,
+        "elevation": 19
+      },
+      "framing": [
+        63.48085080829111,
+        -645.1424656105058,
+        1621.9451113112343
+      ],
+      "maxBend": 7.428276192836281,
+      "files": [
+        {
+          "asset": "exports/library/hinge/barbell-row-start.webp",
+          "px": 480,
+          "sha256": "1af9b8f67115534b91ec82505a156e38a96939299fc054709f8d708a7475a8bb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/barbell-row-finish.webp",
+          "px": 480,
+          "sha256": "10d77bb37068221a4865a04092be05885c17be71f3902f4cce3c92f02999a961",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/barbell-row-thumb.webp",
+          "px": 160,
+          "sha256": "4501b7e18c16b0ad8d5958825f1df1c261d85f08cd4570744d808eb25b26017d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "pendlay row",
+      "variant": "pendlay-row",
+      "base": "exports/library/hinge/pendlay-row",
+      "view": {
+        "yaw": 52,
+        "elevation": 19
+      },
+      "framing": [
+        72.4373440089916,
+        -482.29299270309684,
+        1665.6100373927516
+      ],
+      "maxBend": 6.644787271069207,
+      "files": [
+        {
+          "asset": "exports/library/hinge/pendlay-row-start.webp",
+          "px": 480,
+          "sha256": "8d61352083982d4c9b61be5981e470485ca84f8baec74d14222e51f7d8573ede",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/pendlay-row-finish.webp",
+          "px": 480,
+          "sha256": "ee00cde6f380c1108d5f4cd8f62c727cb9ed80a5a5589f96b403436ab1faa607",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/pendlay-row-thumb.webp",
+          "px": 160,
+          "sha256": "7b0f43a3ef97a271d64134a8954081a5b52d16f009bdbc73aaf009085cabd299",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse grip bent over rows",
+      "variant": "reverse-grip-bent-over-rows",
+      "base": "exports/library/hinge/reverse-grip-bent-over-rows",
+      "view": {
+        "yaw": 52,
+        "elevation": 19
+      },
+      "framing": [
+        52.52705842826657,
+        -669.154297962792,
+        1604.26232863089
+      ],
+      "maxBend": 11.764310931682067,
+      "files": [
+        {
+          "asset": "exports/library/hinge/reverse-grip-bent-over-rows-start.webp",
+          "px": 480,
+          "sha256": "97e352f341bdc9d4b29703cdc97f88ed7de1a857dc1cde62ec6122402b2773aa",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/reverse-grip-bent-over-rows-finish.webp",
+          "px": 480,
+          "sha256": "474e78078e32308c5fe8a437887dce403199e2081ede6c65ac92d298263f921e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/reverse-grip-bent-over-rows-thumb.webp",
+          "px": 160,
+          "sha256": "86b9c1b864f694d60e30ac3c0ecece141188613f4cbb5ca5915853b2cde44b82",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell rear delt row",
+      "variant": "barbell-rear-delt-row",
+      "base": "exports/library/hinge/barbell-rear-delt-row",
+      "view": {
+        "yaw": 52,
+        "elevation": 19
+      },
+      "framing": [
+        144.07028370137914,
+        -587.2144068701673,
+        1538.7281266879575
+      ],
+      "maxBend": 17.868867133723725,
+      "files": [
+        {
+          "asset": "exports/library/hinge/barbell-rear-delt-row-start.webp",
+          "px": 480,
+          "sha256": "be9a6f617fc935d0482da2119cd0a3a64fe3186b0e58adc92472b2c0dfd106ca",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/barbell-rear-delt-row-finish.webp",
+          "px": 480,
+          "sha256": "c13399396dac6567ac36dad0690b7212c517872d6302edc2c6862669199a0bf7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/barbell-rear-delt-row-thumb.webp",
+          "px": 160,
+          "sha256": "c5258f03f2244e31a55ffb3711eea0eda88a3895170f5cceca46a9bb504db745",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bent over two dumbbell row",
+      "variant": "bent-over-two-dumbbell-row",
+      "base": "exports/library/hinge/bent-over-two-dumbbell-row",
+      "view": {
+        "yaw": 114,
+        "elevation": 19
+      },
+      "framing": [
+        -7.52816083025175,
+        -577.6598617698255,
+        1431.7334237522025
+      ],
+      "maxBend": 10.739380440211182,
+      "files": [
+        {
+          "asset": "exports/library/hinge/bent-over-two-dumbbell-row-start.webp",
+          "px": 480,
+          "sha256": "bc2f93a20e80cffeb5a4ee763adb817079f86927ca35f2e1a72c10c353d45f1f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/bent-over-two-dumbbell-row-finish.webp",
+          "px": 480,
+          "sha256": "fc0acdb38ab223b99be5a748213579eae74585dc93e04e8fa56714c38cc414d5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/bent-over-two-dumbbell-row-thumb.webp",
+          "px": 160,
+          "sha256": "1715a70370be454fde7f943e5d5d3bbb3acd5593620231a8f561e77f00bd5fa4",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bent over two dumbbell row with palms in",
+      "variant": "bent-over-two-dumbbell-row-with-palms-in",
+      "base": "exports/library/hinge/bent-over-two-dumbbell-row-with-palms-in",
+      "view": {
+        "yaw": 114,
+        "elevation": 19
+      },
+      "framing": [
+        -7.52816083025175,
+        -577.6598617698255,
+        1431.7334237522025
+      ],
+      "maxBend": 10.739380440211182,
+      "files": [
+        {
+          "asset": "exports/library/hinge/bent-over-two-dumbbell-row-with-palms-in-start.webp",
+          "px": 480,
+          "sha256": "f121ab28e762be7298ab2e41cb2bd240338cb5c3da201f37448870b3d35b3b93",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/bent-over-two-dumbbell-row-with-palms-in-finish.webp",
+          "px": 480,
+          "sha256": "94b32a0587a747db07fa1f05df6ce163cb652b5250d0047abd17568c12a743c8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/hinge/bent-over-two-dumbbell-row-with-palms-in-thumb.webp",
+          "px": 160,
+          "sha256": "674f6a7f9ecacfb31f4f9c9aa577392b6ff7c5e3a90373fec151d8ab17cfb34f",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,971 @@
+{
+  "id": "treadmill",
+  "variants": [
+    "walk",
+    "jog",
+    "run",
+    "sprint",
+    "intervals",
+    "incline-walk",
+    "incline-jog",
+    "incline-run",
+    "decline-walk",
+    "decline-run",
+    "sled",
+    "parachute",
+    "curved-walk",
+    "curved-jog",
+    "curved-run",
+    "curved-sprint",
+    "curved-sled",
+    "manual-walk",
+    "manual-run"
+  ],
+  "views": {
+    "full": {
+      "yaw": 74,
+      "elevation": 12,
+      "roll": 3.4118,
+      "pad": 1.074
+    }
+  },
+  "frames": [
+    {
+      "variant": "walk",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/walk-start.webp",
+      "master": "prototypes/treadmill/walk-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "0%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/walk-thumb.webp"
+    },
+    {
+      "variant": "walk",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/walk-finish.webp",
+      "master": "prototypes/treadmill/walk-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "0%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "jog",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/jog-start.webp",
+      "master": "prototypes/treadmill/jog-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "0%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/jog-thumb.webp"
+    },
+    {
+      "variant": "jog",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/jog-finish.webp",
+      "master": "prototypes/treadmill/jog-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "0%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "run",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/run-start.webp",
+      "master": "prototypes/treadmill/run-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "0%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/run-thumb.webp"
+    },
+    {
+      "variant": "run",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/run-finish.webp",
+      "master": "prototypes/treadmill/run-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "0%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "sprint",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/sprint-start.webp",
+      "master": "prototypes/treadmill/sprint-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "0%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/sprint-thumb.webp"
+    },
+    {
+      "variant": "sprint",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/sprint-finish.webp",
+      "master": "prototypes/treadmill/sprint-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "0%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "intervals",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/intervals-start.webp",
+      "master": "prototypes/treadmill/intervals-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "0%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/intervals-thumb.webp"
+    },
+    {
+      "variant": "intervals",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/intervals-finish.webp",
+      "master": "prototypes/treadmill/intervals-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "0%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "incline-walk",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/incline-walk-start.webp",
+      "master": "prototypes/treadmill/incline-walk-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "13%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/incline-walk-thumb.webp"
+    },
+    {
+      "variant": "incline-walk",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/incline-walk-finish.webp",
+      "master": "prototypes/treadmill/incline-walk-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "13%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "incline-jog",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/incline-jog-start.webp",
+      "master": "prototypes/treadmill/incline-jog-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "13%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/incline-jog-thumb.webp"
+    },
+    {
+      "variant": "incline-jog",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/incline-jog-finish.webp",
+      "master": "prototypes/treadmill/incline-jog-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "13%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "incline-run",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/incline-run-start.webp",
+      "master": "prototypes/treadmill/incline-run-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "13%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/incline-run-thumb.webp"
+    },
+    {
+      "variant": "incline-run",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/incline-run-finish.webp",
+      "master": "prototypes/treadmill/incline-run-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DFK-DGE",
+        "profile": "13%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "decline-walk",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/decline-walk-start.webp",
+      "master": "prototypes/treadmill/decline-walk-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJJ-SKR",
+        "profile": "-3%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/decline-walk-thumb.webp"
+    },
+    {
+      "variant": "decline-walk",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/decline-walk-finish.webp",
+      "master": "prototypes/treadmill/decline-walk-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJJ-SKR",
+        "profile": "-3%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "decline-run",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/decline-run-start.webp",
+      "master": "prototypes/treadmill/decline-run-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJJ-SKR",
+        "profile": "-3%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/decline-run-thumb.webp"
+    },
+    {
+      "variant": "decline-run",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/decline-run-finish.webp",
+      "master": "prototypes/treadmill/decline-run-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJJ-SKR",
+        "profile": "-3%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "sled",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/sled-start.webp",
+      "master": "prototypes/treadmill/sled-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJJ-SKR",
+        "profile": "0%",
+        "contact": "both push bars"
+      },
+      "thumb": "exports/treadmill/sled-thumb.webp"
+    },
+    {
+      "variant": "sled",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/sled-finish.webp",
+      "master": "prototypes/treadmill/sled-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJJ-SKR",
+        "profile": "0%",
+        "contact": "both push bars"
+      }
+    },
+    {
+      "variant": "parachute",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/parachute-start.webp",
+      "master": "prototypes/treadmill/parachute-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJJ-SKR",
+        "profile": "0%",
+        "contact": "waist belt and two anchors"
+      },
+      "thumb": "exports/treadmill/parachute-thumb.webp"
+    },
+    {
+      "variant": "parachute",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/parachute-finish.webp",
+      "master": "prototypes/treadmill/parachute-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJJ-SKR",
+        "profile": "0%",
+        "contact": "waist belt and two anchors"
+      }
+    },
+    {
+      "variant": "curved-walk",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/curved-walk-start.webp",
+      "master": "prototypes/treadmill/curved-walk-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJK0",
+        "profile": "curved",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/curved-walk-thumb.webp"
+    },
+    {
+      "variant": "curved-walk",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/curved-walk-finish.webp",
+      "master": "prototypes/treadmill/curved-walk-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJK0",
+        "profile": "curved",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "curved-jog",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/curved-jog-start.webp",
+      "master": "prototypes/treadmill/curved-jog-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJK0",
+        "profile": "curved",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/curved-jog-thumb.webp"
+    },
+    {
+      "variant": "curved-jog",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/curved-jog-finish.webp",
+      "master": "prototypes/treadmill/curved-jog-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJK0",
+        "profile": "curved",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "curved-run",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/curved-run-start.webp",
+      "master": "prototypes/treadmill/curved-run-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJK0",
+        "profile": "curved",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/curved-run-thumb.webp"
+    },
+    {
+      "variant": "curved-run",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/curved-run-finish.webp",
+      "master": "prototypes/treadmill/curved-run-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJK0",
+        "profile": "curved",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "curved-sprint",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/curved-sprint-start.webp",
+      "master": "prototypes/treadmill/curved-sprint-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJK0",
+        "profile": "curved",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/curved-sprint-thumb.webp"
+    },
+    {
+      "variant": "curved-sprint",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/curved-sprint-finish.webp",
+      "master": "prototypes/treadmill/curved-sprint-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJK0",
+        "profile": "curved",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "curved-sled",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/curved-sled-start.webp",
+      "master": "prototypes/treadmill/curved-sled-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJK0",
+        "profile": "curved",
+        "contact": "both push bars"
+      },
+      "thumb": "exports/treadmill/curved-sled-thumb.webp"
+    },
+    {
+      "variant": "curved-sled",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/curved-sled-finish.webp",
+      "master": "prototypes/treadmill/curved-sled-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "DJK0",
+        "profile": "curved",
+        "contact": "both push bars"
+      }
+    },
+    {
+      "variant": "manual-walk",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/manual-walk-start.webp",
+      "master": "prototypes/treadmill/manual-walk-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "OTHER-MANUAL-TREADMILL",
+        "profile": "10.5%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/manual-walk-thumb.webp"
+    },
+    {
+      "variant": "manual-walk",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/manual-walk-finish.webp",
+      "master": "prototypes/treadmill/manual-walk-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "OTHER-MANUAL-TREADMILL",
+        "profile": "10.5%",
+        "contact": "free arm swing"
+      }
+    },
+    {
+      "variant": "manual-run",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/treadmill/manual-run-start.webp",
+      "master": "prototypes/treadmill/manual-run-start.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "OTHER-MANUAL-TREADMILL",
+        "profile": "10.5%",
+        "contact": "free arm swing"
+      },
+      "thumb": "exports/treadmill/manual-run-thumb.webp"
+    },
+    {
+      "variant": "manual-run",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/treadmill/manual-run-finish.webp",
+      "master": "prototypes/treadmill/manual-run-finish.webp",
+      "px": 480,
+      "framing": [
+        25.834155235411004,
+        -991.0350160829407,
+        2300.1057249778837
+      ],
+      "audit": {
+        "machine": "OTHER-MANUAL-TREADMILL",
+        "profile": "10.5%",
+        "contact": "free arm swing"
+      }
+    }
+  ],
+  "checks": {
+    "samples": 1919,
+    "maxArmError": 2.8421709430404007e-13,
+    "maxLegError": 3.410605131648481e-13,
+    "maxContactError": 1.1368683772161603e-13,
+    "maxBarError": 0,
+    "elbowDegrees": [
+      21.025,
+      118.398
+    ],
+    "kneeDegrees": [
+      18.133,
+      128.908
+    ],
+    "ankleDegrees": [
+      66.999,
+      100.159
+    ],
+    "wristDegrees": [
+      0,
+      19
+    ],
+    "strideCheck": {
+      "walk": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          1,
+          2
+        ],
+        "ankleStepMm": [
+          0.277,
+          14.887
+        ]
+      },
+      "jog": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          1.609,
+          14.784
+        ]
+      },
+      "run": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          2.991,
+          16.371
+        ]
+      },
+      "sprint": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          3.536,
+          18.311
+        ]
+      },
+      "intervals": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          1.949,
+          16.483
+        ]
+      },
+      "incline-walk": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          1,
+          2
+        ],
+        "ankleStepMm": [
+          0.279,
+          12.524
+        ]
+      },
+      "incline-jog": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          1.695,
+          15.073
+        ]
+      },
+      "incline-run": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          2.998,
+          16.625
+        ]
+      },
+      "decline-walk": {
+        "machine": "DJJ-SKR",
+        "supportRange": [
+          1,
+          2
+        ],
+        "ankleStepMm": [
+          0.255,
+          12.641
+        ]
+      },
+      "decline-run": {
+        "machine": "DJJ-SKR",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          2.981,
+          16.468
+        ]
+      },
+      "sled": {
+        "machine": "DJJ-SKR",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          0.547,
+          12.099
+        ]
+      },
+      "parachute": {
+        "machine": "DJJ-SKR",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          3.471,
+          17.185
+        ]
+      },
+      "curved-walk": {
+        "machine": "DJK0",
+        "supportRange": [
+          1,
+          2
+        ],
+        "ankleStepMm": [
+          0.256,
+          14.815
+        ]
+      },
+      "curved-jog": {
+        "machine": "DJK0",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          1.74,
+          14.958
+        ]
+      },
+      "curved-run": {
+        "machine": "DJK0",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          2.862,
+          16.479
+        ]
+      },
+      "curved-sprint": {
+        "machine": "DJK0",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          3.723,
+          18.742
+        ]
+      },
+      "curved-sled": {
+        "machine": "DJK0",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          0.676,
+          12.469
+        ]
+      },
+      "manual-walk": {
+        "machine": "OTHER-MANUAL-TREADMILL",
+        "supportRange": [
+          1,
+          2
+        ],
+        "ankleStepMm": [
+          0.275,
+          12.547
+        ]
+      },
+      "manual-run": {
+        "machine": "OTHER-MANUAL-TREADMILL",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          1.374,
+          17.644
+        ]
+      }
+    }
+  }
+}

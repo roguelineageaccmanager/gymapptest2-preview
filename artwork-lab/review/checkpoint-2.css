@@ -1,0 +1,36 @@
+.group {margin:0 0 25px; padding:16px; background:var(--card);border-radius:14px;border:1px solid var(--edge)}
+.group h2 {font-size:clamp(17px,2vw,22px);font-weight:650}
+.group h2 span {font-size:13px;font-weight:600;letter-spacing:0;background:var(--tint);color:var(--selected-bg);border-radius:6px;padding:4px 7px;margin-right:8px;display:inline-block}
+.group .row {gap:6px}
+.group button[aria-pressed=true] {background:var(--selected-bg);color:var(--selected-ink);border-color:transparent}
+.group .titleline {align-items:center;margin-bottom:12px}
+.four {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.four button {display:block;padding:0;overflow:hidden;background:var(--art);width:100%;aspect-ratio:1;border-radius:10px}
+.four button.source {background:white}
+.four img {display:block;object-fit:contain;aspect-ratio:1;width:100%;height:auto}
+.four button:hover {cursor:zoom-in}
+.four figcaption {text-align:center;margin:7px 0 0;font-size:13px;font-weight:580}
+.meta {margin-top:12px;padding-top:12px;border-top:1px solid var(--edge);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meta p {margin:0;flex:1;min-width:min(100%,290px)}
+.miniature {width:48px;height:48px;background:var(--art)}
+.meta select {font-size:12px;font-weight:500;max-width:100%}
+#large {width:min(96vw,1280px);padding:10px;border-radius:12px;background:var(--card);border:none;color:var(--text)}
+#large::backdrop {background:#0d1523b8}
+#large .row {margin:0 0 8px}
+#caption {margin-right:auto}
+.viewport {overflow:auto;max-height:76vh}
+#image {display:block;max-height:75vh;max-width:100%;margin:auto;background:var(--art)}
+#image.native {max-height:none;max-width:none}
+.extra {border-top:1px solid var(--edge);padding-top:10px;margin-top:12px}
+.snap {margin:12px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;justify-items:center;max-width:840px;margin-inline:auto}
+.snap iframe {max-width:100%;width:390px;height:475px;border-radius:14px;border:0}
+.snap figcaption{text-align:center;margin-bottom:7px}
+.snap figure {width:100%;text-align:center}
+@media (max-width:760px){
+  .four {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .group {padding:10px}
+  .group .titleline {gap:8px}
+  nav {gap:14px}
+  .bar .row {margin:8px 0}
+  .snap {grid-template-columns:minmax(0,1fr)}
+}

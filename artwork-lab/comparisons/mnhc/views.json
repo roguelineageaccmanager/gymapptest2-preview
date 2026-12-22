@@ -1,0 +1,163 @@
+{
+  "id": "mnhc",
+  "variants": [
+    "single"
+  ],
+  "views": {
+    "full": {
+      "yaw": 57,
+      "elevation": 19
+    },
+    "detail": {
+      "yaw": 43,
+      "elevation": 60,
+      "groups": [
+        "body",
+        "arm",
+        "hand",
+        "bar",
+        "link",
+        "carrier"
+      ],
+      "t": 0.2
+    }
+  },
+  "frames": [
+    {
+      "variant": "single",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnhc/single-start.webp",
+      "master": "prototypes/mnhc/single-start.webp",
+      "px": 480,
+      "framing": [
+        213.74105193344138,
+        -839.606583879565,
+        1829.7621966786157
+      ],
+      "audit": {
+        "pivot": [
+          395,
+          595,
+          131
+        ],
+        "angle": 4.65,
+        "active": [
+          141.70779935465,
+          714.5455480822275,
+          922.8282604365392
+        ],
+        "parked": [
+          -128.57,
+          776.81,
+          906.5
+        ],
+        "brace": [
+          0,
+          609,
+          857
+        ],
+        "loadRise": 21.44844010526593
+      },
+      "thumb": "exports/mnhc/single-thumb.webp"
+    },
+    {
+      "variant": "single",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnhc/single-finish.webp",
+      "master": "prototypes/mnhc/single-finish.webp",
+      "px": 480,
+      "framing": [
+        213.74105193344138,
+        -839.606583879565,
+        1829.7621966786157
+      ],
+      "audit": {
+        "pivot": [
+          395,
+          595,
+          131
+        ],
+        "angle": 40.15,
+        "active": [
+          243.13474351279766,
+          233.84913027110127,
+          873.9313993674895
+        ],
+        "parked": [
+          -128.57,
+          776.81,
+          906.5
+        ],
+        "brace": [
+          0,
+          609,
+          857
+        ],
+        "loadRise": 178.56899750223033
+      }
+    },
+    {
+      "variant": "single",
+      "role": "detail",
+      "t": 0.2,
+      "asset": "exports/mnhc/single-detail.webp",
+      "master": "prototypes/mnhc/single-detail.webp",
+      "px": 288,
+      "framing": [
+        303.4865766578722,
+        -616.6671736792222,
+        1055.5758403823386
+      ],
+      "audit": {
+        "pivot": [
+          395,
+          595,
+          131
+        ],
+        "angle": 11.75,
+        "active": [
+          162.18167599576213,
+          617.5129573660562,
+          937.6776715383239
+        ],
+        "parked": [
+          -128.57,
+          776.81,
+          906.5
+        ],
+        "brace": [
+          0,
+          609,
+          857
+        ],
+        "loadRise": 54.010762881025
+      }
+    }
+  ],
+  "checks": {
+    "samples": 101,
+    "motion": "Right arm draws, left hand stays on fixed support",
+    "flexionDegrees": [
+      18.801,
+      123.348
+    ],
+    "maxWristBendDegrees": 22,
+    "padCompressionMm": 1.739,
+    "leverRadiusMm": 839.905,
+    "liftRangeMm": [
+      21.448,
+      178.569
+    ],
+    "maxArmError": 7.1638623921899125e-9,
+    "maxLegError": 5.684341886080802e-14,
+    "maxContactError": 1.1368683772161603e-13,
+    "maxRadiusError": 3.410605131648481e-13,
+    "maxCableError": 2.842170943040401e-14,
+    "maxTangentError": 1.3877787807814457e-15,
+    "maxRouteDifference": 0.00776898023832473,
+    "maxElbowStep": 17.584276673243103,
+    "pegTopMm": 86
+  }
+}

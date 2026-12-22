@@ -1,0 +1,569 @@
+{
+  "id": "m5800",
+  "variants": [
+    "fly",
+    "adduction",
+    "press",
+    "curl",
+    "curl-one",
+    "lateral",
+    "front",
+    "reverse",
+    "reverse-one"
+  ],
+  "views": {
+    "full": {
+      "yaw": 24,
+      "elevation": 18,
+      "pad": 1.074
+    }
+  },
+  "frames": [
+    {
+      "variant": "fly",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/m5800/fly-start.webp",
+      "master": "prototypes/m5800/fly-start.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "middle",
+        "leadExtension": [
+          460.82,
+          460.82
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      },
+      "thumb": "exports/m5800/fly-thumb.webp"
+    },
+    {
+      "variant": "fly",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/m5800/fly-finish.webp",
+      "master": "prototypes/m5800/fly-finish.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "middle",
+        "leadExtension": [
+          1488.72,
+          1488.72
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "variant": "adduction",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/m5800/adduction-start.webp",
+      "master": "prototypes/m5800/adduction-start.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "high",
+        "leadExtension": [
+          1360.5,
+          1360.5
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      },
+      "thumb": "exports/m5800/adduction-thumb.webp"
+    },
+    {
+      "variant": "adduction",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/m5800/adduction-finish.webp",
+      "master": "prototypes/m5800/adduction-finish.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "high",
+        "leadExtension": [
+          2499.77,
+          2499.77
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "variant": "press",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/m5800/press-start.webp",
+      "master": "prototypes/m5800/press-start.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "middle",
+        "leadExtension": [
+          654.27,
+          654.27
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      },
+      "thumb": "exports/m5800/press-thumb.webp"
+    },
+    {
+      "variant": "press",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/m5800/press-finish.webp",
+      "master": "prototypes/m5800/press-finish.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "middle",
+        "leadExtension": [
+          1571.32,
+          1571.32
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "variant": "curl",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/m5800/curl-start.webp",
+      "master": "prototypes/m5800/curl-start.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "low",
+        "leadExtension": [
+          1403.54,
+          1403.54
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      },
+      "thumb": "exports/m5800/curl-thumb.webp"
+    },
+    {
+      "variant": "curl",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/m5800/curl-finish.webp",
+      "master": "prototypes/m5800/curl-finish.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "low",
+        "leadExtension": [
+          2397.49,
+          2397.49
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "variant": "curl-one",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/m5800/curl-one-start.webp",
+      "master": "prototypes/m5800/curl-one-start.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "low",
+        "leadExtension": [
+          1403.54,
+          0
+        ],
+        "working": [
+          1
+        ]
+      },
+      "thumb": "exports/m5800/curl-one-thumb.webp"
+    },
+    {
+      "variant": "curl-one",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/m5800/curl-one-finish.webp",
+      "master": "prototypes/m5800/curl-one-finish.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "low",
+        "leadExtension": [
+          2397.49,
+          0
+        ],
+        "working": [
+          1
+        ]
+      }
+    },
+    {
+      "variant": "lateral",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/m5800/lateral-start.webp",
+      "master": "prototypes/m5800/lateral-start.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "low",
+        "leadExtension": [
+          1250.37,
+          1250.37
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      },
+      "thumb": "exports/m5800/lateral-thumb.webp"
+    },
+    {
+      "variant": "lateral",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/m5800/lateral-finish.webp",
+      "master": "prototypes/m5800/lateral-finish.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "low",
+        "leadExtension": [
+          2425.12,
+          2425.12
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "variant": "front",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/m5800/front-start.webp",
+      "master": "prototypes/m5800/front-start.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "low",
+        "leadExtension": [
+          0,
+          1489.33
+        ],
+        "working": [
+          -1
+        ]
+      },
+      "thumb": "exports/m5800/front-thumb.webp"
+    },
+    {
+      "variant": "front",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/m5800/front-finish.webp",
+      "master": "prototypes/m5800/front-finish.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "low",
+        "leadExtension": [
+          0,
+          2929.49
+        ],
+        "working": [
+          -1
+        ]
+      }
+    },
+    {
+      "variant": "reverse",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/m5800/reverse-start.webp",
+      "master": "prototypes/m5800/reverse-start.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "middle",
+        "leadExtension": [
+          853.94,
+          835.22
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      },
+      "thumb": "exports/m5800/reverse-thumb.webp"
+    },
+    {
+      "variant": "reverse",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/m5800/reverse-finish.webp",
+      "master": "prototypes/m5800/reverse-finish.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "middle",
+        "leadExtension": [
+          2506.28,
+          2490.92
+        ],
+        "working": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "variant": "reverse-one",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/m5800/reverse-one-start.webp",
+      "master": "prototypes/m5800/reverse-one-start.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "middle",
+        "leadExtension": [
+          1060.75,
+          0
+        ],
+        "working": [
+          1
+        ]
+      },
+      "thumb": "exports/m5800/reverse-one-thumb.webp"
+    },
+    {
+      "variant": "reverse-one",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/m5800/reverse-one-finish.webp",
+      "master": "prototypes/m5800/reverse-one-finish.webp",
+      "px": 480,
+      "framing": [
+        -81.95086628560023,
+        -1052.5353053253214,
+        3085.097120209973
+      ],
+      "audit": {
+        "outlets": 8,
+        "handles": 6,
+        "port": "middle",
+        "leadExtension": [
+          2751.16,
+          0
+        ],
+        "working": [
+          1
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "fly",
+      "samples": 101,
+      "travel": 2055.805663460904,
+      "peak": 1488.7200636808575,
+      "maxStep": 13.064742570170893,
+      "clearance": 63.94045455352639
+    },
+    {
+      "id": "adduction",
+      "samples": 101,
+      "travel": 2278.5496073782306,
+      "peak": 2504.909233314279,
+      "maxStep": 23.24362912264587,
+      "clearance": 26.169871035746997
+    },
+    {
+      "id": "press",
+      "samples": 101,
+      "travel": 1834.1122172886944,
+      "peak": 1571.3242704227487,
+      "maxStep": 9.927349541444528,
+      "clearance": 66.38500394703391
+    },
+    {
+      "id": "curl",
+      "samples": 101,
+      "travel": 1987.904832839566,
+      "peak": 2397.4896588767565,
+      "maxStep": 13.810184035654856,
+      "clearance": 7.740253849562076
+    },
+    {
+      "id": "curl-one",
+      "samples": 101,
+      "travel": 993.9524164197828,
+      "peak": 2397.4896588767565,
+      "maxStep": 13.810184035654856,
+      "clearance": 7.74025384956214
+    },
+    {
+      "id": "lateral",
+      "samples": 101,
+      "travel": 2349.4933614450815,
+      "peak": 2425.1203752695988,
+      "maxStep": 14.843059638687464,
+      "clearance": 63.1589479210691
+    },
+    {
+      "id": "front",
+      "samples": 101,
+      "travel": 1440.1520437455397,
+      "peak": 2929.4854660076585,
+      "maxStep": 15.533361833754043,
+      "clearance": 18.8753070830376
+    },
+    {
+      "id": "reverse",
+      "samples": 101,
+      "travel": 3308.032892684052,
+      "peak": 2506.2782745891573,
+      "maxStep": 18.737207425198903,
+      "clearance": 66.16154586688533,
+      "crossing": 3.83414625141563
+    },
+    {
+      "id": "reverse-one",
+      "samples": 101,
+      "travel": 1690.4082576709252,
+      "peak": 2751.1588462110612,
+      "maxStep": 21.601672555916593,
+      "clearance": 60.51512048973524
+    }
+  ]
+}

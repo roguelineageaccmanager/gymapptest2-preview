@@ -1,0 +1,1196 @@
+{
+  "family": "squats",
+  "records": [
+    {
+      "id": "back squat",
+      "variant": "back-squat",
+      "base": "exports/library/squats/back-squat",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -44.57655048100446,
+        -886.1434361546497,
+        2029.8165502410955
+      ],
+      "maxBend": 13.720030218473497,
+      "files": [
+        {
+          "asset": "exports/library/squats/back-squat-start.webp",
+          "px": 480,
+          "sha256": "b623c76c915a5bc62124cc0e4e26ca490703ef8fe03cc893cb7890fec54ce38a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/back-squat-finish.webp",
+          "px": 480,
+          "sha256": "ff4eb88c6ed9a1dccb6224adcf4e505c0c530f9b0e29857e29cf8e7096dc2bf0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/back-squat-thumb.webp",
+          "px": 160,
+          "sha256": "f80648a086a28eddb5bb279906c9a76278b3a3f0f3c550b35b281cedec327fac",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell back squat",
+      "variant": "barbell-back-squat",
+      "base": "exports/library/squats/barbell-back-squat",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -37.604297259234784,
+        -886.1434361546497,
+        2029.8165502410955
+      ],
+      "maxBend": 18.639830177501395,
+      "files": [
+        {
+          "asset": "exports/library/squats/barbell-back-squat-start.webp",
+          "px": 480,
+          "sha256": "eefed2c9dea86e29b2618ffe21352eb56d3d9b9822157fc68ce59dd70e96cc16",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/barbell-back-squat-finish.webp",
+          "px": 480,
+          "sha256": "7cbb165060a606dcc6c75e652aab162142c3d5273f7754b24e78d22af8bd8980",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/barbell-back-squat-thumb.webp",
+          "px": 160,
+          "sha256": "9a53cecd81e861d5687c5b6c400096b68c69f813e2dceb6a4bbda9fc09476b54",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "low bar back squat",
+      "variant": "low-bar-back-squat",
+      "base": "exports/library/squats/low-bar-back-squat",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -68.74712442810971,
+        -855.6347605891557,
+        1963.6127242639732
+      ],
+      "maxBend": 30.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/squats/low-bar-back-squat-start.webp",
+          "px": 480,
+          "sha256": "957ddf1264da3c997a31e59a4d16b4b011b4e7b2173db6ae811f3e6f275d54cc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/low-bar-back-squat-finish.webp",
+          "px": 480,
+          "sha256": "0ed9c34ad5ce9ef1dd791c3b2925f6b4c92d392336be525518a25b69166d1561",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/low-bar-back-squat-thumb.webp",
+          "px": 160,
+          "sha256": "abf39458dc561ae9401d3a6fb8d1ad9fa75acff1623b59f5a3292c3806438b80",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "high bar back squat",
+      "variant": "high-bar-back-squat",
+      "base": "exports/library/squats/high-bar-back-squat",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -66.0672469296075,
+        -886.1434361546497,
+        2029.8165502410955
+      ],
+      "maxBend": 13.720030218473472,
+      "files": [
+        {
+          "asset": "exports/library/squats/high-bar-back-squat-start.webp",
+          "px": 480,
+          "sha256": "62a50d46b7e9eb212c923fd2d7fb153111c8cd871c5f5a8be30fa280dec55c2d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/high-bar-back-squat-finish.webp",
+          "px": 480,
+          "sha256": "ac0392558744260e84625b748b22189897627404f8e750628faa3fae91b49bf9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/high-bar-back-squat-thumb.webp",
+          "px": 160,
+          "sha256": "e024e5af7d88227772c85eee3066c7f2c897a44a79324e1a1c47cbf09327d96e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "narrow stance squats",
+      "variant": "narrow-stance-squats",
+      "base": "exports/library/squats/narrow-stance-squats",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -58.8167000305404,
+        -893.1405077022747,
+        2020.552723545945
+      ],
+      "maxBend": 13.720030218473472,
+      "files": [
+        {
+          "asset": "exports/library/squats/narrow-stance-squats-start.webp",
+          "px": 480,
+          "sha256": "7492dd2adf7a9a8843acf8a250a0259e6d35667d1d1d55bf87c117a3dad9543d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/narrow-stance-squats-finish.webp",
+          "px": 480,
+          "sha256": "704328e5cbad9bc302331f9f35958d9d35efd03991d7cb46f9d89f910a458ccf",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/narrow-stance-squats-thumb.webp",
+          "px": 160,
+          "sha256": "b43e695092c16e93b095e692b8db4d3bc8599ec7003941b43ee6d50785ed914a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "wide stance barbell squat",
+      "variant": "wide-stance-barbell-squat",
+      "base": "exports/library/squats/wide-stance-barbell-squat",
+      "view": {
+        "yaw": 146,
+        "elevation": 16
+      },
+      "framing": [
+        -30.909299065895766,
+        -852.2431045214232,
+        2067.4229955363066
+      ],
+      "maxBend": 13.720030218473497,
+      "files": [
+        {
+          "asset": "exports/library/squats/wide-stance-barbell-squat-start.webp",
+          "px": 480,
+          "sha256": "13138607a4d8d1f30049e5d51dc6d5ee325eae1af0558d7a661539d0e18055f1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/wide-stance-barbell-squat-finish.webp",
+          "px": 480,
+          "sha256": "04a792c82d57051857018c82473c5a2ecbaf1b1f85b546b6e5065316941feb6e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/wide-stance-barbell-squat-thumb.webp",
+          "px": 160,
+          "sha256": "ea7eeb4d54596f54c7b2471ba01f2ea280bae3b6de7f6cd63028523ab9477921",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "olympic squat",
+      "variant": "olympic-squat",
+      "base": "exports/library/squats/olympic-squat",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -73.39303115468152,
+        -884.8371448290374,
+        2030.9823934750889
+      ],
+      "maxBend": 13.720030218473497,
+      "files": [
+        {
+          "asset": "exports/library/squats/olympic-squat-start.webp",
+          "px": 480,
+          "sha256": "f3bbc60d9e2320c6fd79a75cc5d1dfb2b9f3cb6ad5f66c1d3dce48d6cc4c4772",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/olympic-squat-finish.webp",
+          "px": 480,
+          "sha256": "92d6023548d7094c6dd1a15680603b1fca10dacb21456ddca9b9876b25612def",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/olympic-squat-thumb.webp",
+          "px": 160,
+          "sha256": "67c42c4fd91db6c5fb51810d16a73ce1bb8236d12e1857a1baabb456f75a3a3a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "pause squat",
+      "variant": "pause-squat",
+      "base": "exports/library/squats/pause-squat",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -51.65022413201564,
+        -886.1434361546497,
+        2029.8165502410955
+      ],
+      "maxBend": 17.409651578192978,
+      "files": [
+        {
+          "asset": "exports/library/squats/pause-squat-start.webp",
+          "px": 480,
+          "sha256": "45fdec4f5780b218d3a14c0d2ddfa4ca836b4284c4dcd8f9755b8f11c138c587",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/pause-squat-finish.webp",
+          "px": 480,
+          "sha256": "ed1a282bd649c7d8fc662c89ce79af197cf3c56ca1b557983c320901acfe6284",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/pause-squat-thumb.webp",
+          "px": 160,
+          "sha256": "91552552f22e47d77e583c02334d8893394f37b8f93fe20e43bb54ea1e13461f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "cyclist squat",
+      "variant": "cyclist-squat",
+      "base": "exports/library/squats/cyclist-squat",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -70.42668641552007,
+        -886.3848539310598,
+        2122.7411185961296
+      ],
+      "maxBend": 13.72003021847355,
+      "files": [
+        {
+          "asset": "exports/library/squats/cyclist-squat-start.webp",
+          "px": 480,
+          "sha256": "920013030b835793d39a59cb31b099db4d51b6db039cf6e5570d5c483ea7da5f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/cyclist-squat-finish.webp",
+          "px": 480,
+          "sha256": "b90a64cf9718b157704e8c2d33ad19d10ebdf682576121abc447142f6cf8479e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/cyclist-squat-thumb.webp",
+          "px": 160,
+          "sha256": "d1464d7a7c15527571fb9436d56f648721b9574b892e3ffa6c0c7601ad2a7eff",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "front squat (clean grip)",
+      "variant": "front-squat-clean-grip",
+      "base": "exports/library/squats/front-squat-clean-grip",
+      "view": {
+        "yaw": 128,
+        "elevation": 16
+      },
+      "framing": [
+        71.87723406004574,
+        -895.8937856419282,
+        2121.2879076375702
+      ],
+      "maxBend": 29.999999999999964,
+      "files": [
+        {
+          "asset": "exports/library/squats/front-squat-clean-grip-start.webp",
+          "px": 480,
+          "sha256": "97d010a4fa36b2a0fb9a355eeec22248cd4ae6e75fd5530fb27e2d427f58256c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/front-squat-clean-grip-finish.webp",
+          "px": 480,
+          "sha256": "a1c666bae85d48037d50c1c36de4f42e7d66f4d17dd2c368c086f892abbcc6c9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/front-squat-clean-grip-thumb.webp",
+          "px": 160,
+          "sha256": "e9ac2d1526fdaffd8e54888329d8974e23a18a0e97bb8c91809120c1b5cd1614",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "frankenstein squat",
+      "variant": "frankenstein-squat",
+      "base": "exports/library/squats/frankenstein-squat",
+      "view": {
+        "yaw": 128,
+        "elevation": 16
+      },
+      "framing": [
+        75.40696976515767,
+        -895.8937856419282,
+        2121.2879076375702
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/squats/frankenstein-squat-start.webp",
+          "px": 480,
+          "sha256": "fc059e52bc834ea50b4b040310aa04506fcbf82e6c279a3a1eff1d513da9ba55",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/frankenstein-squat-finish.webp",
+          "px": 480,
+          "sha256": "c3da555bed9a75676886032e4922be9bde3c4ef1df6661fee46894b7f7da7d13",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/frankenstein-squat-thumb.webp",
+          "px": 160,
+          "sha256": "a2474a3265d8da2befaf20fbeea91adc2f1835086c568088738bc188f6ec0836",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "jerk dip squat",
+      "variant": "jerk-dip-squat",
+      "base": "exports/library/squats/jerk-dip-squat",
+      "view": {
+        "yaw": 128,
+        "elevation": 16
+      },
+      "framing": [
+        20.599230668916732,
+        -895.8937856419282,
+        2121.2879076375702
+      ],
+      "maxBend": 29.999999999999964,
+      "files": [
+        {
+          "asset": "exports/library/squats/jerk-dip-squat-start.webp",
+          "px": 480,
+          "sha256": "a5d67999b2b65fd1c005ae585640cd0289886de39f5e886f7e8246740a126408",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/jerk-dip-squat-finish.webp",
+          "px": 480,
+          "sha256": "e52f7dcf2aeb9f5dea77a0316499b2836534e97cfa662f7de568aa5ec7b7963d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/jerk-dip-squat-thumb.webp",
+          "px": 160,
+          "sha256": "ab6cad5e4c05c4f714c9b0a039a450ea2fc9bb0936606e48a3b36f65ed905863",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "overhead squat",
+      "variant": "overhead-squat",
+      "base": "exports/library/squats/overhead-squat",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -45.372082927181964,
+        -1148.0675123223482,
+        2604.859287875955
+      ],
+      "maxBend": 27.227830037555016,
+      "files": [
+        {
+          "asset": "exports/library/squats/overhead-squat-start.webp",
+          "px": 480,
+          "sha256": "647111f632a5594129b379518b865ecad667fc8c34f13c3f0208739bfb7b8ec6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/overhead-squat-finish.webp",
+          "px": 480,
+          "sha256": "d0c61a37f30f020cc487a470314f41b1ffc8278e1898659c6d5041746a0309e9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/overhead-squat-thumb.webp",
+          "px": 160,
+          "sha256": "f34da0b5396c160dbcc6a2b413af475d67de6d52a725e22ea4bb2a3810a54dc4",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "speed squats",
+      "variant": "speed-squats",
+      "base": "exports/library/squats/speed-squats",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -48.10124561549611,
+        -886.1434361546497,
+        2029.8165502410955
+      ],
+      "maxBend": 24.03274132116939,
+      "files": [
+        {
+          "asset": "exports/library/squats/speed-squats-start.webp",
+          "px": 480,
+          "sha256": "b5194da0aa6dab9536c171c00660fa2bb7ae4d582feedec837546bf306db78df",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/speed-squats-finish.webp",
+          "px": 480,
+          "sha256": "0e6e93ee3ba626dca7fdb8bf3f5c789bda168fa015d098df535cbc306d6927ec",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/speed-squats-thumb.webp",
+          "px": 160,
+          "sha256": "04ca760f21d87d4cc1569fe44e8a1ef440c895bd1b43c63dd0b9ef8a41fd02da",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "squat with bands",
+      "variant": "squat-with-bands",
+      "base": "exports/library/squats/squat-with-bands",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -30.741959083264135,
+        -886.1434361546497,
+        2029.8165502410955
+      ],
+      "maxBend": 13.720030218473472,
+      "files": [
+        {
+          "asset": "exports/library/squats/squat-with-bands-start.webp",
+          "px": 480,
+          "sha256": "9a076fac0c61e6b6726d4bb654408e24e81cbd3414c0f4b40674bce11c3ab62e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/squat-with-bands-finish.webp",
+          "px": 480,
+          "sha256": "9189f90da3ed10a379634a87563437c316d43aa3275a53c9fe3334f8ec1082f3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/squat-with-bands-thumb.webp",
+          "px": 160,
+          "sha256": "ef0002d0c170326c97beb9a79c31658f885aaf4b276cf76b7f55a806be046988",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "squat with chains",
+      "variant": "squat-with-chains",
+      "base": "exports/library/squats/squat-with-chains",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        35.73764543208853,
+        -812.432265656237,
+        2189.769790222651
+      ],
+      "maxBend": 13.720030218473497,
+      "files": [
+        {
+          "asset": "exports/library/squats/squat-with-chains-start.webp",
+          "px": 480,
+          "sha256": "a941aeedaeefb677550ca5aef3e53db48ab84d6320c4db19284e9e1ffb7271f8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/squat-with-chains-finish.webp",
+          "px": 480,
+          "sha256": "fe903cbd1228cbaf462f11fb6e6fb676c2359fc34a75bee5e044374dc87d34d2",
+          "border": 21
+        },
+        {
+          "asset": "exports/library/squats/squat-with-chains-thumb.webp",
+          "px": 160,
+          "sha256": "2c594ecf552e75718680ca2ac4061d7f633440dea939bba2dc930d6c99e47977",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "box squat",
+      "variant": "box-squat",
+      "base": "exports/library/squats/box-squat",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -56.34374406115876,
+        -833.4778704134154,
+        2144.1008278995737
+      ],
+      "maxBend": 13.720030218473523,
+      "files": [
+        {
+          "asset": "exports/library/squats/box-squat-start.webp",
+          "px": 480,
+          "sha256": "89e6eede5c22c28934375a2fb2547ccdcb8252f1e67f6bbcd4a5ce8b4cdcd1c9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/box-squat-finish.webp",
+          "px": 480,
+          "sha256": "c4b5e407780ca5058e3cc59075d3fc480617aa3c0ae6fba396377717b4ca5634",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/box-squat-thumb.webp",
+          "px": 160,
+          "sha256": "76fb8d579de05d677c2324261058fd77da4597384d2c7c0cb4970861f7246404",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "speed box squat",
+      "variant": "speed-box-squat",
+      "base": "exports/library/squats/speed-box-squat",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -73.27524888214975,
+        -833.4778704134154,
+        2144.1008278995737
+      ],
+      "maxBend": 13.720030218473497,
+      "files": [
+        {
+          "asset": "exports/library/squats/speed-box-squat-start.webp",
+          "px": 480,
+          "sha256": "d3cf20eb804e321442aac76c435ff46a94a1468721ef1f3d98538784e5a4ba2c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/speed-box-squat-finish.webp",
+          "px": 480,
+          "sha256": "d9b29c44af4516d1df78e76b7ac4e76ff4c4de4a59bf12b23ad334c1fdcc4bde",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/speed-box-squat-thumb.webp",
+          "px": 160,
+          "sha256": "6f5d78c826c3bc6b566c520d342e08e0395e1ef22c3d725f9b559617b38ad94a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "box squat with bands",
+      "variant": "box-squat-with-bands",
+      "base": "exports/library/squats/box-squat-with-bands",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -56.34374406115876,
+        -833.4778704134154,
+        2144.1008278995737
+      ],
+      "maxBend": 13.720030218473523,
+      "files": [
+        {
+          "asset": "exports/library/squats/box-squat-with-bands-start.webp",
+          "px": 480,
+          "sha256": "be07caddc4c9cdb32a7ec61a8b3ed3477039b24fbd9ea42dac6de0e0836e4f63",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/box-squat-with-bands-finish.webp",
+          "px": 480,
+          "sha256": "4e6755b1e4d870f08014bc51c31186e03569ba8535a384716c0c8159b9e5917e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/box-squat-with-bands-thumb.webp",
+          "px": 160,
+          "sha256": "292173b1bd92a71c974cf42882915bd8749fec46b2d1d9ba5e27bd4e3abd6cbd",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "box squat with chains",
+      "variant": "box-squat-with-chains",
+      "base": "exports/library/squats/box-squat-with-chains",
+      "view": {
+        "yaw": 48,
+        "elevation": 16
+      },
+      "framing": [
+        -6.7564690087289705,
+        -812.432265656237,
+        2189.769790222651
+      ],
+      "maxBend": 13.720030218473523,
+      "files": [
+        {
+          "asset": "exports/library/squats/box-squat-with-chains-start.webp",
+          "px": 480,
+          "sha256": "0dd1a94660ed5efe68f85655c507d45c72277273f1b78aec2a26a7840f07ffd1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/box-squat-with-chains-finish.webp",
+          "px": 480,
+          "sha256": "4d925c35a3e9cade2a4e6ea16d66d8b282a6b319547d6cabf2d3bd257fb7b59b",
+          "border": 19
+        },
+        {
+          "asset": "exports/library/squats/box-squat-with-chains-thumb.webp",
+          "px": 160,
+          "sha256": "75815b3850d882273a7166cb04611391ab47e0c1154b02e90dde95ab1cc8074b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse band box squat",
+      "variant": "reverse-band-box-squat",
+      "base": "exports/library/squats/reverse-band-box-squat",
+      "view": {
+        "yaw": 155,
+        "elevation": 16
+      },
+      "framing": [
+        -32.04206550155692,
+        -1027.500492613508,
+        2716.7701648710236
+      ],
+      "maxBend": 13.720030218473523,
+      "files": [
+        {
+          "asset": "exports/library/squats/reverse-band-box-squat-start.webp",
+          "px": 480,
+          "sha256": "5a6f8cf561b6ea3b8fd8b96c644b4c209a9ad0a9f2025eee393483c7996c1238",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/reverse-band-box-squat-finish.webp",
+          "px": 480,
+          "sha256": "25e5905bac866e99191df6b6421f74292c338ed15be327778596005fe9de072a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/reverse-band-box-squat-thumb.webp",
+          "px": 160,
+          "sha256": "058e107db13bc0808eccb371f749cb691add4136677f600f252cd8d71aa7f6f7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse band power squat",
+      "variant": "reverse-band-power-squat",
+      "base": "exports/library/squats/reverse-band-power-squat",
+      "view": {
+        "yaw": 155,
+        "elevation": 16
+      },
+      "framing": [
+        -40.80704559335277,
+        -1027.500492613508,
+        2716.7701648710236
+      ],
+      "maxBend": 30.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/squats/reverse-band-power-squat-start.webp",
+          "px": 480,
+          "sha256": "63f85090d1616c2086fc4e3577c40d1713584fc049bce6922da53fcf58e86427",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/reverse-band-power-squat-finish.webp",
+          "px": 480,
+          "sha256": "9b5151259701b16975ec9c223aede62294f0e3728d45fa72deaadb7a40514567",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/reverse-band-power-squat-thumb.webp",
+          "px": 160,
+          "sha256": "429cce681ffc48e2c3f599be9a7b3a309ba10c0838501354b5b974af78c2df65",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "front box squat",
+      "variant": "front-box-squat",
+      "base": "exports/library/squats/front-box-squat",
+      "view": {
+        "yaw": 128,
+        "elevation": 16
+      },
+      "framing": [
+        24.385654859177407,
+        -895.8937856419282,
+        2121.2879076375702
+      ],
+      "maxBend": 29.999999999999964,
+      "files": [
+        {
+          "asset": "exports/library/squats/front-box-squat-start.webp",
+          "px": 480,
+          "sha256": "a5264b476eea93b7326ecbb34603db6c1803520cf9cef67317c85553f8fc1444",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/front-box-squat-finish.webp",
+          "px": 480,
+          "sha256": "98f17d364b05ee161e0fa2e59306e48f22691ecd4ec62f725cf6d00c7722cc8e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/front-box-squat-thumb.webp",
+          "px": 160,
+          "sha256": "660812876882d21d4c7f9e15be45617e58b789b3a73bf00ec9c665aaccdad182",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell squat",
+      "variant": "dumbbell-squat",
+      "base": "exports/library/squats/dumbbell-squat",
+      "view": {
+        "yaw": 125,
+        "elevation": 16
+      },
+      "framing": [
+        21.856026435039297,
+        -836.4232724832957,
+        1974.9531717540049
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/squats/dumbbell-squat-start.webp",
+          "px": 480,
+          "sha256": "f7fba3115ca467620a1b1282b6e9a6b166ebec3996beb740d2a83bf717bd1542",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/dumbbell-squat-finish.webp",
+          "px": 480,
+          "sha256": "2b2583beb9ebe1bb937aa26f619c6e67394b05c06ee3a297a7d0630c04e7d705",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/dumbbell-squat-thumb.webp",
+          "px": 160,
+          "sha256": "196b8277311fa5439eb7a405dbefdebc79af15578236031ecc445603d3a7f2b5",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell squat to a bench",
+      "variant": "dumbbell-squat-to-a-bench",
+      "base": "exports/library/squats/dumbbell-squat-to-a-bench",
+      "view": {
+        "yaw": 125,
+        "elevation": 16
+      },
+      "framing": [
+        -182.49718339383332,
+        -836.4232724832957,
+        1974.9531717540049
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/squats/dumbbell-squat-to-a-bench-start.webp",
+          "px": 480,
+          "sha256": "e52354d3c0121de8939aa17ad7831057c1e2222da6dae152526f20fc0250ed55",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/dumbbell-squat-to-a-bench-finish.webp",
+          "px": 480,
+          "sha256": "e0eeb612bd2080e99fd295b69fd7cab7cf062d1671a22a848bda6fe3ac05d19a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/dumbbell-squat-to-a-bench-thumb.webp",
+          "px": 160,
+          "sha256": "c978c3df38cd358319f361ca7f0ff88f716c46e5a8df1ee1a7901e38160708f1",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bodyweight squat",
+      "variant": "bodyweight-squat",
+      "base": "exports/library/squats/bodyweight-squat",
+      "view": {
+        "yaw": 123,
+        "elevation": 16
+      },
+      "framing": [
+        -30.848255506519962,
+        -845.4697144621058,
+        2010.5538063461472
+      ],
+      "maxBend": 14.57020057979567,
+      "files": [
+        {
+          "asset": "exports/library/squats/bodyweight-squat-start.webp",
+          "px": 480,
+          "sha256": "c16c62aab1969b78d5b673379a66a450c9526aa55d316aa0bdbcbba4d705f246",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/bodyweight-squat-finish.webp",
+          "px": 480,
+          "sha256": "43a3c2362d0ce4106e8efed9fd5db653b84a174690e9e1916ef1be98e9bc5296",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/bodyweight-squat-thumb.webp",
+          "px": 160,
+          "sha256": "d7fe665b08d24ff7ace28f73bd80e5ff98a7808e0ecb2109a499759a0fd6a164",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "sit squats",
+      "variant": "sit-squats",
+      "base": "exports/library/squats/sit-squats",
+      "view": {
+        "yaw": 123,
+        "elevation": 16
+      },
+      "framing": [
+        192.0344607872147,
+        -831.8661311555708,
+        1981.0340305709663
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/squats/sit-squats-start.webp",
+          "px": 480,
+          "sha256": "432a531e4de88f6ac0e4d93d3a2457096e2b9e846fcf859ee5daf4083bd33a33",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/sit-squats-finish.webp",
+          "px": 480,
+          "sha256": "b6dae0c5ad0e85fef2f9d54c939061df83e456cfaf95014f771368e8402e30ac",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/sit-squats-thumb.webp",
+          "px": 160,
+          "sha256": "2ff580070c012987adf45629868902f18c65aa6e0a4b4687ff8a8371dea801ac",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell good morning",
+      "variant": "barbell-good-morning",
+      "base": "exports/library/squats/barbell-good-morning",
+      "view": {
+        "yaw": 62,
+        "elevation": 19
+      },
+      "framing": [
+        76.53588659212988,
+        -899.1519978443062,
+        2088.97893871768
+      ],
+      "maxBend": 13.720030218473497,
+      "files": [
+        {
+          "asset": "exports/library/squats/barbell-good-morning-start.webp",
+          "px": 480,
+          "sha256": "cd6b776a227cfc7535f58106edfc9a8d98b21e3024d0d1b9c921674b26baf9d0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/barbell-good-morning-finish.webp",
+          "px": 480,
+          "sha256": "0bd867826a52e55a1db20ab3591d36eff1f050db6d32d9b840020e1cfd12a953",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/barbell-good-morning-thumb.webp",
+          "px": 160,
+          "sha256": "9e9946b93996175efa431c9a5a84ff2004646af3e2d1de5bb97aa5dce5269178",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "good morning",
+      "variant": "good-morning",
+      "base": "exports/library/squats/good-morning",
+      "view": {
+        "yaw": 62,
+        "elevation": 19
+      },
+      "framing": [
+        17.400261103863897,
+        -866.1299692833335,
+        2017.3211367403694
+      ],
+      "maxBend": 30.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/squats/good-morning-start.webp",
+          "px": 480,
+          "sha256": "e91d7e01e98b8f70df7b141a1512087489ca1b9bd773f20b66ea652301be8ca8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/good-morning-finish.webp",
+          "px": 480,
+          "sha256": "6fcbcb81b013524ca22f6f14d9106219104ac5b0328b77d6f841bb89b4e0af59",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/good-morning-thumb.webp",
+          "px": 160,
+          "sha256": "b222f6676ac50ab3d8f72fc539e513a0c4abca130ac951d34065e7d993a83ed3",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "stiff leg barbell good morning",
+      "variant": "stiff-leg-barbell-good-morning",
+      "base": "exports/library/squats/stiff-leg-barbell-good-morning",
+      "view": {
+        "yaw": 62,
+        "elevation": 19
+      },
+      "framing": [
+        124.80216760716581,
+        -899.1519978443062,
+        2088.97893871768
+      ],
+      "maxBend": 13.720030218473497,
+      "files": [
+        {
+          "asset": "exports/library/squats/stiff-leg-barbell-good-morning-start.webp",
+          "px": 480,
+          "sha256": "ae1813344de85c9ab4b6c7bba5518782aa84df7eac7b0dfd43c49f4c361717c1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/stiff-leg-barbell-good-morning-finish.webp",
+          "px": 480,
+          "sha256": "f82e91d46348f6c691347e670635ad0a80d024dbf21e3c781e676b6142e5f3bb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/stiff-leg-barbell-good-morning-thumb.webp",
+          "px": 160,
+          "sha256": "56d2e96d49c9b26fd290af27ebddf649c8ec9a322a4e12d91dccbe9bb3a1b15b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated good morning",
+      "variant": "seated-good-morning",
+      "base": "exports/library/squats/seated-good-morning",
+      "view": {
+        "yaw": 62,
+        "elevation": 19
+      },
+      "framing": [
+        -195.19678725950223,
+        -643.1578894867096,
+        1797.0491877560119
+      ],
+      "maxBend": 13.720030218473497,
+      "files": [
+        {
+          "asset": "exports/library/squats/seated-good-morning-start.webp",
+          "px": 480,
+          "sha256": "f9984b6962d662954654438b53a1102a40c4745588f06a6c5b6a847c2e40a51c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/seated-good-morning-finish.webp",
+          "px": 480,
+          "sha256": "0ed885da1a12079a65fd4e5499bb24861e150c3f125d01f631837b6d32a31fce",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/seated-good-morning-thumb.webp",
+          "px": 160,
+          "sha256": "f66c4fe1ba50c1ecc5e7a98fc42032a70b64bcfd592896462687510497f7bff1",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing barbell calf raise",
+      "variant": "standing-barbell-calf-raise",
+      "base": "exports/library/squats/standing-barbell-calf-raise",
+      "view": {
+        "yaw": 64,
+        "elevation": 8
+      },
+      "framing": [
+        -87.18302249101916,
+        -970.7062070077782,
+        2167.361166424662
+      ],
+      "maxBend": 13.720030218473443,
+      "files": [
+        {
+          "asset": "exports/library/squats/standing-barbell-calf-raise-start.webp",
+          "px": 480,
+          "sha256": "8e7eff65f7b021b5159a6b9c56bbeb526549329722f4e3a21d3eee8ddf1771dc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/standing-barbell-calf-raise-finish.webp",
+          "px": 480,
+          "sha256": "06f9170c0218878a7efc51a809f5b3256a1cc6d86b3c2e9eb80696dbd7bd8c2d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/standing-barbell-calf-raise-thumb.webp",
+          "px": 160,
+          "sha256": "25734a9388d5a2e8e9ec7c789fdf70b127cda46e4551c6b5a2da8f109b8df6d6",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing dumbbell calf raise",
+      "variant": "standing-dumbbell-calf-raise",
+      "base": "exports/library/squats/standing-dumbbell-calf-raise",
+      "view": {
+        "yaw": 64,
+        "elevation": 8
+      },
+      "framing": [
+        30.213667244813138,
+        -965.8508222572602,
+        2156.824981516038
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/squats/standing-dumbbell-calf-raise-start.webp",
+          "px": 480,
+          "sha256": "06fbaeb4000360a355532b67dc9eceeb243c7b1d51d060f54afb682aa511cf08",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/standing-dumbbell-calf-raise-finish.webp",
+          "px": 480,
+          "sha256": "f9644d69b570bad6363323593b27927b418e3177f44ad9aed7150e3feb76b945",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/standing-dumbbell-calf-raise-thumb.webp",
+          "px": 160,
+          "sha256": "168b4f5fe8fce454ac3d1df71ab22a2d3f4c2b26d819d62dd5614cda497bfd29",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "rocking standing calf raise",
+      "variant": "rocking-standing-calf-raise",
+      "base": "exports/library/squats/rocking-standing-calf-raise",
+      "view": {
+        "yaw": 64,
+        "elevation": 8
+      },
+      "framing": [
+        -87.18302249101916,
+        -925.6668786166962,
+        2066.272582626703
+      ],
+      "maxBend": 13.720030218473443,
+      "files": [
+        {
+          "asset": "exports/library/squats/rocking-standing-calf-raise-start.webp",
+          "px": 480,
+          "sha256": "e1ab5e9a5b04e914133bc680556a81eb3783aebc34a0493ac6aafb9db3899383",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/rocking-standing-calf-raise-finish.webp",
+          "px": 480,
+          "sha256": "1b8ff5f85db0cf840da7adb4fdf032df488605d6e956332c757e4ef7bd0f8ef0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/squats/rocking-standing-calf-raise-thumb.webp",
+          "px": 160,
+          "sha256": "2475ee6e8e28e89e9f5d582231398ceac95d8495741f3e1960ff07af6c39a0c5",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

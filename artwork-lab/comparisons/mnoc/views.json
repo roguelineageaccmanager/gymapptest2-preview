@@ -1,0 +1,275 @@
+{
+  "id": "mnoc",
+  "variants": [
+    "abduction",
+    "adduction"
+  ],
+  "views": {
+    "full": {
+      "yaw": -73,
+      "elevation": 39
+    }
+  },
+  "frames": [
+    {
+      "variant": "abduction",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnoc/abduction-start.webp",
+      "master": "prototypes/mnoc/abduction-start.webp",
+      "px": 480,
+      "framing": [
+        -269.85449489277033,
+        -651.1768446612932,
+        1736.767860620569
+      ],
+      "audit": {
+        "spreadDeg": 4,
+        "padContact": "outer",
+        "hands": [
+          [
+            -282,
+            -36,
+            552
+          ],
+          [
+            282,
+            -36,
+            552
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "feet": [
+          [
+            -112.846,
+            539.671,
+            157.113
+          ],
+          [
+            112.846,
+            539.671,
+            157.113
+          ]
+        ],
+        "kneeFlex": [
+          75.896,
+          75.896
+        ],
+        "padCenters": [
+          [
+            -215.976,
+            363.965,
+            655
+          ],
+          [
+            215.976,
+            363.965,
+            655
+          ]
+        ]
+      },
+      "thumb": "exports/mnoc/abduction-thumb.webp"
+    },
+    {
+      "variant": "abduction",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnoc/abduction-finish.webp",
+      "master": "prototypes/mnoc/abduction-finish.webp",
+      "px": 480,
+      "framing": [
+        -269.85449489277033,
+        -651.1768446612932,
+        1736.767860620569
+      ],
+      "audit": {
+        "spreadDeg": 74,
+        "padContact": "outer",
+        "hands": [
+          [
+            -282,
+            -36,
+            552
+          ],
+          [
+            282,
+            -36,
+            552
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "feet": [
+          [
+            -418.98,
+            431.263,
+            157.113
+          ],
+          [
+            418.98,
+            431.263,
+            157.113
+          ]
+        ],
+        "kneeFlex": [
+          75.896,
+          75.896
+        ],
+        "padCenters": [
+          [
+            -402.679,
+            228.18,
+            655
+          ],
+          [
+            402.679,
+            228.18,
+            655
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "adduction",
+      "role": "start",
+      "t": 0,
+      "asset": "exports/mnoc/adduction-start.webp",
+      "master": "prototypes/mnoc/adduction-start.webp",
+      "px": 480,
+      "framing": [
+        -269.85449489277033,
+        -651.1768446612932,
+        1736.767860620569
+      ],
+      "audit": {
+        "spreadDeg": 74,
+        "padContact": "inner",
+        "hands": [
+          [
+            -282,
+            -36,
+            552
+          ],
+          [
+            282,
+            -36,
+            552
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "feet": [
+          [
+            -418.98,
+            431.263,
+            157.113
+          ],
+          [
+            418.98,
+            431.263,
+            157.113
+          ]
+        ],
+        "kneeFlex": [
+          75.896,
+          75.896
+        ],
+        "padCenters": [
+          [
+            -228.257,
+            359.616,
+            655
+          ],
+          [
+            228.257,
+            359.616,
+            655
+          ]
+        ]
+      },
+      "thumb": "exports/mnoc/adduction-thumb.webp"
+    },
+    {
+      "variant": "adduction",
+      "role": "finish",
+      "t": 1,
+      "asset": "exports/mnoc/adduction-finish.webp",
+      "master": "prototypes/mnoc/adduction-finish.webp",
+      "px": 480,
+      "framing": [
+        -269.85449489277033,
+        -651.1768446612932,
+        1736.767860620569
+      ],
+      "audit": {
+        "spreadDeg": 28,
+        "padContact": "inner",
+        "hands": [
+          [
+            -282,
+            -36,
+            552
+          ],
+          [
+            282,
+            -36,
+            552
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "feet": [
+          [
+            -224.638,
+            523.96,
+            157.113
+          ],
+          [
+            224.638,
+            523.96,
+            157.113
+          ]
+        ],
+        "kneeFlex": [
+          75.896,
+          75.896
+        ],
+        "padCenters": [
+          [
+            -77.071,
+            383.487,
+            655
+          ],
+          [
+            77.071,
+            383.487,
+            655
+          ]
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "samples": 202,
+    "meshSamples": 10,
+    "variants": {
+      "abduction": {
+        "minimumPadGapMm": 0.083,
+        "maximumPadGapMm": 0.083
+      },
+      "adduction": {
+        "minimumPadGapMm": 0.083,
+        "maximumPadGapMm": 0.083
+      }
+    }
+  }
+}

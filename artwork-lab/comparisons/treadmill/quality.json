@@ -1,0 +1,575 @@
+{
+  "uniqueFiles": 95,
+  "bounds": [
+    {
+      "file": "prototypes/treadmill/walk-start.webp",
+      "inset": 47,
+      "coverage": 704776,
+      "soft": 30340
+    },
+    {
+      "file": "exports/treadmill/walk-start.webp",
+      "inset": 12,
+      "coverage": 71880,
+      "soft": 9029
+    },
+    {
+      "file": "exports/treadmill/walk-thumb.webp",
+      "inset": 2,
+      "coverage": 9053,
+      "soft": 3159
+    },
+    {
+      "file": "prototypes/treadmill/walk-finish.webp",
+      "inset": 47,
+      "coverage": 735966,
+      "soft": 32074
+    },
+    {
+      "file": "exports/treadmill/walk-finish.webp",
+      "inset": 12,
+      "coverage": 74967,
+      "soft": 9453
+    },
+    {
+      "file": "prototypes/treadmill/jog-start.webp",
+      "inset": 47,
+      "coverage": 724710,
+      "soft": 32083
+    },
+    {
+      "file": "exports/treadmill/jog-start.webp",
+      "inset": 12,
+      "coverage": 74031,
+      "soft": 9602
+    },
+    {
+      "file": "exports/treadmill/jog-thumb.webp",
+      "inset": 2,
+      "coverage": 9366,
+      "soft": 3331
+    },
+    {
+      "file": "prototypes/treadmill/jog-finish.webp",
+      "inset": 47,
+      "coverage": 756255,
+      "soft": 34452
+    },
+    {
+      "file": "exports/treadmill/jog-finish.webp",
+      "inset": 12,
+      "coverage": 77309,
+      "soft": 10286
+    },
+    {
+      "file": "prototypes/treadmill/run-start.webp",
+      "inset": 47,
+      "coverage": 734702,
+      "soft": 33497
+    },
+    {
+      "file": "exports/treadmill/run-start.webp",
+      "inset": 12,
+      "coverage": 75128,
+      "soft": 10013
+    },
+    {
+      "file": "exports/treadmill/run-thumb.webp",
+      "inset": 2,
+      "coverage": 9532,
+      "soft": 3468
+    },
+    {
+      "file": "prototypes/treadmill/run-finish.webp",
+      "inset": 47,
+      "coverage": 763112,
+      "soft": 35952
+    },
+    {
+      "file": "exports/treadmill/run-finish.webp",
+      "inset": 12,
+      "coverage": 78196,
+      "soft": 10797
+    },
+    {
+      "file": "prototypes/treadmill/sprint-start.webp",
+      "inset": 47,
+      "coverage": 738579,
+      "soft": 33398
+    },
+    {
+      "file": "exports/treadmill/sprint-start.webp",
+      "inset": 12,
+      "coverage": 75458,
+      "soft": 9953
+    },
+    {
+      "file": "exports/treadmill/sprint-thumb.webp",
+      "inset": 2,
+      "coverage": 9556,
+      "soft": 3420
+    },
+    {
+      "file": "prototypes/treadmill/sprint-finish.webp",
+      "inset": 47,
+      "coverage": 762612,
+      "soft": 35379
+    },
+    {
+      "file": "exports/treadmill/sprint-finish.webp",
+      "inset": 12,
+      "coverage": 78069,
+      "soft": 10614
+    },
+    {
+      "file": "prototypes/treadmill/intervals-start.webp",
+      "inset": 47,
+      "coverage": 726828,
+      "soft": 32230
+    },
+    {
+      "file": "exports/treadmill/intervals-start.webp",
+      "inset": 12,
+      "coverage": 74226,
+      "soft": 9616
+    },
+    {
+      "file": "exports/treadmill/intervals-thumb.webp",
+      "inset": 2,
+      "coverage": 9383,
+      "soft": 3334
+    },
+    {
+      "file": "prototypes/treadmill/intervals-finish.webp",
+      "inset": 47,
+      "coverage": 762992,
+      "soft": 35550
+    },
+    {
+      "file": "exports/treadmill/intervals-finish.webp",
+      "inset": 12,
+      "coverage": 78109,
+      "soft": 10667
+    },
+    {
+      "file": "prototypes/treadmill/incline-walk-start.webp",
+      "inset": 47,
+      "coverage": 722620,
+      "soft": 29521
+    },
+    {
+      "file": "exports/treadmill/incline-walk-start.webp",
+      "inset": 12,
+      "coverage": 73653,
+      "soft": 9000
+    },
+    {
+      "file": "exports/treadmill/incline-walk-thumb.webp",
+      "inset": 2,
+      "coverage": 9220,
+      "soft": 2968
+    },
+    {
+      "file": "prototypes/treadmill/incline-walk-finish.webp",
+      "inset": 47,
+      "coverage": 748123,
+      "soft": 29975
+    },
+    {
+      "file": "exports/treadmill/incline-walk-finish.webp",
+      "inset": 12,
+      "coverage": 76129,
+      "soft": 9085
+    },
+    {
+      "file": "prototypes/treadmill/incline-jog-start.webp",
+      "inset": 47,
+      "coverage": 738672,
+      "soft": 31353
+    },
+    {
+      "file": "exports/treadmill/incline-jog-start.webp",
+      "inset": 12,
+      "coverage": 75415,
+      "soft": 9572
+    },
+    {
+      "file": "exports/treadmill/incline-jog-thumb.webp",
+      "inset": 2,
+      "coverage": 9504,
+      "soft": 3174
+    },
+    {
+      "file": "prototypes/treadmill/incline-jog-finish.webp",
+      "inset": 47,
+      "coverage": 767150,
+      "soft": 31944
+    },
+    {
+      "file": "exports/treadmill/incline-jog-finish.webp",
+      "inset": 12,
+      "coverage": 78138,
+      "soft": 9672
+    },
+    {
+      "file": "prototypes/treadmill/incline-run-start.webp",
+      "inset": 47,
+      "coverage": 751592,
+      "soft": 32813
+    },
+    {
+      "file": "exports/treadmill/incline-run-start.webp",
+      "inset": 12,
+      "coverage": 76781,
+      "soft": 9980
+    },
+    {
+      "file": "exports/treadmill/incline-run-thumb.webp",
+      "inset": 2,
+      "coverage": 9680,
+      "soft": 3264
+    },
+    {
+      "file": "prototypes/treadmill/incline-run-finish.webp",
+      "inset": 47,
+      "coverage": 777722,
+      "soft": 34082
+    },
+    {
+      "file": "exports/treadmill/incline-run-finish.webp",
+      "inset": 12,
+      "coverage": 79439,
+      "soft": 10354
+    },
+    {
+      "file": "prototypes/treadmill/decline-walk-start.webp",
+      "inset": 50,
+      "coverage": 769518,
+      "soft": 32552
+    },
+    {
+      "file": "exports/treadmill/decline-walk-start.webp",
+      "inset": 14,
+      "coverage": 78506,
+      "soft": 9949
+    },
+    {
+      "file": "exports/treadmill/decline-walk-thumb.webp",
+      "inset": 3,
+      "coverage": 9828,
+      "soft": 3205
+    },
+    {
+      "file": "prototypes/treadmill/decline-walk-finish.webp",
+      "inset": 50,
+      "coverage": 803524,
+      "soft": 34666
+    },
+    {
+      "file": "exports/treadmill/decline-walk-finish.webp",
+      "inset": 14,
+      "coverage": 81970,
+      "soft": 10529
+    },
+    {
+      "file": "prototypes/treadmill/decline-run-start.webp",
+      "inset": 47,
+      "coverage": 807183,
+      "soft": 37408
+    },
+    {
+      "file": "exports/treadmill/decline-run-start.webp",
+      "inset": 13,
+      "coverage": 82618,
+      "soft": 11385
+    },
+    {
+      "file": "exports/treadmill/decline-run-thumb.webp",
+      "inset": 2,
+      "coverage": 10381,
+      "soft": 3582
+    },
+    {
+      "file": "prototypes/treadmill/decline-run-finish.webp",
+      "inset": 47,
+      "coverage": 843743,
+      "soft": 38797
+    },
+    {
+      "file": "exports/treadmill/decline-run-finish.webp",
+      "inset": 13,
+      "coverage": 86395,
+      "soft": 11829
+    },
+    {
+      "file": "prototypes/treadmill/sled-start.webp",
+      "inset": 51,
+      "coverage": 818472,
+      "soft": 33650
+    },
+    {
+      "file": "exports/treadmill/sled-start.webp",
+      "inset": 14,
+      "coverage": 83320,
+      "soft": 10244
+    },
+    {
+      "file": "exports/treadmill/sled-thumb.webp",
+      "inset": 3,
+      "coverage": 10339,
+      "soft": 3239
+    },
+    {
+      "file": "prototypes/treadmill/sled-finish.webp",
+      "inset": 51,
+      "coverage": 818405,
+      "soft": 34153
+    },
+    {
+      "file": "exports/treadmill/sled-finish.webp",
+      "inset": 14,
+      "coverage": 83373,
+      "soft": 10399
+    },
+    {
+      "file": "prototypes/treadmill/parachute-start.webp",
+      "inset": 51,
+      "coverage": 831431,
+      "soft": 37121
+    },
+    {
+      "file": "exports/treadmill/parachute-start.webp",
+      "inset": 14,
+      "coverage": 84963,
+      "soft": 11274
+    },
+    {
+      "file": "exports/treadmill/parachute-thumb.webp",
+      "inset": 3,
+      "coverage": 10592,
+      "soft": 3490
+    },
+    {
+      "file": "prototypes/treadmill/parachute-finish.webp",
+      "inset": 51,
+      "coverage": 848842,
+      "soft": 39667
+    },
+    {
+      "file": "exports/treadmill/parachute-finish.webp",
+      "inset": 14,
+      "coverage": 86952,
+      "soft": 12105
+    },
+    {
+      "file": "prototypes/treadmill/curved-walk-start.webp",
+      "inset": 51,
+      "coverage": 778274,
+      "soft": 35021
+    },
+    {
+      "file": "exports/treadmill/curved-walk-start.webp",
+      "inset": 14,
+      "coverage": 79563,
+      "soft": 10561
+    },
+    {
+      "file": "exports/treadmill/curved-walk-thumb.webp",
+      "inset": 3,
+      "coverage": 10008,
+      "soft": 3372
+    },
+    {
+      "file": "prototypes/treadmill/curved-walk-finish.webp",
+      "inset": 51,
+      "coverage": 813506,
+      "soft": 36830
+    },
+    {
+      "file": "exports/treadmill/curved-walk-finish.webp",
+      "inset": 14,
+      "coverage": 83151,
+      "soft": 11069
+    },
+    {
+      "file": "prototypes/treadmill/curved-jog-start.webp",
+      "inset": 51,
+      "coverage": 790349,
+      "soft": 36944
+    },
+    {
+      "file": "exports/treadmill/curved-jog-start.webp",
+      "inset": 14,
+      "coverage": 80893,
+      "soft": 11083
+    },
+    {
+      "file": "exports/treadmill/curved-jog-thumb.webp",
+      "inset": 3,
+      "coverage": 10205,
+      "soft": 3520
+    },
+    {
+      "file": "prototypes/treadmill/curved-jog-finish.webp",
+      "inset": 51,
+      "coverage": 819631,
+      "soft": 37592
+    },
+    {
+      "file": "exports/treadmill/curved-jog-finish.webp",
+      "inset": 14,
+      "coverage": 83825,
+      "soft": 11316
+    },
+    {
+      "file": "prototypes/treadmill/curved-run-start.webp",
+      "inset": 51,
+      "coverage": 812279,
+      "soft": 38782
+    },
+    {
+      "file": "exports/treadmill/curved-run-start.webp",
+      "inset": 14,
+      "coverage": 83236,
+      "soft": 11678
+    },
+    {
+      "file": "exports/treadmill/curved-run-thumb.webp",
+      "inset": 3,
+      "coverage": 10433,
+      "soft": 3620
+    },
+    {
+      "file": "prototypes/treadmill/curved-run-finish.webp",
+      "inset": 51,
+      "coverage": 833271,
+      "soft": 40154
+    },
+    {
+      "file": "exports/treadmill/curved-run-finish.webp",
+      "inset": 14,
+      "coverage": 85390,
+      "soft": 12054
+    },
+    {
+      "file": "prototypes/treadmill/curved-sprint-start.webp",
+      "inset": 51,
+      "coverage": 822966,
+      "soft": 39202
+    },
+    {
+      "file": "exports/treadmill/curved-sprint-start.webp",
+      "inset": 14,
+      "coverage": 84292,
+      "soft": 11786
+    },
+    {
+      "file": "exports/treadmill/curved-sprint-thumb.webp",
+      "inset": 3,
+      "coverage": 10578,
+      "soft": 3667
+    },
+    {
+      "file": "prototypes/treadmill/curved-sprint-finish.webp",
+      "inset": 51,
+      "coverage": 840840,
+      "soft": 42007
+    },
+    {
+      "file": "exports/treadmill/curved-sprint-finish.webp",
+      "inset": 14,
+      "coverage": 86328,
+      "soft": 12614
+    },
+    {
+      "file": "prototypes/treadmill/curved-sled-start.webp",
+      "inset": 51,
+      "coverage": 826873,
+      "soft": 36568
+    },
+    {
+      "file": "exports/treadmill/curved-sled-start.webp",
+      "inset": 14,
+      "coverage": 84357,
+      "soft": 10939
+    },
+    {
+      "file": "exports/treadmill/curved-sled-thumb.webp",
+      "inset": 3,
+      "coverage": 10524,
+      "soft": 3475
+    },
+    {
+      "file": "prototypes/treadmill/curved-sled-finish.webp",
+      "inset": 51,
+      "coverage": 829905,
+      "soft": 37087
+    },
+    {
+      "file": "exports/treadmill/curved-sled-finish.webp",
+      "inset": 14,
+      "coverage": 84700,
+      "soft": 11126
+    },
+    {
+      "file": "prototypes/treadmill/manual-walk-start.webp",
+      "inset": 52,
+      "coverage": 524334,
+      "soft": 33300
+    },
+    {
+      "file": "exports/treadmill/manual-walk-start.webp",
+      "inset": 14,
+      "coverage": 54494,
+      "soft": 9893
+    },
+    {
+      "file": "exports/treadmill/manual-walk-thumb.webp",
+      "inset": 3,
+      "coverage": 7046,
+      "soft": 3104
+    },
+    {
+      "file": "prototypes/treadmill/manual-walk-finish.webp",
+      "inset": 52,
+      "coverage": 552711,
+      "soft": 33923
+    },
+    {
+      "file": "exports/treadmill/manual-walk-finish.webp",
+      "inset": 14,
+      "coverage": 57272,
+      "soft": 10039
+    },
+    {
+      "file": "prototypes/treadmill/manual-run-start.webp",
+      "inset": 52,
+      "coverage": 541278,
+      "soft": 35165
+    },
+    {
+      "file": "exports/treadmill/manual-run-start.webp",
+      "inset": 14,
+      "coverage": 56405,
+      "soft": 10551
+    },
+    {
+      "file": "exports/treadmill/manual-run-thumb.webp",
+      "inset": 3,
+      "coverage": 7339,
+      "soft": 3299
+    },
+    {
+      "file": "prototypes/treadmill/manual-run-finish.webp",
+      "inset": 52,
+      "coverage": 570661,
+      "soft": 36076
+    },
+    {
+      "file": "exports/treadmill/manual-run-finish.webp",
+      "inset": 14,
+      "coverage": 59339,
+      "soft": 10785
+    }
+  ]
+}

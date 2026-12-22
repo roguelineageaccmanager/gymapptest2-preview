@@ -1,0 +1,65 @@
+{
+  "uniqueFiles": 10,
+  "bounds": [
+    {
+      "file": "prototypes/skillup/double-start.webp",
+      "inset": 47,
+      "coverage": 510247,
+      "soft": 28275
+    },
+    {
+      "file": "exports/skillup/double-start.webp",
+      "inset": 12,
+      "coverage": 52798,
+      "soft": 8416
+    },
+    {
+      "file": "exports/skillup/double-thumb.webp",
+      "inset": 2,
+      "coverage": 6867,
+      "soft": 2750
+    },
+    {
+      "file": "prototypes/skillup/double-finish.webp",
+      "inset": 47,
+      "coverage": 495961,
+      "soft": 29406
+    },
+    {
+      "file": "exports/skillup/double-finish.webp",
+      "inset": 12,
+      "coverage": 51473,
+      "soft": 8349
+    },
+    {
+      "file": "prototypes/skillup/alternate-start.webp",
+      "inset": 47,
+      "coverage": 512693,
+      "soft": 27191
+    },
+    {
+      "file": "exports/skillup/alternate-start.webp",
+      "inset": 12,
+      "coverage": 52855,
+      "soft": 7963
+    },
+    {
+      "file": "exports/skillup/alternate-thumb.webp",
+      "inset": 2,
+      "coverage": 6813,
+      "soft": 2649
+    },
+    {
+      "file": "prototypes/skillup/alternate-finish.webp",
+      "inset": 47,
+      "coverage": 491310,
+      "soft": 28767
+    },
+    {
+      "file": "exports/skillup/alternate-finish.webp",
+      "inset": 12,
+      "coverage": 50963,
+      "soft": 8252
+    }
+  ]
+}

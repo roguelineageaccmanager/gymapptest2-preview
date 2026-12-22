@@ -1,0 +1,881 @@
+{
+  "family": "extensions",
+  "records": [
+    {
+      "id": "ez bar skull crusher",
+      "variant": "ez-bar-skull-crusher",
+      "base": "exports/library/extensions/ez-bar-skull-crusher",
+      "view": {
+        "yaw": 121,
+        "elevation": 24
+      },
+      "framing": [
+        -236.58688924971477,
+        -647.3709182238689,
+        1858.6337444219841
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/extensions/ez-bar-skull-crusher-start.webp",
+          "px": 480,
+          "sha256": "5f20889d277a8785546255d33ab4d147281d1cab226d91ca26ce823be247fa8e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/ez-bar-skull-crusher-finish.webp",
+          "px": 480,
+          "sha256": "3b675e4cb8ccf8079afc2f10fde59b5c0404009569db02c3be00512a8f78ed09",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/ez-bar-skull-crusher-thumb.webp",
+          "px": 160,
+          "sha256": "f31b0ee2609bf88570666ab9272873e29a6702d84b80be9f09bd5ad1efc513e3",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "skull crusher",
+      "variant": "skull-crusher",
+      "base": "exports/library/extensions/skull-crusher",
+      "view": {
+        "yaw": 121,
+        "elevation": 24
+      },
+      "framing": [
+        -252.6557660778467,
+        -649.724129542409,
+        1880.48520205159
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/extensions/skull-crusher-start.webp",
+          "px": 480,
+          "sha256": "e62e1cd702fb2297ff8259c3c6542825d1f8ba7d3dcd5f2f5d7722f184e052cb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/skull-crusher-finish.webp",
+          "px": 480,
+          "sha256": "4d66ae2e07c342cdbf6216bc3c9622c580c0d7d8c9e8d6751b98b3f7d4f6db0c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/skull-crusher-thumb.webp",
+          "px": 160,
+          "sha256": "b8ff47049a1e51835653a086dc4674a778d4d641f2a9cd141f0bb76624e66c9b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "lying triceps press",
+      "variant": "lying-triceps-press",
+      "base": "exports/library/extensions/lying-triceps-press",
+      "view": {
+        "yaw": 121,
+        "elevation": 24
+      },
+      "framing": [
+        -268.7121654611311,
+        -643.5534966930843,
+        1915.3275887133173
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/extensions/lying-triceps-press-start.webp",
+          "px": 480,
+          "sha256": "d7be8810ae431249538c72c0837f87484bac66ceeff08e9d2741b210a4438838",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/lying-triceps-press-finish.webp",
+          "px": 480,
+          "sha256": "5b4187768ca85b0a158d49b7d517f1e5fbb46e3b931cb2bec468a8b43081440d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/lying-triceps-press-thumb.webp",
+          "px": 160,
+          "sha256": "070f4ee6c42908e07590fbcf5ca0db4a1fd64a7244bdd03cb7e8f85a6e395fea",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "decline ez bar triceps extension",
+      "variant": "decline-ez-bar-triceps-extension",
+      "base": "exports/library/extensions/decline-ez-bar-triceps-extension",
+      "view": {
+        "yaw": 121,
+        "elevation": 24
+      },
+      "framing": [
+        -200.9404511366207,
+        -722.177726385143,
+        1908.5832460656425
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/extensions/decline-ez-bar-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "8fe6ec435ee8cce3031961d6d4ba3fa3d38e48e7d66c44c7f0df150f2b37f00f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/decline-ez-bar-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "29ad3cd2e5eb371b11e96fc3f8300b38576e69eeb92260c743f8a1f25a234601",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/decline-ez-bar-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "4eb028ba8a4f342d20b2c006c909d94278e404ff6c1bcf10b163a6c70c24ebcc",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "decline close grip bench to skull crusher",
+      "variant": "decline-close-grip-bench-to-skull-crusher",
+      "base": "exports/library/extensions/decline-close-grip-bench-to-skull-crusher",
+      "view": {
+        "yaw": 121,
+        "elevation": 24
+      },
+      "framing": [
+        -263.3083949205494,
+        -570.5665567461112,
+        2018.820643469074
+      ],
+      "maxBend": 25.000000000000036,
+      "files": [
+        {
+          "asset": "exports/library/extensions/decline-close-grip-bench-to-skull-crusher-start.webp",
+          "px": 480,
+          "sha256": "9168d49439fd10871c5039659d69b71a707f04f77403b696c8093e32870e1bf0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/decline-close-grip-bench-to-skull-crusher-finish.webp",
+          "px": 480,
+          "sha256": "e51edd4fd5ba236204a2286d224c40537d7feb8df5ee529ccdfd41705dbcf96a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/decline-close-grip-bench-to-skull-crusher-thumb.webp",
+          "px": 160,
+          "sha256": "272849b1c1b081fc70979d580762bedf00505c04d8f4df2f7c623ff01a0e4eca",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "incline barbell triceps extension",
+      "variant": "incline-barbell-triceps-extension",
+      "base": "exports/library/extensions/incline-barbell-triceps-extension",
+      "view": {
+        "yaw": 121,
+        "elevation": 24
+      },
+      "framing": [
+        -288.5123020792432,
+        -802.8840492053681,
+        2196.0972386518374
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/extensions/incline-barbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "87ad2f7d16bfe058974468d4453d84739d0ff602e9c8ffa23bf75eb753acd2b0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/incline-barbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "7b7eea4d1310c50bb3b25f72e4eed848b6f5a4aa4b466401a0395fdae1e7b803",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/incline-barbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "98287b863216233599939fe6e7385f89ded6d1615b18e0d4bc8a99f28ed35b90",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "lying close grip barbell triceps extension behind the head",
+      "variant": "lying-close-grip-barbell-triceps-extension-behind-the-head",
+      "base": "exports/library/extensions/lying-close-grip-barbell-triceps-extension-behind-the-head",
+      "view": {
+        "yaw": 121,
+        "elevation": 24
+      },
+      "framing": [
+        -337.462734494987,
+        -670.7045211821005,
+        2064.5163235167847
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/extensions/lying-close-grip-barbell-triceps-extension-behind-the-head-start.webp",
+          "px": 480,
+          "sha256": "5785f1c2dc73c955720b61033091bf8be755d6a0f1036e03a81f97f8a1d7d896",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/lying-close-grip-barbell-triceps-extension-behind-the-head-finish.webp",
+          "px": 480,
+          "sha256": "ed8842998333d46641442ce3ab9eb666b637e69245715a4548409b944f8d7434",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/lying-close-grip-barbell-triceps-extension-behind-the-head-thumb.webp",
+          "px": 160,
+          "sha256": "2c143d95350d7ba10775c74417fe5363a858596d338d1d38cde001332a0cc096",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "lying close grip barbell triceps press to chin",
+      "variant": "lying-close-grip-barbell-triceps-press-to-chin",
+      "base": "exports/library/extensions/lying-close-grip-barbell-triceps-press-to-chin",
+      "view": {
+        "yaw": 121,
+        "elevation": 24
+      },
+      "framing": [
+        -192.43945170988508,
+        -610.8432469101969,
+        1779.3686976713159
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/extensions/lying-close-grip-barbell-triceps-press-to-chin-start.webp",
+          "px": 480,
+          "sha256": "823b5141d916b86d4c951f194d4bb0a47d0695503ec4b091d28c0c63a87381ba",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/lying-close-grip-barbell-triceps-press-to-chin-finish.webp",
+          "px": 480,
+          "sha256": "d6030ddc24b78ae7bef4f2a74a6a1ea36b76440c89de2892356fbd9d63f22a4b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/lying-close-grip-barbell-triceps-press-to-chin-thumb.webp",
+          "px": 160,
+          "sha256": "631f6b80e5d0bd1fbf62c3d4a68fcd42b89f886c7acdc7aafd27ceaa3def3541",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell skull crusher",
+      "variant": "dumbbell-skull-crusher",
+      "base": "exports/library/extensions/dumbbell-skull-crusher",
+      "view": {
+        "yaw": 105,
+        "elevation": 24
+      },
+      "framing": [
+        -255.12832104146185,
+        -592.5245437084477,
+        1869.9672355235107
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/extensions/dumbbell-skull-crusher-start.webp",
+          "px": 480,
+          "sha256": "b03f314f5a0b398d18fe88ca02c078e6ae4b4c92d520a08140fe4f4815e84904",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/dumbbell-skull-crusher-finish.webp",
+          "px": 480,
+          "sha256": "061515483ca8aaf8eedd9a3cccf46843443dcfbace01de5edd407eaafe768859",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/dumbbell-skull-crusher-thumb.webp",
+          "px": 160,
+          "sha256": "8dcaa9964ee9b47224abf1f808560090c75efd259b38615bfc7e2b41d72184e7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "decline dumbbell triceps extension",
+      "variant": "decline-dumbbell-triceps-extension",
+      "base": "exports/library/extensions/decline-dumbbell-triceps-extension",
+      "view": {
+        "yaw": 105,
+        "elevation": 24
+      },
+      "framing": [
+        -214.76068577969585,
+        -655.4553994171569,
+        1957.5650040415428
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/extensions/decline-dumbbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "f25c331750917435d2a2fa29a58d4a6f9f91dcff10265d2f36a1f228fb95cdda",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/decline-dumbbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "83dea6b45261c14f0f7a1888a2a4548af8e9a92bb881500615fabc7f2b0e5d17",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/decline-dumbbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "d87561c6ce4acf6202e477b79cc90addd3d758ac79d4b8d6a7a2bf820aaff69e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "incline dumbbell triceps extension",
+      "variant": "incline-dumbbell-triceps-extension",
+      "base": "exports/library/extensions/incline-dumbbell-triceps-extension",
+      "view": {
+        "yaw": 105,
+        "elevation": 24
+      },
+      "framing": [
+        -197.39663031464215,
+        -732.4086455032293,
+        1950.222130295366
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/extensions/incline-dumbbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "4fb965a84d5cdb88a6977f458bcc7d11dedf9ab17f08a4d3143f95cf8b7e673f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/incline-dumbbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "e10fdf93141f22580ac66b3f749079da8dcf6372dff0823107b56217fa61b2cc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/incline-dumbbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "bc1a93a3e6d75933ac9ad2043c0a5ae376138fa2fe18330ff15768c52ab45fcc",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm pronated dumbbell triceps extension",
+      "variant": "one-arm-pronated-dumbbell-triceps-extension",
+      "base": "exports/library/extensions/one-arm-pronated-dumbbell-triceps-extension",
+      "view": {
+        "yaw": 105,
+        "elevation": 24
+      },
+      "framing": [
+        -255.12832104146185,
+        -501.48312834614575,
+        1869.9672355235107
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/extensions/one-arm-pronated-dumbbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "773ffcc1410c7dac36f2afbe8457100396334e95c2d6934d80c8ec1f0c4a71be",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/one-arm-pronated-dumbbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "7d943a0d6e21b6550f75b7981deab68cb7b19817700e726efa77a287a4996c1d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/one-arm-pronated-dumbbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "ef20ae2d339bdaed22e235669d81a15a93d3366b260f9fdac3329994e7f59f46",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm supinated dumbbell triceps extension",
+      "variant": "one-arm-supinated-dumbbell-triceps-extension",
+      "base": "exports/library/extensions/one-arm-supinated-dumbbell-triceps-extension",
+      "view": {
+        "yaw": 105,
+        "elevation": 24
+      },
+      "framing": [
+        -255.12832104146185,
+        -501.48312834614575,
+        1869.9672355235107
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/extensions/one-arm-supinated-dumbbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "117138bdceb3d30bcd11e83385a613786fe038395a0e17aaf932b54076c2cb92",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/one-arm-supinated-dumbbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "ab9afec2a7c78fecf780cbf53b7f5a0732f87e71a2def53422887a73a8d7da36",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/one-arm-supinated-dumbbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "bbdd80f727fd954325dc0c4de52edc737f74d4f955b6ece5030aa758a250e679",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "pronated grip dumbbell triceps extension",
+      "variant": "pronated-grip-dumbbell-triceps-extension",
+      "base": "exports/library/extensions/pronated-grip-dumbbell-triceps-extension",
+      "view": {
+        "yaw": 105,
+        "elevation": 24
+      },
+      "framing": [
+        -255.12832104146185,
+        -614.6988853556219,
+        1869.9672355235107
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/extensions/pronated-grip-dumbbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "84c83cf21baa5da38a281dfa590c229a648d1a6952b80a0f06cec6ca406254a5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/pronated-grip-dumbbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "81424206468ed22e11919aeaa94e47cb0d0001623732eeaba668ee63ef45a0d7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/pronated-grip-dumbbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "17789eb592e473db876ad5f403d65bf6bec015ed7b33224c16cf976c3381afdc",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing overhead barbell triceps extension",
+      "variant": "standing-overhead-barbell-triceps-extension",
+      "base": "exports/library/extensions/standing-overhead-barbell-triceps-extension",
+      "view": {
+        "yaw": 44,
+        "elevation": 9
+      },
+      "framing": [
+        -179.26394069527424,
+        -1118.478018130349,
+        2479.654803178481
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/extensions/standing-overhead-barbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "a126303ad3c310319d985f87be0232b004605e10c23dafe963478eb2e45afe15",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/standing-overhead-barbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "d739ed75243cb6317111431c6b215ef95023276cba277c2cf4cbc02c0a95a7d1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/standing-overhead-barbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "0c26c83fdee60992da140ddc9b77537a51444619cb02df0b4feb6a37a1953bb2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single arm dumbbell overhead triceps extension",
+      "variant": "single-arm-dumbbell-overhead-triceps-extension",
+      "base": "exports/library/extensions/single-arm-dumbbell-overhead-triceps-extension",
+      "view": {
+        "yaw": 44,
+        "elevation": 9
+      },
+      "framing": [
+        24.366071844663665,
+        -1072.8530138752233,
+        2380.6485439448584
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/extensions/single-arm-dumbbell-overhead-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "766e9a5d4475dd51df5284eda9c42e9b4beeba4c17ac652e27a7c826f73b1b60",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/single-arm-dumbbell-overhead-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "ef6fa9f43e0ca0e1bd8b09947f2ef2c19a8860ce9c8a237708946d4e407a3501",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/single-arm-dumbbell-overhead-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "d371a825e66ecf3b7a9da434b526b9f71f9fa6ce98dfad75e2865af6b9c5902d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single arm dumbbell triceps extension",
+      "variant": "single-arm-dumbbell-triceps-extension",
+      "base": "exports/library/extensions/single-arm-dumbbell-triceps-extension",
+      "view": {
+        "yaw": 44,
+        "elevation": 9
+      },
+      "framing": [
+        -193.78591025294932,
+        -823.4927900313374,
+        2022.2320813266151
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/extensions/single-arm-dumbbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "01b4b664fde3c7a9c46152c3d31c213334dd95d42b8de603bf1e8bd9efce6ae5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/single-arm-dumbbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "47c3ddda8ef74f61801507a62f713fb4ef3d2cff6f0e8038f316fa958735527e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/single-arm-dumbbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "c3d1ae69bfcdab5670215795bc456404ffd242d7a69bcc6b31a07e1716a2fc20",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "triceps kickback",
+      "variant": "triceps-kickback",
+      "base": "exports/library/extensions/triceps-kickback",
+      "view": {
+        "yaw": 113,
+        "elevation": 16
+      },
+      "framing": [
+        95.84027377824495,
+        -530.591521536397,
+        1309.3203839513628
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/extensions/triceps-kickback-start.webp",
+          "px": 480,
+          "sha256": "461ffc2a261c0f05233f670fe5a7786c45487e21d945a62c166d5b10b0eab028",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/triceps-kickback-finish.webp",
+          "px": 480,
+          "sha256": "33484efe99cc3ac6dcc7517a0aa6f82adc0fc8e057ad513013e2a64a877be02b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/triceps-kickback-thumb.webp",
+          "px": 160,
+          "sha256": "14a1c81d17f485906ce2202b56407dd35bcb22ebfb3199c36631f31f6444fae2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated bent over one arm dumbbell triceps extension",
+      "variant": "seated-bent-over-one-arm-dumbbell-triceps-extension",
+      "base": "exports/library/extensions/seated-bent-over-one-arm-dumbbell-triceps-extension",
+      "view": {
+        "yaw": 126,
+        "elevation": 16
+      },
+      "framing": [
+        -204.54596915706617,
+        -451.90105627851074,
+        1173.7623448472539
+      ],
+      "maxBend": 24.999999999999975,
+      "files": [
+        {
+          "asset": "exports/library/extensions/seated-bent-over-one-arm-dumbbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "76322c0d5a3b8a31546d640cd6dc76ffaf64489a8fa6d0a3ffe5df1b0844e8a7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/seated-bent-over-one-arm-dumbbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "86eb3171474ce522ad1419dfbe3ccb81c331e4ba6b8cb95d8e28fcb4e3785d36",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/seated-bent-over-one-arm-dumbbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "5c17e36843bff2f77a300a47f424f9ba17d536f6548af57397ad15ac6ac74a07",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated bent over two arm dumbbell triceps extension",
+      "variant": "seated-bent-over-two-arm-dumbbell-triceps-extension",
+      "base": "exports/library/extensions/seated-bent-over-two-arm-dumbbell-triceps-extension",
+      "view": {
+        "yaw": 113,
+        "elevation": 16
+      },
+      "framing": [
+        -202.6978754767318,
+        -431.3003258612946,
+        1258.199750515792
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/extensions/seated-bent-over-two-arm-dumbbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "9273741e10b9bd6ef4119f80915b8331e293b6203b0d706d7bf393688fef9349",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/seated-bent-over-two-arm-dumbbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "54ee303ea45139da745954f568b9806bca9c048e9ac122849931124f8bc897ef",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/seated-bent-over-two-arm-dumbbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "5a1bbf23748b44270f26521d494e19b738fd2540849b4596b2e0a4ea6794470a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing bent over one arm dumbbell triceps extension",
+      "variant": "standing-bent-over-one-arm-dumbbell-triceps-extension",
+      "base": "exports/library/extensions/standing-bent-over-one-arm-dumbbell-triceps-extension",
+      "view": {
+        "yaw": 126,
+        "elevation": 16
+      },
+      "framing": [
+        36.97151012322303,
+        -552.6756999149883,
+        1364.2275387125762
+      ],
+      "maxBend": 25.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/extensions/standing-bent-over-one-arm-dumbbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "2e093ecb1dd825e740aa2ac697180f809e7a368145b109b37d497cb6b67a7cad",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/standing-bent-over-one-arm-dumbbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "abcea4ca463daf002a3af8cfcd150a36dd5b96f47d4abc1bf3d3a51047da6da8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/standing-bent-over-one-arm-dumbbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "1a94b5da1f931028687a6df53aa5a57ef61304e072d7668f553f9901264ad4f4",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing bent over two arm dumbbell triceps extension",
+      "variant": "standing-bent-over-two-arm-dumbbell-triceps-extension",
+      "base": "exports/library/extensions/standing-bent-over-two-arm-dumbbell-triceps-extension",
+      "view": {
+        "yaw": 113,
+        "elevation": 16
+      },
+      "framing": [
+        67.15556505417084,
+        -606.9006997591898,
+        1474.9113006948232
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/extensions/standing-bent-over-two-arm-dumbbell-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "83a1ec9612f9a6f1c3c166d3867eff2e9e71db340ca2b4ddd47b5ed939349a81",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/standing-bent-over-two-arm-dumbbell-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "bc63b8e61862cd0250900c32dac472c91d1e43cbb1d4059e7554d0366f8f2233",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/standing-bent-over-two-arm-dumbbell-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "2a6893f95be4709390a1497d10e9682de2a5c665939f4c3342e34531caa0a39a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bent arm barbell pullover",
+      "variant": "bent-arm-barbell-pullover",
+      "base": "exports/library/extensions/bent-arm-barbell-pullover",
+      "view": {
+        "yaw": 65,
+        "elevation": 24
+      },
+      "framing": [
+        -415.40275490686776,
+        -513.8768193619585,
+        2239.8957686752206
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/extensions/bent-arm-barbell-pullover-start.webp",
+          "px": 480,
+          "sha256": "e2a889569ad4ac846ad467d325cbfb3f2e6f1efc5824d3243cc961199dd0a89c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/bent-arm-barbell-pullover-finish.webp",
+          "px": 480,
+          "sha256": "6840abc44cec2346bfb271f21c9ed86ae7c01a57d66c52a2b9f6094c772fd941",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/bent-arm-barbell-pullover-thumb.webp",
+          "px": 160,
+          "sha256": "0624fb7d2a7da4a89e25687881427eb651c4c92a61262638ada5c3de5cef4979",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "wide grip decline barbell pullover",
+      "variant": "wide-grip-decline-barbell-pullover",
+      "base": "exports/library/extensions/wide-grip-decline-barbell-pullover",
+      "view": {
+        "yaw": 65,
+        "elevation": 24
+      },
+      "framing": [
+        -378.1304634198269,
+        -594.0243296038307,
+        2298.040068014639
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/extensions/wide-grip-decline-barbell-pullover-start.webp",
+          "px": 480,
+          "sha256": "307c729bb77644ea7639930db5b43958c8ccdabd899aa5ad9a0b266163fd91dc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/wide-grip-decline-barbell-pullover-finish.webp",
+          "px": 480,
+          "sha256": "3bde7011bfdff6ad1a0bced21929a64099608c0a7efb57cbbcaf8240ad48f753",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/wide-grip-decline-barbell-pullover-thumb.webp",
+          "px": 160,
+          "sha256": "62c67444cdfa06524530e5ad26d471bb53ff448b78aa286ced616a3c19bcde20",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "front raise and pullover",
+      "variant": "front-raise-and-pullover",
+      "base": "exports/library/extensions/front-raise-and-pullover",
+      "view": {
+        "yaw": 65,
+        "elevation": 24
+      },
+      "framing": [
+        -454.84531689899694,
+        -428.7112156447878,
+        2325.4861281981407
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/extensions/front-raise-and-pullover-start.webp",
+          "px": 480,
+          "sha256": "76bf0890942a7d31ccfffbebd080761710a5782f71eea3904d0e37a514b95340",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/front-raise-and-pullover-finish.webp",
+          "px": 480,
+          "sha256": "6eb2ebfaf0aac1dc683a3168468f6c3e17bb3174318b61954ed463ee9431cec6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/extensions/front-raise-and-pullover-thumb.webp",
+          "px": 160,
+          "sha256": "8592f39981758c7aa4505d43b30c8947ebfa8a932526d7c13aece8c9759c094a",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,11 @@
+[
+  {"id":"plate loaded leg press","variant":"feetStandard"},
+  {"id":"plate loaded leg press","position":"feetStandard","variant":"feetStandard"},
+  {"id":"plate loaded leg press","position":"feetNarrow","variant":"feetNarrow"},
+  {"id":"plate loaded leg press","position":"feetWide","variant":"feetWide"},
+  {"id":"plate loaded leg press","position":"feetHigh","variant":"feetHigh"},
+  {"id":"plate loaded leg press","position":"feetLow","variant":"feetLow"},
+  {"id":"single leg plate loaded leg press","variant":"single"},
+  {"id":"narrow stance leg press","variant":"feetNarrow"},
+  {"id":"wide stance leg press","variant":"feetWide"}
+]

@@ -1,0 +1,2121 @@
+{
+  "date": "2026-12-21",
+  "assignment": "Agent 1 including Pendulum Squat and the recalled presses",
+  "delegated": null,
+  "recalled": {
+    "from": "2",
+    "ids": 14,
+    "options": 18
+  },
+  "frozenFiles": 22,
+  "ids": 521,
+  "options": 347,
+  "baseDrawn": 402,
+  "variantsDrawn": 191,
+  "pendingBase": 119,
+  "pendingVariants": 156,
+  "allSetupsDrawn": 394,
+  "provisional": [
+    "leg press calf raise",
+    "narrow stance hack squats",
+    "pendulum squat",
+    "plate loaded pendulum squat",
+    "single leg calf press machine",
+    "single leg leg press calf raise",
+    "single leg seated calf raise",
+    "single leg standing calf raise"
+  ],
+  "originalConsumers": 4260,
+  "sharedPaths": 134,
+  "setupTypes": {
+    "attachment": {
+      "drawn": 156,
+      "assigned": 247
+    },
+    "position": {
+      "drawn": 21,
+      "assigned": 86
+    },
+    "both": {
+      "drawn": 14,
+      "assigned": 14
+    }
+  },
+  "library": {
+    "exercises": 1127,
+    "options": 350,
+    "base": 402,
+    "choices": 191,
+    "completeSets": 394,
+    "unique": 471,
+    "files": 1562,
+    "additionalStudies": 4,
+    "byFamily": {
+      "cycles": 5,
+      "curls": 27,
+      "shoulders": 36,
+      "skillup": 2,
+      "stride": 25,
+      "cardiofive": 5,
+      "mb91": 4,
+      "squats": 34,
+      "press": 35,
+      "hinge": 27,
+      "reversecable": 6,
+      "sled": 9,
+      "sidecable": 8,
+      "mg86": 1,
+      "extensions": 25,
+      "mb43bench": 11,
+      "mq0c": 1,
+      "m5800": 9,
+      "cablework": 15,
+      "cablelift": 7,
+      "mb43": 7,
+      "anklecable": 3,
+      "benchcable": 5,
+      "crosscable": 9,
+      "mg45": 2,
+      "mb82": 22,
+      "mq0b": 4,
+      "singlecable": 18,
+      "treadmill": 19,
+      "ellipticals": 2,
+      "mnoc": 2,
+      "mn2p": 1,
+      "kneelingcable": 6,
+      "mnlc": 3,
+      "pulldowns": 7,
+      "bracedcable": 6,
+      "mnjc": 2,
+      "mnac": 6,
+      "pressvariants": 2,
+      "mg75": 5,
+      "mnup": 2,
+      "mnhcboth": 1,
+      "mg85": 2,
+      "mg50": 6,
+      "mnnc": 3,
+      "pendulum": 1,
+      "mg80": 1,
+      "mg65": 2,
+      "mg46": 2,
+      "mg95": 1,
+      "mg70": 1,
+      "seatedcardio": 2,
+      "skillrow": 1,
+      "mnwp": 8,
+      "mnic": 2,
+      "mnhc": 1,
+      "mn5p": 2,
+      "stairs": 2,
+      "mndc": 4,
+      "mg25": 2,
+      "flypads": 2
+    }
+  },
+  "unresolved": [
+    {
+      "id": "abdominal crunch machine",
+      "status": "pending",
+      "stations": [
+        "MNBC"
+      ]
+    },
+    {
+      "id": "alternating cable shoulder press",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "alternating cable shoulder press",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "assisted dip",
+      "position": "close",
+      "status": "pending",
+      "stations": [
+        "MB91"
+      ]
+    },
+    {
+      "id": "assisted dip",
+      "position": "wide",
+      "status": "pending",
+      "stations": [
+        "MB91"
+      ]
+    },
+    {
+      "id": "assisted pull up",
+      "position": "underhand",
+      "status": "pending",
+      "stations": [
+        "MB91"
+      ]
+    },
+    {
+      "id": "assisted pull ups",
+      "position": "underhand",
+      "status": "pending",
+      "stations": [
+        "MB91"
+      ]
+    },
+    {
+      "id": "assisted triceps dip",
+      "position": "close",
+      "status": "pending",
+      "stations": [
+        "MB91"
+      ]
+    },
+    {
+      "id": "assisted triceps dip",
+      "position": "wide",
+      "status": "pending",
+      "stations": [
+        "MB91"
+      ]
+    },
+    {
+      "id": "seated lumbar extension machine",
+      "status": "pending",
+      "stations": [
+        "MNCC"
+      ]
+    },
+    {
+      "id": "behind the back cable wrist curl",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "behind the back cable wrist curl",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "behind the back cable wrist curl",
+      "attachment": "ezbar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "bent over low pulley side lateral",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "bent over low pulley side lateral",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "bent over low pulley side lateral",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "bicycle crunch",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "cable crunch",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable crunch",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable crunch",
+      "attachment": "longrope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable front raise",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "M5800"
+      ]
+    },
+    {
+      "id": "cable front raise",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "M5800"
+      ]
+    },
+    {
+      "id": "cable front raise",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "M5800"
+      ]
+    },
+    {
+      "id": "cable incline pushdown",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable incline pushdown",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable incline pushdown",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable incline pushdown",
+      "attachment": "vbar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable incline triceps extension",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable incline triceps extension",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable incline triceps extension",
+      "attachment": "ezbar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable incline triceps extension",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable lying triceps extension",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable lying triceps extension",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable lying triceps extension",
+      "attachment": "ezbar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable lying triceps extension",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable preacher curl",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable preacher curl",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable preacher curl",
+      "attachment": "ezbar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable rear delt row",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable rear delt row",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable rear delt row",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable reverse crunch",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable reverse crunch",
+      "attachment": "ankle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable russian twists",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable russian twists",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable seated crunch",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable seated crunch",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable seated crunch",
+      "attachment": "longrope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable seated lateral raise",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable seated lateral raise",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable seated lateral raise",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable seated lateral raise",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable shoulder press",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable shoulder press",
+      "attachment": "handles",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable wood chop",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable wood chop",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable wrist extension",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable wrist extension",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable wrist flexion",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "cable wrist flexion",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "chest press jm press",
+      "status": "pending",
+      "stations": [
+        "MNFC"
+      ]
+    },
+    {
+      "id": "chest press machine",
+      "status": "pending",
+      "stations": [
+        "MNFC"
+      ]
+    },
+    {
+      "id": "chest press machine",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "MNFC"
+      ]
+    },
+    {
+      "id": "chest press machine",
+      "position": "overhand",
+      "status": "pending",
+      "stations": [
+        "MNFC"
+      ]
+    },
+    {
+      "id": "chest supported single arm cable rear delt fly",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "chest supported single arm cable rear delt fly",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "chest supported single arm cable rear delt fly",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "chest supported single arm cable rear delt fly",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "leverage deadlift",
+      "status": "pending",
+      "stations": [
+        "MG87"
+      ]
+    },
+    {
+      "id": "decline bench cable fly",
+      "status": "pending",
+      "stations": [
+        "MB43"
+      ]
+    },
+    {
+      "id": "decline bench cable fly",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MB43"
+      ]
+    },
+    {
+      "id": "decline bench cable fly",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "MB43"
+      ]
+    },
+    {
+      "id": "decline bench cable fly",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "MB43"
+      ]
+    },
+    {
+      "id": "elevated cable rows",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "elevated cable rows",
+      "attachment": "neutralhandle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "elevated cable rows",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "four way neck machine",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "full range of motion lat pulldown",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "full range of motion lat pulldown",
+      "attachment": "handles",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "ghd sit up",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "glute press machine",
+      "status": "pending",
+      "stations": [
+        "MN4P"
+      ]
+    },
+    {
+      "id": "glute ham raise",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "hack squat",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "meow curls",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "meow curls",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "meow curls",
+      "attachment": "ezbar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "high to low cable fly",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "M5800"
+      ]
+    },
+    {
+      "id": "high to low cable fly",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "M5800"
+      ]
+    },
+    {
+      "id": "high to low cable fly",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "M5800"
+      ]
+    },
+    {
+      "id": "iso lateral row machine",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "iso lateral row machine",
+      "position": "closeNeutral",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "iso lateral row machine",
+      "position": "wideNeutral",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "iso lateral row machine",
+      "position": "closeOverhand",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "iso lateral row machine",
+      "position": "wideOverhand",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "kneeling cable crunch with alternating oblique twists",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "kneeling cable crunch with alternating oblique twists",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "kneeling cable crunch with alternating oblique twists",
+      "attachment": "longrope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "kneeling cable triceps extension",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "kneeling cable triceps extension",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "kneeling cable triceps extension",
+      "attachment": "ezbar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "kneeling cable triceps extension",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "kneeling machine leg curl",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "leg curl",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "leverage shrug",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "low cable triceps extension",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "low cable triceps extension",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "low cable triceps extension",
+      "attachment": "ezbar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "low cable triceps extension",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "low pulley row to neck",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "low pulley row to neck",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "low pulley row to neck",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "lying machine squat",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "lying t bar row",
+      "status": "pending",
+      "stations": [
+        "PG12"
+      ]
+    },
+    {
+      "id": "lying t bar row",
+      "position": "close",
+      "status": "pending",
+      "stations": [
+        "PG12"
+      ]
+    },
+    {
+      "id": "lying t bar row",
+      "position": "wide",
+      "status": "pending",
+      "stations": [
+        "PG12"
+      ]
+    },
+    {
+      "id": "machine biceps curl",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "machine crunch",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "machine decline chest press",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "machine decline chest press",
+      "position": "neutral",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "machine decline chest press",
+      "position": "overhand",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "machine high row",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "machine high row",
+      "position": "neutral",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "machine high row",
+      "position": "overhand",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "machine high row",
+      "position": "semiUnderhand",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "machine incline chest press",
+      "status": "pending",
+      "stations": [
+        "M965"
+      ]
+    },
+    {
+      "id": "machine incline chest press",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "M965"
+      ]
+    },
+    {
+      "id": "machine incline chest press",
+      "position": "overhand",
+      "status": "pending",
+      "stations": [
+        "M965"
+      ]
+    },
+    {
+      "id": "machine incline chest press",
+      "position": "angled",
+      "status": "pending",
+      "stations": [
+        "M965"
+      ]
+    },
+    {
+      "id": "machine lat pulldown",
+      "status": "pending",
+      "stations": [
+        "MNVP"
+      ]
+    },
+    {
+      "id": "machine lat pulldown",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "MNVP"
+      ]
+    },
+    {
+      "id": "machine lat pulldown",
+      "position": "overhand",
+      "status": "pending",
+      "stations": [
+        "MNVP"
+      ]
+    },
+    {
+      "id": "machine lateral raise",
+      "status": "pending",
+      "stations": [
+        "MNKC"
+      ]
+    },
+    {
+      "id": "machine low row",
+      "position": "close",
+      "status": "pending",
+      "stations": [
+        "MNHC"
+      ]
+    },
+    {
+      "id": "machine low row",
+      "position": "wide",
+      "status": "pending",
+      "stations": [
+        "MNHC"
+      ]
+    },
+    {
+      "id": "machine shoulder press",
+      "status": "pending",
+      "stations": [
+        "MNEC"
+      ]
+    },
+    {
+      "id": "machine shoulder press",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "MNEC"
+      ]
+    },
+    {
+      "id": "machine shoulder press",
+      "position": "overhand",
+      "status": "pending",
+      "stations": [
+        "MNEC"
+      ]
+    },
+    {
+      "id": "machine triceps extension",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "one arm high pulley cable side bends",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "one arm high pulley cable side bends",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "one arm high pulley cable side bends",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "pallof press",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "pallof press",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "pallof press with rotation",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "pallof press with rotation",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "plate loaded abdominal crunch",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "plate loaded chest press",
+      "status": "pending",
+      "stations": [
+        "MG05"
+      ]
+    },
+    {
+      "id": "plate loaded chest press",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "MG05"
+      ]
+    },
+    {
+      "id": "plate loaded chest press",
+      "position": "overhand",
+      "status": "pending",
+      "stations": [
+        "MG05"
+      ]
+    },
+    {
+      "id": "plate loaded chest press",
+      "position": "angled",
+      "status": "pending",
+      "stations": [
+        "MG05"
+      ]
+    },
+    {
+      "id": "plate loaded incline chest press",
+      "status": "pending",
+      "stations": [
+        "MG15"
+      ]
+    },
+    {
+      "id": "plate loaded incline chest press",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "MG15"
+      ]
+    },
+    {
+      "id": "plate loaded incline chest press",
+      "position": "overhand",
+      "status": "pending",
+      "stations": [
+        "MG15"
+      ]
+    },
+    {
+      "id": "plate loaded incline chest press",
+      "position": "angled",
+      "status": "pending",
+      "stations": [
+        "MG15"
+      ]
+    },
+    {
+      "id": "plate loaded pulldown",
+      "status": "pending",
+      "stations": [
+        "MG20"
+      ]
+    },
+    {
+      "id": "plate loaded pulldown",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "MG20"
+      ]
+    },
+    {
+      "id": "plate loaded pulldown",
+      "position": "overhand",
+      "status": "pending",
+      "stations": [
+        "MG20"
+      ]
+    },
+    {
+      "id": "plate loaded pulldown",
+      "position": "underhand",
+      "status": "pending",
+      "stations": [
+        "MG20"
+      ]
+    },
+    {
+      "id": "plate loaded lateral raise",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "plate loaded low row",
+      "status": "pending",
+      "stations": [
+        "MG25"
+      ]
+    },
+    {
+      "id": "plate loaded low row",
+      "position": "close",
+      "status": "mapping unresolved",
+      "stations": [
+        "MG25"
+      ]
+    },
+    {
+      "id": "plate loaded low row",
+      "position": "wide",
+      "status": "mapping unresolved",
+      "stations": [
+        "MG25"
+      ]
+    },
+    {
+      "id": "plate loaded lying leg curl",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "plate loaded pullover",
+      "status": "pending",
+      "stations": [
+        "MG90"
+      ]
+    },
+    {
+      "id": "plate loaded rear delt fly",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "plate loaded rear kick",
+      "status": "pending",
+      "stations": [
+        "MG40"
+      ]
+    },
+    {
+      "id": "plate loaded row",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "plate loaded row",
+      "position": "closeNeutral",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "plate loaded row",
+      "position": "wideNeutral",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "plate loaded row",
+      "position": "closeOverhand",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "plate loaded row",
+      "position": "wideOverhand",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "plate loaded seated leg curl",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "plate loaded shoulder press",
+      "status": "pending",
+      "stations": [
+        "MG35"
+      ]
+    },
+    {
+      "id": "plate loaded shoulder press",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "MG35"
+      ]
+    },
+    {
+      "id": "plate loaded shoulder press",
+      "position": "overhand",
+      "status": "pending",
+      "stations": [
+        "MG35"
+      ]
+    },
+    {
+      "id": "plate loaded shoulder press",
+      "position": "angled",
+      "status": "pending",
+      "stations": [
+        "MG35"
+      ]
+    },
+    {
+      "id": "plate loaded standing calf raise",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "plate loaded triceps dip",
+      "status": "pending",
+      "stations": [
+        "MG55"
+      ]
+    },
+    {
+      "id": "plate loaded triceps dip",
+      "position": "close",
+      "status": "pending",
+      "stations": [
+        "MG55"
+      ]
+    },
+    {
+      "id": "plate loaded triceps dip",
+      "position": "wide",
+      "status": "pending",
+      "stations": [
+        "MG55"
+      ]
+    },
+    {
+      "id": "plate loaded wide row",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "plate loaded wide row",
+      "position": "wideNeutral",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "plate loaded wide row",
+      "position": "wideOverhand",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "power stairs",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "plate loaded preacher curl",
+      "status": "pending",
+      "stations": [
+        "MG60"
+      ]
+    },
+    {
+      "id": "machine preacher curls",
+      "status": "pending",
+      "stations": [
+        "MN6P"
+      ]
+    },
+    {
+      "id": "rear delt row machine",
+      "status": "pending",
+      "stations": [
+        "MN1P"
+      ]
+    },
+    {
+      "id": "rear delt row machine",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "MN1P"
+      ]
+    },
+    {
+      "id": "rear delt row machine",
+      "position": "overhand",
+      "status": "pending",
+      "stations": [
+        "MN1P"
+      ]
+    },
+    {
+      "id": "reverse hyperextension",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "rope crunch",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "rope crunch",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "rotary torso machine",
+      "status": "pending",
+      "stations": [
+        "MNYP"
+      ]
+    },
+    {
+      "id": "seated cable shoulder press",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "seated cable shoulder press",
+      "attachment": "handles",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "seated triceps dip machine",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "seated triceps dip machine",
+      "position": "close",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "seated triceps dip machine",
+      "position": "wide",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "seated two arm palms up low pulley wrist curl",
+      "status": "pending",
+      "stations": [
+        "MB43"
+      ]
+    },
+    {
+      "id": "seated two arm palms up low pulley wrist curl",
+      "attachment": "bar",
+      "status": "pending",
+      "stations": [
+        "MB43"
+      ]
+    },
+    {
+      "id": "seated two arm palms up low pulley wrist curl",
+      "attachment": "ezbar",
+      "status": "pending",
+      "stations": [
+        "MB43"
+      ]
+    },
+    {
+      "id": "shotgun row",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "shotgun row",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "shotgun row",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm cable kickback",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm cable kickback",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm cable kickback",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm cable rear delt fly",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MN3P",
+        "M5800"
+      ]
+    },
+    {
+      "id": "single arm cable rear delt fly",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "MN3P",
+        "M5800"
+      ]
+    },
+    {
+      "id": "single arm cable rear delt fly",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "MN3P",
+        "M5800"
+      ]
+    },
+    {
+      "id": "single arm cable wood chop",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm cable wood chop",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm cable wood chop",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm chest press machine",
+      "status": "pending",
+      "stations": [
+        "MNFC"
+      ]
+    },
+    {
+      "id": "single arm cross body overhead cable extension",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm cross body overhead cable extension",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm cross body overhead cable extension",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm high to low cable fly",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm high to low cable fly",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm high to low cable fly",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm high to low cable fly",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm iso lateral row machine",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "single arm low to high cable fly",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm low to high cable fly",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm low to high cable fly",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm low to high cable fly",
+      "attachment": "cuff",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm machine chest press",
+      "status": "pending",
+      "stations": [
+        "MNFC"
+      ]
+    },
+    {
+      "id": "single arm machine high row",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "single arm machine lat pulldown",
+      "status": "pending",
+      "stations": [
+        "MNVP"
+      ]
+    },
+    {
+      "id": "single arm machine lateral raise",
+      "status": "pending",
+      "stations": [
+        "MNKC"
+      ]
+    },
+    {
+      "id": "single arm machine row",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "single arm overhead cable extension",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm overhead cable extension",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm overhead cable extension",
+      "attachment": "softhandle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm overhead cable extension",
+      "attachment": "singlerope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "single arm plate loaded chest press",
+      "status": "pending",
+      "stations": [
+        "MG05"
+      ]
+    },
+    {
+      "id": "single arm plate loaded incline chest press",
+      "status": "pending",
+      "stations": [
+        "MG15"
+      ]
+    },
+    {
+      "id": "single arm plate loaded pulldown",
+      "status": "pending",
+      "stations": [
+        "MG20"
+      ]
+    },
+    {
+      "id": "single arm plate loaded low row",
+      "status": "pending",
+      "stations": [
+        "MG25"
+      ]
+    },
+    {
+      "id": "single arm plate loaded row",
+      "status": "pending",
+      "stations": [
+        "MG30"
+      ]
+    },
+    {
+      "id": "single arm plate loaded shoulder press",
+      "status": "pending",
+      "stations": [
+        "MG35"
+      ]
+    },
+    {
+      "id": "single arm vertical traction machine",
+      "status": "pending",
+      "stations": [
+        "MNGC"
+      ]
+    },
+    {
+      "id": "single arm plate loaded decline chest press",
+      "status": "pending",
+      "stations": [
+        "MG10"
+      ]
+    },
+    {
+      "id": "single leg plate loaded lying leg curl",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "single leg plate loaded seated leg curl",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "single leg plate loaded standing calf raise",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "sledgehammer swings",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "selectorized squat",
+      "status": "pending",
+      "stations": [
+        "MK16EH"
+      ]
+    },
+    {
+      "id": "standing cable lift",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "standing cable lift",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "standing cable rope crunch",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "standing cable rope crunch",
+      "attachment": "rope",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "standing cable wood chop",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "standing cable wood chop",
+      "attachment": "handle",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "t bar row kelso shrug",
+      "status": "pending",
+      "stations": [
+        "PG12"
+      ]
+    },
+    {
+      "id": "t bar row kelso shrug",
+      "position": "close",
+      "status": "pending",
+      "stations": [
+        "PG12"
+      ]
+    },
+    {
+      "id": "t bar row kelso shrug",
+      "position": "wide",
+      "status": "pending",
+      "stations": [
+        "PG12"
+      ]
+    },
+    {
+      "id": "total abdominal machine",
+      "status": "pending",
+      "stations": [
+        "MNZP"
+      ]
+    },
+    {
+      "id": "v squat machine",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "vertical traction machine",
+      "status": "pending",
+      "stations": [
+        "MNGC"
+      ]
+    },
+    {
+      "id": "vertical traction machine",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "MNGC"
+      ]
+    },
+    {
+      "id": "vertical traction machine",
+      "position": "angled",
+      "status": "pending",
+      "stations": [
+        "MNGC"
+      ]
+    },
+    {
+      "id": "viking press",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "viking press",
+      "position": "neutral",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "viking press",
+      "position": "overhand",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "viking press",
+      "position": "angled",
+      "status": "pending",
+      "stations": []
+    },
+    {
+      "id": "plate loaded decline chest press",
+      "status": "pending",
+      "stations": [
+        "MG10"
+      ]
+    },
+    {
+      "id": "plate loaded decline chest press",
+      "position": "neutral",
+      "status": "pending",
+      "stations": [
+        "MG10"
+      ]
+    },
+    {
+      "id": "plate loaded decline chest press",
+      "position": "overhand",
+      "status": "pending",
+      "stations": [
+        "MG10"
+      ]
+    },
+    {
+      "id": "wide row machine kelso shrug",
+      "status": "pending",
+      "stations": [
+        "MN1P"
+      ]
+    },
+    {
+      "id": "wide row machine kelso shrug",
+      "position": "wideNeutral",
+      "status": "pending",
+      "stations": [
+        "MN1P"
+      ]
+    },
+    {
+      "id": "wide row machine kelso shrug",
+      "position": "wideOverhand",
+      "status": "pending",
+      "stations": [
+        "MN1P"
+      ]
+    },
+    {
+      "id": "wide grip pulldown behind the neck",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "wide grip pulldown behind the neck",
+      "attachment": "latbar",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    },
+    {
+      "id": "wide grip pulldown behind the neck",
+      "attachment": "ergowideover",
+      "status": "pending",
+      "stations": [
+        "MQ0B"
+      ]
+    }
+  ]
+}
