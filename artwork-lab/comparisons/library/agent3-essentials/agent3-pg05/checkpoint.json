@@ -1,0 +1,27 @@
+{
+  "family": "agent3-pg05",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "source": "library/agent3-pg05.mjs",
+  "sourceHash": "59962818a891d6024b1c7057a66d3f2896316d7186acf93bce41e68c292c5e0b",
+  "checked": true,
+  "ids": [
+    "45 degree back extension"
+  ],
+  "scope": "Selected exercises only",
+  "samplesPerId": 17,
+  "testedStates": 18,
+  "review": "Reviewed full pairs, travel, 48 px and Light, Dark and Glass phone proofs.",
+  "details": [
+    {
+      "id": "45 degree back extension",
+      "status": "inspected",
+      "note": null,
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-pg05/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-05.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-pg05/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-05-phones.png"
+    }
+  ],
+  "resume": "Completed. Recheck with agent3-check.mjs after restoring this package on the pinned lab."
+}

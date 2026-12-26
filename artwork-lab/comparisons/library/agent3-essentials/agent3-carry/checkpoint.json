@@ -1,0 +1,27 @@
+{
+  "family": "agent3-carry",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "source": "library/agent3-carry.mjs",
+  "sourceHash": "4c8ae4ea57bb4870b830565e2cc29bb92ef2455c9b23818f66be8ab0b15591c0",
+  "checked": true,
+  "ids": [
+    "farmer carry"
+  ],
+  "scope": "Selected exercises only",
+  "samplesPerId": 17,
+  "testedStates": 18,
+  "review": "Reviewed full pairs, travel, 48 px and Light, Dark and Glass phone proofs.",
+  "details": [
+    {
+      "id": "farmer carry",
+      "status": "inspected",
+      "note": null,
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-carry/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-07.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-carry/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-07-phones.png"
+    }
+  ],
+  "resume": "Completed. Recheck with agent3-check.mjs after restoring this package on the pinned lab."
+}

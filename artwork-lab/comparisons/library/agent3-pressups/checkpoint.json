@@ -1,0 +1,52 @@
+{
+  "family": "agent3-pressups",
+  "source": "library/agent3-pressups.mjs",
+  "sourceSha256": "a3e9fe1a5050478856bb26a12bdb6601e7d6e41cab3437fa6a4d86f30d8788a4",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "records": "index.json",
+  "assets": 39,
+  "checked": true,
+  "ids": [
+    "push up",
+    "wide push up",
+    "close grip push up",
+    "diamond push up",
+    "deficit push up",
+    "incline push up",
+    "incline push up close grip",
+    "incline push up medium",
+    "incline push up wide",
+    "incline push up reverse grip",
+    "decline push up",
+    "mountain climber",
+    "plank"
+  ],
+  "evidence": {
+    "movement": "Pinned js/domain/exercise-guide-data.js, docs/exercise-art/briefs.js and the assigned shipped image pairs. Deficit and diamond use the assigned titles and shipped setup because their guide steps are empty.",
+    "bench": "Technogym PG04 Adjustable Bench. See machine-types.html and artwork-lab/references/provenance.json. The long back pad and seat lie flat. Braced spine, twin supports, hinge, grip and feet are simplified from the product image. Footprint follows 1328 by 510 mm reference. Flat pad height of 420 mm is a drawing choice.",
+    "product": "https://www.technogym.com/en-US/product/adjustable-bench_PG04.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw4fc53483/product/PG04-NBV000/PG04_purestrength_adjustablebench_related_01_6.jpg",
+    "rail": "Incline grip guide rows specify a horizontal bar. All four keep an identical bar, frame, and view. No specific manufacturer is asserted for the fixed rail."
+  },
+  "tests": "support-tests.json",
+  "samplesPerId": 33,
+  "totalMotionChecks": 429,
+  "phone": "phone.json",
+  "testedStates": 234,
+  "proofs": [
+    "sheet.png",
+    "phones-01.png",
+    "phones-02.png",
+    "phones-03.png"
+  ],
+  "review": "Inspected full-size pairs, family contact sheet and all Light, Dark and Glass proof panels with 48 px thumbnails. Ready for Agent 1 review.",
+  "notes": [
+    "The lowered body partly obscures the far arm in some views. Grip direction and diamond finger placement need the larger view. The contour and support width carry more information at 48 px.",
+    "The unqualified Push-Up uses palm spacing outside the shoulders to match its shipped visual and distinguish Wide Push-Up. The legacy guide text also uses a wide 36-inch cue for the standard version.",
+    "Plank has identical endpoints as an isometric hold. Its shipped Setup panel originally used knees down.",
+    "The two old incline and incline medium paths coincide. Keep the two new records distinct when integrating.",
+    "Sampling checks joint lengths, hand and sole contacts, framing and clearance. It is not a full body-surface collision test. Phone tests use browser simulations."
+  ],
+  "resume": "Keep these IDs out of subsequent batches. To regenerate this family, set AGENT3_ASSIGNMENTS and run agent3-guard.mjs, build.mjs with --check then without, and agent3-phone.mjs for agent3-pressups. Repeat visual review after changes."
+}

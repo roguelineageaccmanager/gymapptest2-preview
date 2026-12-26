@@ -1,0 +1,462 @@
+{
+  "family": "agent3-hang",
+  "records": [
+    {
+      "id": "toes to bar",
+      "variant": "toes-to-bar",
+      "base": "exports/library/agent3-hang/toes-to-bar",
+      "view": {
+        "yaw": 157,
+        "elevation": -6
+      },
+      "framing": [
+        51.576508960584135,
+        -1150.4294002763738,
+        2665.750527854394
+      ],
+      "maxBend": 3.7369056861657186,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/toes-to-bar-start.webp",
+          "px": 480,
+          "sha256": "5eeed876137e798e19e6592b5b28e6c5ad4e82ae3a5e3eaae58d2ba0437b8b35",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/toes-to-bar-finish.webp",
+          "px": 480,
+          "sha256": "9e178bed88333de2d8f520d56a4039995c0b4d0d8e36c04f05be2d261193db70",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/toes-to-bar-thumb.webp",
+          "px": 160,
+          "sha256": "504cd51bbdd021364d8628bc4f6d1674b97f01a240564bb51b30b713bb5c445d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hanging pike",
+      "variant": "hanging-pike",
+      "base": "exports/library/agent3-hang/hanging-pike",
+      "view": {
+        "yaw": 158,
+        "elevation": -4
+      },
+      "framing": [
+        49.448070330900464,
+        -1233.5802360451614,
+        2788.930280278602
+      ],
+      "maxBend": 2.1862840787131566,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/hanging-pike-start.webp",
+          "px": 480,
+          "sha256": "afccf546ced9eee2db470fc9b891150f809aa16fbd7f45ad3e5d7c377706685f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/hanging-pike-finish.webp",
+          "px": 480,
+          "sha256": "c842fd77486eccf93a5a5547f194121536d62adedcffebf2f6b2a12615ba7fb3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/hanging-pike-thumb.webp",
+          "px": 160,
+          "sha256": "fa520794fa529b9e9bc3effab60507bdb52a58b06eadd5808a60f3b5cffa9bb2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hanging leg raise",
+      "variant": "hanging-leg-raise",
+      "base": "exports/library/agent3-hang/hanging-leg-raise",
+      "view": {
+        "yaw": 143,
+        "elevation": 3
+      },
+      "framing": [
+        79.43958305607032,
+        -1168.8514653914615,
+        2652.189464393691
+      ],
+      "maxBend": 2.2310834170048484,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/hanging-leg-raise-start.webp",
+          "px": 480,
+          "sha256": "5d0840dfa017d7c4fc30f25774b2cce5275db49484433b413c10ac0b9f2f4fd8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/hanging-leg-raise-finish.webp",
+          "px": 480,
+          "sha256": "3991d43b6628b24445317628189bf54d16cbc1ec4e7f122eae9db4a32d96378a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/hanging-leg-raise-thumb.webp",
+          "px": 160,
+          "sha256": "b27219f8485f89448c5ee8a60de33bca33f2b9db40b3492c1907278bad42b8c6",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "chin up",
+      "variant": "chin-up",
+      "base": "exports/library/agent3-hang/chin-up",
+      "view": {
+        "yaw": 158,
+        "elevation": -7
+      },
+      "framing": [
+        49.448070330900464,
+        -1224.4522482059133,
+        2852.8399241631073
+      ],
+      "maxBend": 15.000000000000043,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/chin-up-start.webp",
+          "px": 480,
+          "sha256": "128a15a60c878d88c81aecacb859c5ccc75e207d3ca4ab7d5b0a625a9cdaed0c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/chin-up-finish.webp",
+          "px": 480,
+          "sha256": "bbc3194e79e67e4d86bc2b971e65fc9945fbb498fd3b04e9f4d8bda4935332a2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/chin-up-thumb.webp",
+          "px": 160,
+          "sha256": "0205d32bf17bf5395a552f4702e8fe8883763e518fc5ad90d414b38686d5c9af",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "pull up",
+      "variant": "pull-up",
+      "base": "exports/library/agent3-hang/pull-up",
+      "view": {
+        "yaw": -18,
+        "elevation": -7
+      },
+      "framing": [
+        40.790243257493046,
+        -1273.9241766361831,
+        2953.084779520534
+      ],
+      "maxBend": 22.000000000000014,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/pull-up-start.webp",
+          "px": 480,
+          "sha256": "d8a296c2f584af680e564c39b17bcdf6e2d60d489e06e2d8dc3ef1a1dcba16c2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/pull-up-finish.webp",
+          "px": 480,
+          "sha256": "9ddc05919b677ce7157b78ba8326daa7e58beb3012ffa31ba11efd5bccbae3b6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/pull-up-thumb.webp",
+          "px": 160,
+          "sha256": "52a003d558e7a5a80ff68e155eaf75bdd96e75c0a2e29558a93902dfcf564659",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "wide grip pull up",
+      "variant": "wide-grip-pull-up",
+      "base": "exports/library/agent3-hang/wide-grip-pull-up",
+      "view": {
+        "yaw": -18,
+        "elevation": -7
+      },
+      "framing": [
+        40.790243257493046,
+        -1273.9241766361831,
+        2953.084779520534
+      ],
+      "maxBend": 20.273045609926655,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/wide-grip-pull-up-start.webp",
+          "px": 480,
+          "sha256": "e24b832f2064cf95164165b2859effed49db3387521a530df5bd37098cb0fddc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/wide-grip-pull-up-finish.webp",
+          "px": 480,
+          "sha256": "75ff8219e87d031d28b8f82032c5104e6a2c8b0c66d5b8d596c345e3e23d533e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/wide-grip-pull-up-thumb.webp",
+          "px": 160,
+          "sha256": "15a560a57f40cf94cd201c369b07c0d5b816815274c968e2681cb967ec0b2083",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "mixed grip chin",
+      "variant": "mixed-grip-chin",
+      "base": "exports/library/agent3-hang/mixed-grip-chin",
+      "view": {
+        "yaw": 158,
+        "elevation": -7
+      },
+      "framing": [
+        49.448070330900464,
+        -1248.2082395495615,
+        2904.3904253788237
+      ],
+      "maxBend": 22.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/mixed-grip-chin-start.webp",
+          "px": 480,
+          "sha256": "bbe4d2af1858f0f833085fe13200d55fb303e3585fc90776fd728d98daf3e138",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/mixed-grip-chin-finish.webp",
+          "px": 480,
+          "sha256": "8136f6e2bbfe2dff5221407c573dcd2237c611a7364a441da64f6d794dbc5de4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/mixed-grip-chin-thumb.webp",
+          "px": 160,
+          "sha256": "89317f4692ad914acbc47fb1b3ee50655cb5949f6a937e12a75292c9adf58827",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "scapular pull up",
+      "variant": "scapular-pull-up",
+      "base": "exports/library/agent3-hang/scapular-pull-up",
+      "view": {
+        "yaw": -15,
+        "elevation": -9
+      },
+      "framing": [
+        34.16411395353276,
+        -1128.323298953308,
+        2683.0291515894114
+      ],
+      "maxBend": 4.8236922461533025,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/scapular-pull-up-start.webp",
+          "px": 480,
+          "sha256": "cdd2e6ec8efac5b08e1a570634866d313fcb2a7d8cc067a7dd6b5502a1f3861d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/scapular-pull-up-finish.webp",
+          "px": 480,
+          "sha256": "9885951f3fd4b94fafc11fada3f5ace1796b6808f0e56d4a0f7a956b10a6d0d8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/scapular-pull-up-thumb.webp",
+          "px": 160,
+          "sha256": "33d3e344e65e8edd905359ab91263548f5a9149e317b5c7a694095b612607628",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dead hang",
+      "variant": "dead-hang",
+      "base": "exports/library/agent3-hang/dead-hang",
+      "view": {
+        "yaw": 159,
+        "elevation": -9
+      },
+      "framing": [
+        47.30456933997965,
+        -1129.6175546479672,
+        2700.4079655537544
+      ],
+      "maxBend": 0.03585710248673811,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/dead-hang-start.webp",
+          "px": 480,
+          "sha256": "d069006913bbf213ff65b3b5873495e11335ba6acae953866dc9d5cfbb0c06a7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/dead-hang-finish.webp",
+          "px": 480,
+          "sha256": "d069006913bbf213ff65b3b5873495e11335ba6acae953866dc9d5cfbb0c06a7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/dead-hang-thumb.webp",
+          "px": 160,
+          "sha256": "b0a575f8b0917ff02faf9f2dcc3ceb3c892c8e9f085c70debb3b893af3a8d426",
+          "border": 3
+        }
+      ],
+      "still": true
+    },
+    {
+      "id": "neutral grip pull up",
+      "variant": "neutral-grip-pull-up",
+      "base": "exports/library/agent3-hang/neutral-grip-pull-up",
+      "view": {
+        "yaw": 24,
+        "elevation": 21
+      },
+      "framing": [
+        -53.689236886005574,
+        -1037.692823204205,
+        3024.8614032188734
+      ],
+      "maxBend": 21.075997852547566,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/neutral-grip-pull-up-start.webp",
+          "px": 480,
+          "sha256": "b5b45246aa39ba4ca5b787b7d2170dd43e21f04cec33e0169048bbd4498780a9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/neutral-grip-pull-up-finish.webp",
+          "px": 480,
+          "sha256": "c624dac4d828fd45d0f57b058a520050e7c3dd998aa301bb33a95e17034f4a83",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/neutral-grip-pull-up-thumb.webp",
+          "px": 160,
+          "sha256": "bf052ba326566b68d563f353e7a7821813dea941363eaa1282c5f1a7cd68e4b4",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "gironda sternum chins",
+      "variant": "gironda-sternum-chins",
+      "base": "exports/library/agent3-hang/gironda-sternum-chins",
+      "view": {
+        "yaw": 19,
+        "elevation": -7
+      },
+      "framing": [
+        -42.974996388344664,
+        -1264.6095679582008,
+        2934.7369898096595
+      ],
+      "maxBend": 14.35492650305204,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/gironda-sternum-chins-start.webp",
+          "px": 480,
+          "sha256": "a969a5ac9eeb0ed11a54e59d7d045c4b30ace9ea634e0947f7ce37108abbd29f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/gironda-sternum-chins-finish.webp",
+          "px": 480,
+          "sha256": "24de2003140aa757a298e4c8f1d1060f63c2f4b5afed01637683f95df483db9d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/gironda-sternum-chins-thumb.webp",
+          "px": 160,
+          "sha256": "dc963f04910c7693c16f80097f33fa553c967c6f8669c697e917de1080bfe8eb",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "gorilla chin/crunch",
+      "variant": "gorilla-chin-crunch",
+      "base": "exports/library/agent3-hang/gorilla-chin-crunch",
+      "view": {
+        "yaw": 155,
+        "elevation": 8
+      },
+      "framing": [
+        55.78561054977234,
+        -1153.2431011012163,
+        2803.749500233654
+      ],
+      "maxBend": 14.524820312513702,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/gorilla-chin-crunch-start.webp",
+          "px": 480,
+          "sha256": "52295f9c611243082b659c56f8a3a1476db39ca19f6088ee46978c36d638af02",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/gorilla-chin-crunch-finish.webp",
+          "px": 480,
+          "sha256": "b3d8afabd0b1df96cea041a9384b32da7b7630d94b471887ad7fab19d9f8141d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/gorilla-chin-crunch-thumb.webp",
+          "px": 160,
+          "sha256": "a9744db5fee00562a8804dcd27d0de8f179e3221bc8897764c7dbc965184ffa6",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "side to side chins",
+      "variant": "side-to-side-chins",
+      "base": "exports/library/agent3-hang/side-to-side-chins",
+      "view": {
+        "yaw": -7,
+        "elevation": 7
+      },
+      "framing": [
+        16.086753329479507,
+        -1217.6043863997584,
+        2876.141859842814
+      ],
+      "maxBend": 22.000000000000064,
+      "files": [
+        {
+          "asset": "exports/library/agent3-hang/side-to-side-chins-start.webp",
+          "px": 480,
+          "sha256": "1f73a472b95fb3ce192bb7e3e387c05316e017123e16a2246868d691edce65a9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/side-to-side-chins-finish.webp",
+          "px": 480,
+          "sha256": "b926273f41d27ed300cab717b7021638fba75ccc9dd7ffa7b8449efc012470b5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-hang/side-to-side-chins-thumb.webp",
+          "px": 160,
+          "sha256": "8e5edfc1f2d44757100f15f57ea4d55c98365dad56f6af6978716ebbb30ecdba",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

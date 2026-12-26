@@ -1,0 +1,26 @@
+{
+  "family": "agent3-flexchair",
+  "source": "library/agent3-flexchair.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "chair leg extended stretch",
+    "chair lower back stretch",
+    "chair upper body stretch",
+    "spinal stretch",
+    "overhead triceps extension",
+    "standing towel triceps extension",
+    "y raise"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "phone": "phone.json",
+  "testedStates": 126,
+  "review": "Inspected the full pairs, 48 px thumbnails and mobile proof sheets. Candidate for Agent 1 review.",
+  "findings": "Standard chair support is explicit in the four chair guides. The overhead dumbbell and prone two-dumbbell Y setup follow the shipped art because their guide text is empty. The inclined Y support uses PG04 split pads, hinge, cross members and braced base. The helper is grey for clarity and the towel is stretched between both sets of grips. Its thickness is exaggerated for readability.",
+  "refs": [
+    "https://www.technogym.com/en-US/product/adjustable-bench_PG04.html"
+  ],
+  "resume": "Keep these IDs out of new batches. Run assignment guard, geometry check, family build, motion and phone proofs if edited. Review all new images."
+}

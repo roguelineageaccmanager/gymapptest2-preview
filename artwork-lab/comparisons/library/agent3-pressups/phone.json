@@ -1,0 +1,2823 @@
+{
+  "family": "agent3-pressups",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "browser": "159.0.8154.112",
+  "deviceScaleFactor": 2,
+  "height": 780,
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    430
+  ],
+  "themes": [
+    {
+      "name": "Light",
+      "preset": "ultra-white",
+      "capture": 320
+    },
+    {
+      "name": "Dark",
+      "preset": "graphite",
+      "capture": 375
+    },
+    {
+      "name": "Glass",
+      "preset": "ultra-white-glass",
+      "capture": 430
+    }
+  ],
+  "method": "Isolated local exercise guide. The proof strip below the unchanged pose pair uses the app list thumbnail cutout at 48 CSS pixels. One capture per theme per record.",
+  "records": [
+    {
+      "id": "push up",
+      "name": "Push-up",
+      "shipped": [
+        "assets/guide/figures/push-up-1.webp",
+        "assets/guide/figures/push-up-2.webp",
+        "assets/guide/figures/push-up-t.webp"
+      ],
+      "sha256": [
+        "f9975fe16d3afa1656fedd7167934b855bb5219cfd4e0044cc52684b190f58e8",
+        "d01ae405aeb0dd30f6d64004f1597ed547df9b358f800b65db0a0b88452ef276",
+        "ad149b94f8bbda4ccb567869b14fc60124f77598d39037c6bd889af1b1baaeba"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "wide push up",
+      "name": "Wide Push-up",
+      "shipped": [
+        "assets/guide/figures/wide-push-up-1.webp",
+        "assets/guide/figures/wide-push-up-2.webp",
+        "assets/guide/figures/wide-push-up-t.webp"
+      ],
+      "sha256": [
+        "6ffc65839a56df4641f965c8d61dbee2dd4ac83bf872e09ecb3a921b86b6e952",
+        "9f6123bc5959f426d4b21b5ef99739dc274f1350a325c906748986c69be23809",
+        "3b468d90aae8c25ed5a818cc18d4bd97c0fbcd83f778f4df8b887f41bb95a8b2"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "close grip push up",
+      "name": "Close-Grip Push-up",
+      "shipped": [
+        "assets/guide/figures/close-grip-push-up-1.webp",
+        "assets/guide/figures/close-grip-push-up-2.webp",
+        "assets/guide/figures/close-grip-push-up-t.webp"
+      ],
+      "sha256": [
+        "2d329cfc5b9b4d84841a7128d882a7c01c90eed830c0f52b498d8a5352fb77b4",
+        "f483ab3d16769062a37619157c255176740893d85397fadfce8a9f5213064343",
+        "adbd0a41ee040c20c24cd2e02dba3f9f510b1627d5040e158ea6823e7c2f2ff5"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "diamond push up",
+      "name": "Diamond Push-up",
+      "shipped": [
+        "assets/guide/figures/diamond-push-up-1.webp",
+        "assets/guide/figures/diamond-push-up-2.webp",
+        "assets/guide/figures/diamond-push-up-t.webp"
+      ],
+      "sha256": [
+        "ebbc957cdc7ffe2ef91ffd2b2304bb38f1927ed3e461f417986d1dd29c0cb965",
+        "7ce9fe551c964b8e89011c2fbc04e2f1feac1623f9711a86b9864fc939334db5",
+        "0fb83b7135d89edceed9b0241db410583243d955a801d540e749b05a24f3e7b0"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "deficit push up",
+      "name": "Deficit Push-up",
+      "shipped": [
+        "assets/guide/figures/deficit-push-up-1.webp",
+        "assets/guide/figures/deficit-push-up-2.webp",
+        "assets/guide/figures/deficit-push-up-t.webp"
+      ],
+      "sha256": [
+        "0f1a932505e058505916d6db5a3dbcd3bdaac34931a6ffa88c66f2666f97d7fd",
+        "fb8c1d671c5bba7910aed09a16a27237b92cf68ea37bbee46c50994e22532bf1",
+        "fbbcb636f9f2e48cabcb72748a8a5ebd85b671502a1deef965d201f62bd7ad67"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "incline push up",
+      "name": "Incline Push-up",
+      "shipped": [
+        "assets/guide/figures/incline-push-up-1.webp",
+        "assets/guide/figures/incline-push-up-2.webp",
+        "assets/guide/figures/incline-push-up-t.webp"
+      ],
+      "sha256": [
+        "025d2dd4418d6a126e4ffebbbf2319a221d0600cb98966168b36b6e6cb393f0a",
+        "0abdba5044e12ac8f236f98baf3fecae3159de3eb107e11fa9c6444828a28391",
+        "c4f67737f42b552192f7456b694cdb841bc0d4f6653c71b16c23924f415a1245"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "incline push up close grip",
+      "name": "Incline Push-Up Close-Grip",
+      "shipped": [
+        "assets/guide/figures/incline-push-up-close-grip-1.webp",
+        "assets/guide/figures/incline-push-up-close-grip-2.webp",
+        "assets/guide/figures/incline-push-up-close-grip-t.webp"
+      ],
+      "sha256": [
+        "e1d187d659dc3225e48e74f9dcd866fc9b7eb74e0933f9e910524af073397523",
+        "e3b7a1bb5981f9baeae3a144ee61522a57e6025b245d95b72f719088c333c88f",
+        "1f1451a3fda60e79c68634ad853fcc641405a0b26faf9cd72c23321914304064"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "incline push up medium",
+      "name": "Incline Push-Up Medium",
+      "shipped": [
+        "assets/guide/figures/incline-push-up-1.webp",
+        "assets/guide/figures/incline-push-up-2.webp",
+        "assets/guide/figures/incline-push-up-t.webp"
+      ],
+      "sha256": [
+        "6617329671c92de988538a2a145163d01ddf14986f690a31fe07bc8af0ae7cbb",
+        "7d011722bde94e5805a734fc12c15137d688a17a4ba1520363750e3a4ae5aa3c",
+        "ad85c85ce2e0fdb3798fd6ab55d9dcc4d8bc77ec79f0cba892bfc887f266bb1c"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "incline push up wide",
+      "name": "Incline Push-Up Wide",
+      "shipped": [
+        "assets/guide/figures/incline-push-up-wide-1.webp",
+        "assets/guide/figures/incline-push-up-wide-2.webp",
+        "assets/guide/figures/incline-push-up-wide-t.webp"
+      ],
+      "sha256": [
+        "eb25ba38de641ef25508bd4676545f426104be67ed9c2bac141e20268db2edaf",
+        "4904a31c748c5fa98dfbed6e81f5c54a7ca69959008cf8453feff9fa43212f1b",
+        "dc1c28b95a77226db243f4dacada338ce5e899c1047c8af05f27e48ee9858968"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "incline push up reverse grip",
+      "name": "Incline Push-Up Reverse Grip",
+      "shipped": [
+        "assets/guide/figures/incline-push-up-reverse-grip-1.webp",
+        "assets/guide/figures/incline-push-up-reverse-grip-2.webp",
+        "assets/guide/figures/incline-push-up-reverse-grip-t.webp"
+      ],
+      "sha256": [
+        "83b580789e6aa5e6dbfaacc2ffbb6f089da098add18ac964668ca3bdfee12e53",
+        "dd45ad9820810634bbdc2a128705054d5cb4662e04646745e661da23effd571a",
+        "9181d47445bd140b333ec9148bddd22cde14401f8c95fd7889ef2cb40a427280"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "decline push up",
+      "name": "Decline Push-up",
+      "shipped": [
+        "assets/guide/figures/decline-push-up-1.webp",
+        "assets/guide/figures/decline-push-up-2.webp",
+        "assets/guide/figures/decline-push-up-t.webp"
+      ],
+      "sha256": [
+        "469b73b8942e848850fa714d49a774a36d78a8d4ca5c2e5438aa449164a68299",
+        "493ad96a7d691501929c517c52e60fe0484dfb37f2b9d16b7bef2985b5cd69db",
+        "620a898e4f67e0a385c3441ac60b034d65a82ee8247312f51d947694bde8931b"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "mountain climber",
+      "name": "Mountain Climber",
+      "shipped": [
+        "assets/guide/figures/mountain-climber-1.webp",
+        "assets/guide/figures/mountain-climber-2.webp",
+        "assets/guide/figures/mountain-climber-t.webp"
+      ],
+      "sha256": [
+        "865127b194357c072be665bb8a1efb229215d99213a327211cfa12b0b41bb6f9",
+        "a52d31b895587bd1f67cb01c902005f5914cca41924e39c26efb7e9cccaa8f28",
+        "003e759989944cbd52c7de5d5f6080c50789c6d81bac10e38ff3fe24e34aa90c"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "shipped": [
+        "assets/guide/figures/plank-setup.webp",
+        "assets/guide/figures/plank-1.webp",
+        "assets/guide/figures/plank-t.webp"
+      ],
+      "sha256": [
+        "d6598cc8ea112c2cc3d12e7d3a1202de4a6f000dfcc0a6623de5e67dfa6f6ea7",
+        "d6598cc8ea112c2cc3d12e7d3a1202de4a6f000dfcc0a6623de5e67dfa6f6ea7",
+        "b9d5be921f34d7794caa41aea78bc6d455008bb986b9e5e601c6380448fe616d"
+      ],
+      "states": [
+        {
+          "width": 320,
+          "theme": "Light",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Light",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Light",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Light",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Light",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Light",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Dark",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Dark",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Dark",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Dark",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Dark",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Dark",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "theme": "Glass",
+          "pose": [
+            128.203125,
+            128.203125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 360,
+          "theme": "Glass",
+          "pose": [
+            146.609375,
+            146.609375
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 375,
+          "theme": "Glass",
+          "pose": [
+            153.5,
+            153.5
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "theme": "Glass",
+          "pose": [
+            160.40625,
+            160.40625
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 412,
+          "theme": "Glass",
+          "pose": [
+            170.53125,
+            170.53125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        },
+        {
+          "width": 430,
+          "theme": "Glass",
+          "pose": [
+            178.8125,
+            178.8125
+          ],
+          "thumb": 48,
+          "contained": true,
+          "overflow": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "sheets": [
+    "phones-01.png",
+    "phones-02.png",
+    "phones-03.png"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "family": "agent3-sidehold",
+  "source": "library/agent3-sidehold.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "side plank"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "phone": "phone.json",
+  "testedStates": 18,
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "review": "Inspected both poses at 480 px, five motion views, 48 px thumbnails and tinted phone proof sheets. Checked against the supplied Side Plank pair.",
+  "findings": "The source shows the hand on the hip and the body moving from a lowered hip to a straight side brace. Both shoes stack at the same location across the lift. The supported palm and forearm stay on the mat and the top hand remains at the hip through all 17 samples. The oblique view leaves a visible gap between the lifted hip and the mat, including in the phone comparisons.",
+  "refs": [
+    "assets/guide/figures/side-plank-setup.webp",
+    "assets/guide/figures/side-plank-1.webp"
+  ],
+  "resume": "Keep these IDs out of new batches. Run the assignment guard, geometry check, family build, motion and phone scripts in order after changes. Reinspect all images."
+}

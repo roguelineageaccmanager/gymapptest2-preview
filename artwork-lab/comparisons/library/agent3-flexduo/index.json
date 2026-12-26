@@ -1,0 +1,286 @@
+{
+  "family": "agent3-flexduo",
+  "records": [
+    {
+      "id": "adductor/groin",
+      "variant": "adductor-groin",
+      "base": "exports/library/agent3-flexduo/adductor-groin",
+      "view": {
+        "yaw": 23,
+        "elevation": 27
+      },
+      "framing": [
+        -32.43068366460966,
+        -410.99601763077726,
+        1982.0799665140428
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexduo/adductor-groin-start.webp",
+          "px": 480,
+          "sha256": "db27f7bb0a05a6797ef59cd183c56177a94efb98ec87ff84bf95f3a0748d96a1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/adductor-groin-finish.webp",
+          "px": 480,
+          "sha256": "477f997f54ecb8a75f064f60ce831cb7e06c481347db756434534b8bce68ae78",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/adductor-groin-thumb.webp",
+          "px": 160,
+          "sha256": "b6484ffe7d30a0cf7fe2f25794385fafdc9dec9307764ad7c9f037c96dd28372",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "behind head chest stretch",
+      "variant": "behind-head-chest-stretch",
+      "base": "exports/library/agent3-flexduo/behind-head-chest-stretch",
+      "view": {
+        "yaw": 121,
+        "elevation": 15
+      },
+      "framing": [
+        -114.86041829408316,
+        -590.8635645312005,
+        2610.0729341738424
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexduo/behind-head-chest-stretch-start.webp",
+          "px": 480,
+          "sha256": "2156e7bda34bfddf3b3b63dead9d7fe98a9fe784057512a327d4137a26d18580",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/behind-head-chest-stretch-finish.webp",
+          "px": 480,
+          "sha256": "cb590fbcf53fdae9acc48265e5eaf0ee12338190b7e16e6892b8f559f23a2a1b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/behind-head-chest-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "2da2766937053f9b56d42a2e48ad192c8c4f94ed34d2bc1be0121111a8403e38",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "overhead lat",
+      "variant": "overhead-lat",
+      "base": "exports/library/agent3-flexduo/overhead-lat",
+      "view": {
+        "yaw": 128,
+        "elevation": 15
+      },
+      "framing": [
+        -105.59344098330075,
+        -596.823139329373,
+        2529.8005347283065
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexduo/overhead-lat-start.webp",
+          "px": 480,
+          "sha256": "d7b7e149fa40ede36605775c1284986f45125f5673acc800fbc3f432efb7152b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/overhead-lat-finish.webp",
+          "px": 480,
+          "sha256": "d2db9d19ec2bda56d162b2b2f90a2a6402917e7a4fbfbf951d9cdfaf34e0de02",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/overhead-lat-thumb.webp",
+          "px": 160,
+          "sha256": "16cd5dbea0bdd7a948fe92cdc510862e64f2a1b9c3b89ec65ffdbdffaf379f6b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "overhead triceps",
+      "variant": "overhead-triceps",
+      "base": "exports/library/agent3-flexduo/overhead-triceps",
+      "view": {
+        "yaw": 86,
+        "elevation": 12
+      },
+      "framing": [
+        -133.67358273481648,
+        -644.9642407166663,
+        2595.8262789790638
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexduo/overhead-triceps-start.webp",
+          "px": 480,
+          "sha256": "a8bb683b7a5d92ed1b0d82cf60e665a0b9a1891b52d2d6ffebe79c0e0cd6d7c1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/overhead-triceps-finish.webp",
+          "px": 480,
+          "sha256": "91d1aa7401413c25c853cd3c73c6ec9a4af866e8269316267795e63d0c2fae32",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/overhead-triceps-thumb.webp",
+          "px": 160,
+          "sha256": "cf9868f8992f67deab5f1140332047c1121b35fc7f5f463348a5c5ce17792b30",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated biceps",
+      "variant": "seated-biceps",
+      "base": "exports/library/agent3-flexduo/seated-biceps",
+      "view": {
+        "yaw": 119,
+        "elevation": 15
+      },
+      "framing": [
+        -117.1990407566791,
+        -487.50521992050693,
+        2625.899088418477
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexduo/seated-biceps-start.webp",
+          "px": 480,
+          "sha256": "9b03b759ed35319b2623ebb0626b8cfdc7e3cd99688ed76be74c076112023ba9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/seated-biceps-finish.webp",
+          "px": 480,
+          "sha256": "9d527d31663e53525a307d549275e934205fec7e15f1639f291231d6f5bdf2be",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/seated-biceps-thumb.webp",
+          "px": 160,
+          "sha256": "cc1b3d73f359a6e495120c3defaacd0a64216591d4b6c8289986e1d8626c5546",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated front deltoid",
+      "variant": "seated-front-deltoid",
+      "base": "exports/library/agent3-flexduo/seated-front-deltoid",
+      "view": {
+        "yaw": 141,
+        "elevation": 16
+      },
+      "framing": [
+        -84.32893240067824,
+        -382.1445342178656,
+        2290.6466868879047
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexduo/seated-front-deltoid-start.webp",
+          "px": 480,
+          "sha256": "243125ab7fe9f8f7f9eade480abc6dd4151220d693b69c62083e766ab6b2e9a7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/seated-front-deltoid-finish.webp",
+          "px": 480,
+          "sha256": "5207191d2871febda3613bac0e455a3cf3fa1cf56268fa5935b0caca0a6d4b09",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/seated-front-deltoid-thumb.webp",
+          "px": 160,
+          "sha256": "1f32f9b8c2e5cc86ec768cc1c756f50de703230c3cf383a034b915073ba6df57",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated glute",
+      "variant": "seated-glute",
+      "base": "exports/library/agent3-flexduo/seated-glute",
+      "view": {
+        "yaw": 131,
+        "elevation": 12
+      },
+      "framing": [
+        -72.98677974773688,
+        -784.9684952045188,
+        1858.1457744201016
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexduo/seated-glute-start.webp",
+          "px": 480,
+          "sha256": "3ea21fcf1d85572d5ac01fd7cf9b059230f25b88eb1034a66e0437318bb8f7ef",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/seated-glute-finish.webp",
+          "px": 480,
+          "sha256": "a48de3e6f5d27ddecafa051a90bfe54ac97cb043cf95f3bfb9e753109f0467a0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/seated-glute-thumb.webp",
+          "px": 160,
+          "sha256": "d77bf50248a20fe3cf88558cd768329876e5dd77cb4700aff965a4fbeb90d7ba",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated hamstring",
+      "variant": "seated-hamstring",
+      "base": "exports/library/agent3-flexduo/seated-hamstring",
+      "view": {
+        "yaw": 118,
+        "elevation": 16
+      },
+      "framing": [
+        -118.31497744309615,
+        -509.9119674462342,
+        2632.613498552728
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexduo/seated-hamstring-start.webp",
+          "px": 480,
+          "sha256": "eaafd5b8a4292e4bdaf9cf96855292c2727099075c7b6d08787bdd0a02fdb96d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/seated-hamstring-finish.webp",
+          "px": 480,
+          "sha256": "ff7b92c72758c55692f18e4dc31cccb8a6a02b3af399135966248f460ddcf531",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexduo/seated-hamstring-thumb.webp",
+          "px": 160,
+          "sha256": "cec253e74c264b7d3a449f41f55f972d7a32d77641eab0f6c5181855ca5277b2",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

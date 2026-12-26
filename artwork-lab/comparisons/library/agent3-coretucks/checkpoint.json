@@ -1,0 +1,26 @@
+{
+  "family": "agent3-coretucks",
+  "source": "library/agent3-coretucks.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "jackknife sit up",
+    "v up",
+    "cocoons",
+    "toe touchers",
+    "tuck crunch",
+    "hollow body hold",
+    "seated leg pull in",
+    "russian twist",
+    "l sit"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "phone": "phone.json",
+  "testedStates": 162,
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "review": "Inspected both poses at 480 px, 48 px thumbnails and tinted phone proof sheets. Candidate for Agent 1 review.",
+  "findings": "L-Sit uses the parallettes shown in the supplied pair. The Hollow Body Hold setup shows the preparatory tuck. Seated Leg Pull-In uses the reclined body and grounded palms from the written exercise. Jackknife and Toe Touchers use the specified arm trajectories. The fingers and some far limbs merge in projection at 48 px.",
+  "refs": [],
+  "resume": "Keep these IDs out of new batches. Run the assignment guard, geometry check, family build, motion and phone scripts in order after changes. Reinspect all images."
+}

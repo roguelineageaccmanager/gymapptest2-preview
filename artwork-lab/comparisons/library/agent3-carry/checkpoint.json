@@ -1,0 +1,27 @@
+{
+  "family": "agent3-carry",
+  "source": "library/agent3-carry.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "farmer carry",
+    "single arm farmer carry",
+    "suitcase carry",
+    "frame carry",
+    "yoke walk",
+    "frame deadlift",
+    "axle deadlift",
+    "car deadlift",
+    "crucifix",
+    "wrist roller"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "phone": "phone.json",
+  "testedStates": 180,
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "review": "Inspected both poses at 480 px, five motion views, 48 px thumbnails and tinted phone proof sheets. Candidate for Agent 1 review.",
+  "findings": "The assigned images establish independent short bars, the frame, one kettlebell, a yoke and hammers. The axle uses a mixed grip. The car event uses a simplified pivoting loaded cradle, with the far grip hidden in projection. The wrist roller keeps its axis fixed and winds the line. The vehicle reads best at full size.",
+  "refs": [],
+  "resume": "Keep these IDs out of new batches. Run the assignment guard, geometry check, family build, motion and phone scripts in order after changes. Reinspect all images."
+}

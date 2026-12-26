@@ -1,0 +1,330 @@
+{
+  "family": "agent3-coretucks",
+  "records": [
+    {
+      "id": "jackknife sit up",
+      "variant": "jackknife-sit-up",
+      "base": "exports/library/agent3-coretucks/jackknife-sit-up",
+      "view": {
+        "yaw": 112,
+        "elevation": 17
+      },
+      "framing": [
+        -97.3543047295127,
+        -381.0488227607729,
+        2633.5360948320313
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coretucks/jackknife-sit-up-start.webp",
+          "px": 480,
+          "sha256": "b67cd1bf918054e0f5483b1bb45f507e0e0eebc19404c14d4d0c6630ec2e835a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/jackknife-sit-up-finish.webp",
+          "px": 480,
+          "sha256": "6edc856d276912b5e4861639411a0899b2d1fd710cf9512a2614e005197dee3c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/jackknife-sit-up-thumb.webp",
+          "px": 160,
+          "sha256": "42beef70d35de466aa4df7d19db76b30ba8cf6a2e72cb28b75686d6be4a7dc33",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "v up",
+      "variant": "v-up",
+      "base": "exports/library/agent3-coretucks/v-up",
+      "view": {
+        "yaw": -113,
+        "elevation": 22
+      },
+      "framing": [
+        96.65300961250625,
+        -349.02279660573686,
+        2628.965671706287
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coretucks/v-up-start.webp",
+          "px": 480,
+          "sha256": "d0d7488930feb3e66c464d7a777983318b7bdb7a169974745fd37c1a7ec70a6e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/v-up-finish.webp",
+          "px": 480,
+          "sha256": "5ba8745f78c482c2a3c90c4a76cae367c4209ddc7434b0bb93c2d444fc8e2102",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/v-up-thumb.webp",
+          "px": 160,
+          "sha256": "1f3a0c0321394177f6f0a1179a59043adad7f00713a56df4140455495c11bb8c",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "cocoons",
+      "variant": "cocoons",
+      "base": "exports/library/agent3-coretucks/cocoons",
+      "view": {
+        "yaw": 68,
+        "elevation": 16
+      },
+      "framing": [
+        -97.3543047295127,
+        -218.38679604442962,
+        2633.5360948320313
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coretucks/cocoons-start.webp",
+          "px": 480,
+          "sha256": "ab98e04c55922fda52646fb80c8fce7746ba51a7b60a1c8f3c92a5552ed84458",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/cocoons-finish.webp",
+          "px": 480,
+          "sha256": "0153523178ed6b0c5d13c99d727be60692e35e47e20847be87218c7f5ee431c1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/cocoons-thumb.webp",
+          "px": 160,
+          "sha256": "8962f0a2f94ac5bcb9e3f1f161ee7744dd99e6972bec26b46ed185081405427f",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "toe touchers",
+      "variant": "toe-touchers",
+      "base": "exports/library/agent3-coretucks/toe-touchers",
+      "view": {
+        "yaw": 70,
+        "elevation": 17
+      },
+      "framing": [
+        -157.39851398163967,
+        -425.5211461699616,
+        1886.1990499793005
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coretucks/toe-touchers-start.webp",
+          "px": 480,
+          "sha256": "7019081b01ead5bf771b064135a32eed01648f8cbdbe61cb8aafacc5e9a8f727",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/toe-touchers-finish.webp",
+          "px": 480,
+          "sha256": "5c2538225e31270cc12e64e98b35f71d79948bdbd8d2cdf11aab3ef6ce793c3e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/toe-touchers-thumb.webp",
+          "px": 160,
+          "sha256": "c1cb7a739c75046ec876553b56a400b2f6af9514978c5901267f153d9c016cb6",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "tuck crunch",
+      "variant": "tuck-crunch",
+      "base": "exports/library/agent3-coretucks/tuck-crunch",
+      "view": {
+        "yaw": 119,
+        "elevation": 20
+      },
+      "framing": [
+        -146.49880094584876,
+        -224.39118614771786,
+        1889.9843301168944
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coretucks/tuck-crunch-start.webp",
+          "px": 480,
+          "sha256": "35a0e94df75a21eee967180c6580c743e6d0e8f8d68e5a2526f58496dc3bc64d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/tuck-crunch-finish.webp",
+          "px": 480,
+          "sha256": "47c2f945f0366e15c8620ddcaed2fa2406736531469632ec8a5fca68f54defe0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/tuck-crunch-thumb.webp",
+          "px": 160,
+          "sha256": "f26e6901045819fe0b9d265f16f8dcd73e270234179beccbbc8910a51a071d16",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "hollow body hold",
+      "variant": "hollow-body-hold",
+      "base": "exports/library/agent3-coretucks/hollow-body-hold",
+      "view": {
+        "yaw": 111,
+        "elevation": 14
+      },
+      "framing": [
+        -98.02594478220624,
+        -287.6808357298148,
+        2637.3043173516535
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coretucks/hollow-body-hold-start.webp",
+          "px": 480,
+          "sha256": "4801db9864c0fe48caeee906a139487532e4792bf38bc36c601ca0553cfd16ea",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/hollow-body-hold-finish.webp",
+          "px": 480,
+          "sha256": "a6d8a6ec054ba55518d34aa0b24c648fa5f7f4db6714e901b58000f351a9ce56",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/hollow-body-hold-thumb.webp",
+          "px": 160,
+          "sha256": "9a2fafd658eec443b1d4863955779d4fd2f9374b48d6411951eb566d1c700a94",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "seated leg pull in",
+      "variant": "seated-leg-pull-in",
+      "base": "exports/library/agent3-coretucks/seated-leg-pull-in",
+      "view": {
+        "yaw": -113,
+        "elevation": 16
+      },
+      "framing": [
+        -41.42271840535989,
+        -236.58782549642257,
+        2330.539340656637
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coretucks/seated-leg-pull-in-start.webp",
+          "px": 480,
+          "sha256": "2b392c0158af9b9f1df904e6425f87da9c9d49e48006ede1de3c19c9dcf1c0d6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/seated-leg-pull-in-finish.webp",
+          "px": 480,
+          "sha256": "b88d6d512c3bab1082640262d4dcee3b9cd026a273560d09fc13a13506ae89bb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/seated-leg-pull-in-thumb.webp",
+          "px": 160,
+          "sha256": "297d91866297c6e545a9baf554bf7e7b998b614ec019a7bbdfa72b8454efaaad",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "russian twist",
+      "variant": "russian-twist",
+      "base": "exports/library/agent3-coretucks/russian-twist",
+      "view": {
+        "yaw": 153,
+        "elevation": 29
+      },
+      "framing": [
+        -43.810083224866275,
+        -259.9156938212285,
+        1586.9462075150375
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coretucks/russian-twist-start.webp",
+          "px": 480,
+          "sha256": "a9e2cbb963fc55aafdf27ec112968ded9713a2b998e94d59ea025bb3d641e6d0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/russian-twist-finish.webp",
+          "px": 480,
+          "sha256": "929c2edcfc2c2ca1fae0f96836b5fd262ae93fe2f57f73f7a4350fb31eb5526b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/russian-twist-thumb.webp",
+          "px": 160,
+          "sha256": "abed363c61144dfe4c13f25741a3f49809b6f34c4e1c796807eb17ddd8667bf3",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "l sit",
+      "variant": "l-sit",
+      "base": "exports/library/agent3-coretucks/l-sit",
+      "view": {
+        "yaw": 126,
+        "elevation": 15
+      },
+      "framing": [
+        255.45630777193742,
+        -624.6581886378683,
+        1584.5249806362372
+      ],
+      "maxBend": 16.12661569983387,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coretucks/l-sit-start.webp",
+          "px": 480,
+          "sha256": "dc613186186ed2dc07db785bd5edad62f05250a18715e06259543abfb30362b7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/l-sit-finish.webp",
+          "px": 480,
+          "sha256": "210963cd9fd38963d55e81a78aaa3b735367cbe3552bba21c05e916d47423308",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coretucks/l-sit-thumb.webp",
+          "px": 160,
+          "sha256": "66bd9e37c541937087d2f474bee9204df2278832b24f2bc32199538301848ef3",
+          "border": 3
+        }
+      ],
+      "still": false
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,29 @@
+{
+  "family": "agent3-power",
+  "source": "library/agent3-power.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "weighted plank",
+    "weighted push up",
+    "single arm push up",
+    "plyo push up",
+    "drop push",
+    "clock push up",
+    "pushups (close and wide hand positions)",
+    "body tricep press",
+    "body up",
+    "butt ups"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "phone": "phone.json",
+  "testedStates": 180,
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "review": "Inspected both poses at 480 px, five motion views, 48 px thumbnails and tinted phone proof sheets. Candidate for Agent 1 review.",
+  "findings": "Weighted Plank is a static hold, using the plate in the supplied setup. Clock Push-Up pivots around the feet. Drop Push uses two fixed blocks and a clear inside landing. Body Tricep Press uses the indexed PG10 upright with a chest-high fixed rail.",
+  "refs": [
+    "https://www.technogym.com/en-IE/product/olympic-half-rack_PG10.html"
+  ],
+  "resume": "Keep these IDs out of new batches. Run the assignment guard, geometry check, family build, motion and phone scripts in order after changes. Reinspect all images."
+}

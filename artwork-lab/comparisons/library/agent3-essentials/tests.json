@@ -1,0 +1,213 @@
+{
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "node": "v24.22.1",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "reference": {
+    "node": "v24.22.1",
+    "framing": [
+      13.12932535429502,
+      13.630745386463218,
+      2642.267762755482
+    ],
+    "original": "a08577be8de6bf7ee4499a51a9c67f6672ed37f09b8afcb2422066713a390934",
+    "reproduction": "a08577be8de6bf7ee4499a51a9c67f6672ed37f09b8afcb2422066713a390934",
+    "sheet": "f1b4b06598ae1b72ede1646a0aa523a77ee84c74209e98d3d1cbc5772550dad7",
+    "rgb": "f1b4b06598ae1b72ede1646a0aa523a77ee84c74209e98d3d1cbc5772550dad7",
+    "unequalChannels": 0,
+    "maxError": 0,
+    "region": "320 x 460 at 15,60 in contact.png aligned with 0,20 on composited reproduction. Excludes type and overlapping neighbour."
+  },
+  "totals": {
+    "assigned": 393,
+    "excluded": 1,
+    "active": 392,
+    "activeSetups": 393,
+    "reviewed": 38,
+    "withheld": 354,
+    "reserve": 41,
+    "parked": 313,
+    "flags": 16,
+    "files": 114,
+    "keys": 38,
+    "states": 684,
+    "sampledPoses": 646
+  },
+  "families": [
+    {
+      "family": "agent3-bands",
+      "ids": 2,
+      "files": 6,
+      "states": 36,
+      "sampledPoses": 34
+    },
+    {
+      "family": "agent3-bench",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-carry",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-conditioning",
+      "ids": 2,
+      "files": 6,
+      "states": 36,
+      "sampledPoses": 34
+    },
+    {
+      "family": "agent3-coreabs",
+      "ids": 2,
+      "files": 6,
+      "states": 36,
+      "sampledPoses": 34
+    },
+    {
+      "family": "agent3-coretucks",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-dips",
+      "ids": 2,
+      "files": 6,
+      "states": 36,
+      "sampledPoses": 34
+    },
+    {
+      "family": "agent3-flexchair",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-flexstance",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-goblet",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-hang",
+      "ids": 4,
+      "files": 12,
+      "states": 72,
+      "sampledPoses": 68
+    },
+    {
+      "family": "agent3-hinge",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-jump-run",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-jump-step",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-pg05",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-pilot",
+      "ids": 3,
+      "files": 9,
+      "states": 54,
+      "sampledPoses": 51
+    },
+    {
+      "family": "agent3-pressups",
+      "ids": 4,
+      "files": 12,
+      "states": 72,
+      "sampledPoses": 68
+    },
+    {
+      "family": "agent3-rack",
+      "ids": 2,
+      "files": 6,
+      "states": 36,
+      "sampledPoses": 34
+    },
+    {
+      "family": "agent3-roller",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-sidehold",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    },
+    {
+      "family": "agent3-straps",
+      "ids": 2,
+      "files": 6,
+      "states": 36,
+      "sampledPoses": 34
+    },
+    {
+      "family": "agent3-supine",
+      "ids": 2,
+      "files": 6,
+      "states": 36,
+      "sampledPoses": 34
+    },
+    {
+      "family": "agent3-thrust",
+      "ids": 1,
+      "files": 3,
+      "states": 18,
+      "sampledPoses": 17
+    }
+  ],
+  "mismatches": [],
+  "preflight": {
+    "scope": "All local exports including prior drafts. Only the selected IDs are distributed.",
+    "uniqueKeys": 300,
+    "uniquePaths": 900
+  },
+  "passed": [
+    "Assignment digest, ownership, setup keys and shipped path match",
+    "Negative tests reject excluded, foreign and wrong attachment records and duplicate keys and paths",
+    "Recomputed paired camera fit",
+    "17 samples per record and common motion framing",
+    "Six widths in each of Light, Dark and Glass with a 48 px preview",
+    "VP8L lossless format, dimensions, transparency, opaque pixels, antialias pixels and clear borders",
+    "SHA-256 agreement with renderer, phone report and actual bytes"
+  ]
+}
