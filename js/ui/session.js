@@ -3,7 +3,7 @@ import { plannedOn } from '../domain/workout-launch.js';
 import { warmupProfile, preferredWarmup } from '../domain/auto-warmup.js';
 import { baseLift, comparableRows, recordedSetup, setupKey, timerElapsed } from '../domain/set-setup.js';
 import { chooseOption } from "./choice.js";
-import { attachmentLabel, gripLabel, positionTitle, attachmentArms, needsAttachment, setupAttachments, setupPositions, needsSetup, attachmentFor, gripFor, setupExerciseId } from '../domain/attachments.js';
+import { attachmentLabel, gripLabel, positionTitle, attachmentArms, setupAttachments, loggingPositions, needsSetup, attachmentFor, gripFor, setupExerciseId } from '../domain/attachments.js';
 import { exerciseFamily } from '../domain/exercise-families.js';
 import { measurement, isSecondsTarget, isTimedCardioExercise, defaultTarget, withUnit } from '../domain/measurement.js';
 import { exerciseDisplayName, exerciseId, isTBarRow, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
@@ -17,7 +17,7 @@ import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core
 import { animateAddedRows, playMotion, pushLayer } from '../core/router.js';
 import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan, saveSettings, currentStrengthStats } from '../state.js';
 import { plateFields, readPlateFields } from './plate-picker.js';
-import { sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang, deloadWorkout, progressionHint } from '../domain/plan.js';
+import { sanitizeExercise, sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang, deloadWorkout, progressionHint } from '../domain/plan.js';
 import { trainingIncrease } from '../domain/settings.js';
 import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, workingSetProgress, sessionKey, newSessionId } from '../domain/logs.js';
 import { restState, muscleGroup } from '../domain/rest-timer.js';
@@ -224,6 +224,10 @@ export function openSession(day, date = ymd(), { key = null, fresh = false, auto
     const target = resume?.targets?.[e.name] ?? (legacyDraft ? (isSecondsTarget(e.target) ? withUnit('8–12','reps') : e.target) : measurement(e) === 'seconds' ? (isSecondsTarget(e.target) ? e.target : defaultTarget(e.name)) : e.target);
     const exercise = {...e,unilateral:resume?.sideModes?.[e.name] ?? usesSideRows(e),target,
       ...(Object.hasOwn(resume?.attachments || {}, e.name) ? {attachment:attachmentFor(e.name,resume.attachments[e.name])} : {})};
+    // A new session started from a legacy plan can use the same visible foot
+    // default as Quick Add. Existing sets and running drafts keep their setup.
+    if (!resume && !exercise.grip && loggingPositions(exercise.name,exercise.attachment,exercise.unilateral).includes('feetStandard'))
+      exercise.grip = 'feetStandard';
     return resume?.ex?.[e.name] ? exercise : withLoggingSides(exercise);
   });
   const started = !!(activeHere && activeHere.key === sessionRef);
@@ -521,7 +525,7 @@ function setupChoices(e) {
   const versions = movement ? movementVersions(movement).filter(v => sameVersion(v, e) || (canAddExercise(v) && !s.exercises.some(x => x !== e && sameVersion(v, x)))) : [];
   const pair = exerciseFamily(e.name);
   const family = pair && new Set(pair.variants.map(v => !!v.unilateral)).size > 1 ? pair : null;
-  return { movement, versions, family, attachments: setupAttachments(e.name,e.unilateral), grips: setupPositions(e.name,e.attachment,e.unilateral) };
+  return { movement, versions, family, attachments: setupAttachments(e.name,e.unilateral), grips: loggingPositions(e.name,e.attachment,e.unilateral) };
 }
 const canChangeSetup = e => { const c = setupChoices(e); return c.versions.length > 1 || !!c.family || c.attachments.length > 0 || c.grips.length > 0; };
 
@@ -628,8 +632,17 @@ function renderSession(resume) {
   const colors = new Map(currentStrengthStats().exercises.filter(lift => lift.rank?.color)
     .map(lift => [rankSetupKey(lift), lift.rank.color]));
   for (const card of cards()) {
-    const color = colors.get(rankSetupKey(s.exercises[+card.dataset.index]));
+    const exercise = s.exercises[+card.dataset.index];
+    const color = colors.get(rankSetupKey(exercise));
     if (color) card.style.setProperty('--set-rank',color);
+    // Earlier rounds may have used another handle. Never borrow the final
+    // setup's earned color for a different or as-yet unranked setup.
+    for (const row of card.querySelectorAll('.work-sets tr[data-setup]')) {
+      if (!row.dataset.setup) continue;
+      const setup = recordedSetup(exercise, {setup:JSON.parse(row.dataset.setup)});
+      const earned = colors.get(rankSetupKey({...exercise, ...setup}));
+      if (earned !== color) row.style.setProperty('--set-rank', earned || 'var(--accent)');
+    }
   }
   if (s.preview) $('sessionList').querySelectorAll('input, button:not([data-exercise-guide],.exercise-title-link), select, textarea').forEach((control) => { control.disabled = true; });
   paintMain();
@@ -1321,9 +1334,9 @@ async function start({ confirmed = false } = {}) {
   const current = s, routine = JSON.stringify(state.workouts[s.day]);
   starting = true;
   try {
-    if (!s.quick && !s.existing && s.exercises.some(needsAttachment)) {
-      const incomplete=Object.entries(state.workouts).map(([name,items])=>[name,items.filter(needsAttachment)]).filter(([,items])=>items.length);
-      const edit=await openSheet({title:'Choose attachments',subtitle:'Pick the attachment for these exercises in Plan, then start.',className:'attach-needed-sheet',body:html`${incomplete.map(([name,items])=>html`<button type="button" class="row row-btn" data-fix-routine="${name}"><span class="row-main"><b>${name}</b><small>${items.map(e=>exerciseDisplayName(e.name)).join(', ')}</small></span>${icons.chevron}</button>`)}`,
+    if (!s.quick && !s.existing && s.exercises.some(needsSetup)) {
+      const incomplete=Object.entries(state.workouts).map(([name,items])=>[name,items.filter(needsSetup)]).filter(([,items])=>items.length);
+      const edit=await openSheet({title:'Complete exercise setup',subtitle:'Choose the missing attachment or position in Plan, then start.',className:'attach-needed-sheet',body:html`${incomplete.map(([name,items])=>html`<button type="button" class="row row-btn" data-fix-routine="${name}"><span class="row-main"><b>${name}</b><small>${items.map(e=>exerciseDisplayName(e.name)).join(', ')}</small></span>${icons.chevron}</button>`)}`,
         onMount(sheet,close){on(sheet,'click','[data-fix-routine]',(_,button)=>close(button.dataset.fixRoutine));},actions:[{label:'Not now',tone:'ghost'}],settleHistory:true});
       if(edit && s===current) await editPlanFromSession(edit);
       return false;
@@ -1870,7 +1883,10 @@ export function initSession() {
   });
   async function changeSetup(button) {
     const card = button.closest('.ex-card'), index = +card.dataset.index, exercise = s.exercises[index];
-    const current = s, routine = !s.test && !s.quick && !s.existing && state.workouts[s.day]?.find(item => item.name === exercise.name);
+    const current = s;
+    const routineEntry = () => !s.test && !s.quick && !s.existing && state.workouts[s.day]?.find(item => item.name === exercise.name);
+    const initial = routineEntry();
+    const initialPlan = initial && JSON.stringify(sanitizeExercise(initial));
     const {movement, versions, family, attachments} = setupChoices(exercise);
     const here = versions.find(v => sameVersion(v, exercise))?.name;
     const limb = family?.limb === 'leg' ? 'leg' : 'arm';
@@ -1899,7 +1915,7 @@ export function initSession() {
     }
     const setupFields = ({name,unilateral,attachment,grip}) => {
       const hardware = setupAttachments(name,unilateral).filter(key => key !== 'none');
-      const positions = setupPositions(name,attachment,unilateral);
+      const positions = loggingPositions(name,attachment,unilateral);
       return html`<div class="setup-overview">${positions.length || hardware.length ? html`<div class="setup-preview" data-position-preview>${setupArtwork('exercise',name,attachment,{detail:true,grip})}</div>` : ''}
         <div data-live-focus>${focusPanel({name,unilateral,attachment,grip},hardware)}</div></div>
         ${hardware.length ? html`<fieldset><legend>Attachment</legend>${choices('attachment', attachmentTiles({name,unilateral,attachment},hardware).map(tile => [tile.value,html`${tile.badge}<b>${tile.label}</b>`,undefined,tile.wide]), attachment)}</fieldset>` : ''}
@@ -1916,7 +1932,7 @@ export function initSession() {
       body:html`${versions.length > 1 ? html`<fieldset><legend>Version</legend>${choices('version', versions.map(v => [v.name, exerciseFamily(v.name)?.name || exerciseDisplayName(v.name), equipmentLabel(v.equipment, movement)]), here)}</fieldset>` : ''}
         <div data-this-version>${setupFields(resolveSetup(here,!!oneSideAtATime,currentSetup.attachment,currentSetup.grip))}</div>
         ${canChangeMode ? html`<fieldset><legend>${limb === 'leg' ? 'Leg mode' : 'Arm mode'}</legend>${choices('mode', [['both', limb === 'leg' ? 'Both legs' : 'Both arms'], ['single', limb === 'leg' ? 'Single leg' : 'Single arm']], oneSideAtATime ? 'single' : 'both')}</fieldset>` : ''}
-        ${routine ? html`<label class="toggle"><input type="checkbox" name="routine"><span>Save as routine default</span></label>` : ''}`,
+        ${initial ? html`<label class="toggle"><input type="checkbox" name="routine"><span>Save as routine default</span></label>` : ''}`,
       onMount(sheet) {
         on(sheet,'click','[data-exercise-guide]',(_,preview) => void openExerciseGuide({
           exerciseId:preview.dataset.exerciseGuide, trigger:preview,
@@ -1952,11 +1968,16 @@ export function initSession() {
       }}]});
     if (!result || s !== current || s.owner !== (account.user?.id ?? null) || !button.isConnected) return;
     const draft = saveDraft();
+    const routine = result.routine && routineEntry();
+    if (result.routine && (!routine || JSON.stringify(sanitizeExercise(routine)) !== initialPlan)) {
+      toast('Routine changed. Reopen Setup to apply your changes.');
+      return;
+    }
     // Cable Curl retains its historical side flag on the base movement.
     const name = exercise.name === 'Cable Curl' &&
       (!result.version || result.version === here) ? exercise.name : result.name;
     if (name !== exercise.name) {
-      swapSessionExercise(index,name,draft,result.routine && routine,result);
+      swapSessionExercise(index,name,draft,routine,result);
       return;
     }
     const remember = () => { if (!s.sessionSetupChanges.includes(exercise.name)) s.sessionSetupChanges.push(exercise.name); };
@@ -1970,7 +1991,7 @@ export function initSession() {
         unilateral: modeChanged ? result.unilateral : !!exercise.unilateral,
       };
       applyDraftSetup(draft,exercise,{...exercise,...next});
-      if (result.routine && state.workouts[s.day]?.includes(routine)) {
+      if (routine) {
         const scale=(next.unilateral?2:1)/(routine.unilateral?2:1);
         Object.assign(routine,next,{sides:next.unilateral?'both':undefined,sets:Math.ceil(routine.sets*scale)});
         if(routine.warmupSets) routine.warmupSets=Math.ceil(routine.warmupSets*scale);
@@ -2207,6 +2228,12 @@ export function initSession() {
         toast(isSecondsTarget(ex.target) ? 'Enter the time in seconds first.' : 'Enter your reps first.');
         (row.querySelector('[data-pick-reps]') || count).focus({ preventScroll: true });
         saveDraft();
+        return;
+      }
+      if (e.target.checked && !s.existing && !s.test && needsSetup(ex)) {
+        e.target.checked = false;
+        toast('Choose the attachment or position in Change setup first.');
+        card.querySelector('[data-exercise-options]')?.focus({preventScroll:true});
         return;
       }
       const weight = row.querySelector('.w');

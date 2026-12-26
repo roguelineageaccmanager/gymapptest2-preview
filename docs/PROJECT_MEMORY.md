@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview setup and artwork handoff
+
+- Based on Preview 5c2686a. The complete [Agent 3 artwork archive](../artwork-lab/comparisons/library/agent3-shortlist/README.md) matches the published 4d89cb3 tree. All 900 WebPs were checked against the assignment and SHA-256 manifest. The app already uses exactly the 771 files for 257 reviewed exercises. The 43 drafts stay in the lab. Another 92 assigned exercises have no new renders.
+- The [LP calibration](RANK_CALIBRATION.md) and [setup audit](RANK_SETUPS.csv) follow the separate b2d40d1 work. The calculator and workout use the same compatible attachment and position menus, including independent one-arm row grips. A foot placement is required for all three configurable leg presses. New Full body starters and fresh leg presses from older blank plans use Standard. Keep completed sets, old drafts and legacy history intact. No blank choice in a new calculator preview.
+- A change in setup keeps completed sets and their rank colors. Plate-loaded bilateral rows use combined kg. Keep earlier setups without known grip separate from a recorded grip. Where comparative evidence is missing, retain the movement benchmark. Run node tools/rank-audit.mjs after changing the setup vocabulary.
+
 ## Preview Plan, Glass and Friends · build 236cefaef7f0f15a
 
 - Preview 5.5.2 continues the redesign from `45c35fe6`. The original worktree was in a different Windows profile. The 16 changed runtime files were recovered from its development server, compared with that base and checked a second time for concurrent edits. Tests and visual comparisons were recreated from the published baseline.

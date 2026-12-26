@@ -4,6 +4,7 @@ import { CATALOG } from './catalog.js';
 import { exerciseId, exerciseName, normalizedExerciseName } from './exercises.js';
 import { SIDE_VARIANTS } from './side-variants.js';
 import { RANK_BENCHMARKS } from './rank-benchmarks.js';
+import { isHoldExercise } from './measurement.js';
 import { bodyLoadMode, dumbbellLoad, usesKettlebellPair } from './exercise-logging.js';
 
 export const RANK_REFERENCE_BODYWEIGHT = 80;
@@ -34,6 +35,7 @@ export function catalogueRankModel(entry) {
   if (!references[muscle]) return unranked(muscle, 'conditioning-or-unsupported-muscle', unilateral);
   if (['stretching','cardio','plyometrics'].includes(entry.kind)) return unranked(muscle, entry.kind, unilateral);
   if (/assisted/.test(name)) return unranked(muscle, 'assistance-is-not-positive-load', unilateral);
+  if (isHoldExercise(entry.name)) return unranked(muscle, 'time-distance-or-power', unilateral);
   if (/plank|dead hang|hanging|hang$|carry|running|cycling|pinch|hold|isometric|wrist roller|sled|sprint|jump|bound|throw|slam/.test(name) || (/walk/.test(name) && !/lunge/.test(name))) return unranked(muscle, 'time-distance-or-power', unilateral);
   if (equipment === 'bands' || /\bbands?\b/.test(name)) return unranked(muscle, 'band-resistance-not-kilograms', unilateral);
   const machine = ['machine','plate-loaded machine','smith machine','cable'].includes(equipment) || /machine|plate loaded|leverage/.test(name);

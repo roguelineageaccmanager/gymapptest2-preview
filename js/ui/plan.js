@@ -5,7 +5,7 @@ import { setupArtwork, exerciseGuideButton, openExerciseGuide } from './exercise
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
-import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, setupPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, loggingPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
 import { dayUnset, setRestDay, missingAttachments, incompleteSetups, attentionCount, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
@@ -419,7 +419,9 @@ async function quickScheduleSetup(event, trigger) {
   if (!name) {
     const entries = starterNames.map(n=>CATALOG.find(entry=>entry.name === n));
     if (entries.some(entry=>!entry)) return;
-    const exercises = entries.map(defaultExerciseSetup);
+    // Only a newly created starter gets this default. Never backfill saved sets.
+    const exercises = entries.map(entry => defaultExerciseSetup(
+      entry.name === 'Leg Press' ? {...entry,grip:'feetStandard'} : entry));
     for (const exercise of exercises) {
       if (!await completeGrip(trigger,exercise) || owner !== account.user?.id || !scheduleEmpty()) return;
     }
@@ -560,7 +562,7 @@ function weekView() {
 // A one-arm exercise can't keep a bar, and a two-arm one can't keep a single
 // handle or cuff: clear it so the Plan reminder asks for a fitting one.
 function dropMismatchedAttachment(ex) {
-  if (!setupPositions(ex.name,ex.attachment,ex.unilateral).includes(ex.grip)) delete ex.grip;
+  if (!loggingPositions(ex.name,ex.attachment,ex.unilateral).includes(ex.grip)) delete ex.grip;
   const arms = ex.attachment ? attachmentArms(ex.name, ex.attachment) : null;
   if ((arms === 'one' && !ex.unilateral) || (arms === 'two' && ex.unilateral) || (ex.attachment && !attachmentFor(ex.name, ex.attachment))) delete ex.attachment;
 }
@@ -685,7 +687,7 @@ function equipmentControls(e) {
     ? choiceField({label:'Attachment',value:needsNewAttachment(e) && !e.attachment ? 'Choose…' : attachmentLabel(e) || ATTACHMENTS.none,
       field:'attachment',context:e.name,attention:needsNewAttachment(e) ? 'Pick the one you use' : ''}) : '';
   const position = positionTitle(e.name);
-  const grip = setupPositions(e.name,e.attachment,e.unilateral).length
+  const grip = loggingPositions(e.name,e.attachment,e.unilateral).length
     ? choiceField({label:position, value:gripLabel(e) || 'Choose…', field:'grip', context:exerciseDisplayName(e.name),
       attention:needsGrip(e) ? 'Pick a ' + position.toLowerCase() : ''}) : '';
 
@@ -847,7 +849,7 @@ function editorView() {
       <input class="input routine-badge-input" aria-label="Workout badge" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}">
       ${routineOptions(name)}
     </header>
-    ${list.some(needsSetup) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Choose the missing grip or attachment for each marked exercise.</span></p>` : ''}
+    ${list.some(needsSetup) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Choose the missing attachment, grip or foot placement for each marked exercise.</span></p>` : ''}
     ${list.length ? html`<div class="plan-exercise-list-head" data-key="jump-add"><h2>${list.length} ${list.length === 1 ? 'exercise' : 'exercises'}</h2><button type="button" class="link-btn jump-add" aria-label="Add exercises" data-jump-exercises>${icons.plus} Add</button></div><ol class="ex-edit-list" data-surface="group" data-key="ex-list">${(links => list.map((e, i) => exerciseRow(e, i, links[i])))(supersetLinks(list))}</ol>`
       : html`<div class="empty-inline" data-key="ex-empty"><p>Start with one exercise.</p><p class="muted">Search the library below.</p></div>`}
     <section class="card add-ex exercise-library" data-key="add-ex">
@@ -1471,7 +1473,7 @@ export function initPlan() {
         }
         if (!result.error) {
           result.exercise.attachment = attachmentFor(result.exercise.name, value);
-          if (!setupPositions(result.exercise.name,value,result.exercise.unilateral).includes(ex.grip)) delete result.exercise.grip;
+          if (!loggingPositions(result.exercise.name,value,result.exercise.unilateral).includes(ex.grip)) delete result.exercise.grip;
           if (ex.attachment === 'liftingstraps') result.exercise.straps = true;
         }
       }else if(field==='grip'){
@@ -1511,7 +1513,7 @@ export function initPlan() {
       if (!chosen || editing !== routine || (account.user?.id || null) !== owner || !button.isConnected) return;
       const result = changeExerciseVariant(ex, chosen, l);
       if(result.exercise && ex.name==='Cable Curl')result.exercise.name=ex.name;
-      if(result.exercise)dropMismatchedAttachment(result.exercise);
+      if (result.exercise) dropMismatchedAttachment(result.exercise);
       if(result.exercise && !await completePlanSetup(button,result.exercise))return;
       if (editing !== routine || (account.user?.id || null) !== owner || !button.isConnected) return;
       const current = exerciseOf(button);

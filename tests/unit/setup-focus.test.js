@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest';
 import { CATALOG } from '../../js/domain/catalog.js';
-import { setupAttachments, setupPositions } from '../../js/domain/attachments.js';
+import { setupAttachments, loggingPositions } from '../../js/domain/attachments.js';
 import { setupFocus, suggestedSetup } from '../../js/ui/setup-focus.js';
 
 test('every configured position and attachment has a named focus and cue', () => {
   for (const {name,unilateral} of CATALOG) {
     const hardware = setupAttachments(name,unilateral).filter(id => id !== 'none');
     for (const attachment of [undefined,...hardware]) {
-      const positions = setupPositions(name,attachment,unilateral);
+      const positions = loggingPositions(name,attachment,unilateral);
       if (!hardware.length && !positions.length) continue;
       for (const grip of [undefined,...positions]) {
         const focus = setupFocus({name,unilateral,attachment,grip});
@@ -39,7 +39,7 @@ test('suggested controls match available hardware and retain compatible picks', 
       const draft = suggestedSetup({name,unilateral,attachment});
       if (attachment) expect(draft.attachment,name).toBe(attachment);
       if (hardware.length) expect(hardware,name).toContain(draft.attachment);
-      const positions = setupPositions(name,draft.attachment,unilateral);
+      const positions = loggingPositions(name,draft.attachment,unilateral);
       if (positions.length) expect(positions,name).toContain(draft.grip);
       else expect(draft.grip,name).toBeUndefined();
       for (const grip of positions) expect(suggestedSetup({name,unilateral,...draft,grip}).grip).toBe(grip);

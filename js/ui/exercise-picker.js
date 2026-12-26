@@ -1,7 +1,7 @@
 import { focusPanel, suggestedSetup } from './setup-focus.js';
 import { state } from '../state.js';
 import { icons } from './icons.js';
-import { gripLabel, attachmentLabel, attachmentArms, attachmentFor, gripFor, setupAttachments, setupPositions, positionTitle, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
+import { gripLabel, attachmentLabel, attachmentArms, attachmentFor, gripFor, setupAttachments, loggingPositions, positionTitle, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
 import { exerciseId, exerciseDisplayName, exerciseName } from '../domain/exercises.js';
 import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-families.js';
 import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
@@ -45,7 +45,7 @@ export function chooseGrip(trigger, exercise) {
   return chooseOption({
     trigger, title:positionTitle(name), subtitle:exerciseDisplayName(name), selected:grip, layout:'equipment',
     detail:value => focusPanel({...exercise,grip:value}),
-    options:setupPositions(name,attachment,unilateral).map(value => ({
+    options:loggingPositions(name,attachment,unilateral).map(value => ({
       value, label:gripLabel({name,grip:value}),
       badge:setupArtwork('exercise',name,attachment,{grip:value, closeup:true}),
     })),
@@ -67,7 +67,7 @@ export function defaultExerciseSetup(entry) {
   const storedName = shortcut?.name || name;
   const attachment = attachmentFor(storedName, entry.attachment ?? shortcut?.attachment ?? entry.defaultAttachment);
   const selected = entry.grip ?? shortcut?.grip;
-  const grip = setupPositions(storedName, attachment, unilateral).includes(selected) ? gripFor(storedName, selected) : undefined;
+  const grip = loggingPositions(storedName, attachment, unilateral).includes(selected) ? gripFor(storedName, selected) : undefined;
   return {
     name:storedName, cat, ...(attachment ? {attachment} : {}), ...(grip ? {grip} : {}),
     ...(typeof entry.straps === 'boolean' ? {straps:entry.straps} : {}), sets: unilateral ? defaultSets * 2 : defaultSets,
@@ -183,7 +183,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     const shortcut = setupShortcut(entry.name);
     return shortcut?.attachment ? shortcut.name : entry.name;
   };
-  const grips = () => setupPositions(gripName(), attachment, entry.unilateral);
+  const grips = () => loggingPositions(gripName(), attachment, entry.unilateral);
   const drafts = new Map();
   let attachment, grip, expandedAttachments = false, settingUp = versions.length === 1;
   function select(version, startingAttachment) {

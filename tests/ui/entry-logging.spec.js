@@ -1082,7 +1082,28 @@ test('starter workout waits for both machine grips and supports cancel', async (
   expect(await saved()).toBeUndefined();
   await start();
   await page.getByRole('option',{name:'Close',exact:true}).click();
-  await expect.poll(async ()=>(await saved())?.map(e=>e.grip || '')).toEqual(['','overhand','close']);
+  await expect.poll(async ()=>(await saved())?.map(e=>e.grip || '')).toEqual(['feetStandard','overhand','close']);
+  await page.reload();
+  await page.locator('[data-start-now="Full body"]').first().click();
+  const first = page.locator('#session .ex-card').first();
+  const skip = first.locator('[data-skip-warmup]');
+  if (await skip.isVisible()) await skip.click();
+  const work = first.locator('.work-sets tbody tr').first();
+  await work.locator('.w').fill('40');
+  await work.locator('.r').fill('8');
+  await work.locator('.d').check();
+  await page.locator('#sessionMain').click();
+  await page.getByRole('button',{name:'Save workout',exact:true}).click();
+  await expect(page.locator('#session')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#page-today')).toBeVisible();
+  const logged = await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    return Object.values(state.logs).flat().find(s=>s.day==='Full body').exercises[0];
+  });
+  expect(logged).toMatchObject({name:'Leg Press',grip:'feetStandard'});
+  expect(logged.sets[0]).toMatchObject({w:'40',r:'8',setup:{grip:'feetStandard'}});
+
 });
 
 test('Plan changes cable hardware and grip together or cancels both',async({page})=>{

@@ -4,7 +4,7 @@ import { comparableRows, recordedSetup } from '../../js/domain/set-setup.js';
 import { expect, test } from 'vitest';
 import { CATALOG } from '../../js/domain/catalog.js';
 import { exerciseId } from '../../js/domain/exercises.js';
-import { setupAttachments, setupGrips, setupPositions, positionTitle, attachmentFor, gripFor, needsGrip, needsSetup, GRIPS, attachmentArms, isMenuAttachment } from '../../js/domain/attachments.js';
+import { setupAttachments, setupGrips, setupPositions, loggingPositions, positionTitle, attachmentFor, gripFor, needsGrip, needsSetup, GRIPS, attachmentArms, isMenuAttachment } from '../../js/domain/attachments.js';
 import { guideAttachments } from '../../js/domain/guide-media.js';
 import { isSelectableGuideExercise, getExerciseGuide } from '../../js/domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../../js/domain/exercise-guide-search.js';
@@ -15,7 +15,9 @@ test('foot placements survive saving without mixing different leg press sets', (
     expect(options).toEqual(['feetStandard','feetNarrow','feetWide','feetHigh','feetLow']);
     expect(positionTitle(name)).toBe('Foot placement');
     expect(setupPositions(name,undefined,true)).toEqual([]);
-    expect(needsSetup({name})).toBe(false);
+    expect(needsSetup({name})).toBe(true);
+    expect(needsSetup({name,grip:'feetStandard'})).toBe(false);
+    expect(sanitizeExercise({name,sets:3}).grip).toBeUndefined();
     const sets = options.map((grip,i)=>({w:80+i,r:8,done:true,setup:{grip,attachment:'',unilateral:false}}));
     const logs = sanitizeLogs({'2026-01-02':[{day:'Legs',exercises:[{name,sets}]}]});
     for (const [i,grip] of options.entries()) {
@@ -97,7 +99,7 @@ test('all grip menus require a real choice, with a plan and history round trip',
       const grips = setupGrips(name,attachment,unilateral);
       expect(grips, name).not.toContain('default');
       expect(new Set(grips).size, name).toBe(grips.length);
-      expect(needsGrip(exercise), name).toBe(grips.length > 0);
+      expect(needsGrip(exercise), name).toBe(loggingPositions(name,attachment,unilateral).length > 0);
       if (!grips.length) continue;
       expect(grips.length, name).toBeGreaterThan(1);
       expect(needsSetup({...exercise,grip:'default'}),name).toBe(true);
