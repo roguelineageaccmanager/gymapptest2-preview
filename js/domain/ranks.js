@@ -1,10 +1,10 @@
 import { cleanBodyWeight, needsLoggingSides, workingRowVolume, withLoggingSides } from './exercise-logging.js';
 // Gym Tracker game scale v2. These are explicit app reference targets, not population percentiles.
-import { setupRuns,baseLift } from './set-setup.js';
+import { comparableRows, setupRuns,baseLift } from './set-setup.js';
 import { measurement } from './measurement.js';
 import { exerciseId, exerciseName } from './exercises.js';
 import { rankModel, rankModelEntry, catalogueRankModel, RANK_REFERENCE_BODYWEIGHT } from './rank-models.js';
-import {attachmentFor, needsSetup} from './attachments.js';
+import {attachmentFor, needsSetup, withPlannedPlacement} from './attachments.js';
 import {rankSetup, setupBenchmark} from './rank-setups.js';
 import { SIDE_VARIANTS } from './side-variants.js';
 export const rankAttachment = exercise => rankSetup(exercise).attachment;
@@ -184,12 +184,20 @@ export function strengthStats(logs, _weights, workouts = null, today = '9999-12-
   const assigned = planned.length ? new Set(planned) : null;
   const active = workouts ? new Set() : null;
   const plannedLifts = new Map();
+  let eligibleLogs;
   for (const [routine, exercises] of Object.entries(workouts || {})) {
     if ((assigned && !assigned.has(routine)) || !Array.isArray(exercises)) continue;
     for (const saved of exercises) {
-      const planned = withLoggingSides(saved);
+      let setup = withPlannedPlacement(saved);
+      // A blank legacy plan keeps its old LP until the first completed set
+      // at the visible starting placement. Never relabel an earlier set.
+      if (setup !== saved) {
+        eligibleLogs ??= Object.fromEntries(Object.entries(logs).filter(([date])=>date <= today));
+        if (!comparableRows(eligibleLogs,setup).length && comparableRows(eligibleLogs,saved).length) setup = saved;
+      }
+      const planned = withLoggingSides(setup);
       const oldMode = recordedSideMode(saved);
-      if (planned !== saved) {
+      if (planned !== setup) {
         const legacy = rankedSetup(saved, oldMode);
         const model = movement(legacy.name, workouts, oldMode, legacy);
         active.add(eligibilityKey(rankSetupKey(legacy), model.unilateral, measurement(legacy)));

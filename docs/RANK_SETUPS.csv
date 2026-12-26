@@ -667,7 +667,7 @@
 "cross body hammer curl","Cross Body Hammer Curl","true","current","","","","","false","32","kg per dumbbell","2","load","muscle-reference","estimated","","","","1","base movement"
 "cross over with bands","Cross Over - With Bands","true","current","","","","","false","","kg","1","unrated","band-resistance-not-kilograms","unrated","","","","","unrated"
 "crossover reverse lunge","Crossover Reverse Lunge","true","current","","","","","false","","kg","1","unrated","stretching","unrated","","","","","unrated"
-"crucifix","Crucifix","true","current","","","","","false","48","kg total","1","load","muscle-reference","estimated","","","","1","base movement"
+"crucifix","Crucifix","true","current","","","","","false","","kg","1","unrated","time-distance-or-power","unrated","","","","","unrated"
 "crunch hands overhead","Crunch - Hands Overhead","true","current","","","","","false","","kg","1","unrated","bodyweight-leverage-not-calibrated","unrated","","","","","unrated"
 "crunch legs on exercise ball","Crunch - Legs On Exercise Ball","true","current","","","","","false","32","kg total","1","load","muscle-reference","estimated","","","","1","base movement"
 "crunches","Crunches","true","current","","","","","false","","kg","1","unrated","bodyweight-leverage-not-calibrated","unrated","","","","","unrated"

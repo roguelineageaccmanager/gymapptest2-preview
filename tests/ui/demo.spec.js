@@ -41,7 +41,7 @@ test('one local demo resumes the same workouts and keeps older profiles separate
       history:Object.keys(state.logs).length, validHistory,
     };
   });
-  expect(seeded).toEqual({today:'Logging sampler',weekly:7,catalogue:true,pending:['Cable Curl'],history:14,validHistory:true});
+  expect(seeded).toEqual({today:'Logging sampler',weekly:7,catalogue:true,pending:['Cable Curl','Plate-Loaded Leg Press','Leg Press'],history:14,validHistory:true});
   await page.goto(entry);
   await enterDemo(page);
   expect(page.url()).toBe(demo);

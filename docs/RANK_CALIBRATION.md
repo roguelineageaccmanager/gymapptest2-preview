@@ -110,7 +110,7 @@ are excluded from strength scoring. The setup scope identifies 160 historical
 combinations and 1,310 current combinations. Independent one-arm rows use
 the same station handle choices as bilateral rows. The calculator requires a
 real choice for every applicable attachment and position.
-Across the full file, 1,066 combinations support strength scores and 404 are
+Across the full file, 1,065 combinations support strength scores and 405 are
 unrated. Catalogue tests cover setup validation, calculator results, plan
 and workout sanitizers, local stats and the shared snapshot.
 

@@ -480,7 +480,7 @@
 "Cross Body Hammer Curl","biceps","load","0.4","2","kg per dumbbell","false","muscle-reference","estimated",""
 "Cross Over - With Bands","chest","unrated","","1","kg","false","band-resistance-not-kilograms","unrated",""
 "Crossover Reverse Lunge","lowerback","unrated","","1","kg","false","stretching","unrated",""
-"Crucifix","shoulders","load","0.6","1","kg total","false","muscle-reference","estimated",""
+"Crucifix","shoulders","unrated","","1","kg","false","time-distance-or-power","unrated",""
 "Crunch - Hands Overhead","abs","unrated","","1","kg","false","bodyweight-leverage-not-calibrated","unrated",""
 "Crunch - Legs On Exercise Ball","abs","load","0.4","1","kg total","false","muscle-reference","estimated",""
 "Crunches","abs","unrated","","1","kg","false","bodyweight-leverage-not-calibrated","unrated",""

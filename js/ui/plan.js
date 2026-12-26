@@ -5,7 +5,7 @@ import { setupArtwork, exerciseGuideButton, openExerciseGuide } from './exercise
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
-import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, loggingPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, withPlannedPlacement, loggingPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
 import { dayUnset, setRestDay, missingAttachments, incompleteSetups, attentionCount, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
@@ -27,6 +27,9 @@ import { catalogueRegionLabels, CATALOG } from '../domain/catalog.js';
 import { account } from '../cloud/sync.js';
 import { PROGRESSION_INCREMENTS, trainingIncrease } from '../domain/settings.js';
 import { segTabs } from './seg-tabs.js';
+import { cleanMachineLoads, cleanLoadEquipment } from '../domain/load-equipment.js';
+import { exerciseLoad } from '../domain/exercise-loads.js';
+import { isSelectableGuideExercise } from '../domain/exercise-guide-data.js';
 import { plateFields, readPlateFields } from './plate-picker.js';
 import { actionSheet, confirmDialog, promptDialog, openSheet } from './sheet.js';
 import { rotationOn, saveRotation } from './rotation.js';
@@ -420,8 +423,7 @@ async function quickScheduleSetup(event, trigger) {
     const entries = starterNames.map(n=>CATALOG.find(entry=>entry.name === n));
     if (entries.some(entry=>!entry)) return;
     // Only a newly created starter gets this default. Never backfill saved sets.
-    const exercises = entries.map(entry => defaultExerciseSetup(
-      entry.name === 'Leg Press' ? {...entry,grip:'feetStandard'} : entry));
+    const exercises = entries.map(entry => defaultExerciseSetup(withPlannedPlacement(entry)));
     for (const exercise of exercises) {
       if (!await completeGrip(trigger,exercise) || owner !== account.user?.id || !scheduleEmpty()) return;
     }
@@ -518,7 +520,7 @@ function planPaneBody(pane) {
   if (pane === 'training') return segTabs('training', [
     {label:'Defaults',body:trainingSettings()},
     {label:'Gym weight plates',hint:Array.isArray(state.settings.gymPlates) ? '' : 'Set up plates',body:html`<section class="card training-plates" data-key="gym-plates">
-    <p class="muted">Pick the plates available for warm-ups. Leave all sizes blank to use the defaults.</p>
+    <p class="muted">Pick available kg plates for the weight wheel and warm-ups. Leave blank for exact entry.</p>
     <form data-gym-plates>
       ${plateFields(state.settings.gymPlates)}
       <button class="btn btn-primary" type="submit">Save plates</button>
@@ -798,6 +800,92 @@ function searchResults(list) {
     ${!hits.length ? html`<div class="exercise-library-empty"><b>No matching exercises</b><p class="muted">${filtered ? 'Reset the filters to search the full library.' : 'Try a shorter name or the equipment you use.'}</p></div>` : ''}`;
 }
 
+const equipmentExercises = CATALOG.filter(e => isSelectableGuideExercise(e) &&
+  ['machine','cable','barbell','smith machine','e-z curl bar'].includes(e.equipment) &&
+  ['barbell','ez-bar','smith','stack','cable','manual','assistance'].includes(exerciseLoad(e).kind))
+  .sort((a,b)=>a.name.localeCompare(b.name));
+
+const gymKey = () => state.settings.locationId || 'other';
+// At first save, keep older kg overrides with the gym they were reviewed for.
+const equipmentIds = new Set(equipmentExercises.map(e=>exerciseId(e.name)));
+const equipmentHere = () => state.settings.loadEquipment?.[gymKey()] ||
+  {unit:'kg',overrides:Object.fromEntries(Object.entries(state.settings.machineLoads || {})
+    .filter(([id])=>equipmentIds.has(id)))};
+function saveEquipment(profile) {
+  state.settings.loadEquipment = {...state.settings.loadEquipment,[gymKey()]:profile};
+  saveSettings();
+}
+
+function gymLoadFields() {
+  const saved = equipmentHere();
+  const unitChoice = (label,name,current) => html`<label class="field">${label}
+    <select class="input" name="${name}">${['kg','lb'].map(u=>html`<option value="${u}"${current===u?' selected':''}>${u}</option>`)}</select>
+  </label>`;
+  const rack = (label,key) => html`<label class="field">${label}
+    <input class="input" name="${key}" value="${saved[key]?.join(', ') || ''}" placeholder="List each available size">
+  </label>`;
+  const bar = (label,key) => html`<label class="field">${label}
+    <input class="input" type="number" step=".01" min="0" max="1000" name="${key}" value="${saved[key] ?? ''}">
+  </label>`;
+  return html`<details class="card training-plates" data-key="load-equipment">
+    <summary>Weight units and equipment</summary>
+    <form data-load-equipment>
+      ${unitChoice('Workout display','display',state.settings.weightUnit || 'kg')}
+      ${unitChoice('Equipment markings at this gym','unit',saved.unit)}
+      <p class="muted small">Use the numbers on the equipment. Separate sizes with commas. Leave unknown fields blank.</p>
+      ${bar('Standard empty bar','bar')}${bar('Empty EZ bar','ezBar')}
+      ${rack('Dumbbells, one per hand','dumbbellRack')}${rack('Kettlebells, one per bell','kettlebellRack')}
+      ${rack('Plate sizes for this gym','plates')}
+      <label class="field">Optional plate counts in the same order
+        <input class="input" name="counts" placeholder="Total plates of each size" value="${saved.counts && saved.plates ? saved.plates.map(w=>saved.counts[w] ?? 0).join(', ') : ''}">
+      </label>
+      <p class="muted small">These plate sizes take priority over the kg plate selector. Display changes leave equipment and saved sets unchanged.</p>
+      <button class="btn btn-soft" type="submit">Save equipment</button>
+    </form>
+  </details>`;
+}
+
+function loadSetups(entry) {
+  const {name} = entry;
+  const modes = exerciseId(name) === 'cable curl' ? [false,true] : [exerciseLoad(entry).unilateral];
+  const options = [];
+  for (const unilateral of modes) {
+    const hardware = setupAttachments(name,unilateral).filter(key=>!['none','liftingstraps'].includes(key));
+    for (const attachment of hardware.length ? hardware : ['']) {
+      const positions = loggingPositions(name,attachment,unilateral);
+      for (const grip of positions.length ? positions : ['']) {
+        const setup = {name,unilateral,attachment,grip};
+        const rule = exerciseLoad(setup);
+        const label = [modes.length>1 && (unilateral ? 'Single arm' : 'Both arms'),
+          attachment && attachmentLabel(setup),grip && gripLabel(setup)].filter(Boolean).join(' · ');
+        if (rule.complete && label) options.push([rule.key,label]);
+      }
+    }
+  }
+  return options;
+}
+
+function machineLoadFields(id,key = '') {
+  const entry = equipmentExercises.find(e=>exerciseId(e.name)===id);
+  if (!entry) return '';
+  const site = equipmentHere(), unit = site.unit;
+  const setups = loadSetups(entry);
+  const saved = site.overrides?.[key || id] ?? {};
+  const bar = ['barbell','smith','ez-bar'].includes(exerciseLoad(entry).kind);
+  return html`${setups.length ? html`<label>Apply to
+    <select class="input" name="loadSetup"><option value="">All setups for this exercise</option>
+      ${setups.map(([value,label])=>html`<option value="${value}"${value===key?' selected':''}>${label}</option>`)}
+    </select>
+  </label>` : ''}${bar ? html`<label>Empty bar weight in ${unit}
+      <input class="input" type="number" min="0" max="1000" step=".01" name="bar" value="${saved.bar ?? ''}">
+    </label>` : html`
+    <label>First stack weight in ${unit} <input class="input" name="start" type="number" min=".01" max="1000" step=".01" value="${saved.start ?? ''}"></label>
+    <label>Increment in ${unit} <input class="input" name="increment" type="number" min=".01" max="1000" step=".01" value="${saved.increment ?? ''}"></label>
+    <label>Optional last weight in ${unit} <input class="input" name="max" type="number" min=".01" max="1000" step=".01" value="${saved.max ?? ''}"></label>
+    <label>Or list the available weights in ${unit} <input class="input" name="stack" value="${saved.stack?.join(', ') || ''}" placeholder="8, 16, 24, 32"></label>`}
+    <button class="btn btn-soft" type="submit">Save loading</button>`;
+}
+
 function trainingSettings() {
   const warmupsOn = state.settings.autoWarmup !== false;
   const warmup = state.settings.warmupEveryLift ? 'all' : 'first';
@@ -837,6 +925,14 @@ function trainingSettings() {
       ${row('suggest-next',icons.copy,'Suggest the same weight',raw('data-suggest-next-weight'),state.settings.suggestNextWeight,
         html`<small>Offer it for the other side or next set</small>`)}
     </div>
+  </section>
+  <section class="training-group" aria-labelledby="training-equipment">
+    <h2 id="training-equipment">Equipment at this gym</h2>
+    ${gymLoadFields()}
+    <details class="card training-plates" data-key="machine-loading">
+      <summary data-open-machine-load>Stack and bar loading</summary>
+      <div data-loading-editor></div>
+    </details>
   </section>`;
 }
 
@@ -1272,6 +1368,94 @@ export function initPlan() {
   on(page, 'change', '[data-plan-warmup]', (_, input) => {
     state.settings.warmupEveryLift = input.value === 'all';
     saveSettings();
+  });
+  on(page,'submit','[data-load-equipment]',(event,form)=>{
+    event.preventDefault();
+    const data = new FormData(form), saved = equipmentHere();
+    const unit = data.get('unit');
+    // A brand new lb inventory must never reinterpret older global kg pins.
+    const inherited = !state.settings.loadEquipment?.[gymKey()] && unit !== saved.unit;
+    const next = {unit,overrides:inherited ? {} : saved.overrides};
+    for (const key of ['bar','ezBar']) if (data.get(key) !== '') next[key] = Number(data.get(key));
+    for (const key of ['dumbbellRack','kettlebellRack','plates','counts']) {
+      const text = data.get(key).trim();
+      if (!text) continue;
+      const values = text.split(/[,;\s]+/).map(Number);
+      if (key === 'counts') {
+        if (values.length !== next.plates?.length || values.some(n=>!Number.isSafeInteger(n) || n < 0)) {
+          toast('Enter one whole count for each plate size.'); return;
+        }
+        next.counts = Object.fromEntries(next.plates.map((size,i)=>[size,values[i]]));
+      } else {
+        if (new Set(values).size !== values.length || values.length > (key === 'plates' ? 32 : 200) ||
+            values.some(n=>!(n > 0 && n <= 10000) || n !== Math.round(n*100)/100)) {
+          toast('Use distinct positive weights with up to two decimals.'); return;
+        }
+        next[key] = values;
+      }
+    }
+    if (unit !== saved.unit && (Object.keys(next.overrides || {}).length ||
+        ['bar','ezBar','plates','dumbbellRack','kettlebellRack'].some(k=>saved[k] != null && next[k] != null &&
+          JSON.stringify(saved[k]) === JSON.stringify(next[k])))) {
+      toast('Change only the display unit, or clear the old equipment and overrides before changing markings.'); return;
+    }
+    const profile = cleanLoadEquipment({[gymKey()]:next})[gymKey()];
+    if (!profile) return;
+    state.settings.weightUnit = data.get('display');
+    saveEquipment(profile);
+    const machine = page.querySelector('[data-machine-load]');
+    if (machine) replaceContent(machine.querySelector('[data-machine-fields]'),machineLoadFields(machine.elements.exercise.value));
+    toast('Equipment saved for this gym.');
+  });
+  // Defer building the catalogue of stations until the editor is opened.
+  on(page,'click','[data-open-machine-load]',(_,summary)=>{
+    const editor = summary.parentElement.querySelector('[data-loading-editor]');
+    if (!editor.firstElementChild) replaceContent(editor,html`
+      <form data-machine-load>
+        <p class="muted">Use the markings for this exercise. List exact pins for uneven stacks. Clear all fields to remove the override.</p>
+        <label>Exercise
+          <select class="input" name="exercise"><option value="">Choose an exercise</option>
+            ${equipmentExercises.map(e=>html`<option value="${exerciseId(e.name)}">${e.name}</option>`)}
+          </select>
+        </label>
+        <div data-machine-fields></div>
+      </form>
+    `);
+  });
+  on(page,'change','[data-machine-load] select',(event,select)=>{
+    const id = select.form.elements.exercise.value;
+    const form = select.form, scope = select.name === 'loadSetup';
+    // Each selection owns a different override. In-place rendering preserves
+    // edits to a blank field, which would carry the last grip's pins across.
+    replaceContent(form.querySelector('[data-machine-fields]'),machineLoadFields(id,scope ? select.value : ''));
+    if (scope) form.elements.loadSetup?.focus({preventScroll:true});
+  });
+  on(page,'submit','[data-machine-load]',(event,form)=>{
+    event.preventDefault();
+    const data = new FormData(form);
+    const id = data.get('exercise');
+    if (!id) return;
+    const rawStack = String(data.get('stack') || '').trim();
+    const stack = rawStack.split(/[,;\s]+/).filter(Boolean).map(Number);
+    const bar = data.get('bar');
+    const start = data.get('start');
+    const increment = data.get('increment');
+    const max = data.get('max');
+    if (max && (Number(max) < Number(start) || stack.some(w=>w>Number(max)))) {
+      toast('The last weight must cover the listed weights.'); return;
+    }
+    const value = bar!=null && bar!=='' ? {bar:Number(bar)} :
+      {...(stack.length ? {stack} : {start:Number(start),increment:Number(increment)}),...(max ? {max:Number(max)} : {})};
+    const profile = cleanMachineLoads({[id]:value})[id];
+    if (((rawStack || bar || start || increment || max) && !profile) || profile?.stack && stack.some(n=>!profile.stack.includes(n))) {
+      toast('Enter a first weight and increment, or list the available weights.'); return;
+    }
+    const site = equipmentHere();
+    const profiles = {...site.overrides};
+    const key = data.get('loadSetup') || id;
+    if (profile) profiles[key] = profile; else delete profiles[key];
+    saveEquipment({...site,overrides:profiles});
+    toast('Exercise loading saved.');
   });
   on(page, 'submit', '[data-gym-plates]', (event, form) => {
     event.preventDefault();

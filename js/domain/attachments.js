@@ -357,6 +357,13 @@ export function loggingPositions(name, attachment, unilateral) {
     ? setupPositions(station, attachment, false) : setupPositions(name, attachment, unilateral);
 }
 
+// The visible starting position for a new plan entry or session. History and
+// existing draft rows must keep the placement they actually recorded.
+export function withPlannedPlacement(exercise) {
+  return !exercise.grip && loggingPositions(exercise.name,exercise.attachment,exercise.unilateral).includes('feetStandard')
+    ? {...exercise,grip:'feetStandard'} : exercise;
+}
+
 export function needsGrip(exercise) {
   const choices = loggingPositions(exercise.name, exercise.attachment, exercise.unilateral);
   return choices.length > 0 && !choices.includes(exercise.grip);

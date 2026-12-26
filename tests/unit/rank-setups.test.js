@@ -6,7 +6,7 @@ import {exerciseName} from '../../js/domain/exercises.js';
 import {rankSetup} from '../../js/domain/rank-setups.js';
 import {calculatorSet, movement, rankSet, rankSetupKey, strengthStats} from '../../js/domain/ranks.js';
 import {sharedRankSnapshot, sharedRankStats} from '../../js/domain/shared-ranks.js';
-import {sanitizeExercise} from '../../js/domain/plan.js';
+import {sanitizeExercise, mergePlans} from '../../js/domain/plan.js';
 import {sanitizeLogs} from '../../js/domain/logs.js';
 
 const row = 'Plate-Loaded Row';
@@ -56,6 +56,33 @@ test('independent levers use per-side kg, require both sides on the same handle 
   expect(split.exercises.every(x=>x.estimatedRank && !x.rank)).toBe(true);
   expect(split.overall).toBeNull();
   expect(sharedRankSnapshot(split).exercises).toHaveLength(0);
+});
+
+test('plan sync restores omitted grips only when hardware and arm mode still match',()=>{
+  const older = {name:'Seated Cable Row',attachment:'bar',grip:'underhand',sets:2};
+  const merged = edits => mergePlans({workouts:{Pull:[older]}},
+    {workouts:{Pull:[{name:older.name,sets:3,...edits}]}}).workouts.Pull[0];
+  expect(merged({})).toMatchObject({attachment:'bar',grip:'underhand',sets:3});
+  expect(merged({attachment:'neutralhandle'}).grip).toBeUndefined();
+  expect(merged({unilateral:true}).attachment).toBeUndefined();
+  expect(merged({unilateral:true,attachment:'handle'}).grip).toBeUndefined();
+});
+
+test('active LP follows the visible foot placement on new sessions from an older plan', () => {
+  for (const name of ['Leg Press','Linear Leg Press','Plate-Loaded Leg Press']) {
+    const plan = sanitizeExercise({name,sets:2,target:'8'});
+    const history = sanitizeLogs({'2026-03-01':session([{w:100,r:8,done:true}],{name}),
+      '2026-03-02':session([set('feetStandard',40)],{name,grip:'feetStandard'})});
+    const past = strengthStats(history,{}, {Pull:[plan]},'2026-03-01',{mon:'Pull'});
+    expect(past.overall?.score).toBeGreaterThan(0);
+    const result = strengthStats(history,{}, {Pull:[plan]},'2026-03-02',{mon:'Pull'});
+    const fresh = result.exercises.find(item=>item.grip==='feetStandard');
+    expect(fresh?.active,name).toBe(true);
+    expect(result.overall.score).toBe(fresh.rank.score);
+    expect(result.exercises.filter(x=>x.active)).toHaveLength(1);
+    expect(history['2026-03-01'][0].exercises[0].grip).toBeUndefined();
+    expect(plan.grip).toBeUndefined();
+  }
 });
 
 test('changing handle mid-workout and returning to it keeps sessions and the active split separate', () => {
