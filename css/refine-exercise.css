@@ -1,0 +1,201 @@
+/* One surface for each part of the exercise editor. Glass, Clear and optional
+   outlines come from the normal card, field and checkbox rules. */
+#page-plan .plan-exercise-detail {
+  --editor-gap: clamp(8px, 2.2vw, 10px);
+  display: grid;
+  gap: var(--editor-gap);
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+#page-plan .plan-exercise-detail .card {
+  margin: 0;
+  padding: 8px clamp(12px, 3.6vw, 16px) 14px;
+}
+#page-plan .plan-exercise-detail .plan-exercise-top {
+  display: grid;
+  grid-template-columns: 44px clamp(48px, 15vw, 64px) minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding-inline: 0;
+}
+#page-plan .plan-exercise-top .grow small {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 600;
+}
+#page-plan .plan-exercise-top .exercise-guide-button {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+}
+#page-plan .plan-exercise-top .exercise-guide-button:has(canvas,img:not([hidden])) > .icon {
+  position: absolute;
+  visibility: visible;
+  z-index: 1;
+  inset: auto -1px -1px auto;
+  width: 18px;
+  height: 18px;
+  color: var(--accent-text,var(--text));
+  background: var(--page-bg);
+  border-radius: 50%;
+}
+#page-plan .plan-exercise-top .plan-favorite { color: var(--muted); }
+#page-plan .plan-favorite .icon { width: 23px; height: 23px; }
+#page-plan .plan-exercise-top .plan-favorite[aria-pressed=true] .icon {
+  color: var(--accent-text,var(--text));
+  fill: currentColor;
+}
+
+/* The help disclosure uses the spare space in the heading, then opens
+   across the full width so technical instructions aren't squeezed. */
+#page-plan .plan-exercise-detail h2,
+#page-plan .plan-exercise-note > span,
+#page-plan .target-switch,
+#page-plan .plan-progress {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+#page-plan .plan-exercise-detail :is(h2,.target-switch,.plan-progress,.plan-exercise-note) .icon {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  color: var(--accent-text,var(--text));
+}
+#page-plan .target-heading { display: grid; align-items: start; }
+#page-plan .target-heading :is(h2,details) { grid-area: 1 / 1; margin: 0; }
+#page-plan .target-heading h2 { justify-self: start; max-width: calc(100% - 6.3rem); }
+#page-plan .plan-logging-hint summary,
+#page-plan .target-change {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  width: max-content;
+  margin: 0 0 0 auto;
+  padding: 4px 0;
+  font-size: .8rem;
+  font-weight: 650;
+  color: var(--accent-text,var(--text));
+}
+#page-plan .plan-logging-hint summary::-webkit-details-marker { display:none; }
+#page-plan .plan-logging-hint summary .icon,
+#page-plan .target-change .icon { width: 16px; height: 16px; }
+#page-plan .plan-logging-hint[open] summary .icon { transform: rotate(180deg); }
+#page-plan .plan-logging-hint p { margin: 0 0 10px; font-size: .8rem; }
+#page-plan .plan-exercise-detail :is(.ex-edit-fields,.exercise-setup) {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: var(--editor-gap);
+  margin: 2px 0 0;
+  align-items: stretch;
+}
+#page-plan .plan-exercise-detail .field.compact > span {
+  font-size: .765rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0 0 5px;
+}
+#page-plan .plan-exercise-detail .field.compact {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#page-plan .plan-exercise-detail :is(.input,.stepper) {
+  min-width: 0;
+  min-height: 44px;
+  height: auto;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 1px solid var(--form-edge);
+  border-radius: var(--r-md);
+  font-variant-numeric: tabular-nums;
+}
+#page-plan .plan-exercise-detail .input { padding: 8px 11px; }
+#page-plan .plan-exercise-detail .choice-trigger { flex: 1; font-size: .89rem; gap: 4px; }
+#page-plan .plan-exercise-detail .choice-trigger > span:first-child { overflow: visible; }
+#page-plan .plan-exercise-detail .stepper {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(24px, 1fr) minmax(44px, 1fr);
+  background: transparent;
+  overflow: visible;
+}
+#page-plan .plan-exercise-detail .stepper button { width: 100%; color: var(--accent-text,var(--text)); }
+html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { background: transparent; }
+#page-plan .plan-exercise-detail [data-field="target"] { height: 46px; text-align: center; }
+#page-plan .plan-exercise-detail .stepper button:focus-visible { outline-offset: -2px; }
+#page-plan .plan-exercise-detail .stepper output { font-size: 1rem; color: var(--text); }
+#page-plan .plan-exercise-detail .needs-pick .choice-trigger {
+  border-color: color-mix(in srgb,var(--accent-text,var(--text)) 55%,transparent);
+}
+#page-plan .plan-progress {
+  display: grid;
+  grid-template-columns: 19px auto minmax(0,1fr);
+  align-items: start;
+  margin: 10px 0 0;
+  row-gap: 0;
+}
+#page-plan .plan-progress .hint { grid-column: 2 / -1; }
+#page-plan .plan-progress h3 { font-size: .91rem; font-weight: 700; }
+#page-plan .plan-progress .hint,
+#page-plan .target-switch small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 500;
+  line-height: 1.36;
+}
+#page-plan .plan-progress strong {
+  margin-inline-start: auto;
+  color: var(--accent-text,var(--text));
+  text-align: end;
+  font-size: .91rem;
+}
+#page-plan .equipment-line { display: flex; align-items: center; gap: 8px; }
+#page-plan .target-equipment:not(:has(.field,.toggle)) { padding-block: 4px; }
+#page-plan .target-equipment .exercise-setup > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+#page-plan .target-equipment .setup-focus { margin: 10px 0 0; }
+#page-plan .target-equipment .focus-map { width: 70px; }
+#page-plan .plan-exercise-detail .target-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding-block: 4px 12px;
+}
+#page-plan .target-switch { padding-block: 6px; }
+#page-plan .target-switch > span { flex: 1; min-width: 0; }
+html:root body #page-plan .plan-exercise-detail .warmup-count {
+  margin: 0 0 2px;
+  padding: 0 0 0 28px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+#page-plan .warmup-count .stepper { width: calc(50% + 14px - var(--editor-gap) / 2); flex-shrink: 0; }
+#page-plan .plan-exercise-detail .plan-exercise-note { margin: 0; }
+#page-plan .plan-exercise-detail .input-note { font-weight: 400; }
+#page-plan .plan-exercise-detail .plan-exercise-note > span { min-height: 36px; letter-spacing: normal; }
+#page-plan .plan-exercise-detail .plan-remove-exercise {
+  color: var(--danger);
+  justify-self: center;
+  padding-inline: 16px;
+  font-size: .87rem;
+  margin-block: 0;
+}
+@media (max-width: 355px) {
+  #page-plan .plan-exercise-detail .plan-exercise-top { gap: 4px; }
+  #page-plan .plan-exercise-detail .choice-trigger { padding-inline: 7px; font-size: .83rem; }
+}

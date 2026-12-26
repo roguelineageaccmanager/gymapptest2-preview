@@ -2,7 +2,7 @@ import { html, raw, replaceContent } from '../core/dom.js';
 import { state, saveSettings } from '../state.js';
 import { account, setPublicProfile } from '../cloud/sync.js';
 import { locations, locationById, switchLocation } from '../domain/locations.js';
-import { PALETTES, withGlass, applyAppearance, usesGlassSurfaces } from '../domain/appearance.js';
+import { PALETTES, paletteAppearance, applyAppearance, usesGlassSurfaces } from '../domain/appearance.js';
 import { applyTheme } from './theme.js';
 import { openSheet, markBusy, confirmDialog } from './sheet.js';
 import { icons } from './icons.js';
@@ -128,7 +128,7 @@ function setupAppearance(sheet) {
   const palette = PALETTES.find(p=>p.id === sheet.elements.themeChoice.value);
   const glass = sheet.elements.glassLook.checked;
   if (!palette && glass === usesGlassSurfaces(state.settings)) return null;
-  return withGlass(palette?.appearance || state.settings, glass, state.settings.keepOutlines);
+  return paletteAppearance(palette?.appearance || state.settings, glass, state.settings);
 }
 
 export async function editPreferences(mode = 'setup') {

@@ -1293,7 +1293,7 @@ export function closeSession(fromBack) {
   $('restBar').hidden = true;
   document.body.classList.remove('session-open');
   setBackgroundInert(false);
-  if (!fromBack && closeLayer) closeLayer();
+  const historyClosed = !fromBack && closeLayer ? closeLayer() : undefined;
   closeLayer = null;
   dismissUndo(); // an Undo for a set can't act once the workout is closed
   // Show the "Workout running" bar first, so focus can go back to it.
@@ -1305,6 +1305,15 @@ export function closeSession(fromBack) {
     fallback?.focus({ preventScroll: true });
   }
   returnFocus = null;
+  return historyClosed;
+}
+
+// Back restores the page scroll asynchronously. Let that finish before
+// positioning the editor at the top, even when Plan was far down its list.
+async function editPlanFromSession(name) {
+  const owner = account.user?.id;
+  await closeSession(false);
+  if (!s && owner === account.user?.id && Object.hasOwn(state.workouts,name)) emit('gym:edit-running-plan',name);
 }
 
 async function start({ confirmed = false } = {}) {
@@ -1316,7 +1325,7 @@ async function start({ confirmed = false } = {}) {
       const incomplete=Object.entries(state.workouts).map(([name,items])=>[name,items.filter(needsAttachment)]).filter(([,items])=>items.length);
       const edit=await openSheet({title:'Choose attachments',subtitle:'Pick the attachment for these exercises in Plan, then start.',className:'attach-needed-sheet',body:html`${incomplete.map(([name,items])=>html`<button type="button" class="row row-btn" data-fix-routine="${name}"><span class="row-main"><b>${name}</b><small>${items.map(e=>exerciseDisplayName(e.name)).join(', ')}</small></span>${icons.chevron}</button>`)}`,
         onMount(sheet,close){on(sheet,'click','[data-fix-routine]',(_,button)=>close(button.dataset.fixRoutine));},actions:[{label:'Not now',tone:'ghost'}],settleHistory:true});
-      if(edit && s===current){closeSession(false);emit('gym:edit-running-plan',edit);}
+      if(edit && s===current) await editPlanFromSession(edit);
       return false;
     }
     const other = getActive();
@@ -1702,7 +1711,11 @@ export function initSession() {
     const current = s, button = $('sessionOptions');
     const action = await actionSheet(button, s.day, [
       s.exercises.length > 1 && {key:'jump', label:'Jump to exercise', icon:icons.list},
-      s.quick ? {key:'add', label:'Add exercise', icon:icons.plus} : {key:'plan', label:'Edit plan', icon:icons.edit},
+      s.quick && {key:'add', label:'Add exercise', icon:icons.plus},
+      !s.independent && Object.hasOwn(state.workouts,s.day) && {
+        key:'plan', label:'Edit plan', icon:icons.edit,
+        detail:s.quick ? 'Changes apply to future workouts' : '',
+      },
       {key:'cancel', label:'Cancel workout', icon:icons.trash, danger:true},
     ]);
     if (!action || current !== s) return;
@@ -1723,10 +1736,8 @@ export function initSession() {
       card.querySelector('.exercise-title-link').focus({preventScroll:true});
       return;
     }
-    const name = s.day;
     saveDraft();
-    closeSession(false);
-    emit('gym:edit-running-plan', name);
+    await editPlanFromSession(s.day);
   };
   listen('gym:open-update', () => closeSession(false));
   $('sessionMain').onclick = () => { if (!s || s.preview) return; if (s.test) { closeSession(false); return; } unlockAudio(); if (s.retro || s.started) finish(); else start(); };

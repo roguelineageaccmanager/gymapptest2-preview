@@ -3,7 +3,7 @@ import { withGlass, THEME_SETS, cleanAppearance, applyAppearance, keepsOutlines,
 // Applies the chosen theme (Settings → Appearance) to the page.
 import { state, saveSettings } from '../state.js';
 import { listen, emit, previewDemoProfile, readPreviewEntryTheme, read, write } from '../core/store.js';
-import { sanitizeTheme, resolveBase, themeColors, inkFor } from '../domain/theme.js';
+import { sanitizeTheme, resolveBase, themeColors, inkFor, selectionInk } from '../domain/theme.js';
 import { navOpacity } from '../domain/settings.js';
 
 const light = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: light)') : null;
@@ -101,16 +101,20 @@ export function applyTheme(appearance = activeAppearance()) {
   }
   if (validColor(settings.buttonTextColor)) root.style.setProperty('--button-text', settings.buttonTextColor);
   else root.style.removeProperty('--button-text');
-  for (const [key, variable] of [['bodyColor', '--body-color'], ['updateColor', '--update-bg'], ['buttonColor', '--control-bg'], ['selectedColor', '--selected-bg'], ['selectedTextColor', '--selected-ink'], ['inputColor', '--field-bg'], ['badgeColor', '--badge-bg'], ['streakColor', '--streak-bg'], ['navColor', '--nav-selected-bg'], ['navTextColor', '--nav-selected-ink']]) {
+  for (const [key, variable] of [['bodyColor', '--body-color'], ['updateColor', '--update-bg'], ['buttonColor', '--control-bg'], ['selectedColor', '--selected-bg'], ['inputColor', '--field-bg'], ['badgeColor', '--badge-bg'], ['streakColor', '--streak-bg'], ['navColor', '--nav-selected-bg']]) {
     if (validColor(settings[key])) root.style.setProperty(variable, settings[key]);
     else root.style.removeProperty(variable);
   }
-  if (validColor(settings.selectedColor) && !validColor(settings.selectedTextColor)) root.style.setProperty('--selected-ink', inkFor(settings.selectedColor));
+  const selected = validColor(settings.selectedColor) ? settings.selectedColor : t.accent;
+  root.style.setProperty('--selected-ink', selectionInk(selected, settings.selectedTextColor));
   for (const [key, variable] of [['updateColor', '--update-ink'], ['buttonColor', '--control-ink'], ['badgeColor', '--badge-ink'], ['streakColor', '--streak-ink']]) {
     if (validColor(settings[key])) root.style.setProperty(variable, inkFor(settings[key]));
     else root.style.removeProperty(variable);
   }
-  if (validColor(settings.navColor) && !validColor(settings.navTextColor)) root.style.setProperty('--nav-selected-ink', inkFor(settings.navColor));
+  if (validColor(settings.navColor) || validColor(settings.navTextColor)) {
+    const nav = validColor(settings.navColor) ? settings.navColor : selected;
+    root.style.setProperty('--nav-selected-ink', selectionInk(nav, settings.navTextColor));
+  } else root.style.removeProperty('--nav-selected-ink');
   root.style.setProperty('--live', t.accent);
   root.style.setProperty('--live-ink', t.ink);
   // The phone's status bar matches the page.

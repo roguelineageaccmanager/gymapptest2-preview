@@ -1,0 +1,146 @@
+import { test, expect } from '@playwright/test';
+
+async function demo(page, width) {
+  await page.setViewportSize({width, height: 660});
+  await page.goto('/index.html');
+  await page.locator('#previewEntryDemo').click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await expect(page.locator('[data-today-options]')).toBeVisible();
+}
+
+test.beforeEach(async ({page, baseURL}) => {
+  await page.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin
+    ? route.continue() : route.abort());
+  page.on('pageerror', error => { throw error; });
+});
+
+const menu = (page, name) => page.locator(`[data-routine-options="${name}"]`);
+const dialog = page => page.getByRole('dialog');
+const action = (page, key) => dialog(page).locator(`[data-option="${key}"]`);
+const title = page => page.locator('.plan-routine-top h1');
+
+test('Workout menu opens the intended editor, returns focus and keeps the drag target separate', async ({page}) => {
+  await demo(page, 320);
+  await page.locator('.nav-btn[data-page=plan]').click();
+  const grip = page.locator('[data-routine="Bodyweight"] [data-drag-workout]');
+  await grip.press('Alt+ArrowUp');
+  await expect(page.locator('[data-routine]').first()).toHaveAttribute('data-routine','Bodyweight');
+  await expect(grip).toBeFocused();
+  const trigger = menu(page,'Cables and sides');
+  await trigger.evaluate(el => el.scrollIntoView({block:'center'}));
+  const offset = await page.evaluate(() => scrollY);
+  expect(offset).toBeGreaterThan(0);
+  await trigger.press('Enter');
+  await expect(dialog(page)).toBeFocused();
+  await expect(action(page,'start')).toHaveCount(0);
+  await expect(action(page,'edit')).toHaveAccessibleDescription(/attachment/i);
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await action(page,'edit').click();
+  await expect(title(page)).toHaveText('Cables and sides');
+  await expect(title(page)).toBeFocused();
+  await expect(page.locator('#sheetRoot')).toBeEmpty();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.goBack();
+  await expect(trigger).toBeFocused();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(offset);
+});
+
+test('Rename, duplicate and delete keep the right workout and require explicit deletion', async ({page}) => {
+  await demo(page, 390);
+  await page.locator('.nav-btn[data-page=plan]').click();
+  const original = 'Dumbbells', next = 'Long workout with dumbbells and benches';
+  await menu(page,original).click();
+  await action(page,'rename').click();
+  const field = dialog(page).getByRole('textbox');
+  await expect(field).toBeFocused();
+  await field.fill('Bodyweight');
+  await field.press('Enter');
+  await expect(dialog(page).locator('.form-error')).toContainText('already have');
+  await field.fill(next);
+  await field.press('Enter');
+  await expect(menu(page,next)).toBeFocused();
+  await expect(menu(page,original)).toHaveCount(0);
+  await menu(page,next).click();
+  await action(page,'edit').click();
+  await expect(title(page)).toHaveText(next);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const exercises = page.locator('.plan-summary-row');
+  const before = await exercises.allTextContents();
+  expect(before.length).toBeGreaterThan(0);
+  await menu(page,next).click();
+  await action(page,'duplicate').click();
+  await field.fill('Duplicate');
+  await field.press('Enter');
+  await expect(title(page)).toHaveText('Duplicate');
+  expect(await exercises.allTextContents()).toEqual(before);
+  for (const confirm of [false, true]) {
+    await menu(page,'Duplicate').click();
+    await action(page,'delete').click();
+    await expect(dialog(page)).toContainText('workout history stays');
+    await dialog(page).getByRole('button',{name:confirm ? 'Delete' : 'Cancel', exact:true}).click();
+    if (!confirm) await expect(title(page)).toHaveText('Duplicate');
+  }
+  await expect(menu(page,next)).toBeVisible();
+  await expect(menu(page,'Duplicate')).toHaveCount(0);
+  await expect(page.locator('[data-routine]')).toHaveCount(7);
+});
+
+test('Edit plan from a running workout above another exercise restores the correct header and timer', async ({page}) => {
+  await demo(page, 320);
+  const name = 'Logging sampler';
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await menu(page,name).click();
+  await action(page,'start').click();
+  await expect(page.locator('#sessionTitle')).toHaveText(name);
+  const active = () => page.evaluate(async () => (await import('/js/ui/session.js')).getActive());
+  const running = await active();
+  expect(running.day).toBe(name);
+  await page.locator('#sessionBack').click();
+  await menu(page,'Bodyweight').click();
+  await expect(action(page,'start')).toHaveCount(0);
+  await expect(action(page,'resume')).toHaveCount(0);
+  await action(page,'edit').click();
+  // Save a nonzero scroll position in the editor under the running workout.
+  const exercise = page.locator('[data-open-exercise]').last();
+  await exercise.evaluate(el => el.scrollIntoView({block:'center'}));
+  await exercise.click();
+  await expect(page.locator('[data-close-exercise]')).toBeVisible();
+  await page.locator('#activeBar button').click();
+  await page.locator('#sessionOptions').click();
+  await action(page,'plan').click();
+  await expect(title(page)).toHaveText(name);
+  await expect(page.locator('#sheetRoot')).toBeEmpty();
+  await expect(title(page)).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator('#activeBar')).toContainText(name);
+  await menu(page,name).click();
+  await action(page,'resume').click();
+  await expect(page.locator('#session')).toBeVisible();
+  expect(await active()).toMatchObject({key:running.key, startedAt:running.startedAt});
+});
+
+test('Today and unscheduled workout menus point to the right plan without changing the current workout', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await demo(page, 430);
+  const trigger = page.locator('[data-today-options]');
+  await trigger.click();
+  await action(page,'preview').click();
+  await expect(page.locator('#sessionTitle')).toHaveText('Logging sampler');
+  await page.locator('#sessionBack').click();
+  await trigger.click();
+  await action(page,'edit').click();
+  await expect(title(page)).toHaveText('Logging sampler');
+  await page.locator('[data-routine-back]').click();
+  await page.locator('.nav-btn[data-page=today]').click();
+  await trigger.click();
+  await action(page,'choose').click();
+  await dialog(page).locator('[data-launch]').filter({hasText:'Dumbbells'}).click();
+  await page.locator('#sessionOptions').click();
+  await expect(action(page,'add')).toBeVisible();
+  await expect(action(page,'plan')).toHaveAccessibleDescription(/future workouts/);
+  await action(page,'plan').click();
+  await expect(title(page)).toHaveText('Dumbbells');
+  await expect(page.locator('#activeBar')).toContainText('Dumbbells');
+});

@@ -1,6 +1,6 @@
 import { focusPanel } from './setup-focus.js';
 import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
-import { exactEntry, canAddExercise, configureLibraryExercise, chooseMovementVersion, chooseAttachment, chooseGrip, completeGrip, defaultExerciseSetup, libraryMatches, libraryResult, chooseLibraryFilter, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
+import { exactEntry, canAddExercise, configureLibraryExercise, chooseAttachment, chooseGrip, completeGrip, defaultExerciseSetup, libraryMatches, libraryResult, chooseLibraryFilter, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
 import { setupArtwork, exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
@@ -33,9 +33,9 @@ import { rotationOn, saveRotation } from './rotation.js';
 import { MAX_ROTATION } from '../domain/rotation.js';
 import { weekPlanOn, saveWeekPlan } from './week-plan.js';
 import { freestyleOn, pickWeekDay, copyLastWeek, weekPicks, lastWeekPicks, weekSchedule, weekKey, renameInWeekPlan, MAX_WEEKS_AHEAD } from '../domain/week-plan.js';
-import { getActive, renameRunningWorkout } from './session.js';
+import { getActive, openSession, renameRunningWorkout } from './session.js';
 import { icons, navIcons } from './icons.js';
-import { choiceField, chooseOption, formChoice } from './choice.js';
+import { choiceField, chooseOption, formChoice, setFormPicker } from './choice.js';
 
 let planPane = 'workouts';
 let editing = null; // routine name open in the editor
@@ -73,12 +73,20 @@ function rotationCard() {
 }
 
 const planMode = () => (freestyleOn(state.settings.weekPlan) ? 'freestyle' : weekPlanOn() && !state.settings.weekPlan.repeats ? 'this-week' : rotationOn() ? 'rotation' : 'week');
+const repeatIcon = html`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V9a3 3 0 0 1 3-3h14m-3-3 3 3-3 3M21 13v2a3 3 0 0 1-3 3H4m3 3-3-3 3-3"/></svg>`;
+const restIcon = html`<svg class="icon schedule-rest" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></svg>`;
 const SCHEDULE_TYPES = [
-  {value:'week', label:'Repeat weekly', description:'Repeat the same days with optional one-off changes.'},
-  {value:'this-week', label:'Plan by week', description:'Pick workouts separately each week.'},
-  {value:'rotation', label:'Rotation', description:'Follow an order that advances as you log.'},
-  {value:'freestyle', label:'Freestyle', description:'Pick a workout on Today whenever you train.'},
+  {value:'week', label:'Repeat weekly', badge:repeatIcon, description:'Same days each week.'},
+  {value:'this-week', label:'Plan by week', badge:navIcons.calendar, description:'Set each week separately.'},
+  {value:'rotation', label:'Rotation', badge:icons.list, description:'Advance after each workout.'},
+  {value:'freestyle', label:'Freestyle', badge:icons.sparkle, description:'Pick a workout on Today.'},
 ];
+const scheduleChoice = options => chooseOption({ ...options, className:'schedule-choices', layout:'schedule', navigation:'close' });
+function scheduleBadge(name) {
+  if (!name) return restIcon;
+  const badge = workoutBadge(name, state.settings);
+  return Array.from(badge).length > 1 ? html`<span class="schedule-initials">${badge}</span>` : badge;
+}
 // Which week the By week view shows: 0 = this week, 1 = next week, ...
 let weekOffset = 0;
 const viewDate = () => addDays(new Date(), 7 * weekOffset);
@@ -112,7 +120,7 @@ function scheduleWeek() {
   const canCopy = Object.keys(previous).some(i => !Object.hasOwn(picks, i) && (previous[i] === null || state.workouts[previous[i]]));
   const type = SCHEDULE_TYPES.find(item => item.value === mode);
   const typeControl = html`<button type="button" class="input schedule-type" data-schedule-type aria-haspopup="dialog" aria-label="Schedule type: ${type.label}">
-    ${navIcons.calendar}<span><small>Schedule type</small><strong>${type.label}</strong></span>${icons.chevron}</button>`;
+    ${type.badge}<span><small>Schedule type</small><strong>${type.label}</strong></span>${icons.chevron}</button>`;
   if (mode === 'freestyle') return html`<section class="schedule-week" data-key="week" aria-label="Schedule">
     ${typeControl}
     <div class="card freestyle-schedule"><p>Choose your workout when you’re ready to train.</p>
@@ -206,21 +214,23 @@ async function editScheduledDay(trigger, i) {
   const slots = before.plan?.on ? weekSchedule(before.plan,state.workouts,when) : before.schedule;
   const overrides = before.plan?.on && before.plan.repeats ? weekPicks(before.plan,when) : {};
   const days = skip => DOW.flatMap((_, n) => n === skip ? [] : [{
-    value:n, label:scheduleDayTitle(n,when), description:scheduleDayName(slots[n]),
+    value:n, label:scheduleDayTitle(n,when), description:scheduleDayName(slots[n]), badge:scheduleBadge(slots[n]),
   }]);
   const names = Object.keys(state.workouts);
   const canRepeat = mode === 'week' && !weekOffset;
   const isRest = mode === 'this-week' ? weekPicks(before.plan,when)[i] === null : !slots[i] && (before.plan?.on || !dayUnset(i));
   let selected = slots[i] || (isRest ? '' : null);
   const workoutLabel = () => selected === null ? 'Choose a workout or rest' : scheduleDayName(selected);
-  const workoutDetail = () => selected ? workoutSummary(state.workouts[selected]) : '';
+  const workoutDetail = () => selected ? workoutSummary(state.workouts[selected]) : selected === '' ? 'No workout scheduled' : '';
+  const workoutMark = () => selected === null ? icons.dumbbell : scheduleBadge(selected);
   const result = await openSheet({
     title:scheduleDayTitle(i,when), className:'schedule-day-sheet', settleHistory:true, navigation:'close',
     body:html`<span class="field-label">Workout</span>
       <button type="button" class="input choice-trigger schedule-workout-trigger" data-schedule-pick
         aria-haspopup="dialog" aria-expanded="false" aria-label="Workout: ${workoutLabel()}">
-        <span><b data-schedule-workout>${workoutLabel()}</b>
-          <small data-schedule-detail${selected ? '' : raw(' hidden')}>${workoutDetail()}</small></span>
+        <span class="choice-badge" aria-hidden="true">${workoutMark()}</span>
+        <span class="choice-copy"><b data-schedule-workout>${workoutLabel()}</b>
+          <small data-schedule-detail${selected === null ? raw(' hidden') : ''}>${workoutDetail()}</small></span>
         <span class="choice-chevron" aria-hidden="true">${icons.chevron}</span>
       </button>
       ${canRepeat ? html`<label class="toggle schedule-repeat">
@@ -229,7 +239,7 @@ async function editScheduledDay(trigger, i) {
       </label>` : ''}
       <div class="schedule-extra">
         ${Object.hasOwn(overrides,i) ? html`<button type="button" class="link-btn" data-use-weekly>Use weekly plan (${scheduleDayName(before.plan.fixed[i])})</button>` : ''}
-        <button type="button" class="link-btn" data-schedule-swap>Swap with another day</button>
+        <button type="button" class="link-btn" data-schedule-swap>${icons.swap}Swap with another day</button>
         ${names.length ? '' : html`<button type="button" class="link-btn" data-schedule-new>Create a workout</button>`}
       </div>`,
     actions:[{label:'Save schedule',tone:'primary',submit:true,onClick:(close,sheet)=>{
@@ -244,16 +254,17 @@ async function editScheduledDay(trigger, i) {
     onMount(sheet,close) {
       const pick = sheet.querySelector('[data-schedule-pick]');
       pick.onclick = async () => {
-        const choice = await chooseOption({trigger:pick,title:'Choose workout',layout:'cards',selected,
-          options:[...names.map(name=>({value:name,label:name,badge:workoutBadge(name,state.settings),
-            description:workoutSummary(state.workouts[name])})),{value:'',label:'Rest day',badge:icons.minus}]});
+        const choice = await scheduleChoice({trigger:pick,title:'Choose workout',subtitle:scheduleDayTitle(i,when),selected,
+          options:[...names.map(name=>({value:name,label:name,badge:scheduleBadge(name),
+            description:workoutSummary(state.workouts[name])})),{value:'',label:'Rest day',badge:restIcon,description:'No workout scheduled'}]});
         if (choice === null || !pick.isConnected) return;
         selected = choice;
+        replaceContent(pick.querySelector('.choice-badge'),html`${workoutMark()}`);
         pick.setAttribute('aria-label', 'Workout: ' + workoutLabel());
         pick.querySelector('[data-schedule-workout]').textContent = workoutLabel();
         const detail = pick.querySelector('[data-schedule-detail]');
         detail.textContent = workoutDetail();
-        detail.hidden = !selected;
+        detail.hidden = false;
         sheet.querySelector('.form-status').textContent = '';
       };
       const repeat = sheet.elements.namedItem('repeat');
@@ -276,7 +287,7 @@ async function editScheduledDay(trigger, i) {
   }
   let j = null, changes, scope;
   if (result === 'swap') {
-    j = await chooseOption({trigger,title:'Swap with another day',subtitle:scheduleDayTitle(i,when)+' · '+scheduleDayName(slots[i]),options:days(i)});
+    j = await scheduleChoice({trigger,title:'Swap with another day',subtitle:scheduleDayTitle(i,when)+' · '+scheduleDayName(slots[i]),options:days(i)});
     if (j === null || !stillCurrent()) return;
     changes = {[i]:slots[j] ?? null,[j]:slots[i] ?? null};
     scope = await openSheet({
@@ -333,10 +344,17 @@ async function editWeek() {
   const result = await openSheet({
     title:weekly ? 'Edit weekly plan' : weekTitle(),
     subtitle:weekly ? 'Repeats every week. One-off changes stay in place.' : 'Changes apply to this week only.',
-    className:'schedule-batch', settleHistory:true,
+    className:'schedule-batch', settleHistory:true, navigation:'close',
     body:html`${DOW.map((day,i) => formChoice(day,'day'+i,[
       ...(!values[i] ? [['','Nothing planned']] : []),...choices,['rest','Rest day'],
     ],values[i]))}`,
+    onMount(sheet) {
+      setFormPicker(sheet, picker => scheduleChoice({
+        ...picker,
+        options:picker.options.map(option => ({...option, badge:!option.value ? icons.minus
+          : option.value === 'rest' ? restIcon : scheduleBadge(option.label)})),
+      }));
+    },
     actions:[{label:'Save schedule',tone:'primary',submit:true,onClick:(close,sheet)=>{
       const form = new FormData(sheet);
       const changes = {};
@@ -467,10 +485,37 @@ function routineOptions(name) {
   return html`<button type="button" class="more-trigger" data-routine-options="${name}" aria-label="More options for ${name}" aria-haspopup="dialog">${icons.more}</button>`;
 }
 
+function routineRow(name, index, reorderable) {
+  const missing = incompleteSetups(name);
+  const hint = missing.length === 1
+    ? (needsNewAttachment(missing[0]) ? 'Attachment' : positionTitle(missing[0].name)) + ' needed'
+    : `${missing.length} incomplete setups`;
+  const days = DOW.filter((_,i) => state.schedule[i] === name);
+  const schedule = days.length === 7 ? 'Daily' : days.map(d => d.slice(0,3)).join(', ');
+  const badge = workoutBadge(name, state.settings);
+  return html`<div class="routine-item" data-key="routine-${name}" data-routine="${name}">
+    ${reorderable ? html`<button type="button" class="drag-handle routine-drag" data-drag-workout
+      aria-label="${name}: position ${index + 1}. Drag to reorder or use Alt and arrow up or down."
+      aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${icons.grip}</button>` : ''}
+    <button type="button" class="routine" data-edit="${name}">
+      <span class="routine-mark${Array.from(badge).length > 1 ? ' multi' : ''}" aria-hidden="true">${badge}</span>
+      <span class="row-main">
+        <b class="routine-title">${name}</b>
+        <span class="routine-meta">
+          <small>${workoutSummary(state.workouts[name])}</small>
+          ${schedule ? html`<span class="routine-days">${navIcons.calendar}${schedule}</span>` : ''}
+        </span>
+        ${missing.length ? html`<small class="routine-missing"><i class="plan-warning" aria-hidden="true">!</i>${hint}</small>` : ''}
+      </span>
+    </button>
+    ${routineOptions(name)}
+  </div>`;
+}
+
 function planPaneBody(pane) {
   if (pane === 'training') return segTabs('training', [
     {label:'Defaults',body:trainingSettings()},
-    {label:'Gym weight plates',body:html`<section class="card training-plates" data-key="gym-plates">
+    {label:'Gym weight plates',hint:Array.isArray(state.settings.gymPlates) ? '' : 'Set up plates',body:html`<section class="card training-plates" data-key="gym-plates">
     <p class="muted">Pick the plates available for warm-ups. Leave all sizes blank to use the defaults.</p>
     <form data-gym-plates>
       ${plateFields(state.settings.gymPlates)}
@@ -484,19 +529,9 @@ function planPaneBody(pane) {
   const names = Object.keys(state.workouts);
   return html`<div class="plan-routines-heading"><h2 data-key="mine">Workouts <small>${names.length}</small></h2>
       <button type="button" class="btn btn-primary" data-new data-key="new">${icons.plus} New workout</button></div>
-    ${names.length ? html`<div class="routine-list plan-workout-list compact-routines${names.length > 1 ? ' reorderable' : ''}" data-surface="group" data-key="routines">${names.map((n, index) => {
-      const missing = incompleteSetups(n);
-      const setupHint = missing.length === 1
-        ? (needsNewAttachment(missing[0]) ? 'Attachment' : positionTitle(missing[0].name)) + ' needed'
-        : `${missing.length} incomplete setups`;
-      return html`<div class="routine-item" data-key="routine-${n}" data-routine="${n}">${names.length > 1 ? html`<button type="button" class="drag-handle routine-drag" data-drag-workout aria-label="${n}: position ${index + 1}. Drag to reorder or use Alt and arrow up or down." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${icons.grip}</button>` : ''}<button type="button" class="routine" data-edit="${n}">
-        <span class="row-main"><span class="routine-title"><b>${n}</b><span class="routine-mark" aria-hidden="true">${workoutBadge(n, state.settings)}</span></span>
-          <small>${workoutSummary(state.workouts[n])}</small>
-          ${missing.length ? html`<small class="routine-missing"><i class="plan-warning" aria-hidden="true">!</i>${setupHint}</small>` : ''}</span>
-        <span class="routine-days">${DOW.filter((_,i)=>state.schedule[i]===n).map(d=>d.slice(0,3)).join(', ')}</span>
-        </button>
-        ${routineOptions(n)}</div>`;
-    })}</div>` : html`<div class="empty-inline" data-key="no-routines"><p>No workouts yet.</p><p class="muted">Create one like Push, Pull, Legs, Upper or Lower.</p></div>`}
+    ${names.length ? html`<div class="routine-list plan-workout-list compact-routines${names.length > 1 ? ' reorderable' : ''}" data-surface="group" data-key="routines">
+      ${names.map((name,index) => routineRow(name, index, names.length > 1))}
+    </div>` : html`<div class="empty-inline" data-key="no-routines"><p>No workouts yet.</p><p class="muted">Create one like Push, Pull, Legs, Upper or Lower.</p></div>`}
     ${muscleSetsCard()}
     <section class="plan-rest" data-key="rest-controls" aria-label="Rest">
       <button type="button" class="routine rest-day-routine" data-edit-rest-day data-key="rest-day"><img src="${restImage()}" alt=""><span class="row-main"><b>Rest day</b></span><span class="chev">${icons.image}</span></button>
@@ -564,18 +599,47 @@ function exerciseRow(e, index, link = {}) {
   </li>`;
 }
 
-// Progression rule and superset pairing, both optional and stored on the exercise.
-function planExtras(e) {
-  const routine = list() || [], index = routine.findIndex(x => x.name === e.name), next = routine[index + 1];
-  const seconds = measurement(e) === 'seconds';
-  const hint = seconds ? null : planProgression(e);
-  const advice = !hint ? '' : hint.next == null ? `After every set reaches ${hint.top || 'the top of the'} reps, add ${hint.step} kg. Log this exercise once to get a suggestion.`
-    : hint.ready ? `Last time every set reached ${hint.top} reps at ${hint.last} kg. Next: ${hint.next} kg.`
-    : `Stay at ${hint.last} kg until every set reaches ${hint.top} reps, then add ${hint.step} kg.`;
-  return html`<div class="plan-extras" data-key="plan-extras">
-    ${advice ? html`<div class="plan-progress"><p class="hint progress-hint ${hint?.ready ? 'ready' : ''}" data-key="progress-hint">${advice}</p></div>` : ''}
-    ${next ? html`<label class="toggle compact side-toggle superset-toggle"><input type="checkbox" data-field="superset" aria-label="Superset ${e.name} with ${next.name}"${e.supersetNext ? raw(' checked') : ''}><span>Superset with ${exerciseDisplayName(next.name)}</span></label>` : ''}
+// Suggestions use the same last working sets and increment as the session.
+function progressionAdvice(e) {
+  const hint = planProgression(e);
+  if (!hint) return '';
+  const {step, top, last, next, ready} = hint;
+  const reps = top + (top === 1 ? ' rep' : ' reps');
+  const advice = !top ? 'Set a rep target to see your next weight.'
+    : next == null ? `Log a working weight. Add ${step} kg once every set reaches ${reps}.`
+    : ready ? `You reached ${reps} on every set at ${last} kg.`
+    : `Add ${step} kg once you reach ${reps} on every set.`;
+  return html`<div class="plan-progress" data-key="progress-hint">
+    ${icons.trend}<h3>Progression</h3>
+    ${next != null ? html`<strong>${ready ? 'Try' : 'Stay at'} ${next} kg</strong>` : ''}
+    <p class="hint progress-hint">${advice}</p>
   </div>`;
+}
+
+function trainingOptions(e) {
+  const routine = list() || [], index = routine.findIndex(x => x.name === e.name), next = routine[index + 1];
+  const manual = e.warmupSets > 0;
+  return html`<section class="card target-options" data-key="target-options" aria-label="Exercise options">
+    <label class="toggle target-switch" data-key="warmup">
+      ${icons.flame}<span>Warm-up${!manual && state.settings.autoWarmup !== false
+        ? html`<small>Automatic in Training. Turn on to set your own count.</small>` : ''}</span>
+      <input type="checkbox" data-field="warmup" aria-label="Warm-up sets for ${e.name}"${manual ? ' checked' : ''}>
+    </label>
+    ${manual ? html`<div class="warmup-count" data-key="warmup-count"><span>${e.unilateral ? 'Sets per side' : 'Warm-up sets'}</span>
+      <div class="stepper">
+        <button type="button" data-warmup-count="-1" aria-label="Fewer warm-up sets for ${e.name}">${icons.minus}</button>
+        <output>${e.unilateral ? e.warmupSets / 2 : e.warmupSets}</output>
+        <button type="button" data-warmup-count="1" aria-label="More warm-up sets for ${e.name}">${icons.plus}</button>
+      </div>
+    </div>` : ''}
+    ${next ? html`<label class="toggle target-switch superset-toggle" data-key="superset">
+      ${icons.swap}<span>Superset<small>With ${exerciseDisplayName(next.name)}</small></span>
+      <input type="checkbox" data-field="superset" aria-label="Superset ${e.name} with ${next.name}"${e.supersetNext ? ' checked' : ''}>
+    </label>` : ''}
+    <label class="field plan-exercise-note" data-key="note"><span>${icons.edit} Exercise note</span>
+      <input class="input input-note" data-field="note" value="${e.note}" maxlength="200" placeholder="Seat height, grip…">
+    </label>
+  </section>`;
 }
 
 function availableVersions(e) {
@@ -594,13 +658,17 @@ async function pickVersion(ex) {
     if (!groups.has(group)) groups.set(group,[]);
     groups.get(group).push(variant);
   }
+  const tile = variant => {
+    const current = sameExercise(variant.name, ex.name);
+    return html`<button type="button" data-machine="${variant.name}" aria-pressed="${String(current)}"${current ? raw(' autofocus') : ''}>
+      ${setupArtwork('exercise', variant.name, current ? ex.attachment : undefined, {detail:true, grip:current ? ex.grip : undefined})}
+      ${current ? icons.check : ''}<b>${exerciseDisplayName(variant.name)}</b>
+    </button>`;
+  };
   const picked = await openSheet({
     title:'Choose a version', className:'version-gallery', settleHistory:true,
     body:html`${[...groups].map(([group,items])=>html`<section><h3>${group}</h3>
-      <div class="machine-grid">${items.map(v=>html`<button type="button" data-machine="${v.name}" aria-pressed="${String(sameExercise(v.name,ex.name))}">
-        ${setupArtwork('exercise',v.name,undefined,{detail:true})}
-        ${sameExercise(v.name,ex.name)?icons.check:''}<b>${exerciseDisplayName(v.name)}</b>
-      </button>`)}</div></section>`)}`,
+      <div class="machine-grid">${items.map(tile)}</div></section>`)}`,
     onMount(sheet,close) {
       on(sheet,'click','[data-machine]',(_,button)=>close(button.dataset.machine));
     },
@@ -608,57 +676,80 @@ async function pickVersion(ex) {
   return versions.find(v=>v.name===picked && !sameExercise(v.name,ex.name));
 }
 
+function equipmentControls(e) {
+  const entry = CATALOG.find(x => sameExercise(x.name, e.name));
+  const hasVersions = availableVersions(e).length > 1;
+  const equipment = entry && equipmentLabel(entry.equipment, movementFor(e.name));
+  const canChooseSides = exerciseFamily(e.name)?.variants.length > 1 || !entry;
+  const attachment = setupAttachments(e.name, e.unilateral).some(id => !['none','liftingstraps'].includes(id))
+    ? choiceField({label:'Attachment',value:needsNewAttachment(e) && !e.attachment ? 'Choose…' : attachmentLabel(e) || ATTACHMENTS.none,
+      field:'attachment',context:e.name,attention:needsNewAttachment(e) ? 'Pick the one you use' : ''}) : '';
+  const position = positionTitle(e.name);
+  const grip = setupPositions(e.name,e.attachment,e.unilateral).length
+    ? choiceField({label:position, value:gripLabel(e) || 'Choose…', field:'grip', context:exerciseDisplayName(e.name),
+      attention:needsGrip(e) ? 'Pick a ' + position.toLowerCase() : ''}) : '';
+
+  return html`<section class="card target-equipment" data-key="target-equipment" aria-label="Equipment and setup">
+    ${equipment ? html`<div class="equipment-line">
+      <h2>${icons.dumbbell}<span>${equipment}</span></h2>
+      ${hasVersions ? html`<button class="link-btn target-change" type="button" data-choice="exercise-equipment"
+        aria-label="Change equipment or version for ${exerciseDisplayName(e.name)}" aria-haspopup="dialog">${icons.swap} Change</button>` : ''}
+    </div>` : ''}
+    <div class="exercise-setup">${attachment}${grip}${canChooseSides ? executionControl(e) : ''}</div>
+    ${attachment || grip ? focusPanel(e) : ''}
+  </section>`;
+}
+
 function exerciseEditorView(e) {
   const name = workoutExerciseTitle(baseLift(e.name), e.unilateral);
   const favorite = (state.settings.favoriteExercises || []).includes(e.name);
-  const entry=CATALOG.find(x=>sameExercise(x.name,e.name));
-  const sideChoice=exerciseFamily(e.name)?.variants.length>1||!entry;
-  const warmup=html`<label class="toggle compact side-toggle warmup-toggle"><input type="checkbox" data-field="warmup" aria-label="Warm-up sets for ${e.name}"${e.warmupSets>0?' checked':''}><span>Warm-up</span></label>`;
-  const grip = setupPositions(e.name,e.attachment,e.unilateral).length
-    ? choiceField({ label: positionTitle(e.name), value: gripLabel(e) || 'Choose…', field: 'grip', context: name, attention:needsGrip(e) ? 'Pick a '+positionTitle(e.name).toLowerCase() : '' }) : '';
-  const attachment=setupAttachments(e.name,e.unilateral).some(id => !['none','liftingstraps'].includes(id))?choiceField({label:'Attachment',value:needsNewAttachment(e)&&!e.attachment?'Choose…':attachmentLabel(e)||ATTACHMENTS.none,field:'attachment',context:e.name,attention:needsNewAttachment(e)?'Pick the one you use':''}):'';
-  const equipment = entry ? choiceField({ label: 'Equipment', value: equipmentLabel(entry.equipment, movementFor(e.name)), field: 'exercise-equipment', context: name }) : '';
-  const versions = availableVersions(e);
-  const setupFields = [versions.length>1 ? "" : equipment, attachment, grip];
   const muscles = catalogueRegionLabels(e).join(' · ');
-
-  return html`<header class="top editor-top plan-exercise-top" data-view="exercise"><button type="button" class="icon-btn" data-close-exercise aria-label="Back to ${editing}">${icons.back}</button><div class="grow">
-      <small>${editing}</small>
-      <h1 class="h1-sm" tabindex="-1" title="${name}">${icons.dumbbell}<span>${name}</span></h1>
-      ${muscles ? html`<p class="plan-exercise-muscles muted">${muscles}</p>` : ''}
-    </div></header>
-    <section class="ex-edit plan-exercise-detail" data-ex="${e.name}" data-key="exercise-detail">
-    <div class="plan-exercise-section-head">
-      <h2>Set targets</h2>
+  const timed = measurement(e) === 'seconds';
+  const unit = timed ? 'Seconds' : 'Reps';
+  // Saving an edit re-renders the controls. Keep the help open so the fields stay under the user's finger.
+  const loggingOpen = $('page-plan').querySelector('.plan-logging-hint')?.open;
+  return html`<div class="plan-exercise-detail" data-ex="${e.name}" data-key="exercise-detail" data-view="exercise">
+    <header class="top editor-top plan-exercise-top">
+      <button type="button" class="icon-btn" data-close-exercise aria-label="Back to ${editing}">${icons.back}</button>
       ${exerciseGuideButton(e, { thumbnail:true })}
-      <button type="button" class="icon-btn plan-favorite" data-favorite="${e.name}" aria-label="Favorite ${name}" title="${favorite ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${favorite ? 'true' : 'false'}">${favorite ? '★' : '☆'}</button>
-    </div>
-    <div class="ex-edit-fields">
-      <div class="field compact"><span>${e.unilateral ? 'Sets / side' : 'Sets'}</span>
-        <div class="stepper"><button type="button" data-sets="-1" aria-label="Fewer sets for ${e.name}">${icons.minus}</button><output aria-live="off">${displaySets(e)}</output><button type="button" data-sets="1" aria-label="More sets for ${e.name}">${icons.plus}</button></div></div>
-      <label class="field compact"><span>${measurement(e) === 'seconds' ? 'Seconds' : 'Reps'}</span><input class="input" data-field="target" value="${targetValue(e)}" maxlength="18" placeholder="${measurement(e) === 'seconds' ? '30' : DEFAULT_TARGET}"></label>
-      ${choiceField({ label: 'Measure', value: measurement(e) === 'seconds' ? 'Seconds' : 'Reps', field: 'measurement', context: e.name })}
-      ${choiceField({ label: 'Rest', value: e.rest ? fmtClock(e.rest) : '30 s minimum', field: 'rest', context: e.name })}
-    </div>
+      <div class="grow">
+        <small>${editing}</small>
+        <h1 class="h1-sm" tabindex="-1">${name}</h1>
+        ${muscles ? html`<p class="plan-exercise-muscles muted">${muscles}</p>` : ''}
+      </div>
+      <button type="button" class="icon-btn plan-favorite" data-favorite="${e.name}" aria-label="Favorite ${name}"
+        title="${favorite ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${favorite ? 'true' : 'false'}">${icons.star}</button>
+    </header>
 
-    <details class="plan-logging-hint"><summary>Logging instructions</summary>
-      <p class="hint">${loggingHint(withLoggingSides(e))}</p>
-    </details>
-    ${versions.length>1 ? html`<button class="current-version" type="button" data-choice="exercise-equipment" data-gallery aria-haspopup="dialog">
-      ${setupArtwork('exercise',e.name,e.attachment,{detail:true,grip:e.grip})}
-      <span><small>${equipmentLabel(entry.equipment,movementFor(e.name))}</small><b>${name}</b></span>
-      <span class="version-change">${icons.swap} Change</span>
-    </button>` : ''}
-    <div class="exercise-setup">${setupFields}</div>
-    ${attachment || grip ? focusPanel(e) : ''}
-    <div class="exercise-options">${sideChoice ? executionControl(e) : ''}${warmup}</div>
-    ${!e.warmupSets && state.settings.autoWarmup !== false ? html`<p class="hint">Automatic warm-ups are on in Training. Turn on Warm-up here to set a specific count.</p>` : ''}
-    ${e.warmupSets > 0 ? html`<div class="warmup-count field compact"><span>Warm-up sets${e.unilateral ? ' / side' : ''}</span><div class="stepper"><button type="button" data-warmup-count="-1" aria-label="Fewer warm-up sets for ${e.name}">${icons.minus}</button><output>${e.unilateral ? e.warmupSets / 2 : e.warmupSets}</output><button type="button" data-warmup-count="1" aria-label="More warm-up sets for ${e.name}">${icons.plus}</button></div></div>` : ''}
-    ${planExtras(e)}
-    <label class="field compact plan-exercise-note"><span>Exercise note</span><input class="input input-note" data-field="note" value="${e.note}" maxlength="200" placeholder="Seat height, grip…"></label>
-    <button type="button" class="btn btn-ghost btn-sm plan-remove-exercise" data-remove aria-label="Remove ${e.name}">${icons.trash} Remove exercise</button>
+    <section class="card target-goals" aria-labelledby="exerciseGoalTitle" data-key="target-goals">
+      <div class="target-heading">
+        <h2 id="exerciseGoalTitle">${icons.sliders} Set targets</h2>
+        <details class="plan-logging-hint"${loggingOpen ? raw(' open') : ''}>
+          <summary>How to log ${icons.down}</summary>
+          <p class="hint">${loggingHint(withLoggingSides(e))}</p>
+        </details>
+      </div>
+      <div class="ex-edit-fields">
+        <div class="field compact"><span>${e.unilateral ? 'Sets / side' : 'Sets'}</span>
+          <div class="stepper">
+            <button type="button" data-sets="-1" aria-label="Fewer sets for ${e.name}">${icons.minus}</button>
+            <output aria-live="off">${displaySets(e)}</output>
+            <button type="button" data-sets="1" aria-label="More sets for ${e.name}">${icons.plus}</button>
+          </div>
+        </div>
+        <label class="field compact"><span>${unit}</span>
+          <input class="input" data-field="target" value="${targetValue(e)}" maxlength="18" placeholder="${timed ? '30' : DEFAULT_TARGET}">
+        </label>
+        ${choiceField({label:'Measure', value:unit, field:'measurement', context:e.name})}
+        ${choiceField({label:'Rest', value:e.rest ? fmtClock(e.rest) : '30 s minimum', field:'rest', context:e.name})}
+      </div>
+      ${progressionAdvice(e)}
     </section>
-    <p class="sr-only" role="status" id="planStatus"></p>`;
+    ${equipmentControls(e)}
+    ${trainingOptions(e)}
+    <button type="button" class="btn btn-ghost plan-remove-exercise" data-remove aria-label="Remove ${e.name}">${icons.trash} Remove exercise</button>
+    <p class="sr-only" role="status" id="planStatus"></p>
+  </div>`;
 }
 
 function updateLibraryFilters(){
@@ -774,16 +865,7 @@ function editorView() {
     <p class="sr-only" role="status" id="planStatus"></p>`;
 }
 
-// Plan scrolls with the window. Keep its lower edge above the floating timer
-// and navigation without putting a solid rectangle behind the controls.
-function updatePlanClip() {
-  if (document.body.dataset.page === 'plan' && document.body.classList.contains('has-active')) {
-    $('app').style.setProperty('--plan-scroll', window.scrollY + 'px');
-  }
-}
-
 export function renderPlan() {
-  updatePlanClip();
   initPlanAttention();
   paintPlanDot();
   const page = $('page-plan');
@@ -822,15 +904,22 @@ export function renderPlan() {
   render(page, editing ? editorView() : weekView());
 }
 
-function openEditor(name) {
+function openEditor(name, opener = '') {
   if (exerciseEditor) void closeExerciseEditor({restore:false});
   editing = name;
   libraryLimit = libraryPageSize;
   query = '';
   if (!closeEditorLayer) closeEditorLayer = pushLayer(() => {
+    const previous = editing;
     closeEditorLayer = null;
     editing = null;
     renderPlan();
+    // The list was rebuilt. Restore the actual control, including a renamed
+    // workout, without moving the browser's saved scroll position.
+    if (opener) {
+      const routine = Object.hasOwn(state.workouts, name) ? name : previous;
+      $('page-plan').querySelector(`[${opener}="${CSS.escape(routine)}"]`)?.focus({preventScroll:true});
+    }
     animateViewArrival($('page-plan'));
   });
   renderPlan();
@@ -1046,8 +1135,6 @@ function enableWorkoutDrag(page) {
 }
 
 export function initPlan() {
-  window.addEventListener('scroll', updatePlanClip, {passive:true});
-  listen('gym:active-changed', updatePlanClip);
   // The Plan tab's "!" shows from start-up, once the account (or guest) is known.
   listen('gym:account', initPlanAttention);
   // Mouse wheels scroll the sideways Favorites and recent row (touch already swipes it).
@@ -1058,7 +1145,14 @@ export function initPlan() {
     row.scrollBy({ left: event.deltaY, behavior: 'auto' });
     if (row.scrollLeft !== before) event.preventDefault();
   }, { passive: false });
-  listen('gym:edit-running-plan', ({detail: name}) => {
+  listen('gym:edit-running-plan', async ({detail: name}) => {
+    // A resumed workout can be above an exercise detail. Its own Back
+    // navigation must settle too, or it scrolls the new editor off screen.
+    if (exerciseEditor) {
+      const owner = account.user?.id, view = editing;
+      await closeExerciseEditor({restore:false});
+      if (exerciseEditor || editing !== view || account.user?.id !== owner || !$('page-plan').classList.contains('active')) return;
+    }
     go('plan');
     if (name && Object.hasOwn(state.workouts, name)) openEditor(name);
     const heading = $('page-plan').querySelector('h1');
@@ -1107,7 +1201,7 @@ export function initPlan() {
   on(page, 'click', '[data-freestyle-today]', () => go('today'));
   on(page, 'click', '[data-schedule-type]', async (e, b) => {
     const was = planMode(), owner = account.user?.id;
-    const mode = await chooseOption({trigger:b,title:'Schedule type',selected:was,options:SCHEDULE_TYPES,className:'schedule-type-sheet'});
+    const mode = await scheduleChoice({trigger:b,title:'Schedule type',selected:was,options:SCHEDULE_TYPES});
     if (!mode || mode === was || was !== planMode() || owner !== account.user?.id) return;
     const weekPlan = state.settings.weekPlan;
     if (mode === 'freestyle') {
@@ -1145,7 +1239,7 @@ export function initPlan() {
       renderPlan();
     }
   });
-  on(page, 'click', '[data-edit]', (e, b) => openEditor(b.dataset.edit));
+  on(page, 'click', '[data-edit]', (e, b) => openEditor(b.dataset.edit, 'data-edit'));
   on(page,'change','[data-suggest-next-weight]',(_,input)=>{
     state.settings.suggestNextWeight = input.checked;
     saveSettings();
@@ -1186,6 +1280,7 @@ export function initPlan() {
     }
     state.settings.gymPlates = plates;
     saveSettings();
+    page.querySelector('[data-seg="training"] .seg-hint')?.remove();
     toast('Gym plates saved.');
   });
   on(page, 'change', '[data-plan-increase]', (_, input) => {
@@ -1214,17 +1309,22 @@ export function initPlan() {
   on(page, 'click', '[data-routine-options]', async (_, button) => {
     const name = button.dataset.routineOptions;
     const owner = account.user?.id, view = editing;
-    const available = !!state.workouts[name]?.length && !missingAttachments(name).length;
+    const missing = missingAttachments(name).length;
+    const available = !!state.workouts[name]?.length && !missing;
+    const active = getActive();
     const choice = await actionSheet(button, name, [
-      available && !getActive() && {key:'start', label:'Start workout', icon:icons.play},
-      !view && {key:'edit', label:'Edit workout', icon:icons.edit},
+      active?.day === name && {key:'resume', label:'Resume workout', icon:icons.play},
+      available && !active && {key:'start', label:'Start workout', icon:icons.play},
+      !view && {key:'edit', label:'Edit workout', icon:icons.edit,
+        detail:missing ? (missing === 1 ? 'Choose an attachment to start' : 'Choose attachments to start') : ''},
       {key:'rename', label:'Rename workout', icon:icons.label},
       {key:'duplicate', label:'Duplicate workout', icon:icons.copy},
       {key:'delete', label:'Delete workout', icon:icons.trash, danger:true},
-    ]);
+    ], workoutSummary(state.workouts[name]));
     if (!choice || editing !== view || account.user?.id !== owner || !Object.hasOwn(state.workouts, name)) return;
-    if (choice === 'edit') openEditor(name);
-    if (choice === 'start') emit('gym:start-routine', name);
+    if (choice === 'edit') openEditor(name, 'data-routine-options');
+    if (choice === 'start' && !getActive()) emit('gym:start-routine', name);
+    if (choice === 'resume' && active && getActive()?.key === active.key) openSession(name, active.date, {key:active.key});
     if (choice === 'duplicate') await duplicateRoutine(name);
     if (choice === 'rename') await renameRoutine(name);
     if (choice === 'delete') await deleteRoutine(name);
@@ -1273,6 +1373,7 @@ export function initPlan() {
     }
     renameRunningWorkout(from, name);
     savePlan({ deliberateRemoval: true });
+    if (!editing) page.querySelector(`[data-routine-options="${CSS.escape(name)}"]`)?.focus({preventScroll:true});
     toast('Renamed. Past logs keep the old name.');
   }
   async function deleteRoutine(name) {
@@ -1378,7 +1479,7 @@ export function initPlan() {
         if(!value)return;
         result={exercise:{...ex,grip:gripFor(ex.name,value)}};
       }else{
-        const next=button.hasAttribute('data-gallery') ? await pickVersion(ex) : await chooseMovementVersion(button,movementFor(ex.name),CATALOG.find(e=>sameExercise(e.name,ex.name)),true,undefined,entry=>sameExercise(ex.name,entry.name)||canAddExercise(entry));
+        const next = await pickVersion(ex);
         if(!next || !button.isConnected || editing!==routine || (account.user?.id||null)!==owner)return;
         result=changeMovement(ex,next.name,l);
         if (result.exercise && !sameExercise(ex.name,next.name)) delete result.exercise.grip;

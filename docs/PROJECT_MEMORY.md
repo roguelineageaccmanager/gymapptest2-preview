@@ -1,5 +1,15 @@
 # Gym app project memory
 
+## Preview Plan, Glass and Friends · build 236cefaef7f0f15a
+
+- Preview 5.5.2 continues the redesign from `45c35fe6`. The original worktree was in a different Windows profile. The 16 changed runtime files were recovered from its development server, compared with that base and checked a second time for concurrent edits. Tests and visual comparisons were recreated from the published baseline.
+- Workout menus separate the drag handle, editor and options button. Edit plan waits for the running session and any previous exercise detail to close before restoring the correct title and scroll. Resume uses the existing draft. Empty independent workouts have no plan action. Rename and Back restore focus and deletion still requires confirmation.
+- Set targets groups logging, progression, equipment, warm-up controls, supersets and notes. The version gallery shows the current attachment and grip. Warm-up calculation, artwork, saved workout rules and demo records are unchanged. Training still contains Gym weight plates. A chevron means no inventory has been saved. A saved empty array uses the defaults and is configured.
+- The bottom navigation and timer use the same tint and blur across the five pages. Plan no longer masks the page behind them. Transparent panels, outlines, stars and zero glow survive palette changes. Glass no longer enables Clear backgrounds. Existing saved Clear choices are honored. Sheets over moving stars use a stronger tint without a live sheet blur. A single scrim keeps covered content visible and inert.
+- Schedule choices use icons and high-contrast checks. Conflicting custom selected or navigation text colors fall back to readable ink at render time without changing saved colors. Settings search results persist during a refresh. Friends uses the Plan exclamation mark with separate accessible request and invitation counts.
+- New stylesheets are listed in the offline shell. Checked Chrome at 320, 390 and 430 CSS px in Graphite, Ultra White, Volt, dark and light Glass and custom colors. Covered stars, clear fills, outlines, reduced motion, stacked sheets, focus, Back, active sessions, scrolling, editing and schedule changes. Compared eleven matching Volt Glass screens with the prior published Preview and checked the five scrolled tabs. Physical phones were not tested.
+- ESLint, 118 unit tests, 120 Chrome UI tests and the regenerated service-worker hash check passed. The Settings refresh regression also passed three repeated runs.
+
 ## Preview motion, dialogs and reviewed artwork · build 8c0ec27c21b80896
 
 - Preview 5.5.2 started at `6da09b55` (build `77f3d4f6bb9fa955`). The demo records, saved data format and workout rules are unchanged. Tab and menu transitions share a short easing curve. Taps activate immediately and a repeated exercise toggle reverses from the visible height. Reduce Motion skips the moving swipe preview and switches on release. The existing Full visual effects preference still applies.

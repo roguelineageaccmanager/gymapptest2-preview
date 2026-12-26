@@ -393,13 +393,14 @@ export function initToday() {
   });
   on(page, 'click', '[data-today-options]', async (_, button) => {
     const name = button.dataset.todayOptions;
+    const owner = account.user?.id;
     const action = await actionSheet(button, name, [
       { key: 'preview', label: 'View workout', icon: icons.list },
+      { key: 'edit', label: 'Edit in Plan', icon: icons.edit },
       { key: 'choose', label: 'Choose workout', icon: icons.swap },
       { key: 'empty', label: 'Start empty workout', icon: icons.plus },
-      { key: 'edit', label: 'Edit in Plan', icon: icons.edit },
-    ]);
-    if (isOpen() || name !== plannedOn(state, ymd()) || !usable(name)) return;
+    ], workoutSummary(state.workouts[name]));
+    if (owner !== account.user?.id || isOpen() || getActive() || name !== plannedOn(state, ymd()) || !usable(name)) return;
     if (action === 'preview') openSession(name, ymd());
     if (action === 'choose') void chooseWorkout(button);
     if (action === 'empty') launch('empty');

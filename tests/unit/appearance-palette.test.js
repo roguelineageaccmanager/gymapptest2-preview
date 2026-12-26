@@ -1,5 +1,27 @@
 import { expect, test } from 'vitest';
-import { activePalette, keepsOutlines, PALETTES, withGlass } from '../../js/domain/appearance.js';
+import { activePalette, keepsOutlines, paletteAppearance, PALETTES, withGlass } from '../../js/domain/appearance.js';
+import { contrast, selectionInk } from '../../js/domain/theme.js';
+
+test('Glass has its own tint and preserves independent visibility and glow choices', () => {
+  for (const {appearance} of PALETTES) {
+    const glass = paletteAppearance(appearance,true,{});
+    expect(glass.clearBackgrounds).toBe(false);
+    expect(glass.surfaceAlpha).toBeGreaterThan(0);
+    expect(glass.surfaceAlpha).toBeLessThan(100);
+    for (const enabled of [true,false]) {
+      const saved = {clearBackgrounds:enabled,keepOutlines:false,starBackground:false,outlineAlpha:0,surfaceAlpha:0};
+      expect(paletteAppearance(appearance,enabled,saved)).toMatchObject({...saved,glassSurfaces:enabled});
+    }
+    expect(paletteAppearance(appearance,true,{})).toEqual(glass);
+  }
+});
+
+test('selection text keeps readable custom inks and replaces conflicting ones at render time', () => {
+  expect(selectionInk('#c4f657','#10212e')).toBe('#10212e');
+  for (const fill of ['#111111','#777777','#f5f5f5']) {
+    expect(contrast(fill,selectionInk(fill,fill))).toBeGreaterThanOrEqual(4.5);
+  }
+});
 
 test('Glass and optional display settings preserve the identity of every named palette', () => {
   for (const preset of PALETTES) {

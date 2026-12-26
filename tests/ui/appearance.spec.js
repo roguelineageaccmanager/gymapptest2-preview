@@ -159,11 +159,12 @@ test('a stale cloud schedule does not trigger a write back or exclude the active
   expect(result).toEqual({edits:0,day:'Legs and machines',legsRanked:true});
 });
 
-test('saved workout tiles and the upcoming list stay visible in Ultra White Glass', async ({page}) => {
+test('saved workout tiles and the upcoming list stay visible in clear Ultra White Glass', async ({page}) => {
   await selectWhiteGlass(page);
   await page.getByRole('button', {name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   await expect(page.locator('#bottomNav')).toBeVisible();
+  await enableClearPanels(page);
   await page.locator('.page.active .dev-fab').click();
   await page.getByRole('tab', {name:'Scenarios'}).click();
   await page.getByRole('button', {name:'Finish workout', exact:true}).click();
@@ -315,6 +316,16 @@ test('food entry uses transparent inputs, defaults scanned amounts and scales ma
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
 
+async function enableClearPanels(page) {
+  await expect(page.locator('html')).not.toHaveAttribute('data-no-backgrounds','');
+  await page.evaluate(async () => {
+    const {state} = await import('./js/state.js');
+    state.settings.clearBackgrounds = true;
+    (await import('./js/ui/theme.js')).applyTheme();
+  });
+  await expect(page.locator('html')).toHaveAttribute('data-no-backgrounds','');
+}
+
 test('workout backgrounds and outlines respect their settings and leave room between rows', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
   await page.getByRole('button',{name:'Lagoon',exact:true}).click();
@@ -323,6 +334,8 @@ test('workout backgrounds and outlines respect their settings and leave room bet
   await page.locator('[data-create-demo="lab"]').click();
   const today = page.locator('#page-today');
   const nav = page.locator('#bottomNav');
+  await expect(today.locator('.fuel-item').first()).not.toHaveCSS('background-color',clear);
+  await enableClearPanels(page);
   await expect(today.locator('.ready-list')).toHaveCSS('background-color',clear);
   await expect(today.locator('.fuel-item').first()).toHaveCSS('background-color',clear);
   await expect(today.locator('.ready-start')).not.toHaveCSS('box-shadow','none');
@@ -665,8 +678,9 @@ test('clear Glass removes workout and equipment fills but keeps labels and selec
   await expect.poll(()=>page.evaluate(()=>{
     const list=document.querySelector('#app');
     const end=list.getBoundingClientRect().bottom-parseFloat(getComputedStyle(list).paddingBottom);
+    const style=getComputedStyle(list);
     return end<=document.querySelector('#activeBar').getBoundingClientRect().top &&
-      parseFloat(list.style.getPropertyValue('--plan-scroll'))===window.scrollY;
+      style.clipPath==='none' && style.maskImage==='none';
   })).toBe(true);
   await bar.click();
   await expect(workout).toBeVisible();

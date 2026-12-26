@@ -87,6 +87,11 @@ export function inkFor(fill) {
   return contrast(fill, INKS[0]) >= contrast(fill, INKS[1]) ? INKS[0] : INKS[1];
 }
 
+/** Leave saved colors intact when an active label needs a higher contrast ink. */
+export function selectionInk(fill, preferred) {
+  return isHex(preferred) && contrast(fill, preferred) >= TEXT_CONTRAST ? preferred : inkFor(fill);
+}
+
 /** Which base is shown: 'system' follows the phone's setting. */
 export function resolveBase(base, prefersLight) {
   return base === 'system' ? (prefersLight ? 'light' : 'dark') : base;

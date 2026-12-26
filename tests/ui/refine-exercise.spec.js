@@ -1,0 +1,84 @@
+import { expect, test } from '@playwright/test';
+
+async function openExercise(page, baseURL, routine, exercise) {
+  await page.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin
+    ? route.continue() : route.abort());
+  await page.goto('./index.html');
+  await page.locator('#previewEntryDemo').click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('[data-plan-pane=workouts]').click();
+  await page.locator(`[data-edit="${routine}"]`).click();
+  await page.locator(`[data-ex="${exercise}"] [data-open-exercise]`).click();
+  const editor = page.locator('.plan-exercise-detail');
+  await expect(editor.locator('h1')).toBeFocused();
+  return editor;
+}
+
+test('Set targets stays in place while editing and returns to the updated workout row', async ({page,baseURL}) => {
+  await page.setViewportSize({width:320,height:680});
+  const editor = await openExercise(page,baseURL,'Logging sampler','Barbell Bench Press');
+  const help = editor.locator('.plan-logging-hint');
+  await help.locator('summary').click();
+  const more = editor.locator('[data-sets="1"]');
+  const top = (await more.boundingBox()).y;
+  await more.click();
+  await expect(editor.locator('.target-goals output')).toHaveText('4');
+  await expect(help.locator('p')).toBeVisible();
+  expect((await more.boundingBox()).y).toBeCloseTo(top,0);
+  await help.locator('summary').click();
+  await editor.locator('[data-field=target]').fill('8–10');
+  await editor.locator('[data-field=target]').press('Tab');
+  await expect(editor.locator('.plan-progress')).toContainText('10 reps');
+  await editor.locator('[data-field=superset]').check();
+  await editor.locator('[data-field=note]').fill('Seat 4');
+  await editor.locator('[data-field=note]').press('Tab');
+  const change = editor.locator('[data-choice=exercise-equipment]');
+  await change.click();
+  const gallery = page.getByRole('dialog',{name:'Choose a version'});
+  await expect(gallery.locator('[aria-pressed=true]')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(change).toBeFocused();
+  await change.click();
+  await gallery.locator('[data-machine="Flat Dumbbell Bench Press"]').click();
+  await expect(editor).toHaveAttribute('data-ex','Flat Dumbbell Bench Press');
+  await expect(change).toBeFocused();
+  await expect(editor.locator('.equipment-line h2')).toContainText('Dumbbell');
+  await expect(editor.locator('input[data-field=note]')).toHaveValue('Seat 4');
+  await expect(editor.locator('.warmup-count output')).toHaveText('2');
+  await expect(editor.locator('[data-field=superset]')).toBeChecked();
+  await page.goBack();
+  const row = page.locator('.plan-summary-row[data-ex="Flat Dumbbell Bench Press"]');
+  await expect(row.locator('[data-open-exercise]')).toBeFocused();
+  await expect(row).toContainText('4 sets');
+  await expect(row).toContainText('8–10 reps');
+});
+
+test('equipment and grip show the saved setup in the editor and version gallery', async ({page,baseURL}) => {
+  const editor = await openExercise(page,baseURL,'Cables and sides','Lat Pulldown');
+  for (const width of [320,390,430]) {
+    await page.setViewportSize({width,height:700});
+    const layout = await editor.evaluate(el => {
+      const touch = [...el.querySelectorAll('button, summary, label.toggle')];
+      const rects = touch.map(control => control.getBoundingClientRect());
+      const fields = [...el.querySelectorAll('.input, .stepper, .equipment-line, .target-heading')];
+      return {
+        readable: fields.every(field => field.scrollWidth <= field.clientWidth + 1),
+        reachable: rects.every(r => r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth),
+        fits: document.documentElement.scrollWidth <= innerWidth,
+      };
+    });
+    expect(layout).toEqual({readable:true,reachable:true,fits:true});
+  }
+  await editor.locator('[data-choice=exercise-equipment]').click();
+  const selected = page.locator('.version-gallery [data-machine][aria-pressed=true]');
+  await expect(selected.locator('img')).toHaveAttribute('src',/lat-pulldown--latbar--wide-start\.webp$/);
+  await page.goBack();
+  const grip = editor.locator('[data-choice=grip]');
+  await grip.click();
+  await page.getByRole('option',{name:'Underhand',exact:true}).click();
+  await expect(grip).toBeFocused();
+  await expect(editor.locator('.exercise-guide-button img')).toHaveAttribute('src',/lat-pulldown--latbar--underhand-thumb\.webp$/);
+  await editor.locator('[data-close-exercise]').click();
+  await expect(page.locator('[data-ex="Lat Pulldown"] [data-open-exercise]')).toContainText('Underhand');
+});

@@ -72,13 +72,13 @@ const glassPalettes = [
 ];
 for (const [name, start, middle, end, accent] of glassPalettes) {
   const preset = palette(name.toLowerCase().replaceAll(' ', '-'), name, 'dark', accent, start, middle, '#f2f3f5', middle, accent, middle);
-  Object.assign(preset.appearance, {wallpaperGlass: true, glassSurfaces: true, clearBackgrounds: true, keepOutlines: true, starBackground: true,
+  Object.assign(preset.appearance, {wallpaperGlass: true, glassSurfaces: true, clearBackgrounds: false, keepOutlines: true, starBackground: true,
     thirdWallpaperColor: true, wallpaperMiddle: middle, wallpaperEnd: end, surfaceAlpha: 62, outlineAlpha: 24});
   THEME_SETS.push(preset);
 }
 
 const whiteGlass = palette('ultra-white-glass','Ultra White Glass','light','#ccdae8','#ffffff','#fafcff','#16212b','#eff4fa','#cdd5dc','#bcc8d4');
-Object.assign(whiteGlass.appearance,{wallpaperGlass:true,glassSurfaces:true,clearBackgrounds:true,keepOutlines:true,starBackground:true,
+Object.assign(whiteGlass.appearance,{wallpaperGlass:true,glassSurfaces:true,clearBackgrounds:false,keepOutlines:true,starBackground:true,
   thirdWallpaperColor:true,wallpaperMiddle:'#edf3f9',wallpaperEnd:'#ffffff',surfaceAlpha:65,outlineAlpha:24});
 THEME_SETS.push(whiteGlass);
 
@@ -100,7 +100,7 @@ const gradients = {
 for (const preset of additions) {
   const stops = gradients[preset.id], glass = !!stops;
   Object.assign(preset.appearance, {
-    wallpaperGlass:glass, glassSurfaces:glass, thirdWallpaperColor:glass, clearBackgrounds:glass, keepOutlines:true,
+    wallpaperGlass:glass, glassSurfaces:glass, thirdWallpaperColor:glass, clearBackgrounds:false, keepOutlines:true,
     surfaceAlpha:glass ? 68 : 100, outlineAlpha:glass ? 28 : 35,
     starBackground:true,
     ...(glass ? {wallpaperMiddle:stops[0], wallpaperEnd:stops[1]} : {})
@@ -135,11 +135,22 @@ export const keepsOutlines = settings => settings.keepOutlines
   ?? (usesGlassSurfaces(settings) || activePalette(settings)?.isNew === true);
 
 export function withGlass(appearance, glass, keepOutlines = appearance.keepOutlines) {
-  // Preserve the original neutral glass palettes, including their outlines.
+  // Neutral palettes have dedicated wallpaper stops. Copy the preset so a
+  // user's display choices never mutate the defaults for the next preview.
   const neutral = glass && PALETTES.find(p => p.appearance === appearance && p.id.startsWith('ultra-'));
-  const next = neutral ? THEME_SETS.find(p => p.id === neutral.id+'-glass').appearance
-    : {...appearance, wallpaperGlass:glass, glassSurfaces:glass, clearBackgrounds:glass,
+  const next = neutral ? {...THEME_SETS.find(p => p.id === neutral.id+'-glass').appearance}
+    : {...appearance, wallpaperGlass:glass, glassSurfaces:glass,
       surfaceAlpha:glass ? (appearance.surfaceAlpha < 100 ? appearance.surfaceAlpha : 68) : 100};
   if (glass && next.starBackground === undefined) next.starBackground = true;
   return typeof keepOutlines === 'boolean' ? {...next, keepOutlines} : next;
+}
+
+// Switching colors should not reverse explicit visibility choices.
+export function paletteAppearance(appearance, glass, settings) {
+  const next = withGlass(appearance, glass, settings.keepOutlines);
+  if (typeof settings.clearBackgrounds === 'boolean') next.clearBackgrounds = settings.clearBackgrounds;
+  if (typeof settings.starBackground === 'boolean') next.starBackground = settings.starBackground;
+  if (settings.outlineAlpha === 0) next.outlineAlpha = 0;
+  if (settings.surfaceAlpha === 0) next.surfaceAlpha = 0;
+  return next;
 }

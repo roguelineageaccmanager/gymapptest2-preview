@@ -319,6 +319,9 @@ test('search locates presets without applying them, and glass works on a small p
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await page.locator('#page-settings [data-settings-back]').click();
   await search.fill('skyline');
+  await expect(page.locator('[data-find-theme=skyline]')).toBeVisible();
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('gym:theme-changed')));
+  await expect(search).toHaveValue('skyline');
   await page.locator('[data-find-theme=skyline]').click();
   const skyline=page.locator('[data-theme-set=skyline]');
   await expect(skyline).toBeFocused();

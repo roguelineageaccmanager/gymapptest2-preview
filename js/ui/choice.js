@@ -11,12 +11,12 @@ export function choiceField({ label, value, field, context = '', id = '', attent
     </button></div>`;
 }
 
-export async function chooseOption({ trigger, title, subtitle = '', options, selected, layout = 'list', className = '', onPreview, detail }) {
+export async function chooseOption({ trigger, title, subtitle = '', options, selected, layout = 'list', className = '', navigation = 'auto', onPreview, detail }) {
   if (trigger.getAttribute('aria-expanded') === 'true') return null;
   trigger.setAttribute('aria-expanded', 'true');
   try {
     return await openSheet({
-      title, subtitle, className: 'choice-sheet ' + className, settleHistory: true,
+      title, subtitle, className: 'choice-sheet ' + className, navigation, settleHistory: true,
       body: html`${detail ? html`<div data-choice-detail>${detail(selected)}</div>` : ''}<div class="choice-options choice-${layout}" role="listbox" aria-label="${title}">
         ${options.map((option, i) => html`<button type="button" class="choice-option${option.wide ? ' setup-wide' : ''}" role="option" aria-selected="${option.value === selected ? 'true' : 'false'}" data-choice-index="${i}" tabindex="${option.value === selected ? '0' : '-1'}"${option.value === selected ? html` autofocus` : ''}>
           ${option.badge ? html`<span class="choice-badge" aria-hidden="true">${option.badge}</span>` : ''}
@@ -72,6 +72,12 @@ export function formChoice(label, name, pairs, selected, attrs = '', disabled = 
   </div>`;
 }
 
+// Let a sheet decorate its options without serializing icons in data attributes.
+const formPickers = new WeakMap();
+export function setFormPicker(form, picker) {
+  formPickers.set(form, picker);
+}
+
 export function initFormChoices() {
   on(document, 'click', '.form-choice [data-choice=form]', async (_, trigger) => {
     const group = trigger.closest('.form-choice');
@@ -79,7 +85,8 @@ export function initFormChoices() {
     const { label, options: source } = group.dataset;
     const options = JSON.parse(source);
     const selected = input.value;
-    const value = await chooseOption({ trigger, title: label, options, selected });
+    const pick = formPickers.get(trigger.form) || chooseOption;
+    const value = await pick({ trigger, title: label, options, selected });
     if (value == null || !group.isConnected || input.disabled || input.value !== selected || source !== group.dataset.options) return;
     const text = options.find(o => o.value === value).label;
     trigger.firstElementChild.textContent = text;

@@ -1,0 +1,115 @@
+/* Schedule pickers share a header, a single column and one selected surface. */
+.sheet:is(.schedule-choices, .schedule-day-sheet, .schedule-batch) .sheet-head {
+  align-items: center;
+  padding-block: 6px 10px;
+}
+.sheet:is(.schedule-choices, .schedule-day-sheet, .schedule-batch) .sheet-head h2 {
+  font-size: 1.125rem;
+  font-weight: 720;
+  line-height: 1.18;
+}
+.sheet:is(.schedule-choices, .schedule-batch) .sheet-sub {
+  margin-top: 3px;
+  font-size: .8rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.choice-schedule { gap: 3px; grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+.sheet.schedule-choices .choice-option,
+.sheet.schedule-day-sheet .schedule-workout-trigger {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 22px;
+  gap: 11px;
+  align-items: center;
+  text-align: start;
+  min-height: 56px;
+  padding: 9px 10px;
+  border-radius: var(--r-md);
+}
+.sheet.schedule-choices .choice-option {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text);
+}
+html:root body .sheet.schedule-choices .choice-option:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -3px;
+}
+:root:not([data-clear-fill], [data-no-backgrounds]) .sheet.schedule-choices .choice-option[aria-selected="false"]:has(.schedule-rest) {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.sheet:is(.schedule-day-sheet, .schedule-choices) .choice-copy { white-space: normal; overflow-wrap: anywhere; }
+.sheet:is(.schedule-day-sheet, .schedule-choices) .choice-copy b {
+  font-size: .9375rem;
+  font-weight: 680;
+  line-height: 1.25;
+}
+.sheet:is(.schedule-day-sheet, .schedule-choices) .choice-copy small {
+  margin-top: 2px;
+  font-size: .765rem;
+  line-height: 1.35;
+  color: var(--muted);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+.sheet:is(.schedule-day-sheet, .schedule-choices) .choice-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  border: 0;
+  background: var(--badge-bg, var(--accent-soft));
+  color: var(--badge-ink, var(--text));
+  font-size: .9rem;
+  line-height: 1;
+  font-weight: 750;
+}
+.sheet:is(.schedule-day-sheet, .schedule-choices) .choice-badge .icon,
+.schedule-extra .link-btn .icon,
+#page-plan .schedule-type > .icon:first-child { width: 19px; height: 19px; }
+.choice-badge .schedule-initials { font-size: .68rem; text-align: center; overflow-wrap: anywhere; }
+.sheet.schedule-choices .choice-option:not(:has(small)) { min-height: 48px; padding-block: 7px; }
+.schedule-extra [data-schedule-swap] { display: inline-flex; gap: 8px; align-items: center; }
+:root:is([data-clear-badges], [data-clear-fill], [data-no-backgrounds]) .sheet:is(.schedule-day-sheet, .schedule-choices) .choice-badge {
+  background: transparent;
+  color: inherit;
+}
+.sheet.schedule-choices .choice-check { visibility: hidden; border: 0; background: none; }
+.sheet.schedule-choices .choice-check .icon { width: 17px; height: 17px; stroke-width: 2.8; }
+/* Apply the selected background and ink together, including custom letter badges. */
+html:root body .sheet.schedule-choices .choice-option[aria-selected="true"] {
+  background: var(--selected-bg, var(--accent));
+  color: var(--selected-ink, var(--accent-ink));
+}
+html:root body #sheetRoot .sheet.schedule-choices .choice-option[aria-selected="true"] :is(.choice-badge, .choice-copy small, .choice-check) {
+  visibility: visible;
+  color: inherit;
+  background: transparent;
+}
+.sheet.schedule-choices .choice-option[aria-selected="true"] .choice-check { border: 2px solid currentColor; }
+@media (hover: hover) {
+  .sheet.schedule-choices .choice-option[aria-selected="false"]:hover {
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+  }
+}
+
+/* Friends uses Plan’s navigation mark. Double-duty .badge also displays gym-date dots. */
+.nav-btn .badge.nav-attn { line-height: 1; }
+.nav-btn:not(.active) .badge.nav-attn { background: var(--accent); color: var(--accent-ink); }
+:is(#page-crew, [data-slide-page="page-crew"]) [data-crew-tab] .plan-warning {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 12px);
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  font: normal 800 11px/1 var(--font);
+  color: var(--page-bg, var(--bg));
+  background: var(--text);
+}
+:is(#page-crew, [data-slide-page="page-crew"]) [data-crew-tab][aria-selected="true"] .plan-warning {
+  color: var(--selected-bg, var(--accent));
+  background: var(--selected-ink, var(--accent-ink));
+}

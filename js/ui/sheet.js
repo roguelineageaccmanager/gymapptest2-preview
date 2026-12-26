@@ -7,16 +7,18 @@ const open = []; // stack of open sheets; only the top one reacts to Escape
 let counter = 0;
 
 // Close and settle the menu before a selection opens the next dialog.
-export async function actionSheet(trigger, title, actions) {
+export async function actionSheet(trigger, title, actions, subtitle = '') {
   if (trigger.getAttribute('aria-expanded') === 'true') return;
   const items = actions.filter(Boolean);
   trigger.setAttribute('aria-expanded', 'true');
   try {
     const key = await openSheet({
-      title, className: 'workout-options', navigation: 'close', settleHistory: true,
+      title, subtitle, className: 'workout-options', navigation: 'close', settleHistory: true,
       body: html`<div class="workout-options-list">${items.map(item => html`
-        <button type="button" class="row row-btn workout-option${item.danger ? ' danger' : ''}" data-option="${item.key}">
-          ${item.icon}<span class="row-main">${item.label}</span>
+        <button type="button" class="row row-btn workout-option${item.danger ? ' danger' : ''}" data-option="${item.key}"
+          ${item.detail ? html`aria-label="${item.label}" aria-description="${item.detail}"` : ''}>
+          <span class="option-glyph" aria-hidden="true">${item.icon}</span>
+          <span class="row-main">${item.label}${item.detail ? html`<small>${item.detail}</small>` : ''}</span>
         </button>`)}
       </div>`,
       onMount(sheet, close) {

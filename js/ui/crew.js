@@ -132,6 +132,7 @@ function clearCrew() {
   leaderboardRequest = null;
   leaderboardOwner = null;
   Object.assign(crew, { tab: 'ranking', friendships: null, nextWorkouts: [], leaderboard: null, shared: null, sharedThemes: null, error: '', loadedFor: null });
+  if (demoViewer()) crew.friendships = demoCrew().friendships;
   updateBadge();
 }
 
@@ -164,11 +165,33 @@ export function previewFriendRequest() {
   return !!account.user;
 }
 
+function pendingLabel(count, kind) {
+  return count + ' ' + kind + (count === 1 ? '' : 's');
+}
+
 function updateBadge() {
-  const n=(crew.friendships?.incoming.length||0)+openInvites(),badge=document.querySelector('.nav-btn[data-page="crew"] .badge');
-  // A dot like Plan's; the count is in the button's label for screen readers.
-  if(badge){badge.textContent='';badge.hidden=!n;}
-  document.querySelector('.nav-btn[data-page="crew"]')?.setAttribute('aria-label',n?`Friends, ${n} new friend request${n===1?'':'s'}`:'Friends');
+  const button = document.querySelector('#bottomNav [data-page="crew"]');
+  const badge = button?.querySelector('.badge');
+  if (!badge) return;
+  const incoming = crew.friendships?.incoming.length || 0;
+  const invites = openInvites();
+  const labels = ['Friends'];
+  if (incoming) labels.push(pendingLabel(incoming, 'new friend request'));
+  if (invites) labels.push(pendingLabel(invites, 'gym invitation'));
+  button.setAttribute('aria-label', labels.join(', '));
+  button.classList.toggle('needs-attention', incoming > 0);
+  // Keep the existing date-only dot independent from the friend-request mark.
+  for (const name of ['attn-pop', 'attn-pulse', 'nav-attn']) badge.classList.toggle(name, incoming > 0);
+  badge.setAttribute('aria-hidden', 'true');
+  badge.textContent = incoming ? '!' : '';
+  badge.hidden = !incoming && !invites;
+}
+
+function sectionNotice(id) {
+  const pending = id === 'friends' ? crew.friendships?.incoming.length : id === 'dates' ? openInvites() : 0;
+  if (!pending) return '';
+  const label = pendingLabel(pending, id === 'friends' ? 'new friend request' : 'gym invitation');
+  return html`<i class="plan-warning" aria-hidden="true">!</i><span class="sr-only">, ${label}</span>`;
 }
 
 // ---------- rendering ----------
@@ -223,10 +246,9 @@ export function renderCrew() {
     return;
   }
   if (currentPage() === 'crew' && crew.loadedFor !== me() && !loading) refreshCrew();
-  const incoming = crew.friendships?.incoming.length || 0;
   render(page, html`${head(guest ? 'demo' : 'crew')}
     <div class="segmented app-section-tabs" role="tablist" data-section-tabs="friends" aria-label="Friends sections">
-      ${SECTIONS.filter(([id]) => id !== 'announcements').map(([id, label]) => html`<button type="button" role="tab" id="crew-tab-${id}" aria-controls="crew-panel" aria-selected="${crew.tab === id ? 'true' : 'false'}" tabindex="${crew.tab === id ? '0' : '-1'}" data-crew-tab="${id}">${CREW_TAB_ICONS[id]}<span>${label}</span>${id === 'friends' && incoming ? html`<span class="dot-badge" aria-hidden="true">${incoming}</span><span class="sr-only">, ${incoming} new</span>` : ''}${id === 'dates' && openInvites() ? html`<span class="dot-badge" aria-hidden="true">${openInvites()}</span><span class="sr-only">, ${openInvites()} new</span>` : ''}</button>`)}
+      ${SECTIONS.filter(([id]) => id !== 'announcements').map(([id, label]) => html`<button type="button" role="tab" id="crew-tab-${id}" aria-controls="crew-panel" aria-selected="${crew.tab === id ? 'true' : 'false'}" tabindex="${crew.tab === id ? '0' : '-1'}" data-crew-tab="${id}">${CREW_TAB_ICONS[id]}<span>${label}</span>${sectionNotice(id)}</button>`)}
     </div>
     ${crew.error || retrying ? html`<div class="notice error" data-key="crew-error"><span>${crew.error || 'Loading…'}</span> <button type="button" class="link-btn inline" data-retry${busyAttr(retrying)}>${retrying ? 'Trying…' : 'Try again'}</button></div>` : ''}
     <div id="crew-panel" data-key="crew-${crew.tab}" role="tabpanel" aria-labelledby="crew-tab-${crew.tab}">
@@ -249,7 +271,7 @@ function friendsPanel() {
       <label class="add-friend-label" for="friendName"><span class="add-friend-icon" aria-hidden="true">${icons.plus}</span>Add a friend by username</label>
       <div class="input-row"><span class="input-prefix" aria-hidden="true">@</span><input class="input" id="friendName" data-section-draft autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21" placeholder="username" enterkeyhint="send"><button class="btn btn-primary" type="submit"${busyAttr(pending.has('add'))}>Add</button></div>
     </form>
-    ${f.incoming.length ? html`<h2 class="section-title" data-key="req-title">Requests</h2><div class="friend-cards" data-key="req-list">${f.incoming.map((x) => html`
+    ${f.incoming.length ? html`<h2 class="section-title" data-key="req-title">Requests <span class="muted">${f.incoming.length}</span></h2><div class="friend-cards" data-key="req-list">${f.incoming.map((x) => html`
       <div class="row row-request friend-card" data-key="req-${x.id}">${profileAvatar(x.username, 'md', x.userId)}<div class="row-main"><b>@${x.username}</b><small>wants to be friends</small></div>
         <button type="button" class="btn btn-primary btn-sm" data-accept="${x.id}"${busyAttr(pending.has(x.id))} aria-label="Accept request from ${x.username}">Accept</button>
         <button type="button" class="btn btn-ghost btn-sm" data-decline="${x.id}" data-user="${x.userId}" data-name="${x.username}"${busyAttr(pending.has(x.id))} aria-label="Decline request from ${x.username}">Decline</button></div>`)}</div>` : ''}
@@ -567,7 +589,11 @@ listen('gym:banners', () => { if (currentPage() === 'crew') renderCrew(); });
 
 listen('gym:announcements',()=>{if(currentPage()==='crew'&&crew.tab==='announcements')renderCrew();paintAnnouncementDots();});
 listen('gym:roles',()=>{if(currentPage()==='crew')renderCrew();});
-listen('gym:dates',()=>{updateBadge();if(currentPage()==='crew'&&crew.tab==='dates')renderCrew();});
+listen('gym:dates', () => {
+  updateBadge();
+  // The dates indicator and the leaderboard teaser are visible outside the dates panel.
+  if (currentPage() === 'crew' && crew.tab !== 'announcements') renderCrew();
+});
 listen('gym:open-dates',()=>{closeCrewAnnouncements(false,true);crew.tab='dates';if(currentPage()==='crew')renderCrew();else go('crew');});
 let announcementScroll = 0, announcementMotion;
 function renderAnnouncementNavigation(scroll, direction) {

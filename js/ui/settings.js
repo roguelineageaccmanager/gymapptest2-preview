@@ -21,12 +21,12 @@ import {
   deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData, setPublicProfile, setScoreSharing, setShareWeight,
 } from '../cloud/sync.js';
 import { shareTheme } from '../cloud/themes.js';
-import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, activePalette, withGlass, cleanAppearance, cleanThemePresets, keepsOutlines, usesGlassSurfaces } from '../domain/appearance.js';
+import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, activePalette, paletteAppearance, cleanAppearance, cleanThemePresets, keepsOutlines, usesGlassSurfaces } from '../domain/appearance.js';
 import { MIN_NAV_OPACITY, navOpacity } from '../domain/settings.js';
 import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
 import { APP_VERSION } from '../version.js';
-import { PRESETS, sanitizeTheme, themeColors, inkFor, contrast } from '../domain/theme.js';
+import { PRESETS, sanitizeTheme, themeColors, inkFor, contrast, selectionInk } from '../domain/theme.js';
 import { applyTheme, buttonGlow, changeAppearance, currentTheme, fullVisualEffects, setVisualEffects } from './theme.js';
 import { storeUpdateLink, previewBuilds, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
@@ -287,8 +287,15 @@ function previewColor(input) {
   for (const [attribute, ink] of [['button-color', '--control-ink'], ['badge-color', '--badge-ink'], ['streak-color', '--streak-ink']]) {
     if (input.hasAttribute('data-' + attribute)) set(ink, inkFor(color));
   }
-  if (input.matches('[data-selected-color]') && !state.settings.selectedTextColor) set('--selected-ink', inkFor(color));
-  if (input.matches('[data-nav-color]') && !state.settings.navTextColor) set('--nav-selected-ink', inkFor(color));
+  if (input.matches('[data-selected-color],[data-selected-text-color],[data-nav-color],[data-nav-text-color]')) {
+    const s = state.settings;
+    const selected = input.matches('[data-selected-color]') ? color : s.selectedColor || currentTheme().accent;
+    const ink = selectionInk(selected, input.matches('[data-selected-text-color]') ? color : s.selectedTextColor);
+    const nav = input.matches('[data-nav-color]') ? color : s.navColor;
+    const navInk = input.matches('[data-nav-text-color]') ? color : s.navTextColor;
+    set('--selected-ink', ink);
+    set('--nav-selected-ink', nav || navInk ? selectionInk(nav || selected, navInk) : ink);
+  }
 }
 
 const radio = (on, attrs, label, swatch = '', stop = on) => html`<button type="button" class="chip${on ? ' on' : ''}" role="radio" aria-checked="${on ? 'true' : 'false'}" tabindex="${stop ? '0' : '-1'}"${attrs}>${swatch}${label}</button>`;
@@ -513,6 +520,20 @@ function settingsSectionBody(section) {
     </section>`;
 }
 
+function settingsMatches(value) {
+  const query = value.trim().toLowerCase();
+  if (!query) return '';
+  const matches = settingsLinks.flatMap(([label,selector,de,keywords],index) =>
+    (account.user || !selector.includes('"privacy"')) && [label,de,keywords].join(' ').toLowerCase().includes(query)
+      ? [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${tr(label,de || label)} ${icons.chevron}</button>`] : []);
+  if (query.length >= 2) {
+    for (const preset of PALETTES.filter(item => item.name.toLowerCase().includes(query))) {
+      matches.push(html`<button type="button" class="row row-btn" data-find-theme="${preset.id}">${tr('Theme','Design')} · ${preset.name} ${icons.chevron}</button>`);
+    }
+  }
+  return matches.length ? matches : tr('No matching settings','Keine passenden Einstellungen');
+}
+
 export function renderSettings() {
   if(accountView && account.user?.id!==accountViewOwner){closeAccountLayer?.();closeAccountLayer=null;accountView=false;accountViewOwner=null;}
   if (settingsSection === 'privacy' && !account.user) {
@@ -526,6 +547,8 @@ export function renderSettings() {
   if (accentDetails) accentOpen = accentDetails.open;
   const accountKey = document.activeElement?.closest?.('#page-settings [data-key^="account-"], #page-settings [data-key="danger"]')?.dataset.key;
   const section = SETTINGS_SECTIONS.find(([id]) => id === settingsSection && (id !== 'privacy' || account.user));
+  // A background refresh can arrive between typing a query and tapping its result.
+  const search = $('page-settings').querySelector('[data-search-settings]')?.value || '';
   render($('page-settings'), section ? html`
     <header class="top editor-top" data-view="${settingsSection === 'appearance' ? 'customize' : settingsSection}"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${section[3]}<span>${tr(section[1],sectionDE[section[0]][0])}</span></h1></header>
     ${settingsSectionBody(settingsSection)}
@@ -534,7 +557,7 @@ export function renderSettings() {
       <div class="grow"><h1 class="h1-sm">${icons.settings}<span>${tr('Settings','Einstellungen')}</span></h1></div></header>
     <div data-key="settings-search" class="settings-search">${icons.search}
       <input class="input" type="search" aria-label="${tr('Search settings','Einstellungen suchen')}" placeholder="${tr('Search settings','Einstellungen suchen')}" autocomplete="off" data-search-settings>
-      <div data-search-results aria-live="polite"></div>
+      <div data-search-results aria-live="polite">${settingsMatches(search)}</div>
     </div>
     <div data-key="account-${account.user ? 'in' : 'out'}">${accountCard()}</div>
     ${account.user && isAppOwner() ? html`<section class="settings-destinations" aria-labelledby="owner-title" data-key="owner-tools"><h2 id="owner-title">Owner</h2>
@@ -713,16 +736,7 @@ export function initSettings() {
     renderSettings();
   });
   on(page,'input','[data-search-settings]',(_,input)=>{
-    const query=input.value.trim().toLowerCase();
-    const matches=settingsLinks.flatMap(([label,selector,de,keywords],index)=>
-      (account.user || !selector.includes('"privacy"')) && [label,de,keywords].join(' ').toLowerCase().includes(query)
-      ? [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${tr(label,de || label)} ${icons.chevron}</button>`] : []);
-    if(query.length>=2) {
-      for (const preset of PALETTES.filter(item=>item.name.toLowerCase().includes(query))) {
-        matches.push(html`<button type="button" class="row row-btn" data-find-theme="${preset.id}">${tr('Theme','Design')} · ${preset.name} ${icons.chevron}</button>`);
-      }
-    }
-    render(page.querySelector('[data-search-results]'),html`${!query ? '' : matches.length ? matches : tr('No matching settings','Keine passenden Einstellungen')}`);
+    render(page.querySelector('[data-search-results]'),html`${settingsMatches(input.value)}`);
   });
   on(page,'click','[data-find-theme]',(_,button)=>{
     const id=button.dataset.findTheme;
@@ -864,14 +878,13 @@ export function initSettings() {
   });
   on(page, 'change', '[data-glass-look]', (_, input) => {
     const appearance = cleanAppearance(state.settings);
-    useTheme(withGlass(appearance, input.checked), input.checked ? tr('Glass on.', 'Glas an.') : tr('Glass off.', 'Glas aus.'));
+    useTheme(paletteAppearance(appearance, input.checked, state.settings), input.checked ? tr('Glass on.', 'Glas an.') : tr('Glass off.', 'Glas aus.'));
   });
   on(page, 'click', '[data-theme-set]', (_, button) => {
     const preset=THEME_SETS.find(p=>p.id===button.dataset.themeSet);
     if (preset && currentPreset() !== preset) {
-      const { keepOutlines, starBackground } = state.settings;
-      const next = withGlass(preset.appearance, usesGlassSurfaces(state.settings), keepOutlines);
-      useTheme(starBackground === false ? {...next,starBackground:false} : next, tr(preset.name+' applied.',preset.name+' aktiviert.'));
+      const next = paletteAppearance(preset.appearance, usesGlassSurfaces(state.settings), state.settings);
+      useTheme(next, tr(preset.name+' applied.',preset.name+' aktiviert.'));
     }
   });
   on(page, 'click', '[data-use-theme]', (e, button) => useTheme(cleanThemePresets(state.settings.themePresets).find(p => p.id === button.dataset.useTheme)?.appearance));
