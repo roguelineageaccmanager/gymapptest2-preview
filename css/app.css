@@ -104,7 +104,11 @@ p { margin: 0; }
 .page.active { display: block; }
 [data-section-tabs], .page [role=tabpanel], [data-seg-panel] { touch-action: pan-y pinch-zoom; }
 @media (prefers-reduced-motion: no-preference) {
-  [data-section-tabs] > [role=tab] { transition: background-color .14s ease, color .14s ease; }
+  :is([data-section-tabs], .app-section-tabs, .seg-tabs > .segmented) > [role=tab],
+  .bottom-nav > .nav-btn { transition: background-color 140ms var(--ease), color 140ms var(--ease); }
+  /* Keep the tap target still until release, even at the edge of a button. */
+  :where(.btn,.icon-btn,.row-btn,.choice-trigger,.choice-option,.nav-btn,[role=tab],.more-trigger,
+    .ready-exercise,.ex-count,.exercise-title-link,button.exercise-guide-button):not(:disabled,[aria-disabled=true]):active { opacity: .8; }
 }
 .sliding-panels .rank-in-view::before,
 .sliding-panels .rank-in-view::after { animation-play-state: paused !important; }
@@ -969,19 +973,24 @@ body[data-page="settings"] .active-bar { bottom: calc(14px + var(--nav-safe-b));
 .toast-action { flex-shrink: 0; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--field-bg, var(--surface-2)); color: var(--text); font: inherit; font-weight: 800; }
 
 /* ---------- sheets ---------- */
-/* A single dim layer stays in place while dialogs open, close or replace one another. */
-#sheetRoot::before { content: ''; position: fixed; inset: 0; z-index: 69; pointer-events: none; background-color: rgb(0 0 0 / 72%); opacity: 0; transition: opacity .12s ease; }
+/* Keep the page in place. Dim it and any covered dialogs just once, below
+   the active sheet, without a live blur over the moving wallpaper. */
+html.sheet-open { overflow: hidden; }
+#sheetRoot::before { content: ''; position: fixed; inset: 0; z-index: 69; pointer-events: none; background-color: rgb(0 0 0 / 32%); opacity: 0; transition: opacity .12s ease; }
 .sheet-open #sheetRoot::before { opacity: 1; }
+.sheet-backdrop[inert]:not(.closing) { z-index: 68; }
 .sheet-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; overflow: clip; padding: max(14px, var(--safe-t), var(--safe-b)) var(--float-gutter); }
-.sheet { width: 100%; max-width: 560px; max-height: min(88dvh, 100%); min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 0 clamp(12px, 4vw, 20px) 14px; box-shadow: 0 12px 44px #0005; opacity: 0; transform: scale(.985); transition: opacity .16s ease, transform .18s var(--ease); outline: none; }
+.sheet { width: 100%; max-width: 560px; max-height: min(88dvh, 100%); min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 0 clamp(12px, 4vw, 20px) 14px; box-shadow: 0 12px 44px #0005; opacity: 0; outline: none; }
 .sheet-backdrop.open .sheet { opacity: 1; transform: none; }
 /* A keyboard resize can arrive during the entrance translation. Finish it
    immediately so the action footer stays inside the visible viewport. */
 .keyboard-open .sheet-backdrop.open .sheet { transition: none; transform: none; }
 .sheet-backdrop.closing { pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .sheet-backdrop.closing .sheet { transform: translateY(6px) scale(.985); }
-  :where(.icon-btn, .row-btn, .pick, .choice-trigger, .update-banner) { transition: scale 120ms var(--ease); }
+  /* Move the surface as one piece so the header, menu and actions stay aligned. */
+  .sheet { transform: translateY(8px) scale(.99); transition: opacity 140ms ease-out, transform 180ms var(--ease); }
+  .sheet:where(.workout-options,.workout-launch,.choice-sheet) { transform: translateY(16px); }
+  .sheet-backdrop.closing .sheet { transition-duration: 140ms; }
 
   @supports (transition-behavior: allow-discrete) {
     .session[hidden] {
@@ -1723,15 +1732,6 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); 
   #page-stats.stats-scrolling .rank-in-view::after { animation-play-state: paused !important; }
   #session:not([hidden]) .session-top { animation: workout-header-arrive 200ms var(--ease); }
   #session:not([hidden]) .session-scroll { animation: workout-content-arrive 220ms var(--ease); }
-  .sheet-backdrop.open :where(.sheet:not(.choice-sheet, .confirmation-sheet)) > .sheet-head {
-    animation: workout-header-arrive 180ms var(--ease);
-  }
-  .sheet-backdrop.open :where(.sheet:not(.choice-sheet, .confirmation-sheet)) > .sheet-body {
-    animation: workout-content-arrive 220ms var(--ease);
-  }
-  .nav-btn > .icon, .choice-option {
-    transition: transform 150ms var(--ease);
-  }
 
 }
 /* Fixed-side exercises use the space beside Equipment for Warm-up. */
@@ -1897,7 +1897,7 @@ html:root[data-keep-outlines] .exercise-library-row:not(:focus-visible) { outlin
     backdrop-filter: blur(12px);
   }
   :root[data-glass-surfaces] .sheet {
-    background-color: color-mix(in srgb, var(--surface) 87%, transparent);
+    background-color: color-mix(in srgb, var(--surface) 96%, transparent);
     background-image: linear-gradient(to bottom, color-mix(in srgb, var(--text) 10%, transparent), transparent 55%);
     border-color: var(--line);
     box-shadow: var(--glass-edge), 0 12px 44px #0004;
@@ -2143,10 +2143,10 @@ html:root :is(#toast, #activeBar .active-btn) { background: var(--surface); }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .nav-btn.active .icon { animation: nav-icon-select 300ms ease-out; }
+  .nav-btn.active .icon { animation: nav-icon-select 180ms var(--ease); }
   @keyframes nav-icon-select {
-    from { transform: translateY(2px) scale(.90); }
-    55% { transform: translateY(-1px) scale(1.08); }
+    from { transform: translateY(2px) scale(.94); }
+    55% { transform: translateY(-1px) scale(1.04); }
     to { transform: none; }
   }
 }
@@ -4207,14 +4207,6 @@ html:root[data-no-backgrounds] body .sheet-backdrop .sheet { background: var(--p
 /* Stars stay on the page canvas while workouts and dialogs change above it. */
 html:root[data-star-background] #session { background: transparent; }
 :root[data-star-background] body.session-open > #app { visibility: hidden; }
-:root[data-star-background][data-no-backgrounds] #sheetRoot::before { background: transparent; }
-html:root[data-star-background][data-no-backgrounds] body .sheet-backdrop .sheet {
-  background: transparent !important;
-  box-shadow: none;
-}
-/* Hide covered content so the dialog can share the unobstructed wallpaper. */
-:root[data-star-background][data-no-backgrounds]:has(#sheetRoot > .sheet-backdrop.open:not(.closing)) body > :is(#app,#accountGate,#session,#bottomNav,#activeBar),
-:root[data-star-background][data-no-backgrounds] #sheetRoot > .sheet-backdrop[inert] { visibility: hidden; }
 /* A hidden toast keeps no blur layer. */
 html:root body #toast:not(.show) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 /* Compact pass exceptions: cards whose image or content runs edge to edge keep zero padding. */
@@ -4577,15 +4569,6 @@ html:root[data-no-backgrounds] body :is(
   filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--rank-color, var(--text)) 52%, var(--page-bg, var(--bg))));
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :is(#page-today .fuel-item, #page-today button.up-row, #page-plan .plan-rest > button, #session .weight-pick):not(:disabled) {
-    transition: transform 150ms var(--ease);
-  }
-  :is(#page-today .fuel-item, #page-today button.up-row, #page-plan .plan-rest > button, #session .weight-pick):not(:disabled):active {
-    transform: scale(.98);
-  }
-}
-
 /* Group shells carry the frame. Their layout wrappers and rows do not. */
 html:root body :is(.card,.ex-card,.muscle-rank-card,[data-surface="group"]) :is(.card,.routine,.muscle-rank-body):not(:focus-visible),
 html:root body [data-key="appearance"]:not(:focus-visible) { outline: none; }
@@ -4741,10 +4724,6 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
 #session .ex-actions [data-add] { margin-inline-start: auto; }
 #session .ex-actions [data-add] { background: color-mix(in srgb,var(--text) 5%,transparent); border-radius: 12px; }
 #session .ex-actions:has([data-add]:not([hidden])) { padding-bottom: 4px; }
-@media (prefers-reduced-motion: no-preference) {
-  #session :is(.ex-actions .btn, .session-footer > .btn, .exercise-guide-button):not(:disabled) { transition: transform 120ms var(--ease); }
-  #session :is(.ex-actions .btn, .session-footer > .btn, .exercise-guide-button):not(:disabled):active { transform: scale(.98); }
-}
 #session .ex-actions .icon { width: 14px; height: 14px; flex: none; }
 #session .matching-side-actions .btn { min-height: 44px; box-shadow: none; }
 #session .quick-exercise-add { display: flex; justify-content: center; max-width: var(--workout-width); min-height: 44px; margin: 0 auto; box-shadow: none; }
@@ -5150,6 +5129,11 @@ html:root body .setup-sheet .setup-grip .setup-hand-detail {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+}
+/* The reviewed grip frames already contain the complete bar and both hands. */
+.setup-hand-detail:has(img[src*="/positions/reviewed/"]) > :is(img,canvas) {
+  height: 100%;
+  object-fit: contain;
 }
 .exercise-setup-sheet .setup-attachment:has([name="setup-grip"]):not(:has(.setup-art)) { min-height: 48px; }
 

@@ -1189,7 +1189,9 @@ test('catalog grip and foot placement check at 320px',async({page})=>{
         await choice.check();
       }
     }
-    const check=await sheet.evaluate((el,ids)=>{
+    const check=await sheet.evaluate(async (el,{ids,name,attachment})=>{
+      const {getGuideMedia}=await import('/js/domain/guide-media.js');
+      const {exerciseId}=await import('/js/domain/exercises.js');
       const radios=[...el.querySelectorAll('[name=setup-grip]')];
       const confirm=el.querySelector('[data-sheet-action="1"]');
       const problems=[];
@@ -1203,13 +1205,14 @@ test('catalog grip and foot placement check at 320px',async({page})=>{
         r.click();
         const preview=el.querySelector('[data-setup-picture] img');
         const tile=r.closest('label').querySelector('img');
-        if(!tile?.src.endsWith('--'+r.value+'-t.webp') || !preview?.src.endsWith('--'+r.value+'-1.webp'))problems.push('art '+r.value);
+        const art=getGuideMedia('exercise',exerciseId(name),attachment,r.value);
+        if(!art.closeup || tile?.src!==art.closeup || preview?.src!==art.images[0])problems.push('art '+r.value);
         if(r.value.startsWith('feet') && r.closest('fieldset').querySelector('legend').textContent!=='Foot placement')problems.push('foot label');
         if(!r.checked || confirm.disabled)problems.push('blocked '+r.value);
         if(el.scrollWidth>el.clientWidth+1)problems.push('overflow');
       }
       return problems;
-    },ids);
+    },{ids,name,attachment});
     if(check.length)errors.push([name,check]);
     await sheet.locator('[data-sheet-action="1"]').click();
     const saved=await page.evaluate(async()=>{

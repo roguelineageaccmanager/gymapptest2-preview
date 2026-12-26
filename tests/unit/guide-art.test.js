@@ -4,6 +4,41 @@ import { CATALOG } from '../../js/domain/catalog.js';
 import { exerciseId } from '../../js/domain/exercises.js';
 import { gripOptions, setupAttachments, setupPositions } from '../../js/domain/attachments.js';
 import { getGuideMedia, guideAttachments, GUIDE_MEDIA_KEYS } from '../../js/domain/guide-media.js';
+import { reviewedArt } from '../../js/domain/reviewed-art.js';
+
+it('matches only reviewed exercise, attachment and position tuples', () => {
+  const keys = new Set(), paths = new Set();
+  const ids = new Set(CATALOG.map(entry => exerciseId(entry.name)));
+  for (const [id,attachment,position,stem] of reviewedArt) {
+    const key = JSON.stringify([id,attachment,position]);
+    expect(ids.has(id), key).toBe(true);
+    expect(keys.has(key), key).toBe(false);
+    keys.add(key);
+    if (attachment) expect(setupAttachments(id)).toContain(attachment);
+    if (position) expect(setupPositions(id,attachment)).toContain(position);
+    const media = getGuideMedia('exercise',id,attachment,position);
+    const files = {thumb:media.thumbnail,start:media.images[0],finish:media.images[1]};
+    if (position) files.detail = media.closeup;
+    for (const [role,url] of Object.entries(files)) {
+      expect(url).toContain('/positions/reviewed/' + stem + '-' + role + '.webp');
+      expect(paths.has(url),url).toBe(false);
+      paths.add(url);
+      expect(existsSync(new URL(url)),url).toBe(true);
+    }
+  }
+  expect(keys.size).toBe(479);
+  expect(paths.size).toBe(1445);
+  for (const setup of [
+    ['overhead press'], ['t bar row',null,'close'], ['t bar row',null,'wide'],
+    ['lat pulldown'], ['lat pulldown','latbar'], ['lat pulldown','rope','wide'],
+    ['linear leg press'], ['pendulum squat'], ['plate loaded pendulum squat'],
+  ]) {
+    const art = getGuideMedia('exercise',...setup);
+    for (const src of [art.thumbnail, ...art.images, art.closeup].filter(Boolean)) {
+      expect(src).not.toContain('/positions/reviewed/');
+    }
+  }
+});
 
 describe('transparent exercise library', () => {
   it('uses distinct hand or foot close-ups and both poses for every selectable position', () => {

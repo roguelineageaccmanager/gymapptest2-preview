@@ -2,7 +2,7 @@
 // Every overlay (workout screen, sheet, non-home tab) pushes a "layer" onto the
 // browser history, so the phone's back gesture closes it instead of leaving the app.
 import { dismissUndo, reducedMotion } from './dom.js';
-import { cancelSectionMotion, switchSectionTab as selectSectionTab } from './section-tabs.js';
+import { cancelSectionMotion, panelArrival, panelTiming, switchSectionTab as selectSectionTab } from './section-tabs.js';
 
 export const TABS = ['today', 'plan', 'stats', 'diet', 'crew'];
 const pages = {};
@@ -74,7 +74,6 @@ let tabLayerClose = null;
 let cancelNavigationSwipe=()=>{};
 const activeMotion = new Set();
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const motionCurve = 'cubic-bezier(.25,.65,.3,1)';
 let cancelSlide = () => {};
 let arrival = [];
 function cancelArrival() {
@@ -98,7 +97,7 @@ function canAnimate(element) {
 window.addEventListener('gym:effects-changed', () => { if (reducedMotion()) stopMotion(); });
 reduceMotion.addEventListener?.('change', () => { if (reducedMotion()) stopMotion(); });
 
-function playMotion(element, frames, timing) {
+export function playMotion(element, frames, timing = panelTiming) {
   const animation = element.animate(frames, timing);
   activeMotion.add(animation);
   const clear = () => activeMotion.delete(animation);
@@ -110,21 +109,17 @@ function playMotion(element, frames, timing) {
 export function animateViewArrival(container) {
   cancelArrival();
   if (!container?.closest('.page.active') || container.closest('.sliding-panels') || !canAnimate(container)) return;
-  arrival = [playMotion(container, [
-    { transform: 'translateY(10px)', opacity: .4 },
-    { transform: 'none', opacity: 1 },
-  ], { duration: 220, easing: motionCurve })];
+  arrival = [playMotion(container, panelArrival)];
 }
 
 export function animateAddedRows(rows) {
   if (!canAnimate(rows[0])) return;
   for (const row of rows.slice(0, 4)) {
-    playMotion(row, [{ transform: 'translateY(4px)', opacity: .7 }, { transform: 'none', opacity: 1 }],
-      { duration: 180, easing: motionCurve });
+    playMotion(row, [{ transform: 'translateY(4px)', opacity: .7 }, { transform: 'none', opacity: 1 }]);
   }
 }
 
-function slidePanels({ departed, destination, direction, duration, outgoingTop }) {
+function slidePanels({ departed, destination, direction, outgoingTop }) {
   const app = document.getElementById('app');
   const bounds = app.getBoundingClientRect();
   const target = destination.getBoundingClientRect();
@@ -174,7 +169,7 @@ function slidePanels({ departed, destination, direction, duration, outgoingTop }
     if (offsets[index]) content.style.transform = `translateY(${offsets[index]}px)`;
   });
   // Past several tabs: ease in as well as out, so the tabs in between can be seen.
-  const timing = { duration, easing: departed.length > 1 ? 'cubic-bezier(.55,0,.25,1)' : motionCurve };
+  const timing = departed.length > 1 ? { ...panelTiming, easing:'cubic-bezier(.55,0,.25,1)' } : panelTiming;
   const incoming = playMotion(destination, [translation(distance), translation(0)], timing);
   const outgoing = playMotion(strip, [translation(0), translation(-distance)], { ...timing, fill: 'forwards' });
   // Tab copies take a phone a moment to draw: hold the first frame until they are
@@ -247,7 +242,7 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
   if (changed) {
     const direction = Math.sign(distance);
     if (slide) {
-      slidePanels({ departed: [{panel:leaving, live:true}], destination: document.getElementById('page-' + name), direction, duration: 125, outgoingTop });
+      slidePanels({ departed: [{panel:leaving, live:true}], destination: document.getElementById('page-' + name), direction, outgoingTop });
     } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name));
   }
   if (focusWasInPage) {
@@ -268,12 +263,23 @@ export function refresh(name) {
   if (!name || name === current) pages[current]?.render?.();
 }
 
-// Short, compositor-only feedback. Never delay the underlying tap or route change.
+// :active gives feedback while held. Scale only on activation so the hit
+// target stays the same size during a tap, drag or cancelled swipe.
+const tapTargets = [
+  '.nav-btn', '[role=tab]', '.btn', '.link-btn', '.icon-btn', '.more-trigger', '.chip', '.toggle input',
+  '.week-day', '.ready-view', '.ready-exercise', '.row-btn', '.up-row', '.fuel-open', '.routine', '.plan-rest > button',
+  '.choice-trigger', '.choice-option', '.theme-tile', '.plate-option', '.setup-variant', '.machine-grid button',
+  '.weight-pick', '.weight-steps button', '.exercise-title-link', '.ex-count', 'button.exercise-guide-button',
+].join(',');
+const taps = new WeakMap();
 function tapFeedback(event) {
-  const control = event.target.closest?.('.nav-btn, .btn, .icon-btn, .more-trigger, .week-day, .ready-exercise, .row-btn, .up-row, .weight-pick, .choice-option, .routine, .theme-tile, .plate-option, [role=tab], .toggle input');
+  const control = event.target.closest?.(tapTargets);
   if (!control || control.matches(':disabled,[aria-disabled=true]') || !canAnimate(control)) return;
-  const minimum = control.clientWidth > 150 ? .975 : .93;
-  playMotion(control,[{scale:1},{scale:minimum,offset:.3},{scale:1}],{duration:180,easing:'ease-out'});
+  taps.get(control)?.cancel();
+  const minimum = control.clientWidth > 150 ? .98 : .95;
+  taps.set(control, playMotion(control, [
+    {scale:1, easing:'ease-out'}, {scale:minimum, offset:.28, easing:panelTiming.easing}, {scale:1},
+  ], {duration:150}));
 }
 
 export function initNav() {
@@ -356,8 +362,10 @@ function setupSwipe() {
     const speed=first&&last&&last[1]>first[1]?(last[0]-first[0])/(last[1]-first[1]):0; // px per ms
     const flick=Math.abs(speed)>.35&&Math.sign(speed)===Math.sign(dx)&&Math.abs(dx)>44; // a nudge under ~44px never changes tabs
     const reversed=Math.abs(speed)>.35&&Math.sign(speed)!==Math.sign(dx);
-    const accepted=!cancel&&preview&&!reversed&&(flick||Math.abs(dx)>Math.min(96,Math.max(64,width*.2)));
-    const destination=accepted?preview.name:null;
+    // A reduced-motion swipe still navigates on release, without a moving preview.
+    const next = reducedMotion() ? TABS[TABS.indexOf(sourceName)+(dx<0?1:-1)] : preview?.name;
+    const accepted=!cancel&&next&&!reversed&&(flick||Math.abs(dx)>Math.min(96,Math.max(64,width*.2)));
+    const destination=accepted?next:null;
     const finish=()=>{if(source)delete source.dataset.swipeOffset;cleanup();if(destination)go(destination,{fromSwipe:true});};
     tracking=false;
     if(!preview&&source&&!reducedMotion()){ // spring back from the edge stretch
@@ -405,7 +413,7 @@ function setupSwipe() {
     }
     if(horizontal){
       event.preventDefault();
-      prepare(dx);
+      if (!reducedMotion()) prepare(dx);
     }
   },{passive:false});
   const settleTouch = (event, cancelled = false) => {

@@ -1,5 +1,5 @@
 // Floating dialogs, replacing window.prompt/confirm.
-import { html, replaceContent, updateToastReach } from '../core/dom.js';
+import { html, reducedMotion, replaceContent, updateToastReach } from '../core/dom.js';
 import { pushLayer } from '../core/router.js';
 import { icons } from './icons.js';
 
@@ -112,7 +112,7 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
         if (waitForHistory) await historyClosed;
         backdrop.remove();
         if (!root.querySelector('.sheet-backdrop')) document.documentElement.classList.remove('sheet-open');
-      }, 180);
+      }, reducedMotion() ? 0 : 140);
       const above = open[at];
       if (above) {
         // A sheet above this one is still open: it keeps the page inert and
@@ -124,10 +124,14 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
       }
       entry.behind.forEach((el) => { el.inert = false; });
       const previousFocus = entry.previousFocus;
-      // Back to where the user was; if that control is gone, to the page heading.
-      if (previousFocus && previousFocus.isConnected && !previousFocus.closest('[inert]')) previousFocus.focus({ preventScroll: true });
-      else {
-        const h = document.querySelector('.page.active h1, #session:not([hidden]) h2');
+      // The opener may have been replaced by a render while the child was up.
+      const parent = open.at(-1)?.backdrop;
+      if (previousFocus?.isConnected && !previousFocus.closest('[inert]') && (!parent || parent.contains(previousFocus))) {
+        previousFocus.focus({ preventScroll: true });
+      }
+      if (document.activeElement === document.body || (parent && !parent.contains(document.activeElement))) {
+        const h = parent?.querySelector('.sheet') || document.querySelector('#session:not([hidden]) h2')
+          || document.querySelector('#app:not([inert]) .page.active h1, html[data-account-required] #accountGateTitle');
         if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
       }
       resolveClosed();
@@ -157,25 +161,39 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
     });
     if (dismissible) enableDragToClose(sheet, () => { if (closable()) finish(null); });
     onMount?.(sheet, finish);
+    if (done) return;
     const nav = sheet.querySelector('[data-sheet-close]');
-    if(nav && navigation === 'auto' && sheet.offsetHeight >= backdrop.clientHeight * 0.75){
+    // Measure the initial layout once so the transition can start on this tick.
+    const height = sheet.offsetHeight;
+    if(nav && navigation === 'auto' && height >= backdrop.clientHeight * 0.75){
       nav.setAttribute('aria-label','Back');
       replaceContent(nav,icons.back);
       nav.parentElement.prepend(nav);
     }
-    // Paint the initial state before starting the entrance transition.
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (done) return;
-      backdrop.classList.add('open');
-      if (open.at(-1) === entry) (sheet.querySelector('[autofocus]') || sheet).focus({ preventScroll: true });
-    }));
+    backdrop.classList.add('open');
+    if (open.at(-1) === entry && !sheet.contains(document.activeElement)) {
+      (sheet.querySelector('[autofocus]') || sheet).focus({ preventScroll: true });
+    }
   });
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && open.length) {
+  const top = open.at(-1);
+  if (!top) return;
+  if (e.key === 'Escape') {
     e.stopPropagation();
-    open[open.length - 1].close();
+    top.close();
+  } else if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    // Inert keeps the page out of the tab order. Wrap at either end so Tab
+    // stays in the active dialog, including after its content changes.
+    const sheet = top.backdrop.querySelector('.sheet');
+    const fields = [...sheet.querySelectorAll('button, input, select, textarea, a[href], summary, [tabindex], [contenteditable]')]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]')
+        && el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    if (!fields.length || !sheet.contains(e.target) || (e.shiftKey ? e.target === fields[0] || e.target === sheet : e.target === fields.at(-1))) {
+      e.preventDefault();
+      ((e.shiftKey ? fields.at(-1) : fields[0]) || sheet).focus();
+    }
   }
 }, true);
 

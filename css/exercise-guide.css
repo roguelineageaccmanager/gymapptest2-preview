@@ -368,11 +368,6 @@ html:root body img[data-guide-source][data-cutout="ready"] {
   font-size: clamp(12px,3.55vw,14px);
 }
 
-/* Leave the previous sheet mounted for Back without exposing its controls. */
-.sheet-backdrop[inert]:not(.closing) > :is(.guide-sheet,.exercise-guide-sheet) { opacity: 0; }
-:root:not([data-star-background]) .sheet-backdrop:has(> :is(.guide-sheet,.exercise-guide-sheet,.exercise-guide-viewer)) {
-  background: color-mix(in srgb, var(--bg) 93%, transparent);
-}
 .guide-direction {
   position: absolute;
   left: 50%;

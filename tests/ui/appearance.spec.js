@@ -753,7 +753,7 @@ test.describe('Plan exercise pointer hover', () => {
   });
 });
 
-for (const reducedMotion of ['no-preference','reduce']) test('exercise panels share the page wallpaper with motion '+reducedMotion, async ({page})=>{
+for (const reducedMotion of ['no-preference','reduce']) test('exercise panels keep the workout and wallpaper visible with motion '+reducedMotion, async ({page})=>{
   await page.setViewportSize({width:320,height:700});
   await page.emulateMedia({reducedMotion});
   await page.getByRole('button',{name:'Try a demo account'}).click();
@@ -778,8 +778,11 @@ for (const reducedMotion of ['no-preference','reduce']) test('exercise panels sh
     session:getComputedStyle(document.getElementById('session')).backgroundColor,
     sessionStars:getComputedStyle(document.getElementById('session'),'::before').content,
   }));
-  expect(style).toEqual({before:'none',after:'none',panel:clear,scrim:clear,backdrop:clear,session:clear,sessionStars:'none'});
-  await expect(workout).toBeHidden();
+  expect(style).toMatchObject({before:'none',after:'none',backdrop:clear,session:clear,sessionStars:'none'});
+  expect(style.panel).not.toBe(clear);
+  expect(style.scrim).not.toBe(clear);
+  await expect(workout).toBeVisible();
+  await expect(workout).toHaveJSProperty('inert',true);
   const transform=()=>page.evaluate(()=>getComputedStyle(document.body,'::before').transform);
   if(reducedMotion==='reduce') expect(await transform()).toBe('none');
   else {
@@ -791,8 +794,10 @@ for (const reducedMotion of ['no-preference','reduce']) test('exercise panels sh
   await sheet.locator('[data-guide-gear]').first().click();
   const detail = page.locator('.guide-sheet.guide-detail').last();
   await expect(detail).toBeVisible();
-  await expect(detail).toHaveCSS('background-color',clear);
-  await expect(sheet).toBeHidden();
+  await expect(detail).not.toHaveCSS('background-color',clear);
+  await expect(sheet).toBeVisible();
+  await expect(sheet).toHaveCSS('opacity','1');
+  await expect(sheet.locator('..')).toHaveJSProperty('inert',true);
   await page.setViewportSize({width:320,height:480});
   await expect.poll(async ()=>{
     const box = await detail.boundingBox();
@@ -803,8 +808,10 @@ for (const reducedMotion of ['no-preference','reduce']) test('exercise panels sh
     await expect.poll(transform).not.toBe(initial);
   }
   await page.keyboard.press('Escape');
-  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('..')).toHaveJSProperty('inert',false);
+  await expect(sheet.locator('[data-guide-gear]').first()).toBeFocused();
   await page.keyboard.press('Escape');
+  await expect(workout).toHaveJSProperty('inert',false);
   await expect(workout).toBeVisible();
 });
 

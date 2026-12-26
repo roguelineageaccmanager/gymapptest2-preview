@@ -26,6 +26,17 @@ function model(name, grip, end) {
 
 function verifyWebp(url, size) {
   const file = readFileSync(new URL(url));
+  if (url.includes('/positions/reviewed/')) {
+    // The reviewed renderer exports lossless WebP, with alpha and dimensions
+    // packed into the VP8L header rather than an extended VP8X chunk.
+    expect(file.toString('ascii', 8, 16), url).toBe('WEBPVP8L');
+    expect(file[20]).toBe(0x2f);
+    const bits = file.readUInt32LE(21);
+    expect(bits & (1 << 28), url).toBeTruthy();
+    expect((bits & 0x3fff) + 1, url).toBe(size);
+    expect(((bits >>> 14) & 0x3fff) + 1, url).toBe(size);
+    return;
+  }
   expect(file.toString('ascii', 8, 16), url).toBe('WEBPVP8X');
   expect(file[20] & 16, url).toBe(16); // Extended WebP alpha flag.
   expect(file.readUIntLE(24, 3) + 1, url).toBe(size);
@@ -40,7 +51,7 @@ test('every selectable position has a transparent button, thumbnail and two full
       for (const grip of setupPositions(name, a, entry.unilateral)) {
         const media = getGuideMedia('exercise', name, a, grip);
         records.add(media.closeup);
-        verifyWebp(media.closeup, 192);
+        verifyWebp(media.closeup, media.closeup.includes('/positions/reviewed/') ? 288 : 192);
         verifyWebp(media.thumbnail, 160);
         for (const url of media.images) verifyWebp(url, 480);
       }

@@ -645,7 +645,7 @@ function exerciseEditorView(e) {
       <p class="hint">${loggingHint(withLoggingSides(e))}</p>
     </details>
     ${versions.length>1 ? html`<button class="current-version" type="button" data-choice="exercise-equipment" data-gallery aria-haspopup="dialog">
-      ${setupArtwork('exercise',e.name,undefined,{detail:true,grip:e.grip})}
+      ${setupArtwork('exercise',e.name,e.attachment,{detail:true,grip:e.grip})}
       <span><small>${equipmentLabel(entry.equipment,movementFor(e.name))}</small><b>${name}</b></span>
       <span class="version-change">${icons.swap} Change</span>
     </button>` : ''}

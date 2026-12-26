@@ -4,9 +4,12 @@
 // All illustrations in the flat edition use the local procedural models.
 
 import { setupPositions, GRIPS } from './attachments.js';
+import { reviewedArt } from './reviewed-art.js';
 
 const ROOT = new URL('../../assets/guide/', import.meta.url);
 const url = path => new URL(path, ROOT).href;
+const reviewed = new Map(reviewedArt.map(([id, attachment, position, stem]) =>
+  [JSON.stringify([id, attachment, position]), stem]));
 
 // Representative poses until the new cardio modes have dedicated artwork.
 // Keep the mode's own guide, name, timer and history. Actual art always wins.
@@ -33,6 +36,23 @@ const sharedCardioPoses = new Map([
  */
 export function getGuideMedia(kind, key, attachment, grip) {
   if (typeof kind !== 'string' || typeof key !== 'string') return null;
+  // Match before falling back to a shared file, a representative pose or a
+  // default grip. Approval for a base drawing never covers another setup.
+  const stem = kind === 'exercise' && reviewed.get(JSON.stringify([key, attachment, grip]));
+  if (stem) {
+    const frame = role => url('positions/reviewed/' + stem + '-' + role + '.webp');
+    const label = MEDIA.get(kind).get(key).label;
+    const setup = [label, attachmentName.get(attachment), GRIPS[grip]].filter(Boolean).join(' · ');
+    return {
+      thumbnail:frame('thumb'), images:[frame('start'),frame('finish')], video:null,
+      ...(grip ? {closeup:frame('detail')} : {}),
+      alt:setup + '. Start position, then finish position.',
+    };
+  }
+  return originalMedia(kind, key, attachment, grip);
+}
+
+function originalMedia(kind, key, attachment, grip) {
   // The generic held pulldown uses one central cable. The dedicated figure
   // already has the two high pulleys and separate handles this version uses.
   if (kind==='exercise' && key==='full range of motion lat pulldown' && attachment==='handles') {
@@ -40,7 +60,7 @@ export function getGuideMedia(kind, key, attachment, grip) {
   }
   const entry = (kind === 'exercise' && typeof attachment === 'string' && HELD_BY.get(key)?.get(attachment)) || MEDIA.get(kind)?.get(key);
   if (!entry && kind === 'exercise' && sharedCardioPoses.has(key)) {
-    const sample = getGuideMedia(kind, sharedCardioPoses.get(key));
+    const sample = originalMedia(kind, sharedCardioPoses.get(key));
     const machine = getGuideMedia('equipment', key === 'indoor cycling' ? 'spin-bike'
       : key.startsWith('curved ') ? 'curved-treadmill' : 'treadmill');
     return sample && {...sample, representative:true, thumbnail:machine.thumbnail, alt:machine.alt};

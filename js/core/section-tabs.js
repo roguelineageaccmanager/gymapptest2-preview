@@ -2,7 +2,12 @@
 // remain the only path that selects a tab or starts loading its data.
 import { reducedMotion } from './dom.js';
 
-const curve = 'cubic-bezier(.25,.65,.3,1)';
+// Keep the same curve as --ease on sheets and controls.
+export const panelTiming = { duration:180, easing:'cubic-bezier(.2,.8,.2,1)' };
+export const panelArrival = [
+  { transform:'translateY(8px)', opacity:.6 },
+  { transform:'none', opacity:1 },
+];
 let positions = new WeakMap();
 let stopMotion = () => {};
 
@@ -83,10 +88,7 @@ export function switchSectionTab(next, update) {
   // section stays at the same offset, including in reduced-motion mode.
   if (resting !== previous) group.scroller.scrollTo({ top:resting, behavior:'instant' });
   if (motionAllowed(destination)) {
-    const animation = destination.animate([
-      { transform:'translateY(10px)', opacity:.45 },
-      { transform:'none', opacity:1 },
-    ], { duration:200, easing:curve });
+    const animation = destination.animate(panelArrival, panelTiming);
     const cancel = () => {
       stopMotion = () => {};
       animation.cancel();

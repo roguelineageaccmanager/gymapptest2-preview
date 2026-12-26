@@ -14,7 +14,7 @@ import { equipmentLabel, movementFor, movementVersions, changeMovement } from '.
 import { $, html, render, replaceContent, appendContent, on, toast, haptic, dismissUndo, reducedMotion } from '../core/dom.js';
 import { KEYS, read, write, remove, emit, listen, previewSession } from '../core/store.js';
 import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core/dates.js';
-import { animateAddedRows, pushLayer } from '../core/router.js';
+import { animateAddedRows, playMotion, pushLayer } from '../core/router.js';
 import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan, saveSettings, currentStrengthStats } from '../state.js';
 import { plateFields, readPlateFields } from './plate-picker.js';
 import { sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang, deloadWorkout, progressionHint } from '../domain/plan.js';
@@ -640,15 +640,23 @@ function renderSession(resume) {
   }
 }
 
+const folds = new WeakMap();
 function foldCard(card, folded, animate = true) {
   if (folded === card.classList.contains('folded')) return;
   const motion = animate && !reducedMotion() && typeof card.animate === 'function';
   const from = motion && card.getBoundingClientRect().height;
+  // On a rapid reversal, start at the visible height and measure the new
+  // natural height without the old animation overriding it.
+  folds.get(card)?.cancel();
   card.classList.toggle('folded', folded);
   if (from) {
     const to = card.getBoundingClientRect().height;
-    card.animate([{height:from+'px',overflow:'clip'}, {height:to+'px',overflow:'clip'}],
-      {duration:185,easing:'cubic-bezier(.2,.7,.25,1)'});
+    if (from !== to) folds.set(card, playMotion(card, [
+      {height:from+'px',overflow:'clip'}, {height:to+'px',overflow:'clip'},
+    ]));
+    if (!folded) for (const section of card.querySelectorAll(':scope > :is(.session-warmups,.working-caption,.work-sets,.ex-actions)')) {
+      playMotion(section, [{ opacity:.55, translate:'0 -4px' }, { opacity:1, translate:'none' }]);
+    }
   }
   card.querySelector('.exercise-title-link').setAttribute('aria-expanded',String(!folded));
   card.querySelector('.ex-count').setAttribute('aria-expanded', String(!folded));

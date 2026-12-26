@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview motion, dialogs and reviewed artwork · build 8c0ec27c21b80896
+
+- Preview 5.5.2 started at `6da09b55` (build `77f3d4f6bb9fa955`). The demo records, saved data format and workout rules are unchanged. Tab and menu transitions share a short easing curve. Taps activate immediately and a repeated exercise toggle reverses from the visible height. Reduce Motion skips the moving swipe preview and switches on release. The existing Full visual effects preference still applies.
+- A single 32% scrim sits below the top dialog. The page and covered sheets remain visible and inert, including Clear Glass with stars. The page stays scroll-locked while the sheet body scrolls. Tab wraps in the active sheet and Back or Escape restores the opener when available.
+- The requested combined branch was absent on GitHub. The Preview manifest in `js/domain/reviewed-art.js` uses only published reviewed or approved keys. Agent 1 supplied nine approved setups from `76f4d0a9` (ui-icons.json and catalog.json). Agent 2 supplied 213 candidate-reviewed base rows from the verified Agent2-icons.zip in `3287d81f`. Agent 3 supplied 257 reviewed base rows from agent3-shortlist/records.json in `4d89cb3a`. All 479 keys match their assignment and current catalogue. All 1,445 installed WebPs matched the source SHA-256 digests. The single-arm row's extra detail is unnecessary because it has no position selector.
+- Only exact exercise ID, attachment and position matches use the new paths. Original assets remain in place. Retain the prior illustrations for unapproved combinations, including 576 studies, eight provisional entries, 43 drafts, the flagged overhead press and both T-bar grip crops. The reviewed base T-bar row is independent of its grip crops. The worker verifies the lookup module in the shell and fingerprints position images for on-demand caching.
+- Validation covered ESLint, 116 unit tests, 104 Chrome UI tests including focused reruns, 33 applicable Preview update and recovery checks including historical shells, and the worker hash check. Tested Today, Plan, the picker and active sessions at 320, 390 and 430 CSS px. Checked dialog stacking, Back, focus and scrolling with Clear backgrounds on and off in Graphite, Ultra White, Lagoon and White Glass. Physical phone behavior is unverified.
+
 ## Preview UI and workout logging · 26 December 2026
 
 - Today shows a tappable week in one group, compact nutrition and water progress bars, and upcoming sessions without a heading. Plan retains My workouts, Schedule and Training. Training contains Defaults and Gym weight plates. Keep saved machineLoads and plate inventories when changing settings. The manual machine editor is removed.
