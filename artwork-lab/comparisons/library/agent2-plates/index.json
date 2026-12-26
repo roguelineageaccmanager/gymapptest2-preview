@@ -1,0 +1,366 @@
+{
+  "family": "agent2-plates",
+  "records": [
+    {
+      "id": "car drivers",
+      "variant": "car-drivers",
+      "base": "exports/library/agent2-plates/car-drivers",
+      "view": {
+        "yaw": 144,
+        "elevation": 15
+      },
+      "framing": [
+        168.9974830952135,
+        -837.5079379045677,
+        1981.6269004643602
+      ],
+      "maxBend": 28.295580816831755,
+      "files": [
+        {
+          "asset": "exports/library/agent2-plates/car-drivers-start.webp",
+          "px": 480,
+          "sha256": "98023a94b165504b6a32e775a3319875e40a3d8fb99022034b70637a9732ac45",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/car-drivers-finish.webp",
+          "px": 480,
+          "sha256": "0967d45912680e3d8eb7f024f1b027b0804c566b72603276a711b52c919ae224",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/car-drivers-thumb.webp",
+          "px": 160,
+          "sha256": "0e6c0194a9627fd9bdad0b2a7a41bdd432047dc1a6ac8cb78ed66b546ed9c1e8",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "plate front raise",
+      "variant": "plate-front-raise",
+      "base": "exports/library/agent2-plates/plate-front-raise",
+      "view": {
+        "yaw": 122,
+        "elevation": 18
+      },
+      "framing": [
+        259.32930686385737,
+        -817.2016310771367,
+        1973.8705153959208
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/agent2-plates/plate-front-raise-start.webp",
+          "px": 480,
+          "sha256": "8072aa8dc4439aec323a434fb6f75d899bbcd238186ad2daa736a7ea22a45dac",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/plate-front-raise-finish.webp",
+          "px": 480,
+          "sha256": "a94c703a977413873f931ce07f744ae543fb548b5a59bef8f1e75ceec99973c9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/plate-front-raise-thumb.webp",
+          "px": 160,
+          "sha256": "e31426c65771c691a001898d1fe3d3a49ab24aa750822fcdef28029ce882d318",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "plate twist",
+      "variant": "plate-twist",
+      "base": "exports/library/agent2-plates/plate-twist",
+      "view": {
+        "yaw": 153,
+        "elevation": 25
+      },
+      "framing": [
+        -11.437094372736311,
+        -364.70730149113547,
+        1311.9641676001806
+      ],
+      "maxBend": 30.270653290327697,
+      "files": [
+        {
+          "asset": "exports/library/agent2-plates/plate-twist-start.webp",
+          "px": 480,
+          "sha256": "297be28a95aaf771a673a4981880689543a8edf071e92a9375f29e0ef645fc57",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/plate-twist-finish.webp",
+          "px": 480,
+          "sha256": "79a5dd82f43503f2a80b6daaed78ad57c47a224b54c91cd1e0495a9ea04be89e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/plate-twist-thumb.webp",
+          "px": 160,
+          "sha256": "36465d9689e229a87f9daa7a9400f62f47eefb8963435f1c7bd54b729d0fb8c2",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "lu raise",
+      "variant": "lu-raise",
+      "base": "exports/library/agent2-plates/lu-raise",
+      "view": {
+        "yaw": 149,
+        "elevation": 13
+      },
+      "framing": [
+        2.1277557060689105,
+        -1167.0875868812527,
+        2671.5990986412344
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent2-plates/lu-raise-start.webp",
+          "px": 480,
+          "sha256": "9b91308092c81a127ea7de33786fdf3bd6bb64c842b7848a91c59b31b872b8b3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/lu-raise-finish.webp",
+          "px": 480,
+          "sha256": "6bcf4afd91d79632f2a9675dad8e123c4f8d9aa392202ef35c9b855178a1759b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/lu-raise-thumb.webp",
+          "px": 160,
+          "sha256": "aea17e740f674e9573ccf248071ba81820265e95b338c7f105f3bde356444650",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "plate pinch",
+      "variant": "plate-pinch",
+      "base": "exports/library/agent2-plates/plate-pinch",
+      "view": {
+        "yaw": 126,
+        "elevation": 17
+      },
+      "framing": [
+        28.37660127047971,
+        -823.7684663553072,
+        1978.5587069760204
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent2-plates/plate-pinch-start.webp",
+          "px": 480,
+          "sha256": "4fce48fc8ed16ab5785446ee31d3d302ee5a0ef7c20d9cb0045005d6e8e90af6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/plate-pinch-finish.webp",
+          "px": 480,
+          "sha256": "4fce48fc8ed16ab5785446ee31d3d302ee5a0ef7c20d9cb0045005d6e8e90af6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/plate-pinch-thumb.webp",
+          "px": 160,
+          "sha256": "c54105664c0b2d6ba570f7a2840937257f1334494704950b4b7d0993f00c9ad2",
+          "border": 3
+        }
+      ],
+      "still": true
+    },
+    {
+      "id": "standing olympic plate hand squeeze",
+      "variant": "standing-olympic-plate-hand-squeeze",
+      "base": "exports/library/agent2-plates/standing-olympic-plate-hand-squeeze",
+      "view": {
+        "yaw": 155,
+        "elevation": 12
+      },
+      "framing": [
+        20.730214327243146,
+        -857.8660166510454,
+        1984.7012082627753
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent2-plates/standing-olympic-plate-hand-squeeze-start.webp",
+          "px": 480,
+          "sha256": "d1be433ead7673680e6dbfc5f075941dc111ceb6bde42e7baddc94f03c664fd4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/standing-olympic-plate-hand-squeeze-finish.webp",
+          "px": 480,
+          "sha256": "f35003758489e050bdb6cf264952eebd264770f0b28c4751a5381e24409f814c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/standing-olympic-plate-hand-squeeze-thumb.webp",
+          "px": 160,
+          "sha256": "bcf76485cf58a0e1303a492a0f81157acea6c44a3886d3f4cd30ff1086e2aa46",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "reverse plate curls",
+      "variant": "reverse-plate-curls",
+      "base": "exports/library/agent2-plates/reverse-plate-curls",
+      "view": {
+        "yaw": 129,
+        "elevation": 16
+      },
+      "framing": [
+        161.53916558020967,
+        -830.5008575301327,
+        1982.4900177057139
+      ],
+      "maxBend": 24.465682146293357,
+      "files": [
+        {
+          "asset": "exports/library/agent2-plates/reverse-plate-curls-start.webp",
+          "px": 480,
+          "sha256": "5feaf8d019b18903f38f3ed90d9940b55174e8723a95c91af16842784312ae93",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/reverse-plate-curls-finish.webp",
+          "px": 480,
+          "sha256": "86da77496d425b593885fc0fd29865c7dd4a713980b4b139ef958e92e34b0e2f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/reverse-plate-curls-thumb.webp",
+          "px": 160,
+          "sha256": "185d2c8d3b28e7750b1dc1587161b64f36fa17a3d8831a7945f35d18278cc2b2",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "svend press",
+      "variant": "svend-press",
+      "base": "exports/library/agent2-plates/svend-press",
+      "view": {
+        "yaw": 127,
+        "elevation": 20
+      },
+      "framing": [
+        208.9689357786803,
+        -801.1204698556975,
+        1962.4534853906764
+      ],
+      "maxBend": 27.00000000000004,
+      "files": [
+        {
+          "asset": "exports/library/agent2-plates/svend-press-start.webp",
+          "px": 480,
+          "sha256": "67472405f3f492de5f92eca20e5adb88c6d374a797fa9405cbe88179fa59fcb1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/svend-press-finish.webp",
+          "px": 480,
+          "sha256": "f9d3b04c1537bd9cf5daa3f5adcd561bd51e1e40afaffebf29bdbe6d70f14712",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/svend-press-thumb.webp",
+          "px": 160,
+          "sha256": "b25ef7d8e64125b47f48cc9d8ec4c7591a2cc8e36576383fef1fe18144515dbf",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "lying face down plate neck resistance",
+      "variant": "lying-face-down-plate-neck-resistance",
+      "base": "exports/library/agent2-plates/lying-face-down-plate-neck-resistance",
+      "view": {
+        "yaw": 135,
+        "elevation": 28
+      },
+      "framing": [
+        42.71126463954391,
+        -389.2815085664581,
+        1815.90136831158
+      ],
+      "maxBend": 22.475514798454963,
+      "files": [
+        {
+          "asset": "exports/library/agent2-plates/lying-face-down-plate-neck-resistance-start.webp",
+          "px": 480,
+          "sha256": "17b3dc9f32b9a645f0ed6a68e80baaeb18b1d4c9fa2e0063187eb8a6ef57805c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/lying-face-down-plate-neck-resistance-finish.webp",
+          "px": 480,
+          "sha256": "12dfa94baeb8c625821f8e6dc774d28240a285b4dda6a12406f83583d6c00984",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/lying-face-down-plate-neck-resistance-thumb.webp",
+          "px": 160,
+          "sha256": "2cde01e6faed4d15392bf497f269fc0decc09af3fcab0dfff30a845e0003c86b",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "lying face up plate neck resistance",
+      "variant": "lying-face-up-plate-neck-resistance",
+      "base": "exports/library/agent2-plates/lying-face-up-plate-neck-resistance",
+      "view": {
+        "yaw": 55,
+        "elevation": 23
+      },
+      "framing": [
+        -9.227164157320146,
+        -407.7418808752841,
+        1914.908784971215
+      ],
+      "maxBend": 20.53180382803674,
+      "files": [
+        {
+          "asset": "exports/library/agent2-plates/lying-face-up-plate-neck-resistance-start.webp",
+          "px": 480,
+          "sha256": "7739e681514ba092534c7d4a7b97eb334c5389e45d3c401dbe02dd8655f842d5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/lying-face-up-plate-neck-resistance-finish.webp",
+          "px": 480,
+          "sha256": "3933d5376b550306bde4b28faa3164cd3bcd1a1a8057ff0035c1fb03ccc3f45c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-plates/lying-face-up-plate-neck-resistance-thumb.webp",
+          "px": 160,
+          "sha256": "25c48f64fc4c9fca158ab5628ab552f9ff771fb6610d1bc7fe44dee69d23e0ac",
+          "border": 3
+        }
+      ],
+      "still": false
+    }
+  ],
+  "errors": []
+}

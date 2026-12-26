@@ -1,0 +1,56 @@
+{
+  "family": "agent2-arm-focus",
+  "indexSha256": "b092ef8a90f01de36f4ff4a559cb4ce1138bd9a128c676c4c80539e76a269fd4",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"concentration curl\",null,null]",
+      "framing": [
+        17.410739000224453,
+        -362.0453656471261,
+        1557.8564784643424
+      ],
+      "maxWrist": 1.579453650778086,
+      "maxElbow": 134.766033617873,
+      "maxKnee": 74.95756291419487,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"seated close grip concentration barbell curl\",null,null]",
+      "framing": [
+        121.43437008001729,
+        -309.8194884188617,
+        1976.4819594766764
+      ],
+      "maxWrist": 0.0000019090959104164224,
+      "maxElbow": 138.17655642327745,
+      "maxKnee": 82.83415604576294,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"single arm concentration curl\",null,null]",
+      "framing": [
+        50.171385074948375,
+        -270.25848073659006,
+        1278.8112838516754
+      ],
+      "maxWrist": 3.1881905582593446,
+      "maxElbow": 132.8783747299318,
+      "maxKnee": 76.86120302605,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"standing concentration curl\",null,null]",
+      "framing": [
+        -95.19708957555926,
+        -485.2247346595152,
+        1278.9273374054494
+      ],
+      "maxWrist": 26.48994778467393,
+      "maxElbow": 133.59479839992738,
+      "maxKnee": 44.35369694178341,
+      "identicalSupport": true
+    }
+  ]
+}

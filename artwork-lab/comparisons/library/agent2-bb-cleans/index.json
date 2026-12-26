@@ -1,0 +1,391 @@
+{
+  "family": "agent2-bb-cleans",
+  "records": [
+    {
+      "id": "clean",
+      "variant": "clean",
+      "base": "exports/library/agent2-bb-cleans/clean",
+      "view": {
+        "yaw": 132,
+        "elevation": 13
+      },
+      "framing": [
+        81.89877661009206,
+        -605.6171900963265,
+        1690.0940679997595
+      ],
+      "maxBend": 30.000000000000004,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-start.webp",
+          "px": 480,
+          "sha256": "22515216f048d2773758d7aeca6d9dd685f0df349a8b0237a7411fd6d30b6888",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-finish.webp",
+          "px": 480,
+          "sha256": "426d5bc6abfda8785fe9b8ca9776e9fb7b882286b60d85be470e267a155f31a2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-thumb.webp",
+          "px": 160,
+          "sha256": "53b3830bfe50cf4015dd42e663f6ed96cbff5354f16d018067a39f3c96f06550",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "clean and jerk",
+      "variant": "clean-and-jerk",
+      "base": "exports/library/agent2-bb-cleans/clean-and-jerk",
+      "view": {
+        "yaw": 136,
+        "elevation": 8
+      },
+      "framing": [
+        45.5001232650643,
+        -1046.2709385427172,
+        2470.490694620246
+      ],
+      "maxBend": 30.00000000000003,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-and-jerk-start.webp",
+          "px": 480,
+          "sha256": "0db964c9f2959a0cf4ba171134a3265f537bfda868a209b393cab27b6e2a6551",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-and-jerk-finish.webp",
+          "px": 480,
+          "sha256": "9d74ca8301fdb2610f92790bccb5fd21e07c31f9f41d2ba94c260bff72b053ec",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-and-jerk-thumb.webp",
+          "px": 160,
+          "sha256": "cb5c4d6d51b49686507a42e2a607362796d92f4978f3fdb5e6d6683435d6312c",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "clean and press",
+      "variant": "clean-and-press",
+      "base": "exports/library/agent2-bb-cleans/clean-and-press",
+      "view": {
+        "yaw": 140,
+        "elevation": 12
+      },
+      "framing": [
+        49.49464594586357,
+        -1150.7103560180437,
+        2782.4885687496408
+      ],
+      "maxBend": 30.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-and-press-start.webp",
+          "px": 480,
+          "sha256": "7afe6f7c3c77b4c7de9806d9e885ff4e738a197dfbe77dacabaffd2ebd19a6e1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-and-press-finish.webp",
+          "px": 480,
+          "sha256": "847debb827a6469a93bd479e57f852d2f74b5452e0100085b080cfcdd41ae68f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-and-press-thumb.webp",
+          "px": 160,
+          "sha256": "8d7c60ed5436e427a5d58da3a70cf639965e51e45dcd02cbb3fb316058548857",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "clean from blocks",
+      "variant": "clean-from-blocks",
+      "base": "exports/library/agent2-bb-cleans/clean-from-blocks",
+      "view": {
+        "yaw": 149,
+        "elevation": 16
+      },
+      "framing": [
+        70.92904616620109,
+        -565.1116656368123,
+        2142.8825847615594
+      ],
+      "maxBend": 30.000000000000004,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-from-blocks-start.webp",
+          "px": 480,
+          "sha256": "487255a14725eb578d4ccaafd4ac4c64b4662d59f7d08dcf13e37a8b85665e96",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-from-blocks-finish.webp",
+          "px": 480,
+          "sha256": "a335442384d034506782f976b85eb54a16bdbcd8f07ff8879577909e1296d0c8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-from-blocks-thumb.webp",
+          "px": 160,
+          "sha256": "b75713d00caacec89a8eb0b5b2d7697843efb5b4e8ecbaeec0d541e507ca736d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "clean pull",
+      "variant": "clean-pull",
+      "base": "exports/library/agent2-bb-cleans/clean-pull",
+      "view": {
+        "yaw": 136,
+        "elevation": 12
+      },
+      "framing": [
+        113.57664357004603,
+        -847.8233548790156,
+        2140.336459848268
+      ],
+      "maxBend": 3.2962119443303726,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-pull-start.webp",
+          "px": 480,
+          "sha256": "227b51e008c8985fb54e8768be157220ca1b5514c66f578cf9fc235294516319",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-pull-finish.webp",
+          "px": 480,
+          "sha256": "80a4bb325dc7de50360cb64c75cfaaa6aa34da6e3084bfb65f27b3fd21c224ca",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/clean-pull-thumb.webp",
+          "px": 160,
+          "sha256": "7442c17f2ac5e2670b9b78e57f32153c0fa27033c0a1643ec2905ae22c19b0ca",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hang clean",
+      "variant": "hang-clean",
+      "base": "exports/library/agent2-bb-cleans/hang-clean",
+      "view": {
+        "yaw": 137,
+        "elevation": 16
+      },
+      "framing": [
+        85.77289474266331,
+        -762.3483515422423,
+        1854.5172047432807
+      ],
+      "maxBend": 30.00000000000003,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/hang-clean-start.webp",
+          "px": 480,
+          "sha256": "b2239221cc74ee45cd610215a66f1e468408c796613da0d943e2b96a225a122a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/hang-clean-finish.webp",
+          "px": 480,
+          "sha256": "0282a0191da78bb0ee10540cff676a55feea40fbcc08dd7ea161860d7c599dc5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/hang-clean-thumb.webp",
+          "px": 160,
+          "sha256": "44f7ccde629c20d0d46fb7a74e6acb852de5cfd34927e29f1326da1226111c48",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hang clean below the knees",
+      "variant": "hang-clean-below-the-knees",
+      "base": "exports/library/agent2-bb-cleans/hang-clean-below-the-knees",
+      "view": {
+        "yaw": 139,
+        "elevation": 14
+      },
+      "framing": [
+        90.65893858550004,
+        -639.3593540425228,
+        1924.034491572904
+      ],
+      "maxBend": 30.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/hang-clean-below-the-knees-start.webp",
+          "px": 480,
+          "sha256": "c851978710335270e0d2ef04cbc122b18c6d7226b21a8daeb9c62f87a3cc33fa",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/hang-clean-below-the-knees-finish.webp",
+          "px": 480,
+          "sha256": "2a5cf660edcaf1c7beca7d8079879bd15af7d858035d401940cca31c5b83fe0b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/hang-clean-below-the-knees-thumb.webp",
+          "px": 160,
+          "sha256": "98794657814e263732e42c96e21fdbae99c84829fa2ceb92271d14da56d0ba5c",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "power clean",
+      "variant": "power-clean",
+      "base": "exports/library/agent2-bb-cleans/power-clean",
+      "view": {
+        "yaw": 136,
+        "elevation": 10
+      },
+      "framing": [
+        72.99442417736424,
+        -771.1134631522759,
+        1923.7900658144301
+      ],
+      "maxBend": 29.999999999999954,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/power-clean-start.webp",
+          "px": 480,
+          "sha256": "4cdea74889adeda042aa95fb185e1cb42478349736cdf4b76b0e7306e74dddf5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/power-clean-finish.webp",
+          "px": 480,
+          "sha256": "77e0ebc52b72eb171ba9f56a70a03c4cca8f7e2661545d3ee1526cb4ca5b5cb9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/power-clean-thumb.webp",
+          "px": 160,
+          "sha256": "f58e6126d657cf1ef7732ed46d3c11ed7bb1d62a55d29b5e1fa5eed0b37583c3",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "power clean from blocks",
+      "variant": "power-clean-from-blocks",
+      "base": "exports/library/agent2-bb-cleans/power-clean-from-blocks",
+      "view": {
+        "yaw": 147,
+        "elevation": 17
+      },
+      "framing": [
+        75.84152538430902,
+        -686.9896102122881,
+        2117.932296182648
+      ],
+      "maxBend": 30.000000000000004,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/power-clean-from-blocks-start.webp",
+          "px": 480,
+          "sha256": "475f6a24c263c825906c2fc5b523637fec9313ab6cc89c553e22a7952ef4770c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/power-clean-from-blocks-finish.webp",
+          "px": 480,
+          "sha256": "1bca9b8b9c06806d6f7689cb9a0d6301069bbb1a116535c4f85d3386dcfd40da",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/power-clean-from-blocks-thumb.webp",
+          "px": 160,
+          "sha256": "330089657cd3ae9bd27a31723510ced481c6b0896ee03b1d25f0563e25d439f6",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "rack delivery",
+      "variant": "rack-delivery",
+      "base": "exports/library/agent2-bb-cleans/rack-delivery",
+      "view": {
+        "yaw": 139,
+        "elevation": 18
+      },
+      "framing": [
+        94.55445781937073,
+        -815.415817095624,
+        1961.3241739648624
+      ],
+      "maxBend": 30.00000000000003,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/rack-delivery-start.webp",
+          "px": 480,
+          "sha256": "a638ae37979ea46e050a1346e865692e3464ca036366a3fbdc3ad2a6c45d96c4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/rack-delivery-finish.webp",
+          "px": 480,
+          "sha256": "e7c723128d3f51fd5583bd78d5eae5fdcfe73d008e3783ddd38581627f7f88a4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/rack-delivery-thumb.webp",
+          "px": 160,
+          "sha256": "087d5c455c29e1f33c21827806ef921d075eb6de884baac541a6a921aef39cbf",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "split clean",
+      "variant": "split-clean",
+      "base": "exports/library/agent2-bb-cleans/split-clean",
+      "view": {
+        "yaw": 139,
+        "elevation": 8
+      },
+      "framing": [
+        85.20938854947894,
+        -749.3172573874874,
+        1856.1884178405148
+      ],
+      "maxBend": 30.000000000000004,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-cleans/split-clean-start.webp",
+          "px": 480,
+          "sha256": "e8f0c9a0d9b50f1c8d337a5742d69fd789b6d8473404c2e0ce1ae42e7b4aca32",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/split-clean-finish.webp",
+          "px": 480,
+          "sha256": "a2a07bcd02386f570a2327bb79a54ca947e41ba2dd694a78574298dfc3b44f74",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-cleans/split-clean-thumb.webp",
+          "px": 160,
+          "sha256": "12d7ade4a3eac0f739236d1606ce74a23dc9f846e7b458253bab125da6528f17",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

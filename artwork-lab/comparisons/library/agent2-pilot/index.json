@@ -1,0 +1,111 @@
+{
+  "family": "agent2-pilot",
+  "records": [
+    {
+      "id": "overhead press",
+      "variant": "overhead-press",
+      "base": "exports/library/agent2-pilot/overhead-press",
+      "view": {
+        "yaw": 143,
+        "elevation": 11
+      },
+      "framing": [
+        48.74701687531592,
+        -1151.9029029201936,
+        2618.7165513848895
+      ],
+      "maxBend": 19.10881081011417,
+      "files": [
+        {
+          "asset": "exports/library/agent2-pilot/overhead-press-start.webp",
+          "px": 480,
+          "sha256": "085b1967f2bde8dafa70a40e83f53d567688f95896410e20856b1a86cf4e8cbf",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-pilot/overhead-press-finish.webp",
+          "px": 480,
+          "sha256": "a99ea00c95db497287c919c99db9a1fbd5ed9cdd750d0857e36fce3c3c6da0dc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-pilot/overhead-press-thumb.webp",
+          "px": 160,
+          "sha256": "b4482c50c74a3c8fc4eac474029a25aefc67736f2c912bac1b3a5f1aac374af6",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "chest supported row",
+      "variant": "chest-supported-row",
+      "base": "exports/library/agent2-pilot/chest-supported-row",
+      "view": {
+        "yaw": 63,
+        "elevation": 19
+      },
+      "framing": [
+        138.94899679450816,
+        -671.8569406084164,
+        1743.3510523853454
+      ],
+      "maxBend": 13.858564678366383,
+      "files": [
+        {
+          "asset": "exports/library/agent2-pilot/chest-supported-row-start.webp",
+          "px": 480,
+          "sha256": "a7e1656c3d28099f38afec5ff2d79c61c50c2ac449e3dd21f037f28f8e068251",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-pilot/chest-supported-row-finish.webp",
+          "px": 480,
+          "sha256": "7361318e9a22902fa8fd13777ab30dac334c4f759ad4587eb8bc6227850fee1d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-pilot/chest-supported-row-thumb.webp",
+          "px": 160,
+          "sha256": "df81cf2ec5cfd5d7b74bf01ed898755be3a6ebfdfb516871451b491171bd0713",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single leg dumbbell rdl",
+      "variant": "single-leg-dumbbell-rdl",
+      "base": "exports/library/agent2-pilot/single-leg-dumbbell-rdl",
+      "view": {
+        "yaw": 111,
+        "elevation": 11
+      },
+      "framing": [
+        -290.9997394102656,
+        -874.6681713361181,
+        1967.1139089086325
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent2-pilot/single-leg-dumbbell-rdl-start.webp",
+          "px": 480,
+          "sha256": "dbf0ab5b1f9ce500f67434186c4027fab40447b3f3889e4a4190629bd7d7d4ef",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-pilot/single-leg-dumbbell-rdl-finish.webp",
+          "px": 480,
+          "sha256": "f79cc89e7f159e1636716242465f0d55122f6fbce1a8cbfcd6f59e77a6acf054",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-pilot/single-leg-dumbbell-rdl-thumb.webp",
+          "px": 160,
+          "sha256": "9b94da3879e84ea8b420f6f50f765ef58737dbe088e493983979587a7ddcdc92",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

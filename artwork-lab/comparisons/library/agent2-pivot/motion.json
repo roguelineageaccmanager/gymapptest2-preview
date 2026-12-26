@@ -1,0 +1,92 @@
+{
+  "family": "agent2-pivot",
+  "indexSha256": "ea2a9f6d439f161fa8a70a6f4a6925aa65f1bac3229a790a46764ce516f968f0",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"landmine linear jammer\",null,null]",
+      "framing": [
+        766.0830973978649,
+        -779.9946808064094,
+        2507.0164410651932
+      ],
+      "maxWrist": 30.999999999999993,
+      "maxElbow": 143.61804030724852,
+      "maxKnee": 98.33220282176262,
+      "identicalSupport": false
+    },
+    {
+      "key": "[\"landmine press\",null,null]",
+      "framing": [
+        -724.1434825914389,
+        -722.4842997604862,
+        2228.5362514082
+      ],
+      "maxWrist": 31.000000000000043,
+      "maxElbow": 138.99971181284883,
+      "maxKnee": 19.730339685657174,
+      "identicalSupport": false
+    },
+    {
+      "key": "[\"landmine rotation\",null,null]",
+      "framing": [
+        342.53281114043193,
+        -461.39658619135497,
+        2539.5658340398554
+      ],
+      "maxWrist": 31.000000000000018,
+      "maxElbow": 122.20369865241163,
+      "maxKnee": 29.182240167225615,
+      "identicalSupport": false
+    },
+    {
+      "key": "[\"landmine squat\",null,null]",
+      "framing": [
+        753.242304705168,
+        -712.9189806151612,
+        2461.101527215845
+      ],
+      "maxWrist": 22.5393486943,
+      "maxElbow": 134.76813450113113,
+      "maxKnee": 100.35720293482886,
+      "identicalSupport": false
+    },
+    {
+      "key": "[\"meadows row\",null,null]",
+      "framing": [
+        -738.7837969051279,
+        -343.2863628851678,
+        2588.17494834834
+      ],
+      "maxWrist": 17.640478979397482,
+      "maxElbow": 108.95984763030073,
+      "maxKnee": 58.51085700169715,
+      "identicalSupport": false
+    },
+    {
+      "key": "[\"single arm landmine row\",null,null]",
+      "framing": [
+        -581.9901886298375,
+        -565.7527278492814,
+        2266.707317345804
+      ],
+      "maxWrist": 15.340060247013277,
+      "maxElbow": 112.34776288829627,
+      "maxKnee": 52.66281165838069,
+      "identicalSupport": false
+    },
+    {
+      "key": "[\"single arm linear jammer\",null,null]",
+      "framing": [
+        -862.3182345800815,
+        -798.1648239664572,
+        2264.02841404438
+      ],
+      "maxWrist": 31.000000000000018,
+      "maxElbow": 140.115179238208,
+      "maxKnee": 21.713488528193995,
+      "identicalSupport": false
+    }
+  ]
+}

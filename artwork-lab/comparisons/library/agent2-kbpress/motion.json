@@ -1,0 +1,200 @@
+{
+  "family": "agent2-kbpress",
+  "indexSha256": "0fa4c6f0d9cbc9ba869f5c3e954e641797454568d1f94bd531058e427be32d23",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"alternating kettlebell press\",null,null]",
+      "framing": [
+        64.26532704290742,
+        -1018.8467801571873,
+        2352.019594469993
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 17.73087961831791,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"double kettlebell jerk\",null,null]",
+      "framing": [
+        -13.245984799721413,
+        -935.4295302180199,
+        2223.543567928233
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 73.67714899831235,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"double kettlebell push press\",null,null]",
+      "framing": [
+        58.26788508012777,
+        -1044.481832230073,
+        2422.643989700069
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 55.063142881331714,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"front squats with two kettlebells\",null,null]",
+      "framing": [
+        74.8581550779692,
+        -835.6945740932534,
+        1996.1231659923446
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854458,
+      "maxKnee": 116.15269310162766,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"kettlebell arnold press\",null,null]",
+      "framing": [
+        -31.677341871377763,
+        -1007.7138760566048,
+        2343.335116621501
+      ],
+      "maxWrist": 15.668230372730424,
+      "maxElbow": 126.57092259453373,
+      "maxKnee": 17.73087961831791,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"kettlebell seated press\",null,null]",
+      "framing": [
+        282.8314748878478,
+        -517.8395914479485,
+        1652.5868567356674
+      ],
+      "maxWrist": 19.000000000000014,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 19.589164477569582,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"kettlebell seesaw press\",null,null]",
+      "framing": [
+        41.08738379799814,
+        -1065.5578206939547,
+        2395.9851128844793
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 17.73087961831791,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"kettlebell thruster\",null,null]",
+      "framing": [
+        64.9210760546533,
+        -1043.9788861494887,
+        2448.820488691335
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854458,
+      "maxKnee": 116.15269310162766,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"one arm kettlebell jerk\",null,null]",
+      "framing": [
+        -41.87738071496841,
+        -923.5495815402896,
+        2162.7885774983765
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 69.68956473579088,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"one arm kettlebell military press to the side\",null,null]",
+      "framing": [
+        -82.52510252499894,
+        -1026.801862194952,
+        2340.295138404865
+      ],
+      "maxWrist": 14.489375774131274,
+      "maxElbow": 139.37033933163494,
+      "maxKnee": 17.73087961831791,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"one arm kettlebell para press\",null,null]",
+      "framing": [
+        -91.41340517393368,
+        -1033.8552961484174,
+        2353.952692710592
+      ],
+      "maxWrist": 12.044290555499785,
+      "maxElbow": 123.91673456168182,
+      "maxKnee": 17.73087961831791,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"one arm kettlebell push press\",null,null]",
+      "framing": [
+        -16.72219661473389,
+        -1014.1449178440528,
+        2348.5539989269146
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 55.063142881331714,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"one arm kettlebell split jerk\",null,null]",
+      "framing": [
+        -13.464390420911542,
+        -871.842431627378,
+        2134.39459478139
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 73.67714899831235,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"one arm overhead kettlebell squats\",null,null]",
+      "framing": [
+        166.44444411191924,
+        -997.6089907358238,
+        2346.7271027486267
+      ],
+      "maxWrist": 3.930263000787256,
+      "maxElbow": 32.93088752169445,
+      "maxKnee": 116.15269310162766,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"two arm kettlebell jerk\",null,null]",
+      "framing": [
+        56.74408451527691,
+        -969.2456418733744,
+        2229.8785320817365
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 69.68956473579088,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"two arm kettlebell military press\",null,null]",
+      "framing": [
+        50.57949305742201,
+        -1047.4343174843573,
+        2395.139301182143
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 17.73087961831791,
+      "identicalSupport": true
+    }
+  ]
+}

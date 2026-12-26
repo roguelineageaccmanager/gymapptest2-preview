@@ -1,0 +1,104 @@
+{
+  "family": "agent2-kbhinge",
+  "indexSha256": "d563171857accdc7ef60340f5d90c94254b4338b8bab972528309937b12cb963",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"alternating kettlebell row\",null,null]",
+      "framing": [
+        59.477974577059655,
+        -424.10155890684064,
+        1233.0528795585717
+      ],
+      "maxWrist": 5.931880852395493,
+      "maxElbow": 130.8204379145022,
+      "maxKnee": 64.57468699266953,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"kettlebell one legged deadlift\",null,null]",
+      "framing": [
+        -150.06039849142923,
+        -844.2867679419785,
+        1999.8057292528547
+      ],
+      "maxWrist": 0.0000014787793334710982,
+      "maxElbow": 21.823407076655965,
+      "maxKnee": 37.168301915291785,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"kettlebell pirate ships\",null,null]",
+      "framing": [
+        16.491121171819657,
+        -842.2346361232109,
+        1951.3839340035304
+      ],
+      "maxWrist": 0.0000017075472925031877,
+      "maxElbow": 27.790864073310388,
+      "maxKnee": 12.765635092297895,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"kettlebell sumo high pull\",null,null]",
+      "framing": [
+        66.77727056938647,
+        -834.1273335291007,
+        1967.8072508768444
+      ],
+      "maxWrist": 27.000000000000025,
+      "maxElbow": 115.96574717247645,
+      "maxKnee": 90.78970463808248,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"kettlebell swing\",null,null]",
+      "framing": [
+        74.91011603137488,
+        -841.8494858170399,
+        1983.5420656033184
+      ],
+      "maxWrist": 8.537736462515939e-7,
+      "maxElbow": 27.790864073310374,
+      "maxKnee": 52.94455844324581,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"one arm kettlebell row\",null,null]",
+      "framing": [
+        151.05440683950667,
+        -411.3734997460459,
+        1255.9820066811762
+      ],
+      "maxWrist": 5.931880852395493,
+      "maxElbow": 130.8204379145022,
+      "maxKnee": 64.57468699266953,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"single arm kettlebell swing\",null,null]",
+      "framing": [
+        85.09295555923626,
+        -818.9118682450811,
+        1985.306814942017
+      ],
+      "maxWrist": 0.0000017075472925031877,
+      "maxElbow": 38.26864279814842,
+      "maxKnee": 52.94455844324581,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"two arm kettlebell row\",null,null]",
+      "framing": [
+        71.51516984557259,
+        -447.2663624850331,
+        1305.9802808048578
+      ],
+      "maxWrist": 5.931880852395493,
+      "maxElbow": 130.8204379145022,
+      "maxKnee": 64.57468699266953,
+      "identicalSupport": true
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "family": "agent2-arm-rows",
+  "records": [
+    {
+      "id": "kroc dumbbell row",
+      "variant": "kroc-dumbbell-row",
+      "base": "exports/library/agent2-arm-rows/kroc-dumbbell-row",
+      "view": {
+        "yaw": 105,
+        "elevation": 14
+      },
+      "framing": [
+        405.06438036128566,
+        -543.9666510750412,
+        1541.5711983151912
+      ],
+      "maxBend": 15.386589941467971,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-rows/kroc-dumbbell-row-start.webp",
+          "px": 480,
+          "sha256": "1cdfd32500278b3a6041405e4db1f0e4e5c21fc5f62b95beaa542e26da461a69",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-rows/kroc-dumbbell-row-finish.webp",
+          "px": 480,
+          "sha256": "39fb0903874ca3a62a9bc5f8f5610827166286e3910a37a56a3a78e539457e72",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-rows/kroc-dumbbell-row-thumb.webp",
+          "px": 160,
+          "sha256": "644109479a12da29f7180ddfd3df8a3d5c38c4aaf807ea02607116f6c700dafe",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm dumbbell row",
+      "variant": "one-arm-dumbbell-row",
+      "base": "exports/library/agent2-arm-rows/one-arm-dumbbell-row",
+      "view": {
+        "yaw": 115,
+        "elevation": 14
+      },
+      "framing": [
+        296.0197325388883,
+        -467.95279094651687,
+        1354.5645542609277
+      ],
+      "maxBend": 17.443048663369783,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-rows/one-arm-dumbbell-row-start.webp",
+          "px": 480,
+          "sha256": "180552e1514c7169444eacbb5355ed78028c2227c8dbee6ea461cf250db4768b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-rows/one-arm-dumbbell-row-finish.webp",
+          "px": 480,
+          "sha256": "2168a1ca6aedb0ebbad76435f312d084aba60722f461a0c4e19402e9f572a3f6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-rows/one-arm-dumbbell-row-thumb.webp",
+          "px": 160,
+          "sha256": "8b07c72ccd04e69d70887fe21aa12ab31a905913acf7b2d9357390317671f740",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single arm dumbbell row",
+      "variant": "single-arm-dumbbell-row",
+      "base": "exports/library/agent2-arm-rows/single-arm-dumbbell-row",
+      "view": {
+        "yaw": 103,
+        "elevation": 23
+      },
+      "framing": [
+        402.0807138722626,
+        -406.7794876988869,
+        1519.8132227697638
+      ],
+      "maxBend": 15.513364990752311,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-rows/single-arm-dumbbell-row-start.webp",
+          "px": 480,
+          "sha256": "a29f3abd014bd8cc91d31a66bc8be986587a6db7dfb04f5b3d01de423e27b08d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-rows/single-arm-dumbbell-row-finish.webp",
+          "px": 480,
+          "sha256": "6bf2cf39776e880187069fca428e4e1de2d938218014e54bda716bde4028e861",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-rows/single-arm-dumbbell-row-thumb.webp",
+          "px": 160,
+          "sha256": "e1f697ca2d50606e5c308c7bd3461f3976f520149d7c9aae0a11aa009ed4de83",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

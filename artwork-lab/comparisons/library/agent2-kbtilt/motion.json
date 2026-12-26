@@ -1,0 +1,56 @@
+{
+  "family": "agent2-kbtilt",
+  "indexSha256": "aaa3ac79e91d1f7da8011c00f77670f3cd1d2f001033564229b046a7172dfe9e",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"advanced kettlebell windmill\",null,null]",
+      "framing": [
+        -81.74311310582237,
+        -1002.8954369870937,
+        2298.863303223629
+      ],
+      "maxWrist": 23.000000000000075,
+      "maxElbow": 92.15365072069035,
+      "maxKnee": 62.54020219740595,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"bent press\",null,null]",
+      "framing": [
+        120.89772970975724,
+        -828.3090663324061,
+        1937.518596749135
+      ],
+      "maxWrist": 19.000000000000032,
+      "maxElbow": 141.87997262854455,
+      "maxKnee": 79.48155554734365,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"double kettlebell windmill\",null,null]",
+      "framing": [
+        84.51167250953145,
+        -1014.6474665491978,
+        2313.6511210821795
+      ],
+      "maxWrist": 20.52831031177918,
+      "maxElbow": 23.12299572732096,
+      "maxKnee": 59.73629343686132,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"kettlebell windmill\",null,null]",
+      "framing": [
+        60.20761300165779,
+        -1025.491987476981,
+        2398.0626881490302
+      ],
+      "maxWrist": 3.930263000787256,
+      "maxElbow": 15.54560302445588,
+      "maxKnee": 79.48155554734365,
+      "identicalSupport": true
+    }
+  ]
+}

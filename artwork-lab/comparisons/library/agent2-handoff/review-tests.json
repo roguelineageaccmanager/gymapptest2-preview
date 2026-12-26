@@ -1,0 +1,11 @@
+{
+  "sha256": "e4f2cb04ee7f3a3c78cb9fba59e51b65331dd77ac7f4c1e088b152415d3832d3",
+  "decoded": 650,
+  "records": 216,
+  "widths": [
+    320,
+    430,
+    1366
+  ],
+  "filters": true
+}

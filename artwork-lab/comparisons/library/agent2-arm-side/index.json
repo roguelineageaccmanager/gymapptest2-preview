@@ -1,0 +1,111 @@
+{
+  "family": "agent2-arm-side",
+  "records": [
+    {
+      "id": "dumbbell lying supination",
+      "variant": "dumbbell-lying-supination",
+      "base": "exports/library/agent2-arm-side/dumbbell-lying-supination",
+      "view": {
+        "yaw": 108,
+        "elevation": 23
+      },
+      "framing": [
+        -22.579930076514984,
+        -494.3696853768043,
+        2054.582378790722
+      ],
+      "maxBend": 22.926254679475427,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-side/dumbbell-lying-supination-start.webp",
+          "px": 480,
+          "sha256": "c0961fa1e8da09a2d25e924b1873aece23f5c9837624655a336d3b8200e3fba3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-side/dumbbell-lying-supination-finish.webp",
+          "px": 480,
+          "sha256": "746a972926a6a985a49d2e39272953046bc1edfa275be9de5a4423035e4210a6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-side/dumbbell-lying-supination-thumb.webp",
+          "px": 160,
+          "sha256": "12fc804eed1ff4264afa3e04d354446a06a77cbf48c27e589362df3963a6d65a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm incline lateral raise",
+      "variant": "one-arm-incline-lateral-raise",
+      "base": "exports/library/agent2-arm-side/one-arm-incline-lateral-raise",
+      "view": {
+        "yaw": 118,
+        "elevation": 20
+      },
+      "framing": [
+        -0.14529346745746352,
+        -806.6042232183357,
+        2209.4393429158104
+      ],
+      "maxBend": 22.926254679475427,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-side/one-arm-incline-lateral-raise-start.webp",
+          "px": 480,
+          "sha256": "59b8aa7e1bc0f4d708074a446d31ab4e010e8bc429c541235e4f21195fefe535",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-side/one-arm-incline-lateral-raise-finish.webp",
+          "px": 480,
+          "sha256": "7d24b247c1e505919d9429f537927420870f2ce7611b847ef1133e19e402a81f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-side/one-arm-incline-lateral-raise-thumb.webp",
+          "px": 160,
+          "sha256": "8ad4d4c9b8ddbd78ad5e7e49128565d43b7fd2946816a06ccce452b791349886",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "side lying dumbbell external rotation",
+      "variant": "side-lying-dumbbell-external-rotation",
+      "base": "exports/library/agent2-arm-side/side-lying-dumbbell-external-rotation",
+      "view": {
+        "yaw": 139,
+        "elevation": 27
+      },
+      "framing": [
+        -49.81959556640692,
+        -387.04013236893366,
+        1640.0059490858466
+      ],
+      "maxBend": 22.926254679475427,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-side/side-lying-dumbbell-external-rotation-start.webp",
+          "px": 480,
+          "sha256": "3d4dba73bf242e9c731505aece93463f9f4330735697ec0ca0b8109ddd8b5853",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-side/side-lying-dumbbell-external-rotation-finish.webp",
+          "px": 480,
+          "sha256": "d11cc461b9fc2b507d6a2d76b261e7f896a6ea5f2b9c6a80888c5e2526d95e8f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-side/side-lying-dumbbell-external-rotation-thumb.webp",
+          "px": 160,
+          "sha256": "3bccfe40dee3139d88702975564cf413c9983c129c5307e9d203ec73234abd0b",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

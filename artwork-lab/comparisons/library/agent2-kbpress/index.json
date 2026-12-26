@@ -1,0 +1,566 @@
+{
+  "family": "agent2-kbpress",
+  "records": [
+    {
+      "id": "alternating kettlebell press",
+      "variant": "alternating-kettlebell-press",
+      "base": "exports/library/agent2-kbpress/alternating-kettlebell-press",
+      "view": {
+        "yaw": 156,
+        "elevation": 14
+      },
+      "framing": [
+        64.26532704290742,
+        -1018.8467801571873,
+        2352.019594469993
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/alternating-kettlebell-press-start.webp",
+          "px": 480,
+          "sha256": "fffdd3dc2d39a1109a3f1b64eb823f021995df72594d534b2defed3cf4f37365",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/alternating-kettlebell-press-finish.webp",
+          "px": 480,
+          "sha256": "9fb11606ed41c85ed2251e23d71e5e5bea919faee4aa8249ca944ceb095cd3a2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/alternating-kettlebell-press-thumb.webp",
+          "px": 160,
+          "sha256": "daacedd0836108e17a8d703f9b5e02dafcd95771a70e32e2247e199f1ac7bcd6",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "double kettlebell jerk",
+      "variant": "double-kettlebell-jerk",
+      "base": "exports/library/agent2-kbpress/double-kettlebell-jerk",
+      "view": {
+        "yaw": 122,
+        "elevation": 11
+      },
+      "framing": [
+        -13.245984799721413,
+        -935.4295302180199,
+        2223.543567928233
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/double-kettlebell-jerk-start.webp",
+          "px": 480,
+          "sha256": "0623fabac76839f1dc2898a9ab13514d8fba3d9d15ee06afad04e525fd639b65",
+          "border": 24
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/double-kettlebell-jerk-finish.webp",
+          "px": 480,
+          "sha256": "9b9ce92e2b0eb03156a086167bd0231ff702b7edb6e4500c31b8b7c382aae6c7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/double-kettlebell-jerk-thumb.webp",
+          "px": 160,
+          "sha256": "3f1240318392d580071477a8a530294e73acad4c0af0cbae35d36d158893d038",
+          "border": 6
+        }
+      ]
+    },
+    {
+      "id": "double kettlebell push press",
+      "variant": "double-kettlebell-push-press",
+      "base": "exports/library/agent2-kbpress/double-kettlebell-push-press",
+      "view": {
+        "yaw": 139,
+        "elevation": 14
+      },
+      "framing": [
+        58.26788508012777,
+        -1044.481832230073,
+        2422.643989700069
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/double-kettlebell-push-press-start.webp",
+          "px": 480,
+          "sha256": "e64f226877f4fec6bfa5bddae792d63a30fc76f61a116baaad73ca6a48d471b1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/double-kettlebell-push-press-finish.webp",
+          "px": 480,
+          "sha256": "644c3661a7381aae262057d20e917fe684e85e72e74813e60c05644a5528bd23",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/double-kettlebell-push-press-thumb.webp",
+          "px": 160,
+          "sha256": "ed2764488f2993d4fd2d7fb6b0f053d66d97e45a49bdcdfa178af591246b292a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "front squats with two kettlebells",
+      "variant": "front-squats-with-two-kettlebells",
+      "base": "exports/library/agent2-kbpress/front-squats-with-two-kettlebells",
+      "view": {
+        "yaw": 128,
+        "elevation": 14
+      },
+      "framing": [
+        74.8581550779692,
+        -835.6945740932534,
+        1996.1231659923446
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/front-squats-with-two-kettlebells-start.webp",
+          "px": 480,
+          "sha256": "4457970fd6e3b2725379e8852182e76cf578cd0549620c3ddcd9b7f09a1c1cdc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/front-squats-with-two-kettlebells-finish.webp",
+          "px": 480,
+          "sha256": "7fbaea1c72b74d1a0a5b7880784e0e18eb9b151d6b63129c295123adbb0e218d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/front-squats-with-two-kettlebells-thumb.webp",
+          "px": 160,
+          "sha256": "ddb78cc67fc273a67306966c5690e9c51aa3649897f86ac62a133a2027315080",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "kettlebell arnold press",
+      "variant": "kettlebell-arnold-press",
+      "base": "exports/library/agent2-kbpress/kettlebell-arnold-press",
+      "view": {
+        "yaw": 151,
+        "elevation": 15
+      },
+      "framing": [
+        -31.677341871377763,
+        -1007.7138760566048,
+        2343.335116621501
+      ],
+      "maxBend": 15.668230372730424,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-arnold-press-start.webp",
+          "px": 480,
+          "sha256": "923dba04c494b0e7d4aca3df539660340ea24ae631592dc44f4ec6ae36a69571",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-arnold-press-finish.webp",
+          "px": 480,
+          "sha256": "21787480ec4d7a151ab34d9f1c8ddbba94d5c5f41d7bd519e4cb8ef49af32a97",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-arnold-press-thumb.webp",
+          "px": 160,
+          "sha256": "2a749e05efc8a55b1727d2d00941c75df0d12427d677191a5b3ce35908d6d111",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "kettlebell seated press",
+      "variant": "kettlebell-seated-press",
+      "base": "exports/library/agent2-kbpress/kettlebell-seated-press",
+      "view": {
+        "yaw": 132,
+        "elevation": 17
+      },
+      "framing": [
+        282.8314748878478,
+        -517.8395914479485,
+        1652.5868567356674
+      ],
+      "maxBend": 19.000000000000014,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-seated-press-start.webp",
+          "px": 480,
+          "sha256": "d6f176e7fdb5742b240286b40680e6f3b42acc8f789d252f2457f9ee4bfab478",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-seated-press-finish.webp",
+          "px": 480,
+          "sha256": "01fd998c3f5c2b6c05a0bcacbbde4d26436cc511169fd205b374e68a20b3a3c3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-seated-press-thumb.webp",
+          "px": 160,
+          "sha256": "d98eacb7092256e7bd7f2d203d71365a45bf20d70913f6d80cc3f5df0416151e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "kettlebell seesaw press",
+      "variant": "kettlebell-seesaw-press",
+      "base": "exports/library/agent2-kbpress/kettlebell-seesaw-press",
+      "view": {
+        "yaw": 165,
+        "elevation": 9
+      },
+      "framing": [
+        41.08738379799814,
+        -1065.5578206939547,
+        2395.9851128844793
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-seesaw-press-start.webp",
+          "px": 480,
+          "sha256": "04e0abe4cd782612ab0b3ff7212cc82f58e0314db0f4616e3af4c8dac04cb8c0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-seesaw-press-finish.webp",
+          "px": 480,
+          "sha256": "1ffeefa4bf027b7699688904d72184de1f6fecfa15fb7a4b785f720f1803ea97",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-seesaw-press-thumb.webp",
+          "px": 160,
+          "sha256": "3932eea7f4993383f9bc321f94bea8eda97fb7ccfc7d1d548806988729459022",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "kettlebell thruster",
+      "variant": "kettlebell-thruster",
+      "base": "exports/library/agent2-kbpress/kettlebell-thruster",
+      "view": {
+        "yaw": 125,
+        "elevation": 14
+      },
+      "framing": [
+        64.9210760546533,
+        -1043.9788861494887,
+        2448.820488691335
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-thruster-start.webp",
+          "px": 480,
+          "sha256": "20f7d3a51dbd379751b20a84dd5517be5421828be098bef578bea02e13b53465",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-thruster-finish.webp",
+          "px": 480,
+          "sha256": "d69ccd4bb7c6d446d1d7752a69aee2b63fa310c25e9be0147700b49032b5776f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/kettlebell-thruster-thumb.webp",
+          "px": 160,
+          "sha256": "c16c6983ec098e8c61028d013da7fa87291b223dbdd2f739da5dec535f3dc36e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm kettlebell jerk",
+      "variant": "one-arm-kettlebell-jerk",
+      "base": "exports/library/agent2-kbpress/one-arm-kettlebell-jerk",
+      "view": {
+        "yaw": 132,
+        "elevation": 14
+      },
+      "framing": [
+        -41.87738071496841,
+        -923.5495815402896,
+        2162.7885774983765
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-jerk-start.webp",
+          "px": 480,
+          "sha256": "f647d44e1ebecb609e0785187a9f414480e7ea365444bc73e545b39d0c02d6c7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-jerk-finish.webp",
+          "px": 480,
+          "sha256": "f21564cc81d1a9d79e2a4da4180372854873c59b44a6c2d4960e0bd0cc2e9ce7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-jerk-thumb.webp",
+          "px": 160,
+          "sha256": "7c89dbe6c15cc58c90f5071dc4db4a15cb25b3a8b58d388f9e8da3f9c15701f7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm kettlebell military press to the side",
+      "variant": "one-arm-kettlebell-military-press-to-the-side",
+      "base": "exports/library/agent2-kbpress/one-arm-kettlebell-military-press-to-the-side",
+      "view": {
+        "yaw": 155,
+        "elevation": 11
+      },
+      "framing": [
+        -82.52510252499894,
+        -1026.801862194952,
+        2340.295138404865
+      ],
+      "maxBend": 14.489375774131274,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-military-press-to-the-side-start.webp",
+          "px": 480,
+          "sha256": "353f76727d926d37f8b0c3a20d461215ebbeceb9a8176c70f40b6cd400c8059b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-military-press-to-the-side-finish.webp",
+          "px": 480,
+          "sha256": "7c89bbee66c3c1b530ebdd5406b17ad6b8d9593e073850d20464f632662af7c2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-military-press-to-the-side-thumb.webp",
+          "px": 160,
+          "sha256": "05b72136afc7647d53ae301c0cbf91ddc22d843f116c923b167d7ee8936fca95",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm kettlebell para press",
+      "variant": "one-arm-kettlebell-para-press",
+      "base": "exports/library/agent2-kbpress/one-arm-kettlebell-para-press",
+      "view": {
+        "yaw": 142,
+        "elevation": 10
+      },
+      "framing": [
+        -91.41340517393368,
+        -1033.8552961484174,
+        2353.952692710592
+      ],
+      "maxBend": 12.044290555499785,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-para-press-start.webp",
+          "px": 480,
+          "sha256": "f7b7506631002a03b735ba9596fd112e2e565fb203df7fed2994d8f9745e1049",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-para-press-finish.webp",
+          "px": 480,
+          "sha256": "2e50ac4462c678d91d054cf36d1f33ddbba6c3e57af753e15ee5593ab390afce",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-para-press-thumb.webp",
+          "px": 160,
+          "sha256": "59c636da957fac022e874aafa3971abec7c230d5c18578e8c6f41b5d2aa5bee0",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm kettlebell push press",
+      "variant": "one-arm-kettlebell-push-press",
+      "base": "exports/library/agent2-kbpress/one-arm-kettlebell-push-press",
+      "view": {
+        "yaw": 128,
+        "elevation": 13
+      },
+      "framing": [
+        -16.72219661473389,
+        -1014.1449178440528,
+        2348.5539989269146
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-push-press-start.webp",
+          "px": 480,
+          "sha256": "f7e3da68aa6cd8c17ae986482e48e9da938ba5859b505016c926f00e9ed5c4a1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-push-press-finish.webp",
+          "px": 480,
+          "sha256": "11dd0bb90b46ee86bdc6fb96f5f36e9d0d90d57fe7a1a7bf9261e5e52a8f451f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-push-press-thumb.webp",
+          "px": 160,
+          "sha256": "b60cbe6b3dd6a80f66d66ddf60c67ccdc0ba3b68177dec0679f07fdda4509a67",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm kettlebell split jerk",
+      "variant": "one-arm-kettlebell-split-jerk",
+      "base": "exports/library/agent2-kbpress/one-arm-kettlebell-split-jerk",
+      "view": {
+        "yaw": 121,
+        "elevation": 14
+      },
+      "framing": [
+        -13.464390420911542,
+        -871.842431627378,
+        2134.39459478139
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-split-jerk-start.webp",
+          "px": 480,
+          "sha256": "087c0c96751034f42453d763cc5702625c003b54def5b367c09536b86947b190",
+          "border": 26
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-split-jerk-finish.webp",
+          "px": 480,
+          "sha256": "0990769814b622e5b8ecea7adda07a33865c730693f81f30973635803b37b9be",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-kettlebell-split-jerk-thumb.webp",
+          "px": 160,
+          "sha256": "ef7b4f9cf6d13e3faed337a9ecfe6add6fb5fbceae7bf0f9d6f2f548ab40addd",
+          "border": 7
+        }
+      ]
+    },
+    {
+      "id": "one arm overhead kettlebell squats",
+      "variant": "one-arm-overhead-kettlebell-squats",
+      "base": "exports/library/agent2-kbpress/one-arm-overhead-kettlebell-squats",
+      "view": {
+        "yaw": 114,
+        "elevation": 14
+      },
+      "framing": [
+        166.44444411191924,
+        -997.6089907358238,
+        2346.7271027486267
+      ],
+      "maxBend": 3.930263000787256,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-overhead-kettlebell-squats-start.webp",
+          "px": 480,
+          "sha256": "6109f59d349517bf25a0e64e505d4ff8207d63b09af9a6594b9c1013f9b152f1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-overhead-kettlebell-squats-finish.webp",
+          "px": 480,
+          "sha256": "1cb565976e65e21de98fef27304c2a8a34bd92d65bd4a20a7123cb2a6ef01a98",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/one-arm-overhead-kettlebell-squats-thumb.webp",
+          "px": 160,
+          "sha256": "b1310ef7157ccc3a2867548cbf8e8e81c60fe542de7ff8d57dd48304b56be8dd",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "two arm kettlebell jerk",
+      "variant": "two-arm-kettlebell-jerk",
+      "base": "exports/library/agent2-kbpress/two-arm-kettlebell-jerk",
+      "view": {
+        "yaw": 150,
+        "elevation": 12
+      },
+      "framing": [
+        56.74408451527691,
+        -969.2456418733744,
+        2229.8785320817365
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/two-arm-kettlebell-jerk-start.webp",
+          "px": 480,
+          "sha256": "2c2631ab2015fa2161e562ff548b5d6f43b2f98b0189272f0120f607388ab138",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/two-arm-kettlebell-jerk-finish.webp",
+          "px": 480,
+          "sha256": "2529b755d7ff8bca428e092ae307fbff631bf1583d630a3d0fc8297efbe1abee",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/two-arm-kettlebell-jerk-thumb.webp",
+          "px": 160,
+          "sha256": "8bf26937da7de0a564c5b5cad4f11cbe1ade36a18ecc9027663a1cb0bcbd5041",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "two arm kettlebell military press",
+      "variant": "two-arm-kettlebell-military-press",
+      "base": "exports/library/agent2-kbpress/two-arm-kettlebell-military-press",
+      "view": {
+        "yaw": 155,
+        "elevation": 12
+      },
+      "framing": [
+        50.57949305742201,
+        -1047.4343174843573,
+        2395.139301182143
+      ],
+      "maxBend": 19.000000000000032,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbpress/two-arm-kettlebell-military-press-start.webp",
+          "px": 480,
+          "sha256": "d5c784a101ac86be93d96811842eed428d630e1a126e612d73e230c54ff6504d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/two-arm-kettlebell-military-press-finish.webp",
+          "px": 480,
+          "sha256": "a61a3671bce27d3d3bee3455ff98fb50bb6dab0110f630bc0d842d71e8d95319",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbpress/two-arm-kettlebell-military-press-thumb.webp",
+          "px": 160,
+          "sha256": "93cb76f1c79d5aae64f90d6613d856595d5677e42c23aa45002daa77955baeed",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

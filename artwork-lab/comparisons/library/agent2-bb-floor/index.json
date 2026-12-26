@@ -1,0 +1,251 @@
+{
+  "family": "agent2-bb-floor",
+  "records": [
+    {
+      "id": "barbell ab rollout on knees",
+      "variant": "barbell-ab-rollout-on-knees",
+      "base": "exports/library/agent2-bb-floor/barbell-ab-rollout-on-knees",
+      "view": {
+        "yaw": 119,
+        "elevation": 29
+      },
+      "framing": [
+        585.4127092348322,
+        5.433438199955219,
+        2897.156315315589
+      ],
+      "maxBend": 3.3334992171922173,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-floor/barbell-ab-rollout-on-knees-start.webp",
+          "px": 480,
+          "sha256": "a427cb8e0b434818679971d1ba54be0f68ba95ff09afb76f9f935a2b6b079e2c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/barbell-ab-rollout-on-knees-finish.webp",
+          "px": 480,
+          "sha256": "6c115d2a320af12147968fb09c33ebb56422f8762132cf51bf671c608cce1ada",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/barbell-ab-rollout-on-knees-thumb.webp",
+          "px": 160,
+          "sha256": "28d3f8303f8751e745f915d1c01b8b697ed7ffc9f87c382701488bfea56c6ba2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell rollout",
+      "variant": "barbell-rollout",
+      "base": "exports/library/agent2-bb-floor/barbell-rollout",
+      "view": {
+        "yaw": 61,
+        "elevation": 16
+      },
+      "framing": [
+        767.963752979381,
+        -560.9815704956502,
+        2201.6777498245815
+      ],
+      "maxBend": 1.0529876343108435,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-floor/barbell-rollout-start.webp",
+          "px": 480,
+          "sha256": "0a5c229e83668ca9cd7b431ccb681c898454f890e5a842c65cd44a609d476306",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/barbell-rollout-finish.webp",
+          "px": 480,
+          "sha256": "e0f0c3ca5f8f64a65a60d3a1e8fb5031e0f4f559eb03c62f10fc6fa2ab1cd5d9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/barbell-rollout-thumb.webp",
+          "px": 160,
+          "sha256": "c93372a275b0c16e94e6521f8f87ed341316ad45d7499fb8401a05d1f6ca02fe",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell rollout from bench",
+      "variant": "barbell-rollout-from-bench",
+      "base": "exports/library/agent2-bb-floor/barbell-rollout-from-bench",
+      "view": {
+        "yaw": 120,
+        "elevation": 27
+      },
+      "framing": [
+        441.181507349099,
+        -185.6034398678981,
+        2920.980738739311
+      ],
+      "maxBend": 1.5305140712719043,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-floor/barbell-rollout-from-bench-start.webp",
+          "px": 480,
+          "sha256": "544d46d3e87c3bd0a15c1ab93ea3b1409382593ab80916e161cc03ff24ede05f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/barbell-rollout-from-bench-finish.webp",
+          "px": 480,
+          "sha256": "160b420b3feb4acc9c60c280aed27adcc0ed40b6572a7b3614f1605daffebbe0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/barbell-rollout-from-bench-thumb.webp",
+          "px": 160,
+          "sha256": "7187f8019ebe8dce876cb133faca552674c8d35dbc34a91b8566bac4f12c81dc",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bodyweight flyes",
+      "variant": "bodyweight-flyes",
+      "base": "exports/library/agent2-bb-floor/bodyweight-flyes",
+      "view": {
+        "yaw": 146,
+        "elevation": 32
+      },
+      "framing": [
+        796.8498874458144,
+        392.8483638615087,
+        2256.47747124629
+      ],
+      "maxBend": 19.943685417885565,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-floor/bodyweight-flyes-start.webp",
+          "px": 480,
+          "sha256": "8a27ac1838af40f0416428c12be343d4e967381893876229901e7a08b79a1543",
+          "border": 33
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/bodyweight-flyes-finish.webp",
+          "px": 480,
+          "sha256": "5b5cec197713be4cb693a66fc69f3bf8bb92242f8dfbbdfcd02dd054fe542ae4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/bodyweight-flyes-thumb.webp",
+          "px": 160,
+          "sha256": "5c66f39a2d075a108e2b9957b13fa28b989a3d3249e41f579e3f9febe23b157e",
+          "border": 9
+        }
+      ]
+    },
+    {
+      "id": "one arm floor press",
+      "variant": "one-arm-floor-press",
+      "base": "exports/library/agent2-bb-floor/one-arm-floor-press",
+      "view": {
+        "yaw": -143,
+        "elevation": 42
+      },
+      "framing": [
+        54.16335208368429,
+        -450.18047756905105,
+        2244.0560957110883
+      ],
+      "maxBend": 18.596064873306087,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-floor/one-arm-floor-press-start.webp",
+          "px": 480,
+          "sha256": "3d6a1605c3cd141b2c1b31a41312e73c36450a285a1a27755b0ae9d0a3f84123",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/one-arm-floor-press-finish.webp",
+          "px": 480,
+          "sha256": "0728dbd7382e10af1971f8febdbe04ac38780f71062a39a47bae91c90789d639",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/one-arm-floor-press-thumb.webp",
+          "px": 160,
+          "sha256": "a0db5d1e75af2cbc34f0ec0889c527b5bf6debdde99ded17e44644c92ee0cefa",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "pin presses",
+      "variant": "pin-presses",
+      "base": "exports/library/agent2-bb-floor/pin-presses",
+      "view": {
+        "yaw": 151,
+        "elevation": 35
+      },
+      "framing": [
+        -221.07318683232972,
+        -1178.8434247192754,
+        3194.6656595703903
+      ],
+      "maxBend": 27.39109163937271,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-floor/pin-presses-start.webp",
+          "px": 480,
+          "sha256": "a00dc46fe596e1a566a66b7a1857668259b75108c89ae505a2b113e0046f315f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/pin-presses-finish.webp",
+          "px": 480,
+          "sha256": "aae43189b67e4fd2328fa12d0a0509cd437fe09c9714a020db8d508e35c7fad4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/pin-presses-thumb.webp",
+          "px": 160,
+          "sha256": "ed6b98befec09630c19df56be6c74ee0f9752ed888bce151f9fd5c667e1314ba",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "press sit up",
+      "variant": "press-sit-up",
+      "base": "exports/library/agent2-bb-floor/press-sit-up",
+      "view": {
+        "yaw": 135,
+        "elevation": 24
+      },
+      "framing": [
+        -156.24991858910403,
+        -938.5272014175482,
+        2431.101215575312
+      ],
+      "maxBend": 26.622791218354394,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-floor/press-sit-up-start.webp",
+          "px": 480,
+          "sha256": "7ab552e7d2edaa3dc55b57ba7f3698cf6dc5801f844116006456ce14f00255c9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/press-sit-up-finish.webp",
+          "px": 480,
+          "sha256": "33ef36f6a51a4ff15f7d648357daf8090c2e680d82a6f85c77c860661955b071",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-floor/press-sit-up-thumb.webp",
+          "px": 160,
+          "sha256": "5ceaedb2b327afddc289317074ec460fc091b43105bec16f2425e253200ceb70",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
