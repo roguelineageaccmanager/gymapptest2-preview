@@ -1,0 +1,258 @@
+{
+  "family": "agent3-corekneel",
+  "records": [
+    {
+      "id": "glute kickback",
+      "variant": "glute-kickback",
+      "base": "exports/library/agent3-corekneel/glute-kickback",
+      "view": {
+        "yaw": 112,
+        "elevation": 14
+      },
+      "framing": [
+        -91.79120160211187,
+        -473.5853909733442,
+        2314.9662671164374
+      ],
+      "maxBend": 9.02884073769595,
+      "files": [
+        {
+          "asset": "exports/library/agent3-corekneel/glute-kickback-start.webp",
+          "px": 480,
+          "sha256": "8f23d1dd699fbadd50b51c151cd59aab3bc992cceae566d8611cabcd21d5c8cc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/glute-kickback-finish.webp",
+          "px": 480,
+          "sha256": "5c269415d34245342a14cee7655f5a09698c4ca3ac4811b0518a7a28ef0b4aa4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/glute-kickback-thumb.webp",
+          "px": 160,
+          "sha256": "72fcfe9bd0ba98eff42cf9a73c892d987c8c3d6351622968309c2d875d081846",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "rear leg raises",
+      "variant": "rear-leg-raises",
+      "base": "exports/library/agent3-corekneel/rear-leg-raises",
+      "view": {
+        "yaw": 71,
+        "elevation": 16
+      },
+      "framing": [
+        -93.60633898433241,
+        -321.29011320399854,
+        2319.213341231568
+      ],
+      "maxBend": 9.02884073769595,
+      "files": [
+        {
+          "asset": "exports/library/agent3-corekneel/rear-leg-raises-start.webp",
+          "px": 480,
+          "sha256": "0aca7e5f7e3f0d60c55192b42554f684b5429732dce61a356bc1c5cbee5bb755",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/rear-leg-raises-finish.webp",
+          "px": 480,
+          "sha256": "66bf1ec5ac287e6f637f9c2acda5a87dc9fa21b002a8d2aa6de898111a7507cb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/rear-leg-raises-thumb.webp",
+          "px": 160,
+          "sha256": "799fff65e29b1b57cdfc0b879d32b08b13465ef0a974a357410f27ab2435f847",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "bird dog",
+      "variant": "bird-dog",
+      "base": "exports/library/agent3-corekneel/bird-dog",
+      "view": {
+        "yaw": 60,
+        "elevation": 19
+      },
+      "framing": [
+        90.932667397366,
+        -394.6064312228877,
+        2653.299336798901
+      ],
+      "maxBend": 9.02884073769595,
+      "files": [
+        {
+          "asset": "exports/library/agent3-corekneel/bird-dog-start.webp",
+          "px": 480,
+          "sha256": "3c1cea9ef9d323704cf1d1a127218d4b79ed18589aedb6af12b44b4b47fd027c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/bird-dog-finish.webp",
+          "px": 480,
+          "sha256": "27008e59e8f95b23fc99533de6a9174a71414f14b208aeeef37301fe23d8ea93",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/bird-dog-thumb.webp",
+          "px": 160,
+          "sha256": "8da641fb4873927a7e08493471b9a64b2e3602f06ac38e4fcf82a28fe4804561",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "cat stretch",
+      "variant": "cat-stretch",
+      "base": "exports/library/agent3-corekneel/cat-stretch",
+      "view": {
+        "yaw": 114,
+        "elevation": 15
+      },
+      "framing": [
+        22.83863644106509,
+        -261.3176668078756,
+        2065.124081461599
+      ],
+      "maxBend": 9.02884073769595,
+      "files": [
+        {
+          "asset": "exports/library/agent3-corekneel/cat-stretch-start.webp",
+          "px": 480,
+          "sha256": "b49d06528940ab122d40f516c05775847310207352f7d191852bad37bfd32632",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/cat-stretch-finish.webp",
+          "px": 480,
+          "sha256": "2b6d69128577ca4b739d47e8a64e0a7e1264117a596ee5501136a98b29f34f0f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/cat-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "94da642bff626ab454be7eac4f680c1d13b2be8e1c47aaa94b09915675f193e1",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "hip circles (prone)",
+      "variant": "hip-circles-prone",
+      "base": "exports/library/agent3-corekneel/hip-circles-prone",
+      "view": {
+        "yaw": 41,
+        "elevation": 27
+      },
+      "framing": [
+        16.401475724762804,
+        -269.05966475293405,
+        2101.122968168617
+      ],
+      "maxBend": 9.02884073769595,
+      "files": [
+        {
+          "asset": "exports/library/agent3-corekneel/hip-circles-prone-start.webp",
+          "px": 480,
+          "sha256": "b094b6ebbaf56177dcef36d39e49add24ac31732a76c1e944549da3445931cc2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/hip-circles-prone-finish.webp",
+          "px": 480,
+          "sha256": "851abf3e057b3d8591732711526506ab2b59950eb9671c6f42a455216fae37d9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/hip-circles-prone-thumb.webp",
+          "px": 160,
+          "sha256": "03a83d0c10cc559ed54080aafb9809f801524ef6cb9be766ef69cef89875459c",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "child's pose",
+      "variant": "child-s-pose",
+      "base": "exports/library/agent3-corekneel/child-s-pose",
+      "view": {
+        "yaw": 110,
+        "elevation": 16
+      },
+      "framing": [
+        23.49231551964772,
+        -254.48369063457704,
+        2067.4844225472552
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-corekneel/child-s-pose-start.webp",
+          "px": 480,
+          "sha256": "e6b66a136346b31127b9a66e4c8fab15334f973ffd87abf9d703af159adb6e4f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/child-s-pose-finish.webp",
+          "px": 480,
+          "sha256": "678ad7ed72fe1a7eeddf4a48f4ca16d70e2f69b0c504498ef538b1a19163eb0f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/child-s-pose-thumb.webp",
+          "px": 160,
+          "sha256": "483de90119de945d5fb3361de43e2e7e179a0136efcd4d79fdb44985a51f2cad",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "all fours quad stretch",
+      "variant": "all-fours-quad-stretch",
+      "base": "exports/library/agent3-corekneel/all-fours-quad-stretch",
+      "view": {
+        "yaw": 67,
+        "elevation": 17
+      },
+      "framing": [
+        23.012621336311042,
+        -328.2511373160416,
+        2066.245753772955
+      ],
+      "maxBend": 24.000000000000053,
+      "files": [
+        {
+          "asset": "exports/library/agent3-corekneel/all-fours-quad-stretch-start.webp",
+          "px": 480,
+          "sha256": "63e06d02809ab10196e444832d5bd7a3831f28228a0574e8c01e5ad7a747a3a2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/all-fours-quad-stretch-finish.webp",
+          "px": 480,
+          "sha256": "b3d963e3473a09b511e74402474fc0d5b1e42cfff4b5d62f4f85a79de2b9b52c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-corekneel/all-fours-quad-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "a0c1a977656945955debe4d546bdaa052aadcea864c3910745b061a7a9201a63",
+          "border": 3
+        }
+      ],
+      "still": false
+    }
+  ],
+  "errors": []
+}

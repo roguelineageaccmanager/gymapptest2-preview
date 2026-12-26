@@ -1,0 +1,24 @@
+{
+  "family": "agent3-corekneel",
+  "source": "library/agent3-corekneel.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "glute kickback",
+    "rear leg raises",
+    "bird dog",
+    "cat stretch",
+    "hip circles (prone)",
+    "child's pose",
+    "all fours quad stretch"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "phone": "phone.json",
+  "testedStates": 126,
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "review": "Inspected both poses at 480 px, 48 px thumbnails and tinted phone proof sheets. Candidate for Agent 1 review.",
+  "findings": "Child’s Pose follows the extended arms shown in the shipped artwork, before the final relaxation with hands by the feet. Hip Circles shows the front and back of the arc, with the lateral excursion visible in motion.png. The top of the shoe has 0.03 mm modeled compression while kneeling. The reaching hand opens on support and uses the rig’s compact hand when airborne.",
+  "refs": [],
+  "resume": "Keep these IDs out of new batches. Run the assignment guard, geometry check, family build, motion and phone scripts in order after changes. Reinspect all images."
+}

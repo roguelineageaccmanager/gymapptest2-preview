@@ -1,6 +1,6 @@
 // Two (or more) buttons that switch between panels, e.g. Workout / Meals.
 // The choice is remembered per key, so a panel that re-renders keeps its tab.
-import { html } from '../core/dom.js';
+import { html, render } from '../core/dom.js';
 import { icons, navIcons } from './icons.js';
 import { switchSectionTab } from '../core/section-tabs.js';
 
@@ -43,12 +43,23 @@ function wire() {
   }, true);
 }
 
+function tabContent(tab) {
+  const icon = ({Defaults:icons.sliders,'Gym weight plates':icons.plate,Overview:icons.label,Equipment:icons.dumbbell,Variants:icons.copy,Exercises:icons.dumbbell,Basics:icons.label,Workout:icons.dumbbell,Meals:navIcons.diet,Stats:navIcons.stats})[tab.label] || icons.label;
+  return html`${icon}<span>${tab.label}</span>${tab.hint ? html`<span class="seg-hint">${icons.chevron}<span class="sr-only">${tab.hint}</span></span>` : ''}`;
+}
+
+// Refresh one tab without replacing open editors in its siblings.
+export function updateSegTab(box, index, tab) {
+  render(box.querySelector(`:scope > .segmented [data-seg-tab="${index}"]`), tabContent(tab));
+  render(box.querySelector(`:scope > [data-seg-panel="${index}"]`), tab.body);
+}
+
 /** tabs: [{ label, body, hint? }]; key: remembers the chosen tab across re-renders. */
 export function segTabs(key, tabs) {
   wire();
   const active = String(Math.min(Number(chosen.get(key) || 0), tabs.length - 1));
   return html`<div class="seg-tabs" data-seg="${key}">
-    <div class="segmented small" role="tablist" data-section-tabs="segmented">${tabs.map((tab, i) => html`<button type="button" role="tab" data-seg-tab="${i}" aria-selected="${String(i) === active ? 'true' : 'false'}" tabindex="${String(i) === active ? '0' : '-1'}">${({Defaults:icons.sliders,'Gym weight plates':icons.plate,Overview:icons.label,Equipment:icons.dumbbell,Variants:icons.copy,Exercises:icons.dumbbell,Basics:icons.label,Workout:icons.dumbbell,Meals:navIcons.diet,Stats:navIcons.stats})[tab.label] || icons.label}<span>${tab.label}</span>${tab.hint ? html`<span class="seg-hint">${icons.chevron}<span class="sr-only">${tab.hint}</span></span>` : ''}</button>`)}</div>
+    <div class="segmented small" role="tablist" data-section-tabs="segmented">${tabs.map((tab, i) => html`<button type="button" role="tab" data-seg-tab="${i}" aria-selected="${String(i) === active ? 'true' : 'false'}" tabindex="${String(i) === active ? '0' : '-1'}">${tabContent(tab)}</button>`)}</div>
     ${tabs.map((tab, i) => html`<div class="seg-panel" role="tabpanel" aria-label="${tab.label}" data-seg-panel="${i}"${String(i) === active ? '' : html` hidden`}>${tab.body}</div>`)}
   </div>`;
 }

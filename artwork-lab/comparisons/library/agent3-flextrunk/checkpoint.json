@@ -1,0 +1,29 @@
+{
+  "family": "agent3-flextrunk",
+  "source": "library/agent3-flextrunk.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "elbows back",
+    "isometric chest squeezes",
+    "knee circles",
+    "middle back stretch",
+    "overhead stretch",
+    "standing biceps stretch",
+    "standing lateral stretch",
+    "standing pelvic tilt",
+    "standing toe touches",
+    "stomach vacuum",
+    "upper back stretch",
+    "upward stretch"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "phone": "phone.json",
+  "testedStates": 216,
+  "review": "Inspected the full pairs, 48 px thumbnails and mobile proof sheets. Candidate for Agent 1 review.",
+  "findings": "The chest squeeze uses identical frames for the isometric hold. Knee Circles follows the guide with hands on the waist rather than the older knees-down hand position. The forward fold stops at shoe height. Hand clasp detail, abdominal retraction and pelvic tilt read best at full size.",
+  "refs": [],
+  "resume": "Keep these IDs out of new batches. Run assignment guard, geometry check, family build, motion and phone proofs if edited. Review all new images."
+}

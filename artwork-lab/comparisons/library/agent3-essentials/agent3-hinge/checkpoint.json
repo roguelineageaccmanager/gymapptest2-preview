@@ -1,0 +1,27 @@
+{
+  "family": "agent3-hinge",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "source": "library/agent3-hinge.mjs",
+  "sourceHash": "5dd279d654e3a5c8833e1833a51ba10673df6723b8911150c52e9fd989761aa7",
+  "checked": true,
+  "ids": [
+    "single leg romanian deadlift"
+  ],
+  "scope": "Selected exercises only",
+  "samplesPerId": 17,
+  "testedStates": 18,
+  "review": "Reviewed full pairs, travel, 48 px and Light, Dark and Glass phone proofs.",
+  "details": [
+    {
+      "id": "single leg romanian deadlift",
+      "status": "inspected-with-note",
+      "note": "The shipped pair specifies a straight barbell. The nearer forearm partly overlaps the shin at the finish.",
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-hinge/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-06.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-hinge/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-06-phones.png"
+    }
+  ],
+  "resume": "Completed. Recheck with agent3-check.mjs after restoring this package on the pinned lab."
+}

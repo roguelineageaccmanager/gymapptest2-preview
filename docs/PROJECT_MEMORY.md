@@ -15,6 +15,19 @@
 - Chrome artwork tests passed at 320, 390 and 430 px. The additional pointer and keyboard reorder test passed. The existing workout-menu Back test intermittently returned to the top instead of scroll offset 245, including one failure in two isolated reruns. This remains open.
 - The worker hash check and app-only ESLint passed. All 45 archived source modules parsed. Full repository lint also scans these unmodified lab modules and flags 240 unused bindings, 32 Node/browser globals and one escape. The historical source files were preserved to match the review manifest.
 
+## Agent 3 integrated Preview · build 4547588794a94053
+
+- [Continuation prompt and handoff](AGENT3_HANDOFF.md). The integrated branch is codex/agent3-preview. Its archived artwork tree matches 4d89cb3. Keep the 43 drafts outside the app.
+- The [load rules](EXERCISE_WEIGHT_RULES.md) and [exceptions](LOAD_EXCEPTIONS.md) cover 1,135 IDs, 1,312 current and 1,098 historical load combinations. Settings → Training → Defaults now has unit, rack, plate, bar and stack controls per gym. The picker and automatic warm-ups use the same available weights. Exact entry stays available for missing inventory. The Previous column can show a recorded weight even if today's stock excludes it.
+- Earlier missing hardware stays missing during history edits and sync. Older plans keep their previous leg-press LP until a comparable Standard set is logged. A sync of an identical plan preserves the open session's visible placement and focus. A changed handle or arm mode cannot inherit the prior grip.
+- Local checks passed for the generated load map and audit, rank audit, lint, service worker metadata and 159 unit tests. Verified the same available weight and warm-up after offline reload with all five new modules cached. The first Chromium run passed 119 of 129 tests. All 22 focused checks passed after fixes, including all ten failed cases. No live backend or physical phone checks.
+
+## Preview setup and artwork handoff
+
+- Based on Preview 5c2686a. The complete [Agent 3 artwork archive](../artwork-lab/comparisons/library/agent3-shortlist/README.md) matches the published 4d89cb3 tree. All 900 WebPs were checked against the assignment and SHA-256 manifest. The app already uses exactly the 771 files for 257 reviewed exercises. The 43 drafts stay in the lab. Another 92 assigned exercises have no new renders.
+- The [LP calibration](RANK_CALIBRATION.md) and [setup audit](RANK_SETUPS.csv) follow the separate b2d40d1 work. The calculator and workout use the same compatible attachment and position menus, including independent one-arm row grips. A foot placement is required for all three configurable leg presses. New Full body starters and fresh leg presses from older blank plans use Standard. Keep completed sets, old drafts and legacy history intact. No blank choice in a new calculator preview.
+- A change in setup keeps completed sets and their rank colors. Plate-loaded bilateral rows use combined kg. Keep earlier setups without known grip separate from a recorded grip. Where comparative evidence is missing, retain the movement benchmark. Run node tools/rank-audit.mjs after changing the setup vocabulary.
+
 ## Preview Plan, Glass and Friends · build 236cefaef7f0f15a
 
 - Preview 5.5.2 continues the redesign from `45c35fe6`. The original worktree was in a different Windows profile. The 16 changed runtime files were recovered from its development server, compared with that base and checked a second time for concurrent edits. Tests and visual comparisons were recreated from the published baseline.

@@ -1,0 +1,111 @@
+{
+  "family": "agent3-pg05",
+  "records": [
+    {
+      "id": "45 degree back extension",
+      "variant": "45-degree-back-extension",
+      "base": "exports/library/agent3-pg05/45-degree-back-extension",
+      "view": {
+        "yaw": 65,
+        "elevation": 16
+      },
+      "framing": [
+        535.3091286444978,
+        -754.9396620095054,
+        1831.3963491385168
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-pg05/45-degree-back-extension-start.webp",
+          "px": 480,
+          "sha256": "ccf37e2c464d74d9e9a801d9cdc05e88653524ff6d8ee950eebd459072b855bb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pg05/45-degree-back-extension-finish.webp",
+          "px": 480,
+          "sha256": "54bcda3d79a7ff2142ed23e338baca5ee1924a8b24fe6e148d88e837d618cb05",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pg05/45-degree-back-extension-thumb.webp",
+          "px": 160,
+          "sha256": "a7989d2609de7bdc4303106f9fe89fdea4f63b3d40561ab4a2c7bc2fedd38471",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "back extension",
+      "variant": "back-extension",
+      "base": "exports/library/agent3-pg05/back-extension",
+      "view": {
+        "yaw": -62,
+        "elevation": 17
+      },
+      "framing": [
+        -515.0729271652431,
+        -761.2994729193041,
+        1857.6006901601816
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-pg05/back-extension-start.webp",
+          "px": 480,
+          "sha256": "70da004b3e1903cde6c4362487a447c873bbc66e346943fdc3f0fd72bf979cf0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pg05/back-extension-finish.webp",
+          "px": 480,
+          "sha256": "b4e943f23cd2baffdff8f7acece29b205a9237ffc73521600f215c5ac487a09c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pg05/back-extension-thumb.webp",
+          "px": 160,
+          "sha256": "7476e1cb0dc49226e347d9652c53596c5fe0b1eda21e4c509ddf0a90af7c171d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hyperextensions (back extensions)",
+      "variant": "hyperextensions-back-extensions",
+      "base": "exports/library/agent3-pg05/hyperextensions-back-extensions",
+      "view": {
+        "yaw": 114,
+        "elevation": 15
+      },
+      "framing": [
+        548.2454948104512,
+        -575.4174368471249,
+        1854.0661250406213
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-pg05/hyperextensions-back-extensions-start.webp",
+          "px": 480,
+          "sha256": "8acd7ce76669fc19d7f5554ea80f76152a3b53f1fd797856dcc840e009e530db",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pg05/hyperextensions-back-extensions-finish.webp",
+          "px": 480,
+          "sha256": "2e36ab0b8eb081d9f0c9f73cfdf69f3d3c349f3404e85b883a7acf60b733441a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-pg05/hyperextensions-back-extensions-thumb.webp",
+          "px": 160,
+          "sha256": "7a5c923f10b0e77d15aafb9ab617b0fad38482604be144cc8254956250ff2642",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

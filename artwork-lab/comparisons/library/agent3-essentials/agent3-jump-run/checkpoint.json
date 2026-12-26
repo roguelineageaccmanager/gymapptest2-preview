@@ -1,0 +1,27 @@
+{
+  "family": "agent3-jump-run",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "source": "library/agent3-jump-run.mjs",
+  "sourceHash": "9e79d1762fdc847ac05d8219d1dc411e3cce94b734e9d45b6e5cdd6f40f88007",
+  "checked": true,
+  "ids": [
+    "outdoor run"
+  ],
+  "scope": "Selected exercises only",
+  "samplesPerId": 17,
+  "testedStates": 18,
+  "review": "Reviewed full pairs, travel, 48 px and Light, Dark and Glass phone proofs.",
+  "details": [
+    {
+      "id": "outdoor run",
+      "status": "inspected",
+      "note": null,
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-jump-run/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-08.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-jump-run/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-08-phones.png"
+    }
+  ],
+  "resume": "Completed. Recheck with agent3-check.mjs after restoring this package on the pinned lab."
+}

@@ -1,0 +1,41 @@
+{
+  "family": "agent3-roller",
+  "records": [
+    {
+      "id": "ab wheel rollout",
+      "variant": "ab-wheel-rollout",
+      "base": "exports/library/agent3-roller/ab-wheel-rollout",
+      "view": {
+        "yaw": 111,
+        "elevation": 15
+      },
+      "framing": [
+        504.133430308489,
+        -287.0761017087809,
+        2630.3422714579633
+      ],
+      "maxBend": 9.371295600298241,
+      "files": [
+        {
+          "asset": "exports/library/agent3-roller/ab-wheel-rollout-start.webp",
+          "px": 480,
+          "sha256": "a0afa47c15f4803c856e3408d6d44640d56626a2f9c8b5836c2056dcd87db8b8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-roller/ab-wheel-rollout-finish.webp",
+          "px": 480,
+          "sha256": "a4040ec3a73ddd8c4e12a43b8aa4543906c1c2e6ca0b5d3d74a948d68fa7bcc5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-roller/ab-wheel-rollout-thumb.webp",
+          "px": 160,
+          "sha256": "2b36a90a8c6fe1230c49a48b74aa40b0f4a428462ba7e130e8cdfe22e02401f6",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

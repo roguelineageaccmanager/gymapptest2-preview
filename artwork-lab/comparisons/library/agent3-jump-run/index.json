@@ -1,0 +1,366 @@
+{
+  "family": "agent3-jump-run",
+  "records": [
+    {
+      "id": "carioca quick step",
+      "variant": "carioca-quick-step",
+      "base": "exports/library/agent3-jump-run/carioca-quick-step",
+      "view": {
+        "yaw": 153,
+        "elevation": 12,
+        "pad": 1.085
+      },
+      "framing": [
+        128.34837098348908,
+        -838.5974193904979,
+        2060.162713289332
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-run/carioca-quick-step-start.webp",
+          "px": 480,
+          "sha256": "a369f1be9e6bce001faa90c7d005e6f875f8da5363de7ffd5da8af8c2f0057eb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/carioca-quick-step-finish.webp",
+          "px": 480,
+          "sha256": "8d626d1145fcbf803969bb9ecf1c97a1e6ffa1ae59c1b847412101de54a5c00f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/carioca-quick-step-thumb.webp",
+          "px": 160,
+          "sha256": "3512f340bc3d8ae8838660c94b8a0d72cbe4ad1b845df920d8b142625f49f6f5",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "fast skipping",
+      "variant": "fast-skipping",
+      "base": "exports/library/agent3-jump-run/fast-skipping",
+      "view": {
+        "yaw": 127,
+        "elevation": 10,
+        "pad": 1.085
+      },
+      "framing": [
+        93.48642666264294,
+        -917.6412891570648,
+        2021.3947731389956
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-run/fast-skipping-start.webp",
+          "px": 480,
+          "sha256": "7d2ae53124efe7d3f099b25e661a8551a26087e655a196af864395bf29ec99b5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/fast-skipping-finish.webp",
+          "px": 480,
+          "sha256": "0c56eb41f8d9642b0c684a984d343118ff661cefbad46f19ec67d6bb8851f412",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/fast-skipping-thumb.webp",
+          "px": 160,
+          "sha256": "2d233505ef52c382ef57bb78f5ed9aaa1abcec5ca5788f90b56f3df313caccbd",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "high knees",
+      "variant": "high-knees",
+      "base": "exports/library/agent3-jump-run/high-knees",
+      "view": {
+        "yaw": 110,
+        "elevation": 8,
+        "pad": 1.085
+      },
+      "framing": [
+        137.362700755176,
+        -875.3281917704925,
+        1968.1427087685759
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-run/high-knees-start.webp",
+          "px": 480,
+          "sha256": "f899d71a7427362fa0131b6fd76c9cde2f9a6b40214cf92ac94930d9d83a286e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/high-knees-finish.webp",
+          "px": 480,
+          "sha256": "1181cb4d6f30c18305a9dace4b2b89aa8df3c3161fa6e7b8000d907f355ff61f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/high-knees-thumb.webp",
+          "px": 160,
+          "sha256": "ddbe94ea1fc9bb7545135d8bb5f0f1e5c880bece13f586797d2a8f4cece0aeb5",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "linear 3 part start technique",
+      "variant": "linear-3-part-start-technique",
+      "base": "exports/library/agent3-jump-run/linear-3-part-start-technique",
+      "view": {
+        "yaw": 113,
+        "elevation": 11,
+        "pad": 1.085
+      },
+      "framing": [
+        678.3311534891426,
+        -777.770645792438,
+        1984.237777222046
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-run/linear-3-part-start-technique-start.webp",
+          "px": 480,
+          "sha256": "462e4d131b2e22dade9d333fdfb65c5cae9c6bc731f40b39093493e1af82539a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/linear-3-part-start-technique-finish.webp",
+          "px": 480,
+          "sha256": "ba0808996efc9060347e89ca9ef6f5863d6a7d747e4bb645150ffe078a77533e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/linear-3-part-start-technique-thumb.webp",
+          "px": 160,
+          "sha256": "0a6e74fd0a762a5fe1376e7e604fa6f8c8266e23ed94265d73902bc08ad024e7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "linear acceleration wall drill",
+      "variant": "linear-acceleration-wall-drill",
+      "base": "exports/library/agent3-jump-run/linear-acceleration-wall-drill",
+      "view": {
+        "yaw": 62,
+        "elevation": 12,
+        "pad": 1.085
+      },
+      "framing": [
+        730.9330980851367,
+        -910.0488543113383,
+        1997.6425532591513
+      ],
+      "maxBend": 2.6770207322266124,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-run/linear-acceleration-wall-drill-start.webp",
+          "px": 480,
+          "sha256": "2607c18a9d1326af05fe1d58d4264d2069476380072230f9657266f28795da60",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/linear-acceleration-wall-drill-finish.webp",
+          "px": 480,
+          "sha256": "c682cc37169690e200f3b8f4f2bca5c186534811a99a7ab6c664aa66d8f673e4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/linear-acceleration-wall-drill-thumb.webp",
+          "px": 160,
+          "sha256": "859fe21263ac4bffe4b04025860619efe5abdf36d756c4e04919633cccc79865",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "moving claw series",
+      "variant": "moving-claw-series",
+      "base": "exports/library/agent3-jump-run/moving-claw-series",
+      "view": {
+        "yaw": 115,
+        "elevation": 10,
+        "pad": 1.32
+      },
+      "framing": [
+        5.223664839152889,
+        -666.6228609748869,
+        2134.578846039112
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-run/moving-claw-series-start.webp",
+          "px": 480,
+          "sha256": "2282376c0dff683020d9b59425d360ce7b501a620baa2a0ceb86ffc40adc1285",
+          "border": 55
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/moving-claw-series-finish.webp",
+          "px": 480,
+          "sha256": "4cc662e75d03ed00c7c4ea7c01f2f0d8f7cec053278338ce793d115d7eeba39f",
+          "border": 54
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/moving-claw-series-thumb.webp",
+          "px": 160,
+          "sha256": "b70b605c4bc93e15bc6815fbd06f78a080a5821c35059d32ef84c26ab433c90a",
+          "border": 16
+        }
+      ]
+    },
+    {
+      "id": "outdoor run",
+      "variant": "outdoor-run",
+      "base": "exports/library/agent3-jump-run/outdoor-run",
+      "view": {
+        "yaw": 112,
+        "elevation": 10,
+        "pad": 1.28
+      },
+      "framing": [
+        0,
+        -775.2443233964935,
+        2284.246476740323
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-run/outdoor-run-start.webp",
+          "px": 480,
+          "sha256": "376a6e09d0b64736758e43867480e8c93b3b5026e3b119d1b46235a8dfff99e4",
+          "border": 49
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/outdoor-run-finish.webp",
+          "px": 480,
+          "sha256": "f94fec7e083920edfa19df2cd3aaef3865f2321372353a28c75971aa908396dc",
+          "border": 49
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/outdoor-run-thumb.webp",
+          "px": 160,
+          "sha256": "a138a87cbd5bf7d2ed5bfd3e6ead2a9ab70a6299ec0b3e405481dca73c7526b0",
+          "border": 14
+        }
+      ]
+    },
+    {
+      "id": "single leg butt kick",
+      "variant": "single-leg-butt-kick",
+      "base": "exports/library/agent3-jump-run/single-leg-butt-kick",
+      "view": {
+        "yaw": 119,
+        "elevation": 10,
+        "pad": 1.085
+      },
+      "framing": [
+        -4.497159681600152,
+        -1043.657633343474,
+        2344.357926438462
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-run/single-leg-butt-kick-start.webp",
+          "px": 480,
+          "sha256": "f2494179bf2a28733c1aa03cde80c3c22133494cb2c5933a656bdb31b3e27770",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/single-leg-butt-kick-finish.webp",
+          "px": 480,
+          "sha256": "7fbffb3bb39dbc523fa1478b8b205c7eea849708bdc7a74c300af5786543aa98",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/single-leg-butt-kick-thumb.webp",
+          "px": 160,
+          "sha256": "1d919c7456a5b967047c056ad5394c4420d6a385bd57d7d7e223184a291f5c28",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single cone sprint drill",
+      "variant": "single-cone-sprint-drill",
+      "base": "exports/library/agent3-jump-run/single-cone-sprint-drill",
+      "view": {
+        "yaw": 144,
+        "elevation": 14,
+        "pad": 1.085
+      },
+      "framing": [
+        -51.171038001133184,
+        -762.5539824667665,
+        1993.0038297705582
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-run/single-cone-sprint-drill-start.webp",
+          "px": 480,
+          "sha256": "74d25ca040439cd61b324ee725aea8014a62eec400664f4e22d8499dbfc84cef",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/single-cone-sprint-drill-finish.webp",
+          "px": 480,
+          "sha256": "fb6868ea402f08d7b7c19fa609307718fc44ae56db694c0b6e393ce8e8e0acb1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/single-cone-sprint-drill-thumb.webp",
+          "px": 160,
+          "sha256": "f43f0b4703572bf811705a9c251fed6e662d81f56f3fa163ecf485e7f6a30794",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "trail running/walking",
+      "variant": "trail-running-walking",
+      "base": "exports/library/agent3-jump-run/trail-running-walking",
+      "view": {
+        "yaw": 115,
+        "elevation": 10,
+        "pad": 1.32
+      },
+      "framing": [
+        3.0272079635074647,
+        -741.8374455677829,
+        2298.512356208927
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-run/trail-running-walking-start.webp",
+          "px": 480,
+          "sha256": "bbc369ec1aea4c29b7c7a3cc2682d9c1183e12d13998daedd89f2973e66f9ba1",
+          "border": 54
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/trail-running-walking-finish.webp",
+          "px": 480,
+          "sha256": "ad8448bc10775da0e07c537d99b2ba59484a4f52c23984d4c6a05fd133a3e8aa",
+          "border": 54
+        },
+        {
+          "asset": "exports/library/agent3-jump-run/trail-running-walking-thumb.webp",
+          "px": 160,
+          "sha256": "b94b28e480b4c463f4bf6b6a3aae5e6d95cd6b098322cbb3b06020412b4fc2cd",
+          "border": 16
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

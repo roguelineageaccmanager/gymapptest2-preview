@@ -48,9 +48,13 @@ for (const width of [320,390,430]) for (const reducedMotion of ['no-preference',
     const menu = await page.locator('[data-routine-options="Logging sampler"]').evaluate(trigger => {
       trigger.click();
       const sheet = document.querySelector('.sheet-backdrop.open .workout-options');
-      return {expanded:trigger.ariaExpanded, transition:sheet.getAnimations().some(a => a.transitionProperty === 'transform')};
+      const scales = node => node.getAnimations().some(a => a.effect.getKeyframes().some(k => 'scale' in k));
+      return {
+        expanded:trigger.ariaExpanded, transition:sheet.getAnimations().some(a => a.transitionProperty === 'transform'),
+        buttonTap:scales(trigger), iconTap:scales(trigger.querySelector('.icon')),
+      };
     });
-    expect(menu).toEqual({expanded:'true',transition:moving});
+    expect(menu).toEqual({expanded:'true',transition:moving,buttonTap:false,iconTap:moving});
     await page.locator('[data-option=start]').click();
     const card = page.locator('#session .ex-card').first();
     await expect(card.locator('.ex-count')).toHaveAttribute('aria-expanded','true');

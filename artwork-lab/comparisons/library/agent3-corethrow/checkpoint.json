@@ -1,0 +1,22 @@
+{
+  "family": "agent3-corethrow",
+  "source": "library/agent3-corethrow.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "supine chest throw",
+    "supine one arm overhead throw",
+    "supine two arm overhead throw",
+    "torso rotation",
+    "otis up"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "phone": "phone.json",
+  "testedStates": 90,
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "review": "Inspected both poses at 480 px, 48 px thumbnails and tinted phone proof sheets. Candidate for Agent 1 review.",
+  "findings": "Throws use distinct poses up to release and then open palms with a separate ball in flight. One-arm setup uses a smaller medicine ball. Two hands can overlap at release from the diagonal angle. Otis-Up uses a single dumbbell like the legacy pair and a fixed padded foot restraint.",
+  "refs": [],
+  "resume": "Keep these IDs out of new batches. Run the assignment guard, geometry check, family build, motion and phone scripts in order after changes. Reinspect all images."
+}

@@ -1,10 +1,10 @@
 # Numbered divisions and LP
 
-Each eligible exercise keeps its own best qualifying set, rank and LP. These
-are calculated from the user's working sets and historical body weight. They
-are not rank values imported from FreeExerciseDB or population percentiles.
-The existing app reference scale uses muscle targets with adjustments for some
-movements/equipment; it is not a separately validated standard for every machine.
+Each eligible exercise setup keeps a separate rank and LP. The strongest
+qualifying round from its latest scored workout is compared with a fixed
+kilogram benchmark. The [calibration notes](RANK_CALIBRATION.md) explain
+which attachments and grips have measured comparisons or estimated adjustments.
+These are game ranks. Machine leverage can vary even at the same plate load.
 
 Iron, Bronze, Silver, Gold, Platinum, Emerald and Diamond have divisions
 **4 → 3 → 2 → 1**. Each division has 100 LP. Master, Grandmaster and Challenger
@@ -30,9 +30,10 @@ underlying score rather than division LP, which resets at promotion.
 | 800 | Grandmaster · 100 LP |
 | 900 | Challenger · 200 LP |
 
-Ranked sets still require 1–12 reps and a valid body weight logged on or before
-the workout. Warm-ups, hidden exercises and exercises outside the assigned
-split remain excluded from ranks. The calculator only previews results.
+The calculator previews strength for 1–12 reps and volume for higher reps.
+Logged strength sets cap the rep input at 12. Personal weigh-ins are optional
+and only affect bodyweight volume here. Warm-ups, hidden exercises and setups
+outside the assigned split remain excluded from current strength ranks.
 
 The expanded catalogue's stretching, cardio and plyometric metadata now excludes
 those movements from load-based ranking. Unsupported body-only drills, timed

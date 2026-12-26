@@ -1,0 +1,391 @@
+{
+  "family": "agent3-flexseat",
+  "records": [
+    {
+      "id": "chin to chest stretch",
+      "variant": "chin-to-chest-stretch",
+      "base": "exports/library/agent3-flexseat/chin-to-chest-stretch",
+      "view": {
+        "yaw": 104,
+        "elevation": 11
+      },
+      "framing": [
+        297.88078796673096,
+        -397.2205649949723,
+        1923.9485881525331
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/chin-to-chest-stretch-start.webp",
+          "px": 480,
+          "sha256": "8ba6f97e863b28ca9b4f6d437be12a0348faf4e209a0164b2ef64b4e7d80afe3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/chin-to-chest-stretch-finish.webp",
+          "px": 480,
+          "sha256": "4c61d2988d75f0e46736732a38a024560da86aeec923a8e89f502718cf0e54ad",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/chin-to-chest-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "e8eedff15ef4fa24672cc8209917f67049681f6649647cf748ae59abbbe2fd94",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dancer's stretch",
+      "variant": "dancer-s-stretch",
+      "base": "exports/library/agent3-flexseat/dancer-s-stretch",
+      "view": {
+        "yaw": 202,
+        "elevation": 22
+      },
+      "framing": [
+        -115.00422417868504,
+        -224.83948383369219,
+        1709.192643305388
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/dancer-s-stretch-start.webp",
+          "px": 480,
+          "sha256": "07eea88c711fe3009b682066cb7f7797272a14a441d6334b69cbbcd85e41618e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/dancer-s-stretch-finish.webp",
+          "px": 480,
+          "sha256": "a96e96b6fe3752aa7c8d1f29522749e376ffcd02c5483c8bc43b66cd35edc5ab",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/dancer-s-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "342bd1daccc9aea81fd0e3e87f27ef5333cd4a5ee1925cfed06dcea049433e37",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "groin and back stretch",
+      "variant": "groin-and-back-stretch",
+      "base": "exports/library/agent3-flexseat/groin-and-back-stretch",
+      "view": {
+        "yaw": 141,
+        "elevation": 25
+      },
+      "framing": [
+        193.20136005230012,
+        -180.6291952048368,
+        1939.0749068037994
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/groin-and-back-stretch-start.webp",
+          "px": 480,
+          "sha256": "8a983bb023a565318b41adadbdbe7076181b65a9030448411bc6f015da3c1324",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/groin-and-back-stretch-finish.webp",
+          "px": 480,
+          "sha256": "9cef1856d1d520b5a62f03bec5fad5096f13e556863e72449ca11b736c7f8c17",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/groin-and-back-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "5953352110892c471fb08392f314030773c0386480bd8a0397f62968c386b34d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "peroneals stretch",
+      "variant": "peroneals-stretch",
+      "base": "exports/library/agent3-flexseat/peroneals-stretch",
+      "view": {
+        "yaw": 121,
+        "elevation": 22
+      },
+      "framing": [
+        263.1503613155485,
+        -244.38963229237405,
+        2019.6856448979627
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/peroneals-stretch-start.webp",
+          "px": 480,
+          "sha256": "b8b13250139ca41f348cea9691ff4c2e4ecc3bd467e26f2a0e4be375db9546cc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/peroneals-stretch-finish.webp",
+          "px": 480,
+          "sha256": "cc62a226eba09218d19ad9436d44b73eddd90139b4267f74d5fde4d781c4f881",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/peroneals-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "45669ce2d782e1053eb31370e4603f077931239d910d291eecd79199c274cf37",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "posterior tibialis stretch",
+      "variant": "posterior-tibialis-stretch",
+      "base": "exports/library/agent3-flexseat/posterior-tibialis-stretch",
+      "view": {
+        "yaw": 145,
+        "elevation": 22
+      },
+      "framing": [
+        176.08796595977117,
+        -203.36690752558582,
+        1897.6967017008665
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/posterior-tibialis-stretch-start.webp",
+          "px": 480,
+          "sha256": "9f963a4c60f1a6e00b5358c9fd6353b7aac7a2a5b236c1ed6b384b62e9a9f08e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/posterior-tibialis-stretch-finish.webp",
+          "px": 480,
+          "sha256": "fd4fefd11f3509e1adc2d96e480846aea92f2f7393cd17fb1141969001cf2c91",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/posterior-tibialis-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "0820a137086786839f1a4d1e1922ccc28354ead348906df56ee88118ed8c20ad",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated calf stretch",
+      "variant": "seated-calf-stretch",
+      "base": "exports/library/agent3-flexseat/seated-calf-stretch",
+      "view": {
+        "yaw": 112,
+        "elevation": 14
+      },
+      "framing": [
+        284.64544335200367,
+        -348.4063705597077,
+        1988.5621090092534
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/seated-calf-stretch-start.webp",
+          "px": 480,
+          "sha256": "729774242bee88333ddb0dd0727879213bec55418a6f54b5c92ce981c579acfa",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/seated-calf-stretch-finish.webp",
+          "px": 480,
+          "sha256": "e302c1e83f75f6950145b8dc8dc6270e29c18442ee060cf766613c82f97736c1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/seated-calf-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "84718818e2b70557dc895327fc4ae8b6346a39bc5456ad6c8755194dba01198c",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated floor hamstring stretch",
+      "variant": "seated-floor-hamstring-stretch",
+      "base": "exports/library/agent3-flexseat/seated-floor-hamstring-stretch",
+      "view": {
+        "yaw": 122,
+        "elevation": 19
+      },
+      "framing": [
+        260.3507655200229,
+        -232.76597696526903,
+        2021.1936777799824
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/seated-floor-hamstring-stretch-start.webp",
+          "px": 480,
+          "sha256": "6b1a0c6350a24e7025efa9b79f4ac3f0b35021b81b7182b02ae3505f1c893bbb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/seated-floor-hamstring-stretch-finish.webp",
+          "px": 480,
+          "sha256": "e2336bcbf8f67349756d8408551c7dd0da168e6d91c0f9fa0b210066f7e5e05e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/seated-floor-hamstring-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "3f9963d6fea456da94fc1e6c473676489244552cca97d58b0da778c79aed645c",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated hamstring and calf stretch",
+      "variant": "seated-hamstring-and-calf-stretch",
+      "base": "exports/library/agent3-flexseat/seated-hamstring-and-calf-stretch",
+      "view": {
+        "yaw": 128,
+        "elevation": 14
+      },
+      "framing": [
+        241.91930135726375,
+        -312.06110441942974,
+        2017.309749648368
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/seated-hamstring-and-calf-stretch-start.webp",
+          "px": 480,
+          "sha256": "6201cb4f8b671ade0d5e7e4bf9a2206cb95902455ec36a3f7720ea561dd1b664",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/seated-hamstring-and-calf-stretch-finish.webp",
+          "px": 480,
+          "sha256": "12b55af4479a400bebafd498f54d7af8457cf7f7e77f8711dc0963b4e4ef28d5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/seated-hamstring-and-calf-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "ef262ce3ca7a9ced9e745610e6ebeb06c044724cecf6afd51c76be8653e949fa",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated overhead stretch",
+      "variant": "seated-overhead-stretch",
+      "base": "exports/library/agent3-flexseat/seated-overhead-stretch",
+      "view": {
+        "yaw": 96,
+        "elevation": 24
+      },
+      "framing": [
+        305.31822187806,
+        -318.04796600559087,
+        1831.5408331308731
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/seated-overhead-stretch-start.webp",
+          "px": 480,
+          "sha256": "7afc7501a1081b568927ef46eafc3261a3c3e25df4063f7164107ee859e15dd9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/seated-overhead-stretch-finish.webp",
+          "px": 480,
+          "sha256": "3ddfeb59d51846fa77f595f08848ff1bb7a28e96d89201968bdc5e9edf624a25",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/seated-overhead-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "a84e6f605a5fe72ba3847ba398be94aea2fc33887e0a06e5cc1f17be04bab978",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "the straddle",
+      "variant": "the-straddle",
+      "base": "exports/library/agent3-flexseat/the-straddle",
+      "view": {
+        "yaw": 159,
+        "elevation": 29
+      },
+      "framing": [
+        110.01896051040717,
+        -3.103151517395929,
+        2435.4038082508805
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/the-straddle-start.webp",
+          "px": 480,
+          "sha256": "2fef577994b2b0be9ad40f9bd23688f218bff34a06aff52f000953e61c653a69",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/the-straddle-finish.webp",
+          "px": 480,
+          "sha256": "57cd35703080f3bf61e1540378dc7affe2fccb9f8919bae4c3278b7b819bf050",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/the-straddle-thumb.webp",
+          "px": 160,
+          "sha256": "b3492555b2416fa2e415cfb9b0c461106cf20d811df7956d47341e4a5966a540",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "upper back leg grab",
+      "variant": "upper-back-leg-grab",
+      "base": "exports/library/agent3-flexseat/upper-back-leg-grab",
+      "view": {
+        "yaw": 119,
+        "elevation": 15
+      },
+      "framing": [
+        268.4804190608696,
+        -513.6213045223196,
+        1413.5488482239837
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexseat/upper-back-leg-grab-start.webp",
+          "px": 480,
+          "sha256": "92bafc2fa42bc3cc6de0d4ffa2c7d376855e278997eaf020dd0486173e5adb30",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/upper-back-leg-grab-finish.webp",
+          "px": 480,
+          "sha256": "b9ed745f613dffa144ce88f271a1a6aa7c916ea315fda23a2473770851496a44",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexseat/upper-back-leg-grab-thumb.webp",
+          "px": 160,
+          "sha256": "ccdd2f5ee637d9005e909ac0e7d11271b7c8b024d9140b13a538bb8bd3bba2c8",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

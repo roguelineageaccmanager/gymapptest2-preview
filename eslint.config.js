@@ -2,7 +2,9 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['vendor/**', 'node_modules/**', 'build-apk/**', 'playwright-report/**', 'test-results/**'] },
+  // The archived renderer sources require the external artwork kit. They
+  // are kept byte-identical to the art handoff and never shipped as app code.
+  { ignores: ['artwork-lab/**', 'vendor/**', 'node_modules/**', 'build-apk/**', 'playwright-report/**', 'test-results/**'] },
   js.configs.recommended,
   {
     files: ['supabase/functions/**/*.{js,mjs}'],

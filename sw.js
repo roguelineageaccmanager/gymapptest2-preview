@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '56cdd3c2d6257892';
-const SHELL_HASH = '8be3aac05975bc0e6c662e49eaaf4d23ab28daed2b0273dec15499f831942c7b';
+const BUILD = '60675c34df38d3e0';
+const SHELL_HASH = 'eacc6e4be01c1bb3cb0ad8cf1ef1c57a7db78c8e0aacb0ce58bb1e82b4eb58bb';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -81,6 +81,11 @@ const FILES = [
   'js/domain/gym-dates.js',
   'js/domain/set-setup.js',
   'js/domain/auto-warmup.js',
+  'js/domain/exercise-load-data.js',
+  'js/domain/exercise-loads.js',
+  'js/domain/load-equipment.js',
+  'js/domain/load-values.js',
+  'js/domain/weight-picker.js',
   'js/domain/logs.js',
   'js/domain/workout-launch.js',
   'js/core/section-tabs.js',
@@ -182,6 +187,7 @@ const FILES = [
   'js/domain/shared-ranks.js',
   'js/domain/rank-models.js',
   'js/domain/rank-benchmarks.js',
+  'js/domain/rank-setups.js',
   'vendor/body-highlighter-LICENSE.txt',
   'js/ui/progress.js',
   'js/ui/progress-comments.js',

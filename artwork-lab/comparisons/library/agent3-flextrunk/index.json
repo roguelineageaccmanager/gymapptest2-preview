@@ -1,0 +1,427 @@
+{
+  "family": "agent3-flextrunk",
+  "records": [
+    {
+      "id": "elbows back",
+      "variant": "elbows-back",
+      "base": "exports/library/agent3-flextrunk/elbows-back",
+      "view": {
+        "yaw": 23,
+        "elevation": 13
+      },
+      "framing": [
+        -52.568388957412566,
+        -879.285972067634,
+        1969.8455915099516
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/elbows-back-start.webp",
+          "px": 480,
+          "sha256": "745aa66937bcb71e8074668a58b9c209addc8f5ac5561679363046cb1ee6cab2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/elbows-back-finish.webp",
+          "px": 480,
+          "sha256": "058a0028213c8248c461b8c23685217512280c6ec7464373f04059c496340fe7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/elbows-back-thumb.webp",
+          "px": 160,
+          "sha256": "536283082cb9ad1f2ff7e4c31a4224f3ec41a248a110d51744cfbaa686a4749b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "isometric chest squeezes",
+      "variant": "isometric-chest-squeezes",
+      "base": "exports/library/agent3-flextrunk/isometric-chest-squeezes",
+      "view": {
+        "yaw": 149,
+        "elevation": 14
+      },
+      "framing": [
+        21.171252110205472,
+        -847.2349217217152,
+        1981.089151685718
+      ],
+      "maxBend": 26.005312688100215,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/isometric-chest-squeezes-start.webp",
+          "px": 480,
+          "sha256": "8fa1809c11b4cea97651c5aa439d2d65dd85640c282399adf36c27fa7d68ecfa",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/isometric-chest-squeezes-finish.webp",
+          "px": 480,
+          "sha256": "8fa1809c11b4cea97651c5aa439d2d65dd85640c282399adf36c27fa7d68ecfa",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/isometric-chest-squeezes-thumb.webp",
+          "px": 160,
+          "sha256": "8726e83c2c24d33f4fbc685fec38ee1f4c609b525c45f0f4d49acf91c0c434fb",
+          "border": 3
+        }
+      ],
+      "still": true
+    },
+    {
+      "id": "knee circles",
+      "variant": "knee-circles",
+      "base": "exports/library/agent3-flextrunk/knee-circles",
+      "view": {
+        "yaw": 147,
+        "elevation": 18
+      },
+      "framing": [
+        -63.85574730670194,
+        -767.1223045607547,
+        1822.0132852383247
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/knee-circles-start.webp",
+          "px": 480,
+          "sha256": "99267a24f6d04b0515f07bad14c6b8284c55ccc724d69e481c512bae9f204f81",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/knee-circles-finish.webp",
+          "px": 480,
+          "sha256": "9f2ae0966e104816f889910a542faa11185697dd61625092f7c2c5752ac902d8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/knee-circles-thumb.webp",
+          "px": 160,
+          "sha256": "c6b65b415b0b87a5a81bb93c12028d6605e03d471ae77c7adc13251e825fbd41",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "middle back stretch",
+      "variant": "middle-back-stretch",
+      "base": "exports/library/agent3-flextrunk/middle-back-stretch",
+      "view": {
+        "yaw": 148,
+        "elevation": 13
+      },
+      "framing": [
+        -2.5947684251861176,
+        -854.934012857024,
+        1988.3296848340729
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/middle-back-stretch-start.webp",
+          "px": 480,
+          "sha256": "9fa486a60a430fe8410d75d06034c4ef72bf5f356c3186a1a284ac869693f4dd",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/middle-back-stretch-finish.webp",
+          "px": 480,
+          "sha256": "ba4d9fefa1582d0175f58f2e1b89cdcc344b7b8d30cac37ddc92ff5fc7737a63",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/middle-back-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "5e495f8c6e8eb554209bf72395c091891cf275ee07fa1be50c826f3e6b38523e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "overhead stretch",
+      "variant": "overhead-stretch",
+      "base": "exports/library/agent3-flextrunk/overhead-stretch",
+      "view": {
+        "yaw": 139,
+        "elevation": 7
+      },
+      "framing": [
+        112.50980039797213,
+        -1086.1390683860216,
+        2430.547331510065
+      ],
+      "maxBend": 22.157746302353623,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/overhead-stretch-start.webp",
+          "px": 480,
+          "sha256": "bc1c81761b375b5977e70cca786b79b4c1896f149d715ef734c452f38eafed60",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/overhead-stretch-finish.webp",
+          "px": 480,
+          "sha256": "519e12e39c71fbb2dfd2aa6f2d082a2e2786913eec7834a6950cc448129d3845",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/overhead-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "6f9fb259f59aa4c244e782d579ab1210a9e7a5b6e85a42acbc6ed398229346a5",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing biceps stretch",
+      "variant": "standing-biceps-stretch",
+      "base": "exports/library/agent3-flextrunk/standing-biceps-stretch",
+      "view": {
+        "yaw": 28,
+        "elevation": 12
+      },
+      "framing": [
+        -3.8795455511120167,
+        -881.9885442493634,
+        1975.478846916088
+      ],
+      "maxBend": 21.92979882125219,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-biceps-stretch-start.webp",
+          "px": 480,
+          "sha256": "1815a3cf65b68a86dc1059ae003d8c023c6b0b20f0a5c08a845a06c126c16929",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-biceps-stretch-finish.webp",
+          "px": 480,
+          "sha256": "260046cee714d537203d16c4da4248818a15f6bb734422b6b3e07ae3b25597b6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-biceps-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "9e6b6851e18d47411fc036367998695e6a9798a91798b50f8621a0d0d396e59f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing lateral stretch",
+      "variant": "standing-lateral-stretch",
+      "base": "exports/library/agent3-flextrunk/standing-lateral-stretch",
+      "view": {
+        "yaw": 153,
+        "elevation": 9
+      },
+      "framing": [
+        -67.54666647518306,
+        -879.6794611648069,
+        2008.4577173951977
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-lateral-stretch-start.webp",
+          "px": 480,
+          "sha256": "c609a34efd1803459d48fe89a2df7dd801f2f7cdae82d96f6bd89895c8f4b257",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-lateral-stretch-finish.webp",
+          "px": 480,
+          "sha256": "9b2c0e1479db442a3adc06f411ee5c52973e195802e4a0aede19aeb209184e2c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-lateral-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "a85446abf3c690adb2ff43bb119b23406a2e72de82b92ee766f8549d0912d29d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing pelvic tilt",
+      "variant": "standing-pelvic-tilt",
+      "base": "exports/library/agent3-flextrunk/standing-pelvic-tilt",
+      "view": {
+        "yaw": 98,
+        "elevation": 8
+      },
+      "framing": [
+        6.009894926566204,
+        -862.0490478210086,
+        1942.4150320397357
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-pelvic-tilt-start.webp",
+          "px": 480,
+          "sha256": "112f51316dc0dcba0886f83bd03b7379b22e418ba76c5d66c0c415d156733c67",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-pelvic-tilt-finish.webp",
+          "px": 480,
+          "sha256": "6d0f99d1de0e0b9e35b10946845fe000650c6c16b3cac619380d19a3223b0940",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-pelvic-tilt-thumb.webp",
+          "px": 160,
+          "sha256": "d79a0f486d14f1ff3d6446854f672a11bf816db0089b833bb544d44ab1aa526a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing toe touches",
+      "variant": "standing-toe-touches",
+      "base": "exports/library/agent3-flextrunk/standing-toe-touches",
+      "view": {
+        "yaw": 115,
+        "elevation": 10
+      },
+      "framing": [
+        158.16024165697982,
+        -871.9707667559663,
+        1993.197403196911
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-toe-touches-start.webp",
+          "px": 480,
+          "sha256": "f576842e859fd15c67eec03fa76c5082f69ce7738807df8e26e0fad4d1b1cc16",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-toe-touches-finish.webp",
+          "px": 480,
+          "sha256": "19189923d7a42ae1daa81802b17895c1718e1b4848eafd5fbe6f07429b9ca010",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/standing-toe-touches-thumb.webp",
+          "px": 160,
+          "sha256": "9fc48fd1673701d6ec6ea70dde0b261f7e23dc402e1078313e214508b2ffb0a3",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "stomach vacuum",
+      "variant": "stomach-vacuum",
+      "base": "exports/library/agent3-flextrunk/stomach-vacuum",
+      "view": {
+        "yaw": 118,
+        "elevation": 11
+      },
+      "framing": [
+        -36.72237270265637,
+        -868.7427569247216,
+        1997.500904061098
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/stomach-vacuum-start.webp",
+          "px": 480,
+          "sha256": "583ef697c6f4f74f2943743c22eac059f8fd38dcc44d1eed4acc023da1cccbd7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/stomach-vacuum-finish.webp",
+          "px": 480,
+          "sha256": "c1d1f1e988afb8b39f4c079468e07cfafae6e81665c82395effc0cce0d5fd332",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/stomach-vacuum-thumb.webp",
+          "px": 160,
+          "sha256": "717623760905f6279f14757fc107acf9357ed61f09c940f76cf31087115fa24b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "upper back stretch",
+      "variant": "upper-back-stretch",
+      "base": "exports/library/agent3-flextrunk/upper-back-stretch",
+      "view": {
+        "yaw": 120,
+        "elevation": 13
+      },
+      "framing": [
+        268.66875462348924,
+        -854.6336086071534,
+        1988.042092824113
+      ],
+      "maxBend": 33.1652497755269,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/upper-back-stretch-start.webp",
+          "px": 480,
+          "sha256": "dd5a2bec9b84b2c694d679ba6d5931c5ffee64eb0052941c665faf2841c28db4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/upper-back-stretch-finish.webp",
+          "px": 480,
+          "sha256": "38ac8721a4b8aa3797e97bf1716eddaaf90264331a691bb169df6c5caed2666f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/upper-back-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "c6413317a60fd223c71b9272a0214c9bd32dee6d0c026c5b081350efc607279c",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "upward stretch",
+      "variant": "upward-stretch",
+      "base": "exports/library/agent3-flextrunk/upward-stretch",
+      "view": {
+        "yaw": 157,
+        "elevation": 8
+      },
+      "framing": [
+        11.873617369284375,
+        -1100.9138215922012,
+        2466.999474446647
+      ],
+      "maxBend": 21.927494221591996,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flextrunk/upward-stretch-start.webp",
+          "px": 480,
+          "sha256": "bba72ca4ee92cb20e145339b16f15060acf13de8ab78f1f7b6df671f2d77877c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/upward-stretch-finish.webp",
+          "px": 480,
+          "sha256": "5397964d304ace81c311e816613029515d6cafcd5d04df6a7a1b0e789dd33a11",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flextrunk/upward-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "b25013584b02017a4242c261251a5db30450ec3446a973146dfd23c909899e3d",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

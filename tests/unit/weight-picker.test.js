@@ -1,0 +1,202 @@
+import {describe, expect, it} from 'vitest';
+import {exerciseLoad} from '../../js/domain/exercise-loads.js';
+import {entryKilograms, loadHistoryRows, weightPickerOptions} from '../../js/domain/weight-picker.js';
+import {preferredWarmup, warmupPlan, warmupProfile} from '../../js/domain/auto-warmup.js';
+import {effectiveLoadKg, workingRowVolume} from '../../js/domain/exercise-logging.js';
+import {defaultTarget, measurement} from '../../js/domain/measurement.js';
+import {cleanSettings} from '../../js/domain/settings.js';
+import {CATALOG} from '../../js/domain/catalog.js';
+import {exerciseId} from '../../js/domain/exercises.js';
+import {EXERCISE_LOAD_DATA} from '../../js/domain/exercise-load-data.js';
+
+const gym = profile => cleanSettings({loadEquipment:{other:{unit:'kg',...profile}}});
+const stock = gym({bar:20,ezBar:8,plates:[5,10],counts:{5:2,10:2},
+  dumbbellRack:[5,10,15,20,25,30],kettlebellRack:[4,8,12,16]});
+const bench = {name:'Barbell Bench Press'};
+const press = {name:'Flat Dumbbell Bench Press'};
+const lowRow = {name:'Machine Low Row',grip:'close'};
+const row = w => ({w:String(w),r:'8',done:true});
+const session = (exercise,...loads) => ({exercises:[{...exercise,sets:loads.map(row)}]});
+const weights = plan => plan.values.map(v=>v.value);
+const warm = plan => plan.warmups.map(v=>v.value);
+
+describe('exercise load conventions',()=>{
+  it('maps every canonical catalogue ID and leaves custom exercises on exact entry',()=>{
+    const ids = new Set(CATALOG.map(e=>exerciseId(e.name)));
+    expect(new Set(EXERCISE_LOAD_DATA.keys())).toEqual(ids);
+    for (const e of CATALOG) expect(exerciseLoad(e).id).toBe(exerciseId(e.name));
+    const unknown=weightPickerOptions({name:'Custom shoulder exercise'},stock,{workingKg:20});
+    expect(unknown).toMatchObject({values:[],warmups:[],exactAllowed:true});
+  });
+
+  it('reports the whole loaded bar and only uses confirmed bar weights',()=>{
+    expect(exerciseLoad(bench).convention).toBe('bar-included');
+    expect(weights(weightPickerOptions(bench,stock))).toEqual([20,30,40,50]);
+    expect(weights(weightPickerOptions({name:'EZ-Bar Curl'},stock))).toEqual([8,18,28,38]);
+    expect(weightPickerOptions({name:'Smith Machine Bench Press'},stock).values).toEqual([]);
+    expect(weightPickerOptions({name:'T-Bar Row',grip:'wide'},stock).values).toEqual([]);
+    const special=gym({bar:20,plates:[5],counts:{5:2},overrides:{'t bar row':{bar:10}}});
+    expect(weights(weightPickerOptions({name:'T-Bar Row',grip:'wide'},special))).toEqual([10,15,20]);
+    expect(weightPickerOptions(bench,{gymPlates:[10]},{workingKg:80}).warmups).toEqual([]);
+  });
+
+  it('distinguishes one working side, balanced pairs and two hand-held plates',()=>{
+    const config = gym({plates:[5,10],counts:{5:1,10:2}});
+    const both = {name:'Plate Loaded Row',grip:'closeNeutral'};
+    const single = {name:'Single Arm Plate Loaded Row',grip:'closeNeutral'};
+    expect(weights(weightPickerOptions(both,config))).toEqual([20]);
+    expect(weights(weightPickerOptions(single,config))).toEqual([5,10,15,20,25]);
+    expect(weights(weightPickerOptions({name:'Svend Press'},config))).toEqual([20]);
+    const ambiguous = weightPickerOptions({name:'Single Leg Plate Loaded Leg Press'},config,{workingKg:90});
+    expect(ambiguous.rule.issue).toMatch(/sled/);
+    expect(ambiguous.values).toEqual([]);
+  });
+
+  it('keeps new per-hand rows distinct from shared or older combined totals',()=>{
+    expect(exerciseLoad(press)).toMatchObject({unilateral:true,convention:'per-dumbbell'});
+    expect(exerciseLoad({name:'Dumbbell Goblet Squat'}).convention).toBe('shared-dumbbell');
+    const old = {name:'Chest-supported Row',unilateral:false};
+    expect(weightPickerOptions(old,stock,{historical:true,currentKg:24})).toMatchObject({
+      label:'kg total',values:[],warmups:[],currentKg:24,exactAllowed:true});
+    expect(workingRowVolume(old,row(24))).toBe(192);
+    expect(exerciseLoad({name:'Double Kettlebell Push Press'}).convention).toBe('per-kettlebell');
+    expect(weights(weightPickerOptions({name:'Kettlebell Swing'},stock))).toEqual([4,8,12,16]);
+  });
+
+  it('records only added kg for pull-ups and keeps unknown body mass out of assistance',()=>{
+    const pull = {name:'Pull-Up'}, assist={name:'Assisted Pull-Up',grip:'neutral'};
+    const plan=weightPickerOptions(pull,stock,{workingKg:10});
+    expect(plan.values[0]).toMatchObject({value:0,detail:'Bodyweight only'});
+    expect(plan.label).toBe('Added kg');
+    expect(plan.warmups).toEqual([]);
+    expect(effectiveLoadKg(pull,10)).toBe(10);
+    expect(effectiveLoadKg({...pull,bodyWeightKg:70},10)).toBe(80);
+    expect(effectiveLoadKg(assist,20)).toBe(0);
+    expect(effectiveLoadKg({...assist,bodyWeightKg:70},20)).toBe(50);
+    const pins=gym({overrides:{'assisted pull up':{stack:[10,20,30]}}});
+    const assisted=weightPickerOptions(assist,pins,{workingKg:30});
+    expect(assisted.label).toBe('Assist kg');
+    expect(weights(assisted)).toEqual([10,20,30]);
+    expect(assisted.warmups).toEqual([]);
+  });
+
+  it('skips numeric suggestions for bands, distance and cardio, and preserves earlier rep counts',()=>{
+    for (const name of ['Band Assisted Pull-Up','Side Hop Sprint','Outdoor Run','Rowing Machine']) {
+      expect(weightPickerOptions({name},stock,{workingKg:30})).toMatchObject({
+        values:[],warmups:[],exactAllowed:false});
+    }
+    for (const name of ['Plank','Crucifix','Isometric Chest Squeezes']) {
+      expect(defaultTarget(name)).toMatch(/ s$/);
+      expect(exerciseLoad({name}).measurement).toBe('seconds');
+      expect(measurement({name,target:'8'},false)).toBe('reps');
+      expect(weightPickerOptions({name},stock,{workingKg:20}).warmups).toEqual([]);
+    }
+    expect(measurement({name:'Crucifix',target:'8–12'})).toBe('reps');
+    expect(weights(weightPickerOptions({name:'Plank'},stock))).toEqual([0]);
+  });
+});
+
+describe('one set of achievable weights for history, the picker and warm-ups',()=>{
+  it('does not select a first-use weight or manufacture stock',()=>{
+    expect(weightPickerOptions(press,stock)).toMatchObject({workingKg:null,selectedIndex:-1,warmups:[]});
+    expect(weightPickerOptions(press,{}, {workingKg:20})).toMatchObject({
+      values:[],warmups:[],exactAllowed:true,reason:'exact-only'});
+    expect(weightPickerOptions(bench,stock,{workingKg:20}).warmups).toEqual([]);
+    expect(weightPickerOptions(bench,{...stock,autoWarmup:false},{workingKg:50}).warmups).toEqual([]);
+  });
+
+  it('includes the full known inventory even when the last pin or plate pair is high',()=>{
+    const complete=gym({bar:20,plates:[20],counts:{20:9},
+      overrides:{'machine low row':{start:2,increment:2,max:110}}});
+    expect(weights(weightPickerOptions(bench,complete))).toEqual([20,60,100,140,180]);
+    expect(weights(weightPickerOptions(lowRow,complete)).at(-1)).toBe(110);
+  });
+
+  it('round-trips lb, even when equipment units differ from workout display',()=>{
+    const pounds = {...gym({unit:'lb',dumbbellRack:[10,15,20,25,30]}),weightUnit:'lb'};
+    const currentKg = entryKilograms('25','lb');
+    const picked=weightPickerOptions(press,pounds,{currentKg,workingKg:currentKg});
+    expect(currentKg).toBe(11.339809);
+    expect(picked.selectedIndex).toBe(3);
+    expect(weights(picked)).toEqual([10,15,20,25,30]);
+    expect(warm(picked)).toEqual([20]);
+    const metric = weightPickerOptions(press,{...pounds,weightUnit:'kg'},{currentKg,workingKg:currentKg});
+    expect(metric.warmups[0].kg).toBe(picked.warmups[0].kg);
+    expect(metric.selectedIndex).toBe(3);
+    expect(entryKilograms('26','lb')).toBe(11.793402);
+    expect(entryKilograms('19.75','kg')).toBe(19.75);
+    for (const bad of [null,NaN,'','  ','-5','2x',Infinity]) expect(entryKilograms(bad)).toBeNull();
+  });
+
+  it('requires explicit hardware and positions and separates saved pin sequences',()=>{
+    const cable = {name:'Seated Cable Row',attachment:'bar',grip:'overhand'};
+    const variant = {...cable,grip:'underhand'};
+    const config = gym({overrides:{
+      'seated cable row':{start:7,increment:5,max:24},
+      [exerciseLoad(variant).key]:{stack:[5,12,16,30]},
+    }});
+    for (const incomplete of [{name:cable.name},{...cable,grip:''},{name:'Leg Press'}, {...lowRow,grip:'default'}]) {
+      expect(weightPickerOptions(incomplete,config,{workingKg:30})).toMatchObject({
+        reason:'select-setup',values:[],warmups:[]});
+    }
+    expect(weights(weightPickerOptions(cable,config))).toEqual([7,12,17,22]);
+    expect(weights(weightPickerOptions(variant,config))).toEqual([5,12,16,30]);
+    const logs = {'2026-03-10':[session(cable,22)]};
+    expect(weightPickerOptions(variant,config,{logs}).workingKg).toBeNull();
+    expect(weightPickerOptions({...cable,attachment:'neutralhandle',grip:''},config,{logs}).workingKg).toBeNull();
+    expect(weightPickerOptions(cable,config,{logs}).workingKg).toBe(22);
+  });
+
+  it('uses the latest comparable session, ignores future, edited and other gym sessions, and rechecks stock',()=>{
+    const logs = {
+      '2026-03-01':[session(lowRow,20)],
+      '2026-03-02':[session({...lowRow,grip:'wide'},10)],
+      '2026-03-03':[{...session(lowRow,10),locationId:'fitinn-liebenau'}],
+      '2026-03-04':[{...session(lowRow,25),id:'active'}],
+      '2026-03-05':[session(lowRow,30)],
+    };
+    const context = {logs,date:'2026-03-04',excludeSessionId:'active'};
+    const station = stack => ({unit:'kg',overrides:{'machine low row':{stack}}});
+    const config = cleanSettings({loadEquipment:{other:station([10,20,25,30]),
+      'mcfit-center-west':station([5,15,25])}});
+    expect(weightPickerOptions(lowRow,config,context)).toMatchObject({source:'history',workingKg:20});
+    const changed = {...config,locationId:'mcfit-center-west'};
+    expect(weightPickerOptions(lowRow,changed,context)).toMatchObject({source:null,warmups:[]});
+    expect(loadHistoryRows(lowRow,changed,context)[0].w).toBe('');
+    expect(loadHistoryRows(lowRow,changed,{...context,displayOnly:true})[0].w).toBe('20');
+    expect(logs['2026-03-01'][0].exercises[0].sets[0].w).toBe('20');
+    const current = weightPickerOptions(lowRow,changed,{...context,workingRows:[row(24)]});
+    expect(current.source).toBe('working');
+    expect(warm(current)).toEqual([15]);
+  });
+
+  it('separates sides and rejects a different setup in an active draft',()=>{
+    const logs={'2026-01-20':[session({...press,unilateral:true},20,30)]};
+    expect(weightPickerOptions(press,stock,{logs,side:'R'}).workingKg).toBe(30);
+    expect(weightPickerOptions(press,stock,{logs,side:'L'}).workingKg).toBe(20);
+    const workingRows=[{...row(100),setup:{grip:'wide'}},row(25)];
+    expect(weightPickerOptions(lowRow,{}, {workingRows}).workingKg).toBe(25);
+    expect(weightPickerOptions(press,stock,{logs,workingRows:[row(0)],side:'L'}).warmups).toEqual([]);
+  });
+
+  it('honors eligible saved warm-ups, removes repeated pins and never promotes a warm-up to work weight',()=>{
+    const config=gym({overrides:{'machine low row':{stack:[5,10,20,35]}}});
+    const profile=warmupProfile(lowRow);
+    const plan=weightPickerOptions(lowRow,config,{workingKg:35,fractions:[0.3,0.31,0.65,0.9,1,1.3]});
+    expect(warm(plan)).toEqual([10,20]);
+    expect(warm(weightPickerOptions(lowRow,config,{workingKg:35,excludeKg:[20]}))).toEqual([10]);
+    for (const w of [5,17,35]) {
+      const expected = w===5 ? 5 : 20;
+      const chosen=weightPickerOptions(lowRow,config,{workingKg:35,preference:{w}});
+      expect(warm(chosen)).toEqual([expected]);
+      expect(preferredWarmup(35,profile,3,{w},{settings:config}).w).toBe(expected);
+    }
+    expect(warmupPlan(35,profile,3,{settings:config}).w).toBe(20);
+    for (const exercise of [press,bench,{name:'Kettlebell Swing'},{name:'EZ-Bar Curl'}]) {
+      const result = weightPickerOptions(exercise,stock,{workingKg:30});
+      expect(result.values).toContainEqual(result.warmups[0]);
+      expect(result.warmups[0].kg).toBeLessThan(30);
+      expect(warmupPlan(30,warmupProfile(exercise),3,{settings:stock}).w).toBe(result.warmups[0].kg);
+    }
+  });
+});

@@ -276,8 +276,12 @@ function tapFeedback(event) {
   const control = event.target.closest?.(tapTargets);
   if (!control || control.matches(':disabled,[aria-disabled=true]') || !canAnimate(control)) return;
   taps.get(control)?.cancel();
+  // Keep the menu's 44px focus and hit area still when a sheet returns
+  // focus to its opener, even if it is dismissed and reopened mid-tap.
+  const target = control.matches('.more-trigger') ? control.querySelector('.icon') : control;
+  if (!target) return;
   const minimum = control.clientWidth > 150 ? .98 : .95;
-  taps.set(control, playMotion(control, [
+  taps.set(control, playMotion(target, [
     {scale:1, easing:'ease-out'}, {scale:minimum, offset:.28, easing:panelTiming.easing}, {scale:1},
   ], {duration:150}));
 }

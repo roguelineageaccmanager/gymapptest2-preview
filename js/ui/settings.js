@@ -65,7 +65,7 @@ const settingsLinks = [
   ['Backup files','[data-backup-file]','Sicherungen'],
   ['Themes and colors','[data-settings-section="appearance"]','Designs und Farben','customize appearance wallpaper background glass themes hintergrund glas'],
   ['Calendar','[data-settings-section="calendar"]','Kalender'],
-  ['Gym weight plates','#plan-pane-training [data-gym-plates] input','Gewichtsscheiben','equipment gewichte platten'],
+  ['Gym weight plates','#plan-pane-training [data-gym-plates] :is(input,button)','Gewichtsscheiben','equipment gewichte platten'],
   ['Gym membership','[data-pref="gym"]','Studio und Mitgliedschaft','graz gym membership fitnessstudio'],
   ['Language','[data-settings-section="language"]','Sprache','english deutsch german englisch'],
   ['Personal setup','[data-pref="setup"]','Persönliche Einrichtung','onboarding resume fortsetzen'],

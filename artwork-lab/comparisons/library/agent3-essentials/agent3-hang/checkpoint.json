@@ -1,0 +1,57 @@
+{
+  "family": "agent3-hang",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "source": "library/agent3-hang.mjs",
+  "sourceHash": "b88099225fae9887ff76334eb694c107f82299fa09985b472747f5a3d64e44bc",
+  "checked": true,
+  "ids": [
+    "hanging leg raise",
+    "chin up",
+    "pull up",
+    "dead hang"
+  ],
+  "scope": "Selected exercises only",
+  "samplesPerId": 17,
+  "testedStates": 72,
+  "review": "Reviewed full pairs, travel, 48 px and Light, Dark and Glass phone proofs.",
+  "details": [
+    {
+      "id": "hanging leg raise",
+      "status": "inspected-with-note",
+      "note": "Far shoe projects over a rack runner in the start. Sampled model clears the floor.",
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-hang/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-04.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-hang/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-04-phones.png"
+    },
+    {
+      "id": "chin up",
+      "status": "inspected",
+      "note": null,
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-hang/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-02.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-hang/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-02-phones.png"
+    },
+    {
+      "id": "pull up",
+      "status": "inspected",
+      "note": null,
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-hang/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-02.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-hang/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-02-phones.png"
+    },
+    {
+      "id": "dead hang",
+      "status": "inspected",
+      "note": null,
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-hang/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-03.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-hang/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-03-phones.png"
+    }
+  ],
+  "resume": "Completed. Recheck with agent3-check.mjs after restoring this package on the pinned lab."
+}

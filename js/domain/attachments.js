@@ -1,7 +1,7 @@
 import { CATALOG } from './catalog.js';
 import { exerciseId, normalizedExerciseName } from './exercises.js';
 
-// Setup metadata, not a new exercise identity or strength multiplier.
+// Setup metadata. LP rules for supported setups live in rank-setups.js.
 export const ATTACHMENTS={none:'None',handle:'D-handle',rotatinghandle:'Rotating D-handle',handles:'Handles',rope:'Rope',bar:'Straight bar',ezbar:'EZ bar',vbar:'Close-grip V-bar',cuff:'Wrist cuff',ankle:'Ankle cuff',forearmcuff:'Forearm cuff',upperarmcuff:'Upper-arm cuff',shortrope:'Short rope',longrope:'Long rope',latbar:'Wide lat bar',angledlatbar:'Angled lat bar',parallelbar:'Multi-grip parallel bar',neutralhandle:'Close-grip neutral handle',mediumhandle:'Medium neutral handle',widehandle:'Wide neutral handle',strap:'Cable strap',liftingstraps:'Lifting straps',
  ergocloseneutral:'Ergo close, neutral',ergocloseunder:'Ergo close, underhand',ergomediumneutral:'Ergo medium, neutral',ergomediumover:'Ergo medium, overhand',ergomediumunder:'Ergo medium, underhand',ergowideneutral:'Ergo wide, neutral',ergowideover:'Ergo wide, overhand',
  straightlatbar:'Long straight bar',shortlatbar:'Short lat bar',archedlatbar:'Arched lat bar',neutrallatbar:'Inner-handle lat bar',swivelbar:'Swivel-handle bar',wideezbar:'Wide EZ bar',archedpressdownbar:'Arched pushdown bar',angledrowhandle:'Angled row handle',
@@ -273,8 +273,15 @@ const previousPositions = new Map([
   ['plate loaded decline chest press', ['angled']],
 ]);
 
+const independentRows = new Set(['plate loaded row','plate loaded low row','iso lateral row machine','machine low row','machine high row']);
 export function gripFor(name, value) {
   const id = exerciseId(name);
+  // An independent lever row retains its handle when a saved set is
+  // converted to the corresponding one-arm exercise for scoring.
+  const station = id.replace(/^single arm /, '');
+  if (station !== id && independentRows.has(station)) {
+    return gripFor(station, value);
+  }
   if (gripMenus.get(id)?.includes(value) || previousPositions.get(id)?.includes(value)) return value;
   return gripOptions(name).includes(value) ? value : undefined;
 }
@@ -343,10 +350,23 @@ export function setupPositions(name, attachment, unilateral) {
   return gripMenus.get(id) || [];
 }
 
+// An independent lever keeps the station's handles when used one arm at a time.
+export function loggingPositions(name, attachment, unilateral) {
+  const station = exerciseId(name).replace(/^single arm /, '');
+  return (unilateral || singleArm(name)) && independentRows.has(station)
+    ? setupPositions(station, attachment, false) : setupPositions(name, attachment, unilateral);
+}
+
+// The visible starting position for a new plan entry or session. History and
+// existing draft rows must keep the placement they actually recorded.
+export function withPlannedPlacement(exercise) {
+  return !exercise.grip && loggingPositions(exercise.name,exercise.attachment,exercise.unilateral).includes('feetStandard')
+    ? {...exercise,grip:'feetStandard'} : exercise;
+}
+
 export function needsGrip(exercise) {
-  const choices = setupPositions(exercise.name, exercise.attachment, exercise.unilateral);
-  // Existing plans and the starter workout can keep unspecified foot placement.
-  return choices.length > 0 && !choices.includes('feetStandard') && !choices.includes(exercise.grip);
+  const choices = loggingPositions(exercise.name, exercise.attachment, exercise.unilateral);
+  return choices.length > 0 && !choices.includes(exercise.grip);
 }
 
 export const needsSetup = exercise => needsNewAttachment(exercise) || needsGrip(exercise);

@@ -1,0 +1,27 @@
+{
+  "family": "agent3-bench",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "base": "5d4e39972eea96ed6ef9597711c43773b9befb84",
+  "source": "library/agent3-bench.mjs",
+  "sourceHash": "28cf4efafea318c8a121e718a6a1a9f37d2ef03214a52105dc99b391831292b6",
+  "checked": true,
+  "ids": [
+    "bench dip"
+  ],
+  "scope": "Selected exercises only",
+  "samplesPerId": 17,
+  "testedStates": 18,
+  "review": "Reviewed full pairs, travel, 48 px and Light, Dark and Glass phone proofs.",
+  "details": [
+    {
+      "id": "bench dip",
+      "status": "inspected",
+      "note": null,
+      "checkpoint": "comparisons/library/agent3-essentials/agent3-bench/checkpoint.json",
+      "sheet": "comparisons/library/agent3-essentials/groups-01.png",
+      "evidence": "comparisons/library/agent3-essentials/agent3-bench/checks.json",
+      "phoneSheet": "comparisons/library/agent3-essentials/groups-01-phones.png"
+    }
+  ],
+  "resume": "Completed. Recheck with agent3-check.mjs after restoring this package on the pinned lab."
+}

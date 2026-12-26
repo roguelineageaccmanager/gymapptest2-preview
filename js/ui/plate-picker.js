@@ -1,6 +1,12 @@
 import { html, raw } from '../core/dom.js';
 import { COMMON_PLATES, cleanPlates } from '../domain/auto-warmup.js';
 
+export function savedPlateList({plates, unit, counts}) {
+  return html`<ul class="saved-plates">${plates.map(size => html`
+    <li>${counts ? html`<span>${counts[size] ?? 0} × </span>` : ''}<b>${size} ${unit}</b></li>`)}
+  </ul>`;
+}
+
 export function plateFields(values = []) {
   return html`<div class="plate-options">${COMMON_PLATES.map((size,index)=>html`
     <label class="plate-option">

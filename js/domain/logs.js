@@ -125,7 +125,9 @@ function cleanExercise(e) {
   const bodyWeightKg = cleanBodyWeight(e.bodyWeightKg);
   if (bodyWeightKg != null) out.bodyWeightKg = bodyWeightKg;
   if (typeof e.note === 'string') out.note = cut(e.note,200);
-  const attachment = attachmentFor(e.name, e.attachment);
+  // Catalogue defaults suggest equipment for new lifts only. A missing
+  // attachment in an old session must not become a specific saved handle.
+  const attachment = attachmentFor(e.name, e.attachment ?? '');
   if (attachment !== undefined) out.attachment = attachment;
   const grip = gripFor(e.name, e.grip);
   if (grip !== undefined) out.grip = grip;
@@ -208,7 +210,12 @@ export function mergeLogs(remote, local, { deleted = [], deletedDates = {} } = {
         exercises:current.exercises.map(e=>{
           const known=previous.exercises.find(x=>x.name===e.name);
           const out={...e};
-          for(const field of ['warmups','attachment','unilateral','grip','note','bodyWeightKg'])if(!Object.hasOwn(e,field)&&known&&Object.hasOwn(known,field))out[field]=known[field];
+          for(const field of ['warmups','attachment','unilateral','note','bodyWeightKg'])if(!Object.hasOwn(e,field)&&known&&Object.hasOwn(known,field))out[field]=known[field];
+          // A client that changed the hardware or side mode may deliberately
+          // omit the previous grip, e.g. a fixed handle replacing a bar.
+          if (known?.grip !== undefined && out.grip === undefined &&
+              out.attachment === known.attachment && usesSideRows(out) === usesSideRows(known))
+            out.grip = known.grip;
           if(known && known.sets.length===e.sets.length)out.sets=e.sets.map((row,i)=>{
             const old=known.sets[i];
             if(row.w!==old.w || row.r!==old.r || row.done!==old.done)return row;
@@ -287,7 +294,7 @@ export function bestWeight(logs, name) {
 /** Completed working weights for the same execution and attachment. */
 export function bestCompletedWeight(logs, exercise) {
   if (!hasComparableWeight(exercise.name)) return 0;
-  const attachment = attachmentFor(exercise.name, exercise.attachment) || 'none';
+  const attachment = attachmentFor(exercise.name, exercise.attachment ?? '') || 'none';
   const unilateral = usesSideRows(exercise);
   let best = 0;
   eachSession(logs, session => {
@@ -295,7 +302,7 @@ export function bestCompletedWeight(logs, exercise) {
       if (!sameExercise(entry.name, exercise.name) || isSecondsTarget(entry.target)
           || (gripFor(entry.name, entry.grip) || 'default') !== (gripFor(exercise.name, exercise.grip) || 'default')
           || usesSideRows(entry) !== unilateral
-          || (attachmentFor(entry.name, entry.attachment) || 'none') !== attachment) continue;
+          || (attachmentFor(entry.name, entry.attachment ?? '') || 'none') !== attachment) continue;
       for (const set of entry.sets || []) {
         if (set?.done && num(set.r) > 0) best = Math.max(best, num(set.w));
       }

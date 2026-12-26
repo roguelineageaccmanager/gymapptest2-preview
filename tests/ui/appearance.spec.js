@@ -582,7 +582,8 @@ test('Plan and My workouts flag incomplete setups until the attachment and grip 
   const warning = page.locator('[data-edit="Upper"] .routine-missing');
   await page.evaluate(async () => {
     const {state,savePlan} = await import('./js/state.js');
-    state.workouts = {Upper:[{name:'Lat Pulldown',sets:3,target:'10',rest:60}],Lower:state.workouts.Lower};
+    state.workouts = {Upper:[{name:'Lat Pulldown',sets:3,target:'10',rest:60}],
+      Lower:[{name:'Leg Press',grip:'feetStandard',sets:3,target:'10',rest:60}]};
     savePlan();
   });
   await expect(nav.locator('.nav-attn')).toBeVisible();
@@ -844,6 +845,7 @@ test('compact workout actions start a routine, compare working sets and jump to 
     const {state} = await import('./js/state.js');
     const latest = Object.keys(state.logs).sort().at(-1);
     state.logs[latest][0].exercises[0].sets[1].r = '9';
+    state.settings.loadEquipment = {[state.settings.locationId || 'other']:{unit:'kg',bar:20,plates:[5,10]}};
   });
   await page.locator('[data-routine-options="Logging sampler"]').click();
   await page.locator('[data-option=start]').click();

@@ -5712,7 +5712,13 @@ html:root body #page-plan .training-setting :is(.choice-trigger,.training-sound)
 }
 html:root body #page-plan .training-setting .choice-trigger:not(:focus-visible) { outline:none; }
 #page-plan .training-description .icon { width:14px; height:14px; flex:none; }
-#page-plan .training-plates form { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+#page-plan .training-plates :is(form,[data-gym-plates]) { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.saved-plates { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:7px; padding:0; margin:0; list-style:none; }
+.saved-plates li {
+  padding:12px 4px; text-align:center; font-size:.85rem; font-variant-numeric:tabular-nums;
+  color:var(--text); border:1px solid var(--form-edge); border-radius:var(--r-md); overflow-wrap:anywhere;
+}
+.saved-plates li span { color:var(--muted); }
 #page-plan .training-plates header { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
 #page-plan .training-plates h2 { margin:0; font-size:1rem; line-height:1.25; }
 #page-plan .training-plates output { margin-left:auto; font-size:.78rem; font-weight:650; color:var(--accent-text); }

@@ -1,0 +1,426 @@
+{
+  "family": "agent3-flexstance",
+  "records": [
+    {
+      "id": "ankle circles",
+      "variant": "ankle-circles",
+      "base": "exports/library/agent3-flexstance/ankle-circles",
+      "view": {
+        "yaw": 134,
+        "elevation": 12
+      },
+      "framing": [
+        215.61156617742122,
+        -863.558666912241,
+        1949.4852618660318
+      ],
+      "maxBend": 0.19491602616206746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/ankle-circles-start.webp",
+          "px": 480,
+          "sha256": "c715754ad1a9f2e22dde98374a56b855559676f95d6b1c474697f8f2dfc15866",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/ankle-circles-finish.webp",
+          "px": 480,
+          "sha256": "7ccc10868318a08c22f58ea388353a3bc13541a6266bc42e0615d9e986f47c46",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/ankle-circles-thumb.webp",
+          "px": 160,
+          "sha256": "fd563bdaf3c69e37a3b711cf60c5733cc174d2bfd1883531e309cd1b42e090fc",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "calf stretch elbows against wall",
+      "variant": "calf-stretch-elbows-against-wall",
+      "base": "exports/library/agent3-flexstance/calf-stretch-elbows-against-wall",
+      "view": {
+        "yaw": 61,
+        "elevation": 8
+      },
+      "framing": [
+        313.7494872764746,
+        -924.0625399071604,
+        2056.627013900189
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/calf-stretch-elbows-against-wall-start.webp",
+          "px": 480,
+          "sha256": "da159476b20f402de250dfba4fe3f88c99069fd4cb061841a4432ae78cc96aec",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/calf-stretch-elbows-against-wall-finish.webp",
+          "px": 480,
+          "sha256": "b02da8ace93b9db9a113305b0030849da206cc65813a46d9671389857def480c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/calf-stretch-elbows-against-wall-thumb.webp",
+          "px": 160,
+          "sha256": "5149b668637328576f8069ad51f4c6ebc5e1749399da77e7b4afb81c23260912",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "calf stretch hands against wall",
+      "variant": "calf-stretch-hands-against-wall",
+      "base": "exports/library/agent3-flexstance/calf-stretch-hands-against-wall",
+      "view": {
+        "yaw": 68,
+        "elevation": 10
+      },
+      "framing": [
+        449.6285846033735,
+        -927.7921579358987,
+        2079.2676431793284
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/calf-stretch-hands-against-wall-start.webp",
+          "px": 480,
+          "sha256": "11de31c92a38bef301a6724cf99875fc519f97d36792d43c2675a0507ea41407",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/calf-stretch-hands-against-wall-finish.webp",
+          "px": 480,
+          "sha256": "6c9c65eddd2ba2987127fec1ab4c089e83a2595b119dd76555f39c41c03212fe",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/calf-stretch-hands-against-wall-thumb.webp",
+          "px": 160,
+          "sha256": "5cb630f68b8ea1e20e093398b0550dc40fa31e657f6bb9ebc80b397624397483",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "front leg raises",
+      "variant": "front-leg-raises",
+      "base": "exports/library/agent3-flexstance/front-leg-raises",
+      "view": {
+        "yaw": 126,
+        "elevation": 9
+      },
+      "framing": [
+        107.75948955270138,
+        -886.2661887939815,
+        1942.1284805940193
+      ],
+      "maxBend": 0.19491602616206746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/front-leg-raises-start.webp",
+          "px": 480,
+          "sha256": "7ffae2a2a3190999fa9b70de5d8138ee68e1eb619382509a3e66f9055530e157",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/front-leg-raises-finish.webp",
+          "px": 480,
+          "sha256": "5663c62c7c6004d5c37be0a6b0fc6a6898f42510e705d580cc05a418547a5ab2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/front-leg-raises-thumb.webp",
+          "px": 160,
+          "sha256": "b260e0f30e126bda75684fe709e81ebecda35ff5a26aefb818d8694b50aa299b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm against wall",
+      "variant": "one-arm-against-wall",
+      "base": "exports/library/agent3-flexstance/one-arm-against-wall",
+      "view": {
+        "yaw": 207,
+        "elevation": 11
+      },
+      "framing": [
+        -114.12266275951058,
+        -893.4694016757045,
+        2048.4346962536083
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/one-arm-against-wall-start.webp",
+          "px": 480,
+          "sha256": "2386287114c5be0cf26500b98cd750e23af2a3770827eb67ee13732cca1c64aa",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/one-arm-against-wall-finish.webp",
+          "px": 480,
+          "sha256": "94c23e9741eeca2d209a4e3cda8d459579dfb37df6545dd383dd14ac07da6ddf",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/one-arm-against-wall-thumb.webp",
+          "px": 160,
+          "sha256": "a4ba529cabc856b75e69663b3884d4bad527f8f1545c88e5c74cd0e824695fc6",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single leg calf raise",
+      "variant": "single-leg-calf-raise",
+      "base": "exports/library/agent3-flexstance/single-leg-calf-raise",
+      "view": {
+        "yaw": 119,
+        "elevation": 10
+      },
+      "framing": [
+        266.0107309421975,
+        -947.2462952168717,
+        2186.9260629948267
+      ],
+      "maxBend": 30.000000000000004,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/single-leg-calf-raise-start.webp",
+          "px": 480,
+          "sha256": "8df4ca4293fa3ed44153b0a81673dc9469fddf1c4a3173f5f70006dd5d2da3bb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/single-leg-calf-raise-finish.webp",
+          "px": 480,
+          "sha256": "a8eff01e6b3a46931cd02ed08b04a03adc930a7c325f182238d4a6da9615ba6c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/single-leg-calf-raise-thumb.webp",
+          "px": 160,
+          "sha256": "7d5acb2f1d2fa156b8e95c09035fab0c7dfbb0bb72297a7af2b5fb318ed430c2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing elevated quad stretch",
+      "variant": "standing-elevated-quad-stretch",
+      "base": "exports/library/agent3-flexstance/standing-elevated-quad-stretch",
+      "view": {
+        "yaw": 119,
+        "elevation": 9
+      },
+      "framing": [
+        -391.5611168518042,
+        -848.7102525928817,
+        2001.5646036887035
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/standing-elevated-quad-stretch-start.webp",
+          "px": 480,
+          "sha256": "b865d3163ac1ca1a312eefcd232102b962a49042b66a2463bbc0dff9b09b4679",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/standing-elevated-quad-stretch-finish.webp",
+          "px": 480,
+          "sha256": "ab8f3f841d8645b141624fca5166416065b1bef80e777df6b85985b77bcb99fb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/standing-elevated-quad-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "486e9fd3b020facf22b78d1067e81674902ed9e159f83ba5cd979cb01dbe127e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing gastrocnemius calf stretch",
+      "variant": "standing-gastrocnemius-calf-stretch",
+      "base": "exports/library/agent3-flexstance/standing-gastrocnemius-calf-stretch",
+      "view": {
+        "yaw": 116,
+        "elevation": 10
+      },
+      "framing": [
+        329.141005252182,
+        -652.6087694574805,
+        1635.9187480996864
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/standing-gastrocnemius-calf-stretch-start.webp",
+          "px": 480,
+          "sha256": "6de1d967475fc65233d4e1b6c09fa5a345b5ecca3cc7b99b69c2255b17413776",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/standing-gastrocnemius-calf-stretch-finish.webp",
+          "px": 480,
+          "sha256": "71304dcde3e25553427f82f4fdb60fbf37f0bf873cfdeee46e8762abaaa430b9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/standing-gastrocnemius-calf-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "51cdde92a8b478a0c685d66b3939ff7118da4e59b45e6108460d7315e3fdfa84",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing hip circles",
+      "variant": "standing-hip-circles",
+      "base": "exports/library/agent3-flexstance/standing-hip-circles",
+      "view": {
+        "yaw": 145,
+        "elevation": 12
+      },
+      "framing": [
+        149.2145541314507,
+        -848.1974935258311,
+        1983.0241733240914
+      ],
+      "maxBend": 0.19491602616206746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/standing-hip-circles-start.webp",
+          "px": 480,
+          "sha256": "7c57ba41b7f96612715555bb277527e8b8e5ad6f216f1a301a4e52875c8b8da4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/standing-hip-circles-finish.webp",
+          "px": 480,
+          "sha256": "e9511ada50bb1720cb0d9441cd1fd8aadccf56796e939c0090b6424f634d0afc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/standing-hip-circles-thumb.webp",
+          "px": 160,
+          "sha256": "1d260331eaaaa475061b0e88c84e3278e62d138f1ab54916eb8812c9e403f046",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing hip flexors",
+      "variant": "standing-hip-flexors",
+      "base": "exports/library/agent3-flexstance/standing-hip-flexors",
+      "view": {
+        "yaw": 113,
+        "elevation": 8
+      },
+      "framing": [
+        70.29825372121928,
+        -843.2117133763379,
+        1889.4421400686465
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/standing-hip-flexors-start.webp",
+          "px": 480,
+          "sha256": "a650fc989c0ccb6d55ad510bb3c81a9e2662ea743595593af27214450a125c0d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/standing-hip-flexors-finish.webp",
+          "px": 480,
+          "sha256": "b1c410bda38069ec4258a130820559e7e879f8f8eec38520214d40dce09cfc4e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/standing-hip-flexors-thumb.webp",
+          "px": 160,
+          "sha256": "a959f7c59ad5545e5d2d88fc32ac6e9c7713280229724d444c3b26b6adeae557",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing soleus and achilles stretch",
+      "variant": "standing-soleus-and-achilles-stretch",
+      "base": "exports/library/agent3-flexstance/standing-soleus-and-achilles-stretch",
+      "view": {
+        "yaw": 111,
+        "elevation": 7
+      },
+      "framing": [
+        63.255175601499445,
+        -864.6060054781314,
+        1911.1799903716822
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/standing-soleus-and-achilles-stretch-start.webp",
+          "px": 480,
+          "sha256": "cf02cb8b33b85bb3c9b9bae9f9a5d6730dea3c55940ad747ae8987036781080e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/standing-soleus-and-achilles-stretch-finish.webp",
+          "px": 480,
+          "sha256": "688a5e5190d0eb36966cbc8105a3a47588b959da82bbf4750a3628aba4bb18b9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/standing-soleus-and-achilles-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "eab4adc91f235699e634ae147ffaa19983e11da48719fdfe311b61d0596cad40",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "tibialis raise",
+      "variant": "tibialis-raise",
+      "base": "exports/library/agent3-flexstance/tibialis-raise",
+      "view": {
+        "yaw": 124,
+        "elevation": 11
+      },
+      "framing": [
+        -186.56229340352067,
+        -858.0189843775423,
+        1960.58224455812
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexstance/tibialis-raise-start.webp",
+          "px": 480,
+          "sha256": "d4c593595c514fec43284f4e22dfbc4c954da8ffc681795b5fad27e49dc47d46",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/tibialis-raise-finish.webp",
+          "px": 480,
+          "sha256": "6b30b6d5180e019915ad962dda3438e35eaf2e2d1d7cbf1ee94978240c2b4c51",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexstance/tibialis-raise-thumb.webp",
+          "px": 160,
+          "sha256": "34b1cef76c1d31bbf31a6520cdee11c8ca2227d5953f4a9319efb16692b89540",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

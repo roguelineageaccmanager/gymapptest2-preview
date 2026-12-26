@@ -1,0 +1,366 @@
+{
+  "family": "agent3-coreabs",
+  "records": [
+    {
+      "id": "crunches",
+      "variant": "crunches",
+      "base": "exports/library/agent3-coreabs/crunches",
+      "view": {
+        "yaw": 139,
+        "elevation": 31
+      },
+      "framing": [
+        -60.35743066712661,
+        -189.52701084221067,
+        1848.9681471868762
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coreabs/crunches-start.webp",
+          "px": 480,
+          "sha256": "826400d00e2af046e1b6830c6b1f81576f5e6f608f4d386adbff0b5f9f18fcc4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/crunches-finish.webp",
+          "px": 480,
+          "sha256": "a3adf8cac983634d6b3255b63da34ed51764b466a7c945e0e9602cf4d802b2df",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/crunches-thumb.webp",
+          "px": 160,
+          "sha256": "2febe1d8d8d6c2e23fd152c65b728cfffcf9cfe740dcb1ca6b91914b58c51dda",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "crunch hands overhead",
+      "variant": "crunch-hands-overhead",
+      "base": "exports/library/agent3-coreabs/crunch-hands-overhead",
+      "view": {
+        "yaw": 116,
+        "elevation": 28
+      },
+      "framing": [
+        -226.49609966739013,
+        -184.13431400949938,
+        2347.208245618247
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coreabs/crunch-hands-overhead-start.webp",
+          "px": 480,
+          "sha256": "2f8cf59b4e1d1d18a66ef89997525a95e981da34e3af1e83ac138ad0d219c57f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/crunch-hands-overhead-finish.webp",
+          "px": 480,
+          "sha256": "09f4ffaf6a8539283d92f5b4986c4edd85cfa6f636e7594268f6d32588223d1d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/crunch-hands-overhead-thumb.webp",
+          "px": 160,
+          "sha256": "41525b023e26718600f1d5ab0ca4453b91822977092da26fb0af59f08553762f",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "crunch legs on exercise ball",
+      "variant": "crunch-legs-on-exercise-ball",
+      "base": "exports/library/agent3-coreabs/crunch-legs-on-exercise-ball",
+      "view": {
+        "yaw": -67,
+        "elevation": 22
+      },
+      "framing": [
+        191.58530250406608,
+        -264.5467953445583,
+        1820.3551777135078
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coreabs/crunch-legs-on-exercise-ball-start.webp",
+          "px": 480,
+          "sha256": "955a45f816a08158e57975e79e6c14287ce396cbc6cd0934afaea607f37a32d4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/crunch-legs-on-exercise-ball-finish.webp",
+          "px": 480,
+          "sha256": "b9f54e65cfaedd0ae1fdeb6c558cd847822a2a2c84240cfde5680e7f393e9b07",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/crunch-legs-on-exercise-ball-thumb.webp",
+          "px": 160,
+          "sha256": "07416541d1e091686f1a946a93dd0493f2c9ed5473b33e64e6bdf34590581263",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "cross body crunch",
+      "variant": "cross-body-crunch",
+      "base": "exports/library/agent3-coreabs/cross-body-crunch",
+      "view": {
+        "yaw": 69,
+        "elevation": 23
+      },
+      "framing": [
+        -85.88939923774257,
+        -222.9817739625774,
+        2041.2950384035453
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coreabs/cross-body-crunch-start.webp",
+          "px": 480,
+          "sha256": "b2da5aee207191cc0e2c85ad329d52e61c4c74d113a2c348b5cefd93311436b8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/cross-body-crunch-finish.webp",
+          "px": 480,
+          "sha256": "76c274eb7dd9b9615e24212fa90baec9600158bb7d21109f0552e088b9324158",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/cross-body-crunch-thumb.webp",
+          "px": 160,
+          "sha256": "179872316b380ff07d5943ac6ff3269d7645f1766bfc7efecdf611d7812e9ca2",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "elbow to knee",
+      "variant": "elbow-to-knee",
+      "base": "exports/library/agent3-coreabs/elbow-to-knee",
+      "view": {
+        "yaw": -71,
+        "elevation": 29
+      },
+      "framing": [
+        86.98770895513712,
+        -209.67490939412107,
+        2038.66223576533
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coreabs/elbow-to-knee-start.webp",
+          "px": 480,
+          "sha256": "fa8b3f7c3ffd178091cde83facc01b5a6187b211f7a138681196831be9182b24",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/elbow-to-knee-finish.webp",
+          "px": 480,
+          "sha256": "8bd5fa63689ed56e30e0d06840b7d613999bcdaf965598915f8922a05df55faa",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/elbow-to-knee-thumb.webp",
+          "px": 160,
+          "sha256": "28340412d3269cb262a266c369338ac18b57b037defaf0cde76bc16d6683fd6b",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "frog sit ups",
+      "variant": "frog-sit-ups",
+      "base": "exports/library/agent3-coreabs/frog-sit-ups",
+      "view": {
+        "yaw": 141,
+        "elevation": 33
+      },
+      "framing": [
+        -57.897475976584985,
+        -133.88404282991075,
+        1990.2459250618194
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coreabs/frog-sit-ups-start.webp",
+          "px": 480,
+          "sha256": "95efb0feae54f8880ffde1ebc8bd2c8cd554dc43aa587acd91e1782b48d1ab59",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/frog-sit-ups-finish.webp",
+          "px": 480,
+          "sha256": "57c5c998d3b079de1724f919155b4f69f5d730d97d5b00eb65560c16fe9a81bf",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/frog-sit-ups-thumb.webp",
+          "px": 160,
+          "sha256": "13632235dee654fddd9eb62b5ca0bc32a4f6c972eda18e9f9e126a47f441225c",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "janda sit up",
+      "variant": "janda-sit-up",
+      "base": "exports/library/agent3-coreabs/janda-sit-up",
+      "view": {
+        "yaw": -109,
+        "elevation": 17
+      },
+      "framing": [
+        20.801408663185043,
+        -366.3550550475592,
+        2181.2452384777066
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coreabs/janda-sit-up-start.webp",
+          "px": 480,
+          "sha256": "73f111c3b5b0ccfefbc76dd465574a9cd630f21cb3170116f8f4b07b2b32b506",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/janda-sit-up-finish.webp",
+          "px": 480,
+          "sha256": "ba3ac2063441ac8e9bfcd6205a476aa49e42a174adddb4cebebcc681366570b1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/janda-sit-up-thumb.webp",
+          "px": 160,
+          "sha256": "b14ca158e684819e62d33669cde73f8342e4c211065317af72487a6ecb34eddd",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "3/4 sit up",
+      "variant": "3-4-sit-up",
+      "base": "exports/library/agent3-coreabs/3-4-sit-up",
+      "view": {
+        "yaw": 66,
+        "elevation": 20
+      },
+      "framing": [
+        -84.04618210311929,
+        -334.5536418472565,
+        2042.2519200691158
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coreabs/3-4-sit-up-start.webp",
+          "px": 480,
+          "sha256": "877b37a8c04ba1602a3d5a655417331546e37c0d1beeac184c944239c3a3be04",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/3-4-sit-up-finish.webp",
+          "px": 480,
+          "sha256": "18120b97a0640fcd3628121f727742c8e42e64a909b21f283949e415236c70e9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/3-4-sit-up-thumb.webp",
+          "px": 160,
+          "sha256": "3b56256179d4737a113b6760c55ba101de420cfeaf6ced6da7c29a8287308a42",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "sit up",
+      "variant": "sit-up",
+      "base": "exports/library/agent3-coreabs/sit-up",
+      "view": {
+        "yaw": 127,
+        "elevation": 26
+      },
+      "framing": [
+        -73.47446692435096,
+        -287.3001589738471,
+        1985.5102874338204
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coreabs/sit-up-start.webp",
+          "px": 480,
+          "sha256": "d96b6dabc06a3429ebe2e2cfcd191236fce2b84b45ec65c4bbffb7a061b4b5b0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/sit-up-finish.webp",
+          "px": 480,
+          "sha256": "6d8a0d769112701a21301f4fb5028e8487ce7f952ede19a643ef77b55eb9d217",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/sit-up-thumb.webp",
+          "px": 160,
+          "sha256": "4eda781cb42edf40dbe2ce60fa2589eb66e2da524a175cf9579a92547991c44e",
+          "border": 3
+        }
+      ],
+      "still": false
+    },
+    {
+      "id": "weighted crunch",
+      "variant": "weighted-crunch",
+      "base": "exports/library/agent3-coreabs/weighted-crunch",
+      "view": {
+        "yaw": 118,
+        "elevation": 20
+      },
+      "framing": [
+        -81.23117854302126,
+        -238.52961900153792,
+        2035.9130307848445
+      ],
+      "maxBend": 20.089965380294082,
+      "files": [
+        {
+          "asset": "exports/library/agent3-coreabs/weighted-crunch-start.webp",
+          "px": 480,
+          "sha256": "75094627eecc357eecaad6025d073b71b598ff2ea7385979974df37d2e9eb7b3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/weighted-crunch-finish.webp",
+          "px": 480,
+          "sha256": "4a1ad5284fd4f503395c2ad7d9279de45c7df445d6a6ef82ef17512e09915c39",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-coreabs/weighted-crunch-thumb.webp",
+          "px": 160,
+          "sha256": "0045bab28d8f77bc056b8884396a60ecf9e1efa276f73297661ce0ce9f11a13e",
+          "border": 3
+        }
+      ],
+      "still": false
+    }
+  ],
+  "errors": []
+}

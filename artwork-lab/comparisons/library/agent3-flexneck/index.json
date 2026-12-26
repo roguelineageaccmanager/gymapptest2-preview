@@ -1,0 +1,251 @@
+{
+  "family": "agent3-flexneck",
+  "records": [
+    {
+      "id": "isometric neck exercise front and back",
+      "variant": "isometric-neck-exercise-front-and-back",
+      "base": "exports/library/agent3-flexneck/isometric-neck-exercise-front-and-back",
+      "view": {
+        "yaw": 119,
+        "elevation": 12
+      },
+      "framing": [
+        9.086379355398833,
+        -860.2627441142911,
+        1990.959974335385
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexneck/isometric-neck-exercise-front-and-back-start.webp",
+          "px": 480,
+          "sha256": "d886911da920af7e788547ece9924e92a9f6e96b3dc67678f891686a353feccc",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/isometric-neck-exercise-front-and-back-finish.webp",
+          "px": 480,
+          "sha256": "f259b3d42325f09518d557533bc4aa69d9909714863127debe501001dc6dba4e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/isometric-neck-exercise-front-and-back-thumb.webp",
+          "px": 160,
+          "sha256": "d4227169a2fbac39131d0f64d5e3b53d0a72c8d17633b110b55d4ebaddff62e1",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "isometric neck exercise sides",
+      "variant": "isometric-neck-exercise-sides",
+      "base": "exports/library/agent3-flexneck/isometric-neck-exercise-sides",
+      "view": {
+        "yaw": 149,
+        "elevation": 10
+      },
+      "framing": [
+        28.14737942158962,
+        -869.9575992119399,
+        1990.4434500392506
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexneck/isometric-neck-exercise-sides-start.webp",
+          "px": 480,
+          "sha256": "24e945ebb18e42fc7e6c30c295712edee7f9faaad903c8bace6f8dab757f7996",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/isometric-neck-exercise-sides-finish.webp",
+          "px": 480,
+          "sha256": "94e79030b445fc5930f2e0599894984ce9c7462458ea77f1e043d9cac7327b38",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/isometric-neck-exercise-sides-thumb.webp",
+          "px": 160,
+          "sha256": "6ccf0bbca821f446982467734a3715af5fb8c9a84acd8c7b6e5bf517faeebc08",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "shoulder stretch",
+      "variant": "shoulder-stretch",
+      "base": "exports/library/agent3-flexneck/shoulder-stretch",
+      "view": {
+        "yaw": 171,
+        "elevation": 15
+      },
+      "framing": [
+        -86.44063246292333,
+        -845.6305304673997,
+        1963.5085374378316
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexneck/shoulder-stretch-start.webp",
+          "px": 480,
+          "sha256": "c63d43d6b9d5a034794a18e0e0264d7a3774c21bb04c6b24d377c1bfbe8fbb84",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/shoulder-stretch-finish.webp",
+          "px": 480,
+          "sha256": "98b01fc94cf09c8c9eacafd194ce1b8e6ac03639a503b03ce9c37f668b1dea9f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/shoulder-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "af1a4c61ad6563421b4953d987a0ad56fd9fb9c9fa820e392b41d038dee4c976",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "side neck stretch",
+      "variant": "side-neck-stretch",
+      "base": "exports/library/agent3-flexneck/side-neck-stretch",
+      "view": {
+        "yaw": 164,
+        "elevation": 9
+      },
+      "framing": [
+        -47.80933725949612,
+        -882.121189889153,
+        1997.4965721815138
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexneck/side-neck-stretch-start.webp",
+          "px": 480,
+          "sha256": "3be06eaa96134dccd04d6df772a8db720393200f524489aadabafb899674880a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/side-neck-stretch-finish.webp",
+          "px": 480,
+          "sha256": "982197d600fb2ee69d323df9be1d2ce9bef60fc54aaf793f0fba71cf21643ac4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/side-neck-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "70f044ec33d36572a3f5fb5c660f32887ca4d5133a6d2607134f30ccb1f1b21b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "side wrist pull",
+      "variant": "side-wrist-pull",
+      "base": "exports/library/agent3-flexneck/side-wrist-pull",
+      "view": {
+        "yaw": 165,
+        "elevation": 11
+      },
+      "framing": [
+        -47.444734748465464,
+        -866.9987222155064,
+        1982.1028069849583
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexneck/side-wrist-pull-start.webp",
+          "px": 480,
+          "sha256": "04a030ef77c71b4e2460c7e34bcd6dc65824cf416c3a6a6e6f5e525de7d70742",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/side-wrist-pull-finish.webp",
+          "px": 480,
+          "sha256": "fe154678b101f76d08e9bc01cdd02958445cec2b85155b24e228f3edd9e49d94",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/side-wrist-pull-thumb.webp",
+          "px": 160,
+          "sha256": "6629e9441bea565a133de7eec0b96099c0209b3a90bad9d5c2aa3fb7c821080f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "tricep side stretch",
+      "variant": "tricep-side-stretch",
+      "base": "exports/library/agent3-flexneck/tricep-side-stretch",
+      "view": {
+        "yaw": 149,
+        "elevation": 15
+      },
+      "framing": [
+        166.0022015521189,
+        -877.7189417305252,
+        2058.089625465899
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexneck/tricep-side-stretch-start.webp",
+          "px": 480,
+          "sha256": "9f148c4abbfcbb059013c3aab570b2b94b7adc5f15d4b5e32442814aa54cc0fd",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/tricep-side-stretch-finish.webp",
+          "px": 480,
+          "sha256": "fba3511d7d3a1b3a01dd4256a2171b5ad1b686825931152cf977d6ea14044d1e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/tricep-side-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "a511d1cb0955f0bc4efc1af5bc2ef9d9f136f5d5d4a3d3183c3edca0e02588ce",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "triceps stretch",
+      "variant": "triceps-stretch",
+      "base": "exports/library/agent3-flexneck/triceps-stretch",
+      "view": {
+        "yaw": 23,
+        "elevation": 11
+      },
+      "framing": [
+        53.32659613431136,
+        -905.0836319922369,
+        2016.328635168826
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexneck/triceps-stretch-start.webp",
+          "px": 480,
+          "sha256": "d1871e6bbd2cc1f2ce9e6d6f27473501760ecc1058a46fb16574b11e3a9070e5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/triceps-stretch-finish.webp",
+          "px": 480,
+          "sha256": "9d30f53ad6b0c0fc4eb5de95436095987bfbaf5f4df22a85191a3292dbbd0fa6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexneck/triceps-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "cd4b10a9b68e50df903403b2519609a08dd6270e44d13429436ecce4f5e2d9b7",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

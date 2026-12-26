@@ -1,0 +1,356 @@
+{
+  "family": "agent3-supine",
+  "records": [
+    {
+      "id": "single leg glute bridge",
+      "variant": "single-leg-glute-bridge",
+      "base": "exports/library/agent3-supine/single-leg-glute-bridge",
+      "view": {
+        "yaw": -111,
+        "elevation": 18
+      },
+      "framing": [
+        135.36916184209417,
+        -311.06158094720956,
+        1965.087559344155
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-supine/single-leg-glute-bridge-start.webp",
+          "px": 480,
+          "sha256": "0b63c62a52d45cbfa5ced24b142c5345fb74514dd5778819162000a767a43a80",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/single-leg-glute-bridge-finish.webp",
+          "px": 480,
+          "sha256": "28556dbf775240984cbed7be4fd12fdf2d8254f35aa93066ac011f004f645e37",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/single-leg-glute-bridge-thumb.webp",
+          "px": 160,
+          "sha256": "20eee5c2199cc6c9e8ae59ad8a71b09afbf182583ee8bdcf7a1e5f968110edc7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "pelvic tilt into bridge",
+      "variant": "pelvic-tilt-into-bridge",
+      "base": "exports/library/agent3-supine/pelvic-tilt-into-bridge",
+      "view": {
+        "yaw": 67,
+        "elevation": 19
+      },
+      "framing": [
+        -133.47320375060383,
+        -187.36816909193408,
+        1966.1163593403471
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-supine/pelvic-tilt-into-bridge-start.webp",
+          "px": 480,
+          "sha256": "b2ae2feba907caf97736c1487fd98387812597fdafe68d628ebd9b141660369a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/pelvic-tilt-into-bridge-finish.webp",
+          "px": 480,
+          "sha256": "e335b1d322732c22ab7037a3d28cc2c3346aa4a5a1323641966c95fd9aee2b31",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/pelvic-tilt-into-bridge-thumb.webp",
+          "px": 160,
+          "sha256": "3c8aa53df6fa4785cdd0cc796bc28048179e5cec0950da31934bff66eb4e3c7e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hip lift with band",
+      "variant": "hip-lift-with-band",
+      "base": "exports/library/agent3-supine/hip-lift-with-band",
+      "view": {
+        "yaw": 54,
+        "elevation": 32
+      },
+      "framing": [
+        -117.3074641843674,
+        -96.34762320935269,
+        1919.5233757407675
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-supine/hip-lift-with-band-start.webp",
+          "px": 480,
+          "sha256": "77de3be5f15ec76743e4f176d8589ef72514af799011a87f573da6488dae9d57",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/hip-lift-with-band-finish.webp",
+          "px": 480,
+          "sha256": "6849fe544982480d65793b7db312c66ac4f5fa524ea705f78f94b12ebd84e35d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/hip-lift-with-band-thumb.webp",
+          "px": 160,
+          "sha256": "9505079af121c96cc30fc9f392e8fafb18f6b420bb2f0f6c18ffd93bbea91831",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "90/90 hamstring",
+      "variant": "90-90-hamstring",
+      "base": "exports/library/agent3-supine/90-90-hamstring",
+      "view": {
+        "yaw": 69,
+        "elevation": 14
+      },
+      "framing": [
+        51.346923457346065,
+        -437.3803784448189,
+        2367.3239735153743
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-supine/90-90-hamstring-start.webp",
+          "px": 480,
+          "sha256": "d64f8a1afaba6d4d7f37015ed68d4722dcd7be2d0577110397418f7d9bab7116",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/90-90-hamstring-finish.webp",
+          "px": 480,
+          "sha256": "5ed2c954a98a7a714dabce9155eca901165159b63b711c46e46e23f5316a111f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/90-90-hamstring-thumb.webp",
+          "px": 160,
+          "sha256": "40ad1b2518d6274b2008a7387495cd7b925353b391ece325a898d55d51154e9f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "scissor kick",
+      "variant": "scissor-kick",
+      "base": "exports/library/agent3-supine/scissor-kick",
+      "view": {
+        "yaw": 112,
+        "elevation": 14
+      },
+      "framing": [
+        50.99511200117331,
+        -347.62616811234886,
+        2364.960774365237
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-supine/scissor-kick-start.webp",
+          "px": 480,
+          "sha256": "b534efbfe8a4b2cbbf2410a67fd6ca90ab3aadc39d5aa85e47e7f771033b0e06",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/scissor-kick-finish.webp",
+          "px": 480,
+          "sha256": "c1ec92611e33e810bc5502976a1c412f0f983683b65a5b1e6d975c3b4f8e97b3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/scissor-kick-thumb.webp",
+          "px": 160,
+          "sha256": "de038789f9ae67b0ac7eb60e813c49ab20fd6f863d156c4c23f4feb62b94bc81",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bent knee hip raise",
+      "variant": "bent-knee-hip-raise",
+      "base": "exports/library/agent3-supine/bent-knee-hip-raise",
+      "view": {
+        "yaw": 69,
+        "elevation": 13
+      },
+      "framing": [
+        51.346923457346065,
+        -482.6732716720229,
+        2367.3239735153743
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-supine/bent-knee-hip-raise-start.webp",
+          "px": 480,
+          "sha256": "223c780bb31f9700b577c2db02c41558bdd73f51a47acaacbe59cfa608cba031",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/bent-knee-hip-raise-finish.webp",
+          "px": 480,
+          "sha256": "1566ffc8dbc108cc0ecb629ed7730bdbec10763d9b02179400744e6e6bc49dfe",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/bent-knee-hip-raise-thumb.webp",
+          "px": 160,
+          "sha256": "a98c28cdc102e32564e76d8e4d87ba6d4ab3dd776810ec71c25ace6423e17548",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse crunch",
+      "variant": "reverse-crunch",
+      "base": "exports/library/agent3-supine/reverse-crunch",
+      "view": {
+        "yaw": 113,
+        "elevation": 16
+      },
+      "framing": [
+        50.62776693988417,
+        -416.1398668233417,
+        2361.8771852533378
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-supine/reverse-crunch-start.webp",
+          "px": 480,
+          "sha256": "7cce2dd2da7522caed3876555e48a3702177c5bb9f200b7a974e9635bf687408",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/reverse-crunch-finish.webp",
+          "px": 480,
+          "sha256": "d6e89d02bbb6f5c0b27a66af0e07290b36605cb30fff846bea3a801992dcdf0f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/reverse-crunch-thumb.webp",
+          "px": 160,
+          "sha256": "b4329f95cfbcf1e248d66c424c49827500326d8797cfda6e60a00bf09c0509ca",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bottoms up",
+      "variant": "bottoms-up",
+      "base": "exports/library/agent3-supine/bottoms-up",
+      "view": {
+        "yaw": -122,
+        "elevation": 21
+      },
+      "framing": [
+        -46.64264528860343,
+        -514.0225094334859,
+        2306.497006294244
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-supine/bottoms-up-start.webp",
+          "px": 480,
+          "sha256": "311e6410c4e3d270b99951fdebdce2f26872e6078de05daefd6b9ebb633ce9bb",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/bottoms-up-finish.webp",
+          "px": 480,
+          "sha256": "d4b338d17e5519ed6de81e4db92b2b4f787fc1a6ebdd660cc3cccbdaa90d2f27",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/bottoms-up-thumb.webp",
+          "px": 160,
+          "sha256": "d40e3405fa27f543177d0c9be0edd79cacccc7bfa063559f9cc053c48fbb8bdd",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dead bug",
+      "variant": "dead-bug",
+      "base": "exports/library/agent3-supine/dead-bug",
+      "view": {
+        "yaw": 111,
+        "elevation": 19
+      },
+      "framing": [
+        51.346923457346065,
+        -323.09097875731,
+        2367.3239735153743
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent3-supine/dead-bug-start.webp",
+          "px": 480,
+          "sha256": "05a2f1ef47d415f6ddbd9be1f0607d54e761965791e9cf3cb2576d92ae617ef3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/dead-bug-finish.webp",
+          "px": 480,
+          "sha256": "d95e8d4d710dd99fb928fbf63691d0fc5f1fe337f8aac5655028f58f5a356905",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/dead-bug-thumb.webp",
+          "px": 160,
+          "sha256": "b0a3a2ff2c2fadd813404e4a028ec29675d150357a54d91a093aa6eca82f38e1",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "ball leg curl",
+      "variant": "ball-leg-curl",
+      "base": "exports/library/agent3-supine/ball-leg-curl",
+      "view": {
+        "yaw": 110,
+        "elevation": 14
+      },
+      "framing": [
+        35.151376563937106,
+        -358.2473703462277,
+        2340.750928490323
+      ],
+      "maxBend": 2.5759356463001746,
+      "files": [
+        {
+          "asset": "exports/library/agent3-supine/ball-leg-curl-start.webp",
+          "px": 480,
+          "sha256": "540e96bc588bf8817223235789fce19cc3e2687bb90239bdb9c0d463c2a5fc6f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/ball-leg-curl-finish.webp",
+          "px": 480,
+          "sha256": "1d7ea8c9f9fe0f166e342f8345af48c000220a0707f91de22b8c970c817399c1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-supine/ball-leg-curl-thumb.webp",
+          "px": 160,
+          "sha256": "b534066c73a7b0c761ae3f1e771a47306d58e82713b4bd0b3d0e075caaa8ed11",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

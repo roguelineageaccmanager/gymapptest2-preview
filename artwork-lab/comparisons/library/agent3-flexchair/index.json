@@ -1,0 +1,251 @@
+{
+  "family": "agent3-flexchair",
+  "records": [
+    {
+      "id": "chair leg extended stretch",
+      "variant": "chair-leg-extended-stretch",
+      "base": "exports/library/agent3-flexchair/chair-leg-extended-stretch",
+      "view": {
+        "yaw": 209,
+        "elevation": 18
+      },
+      "framing": [
+        -314.7104520663073,
+        -574.2243380487365,
+        1676.4978847770653
+      ],
+      "maxBend": 15.803688175273791,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexchair/chair-leg-extended-stretch-start.webp",
+          "px": 480,
+          "sha256": "e2d1d9af6cf1b977304941fcec09321e0b4f5365cb3d07ff09820b3dcaf52a68",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/chair-leg-extended-stretch-finish.webp",
+          "px": 480,
+          "sha256": "c6942e126417747365d0ba3d7e3b39267971a51319288015e63caa9139a35cc3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/chair-leg-extended-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "e8b9a9d787065a9aab20ff5f14e479551b08d9eaa2d14a019ff74b70fe8dea66",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "chair lower back stretch",
+      "variant": "chair-lower-back-stretch",
+      "base": "exports/library/agent3-flexchair/chair-lower-back-stretch",
+      "view": {
+        "yaw": 151,
+        "elevation": 13
+      },
+      "framing": [
+        32.88579139414671,
+        -768.482519006416,
+        1980.6818918247702
+      ],
+      "maxBend": 25.000000000000004,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexchair/chair-lower-back-stretch-start.webp",
+          "px": 480,
+          "sha256": "26d7180d4de91d8237b96e33dd1e46289dd352fe46bdefc5d4b292445f64818d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/chair-lower-back-stretch-finish.webp",
+          "px": 480,
+          "sha256": "2025aeb9c8ffadee32157414fb7a59ccb7b32f36806dfdcdd94c72cfdb71670f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/chair-lower-back-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "0ec77372171b22787445cc7bd02252c3f32220c0997b7daf003762f0dbe4bd1a",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "chair upper body stretch",
+      "variant": "chair-upper-body-stretch",
+      "base": "exports/library/agent3-flexchair/chair-upper-body-stretch",
+      "view": {
+        "yaw": 111,
+        "elevation": 12
+      },
+      "framing": [
+        215.5399458729973,
+        -645.0830213028966,
+        1597.8504789036524
+      ],
+      "maxBend": 16.418838306022796,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexchair/chair-upper-body-stretch-start.webp",
+          "px": 480,
+          "sha256": "e482c2eefb3cb2d847c2d04dc29bdb39bba3b6d73f92f0dceff3e8412f0289b7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/chair-upper-body-stretch-finish.webp",
+          "px": 480,
+          "sha256": "6dd9f57dc2da6ebb7136c6478f09951594f114e258d0e88b1a8341e1f86171f6",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/chair-upper-body-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "df54e783e0c8e306aac23e306008d933e41df493f1a16d6c8390f0884a435c21",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "spinal stretch",
+      "variant": "spinal-stretch",
+      "base": "exports/library/agent3-flexchair/spinal-stretch",
+      "view": {
+        "yaw": 133,
+        "elevation": 18
+      },
+      "framing": [
+        232.81399971317452,
+        -559.9377438400821,
+        1623.2199733461093
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexchair/spinal-stretch-start.webp",
+          "px": 480,
+          "sha256": "794dca67d42c955d7e8190c3cdeb512610fce23b07d436fc543f5ffe2ef31b80",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/spinal-stretch-finish.webp",
+          "px": 480,
+          "sha256": "a2fcddf0209390d4b631a346c4d95e1c41b5c6f590a4993282a792d719a9d8c8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/spinal-stretch-thumb.webp",
+          "px": 160,
+          "sha256": "c82f22b2731d71cf3ad745dd31517f839f0c05f4b0a613a27f37cba94ec63580",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "overhead triceps extension",
+      "variant": "overhead-triceps-extension",
+      "base": "exports/library/agent3-flexchair/overhead-triceps-extension",
+      "view": {
+        "yaw": 118,
+        "elevation": 8
+      },
+      "framing": [
+        -16.839570065722768,
+        -1071.974987753638,
+        2409.5142190732763
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexchair/overhead-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "9a051944fea4f8e5f658b84e814a3e4f6fe6b04a908d26d7f3173da9ae1e8f29",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/overhead-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "9df3442c8a761c0c4a61c873e0337172b396c481074f4319daa911f73509f98d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/overhead-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "10dddda3d6ea6a345e7590624e2afd95f45ca10c71835af23f5899ead6fedf44",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing towel triceps extension",
+      "variant": "standing-towel-triceps-extension",
+      "base": "exports/library/agent3-flexchair/standing-towel-triceps-extension",
+      "view": {
+        "yaw": 112,
+        "elevation": 11
+      },
+      "framing": [
+        -685.5132316327177,
+        -1042.4278249393194,
+        2374.712527623572
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexchair/standing-towel-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "24bad16e65941e85712a609236ba5a25e4bd70f64d27c80a12216ce0cc401ca7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/standing-towel-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "73663c48f48ea102fad0f9a0f26b1c19747298af4179a3cf77d32b35f40c7f2a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/standing-towel-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "a23a84b7d6c2ac0fa4eea61539b8e0726c1c43579cf9ab12e288ff41d8968ceb",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "y raise",
+      "variant": "y-raise",
+      "base": "exports/library/agent3-flexchair/y-raise",
+      "view": {
+        "yaw": 49,
+        "elevation": 21
+      },
+      "framing": [
+        218.105851981284,
+        -818.8977303706533,
+        2231.5061079566754
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent3-flexchair/y-raise-start.webp",
+          "px": 480,
+          "sha256": "c88b3e8662d9c6668e9bc72fc594903a70bf01d1f430515d85cfb7314b38ad95",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/y-raise-finish.webp",
+          "px": 480,
+          "sha256": "4c7f1ca1d0536edc0e4780e212ebe609363c93e6741fb98dcc71a2351aa8734f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-flexchair/y-raise-thumb.webp",
+          "px": 160,
+          "sha256": "219ace427685010ba27c80ebfa2b6914f7b18f2416caf2e3f5f897f99567654e",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

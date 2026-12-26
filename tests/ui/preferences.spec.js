@@ -34,6 +34,29 @@ test.beforeEach(async ({page,baseURL,browserName})=>{
 });
 
 const settings = page=>page.evaluate(async()=> (await import('/js/state.js')).state.settings);
+test('gym setup keeps counted lb plates separate from the kg list at another location',async({page})=>{
+  await page.setViewportSize({width:320,height:740});
+  await page.evaluate(async () => {
+    const {state,saveSettings}=await import('/js/state.js');
+    Object.assign(state.settings,{locationId:'injoy-nord',gymPlates:[10],
+      loadEquipment:{'injoy-nord':{unit:'lb',plates:[5],counts:{5:4}}},
+      plateInventories:{'fitinn-liebenau':[15]}});
+    saveSettings();
+  });
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.locator('[data-pref=gym]').click();
+  const dialog=page.getByRole('dialog');
+  await dialog.getByText('Available plates (lb)',{exact:true}).click();
+  await expect(dialog.locator('.saved-plates li')).toHaveText('4 × 5 lb');
+  await expect(dialog.locator('[name=custom]')).toHaveCount(0);
+  await dialog.locator('[name=locationId]').selectOption('fitinn-liebenau');
+  await expect(dialog.getByRole('checkbox',{name:'15 kg',exact:true})).toBeChecked();
+  await dialog.locator('[type=submit]').click();
+  await expect(dialog).toHaveCount(0);
+  expect(await settings(page)).toMatchObject({gymPlates:[15],plateInventories:{'injoy-nord':[10]},
+    loadEquipment:{'injoy-nord':{unit:'lb',plates:[5],counts:{5:4}}}});
+});
+
 test('Graz, German, interruption, weight preview and switching gyms at 320px',async({page})=>{
   await page.setViewportSize({width:320,height:700});
   const open = ()=>page.locator('#page-today [data-open-settings]').click();

@@ -1,0 +1,41 @@
+{
+  "family": "agent3-goblet",
+  "records": [
+    {
+      "id": "heels elevated goblet squat",
+      "variant": "heels-elevated-goblet-squat",
+      "base": "exports/library/agent3-goblet/heels-elevated-goblet-squat",
+      "view": {
+        "yaw": 125,
+        "elevation": 10
+      },
+      "framing": [
+        28.433065530715396,
+        -880.0611216093653,
+        2047.518743215437
+      ],
+      "maxBend": 23.00000000000001,
+      "files": [
+        {
+          "asset": "exports/library/agent3-goblet/heels-elevated-goblet-squat-start.webp",
+          "px": 480,
+          "sha256": "6bf756532ad095ef6cf4ab2490bf3f9ed4a46211e950c245571800da4d63d7f1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-goblet/heels-elevated-goblet-squat-finish.webp",
+          "px": 480,
+          "sha256": "ba2d77f00304755186f2b533f2d51fcd204013b534dbcdcbabf76fbd161a7cc1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-goblet/heels-elevated-goblet-squat-thumb.webp",
+          "px": 160,
+          "sha256": "e340b064f4604994aec792b0dfcf142e816a4803545606a9d93210353c7514af",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -6,7 +6,8 @@ import { PALETTES, paletteAppearance, applyAppearance, usesGlassSurfaces } from 
 import { applyTheme } from './theme.js';
 import { openSheet, markBusy, confirmDialog } from './sheet.js';
 import { icons } from './icons.js';
-import { plateFields, readPlateFields } from './plate-picker.js';
+import { gymPlateInventory } from '../domain/load-equipment.js';
+import { plateFields, readPlateFields, savedPlateList } from './plate-picker.js';
 
 export const tr = (en,de) => state.settings.language === 'de' ? de : en;
 export function applyLanguage() {
@@ -49,8 +50,7 @@ function gymBody() {
       <p class="muted small">${tr('Select only locations included in your membership.','Wähle nur Studios, die dein Vertrag abdeckt.')}</p>
       ${locations.map(g => html`<label class="toggle"><input type="checkbox" name="pass" value="${g.id}"${pass.includes(g.id) ? raw(' checked') : ''}><span>${g.name}</span></label>`)}
     </details>
-    <details><summary>${tr('Available plates (kg)','Verfügbare Scheiben (kg)')}</summary>
-      <p class="muted small">${tr('Use a decimal point. Separate sizes with spaces.','Dezimalpunkt verwenden. Größen mit Leerzeichen trennen.')}</p>
+    <details><summary data-plate-title></summary>
       <div data-inventory></div>
     </details>`;
 }
@@ -65,10 +65,15 @@ function mountGym(sheet) {
   function show() {
     address();
     const id = select.value;
-    const plates = id === (s.locationId || '') ? s.gymPlates : s.plateInventories?.[id || 'other'];
-    replaceContent(sheet.querySelector('[data-inventory]'), plateFields(plates));
-    const customLabel = sheet.elements.custom.parentElement;
-    if (state.settings.language === 'de') customLabel.firstChild.textContent = 'Weitere Größen in kg';
+    const inventory = gymPlateInventory(s,id);
+    sheet.querySelector('[data-plate-title]').textContent = tr('Available plates','Verfügbare Scheiben') + ' (' + inventory.unit + ')';
+    replaceContent(sheet.querySelector('[data-inventory]'), inventory.fromEquipment ? html`
+      ${savedPlateList(inventory)}
+      <p class="muted small">${tr('Edit these plates in Plan → Training → Defaults → Weight units and equipment.',
+        'Scheiben unter Plan → Training → Standardwerte → Gewichtseinheiten und Geräte ändern.')}</p>` : html`
+      <p class="muted small">${tr('Use a decimal point. Separate sizes with spaces.','Dezimalpunkt verwenden. Größen mit Leerzeichen trennen.')}</p>
+      ${plateFields(inventory.plates)}`);
+    if (sheet.elements.custom && s.language === 'de') sheet.elements.custom.parentElement.firstChild.textContent = 'Weitere Größen in kg';
     sheet.dataset.edited = '';
   }
   sheet.querySelector('[data-inventory]').addEventListener('input', () => { sheet.dataset.edited = 'yes'; });

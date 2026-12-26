@@ -1,9 +1,10 @@
 // Share qualifying ranks and their calculation inputs, never full workout logs.
-import {MUSCLES,rankFromScore,movement,rankSetupKey,rankAttachment} from './ranks.js';
+import {MUSCLES,rankFromScore,movement,rankSetupKey} from './ranks.js';
+import {rankSetup} from './rank-setups.js';
 export function sharedRankSnapshot(stats){
  const snapshot = {version:1,calculated_at:new Date().toISOString(),overall:stats.overall?.score??null,exercises:stats.exercises.filter(e=>e.rank&&e.bestSet).slice(0,2000).map(e=>{
   const r=e.rank,s=e.bestSet,model=movement(e.name);
-  return {name:e.name,...(e.attachment?{attachment:e.attachment}:{}),calibration:r.calibration,muscle:e.muscle,score:r.score,reference:r.reference,mode:r.mode,unit:r.unit,multiplier:r.multiplier,
+  return {name:e.name,...(e.attachment?{attachment:e.attachment}:{}),...(e.grip?{grip:e.grip}:{}),calibration:r.calibration,muscle:e.muscle,score:r.score,reference:r.reference,mode:r.mode,unit:r.unit,multiplier:r.multiplier,
    w:s.w,r:s.r,date:s.date,paired:!!s.paired,
    max:r.max, fixedReferenceKg:r.fixedReferenceKg,
    ...(r.standardBodyLoadKg ? {standardBodyLoadKg:r.standardBodyLoadKg} : {}),
@@ -37,11 +38,18 @@ export function sharedRankStats(payload){
  const exercises=[];
  for(const e of payload.exercises.slice(0,2000)){
   if(!e||typeof e.name!=='string'||!e.name.trim()||e.name.length>80||!MUSCLES.some(m=>m.id===e.muscle)||!Number.isInteger(e.score)||!finite(e.score,0,999)||!finite(e.w,0,100000)||!Number.isSafeInteger(e.r)||e.r<1||!finite(e.reference,.01,100)||![1,2].includes(e.multiplier)||!['load','bodyweight'].includes(e.mode)||!['kg total','kg per dumbbell','kg per kettlebell','kg per side'].includes(e.unit)||!/^\d{4}-\d{2}-\d{2}$/.test(e.date||''))continue;
-  const attachment=rankAttachment(e),key=rankSetupKey(e);if(seen.has(key))continue;seen.add(key);
+  const {attachment,grip}=rankSetup(e),unilateral=e.unit==='kg per side';
+  const key=rankSetupKey({name:e.name,attachment,grip,unilateral});if(seen.has(key))continue;seen.add(key);
   const rank={...rankFromScore(e.score),calibration:e.calibration==='observed-relative'?'observed-relative':'estimated',reference:e.reference,...(finite(e.fixedReferenceKg,.01,10000) ? {fixedReferenceKg:e.fixedReferenceKg} : {}),
    ...(e.mode==='bodyweight' && finite(e.standardBodyLoadKg,.01,10000) ? {standardBodyLoadKg:e.standardBodyLoadKg} : {}),mode:e.mode,unit:e.unit,multiplier:e.multiplier,...(finite(e.max,0,1000000)?{max:e.max}:{})};
   const bestSet={w:e.w,r:e.r,date:e.date,paired:e.paired===true,...(finite(e.bodyweight,20,350)?{bodyweight:e.bodyweight}:{})};
-  const lift={name:e.name,unilateral:e.unit==='kg per side',attachment,muscle:e.muscle,rank,bestSet,active:true,sets:0,points:[],timedPoints:[]};
+  const lift={name:e.name,unilateral,attachment,grip,muscle:e.muscle,rank,bestSet,active:true,sets:0,points:[],timedPoints:[]};
+  // Restore provenance from trusted local rules only for a matching sender benchmark.
+  const local=movement(e.name,{},unilateral,lift);
+  if(rank.fixedReferenceKg && local.fixedReferenceKg===rank.fixedReferenceKg){
+    rank.source=local.source;
+    if(local.setupAdjustment)rank.setupAdjustment=local.setupAdjustment;
+  }
   const d = e.detail;
   if (d && finite(d.best,0,100000) && Number.isSafeInteger(d.rounds) && d.rounds > 0 &&
       Array.isArray(d.session) && d.session.length && d.session.length <= 2000 && Array.isArray(d.points)) {

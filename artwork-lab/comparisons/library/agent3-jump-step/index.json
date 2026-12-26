@@ -1,0 +1,438 @@
+{
+  "family": "agent3-jump-step",
+  "records": [
+    {
+      "id": "bench jump",
+      "variant": "bench-jump",
+      "base": "exports/library/agent3-jump-step/bench-jump",
+      "view": {
+        "yaw": 112,
+        "elevation": 10,
+        "pad": 1.085
+      },
+      "framing": [
+        454.88748800097807,
+        -991.9500582610724,
+        2549.2303524753634
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/bench-jump-start.webp",
+          "px": 480,
+          "sha256": "8355dc36447631b6ae8a86a62d8111feac03f6b2ff03423a542715f70c146774",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/bench-jump-finish.webp",
+          "px": 480,
+          "sha256": "15180353a2483c20b53fe955260eebc7570ea8885d69b91c7d74bf0f3176f9cf",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/bench-jump-thumb.webp",
+          "px": 160,
+          "sha256": "72e0be7bd389e38d03969d2315c1d239be6218acc4690fd8f6c09bb281835bb6",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "bench sprint",
+      "variant": "bench-sprint",
+      "base": "exports/library/agent3-jump-step/bench-sprint",
+      "view": {
+        "yaw": 115,
+        "elevation": 9,
+        "pad": 1.085
+      },
+      "framing": [
+        67.58807877133262,
+        -1181.833817122618,
+        2737.3268582353635
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/bench-sprint-start.webp",
+          "px": 480,
+          "sha256": "d1853d1be882c958152096db55a85371a16f003b63c066902c6cbf9c57cb7085",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/bench-sprint-finish.webp",
+          "px": 480,
+          "sha256": "79b896b6ca35679cc378b1ae4cea4f56b1c909b8bc22fcff9367cc2db0e442e1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/bench-sprint-thumb.webp",
+          "px": 160,
+          "sha256": "ac860ca876a72fef91458cf1c9d47c9d3cbd03ae91372d8c3bbd043284d19fb2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "box jump",
+      "variant": "box-jump",
+      "base": "exports/library/agent3-jump-step/box-jump",
+      "view": {
+        "yaw": 125,
+        "elevation": 13,
+        "pad": 1.085
+      },
+      "framing": [
+        435.09872087236795,
+        -902.1059597414862,
+        2384.042916768698
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/box-jump-start.webp",
+          "px": 480,
+          "sha256": "48e9b1919274e83c38440e8340e3afac89299f733dddbf484a6451f1a46dd1f3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/box-jump-finish.webp",
+          "px": 480,
+          "sha256": "299222387adb871d0eb07f96fb28f08dbd726d17fde29b5b6d9c1d3a2005cf50",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/box-jump-thumb.webp",
+          "px": 160,
+          "sha256": "6cc0c39657c6944bd4e1cbe8335d2a55e33a9096c1f00b88b39cdcf05721b7c4",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "box skip",
+      "variant": "box-skip",
+      "base": "exports/library/agent3-jump-step/box-skip",
+      "view": {
+        "yaw": 110,
+        "elevation": 14,
+        "pad": 1.085
+      },
+      "framing": [
+        972.5621391389122,
+        -971.6800170701201,
+        3201.1853630105106
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/box-skip-start.webp",
+          "px": 480,
+          "sha256": "0b863ee02dae29480303fd1da27388a183271ef7c91eabd54f172b7827fb1ad7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/box-skip-finish.webp",
+          "px": 480,
+          "sha256": "78896a7bbaa8f66c433c969905a901adb53c8a10a67de07ab9a7ddab0ad0e57b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/box-skip-thumb.webp",
+          "px": 160,
+          "sha256": "7c3428fe1b00e77948e4f070e146a1145cd32ff3509240a42225369d0f80859c",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "front box jump",
+      "variant": "front-box-jump",
+      "base": "exports/library/agent3-jump-step/front-box-jump",
+      "view": {
+        "yaw": 106,
+        "elevation": 10,
+        "pad": 1.085
+      },
+      "framing": [
+        525.2792083307284,
+        -1043.0881486019728,
+        2493.357745029397
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/front-box-jump-start.webp",
+          "px": 480,
+          "sha256": "73735b2fe9c599837d1a9fdc0d4dcf065ac8a375c771165d13b01dae6bb60e68",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/front-box-jump-finish.webp",
+          "px": 480,
+          "sha256": "e1eb721caa5d4f5dafd88672cf40952517343ae0e9c4414e695889e9d609defd",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/front-box-jump-thumb.webp",
+          "px": 160,
+          "sha256": "07463a8b5bfd82b8e3f99b2e11f7476a0b05a7732e50f5afdb1892deea32878e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "lateral box jump",
+      "variant": "lateral-box-jump",
+      "base": "exports/library/agent3-jump-step/lateral-box-jump",
+      "view": {
+        "yaw": 173,
+        "elevation": 10,
+        "pad": 1.085
+      },
+      "framing": [
+        -364.0035044775202,
+        -924.8217662787313,
+        2161.4721311357193
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/lateral-box-jump-start.webp",
+          "px": 480,
+          "sha256": "c3565d39105988faeb17b189d1c18d0a8ebe213d02b4b19ccd27d97d7069ee8f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/lateral-box-jump-finish.webp",
+          "px": 480,
+          "sha256": "652b810517cf16f227f938b5400f9d67b25722b78177c21f9822b3495f9f662e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/lateral-box-jump-thumb.webp",
+          "px": 160,
+          "sha256": "0b61214aad1af73e31fe2b6539eda5ad8fd3b79eac13e9877c506c69ede8056f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "quick leap",
+      "variant": "quick-leap",
+      "base": "exports/library/agent3-jump-step/quick-leap",
+      "view": {
+        "yaw": 120,
+        "elevation": 12,
+        "pad": 1.085
+      },
+      "framing": [
+        446.1578302173567,
+        -865.9528328869353,
+        2238.249887289897
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/quick-leap-start.webp",
+          "px": 480,
+          "sha256": "2da0cba3183ae16cf73ad7f4ce3d101ecd5d3c31c96edf664ed3ba2b64940583",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/quick-leap-finish.webp",
+          "px": 480,
+          "sha256": "85e3d0a74c76ea971d9a8472b2731bc4df1dfc473afc3193f3ca54758e7a0ea9",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/quick-leap-thumb.webp",
+          "px": 160,
+          "sha256": "356c2b1b6939424656e849bdfd4455fc82a4a5d2a8575df980ba7c3bd538c188",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "repeated box jump",
+      "variant": "repeated-box-jump",
+      "base": "exports/library/agent3-jump-step/repeated-box-jump",
+      "view": {
+        "yaw": 65,
+        "elevation": 14,
+        "pad": 1.085
+      },
+      "framing": [
+        517.1550125593767,
+        -1078.661434770429,
+        2446.6628071085224
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/repeated-box-jump-start.webp",
+          "px": 480,
+          "sha256": "4796925716f3f0e11ff142a09dc66cda2e97017110eb5c54beae6d8049579342",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/repeated-box-jump-finish.webp",
+          "px": 480,
+          "sha256": "8fb84d62525af8cb5ca4517440abf2917b3b16066446c81590ccaeeeabb66b1f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/repeated-box-jump-thumb.webp",
+          "px": 160,
+          "sha256": "161caf1775a73a9b0cfa4e2923d277dfc03aecc21fe4694417509af4ac2316fa",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "side to side box shuffle",
+      "variant": "side-to-side-box-shuffle",
+      "base": "exports/library/agent3-jump-step/side-to-side-box-shuffle",
+      "view": {
+        "yaw": 165,
+        "elevation": 13,
+        "pad": 1.34
+      },
+      "framing": [
+        78.89915023950937,
+        -754.8080919206689,
+        2222.973071961092
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/side-to-side-box-shuffle-start.webp",
+          "px": 480,
+          "sha256": "fde0ba2d09a0cc733708ae6eb316e0b783e81e7c0d2de553b4f20f899551859f",
+          "border": 57
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/side-to-side-box-shuffle-finish.webp",
+          "px": 480,
+          "sha256": "c57868a3e5d8b7e27bccebeaf8742224c66a1a013a8cb9d8d4518ec3331a976c",
+          "border": 57
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/side-to-side-box-shuffle-thumb.webp",
+          "px": 160,
+          "sha256": "da1d978b8e76bf4b244d6c672bfa29f7d8ec6552fa30cf0248af7aeef31ab2b4",
+          "border": 17
+        }
+      ]
+    },
+    {
+      "id": "single leg push off",
+      "variant": "single-leg-push-off",
+      "base": "exports/library/agent3-jump-step/single-leg-push-off",
+      "view": {
+        "yaw": 121,
+        "elevation": 8,
+        "pad": 1.085
+      },
+      "framing": [
+        89.20291681807873,
+        -1189.6475804352067,
+        2743.3137738343426
+      ],
+      "maxBend": 0.0000012074182697257333,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/single-leg-push-off-start.webp",
+          "px": 480,
+          "sha256": "81d80e5324113b8caa82693183b1ed90d90023e0892257e7082779c64e9cf72d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/single-leg-push-off-finish.webp",
+          "px": 480,
+          "sha256": "435595655a3b88714c427e9af4e8d672edcbe4e8ea9bcb982943fcafeb963a98",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/single-leg-push-off-thumb.webp",
+          "px": 160,
+          "sha256": "d6c8b8c0fb9c2d145043b175f244bbb06a43bbdd0205de1b897a59212d5cf917",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single leg stride jump",
+      "variant": "single-leg-stride-jump",
+      "base": "exports/library/agent3-jump-step/single-leg-stride-jump",
+      "view": {
+        "yaw": 198,
+        "elevation": 9,
+        "pad": 1.085
+      },
+      "framing": [
+        -121.3176284338092,
+        -1297.654462594105,
+        2933.881515613625
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/single-leg-stride-jump-start.webp",
+          "px": 480,
+          "sha256": "893d992f7007c51cd7abc83bb1e8edab807983532b4a9ff88fc036cafb4f7960",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/single-leg-stride-jump-finish.webp",
+          "px": 480,
+          "sha256": "421859e9c03aded77e04b5aa37a89c2ef1f7e0159bb90d04299d829d6a5ba596",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/single-leg-stride-jump-thumb.webp",
+          "px": 160,
+          "sha256": "61192e75d61570b17bd9cc79e4013aff872ead475c7bb1771922de2ecdbb40cc",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "stride jump crossover",
+      "variant": "stride-jump-crossover",
+      "base": "exports/library/agent3-jump-step/stride-jump-crossover",
+      "view": {
+        "yaw": 208,
+        "elevation": 10,
+        "pad": 1.085
+      },
+      "framing": [
+        -48.67679415522383,
+        -1282.4995169284387,
+        2918.4755720521307
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent3-jump-step/stride-jump-crossover-start.webp",
+          "px": 480,
+          "sha256": "a3e1c7830a710613d67e6fdd1541725bc39475c5f000bee44d7be0f5c2ef2e82",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/stride-jump-crossover-finish.webp",
+          "px": 480,
+          "sha256": "5cd3e007ffdbd853e506162a9381b045eb311db7f3448c0173984639f1d28a02",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent3-jump-step/stride-jump-crossover-thumb.webp",
+          "px": 160,
+          "sha256": "f1f0ae62e5522c25c28eaa5ceeb1aa02ee3db8e68dff8cc18bbd936555b030cd",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

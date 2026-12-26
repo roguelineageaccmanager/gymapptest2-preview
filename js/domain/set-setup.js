@@ -1,5 +1,5 @@
 import { exerciseId } from './exercises.js';
-import { ATTACHMENTS, GRIPS, attachmentFor, attachmentOptions, setupExerciseId, setupShortcut } from './attachments.js';
+import { ATTACHMENTS, GRIPS, attachmentOptions, setupExerciseId, setupShortcut } from './attachments.js';
 import { isSecondsTarget } from './measurement.js';
 import { SIDE_VARIANTS } from './side-variants.js';
 import { rankModelEntry } from './rank-models.js';
@@ -20,13 +20,14 @@ function comparisonId(name) {
 export function recordedSetup(exercise, row = {}) {
   const shortcut = setupShortcut(exercise.name);
   const selected = row.setup?.attachment ?? exercise.attachment;
-  const attachment = selected && selected !== 'none' ? selected : shortcut?.attachment ?? selected ?? attachmentFor(exercise.name) ?? '';
+  // A named preset can describe old equipment. A picker default cannot.
+  const attachment = selected && selected !== 'none' ? selected : shortcut?.attachment ?? selected ?? '';
   const exerciseMode = exercise.unilateral ??
     (exercise.sides === 'both' || /^single.arm /i.test(exercise.name) ? true : undefined);
   const unilateral = row.setup?.unilateral ?? exerciseMode;
   // Older rows recorded the attachment and arm mode before grip was stored.
   // Do not copy the final setup onto a set done with different equipment.
-  const exerciseAttachment = exercise.attachment ?? shortcut?.attachment ?? attachmentFor(exercise.name);
+  const exerciseAttachment = exercise.attachment ?? shortcut?.attachment;
   const sameSetup = !row.setup || (!!unilateral === !!exerciseMode &&
     (attachment || 'none') === (exerciseAttachment || 'none'));
   const grip = row.setup?.grip ?? (sameSetup ? exercise.grip : undefined);

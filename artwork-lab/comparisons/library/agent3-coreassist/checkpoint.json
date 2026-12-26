@@ -1,0 +1,20 @@
+{
+  "family": "agent3-coreassist",
+  "source": "library/agent3-coreassist.mjs",
+  "assignmentHash": "8763506b11b3a2e1046891122f3d298c648d67266a71279008dc0216e5144a74",
+  "ids": [
+    "lying bent leg groin",
+    "lying crossover",
+    "lying glute"
+  ],
+  "checked": true,
+  "records": "index.json",
+  "phone": "phone.json",
+  "testedStates": 54,
+  "motion": "motion.json",
+  "samplesPerId": 17,
+  "review": "Inspected both poses at 480 px, 48 px thumbnails and tinted phone proof sheets. Candidate for Agent 1 review.",
+  "findings": "A muted secondary rig kneels beside the athlete. Its palms track the assigned knee and ankle or opposing shoulder through the assisted motion. Hands partially overlap the knee or foot from these angles, especially at thumbnail size.",
+  "refs": [],
+  "resume": "Keep these IDs out of new batches. Run the assignment guard, geometry check, family build, motion and phone scripts in order after changes. Reinspect all images."
+}

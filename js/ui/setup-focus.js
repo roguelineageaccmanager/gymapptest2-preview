@@ -2,7 +2,7 @@ import { html } from '../core/dom.js';
 import { BODY_GEOMETRY } from './body-geometry.js';
 import { bodyGroups, halfBody, musclePaths } from './body-map.js';
 import { BODY_REGION_GROUPS, liftBodyRegion } from '../domain/body-regions.js';
-import { attachmentLabel, gripLabel, setupAttachments, setupPositions } from '../domain/attachments.js';
+import { attachmentLabel, gripLabel, setupAttachments, loggingPositions } from '../domain/attachments.js';
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 
 const labels = new Map([...BODY_REGION_GROUPS, ['rear','Rear delts'], ['front','Front delts'], ['other','Neck']]);
@@ -55,7 +55,7 @@ function recommendations(name,hardware,positions) {
 export function suggestedSetup({name,unilateral,attachment,grip}, available) {
   const hardware = available ?? setupAttachments(name,unilateral).filter(id => id !== 'none');
   const kit = hardware.includes(attachment) ? attachment : recommendations(name,hardware,[]).startingKit;
-  const positions = setupPositions(name,kit,unilateral);
+  const positions = loggingPositions(name,kit,unilateral);
   return {attachment:kit, grip:positions.includes(grip) ? grip : recommendations(name,hardware,positions).startingPosition};
 }
 
@@ -65,7 +65,7 @@ export function setupFocus({name, attachment, grip, unilateral}, available, hard
   if (!entry) return null;
   const hardware = available ?? setupAttachments(name,unilateral).filter(id => id !== 'none');
   const kit = hardware.includes(attachment) ? attachment : undefined;
-  const positions = hardwareOnly ? [] : setupPositions(name,kit,unilateral);
+  const positions = hardwareOnly ? [] : loggingPositions(name,kit,unilateral);
   if (!hardware.length && !positions.length) return null;
   const position = positions.includes(grip) ? grip : undefined;
   const {startingPosition,startingKit} = recommendations(name,hardware,positions);
