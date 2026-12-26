@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Compact Plan and star backgrounds · Preview 5.5.2 build 56cdd3c2d6257892
+
+- Each workout has its own surface and an 8 px gap. The dots have no circular fill. Keep the 44 px reorder and menu controls separate from the edit target. Only explicitly customized badges appear next to workout names. Schedule badges are unchanged.
+- Schedule choosers use a larger header and selected fill with accessible selection state. The earlier checkmark is removed. The star pattern also appears in choice and workout menus. It stays still with reduced motion and is absent with stars off. Clear backgrounds removes panel and idle option fills, sheen and sheet blur. A flat page color under sheet contents prevents obscured text from bleeding through. The bottom bar still honors its own Glass setting.
+- All four Set targets fields align on a two-column grid with 46 px controls. Training uses equal-size weight choices, a live count of unique plate sizes and no checkmarks. The defaults and saved inventory rules remain unchanged.
+- Full source artwork and the unfinished MNFC geometry are published separately at `codex/gym-artwork-handoff` (`8af0de45`). The 1,604 lab WebPs passed container checks. All referenced files resolved with no duplicate ID, attachment and position keys. The app still uses the reviewed lookup.
+- ESLint, 118 unit tests, the worker hash check and 121 Chrome UI tests passed. Repeated the 26 relevant UI tests after the final star, Clear and menu changes. Visually compared the 390 px Volt Glass screens with the prior release and the 320 px clear versions.
+
 ## Preview Plan, Glass and Friends · build 236cefaef7f0f15a
 
 - Preview 5.5.2 continues the redesign from `45c35fe6`. The original worktree was in a different Windows profile. The 16 changed runtime files were recovered from its development server, compared with that base and checked a second time for concurrent edits. Tests and visual comparisons were recreated from the published baseline.

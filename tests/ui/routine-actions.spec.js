@@ -19,6 +19,42 @@ const dialog = page => page.getByRole('dialog');
 const action = (page, key) => dialog(page).locator(`[data-option="${key}"]`);
 const title = page => page.locator('.plan-routine-top h1');
 
+test('workouts have separate compact surfaces and full-size controls', async ({page}) => {
+  await demo(page,320);
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('[data-plan-pane=workouts]').click();
+  const rows = page.locator('[data-routine]');
+  await expect(rows).toHaveCount(7);
+  await expect(page.locator('.plan-workout-list')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  for (const selector of ['.more-trigger','.more-trigger .icon']) {
+    await expect(rows.first().locator(selector)).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  }
+  for (const width of [320,390,430]) {
+    await page.setViewportSize({width,height:760});
+    const layout = await rows.evaluateAll(items => items.map((item,i) => {
+      const box = item.getBoundingClientRect();
+      const controls = [...item.querySelectorAll('button')].map(button=>button.getBoundingClientRect());
+      const gap = i ? box.top - items[i - 1].getBoundingClientRect().bottom : 8;
+      return {
+        spaced:gap>=7 && parseFloat(getComputedStyle(item).borderRadius)>0,
+        compact:item.querySelector('.routine-missing') ? box.height<=80 : box.height<=56,
+        fits:box.right<=innerWidth && item.scrollWidth<=item.clientWidth,
+        reachable:controls.every((b,j)=>b.width>=44 && b.height>=44 && (!j || controls[j-1].right<=b.left)),
+      };
+    }));
+    for (const item of layout) expect(item, String(width)).toEqual({spaced:true,compact:true,fits:true,reachable:true});
+  }
+  await page.evaluate(async ()=>{
+    const {state}=await import('/js/state.js');
+    (await import('/js/ui/theme.js')).applyTheme({...state.settings,glassSurfaces:true,clearBackgrounds:true,keepOutlines:false});
+  });
+  for(const el of [rows.first(),rows.first().locator('.routine')]) {
+    await expect(el).toHaveCSS('background-image','none');
+    await expect(el).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    await expect(el).toHaveCSS('backdrop-filter','none');
+  }
+});
+
 test('Workout menu opens the intended editor, returns focus and keeps the drag target separate', async ({page}) => {
   await demo(page, 320);
   await page.locator('.nav-btn[data-page=plan]').click();

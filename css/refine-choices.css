@@ -1,11 +1,55 @@
-/* Schedule pickers share a header, a single column and one selected surface. */
+/* Keep the choice list distinct from its backing, even over an open day editor. */
+html:root body #sheetRoot .sheet:is(.schedule-choices, .schedule-day-sheet, .schedule-batch) {
+  background-color: color-mix(in srgb,var(--page-bg,var(--bg)) 68%,var(--surface));
+  box-shadow: 0 12px 40px #0003;
+}
+@media not (prefers-reduced-transparency: reduce) {
+  html:root[data-glass-surfaces]:not([data-no-backgrounds],[data-clear-fill]) body #sheetRoot .sheet:is(.schedule-choices, .schedule-day-sheet, .schedule-batch) {
+    background-image: linear-gradient(150deg,color-mix(in srgb,var(--text) 4%,transparent),transparent 46%);
+  }
+}
+/* Use the page's star pattern inside the panel. Keep labels on the page
+   below from showing through the list. Only animate the foremost layer. */
+html[data-star-background] #sheetRoot :is(.choice-sheet,.schedule-day-sheet,.schedule-batch,.workout-options) {
+  position: relative;
+  isolation: isolate;
+}
+html[data-star-background] #sheetRoot :is(.choice-sheet,.schedule-day-sheet,.schedule-batch,.workout-options)::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: -211px 0 0;
+  background-image: var(--star-pattern);
+  background-size: 197px 211px;
+  background-position: 23px 4px;
+  opacity: .58;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-star-background] #sheetRoot .sheet-backdrop:not([inert]) :is(.choice-sheet,.schedule-day-sheet,.schedule-batch,.workout-options)::before {
+    animation: star-fall-a 38s linear infinite, star-twinkle 7s ease-in-out infinite alternate;
+    --twinkle-low: .36;
+    --twinkle-high: .7;
+  }
+}
+html:root:is([data-no-backgrounds],[data-clear-fill]) body #sheetRoot .sheet {
+  background: var(--page-bg, var(--bg));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+html:root:is([data-no-backgrounds],[data-clear-fill]) body #sheetRoot .sheet :is(.sheet-close,.choice-schedule .choice-option[aria-selected=false]) {
+  background: transparent;
+  box-shadow: none;
+}
 .sheet:is(.schedule-choices, .schedule-day-sheet, .schedule-batch) .sheet-head {
   align-items: center;
-  padding-block: 6px 10px;
+  padding-block: 6px 14px;
 }
 .sheet:is(.schedule-choices, .schedule-day-sheet, .schedule-batch) .sheet-head h2 {
-  font-size: 1.125rem;
-  font-weight: 720;
+  font-size: clamp(1.3rem, 5.9vw, 1.5rem);
+  font-weight: 760;
+  letter-spacing: -.025em;
   line-height: 1.18;
 }
 .sheet:is(.schedule-choices, .schedule-batch) .sheet-sub {
@@ -14,7 +58,7 @@
   color: var(--muted);
   overflow-wrap: anywhere;
 }
-.choice-schedule { gap: 3px; grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+.choice-schedule { gap: 8px; grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
 .sheet.schedule-choices .choice-option,
 .sheet.schedule-day-sheet .schedule-workout-trigger {
   display: grid;
@@ -27,6 +71,7 @@
   border-radius: var(--r-md);
 }
 .sheet.schedule-choices .choice-option {
+  grid-template-columns: 34px minmax(0, 1fr);
   border: 0;
   box-shadow: none;
   background: transparent;
@@ -36,8 +81,8 @@ html:root body .sheet.schedule-choices .choice-option:focus-visible {
   outline-color: currentColor;
   outline-offset: -3px;
 }
-:root:not([data-clear-fill], [data-no-backgrounds]) .sheet.schedule-choices .choice-option[aria-selected="false"]:has(.schedule-rest) {
-  background: color-mix(in srgb, var(--text) 6%, transparent);
+html:root:not([data-clear-fill], [data-no-backgrounds]) .sheet.schedule-choices .choice-option[aria-selected="false"] {
+  background: color-mix(in srgb,var(--text) 8%,transparent);
 }
 .sheet:is(.schedule-day-sheet, .schedule-choices) .choice-copy { white-space: normal; overflow-wrap: anywhere; }
 .sheet:is(.schedule-day-sheet, .schedule-choices) .choice-copy b {
@@ -74,22 +119,18 @@ html:root body .sheet.schedule-choices .choice-option:focus-visible {
   background: transparent;
   color: inherit;
 }
-.sheet.schedule-choices .choice-check { visibility: hidden; border: 0; background: none; }
-.sheet.schedule-choices .choice-check .icon { width: 17px; height: 17px; stroke-width: 2.8; }
 /* Apply the selected background and ink together, including custom letter badges. */
 html:root body .sheet.schedule-choices .choice-option[aria-selected="true"] {
   background: var(--selected-bg, var(--accent));
   color: var(--selected-ink, var(--accent-ink));
 }
-html:root body #sheetRoot .sheet.schedule-choices .choice-option[aria-selected="true"] :is(.choice-badge, .choice-copy small, .choice-check) {
-  visibility: visible;
+html:root body #sheetRoot .sheet.schedule-choices .choice-option[aria-selected="true"] :is(.choice-badge, .choice-copy small) {
   color: inherit;
   background: transparent;
 }
-.sheet.schedule-choices .choice-option[aria-selected="true"] .choice-check { border: 2px solid currentColor; }
 @media (hover: hover) {
-  .sheet.schedule-choices .choice-option[aria-selected="false"]:hover {
-    background: color-mix(in srgb, var(--text) 7%, transparent);
+  html:root body #sheetRoot .sheet.schedule-choices .choice-option[aria-selected="false"]:hover {
+    background: color-mix(in srgb, var(--text) 13%, var(--surface));
   }
 }
 

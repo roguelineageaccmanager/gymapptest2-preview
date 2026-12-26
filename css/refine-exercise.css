@@ -75,7 +75,12 @@
 }
 #page-plan .target-heading { display: grid; align-items: start; }
 #page-plan .target-heading :is(h2,details) { grid-area: 1 / 1; margin: 0; }
-#page-plan .target-heading h2 { justify-self: start; max-width: calc(100% - 6.3rem); }
+#page-plan .target-heading h2 {
+  justify-self: start;
+  max-width: calc(100% - 6.3rem);
+  font-size: 1.125rem;
+  letter-spacing: -.015em;
+}
 #page-plan .plan-logging-hint summary,
 #page-plan .target-change {
   display: flex;
@@ -134,9 +139,30 @@
 }
 #page-plan .plan-exercise-detail .stepper button { width: 100%; color: var(--accent-text,var(--text)); }
 html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { background: transparent; }
-#page-plan .plan-exercise-detail [data-field="target"] { height: 46px; text-align: center; }
 #page-plan .plan-exercise-detail .stepper button:focus-visible { outline-offset: -2px; }
-#page-plan .plan-exercise-detail .stepper output { font-size: 1rem; color: var(--text); }
+/* Keep the four values centered on the same axis, including the two
+   pickers. Reserve both edges so the chevrons don't displace the text. */
+#page-plan .plan-exercise-detail .ex-edit-fields { grid-auto-rows: 1fr; }
+#page-plan .plan-exercise-detail .ex-edit-fields :is(.input,.stepper) {
+  flex: 1;
+  min-height: 46px;
+  width: 100%;
+  padding-block: 0;
+  text-align: center;
+}
+#page-plan .plan-exercise-detail .ex-edit-fields .input,
+#page-plan .plan-exercise-detail .stepper output {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--text);
+}
+#page-plan .plan-exercise-detail .ex-edit-fields .choice-trigger {
+  position: relative;
+  justify-content: center;
+  padding-inline: 24px;
+}
+#page-plan .ex-edit-fields .choice-chevron { position: absolute; inset-inline-end: 8px; }
 #page-plan .plan-exercise-detail .needs-pick .choice-trigger {
   border-color: color-mix(in srgb,var(--accent-text,var(--text)) 55%,transparent);
 }

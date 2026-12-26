@@ -492,32 +492,35 @@ function routineRow(name, index, reorderable) {
     : `${missing.length} incomplete setups`;
   const days = DOW.filter((_,i) => state.schedule[i] === name);
   const schedule = days.length === 7 ? 'Daily' : days.map(d => d.slice(0,3)).join(', ');
-  const badge = workoutBadge(name, state.settings);
-  return html`<div class="routine-item" data-key="routine-${name}" data-routine="${name}">
+  const badge = state.settings.workoutBadges?.[name] ? workoutBadge(name,state.settings) : '';
+  return html`<div class="routine-item" data-surface="group" data-key="routine-${name}" data-routine="${name}">
     ${reorderable ? html`<button type="button" class="drag-handle routine-drag" data-drag-workout
       aria-label="${name}: position ${index + 1}. Drag to reorder or use Alt and arrow up or down."
       aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${icons.grip}</button>` : ''}
     <button type="button" class="routine" data-edit="${name}">
-      <span class="routine-mark${Array.from(badge).length > 1 ? ' multi' : ''}" aria-hidden="true">${badge}</span>
       <span class="row-main">
-        <b class="routine-title">${name}</b>
-        <span class="routine-meta">
-          <small>${workoutSummary(state.workouts[name])}</small>
-          ${schedule ? html`<span class="routine-days">${navIcons.calendar}${schedule}</span>` : ''}
-        </span>
+        <b class="routine-title">${name}${badge ? html`<span class="routine-mark" aria-hidden="true">${badge}</span>` : ''}</b>
+        <small>${workoutSummary(state.workouts[name])}</small>
         ${missing.length ? html`<small class="routine-missing"><i class="plan-warning" aria-hidden="true">!</i>${hint}</small>` : ''}
       </span>
+      ${schedule ? html`<span class="routine-days">${schedule}</span>` : ''}
     </button>
     ${routineOptions(name)}
   </div>`;
 }
 
+const plateSummary = sizes => sizes === null ? 'Check sizes' : sizes?.length ? sizes.length + ' selected' : 'Default set';
+
 function planPaneBody(pane) {
   if (pane === 'training') return segTabs('training', [
     {label:'Defaults',body:trainingSettings()},
     {label:'Gym weight plates',hint:Array.isArray(state.settings.gymPlates) ? '' : 'Set up plates',body:html`<section class="card training-plates" data-key="gym-plates">
-    <p class="muted">Pick the plates available for warm-ups. Leave all sizes blank to use the defaults.</p>
     <form data-gym-plates>
+      <header>
+        <h2>Warm-up plates</h2>
+        <output data-plate-summary>${plateSummary(state.settings.gymPlates)}</output>
+        <p class="muted">Pick sizes or leave blank for defaults.</p>
+      </header>
       ${plateFields(state.settings.gymPlates)}
       <button class="btn btn-primary" type="submit">Save plates</button>
     </form>
@@ -529,7 +532,7 @@ function planPaneBody(pane) {
   const names = Object.keys(state.workouts);
   return html`<div class="plan-routines-heading"><h2 data-key="mine">Workouts <small>${names.length}</small></h2>
       <button type="button" class="btn btn-primary" data-new data-key="new">${icons.plus} New workout</button></div>
-    ${names.length ? html`<div class="routine-list plan-workout-list compact-routines${names.length > 1 ? ' reorderable' : ''}" data-surface="group" data-key="routines">
+    ${names.length ? html`<div class="routine-list plan-workout-list compact-routines${names.length > 1 ? ' reorderable' : ''}" data-key="routines">
       ${names.map((name,index) => routineRow(name, index, names.length > 1))}
     </div>` : html`<div class="empty-inline" data-key="no-routines"><p>No workouts yet.</p><p class="muted">Create one like Push, Pull, Legs, Upper or Lower.</p></div>`}
     ${muscleSetsCard()}
@@ -1270,6 +1273,11 @@ export function initPlan() {
   on(page, 'change', '[data-plan-warmup]', (_, input) => {
     state.settings.warmupEveryLift = input.value === 'all';
     saveSettings();
+  });
+  on(page, 'input', '[data-gym-plates]', (_, form) => {
+    const summary = form.querySelector('[data-plate-summary]');
+    const text = plateSummary(readPlateFields(form));
+    if (summary.textContent !== text) summary.textContent = text;
   });
   on(page, 'submit', '[data-gym-plates]', (event, form) => {
     event.preventDefault();

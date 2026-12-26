@@ -13,7 +13,8 @@ async function openDemo(page, baseURL, width) {
 async function expectReadableSelection(dialog) {
   const selected = dialog.getByRole('option', {selected:true});
   await expect(selected).toBeFocused();
-  await expect(selected.locator('.choice-check svg')).toBeVisible();
+  await expect(dialog.locator('.choice-check')).toHaveCount(0);
+  expect(await dialog.locator('.sheet-head h2').evaluate(title=>parseFloat(getComputedStyle(title).fontSize))).toBeGreaterThanOrEqual(20);
   const contrastRatio = await selected.evaluate(async item => {
     const {contrast} = await import('/js/domain/theme.js');
     const {color, backgroundColor} = getComputedStyle(item);
@@ -21,7 +22,7 @@ async function expectReadableSelection(dialog) {
     // 23% tint used to put dark lettering on an olive background in Volt.
     const hex = rgb => '#' + rgb.match(/\d+/g).map(v => Number(v).toString(16).padStart(2,'0')).join('');
     if (!backgroundColor.startsWith('rgb(') || !color.startsWith('rgb(')) return 0;
-    const details = item.querySelectorAll('.choice-badge, b, small, .choice-check');
+    const details = item.querySelectorAll('.choice-badge, b, small');
     if ([...details].some(node => getComputedStyle(node).color !== color)) return 0;
     return contrast(hex(backgroundColor), hex(color));
   });
@@ -32,6 +33,7 @@ async function expectReadableSelection(dialog) {
 
 for (const [width, id] of [[320,'volt'], [390,'ultra-white-glass'], [430,'lagoon']]) {
   test(`Schedule choices keep contrast and restore focus at ${width}px`, async ({page, baseURL}) => {
+    if (width===320) await page.emulateMedia({reducedMotion:'reduce'});
     await openDemo(page, baseURL, width);
     await page.evaluate(async ({width, id}) => {
       const {THEME_SETS, withGlass} = await import('/js/domain/appearance.js');
@@ -50,6 +52,20 @@ for (const [width, id] of [[320,'volt'], [390,'ultra-white-glass'], [430,'lagoon
     await type.press('Enter');
     const modes = page.getByRole('dialog', {name:'Schedule type'});
     await expect(modes.locator('.choice-badge svg')).toHaveCount(4);
+    const stars = await modes.evaluate(el=>{
+      const style=getComputedStyle(el,'::before');
+      return {image:style.backgroundImage,animation:style.animationName,pointer:style.pointerEvents};
+    });
+    expect(stars.image).toContain('radial-gradient');
+    expect(stars.pointer).toBe('none');
+    if (width===320) {
+      expect(stars.animation).toBe('none');
+      await expect(modes).toHaveCSS('background-image','none');
+      await expect(modes.locator('[aria-selected=false]').first()).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    } else {
+      expect(stars.animation).toContain('star-fall-a');
+    }
+    await expect(modes).toHaveCSS('backdrop-filter','none');
     await expectReadableSelection(modes);
     await page.keyboard.press('Escape');
     await expect(type).toBeFocused();

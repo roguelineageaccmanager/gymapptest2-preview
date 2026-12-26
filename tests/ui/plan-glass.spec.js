@@ -110,7 +110,10 @@ test('Glass is independent of clear panels, outlines, stars and custom selection
   await pane(page,'schedule').click();
   await page.locator('[data-schedule-type]').click();
   await expect(page.locator('.sheet [role=option][aria-selected=true]')).toHaveCSS('color','rgb(255, 255, 255)');
-  await expect(page.locator('.sheet')).toHaveCSS('backdrop-filter',/blur/);
+  await expect(page.locator('.sheet')).toHaveCSS('backdrop-filter','none');
+  await expect(page.locator('.sheet')).toHaveCSS('background-image','none');
+  expect(await page.locator('.sheet').evaluate(el=>getComputedStyle(el,'::before').content)).toBe('none');
+  await expect(page.locator('.sheet [role=option][aria-selected=false]').first()).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-schedule-type]')).toBeFocused();
 });
@@ -135,7 +138,33 @@ for (const defaults of [true,false]) test('plate chevron clears only on a valid 
   const form=page.locator('[data-gym-plates]');
   const custom=form.locator('[name=custom]');
   const save=form.getByRole('button',{name:'Save plates'});
+  const summary=form.locator('[data-plate-summary]');
+  await expect(summary).toHaveText('Default set');
+  const sizes=await form.locator('.plate-option').evaluateAll(tiles=>tiles.map(tile=>{
+    const disc=tile.querySelector('.plate-disc');
+    return [tile.offsetWidth,tile.offsetHeight,disc.offsetWidth,disc.offsetHeight];
+  }));
+  expect(sizes).toHaveLength(9);
+  for(const [w,h,dw,dh] of sizes){
+    expect(Math.abs(w-sizes[0][0])).toBeLessThanOrEqual(1);
+    expect(h).toBe(sizes[0][1]);
+    expect(h).toBeGreaterThanOrEqual(44);
+    expect([dw,dh]).toEqual([sizes[0][2],sizes[0][2]]);
+    expect(dw).toBeLessThanOrEqual(20);
+  }
+  const plate=form.getByRole('checkbox',{name:'1.25 kg',exact:true});
+  const tile=plate.locator('..');
+  const fill=el=>getComputedStyle(el).backgroundColor;
+  const idle=await tile.evaluate(fill);
+  await plate.press('Space');
+  await expect(plate).toBeChecked();
+  await expect(summary).toHaveText('1 selected');
+  expect(await tile.evaluate(fill)).not.toBe(idle);
+  expect(await tile.evaluate(el=>getComputedStyle(el,'::after').content)).toBe('none');
+  await plate.press('Space');
+  await expect(summary).toHaveText('Default set');
   await custom.fill('400');
+  await expect(summary).toHaveText('Check sizes');
   await save.click();
   await expect(hint).toBeVisible();
   await custom.fill(defaults?'':'3.75');
@@ -149,6 +178,7 @@ for (const defaults of [true,false]) test('plate chevron clears only on a valid 
   await plates.click();
   await expect(custom).toHaveValue(defaults?'':'3.75');
   await expect(form.locator('[name=plate]:checked')).toHaveCount(defaults?0:1);
+  await expect(summary).toHaveText(defaults?'Default set':'2 selected');
   const saved=await page.evaluate(async ()=>(await import('/js/state.js')).state.settings.gymPlates);
   expect(saved.slice().sort((a,b)=>a-b)).toEqual(defaults?[]:[3.75,10]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

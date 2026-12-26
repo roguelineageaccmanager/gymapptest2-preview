@@ -4206,7 +4206,7 @@ html:root body .sheet .routine-list .routine:not(:last-child) { border-bottom: 0
     background-color: color-mix(in srgb, var(--surface) 97%, transparent);
     background-image: var(--glass-sheen);
   }
-  html:root[data-glass-surfaces]:not([data-star-background]) .sheet-backdrop:not([inert]) .sheet {
+  html:root[data-glass-surfaces]:not([data-star-background],[data-clear-fill],[data-no-backgrounds]) .sheet-backdrop:not([inert]) .sheet {
     background-color: color-mix(in srgb, var(--surface) 86%, transparent);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
@@ -5448,11 +5448,11 @@ body:has(#page-diet.active):has(#toast.has-action.show):not(.session-open, .keyb
 }
 .workout-options .workout-option .icon { flex: none; width: 20px; height: 20px; }
 .workout-options .workout-option.danger { color: var(--danger-text); }
-:where(.more-trigger,.picker-action,.ready-exercise,.workout-option):is(:active,[aria-expanded=true]) {
+:where(.picker-action,.ready-exercise,.workout-option):is(:active,[aria-expanded=true]) {
   background: color-mix(in srgb,var(--text) 9%,transparent);
 }
 @media (hover:hover) {
-  .more-trigger:hover, .workout-option:hover, .ready-exercise:hover { background: color-mix(in srgb,var(--text) 6%,transparent); }
+  .workout-option:hover, .ready-exercise:hover { background: color-mix(in srgb,var(--text) 6%,transparent); }
   .exercise-title-link:hover, .ready-view:hover { text-decoration: underline; text-underline-offset: .15em; }
 }
 
@@ -5712,16 +5712,33 @@ html:root body #page-plan .training-setting :is(.choice-trigger,.training-sound)
 }
 html:root body #page-plan .training-setting .choice-trigger:not(:focus-visible) { outline:none; }
 #page-plan .training-description .icon { width:14px; height:14px; flex:none; }
-#page-plan .training-plates p { font-size:.85rem; line-height:1.45; margin:0 0 14px; }
-#page-plan .training-plates form { display:grid; gap:14px; }
-#page-plan .training-plates form > label { display:grid; gap:6px; font-size:.82rem; font-weight:600; }
-#page-plan .training-plates .plate-options { margin:0; }
-#page-plan .training-plates .plate-option { border:0; gap:3px; padding:4px; }
-#page-plan .training-plates .plate-option:not(:has(:checked)) { background:color-mix(in srgb,var(--text) 4%,transparent); }
-#page-plan .training-plates .plate-option:not(:has(:checked)) .plate-disc { color:var(--accent-text,var(--text)); }
-#page-plan .training-plates .plate-option:has(input:checked)::after { content:'✓'; position:absolute; top:5px; right:6px; font-size:.78rem; font-weight:800; }
+#page-plan .training-plates form { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+#page-plan .training-plates header { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+#page-plan .training-plates h2 { margin:0; font-size:1rem; line-height:1.25; }
+#page-plan .training-plates output { margin-left:auto; font-size:.78rem; font-weight:650; color:var(--accent-text); }
+#page-plan .training-plates p { width:100%; font-size:.8rem; line-height:1.35; margin:0; }
+#page-plan .training-plates form > label { display:grid; gap:6px; margin:0; font-size:.82rem; font-weight:600; }
+#page-plan .training-plates .plate-options { margin:0; gap:7px; grid-auto-rows:1fr; }
+#page-plan .training-plates .plate-option {
+  display:flex; align-items:center; justify-content:center; min-height:46px; gap:clamp(4px,1.6vw,8px);
+  padding:6px 2px; border:0; border-radius:var(--r-md); font-size:clamp(.8rem,3.8vw,.9rem);
+  font-variant-numeric:tabular-nums; font-weight:680; line-height:1.2;
+  color:var(--text); background:color-mix(in srgb,var(--text) 7%,transparent);
+}
+#page-plan .training-plates .plate-option:has(:checked) {
+  background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink));
+}
+:root:is([data-no-backgrounds],[data-clear-fill]) #page-plan .training-plates .plate-option:not(:has(:checked)) {
+  background:transparent;
+  border:1px solid var(--form-edge);
+}
+#page-plan .training-plates .plate-disc-slot { height:auto; flex:none; }
+#page-plan .training-plates .plate-disc {
+  width:17px; border:1.5px solid currentColor; box-shadow:none; opacity:.72;
+  background:radial-gradient(circle,transparent 11%,currentColor 13% 25%,transparent 27% 48%,currentColor 51% 58%,transparent 61%);
+}
 #page-plan .training-plates .plate-option:focus-within:not(:has(:focus-visible)) { outline:none; }
-#page-plan .training-plates form > label .input { min-width:0; }
+#page-plan .training-plates form > label .input { min-width:0; min-height:44px; font-weight:450; }
 #page-plan .compact-routines { border-radius:var(--r-lg); gap:2px; padding-block:4px; }
 html:root body #page-plan .compact-routines .routine-item .routine:not(:focus-visible) { outline:0; background:transparent; }
 @media (max-width:360px) {

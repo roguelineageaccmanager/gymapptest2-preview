@@ -62,13 +62,23 @@ test('equipment and grip show the saved setup in the editor and version gallery'
       const touch = [...el.querySelectorAll('button, summary, label.toggle')];
       const rects = touch.map(control => control.getBoundingClientRect());
       const fields = [...el.querySelectorAll('.input, .stepper, .equipment-line, .target-heading')];
+      const targets = [...el.querySelectorAll('.ex-edit-fields .stepper, .ex-edit-fields .input')];
+      const [sets,reps,measure,rest] = targets.map(control => control.getBoundingClientRect());
+      const values = targets.map(control => getComputedStyle(control.querySelector('output, span') || control));
       return {
+        aligned: sets.top === reps.top && measure.top === rest.top && sets.left === measure.left && reps.left === rest.left,
+        equalSize: targets.every(control => {
+          const box = control.getBoundingClientRect();
+          return Math.abs(box.width - sets.width) < 1 && box.height === sets.height;
+        }),
+        equalType: values.every(style => style.fontSize === values[0].fontSize && style.fontWeight === values[0].fontWeight),
+        heading: parseFloat(getComputedStyle(el.querySelector('.target-heading h2')).fontSize) > parseFloat(values[0].fontSize),
         readable: fields.every(field => field.scrollWidth <= field.clientWidth + 1),
         reachable: rects.every(r => r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth),
         fits: document.documentElement.scrollWidth <= innerWidth,
       };
     });
-    expect(layout).toEqual({readable:true,reachable:true,fits:true});
+    expect(layout).toEqual({aligned:true,equalSize:true,equalType:true,heading:true,readable:true,reachable:true,fits:true});
   }
   await editor.locator('[data-choice=exercise-equipment]').click();
   const selected = page.locator('.version-gallery [data-machine][aria-pressed=true]');
