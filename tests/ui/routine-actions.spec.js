@@ -144,3 +144,23 @@ test('Today and unscheduled workout menus point to the right plan without changi
   await expect(title(page)).toHaveText('Dumbbells');
   await expect(page.locator('#activeBar')).toContainText('Dumbbells');
 });
+
+test('workout rows keep their touch targets separate and reorder by pointer and keyboard', async ({page}) => {
+  await demo(page, 390);
+  await page.locator('.nav-btn[data-page=plan]').click();
+  const rows = page.locator('[data-routine]');
+  for (const width of [320,390,430]) {
+    await page.setViewportSize({width,height:820});
+    await expect.poll(() => rows.evaluateAll(items => items.length > 1 && items.every(row => {
+      const [drag,edit,more] = [...row.querySelectorAll('button')].map(button => button.getBoundingClientRect());
+      return drag.width >= 44 && more.width >= 44 && drag.right <= edit.left && edit.right <= more.left
+        && row.scrollWidth <= row.clientWidth && more.right <= innerWidth;
+    }))).toBe(true);
+  }
+  const grip = rows.first().locator('[data-drag-workout]');
+  await grip.dragTo(rows.nth(1),{targetPosition:{x:20,y:50}});
+  await expect(rows.first()).toHaveAttribute('data-routine','Bodyweight');
+  await grip.press('Alt+ArrowDown');
+  await expect(rows.first()).toHaveAttribute('data-routine','Logging sampler');
+  await expect(rows.nth(1).locator('[data-drag-workout]')).toBeFocused();
+});
