@@ -106,13 +106,18 @@ export function setupArtwork(kind, key, attachment, { detail = false, closeup = 
     ? html`<img data-setup-art${localGuideSource(src)} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
 }
 
-export function exerciseGuideButton(exercise, { thumbnail = false } = {}) {
+export function exerciseIcon(exercise, thumbnail = true) {
   const name = typeof exercise === 'string' ? exercise : exercise.name;
   const guide = thumbnail && getGuideMedia ? getExerciseGuide(name) : null;
   const thumb = guide && sourceUrl(readMedia(guide.mediaKey,attachmentsFor?.(guide.mediaKey).includes(exercise.attachment) ? exercise.attachment : undefined,exercise.grip).thumbnail);
+  return html`${info}${thumb ? html`<img class="exercise-guide-thumb"${localGuideSource(thumb)} src="${thumb}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}`;
+}
+
+export function exerciseGuideButton(exercise, { thumbnail = false } = {}) {
+  const name = typeof exercise === 'string' ? exercise : exercise.name;
   return html`<button type="button" class="icon-btn exercise-guide-button" data-exercise-guide="${name}"
     aria-label="Exercise guide for ${exerciseDisplayName(name)}" aria-haspopup="dialog" title="Exercise guide">
-    ${info}${thumb ? html`<img class="exercise-guide-thumb"${localGuideSource(thumb)} src="${thumb}" alt="" width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
+    ${exerciseIcon(exercise, thumbnail)}
   </button>`;
 }
 
@@ -396,8 +401,7 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
       </li>`)}
       </ul>${visible.length < variants.length ? html`<button type="button" class="btn btn-soft" data-guide-more>Show more variants</button>` : ''}` });
     return html`${history.length ? html`<button type="button" class="link-btn exercise-guide-back" data-guide-back>${icons.back} ${exerciseTitle(history.at(-1).guide,fallback)}</button>` : ''}
-      ${tabs.length > 1 ? segTabs(key,tabs) : overview}
-      ${canSelect() ? html`<button type="button" class="btn btn-primary btn-block exercise-guide-select" data-guide-select>${label}</button>` : ''}`;
+      ${tabs.length > 1 ? segTabs(key,tabs) : overview}`;
   };
 
   let selected;
@@ -405,12 +409,19 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
     selected = await openSheet({
       title:exerciseTitle(guide,fallback), className:'exercise-guide-sheet', settleHistory:true,
       body:html`<div class="exercise-guide-content">${body()}</div>`,
-      onMount(sheet, close) {
+      actions:onSelect ? [{label, tone:'primary', onClick(close) { if (canSelect()) close(guide.id); }}] : [],
+      onMount(sheet) {
         bindMediaErrors(sheet);
         const content = sheet.querySelector('.exercise-guide-content');
+        const actions = sheet.querySelector('.sheet-actions');
+        if (actions) {
+          actions.hidden = !canSelect();
+          actions.querySelector('button').setAttribute('data-guide-select','');
+        }
         const title = sheet.querySelector('.sheet-head h2');
         const paint = () => {
           render(content,body());
+          if (actions) actions.hidden = !canSelect();
           title.textContent = exerciseTitle(guide,fallback);
         };
         const navigate = (next, restore) => {
@@ -464,7 +475,6 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
           button.focus({preventScroll:true});
           void photoViewer(media.images,exerciseTitle(guide,fallback),index);
         });
-        on(content,'click','[data-guide-select]', () => { if (canSelect()) close(guide.id); });
       },
     });
   } finally { resetSegTabs(key); }

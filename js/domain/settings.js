@@ -13,7 +13,7 @@ const COLORS = ['wallpaperMiddle', 'wallpaperEnd', 'updateColor', 'backgroundCol
 export const SETTING_KEYS = [
   'language', 'locationId', 'plateInventories', 'passLocations', 'setupStep', 'experience', 'dietExperience',
   'splitStatus', 'ageGroup', 'quietStart', 'quietEnd', 'trainingReminder', 'dateAlerts', 'updateAlerts',
-  'gymPlates', 'machineLoads', 'autoWarmup', 'warmupEveryLift', 'progressSuggestions', 'progressIncreaseKg', 'weightPicker', 'weighInReminder', 'mealReminders', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, ...APPEARANCE_OPTIONS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
+  'gymPlates', 'machineLoads', 'autoWarmup', 'warmupEveryLift', 'progressSuggestions', 'progressIncreaseKg', 'weightPicker', 'suggestNextWeight', 'weighInReminder', 'mealReminders', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, ...APPEARANCE_OPTIONS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
 export const PROGRESSION_INCREMENTS = [0, 1, 1.25, 2.5, 5];
 export const trainingIncrease = (settings, exercise) => settings.progressSuggestions === false
   ? 0 : settings.progressIncreaseKg ?? exercise.progressKg ?? 0;
@@ -50,7 +50,7 @@ export function cleanSettings(input) {
   }
   if (Array.isArray(input.gymPlates)) out.gymPlates = cleanPlates(input.gymPlates);
   if (input.machineLoads && typeof input.machineLoads === 'object') out.machineLoads = cleanMachineLoads(input.machineLoads);
-  for (const key of ['autoWarmup','warmupEveryLift','progressSuggestions','weightPicker','weighInReminder','mealReminders']) if (typeof input[key] === 'boolean') out[key] = input[key];
+  for (const key of ['autoWarmup','warmupEveryLift','progressSuggestions','weightPicker', 'suggestNextWeight','weighInReminder','mealReminders']) if (typeof input[key] === 'boolean') out[key] = input[key];
   if (PROGRESSION_INCREMENTS.includes(input.progressIncreaseKg)) out.progressIncreaseKg = input.progressIncreaseKg;
   if (Array.isArray(input.favoriteExercises)) out.favoriteExercises = cleanHiddenStatsExercises(input.favoriteExercises);
   if (Array.isArray(input.hiddenStatsExercises)) out.hiddenStatsExercises=cleanHiddenStatsExercises(input.hiddenStatsExercises);

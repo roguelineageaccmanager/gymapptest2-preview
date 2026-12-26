@@ -1,8 +1,8 @@
-// Unassigned days are optional. Only incomplete attachments need attention.
+// Unassigned days are optional. Flag incomplete exercise setups in Plan.
 import { read, write, listen } from '../core/store.js';
 import { state } from '../state.js';
 import { account } from '../cloud/sync.js';
-import { needsAttachment } from '../domain/attachments.js';
+import { needsAttachment, needsSetup } from '../domain/attachments.js';
 import { weekDayUnset } from '../domain/week-plan.js';
 
 const DAYS = [0, 1, 2, 3, 4, 5, 6];
@@ -32,11 +32,13 @@ export function setRestDay(i, rest) {
   write(restKey(), [...days].sort());
 }
 
+// Starting a saved workout only requires the actual hardware. Plan should
+// also flag a missing grip or position, exactly like the exercise editor.
 export const missingAttachments = name => (state.workouts?.[name] || []).filter(needsAttachment);
+export const incompleteSetups = name => (state.workouts?.[name] || []).filter(needsSetup);
 
 export function attentionCount() {
-  const exercises = Object.keys(state.workouts || {}).reduce((n, name) => n + missingAttachments(name).length, 0);
-  return exercises;
+  return Object.keys(state.workouts || {}).reduce((n, name) => n + incompleteSetups(name).length, 0);
 }
 
 /** Pulsing "!" on the Plan tab (like the field marks) while anything in Plan still needs a choice. */
@@ -55,7 +57,7 @@ export function paintPlanDot() {
     }
     if (mark) mark.hidden = !count;
     // The mark is decorative, so the tab's name says it for screen readers.
-    if (count) button.setAttribute('aria-label', `Plan, ${count} ${count === 1 ? 'choice' : 'choices'} to make`); else button.removeAttribute('aria-label');
+    if (count) button.setAttribute('aria-label', `Plan, ${count} incomplete ${count === 1 ? 'setup' : 'setups'}`); else button.removeAttribute('aria-label');
   });
 }
 

@@ -7,12 +7,12 @@ import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-
 import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
 import { defaultTarget, isTimedCardioExercise } from '../domain/measurement.js';
 import { DEFAULT_REST, DEFAULT_SETS } from '../domain/plan.js';
-import { CATALOG, catalogueRegionLabels, usesWeightStack } from '../domain/catalog.js';
+import { CATALOG, catalogueRegionLabels, usesWeightStack, GROUP_FILTERS, EQUIPMENT_FILTERS } from '../domain/catalog.js';
 import { POPULAR_EXERCISES } from '../domain/exercise-aliases.js';
-import { html, on, render } from '../core/dom.js';
-import { chooseOption } from './choice.js';
+import { html, on, render, busyAttr } from '../core/dom.js';
+import { choiceField, chooseOption } from './choice.js';
 import { openSheet } from './sheet.js';
-import { exerciseGuideButton, openExerciseGuide, setupArtwork } from './exercise-guide.js';
+import { exerciseIcon, openExerciseGuide, setupArtwork } from './exercise-guide.js';
 import { guideCatalogEntry, isSelectableGuideExercise } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, guideAttachmentQuery, normalizeGuideQuery, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 
@@ -199,7 +199,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     setupArtwork('exercise', detail ? gripName() : value.name, attachment, {detail, grip:detail ? grip : undefined});
   const versionBody = () => html`<div class="setup-variants" aria-label="Exercise variants">${versions.map((value, i) => {
     const family = exerciseFamily(value.name);
-    return html`<button type="button" class="setup-variant" data-setup-version="${i}">${preview(value)}
+    return html`<button type="button" class="setup-variant" aria-pressed="${String(entry.name===value.name)}" data-setup-version="${i}">${preview(value)}
       <span><b>${exerciseDisplayName(value.name).replace(/ · (Stack|Plate Loaded)$/,'')}</b><small>${[stationLabel(value), family && sideLabel(value, family)].filter(Boolean).join(' · ')}</small></span>${icons.chevron}</button>`;
   })}</div>`;
   const focus = () => focusPanel({name:gripName(),attachment,grip,unilateral:entry.unilateral}, handleOptions());
@@ -296,31 +296,62 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
   });
 }
 
+export function libraryResult(item, key, {quick = false, complete = false} = {}) {
+  const choice = libraryNeedsChoice(item);
+  const action = complete ? 'Already added' : choice ? 'Choose version' : 'Add exercise';
+  return html`<div class="exercise-guide-result-line picker-result">
+    <button type="button" class="exercise-library-row" data-exercise-guide="${item.name}" aria-haspopup="dialog">
+      <span class="exercise-guide-button">${exerciseIcon(item)}</span>
+      <span class="exercise-library-name"><b>${item.displayName}</b><small>${libraryRowDetail(item)}</small></span>
+      <span class="sr-only">Exercise guide</span>
+    </button>
+    <button type="button" class="picker-action${complete ? ' added' : ''}"
+      ${quick ? html`data-quick-pick="${key}"` : html`data-add="${item.name}" data-library-key="${key}"`}
+      ${busyAttr(complete)} aria-label="${action} · ${item.displayName}" aria-haspopup="dialog">
+      ${complete ? icons.check : choice ? icons.list : icons.plus}
+    </button>
+  </div>`;
+}
+
+export function chooseLibraryFilter(button, group, equipment) {
+  const muscle = button.dataset.choice === 'muscle';
+  return chooseOption({
+    trigger:button, title:muscle ? 'Muscle group' : 'Equipment', selected:muscle ? group : equipment,
+    options:(muscle ? GROUP_FILTERS : EQUIPMENT_FILTERS).map(value => ({
+      value, label:muscle ? (value === 'All' ? 'All muscles' : value) : equipmentLabel(value),
+    })),
+  });
+}
+
 export function pickWorkoutExercise(exercises, lastUsed) {
-  const allowed = entry => canAddExercise(entry) && !variantAlreadyIn(exercises, entry);
+  let group = 'All', equipment = 'All equipment', filteredIds;
+  const filtered = () => group !== 'All' || equipment !== 'All equipment';
+  const filters = () => html`${choiceField({label:'Muscle',value:group === 'All' ? 'All muscles' : group,field:'muscle'})}
+    ${choiceField({label:'Equipment',value:equipmentLabel(equipment),field:'equipment'})}`;
+  const allowed = entry => canAddExercise(entry) && !variantAlreadyIn(exercises, entry) &&
+    (!filteredIds || filteredIds.has(exerciseId(entry.name)));
   const pageSize = 24;
   let limit = pageSize, shown = new Map();
   const options = query => {
     const searching = !!query.trim();
-    const recent = searching ? [] : recentExerciseEntries(lastUsed).filter(allowed);
-    const popular = searching ? [] : popularExerciseEntries(allowed).filter(item=>!recent.some(r=>r.name===item.name)).slice(0, 5);
+    const recent = searching || filtered() ? [] : recentExerciseEntries(lastUsed).filter(allowed);
+    const popular = searching || filtered() ? [] : popularExerciseEntries(allowed).filter(item=>!recent.some(r=>r.name===item.name)).slice(0, 5);
     const popularGroups = new Set(popular.map(item => item.movement.id));
-    const matches = libraryMatches(query, 'All', 'All equipment', allowed).filter(item => !popularGroups.has(item.movement.id) && !(item.exact && recent.some(r=>r.name===item.name)));
+    const matches = libraryMatches(query, group, equipment, allowed).filter(item => !popularGroups.has(item.movement.id) && !(item.exact && recent.some(r=>r.name===item.name)));
     shown = new Map();
     const row = (item, key) => {
       shown.set(key, item);
-      return html`<div class="exercise-guide-result-line"><button type="button" class="exercise-library-row" data-quick-pick="${key}">
-        <span class="exercise-library-name"><b>${item.displayName}</b><small>${libraryRowDetail(item)}</small></span>
-        <span class="quick-pick-action" aria-hidden="true">${libraryNeedsChoice(item) ? icons.chevron : icons.plus}</span>
-        <span class="sr-only">${libraryNeedsChoice(item) ? 'Choose a version' : 'Add exercise'}</span>
-      </button>${exerciseGuideButton(item.name,{thumbnail:true})}</div>`;
+      return libraryResult(item, key, {quick:true});
     };
-    return html`<p class="sr-only" role="status">${matches.length} exercises</p>
+    return html`<div class="${filtered() ? 'exercise-library-results-head' : 'sr-only'}">
+      <span role="status">${matches.length} ${matches.length === 1 ? 'match' : 'matches'}</span>
+      ${filtered() ? html`<button type="button" class="link-btn" data-quick-reset>Reset filters</button>` : ''}
+    </div>
       ${recent.length ? html`<h3 class="exercise-library-section">Favorites &amp; recent</h3>
         ${recent.slice(0,3).map(entry => row(exactEntry(entry), 'recent-' + entry.name))}
         ${recent.length > 3 ? html`<details class="exercise-library-recent"><summary>More recent exercises</summary>${recent.slice(3).map(entry => row(exactEntry(entry), 'recent-' + entry.name))}</details>` : ''}` : ''}
       ${popular.length ? html`<h3 class="exercise-library-section">Popular exercises</h3>${popular.map(item => row(item, 'popular-' + item.name))}` : ''}
-      ${!searching && matches.length ? html`<h3 class="exercise-library-section">All exercises</h3>` : ''}
+      ${!searching && !filtered() && matches.length ? html`<h3 class="exercise-library-section">All exercises</h3>` : ''}
       ${matches.slice(0, limit).map(item => row(item, item.movement.id))}
       ${matches.length > limit ? html`<button type="button" class="btn btn-soft library-more" data-quick-more>Show more exercises</button>` : ''}
       ${!matches.length && !popular.length ? html`<p class="exercise-library-empty muted">No matching exercises. Try another name.</p>` : ''}`;
@@ -331,18 +362,42 @@ export function pickWorkoutExercise(exercises, lastUsed) {
       <label for="quickExerciseSearch" class="sr-only">Search exercises</label>
       <input id="quickExerciseSearch" class="input" type="search" autocomplete="off" placeholder="Search exercises">
       <button type="button" class="icon-btn exercise-library-clear" aria-label="Clear exercise search" data-quick-clear hidden>${icons.x}</button>
-    </div><div class="exercise-library-list" data-quick-results>${options('')}</div>`,
+    </div><div class="exercise-library-filters">${filters()}</div>
+    <div class="exercise-library-list" data-quick-results>${options('')}</div>`,
     onMount(sheet, close) {
       const search = sheet.querySelector('input'), results = sheet.querySelector('[data-quick-results]');
       const clear = sheet.querySelector('[data-quick-clear]');
       const update = () => {
         limit = pageSize;
         clear.hidden = !search.value;
+        results.scrollTop = 0;
         render(results, options(search.value));
       };
+      const filterBar = sheet.querySelector('.exercise-library-filters');
+      function refreshFilters() {
+        filteredIds = filtered() ? new Set(searchExerciseGuide('', {group,equipment}).map(id => exerciseId(guideCatalogEntry(id).name))) : null;
+        render(filterBar, filters());
+        update();
+      }
+      on(filterBar, 'click', '[data-choice]', async (_, button) => {
+        const field = button.dataset.choice;
+        const value = await chooseLibraryFilter(button, group, equipment);
+        if (value === null || !button.isConnected) return;
+        if (field === 'muscle') group = value;
+        else equipment = value;
+        refreshFilters();
+        filterBar.querySelector('[data-choice="' + field + '"]')?.focus({preventScroll:true});
+      });
       search.addEventListener('input', update);
       clear.addEventListener('click', () => { search.value = ''; update(); search.focus(); });
       results.addEventListener('click', async event => {
+        if (event.target.closest('[data-quick-reset]')) {
+          group = 'All';
+          equipment = 'All equipment';
+          refreshFilters();
+          search.focus();
+          return;
+        }
         const preview = event.target.closest('[data-exercise-guide]');
         if (preview) {
           const button = preview.parentElement.querySelector('[data-quick-pick]');

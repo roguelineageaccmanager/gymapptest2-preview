@@ -12,6 +12,7 @@ import { account } from '../cloud/sync.js';
 import { locationField } from './preferences.js';
 import { locationById } from '../domain/locations.js';
 import * as api from '../cloud/gym-dates.js';
+import { demoDates, demoViewer } from '../cloud/demo-social.js';
 import { DURATIONS, phase, canCheckIn, startOf, endOf, quickStartTime, validateDraft, groupDates, unanswered } from '../domain/gym-dates.js';
 import { openSheet, confirmDialog } from './sheet.js';
 import { profileAvatar } from './profile-banner.js';
@@ -20,17 +21,18 @@ import { icons } from './icons.js';
 let data = null, error = '', loading = false, owner = null, friendsOf = () => [], missing = false;
 let lastDateLoad = 0;
 const expanded = new Set(), sending = new Set(); // date ids: all comments shown / a comment on its way
-const me = () => account.user?.id;
+const me = () => account.user?.id || demoViewer();
+const datesApi = () => demoViewer() ? demoDates : api;
 const changed = () => emit('gym:dates');
 
 export async function refreshGymDates() {
   const user = me();
-  if (!user || !account.ready || loading) return;
+  if (!user || (!account.ready && !demoViewer()) || loading) return;
   if (owner !== user) { owner = user; data = null; error = ''; }
   loading = true;
   lastDateLoad = Date.now();
   try {
-    const r = await api.loadDates();
+    const r = await datesApi().loadDates();
     if (me() !== user) return;
     missing = !!r.missing;
     if (r.error && !r.missing) error = r.error;
@@ -160,7 +162,7 @@ async function openDateSheet(quick, inviteId = '') {
   const summary = () => { const s = startAt(), e = new Date(s.getTime() + duration * 60000); return relativeDay(s) + ' · ' + fmtTime(s) + '–' + fmtTime(e); };
   const result = await openSheet({
     title: quick === 0 ? 'Going to the gym now' : 'Plan a gym date',
-    subtitle: 'Only your friends can see it.',
+    subtitle: demoViewer() ? 'Local demo only. No invitations will be sent.' : 'Only your friends can see it.',
     className: 'date-sheet',
     body: html`
       ${quick === 0 ? '' : html`<div class="field gd-picker"><span>Day</span>
@@ -218,13 +220,13 @@ async function openDateSheet(quick, inviteId = '') {
     if (button.getAttribute('aria-disabled') === 'true') return;
     const label = button.textContent; button.setAttribute('aria-disabled', 'true'); button.textContent = 'Posting…';
     const later = toastLater();
-    const r = await api.createDate({ ...draft, workout: field('workout').value, inviteIds });
+    const r = await datesApi().createDate({ ...draft, workout: field('workout').value, inviteIds });
     button.removeAttribute('aria-disabled'); button.textContent = label;
     if (!sheet.isConnected) { if (!r.error) later('Gym date posted.'); refreshGymDates(); return; }
     if (r.error) { err.textContent = r.error; return; }
     finish(true);
   }
-  if (result) { haptic(20); toast(quick === 0 ? 'Posted. Friends can see you’re at the gym.' : 'Gym date posted. Friends can join now.', { tone: 'accent' }); refreshGymDates(); }
+  if (result) { haptic(20); toast(demoViewer() ? 'Gym date saved to this preview.' : quick === 0 ? 'Posted. Friends can see you’re at the gym.' : 'Gym date posted. Friends can join now.', { tone: 'accent' }); refreshGymDates(); }
 }
 
 let realtimeFor = null;
@@ -261,10 +263,10 @@ export function initGymDates(root, { friends }) {
     const status = b.dataset.gdReply;
     if (data) { const r = myReply({ id: b.dataset.gdId }); if (r) r.status = status; else data.rsvps.push({ date_id: b.dataset.gdId, user_id: me(), status, user: { username: account.profile?.username } }); changed(); }
     run(b, async () => {
-      const r = await api.reply(b.dataset.gdId, status);
+      const r = await datesApi().reply(b.dataset.gdId, status);
       // A server without the "late" answer stores Going instead (see cloud/gym-dates.js).
       if (r.fallback) { const mine = myReply({ id: b.dataset.gdId }); if (mine) mine.status = r.fallback; changed(); toast('Saved as Going. Later isn’t available on the server yet.'); }
-      else if (!r.error && status === 'late') toast('Friends will know you’re coming later.');
+      else if (!r.error && status === 'late' && !demoViewer()) toast('Friends will know you’re coming later.');
       return r;
     }, status === 'going' ? 'See you there.' : '');
   });
@@ -279,7 +281,7 @@ export function initGymDates(root, { friends }) {
     if (!text) { input.focus(); return; }
     if (sending.has(id)) return;
     sending.add(id); changed();
-    const r = await api.postComment(id, text);
+    const r = await datesApi().postComment(id, text);
     sending.delete(id);
     if (r.missing && data) data.comments = null; // the server lost the table: hide quietly
     else if (r.error) toast(r.error, { tone: 'error' });
@@ -295,17 +297,17 @@ export function initGymDates(root, { friends }) {
     if (b.getAttribute('aria-disabled') === 'true') return;
     const id = b.dataset.gdCommentDelete;
     b.setAttribute('aria-disabled', 'true');
-    const r = await api.deleteComment(id);
+    const r = await datesApi().deleteComment(id);
     b.removeAttribute('aria-disabled');
     if (r.error) { toast(r.error, { tone: 'error' }); return; }
     if (Array.isArray(data?.comments)) data.comments = data.comments.filter(c => c.id !== id);
     changed();
     toast('Comment deleted.');
   });
-  on(root, 'click', '[data-gd-checkin]', (e, b) => { haptic(20); run(b, () => api.checkIn(b.dataset.gdCheckin), 'Checked in. Friends can see you’re there.'); });
+  on(root, 'click', '[data-gd-checkin]', (e, b) => { haptic(20); run(b, () => datesApi().checkIn(b.dataset.gdCheckin), demoViewer() ? 'Checked in on this device.' : 'Checked in. Friends can see you’re there.'); });
   on(root, 'click', '[data-gd-cancel]', async (e, b) => {
-    if (!await confirmDialog('Friends who said they’re going will see it’s off.', { title: 'Cancel this gym date?', ok: 'Cancel date', danger: true })) return;
-    run(b, () => api.cancelDate(b.dataset.gdCancel), 'Gym date cancelled.');
+    if (!await confirmDialog(demoViewer() ? 'Remove this date from the preview.' : 'Friends who said they’re going will see it’s off.', { title: 'Cancel this gym date?', ok: 'Cancel date', danger: true })) return;
+    run(b, () => datesApi().cancelDate(b.dataset.gdCancel), 'Gym date cancelled.');
   });
   let readyFor = null;
   listen('gym:account', () => {

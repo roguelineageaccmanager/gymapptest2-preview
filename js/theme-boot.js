@@ -42,7 +42,7 @@
     root.toggleAttribute('data-workout-docked', settings.workoutDock === 'docked' ||
       (!settings.workoutDock || settings.workoutDock === 'auto') && clear && !glass);
     root.toggleAttribute('data-keep-outlines', settings.keepOutlines ?? glass);
-    root.toggleAttribute('data-star-background', clear && settings.starBackground === true);
+    root.toggleAttribute('data-star-background', settings.starBackground !== false);
     try {
       root.toggleAttribute('data-full-visual-effects', JSON.parse(localStorage.getItem(prefix + 'gymFullVisualEffects') || 'false') === true);
     } catch { root.removeAttribute('data-full-visual-effects'); }

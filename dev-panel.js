@@ -21,8 +21,8 @@ import { exerciseDisplayName, exerciseId } from './js/domain/exercises.js';
 import { CATALOG } from './js/domain/catalog.js';
 import { sanitizeExercise } from './js/domain/plan.js';
 import { PALETTES } from './js/domain/appearance.js';
-import { isSecondsTarget } from './js/domain/measurement.js';
-import { saveRotation } from './js/ui/rotation.js';
+import { targetValue } from './js/domain/measurement.js';
+import { bodyLoadMode, bodyWeightOn, withLoggingSides } from './js/domain/exercise-logging.js';
 import { segTabs } from './js/ui/seg-tabs.js';
 import { installLatestUpdate } from './js/native.js';
 import { PLAN_UPDATE_NOTES } from './js/ui/patch-notes.js';
@@ -62,50 +62,67 @@ const FOODS = {
   Snacks: [['Protein shake', 160, 30, 4, 2, null], ['Banana', 105, 1, 27, 0, 120], ['Peanut butter toast', 290, 11, 28, 16, null]],
 };
 
-// Each tuple is a real catalog exercise, its example load, working rows and target.
+// The first day is a quick pass through the main logging modes. The other
+// workouts let you compare related loads, side rows, attachments and timers.
+const bench = ['Barbell Bench Press', 60, 3, '8–12 reps', {warmupSets:2, progressKg:2.5}];
 const PRACTICE_WORKOUTS = {
-  'Regular lifts': [
-    ['Barbell Bench Press', 60, 3, '8–12 reps', {warmupSets:2, progressKg:2.5}],
-    ['Barbell Back Squat', 85, 3, '6–8 reps', {warmupSets:2}],
-    ['Barbell Row', 50, 3, '8–12 reps'],
-  ],
-  Dumbbells: [
-    ['Incline Dumbbell Press', 22, 3, '8–12 reps', {warmupSets:1}],
-    ['Incline Dumbbell Curl', 12, 3, '8–12 reps', {supersetNext:true}],
-    ['Dumbbell Lateral Raise', 6, 3, '12–15 reps'],
-    ['Dumbbell Pullover', 20, 2, '10–12 reps'],
-  ],
-  'Left and right': [
-    ['Single-Arm Cable Row', 25, 4, '8–12 reps', {unilateral:true, attachment:'handle', warmupSets:2}],
-    ['Single-Arm Plate-Loaded Pulldown', 30, 4, '8–12 reps', {unilateral:true}],
-    ['Single-Leg Plate-Loaded Leg Press', 45, 4, '8–12 reps', {unilateral:true}],
-  ],
-  'Legs and machines': [
-    ['Plate-Loaded Leg Press', 140, 3, '8–12 reps', {warmupSets:2, progressKg:5}],
-    ['Leg Extension', 37.5, 3, '10–12 reps'],
-    ['Seated Band Hamstring Curl', 0, 2, '12–15 reps'],
-    ['Cable Curl', 20, 2, '8–12 reps'],
+  'Logging sampler': [
+    bench,
+    ['Pull-up', 0, 1, '6 reps'],
+    ['Plank', 0, 1, '30 s', {rest:30}],
+    ['Incline Dumbbell Press', 22, 1, '8 reps'],
+    ['Assisted Pull-Up', 20, 1, '8 reps', {grip:'overhand'}],
+    ['Weighted Pull-Up', 10, 1, '4 reps'],
+    ['Barbell Row', 50, 1, '8 reps'],
   ],
   Bodyweight: [
-    ['Push-Up', 0, 3, '8–12 reps'],
-    ['Pull-Up', 0, 2, '4–8 reps'],
-    ['Assisted Pull-Up', 24, 2, '8–12 reps'],
-    ['Weighted Dip', 10, 2, '6–10 reps'],
+    ['Pull-up', 0, 2, '6 reps'],
+    ['Assisted Pull-Up', 20, 2, '8 reps', {grip:'overhand'}],
+    ['Weighted Pull-Up', 10, 2, '4 reps'],
+    ['Band Assisted Pull-Up', 0, 2, '8 reps'],
+    ['Push-up', 0, 2, '10 reps'],
+    ['Weighted Dip', 10, 2, '6 reps'],
   ],
   'Holds and cardio': [
     ['Plank', 0, 2, '30 s', {rest:30}],
     ['Side Plank', 0, 4, '25 s', {unilateral:true, rest:25}],
+    ['Weighted Plank', 5, 2, '20 s', {rest:30}],
     ['Dead Hang', 0, 2, '20 s'],
     ['Incline Treadmill Walk', 0, 1, '120 s'],
     ['Stair Climber', 0, 1, '90 s'],
   ],
+  Dumbbells: [
+    ['Incline Dumbbell Press', 22, 2, '8–12 reps', {warmupSets:1}],
+    ['Incline Dumbbell Curl', 12, 2, '8–12 reps', {supersetNext:true}],
+    ['Dumbbell Lateral Raise', 6, 2, '12–15 reps'],
+    ['Dumbbell Pullover', 20, 2, '10–12 reps'],
+    ['Dumbbell Squat', 16, 2, '8 reps'],
+    ['Dumbbell Lunges', 10, 2, '8 reps'],
+  ],
+  'Cables and sides': [
+    ['Lat Pulldown', 40, 2, '8–12 reps', {attachment:'latbar', grip:'wide'}],
+    ['Single-Arm Cable Row', 25, 4, '8–12 reps', {unilateral:true, attachment:'handle', warmupSets:2}],
+    ['Single-Arm Plate-Loaded Pulldown', 30, 4, '8–12 reps', {unilateral:true}],
+    ['Single-Leg Plate-Loaded Leg Press', 45, 4, '8–12 reps', {unilateral:true}],
+    ['Cable Curl', 20, 2, '8–12 reps'], // Leave one attachment open for the Plan reminder.
+  ],
+  'Legs and machines': [
+    ['Plate-Loaded Leg Press', 140, 3, '8–12 reps', {warmupSets:2, progressKg:5}],
+    ['Leg Press', 80, 2, '8 reps'],
+    ['Smith Machine Squat', 50, 2, '8 reps'],
+    ['Leg Extension', 37.5, 3, '10–12 reps'],
+    ['Seated Band Hamstring Curl', 0, 2, '12–15 reps'],
+  ],
+  'Free weights': [
+    bench,
+    ['Barbell Back Squat', 85, 3, '6–8 reps', {warmupSets:2}],
+    ['EZ-Bar Curl', 20, 2, '10 reps'],
+    ['Goblet Squat', 16, 2, '8 reps'],
+    ['Double Kettlebell Push Press', 12, 2, '8 reps'],
+    ['Plate Pinch', 5, 2, '20 s'],
+  ],
 };
 
-const DEMO_TEMPLATES = {
-  lab: {name:'Exercise lab', summary:'Dumbbells, barbells, machines, left/right sets, supersets, bodyweight and timers.', workouts:Object.keys(PRACTICE_WORKOUTS)},
-  rotation: {name:'Rotation and legs', summary:'A rotation with leg press, single-leg work, saved workouts and LP.', workouts:['Regular lifts', 'Dumbbells', 'Left and right', 'Legs and machines']},
-  timed: {name:'Timed and bodyweight', summary:'Planks, side planks, hangs, cardio, and standard, assisted and weighted bodyweight lifts.', workouts:['Holds and cardio', 'Bodyweight']},
-};
 const SEEDED_DEMO = 'previewAccountSeeded';
 const CATEGORIES = new Map(CATALOG.map(entry => [exerciseId(entry.name), entry.cat]));
 
@@ -113,38 +130,50 @@ function practiceExercise([name, plannedWeight, sets, target, setup]) {
   return sanitizeExercise({name, cat:CATEGORIES.get(exerciseId(name)), plannedWeight, sets, target, ...setup});
 }
 
-function seedDemoAccount(profile) {
-  const template = DEMO_TEMPLATES[profile.template];
-  if (!template || read(SEEDED_DEMO, false)) return;
-  seedDemo(); // Reuse the preview's sample meals, goals and weigh-ins.
-  const names = template.workouts;
-  state.workouts = Object.fromEntries(names.map(name => [name, PRACTICE_WORKOUTS[name].map(practiceExercise)]));
-  state.schedule = Object.fromEntries(Array.from({length:7}, (_, day) => [day, day < names.length ? names[day] : null]));
+// Use the same side expansion and dated bodyweight snapshots as a real log.
+function practiceLog(routine, date) {
+  const bodyWeightKg = bodyWeightOn(state.weights, date);
+  return routine.map(withLoggingSides).map(exercise => {
+    const {name, target, unilateral, attachment, grip, plannedWeight, sets} = exercise;
+    const body = bodyLoadMode(name);
+    const count = parseInt(targetValue(exercise), 10) || 8;
+    return {
+      name, target, unilateral, attachment, grip,
+      ...(body && bodyWeightKg != null ? {bodyWeightKg} : {}),
+      sets: Array.from({length:sets}, () => ({
+        w: plannedWeight ? String(plannedWeight) : '',
+        r: String(count),
+        ...(body === 'band' ? {note:'Light band'} : {}),
+        done: true,
+      })),
+    };
+  });
+}
+
+function seedDemoAccount() {
+  if (read(SEEDED_DEMO, false)) return;
   const now = new Date();
-  state.schedule[mondayIndex(now.getDay())] = names[0];
+  seedMealsAndWeights(now);
+  const names = Object.keys(PRACTICE_WORKOUTS);
+  state.workouts = Object.fromEntries(names.map(name => [name, PRACTICE_WORKOUTS[name].map(practiceExercise)]));
+  // Start with the sampler regardless of weekday without losing a workout.
+  const today = mondayIndex(now.getDay());
+  state.schedule = Object.fromEntries(names.map((name, offset) => [(today + offset) % 7, name]));
+  write('restDays:guest', []);
   state.logs = {};
   state.bypass = {};
   for (let ago = names.length * 2; ago >= 1; ago--) {
-    const date = ymd(addDays(now, -ago));
-    const day = names[(ago - 1) % names.length];
-    const exercises = state.workouts[day].map(({name, target, sets, plannedWeight, unilateral, attachment}) => ({
-      name, target, unilateral, attachment,
-      sets: Array.from({length:sets}, () => ({
-        w: plannedWeight ? String(plannedWeight) : '',
-        r: String(isSecondsTarget(target) ? parseInt(target, 10) : 8),
-        done: true,
-      })),
-    }));
+    const past = addDays(now, -ago), date = ymd(past);
+    const day = state.schedule[mondayIndex(past.getDay())];
+    const exercises = practiceLog(state.workouts[day], date);
     state.logs[date] = [{id:id(), day, time:date + 'T12:00:00.000Z', duration:1800, exercises}];
   }
-  Object.assign(state.settings, {autoWarmup:true, restTimers:true, weightPicker:true, progressSuggestions:true});
+  Object.assign(state.settings, {autoWarmup:true, restTimers:true, weightPicker:true, suggestNextWeight:true, progressSuggestions:true,
+    rotation:{on:false,cycle:names.flatMap(name => [name, null])}});
   saveSettings();
   savePlan({silent:true});
   saveLogs({silent:true});
   saveBypass({silent:true});
-  if (profile.template === 'rotation') {
-    saveRotation({on:true, cycle:['Regular lifts', null, 'Dumbbells', null, 'Left and right', null, 'Legs and machines', null]});
-  }
   write(SEEDED_DEMO, true);
 }
 
@@ -157,28 +186,30 @@ function openDemoAccount(id) {
 
 function demoAccounts() {
   const accounts = previewDemoAccounts();
+  const combined = accounts.find(profile => profile.combined);
+  const earlier = accounts.filter(profile => profile.id !== combined?.id);
   return openSheet({
-    title:'Demo accounts',
-    body:html`<p class="muted small">Each demo keeps its own workouts and history on this browser.</p>
+    title:'Demo account',
+    body:html`<p>Try pull-ups, timed planks, dumbbells and machines across seven workouts.${combined ? '' : ' Start with an 80 kg sample weigh-in.'}</p>
+      <p class="muted small">Your demo history stays on this device.</p>
       ${previewDemoProfile ? html`<p>Using <b>${previewDemoProfile.name}</b></p>` : ''}
-      ${accounts.length ? html`<h3>Saved demos</h3><div class="demo-profile-list">${accounts.map(profile => html`
+      ${!combined || combined.id !== previewDemoProfile?.id ? html`<div class="demo-profile-list">
+        <button type="button" class="btn btn-primary" data-create-demo="lab">${combined ? 'Resume demo' : 'Start demo'}</button>
+      </div>` : ''}
+      ${earlier.length ? html`<details><summary>Earlier demos</summary><div class="demo-profile-list">${earlier.map(profile => html`
         <button type="button" class="btn btn-soft" data-open-demo="${profile.id}"${profile.id === previewDemoProfile?.id ? ' disabled' : ''}>${profile.name}</button>
-      `)}</div>` : ''}
-      <h3>Create a demo</h3><div class="demo-profile-list">${Object.entries(DEMO_TEMPLATES).map(([key, template]) => html`
-        <button type="button" class="btn btn-secondary demo-template" data-create-demo="${key}">
-          <strong>${template.name}</strong><small>${template.summary}</small>
-        </button>
-      `)}</div>`,
+      `)}</div></details>` : ''}`,
     actions: previewDemoProfile ? [{label:'Exit demo',value:'exit',tone:'secondary'}] : [],
     onMount(sheet, close) {
       sheet.addEventListener('click', event => {
         const existing = event.target.closest('[data-open-demo]')?.dataset.openDemo;
-        const template = event.target.closest('[data-create-demo]')?.dataset.createDemo;
-        if (existing && accounts.some(profile => profile.id === existing)) return close(existing);
-        if (!Object.hasOwn(DEMO_TEMPLATES, template)) return;
+        if (existing && earlier.some(profile => profile.id === existing)) return close(existing);
+        if (!event.target.closest('[data-create-demo]')) return;
         try {
-          const count = accounts.filter(profile => profile.template === template).length;
-          const profile = {id:crypto.randomUUID(), name:DEMO_TEMPLATES[template].name + (count ? ' ' + (count + 1) : ''), template};
+          // Recheck the index on tap in case another preview tab started it.
+          const current = previewDemoAccounts().find(profile => profile.combined);
+          if (current) return close(current.id);
+          const profile = {id:crypto.randomUUID(), name:'Exercise lab', template:'lab', combined:true};
           savePreviewDemoAccount(profile);
           close(profile.id);
         } catch { toast('Could not save this demo in the browser.', {tone:'error'}); }
@@ -210,7 +241,12 @@ function seedDemo() {
   state.bypass = bypass;
   state.scheduleHistory = {}; // the demo plan applies to all past days too
   savePlan({ silent: true }); saveLogs({ silent: true }); saveBypass({ silent: true });
-  for (let back = 60; back >= 0; back -= 3) setWeight(ymd(addDays(today, -back)), Math.round((83 - (60 - back) * .05 + between(-.4, .4)) * 10) / 10);
+  seedMealsAndWeights(today);
+}
+
+function seedMealsAndWeights(today) {
+  for (let back = 60; back > 0; back -= 3) setWeight(ymd(addDays(today, -back)), Math.round((83 - (60 - back) * .05 + between(-.4, .4)) * 10) / 10);
+  setWeight(ymd(today), 80); // Predictable pull-up examples: 80 kg, 60 kg assisted, 90 kg weighted.
   // Meals: 30 days with macros (today only breakfast), water, goals and a checklist.
   const diary = [], water = [];
   for (let back = 30; back >= 0; back--) {
@@ -298,6 +334,8 @@ const ACTIONS = {
   training() { go('plan'); document.querySelector('#plan-tab-training')?.click(); },
   twoPhones() { window.open(new URL('phone.html?phones=2', location.href), '_blank', 'noopener'); },
   socialTesting() {
+    if (previewDemoProfile || !signedIn() && !document.documentElement.hasAttribute('data-account-required')) return go('crew');
+    if (!signedIn()) return demoAccounts();
     const url = new URL('phone.html?phones=2', location.href);
     return openSheet({
       title:'Test Friends and Socials',
@@ -361,7 +399,7 @@ const ACTIONS = {
     if (!routine) { toast('Load the demo account first.'); return; }
     const ds = ymd();
     state.logs[ds] = [{ id: id(), day: routine, time: new Date().toISOString(), duration: 3720,
-      exercises: (state.workouts[routine] || []).map(e => ({ name: e.name, target: e.reps || '8', sets: Array.from({ length: e.sets || 3 }, () => ({ w: '60', r: '8', done: true })) })) }];
+      exercises: practiceLog(state.workouts[routine] || [], ds) }];
     saveLogs(); go('today'); toast('Today now has a saved workout.');
   },
   warmups() {
@@ -388,7 +426,7 @@ const ACTIONS = {
 };
 
 const BUTTONS = [
-  ['Playground', [['demoAccounts','Demo accounts'],['socialTesting','Friends and Socials'],['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
+  ['Playground', [['demoAccounts','Demo account'],['socialTesting','Friends and Socials'],['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
   ['Screens', [['updateTour','Update tour'],['updatePost','Update announcement'],['progress','Progress pictures'],['calendar','My calendar'],['profileCalendar','Profile calendar sample'],['exerciseLibrary','Exercise library'],['meal','Add meal'],['rankCalculator','Rank calculator'],['blackStars','Pure black stars'],['reload','Check preview update']]],
   ['Scenarios', [['exerciseTest','Exercise test'],['layoutWorkout','Workout layout'],['workout','Today’s workout'],['warmups','Warm-up test'],['savedToday','Finish workout'],['crowd','12 friends training'],['evening','Evening check-in'],['planNone','Empty week']]],
   ['Alerts', [['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendAccepted','Friend accepted'],['friendDot','Unread friends dot'],['gymDate','Gym date invite'],['gymReminder','Gym date reminder'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
@@ -398,7 +436,7 @@ const BUTTONS = [
 function openPanel() {
   if (document.documentElement.hasAttribute('data-account-required')) {
     void openSheet({ title:'Preview tools',
-      actions:[{label:'Demo accounts',tone:'primary',value:'demoAccounts'},{label:'Friends and Socials',tone:'secondary',value:'socialTesting'},{label:'Exercise test',tone:'secondary',value:'exerciseTest'},{label:'Close'}],
+      actions:[{label:'Demo account',tone:'primary',value:'demoAccounts'},{label:'Friends and Socials',tone:'secondary',value:'socialTesting'},{label:'Exercise test',tone:'secondary',value:'exerciseTest'},{label:'Close'}],
     }).then(action=>{ if (action) ACTIONS[action]?.(); });
     return;
   }
@@ -435,13 +473,13 @@ function mountPreviewEntry() {
   $('previewEntryTest').addEventListener('click', openPanel);
   $('previewEntryDemo').addEventListener('click', demoAccounts);
 
-  render(themeList, html`<div class="preview-theme-grid">
+  render(themeList, html`<label class="toggle"><input type="checkbox" data-entry-glass><span>Glass look</span></label>
+      <div class="preview-theme-grid">
         ${PALETTES.map(({id, name}) => html`
           <button type="button" class="preview-theme-tile" data-entry-theme="${id}" aria-pressed="false">
             <span class="preview-theme-swatch" aria-hidden="true"></span><span>${name}</span>
           </button>`)}
-      </div>
-      <label class="toggle"><input type="checkbox" data-entry-glass><span>Glass look</span></label>`);
+      </div>`);
   const glass = themeList.querySelector('[data-entry-glass]');
 
   const tiles = [...themeList.querySelectorAll('[data-entry-theme]')];
@@ -478,4 +516,5 @@ document.addEventListener('click', event => {
   if (event.target.closest('.dev-fab')) openPanel();
 });
 mountPreviewEntry();
-if (previewDemoProfile) seedDemoAccount(previewDemoProfile);
+// Earlier profiles retain their original plans even if they predate the seed flag.
+if (previewDemoProfile?.combined) seedDemoAccount();

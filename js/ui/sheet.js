@@ -6,6 +6,32 @@ import { icons } from './icons.js';
 const open = []; // stack of open sheets; only the top one reacts to Escape
 let counter = 0;
 
+// Close and settle the menu before a selection opens the next dialog.
+export async function actionSheet(trigger, title, actions) {
+  if (trigger.getAttribute('aria-expanded') === 'true') return;
+  const items = actions.filter(Boolean);
+  trigger.setAttribute('aria-expanded', 'true');
+  try {
+    const key = await openSheet({
+      title, className: 'workout-options', navigation: 'close', settleHistory: true,
+      body: html`<div class="workout-options-list">${items.map(item => html`
+        <button type="button" class="row row-btn workout-option${item.danger ? ' danger' : ''}" data-option="${item.key}">
+          ${item.icon}<span class="row-main">${item.label}</span>
+        </button>`)}
+      </div>`,
+      onMount(sheet, close) {
+        sheet.querySelector('.workout-options-list').addEventListener('click', event => {
+          const option = event.target.closest('[data-option]');
+          if (option) close(option.dataset.option);
+        });
+      },
+    });
+    if (trigger.isConnected) return key;
+  } finally {
+    trigger.setAttribute('aria-expanded', 'false');
+  }
+}
+
 export function discardAccountSheets() {
   [...open].reverse().forEach(entry => {
     // Let an intentional sign-out finish its own confirmation and feedback.

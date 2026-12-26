@@ -61,6 +61,10 @@ for (const [theme, width] of [['Graphite', 390], ['Midnight', 320], ['Ultra Whit
     await expect(page.getByRole('tab', {name:'Calendar'})).toHaveCSS('background-color', clear);
     await page.getByRole('tab', {name:'Analytics'}).click();
     await expect(page.getByRole('button', {name:/^Show all .* entries$/})).toHaveCSS('background-color', clear);
+    await expect(page.locator('#strengthExerciseResults')).toHaveCount(0);
+    await expect(page.locator('[data-stats-panel=analytics] .tiles .tile').first()).toHaveCSS('outline-style','none');
+    await page.locator('[data-find-lift]').click();
+    await page.locator('#strengthSearch').fill('bench');
     const lift = page.locator('.strength-lift-list .rank-exercise').first();
     await expect(lift).toHaveCSS('background-color', clear);
     await expect(lift).toHaveCSS('box-shadow', 'none');
@@ -155,7 +159,7 @@ test('a stale cloud schedule does not trigger a write back or exclude the active
   expect(result).toEqual({edits:0,day:'Legs and machines',legsRanked:true});
 });
 
-test('saved workout tiles and the current-day highlight stay visible in Ultra White Glass', async ({page}) => {
+test('saved workout tiles and the upcoming list stay visible in Ultra White Glass', async ({page}) => {
   await selectWhiteGlass(page);
   await page.getByRole('button', {name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
@@ -168,14 +172,17 @@ test('saved workout tiles and the current-day highlight stay visible in Ultra Wh
   await expect(page.locator('#page-today .hero-card.done')).not.toHaveCSS('background-color', clear);
   await expect(tile).toBeVisible();
   await expect(tile).not.toHaveCSS('border-radius', '0px');
-  await expect(page.locator('#page-today .week-day.today')).not.toHaveCSS('background-color', clear);
-  await expect(page.locator('#page-today .week-day.today .wd-letter')).toHaveCSS('text-decoration-line','none');
-  await expect(page.locator('#page-today .week-day.today')).toHaveCSS('outline-style','solid');
-  await expect(page.locator('#page-today .up-row').first()).toHaveCSS('outline-style','solid');
+  await expect(page.locator('#page-today .week-day')).toHaveCount(7);
+  await expect(page.locator('#page-today [aria-current=date] .wd-dot')).toHaveCSS('border-top-width','0px');
+  await expect(page.locator('#page-today [data-key="week"]')).toHaveCSS('outline-style','solid');
+  await expect(page.locator('#page-today .week-day.today')).toHaveCSS('outline-style','none');
+  await expect(page.locator('#page-today .up-weeks')).toHaveCSS('outline-style','solid');
+  await expect(page.locator('#page-today .up-row').first()).toHaveCSS('outline-style','none');
   const fuel = page.locator('#page-today .fuel-item').first();
   await expect(fuel).toHaveCSS('background-color', clear);
   await expect(fuel).toHaveCSS('outline-style', 'solid');
   await expect(fuel.locator('progress')).toBeVisible();
+  await expect(page.locator('#todayFuelWater progress')).toBeVisible();
 });
 
 test('Glass look defaults to a visible button glow and keeps a saved 0% glow', async ({page}) => {
@@ -243,17 +250,19 @@ test('timed exercises fit on a narrow phone and specific sets can be removed and
   expect(await plank.locator('.timed-sets').evaluate(el=>el.scrollWidth)).toBe(await plank.locator('.timed-sets').evaluate(el=>el.clientWidth));
   await rows.nth(0).locator('.r').fill('34');
   await rows.nth(1).locator('.r').fill('48');
-  await plank.getByRole('button',{name:/Remove a set/}).click();
+  await plank.locator('[data-exercise-options]').click();
+  await page.getByRole('button',{name:'Remove a set'}).click();
   const remove = page.getByRole('dialog',{name:'Remove a set'});
   await remove.getByRole('option',{name:/^Set 1/}).click();
   await expect(rows).toHaveCount(1);
   await expect(rows.first().locator('.r')).toHaveValue('48');
-  await expect(plank.getByRole('button',{name:/Remove a set/})).toBeDisabled();
+  await expect(plank).not.toHaveAttribute('data-removable-set');
   await page.getByRole('button',{name:'Undo',exact:true}).click();
   await expect(rows.first().locator('.r')).toHaveValue('34');
   await expect(rows.nth(1).locator('.r')).toHaveValue('48');
   const sides = page.locator('.ex-card').nth(1);
-  await sides.getByRole('button',{name:/Remove a set/}).click();
+  await sides.locator('[data-exercise-options]').click();
+  await page.getByRole('button',{name:'Remove a set'}).click();
   await remove.getByRole('option',{name:/^Set L1 \/ R1/}).click();
   await expect(sides.locator('.work-sets tbody tr')).toHaveCount(2);
   const addSet = () => plank.evaluate(card => {
@@ -343,17 +352,16 @@ test('workout backgrounds and outlines respect their settings and leave room bet
   await expect(rest).toHaveCSS('outline-style','none');
 });
 
-test('tab jumps slide through the tabs in between and Settings can replay the 5.6 Plan tour', async ({page}) => {
+test('tab jumps go straight to the destination and Settings can replay the 5.6 Plan tour', async ({page}) => {
   await page.getByRole('button',{name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   const nav=page.locator('#bottomNav');
   await nav.getByRole('button',{name:'Stats'}).click();
-  const slides = page.locator('.tab-slide-stage .tab-slide-tile');
-  await expect(slides).toHaveCount(2);
-  await expect(slides.nth(1).locator('[data-slide-page=page-plan]')).toBeAttached();
+  await expect(page.locator('.tab-slide-stage [data-slide-page=page-plan]')).toHaveCount(0);
   await expect(page.locator('#page-stats')).toHaveClass(/active/);
   await expect(page.locator('.tab-slide-stage')).toHaveCount(0);
   await page.getByRole('tab',{name:'Analytics'}).click();
+  await page.locator('[data-find-lift]').click();
   const search=page.getByRole('searchbox',{name:'Search your exercises'});
   await search.fill('no matching lift here');
   await search.fill('bench');
@@ -547,11 +555,47 @@ test('Schedule edits several weekdays together and restores an exception without
   await page.getByRole('button',{name:/Use weekly plan/}).click();
   await expect(monday).toContainText('Lower');
   await expect(monday).not.toContainText('One-off');
-  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await page.locator('#toast').getByRole('button',{name:'Undo',exact:true}).click();
   await expect(monday).toContainText('Rest day');
   expect(await page.locator('#page-plan').evaluate(el=>el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.getByRole('button',{name:'This week',exact:true}).click();
   await expect(monday).toContainText('Lower');
+});
+
+test('Plan and My workouts flag incomplete setups until the attachment and grip are chosen',async ({page})=>{
+  await schedulePage(page);
+  const nav = page.locator('#bottomNav [data-page="plan"]');
+  const tab = page.locator('#plan-tab-workouts');
+  const warning = page.locator('[data-edit="Upper"] .routine-missing');
+  await page.evaluate(async () => {
+    const {state,savePlan} = await import('./js/state.js');
+    state.workouts = {Upper:[{name:'Lat Pulldown',sets:3,target:'10',rest:60}],Lower:state.workouts.Lower};
+    savePlan();
+  });
+  await expect(nav.locator('.nav-attn')).toBeVisible();
+  await expect(tab.locator('.plan-warning')).toBeVisible();
+  await tab.click();
+  await expect(warning).toContainText('Attachment needed');
+  await expect(page.locator('[data-edit="Lower"] .routine-missing')).toHaveCount(0);
+  // An older plan may have saved the lat bar without a grip.
+  await page.evaluate(async () => {
+    const {state,savePlan} = await import('./js/state.js');
+    state.workouts.Upper[0].attachment = 'latbar';
+    savePlan();
+  });
+  await expect(nav).toHaveAttribute('data-attention','1');
+  await expect(tab.locator('.plan-warning')).toBeVisible();
+  await expect(warning).toContainText('Grip needed');
+  await page.locator('[data-edit="Upper"]').click();
+  await page.locator('[data-open-exercise]').click();
+  await page.locator('[data-choice="grip"]').click();
+  await page.getByRole('option',{name:/Overhand/}).click();
+  await expect(nav.locator('.nav-attn')).toBeHidden();
+  await page.locator('[data-close-exercise]').click();
+  await page.locator('[data-routine-back]').click();
+  await expect(tab).toBeVisible();
+  await expect(tab.locator('.plan-warning')).toHaveCount(0);
+  await expect(warning).toHaveCount(0);
 });
 
 test('clear Glass removes workout and equipment fills but keeps labels and selection visible',async ({page})=>{
@@ -571,7 +615,7 @@ test('clear Glass removes workout and equipment fills but keeps labels and selec
   await expect(workout.locator('.warmup-sets')).toBeVisible();
   await expect(workout.locator('#sessionTitle')).toHaveCSS('outline-style','none');
   await expect(workout).not.toContainText('Last time');
-  for (const selector of ['.session-top','.ex-card','.sets td','[data-add]','[data-remove]','.ex-actions']) {
+  for (const selector of ['.session-top','.ex-card','.sets td','[data-add]','[data-exercise-options]','.ex-actions']) {
     const fills = await workout.locator(selector).evaluateAll(els=>els.map(el=>{
       const c=getComputedStyle(el);
       return [c.backgroundColor,c.backgroundImage,c.borderTopWidth];
@@ -598,7 +642,9 @@ test('clear Glass removes workout and equipment fills but keeps labels and selec
   await expect(tab.locator('svg')).toHaveCount(1);
   expect(await tab.evaluate(el=>getComputedStyle(el,'::before').content)).toBe('none');
   await page.keyboard.press('Escape');
-  await workout.locator('#sessionEditPlan').click();
+  await workout.locator('#sessionOptions').click();
+  await page.getByRole('button',{name:'Edit plan',exact:true}).click();
+  await expect(page.locator('#page-plan .plan-routine-top')).toContainText('Push');
   const bar = page.locator('#activeBar .active-btn');
   await expect(bar).toBeVisible();
   for (const glass of [true,false]) {
@@ -608,7 +654,7 @@ test('clear Glass removes workout and equipment fills but keeps labels and selec
     },glass);
     await expect(page.locator('#bottomNav')).toHaveCSS('backdrop-filter', /blur/);
     for(const element of [bar,page.locator('#bottomNav')]) {
-      await expect(element).toHaveCSS('background-color',clear);
+      await expect(element).toHaveCSS('backdrop-filter',/blur/);
       await expect(element).toHaveCSS('background-image','none');
       await expect(element).toHaveCSS('box-shadow','none');
     }
@@ -671,7 +717,9 @@ test('Plan uses the setup confirmation before adding a lift to the routine', asy
   await page.getByRole('tab',{name:'My workouts'}).click();
   await page.locator('[data-edit="Upper"]').click();
   await expect(page.locator('.plan-routine-top').getByLabel('Workout badge')).toBeVisible();
-  await expect(page.locator('.plan-routine-actions').getByRole('button',{name:'Duplicate workout'})).toBeVisible();
+  await page.locator('.plan-routine-top [data-routine-options]').click();
+  await expect(page.getByRole('button',{name:'Duplicate workout'})).toBeVisible();
+  await page.locator('.workout-options [data-sheet-close]').click();
   await page.locator('#exSearch').fill('Plank');
   await page.locator('[data-add="Plank"]').click();
   await page.getByRole('button',{name:'Confirm exercise'}).click();
@@ -758,4 +806,69 @@ for (const reducedMotion of ['no-preference','reduce']) test('exercise panels sh
   await expect(sheet).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(workout).toBeVisible();
+});
+
+test('compact workout actions start a routine, compare working sets and jump to a lift', async ({page}) => {
+  await page.setViewportSize({width:320,height:680});
+  await selectWhiteGlass(page);
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await page.locator('[data-today-exercise]').first().click();
+  const guide = page.locator('.exercise-guide-sheet');
+  await expect(guide).toContainText('Bench Press');
+  await guide.locator('[data-sheet-close]').click();
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('[data-plan-pane="workouts"]').click();
+  await page.evaluate(async () => {
+    const {state} = await import('./js/state.js');
+    const latest = Object.keys(state.logs).sort().at(-1);
+    state.logs[latest][0].exercises[0].sets[1].r = '9';
+  });
+  await page.locator('[data-routine-options="Logging sampler"]').click();
+  await page.locator('[data-option=start]').click();
+  const bench = page.locator('.ex-card').first();
+  await bench.locator('[data-skip-warmup]').click();
+  await expect(page.locator('#bottomNav')).toBeHidden();
+  const previous = bench.locator('td.set-previous');
+  await expect(previous).toHaveText(['60 × 8','60 × 9','60 × 8']);
+  await bench.locator('.exercise-title-link').click();
+  await expect(bench.locator('.work-sets')).toBeHidden();
+  await bench.locator('.exercise-title-link').click();
+  await bench.locator('[data-exercise-guide]').click();
+  await expect(guide).toBeVisible();
+  await guide.locator('[data-sheet-close]').click();
+  await bench.locator('[data-exercise-options]').click();
+  await page.locator('[data-option=remove-set]').click();
+  await page.getByRole('option',{name:/Set 1/}).click();
+  await expect(previous).toHaveText(['60 × 8','60 × 9']);
+  await bench.locator('[data-add]').click();
+  await expect(previous).toHaveText(['60 × 8','60 × 9','60 × 8']);
+  await page.locator('#sessionOptions').click();
+  await page.locator('[data-option=jump]').click();
+  await page.getByRole('option',{name:/Barbell Row/}).click();
+  await expect(page.locator('.ex-card.active .exercise-title-link')).toHaveText('Barbell Row');
+  expect(await page.locator('#sessionList').evaluate(el=>el.scrollWidth <= el.clientWidth)).toBe(true);
+});
+
+test('compact picker combines filters and adds an exercise from its guide', async ({page}) => {
+  await page.setViewportSize({width:360,height:720});
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await page.locator('[data-today-options]').click();
+  await page.locator('[data-option=empty]').click();
+  const picker = page.locator('.quick-exercise-sheet');
+  for (const [field, name] of [['muscle','Chest'],['equipment','Dumbbell']]) {
+    await picker.locator('[data-choice="'+field+'"]').click();
+    await page.getByRole('option',{name,exact:true}).click();
+  }
+  const matches = picker.locator('.picker-result');
+  await expect(matches.first()).toBeVisible();
+  expect(await matches.evaluateAll(rows=>rows.every(row=>row.textContent.includes('Chest') && row.textContent.includes('Dumbbell')))).toBe(true);
+  await picker.locator('[data-quick-reset]').click();
+  await picker.locator('#quickExerciseSearch').fill('Plank');
+  await matches.first().locator('.exercise-library-row').click();
+  await expect(page.locator('.exercise-guide-sheet [data-guide-select]')).toBeInViewport();
+  await page.locator('[data-guide-select]').click();
+  await page.getByRole('button',{name:'Confirm exercise'}).click();
+  await expect(page.locator('.ex-card .exercise-title-link')).toContainText('Plank');
 });

@@ -7,7 +7,7 @@ import { exerciseBest } from '../domain/exercises.js';
 // Friends tab: announcements, friends and the leaderboard. All server traffic runs in
 // the background; results patch the page in place (render() keeps focus).
 import { $, html, render, on, toast, toastLater, busyAttr, reducedMotion } from '../core/dom.js';
-import { listen, emit, previewDemoProfile } from '../core/store.js';
+import { listen, emit } from '../core/store.js';
 import { ymd } from '../core/dates.js';
 import { refresh, currentPage, switchSectionTab, go, pushLayer } from '../core/router.js';
 import { state } from '../state.js';
@@ -16,10 +16,11 @@ import { account } from '../cloud/sync.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { loadProfileBanners } from '../cloud/profile-banners.js';
 import { memberStatus, paintProfileBanners, profileAvatar, presenceAvatar } from './profile-banner.js';
-import { openMemberProfile } from './profile.js';
+import { openMemberProfile, openDemoProfile } from './profile.js';
 import { gymDatesPanel, gymDatesTeaser, initGymDates, refreshGymDates, openInvites } from './gym-dates.js';
 import { announcementsPanel, initAnnouncements, refreshAnnouncements, paintAnnouncementDots, unreadAnnouncements } from './announcements.js';
 import * as social from '../cloud/social.js';
+import { demoCrew, demoSocial, demoViewer } from '../cloud/demo-social.js';
 import { openSheet } from './sheet.js';
 import { icons, navIcons } from './icons.js';
 import { roleBadge } from '../cloud/roles.js';
@@ -38,7 +39,8 @@ const crew = {
   loadedFor: null,
 };
 
-const me = () => account.user && account.user.id;
+const me = () => account.user?.id || demoViewer();
+const socialActions = () => demoViewer() ? demoSocial : social;
 let announcementReturn = 'ranking';
 let closeAnnouncementLayer = null;
 const pending = new Set(); // keys of actions in flight, to block double taps
@@ -96,7 +98,7 @@ function refreshCrew() {
 
 function loadLeaderboard() {
   const owner = me();
-  if (!owner || !account.ready) return;
+  if (!account.user || !owner || !account.ready) return;
   if (leaderboardRequest?.owner === owner) return leaderboardRequest.promise;
   const request = { owner };
   leaderboardRequest = request;
@@ -119,7 +121,7 @@ function loadLeaderboard() {
 }
 
 async function loadTabData() {
-  if (!me()) return;
+  if (!account.user) return;
   if (crew.tab === 'ranking') await loadLeaderboard();
   if (crew.tab === 'announcements') await refreshAnnouncements();
   if (crew.tab === 'dates') await refreshGymDates();
@@ -147,6 +149,14 @@ function requestNotice(message, requests) {
 
 /** Preview test tools only: shows a pretend friend request (nothing is sent). */
 export function previewFriendRequest() {
+  if (demoViewer()) {
+    demoSocial.addTestRequest();
+    Object.assign(crew, demoCrew());
+    updateBadge();
+    if (currentPage() === 'crew') renderCrew();
+    requestNotice('Demo friend request from @alex', [{id:'request-alex'}]);
+    return true;
+  }
   crew.friendships ||= { incoming: [], outgoing: [], friends: [] };
   if (!crew.friendships.incoming.some(r => r.id === 'preview-request')) crew.friendships.incoming.unshift({ id: 'preview-request', username: 'alex', userId: '' });
   updateBadge();
@@ -183,16 +193,18 @@ export function renderCrew() {
   const unread = account.user && unreadAnnouncements();
   // Signed in: add a friend and announcements sit in the header instead of taking a tab.
   const extra = (view) => view === 'crew' ? html`<button type="button" class="icon-btn crew-bell" id="crew-tab-announcements" data-crew-tab="announcements" aria-pressed="${crew.tab === 'announcements' ? 'true' : 'false'}" aria-label="Announcements${unread ? ', new posts' : ''}">${icons.announcement}${unread ? html`<span class="ann-dot" aria-hidden="true"></span>` : ''}</button>` : '';
-  const head = (view) => html`<header class="top" data-view="${view}"><h1>${navIcons.crew}<span>Friends</span></h1>
+  const title = html`<h1>${navIcons.crew}<span>Friends</span></h1>`;
+  const head = (view) => html`<header class="top" data-view="${view}">
+    ${view === 'demo' ? html`<div>${title}<p class="today-date" data-demo-friends>Demo · Nothing is sent</p></div>` : title}
     <div class="top-actions">${extra(view)}${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>`;
-  if (!cloudConfigured()) {
-    render(page, html`${head('none')}${previewDemoProfile
-      ? html`<div class="card empty"><h2>Try Friends with two preview accounts</h2><p>Sign in with a different preview account on each phone to test requests, profiles and Gym dates.</p>
-        <a class="btn btn-primary" href="phone.html?phones=2" target="_blank" rel="noopener">Open two phones</a></div>`
-      : html`<div class="card empty"><h2>Accounts are not available</h2><p>This version of the app was built without accounts, so sign in to use Friends.</p></div>`}`);
+  const guest = demoViewer();
+  if (guest) {
+    Object.assign(crew, demoCrew());
+    updateBadge();
+  } else if (!cloudConfigured()) {
+    render(page, html`${head('none')}<div class="card empty"><h2>Accounts are not available</h2><p>This version of the app was built without accounts.</p></div>`);
     return;
-  }
-  if (!account.user) {
+  } else if (!account.user) {
     render(page, html`${head('signed-out')}
       <div class="card hero-card crew-intro">
         <span class="big-icon">${icons.users}</span>
@@ -212,7 +224,7 @@ export function renderCrew() {
   }
   if (currentPage() === 'crew' && crew.loadedFor !== me() && !loading) refreshCrew();
   const incoming = crew.friendships?.incoming.length || 0;
-  render(page, html`${head('crew')}
+  render(page, html`${head(guest ? 'demo' : 'crew')}
     <div class="segmented app-section-tabs" role="tablist" data-section-tabs="friends" aria-label="Friends sections">
       ${SECTIONS.filter(([id]) => id !== 'announcements').map(([id, label]) => html`<button type="button" role="tab" id="crew-tab-${id}" aria-controls="crew-panel" aria-selected="${crew.tab === id ? 'true' : 'false'}" tabindex="${crew.tab === id ? '0' : '-1'}" data-crew-tab="${id}">${CREW_TAB_ICONS[id]}<span>${label}</span>${id === 'friends' && incoming ? html`<span class="dot-badge" aria-hidden="true">${incoming}</span><span class="sr-only">, ${incoming} new</span>` : ''}${id === 'dates' && openInvites() ? html`<span class="dot-badge" aria-hidden="true">${openInvites()}</span><span class="sr-only">, ${openInvites()} new</span>` : ''}</button>`)}
     </div>
@@ -237,12 +249,12 @@ function friendsPanel() {
       <label class="add-friend-label" for="friendName"><span class="add-friend-icon" aria-hidden="true">${icons.plus}</span>Add a friend by username</label>
       <div class="input-row"><span class="input-prefix" aria-hidden="true">@</span><input class="input" id="friendName" data-section-draft autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21" placeholder="username" enterkeyhint="send"><button class="btn btn-primary" type="submit"${busyAttr(pending.has('add'))}>Add</button></div>
     </form>
-    ${f.incoming.length ? html`<h2 class="section-title" data-key="req-title">Requests</h2><div class="list friend-cards" data-key="req-list">${f.incoming.map((x) => html`
+    ${f.incoming.length ? html`<h2 class="section-title" data-key="req-title">Requests</h2><div class="friend-cards" data-key="req-list">${f.incoming.map((x) => html`
       <div class="row row-request friend-card" data-key="req-${x.id}">${profileAvatar(x.username, 'md', x.userId)}<div class="row-main"><b>@${x.username}</b><small>wants to be friends</small></div>
         <button type="button" class="btn btn-primary btn-sm" data-accept="${x.id}"${busyAttr(pending.has(x.id))} aria-label="Accept request from ${x.username}">Accept</button>
         <button type="button" class="btn btn-ghost btn-sm" data-decline="${x.id}" data-user="${x.userId}" data-name="${x.username}"${busyAttr(pending.has(x.id))} aria-label="Decline request from ${x.username}">Decline</button></div>`)}</div>` : ''}
     <h2 class="section-title" data-key="friends-title">Friends ${f.friends.length ? html`<span class="muted">${f.friends.length}</span>` : ''}</h2>
-    ${f.friends.length ? html`<div class="list friend-cards" data-key="friends-list">${byRank(f.friends).map((x) => {
+    ${f.friends.length ? html`<div class="friend-cards" data-key="friends-list">${byRank(f.friends).map((x) => {
       const next = crew.nextWorkouts.find(w => w.user_id === x.userId);
       const status = activityLabel(activityFor(x.userId));
       const score = Array.isArray(crew.leaderboard) && crew.leaderboard.find(row => row.user_id === x.userId);
@@ -254,7 +266,7 @@ function friendsPanel() {
         <span class="leaderboard-strength friend-strength" title="${rank ? rankText(score.rank_score) : 'Unranked'}">${rankBadge(rank)}<span class="leaderboard-score">${rank ? html`<b class="rank-label">${rank.name}</b><small>${rank.lp} LP</small>` : html`<b>—</b>`}</span></span></button></div>`;
     })}</div>`
       : html`<div class="card empty-inline friends-empty" data-key="no-friends"><span class="big-icon">${icons.users}</span><p>No friends yet.</p><p>Add someone by their username above. They see your request under Friends.</p></div>`}
-    ${f.outgoing.length ? html`<h2 class="section-title" data-key="sent-title">Sent</h2><div class="list friend-cards" data-key="sent-list">${f.outgoing.map((x) => html`
+    ${f.outgoing.length ? html`<h2 class="section-title" data-key="sent-title">Sent</h2><div class="friend-cards" data-key="sent-list">${f.outgoing.map((x) => html`
       <div class="row friend-card" data-key="out-${x.id}">${profileAvatar(x.username, 'md', x.userId)}<div class="row-main"><b>@${x.username}</b><small>waiting for an answer</small></div>
         <button type="button" class="btn btn-ghost btn-sm" data-cancel-request="${x.id}"${busyAttr(pending.has(x.id))} aria-label="Cancel request to ${x.username}">Cancel</button></div>`)}</div>` : ''}
     `;
@@ -388,8 +400,11 @@ async function removeOrBlock(id, _userId, name, kind) {
     ],
   });
   if (!choice) return;
-  const ok = await act(id, () => social.removeFriendship(id), kind === 'friend' ? 'Friend removed.' : 'Request declined.');
-  if (ok) refreshCrew();
+  const ok = await act(id, () => socialActions().removeFriendship(id), kind === 'friend' ? 'Friend removed.' : 'Request declined.');
+  if (ok) {
+    refreshCrew();
+    if (kind === 'friend' && demoViewer()) refreshGymDates();
+  }
 }
 
 export function initCrew() {
@@ -418,6 +433,11 @@ export function initCrew() {
     const userId = button.dataset.viewProfile;
     const f = crew.friendships || { friends: [], incoming: [], outgoing: [] };
     const friend = f.friends.find(x => x.userId === userId);
+    if (demoViewer()) {
+      const row = crew.leaderboard.find(r => r.user_id === userId);
+      if (row) openDemoProfile(row, friend ? () => removeOrBlock(friend.id, userId, friend.username, 'friend') : null);
+      return;
+    }
     const name = button.dataset.name || button.querySelector('b')?.firstChild?.textContent?.trim() || '';
     // Not a friend yet (public profile): offer the request from the profile itself.
     const incoming = f.incoming.find(x => x.userId === userId), outgoing = f.outgoing.find(x => x.userId === userId);
@@ -478,9 +498,9 @@ export function initCrew() {
   const asked = new Set();
   const sendRequest = async (name, uid, show) => {
     try {
-      if (account.user?.id !== uid) return;
+      if (!uid || me() !== uid) return;
       let message = '';
-      const ok = await act('add', async () => { const r = await social.sendFriendRequest(name); message = r.data; return r; });
+      const ok = await act('add', async () => { const r = await socialActions().sendFriendRequest(name); message = r.data; return r; });
       if (!ok) return;
       show(message);
       const input = $('friendName');
@@ -497,7 +517,7 @@ export function initCrew() {
     if (asked.has(key)) { toast('The request to @' + key + ' is already on its way.'); return; }
     asked.add(key);
     if (pending.has('add')) toast('@' + key + ' is sent next, after the request on its way.');
-    const uid = account.user?.id, later = toastLater();
+    const uid = me(), later = toastLater();
     addQueue = addQueue.then(() => sendRequest(name, uid, later)).catch(() => {});
   });
   // A pretend request from the preview test tools is handled here, never sent.
@@ -506,9 +526,9 @@ export function initCrew() {
     crew.friendships.incoming = crew.friendships.incoming.filter(r => r.id !== 'preview-request');
     updateBadge(); renderCrew(); toast(b.dataset.accept ? 'You are now friends. (Test request, nothing was sent.)' : 'Request declined. (Test request.)');
   });
-  on(page, 'click', '[data-accept]', async (e, b) => { if (await act(b.dataset.accept, () => social.acceptRequest(b.dataset.accept), 'You are now friends.')) refreshCrew(); });
+  on(page, 'click', '[data-accept]', async (e, b) => { if (await act(b.dataset.accept, () => socialActions().acceptRequest(b.dataset.accept), 'You are now friends.')) refreshCrew(); });
   on(page, 'click', '[data-decline]', (e, b) => removeOrBlock(b.dataset.decline, b.dataset.user, b.dataset.name, 'request'));
-  on(page, 'click', '[data-cancel-request]', async (e, b) => { if (await act(b.dataset.cancelRequest, () => social.removeFriendship(b.dataset.cancelRequest), 'Request cancelled.')) refreshCrew(); });
+  on(page, 'click', '[data-cancel-request]', async (e, b) => { if (await act(b.dataset.cancelRequest, () => socialActions().removeFriendship(b.dataset.cancelRequest), 'Request cancelled.')) refreshCrew(); });
   listen('gym:scores-updated', () => { if (crew.tab === 'ranking' && currentPage() === 'crew') loadTabData(); });
 
   listen('gym:account', () => {
@@ -561,7 +581,7 @@ function renderAnnouncementNavigation(scroll, direction) {
   ],{duration:155,easing:'ease-out'});
 }
 function showCrewAnnouncements() {
-  if (!me()) { go('crew'); return; }
+  if (!account.user) { go('crew'); return; }
   if (crew.tab !== 'announcements') {
     announcementScroll = currentPage() === 'crew' ? window.scrollY : 0;
     announcementReturn = crew.tab;

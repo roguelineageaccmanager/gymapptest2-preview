@@ -48,7 +48,7 @@ export function applyTheme(appearance = activeAppearance()) {
   root.toggleAttribute('data-clear-badges', settings.clearBadgeBackgrounds !== false);
   root.toggleAttribute('data-no-backgrounds', settings.clearBackgrounds === true);
   root.toggleAttribute('data-keep-outlines', outlines);
-  root.toggleAttribute('data-star-background', settings.clearBackgrounds === true && settings.starBackground === true);
+  root.toggleAttribute('data-star-background', settings.starBackground !== false);
   root.style.setProperty('--calendar-outline', (settings.calendarOutline ?? 65) + '%');
   root.toggleAttribute('data-wallpaper', settings.wallpaperGlass ?? glass);
   if (settings.buttonFinish && settings.buttonFinish !== 'theme') root.dataset.buttonFinish = settings.buttonFinish;

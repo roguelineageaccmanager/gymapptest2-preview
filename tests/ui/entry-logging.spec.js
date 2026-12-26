@@ -168,17 +168,22 @@ test('paired entry, correction, add set, rest adjustment and undo',async ({page}
   expect(await page.evaluate(()=>document.querySelector('#session').scrollWidth<=innerWidth)).toBe(true);
 });
 
-test('direct reps, optional weight wheel and independent edit survive resume',async ({page})=>{
+test('shared reps and weight wheel and independent edit survive resume',async ({page})=>{
   const rows=await scheduled(page,true);
   const a=rows.first(), b=rows.nth(1);
-  await a.locator('.r').click();
-  await expect(page.locator('#sheetRoot [role=dialog]')).toHaveCount(0);
-  await expect(a.locator('.r')).toBeFocused();
-  await a.locator('.r').fill('10');
-  await b.locator('.r').fill('8');
+  for (const [row,value] of [[a,'10'],[b,'8']]) {
+    await row.locator('[data-pick-reps]').click();
+    await expect(page.getByRole('dialog',{name:'Pick reps'}).locator('.weight-steps')).toBeHidden();
+    await page.getByRole('option',{name:value,exact:true}).click();
+    await page.getByRole('button',{name:'Apply',exact:true}).click();
+    await expect(row.locator('.r')).toHaveValue(value);
+    await expect(page.locator('.weight-picker-sheet')).toHaveCount(0);
+  }
   await a.locator('[data-pick-weight]').click();
+  await page.locator('[data-increment="5"]').click();
   await page.locator('.weight-wheel').press('ArrowDown');
-  await page.getByRole('button',{name:'Cancel',exact:true}).click();
+  await expect(page.locator('.weight-wheel [aria-selected=true]')).toHaveText('5');
+  await page.locator('.weight-picker-sheet [data-sheet-close]').click();
   await expect(a.locator('.w')).toHaveValue('');
   await a.locator('[data-pick-weight]').click();
   await page.getByRole('dialog').locator('[data-weight-exact]').click();
@@ -207,7 +212,7 @@ test('all built-in themes pair visible foregrounds with their own backing and cl
       const luminance=rgb=>rgb.match(/[\d.]+/g).slice(0,3).map(n=>Number(n)/255)
         .reduce((sum,x,i)=>sum+[0.2126,0.7152,0.0722][i]*(x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4),0);
       let lowest=100,count=0;
-      const surfaces=['.week-box-card','.hero-card','.fuel-item:first-child','.fuel-item:last-child','.unknown-panel','.unknown-group','.unknown-tile'];
+      const surfaces=['.hero-card','.fuel-item:first-child','.fuel-item:last-child','.unknown-panel','.unknown-group','.unknown-tile'];
       if(view==='today') for(const role of ['panel','tile','group']){
         const node=document.createElement(role==='group'?'ul':'div');
         node.className='unknown-'+role;
@@ -222,7 +227,16 @@ test('all built-in themes pair visible foregrounds with their own backing and cl
         const contrast=(selector,back=selector)=>{
           const el=document.querySelector(selector);
           check(el?.getBoundingClientRect().width>0,selector+' hidden');
-          const bg=sample(back).backgroundColor, fg=sample(selector).color;
+          let bg=sample(back).backgroundColor;
+          const fg=sample(selector).color;
+          if (bg.startsWith('color(')) {
+            const ctx=document.createElement('canvas').getContext('2d');
+            ctx.fillStyle=getComputedStyle(document.body).backgroundColor;
+            ctx.fillRect(0,0,1,1);
+            ctx.fillStyle=bg;
+            ctx.fillRect(0,0,1,1);
+            bg='rgb('+ctx.getImageData(0,0,1,1).data.slice(0,3).join(',')+')';
+          }
           check(/^rgb\(/.test(bg),back+' '+bg);
           const a=luminance(fg),b=luminance(bg);
           const ratio=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
@@ -239,10 +253,9 @@ test('all built-in themes pair visible foregrounds with their own backing and cl
           contrast('#page-plan [role=tab][aria-selected=true]');
         } else if(view==='session'){
           const signature=q=>{const c=sample(q);return [c.backgroundColor,c.backgroundImage,c.outlineWidth,c.outlineColor,c.backdropFilter,c.boxShadow].join('|');};
-          for(const q of ['#sessionMain','#sessionCancel','#restBar'])check(signature(q)===signature('.session-top'),[q,signature(q),signature('.session-top')]);
+          for(const q of ['#sessionMain','#sessionOptions','#restBar'])check(signature(q)===signature('#sessionMain'),[q,signature(q),signature('.session-top')]);
         } else {
-          contrast('.week-boxes .done .wd-num','.week-boxes .done');
-          contrast('.week-boxes .done .wd-workout svg','.week-boxes .done');
+          if(!clearBackgrounds) contrast('#page-today .fuel-open b','#page-today .fuel-item');
           for(const q of surfaces) {
             const c=sample(q);
             const clear=c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backgroundImage==='none'&&c.boxShadow==='none'&&c.backdropFilter==='none';
@@ -327,7 +340,7 @@ for(const action of ['complete','skip']) test('automatic warm-up gates work unti
     }
   }
   await expect(work.locator('.w').first()).toBeEnabled();
-  await page.locator('.ex-card').nth(1).locator('h3').click();
+  await page.locator('.ex-card').nth(1).locator('.ex-count').click();
   await expect(page.locator('#restBar')).toBeHidden();
   await work.locator('.w').first().fill('4');
   await work.locator('.r').first().fill('10');
@@ -335,12 +348,12 @@ for(const action of ['complete','skip']) test('automatic warm-up gates work unti
   const deadline=()=>page.evaluate(()=>JSON.parse(localStorage['gymTrackerPreview:gymActive']).status.restUntil);
   const due=await deadline();
   expect(due).toBeGreaterThan(Date.now()+70000);
-  await page.locator('.ex-card').nth(1).locator('h3').click();
+  await page.locator('.ex-card').nth(1).locator('.ex-count').click();
   expect(await deadline()).toBe(due);
   await expect(page.locator('#restEx')).toContainText('Bench');
   await expect(page.locator('#restTime')).not.toHaveText('GO');
   await page.locator('#restSkip').click();
-  await page.locator('.ex-card').nth(1).locator('h3').click();
+  await page.locator('.ex-card').nth(1).locator('.ex-count').click();
   await expect(page.locator('#restBar')).toBeHidden();
 });
 
@@ -396,6 +409,7 @@ test('assisted exercise log uses saved body weight and dates return to the same 
   });
   await page.locator('.nav-btn[data-page=stats]').click();
   await page.locator('[data-stats-tab=analytics]').click();
+  await page.locator('[data-find-lift]').click();
   const search=page.locator('#strengthSearch');
   await search.fill('Assisted');
   const results=page.locator('#strengthExerciseResults [data-strength-lift]');
@@ -484,7 +498,8 @@ test('today water and repeat meal Undo preserve later additions and the original
   expect((await rows(keys.meal)).map(r=>r.id)).toEqual(['one','later']);
   await page.locator('[data-diet-action=prev]').click();
   await page.locator('.nav-btn[data-page=today]').click();
-  await page.locator('[data-today-water]').click();
+  await expect(page.locator('[data-today-water]')).toHaveCount(0);
+  await page.evaluate(async ()=>(await import('/js/ui/diet.js')).addTodayWater());
   expect((await rows(keys.water)).at(-1)).toMatchObject({date:keys.today,ml:250});
   await later(keys.water);
   await page.locator('#toast .toast-action').click();
@@ -548,8 +563,8 @@ test('short screen keeps set fields above the dock and reachable with a reduced 
   await field.evaluate(input=>input.scrollIntoView({block:'nearest'}));
   await expect.poll(fits).toBe(true);
   const footer=await page.locator('#sessionMain').boundingBox();
-  const cancel=await page.locator('#sessionCancel').boundingBox();
-  expect(footer.x+footer.width).toBeLessThanOrEqual(cancel.x);
+  const menu=await page.locator('#sessionOptions').boundingBox();
+  expect(footer.x+footer.width).toBeLessThanOrEqual(menu.x);
 });
 
 test('view workout leaves the clock stopped and the exercise note remains in Plan',async ({page})=>{
@@ -711,6 +726,9 @@ for (const clearBackgrounds of [true,false]) test('current set follows taps, ski
     return [width(session.querySelector('.session-top')),width(session.querySelector('.session-footer'))]
       .every(chrome => chrome > width(exercise));
   })).toBe(true);
+  await expect(card.locator('.ex-count')).toHaveAttribute('aria-expanded','false');
+  await expect(page.locator('.ex-card').last().locator('.ex-count')).toHaveAttribute('aria-expanded','true');
+  await card.locator('.ex-count').click();
   await rows.last().locator('.d').uncheck();
   await expect(card).not.toHaveClass(/complete/);
   await expect(card.locator('.ex-count .icon')).toBeHidden();
@@ -912,7 +930,8 @@ test('two-arm pulldown keeps its selected bar and hides grip for fixed handles',
   await expect(setup.getByRole('button',{name:'Confirm exercise'})).toBeEnabled();
   await setup.locator('[value=overhand]').check();
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
-  await page.locator('[data-session-setup]').first().click();
+  await page.locator('[data-exercise-options]').first().click();
+  await page.getByRole('button',{name:'Change setup',exact:true}).click();
   const change = page.locator('.setup-sheet');
   await change.locator('[name=mode][value=single]').check();
   await expect(change.locator('[name=grip]')).toHaveCount(0);
@@ -949,6 +968,13 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   await expect(gripArt.first()).toHaveAttribute('src',/machine-low-row--close-t.webp/);
   await expect(gripArt.last()).toHaveAttribute('src',/machine-low-row--wide-t.webp/);
   await expect(setup.getByRole('radio',{name:'Wide',exact:true})).toBeVisible();
+  await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    state.logs['2024-01-03'] = [{id:'prior', day:'Pull', exercises:['close','wide'].map((grip,i) => ({
+      name:'Machine Low Row', grip, unilateral:false, target:'8',
+      sets:[{w:i ? '30' : '45', r:'8', done:true}],
+    }))}];
+  });
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   await expect(page.locator('#session .ex-card')).toHaveCount(1);
   const skip = page.locator('[data-skip-warmup]');
@@ -960,8 +986,10 @@ test('row handle buttons preserve completed sets when changing width', async ({p
     await row.locator('.r').fill('8');
     await row.locator('.d').check();
   };
+  await expect(sets.first().locator('.set-previous')).toHaveText('45 × 8');
   await log(0,'50');
-  await page.locator('[data-session-setup]').first().click();
+  await page.locator('[data-exercise-options]').first().click();
+  await page.getByRole('button',{name:'Change setup',exact:true}).click();
   const change = page.locator('.setup-sheet');
   await expect(change.locator('[name=grip][value=close]')).toBeChecked();
   await change.locator('[name=grip][value=wide]').check();
@@ -969,6 +997,8 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   await expect(change.locator('.setup-focus span.focus-main')).toContainText('Mid-back');
   await change.getByRole('button',{name:'Apply'}).click();
   await expect(sets.first().locator('.d')).toBeChecked();
+  await expect(sets.first().locator('.set-previous')).toHaveText('45 × 8');
+  await expect(sets.nth(1).locator('.set-previous')).toHaveText('30 × 8');
   await log(1,'35');
   await page.locator('#sessionMain').click();
   await page.getByRole('button',{name:'Save workout',exact:true}).click();
@@ -996,7 +1026,8 @@ test('shoulder press preselects grip in quick add and after a machine swap',asyn
   await expect(confirm).toBeEnabled();
   await expect(setup.getByRole('radio',{name:'Neutral',exact:true})).toBeChecked();
   await confirm.click();
-  await page.locator('[data-session-setup]').first().click();
+  await page.locator('[data-exercise-options]').first().click();
+  await page.getByRole('button',{name:'Change setup',exact:true}).click();
   const change = page.locator('.setup-sheet');
   await change.locator('[name=version][value="Plate-Loaded Shoulder Press"]').check();
   const apply = change.getByRole('button',{name:'Apply'});
@@ -1239,27 +1270,82 @@ for (const width of [320,360,390,430]) test('plate prompt is optional and fits a
   expect(saved).toEqual(width===320?[1.25]:[]);
 });
 
-test('Training saves a stack and clears it independently of the plate inventory', async ({page})=>{
+test('Training keeps plate inventory in its own tab and preserves saved machine loads', async ({page})=>{
   await enter(page);
+  await page.evaluate(async () => {
+    const {state,saveSettings} = await import('/js/state.js');
+    state.settings.machineLoads={'leg press':{start:7,increment:5}};
+    saveSettings();
+  });
   await page.locator('#page-today [data-open-settings]').click();
   await page.locator('[data-search-settings]').fill('picker');
   await page.locator('[data-settings-jump]').first().click();
   const panel = page.locator('#plan-pane-training');
-  await panel.getByText('Gym weight plates',{exact:true}).click();
+  await expect(page.locator('.plan-section-tabs [role=tab]')).toHaveCount(3);
+  await expect(panel.locator('[data-machine-load]')).toHaveCount(0);
+  await expect(panel.locator('[data-gym-plates]')).toBeHidden();
+  await panel.getByRole('tab',{name:'Gym weight plates'}).click();
   await panel.getByRole('checkbox',{name:'15 kg',exact:true}).check();
   await panel.getByRole('button',{name:'Save plates'}).click();
-  await panel.getByText('Stack and bar loading',{exact:true}).click();
-  await panel.locator('[data-machine-load] select').selectOption({label:'Leg Press'});
-  await panel.getByLabel('First stack weight in kg').fill('7');
-  await panel.getByLabel('Increment in kg').fill('5');
-  await panel.getByRole('button',{name:'Save loading'}).click();
   const load = () => page.evaluate(async () => {
     const {state} = await import('/js/state.js');
     return [state.settings.gymPlates,state.settings.machineLoads];
   });
   expect(await load()).toEqual([[15],{'leg press':{start:7,increment:5}}]);
-  await panel.getByLabel('First stack weight in kg').fill('');
-  await panel.getByLabel('Increment in kg').fill('');
-  await panel.getByRole('button',{name:'Save loading'}).click();
-  expect(await load()).toEqual([[15],{}]);
+  await panel.getByRole('tab',{name:'Defaults'}).click();
+  await expect(panel.locator('[data-plan-weight-picker]')).toBeVisible();
+});
+
+test('optional next weight offers the right side, supports dismiss and protects independent edits',async ({page})=>{
+  await page.setViewportSize({width:320,height:710});
+  await enter(page);
+  await page.evaluate(async () => {
+    const {state,savePlan,saveSettings}=await import('/js/state.js');
+    state.workouts.Push=[{name:'Flat Dumbbell Bench Press',sets:3,target:'10',rest:60}];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    Object.assign(state.settings,{weightPicker:false,autoWarmup:false});
+    saveSettings();savePlan();
+  });
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('#plan-tab-training').click();
+  await page.locator('[data-suggest-next-weight]').check();
+  await page.locator('.nav-btn[data-page=today]').click();
+  await page.locator('[data-start-now=Push]').click();
+  const inputs = page.locator('#session .work-sets .w');
+  const use = page.locator('[data-use-weight]');
+  await inputs.first().fill('20');
+  await expect(inputs.nth(1)).toHaveValue('');
+  await expect(use).toContainText('20 kg for right');
+  await use.click();
+  await expect(inputs.nth(1)).toHaveValue('20');
+  await expect(use).toContainText('20 kg for left');
+  await page.locator('[data-dismiss-weight]').click();
+  await expect(inputs.nth(2)).toHaveValue('');
+  await inputs.nth(1).fill('18');
+  await inputs.first().fill('24');
+  await expect(use).toHaveCount(0);
+  await expect(inputs.nth(1)).toHaveValue('18');
+  await page.locator('#sessionBack').click();
+  await page.locator('#startToday').click();
+  await inputs.first().fill('26');
+  await expect(use).toHaveCount(0);
+  await expect(inputs.nth(1)).toHaveValue('18');
+});
+
+test('weight picker offers a value for the next working set without logging it',async ({page})=>{
+  const rows = await scheduled(page,true,'Barbell Bench Press');
+  await page.evaluate(async()=>{
+    const {state,saveSettings}=await import('/js/state.js');
+    state.settings.suggestNextWeight=true;
+    saveSettings();
+  });
+  await rows.first().locator('[data-pick-weight]').click();
+  await page.getByRole('option',{name:'20',exact:true}).click();
+  await page.getByRole('button',{name:'Apply',exact:true}).click();
+  const use = page.locator('[data-use-weight]');
+  await expect(use).toContainText('20 kg for set 2');
+  await use.click();
+  await expect(rows.nth(1).locator('[data-pick-weight] [data-weight-value]')).toHaveText('20');
+  await expect(rows.nth(1).locator('.d')).not.toBeChecked();
+  await expect(rows.nth(1).locator('.r')).toHaveValue('');
 });

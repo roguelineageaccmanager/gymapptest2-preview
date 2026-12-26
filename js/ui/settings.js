@@ -37,6 +37,7 @@ import { openOwnerTools } from './owner-tools.js';
 
 const MIN_AGE = 14;
 const sectionDE = {
+  language:['Sprache','Deutsch (Österreich)'],
   appearance:['Darstellung','Design, Hintergrund, Farben und Kalender'],
   training:['Training und Ranglisten','Pausen, Wiegen und Ranglisten'],
   privacy:['Datenschutz und Mitteilungen','Profilsichtbarkeit und Erinnerungen'],
@@ -45,6 +46,7 @@ const sectionDE = {
 };
 const SETTINGS_SECTIONS = [
   ['appearance', 'Customize', 'Theme, background, colors and calendar', icons.settings],
+  ['language', 'Language', 'English', icons.globe],
   ['training', 'Training & rankings', 'Rest timers, weigh-in reminders and leaderboards', icons.dumbbell],
   ['privacy', 'Privacy & notifications', 'Profile visibility and app alerts', icons.announcement],
   ['backup', 'Sync & backups', 'Workout and food diary backups', icons.download],
@@ -58,12 +60,14 @@ let settingsSection = '';
 const settingsLinks = [
   ['Rest timers','[data-rest-timers]','Pausentimer'],
   ['Rest alert sound','#plan-pane-training [data-edit-rest-sound]'],
-  ['Weight picker','#plan-pane-training [data-plan-weight-picker]'],
+  ['Weight and rep picker','#plan-pane-training [data-plan-weight-picker]'],
+  ['Suggest the same weight','#plan-pane-training [data-suggest-next-weight]','Gleiches Gewicht vorschlagen','copy side next set arm'],
   ['Backup files','[data-backup-file]','Sicherungen'],
   ['Themes and colors','[data-settings-section="appearance"]','Designs und Farben','customize appearance wallpaper background glass themes hintergrund glas'],
   ['Calendar','[data-settings-section="calendar"]','Kalender'],
-  ['Gym and plates','[data-pref="gym"]','Studio und Scheiben','graz gym membership equipment gewichte platten fitnessstudio'],
-  ['Language','[data-pref="language"]','Sprache','english deutsch german englisch'],
+  ['Gym weight plates','#plan-pane-training [data-gym-plates] input','Gewichtsscheiben','equipment gewichte platten'],
+  ['Gym membership','[data-pref="gym"]','Studio und Mitgliedschaft','graz gym membership fitnessstudio'],
+  ['Language','[data-settings-section="language"]','Sprache','english deutsch german englisch'],
   ['Personal setup','[data-pref="setup"]','Persönliche Einrichtung','onboarding resume fortsetzen'],
   ['Privacy and notifications','[data-settings-section="privacy"]','Datenschutz und Mitteilungen','quiet hours alerts reminders meals ruhezeiten erinnerungen'],
   ['App and updates','[data-settings-section="app"]','App und Updates','version'],
@@ -355,8 +359,8 @@ function appearanceCard() {
   const slider = (key, label, fallback) => html`<label class="field nav-opacity-control"><span>${label} <output>${state.settings[key] ?? fallback}%</output></span><input type="range" min="0" max="100" data-alpha="${key}" value="${state.settings[key] ?? fallback}" aria-label="${label}"></label>`;
   const panel = (id, body) => html`<div class="customize-panel" role="tabpanel" id="customize-panel-${id}" data-customize-panel="${id}" aria-labelledby="customize-tab-${id}"${customizeTab === id ? '' : raw(' hidden')}>${body}</div>`;
 
-  const themePanel = html`${customizeGroup('themes', tr('Themes','Designs'), tr('Tap a theme to apply it.','Tippe auf ein Design, um es anzuwenden.'), html`${themeGrid()}
-      ${toggle(' data-glass-look', tr('Glass look','Glasoptik'), usesGlassSurfaces(state.settings))}
+  const themePanel = html`${customizeGroup('themes', tr('Themes','Designs'), tr('Tap a theme to apply it.','Tippe auf ein Design, um es anzuwenden.'), html`${toggle(' data-glass-look', tr('Glass look','Glasoptik'), usesGlassSurfaces(state.settings))}
+      ${themeGrid()}
       <button type="button" class="btn btn-soft" data-reset-appearance>Reset appearance</button>`)}
     ${customizeGroup('saved', 'Your themes', 'Themes save colors and surface styles. Bottom bar opacity and glass, badge visibility and calendar outlines stay separate.', savedThemes())}
     <details class="card theme-section accent-options" data-customize-group="accent"${accentOpen ? raw(' open') : ''}><summary>Accent color</summary>
@@ -370,7 +374,13 @@ function appearanceCard() {
   const appearanceSelect = (key, label) => formChoice(label, key, Object.entries(APPEARANCE_CHOICES[key]),
     state.settings[key], html` data-appearance-choice="${key}"`);
   const gradient = state.settings.wallpaperGlass ?? usesGlassSurfaces(state.settings);
-  const backgroundPanel = html`${customizeGroup('wallpaper', 'Wallpaper', '', html`
+  const backgroundPanel = html`
+    ${customizeGroup('glass', 'Glass, outlines and stars', '', html`
+      ${toggle(' data-glass-surfaces', 'Glass surfaces', usesGlassSurfaces(state.settings))}
+      ${toggle(' data-wallpaper-toggle="clearBackgrounds"', 'Clear interface backgrounds', state.settings.clearBackgrounds)}
+      ${toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', keepsOutlines(state.settings))}
+      ${toggle(' data-wallpaper-toggle="starBackground"', 'Animated stars', state.settings.starBackground !== false)}`)}
+${customizeGroup('wallpaper', 'Wallpaper', '', html`
       ${toggle(' data-wallpaper-toggle="wallpaperGlass"', 'Gradient wallpaper', gradient)}
       <div class="wallpaper-palette">
         ${pick(' data-wallpaper-color="backgroundColor"', gradient ? 'Start color' : 'Solid wallpaper color', backgroundColor)}
@@ -383,12 +393,6 @@ function appearanceCard() {
       ${appearanceSelect('buttonFinish','Button finish')}
       ${['tinted','glass'].includes(state.settings.buttonFinish) ? slider('buttonAlpha', 'Button opacity', 55) : ''}
       ${appearanceSelect('workoutDock','Workout controls layout')}`)}
-    ${customizeGroup('glass', 'Glass, outlines and stars', '', html`
-      ${toggle(' data-glass-surfaces', 'Glass surfaces', usesGlassSurfaces(state.settings))}
-      ${toggle(' data-wallpaper-toggle="clearBackgrounds"', 'Clear interface backgrounds', state.settings.clearBackgrounds)}
-      ${toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', keepsOutlines(state.settings))}
-      ${state.settings.clearBackgrounds ? toggle(' data-wallpaper-toggle="starBackground"', 'Animated stars', state.settings.starBackground === true)
-        : html`<p class="hint customize-unlock">Turn on Clear interface backgrounds to use stars.</p>`}`)}
     ${customizeGroup('opacity', 'Opacity and glow', 'How much of the wallpaper shows through.', html`
       ${slider('surfaceAlpha', 'Surface opacity', 77)}
       ${slider('outlineAlpha', 'Button glow', buttonGlow(state.settings))}
@@ -437,7 +441,7 @@ function savedThemes() {
 function trainingCard() {
   return html`<section class="card" data-key="training">
     <h2 tabindex="-1">Training</h2>
-    <button type="button" class="row row-btn" data-guide-library><span>Exercise Guide</span>${icons.chevron}</button>
+    <button type="button" class="row row-btn" data-guide-library><span>${icons.list} Exercise Guide</span>${icons.chevron}</button>
     <label class="toggle"><input type="checkbox" role="switch" data-training-pref="weighInReminder"${state.settings.weighInReminder !== false ? ' checked' : ''}><span>Weigh-in reminder after training</span></label>
     <label class="toggle"><input type="checkbox" role="switch" data-rest-timers${state.settings.restTimers !== false ? ' checked' : ''}><span>Rest timers</span></label>
 
@@ -470,6 +474,13 @@ function setAuthError(message) {
 
 function settingsSectionBody(section) {
   if (section === 'appearance') return html`${customizeTabs()}${appearanceCard()}`;
+  if (section === 'language') return html`<div class="card language-options" role="radiogroup" aria-label="${tr('Language','Sprache')}">
+    ${[['en','English'],['de','Deutsch (Österreich)']].map(([value,label])=>html`
+      <label class="language-choice">
+        <input type="radio" name="language" data-language value="${value}" ${(state.settings.language || 'en') === value ? raw('checked') : ''}>
+        <span lang="${value}">${label}</span>${icons.check}
+      </label>`)}
+  </div>`;
   if (section === 'training') return html`${trainingCard()}${account.user ? exerciseLeaderboardsCard() : ''}`;
   if (section === 'backup') return html`${backupCard()}${foodBackupControls()}`;
   if (section === 'privacy') return html`<section class="card settings-privacy" data-key="privacy-options">
@@ -521,7 +532,7 @@ export function renderSettings() {
   ` : html`
     <header class="top editor-top" data-view="settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button>
       <div class="grow"><h1 class="h1-sm">${icons.settings}<span>${tr('Settings','Einstellungen')}</span></h1></div></header>
-    <div data-key="settings-search" class="settings-search">
+    <div data-key="settings-search" class="settings-search">${icons.search}
       <input class="input" type="search" aria-label="${tr('Search settings','Einstellungen suchen')}" placeholder="${tr('Search settings','Einstellungen suchen')}" autocomplete="off" data-search-settings>
       <div data-search-results aria-live="polite"></div>
     </div>
@@ -531,7 +542,7 @@ export function renderSettings() {
     ${preferenceCard()}
     <section class="settings-destinations settings-menu" aria-label="Settings sections" data-key="settings-menu">
       ${SETTINGS_SECTIONS.filter(([id]) => id !== 'privacy' || account.user).map(([id,title,help,icon]) => html`
-        <button type="button" class="row row-btn" data-settings-section="${id}" data-key="settings-${id}"><span>${icon}<span class="settings-menu-text"><b>${tr(title,sectionDE[id][0])}</b><small>${tr(help,sectionDE[id][1])}</small></span></span>${icons.chevron}</button>`)}
+        <button type="button" class="row row-btn" data-settings-section="${id}" data-key="settings-${id}"><span>${icon}<span class="settings-menu-text"><b>${tr(title,sectionDE[id][0])}</b><small>${tr(help,sectionDE[id][1])}</small></span></span></button>`)}
     </section>`);
   // Color dots as they are shown in this theme (set through the CSS object model; inline styles are blocked).
   const shown = currentTheme().shown;
@@ -690,6 +701,13 @@ export function initSettings() {
   listen('gym:preferences-updated', applyLanguage);
   const page = $('page-settings');
   bindFoodBackup(page);
+  on(page,'change','[data-language]',(_,input)=>{
+    state.settings.language = input.value;
+    saveSettings();
+    applyLanguage();
+    renderSettings();
+    page.querySelector('[data-language]:checked')?.focus({preventScroll:true});
+  });
   on(page,'click','[data-pref]',async (_,button)=>{
     await editPreferences(button.dataset.pref);
     renderSettings();
@@ -732,6 +750,8 @@ export function initSettings() {
       if(owner!==account.user?.id || currentPage()!=='settings')return;
       go('plan');
       $('plan-tab-training')?.click();
+      const tab = selector.includes('[data-gym-plates]') ? '1' : '0';
+      $('plan-pane-training')?.querySelector('[data-seg-tab="'+tab+'"]')?.click();
     }
     if(selector==='[data-rest-timers]')openSettingsSection('training');
     if(selector==='[data-backup-file]')openSettingsSection('backup');
@@ -849,8 +869,9 @@ export function initSettings() {
   on(page, 'click', '[data-theme-set]', (_, button) => {
     const preset=THEME_SETS.find(p=>p.id===button.dataset.themeSet);
     if (preset && currentPreset() !== preset) {
-      const { keepOutlines } = state.settings;
-      useTheme(withGlass(preset.appearance, usesGlassSurfaces(state.settings), keepOutlines), tr(preset.name+' applied.',preset.name+' aktiviert.'));
+      const { keepOutlines, starBackground } = state.settings;
+      const next = withGlass(preset.appearance, usesGlassSurfaces(state.settings), keepOutlines);
+      useTheme(starBackground === false ? {...next,starBackground:false} : next, tr(preset.name+' applied.',preset.name+' aktiviert.'));
     }
   });
   on(page, 'click', '[data-use-theme]', (e, button) => useTheme(cleanThemePresets(state.settings.themePresets).find(p => p.id === button.dataset.useTheme)?.appearance));

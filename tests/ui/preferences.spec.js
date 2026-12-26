@@ -311,9 +311,13 @@ test('search locates presets without applying them, and glass works on a small p
   const search=page.locator('[data-search-settings]');
   await search.fill('Sprache');
   await page.locator('[data-settings-jump]').first().click();
-  await expect(page.getByRole('dialog').locator('[name=language]')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  const language = page.locator('#page-settings [name=language]');
+  await expect(language).toHaveCount(2);
+  await page.getByRole('radio',{name:'Deutsch (Österreich)'}).check();
+  await expect(page.locator('html')).toHaveAttribute('lang','de-AT');
+  await page.getByRole('radio',{name:'English'}).check();
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await page.locator('#page-settings [data-settings-back]').click();
   await search.fill('skyline');
   await page.locator('[data-find-theme=skyline]').click();
   const skyline=page.locator('[data-theme-set=skyline]');

@@ -4,6 +4,14 @@ import { raw } from '../core/dom.js';
 const svg = (d) => raw(`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
 
 export const icons = {
+  trend: svg('<path d="m3 17 6-6 4 4 8-9M14 6h7v7"/>'),
+  scale: svg('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 9a7 7 0 0 1 10 0M12 12l2-4"/>'),
+  plate: svg('<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2"/><path d="M7.4 7.4a6.5 6.5 0 0 1 9.2 0m0 9.2a6.5 6.5 0 0 1-9.2 0"/>'),
+  globe: svg('<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>'),
+  sliders: svg('<path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>'),
+  more: svg('<g stroke="none" fill="currentColor"><circle cx="5" cy="12" r="1.85"/><circle cx="12" cy="12" r="1.85"/><circle cx="19" cy="12" r="1.85"/></g>'),
+  swap: svg('<path d="M4 7h16l-4-4M20 17H4l4 4"/>'),
+  list: svg('<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>'),
   search: svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'),
   announcement: svg('<path d="M4 10h4l11-5v14L8 14H4Z"/><path d="m8 14 2 6H6l-2-6M22 9v6"/>'),
   play: svg('<path d="m9 5 11 7-11 7Z"/>'),

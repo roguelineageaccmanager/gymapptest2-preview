@@ -16,13 +16,14 @@ import { gymDatesTeaser } from './gym-dates.js';
 import { sessionKey, workingSetProgress, bestCompletedWeight } from '../domain/logs.js';
 import { account, refreshCalendarData } from '../cloud/sync.js';
 import { listen, emit } from '../core/store.js';
-import { addTodayWater, todayFuel, showDietSection, eveningReminder, setEveningReminder, syncEveningReminder } from './diet.js';
+import { todayFuel, showDietSection, eveningReminder, setEveningReminder, syncEveningReminder } from './diet.js';
 import { rotationOn } from './rotation.js';
 import { dayUnset, missingAttachments } from './plan-attention.js';
 import { calorieStatus, CALORIE_STATUS_TEXT } from '../domain/food-diary.js';
 import { freestyleOn } from '../domain/week-plan.js';
 import { lastPerformance, missingPick, plannedOn, yesterdayChoice } from '../domain/workout-launch.js';
-import { openSheet } from './sheet.js';
+import { actionSheet, openSheet } from './sheet.js';
+import { exerciseIcon, openExerciseGuide } from './exercise-guide.js';
 
 // Coming up starts with one week; each "Show more days" doubles it (7 → 14 → 28 → 56).
 const UPCOMING_START = 7, UPCOMING_MAX = 56;
@@ -46,11 +47,11 @@ function dayStatus(date, planned, today) {
 function weekStrip() {
   const start = startOfWeek(), today = ymd();
   if (state.settings.weekStyle === 'boxes') return boxWeek(start, today);
-  return html`<ol class="week" aria-label="This week" data-key="week">${DOW.map((day, i) => {
+  return html`<ol class="week" data-surface="group" aria-label="This week" data-key="week">${DOW.map((day, i) => {
     const date = ymd(addDays(start, i)), planned = plannedOn(state, date);
     const { done, cls, label } = dayStatus(date, planned, today);
     const name = (state.logs[date] || []).at(-1)?.day || planned;
-    return html`<li><button type="button" class="${cls}" data-week-day="${date}" aria-label="${day + ': ' + label}"${date === today ? html` aria-current="date"` : ''}><span class="wd-letter" aria-hidden="true">${day.slice(0, 1)}</span><span class="wd-dot" aria-hidden="true">${done ? icons.check : planned ? '' : icons.minus}</span><span class="wd-initial" aria-hidden="true">${name ? workoutBadge(name, state.settings) : ''}</span></button></li>`;
+    return html`<li><button type="button" class="${cls}" data-week-day="${date}" aria-label="${day + ': ' + label}"${date === today ? html` aria-current="date"` : ''}><span class="wd-letter" aria-hidden="true">${day.slice(0, 1)}</span><span class="wd-dot" aria-hidden="true">${addDays(start,i).getDate()}</span><span class="wd-initial" aria-hidden="true">${done ? icons.check : name ? workoutBadge(name, state.settings) : ''}</span></button></li>`;
   })}</ol>`;
 }
 
@@ -220,7 +221,7 @@ async function chooseWorkout(trigger) {
   trigger.focus({preventScroll:true});
   try {
     const choice = await openSheet({
-      title:trigger.textContent.trim(), className:'workout-launch', settleHistory:true,
+      title:trigger.hasAttribute('data-today-options') ? 'Choose workout' : trigger.textContent.trim(), className:'workout-launch', settleHistory:true,
       body:html`${options.map((item,i) => html`<button type="button" class="row row-btn" data-launch="${i}"${i ? '' : html` autofocus`}>
         <span class="row-main"><b>${item.title}</b><small>${item.detail}</small></span>${icons.chevron}</button>`)}`,
       onMount(sheet,close) { on(sheet,'click','[data-launch]',(_,b) => close(options[+b.dataset.launch])); },
@@ -267,18 +268,25 @@ function hero() {
   const list = deload ? deloadWorkout(state.workouts[name]) : state.workouts[name] || [];
   const sets = list.reduce((n, e) => n + displaySets(e), 0), minutes = estimateMinutes(list);
   const last = lastDone(name, today);
-  const facts = [plural(list.length, 'exercise'), plural(sets, 'set'), Number.isFinite(minutes) ? '≈ ' + minutes + ' min' : '', last ? 'last ' + fmtShort(last) : 'first time'].filter(Boolean);
-  const shown = list; // three rows show; the rest scroll inside the list
+  const facts = [plural(list.length, 'exercise'), plural(sets, 'set'), Number.isFinite(minutes) ? '≈ ' + minutes + ' min' : ''].filter(Boolean);
   return html`<section class="card hero-card workout-ready" data-key="hero">
-    <div class="ready-head"><p class="eyebrow">${deload ? 'Today’s workout · Deload week' : 'Today’s workout'}</p><h2 class="hero-title">${name}</h2>
-      <p class="ready-facts">${facts.join(' · ')}</p></div>
-    ${shown.length ? html`<ol class="ready-list${shown.length > 3 ? ' scrolls' : ''}"${shown.length > 3 ? html` tabindex="0" aria-label="${shown.length} exercises, scroll for more"` : ''}>${shown.map(e => {
+    <div class="ready-head">
+      <div>
+        <p class="eyebrow">${deload ? 'Deload week' : 'Today’s workout'}</p>
+        <h2 class="hero-title"><button type="button" class="ready-view" data-start="${name}" data-key="hero-action" id="startToday" aria-label="View workout">${name}${icons.chevron}</button></h2>
+      </div>
+      <button type="button" class="more-trigger" data-today-options="${name}" aria-label="More workout options" aria-haspopup="dialog">${icons.more}</button>
+    </div>
+    <p class="ready-facts">${facts.join(' · ')}${last ? html`<span>Last ${fmtShort(last)}</span>` : ''}</p>
+    <ol class="ready-list${list.length > 4 ? ' scrolls' : ''}" aria-label="Planned exercises">${list.map((e, i) => {
       const top = lastTopSet(e.name);
-      return html`<li><span class="ready-name"><span>${exerciseDisplayName(e.name)}</span><em class="ready-top">${top ? 'Last best ' + top : measurement(e) === 'seconds' ? 'Timed' : 'No sets yet'}</em></span><small>${displaySets(e)} × ${e.target || '—'}</small></li>`;
-    })}</ol>` : ''}
-    <div class="btn-row ready-actions"><button type="button" class="btn btn-primary ready-start" data-start-now="${name}" data-key="hero-start">${icons.play} Start workout</button>
-      <button type="button" class="btn btn-soft" data-start="${name}" data-key="hero-action" id="startToday">View workout</button>
-      <button type="button" class="btn btn-soft" data-log-any>Choose workout</button></div></section>`;
+      return html`<li><button type="button" class="ready-exercise" data-today-exercise="${i}" aria-haspopup="dialog">
+        <span class="exercise-guide-button">${exerciseIcon(e)}</span>
+        <span class="ready-name"><span>${exerciseDisplayName(e.name)}</span><em class="ready-top">${top ? 'Last best ' + top : measurement(e) === 'seconds' ? 'Timed' : 'No sets yet'}</em></span>
+        <small>${displaySets(e)} × ${e.target || '—'}</small>
+      </button></li>`;
+    })}</ol>
+    <div class="ready-actions"><button type="button" class="btn btn-primary btn-block ready-start" data-start-now="${name}" data-key="hero-start">${icons.play} Start workout</button></div></section>`;
 }
 
 /** After the reminder time (8 PM by default), a nudge for water and checklist items still open today. */
@@ -290,7 +298,7 @@ function eveningCheck() {
   const f = todayFuel(), waterLeft = f.tracksWater ? Math.max(0, f.waterGoal - f.water) : 0, open = f.checklistOpen;
   if (!waterLeft && !open.length) return '';
   return html`<section class="card evening-card" data-key="evening" aria-label="Evening check-in">
-    <div class="evening-head"><b>Evening check-in</b><button type="button" class="link-btn" data-evening-time>${time}</button></div>
+    <div class="evening-head">${icons.clock}<b>Evening check-in</b><button type="button" class="link-btn" data-evening-time>${time}</button></div>
     <ul>${waterLeft ? html`<li><button type="button" data-fuel="Water"><span>${waterLeft.toLocaleString()} ml water left</span>${icons.chevron}</button></li>` : ''}
       ${open.length ? html`<li><button type="button" data-fuel="Checklist"><span>${open.length === 1 ? open[0] : open.length + ' checklist items open'}</span>${icons.chevron}</button></li>` : ''}</ul></section>`;
 }
@@ -302,11 +310,10 @@ function fuel() {
     const pct = goal ? Math.min(100, Math.round(value / goal * 100)) : 0;
     const status = section === 'Overview' ? calorieStatus(value, goal, ymd()) : '';
     return html`<div class="fuel-item" data-calorie-status="${status}">
-      <label class="fuel-label" for="todayFuel${section}">${label}</label>
       <button type="button" class="fuel-open" id="todayFuel${section}" data-fuel="${section}" aria-label="${label}: ${value.toLocaleString()} ${goal ? 'of ' + goal.toLocaleString() + ' ' : ''}${unit}.${status ? ' ' + CALORIE_STATUS_TEXT[status] + '.' : ''} Open ${section}">
-      <span class="fuel-value"><b>${value.toLocaleString()}</b>${goal ? html`<small> / ${goal.toLocaleString()} ${unit}</small>` : html`<small> ${unit}</small>`}</span>
+      <span class="fuel-label">${label}</span><b>${value.toLocaleString()}</b><small>${goal ? html`of ${goal.toLocaleString()} ` : ''}${unit}</small>
       <progress max="100" value="${pct}" aria-hidden="true"></progress></button>
-      ${section === 'Water' && f.tracksWater ? html`<button type="button" class="link-btn" data-today-water>+250 ml</button>` : ''}</div>`;
+      </div>`;
   };
   return html`<section class="fuel-card" data-key="fuel" aria-label="Food and water today">
     ${meter('Overview', 'Eaten', f.kcal, f.kcalGoal, 'kcal')}${meter('Water', 'Water', f.water, f.waterGoal, 'ml')}</section>`;
@@ -338,9 +345,9 @@ function upcoming() {
     }
     const { w, ds, idx } = item, done = loggedOn(ds, w);
     return html`<li data-key="up-${ds}"><button type="button" class="up-row${done ? ' done' : ''}" data-preview="${ds}"><span class="up-day"><b>${DOW[idx].slice(0, 3)}</b><small>${fmtShort(ds)}</small></span>
-      <span class="up-name">${w}<small>${done ? 'Logged' : state.bypass[ds] ? 'Bypass day' : workoutSummary(state.workouts[w])}</small></span><span class="chev">${icons.chevron}</span></button></li>`;
+      <span class="up-name">${w}<small>${done ? 'Logged' : state.bypass[ds] ? 'Bypass day' : workoutSummary(state.workouts[w])}</small></span></button></li>`;
   };
-  return html`<div class="up-weeks" data-key="up-weeks">${[...weeks].map(([monday, items]) => {
+  return html`<div class="up-weeks" data-surface="group" data-key="up-weeks" role="group" aria-label="Upcoming days">${[...weeks].map(([monday, items]) => {
       const sunday = ymd(addDays(new Date(monday + 'T12:00:00'), 6));
       return html`<section data-key="week-${monday}" aria-labelledby="up-week-${monday}">
         <h3 class="up-week-title sr-only" id="up-week-${monday}">${fmtShort(monday)} – ${fmtShort(sunday)}</h3>
@@ -361,7 +368,7 @@ export function renderToday() {
     ${gymDatesTeaser()}
     ${eveningCheck()}
     ${fuel()}
-    ${!freestyleOn(state.settings.weekPlan) && Object.keys(state.workouts).length ? html`<h2 class="sr-only" data-key="up-title">Coming up</h2>${upcoming()}` : ''}`);
+    ${!freestyleOn(state.settings.weekPlan) && Object.keys(state.workouts).length ? html`${upcoming()}` : ''}`);
   syncEveningReminder();
   $('page-today').querySelectorAll('.hero-rank [data-rank-color], .hero-rank[data-rank-color]').forEach(node => node.style.setProperty('--rank-color', node.dataset.rankColor));
 }
@@ -379,10 +386,30 @@ export function initToday() {
   on(page, 'click', '[data-start-now]', (_, b) => {
     if (plannedOn(state,ymd()) === b.dataset.startNow) launch({name:b.dataset.startNow});
   });
+  on(page, 'click', '[data-today-exercise]', (_, button) => {
+    const name = plannedOn(state, ymd());
+    const setup = state.workouts[name]?.[+button.dataset.todayExercise];
+    if (setup) void openExerciseGuide({ exerciseId: setup.name, setup, trigger: button });
+  });
+  on(page, 'click', '[data-today-options]', async (_, button) => {
+    const name = button.dataset.todayOptions;
+    const action = await actionSheet(button, name, [
+      { key: 'preview', label: 'View workout', icon: icons.list },
+      { key: 'choose', label: 'Choose workout', icon: icons.swap },
+      { key: 'empty', label: 'Start empty workout', icon: icons.plus },
+      { key: 'edit', label: 'Edit in Plan', icon: icons.edit },
+    ]);
+    if (isOpen() || name !== plannedOn(state, ymd()) || !usable(name)) return;
+    if (action === 'preview') openSession(name, ymd());
+    if (action === 'choose') void chooseWorkout(button);
+    if (action === 'empty') launch('empty');
+    if (action === 'edit') emit('gym:edit-running-plan', name);
+  });
   on(page, 'click', '[data-view-day]', () => openDay(ymd()));
   on(page, 'click', '[data-empty]', () => launch('empty'));
   on(page, 'click', '[data-repeat]', () => launch('repeat'));
   on(page, 'click', '[data-log-any]', (_, b) => chooseWorkout(b));
+  listen('gym:start-routine', ({ detail: name }) => { if (usable(name)) launch({ name }); });
   listen('gym:workouts-synced', () => { if (page.classList.contains('active')) renderToday(); });
   listen('gym:account', () => { if (page.classList.contains('active')) renderToday(); });
   // Upcoming days can be previewed (and marked as bypass) but not logged in advance.
@@ -391,6 +418,7 @@ export function initToday() {
     const name = plannedOn(state, date);
     if (name) openSession(name, date);
   });
+
   on(page, 'click', '[data-week-day]', (e, b) => {
     const date = b.dataset.weekDay;
     const name = plannedOn(state, date);
@@ -404,7 +432,6 @@ export function initToday() {
   });
   on(page, 'click', '[data-gd-open]', () => emit('gym:open-dates'));
   listen('gym:dates', () => { if (page.classList.contains('active')) renderToday(); });
-  on(page, 'click', '[data-today-water]', addTodayWater);
   on(page, 'click', '[data-fuel]', (e, b) => { showDietSection(b.dataset.fuel); go('diet'); });
   on(page, 'click', '[data-evening-time]', async () => {
     let time = eveningReminder() || '20:00';

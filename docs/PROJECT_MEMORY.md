@@ -1,5 +1,15 @@
 # Gym app project memory
 
+## Preview UI and workout logging · 26 December 2026
+
+- Today shows a tappable week in one group, compact nutrition and water progress bars, and upcoming sessions without a heading. Plan retains My workouts, Schedule and Training. Training contains Defaults and Gym weight plates. Keep saved machineLoads and plate inventories when changing settings. The manual machine editor is removed.
+- The combined demo starts with a seven-exercise sampler and an 80 kg weigh-in. Only the demo Cable Curl intentionally lacks an attachment. The local guest Friends simulation covers requests, rankings, dates, comments and profiles without external actions. Earlier demo data is retained.
+- Scheduled workout previews start folded for multi-exercise sessions. Starting opens the first unfinished lift. Finishing a lift folds it and reveals the next. The existing weightPicker preference controls both weight and reps. Timed fields keep their timer. The optional suggestNextWeight setting offers a one-tap copy for the next side or set without logging it. New combined demos opt in. Other accounts keep their existing paired-entry behavior until enabled.
+- Settings has a dedicated Language screen. Analytics shows a single summary group and weight chart, with exercise history behind the search icon. Decorative separators and mobile scrollbar rails are hidden. Optional frames use the saved colors. Stars honor explicit off, with denser layers during workouts. Tap feedback and folding honor reduced motion.
+- Next work requested separately includes more animation, keeping the underlying view visible under clear Glass dialogs (see the visibility rules for data-star-background plus data-no-backgrounds and sheetRoot in css/app.css), and integrating the reviewed exercise artwork. The app still uses the existing artwork. Combine only reviewed sources on the latest UI base. Preserve exact exercise, attachment and position keys. The art-only commits must not replace the app or its service worker.
+- Checked the combined review list against the 257 reviewed Agent 3 exercises and all 771 WebP hashes. The 43 drafts are excluded. The free-weight return contains 213 reviewed records. Hold back the flagged overhead press and two T-bar detail crops pending review.
+- Preview 5.5.2 build 77f3d4f6bb9fa955. ESLint, 115 unit tests, 92 Chrome Playwright tests and the service-worker hash check passed. Inspected phone widths from 320 to 430 px and verified press and transition behavior with normal and reduced motion. The previous local artwork handoff is a separate branch.
+
 ## Preview Glass highlights
 
 - Glass defaults to 32% button glow when the appearance has no saved glow value. Keep custom values, including zero. The Background slider displays the effective value.

@@ -19,14 +19,15 @@ const MIN_KG = 20, MAX_KG = 350;
 let statsTab = 'rank', statsOwner;
 let showEntries = false;
 let liftQuery = '';
+let findingLift = false;
 let showAllRankUps = false;
 let searchTimer;
 
 function tiles() {
   const t = totals(state.logs, ymd().slice(0, 7));
   const { current: st, best } = streaks();
-  const tile = (value, label) => html`<div class="tile"><b>${value}</b><span>${label}</span></div>`;
-  return html`<div class="tiles">${tile(t.workouts, 'Workouts')}${tile(t.month, 'This month')}${tile(t.seconds ? (t.seconds >= 3600 ? Math.round(t.seconds / 3600) + 'h' : Math.max(1, Math.round(t.seconds / 60)) + 'm') : '–', 'Total time')}${tile(st + (best > st ? ' / ' + best : ''), best > st ? 'Streak / best' : 'Streak')}</div>`;
+  const tile = (value, label, icon) => html`<div class="tile">${icon}<b>${value}</b><span>${label}</span></div>`;
+  return html`<div class="tiles">${tile(t.workouts, 'Workouts', icons.dumbbell)}${tile(t.month, 'This month', navIcons.calendar)}${tile(t.seconds ? (t.seconds >= 3600 ? Math.round(t.seconds / 3600) + 'h' : Math.max(1, Math.round(t.seconds / 60)) + 'm') : '–', 'Total time', icons.clock)}${tile(st + (best > st ? ' / ' + best : ''), best > st ? 'Streak / best' : 'Streak', icons.flame)}</div>`;
 }
 
 function weightCard() {
@@ -34,7 +35,7 @@ function weightCard() {
   const trend = weightTrend(list);
   const points = list.slice(-60).map((x) => ({ date: x.date, w: x.weight }));
   return html`<section class="card" id="weightCard">
-    <header class="card-head"><h2>Body weight</h2>
+    <header class="card-head"><h2>${icons.scale}Body weight</h2>
       ${trend ? html`<div class="big-num"><span data-chart-value>${trend.latest.weight}</span><small> kg</small><span class="chart-current-date" data-chart-date>${fmtShort(trend.latest.date)}</span>${trend.change ? html`<span class="delta">${trend.change > 0 ? '+' : ''}${trend.change} kg / 30 d</span>` : ''}</div>` : ''}</header>
     ${points.length > 1 ? lineChart(points, { label: 'Body weight over time', summaryInHeader: true }) : ''}
     <form class="input-row" id="weightForm">
@@ -49,16 +50,23 @@ function weightCard() {
   </section>`;
 }
 
-function analyticsPanel(stats) {
-  return html`${tiles()}${weightCard()}
-    <section class="strength-exercises"><header class="strength-section-head"><h2>Your exercises</h2><div class="stats-exercise-tools">${state.settings.hiddenStatsExercises?.length?html`<button type="button" class="btn btn-soft stats-hidden-button" data-hidden-stats aria-label="Hidden exercises (${state.settings.hiddenStatsExercises.length})"><span>Hidden</span><span class="stats-hidden-count">${state.settings.hiddenStatsExercises.length}</span></button>`:''}<small>${stats.exercises.length}</small></div></header><label class="sr-only" for="strengthSearch">Search your exercises</label><input class="input" id="strengthSearch" type="search" placeholder="Search exercises" value="${liftQuery}" autocomplete="off"><div id="strengthExerciseResults">${exerciseRankingList(stats, liftQuery)}</div></section>`;
+function analyticsPanel() {
+  if (!findingLift) return html`${tiles()}${weightCard()}`;
+  const count = state.settings.hiddenStatsExercises?.length;
+  return html`<section class="strength-exercises">
+    <label class="sr-only" for="strengthSearch">Search your exercises</label>
+    <input class="input" id="strengthSearch" type="search" placeholder="Find a logged exercise" value="${liftQuery}" autocomplete="off">
+    ${count ? html`<button type="button" class="link-btn" data-hidden-stats>Hidden exercises (${count})</button>` : ''}
+    <div id="strengthExerciseResults">${liftQuery.trim() ? exerciseRankingList(statsData(),liftQuery) : ''}</div>
+  </section>`;
 }
+
 
 function statsPanel(tab) {
   if (tab === 'progress') return progressPanel();
   if (tab === 'calendar') return calendarPanel();
+  if (tab === 'analytics') return analyticsPanel();
   const stats = statsData();
-  if (tab === 'analytics') return analyticsPanel(stats);
   return yourRankPanel(stats, { workouts: totals(state.logs, '').workouts, allRankUps: showAllRankUps });
 }
 
@@ -66,10 +74,10 @@ export function renderStats() {
   clearTimeout(searchTimer);
   // An ownership question in another window must not remove a focused field.
   // Reset account-specific views only once that sign-in is confirmed (or on logout).
-  if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; showAllRankUps = false; showEntries = false; }
+  if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; findingLift = false; showAllRankUps = false; showEntries = false; }
   const tabIcons = {rank:icons.star, calendar:navIcons.calendar, analytics:navIcons.stats, progress:icons.camera};
   const tabs = [['rank', 'Your rank'], ['calendar', 'Calendar'], ['analytics', 'Analytics'], ['progress', 'Progress']];
-  render($('page-stats'), html`<header class="top"><h1>${navIcons.stats}<span>Stats</span></h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
+  render($('page-stats'), html`<header class="top"><h1>${navIcons.stats}<span>Stats</span></h1><div class="top-actions">${statsTab === 'analytics' ? html`<button type="button" class="icon-btn" data-find-lift aria-label="${findingLift ? 'Close search' : 'Search logged exercises'}" aria-expanded="${findingLift}">${findingLift ? icons.x : icons.search}</button>` : ''}${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div class="section-tabs app-section-tabs stats-tabs" role="tablist" data-section-tabs="stats" aria-label="Stats sections">${tabs.map(([id, label]) => html`<button type="button" role="tab" data-stats-tab="${id}" id="stats-tab-${id}" aria-controls="stats-panel" aria-selected="${statsTab === id ? 'true' : 'false'}" tabindex="${statsTab === id ? '0' : '-1'}">${tabIcons[id]}<span>${label}</span></button>`)}</div>
     <div id="stats-panel" data-key="stats-${statsTab}" data-stats-panel="${statsTab}" role="tabpanel" aria-labelledby="stats-tab-${statsTab}">${statsPanel(statsTab)}</div>`);
   if (statsTab === 'calendar') paintCalendar($('page-stats'));
@@ -119,18 +127,25 @@ export function initStats() {
       button.focus({preventScroll:true});
     }
   });
+  on(page,'click','[data-find-lift]',()=>{
+    findingLift = !findingLift;
+    liftQuery = '';
+    renderStats();
+    if (findingLift) $('strengthSearch')?.focus();
+    else page.querySelector('[data-find-lift]')?.focus();
+  });
   on(page, 'input', '#strengthSearch', (event, input) => {
     liftQuery = input.value;
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
       if (currentPage() !== 'stats' || !input.isConnected) return;
       const results = $('strengthExerciseResults');
-      render(results, exerciseRankingList(statsData(), liftQuery));
+      render(results, liftQuery.trim() ? exerciseRankingList(statsData(), liftQuery) : html``);
       paintStrength(results);
     }, 100);
   });
   on(page, 'click', '[data-stats-tab]', (event, button) => {
-    if (switchSectionTab(button, () => { statsTab = button.dataset.statsTab; renderStats(); })) onStatsShown();
+    if (switchSectionTab(button, () => { statsTab = button.dataset.statsTab; findingLift = false; liftQuery = ''; renderStats(); })) onStatsShown();
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && isStatsCalendar()) refreshCalendarData();

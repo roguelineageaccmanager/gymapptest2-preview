@@ -18,6 +18,7 @@ import { toast, html, render } from '../core/dom.js';
 import { listen } from '../core/store.js';
 import { fmtClock, fmtShort } from '../core/dates.js';
 import { account } from '../cloud/sync.js';
+import { demoViewer } from '../cloud/demo-social.js';
 import { loadMemberProfile, loadProfileBanners } from '../cloud/profile-banners.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { addPlanRoutines, state, streaks, currentStrengthStats } from '../state.js';
@@ -45,14 +46,34 @@ function profileIdentity(row) {
     <div class="profile-identity">${presenceAvatar(row.username, 'lg', row.user_id, status)}<h3>${row.username}${roleBadge(row.user_id)||(row.admin?html`<span class="role-badge is-admin">Admin</span>`:'')}</h3></div>`;
 }
 
-function profileBody(row, ranks, split, calendar) {
-  const strengthScore = ranks ? ranks.overall?.score : row.rank_score;
+function profileStats(row, strengthScore) {
   const cells = [
     ['Workouts', number(row.workouts_count)], ['Training time', duration(row.total_seconds)],
     ['Strength rank', strengthScore == null ? 'Unranked' : html`<span class="rank-label">${rankText(strengthScore)}</span>`], ['Current streak', number(row.current_streak, ' days')],
     ['Best streak', number(row.best_streak, ' days')], ['Latest weight', number(row.weight_kg, ' kg')],
     ['Routines', number(row.routines)], ['Exercises', number(row.exercises)],
   ];
+  return html`<dl class="profile-stats">${cells.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd>${label === 'Latest weight' && /^\d{4}-\d{2}-\d{2}$/.test(row.weight_date || '') ? html`<small class="muted">${fmtShort(row.weight_date)}</small>` : ''}</div>`)}</dl>`;
+}
+
+export async function openDemoProfile(row, removeFriend) {
+  const viewer = demoViewer();
+  if (!viewer) return;
+  const action = await openSheet({
+    title: 'Demo profile', className: 'member-profile-sheet',
+    body: html`<div class="member-profile">${profileIdentity(row)}${profileStats(row, row.rank_score)}</div>`,
+    actions: removeFriend ? [
+      { label: 'Remove friend', tone: 'ghost', value: 'remove' },
+      { label: 'Invite to gym date', tone: 'primary', value: 'invite' },
+    ] : [],
+  });
+  if (viewer !== demoViewer()) return;
+  if (action === 'remove') removeFriend();
+  if (action === 'invite') inviteToGymDate(row.user_id);
+}
+
+function profileBody(row, ranks, split, calendar) {
+  const strengthScore = ranks ? ranks.overall?.score : row.rank_score;
   return html`<div class="member-profile">
     <div data-profile-identity>${profileIdentity(row)}</div>
     ${row.workouts_count == null && !ranks && !row.rank_details_failed ? html`<p class="muted small profile-sharing-note">Scores not shared.</p>` : ''}
@@ -62,7 +83,7 @@ function profileBody(row, ranks, split, calendar) {
     </section>` : row.rank_details_failed ? html`<p class="muted small">Could not load the body graph. <button type="button" class="link-btn inline" data-retry-profile>Try again</button></p>`
       : row.workouts_count != null ? html`<p class="muted small">No shared body graph yet. It appears after your friend syncs from an updated app.</p>` : ''}
     ${calendar}
-    <dl class="profile-stats">${cells.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd>${label === 'Latest weight' && /^\d{4}-\d{2}-\d{2}$/.test(row.weight_date || '') ? html`<small class="muted">${fmtShort(row.weight_date)}</small>` : ''}</div>`)}</dl>
+    ${profileStats(row, strengthScore)}
     ${split?.length ? splitPanel(split, row.user_id !== account.user?.id) : ''}`)}
   </div>`;
 }

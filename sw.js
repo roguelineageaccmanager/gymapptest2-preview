@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '85a79372c1b194a6';
-const SHELL_HASH = '152f3fda4713e7ae5342e9b9cc115fb1fad17b6a88a6304c25458996d05ad52e';
+const BUILD = '77f3d4f6bb9fa955';
+const SHELL_HASH = '86accca5287cd468a489277b1de4030a2043bad2914281d72815889f31b5b70a';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -188,6 +188,7 @@ const FILES = [
   'js/domain/progress.js',
   'js/cloud/progress.js',
   'js/cloud/demo-progress.js',
+  'js/cloud/demo-social.js',
   'js/ui/theme.js',
   'js/ui/today.js',
   'fonts/geist-variable.woff2',

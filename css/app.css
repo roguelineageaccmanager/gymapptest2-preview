@@ -43,28 +43,12 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-/* Keep the thumb visible against the wallpaper without painting a separate rail. */
-:root { --scroll-thumb: color-mix(in srgb, var(--muted) 49%, transparent); }
-@supports selector(::-webkit-scrollbar) {
-  ::-webkit-scrollbar { width: 6px; height: 5px; }
-  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
-  ::-webkit-scrollbar-button { display: none; }
-  ::-webkit-scrollbar-thumb {
-    border: 1px solid transparent;
-    border-radius: 999px;
-    background: var(--scroll-thumb) padding-box;
-  }
-  ::-webkit-scrollbar-thumb:hover { background-color: var(--muted); }
-  ::-webkit-scrollbar-thumb:active { background-color: var(--accent); }
+/* Keep wheel, touch and keyboard scrolling without a painted rail on mobile. */
+@media (forced-colors: none) {
+  html, body, body * { scrollbar-width: none; }
+  ::-webkit-scrollbar { display: none; width: 0; height: 0; }
 }
-@supports not selector(::-webkit-scrollbar) {
-  * { scrollbar-width: thin; }
-  html { scrollbar-color: var(--scroll-thumb) transparent; }
-}
-@media (forced-colors: active) {
-  :root { --scroll-thumb: ButtonText; }
-}
-html { scrollbar-gutter: stable; background: var(--page-bg, var(--bg)); color-scheme: dark; }
+html { background: var(--page-bg, var(--bg)); color-scheme: dark; }
 /* Light base (Settings → Appearance). The primary color is set from js/ui/theme.js. */
 html[data-theme="light"] {
   color-scheme: light;
@@ -765,8 +749,6 @@ button.up-row { border-radius: var(--r-md); }
   scroll-padding-top: 14px;
 }
 .session-scroll > .banner-note { max-width: var(--workout-width); margin-inline: auto; padding-block: 4px; background: transparent; }
-#sessionEditPlan { flex: none; min-height: 44px; padding-inline: 12px; white-space: nowrap; }
-#sessionEditPlan[hidden] { display: none; }
 .session-end-space { height: 24px; }
 .ex-card { max-width: 640px; margin: 0 auto 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 14px 12px; scroll-margin-top: 10px; transition: border-color .15s; }
 .ex-card.active { border-color: var(--line-strong); }
@@ -1263,7 +1245,7 @@ html[data-theme="light"] .strength-hero .rank-help { color: color-mix(in srgb, v
 .muscle-rank-body { padding: 12px 14px 4px; background: transparent; color: var(--text); }
 .rank-next { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; color: var(--muted); margin: 8px 0 12px; }
 .rank-exercise { display: flex; align-items: center; width: 100%; min-height: 54px; gap: 8px; text-align: left; padding: 8px 0; border: 0; background: transparent; color: var(--text); }
-.rank-exercise + .rank-exercise { border-block-start: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+.rank-exercise + .rank-exercise { border-block-start: 0; }
 
 .muscle-rank-card summary { border-radius: inherit; }
 .muscle-rank-card[open] summary { border-end-start-radius: 0; border-end-end-radius: 0; }
@@ -1554,7 +1536,6 @@ html[data-theme="light"] :is(.rank-guide b, .rank-ladder b, .muscle-rank-name st
 .plan-week .week-slot { min-height: 52px; padding: 13px 14px; margin: 0; border-radius: 0; }
 .plan-week .row-day { flex: 0 0 42px; font-size: 11px; }
 .warmup-count { max-width: none; margin: 0 0 14px; padding-top: 2px; }
-#sessionCancel { min-height: 44px; border: 1px solid var(--line); border-radius: var(--r-md); }
 .body-muscle path { stroke: color-mix(in srgb,var(--text) 76%,var(--surface)); stroke-width: 3; }
 .body-muscle.body-neutral path { fill: color-mix(in srgb,var(--text) 88%,var(--surface)); }
 /* A composited sheen avoids repainting every card's full gradient each frame. */
@@ -1869,7 +1850,7 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); 
 .exercise-library-results-head .link-btn { font-size: 12px; }
 .exercise-library-list { display: grid; gap: 4px; min-width: 0; }
 .exercise-library-section { margin: 14px 2px 6px; font-size: 13px; font-weight: 750; color: var(--text); }
-.exercise-library-recent { padding: 0 5px 4px; border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+.exercise-library-recent { padding: 0 5px 4px; border-bottom: 0; }
 .exercise-library-recent summary { padding: 10px 0; font-size: 13px; font-weight: 700; cursor: pointer; }
 .exercise-library-popular { display: grid; gap: 4px; }
 .exercise-library-result { min-width: 0; border-radius: 12px; }
@@ -2009,7 +1990,6 @@ html[data-wallpaper], html[data-wallpaper] :is(#loadingScreen,.session), html[da
   border: 1px solid color-mix(in srgb, var(--calendar-edge) var(--calendar-outline,65%), transparent);
 }
 .session-top-row { grid-template-columns: minmax(0,1fr) auto; }
-#sessionEditPlan { justify-self: end; }
 
 /* Shared surface roles. Existing classes join the same paint contract during migration.
    Sticky controls, overlays, media, badges and status marks own their backing. */
@@ -2499,7 +2479,7 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 .sheet-head .sheet-close:last-child { margin-inline-start:auto; }
 .ex-title,.plan-exercise-top .grow { min-width:0; }
 .ex-title h3,.plan-exercise-top h1,.plan-exercise-open .row-main b,.strength-detail .sheet-head h2 {
-  display:block; white-space:nowrap; overflow-x:auto; overflow-y:hidden; text-overflow:clip; scrollbar-width:thin; scrollbar-color:var(--scroll-thumb) transparent;
+  display:block; white-space:nowrap; overflow-x:auto; overflow-y:hidden; text-overflow:clip; scrollbar-width: none;
 }
 .strength-detail .sheet-head > div { flex:1; }
 #page-today .hero-card.done .btn-row { grid-row:1/4; align-self:center; justify-self:end; }
@@ -2777,7 +2757,7 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .evening-head .link-btn { font-size: 12px; font-variant-numeric: tabular-nums; }
 .evening-card ul { list-style: none; margin: 0; padding: 0; }
 .evening-card li button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 4px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
-.evening-card li + li { border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
+.evening-card li + li { border-top: 0; }
 .evening-card li .icon { width: 16px; height: 16px; color: var(--muted); flex: none; }
 
 /* Before a workout starts, "Start workout" is a filled accent button so it stands out from the exercises behind it. */
@@ -2791,12 +2771,10 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 #page-today > [data-more] { margin-top: 8px; }
 :root[data-no-backgrounds] #page-today :is(.week:not(.week-boxes), .up-weeks) { background: transparent; }
 
-/* "Glass bottom bar" gives the bar the full glass look (sheen and light edge) even without glass surfaces. */
-@media not (prefers-reduced-transparency: reduce) {
-  :root:not([data-nav-solid]) .bottom-nav, :root:not([data-nav-solid]) .preview-nav {
-    background-image: linear-gradient(135deg, color-mix(in srgb, var(--text) 14%, transparent), transparent 55%);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 18%, transparent), 0 8px 24px #0004;
-  }
+/* Navigation uses the optional panel frame with no inset highlight. */
+:root:not([data-nav-solid]) :is(.bottom-nav, .preview-nav) {
+  background-image: none;
+  box-shadow: none;
 }
 /* Rows in the food sheet keep their own height when the form is taller than the sheet
    (a scroll box such as the search results would otherwise shrink to nothing). */
@@ -2866,7 +2844,6 @@ html:root #toast { border-radius: 999px; min-height: 48px; padding: 6px 14px 6px
   background: var(--accent); color: var(--accent-ink, #fff); font-size: 13px; font-weight: 800; }
 #toast .toast-action::before { content: ''; position: absolute; inset: -4px -2px; } /* keeps a 44px tap area */
 
-/* With a mouse, the Favorites and recent row shows a thin scrollbar (and the wheel scrolls it). */
 
 /* Daily checklist: each item is a soft tile with a large round check that fills
    with the accent color; done items are crossed out and the delete button is quieter. */
@@ -2949,7 +2926,7 @@ html:root #toast[data-tone="error"] { border-color: color-mix(in srgb, var(--dan
 /* Compact checklist: one grouped list with thin dividers instead of separate tiles. */
 .check-list { margin: 0 0 10px; border-radius: var(--r-md); overflow: hidden; background: color-mix(in srgb, var(--text) 5%, transparent); }
 .check-list .meal-check-row { margin: 0; padding: 0 2px 0 10px; border-radius: 0; background: transparent; }
-.check-list .meal-check-row + .meal-check-row { border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
+.check-list .meal-check-row + .meal-check-row { border-top: 0; }
 .check-list .meal-check-row:has(input:checked) { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .check-list .meal-check-row label { min-height: 44px; gap: 10px; }
 .check-list .meal-check-row label > span:last-child { font-size: 14px; }
@@ -2964,13 +2941,6 @@ html:root #toast[data-tone="error"] { border-color: color-mix(in srgb, var(--dan
 .warmup-load { margin: 0 0 6px; color: var(--muted); font-size: 12px; line-height: 1.35; }
 .warmup-load[hidden] { display: none; }
 
-/* Favorites and recent: a thin mouse scrollbar instead of the big one. */
-
-/* The exercise name list gets a slim scrollbar instead of the wide default one. */
-@supports not selector(::-webkit-scrollbar) { .picks { scrollbar-width: thin; } }
-.picks::-webkit-scrollbar { width: 4px; }
-.picks::-webkit-scrollbar-thumb { border-radius: 999px; background: color-mix(in srgb, var(--text) 30%, transparent); }
-.picks::-webkit-scrollbar-track { background: transparent; }
 
 /* Exercise editor: no divider bars in the sets stepper. Switches keep a
    visible track on glass and clear themes, where the field color is nearly the page color. */
@@ -3131,7 +3101,7 @@ html:root[data-no-backgrounds] :is(.segmented, .section-tabs) { border-color: tr
 /* Warm-up rows: one header for the whole table (the working sets' header hides),
    the warm-up rows are tinted with a small W pill, the plates to load sit under
    the weight, and a small × in the corner skips them. No extra text. */
-.session-warmups { margin: 6px 0 10px; padding: 0 0 5px; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--text) 14%, transparent); background: none; }
+.session-warmups { margin: 6px 0 10px; padding: 0 0 5px; border: 0; border-bottom: 0; background: none; }
 .session-warmups ~ .work-sets thead, .session-warmups ~ .work-set-heading { display: none; }
 .warmup-sets { --set-row-gap: 2px; margin-top: 0; }
 .warmup-sets tbody td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
@@ -3245,7 +3215,7 @@ html:root[data-no-backgrounds] :is(.segmented, .section-tabs) { border-color: tr
 #page-crew .app-section-tabs button { flex: 1 1 auto; min-width: 0; padding-inline: 4px; font-size: clamp(11px, 3.1vw, 14px); }
 .announcement-post .role-badge.is-owner { border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent-text, var(--accent)); background: transparent; }
 /* News / Updates: plain text tabs with a thin line under the chosen one */
-.ann-tabs { gap: 18px; border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); border-radius: 0; }
+.ann-tabs { gap: 18px; border-bottom: 0; border-radius: 0; }
 .ann-tabs button { flex: none; min-height: 40px; border-radius: 0; padding: 0 2px; position: relative; }
 .ann-tabs button[aria-selected="true"] { background: transparent; color: var(--text); }
 .ann-tabs button:focus-visible { outline-offset: -2px; border-radius: 6px; }
@@ -3292,7 +3262,6 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 #session .ex-rest { display: inline-flex; align-items: center; gap: 3px; }
 #session .ex-rest svg { width: 11px; height: 11px; flex: none; }
 /* "Change setup" keeps its words on one line; the set buttons share the rest. */
-.ex-actions [data-session-setup] { flex: 1.6; white-space: nowrap; }
 
 /* Choices still to make in Plan: a pulsing "!" on the field, and a note above the
    list saying what the "!" marks mean. */
@@ -3565,8 +3534,6 @@ html:root .food-sheet .diet-nutrients-basis { grid-column: 1 / -1; margin: 3px 0
 .workout-ready .ready-actions { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: 2px; }
 .workout-ready .ready-actions [data-log-any] { grid-column: 1 / -1; }
 @media (max-width: 374px) {
-  #session .session-edit-plan { min-width: 44px; justify-content: center; padding: 0; }
-  #session .session-edit-plan span { display: none; }
   #page-today .workout-ready .ready-actions { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
   #page-today .workout-ready .ready-actions .btn { font-size: 13px; padding-inline: 5px; }
   #page-today .ready-start .icon { display: none; }
@@ -3666,7 +3633,7 @@ html:root :is(#page-crew, [data-slide-page="page-crew"]) .card.list:not(.ranking
 .add-friend .input-row { gap: 6px; }
 .add-friend .input-prefix { padding: 0 4px 0 2px; }
 /* Buttons inside these cards: the chosen button color, else a step off the card so they don't melt into it. */
-html:root :is(#page-crew, [data-slide-page="page-crew"]) :is(.add-friend, .card.list) .btn { background-color: var(--control-bg, var(--surface-2)); }
+html:root :is(#page-crew, [data-slide-page="page-crew"]) :is(.add-friend, .card.list) .btn:not(.btn-primary) { background-color: var(--control-bg, var(--surface-2)); }
 
 /* Friend rows: name, status, next workout, rank text; emblem and chevron on the right. */
 .friend-row .friend-profile-link { gap: 12px; color: var(--text); }
@@ -3730,16 +3697,12 @@ html:root .food-camera-frame .food-camera-preview[hidden] { display: none; }
 .food-camera-shutter:active span { transform: scale(.9); }
 .food-camera-shutter:disabled { opacity: .4; }
 html:root .food-camera-controls .food-camera-torch[hidden], .food-camera-sheet [data-camera-device][hidden] { display: none; }
-/* Outline theme experiment (Dec 2026) */
-/* Glass surfaces + clear backgrounds only (theme.js sets the attributes).
-   --line is transparent in this app, so the outline is a faint mix of the
-   saved text color. outline + negative offset follows each element's radius
-   without changing layout, and focus rings still win. */
+/* Keep optional, palette-tinted frames separate from row dividers. */
 :root:not([data-keep-outlines]) { --line: transparent; --line-strong: transparent; }
 html:root[data-keep-outlines] {
-  --keep-outline: var(--outline-color, color-mix(in srgb, var(--text) 24%, transparent));
-  --line: var(--keep-outline);
-  --line-strong: color-mix(in srgb, var(--keep-outline) 80%, var(--text));
+  --keep-outline: color-mix(in srgb, var(--outline-color, var(--text)) 32%, transparent);
+  --line: transparent;
+  --line-strong: var(--keep-outline);
 }
 :root[data-keep-outlines] :where(.rest-bar,.active-btn,.btn:not(.btn-primary,.btn-ghost),.input,
   .chip:not(.on,[aria-checked=true],[aria-pressed=true])):not(:focus-visible),
@@ -3853,7 +3816,6 @@ html:root #page-plan .plan-rest > .routine:not(:focus-visible) { outline: 0; }
    score card shows the latest score and its 30-day change in the header like Body weight. */
 html:root .tiles.rank-coverage { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 16px; }
 html:root .rank-coverage .tile { min-width: 0; padding: 10px 4px; }
-html:root .rank-coverage .tile + .tile { border-left: 1px solid var(--keep-outline, var(--line)); border-radius: 0; }
 html:root .rank-coverage .tile b { font-size: 20px; overflow-wrap: anywhere; }
 html:root .rank-coverage .tile b small { font: 600 12px var(--font); color: var(--muted); }
 html:root .rank-coverage .tile:last-child b { font-size: 16px; line-height: 1.25; }
@@ -3862,10 +3824,13 @@ html:root .rank-coverage .tile:last-child b { font-size: 16px; line-height: 1.25
 .score-card .card-head { align-items: flex-start; }
 .score-card .delta.up { color: var(--good, var(--accent)); }
 html:root .tiles.rank-coverage { margin-top: 14px; }
-:root[data-keep-outlines] .rank-coverage .tile { outline: 0 !important; box-shadow: none !important; }
-html:root :is(#page-stats, [data-slide-page="page-stats"]) .rank-coverage .tile { border-radius: 0 !important; border: 0 !important; background: transparent !important; }
-html:root :is(#page-stats, [data-slide-page="page-stats"]) .rank-coverage .tile + .tile { border-left: 1px solid var(--keep-outline, var(--line)) !important; }
-html:root :is(#page-stats, [data-slide-page="page-stats"]) .rank-coverage .tile + .tile { border-left: 0 !important; }
+html:root body :is(#page-stats,[data-slide-page="page-stats"]) .tiles .tile {
+  outline:0; border-radius:0; border:0; background:transparent; box-shadow:none;
+}
+#page-stats .tiles .tile > .icon { width:18px; height:18px; color:var(--accent-text); margin:0 auto 6px; }
+#page-stats #weightCard h2 { display:flex; align-items:center; gap:7px; }
+#weightCard h2 .icon { width:20px; height:20px; flex:none; }
+#page-stats #strengthSearch { width:100%; margin-bottom:10px; }
 /* Friends cards and date comments (Dec 2026) */
 /* Requests, Friends and Sent: every person on a card of their own, the same card
    as a leaderboard row (radius, padding, surface, 8px gap, rank tint). */
@@ -3890,13 +3855,13 @@ html:root :is(#page-crew, [data-slide-page="page-crew"]) .friend-cards > .friend
   .friend-cards > .has-strength-rank::before { animation: leaderboard-rank-arrive 240ms ease-out; }
 }
 .friend-cards .row .row-main small { color: var(--muted); }
-html:root :is(#page-crew, [data-slide-page="page-crew"]) .friend-cards .btn { background-color: var(--control-bg, var(--surface-2)); }
+html:root :is(#page-crew, [data-slide-page="page-crew"]) .friend-cards .btn:not(.btn-primary) { background-color: var(--control-bg, var(--surface-2)); }
 :root[data-clear-fill] .friend-card { background-image: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 :root[data-no-backgrounds] .friend-card { background-color: transparent !important; background-image: none !important; box-shadow: none !important; }
 :root[data-keep-outlines] .friend-card:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 
 /* Gym date comments: a short thread under the answers, then one line to write. */
-.gd-chat { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
+.gd-chat { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 0; }
 .gd-chat-more { justify-self: start; min-height: 32px; padding: 4px 0; font-size: 13px; }
 .gd-comments { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .gd-comment { display: flex; align-items: flex-start; gap: 8px; }
@@ -3990,7 +3955,6 @@ html:root[data-no-backgrounds] #page-settings .customize-tabs { border: 1px soli
 :root[data-keep-outlines] .crew-today .teaser:not(:focus-visible) { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 /* Clear backgrounds: muscle chips in Weekly sets per muscle have no fill (outline only with Keep outlines). */
 :root[data-no-backgrounds] #page-plan .muscle-sets li { background: transparent !important; box-shadow: none !important; }
-:root[data-keep-outlines] #page-plan .muscle-sets li { outline: 1px solid var(--keep-outline); outline-offset: -1px; }
 #page-settings .settings-group-title { margin: 22px 0 8px; padding: 0 2px; font-size: 1.1rem; }
 .trained-today { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--live, #3ddc84); box-shadow: 0 0 0 2px color-mix(in srgb, var(--live, #3ddc84) 25%, transparent); vertical-align: middle; }
 /* Pull-to-refresh on Friends. */
@@ -4215,7 +4179,6 @@ html:root body .section-tabs.app-section-tabs button { min-height: 44px; padding
 /* Today */
 html:root body #page-today .week { padding-block: 4px; }
 html:root body #page-today .hero-card { padding: 14px; }
-html:root body #page-today .ready-list li { padding-block: 5px; }
 html:root body #page-today .fuel-item { padding: 8px 12px; }
 html:root body #page-today .up-row { min-height: 48px; padding-block: 6px; }
 /* Plan */
@@ -4244,14 +4207,14 @@ html:root[data-no-backgrounds] body .sheet-backdrop .sheet { background: var(--p
 /* Stars stay on the page canvas while workouts and dialogs change above it. */
 html:root[data-star-background] #session { background: transparent; }
 :root[data-star-background] body.session-open > #app { visibility: hidden; }
-:root[data-star-background] #sheetRoot::before { background: transparent; }
+:root[data-star-background][data-no-backgrounds] #sheetRoot::before { background: transparent; }
 html:root[data-star-background][data-no-backgrounds] body .sheet-backdrop .sheet {
   background: transparent !important;
   box-shadow: none;
 }
 /* Hide covered content so the dialog can share the unobstructed wallpaper. */
-:root[data-star-background]:has(#sheetRoot > .sheet-backdrop.open:not(.closing)) body > :is(#app,#accountGate,#session,#bottomNav,#activeBar),
-:root[data-star-background] #sheetRoot > .sheet-backdrop[inert] { visibility: hidden; }
+:root[data-star-background][data-no-backgrounds]:has(#sheetRoot > .sheet-backdrop.open:not(.closing)) body > :is(#app,#accountGate,#session,#bottomNav,#activeBar),
+:root[data-star-background][data-no-backgrounds] #sheetRoot > .sheet-backdrop[inert] { visibility: hidden; }
 /* A hidden toast keeps no blur layer. */
 html:root body #toast:not(.show) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 /* Compact pass exceptions: cards whose image or content runs edge to edge keep zero padding. */
@@ -4260,12 +4223,11 @@ html:root body #page-today .hero-card.rest, html:root body .card.hero-card.rest 
 html:root body #page-plan .plan-exercise-open { padding-block: 10px; }
 html:root body #page-plan .plan-exercise-open .row-main small { margin-top: 3px; }
 /* Shared glass tint for the workout bar and bottom navigation. */
-html:root[data-glass-surfaces][data-glass-surfaces] body :is(.bottom-nav, #activeBar .active-btn) {
+html:root[data-glass-surfaces]:not([data-nav-solid]) body .bottom-nav {
   background-color: color-mix(in srgb, var(--text) 7%, transparent) !important;
   background-image: none !important;
   box-shadow: none !important;
   border-color: transparent !important;
-  outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 17%, transparent)) !important;
   outline-offset: -1px;
   -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important;
 }
@@ -4287,11 +4249,6 @@ html:root body #session #sessionList .check input:checked + span {
 html:root body #session #sessionList .check input:disabled + span { opacity: .45; }
 html:root body #session #sessionList .check .icon { width: 15px; height: 15px; stroke-width: 3; }
 /* Edit plan: a small pill with a pencil, matching the header glass. */
-html:root body .session-edit-plan { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 10px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-html:root body .session-edit-plan:not(:focus-visible) { outline: 1px solid var(--keep-outline, color-mix(in srgb, var(--text) 14%, transparent)); outline-offset: -1px; }
-html:root body .session-edit-plan[hidden] { display: none; }
-html:root body .session-edit-plan .icon { width: 15px; height: 15px; }
-html:root body .session-edit-plan:active { scale: .96; }
 /* Change setup (5.3): grouped lists instead of loose chips. */
 html:root body .setup-sheet fieldset + fieldset, html:root body .setup-sheet fieldset + .toggle { margin-top: 18px; }
 html:root body .setup-sheet legend { margin: 0 0 8px 2px; padding: 0; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -4310,12 +4267,12 @@ html:root body .setup-sheet .toggle { display: flex; align-items: center; gap: 1
 /* Backgrounds off (5.3): grouped panels and tags drop their grey fill. With outlines on they
    get the thin outline instead; selected options keep their highlight. */
 html:root[data-no-backgrounds] body :is(
-  .setup-sheet .setup-choices, .setup-sheet .toggle, .session-edit-plan, .ready-list, .check-list,
+  .setup-sheet .setup-choices, .setup-sheet .toggle, .ready-list, .check-list,
   .confirmation-sheet .sheet-actions .btn-ghost, .attach-needed-sheet [data-fix-routine],
   .member-profile .profile-stats > div, .equip-tag, .setup-sheet .setup-version small
 ) { background: transparent !important; }
 html:root[data-no-backgrounds][data-keep-outlines] body :is(
-  .setup-sheet .setup-choices, .setup-sheet .toggle, .session-edit-plan, .check-list,
+  .setup-sheet .setup-choices, .setup-sheet .toggle, .check-list,
   .confirmation-sheet .sheet-actions .btn-ghost, .attach-needed-sheet [data-fix-routine],
   .member-profile .profile-stats > div, .equip-tag, .setup-sheet .setup-version small
 ) { outline: 1px solid var(--keep-outline) !important; outline-offset: -1px; }
@@ -4408,7 +4365,7 @@ html[data-workout-docked] #session .session-scroll { padding-bottom: 0; scroll-p
 :root[data-button-finish="outline"] :is(.btn-secondary, .btn-soft, .icon-btn, .chip):not(:focus-visible, .on, [aria-pressed="true"], [aria-checked="true"]) {
   box-shadow: inset 0 0 0 1px var(--keep-outline, color-mix(in srgb, var(--text) 24%, transparent));
 }
-:is(.food-library-link, .session-edit-plan) {
+.food-library-link {
   background: var(--finish-fill);
   color: var(--finish-ink);
 }
@@ -4555,13 +4512,6 @@ html:root[data-no-backgrounds] body :is(
 .shared-profile-sheet .btn { flex: none; }
 
 .shared-workouts-section { margin-top: 20px; }
-.training-settings { display: grid; gap: 0; }
-.training-settings > .section-title { margin: 0 0 4px; }
-.training-setting > .btn { justify-self: start; }
-.training-setting { display: grid; gap: 7px; padding-block: 10px; }
-.training-setting + .training-setting { border-block-start: 1px solid var(--line); }
-.training-setting > .toggle { min-height: 44px; margin: 0; }
-.training-setting small { display: block; color: var(--muted); }
 .training-choice { display: grid; grid-template-columns: 1fr minmax(0, 1.65fr); align-items: center; gap: 8px; padding-inline: 8px; color: var(--muted); font-size: 13px; }
 .training-choice select { width: 100%; min-width: 0; min-height: 44px; }
 .training-choice:has(select:disabled) { opacity: .6; }
@@ -4596,7 +4546,7 @@ html:root[data-no-backgrounds] body :is(
 .weight-picker-sheet .weight-wheel {
   box-sizing: border-box;
   height: 210px; padding-block: 84px; overflow-y: auto; overscroll-behavior: contain;
-  scroll-snap-type: y mandatory; touch-action: pan-y; scrollbar-width: thin;
+  scroll-snap-type: y mandatory; touch-action: pan-y; scrollbar-width: none;
 }
 .weight-wheel [role=option] {
   display: grid; place-items: center; height: 42px; scroll-snap-align: center;
@@ -4707,26 +4657,25 @@ html:root body #session .session-dock > :is(.session-footer,.rest-bar) { margin-
 }
 @media (max-width: 374px) {
   #session .session-emblem { display: none; }
-  html:root body #session #sessionEditPlan { padding: 0; justify-content: center; }
 }
 #session .workout-progress { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #sessionProgress { fill: none; stroke: var(--accent); stroke-opacity: .55; stroke-width: 2px; stroke-dasharray: 0 100; }
-html:root body #session #sessionEditPlan:not(:focus-visible) { outline: none; box-shadow: none; }
-html:root body #session #sessionEditPlan:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 #session .session-footer {
   grid-template-columns: minmax(0,1fr); gap: 8px; padding: 0; border: 0; background: none; box-shadow: none;
   margin-bottom: calc(var(--nav-float-gap) + var(--safe-b));
 }
-#session .session-footer:has(#sessionCancel:not([hidden])) { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
+#session .session-footer:has(#sessionOptions:not([hidden])) { grid-template-columns: minmax(0,1fr) 48px; }
 #session .session-footer > .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-#session .session-footer :is(#sessionMain,#sessionCancel) { min-height: 48px; padding: 0; font: 710 .94rem/1.2 var(--display); }
+#session .session-footer :is(#sessionMain,#sessionOptions) { min-height: 48px; padding: 0; font: 710 .94rem/1.2 var(--display); }
 #session .session-main-content {
   display: flex; align-items: center; justify-content: center; gap: 6px; align-self: stretch;
   width: 100%; min-height: 48px; padding: 4px 6px; border-radius: inherit;
   background: var(--selected-bg,var(--accent)); color: var(--selected-ink,var(--accent-ink));
 }
 #session .session-footer #sessionMain .icon { width: 16px; height: 16px; flex: none; }
-#session .session-footer #sessionCancel { color: var(--muted); font-weight: 620; }
+#session .session-footer #sessionOptions { color: var(--text); }
+#session .session-footer #sessionOptions[hidden] { display: none; }
+body.session-open > :is(#bottomNav,#activeBar) { visibility: hidden; }
 #session #restBar {
   display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center;
   min-height: 44px; gap: 6px; padding: 0 8px 0 14px; margin-bottom: 8px;
@@ -4789,9 +4738,8 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
 #session .warmup-pending .work-sets :disabled { cursor: default; }
 #session .ex-actions { gap: 5px; margin-top: 0; border: 0; }
 #session .ex-actions .btn { flex: 0 1 auto; min-width: 44px; min-height: 44px; gap: 4px; padding: 3px 6px; font-size: .75rem; box-shadow: none; }
-#session .ex-actions [data-session-setup] { padding-inline-start: 0; }
 #session .ex-actions [data-add] { margin-inline-start: auto; }
-#session .ex-actions :is([data-add],[data-remove]) { background: color-mix(in srgb,var(--text) 5%,transparent); border-radius: 12px; }
+#session .ex-actions [data-add] { background: color-mix(in srgb,var(--text) 5%,transparent); border-radius: 12px; }
 #session .ex-actions:has([data-add]:not([hidden])) { padding-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   #session :is(.ex-actions .btn, .session-footer > .btn, .exercise-guide-button):not(:disabled) { transition: transform 120ms var(--ease); }
@@ -4866,7 +4814,7 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
 :root:is([data-no-backgrounds],[data-clear-fill]) {
   & #session .ex-card.complete,
   & #session .sets .set-row > td,
-  & #session .ex-actions :is([data-add],[data-remove]),
+  & #session .ex-actions [data-add],
   & #session:not([hidden]) + #sheetRoot .exercise-guide-content :is(.segmented,.exercise-guide-equipment),
   & #page-plan :is(.exercise-position,.schedule-day-row,.schedule-week-tools .icon-btn,.schedule-type) {
     background: transparent;
@@ -4893,19 +4841,14 @@ body[data-page="plan"].has-active:not(.keyboard-open) #app {
 }
 body[data-page="plan"] #activeBar .active-btn > span { min-width: 0; margin-inline-end: 12px; }
 body[data-page="plan"] #activeBar .active-btn > span b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html:root body[data-page="plan"].has-active #activeBar .active-btn,
-html:root:not([data-nav-solid]) body[data-page="plan"].has-active #bottomNav {
-  background: transparent !important;
-  box-shadow: none !important;
-  border-color: transparent;
+/* Keep the timer legible independently of the page's Glass preference. */
+html:root body.has-active #activeBar .active-btn {
+  background:color-mix(in srgb,var(--surface) 64%,transparent) !important;
+  color:var(--text);border:0;box-shadow:none;
+  -webkit-backdrop-filter:blur(16px) saturate(1.35) !important;
+  backdrop-filter:blur(16px) saturate(1.35) !important;
 }
-html:root body[data-page="plan"].has-active #activeBar .active-btn {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-html:root:not([data-keep-outlines]) body[data-page="plan"].has-active #activeBar .active-btn:not(:focus-visible) {
-  outline: none !important;
-}
+html:root[data-keep-outlines] body #activeBar .active-btn:not(:focus-visible) {outline:1px solid var(--keep-outline);outline-offset:-1px}
 
 /* Plan workout editor and quick picker. */
 html:root #page-plan .plan-routine-top { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
@@ -4921,8 +4864,6 @@ html:root #page-plan .plan-routine-top { display: flex; align-items: center; gap
 #page-plan .plan-exercise-list-head h2 { margin: 0; font-size: 1.05rem; }
 #page-plan .plan-exercise-list-head .jump-add { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; margin: 0; padding: 0 6px; font-size: .9rem; box-shadow: none; }
 #page-plan .plan-exercise-list-head .jump-add .icon { width: 17px; height: 17px; }
-#page-plan .plan-routine-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 4px; margin: -4px 0 10px; }
-#page-plan .plan-routine-actions .icon-btn { width: 44px; height: 44px; box-shadow: none; }
 /* A single list keeps the guide, editable summary and drag target on separate columns. */
 #page-plan .ex-edit-list { gap: 8px; padding: 4px 0; border-radius: 18px; }
 html:root body #page-plan .ex-edit-list .plan-summary-row {
@@ -4939,6 +4880,7 @@ html:root body #page-plan .plan-summary-row .exercise-position {
   border: 0; box-shadow: none; color: var(--muted);
 }
 #page-plan .plan-summary-row .exercise-position .icon { width: 20px; height: 20px; }
+html:root body #page-plan .plan-summary-row .plan-exercise-open:not(:focus-visible) { outline: none; }
 html:root body #page-plan .plan-summary-row .plan-exercise-open { min-height: 48px; padding: 2px 0; }
 #page-plan .plan-summary-row .plan-exercise-open b { font-size: .94rem; line-height: 1.28; }
 #page-plan .plan-summary-row [data-ex-position] { font-variant-numeric: tabular-nums; text-align: center; color: var(--muted); font-size: 13px; font-weight: 650; }
@@ -4964,7 +4906,7 @@ html:root body #page-plan .plan-summary-row .plan-exercise-open small { font-siz
 #page-plan .plan-exercise-detail .attn-pop { animation: none; }
 html:root body .quick-exercise-sheet .exercise-guide-result-line {
   grid-template-columns: 44px minmax(0,1fr); gap: 8px; margin: 0; padding: 3px 0;
-  border: 0; border-bottom: 1px solid color-mix(in srgb,var(--text) 10%,transparent);
+  border: 0; border-bottom: 0;
   border-radius: 0; background: transparent; box-shadow: none; outline: none;
 }
 .quick-exercise-sheet .exercise-guide-result-line .exercise-library-row { min-height: 46px; gap: 6px; padding: 4px 0; }
@@ -4972,8 +4914,6 @@ html:root body :is(.quick-exercise-sheet,#page-plan) .exercise-library-search .i
   outline: 2px solid var(--text); outline-offset: -2px; box-shadow: none;
 }
 .quick-exercise-sheet .exercise-library-name { gap: 2px; }
-.quick-exercise-sheet .quick-pick-action { display: grid; place-items: center; width: 34px; min-height: 36px; color: var(--muted); }
-.quick-exercise-sheet .quick-pick-action .icon { width: 16px; height: 16px; }
 .quick-exercise-sheet .exercise-library-section { margin: 10px 0 4px; }
 
 .fuel-open { display: grid; align-content: start; gap: 4px; padding: 0; min-width: 0; min-height: 44px; background: none; border: 0; font: inherit; text-align: left; color: inherit; }
@@ -5036,7 +4976,6 @@ html:root[data-no-backgrounds] body :is(.app-section-tabs,.preview-nav,.bottom-n
 html:root[data-no-backgrounds] body ol.exercise-guide-instructions li::before,
 html:root[data-no-backgrounds] body :is(.exercise-library-result.best-match,.exercise-library-action,
   .setup-sheet .setup-choices,.setup-sheet .toggle,.setup-sheet .setup-version small,
-  .session-edit-plan,.equip-tag,.member-profile .profile-stats > div,.post-stats li,
   .rank-ladder > div,.lift-rank-heading,
   .analytics-overview,.muscle-rank-card summary) {
   background: transparent !important;
@@ -5420,20 +5359,38 @@ html:root #page-settings .theme-grid .theme-tile[aria-pressed=true] {
   background: color-mix(in srgb,var(--text) 10%,transparent);
 }
 #page-settings .theme-tile:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
-/* Shared outlines for selectable rows and panels that do not use .card. */
-html:root[data-keep-outlines] body :is(.week-day,.up-row,.week-slot,.row-btn,
-  .bodygraph-panel,.rank-exercise,.guide-tile,.guide-exercise,.sheet):not(:focus-visible) {
+/* One frame per group. The active fill or checkmark indicates selection. */
+html:root[data-keep-outlines] body :is(.bodygraph-panel,.guide-tile,.sheet):not(:focus-visible) {
   outline: var(--panel-frame);
   outline-offset: -1px;
 }
-:root[data-keep-outlines] :is(.week-day,.up-row,.bodygraph-panel) { border-radius: var(--r-md); }
-/* Keep the selected state distinct on light and dark parts of the wallpaper. */
-html:root[data-glass-surfaces] body :is(.nav-btn.active,.app-section-tabs [aria-selected=true]):not(:focus-visible) {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 50%, transparent);
-}
+:root[data-keep-outlines] .bodygraph-panel { border-radius: var(--r-md); }
 #page-settings .settings-search { margin-bottom: 12px; }
 #page-settings [data-search-results]:not(:empty) { padding: 6px 0; color: var(--muted); }
-#page-settings [data-key="personal-setup"] .btn { width: 100%; margin-top: 6px; }
+#page-settings .settings-search { position:relative; }
+#page-settings .settings-search > .icon { width:18px; height:18px; color:var(--muted); position:absolute; top:13px; left:14px; pointer-events:none; }
+#page-settings [data-search-settings] { padding-inline-start:42px; }
+html:root body #page-settings .settings-menu { padding:6px 15px; margin-block:12px; }
+html:root body #page-settings .settings-menu .row { padding:10px 0; border:0; min-height:62px; }
+#page-settings .settings-menu .row > span > .icon { color:var(--accent-text); width:20px; height:20px; }
+#page-settings [data-key="personal-setup"] .row > .icon { width:16px; height:16px; color:var(--muted); }
+#page-settings .settings-menu-text { line-height:1.28; overflow-wrap:anywhere; }
+html:root body #page-settings .language-options { display:grid; gap:4px; padding:8px; }
+.language-choice { position:relative; display:flex; align-items:center; gap:10px; padding:12px; min-height:52px; border-radius:var(--r-md); cursor:pointer; font-weight:650; }
+.language-choice input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0; }
+.language-choice input:focus-visible + span { outline:2px solid currentColor; outline-offset:4px; }
+.language-choice .icon { margin-left:auto; visibility:hidden; }
+.language-choice:has(:checked) { color:var(--selected-ink,var(--accent-ink)); background:var(--selected-bg,var(--accent)); }
+.language-choice :checked ~ .icon { visibility:visible; }
+.preferences-sheet .sheet-body > .field { margin:0; }
+.preferences-sheet .sheet-body summary { cursor:pointer; font-weight:650; padding-block:14px; }
+.preferences-sheet .sheet-body [data-address]:empty { display:none; }
+.preferences-sheet .sheet-body .toggle { min-height:44px; margin-block:0; }
+.preferences-sheet [data-inventory] { margin-block:12px; }
+.preferences-sheet .sheet-body label:has(> select) { min-width:0; }
+.preferences-sheet select { max-width:100%; text-overflow:ellipsis; }
+.preferences-sheet .sheet-actions .btn { flex:1; width:100%; min-width:0; }
+.preferences-sheet .sheet-body .field:has(> .sr-only) { display:block; }
 #page-stats .muscle-unranked-names { white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
 @media (max-width: 360px) {
   html:root #page-settings [data-key="appearance"] .theme-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -5494,3 +5451,316 @@ body:has(#page-diet.active):has(#toast.has-action.show):not(.session-open, .keyb
 .diary-goal-sheet .sheet-actions button { min-width: 0; white-space: normal; padding-inline: 8px; }
 .diary-goal-sheet .diet-goals:has([data-cycle-week]) { row-gap: 9px; }
 #page-settings .theme-grid { scroll-margin-top: 16px; }
+
+/* Routine and exercise options share one lightweight action sheet. */
+.more-trigger, .picker-action, .exercise-title-link, .ready-view, .ready-exercise {
+  padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; text-align: start;
+}
+.more-trigger, .picker-action {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md);
+}
+.more-trigger .icon { width: 23px; height: 23px; }
+.workout-options .sheet-head { align-items: center; }
+.workout-options .sheet-head h2 { font-size: 1.05rem; overflow-wrap: anywhere; white-space: normal; }
+.workout-options .workout-option {
+  min-height: 48px; font-size: .94rem; font-weight: 580; gap: 14px; padding: 8px; border-radius: var(--r-md);
+}
+.workout-options .workout-option .icon { flex: none; width: 20px; height: 20px; }
+.workout-options .workout-option.danger { color: var(--danger-text); }
+:where(.more-trigger,.picker-action,.ready-exercise,.workout-option):is(:active,[aria-expanded=true]) {
+  background: color-mix(in srgb,var(--text) 9%,transparent);
+}
+@media (hover:hover) {
+  .more-trigger:hover, .workout-option:hover, .ready-exercise:hover { background: color-mix(in srgb,var(--text) 6%,transparent); }
+  .exercise-title-link:hover, .ready-view:hover { text-decoration: underline; text-underline-offset: .15em; }
+}
+
+/* Today. Keep week, prescription and the main action in one glance. */
+#page-today .week:not(.week-boxes) .week-day { gap: 4px; padding-block: 4px; }
+#page-today .week:not(.week-boxes) .wd-dot { font-size: .78rem; font-weight: 680; font-variant-numeric: tabular-nums; }
+#page-today .week:not(.week-boxes) .wd-initial { color: var(--muted); font-size: .63rem; }
+#page-today .workout-ready { padding: 14px; gap: 6px; grid-template-columns: minmax(0,1fr); }
+.workout-ready .ready-head { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.ready-head > div { min-width: 0; }
+.ready-head .more-trigger { margin-right: -6px; }
+#page-today .workout-ready .hero-title { margin: 0; font-size: clamp(1.3rem,6.1vw,1.65rem); line-height: 1.15; }
+#page-today .workout-ready #startToday {
+  display: flex; align-items: center; font: inherit; letter-spacing: inherit; gap: 6px; min-height: 36px;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+#page-today .ready-head .eyebrow { font-size: .65rem; letter-spacing: .08em; color: var(--muted); }
+.ready-head .ready-view .icon { color: var(--muted); flex: none; }
+#page-today .ready-facts { display: flex; flex-wrap: wrap; gap: 2px 6px; justify-content: space-between; margin-block: -4px 2px; font-size: .76rem; }
+#page-today .ready-list { padding: 0; gap: 0; background: transparent; border-radius: 0; }
+#page-today .ready-list.scrolls { max-height: 218px; scrollbar-width: none; }
+#page-today .ready-list li { padding: 0; min-height: 53px; }
+.ready-exercise {
+  display: grid; align-items: center; width: 100%; min-height: 53px; padding-block: 4px; border-radius: 10px;
+  gap: 9px; grid-template-columns: 44px minmax(0,1fr) minmax(0,max-content);
+}
+#page-today .ready-exercise .exercise-guide-button { width: 44px; height: 44px; }
+#page-today .ready-list .ready-name { gap: 2px; font-weight: 680; line-height: 1.22; }
+#page-today .ready-list .ready-name > span { white-space: normal; overflow-wrap: anywhere; }
+#page-today .ready-top { font-size: .74rem; }
+#page-today .ready-exercise small { max-width: 24vw; text-align: end; overflow-wrap: anywhere; font-size: .73rem; }
+#page-today .workout-ready .ready-actions { display: flex; margin-top: 4px; }
+#page-today .workout-ready .ready-start { width: 100%; min-height: 46px; font-size: .94rem; }
+
+/* Workout library and editor */
+#page-plan .plan-routines-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-block: 12px 8px; }
+#page-plan .plan-routines-heading h2 { margin: 0; font-size: 1.05rem; }
+#page-plan .plan-routines-heading h2 small { margin-left: 3px; color: var(--muted); font-weight: 500; }
+#page-plan .plan-routines-heading [data-new] { width: auto; min-height: 44px; font-size: .86rem; padding: 6px 12px; }
+#page-plan .compact-routines { gap: 6px; margin-bottom: 12px; }
+#page-plan .compact-routines .routine-item { gap: 0; padding-right: 0; }
+#page-plan .compact-routines .routine { grid-template-columns: minmax(0,1fr) auto; gap: 6px; padding: 8px 0 8px 8px; min-height: 60px; }
+#page-plan .compact-routines:not(.reorderable) .routine { padding-left: 14px; }
+#page-plan .compact-routines .routine-title b { white-space: normal; overflow-wrap: anywhere; }
+#page-plan .compact-routines .routine-mark { color: var(--muted); }
+#page-plan .plan-routine-top .more-trigger { margin-right: -6px; }
+#page-plan .plan-exercise-list-head { margin-block: 4px; }
+
+/* Active logging. Leave the input and completion hit areas at 44px. */
+#session .ex-head:has(.more-trigger) { grid-template-columns: 44px minmax(0,1fr) auto 40px; gap: 5px; }
+#session .ex-head .more-trigger { margin-inline-end: -4px; }
+#session .ex-card .ex-count { min-width: 0; font-size: .75rem; }
+#session .ex-head .exercise-title-link { color: var(--accent-text,var(--text)); max-width: 100%; overflow-wrap: anywhere; line-height: 1.25; }
+#session .ex-head .ex-target-line { margin-top: 2px; }
+#session .sets { --set-row-gap: 3px; margin-block: 4px; }
+#session .sets thead th { padding-block: 3px; line-height: 1.3; }
+#session .sets:has(.set-previous):not(:has(.first-side,.second-side)) :is(th,td):first-child { width: 46px; }
+#session .sets:not(:has(td.set-previous:not(:empty))) .set-previous { display: none; }
+#session .sets td.set-previous:empty::before { content: '–'; }
+#session .sets .set-previous { width: 29%; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#session .sets td.set-previous { color: var(--muted); font-size: clamp(.68rem,3.2vw,.82rem); font-weight: 500; }
+#session .ex-actions [data-add] { flex: 1; width: 100%; min-height: 44px; color: var(--accent-text,var(--text)); font-size: .85rem; }
+#session .ex-actions [data-add]:disabled { color: var(--muted); }
+#session .ex-actions:has([data-add]:disabled) { display: none; }
+#session .ex-card { padding: 10px 11px 5px; }
+
+/* Shared picker. The picture and name preview the exercise. The trailing icon chooses it. */
+html:root body :is(.quick-exercise-sheet,#page-plan) .exercise-guide-result-line.picker-result {
+  display: grid; grid-template-columns: minmax(0,1fr) 44px; align-items: center; gap: 4px;
+  padding: 2px 0; margin: 0; border: 0;
+}
+html:root body :is(.quick-exercise-sheet,#page-plan) .picker-result .exercise-library-row {
+  display: grid; grid-column: 1; grid-row: 1; grid-template-columns: 44px minmax(0,1fr); gap: 10px;
+  align-items: center; width: 100%; padding: 3px 0; min-height: 50px; border: 0; box-shadow: none; background: transparent;
+}
+.picker-result .exercise-library-name { text-align: left; gap: 2px; }
+.picker-result .picker-action { grid-column: 2; grid-row: 1; color: var(--accent-text,var(--text)); }
+.picker-result .picker-action .icon { width: 19px; height: 19px; }
+.picker-result .picker-action.added { color: var(--muted); }
+.picker-result .exercise-library-name b { white-space: normal; overflow-wrap: anywhere; }
+html:root body :is(.quick-exercise-sheet,#page-plan) .exercise-library-filters { gap: 7px; padding: 0; }
+html:root body :is(.quick-exercise-sheet,#page-plan) .exercise-library-filters .choice-trigger { min-height: 44px; }
+.quick-exercise-sheet .exercise-library-filters { margin: 0 0 8px; }
+.exercise-guide-sheet .sheet-actions[hidden] { display: none; }
+.quick-exercise-sheet .sheet-body { display: flex; flex-direction: column; min-height: 0; }
+.quick-exercise-sheet .sheet-body > :is(.exercise-library-search,.exercise-library-filters) { flex-shrink: 0; }
+.quick-exercise-sheet .exercise-library-list { overflow-y: auto; min-height: 100px; overscroll-behavior: contain; }
+@media (max-width: 355px) {
+  #page-today .workout-ready { padding: 12px; }
+  #page-today .ready-exercise { gap: 6px; font-size: .84rem; }
+  #page-today .ready-facts { font-size: .71rem; }
+  #session .sets th.set-previous { font-size: .58rem; }
+  #session .ex-card { padding-inline: 8px; }
+  #session .ex-head:has(.more-trigger) { gap: 4px; }
+  #page-plan .compact-routines .routine-days { max-width: 15vw; }
+}
+
+html[data-no-backgrounds] #session .sets { --set-row-gap: 6px; }
+.sheet-backdrop:has(> .workout-options) { align-items: flex-end; padding-block-end: max(10px,var(--safe-b)); }
+html:root body #page-plan .routine-list.compact-routines .routine-item > .routine { padding-inline-end: 50px; }
+#page-plan .compact-routines .routine-item > .more-trigger { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
+#page-today .week:not(.week-boxes) .week-day:not(.today,.done,.missed,.bypass) .wd-dot { border: none; }
+html:root body #page-plan .ex-edit-list .plan-summary-row { min-height: 56px; padding-block: 0; }
+
+html:root body #session .session-top { background:transparent!important; box-shadow:none; border:none; outline:none; backdrop-filter:none; }
+#session #sessionList { mask-image:linear-gradient(to bottom,transparent,#000 15px,#000 calc(100% - var(--workout-end) - 16px),transparent calc(100% - var(--workout-end) - 4px)); }
+#session .ex-card.folded > :not(.ex-head) {display:none!important}
+#session .ex-count {min-height:44px;cursor:pointer}
+html:root body #page-today .fuel-item {min-height:0;padding:8px 10px;gap:2px}
+html:root body #page-today .fuel-open {min-height:32px;gap:3px}
+#page-today .fuel-value b {font-size:1rem}
+html:root body #page-today .evening-card {padding:8px 14px;margin:8px 0}
+.evening-card .evening-head {display:flex;align-items:center;gap:8px}
+.evening-head b {flex:1}
+.evening-card ul {padding:0;margin:0}
+.evening-card li button {font-size:.87rem;min-height:44px;color:var(--text);width:100%;display:flex;align-items:center;justify-content:space-between}
+.weight-picker-sheet .weight-wheel {scrollbar-width:none;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.weight-wheel [aria-selected=true] {font-size:1.75rem}
+.weight-steps:not([hidden]) {display:flex;gap:4px;margin-bottom:8px}
+.weight-steps button {flex:1;font-size:.8rem;text-align:center;min-height:44px;border-radius:12px}
+.weight-steps [aria-pressed=true] {background:var(--selected-bg,var(--accent));color:var(--selected-ink,var(--accent-ink))}
+.machine-grid small {display:block;color:var(--muted);margin-top:3px}
+html:root body .version-gallery .machine-grid .setup-art {flex:none;width:88px;height:88px;overflow:hidden;position:relative}
+html:root body :is(.machine-grid button,.weight-steps button) {appearance:none;border:0;color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent);position:relative}
+html:root body .weight-steps [aria-pressed=true] {background:var(--selected-bg,var(--accent));color:var(--selected-ink,var(--accent-ink))}
+.machine-grid button > svg {position:absolute;right:4px;top:3px;width:13px;height:13px}
+html:root body :is(.machine-grid button,.setup-variant)[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--accent-text,var(--text));background:color-mix(in srgb,var(--accent) 15%,transparent)}
+html:root body #page-plan .plan-exercise-detail .exercise-options {display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+#page-plan .exercise-options .warmup-toggle {min-height:44px;display:flex;align-items:center;gap:10px;width:100%}
+
+
+html:root body #page-plan .plan-exercise-detail .warmup-count {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-direction:row;margin:0 0 8px}
+#page-plan .warmup-count .stepper {width:132px}
+html:root body #page-today .fuel-value b {color:var(--text)}
+
+
+html:root body #page-plan .current-version {
+  display:grid;grid-template-columns:66px minmax(0,1fr) auto;align-items:center;width:100%;gap:10px;text-align:left;
+  margin:12px 0;padding:8px 10px;border:0;border-radius:var(--r-md);color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent);
+}
+#page-plan .current-version .setup-art {width:66px;height:72px}
+.current-version small,.current-version b {display:block;overflow-wrap:anywhere}
+.current-version small {color:var(--muted);font-size:.76rem;margin-bottom:3px}
+.current-version b {font-size:.92rem;line-height:1.28}
+.version-change {display:grid;place-items:center;gap:4px;font-size:.74rem;color:var(--accent-text,var(--text))}
+.version-gallery section + section {margin-top:20px}
+.version-gallery h3 {margin:0 0 8px;font-size:.98rem}
+.version-gallery .machine-grid,.exercise-setup-sheet .setup-variants {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html:root body :is(.machine-grid button,.exercise-setup-sheet .setup-variant) {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-radius:var(--r-md);padding:10px 6px;min-width:0;font-size:.84rem;text-align:center;line-height:1.27;overflow-wrap:anywhere}
+html:root body .exercise-setup-sheet .setup-variant .setup-art {width:84px;height:84px}
+.exercise-setup-sheet .setup-variant > svg {display:none}
+.version-gallery .machine-grid button > svg {width:20px;height:20px;top:8px;right:8px}
+#session .ex-head .ex-count {border-radius:16px;min-width:42px}
+#session .ex-head .exercise-title-link {text-align:left;width:100%}
+#session .ex-card.folded .ex-head {margin:0}
+#page-plan .plan-exercise-detail .choice-trigger > svg:last-child {display:none}
+
+
+html:root body :is(.version-gallery,.current-version) .setup-art img {width:100%;height:100%;object-fit:contain}
+
+/* Week preview uses the day itself as the target, with no overlaid ring. */
+html:root body #page-today .week:not(.week-boxes) .week-day { display:grid;place-items:center;gap:2px;min-height:60px;padding:4px 0;grid-template-rows:14px 20px 14px; }
+html:root body #page-today .week:not(.week-boxes) .week-day .wd-dot { position:static;display:block;width:auto;height:auto;line-height:20px;font-size:.95rem;background:none;color:inherit;border:0;outline:0;box-shadow:none; }
+#page-today .week .wd-initial .icon { width:14px;height:14px; }
+#page-today .week .week-day.today .wd-initial { color:inherit; }
+#page-today .week .wd-dot::before,#page-today .week .wd-dot::after {content:none}
+html:root body #page-today .fuel-item {display:block;padding:0 10px}
+html:root body #page-today .fuel-open {width:100%;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 5px;min-height:48px;align-content:center;padding-block:6px}
+@media (max-width:375px) {
+  #page-today .fuel-open small { flex-basis:100%; text-align:center; }
+}
+#page-today .fuel-item .fuel-label {font-size:.77rem;text-transform:none;letter-spacing:0}
+#page-today .fuel-open b {font-weight:730;font-size:.96rem;color:var(--text);font-variant-numeric:tabular-nums}
+#page-today .fuel-open small {color:var(--muted);white-space:nowrap;font-size:.72rem}
+#page-today .fuel-open progress {margin:6px 0 2px;flex:0 0 100%;height:4px}
+
+/* Workout stars share the existing motion layers and remain visible in reduced motion. */
+:root[data-star-background] body.session-open {
+  --twinkle-low:.36;
+  --twinkle-high:.84;
+}
+:root[data-star-background] body.session-open::before {
+  background-image:var(--star-pattern),var(--star-pattern);
+  background-position:0 0,97px 46px;
+}
+:root[data-star-background] body.session-open::after {
+  background-image:var(--star-pattern),var(--star-pattern);
+  background-position:43px 18px,132px 182px;
+}
+html:root[data-star-background]:not([data-no-backgrounds]) #session .ex-card:not(.complete) {
+  background-color:color-mix(in srgb,var(--surface) 83%,transparent);
+}
+html:root body #page-today :is(.week:not(.week-boxes),.week-box-card,.up-weeks) {
+  margin-bottom:10px; background:var(--panel-fill); border:0;
+}
+html:root[data-keep-outlines] body #page-today [data-key="week"] {
+  outline:1px solid color-mix(in srgb,var(--keep-outline) var(--calendar-outline,65%),transparent);
+  outline-offset:-1px;
+}
+html:root body #page-today .week .week-day {border:0;box-shadow:none;background:transparent}
+html:root body #page-today .week .week-day.today {background:color-mix(in srgb,var(--selected-bg,var(--accent)) 16%,transparent);border-radius:var(--r-md)}
+html:root body #page-today .week-boxes .week-day.done {color:var(--text)}
+#page-today .week-boxes .week-day.done .wd-workout {color:var(--accent-text)}
+#page-today .up-weeks > section + section {padding-top:0}
+#page-today .up-weeks {margin-top:10px;padding:6px;gap:4px}
+#page-today .up-list {display:grid;gap:4px;padding:0}
+html:root body #page-today .up-row {display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;text-align:left;gap:12px;padding:8px 10px}
+#page-today .up-row :is(.up-day,.up-name) {display:grid;gap:2px;min-width:0;white-space:normal;line-height:1.24}
+#page-today .up-row .up-day b {font-size:.84rem}
+#page-today .up-row .up-name {font-size:.9rem}
+#page-today .fuel-card {gap:8px;margin-block:10px}
+#page-today .workout-ready {margin-bottom:10px}
+#page-today .evening-card {margin-block:10px}
+#page-today .ready-list .ready-exercise {gap:10px}
+#page-plan .plan-warning {
+  display:inline-grid;place-items:center;flex:none;width:15px;height:15px;line-height:1;
+  background:var(--text);color:var(--page-bg);font-size:11px;font-weight:800;font-style:normal;border-radius:50%;
+}
+#plan-tab-workouts {position:relative}
+#plan-tab-workouts .plan-warning {position:absolute;top:4px;left:calc(50% + 12px)}
+#page-plan .routine-missing {display:flex;align-items:center;gap:5px;font-weight:600}
+#page-plan #plan-tab-workouts[aria-selected=true] .plan-warning { background:var(--selected-ink,var(--accent-ink));color:var(--selected-bg,var(--accent)); }
+html:root body #page-plan [data-seg="training"] > .segmented {
+  display:grid; grid-template-columns: .88fr 1.32fr; gap:4px; background:none; outline:none; padding:0; border:0; margin-bottom:12px;
+}
+html:root body #page-plan [data-seg="training"] > .segmented button {
+  display:flex; flex-direction:row; justify-content:center; gap:6px; min-height:44px; padding:4px;
+  font-size:clamp(.76rem,3.55vw,.9rem); border:0; font-weight:650; border-radius:var(--r-md);
+}
+html:root body #page-plan [data-seg="training"] > .segmented button[aria-selected=false] {
+  background:transparent; color:var(--muted); box-shadow:none;
+}
+html:root body #page-plan [data-seg="training"] > .segmented button[aria-selected=true] {
+  background:color-mix(in srgb,var(--selected-bg,var(--accent)) 19%,transparent);
+  color:var(--text); box-shadow:none;
+}
+#page-plan [data-seg="training"] > .segmented .icon { width:17px; height:17px; }
+#page-plan .training-group h2 { font-size:1rem; line-height:1.35; margin:0 2px 8px; }
+#page-plan .training-group { margin:18px 0; }
+html:root body #page-plan .training-settings { padding:6px 14px; }
+#page-plan .training-setting { display:grid; grid-template-columns:22px minmax(0,1fr) 44px; align-items:center; gap:12px; min-height:72px; padding:9px 0; }
+#page-plan .training-setting > .icon { width:21px; height:21px; color:var(--accent-text); }
+#page-plan .training-setting .toggle { min-height:44px; padding:0; margin:0; align-items:center; }
+#page-plan .training-description { min-width:0; }
+#page-plan .training-description > label { display:block; font-size:.94rem; font-weight:680; line-height:1.25; cursor:pointer; }
+#page-plan .training-description small { display:block; color:var(--muted); font-size:.8rem; line-height:1.35; margin-top:4px; }
+#page-plan .training-setting .field.compact { margin:0; display:block; }
+#page-plan .training-setting .field.compact > span { display:none; }
+html:root body #page-plan .training-setting :is(.choice-trigger,.training-sound) {
+  display:flex; align-items:center; gap:6px; justify-content:start; text-align:left; font-size:.82rem;
+  font-weight:560; border:0; background:none; box-shadow:none; padding:0; min-height:44px;
+  margin:0 0 -12px; color:var(--accent-text); line-height:1.25; white-space:normal; cursor:pointer;
+}
+html:root body #page-plan .training-setting .choice-trigger:not(:focus-visible) { outline:none; }
+#page-plan .training-description .icon { width:14px; height:14px; flex:none; }
+#page-plan .training-plates p { font-size:.85rem; line-height:1.45; margin:0 0 14px; }
+#page-plan .training-plates form { display:grid; gap:14px; }
+#page-plan .training-plates form > label { display:grid; gap:6px; font-size:.82rem; font-weight:600; }
+#page-plan .training-plates .plate-options { margin:0; }
+#page-plan .training-plates .plate-option { border:0; gap:3px; padding:4px; }
+#page-plan .training-plates .plate-option:not(:has(:checked)) { background:color-mix(in srgb,var(--text) 4%,transparent); }
+#page-plan .training-plates .plate-option:not(:has(:checked)) .plate-disc { color:var(--accent-text,var(--text)); }
+#page-plan .training-plates .plate-option:has(input:checked)::after { content:'✓'; position:absolute; top:5px; right:6px; font-size:.78rem; font-weight:800; }
+#page-plan .training-plates .plate-option:focus-within:not(:has(:focus-visible)) { outline:none; }
+#page-plan .training-plates form > label .input { min-width:0; }
+#page-plan .compact-routines { border-radius:var(--r-lg); gap:2px; padding-block:4px; }
+html:root body #page-plan .compact-routines .routine-item .routine:not(:focus-visible) { outline:0; background:transparent; }
+@media (max-width:360px) {
+  #page-plan .training-setting { gap:8px; grid-template-columns:19px minmax(0,1fr) 44px; }
+}
+#previewEntryThemeList .toggle, #page-settings [data-customize-group=themes] .toggle {
+  display:flex;justify-content:space-between;align-items:center;padding:8px 12px;min-height:48px;
+  background:color-mix(in srgb,var(--text) 6%,transparent);border-radius:var(--r-md);font-weight:650
+}
+#previewEntryThemeList .toggle input, #page-settings [data-customize-group=themes] .toggle input {order:1}
+#page-settings [data-customize-group=themes] .toggle {margin-bottom:12px}
+
+/* Keep the offer within the source set, leaving the following row's entries accessible. */
+#session .sets .set-row:has(.weight-offer) { position:relative; }
+#session .sets .set-row:has(.weight-offer) > td { padding-bottom:46px; }
+#session .sets .set-row:has(.weight-offer) .set-round-number { top:calc(50% - 23px); }
+#session .weight-offer {
+  position:absolute; inset:auto 4px 3px; display:flex; align-items:center;
+  border-radius:12px; background:color-mix(in srgb,var(--accent) 15%,transparent);
+  color:var(--text); white-space:normal;
+}
+#session .weight-offer button {
+  display:flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; gap:7px;
+  padding:4px; background:none; border:0; color:inherit; font-size:.84rem; font-weight:650;
+}
+#session .weight-offer [data-use-weight] { flex:1; }
+#session .weight-offer .icon { width:16px; height:16px; flex:none; }

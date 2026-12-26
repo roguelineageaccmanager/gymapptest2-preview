@@ -102,7 +102,8 @@ for (const preset of additions) {
   Object.assign(preset.appearance, {
     wallpaperGlass:glass, glassSurfaces:glass, thirdWallpaperColor:glass, clearBackgrounds:glass, keepOutlines:true,
     surfaceAlpha:glass ? 68 : 100, outlineAlpha:glass ? 28 : 35,
-    ...(glass ? {starBackground:false, wallpaperMiddle:stops[0], wallpaperEnd:stops[1]} : {})
+    starBackground:true,
+    ...(glass ? {wallpaperMiddle:stops[0], wallpaperEnd:stops[1]} : {})
   });
   THEME_SETS.push({...preset, isNew:true});
 }
@@ -139,5 +140,6 @@ export function withGlass(appearance, glass, keepOutlines = appearance.keepOutli
   const next = neutral ? THEME_SETS.find(p => p.id === neutral.id+'-glass').appearance
     : {...appearance, wallpaperGlass:glass, glassSurfaces:glass, clearBackgrounds:glass,
       surfaceAlpha:glass ? (appearance.surfaceAlpha < 100 ? appearance.surfaceAlpha : 68) : 100};
+  if (glass && next.starBackground === undefined) next.starBackground = true;
   return typeof keepOutlines === 'boolean' ? {...next, keepOutlines} : next;
 }

@@ -48,7 +48,7 @@ export function segTabs(key, tabs) {
   wire();
   const active = String(Math.min(Number(chosen.get(key) || 0), tabs.length - 1));
   return html`<div class="seg-tabs" data-seg="${key}">
-    <div class="segmented small" role="tablist" data-section-tabs="segmented">${tabs.map((tab, i) => html`<button type="button" role="tab" data-seg-tab="${i}" aria-selected="${String(i) === active ? 'true' : 'false'}" tabindex="${String(i) === active ? '0' : '-1'}">${({Overview:icons.label,Equipment:icons.dumbbell,Variants:icons.copy,Exercises:icons.dumbbell,Basics:icons.label,Workout:icons.dumbbell,Meals:navIcons.diet,Stats:navIcons.stats})[tab.label] || icons.label}<span>${tab.label}</span></button>`)}</div>
+    <div class="segmented small" role="tablist" data-section-tabs="segmented">${tabs.map((tab, i) => html`<button type="button" role="tab" data-seg-tab="${i}" aria-selected="${String(i) === active ? 'true' : 'false'}" tabindex="${String(i) === active ? '0' : '-1'}">${({Defaults:icons.sliders,'Gym weight plates':icons.plate,Overview:icons.label,Equipment:icons.dumbbell,Variants:icons.copy,Exercises:icons.dumbbell,Basics:icons.label,Workout:icons.dumbbell,Meals:navIcons.diet,Stats:navIcons.stats})[tab.label] || icons.label}<span>${tab.label}</span></button>`)}</div>
     ${tabs.map((tab, i) => html`<div class="seg-panel" role="tabpanel" aria-label="${tab.label}" data-seg-panel="${i}"${String(i) === active ? '' : html` hidden`}>${tab.body}</div>`)}
   </div>`;
 }

@@ -2,7 +2,7 @@
 // Every overlay (workout screen, sheet, non-home tab) pushes a "layer" onto the
 // browser history, so the phone's back gesture closes it instead of leaving the app.
 import { dismissUndo, reducedMotion } from './dom.js';
-import { cancelSectionMotion, prepareSectionVisual, switchSectionTab as selectSectionTab } from './section-tabs.js';
+import { cancelSectionMotion, switchSectionTab as selectSectionTab } from './section-tabs.js';
 
 export const TABS = ['today', 'plan', 'stats', 'diet', 'crew'];
 const pages = {};
@@ -181,7 +181,7 @@ function slidePanels({ departed, destination, direction, duration, outgoingTop }
   // painted, so the slide does not jump ahead and skip the tabs in between.
   if (departed.length > 1) {
     incoming.pause(); outgoing.pause();
-    requestAnimationFrame(() => requestAnimationFrame(() => { if (stage.isConnected) { incoming.play(); outgoing.play(); } }));
+    incoming.play(); outgoing.play();
   }
   const scrollY = window.scrollY;
   const settle = () => { if (stage.isConnected) cancelSlide(); };
@@ -247,19 +247,7 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
   if (changed) {
     const direction = Math.sign(distance);
     if (slide) {
-      // The slide passes every tab in between (copies of how they last looked), so a jump
-      // from Today to Friends shows Plan, Stats and Meals going by (owner's request, 7 Dec 2026).
-      const departed = [{ panel: leaving, live: true }];
-      for (let index = fromIndex + direction; index !== toIndex; index += direction) {
-        const page = document.getElementById('page-' + TABS[index]);
-        if (page && !page.childElementCount) pages[TABS[index]]?.render?.(); // never opened yet
-        if (page?.childElementCount) {
-          const copy = page.cloneNode(true);
-          copy.dataset.slidePage = page.id;
-          departed.push({ panel:prepareSectionVisual(copy) });
-        }
-      }
-      slidePanels({ departed, destination: document.getElementById('page-' + name), direction, duration: 280 + 170 * (departed.length - 1), outgoingTop });
+      slidePanels({ departed: [{panel:leaving, live:true}], destination: document.getElementById('page-' + name), direction, duration: 125, outgoingTop });
     } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name));
   }
   if (focusWasInPage) {
@@ -280,7 +268,16 @@ export function refresh(name) {
   if (!name || name === current) pages[current]?.render?.();
 }
 
+// Short, compositor-only feedback. Never delay the underlying tap or route change.
+function tapFeedback(event) {
+  const control = event.target.closest?.('.nav-btn, .btn, .icon-btn, .more-trigger, .week-day, .ready-exercise, .row-btn, .up-row, .weight-pick, .choice-option, .routine, .theme-tile, .plate-option, [role=tab], .toggle input');
+  if (!control || control.matches(':disabled,[aria-disabled=true]') || !canAnimate(control)) return;
+  const minimum = control.clientWidth > 150 ? .975 : .93;
+  playMotion(control,[{scale:1},{scale:minimum,offset:.3},{scale:1}],{duration:180,easing:'ease-out'});
+}
+
 export function initNav() {
+  document.addEventListener('click',tapFeedback,true);
   document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => go(b.dataset.page)));
   const settleMotion = () => { cancelNavigationSwipe(); cancelSectionMotion(); cancelSlide(); cancelArrival(); };
   for (const event of ['resize', 'blur']) window.addEventListener(event, settleMotion);

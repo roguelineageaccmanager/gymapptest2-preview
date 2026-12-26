@@ -5,6 +5,7 @@ import { locations, locationById, switchLocation } from '../domain/locations.js'
 import { PALETTES, withGlass, applyAppearance, usesGlassSurfaces } from '../domain/appearance.js';
 import { applyTheme } from './theme.js';
 import { openSheet, markBusy, confirmDialog } from './sheet.js';
+import { icons } from './icons.js';
 import { plateFields, readPlateFields } from './plate-picker.js';
 
 export const tr = (en,de) => state.settings.language === 'de' ? de : en;
@@ -29,13 +30,16 @@ export function locationField(shared = false) {
     </select></label>`;
 }
 export function preferenceCard() {
-  const step = state.settings.setupStep;
-  return html`<section class="card" data-key="personal-setup">
-    <header class="card-head"><h2>${tr('Your setup','Deine Einstellungen')}</h2>
-      <button class="link-btn" data-pref="language">${tr('English','Deutsch')}</button></header>
-    <button class="row row-btn" data-pref="gym"><span class="row-main"><b>${locationById(state.settings.locationId)?.name || tr('Choose gym','Studio wählen')}</b>
-      <small>${tr('Graz · Membership and plates','Graz · Mitgliedschaft und Scheiben')}</small></span></button>
-    <button class="btn btn-soft" data-pref="setup">${step > 0 && step < 9 ? tr('Resume setup','Einrichtung fortsetzen') : tr('Personal setup','Persönliche Einrichtung')}</button>
+  const step = state.settings.setupStep || 0;
+  const resume = step > 0 && step < 9;
+  return html`<section class="settings-destinations settings-menu" data-key="personal-setup" aria-labelledby="setup-heading">
+    <h2 id="setup-heading">${tr('Your setup','Deine Einstellungen')}</h2>
+    <button type="button" class="row row-btn" data-pref="gym"><span>${icons.dumbbell}<span class="settings-menu-text">
+      <b>${locationById(state.settings.locationId)?.name || tr('Choose gym','Studio wählen')}</b>
+      <small>${tr('Membership and plate sizes','Mitgliedschaft und Scheiben')}</small></span></span>${icons.edit}</button>
+    <button type="button" class="row row-btn" data-pref="setup"><span>${icons.sliders}<span class="settings-menu-text">
+      <b>${resume ? tr('Resume setup','Einrichtung fortsetzen') : tr('Personal setup','Persönliche Einrichtung')}</b>
+      <small>${resume ? tr('Step ','Schritt ') + (step + 1) + ' / 9' : tr('Experience, goals and preferences','Erfahrung, Ziele und Vorlieben')}</small></span></span>${icons.edit}</button>
   </section>`;
 }
 function gymBody() {
@@ -81,7 +85,7 @@ function mountGym(sheet) {
   show();
 }
 function selectField(name,label,options,value) {
-  return html`<label class="field"><span>${label}</span><select class="input" name="${name}">${options.map(([id,text])=>option(id,text,value))}</select></label>`;
+  return html`<label class="field"><span class="sr-only">${label}</span><select class="input" name="${name}">${options.map(([id,text])=>option(id,text,value))}</select></label>`;
 }
 function steps() {
   const s = state.settings;
@@ -93,7 +97,7 @@ function steps() {
     choices('ageGroup',tr('Age range','Altersgruppe'),['skip','14–17','18–24','25–34','35–44','45–54','55+'].map(id=>[id,id==='skip'?tr('Prefer not to say','Keine Angabe'):id])),
     choices('experience',tr('Lifting experience','Krafttraining'),[...experience,['experienced',tr('Experienced','Fortgeschritten')]]),
     choices('splitStatus',tr('Do you have a routine?','Hast du einen Trainingsplan?'),[['unsure',tr('Unsure','Unsicher')],['existing',tr('Yes','Ja')],['none',tr('No','Nein')]]),
-    {...choices('entry',tr('Weight entry','Gewicht eingeben'),[['type',tr('Type','Tippen')],['scroll',tr('Scroll','Scrollen')]],s.weightPicker?'scroll':'type'),
+    {...choices('entry',tr('Weight and rep entry','Gewicht und Wiederholungen'),[['type',tr('Type','Tippen')],['scroll',tr('Scroll','Scrollen')]],s.weightPicker?'scroll':'type'),
       mount(sheet) {
         const sample = document.createElement('div');
         sheet.querySelector('.sheet-body').append(sample);
@@ -113,7 +117,7 @@ function steps() {
     {...choices('themeChoice',tr('Theme','Design'),[['',tr('Keep current theme','Aktuelles Design')],...PALETTES.map(t=>[t.id,t.name])]),mount(sheet) {
       const controls = document.createElement('div');
       replaceContent(controls,html`<label class="toggle"><input type="checkbox" name="glassLook"><span>${tr('Glass look','Glasoptik')}</span></label>`);
-      sheet.querySelector('.sheet-body').append(controls);
+      sheet.querySelector('.sheet-body').prepend(controls);
       sheet.elements.glassLook.checked = usesGlassSurfaces(state.settings);
       sheet.addEventListener('change',()=>applyTheme(setupAppearance(sheet) || state.settings));
     }}
@@ -133,9 +137,8 @@ export async function editPreferences(mode = 'setup') {
   while (index < 9 && owner === account.user?.id) {
     const {key,title,body,mount} = steps()[index];
     const next = await openSheet({
-      title, subtitle:wizard ? (index+1)+' / 9' : '', body, onMount:mount, settleHistory:true,
+      title, className:'preferences-sheet', subtitle:wizard ? tr('Step ','Schritt ') + (index+1)+' / 9' : '', body, onMount:mount, settleHistory:true,
       actions:[
-        {label:tr('Later','Später')},
         {label:wizard && index < 8 ? tr('Save and continue','Speichern und weiter') : tr('Save','Speichern'),tone:'primary',submit:true,
           async onClick(close,sheet,button) {
             if (owner !== account.user?.id || button.getAttribute('aria-disabled') === 'true') return;

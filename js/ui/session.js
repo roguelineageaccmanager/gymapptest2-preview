@@ -11,7 +11,7 @@ import { equipmentLabel, movementFor, movementVersions, changeMovement } from '.
 // The workout screen: log sets, smart rest timer, autosave, start/finish.
 // Every opened session has its own draft, so editing an old workout never
 // touches the one that is running.
-import { $, html, render, replaceContent, appendContent, on, toast, haptic, dismissUndo } from '../core/dom.js';
+import { $, html, render, replaceContent, appendContent, on, toast, haptic, dismissUndo, reducedMotion } from '../core/dom.js';
 import { KEYS, read, write, remove, emit, listen, previewSession } from '../core/store.js';
 import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core/dates.js';
 import { animateAddedRows, pushLayer } from '../core/router.js';
@@ -22,7 +22,7 @@ import { trainingIncrease } from '../domain/settings.js';
 import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, workingSetProgress, sessionKey, newSessionId } from '../domain/logs.js';
 import { restState, muscleGroup } from '../domain/rest-timer.js';
 import { CATALOG } from '../domain/catalog.js';
-import { confirmDialog, openSheet, promptDialog } from './sheet.js';
+import { actionSheet, confirmDialog, openSheet, promptDialog } from './sheet.js';
 import { attachmentTiles, chooseAttachment, canAddExercise, completeGrip, defaultExerciseSetup, libraryEntry, pickWorkoutExercise } from './exercise-picker.js';
 import { exerciseGuideButton, openExerciseGuide, setupArtwork } from './exercise-guide.js';
 import { ITEMS, TIMES, NOTE_MAX, sanitizeEntry, sanitizeNutrition, entrySummary } from '../domain/nutrition.js';
@@ -375,6 +375,7 @@ function applyRunningPlan(previous, routine, draft) {
 function rowsFor(e, resume) {
   // Edits never get pre-filled values: only what was logged (or drafted) is shown.
   const lastUsed = s.existing ? [] : previousUse(e)?.sets || [];
+  if (showPrevious(e)) s.previousSets.set(historyKey(e,recordedSetup(e)), lastUsed);
   const drafted = resume?.ex[e.name];
   const logged = s.existing?.exercises.find((x) => x.name === e.name)?.sets;
   const source = drafted || logged || null;
@@ -385,7 +386,7 @@ function rowsFor(e, resume) {
     const src = source ? source[r] : lastUsed[r];
     const freshPair = !source && !lastUsed[r] && !lastUsed[r ^ 1] && simultaneousSides(e);
     const data = freshPair ? { links: { w:'open', r:'open' } } : source?.[r];
-    rows.push(setRow(e, r, src?.w ?? '', src?.r ?? '', !!source?.[r]?.done, false, data));
+    rows.push(setRow(e, r, src?.w ?? '', src?.r ?? '', !!source?.[r]?.done, data));
   }
   return rows;
 }
@@ -463,7 +464,7 @@ function warmupRows(e, resume) {
     <div class="warmup-head"><h4>Warm-up</h4>
       ${canSkip ? html`<button class="link-btn" type="button" aria-label="Skip warm-up" data-skip-warmup>Skip</button>` : ''}
     </div>
-    <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,true,source[i]))}</tbody></table>
+    <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,source[i],true))}</tbody></table>
   </section>` };
 }
 
@@ -477,9 +478,18 @@ function setLabel(e, r) {
   return e.unilateral ? (r % 2 ? 'R' : 'L') + (Math.floor(r / 2) + 1) : String(r + 1);
 }
 
-function setRow(e, r, w, reps, done, warmup = false, data = {}) {
+function showPrevious(e) {
+  return !s.existing && !s.retro && !s.preview && !s.test && !isSecondsTarget(e.target);
+}
+
+function previousColumn(e) {
+  return showPrevious(e) ? html`<th scope="col" class="set-previous">Previous</th>` : '';
+}
+
+function setRow(e, r, w, reps, done, data = {}, warmup = false) {
   const body = bodyLoadMode(e.name);
   const noLoad = body === 'band' || isTimedCardioExercise(e.name) && isSecondsTarget(e.target);
+  const pickReps = !isSecondsTarget(e.target) && !s.preview && state.settings.weightPicker === true;
   const pickWeight = !noLoad && !s.preview && state.settings.weightPicker === true;
   const label = (warmup ? 'W' : '') + (data?.setup?.side ? data.setup.side + (Math.floor(r/2)+1) : setLabel(e,r));
   const setup = data?.setup || (!warmup && !s.existing && (e.attachment || e.grip)
@@ -487,12 +497,14 @@ function setRow(e, r, w, reps, done, warmup = false, data = {}) {
     : null);
 
   const clock = data?.clock;
-  return html`<tr data-links="${data?.links ? JSON.stringify(data.links) : ''}" data-touched="${data?.touched || ''}" data-round="${data?.round || ''}" data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.manualWeight ? html` data-manual-weight="1"` : ''}${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
+  return html`<tr data-links="${data?.links ? JSON.stringify(data.links) : ''}" data-touched="${data?.touched ? '1' : ''}" data-round="${data?.round || ''}" data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.manualWeight ? html` data-manual-weight="1"` : ''}${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
     <td>${s.preview ? html`<span class="set-label">${label}</span>` : html`<button type="button" class="set-label set-adjust" data-adjust-set aria-label="Adjust set ${label}">${label}</button>`}<span class="set-round-number" aria-hidden="true" hidden></span></td>
+    ${!warmup && showPrevious(e) ? html`<td class="set-previous"></td>` : ''}
     <td><input class="w" type="number" inputmode="decimal" enterkeyhint="next" step="any" min="0" value="${w}" placeholder="${noLoad ? '–' : 'kg'}" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(e)}"${noLoad ? ' readonly' : ''}${pickWeight ? ' hidden' : ''}>
     ${pickWeight ? html`<button type="button" class="weight-pick" data-pick-weight aria-haspopup="dialog"><span class="sr-only">Pick weight for ${label} (${kgLabel(e)}), </span><span data-weight-value>${w === '' ? 'kg' : w}</span></button>` : ''}
     ${warmup ? (() => { const load = data?.auto && data.load && !/kg|Pin/.test(data.load) ? data.load : ''; return html`<small class="wu-load"${load ? '' : html` hidden`}>${load}</small>`; })() : ''}</td>
-    <td><input class="r" type="number" inputmode="numeric" enterkeyhint="next" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}">
+    <td><input class="r" type="number" inputmode="numeric" enterkeyhint="next" step="1" min="0" value="${reps}" placeholder="${isSecondsTarget(e.target) ? 'sec' : 'reps'}" aria-label="${exerciseDisplayName(e.name)}, set ${label}, ${isSecondsTarget(e.target) ? 'seconds' : 'reps'}"${pickReps ? ' hidden' : ''}>
+    ${pickReps ? html`<button type="button" class="weight-pick" data-pick-reps aria-haspopup="dialog"><span class="sr-only">Pick reps for ${label}, </span><span data-weight-value>${reps || 'reps'}</span></button>` : ''}
     ${!warmup && !s.preview && (!s.retro || s.test) && isSecondsTarget(e.target) ? html`<div class="hold-clock" role="group" aria-label="Set ${label} timer" data-since="${clock?.since || 0}" data-elapsed="${clock?.elapsed || 0}" data-cued="${clock?.cued ? '1':''}" data-goal="${parseInt(e.target) || 0}">
       <div class="hold-clock-readout">${icons.clock}<output role="timer" aria-live="off">${fmtClock(Math.floor(timerElapsed(clock)/1000))}</output></div>
       <div class="hold-clock-actions"><button type="button" class="btn btn-soft btn-sm" data-clock-toggle ${done ? html`disabled` : ''}>${clock?.since ? 'Pause' : clock?.elapsed ? 'Resume' : 'Start'}</button>
@@ -564,6 +576,8 @@ function nextLoad(e) {
 }
 
 function renderSession(resume) {
+  const expanded = new Set(cards().filter(c=>!c.classList.contains('folded')).map(c=>c.dataset.index));
+  s.previousSets = new Map();
   $('session').classList.toggle('session-preview', !!s.preview);
   $('sessionMain').closest('footer').hidden = !!s.preview;
   $('sessionTitle').textContent = s.day;
@@ -586,10 +600,11 @@ function renderSession(resume) {
         <div class="ex-head">
           ${exerciseGuideButton(e, { thumbnail:true })}
           <div class="ex-title">
-            <h3 id="ex-title-${i}">${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</h3>
+            <h3 id="ex-title-${i}"><button type="button" class="exercise-title-link" ${s.preview ? html`aria-haspopup="dialog"` : html`aria-expanded="true"`}>${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</button></h3>
             <div class="ex-target-line">${exerciseMeta(e, setup, target)}${e.rest ? html`<span class="ex-rest" title="Rest between sets" aria-label="Rest ${fmtClock(e.rest)}">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
           </div>
-          <span class="ex-count"><span aria-hidden="true">0/0</span>${icons.check}<span class="sr-only"></span></span>
+          <button type="button" class="ex-count" aria-expanded="true"><span aria-hidden="true">0/0</span>${icons.check}<span class="sr-only"></span></button>
+          ${!s.preview ? html`<button type="button" class="more-trigger" data-exercise-options data-warmup-available="${warmup.offer ? '1' : ''}" aria-label="More options for ${exerciseDisplayName(e.name)}" aria-haspopup="dialog">${icons.more}</button>` : ''}
         </div>
         ${increase != null ? html`<p class="ex-load-hint">Suggested load · ${increase} ${kgLabel(e)}</p>` : ''}
         ${partner ? html`<p class="ex-load-hint">Superset · ${exerciseDisplayName(partner.name)}</p>` : ''}
@@ -599,16 +614,12 @@ function renderSession(resume) {
           <span class="muted warmup-lock-hint">Finish or skip warm-up</span>
         </div>` : ''}
         <table class="sets work-sets${isSecondsTarget(e.target) ? ' timed-sets' : ''}">
-          <thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
+          <thead><tr><th scope="col">Set</th>${previousColumn(e)}<th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
           <tbody>${rowsFor(e, resume)}</tbody>
         </table>
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}
         <div class="ex-actions">
-          ${!s.preview && !s.existing && canChangeSetup(e) ? html`<button type="button" class="btn btn-ghost btn-sm" data-session-setup aria-label="Change setup" aria-haspopup="dialog">${icons.settings} Setup</button>` : ''}
-          ${s.existing && setupAttachments(e.name,e.unilateral).length ? html`<button type="button" class="btn btn-ghost btn-sm" data-edit-attachment aria-haspopup="dialog">${icons.edit} Attachment</button>` : ''}
-          ${warmup.offer ? html`<button type="button" class="btn btn-ghost btn-sm" data-offer-warmup>Warm-up</button>` : ''}
-          <button type="button" class="btn btn-ghost btn-sm" data-add aria-label="Add a set to ${e.name}" title="Add set">${icons.plus}</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-remove aria-label="Remove a set from ${e.name}" title="Remove set" aria-haspopup="dialog">${icons.minus}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-add aria-label="Add a set to ${e.name}">${icons.plus} Add set</button>
         </div>
       </article>`; })}
     ${s.quick && !s.existing ? html`<button type="button" class="btn btn-soft btn-block quick-exercise-add" data-quick-exercise>${icons.plus} Add exercise</button>` : ''}
@@ -620,9 +631,27 @@ function renderSession(resume) {
     const color = colors.get(rankSetupKey(s.exercises[+card.dataset.index]));
     if (color) card.style.setProperty('--set-rank',color);
   }
-  if (s.preview) $('sessionList').querySelectorAll('input, button, select, textarea').forEach((control) => { control.disabled = true; });
+  if (s.preview) $('sessionList').querySelectorAll('input, button:not([data-exercise-guide],.exercise-title-link), select, textarea').forEach((control) => { control.disabled = true; });
   paintMain();
   updateProgress();
+  if (!s.preview && !s.retro && s.exercises.length > 1) {
+    const first = s.started && cards().find(c=>!c.classList.contains('complete'));
+    for (const card of cards()) foldCard(card, resume && expanded.size ? !expanded.has(card.dataset.index) : card !== first, false);
+  }
+}
+
+function foldCard(card, folded, animate = true) {
+  if (folded === card.classList.contains('folded')) return;
+  const motion = animate && !reducedMotion() && typeof card.animate === 'function';
+  const from = motion && card.getBoundingClientRect().height;
+  card.classList.toggle('folded', folded);
+  if (from) {
+    const to = card.getBoundingClientRect().height;
+    card.animate([{height:from+'px',overflow:'clip'}, {height:to+'px',overflow:'clip'}],
+      {duration:185,easing:'cubic-bezier(.2,.7,.25,1)'});
+  }
+  card.querySelector('.exercise-title-link').setAttribute('aria-expanded',String(!folded));
+  card.querySelector('.ex-count').setAttribute('aria-expanded', String(!folded));
 }
 
 // Gate each exercise independently. Never lock a history edit or erase a draft.
@@ -633,16 +662,14 @@ function updateWarmupLock(card) {
   card.classList.toggle('warmup-pending', pending);
   const skip = card.querySelector('[data-skip-warmup]');
   if (skip) skip.hidden = !pending;
-  for (const control of card.querySelectorAll('.work-sets input, .work-sets button, [data-add], [data-remove], [data-match-side]')) {
-    const onlyRound = control.matches('[data-remove]') && card.querySelectorAll('.work-sets tbody tr:not(.second-side)').length < 2;
-    control.disabled = pending || onlyRound || (!s.started && control.matches('.d'));
+  for (const control of card.querySelectorAll('.work-sets input, .work-sets button, [data-add], [data-match-side]')) {
+    control.disabled = pending || (!s.started && control.matches('.d'));
   }
 }
 
 function paintMain() {
   const btn = $('sessionMain');
-  $('sessionCancel').hidden = !s.started || !!s.existing;
-  $('sessionEditPlan').hidden = !s.started || s.quick;
+  $('sessionOptions').hidden = !s.started || s.preview || !!s.existing;
   btn.toggleAttribute('data-save-workout', !!(s.existing || s.retro));
   $('sessionList').querySelectorAll('.d').forEach((box) => { box.disabled = !!s.preview || (!s.started && !s.retro); });
   cards().forEach(updateWarmupLock);
@@ -703,15 +730,57 @@ function mirrorInput(input, exercise) {
   const side = row.classList.contains('first-side') ? 'L' : 'R';
   const links = JSON.parse(row.dataset.links);
   const target = other.querySelector('.' + field);
-  if (row.querySelector('.d').checked || other.querySelector('.d').checked ||
+  if ((field === 'w' && state.settings.suggestNextWeight && !s.retro) ||
+      row.querySelector('.d').checked || other.querySelector('.d').checked ||
       !(links[field] === side || (links[field] === 'open' && !target.value))) {
     delete links[field];
   } else {
     links[field] = side;
     target.value = input.value;
-    if (field === 'w') paintWeightValue(target);
+    paintSetValue(target);
   }
   row.dataset.links = other.dataset.links = JSON.stringify(links);
+}
+
+// A suggestion is transient. Only accepting it writes through the normal set editor.
+function nextWeightField(source, exercise) {
+  if (!s?.started || s.retro || s.preview || !state.settings.suggestNextWeight ||
+      !source?.isConnected || source.readOnly || !source.validity.valid || !(source.valueAsNumber > 0)) return null;
+  const from = source.closest('tr'), to = from.nextElementSibling;
+  if (!to || to.dataset.touched || to.dataset.manualWeight || to.querySelector('.d').checked) return null;
+  // Warm-up rounds have different prescribed loads. Only offer the other side.
+  if (from.hasAttribute('data-warmup') && !from.classList.contains('first-side')) return null;
+  const setup = row => setupKey(recordedSetup(exercise, {setup:row.dataset.setup && JSON.parse(row.dataset.setup)}));
+  if (setup(from) !== setup(to)) return null;
+  const target = to.querySelector('.w');
+  return !target.readOnly && !target.disabled && target.valueAsNumber !== source.valueAsNumber ? target : null;
+}
+
+function offerNextWeight(source,exercise) {
+  const list = $('sessionList');
+  list.querySelector('.weight-offer')?.remove();
+  const target = nextWeightField(source,exercise);
+  if (!target || source.closest('tr').querySelector('.d').checked) return;
+  const row = target.closest('tr');
+  const label = row.querySelector('.set-label').textContent;
+  const side = /^R/.test(label) ? 'right' : /^L/.test(label) ? 'left' : '';
+  const destination = side ? side+' side · set '+label.slice(1) : 'set '+label;
+  const value = source.value;
+  appendContent(source.parentElement,html`<div class="weight-offer">
+    <button type="button" data-use-weight>${icons.copy} Use ${value} kg for ${destination}</button>
+    <button type="button" data-dismiss-weight aria-label="Dismiss weight suggestion">${icons.x}</button>
+  </div>`);
+  const offer = source.parentElement.querySelector('.weight-offer');
+  if (!reducedMotion()) offer.animate?.([{opacity:0,translate:'0 -8px'},{opacity:1,translate:'0 0'}],{duration:170,easing:'ease-out'});
+  offer.querySelector('[data-dismiss-weight]').onclick = () => offer.remove();
+  offer.querySelector('[data-use-weight]').onclick = () => {
+    offer.remove();
+    if (source.value !== value || nextWeightField(source,exercise) !== target) return;
+    target.value = value;
+    target.dispatchEvent(new Event('input',{bubbles:true}));
+    target.dispatchEvent(new Event('change',{bubbles:true}));
+    (target.parentElement.querySelector('[data-pick-weight]') || target).focus({preventScroll:true});
+  };
 }
 
 function lastRound(card, exercise) {
@@ -771,18 +840,20 @@ async function adjustSet(button) {
   });
 }
 
-function paintWeightValue(input) {
+function paintSetValue(input) {
   const display = input.parentElement.querySelector('[data-weight-value]');
-  if (display) display.textContent = input.value || 'kg';
+  if (display) display.textContent = input.value || input.placeholder;
 }
 
-async function pickSetWeight(button) {
-  const session = s, row = button.closest('tr'), input = row.querySelector('.w');
+async function pickSetValue(button) {
+  const reps = button.hasAttribute('data-pick-reps');
+  const session = s, row = button.closest('tr'), input = row.querySelector(reps ? '.r' : '.w');
   if (!session || session.preview || input.readOnly) return;
   const exercise = session.exercises[Number(row.closest('.ex-card').dataset.index)];
-  const weight = Number(input.value) || 0;
-  const step = Math.max(0.25, state.settings.weightStep || 0.5);
-  const low = Math.max(0, Math.floor((weight - 40) / step) * step);
+  const unitLabel = reps ? 'reps' : kgLabel(exercise);
+  const weight = Number(input.value) || (reps ? parseInt(exercise.target,10) || 1 : 0);
+  const step = reps ? 1 : session.weightIncrement || (state.settings.weightStep > 0.5 ? state.settings.weightStep : /dumbbell/i.test(exercise.name) ? 1 : 2.5);
+  const low = Math.max(reps ? 1 : 0, Math.floor((weight - 40) / step) * step);
   const high = Math.max(100, weight + 40);
   const options = Array.from({length:Math.floor((high - low) / step) + 1}, (_,i)=>Math.round((low + i * step) * 1000) / 1000);
   if (!options.includes(weight)) options.push(weight);
@@ -790,19 +861,19 @@ async function pickSetWeight(button) {
   let selected = options.indexOf(weight);
   const optionId = 'weight-' + newSessionId();
   const value = await openSheet({
-    title:'Pick weight', subtitle:exerciseDisplayName(exercise.name) + ' · ' + kgLabel(exercise), className:'weight-picker-sheet', navigation:'close',
-    body:html`<div class="weight-wheel" role="listbox" aria-label="${kgLabel(exercise)}" tabindex="0">
+    title:reps ? 'Pick reps' : 'Pick weight', subtitle:exerciseDisplayName(exercise.name) + ' · ' + unitLabel, className:'weight-picker-sheet', navigation:'close',
+    body:html`<div class="weight-steps" aria-label="Weight increments"${reps ? " hidden" : ""}>${[...new Set([0.5,1,2.5,5,step])].sort((a,b)=>a-b).map(n=>html`<button type="button" data-increment="${n}" aria-pressed="${String(n===step)}">${n} kg</button>`)}</div><div class="weight-wheel" role="listbox" aria-label="${unitLabel}" tabindex="0">
       ${options.map((option,i)=>html`<div id="${optionId}-${i}" role="option" aria-selected="${i===selected?'true':'false'}" data-weight-option="${i}">${option}</div>`)}
     </div>
-    <button class="link-btn weight-picker-exact" type="button" data-weight-exact>Type exact weight</button>
-    <label class="field" data-weight-manual hidden><span>Exact weight</span><input class="input" type="number" min="0" step="any" inputmode="decimal"></label>`,
+    <button class="link-btn weight-picker-exact" type="button" data-weight-exact>Type exact ${reps?'reps':'weight'}</button>
+    <label class="field" data-weight-manual hidden><span>Exact ${reps?'reps':'weight'}</span><input class="input" type="number" min="${reps?1:0}" step="${reps?1:'any'}" inputmode="${reps?'numeric':'decimal'}"></label>`,
     actions:[{label:'Apply',tone:'primary',onClick:(close,sheet)=>{
       const manual = sheet.querySelector('[data-weight-manual]');
       if (manual.hidden) { close(String(options[selected])); return; }
       const exact = manual.querySelector('input');
-      if (exact.value !== '' && exact.validity.valid) close(exact.value);
-      else { sheet.querySelector('.form-status').textContent = 'Enter a valid weight.'; exact.focus(); }
-    }},{label:'Cancel'}],
+      if (exact.value !== '' && exact.validity.valid && (!reps || validSetCount(exact))) close(exact.value);
+      else { sheet.querySelector('.form-status').textContent = reps ? 'Enter a whole number of reps.' : 'Enter a valid weight.'; exact.focus(); }
+    }}],
     onMount(sheet) {
       const wheel = sheet.querySelector('.weight-wheel');
       const optionHeight = wheel.firstElementChild.offsetHeight;
@@ -815,6 +886,21 @@ async function pickSetWeight(button) {
       };
       const center = index => { choose(index); wheel.scrollTop = selected * optionHeight; };
       center(selected);
+      sheet.querySelector('.weight-steps').onclick = event => {
+        const button = event.target.closest('[data-increment]');
+        if (!button) return;
+        const unit = session.weightIncrement = Number(button.dataset.increment);
+        const current = options[selected];
+        const max = Math.max(150,current+50);
+        options.length = 0;
+        for (let i=Math.max(0,Math.floor((current-100)/unit));i*unit<=max;i++) options.push(Number((i*unit).toFixed(3)));
+        if (!options.includes(current)) options.push(current);
+        options.sort((a,b)=>a-b);
+        selected = options.indexOf(current);
+        replaceContent(wheel,html`${options.map((n,i)=>html`<div id="${optionId}-${i}" role="option" aria-selected="${String(i===selected)}" data-weight-option="${i}">${n}</div>`)}`);
+        center(selected);
+        for (const b of button.parentElement.children) b.setAttribute('aria-pressed',String(b===button));
+      };
       wheel.addEventListener('scroll',()=>choose(Math.round(wheel.scrollTop / optionHeight)),{passive:true});
       wheel.addEventListener('click',event=>{
         const option = event.target.closest('[data-weight-option]');
@@ -828,6 +914,7 @@ async function pickSetWeight(button) {
         center(selected + movement[event.key]);
       });
       sheet.querySelector('[data-weight-exact]').onclick = event => {
+        sheet.querySelector('.weight-steps').hidden = true;
         wheel.hidden = true;
         event.currentTarget.hidden = true;
         const manual = sheet.querySelector('[data-weight-manual]');
@@ -842,6 +929,29 @@ async function pickSetWeight(button) {
   input.value = value;
   input.dispatchEvent(new Event('input',{bubbles:true}));
   input.dispatchEvent(new Event('change',{bubbles:true}));
+}
+
+const historyKey = (exercise, setup) => JSON.stringify([exercise.name, setupKey(setup)]);
+
+// Recalculate the comparison after adding, removing or reordering sets. A grip
+// change starts a new sequence, and a missing side keeps its place in a pair.
+function labelPreviousSets(rows, exercise, sets) {
+  const offsets = new Map();
+  sets.forEach((set, index) => {
+    const setup = recordedSetup(exercise, set);
+    const key = historyKey(exercise, setup);
+    if (!s.previousSets.has(key)) {
+      s.previousSets.set(key, previousUse({...exercise,...setup})?.sets || []);
+    }
+    let offset = offsets.get(key) || 0;
+    const side = set.setup?.side;
+    if (setup.unilateral && side && (offset % 2 ? 'R' : 'L') !== side) offset++;
+    offsets.set(key, offset + 1);
+    const prior = s.previousSets.get(key)[offset];
+    const value = prior?.r ? [bodyLoadMode(exercise.name) === 'band' ? '' : prior.w, prior.r]
+      .filter(v => v !== '' && v != null).join(' × ') : '';
+    rows[index].querySelector('.set-previous').textContent = value;
+  });
 }
 
 function labelSetRounds(rows, exercise, sets, warmup = false) {
@@ -876,7 +986,9 @@ function labelSetRounds(rows, exercise, sets, warmup = false) {
       row.querySelector('.w').setAttribute('aria-label', `${name}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(exercise)}`);
       row.querySelector('.r').setAttribute('aria-label', `${name}, set ${label}, ${isSecondsTarget(exercise.target) ? 'seconds' : 'reps'}`);
       row.querySelector('.d').setAttribute('aria-label', `${name}, set ${label} done`);
-      const pick = row.querySelector('.weight-pick .sr-only');
+      const repPicker = row.querySelector('[data-pick-reps] .sr-only');
+      if (repPicker) repPicker.textContent = 'Pick reps for ' + label + ', ';
+      const pick = row.querySelector('[data-pick-weight] .sr-only');
       if (pick) pick.textContent = 'Pick weight for ' + label + ', ';
       row.querySelector('.hold-clock')?.setAttribute('aria-label', 'Set ' + label + ' timer');
     }
@@ -938,7 +1050,8 @@ function updateProgress(changedCard) {
     const sets = collectSets(card);
     const rows = card.querySelector('.work-sets tbody').rows;
     labelSetRounds(rows, exercise, sets);
-    card.querySelector('[data-remove]').disabled = s.preview || [...rows].filter(row => !row.classList.contains('second-side')).length < 2;
+    if (showPrevious(exercise)) labelPreviousSets(rows, exercise, sets);
+    card.toggleAttribute('data-removable-set', [...rows].filter(row => !row.classList.contains('second-side')).length > 1);
     const warmups = card.querySelector('.warmup-sets tbody');
     if (warmups) labelSetRounds(warmups.rows, exercise, collectSets(card,true), true);
     const progress = workingSetProgress({...exercise, sets});
@@ -978,6 +1091,7 @@ function updateProgress(changedCard) {
   progress.parentElement.setAttribute('aria-valuenow', String(Math.round(percent)));
   $('sessionSets').textContent = done + '/' + total + ' sets' + partialSetText(partial);
   progress.parentElement.setAttribute('aria-valuetext', $('sessionSets').textContent);
+  if (!s.retro && !s.preview && !s.test && total) $('sessionDate').textContent = done + '/' + total + ' sets';
   syncWorkoutStatus();
 }
 
@@ -1209,6 +1323,8 @@ async function start({ confirmed = false } = {}) {
     if (s.owner !== (account.user?.id ?? null) || s.date !== ymd() ||
         getActive()?.key !== other?.key || (!s.quick && routine !== JSON.stringify(state.workouts[s.day]))) return false;
     s.started = true;
+    const first = cards().find(card=>!card.classList.contains('complete'));
+    if (first && !cards().some(card=>!card.classList.contains('folded'))) foldCard(first,false);
     s.startedAt = Date.now();
     setActive({ day: s.day, date: s.date, key: s.key, startedAt: s.startedAt, ...(s.quick ? { quick: true } : {}) });
     syncWorkoutStatus({ requestPermission: true });
@@ -1529,19 +1645,8 @@ export function initSession() {
               <p class="eyebrow" id="sessionDate"></p>
               <h2 id="sessionTitle" tabindex="-1"></h2>
             </div>
-              <svg class="session-emblem" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
-                <defs><filter id="session-emblem-tint" color-interpolation-filters="sRGB">
-        <feColorMatrix type="saturate" values="0" result="shading"/>
-                  <feFlood result="tint"/>
-                  <feComposite in="tint" in2="SourceAlpha" operator="in" result="tintedShape"/>
-                  <feBlend in="shading" in2="tintedShape" mode="multiply"/>
-                  <feComposite in2="SourceAlpha" operator="in"/>
-                  </filter></defs>
-                <image class="session-emblem-still" href="snake-still.png" width="140" height="140" filter="url(#session-emblem-tint)"/>
-                <image class="session-emblem-spin" href="snake-loading.gif" width="140" height="140" filter="url(#session-emblem-tint)"/>
-              </svg>
+
           </div>
-          <button type="button" class="session-edit-plan" id="sessionEditPlan" aria-label="Edit plan" hidden>${icons.edit}<span>Plan</span></button>
           <div class="session-clock"><span id="sessionClock">0:00</span><small id="sessionClockLabel">Not started</small></div>
         </div>
 
@@ -1563,7 +1668,7 @@ export function initSession() {
       <button type="button" class="btn btn-ghost btn-sm" id="restSkip">Skip</button>
     </div>
     <p class="sr-only" id="restAnnounce" aria-live="polite"></p>
-    <footer class="session-footer"><button type="button" class="btn btn-primary btn-lg" id="sessionMain">Start workout</button><button type="button" class="btn btn-ghost btn-sm" id="sessionCancel">Cancel workout</button></footer></div>`);
+    <footer class="session-footer"><button type="button" class="btn btn-primary btn-lg" id="sessionMain">Start workout</button><button type="button" class="btn btn-ghost" id="sessionOptions" aria-label="Workout options" aria-haspopup="dialog" hidden>${icons.more}</button></footer></div>`);
 
   // Supply the workout overlay with masks from the same stroke icons used by Plan.
   const sheets = $('sheetRoot');
@@ -1584,15 +1689,38 @@ export function initSession() {
       `M 1.5 ${height - 22} a 20.5 20.5 0 0 0 20.5 20.5 H ${width - 22} a 20.5 20.5 0 0 0 20.5 -20.5`);
   }).observe(header);
 
-  $('sessionEditPlan').onclick = () => {
-    if (!s?.started || s.quick) return;
+  $('sessionOptions').onclick = async () => {
+    if (!s?.started || s.preview || s.existing) return;
+    const current = s, button = $('sessionOptions');
+    const action = await actionSheet(button, s.day, [
+      s.exercises.length > 1 && {key:'jump', label:'Jump to exercise', icon:icons.list},
+      s.quick ? {key:'add', label:'Add exercise', icon:icons.plus} : {key:'plan', label:'Edit plan', icon:icons.edit},
+      {key:'cancel', label:'Cancel workout', icon:icons.trash, danger:true},
+    ]);
+    if (!action || current !== s) return;
+    if (action === 'cancel') return cancelWorkout();
+    if (action === 'add') return list.querySelector('[data-quick-exercise]')?.click();
+    if (action === 'jump') {
+      const picked = await chooseOption({trigger:button, title:'Jump to exercise', selected:s.selected,
+        options:s.exercises.map((exercise,i) => ({
+          value:exercise.name, label:exerciseDisplayName(exercise.name),
+          description:cards()[i].querySelector('.ex-count .sr-only').textContent,
+        }))});
+      if (current !== s || !picked) return;
+      const card = cards().find(el => s.exercises[+el.dataset.index].name === picked);
+      if (!card) return;
+      foldCard(card,false);
+      select(card);
+      card.scrollIntoView({block:'start'});
+      card.querySelector('.exercise-title-link').focus({preventScroll:true});
+      return;
+    }
     const name = s.day;
     saveDraft();
     closeSession(false);
     emit('gym:edit-running-plan', name);
   };
   listen('gym:open-update', () => closeSession(false));
-  $('sessionCancel').onclick = cancelWorkout;
   $('sessionMain').onclick = () => { if (!s || s.preview) return; if (s.test) { closeSession(false); return; } unlockAudio(); if (s.retro || s.started) finish(); else start(); };
   on($('restBar'),'click','[data-rest-delta]',(_, button) => {
     const latest = s?.rounds?.at(-1);
@@ -1616,14 +1744,23 @@ export function initSession() {
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s && !document.querySelector('.sheet-backdrop')) closeSession(false); });
 
   const list = $('sessionList');
-  on(list,'click','[data-exercise-guide]', (_,button) => {
+  on(list,'click','[data-exercise-guide], .exercise-title-link', (_,button) => {
+    if (!s?.preview && button.matches('.exercise-title-link')) {
+      const card = button.closest('.ex-card');
+      foldCard(card,!card.classList.contains('folded'));
+      return;
+    }
     const index = Number(button.closest('.ex-card')?.dataset.index);
     const setup = s?.exercises[index];
     if (setup) void openExerciseGuide({ exerciseId:setup.name, trigger:button, setup });
   });
+  on(list,'click','.ex-count',(_,button)=>{
+    const card = button.closest('.ex-card');
+    foldCard(card,!card.classList.contains('folded'));
+  });
   on(list,'click','[data-adjust-set]',(_,button)=>void adjustSet(button));
   holdClocks = list.getElementsByClassName('hold-clock');
-  on(list,'click','[data-pick-weight]',(_,button)=>void pickSetWeight(button));
+  on(list,'click','[data-pick-weight],[data-pick-reps]',(_,button)=>void pickSetValue(button));
   const setField = '.set-row :is(.w,.r):not([readonly],:disabled,[hidden])';
   const nextSetField = (field) => {
     const row = field.closest('.set-row');
@@ -1648,7 +1785,29 @@ export function initSession() {
     if (button.dataset.setKeyboard === 'next') nextSetField(field);
     else field.blur();
   });
-  on(list,'click','[data-offer-warmup]',(_,button)=>{
+  on(list,'click','[data-exercise-options]',async (_, button) => {
+    if (!s || s.preview) return;
+    const card = button.closest('.ex-card'), index = +card.dataset.index;
+    const current = s, exercise = s.exercises[index];
+    const action = await actionSheet(button, exerciseDisplayName(exercise.name), [
+      {key:'guide', label:'Exercise guide', icon:icons.image},
+      !s.existing && canChangeSetup(exercise) && {key:'setup', label:'Change setup', icon:icons.settings},
+      s.existing && setupAttachments(exercise.name,exercise.unilateral).length && {key:'attachment', label:'Change attachment', icon:icons.edit},
+      button.dataset.warmupAvailable && {key:'warmup', label:'Add warm-up', icon:icons.flame},
+      !card.classList.contains('warmup-pending') && card.hasAttribute('data-removable-set') &&
+        {key:'remove-set', label:'Remove a set', icon:icons.minus, danger:true},
+    ]);
+    if (!action || current !== s || s.exercises[index] !== exercise || !card.isConnected) return;
+    if (action === 'guide') await openExerciseGuide({exerciseId:exercise.name, setup:exercise, trigger:button});
+    if (action === 'setup') await changeSetup(button);
+    if (action === 'attachment') await editAttachment(button);
+    if (action === 'warmup') offerWarmup(button);
+    if (action === 'remove-set') await removeSet(button);
+    if (s === current && !card.isConnected) {
+      list.querySelectorAll('.ex-card')[index]?.querySelector('[data-exercise-options]')?.focus({preventScroll:true});
+    }
+  });
+  function offerWarmup(button) {
     const card=button.closest('.ex-card'), exercise=s.exercises[+card.dataset.index];
     const draft=saveDraft(), profile=warmupProfile(exercise);
     if (!profile || !draft) return;
@@ -1656,7 +1815,7 @@ export function initSession() {
     draft.warmups[exercise.name]=Array.from({length:exercise.unilateral ? 2 : 1},(_,i)=>warmupSuggestion(exercise,profile,i,draft.ex[exercise.name]));
     renderSession(draft);saveDraft();
     void askAboutPlates();
-  });
+  }
   on(list,'click','[data-skip-warmup]',(_,button) => {
     const card = button.closest('.ex-card');
     s.skippedWarmups.push(s.exercises[+card.dataset.index].name);
@@ -1690,7 +1849,7 @@ export function initSession() {
     if (btn.hidden) el.querySelector('[data-clock-toggle]').focus({preventScroll:true});
     saveDraft(row.closest('.ex-card'));
   });
-  on(list,'click','[data-session-setup]',async (_,button) => {
+  async function changeSetup(button) {
     const card = button.closest('.ex-card'), index = +card.dataset.index, exercise = s.exercises[index];
     const current = s, routine = !s.test && !s.quick && !s.existing && state.workouts[s.day]?.find(item => item.name === exercise.name);
     const {movement, versions, family, attachments} = setupChoices(exercise);
@@ -1814,8 +1973,8 @@ export function initSession() {
       }
     }
     renderSession(draft);saveDraft();
-  });
-  on(list, 'click', '[data-edit-attachment]', async (_, button) => {
+  }
+  async function editAttachment(button) {
     const current = s;
     if (!current?.existing || current.preview) return;
     const index = Number(button.closest('.ex-card').dataset.index);
@@ -1843,8 +2002,7 @@ export function initSession() {
     exercise.grip = corrected.grip;
     renderSession(draft);
     saveDraft();
-    list.querySelectorAll('.ex-card')[index]?.querySelector('[data-edit-attachment]')?.focus({preventScroll:true});
-  });
+  }
   on(list, 'click', '[data-match-side]', (event, button) => {
     if (!s || (!s.started && !s.retro) || s.preview) return;
     const rows = button.closest('.ex-card').querySelector('.work-sets tbody').rows;
@@ -1854,7 +2012,8 @@ export function initSession() {
     if (target.dataset.touched || ['.w','.r'].some(field => target.querySelector(field).value &&
         target.querySelector(field).value !== source.querySelector(field).value)) return;
     for (const field of ['.w', '.r']) target.querySelector(field).value = source.querySelector(field).value;
-    paintWeightValue(target.querySelector('.w'));
+    paintSetValue(target.querySelector('.w'));
+    paintSetValue(target.querySelector('.r'));
     const checkbox = target.querySelector('.d');
     checkbox.focus({preventScroll:true});
     checkbox.click();
@@ -1873,15 +2032,16 @@ export function initSession() {
     saveDraft();
     list.querySelector('[data-quick-exercise]')?.focus({ preventScroll: true });
     void askAboutPlates();
+    foldCard(cards().at(-1),false);
     list.querySelector('.ex-card:last-of-type')?.scrollIntoView({ block: 'nearest' });
   });
   list.addEventListener('focusin', (e) => {
-    if (!s || e.target.closest('[data-exercise-guide]')) return;
+    if (!s || e.target.closest('[data-exercise-guide], .exercise-title-link')) return;
     if (e.target.matches('input[type=number]')) setTimeout(() => { try { e.target.select(); } catch { /* ignore */ } }, 0);
     select(e.target.closest('.ex-card'),e.target);
   });
   list.addEventListener('click', (e) => {
-    if (!s || e.target.closest('[data-exercise-guide]')) return;
+    if (!s || e.target.closest('[data-exercise-guide], .exercise-title-link')) return;
     unlockAudio();
     select(e.target.closest('.ex-card'),e.target);
   });
@@ -1899,8 +2059,8 @@ export function initSession() {
     animateAddedRows([...body.rows].slice(n));
     updateProgress(card); saveDraft(card);
   });
-  on(list, 'click', '[data-remove]', async (e, btn) => {
-    if (!s || s.preview) return;
+  async function removeSet(btn) {
+    if (!s || s.preview || btn.closest('.warmup-pending')) return;
     const current = s, card = btn.closest('.ex-card'), ex = s.exercises[+card.dataset.index];
     const body = card.querySelector('.work-sets tbody'), rows = [...body.rows], groups = [];
     for (const row of rows) {
@@ -1928,7 +2088,6 @@ export function initSession() {
     }
     removed.forEach((tr) => { undoRest(tr); tr.remove(); });
     updateProgress(card); saveDraft(card);
-    if (btn.disabled) card.querySelector('[data-add]').focus({preventScroll:true});
     toast('Set removed.', {
       action: {
         label: 'Undo',
@@ -1941,7 +2100,7 @@ export function initSession() {
         },
       },
     });
-  });
+  }
   list.addEventListener('input', (e) => {
     if (!s) return;
     const card = e.target.closest('.ex-card');
@@ -1951,6 +2110,7 @@ export function initSession() {
       mirrorInput(e.target, exercise);
       if (!e.target.closest('tr').querySelector('.d').checked) highlightSet(e.target.closest('tr'),card);
     }
+    if (e.target.matches('.w')) offerNextWeight(e.target,exercise);
     if (e.target.matches('.w,.r')) {
       const row = e.target.closest('tr'), done = row.querySelector('.d');
       const valid = validSetCount(row.querySelector('.r')) && validSetWeight(row.querySelector('.w'), exercise);
@@ -1975,7 +2135,11 @@ export function initSession() {
     const card = e.target.closest('.ex-card');
     if (!card) return;
     const ex = s.exercises[+card.dataset.index];
-    if (e.target.matches('.w')) paintWeightValue(e.target);
+    if (e.target.matches('.w,.r')) paintSetValue(e.target);
+    if (e.target.matches('.d,.r')) {
+      const offer = card.querySelector('.weight-offer');
+      if (offer?.closest('tr').nextElementSibling === e.target.closest('tr')) offer.remove();
+    }
     if (!s.retro && !s.preview && e.target.matches('.warmup-sets tr[data-auto="1"] :is(.w,.r)')) {
       const row=e.target.closest('tr'), side=ex.unilateral ? (row.sectionRowIndex%2 ? 'R':'L') : '';
       const key=warmupPreferenceKey(ex,side), pref=read(key,{});
@@ -2001,7 +2165,7 @@ export function initSession() {
           const plan = warmupSuggestion(ex,profile,auto.sectionRowIndex,working);
           const input = auto.querySelector('.w');
           input.value = plan.w;
-          paintWeightValue(input);
+          paintSetValue(input);
           if (plan.load) auto.dataset.load = plan.load; else delete auto.dataset.load;
           if (plan.from) auto.dataset.from = plan.from; else delete auto.dataset.from;
           const hint = auto.querySelector('.wu-load');
@@ -2022,7 +2186,7 @@ export function initSession() {
         e.target.checked = false;
         if (clock) paintClock(clock);
         toast(isSecondsTarget(ex.target) ? 'Enter the time in seconds first.' : 'Enter your reps first.');
-        count.focus({ preventScroll: true });
+        (row.querySelector('[data-pick-reps]') || count).focus({ preventScroll: true });
         saveDraft();
         return;
       }
@@ -2060,7 +2224,13 @@ export function initSession() {
         const completedRound = s.progressByExercise[+card.dataset.index].done > completedBefore;
         if (completedRound) recordRest(row, ex, card.classList.contains('complete'));
         renderRest();
-        if (!wasComplete && card.classList.contains('complete')) revealNextSet(list,card,e.target);
+        if (!wasComplete && card.classList.contains('complete') && !s.retro) {
+          foldCard(card,true);
+          const next = list.querySelector('[aria-current="step"]')?.closest('.ex-card') || cards().find(c=>!c.classList.contains('complete'));
+          if (next) foldCard(next,false);
+          (next || card).querySelector('.ex-count').focus({preventScroll:true});
+          revealNextSet(list,card,e.target);
+        }
       }
       if (!e.target.checked) undoRest(row);
       const record = refreshPersonalRecord(ex, card);
