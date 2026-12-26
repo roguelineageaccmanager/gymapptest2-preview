@@ -1,0 +1,143 @@
+// Single calculation for the weight wheel and automatic warm-up rows.
+// Context inputs, existing preferences and output .kg/.w always use stored kg.
+import {exerciseLoad} from './exercise-loads.js';
+import {equipmentSpec, equipmentValues} from './load-equipment.js';
+import {fromKg, toKg} from './load-values.js';
+import {comparableRows, recordedSetup} from './set-setup.js';
+
+const positive = value => Number.isFinite(Number(value)) && Number(value) > 0;
+const present = value => value !== '' && value != null && Number.isFinite(Number(value)) && Number(value) >= 0;
+const precision = 0.00000051;
+const same = (a,b) => Math.abs(a-b) <= precision;
+const display = (kg,unit) => +fromKg(kg,unit).toFixed(5);
+
+// logs.cleanSet stores a 12-character decimal. Convert only on a user action,
+// never while displaying an existing entry or toggling the display unit.
+export function entryKilograms(value, unit='kg') {
+  if (typeof value !== 'number' && typeof value !== 'string') return null;
+  if (typeof value === 'string' && !/^\d*\.?\d+$/.test(value.trim())) return null;
+  const kg = toKg(Number(value),unit);
+  if (!Number.isFinite(kg) || kg < 0) return null;
+  const stored = unit === 'lb' ? +kg.toFixed(6) : kg;
+  return String(stored).length <= 12 && !(stored === 0 && kg > 0) ? stored : null;
+}
+
+function reference(exercise, rule, settings, context) {
+  if (context.workingKg != null) return positive(context.workingKg)
+    ? {workingKg:Number(context.workingKg),source:'working'} : {};
+  const side = context.side || exercise.side;
+  const base = {...exercise,unilateral:rule.unilateral,grip:rule.grip,attachment:rule.attachment,side};
+  for (const [index,row] of (context.workingRows || []).entries()) {
+    if (!row || !present(row.w)) continue;
+    if (side && (row.setup?.side || (index%2 ? 'R':'L')) !== side) continue;
+    const saved = recordedSetup(base,row);
+    if (exerciseLoad({...base,...saved}).key !== rule.key) continue;
+    return positive(row.w) ? {workingKg:Number(row.w),source:'working'} : {};
+  }
+  const first = loadHistoryRows(base,settings,context,rule).find(row => row.done);
+  return positive(first?.w) ? {workingKg:Number(first.w),source:'history'} : {};
+}
+
+// Keep completed logs intact. New work and automatic rounds must use the
+// same date, setup, side, gym and inventory when consulting a previous set.
+export function loadHistoryRows(exercise, settings, context, rule = exerciseLoad(exercise)) {
+  if (!context.logs || !rule.complete) return [];
+  const base = {...exercise,unilateral:rule.unilateral,grip:rule.grip,
+    attachment:rule.attachment,side:context.side || exercise.side};
+  const history = Object.fromEntries(Object.entries(context.logs)
+    .filter(([date]) => !context.date || date <= context.date)
+    .map(([date,sessions]) => [date,sessions.filter(s =>
+      (s.locationId == null || s.locationId === (settings.locationId || '')) &&
+      (context.excludeSessionId == null || s.id !== context.excludeSessionId))]));
+  const rows = comparableRows(history,base);
+  if (!rows.length) return [];
+  const spec = equipmentSpec(rule,settings);
+  const configured = spec.rack || spec.stack || spec.plates || spec.increment || spec.bar != null;
+  const top = rows.reduce((max,row)=>positive(row.w) ? Math.max(max,Number(row.w)) : max,0);
+  const values = rule.canEnterWeight && configured ? equipmentValues(spec,top+precision) : [];
+  return rows.map(row=>{
+    if (!present(row.w)) return row;
+    if (rule.canEnterWeight && (!configured || (rule.convention === 'added-only' && Number(row.w) === 0)
+        || values.some(v=>same(v.kg,Number(row.w))))) return row;
+    return {...row,w:''};
+  });
+}
+
+export function warmupFraction(rule) {
+  return rule.compound ? (rule.kind === 'cable' ? 0.6 : 0.7) : rule.kind === 'cable' ? 0.5 : 0.6;
+}
+
+function closest(options, target) {
+  let best;
+  for (const item of options) {
+    if (!best || Math.abs(target-item.kg) < Math.abs(target-best.kg) - precision ||
+        (same(Math.abs(target-item.kg),Math.abs(target-best.kg)) && item.kg > best.kg)) best = item;
+  }
+  return best;
+}
+
+// The manual picker can still show stock before a working set is entered.
+export function warmupOptions(values, workingKg, excludeKg=[]) {
+  return values.filter(item => item.kg > 0 && (!positive(workingKg) || item.kg < workingKg-precision) &&
+    !excludeKg.some(used => present(used) && same(item.kg,Number(used))));
+}
+
+// Fractions are requested warm-up rounds. Never add filler weights when
+// several targets collapse to the same pin. Left and right run separately.
+export function warmupChoices(values, workingKg, fractions, preference={}, excludeKg=[]) {
+  if (!positive(workingKg)) return [];
+  const lighter = warmupOptions(values,workingKg,excludeKg);
+  if (!lighter.length) return [];
+  const requests = fractions.filter(n => n > 0 && n < 1).sort((a,b) => a-b).slice(-12);
+  const rounds = new Map();
+  for (const [i,fraction] of requests.entries()) {
+    const saved = i === requests.length-1 && Number.isFinite(preference?.w)
+      && lighter.find(item => same(item.kg,preference.w));
+    const choice = saved || closest(lighter,workingKg*fraction);
+    rounds.set(choice.kg,choice);
+  }
+  return [...rounds.values()].sort((a,b)=>a.kg-b.kg);
+}
+
+function ceiling(spec, context, workingKg, unit) {
+  const high = Math.max(workingKg || 0, present(context.currentKg) ? Number(context.currentKg) : 0);
+  // This is a search window only. Exact entry is independent of it.
+  if (positive(context.ceilingKg)) return Math.max(high,Number(context.ceilingKg));
+  const explicit = spec.stack || spec.rack;
+  if (explicit?.length) return Math.max(high,toKg(Math.max(...explicit),spec.unit));
+  if (spec.type === 'stack' && positive(spec.max)) return Math.max(high,toKg(spec.max,spec.unit));
+  if (spec.type === 'stack' && positive(spec.start) && positive(spec.increment))
+    return Math.max(toKg(spec.start+spec.increment*39,spec.unit),high+toKg(spec.increment*10,spec.unit));
+  const base = spec.type === 'bar' ? toKg(spec.bar,spec.barUnit || spec.unit) || 0 : 0;
+  if (spec.counts && spec.plates?.length) {
+    const total = spec.plates.reduce((sum,size) =>
+      sum + size * spec.sides * Math.floor((spec.counts[size] || 0) / spec.sides),0);
+    return Math.max(high,base+toKg(total,spec.unit)+precision);
+  }
+  const first = spec.plates?.length ? toKg(Math.min(...spec.plates)*spec.sides,spec.unit) : 0;
+  return Math.max(toKg(100,unit),high+toKg(40,unit),base+first);
+}
+
+export function weightPickerOptions(exercise, settings={}, context={}) {
+  const rule = exerciseLoad(exercise,{historical:!!context.historical});
+  const unit = settings.weightUnit === 'lb' ? 'lb' : 'kg';
+  const label = rule.label.replace('kg',unit);
+  const currentKg = present(context.currentKg) ? Number(context.currentKg) : null;
+  const empty = {rule,unit,label,values:[],warmups:[],currentKg,selectedIndex:-1,
+    exactAllowed:rule.canEnterWeight,workingKg:null,source:null};
+  if (!rule.canEnterWeight) return {...empty,reason:'no-weight'};
+  if (!rule.complete || rule.legacyTotalLoad) return {...empty,reason:context.historical ? 'historical' : 'select-setup'};
+  const {workingKg,source} = reference(exercise,rule,settings,context);
+  const spec = equipmentSpec(rule,settings);
+  const limit = ceiling(spec,context,workingKg,unit);
+  const stock = equipmentValues(spec,limit);
+  if (rule.convention === 'added-only') stock.unshift({kg:0,detail:'Bodyweight only'});
+  const values = stock.map(item => ({...item,value:display(item.kg,unit)}));
+  const warmups = rule.canWarmup && settings.autoWarmup !== false
+    ? warmupChoices(values,workingKg,context.fractions ?? [warmupFraction(rule)],context.preference,context.excludeKg)
+    : [];
+  const selectedIndex = currentKg == null ? -1 : values.findIndex(v=>same(v.kg,currentKg));
+  return {...empty,values,warmups,selectedIndex,stockUnit:spec.unit,ceilingKg:limit,
+    workingKg:workingKg ?? null,source:source ?? null,
+    reason:values.length ? null : 'exact-only'};
+}

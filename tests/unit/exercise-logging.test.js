@@ -44,18 +44,19 @@ it('applies account training defaults without suggesting an increase for missing
 
 describe('warm-up suggestions', () => {
   it('uses working load and rejects a remembered weight that is no longer lighter', () => {
-    const profile = warmupProfile({name:'Seated Cable Row',target:'10 reps'});
-    expect(preferredWarmup(50,profile,2.5,{w:20}).w).toBe(20);
-    expect(preferredWarmup(20,profile,2.5,{w:20}).w).toBe(12.5);
+    const profile = warmupProfile({name:'Seated Cable Row',attachment:'neutralhandle',target:'10 reps'});
+    const stack = {start:2.5,increment:2.5,max:50};
+    expect(preferredWarmup(50,profile,2.5,{w:20},stack).w).toBe(20);
+    expect(preferredWarmup(20,profile,2.5,{w:20},stack).w).toBe(12.5);
     expect(preferredWarmup(0,profile,2.5,{w:20}).w).toBe('');
     expect(warmupPlan(2.5,profile,2.5).w).toBe('');
-    expect(warmupPlan(1e20,profile,2.5).w).toBeLessThan(1e20);
+    expect(warmupPlan(1e20,profile,2.5,stack).w).toBe(50);
   });
 
   it('avoids guessed Smith bar loads and honors known starting loads and stack pins', () => {
     const smith = warmupProfile({name:'Smith Machine Squat',target:'10 reps'});
-    expect(warmupPlan(35,smith,2.5)).toEqual({w:25,detail:''});
-    expect(warmupPlan(35,smith,2.5,{bar:15})).toEqual({w:25,detail:'5/side + bar'});
+    expect(warmupPlan(35,smith,2.5)).toEqual({w:'',detail:''});
+    expect(warmupPlan(35,smith,2.5,{bar:15,plates:[5]})).toEqual({w:25,detail:'5/side + bar'});
     const machine = warmupProfile({name:'Leg Extension',target:'10 reps'});
     expect(warmupPlan(40,machine,2.5,{stack:[8,16,24,32,40]}).w).toBe(24);
     expect(warmupProfile({name:'Assisted Pull-Up',target:'10 reps'})).toBeNull();
@@ -304,14 +305,14 @@ it('preserves leg ranks in a full rotation or partially planned week and keeps r
 });
 
 test('custom plate inventories use exact decimal sums without unavailable plates', () => {
-  const profile = {equipment:'plate-loaded machine', name:'Leg Press', fraction:0.7};
+  const profile = {equipment:'plate-loaded machine', name:'Plate-Loaded Leg Press', grip:'feetStandard', fraction:0.7};
   expect(warmupPlan(73,profile,2.5,{plates:[7.5,2.5]})).toEqual({w:50,detail:'3×7.5+2.5/side'});
-  expect(warmupPlan(30,{...profile,name:'Plate-Loaded Leg Extension'},2.5,{plates:[7,3.5]})).toEqual({w:21,detail:'3×7'});
+  expect(warmupPlan(30,{...profile,name:'Plate-Loaded Leg Extension',grip:''},2.5,{plates:[7,3.5]})).toEqual({w:21,detail:'3×7'});
   const smith = {equipment:'smith machine', fraction:0.7};
   expect(warmupPlan(47.5,smith,2.5,{bar:12.5,plates:[10,1.25]})).toEqual({w:32.5,detail:'10/side + bar'});
   expect(warmupPlan(12.5,smith,2.5,{bar:12.5,plates:[10]}).w).toBe('');
   expect(warmupPlan(50,smith,2.5,{plates:[10]}).w).toBe('');
-  expect(preferredWarmup(50,smith,2.5,{w:25},{bar:12.5,plates:[10]}).w).toBe(25);
+  expect(preferredWarmup(50,smith,2.5,{w:25},{bar:12.5,plates:[10]}).w).toBe(32.5);
 });
 
 test('stack loading respects the individual machine starting weight or exact stack', () => {

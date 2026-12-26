@@ -125,6 +125,7 @@ async function scheduled(page, picker = false, name = 'Flat Dumbbell Bench Press
     state.workouts.Push=[{name,sets:3,target:'8–12',rest:90}];
     state.schedule[(new Date().getDay()+6)%7]='Push';
     Object.assign(state.settings,{weightPicker:picker,autoWarmup:false,clearBackgrounds:true,keepOutlines:true});
+    if (picker) state.settings.loadEquipment = {[state.settings.locationId || 'other']:{unit:'kg',dumbbellRack:[2,4,6,8]}};
     saveSettings();savePlan();
     (await import('/js/ui/theme.js')).applyTheme();
   },{name,picker});
@@ -306,6 +307,11 @@ for(const action of ['complete','skip']) test('automatic warm-up gates work unti
     const {state,savePlan}=await import('/js/state.js');
     state.workouts.Push=[{name:'Flat Dumbbell Bench Press',sets:3,target:'8–12',rest:90,note:'Editor only'},
       {name:'Leg Press',sets:2,target:'8–12',rest:30}];
+    state.settings.loadEquipment = {[state.settings.locationId || 'other']:{unit:'kg',dumbbellRack:[2,4,6,8]}};
+    state.logs = {'2026-03-04':[{day:'Push',exercises:[{...state.workouts.Push[0],unilateral:true,
+      sets:[{w:'4',r:'10',done:true},{w:'4',r:'10',done:true}]}]}]};
+    const {saveSettings,saveLogs}=await import('/js/state.js');
+    saveSettings();saveLogs();
     state.schedule[(new Date().getDay()+6)%7]='Push';
     savePlan();
   });
@@ -332,6 +338,8 @@ for(const action of ['complete','skip']) test('automatic warm-up gates work unti
   await work.locator('.w').first().fill('4');
   await work.locator('.r').first().fill('10');
   await work.locator('.d').first().check();
+  // Previous L/R records stay independent. Rest starts once both are checked.
+  await work.locator('.d').nth(1).check();
   const deadline=()=>page.evaluate(()=>JSON.parse(localStorage['gymTrackerPreview:gymActive']).status.restUntil);
   const due=await deadline();
   expect(due).toBeGreaterThan(Date.now()+70000);
@@ -491,15 +499,15 @@ test('today water and repeat meal Undo preserve later additions and the original
   expect((await rows(keys.water)).map(r=>r.id)).toEqual(['one','later']);
 });
 
-test('new quick exercise can skip automatic warm-up and save the two sides once',async ({page})=>{
+test('first use without a working load leaves warm-up optional and saves two sides once',async ({page})=>{
   await enter(page);
   await page.locator('[data-empty]').click();
   await page.locator('#quickExerciseSearch').fill('Flat Dumbbell Bench Press');
   await page.locator('[data-quick-pick]').first().click();
   await page.getByRole('button',{name:/Flat Dumbbell Bench Press.*Both arms/i}).click();
   await page.getByRole('button',{name:'Confirm exercise'}).click();
-  await expect(page.locator('.work-sets .r').first()).toBeDisabled();
-  await page.locator('[data-skip-warmup]').click();
+  await expect(page.locator('.work-sets .r').first()).toBeEnabled();
+  await expect(page.locator('[data-offer-warmup]')).toBeVisible();
   const rows=page.locator('.work-sets tbody tr');
   await rows.nth(1).locator('.w').fill('4');
   await rows.nth(1).locator('.r').fill('10');
@@ -951,8 +959,8 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   await expect(setup.getByRole('radio',{name:'Wide',exact:true})).toBeVisible();
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   await expect(page.locator('#session .ex-card')).toHaveCount(1);
-  const skip = page.locator('[data-skip-warmup]');
-  await skip.click();
+  await expect(page.locator('.warmup-sets')).toHaveCount(0);
+  await expect(page.locator('[data-offer-warmup]')).toBeVisible();
   const sets = page.locator('#session .work-sets tbody tr');
   const log = async (index,kg) => {
     const row = sets.nth(index);
@@ -1233,7 +1241,7 @@ for (const width of [320,360,390,430]) test('plate prompt is optional and fits a
   if(width===320){
     await dialog.getByRole('checkbox',{name:'1.25 kg',exact:true}).check();
     await dialog.getByRole('button',{name:'Save plates'}).click();
-  } else await dialog.getByRole('button',{name:'Use defaults'}).click();
+  } else await dialog.getByRole('button',{name:'Skip for now'}).click();
   await expect(dialog).toBeHidden();
   const saved = await page.evaluate(async()=> (await import('/js/state.js')).state.settings.gymPlates);
   expect(saved).toEqual(width===320?[1.25]:[]);
@@ -1255,7 +1263,7 @@ test('Training saves a stack and clears it independently of the plate inventory'
   await panel.getByRole('button',{name:'Save loading'}).click();
   const load = () => page.evaluate(async () => {
     const {state} = await import('/js/state.js');
-    return [state.settings.gymPlates,state.settings.machineLoads];
+    return [state.settings.gymPlates,state.settings.loadEquipment[state.settings.locationId || 'other'].overrides];
   });
   expect(await load()).toEqual([[15],{'leg press':{start:7,increment:5}}]);
   await panel.getByLabel('First stack weight in kg').fill('');

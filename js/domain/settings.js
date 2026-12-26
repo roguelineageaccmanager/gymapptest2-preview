@@ -2,7 +2,7 @@ import { locationById } from './locations.js';
 import { validTime } from './reminders.js';
 import { exerciseId, exerciseName } from './exercises.js';
 import { restSound } from './rest-sounds.js';
-import { cleanPlates, cleanMachineLoads } from './auto-warmup.js';
+import { cleanPlates, cleanMachineLoads, cleanLoadEquipment } from './load-equipment.js';
 // Account preferences, with per-setting edit times so devices merge independently.
 import { sanitizeTheme, isHex } from './theme.js';
 import { APPEARANCE_OPTIONS, cleanThemePresets, cleanAppearance } from './appearance.js';
@@ -11,7 +11,7 @@ import { cleanWeekPlan } from './week-plan.js';
 
 const COLORS = ['wallpaperMiddle', 'wallpaperEnd', 'updateColor', 'backgroundColor', 'surfaceColor', 'textColor', 'borderColor', 'buttonTextColor', 'buttonColor', 'selectedColor', 'selectedTextColor', 'inputColor', 'badgeColor', 'streakColor', 'navColor', 'navTextColor', 'bodyColor'];
 export const SETTING_KEYS = [
-  'language', 'locationId', 'plateInventories', 'passLocations', 'setupStep', 'experience', 'dietExperience',
+  'language', 'locationId', 'plateInventories', 'weightUnit', 'loadEquipment', 'passLocations', 'setupStep', 'experience', 'dietExperience',
   'splitStatus', 'ageGroup', 'quietStart', 'quietEnd', 'trainingReminder', 'dateAlerts', 'updateAlerts',
   'gymPlates', 'machineLoads', 'autoWarmup', 'warmupEveryLift', 'progressSuggestions', 'progressIncreaseKg', 'weightPicker', 'weighInReminder', 'mealReminders', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, ...APPEARANCE_OPTIONS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
 export const PROGRESSION_INCREMENTS = [0, 1, 1.25, 2.5, 5];
@@ -34,7 +34,7 @@ export function cleanSettings(input) {
   const out = {};
   if (!input || typeof input !== 'object') return out;
   const choices = {
-    language:['en','de'], experience:['new','regular','experienced'], dietExperience:['new','regular'],
+    language:['en','de'], weightUnit:['kg','lb'], experience:['new','regular','experienced'], dietExperience:['new','regular'],
     splitStatus:['existing','none','unsure'], ageGroup:['skip','14–17','18–24','25–34','35–44','45–54','55+']
   };
   for (const [key, values] of Object.entries(choices)) if (values.includes(input[key])) out[key] = input[key];
@@ -49,6 +49,7 @@ export function cleanSettings(input) {
       .map(([id, sizes]) => [id, cleanPlates(sizes)]));
   }
   if (Array.isArray(input.gymPlates)) out.gymPlates = cleanPlates(input.gymPlates);
+  if (input.loadEquipment && typeof input.loadEquipment === 'object') out.loadEquipment = cleanLoadEquipment(input.loadEquipment);
   if (input.machineLoads && typeof input.machineLoads === 'object') out.machineLoads = cleanMachineLoads(input.machineLoads);
   for (const key of ['autoWarmup','warmupEveryLift','progressSuggestions','weightPicker','weighInReminder','mealReminders']) if (typeof input[key] === 'boolean') out[key] = input[key];
   if (PROGRESSION_INCREMENTS.includes(input.progressIncreaseKg)) out.progressIncreaseKg = input.progressIncreaseKg;

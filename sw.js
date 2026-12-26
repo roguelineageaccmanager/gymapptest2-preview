@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '85a79372c1b194a6';
-const SHELL_HASH = '152f3fda4713e7ae5342e9b9cc115fb1fad17b6a88a6304c25458996d05ad52e';
+const BUILD = '3c74db6ca73421f3';
+const SHELL_HASH = 'e938ff237070bab59dba01c24448af22c0ff221a4b0683669178c53b0ee901aa';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -78,6 +78,11 @@ const FILES = [
   'js/domain/gym-dates.js',
   'js/domain/set-setup.js',
   'js/domain/auto-warmup.js',
+  'js/domain/exercise-load-data.js',
+  'js/domain/exercise-loads.js',
+  'js/domain/load-equipment.js',
+  'js/domain/load-values.js',
+  'js/domain/weight-picker.js',
   'js/domain/logs.js',
   'js/domain/workout-launch.js',
   'js/core/section-tabs.js',

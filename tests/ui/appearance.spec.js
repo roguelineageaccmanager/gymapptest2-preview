@@ -547,7 +547,7 @@ test('Schedule edits several weekdays together and restores an exception without
   await page.getByRole('button',{name:/Use weekly plan/}).click();
   await expect(monday).toContainText('Lower');
   await expect(monday).not.toContainText('One-off');
-  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await page.locator('#toast').filter({hasText:'Weekly plan restored'}).getByRole('button',{name:'Undo',exact:true}).click();
   await expect(monday).toContainText('Rest day');
   expect(await page.locator('#page-plan').evaluate(el=>el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.getByRole('button',{name:'This week',exact:true}).click();

@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview exercise weights and warm-ups
+
+- The session picker, automatic warm-ups and equipment-aware increases share `weightPickerOptions`. Training settings save the workout display unit and each gym's equipment markings, bar weights, racks, plates, optional counts and stack overrides. A setup override is more specific than the exercise default. Keep the existing kg log format. Changing units or equipment must leave earlier sets and saved bodyweight snapshots intact.
+- New setups require explicit applicable hardware and positions, including foot placement. The product direction is to avoid an “Unspecified” option. Preserve blank historical fields. The load resolver withholds automatic choices for incomplete selections. Each hand of a dumbbell press records one dumbbell. Pull-ups store added mass, assistance has its own field meaning, and a plank defaults to seconds. Record distance in the set note.
+- No shared starting weight, assumed bar mass, guessed stack limit or keyboard-step fallback. Use exact entry for an unknown inventory. The first automatic round needs a known working load and a lighter achievable choice. The manual warm-up action stays available. Prior saved weights outside a configured inventory are omitted from new prefills.
+- See [integration notes](EXERCISE_WEIGHT_RULES.md), [coverage by ID and setup](EXERCISE_LOADS.csv) and [47 IDs needing review](LOAD_EXCEPTIONS.md). The audit covers 1,135 canonical IDs, 1,302 current setups and 1,081 historical combinations. Regenerate the data and reports with `tools/build-exercise-load-data.mjs` and `tools/load-audit.mjs` after catalogue edits. Both accept `--check`.
+- Local validation passed for both generated-data checks, service-worker hash verification, lint and 142 unit tests. The 89-case Playwright run passed. A focused 12-case run also covered the final additional pull-up history test, grip and gym isolation, and kg/lb entry at phone widths. A local Chromium offline reload confirmed all five new modules were cached and returned the same warm-up as the online picker.
+
 ## Preview Glass highlights
 
 - Glass defaults to 32% button glow when the appearance has no saved glow value. Keep custom values, including zero. The Background slider displays the effective value.
