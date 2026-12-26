@@ -1,0 +1,356 @@
+{
+  "family": "agent2-shared",
+  "records": [
+    {
+      "id": "bent arm dumbbell pullover",
+      "variant": "bent-arm-dumbbell-pullover",
+      "base": "exports/library/agent2-shared/bent-arm-dumbbell-pullover",
+      "view": {
+        "yaw": 115,
+        "elevation": 22
+      },
+      "framing": [
+        -207.74956468040745,
+        -511.20039696320146,
+        1807.640569308775
+      ],
+      "maxBend": 30.000000000000018,
+      "files": [
+        {
+          "asset": "exports/library/agent2-shared/bent-arm-dumbbell-pullover-start.webp",
+          "px": 480,
+          "sha256": "7666bc475019ec982645b68ad87cec9d286893f9aa22ac8a80dc06383598202b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/bent-arm-dumbbell-pullover-finish.webp",
+          "px": 480,
+          "sha256": "be7f0d3cf17e83a143a523eb812d1c320ddd0ba8dbecc42c9bf52dffb5bbee2e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/bent-arm-dumbbell-pullover-thumb.webp",
+          "px": 160,
+          "sha256": "a7de58f1e6d576a285cb2bb7a8b87143f7fd5c1bb8cca7e1f00c8d1245a691b1",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell overhead triceps extension",
+      "variant": "dumbbell-overhead-triceps-extension",
+      "base": "exports/library/agent2-shared/dumbbell-overhead-triceps-extension",
+      "view": {
+        "yaw": 54,
+        "elevation": 9
+      },
+      "framing": [
+        -36.84974529764409,
+        -1059.2221098843784,
+        2360.310910718556
+      ],
+      "maxBend": 29.99999999999998,
+      "files": [
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-overhead-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "da74bd07401c300067fccbbacad7524fd30d3f104bc2809dde98bcbe5140add0",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-overhead-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "febe2a0166f5ee2c1a8487b33a5bcb6f9e87fd1dee5a6cef1f5e7f16b5b1320e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-overhead-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "aa7c5a042a5dc09385520b7358352561cbe8d690d07a31186251bddb454bfce7",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell pullover",
+      "variant": "dumbbell-pullover",
+      "base": "exports/library/agent2-shared/dumbbell-pullover",
+      "view": {
+        "yaw": 128,
+        "elevation": 26
+      },
+      "framing": [
+        -172.08217292813725,
+        -527.7617861442254,
+        1698.564974771556
+      ],
+      "maxBend": 29.99999999999999,
+      "files": [
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-pullover-start.webp",
+          "px": 480,
+          "sha256": "c502be50c72f997d27c19824c795d990c55d26dd1898e8b08f9405c4628162ff",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-pullover-finish.webp",
+          "px": 480,
+          "sha256": "ac8a466c631503b43e188ff75c852bb9a86a2cc54d97d4902ad8c4367773ca7b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-pullover-thumb.webp",
+          "px": 160,
+          "sha256": "29505d1376997ca2becf07247649d75a53dee4cb3aa0a6f876c37a786f090869",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated triceps press",
+      "variant": "seated-triceps-press",
+      "base": "exports/library/agent2-shared/seated-triceps-press",
+      "view": {
+        "yaw": 62,
+        "elevation": 13
+      },
+      "framing": [
+        -243.38685152565995,
+        -797.6821386786571,
+        1985.0018165948518
+      ],
+      "maxBend": 29.99999999999998,
+      "files": [
+        {
+          "asset": "exports/library/agent2-shared/seated-triceps-press-start.webp",
+          "px": 480,
+          "sha256": "2e20026478458c48535024f375e008d3f927069d0b0e9723c4403512f4be72f3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/seated-triceps-press-finish.webp",
+          "px": 480,
+          "sha256": "55e08e80547feee3425f8286cc522b6173bf31def973797b94f3b041fd2efb97",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/seated-triceps-press-thumb.webp",
+          "px": 160,
+          "sha256": "3f35c6a1e401a3531ee1c404170e9011923acc26474420ce76370b8bf6db6259",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single dumbbell raise",
+      "variant": "single-dumbbell-raise",
+      "base": "exports/library/agent2-shared/single-dumbbell-raise",
+      "view": {
+        "yaw": 124,
+        "elevation": 13
+      },
+      "framing": [
+        175.61795292954423,
+        -836.8690151752257,
+        1995.9961164926174
+      ],
+      "maxBend": 27.758588916187513,
+      "files": [
+        {
+          "asset": "exports/library/agent2-shared/single-dumbbell-raise-start.webp",
+          "px": 480,
+          "sha256": "1d3ac461808ca7d6ebdf9226e34a9c251db6bbbcc4734311f113dfb2c2dcdbdf",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/single-dumbbell-raise-finish.webp",
+          "px": 480,
+          "sha256": "66cfede28610cfcd162c3b7b012472d964435d2d1c1e21995f99040ca53804d7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/single-dumbbell-raise-thumb.webp",
+          "px": 160,
+          "sha256": "799abb56f7e9c961e0d256dfeef48f2fc59e88116d23c0085ef5f42d2fd16500",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "straight arm dumbbell pullover",
+      "variant": "straight-arm-dumbbell-pullover",
+      "base": "exports/library/agent2-shared/straight-arm-dumbbell-pullover",
+      "view": {
+        "yaw": 120,
+        "elevation": 21
+      },
+      "framing": [
+        -194.00706271049512,
+        -559.4116426347706,
+        1941.1119834983617
+      ],
+      "maxBend": 27.049078374173522,
+      "files": [
+        {
+          "asset": "exports/library/agent2-shared/straight-arm-dumbbell-pullover-start.webp",
+          "px": 480,
+          "sha256": "f84853bdf739620044aed001af654ef5fa58b4f702a5ff9619e7f483f126d917",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/straight-arm-dumbbell-pullover-finish.webp",
+          "px": 480,
+          "sha256": "edb3cea7dbaab432a0f58af959a8bdf9edfb4eebae64e523a8cf7dfce7c2857b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/straight-arm-dumbbell-pullover-thumb.webp",
+          "px": 160,
+          "sha256": "aee831f7614b964b4bbb065fe63bf68a42fd854e379512c52fb06018586d372d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell goblet squat",
+      "variant": "dumbbell-goblet-squat",
+      "base": "exports/library/agent2-shared/dumbbell-goblet-squat",
+      "view": {
+        "yaw": 129,
+        "elevation": 16
+      },
+      "framing": [
+        14.907425516138744,
+        -812.0712382430494,
+        1984.5199660733451
+      ],
+      "maxBend": 29.99999999999998,
+      "files": [
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-goblet-squat-start.webp",
+          "px": 480,
+          "sha256": "db39a67a01e77c33a54053df7e0896a6a1605be032f9655894b7f3bbbb8e203a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-goblet-squat-finish.webp",
+          "px": 480,
+          "sha256": "02c1a246c9fe8dd1b79ce386bbb4e8eac7caa98808a5a90e623c30dfde61f53a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-goblet-squat-thumb.webp",
+          "px": 160,
+          "sha256": "407f70587b9ea3464e24c35eb6d1ca05bb4286fb5db5c5a9c433be5946400d2e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "plie dumbbell squat",
+      "variant": "plie-dumbbell-squat",
+      "base": "exports/library/agent2-shared/plie-dumbbell-squat",
+      "view": {
+        "yaw": 136,
+        "elevation": 18
+      },
+      "framing": [
+        72.87177542958682,
+        -754.8671947918334,
+        1967.4228225668528
+      ],
+      "maxBend": 27.256208899834636,
+      "files": [
+        {
+          "asset": "exports/library/agent2-shared/plie-dumbbell-squat-start.webp",
+          "px": 480,
+          "sha256": "5dd41165309d16e62bd3f3454999d93fb60f55b7a46e2792202905b27150501c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/plie-dumbbell-squat-finish.webp",
+          "px": 480,
+          "sha256": "fd2be9babda94780cd5ec378342f804261f19b27cd9094d2c6f28ea434d9d0fd",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/plie-dumbbell-squat-thumb.webp",
+          "px": 160,
+          "sha256": "ed9f331d7c135573138ab810cff03b53b1e539d5fa14e034966b7348d845c2b1",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "vertical swing",
+      "variant": "vertical-swing",
+      "base": "exports/library/agent2-shared/vertical-swing",
+      "view": {
+        "yaw": 139,
+        "elevation": 14
+      },
+      "framing": [
+        53.683736178637986,
+        -983.1756972874251,
+        2351.400987601514
+      ],
+      "maxBend": 29.99999999999999,
+      "files": [
+        {
+          "asset": "exports/library/agent2-shared/vertical-swing-start.webp",
+          "px": 480,
+          "sha256": "0cdef66f419700a6062b90d87919ca78445601f64d54dec11f7a7a5a843c2636",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/vertical-swing-finish.webp",
+          "px": 480,
+          "sha256": "8a98e5734def7f4fb6c3ece90b79dc3850e4a6af2883d78592a61469a5387797",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/vertical-swing-thumb.webp",
+          "px": 160,
+          "sha256": "e76941cce5018a56486189075c3e45687b8d321e4be5eb5f8050ccd022a313a2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "dumbbell seated box jump",
+      "variant": "dumbbell-seated-box-jump",
+      "base": "exports/library/agent2-shared/dumbbell-seated-box-jump",
+      "view": {
+        "yaw": 113,
+        "elevation": 13
+      },
+      "framing": [
+        415.8082892198352,
+        -701.5712598610241,
+        2078.082146289279
+      ],
+      "maxBend": 30.000000000000004,
+      "files": [
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-seated-box-jump-start.webp",
+          "px": 480,
+          "sha256": "5205b58340fad67a1175ebca3e065b8574d34d5d18776fe2cf342b4ee62dc15f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-seated-box-jump-finish.webp",
+          "px": 480,
+          "sha256": "0c683e17cd193f5510cf2dd6bd942e96d761b5f67694eef6ba519f781fc6ce3b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-shared/dumbbell-seated-box-jump-thumb.webp",
+          "px": 160,
+          "sha256": "c5a7869f0fc3e88ba1068621b727dc06015ffc5bb61e150514db627e64ddcfc4",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,20 @@
+{
+  "family": "agent2-tbar",
+  "indexSha256": "aae789e30087e9b76679693069f890f569489becb2e64898172efc6a842a1aad",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"t bar row\",null,null]",
+      "framing": [
+        -372.28454463837824,
+        -517.7765893734361,
+        2277.9818398723455
+      ],
+      "maxWrist": 29.000000000000036,
+      "maxElbow": 131.95938262318245,
+      "maxKnee": 38.95724626574164,
+      "identicalSupport": false
+    }
+  ]
+}

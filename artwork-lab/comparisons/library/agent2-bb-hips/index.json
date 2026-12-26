@@ -1,0 +1,356 @@
+{
+  "family": "agent2-bb-hips",
+  "records": [
+    {
+      "id": "barbell glute bridge",
+      "variant": "barbell-glute-bridge",
+      "base": "exports/library/agent2-bb-hips/barbell-glute-bridge",
+      "view": {
+        "yaw": 59,
+        "elevation": 34
+      },
+      "framing": [
+        -72.00205325897741,
+        -263.237904740736,
+        1960.3619113321556
+      ],
+      "maxBend": 17.916378799565802,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-glute-bridge-start.webp",
+          "px": 480,
+          "sha256": "be84835d865f65bcd8c1a465f0e8f14eb0a9ffd646e5f1d740244e77c364fa0d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-glute-bridge-finish.webp",
+          "px": 480,
+          "sha256": "1040d5e8942eb882fa2785f06f4b3757c38cc369cac5b8b7a85ea93d824bec40",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-glute-bridge-thumb.webp",
+          "px": 160,
+          "sha256": "c8091d2714568f79b5b22f90f762d0a6bfa8af884749b4ceaa72cc150345d1d4",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell hack squat",
+      "variant": "barbell-hack-squat",
+      "base": "exports/library/agent2-bb-hips/barbell-hack-squat",
+      "view": {
+        "yaw": 43,
+        "elevation": 20
+      },
+      "framing": [
+        -180.04756705649964,
+        -808.1244253482432,
+        1988.3143995649557
+      ],
+      "maxBend": 6.461626804571842,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-hack-squat-start.webp",
+          "px": 480,
+          "sha256": "6480cdbcef9cda4554ac5594e64360c95f7a456d1865d18bc44db7cdf93f0523",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-hack-squat-finish.webp",
+          "px": 480,
+          "sha256": "8d409627966cabc081fbd49a0498e1f502498f077ca87ea715a3d50113e3a7a7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-hack-squat-thumb.webp",
+          "px": 160,
+          "sha256": "d830212b9c99710f4ba9e5ee60f4cedd41331d7de59d9dea54f8d2bc0958a979",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell seated calf raise",
+      "variant": "barbell-seated-calf-raise",
+      "base": "exports/library/agent2-bb-hips/barbell-seated-calf-raise",
+      "view": {
+        "yaw": 129,
+        "elevation": 11
+      },
+      "framing": [
+        -226.69098349912497,
+        -674.6929248324049,
+        1772.2173956384756
+      ],
+      "maxBend": 18.613554347145225,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-seated-calf-raise-start.webp",
+          "px": 480,
+          "sha256": "9519839b344a235296c8f10c170bdf76bbe20497154c9af35b0b6f753719429c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-seated-calf-raise-finish.webp",
+          "px": 480,
+          "sha256": "190af6831b56109f380e4428deb80f4e3afe7b4817d177bb4fdf9576c4303554",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-seated-calf-raise-thumb.webp",
+          "px": 160,
+          "sha256": "b11b03ce316dd263d3117a85c9bbb5a761d96514d21a66d6f5fbb4706bb205de",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "barbell side bend",
+      "variant": "barbell-side-bend",
+      "base": "exports/library/agent2-bb-hips/barbell-side-bend",
+      "view": {
+        "yaw": 20,
+        "elevation": 13
+      },
+      "framing": [
+        45.939582774721885,
+        -932.8960750010575,
+        2127.966410680406
+      ],
+      "maxBend": 26.506623366597903,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-side-bend-start.webp",
+          "px": 480,
+          "sha256": "d2d9ea57eaaeab95898efea176a097afdbeed05f71035c2cd04dd97eb313045e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-side-bend-finish.webp",
+          "px": 480,
+          "sha256": "cba61cf318cbae7bc3b8b71b14a18aca8dd7d5f837f9039c74373a6bdf18134e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/barbell-side-bend-thumb.webp",
+          "px": 160,
+          "sha256": "d0fa215445d2d5e530ec8114bd50934e943ced58759e76b21f5a91b8d3a27cba",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "good morning off pins",
+      "variant": "good-morning-off-pins",
+      "base": "exports/library/agent2-bb-hips/good-morning-off-pins",
+      "view": {
+        "yaw": 145,
+        "elevation": 19
+      },
+      "framing": [
+        9.095400312222921,
+        -1079.6552675175164,
+        3003.07827612939
+      ],
+      "maxBend": 28.00000000000002,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-hips/good-morning-off-pins-start.webp",
+          "px": 480,
+          "sha256": "b80a49d6f254f3cd57df07f292e0ffa7c8a64ed1785abe968a015ba88517cc7c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/good-morning-off-pins-finish.webp",
+          "px": 480,
+          "sha256": "81c84aa28c9b4958213a6116188ebb91f9b3faf126576b8ee2f5e1b23c2c0347",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/good-morning-off-pins-thumb.webp",
+          "px": 160,
+          "sha256": "0290467d6276c787a261e4d5c8f05dd7046e61e0d89c4549b6d7827f558648f2",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hanging bar good morning",
+      "variant": "hanging-bar-good-morning",
+      "base": "exports/library/agent2-bb-hips/hanging-bar-good-morning",
+      "view": {
+        "yaw": 152,
+        "elevation": 20
+      },
+      "framing": [
+        9.346258029857381,
+        -1067.7059364146216,
+        2999.854198086321
+      ],
+      "maxBend": 28.00000000000002,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-hips/hanging-bar-good-morning-start.webp",
+          "px": 480,
+          "sha256": "2dab50d8d4a93c1defbfc0448de943f46741db4689e022b3ef0285a80bf8f2b7",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/hanging-bar-good-morning-finish.webp",
+          "px": 480,
+          "sha256": "aa8c0579dbc644a08ca5c1b516511411e3868bc3202393565062909e76b37edf",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/hanging-bar-good-morning-thumb.webp",
+          "px": 160,
+          "sha256": "e2448cf505e07723ea24e532a2c251dbf735804e49b58d0dbccf0193f6ff6122",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "hip thrust",
+      "variant": "hip-thrust",
+      "base": "exports/library/agent2-bb-hips/hip-thrust",
+      "view": {
+        "yaw": 141,
+        "elevation": 21
+      },
+      "framing": [
+        13.0917712094315,
+        -420.97611537205626,
+        1905.1204686178446
+      ],
+      "maxBend": 28.00000000000002,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-hips/hip-thrust-start.webp",
+          "px": 480,
+          "sha256": "d2aa203f41af877c6a533c96335ee017292779692166baf02f06257fd465108b",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/hip-thrust-finish.webp",
+          "px": 480,
+          "sha256": "5e59d5f0fac35f4765b6463e55d0da7d99e7ef5452dda652e7232e53da6425e2",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/hip-thrust-thumb.webp",
+          "px": 160,
+          "sha256": "cef33eb0298f2df0759104234913b877e31c113f8e43acfeeedcb76534bd816b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "jefferson squats",
+      "variant": "jefferson-squats",
+      "base": "exports/library/agent2-bb-hips/jefferson-squats",
+      "view": {
+        "yaw": 114,
+        "elevation": 20
+      },
+      "framing": [
+        -61.66431839087551,
+        -780.4332214232348,
+        2340.4748284741195
+      ],
+      "maxBend": 17.138593358357266,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-hips/jefferson-squats-start.webp",
+          "px": 480,
+          "sha256": "4d2fe929e729f5c5116b32f184d5fc433bf1b28892241061f32f8c67c6504f1c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/jefferson-squats-finish.webp",
+          "px": 480,
+          "sha256": "f4f6dbd78f4bf899b74e808ff12807c559ef8cc2c8a1f75a4fe3b8c78137409d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/jefferson-squats-thumb.webp",
+          "px": 160,
+          "sha256": "a5bb1f4dd93a4831927123ac27373626aa77cec147be109dd752be91f8060af8",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm side deadlift",
+      "variant": "one-arm-side-deadlift",
+      "base": "exports/library/agent2-bb-hips/one-arm-side-deadlift",
+      "view": {
+        "yaw": 110,
+        "elevation": 21
+      },
+      "framing": [
+        -38.28545901861946,
+        -735.3949770776785,
+        2265.6791445655913
+      ],
+      "maxBend": 15.102166873153909,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-hips/one-arm-side-deadlift-start.webp",
+          "px": 480,
+          "sha256": "52603c7a14e18303629cd57d69b73ca0c001b44abe23d98b1a049fa38160889e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/one-arm-side-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "5f09140a7c36758f4d0dc24f6949b2b1280df96ddbbeba744d86462a1e4295df",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/one-arm-side-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "844ea68d0d0ca5c79fe41c05214c49d09d82e07edf10ca533c8584473c2a2599",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated barbell twist",
+      "variant": "seated-barbell-twist",
+      "base": "exports/library/agent2-bb-hips/seated-barbell-twist",
+      "view": {
+        "yaw": 163,
+        "elevation": 22
+      },
+      "framing": [
+        -135.0757275819043,
+        -676.0450558939642,
+        1989.358600719446
+      ],
+      "maxBend": 26.506623366597932,
+      "files": [
+        {
+          "asset": "exports/library/agent2-bb-hips/seated-barbell-twist-start.webp",
+          "px": 480,
+          "sha256": "0f27e61a77f1bcb386ea665dfe06aec63edd9e5986459065502a17fc8095abf5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/seated-barbell-twist-finish.webp",
+          "px": 480,
+          "sha256": "31259cfd75a896869611ebe84dfaaee62f8f6481406c2c86e041a4b172bd747d",
+          "border": 16
+        },
+        {
+          "asset": "exports/library/agent2-bb-hips/seated-barbell-twist-thumb.webp",
+          "px": 160,
+          "sha256": "4a72294da36b093cd926990f15b05b8dd2e3c176e6b012b2e4ff05b5cea104a5",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

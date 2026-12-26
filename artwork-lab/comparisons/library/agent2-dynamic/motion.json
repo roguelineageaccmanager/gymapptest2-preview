@@ -1,0 +1,56 @@
+{
+  "family": "agent2-dynamic",
+  "indexSha256": "c482f661f5db18f85449992581f40bf551e5db6083b5a62d57d9baa2986bbf5f",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"dumbbell clean\",null,null]",
+      "framing": [
+        67.44462386675133,
+        -812.9339533410676,
+        2029.2234004062802
+      ],
+      "maxWrist": 27.000000000000025,
+      "maxElbow": 141.21852751783226,
+      "maxKnee": 109.83773704027217,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"dumbbell seated one leg calf raise\",null,null]",
+      "framing": [
+        -38.60902003849304,
+        -571.6396425279735,
+        1518.8929393214646
+      ],
+      "maxWrist": 9.960516499184097,
+      "maxElbow": 147.02734054053548,
+      "maxKnee": 105.28407469199655,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"dumbbell side bend\",null,null]",
+      "framing": [
+        -50.474611270836306,
+        -860.9349268136168,
+        1985.9375691403075
+      ],
+      "maxWrist": 20.45567298302813,
+      "maxElbow": 100.61910990534716,
+      "maxKnee": 10.999039213226817,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"spell caster\",null,null]",
+      "framing": [
+        20.207815963131907,
+        -790.5408145124342,
+        1915.2787895628846
+      ],
+      "maxWrist": 0.0000014787793334710982,
+      "maxElbow": 8.3757177502021,
+      "maxKnee": 10.999039213227253,
+      "identicalSupport": true
+    }
+  ]
+}

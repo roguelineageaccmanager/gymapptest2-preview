@@ -1,0 +1,286 @@
+{
+  "family": "agent2-kbhinge",
+  "records": [
+    {
+      "id": "alternating kettlebell row",
+      "variant": "alternating-kettlebell-row",
+      "base": "exports/library/agent2-kbhinge/alternating-kettlebell-row",
+      "view": {
+        "yaw": 139,
+        "elevation": 19
+      },
+      "framing": [
+        59.477974577059655,
+        -424.10155890684064,
+        1233.0528795585717
+      ],
+      "maxBend": 5.931880852395493,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbhinge/alternating-kettlebell-row-start.webp",
+          "px": 480,
+          "sha256": "4db0914545f415e6c89b082da9e747cd267c975dfad7f7bd644fa236caf2019a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/alternating-kettlebell-row-finish.webp",
+          "px": 480,
+          "sha256": "e03c100076cec4908fd42fa401f2d867a2a9ecfd732abec52943266653567c61",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/alternating-kettlebell-row-thumb.webp",
+          "px": 160,
+          "sha256": "5d4d048e9ff3045b3c37482c3c9029f02c35ba847541d31500561f3127c79bfb",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "kettlebell one legged deadlift",
+      "variant": "kettlebell-one-legged-deadlift",
+      "base": "exports/library/agent2-kbhinge/kettlebell-one-legged-deadlift",
+      "view": {
+        "yaw": 128,
+        "elevation": 13
+      },
+      "framing": [
+        -150.06039849142923,
+        -844.2867679419785,
+        1999.8057292528547
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-one-legged-deadlift-start.webp",
+          "px": 480,
+          "sha256": "659b7b99447f0c39d5530819c7e02d35952b3f3e4e06bef2eb721f5118ef758d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-one-legged-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "6173171348e8ab387ddaeca4acca1ff04c1dec016224be5d5381a8c481fd206e",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-one-legged-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "10bd3e30d90827bd55e954ceda4f75d81c1a8f82d6f4b52bb772323609debd3f",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "kettlebell pirate ships",
+      "variant": "kettlebell-pirate-ships",
+      "base": "exports/library/agent2-kbhinge/kettlebell-pirate-ships",
+      "view": {
+        "yaw": 176,
+        "elevation": 15
+      },
+      "framing": [
+        16.491121171819657,
+        -842.2346361232109,
+        1951.3839340035304
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-pirate-ships-start.webp",
+          "px": 480,
+          "sha256": "bd6882d740bae8a913677b45b837b871e3af22dbc36652c5737d91438b194552",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-pirate-ships-finish.webp",
+          "px": 480,
+          "sha256": "97ed1d6ae8257277d8ea5c6752588cbba9bd2c86bba871c3fba3268e16cde00c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-pirate-ships-thumb.webp",
+          "px": 160,
+          "sha256": "39f6b75b8054237d38a4de1889389e3ab0871ad1b234de68e71cfb79eeb73659",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "kettlebell sumo high pull",
+      "variant": "kettlebell-sumo-high-pull",
+      "base": "exports/library/agent2-kbhinge/kettlebell-sumo-high-pull",
+      "view": {
+        "yaw": 149,
+        "elevation": 11
+      },
+      "framing": [
+        66.77727056938647,
+        -834.1273335291007,
+        1967.8072508768444
+      ],
+      "maxBend": 27.000000000000025,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-sumo-high-pull-start.webp",
+          "px": 480,
+          "sha256": "96c1098344b33529ec208ce2bffb5b1f298edaf9354d0ebd2549b0dafacf376c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-sumo-high-pull-finish.webp",
+          "px": 480,
+          "sha256": "a2b2b46018c2a253354a986c910e6340f0cf8dbe14f3b88d00565fb5778446d5",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-sumo-high-pull-thumb.webp",
+          "px": 160,
+          "sha256": "10a96e83650554fd47503eb4751edc3a7674b9f1b9248a0c855355b49d79cdc8",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "kettlebell swing",
+      "variant": "kettlebell-swing",
+      "base": "exports/library/agent2-kbhinge/kettlebell-swing",
+      "view": {
+        "yaw": 151,
+        "elevation": 13
+      },
+      "framing": [
+        74.91011603137488,
+        -841.8494858170399,
+        1983.5420656033184
+      ],
+      "maxBend": 8.537736462515939e-7,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-swing-start.webp",
+          "px": 480,
+          "sha256": "b095e5f2f90977e565fbdfde628ea71baa8723ab0ac3d05b5fc7b3dc7e52f268",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-swing-finish.webp",
+          "px": 480,
+          "sha256": "9e88b2c22b9d2020492b07aa1e1c38eb99e2dc95abdeac2202bc9b2a6cc94b2c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/kettlebell-swing-thumb.webp",
+          "px": 160,
+          "sha256": "2d040a3babd1c54a2d7a2448bf26ea971dd57b2fe1f4fa002e86a00ca30dc2c0",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "one arm kettlebell row",
+      "variant": "one-arm-kettlebell-row",
+      "base": "exports/library/agent2-kbhinge/one-arm-kettlebell-row",
+      "view": {
+        "yaw": 123,
+        "elevation": 22
+      },
+      "framing": [
+        151.05440683950667,
+        -411.3734997460459,
+        1255.9820066811762
+      ],
+      "maxBend": 5.931880852395493,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbhinge/one-arm-kettlebell-row-start.webp",
+          "px": 480,
+          "sha256": "9ea01d377f8847f8d47ca50caab86cb98620fc2fec14bd293c5fba6796e1030f",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/one-arm-kettlebell-row-finish.webp",
+          "px": 480,
+          "sha256": "92018f737c6cfb1b58e0b6944d1377c707fecf16fcd625279d17bd000509f428",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/one-arm-kettlebell-row-thumb.webp",
+          "px": 160,
+          "sha256": "a1c727c27d6006b796c8f9674070efc64a68ea2c73ccb99ae65150ff399a5b6e",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single arm kettlebell swing",
+      "variant": "single-arm-kettlebell-swing",
+      "base": "exports/library/agent2-kbhinge/single-arm-kettlebell-swing",
+      "view": {
+        "yaw": 142,
+        "elevation": 16
+      },
+      "framing": [
+        85.09295555923626,
+        -818.9118682450811,
+        1985.306814942017
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbhinge/single-arm-kettlebell-swing-start.webp",
+          "px": 480,
+          "sha256": "8654c17a277a2e13b22a9b9ab4b04a6984bed71f27874f2f02b690e4b729168c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/single-arm-kettlebell-swing-finish.webp",
+          "px": 480,
+          "sha256": "981f709e3299a0845d1f539c3169e69e60b57113047e453c4a9224891c95c512",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/single-arm-kettlebell-swing-thumb.webp",
+          "px": 160,
+          "sha256": "98847da19b465a69fc95e13f9e2986081c3094a1d41c2b098f6722b7df6208fd",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "two arm kettlebell row",
+      "variant": "two-arm-kettlebell-row",
+      "base": "exports/library/agent2-kbhinge/two-arm-kettlebell-row",
+      "view": {
+        "yaw": 146,
+        "elevation": 21
+      },
+      "framing": [
+        71.51516984557259,
+        -447.2663624850331,
+        1305.9802808048578
+      ],
+      "maxBend": 5.931880852395493,
+      "files": [
+        {
+          "asset": "exports/library/agent2-kbhinge/two-arm-kettlebell-row-start.webp",
+          "px": 480,
+          "sha256": "35242e29e4b888873fa06c59476b86d42d5aa5239553e9e0cf171bf204a7bcd8",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/two-arm-kettlebell-row-finish.webp",
+          "px": 480,
+          "sha256": "3e930188a5493622494cb5ed5fb55af9a12a75e87484d01a51078dc5c397d127",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-kbhinge/two-arm-kettlebell-row-thumb.webp",
+          "px": 160,
+          "sha256": "d63df649eec1af7fbc7d8775bcf78b3b28f2eafcc99ce35d1f3d89523c6cd511",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

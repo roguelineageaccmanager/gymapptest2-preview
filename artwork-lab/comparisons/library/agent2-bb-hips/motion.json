@@ -1,0 +1,128 @@
+{
+  "family": "agent2-bb-hips",
+  "indexSha256": "1ace5cbbb275436d8abf9a314e9fbbc78aa75cd38bc79f22c2749915ba6e3730",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"barbell glute bridge\",null,null]",
+      "framing": [
+        -72.00205325897741,
+        -263.237904740736,
+        1960.3619113321556
+      ],
+      "maxWrist": 17.916378799565802,
+      "maxElbow": 45.57247891395583,
+      "maxKnee": 93.99063897660136,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"barbell hack squat\",null,null]",
+      "framing": [
+        -180.04756705649964,
+        -808.1244253482432,
+        1988.3143995649557
+      ],
+      "maxWrist": 6.461626804571842,
+      "maxElbow": 16.80288482695566,
+      "maxKnee": 121.1105158729942,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"barbell seated calf raise\",null,null]",
+      "framing": [
+        -226.69098349912497,
+        -674.6929248324049,
+        1772.2173956384756
+      ],
+      "maxWrist": 18.613554347145225,
+      "maxElbow": 101.03334890445792,
+      "maxKnee": 105.63101650983177,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"barbell side bend\",null,null]",
+      "framing": [
+        45.939582774721885,
+        -932.8960750010575,
+        2127.966410680406
+      ],
+      "maxWrist": 26.506623366597903,
+      "maxElbow": 125.55657370381101,
+      "maxKnee": 10.99903921322695,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"good morning off pins\",null,null]",
+      "framing": [
+        9.095400312222921,
+        -1079.6552675175164,
+        3003.07827612939
+      ],
+      "maxWrist": 28.00000000000002,
+      "maxElbow": 131.16050631601198,
+      "maxKnee": 38.30478618128765,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"hanging bar good morning\",null,null]",
+      "framing": [
+        9.346258029857381,
+        -1067.7059364146216,
+        2999.854198086321
+      ],
+      "maxWrist": 28.00000000000002,
+      "maxElbow": 131.27881180517969,
+      "maxKnee": 38.30478618128765,
+      "identicalSupport": false
+    },
+    {
+      "key": "[\"hip thrust\",null,null]",
+      "framing": [
+        13.0917712094315,
+        -420.97611537205626,
+        1905.1204686178446
+      ],
+      "maxWrist": 28.00000000000002,
+      "maxElbow": 84.03781016922764,
+      "maxKnee": 107.79503432807368,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"jefferson squats\",null,null]",
+      "framing": [
+        -61.66431839087551,
+        -780.4332214232348,
+        2340.4748284741195
+      ],
+      "maxWrist": 17.138593358357266,
+      "maxElbow": 20.504992772839476,
+      "maxKnee": 122.5403860827728,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"one arm side deadlift\",null,null]",
+      "framing": [
+        -38.28545901861946,
+        -735.3949770776785,
+        2265.6791445655913
+      ],
+      "maxWrist": 15.102166873153909,
+      "maxElbow": 17.339156291202645,
+      "maxKnee": 103.24337363541261,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"seated barbell twist\",null,null]",
+      "framing": [
+        -135.0757275819043,
+        -676.0450558939642,
+        1989.358600719446
+      ],
+      "maxWrist": 26.506623366597932,
+      "maxElbow": 125.55657370381098,
+      "maxKnee": 88.62673035411702,
+      "identicalSupport": true
+    }
+  ]
+}

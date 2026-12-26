@@ -1,0 +1,140 @@
+{
+  "family": "agent2-bb-cleans",
+  "indexSha256": "ef2eddc58e3c72b59c5620e2228b70c1a93c81204bec26f80f9dbc6670e4a8fa",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"clean\",null,null]",
+      "framing": [
+        81.89877661009206,
+        -605.6171900963265,
+        1690.0940679997595
+      ],
+      "maxWrist": 30.00000000000003,
+      "maxElbow": 148.1177153268002,
+      "maxKnee": 120.36829695006377,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"clean and jerk\",null,null]",
+      "framing": [
+        45.5001232650643,
+        -1046.2709385427172,
+        2470.490694620246
+      ],
+      "maxWrist": 30.00000000000003,
+      "maxElbow": 145.70676722518286,
+      "maxKnee": 100.48335553904276,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"clean and press\",null,null]",
+      "framing": [
+        49.49464594586357,
+        -1150.7103560180437,
+        2782.4885687496408
+      ],
+      "maxWrist": 30.000000000000018,
+      "maxElbow": 150.68263440993837,
+      "maxKnee": 99.58295830859366,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"clean from blocks\",null,null]",
+      "framing": [
+        70.92904616620109,
+        -565.1116656368123,
+        2142.8825847615594
+      ],
+      "maxWrist": 30.000000000000004,
+      "maxElbow": 147.3790459800228,
+      "maxKnee": 120.36829695006377,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"clean pull\",null,null]",
+      "framing": [
+        113.57664357004603,
+        -847.8233548790156,
+        2140.336459848268
+      ],
+      "maxWrist": 3.2962119443303726,
+      "maxElbow": 16.176352818301538,
+      "maxKnee": 99.36339103097401,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"hang clean\",null,null]",
+      "framing": [
+        85.77289474266331,
+        -762.3483515422423,
+        1854.5172047432807
+      ],
+      "maxWrist": 30.00000000000003,
+      "maxElbow": 147.00867559430603,
+      "maxKnee": 120.36829695006377,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"hang clean below the knees\",null,null]",
+      "framing": [
+        90.65893858550004,
+        -639.3593540425228,
+        1924.034491572904
+      ],
+      "maxWrist": 30.000000000000043,
+      "maxElbow": 149.40398963531803,
+      "maxKnee": 120.36829695006377,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"power clean\",null,null]",
+      "framing": [
+        72.99442417736424,
+        -771.1134631522759,
+        1923.7900658144301
+      ],
+      "maxWrist": 29.99999999999998,
+      "maxElbow": 146.4517957500931,
+      "maxKnee": 99.6355216553198,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"power clean from blocks\",null,null]",
+      "framing": [
+        75.84152538430902,
+        -686.9896102122881,
+        2117.932296182648
+      ],
+      "maxWrist": 30.000000000000004,
+      "maxElbow": 147.74872218804967,
+      "maxKnee": 75.57200622447215,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"rack delivery\",null,null]",
+      "framing": [
+        94.55445781937073,
+        -815.415817095624,
+        1961.3241739648624
+      ],
+      "maxWrist": 30.00000000000003,
+      "maxElbow": 147.90432581989666,
+      "maxKnee": 10.999039213226919,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"split clean\",null,null]",
+      "framing": [
+        85.20938854947894,
+        -749.3172573874874,
+        1856.1884178405148
+      ],
+      "maxWrist": 30.000000000000004,
+      "maxElbow": 147.37904598002274,
+      "maxKnee": 100.23732641585367,
+      "identicalSupport": true
+    }
+  ]
+}

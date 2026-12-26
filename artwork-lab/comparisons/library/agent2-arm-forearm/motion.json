@@ -1,0 +1,152 @@
+{
+  "family": "agent2-arm-forearm",
+  "indexSha256": "7cbe04bf3e6549f07237c2e72b72cd3c0caeb210f4192fedacf8ccf05182b4d3",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"palms down dumbbell wrist curl over a bench\",null,null]",
+      "framing": [
+        201.2355239784623,
+        -292.4619217911905,
+        1217.1975564750637
+      ],
+      "maxWrist": 29.99999999999999,
+      "maxElbow": 87.32997567038672,
+      "maxKnee": 148.27295485048595,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"palms down wrist curl over a bench\",null,null]",
+      "framing": [
+        305.6473462491808,
+        -348.8293049228217,
+        1459.962238483532
+      ],
+      "maxWrist": 29.99999999999999,
+      "maxElbow": 87.32997567038672,
+      "maxKnee": 148.27295485048595,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"palms up barbell wrist curl over a bench\",null,null]",
+      "framing": [
+        312.06118463659925,
+        -354.2097144505924,
+        1470.3243457634765
+      ],
+      "maxWrist": 32,
+      "maxElbow": 87.32997567038672,
+      "maxKnee": 148.27295485048595,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"palms up dumbbell wrist curl over a bench\",null,null]",
+      "framing": [
+        200.22564892158755,
+        -252.868072383518,
+        1214.3383418419112
+      ],
+      "maxWrist": 32,
+      "maxElbow": 87.32997567038672,
+      "maxKnee": 148.27295485048595,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"reverse wrist curl\",null,null]",
+      "framing": [
+        83.54776891728409,
+        -278.01331203048335,
+        1879.2311138713394
+      ],
+      "maxWrist": 29.99999999999998,
+      "maxElbow": 116.21195121260502,
+      "maxKnee": 82.7362643236265,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"seated dumbbell palms down wrist curl\",null,null]",
+      "framing": [
+        -46.36835767818155,
+        -302.31119697380655,
+        1628.0012502374534
+      ],
+      "maxWrist": 29.99999999999998,
+      "maxElbow": 116.94785108933738,
+      "maxKnee": 84.495493545784,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"seated dumbbell palms up wrist curl\",null,null]",
+      "framing": [
+        -40.775107759596665,
+        -294.2955540473869,
+        1593.8963437261702
+      ],
+      "maxWrist": 32,
+      "maxElbow": 116.94785108933738,
+      "maxKnee": 84.495493545784,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"seated one arm dumbbell palms down wrist curl\",null,null]",
+      "framing": [
+        -30.08527459931645,
+        -261.4846816269212,
+        1325.8755059865093
+      ],
+      "maxWrist": 29.99999999999998,
+      "maxElbow": 117.00414198675676,
+      "maxKnee": 83.6160999622421,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"seated one arm dumbbell palms up wrist curl\",null,null]",
+      "framing": [
+        -32.19341993517634,
+        -262.90607759898535,
+        1343.885361429237
+      ],
+      "maxWrist": 32,
+      "maxElbow": 117.00414198675676,
+      "maxKnee": 83.6160999622421,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"seated palm up barbell wrist curl\",null,null]",
+      "framing": [
+        106.16019322687953,
+        -347.21422309298555,
+        1845.4544604123623
+      ],
+      "maxWrist": 32,
+      "maxElbow": 116.94785108933738,
+      "maxKnee": 84.495493545784,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"seated palms down barbell wrist curl\",null,null]",
+      "framing": [
+        120.65626495611173,
+        -329.2977467895026,
+        1821.2592053346405
+      ],
+      "maxWrist": 29.99999999999998,
+      "maxElbow": 116.94785108933738,
+      "maxKnee": 84.495493545784,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"wrist curl\",null,null]",
+      "framing": [
+        97.88915236114696,
+        -308.7167962802031,
+        1862.1570205080177
+      ],
+      "maxWrist": 32,
+      "maxElbow": 116.21195121260502,
+      "maxKnee": 82.7362643236265,
+      "identicalSupport": true
+    }
+  ]
+}

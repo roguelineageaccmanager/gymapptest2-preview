@@ -8,6 +8,13 @@
 - Full source artwork and the unfinished MNFC geometry are published separately at `codex/gym-artwork-handoff` (`8af0de45`). The 1,604 lab WebPs passed container checks. All referenced files resolved with no duplicate ID, attachment and position keys. The app still uses the reviewed lookup.
 - ESLint, 118 unit tests, the worker hash check and 121 Chrome UI tests passed. Repeated the 26 relevant UI tests after the final star, Clear and menu changes. Visually compared the 390 px Volt Glass screens with the prior release and the 320 px clear versions.
 
+## Agent 2 artwork and UI checkpoint
+
+- This branch keeps Preview build `236cefaef7f0f15a` from `5c2686ae` and adds the [complete Agent 2 lab handoff](../artwork-lab/README.md). The newer published UI includes the original worktree changes and further fixes. No application or worker files changed in this checkpoint.
+- Verified 214 assigned IDs, 216 distinct setup keys, 650 unique WebP paths and all 988 checksums. The 639 reviewed images are already in the app. The 11 additional files for the overhead press and two T-Bar Row grip setups stay in the lab only.
+- Chrome artwork tests passed at 320, 390 and 430 px. The additional pointer and keyboard reorder test passed. The existing workout-menu Back test intermittently returned to the top instead of scroll offset 245, including one failure in two isolated reruns. This remains open.
+- The worker hash check and app-only ESLint passed. All 45 archived source modules parsed. Full repository lint also scans these unmodified lab modules and flags 240 unused bindings, 32 Node/browser globals and one escape. The historical source files were preserved to match the review manifest.
+
 ## Preview Plan, Glass and Friends · build 236cefaef7f0f15a
 
 - Preview 5.5.2 continues the redesign from `45c35fe6`. The original worktree was in a different Windows profile. The 16 changed runtime files were recovered from its development server, compared with that base and checked a second time for concurrent edits. Tests and visual comparisons were recreated from the published baseline.

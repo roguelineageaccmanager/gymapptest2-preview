@@ -1,0 +1,914 @@
+[
+  {
+    "palette": "light",
+    "width": 320,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 320,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 360,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 360,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 375,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 375,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 390,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 390,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 412,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 412,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 430,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "light",
+    "width": 430,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 320,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 320,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 360,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 360,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 375,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 375,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 390,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 390,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 412,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 412,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 430,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "dark",
+    "width": 430,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 320,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 320,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 360,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 360,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 375,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 375,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 390,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 390,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 412,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 412,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 430,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "glass",
+    "width": 430,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 320,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 320,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 360,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 360,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 375,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 375,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 390,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 390,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 412,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 412,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 430,
+    "mode": "stock",
+    "crops": [
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 21546,
+        "lost": 6269
+      },
+      {
+        "width": 90,
+        "height": 54,
+        "ink": 23143,
+        "lost": 6269
+      }
+    ]
+  },
+  {
+    "palette": "custom",
+    "width": 430,
+    "mode": "whole",
+    "crops": [
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 21546,
+        "lost": 0
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "ink": 23143,
+        "lost": 0
+      }
+    ]
+  }
+]

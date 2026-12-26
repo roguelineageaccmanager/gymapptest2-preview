@@ -1,0 +1,146 @@
+{
+  "family": "agent2-arm-supine",
+  "records": [
+    {
+      "id": "around the worlds",
+      "variant": "around-the-worlds",
+      "base": "exports/library/agent2-arm-supine/around-the-worlds",
+      "view": {
+        "yaw": 115,
+        "elevation": 41
+      },
+      "framing": [
+        -342.3846131292904,
+        -387.78460492328554,
+        2102.2954109083803
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-supine/around-the-worlds-start.webp",
+          "px": 480,
+          "sha256": "25e76a4866933815054fc4b7342ae7877a363aa4c09368602f4e2c0d380a9021",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-supine/around-the-worlds-finish.webp",
+          "px": 480,
+          "sha256": "245a0a1cc05b6d57ffe9deeb627ebe03cc1f380516ded1ff1f971d7731aa7332",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-supine/around-the-worlds-thumb.webp",
+          "px": 160,
+          "sha256": "ec146a3938f3bf8462065187b28587903b0b93a61b1a9eca75788eb3acad0d39",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "cuban press",
+      "variant": "cuban-press",
+      "base": "exports/library/agent2-arm-supine/cuban-press",
+      "view": {
+        "yaw": 150,
+        "elevation": 9
+      },
+      "framing": [
+        11.620463788024836,
+        -1106.1012284851781,
+        2492.669840979768
+      ],
+      "maxBend": 0.0000014787793334710982,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-supine/cuban-press-start.webp",
+          "px": 480,
+          "sha256": "d038e5cd27572ec919c0ab94ce94d56556e6531e0184d683bc05868f6f51366a",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-supine/cuban-press-finish.webp",
+          "px": 480,
+          "sha256": "d54eb9b6db45bf6ec65ed0f3cf868c4149dde6f2e769b21eee5be8d21c4a0ac1",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-supine/cuban-press-thumb.webp",
+          "px": 160,
+          "sha256": "47737b8b8eb5fe29ab30054ebd8b5ad3105765ff848cfca078e28f64233f847b",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "lying supine dumbbell curl",
+      "variant": "lying-supine-dumbbell-curl",
+      "base": "exports/library/agent2-arm-supine/lying-supine-dumbbell-curl",
+      "view": {
+        "yaw": 162,
+        "elevation": 20
+      },
+      "framing": [
+        -63.08769707299669,
+        -355.22353519492583,
+        1229.9904615109199
+      ],
+      "maxBend": 0.0000017075472925031877,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-supine/lying-supine-dumbbell-curl-start.webp",
+          "px": 480,
+          "sha256": "6f227e58a8440f1d2d7a27d2d6806fced35dcfb7821a40241bf50e19be9fb7de",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-supine/lying-supine-dumbbell-curl-finish.webp",
+          "px": 480,
+          "sha256": "9eebe745cd4625c6094822bbaa787e1c901fbe6844879a6efd2d43e03061e712",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-supine/lying-supine-dumbbell-curl-thumb.webp",
+          "px": 160,
+          "sha256": "003cc38a3af06f32cd6c30a7aef839cfd7aa97aea295a6821a1edd24b2f5a9fa",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "tate press",
+      "variant": "tate-press",
+      "base": "exports/library/agent2-arm-supine/tate-press",
+      "view": {
+        "yaw": 127,
+        "elevation": 33
+      },
+      "framing": [
+        -120.52256946529889,
+        -554.9098551193717,
+        1853.9558236150622
+      ],
+      "maxBend": 0,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-supine/tate-press-start.webp",
+          "px": 480,
+          "sha256": "3c5125d0814e24820f007f9bde0ca0aa709402cc1a90101c989c4fe820966784",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-supine/tate-press-finish.webp",
+          "px": 480,
+          "sha256": "b00647d5f86803f119baf2151613bf13f1d0253b226058b25719235efda0bb2c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-supine/tate-press-thumb.webp",
+          "px": 160,
+          "sha256": "e1fbcffcf329a4d00ab54c609e482fe65125e299ee98d9ef3c694b3e22102b20",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,146 @@
+{
+  "family": "agent2-arm-focus",
+  "records": [
+    {
+      "id": "concentration curl",
+      "variant": "concentration-curl",
+      "base": "exports/library/agent2-arm-focus/concentration-curl",
+      "view": {
+        "yaw": 143,
+        "elevation": 17
+      },
+      "framing": [
+        17.410739000224453,
+        -362.0453656471261,
+        1557.8564784643424
+      ],
+      "maxBend": 1.579453650778086,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-focus/concentration-curl-start.webp",
+          "px": 480,
+          "sha256": "f3a67b51d4adce245c7e44fa06216b3df54d69bbd5776a62b6f6dfc751ea0b9d",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-focus/concentration-curl-finish.webp",
+          "px": 480,
+          "sha256": "6dee80290cbe297a287dd6a32ad29d9a49d19f3a0a5b25034631ef7d111faae3",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-focus/concentration-curl-thumb.webp",
+          "px": 160,
+          "sha256": "ef210d40ef3efab413976753fa7b9ed37d2e73e21a72a6f16e7b70f3e19761d1",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "seated close grip concentration barbell curl",
+      "variant": "seated-close-grip-concentration-barbell-curl",
+      "base": "exports/library/agent2-arm-focus/seated-close-grip-concentration-barbell-curl",
+      "view": {
+        "yaw": 132,
+        "elevation": 22
+      },
+      "framing": [
+        121.43437008001729,
+        -309.8194884188617,
+        1976.4819594766764
+      ],
+      "maxBend": 0.0000019090959104164224,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-focus/seated-close-grip-concentration-barbell-curl-start.webp",
+          "px": 480,
+          "sha256": "984b96c05d43b7bd95735a8a9f761a85b1f3a04865a681d66997df317ab1a174",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-focus/seated-close-grip-concentration-barbell-curl-finish.webp",
+          "px": 480,
+          "sha256": "5ac5446aed1d15e3312f633c40f268bb1d2b6c8ca11ecedbc7546c7957887a25",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-focus/seated-close-grip-concentration-barbell-curl-thumb.webp",
+          "px": 160,
+          "sha256": "fb246e576a3d25e0b825b227e22809d37491f687c7f56625714aa4b1a3cac31d",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "single arm concentration curl",
+      "variant": "single-arm-concentration-curl",
+      "base": "exports/library/agent2-arm-focus/single-arm-concentration-curl",
+      "view": {
+        "yaw": 158,
+        "elevation": 24
+      },
+      "framing": [
+        50.171385074948375,
+        -270.25848073659006,
+        1278.8112838516754
+      ],
+      "maxBend": 3.1881905582593446,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-focus/single-arm-concentration-curl-start.webp",
+          "px": 480,
+          "sha256": "b1f0ec5802e25943ca392768e63eb89e834ecc56aa71d9e5ec73d143f899c8d4",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-focus/single-arm-concentration-curl-finish.webp",
+          "px": 480,
+          "sha256": "55525c8e7eca840eccaec1069d82d0f8dc456c4d8a02f10c91326f3a6492ed30",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-focus/single-arm-concentration-curl-thumb.webp",
+          "px": 160,
+          "sha256": "07fef5d7f23821cdd93b5789c6b3aad78ded48088ed41343143e20517e976710",
+          "border": 3
+        }
+      ]
+    },
+    {
+      "id": "standing concentration curl",
+      "variant": "standing-concentration-curl",
+      "base": "exports/library/agent2-arm-focus/standing-concentration-curl",
+      "view": {
+        "yaw": -147,
+        "elevation": 18
+      },
+      "framing": [
+        -95.19708957555926,
+        -485.2247346595152,
+        1278.9273374054494
+      ],
+      "maxBend": 26.48994778467393,
+      "files": [
+        {
+          "asset": "exports/library/agent2-arm-focus/standing-concentration-curl-start.webp",
+          "px": 480,
+          "sha256": "ec9ba4d8ac5aa30923d6f9f22d30bd3265d244e91c10be073d9372c5985eda0c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-focus/standing-concentration-curl-finish.webp",
+          "px": 480,
+          "sha256": "b72e2c73a710f46eb79e4fa94053934ede9721c92e1e0b45676ec61d4db2fa5c",
+          "border": 15
+        },
+        {
+          "asset": "exports/library/agent2-arm-focus/standing-concentration-curl-thumb.webp",
+          "px": 160,
+          "sha256": "c9601e577dfd9547703d591e17b7226887e134d349c9cd4e45a35231a4723259",
+          "border": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

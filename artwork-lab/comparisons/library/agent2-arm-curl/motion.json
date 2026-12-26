@@ -1,0 +1,116 @@
+{
+  "family": "agent2-arm-curl",
+  "indexSha256": "2e7b641f971b6ea6b7c6ca3f8924cbbb11793add523a5a1fcfb7ecc0cc4ea071",
+  "samples": 17,
+  "failures": [],
+  "results": [
+    {
+      "key": "[\"preacher curl\",null,null]",
+      "framing": [
+        95.42115372575807,
+        -610.871529802245,
+        1690.0805974684697
+      ],
+      "maxWrist": 0.0000017075472925031877,
+      "maxElbow": 113.9758795833658,
+      "maxKnee": 82.8375206982462,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"preacher hammer dumbbell curl\",null,null]",
+      "framing": [
+        22.531942845084046,
+        -622.5691301717602,
+        1679.37743893437
+      ],
+      "maxWrist": 0.0000017075472925031877,
+      "maxElbow": 113.98228066165699,
+      "maxKnee": 82.8375206982462,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"reverse barbell preacher curls\",null,null]",
+      "framing": [
+        88.4596864228867,
+        -604.5814015598346,
+        1692.6293041206893
+      ],
+      "maxWrist": 0.0000017075472925031877,
+      "maxElbow": 113.5688412997518,
+      "maxKnee": 82.8375206982462,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"single arm dumbbell preacher curl\",null,null]",
+      "framing": [
+        6.023545657230159,
+        -606.19864781163,
+        1676.9791311247127
+      ],
+      "maxWrist": 20.999999999999964,
+      "maxElbow": 137.1857063944815,
+      "maxKnee": 82.8375206982462,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"single arm preacher curl\",null,null]",
+      "framing": [
+        36.253649759099176,
+        -596.0107609779114,
+        1691.0742445906963
+      ],
+      "maxWrist": 20.999999999999964,
+      "maxElbow": 137.1857063944815,
+      "maxKnee": 82.8375206982462,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"spider curl\",null,null]",
+      "framing": [
+        260.48399599188605,
+        -579.9297322951296,
+        1597.9192737212627
+      ],
+      "maxWrist": 0.0000014787793334710982,
+      "maxElbow": 124.32357083222388,
+      "maxKnee": 32.472804609722104,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"standing one arm dumbbell curl over incline bench\",null,null]",
+      "framing": [
+        214.07380048801159,
+        -678.9199253894199,
+        1980.480362356
+      ],
+      "maxWrist": 20.999999999999947,
+      "maxElbow": 129.70419876060265,
+      "maxKnee": 10.99903921322695,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"two arm dumbbell preacher curl\",null,null]",
+      "framing": [
+        3.6520989701041344,
+        -583.0862073622646,
+        1678.2450467486574
+      ],
+      "maxWrist": 0.0000017075472925031877,
+      "maxElbow": 113.83114109003071,
+      "maxKnee": 82.8375206982462,
+      "identicalSupport": true
+    },
+    {
+      "key": "[\"zottman preacher curl\",null,null]",
+      "framing": [
+        -1.145080493508317,
+        -589.8363286292392,
+        1676.1651242904516
+      ],
+      "maxWrist": 0.0000017075472925031877,
+      "maxElbow": 113.83114109003071,
+      "maxKnee": 82.8375206982462,
+      "identicalSupport": true
+    }
+  ]
+}
