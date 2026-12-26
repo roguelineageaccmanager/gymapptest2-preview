@@ -1,5 +1,18 @@
 # Gym app project memory
 
+## Exercise library · 20 December 2026
+
+- Both approval gates are complete. The user explicitly approved the two rows and linear press on 19 December and requested work across all exercises, grips, attachments and machines. On 20 December they corrected the Kinesis reverse fly. Use the opposing sliding grips on the vertical spans around shoulder height. The upper grips stay parked. Work remains local to the lab, with the picker revamp paused, live media untouched and no merge or deployment.
+- Continue on the existing codex/mnlc-review checkout. The [working notes](../artwork-lab/documentation/library.md) include commands, known limitations and the full-library viewer. The [catalog](../artwork-lab/comparisons/library/catalog.json) identifies pending setups across the 1,127 IDs and 350 options. The first offline export had 263 base entries and 92 options. Read the current totals from the regenerated catalog as the work progresses. Do not map the two approved MG25 contacts to historic Close and Wide keys by assumption.
+- The [Kinesis study](../artwork-lab/studies/m5800/notes.md) preserves the two return paths on each moving handle. The new phone fixture uses the real CSS and cutout implementation. The 178-study browser pass found clipping in 88 simulated shipped states and zero with the entire tile visible. This reproduces a crop issue without modifying the app. No physical phone test.
+
+## Exercise art · checkpoint 2 · 19 December 2026
+
+- The user approved the proposed MNLC character, covered station, rear 35° camera elevated 23°, centred 60° grips with labels, and upper-chest finish. Use the existing illustrated treatment as the style reference. The picker redesign stays paused.
+- The goal includes the full library and physically distinct attachments, grips, machines and foot positions. The user explicitly kept the second approval before wider work. Only MNHC single-arm low row, MG25 plate-loaded low row and all five MG75 stances are under review. Keep historic Close and Wide IDs independent of neutral and overhand. No app installation, publication or merge at this stage.
+- On 19 December 2026, the [second review](../artwork-lab/review/checkpoint-2.html) and [13-position movement viewer](../artwork-lab/review/travel.html) are ready on local branch `codex/mnlc-review`, based on handoff `5d4e3997`. The [second checkpoint notes](../artwork-lab/documentation/checkpoint-2.md) link the source studies and reproduction commands. The independent visual check led to a common sled position in the MG75 details, wider edge clearance and a visible finish bend. The brace and upper lever studies still need the detail view to see every contact.
+- Tests passed for 808 samples, all 32 WebPs, 24 masters, 18 pixel-identical MNLC regressions, 384 phone fixture states, 76 original phone states, both lab reviews, lint, 115 app tests and service-worker hash verification. The existing hand crop can lose ink. No UI or deployed assets changed. Real-machine stops and physical phones remain unverified. The next step is explicit user approval of these three examples before any bulk work.
+
 ## Local artwork study · Lat Pulldown · 18 December 2026
 
 - The user stopped implementation to hand off the work on the Preview branch `codex/exercise-art-rebuild`. The [next-agent prompt](../artwork-lab/handoff/START-HERE.md) includes the two full briefs, final artist choices, technical playbook and approval status. A requested picker redesign with larger main art and compact attachments is paused. The app picker remains as shipped.
