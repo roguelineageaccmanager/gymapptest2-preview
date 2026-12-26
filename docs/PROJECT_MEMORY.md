@@ -10,7 +10,7 @@
 
 ## Agent 2 artwork and UI checkpoint
 
-- This branch keeps Preview build `236cefaef7f0f15a` from `5c2686ae` and adds the [complete Agent 2 lab handoff](../artwork-lab/README.md). The newer published UI includes the original worktree changes and further fixes. No application or worker files changed in this checkpoint.
+- This branch keeps Preview build `236cefaef7f0f15a` from `5c2686ae` and adds the [complete Agent 2 lab handoff](https://github.com/roguelineageaccmanager/gymapptest2-preview/blob/34f3f213eb84c2439fb0ee3e14d04a5d155c7ba0/artwork-lab/README.md). The newer published UI includes the original worktree changes and further fixes. No application or worker files changed in this checkpoint.
 - Verified 214 assigned IDs, 216 distinct setup keys, 650 unique WebP paths and all 988 checksums. The 639 reviewed images are already in the app. The 11 additional files for the overhead press and two T-Bar Row grip setups stay in the lab only.
 - Chrome artwork tests passed at 320, 390 and 430 px. The additional pointer and keyboard reorder test passed. The existing workout-menu Back test intermittently returned to the top instead of scroll offset 245, including one failure in two isolated reruns. This remains open.
 - The worker hash check and app-only ESLint passed. All 45 archived source modules parsed. Full repository lint also scans these unmodified lab modules and flags 240 unused bindings, 32 Node/browser globals and one escape. The historical source files were preserved to match the review manifest.
@@ -24,7 +24,7 @@
 
 ## Preview setup and artwork handoff
 
-- Based on Preview 5c2686a. The complete [Agent 3 artwork archive](../artwork-lab/comparisons/library/agent3-shortlist/README.md) matches the published 4d89cb3 tree. All 900 WebPs were checked against the assignment and SHA-256 manifest. The app already uses exactly the 771 files for 257 reviewed exercises. The 43 drafts stay in the lab. Another 92 assigned exercises have no new renders.
+- Based on Preview 5c2686a. The complete [Agent 3 artwork archive](https://github.com/roguelineageaccmanager/gymapptest2-preview/blob/590c8782badc19fc6ac9cef5ee3e98e939a2308d/artwork-lab/comparisons/library/agent3-shortlist/README.md) matches the published 4d89cb3 tree. All 900 WebPs were checked against the assignment and SHA-256 manifest. The app already uses exactly the 771 files for 257 reviewed exercises. The 43 drafts stay in the lab. Another 92 assigned exercises have no new renders.
 - The [LP calibration](RANK_CALIBRATION.md) and [setup audit](RANK_SETUPS.csv) follow the separate b2d40d1 work. The calculator and workout use the same compatible attachment and position menus, including independent one-arm row grips. A foot placement is required for all three configurable leg presses. New Full body starters and fresh leg presses from older blank plans use Standard. Keep completed sets, old drafts and legacy history intact. No blank choice in a new calculator preview.
 - A change in setup keeps completed sets and their rank colors. Plate-loaded bilateral rows use combined kg. Keep earlier setups without known grip separate from a recorded grip. Where comparative evidence is missing, retain the movement benchmark. Run node tools/rank-audit.mjs after changing the setup vocabulary.
 
