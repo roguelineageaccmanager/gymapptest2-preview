@@ -22,7 +22,7 @@ function unnamedValues(profile,setup,working) {
     'e-z curl bar':'bar','plate-loaded machine':'plates','kettlebells':'rack','dumbbell':'rack'}[profile.equipment];
   const sides = type === 'plates' && profile.unilateral ? 1 : setup.sides;
   if (!type || type === 'plates' && !sides) return [];
-  return equipmentValues({...setup,type,sides},working);
+  return equipmentValues({...setup,type,sides},working,working);
 }
 
 export function preferredWarmup(load, profile, _step, preference = {}, setup = {}) {

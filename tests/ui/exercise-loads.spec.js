@@ -151,8 +151,10 @@ for (const [name,picker] of [['Leg Press',false],['Linear Leg Press',true]]) {
       const {state} = await import('/js/state.js');
       const gym = state.settings.locationId || 'other';
       const setup = {name,grip:'feetStandard'};
-      Object.assign(state.settings,{weightPicker:picker,weightUnit:'kg',autoWarmup:true,gymPlates:[20],
-        loadEquipment:{[gym]:{unit:'kg',overrides:{'leg press':{stack:[40,80,120,160,200]}}}}});
+      const equipment = picker
+        ? {unit:'kg',plates:[5,10,20],counts:{5:8,10:8,20:10}}
+        : {unit:'kg',overrides:{'leg press':{stack:[40,80,120,160,200]}}};
+      Object.assign(state.settings,{weightPicker:picker,weightUnit:'kg',autoWarmup:true,loadEquipment:{[gym]:equipment}});
       state.workouts.Push=[{...setup,sets:2,target:'8',rest:60}];
       state.logs={'2025-11-18':[{day:'Push',exercises:[{...setup,sets:[
         {w:'120',r:'8',done:true},{w:'80',r:'10',done:true}
@@ -173,10 +175,15 @@ for (const [name,picker] of [['Leg Press',false],['Linear Leg Press',true]]) {
       }
       await weight.click();
       const sheet = page.getByRole('dialog',{name:'Pick weight'});
+      const plates = sheet.locator('[data-weight-detail]');
+      if (value === '160') await expect(plates).toContainText('3×20/side');
       await sheet.getByRole('option',{name:value,exact:true}).click();
+      if (value === '160') await expect(plates).toContainText('4×20/side');
       await sheet.getByRole('button',{name:'Apply'}).click();
     };
     await expect(first.locator('.w')).toHaveValue('120');
+    // At 90 kg the extra 5s would have to come off to load three 20s per side.
+    if (picker) await expect(warm.locator('.wu-load')).toHaveText('2×20/side');
     await expect(warm.locator('.w')).toHaveValue('80');
     await expect(weight).toBeEnabled();
     await changeWeight('160');

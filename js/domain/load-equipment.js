@@ -155,13 +155,13 @@ export function equipmentSpec(rule, settings = {}) {
 
 // Support a kg override on a bar loaded with lb plates without rounding the
 // empty bar to a different physical weight. Details describe the native stock.
-export function equipmentValues(spec, ceilingKg) {
+export function equipmentValues(spec, ceilingKg, workingKg) {
   if (spec.maxKg !== undefined) ceilingKg = Math.min(ceilingKg,spec.maxKg);
   if (spec.type !== 'bar' || !spec.barUnit || spec.barUnit === spec.unit)
-    return loadValues(spec,ceilingKg);
+    return loadValues(spec,ceilingKg,workingKg);
   const kg = toKg(spec.bar,spec.barUnit);
   if (!(kg >= 0 && kg <= ceilingKg)) return [];
-  const plates = loadValues({...spec,type:'plates'},+(ceilingKg-kg).toFixed(10));
+  const plates = loadValues({...spec,type:'plates'},+(ceilingKg-kg).toFixed(10),workingKg-kg);
   return [...(kg > 0 ? [{kg,detail:'bar only'}] : []),
-    ...plates.map(p => ({kg:+(kg+p.kg).toFixed(10),detail:p.detail+' + bar'}))];
+    ...plates.map(p => ({...p,kg:+(kg+p.kg).toFixed(10),detail:p.detail+' + bar'}))];
 }

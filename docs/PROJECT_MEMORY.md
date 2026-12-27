@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Plate loading in Preview 5.5.2 · build e3d35d0ec7a1f26d
+
+- Start with the working set's plate layout when suggesting automatic warm-ups on bars and plate-loaded machines. Choose the fewest plates and favor one size when tied. Select a stage that lets the lifter keep the existing plates and add the rest. On a mixed rack, a 120 kg linear leg press uses two 20s per side for 80 kg, followed by one additional 20 per side. At 160 kg the suggestion becomes three 20s per side for 120 kg.
+- For a working load with one plate per side, prefer a single smaller plate when available. Preserve counted inventory, native units, the actual empty bar, independent sides, saved manual choices and exact entry. Stacks and fixed racks keep their previous behavior. Sign-in and social are separate work.
+- Validation passed for 164 unit tests, lint, load and rank audits, worker metadata, three update and recovery checks, and offline reload. Of 137 Chrome UI tests, 135 passed on the first run. Two stopped at the demo loading screen and both passed on the single-worker rerun with the original timeouts. Checked 2,764 working loads across five inventories. All 2,658 cases with multiple plates per loaded side used warm-up plates that could stay in place.
+
 ## Integrated Preview 5.5.2 · build fa83eb0f70fed00e
 
 - Merged Preview `9e105079` with Agent 2 `34f3f213` and Agent 3 `590c8782`. Kept the compact Plan UI and existing demo profiles. The final Pages tree excludes both source archives. They remain on the original branches and in the combined [artwork archive](https://github.com/roguelineageaccmanager/gymapptest2-preview/tree/a7798756bd550aee0b5f4750ac3731f4862dfbce/artwork-lab). All 479 reviewed setup keys for 473 exercises and 1,445 installed WebPs matched the assignments and source hashes. Original artwork stays available for every other setup.

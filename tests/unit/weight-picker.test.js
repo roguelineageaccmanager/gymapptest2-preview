@@ -97,6 +97,45 @@ describe('exercise load conventions',()=>{
 });
 
 describe('one set of achievable weights for history, the picker and warm-ups',()=>{
+  it('builds a leg press in stages without temporary plates, including when 25s are available',()=>{
+    const lift = {name:'Linear Leg Press',grip:'feetStandard'};
+    for (const plates of [[5,10,20],[0.5,1,1.25,2.5,5,10,15,20,25]]) {
+      const settings = gym({plates});
+      const plan = weightPickerOptions(lift,settings,{workingKg:120});
+      expect(plan.values.find(v=>v.kg===120).detail).toBe('3×20/side');
+      expect(plan.warmups).toMatchObject([{kg:80,detail:'2×20/side'}]);
+      expect(weights(plan)).toContain(90);
+      expect(warm(weightPickerOptions(lift,settings,{workingKg:120,preference:{from:120,w:90}}))).toEqual([90]);
+      const next = weightPickerOptions(lift,settings,{workingKg:160,fractions:[0.3,0.5,0.75]});
+      expect(next.values.find(v=>v.kg===160).detail).toBe('4×20/side');
+      expect(next.warmups.map(v=>v.detail)).toEqual(['20/side','2×20/side','3×20/side']);
+      expect(warm(weightPickerOptions(lift,settings,{workingKg:160,excludeKg:[120]}))).toEqual([80]);
+    }
+  });
+
+  it('counts usable pairs and allows a single smaller plate when the working load uses just one',()=>{
+    const lift = {name:'Plate-Loaded Leg Press',grip:'feetStandard'};
+    const settings = gym({plates:[5,10,20,25],counts:{5:6,10:4,20:5,25:1}});
+    const plan = weightPickerOptions(lift,settings,{workingKg:120});
+    expect(plan.values.find(v=>v.kg===120).detail).toBe('2×20+2×10/side');
+    expect(plan.warmups).toMatchObject([{kg:80,detail:'2×20/side'}]);
+    expect(weightPickerOptions(lift,settings,{workingKg:40}).warmups).toMatchObject([{kg:20,detail:'10/side'}]);
+    // Outside this inventory, keep the closest achievable load without
+    // claiming the app knows which plates are on the sled.
+    expect(warm(weightPickerOptions(lift,settings,{workingKg:121}))).toEqual([90]);
+    expect(weightPickerOptions({name:'Single Arm Plate Loaded Row',grip:'closeNeutral'},
+      settings,{workingKg:60}).warmups).toMatchObject([{kg:40,detail:'2×20'}]);
+  });
+
+  it('keeps the bar in every stage with lb rounding or mixed bar and plate units',()=>{
+    const imperial = {...gym({unit:'lb',bar:45,plates:[2.5,5,10,25,45]}),weightUnit:'lb'};
+    const pounds = weightPickerOptions(bench,imperial,{workingKg:entryKilograms(315,'lb')});
+    expect(pounds.warmups).toMatchObject([{value:225,detail:'2×45/side + bar'}]);
+    const mixed = {...gym({unit:'lb',bar:45}),gymPlates:[1.25,2.5,5,10,20]};
+    const plan = weightPickerOptions(bench,mixed,{workingKg:entryKilograms(45,'lb')+120});
+    expect(plan.warmups).toMatchObject([{kg:100.41165665,detail:'2×20/side + bar'}]);
+  });
+
   it('updates a leg press on a new first working load even if an old warm-up is available',()=>{
     const config = gym({plates:[5,10,20],overrides:{'leg press':{stack:[40,80,120,160]}}});
     for (const name of ['Leg Press','Linear Leg Press','Plate-Loaded Leg Press']) {
@@ -109,7 +148,7 @@ describe('one set of achievable weights for history, the picker and warm-ups',()
       expect(plan.workingKg).toBe(160);
       expect(warm(plan)).toEqual([120]);
       expect(warm(weightPickerOptions(lift,config,{workingRows:[row(40)],preference})))
-        .toEqual(name === 'Leg Press' ? [] : [30]);
+        .toEqual(name === 'Leg Press' ? [] : [20]);
     }
     const linear = {name:'Linear Leg Press',grip:'feetStandard'};
     expect(warm(weightPickerOptions(linear,gym({plates:[10]}),{workingKg:120}))).toEqual([80]);

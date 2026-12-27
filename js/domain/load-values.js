@@ -70,7 +70,9 @@ function combinations(stock, limit) {
   return best;
 }
 
-function plateLoads(spec, top, add) {
+const plateLabel = (weight, count) => count === 1 ? String(weight) : count + '×' + weight;
+
+function plateLoads(spec, top, add, workTicks) {
   const hasBar = spec.type === 'bar';
   const base = hasBar ? hundredths(spec.bar) : 0;
   const sides = spec.sides ?? (hasBar ? 2 : 1);
@@ -98,18 +100,49 @@ function plateLoads(spec, top, add) {
   const limit = Math.min(Math.floor(perSide / scale), capacity);
   const best = combinations(stock, limit);
   const suffix = (sides === 2 ? '/side' : '') + (hasBar ? ' + bar' : '');
-  for (let sum = 1; sum <= limit; sum++) {
-    if (best[sum] > limit) continue;
+
+  function recipe(sum) {
+    // Break minimum-plate ties with a single size when possible. For
+    // example, three 20s are simpler than two 25s and a 10.
+    const n = best[sum];
+    const uniform = stock.find(item => item.size * n === sum && item.count >= n);
+    if (uniform) return [{weight:uniform.weight, size:uniform.size, count:n}];
     let remaining = sum;
     const parts = [];
     for (let i = stock.length - 1; i >= 0 && remaining; i--) {
       const {weight, size, take} = stock[i];
       const count = take[remaining];
       if (!count) continue;
-      parts.push(count === 1 ? String(weight) : count + '×' + weight);
+      parts.push({weight, size, count});
       remaining -= count * size;
     }
-    add(base + sum * scale * sides, parts.join('+') + suffix);
+    return parts;
+  }
+
+  // Walk the actual working load from the inside out. Keep the matching
+  // plate detail even if the same warm-up weight has other decompositions.
+  const steps = new Map();
+  const work = (workTicks - base) / (scale * sides);
+  const knownWork = work > 0 && Number.isInteger(work) && best[work] <= limit;
+  if (knownWork) {
+    let loaded = 0;
+    const parts = [];
+    for (const {weight,size,count} of recipe(work)) {
+      for (let i = 1; i <= count; i++) {
+        loaded += size;
+        if (loaded < work) steps.set(loaded, [...parts,plateLabel(weight,i)].join('+'));
+      }
+      parts.push(plateLabel(weight,count));
+    }
+  }
+  for (let sum = 1; sum <= limit; sum++) {
+    if (best[sum] > limit) continue;
+    const step = steps.get(sum);
+    const detail = step ?? recipe(sum).map(({weight,count})=>plateLabel(weight,count)).join('+');
+    // A single working plate per side cannot be built in stages. Prefer
+    // swapping one smaller plate to stacking several temporary ones.
+    const single = knownWork && best[work] === 1 && sum < work && best[sum] === 1;
+    add(base + sum * scale * sides, detail + suffix, !!step || single);
   }
 }
 
@@ -119,7 +152,7 @@ function plateLoads(spec, top, add) {
  * use spec.unit (kg by default). Stacks can list exact pins or start/increment.
  * A missing inventory offers no choices except a known empty bar.
  */
-export function loadValues(spec, ceilingKg) {
+export function loadValues(spec, ceilingKg, workingKg) {
   if (!spec || !Number.isFinite(ceilingKg) || ceilingKg <= 0) return [];
   const {type, unit = 'kg', max} = spec;
   if (max !== undefined && (!Number.isFinite(max) || max <= 0)) return [];
@@ -127,12 +160,17 @@ export function loadValues(spec, ceilingKg) {
   const top = Math.floor(ceiling * 100 + 1e-8);
   if (!(top > 0)) return [];
   const result = [];
-  function add(ticks, detail = '') {
+  function add(ticks, detail = '', warmupStep = false) {
     const kg = toKg(ticks / 100, unit);
-    if (kg <= ceilingKg && (max === undefined || ticks / 100 <= max)) result.push({kg, detail});
+    if (kg <= ceilingKg && (max === undefined || ticks / 100 <= max))
+      result.push(warmupStep ? {kg,detail,warmupStep} : {kg,detail});
   }
   if (type === 'bar' || type === 'plates') {
-    plateLoads(spec, top, add);
+    // Stored lb entries are rounded to six decimal places in kg. Do not
+    // infer a plate layout for an exact entry outside the saved inventory.
+    const ticks = Math.round(fromKg(workingKg,unit)*100);
+    const exact = ticks <= top && Math.abs(toKg(ticks/100,unit)-workingKg) <= 0.00000051;
+    plateLoads(spec, top, add, exact ? ticks : 0);
   } else if (type === 'rack' || (type === 'stack' && spec.stack !== undefined)) {
     for (const ticks of weights(spec[type], top)) add(ticks);
   } else if (type === 'stack') {

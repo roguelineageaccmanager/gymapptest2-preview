@@ -90,6 +90,10 @@ export function warmupChoices(values, workingKg, fractions, preference={}, exclu
   if (!positive(workingKg)) return [];
   const lighter = warmupOptions(values,workingKg,excludeKg);
   if (!lighter.length) return [];
+  // Prefer convenient loading steps. Manual entry and saved preferences
+  // still have access to every achievable weight.
+  const steps = lighter.filter(item=>item.warmupStep);
+  const candidates = steps.length ? steps : lighter;
   const requests = fractions.filter(n => n > 0 && n < 1).sort((a,b) => a-b).slice(-12);
   const rounds = new Map();
   for (const [i,fraction] of requests.entries()) {
@@ -98,7 +102,7 @@ export function warmupChoices(values, workingKg, fractions, preference={}, exclu
       && lighter.find(item => same(item.kg,preference.w));
     // At the three-quarter target take the lighter option on a tie, e.g.
     // an 80 kg warm-up for 120 kg on a stack with 20 kg steps.
-    const choice = saved || closest(lighter,workingKg*fraction,fraction === 0.75);
+    const choice = saved || closest(candidates,workingKg*fraction,fraction === 0.75);
     rounds.set(choice.kg,choice);
   }
   return [...rounds.values()].sort((a,b)=>a.kg-b.kg);
@@ -135,7 +139,7 @@ export function weightPickerOptions(exercise, settings={}, context={}) {
   const {workingKg,source} = reference(exercise,rule,settings,context);
   const spec = equipmentSpec(rule,settings);
   const limit = ceiling(spec,context,workingKg,unit);
-  const stock = equipmentValues(spec,limit);
+  const stock = equipmentValues(spec,limit,workingKg);
   if (rule.convention === 'added-only') stock.unshift({kg:0,detail:'Bodyweight only'});
   const values = stock.map(item => ({...item,value:display(item.kg,unit)}));
   const warmups = rule.canWarmup && settings.autoWarmup !== false
