@@ -1,0 +1,54 @@
+/* Keep page controls clear of the sensor housing in either landscape orientation. */
+html[data-ios-web] {
+  --ios-side-inset: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+
+html[data-ios-web] #app {
+  padding-inline: max(var(--page-gutter), calc(var(--ios-side-inset) + 8px));
+}
+
+/* Workout bars extend 6px past the content on both sides. */
+html[data-ios-web] #session {
+  --workout-gutter: max(12px, calc(var(--ios-side-inset) + 10px));
+}
+
+html[data-ios-web] #sheetRoot .gym-search .input:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Safari pans the visual viewport as fields receive focus. Reserve only the
+   remaining status-bar inset and size the sheet to the space above the keys. */
+html[data-ios-web] .keyboard-open .sheet-backdrop {
+  padding-block-start: max(6px, calc(var(--safe-t) + 4px - var(--view-top, 0px)));
+}
+
+/* A landscape keyboard can leave less than 200px. Pair Back with Search
+   while keeping the dialog title available to assistive technology. */
+@media (orientation: landscape) and (max-height: 500px) {
+  html[data-ios-web] .keyboard-open .sheet > .sheet-handle { display: none; }
+  html[data-ios-web] .keyboard-open .sheet > .sheet-head { padding: 4px 0; }
+  html[data-ios-web] .keyboard-open .sheet > .sheet-actions { padding-top: 6px; }
+  html[data-ios-web] .keyboard-open .gym-picker-sheet {
+    position: relative;
+    max-height: 100%;
+    padding-block: 8px;
+  }
+  html[data-ios-web] .keyboard-open .gym-picker-sheet .gym-results h3 { margin: 2px 4px; }
+  html[data-ios-web] .keyboard-open .gym-picker-sheet > .sheet-head {
+    position: absolute;
+    top: 11px;
+    z-index: 1;
+    padding: 0;
+  }
+  html[data-ios-web] .keyboard-open .gym-picker-sheet > .sheet-head > div {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  html[data-ios-web] .keyboard-open .gym-picker-sheet .gym-search {
+    align-self: flex-end;
+    width: calc(100% - 52px);
+  }
+}

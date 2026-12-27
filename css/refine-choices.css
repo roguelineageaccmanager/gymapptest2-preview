@@ -8,25 +8,36 @@ html:root body #sheetRoot .sheet:is(.schedule-choices, .schedule-day-sheet, .sch
     background-image: linear-gradient(150deg,color-mix(in srgb,var(--text) 4%,transparent),transparent 46%);
   }
 }
-/* Use the page's star pattern inside the panel. Keep labels on the page
-   below from showing through the list. Keep full-screen photo viewers clear. */
-html[data-star-background] #sheetRoot :is(.choice-sheet,.version-gallery,.schedule-day-sheet,.schedule-batch,.schedule-review-sheet,.workout-options,.preferences-sheet,.rest-sound-sheet) {
+/* Shared by every dialog, including nested and unnamed sheets. The isolated
+   background sits behind the controls. Keep the artwork and camera canvas clean. */
+#sheetRoot .sheet-backdrop > .sheet:where(:not(.exercise-guide-sheet,.exercise-guide-viewer,.guide-detail,.progress-viewer,.progress-editor,.food-camera-sheet)) {
   position: relative;
   isolation: isolate;
+  --sheet-stars: "";
+  --sheet-wallpaper: "";
 }
-html[data-star-background] #sheetRoot :is(.choice-sheet,.version-gallery,.schedule-day-sheet,.schedule-batch,.schedule-review-sheet,.workout-options,.preferences-sheet,.rest-sound-sheet)::before {
-  content: "";
+html[data-wallpaper] #sheetRoot .sheet::after,
+html[data-star-background] #sheetRoot .sheet::before {
   pointer-events: none;
   position: absolute;
   z-index: -1;
-  inset: -211px 0 0;
+  inset: 0;
+}
+html[data-wallpaper] #sheetRoot .sheet::after {
+  content: var(--sheet-wallpaper, none);
+  z-index: -2;
+  background-image: var(--wallpaper);
+}
+html[data-star-background] #sheetRoot .sheet::before {
+  content: var(--sheet-stars, none);
+  top: -211px;
   background-image: var(--star-pattern);
   background-size: 197px 211px;
   background-position: 23px 4px;
   opacity: .58;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-star-background] #sheetRoot .sheet-backdrop:not([inert]) :is(.choice-sheet,.version-gallery,.schedule-day-sheet,.schedule-batch,.schedule-review-sheet,.workout-options,.preferences-sheet,.rest-sound-sheet)::before {
+  html[data-star-background] #sheetRoot .sheet-backdrop.open:not([inert],.closing) > .sheet::before {
     animation: star-fall-a 17s linear -2s infinite, star-twinkle 7s ease-in-out -3s infinite alternate;
     --twinkle-low: .36;
     --twinkle-high: .7;

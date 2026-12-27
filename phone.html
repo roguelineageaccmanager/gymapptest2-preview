@@ -36,18 +36,23 @@
   const secondDemo = params.get('secondDemo');
   params.delete('secondDemo');
   const layout = document.querySelector('a[href="?phones=2"]');
-  // Demo navigation happens inside each phone. Keep the two links in sync
-  // without copying account callbacks or other frame parameters into them.
+  // Reloading the wrapper needs the same demo IDs as switching layouts.
+  // Never copy account callbacks or unrelated frame parameters.
   function followDemo(frame, key) {
     frame.addEventListener('load', () => {
-      let demo;
-      try { demo = new URL(frame.contentWindow.location.href).searchParams.get('demo-account'); }
+      let appLocation;
+      try { appLocation = new URL(frame.contentWindow.location.href); }
       catch { return; }
-      for (const link of [layout, recovery]) {
+      if (appLocation.origin !== location.origin) return;
+      const id = appLocation.searchParams.get('demo-account');
+      const demo = /^[0-9a-f-]{36}$/.test(id || '') ? id : null;
+      for (const link of [layout, recovery, location]) {
         const url = new URL(link.href);
+        if (url.searchParams.get(key) === demo) continue;
         if (demo) url.searchParams.set(key, demo);
         else url.searchParams.delete(key);
-        link.href = url.href;
+        if (link === location) history.replaceState(history.state, '', url);
+        else link.href = url.href;
       }
     });
   }

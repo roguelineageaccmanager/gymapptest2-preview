@@ -22,6 +22,26 @@
       }
     }
     var settings = JSON.parse(localStorage.getItem(prefix + 'gymSettings') || '{}') || {};
+    // Match the launcher or a newly selected demo palette on the first paint.
+    // Once that choice was applied, the demo owns its saved colors again.
+    try {
+      var entry = JSON.parse(localStorage.getItem(devicePrefix + 'previewEntryTheme'));
+      var inDemo = prefix !== devicePrefix;
+      if (entry?.boot && entry.revision && (inDemo
+        ? entry.revision !== JSON.parse(localStorage.getItem(prefix + 'previewAppliedEntryTheme'))
+        : !JSON.parse(localStorage.getItem(prefix + 'gymSyncState'))?.accountId)) {
+        var boot = entry.boot;
+        if (typeof settings.clearBackgrounds === 'boolean') boot.clearBackgrounds = settings.clearBackgrounds;
+        if (inDemo) {
+          ['keepOutlines', 'starBackground', 'navGlass', 'clearBadgeBackgrounds', 'navOpacity', 'calendarOutline'].forEach(function (key) {
+            if (settings[key] !== undefined) boot[key] = settings[key];
+          });
+          if (settings.surfaceAlpha === 0) boot.surfaceAlpha = 0;
+          if (settings.outlineAlpha === 0) boot.outlineAlpha = 0;
+        }
+        settings = boot;
+      }
+    } catch { /* Invalid launcher data must not prevent restoring saved settings. */ }
     var t = settings.theme || {};
     var light = t.base === 'light' || (t.base === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
     var glass = typeof settings.glassSurfaces === 'boolean' ? settings.glassSurfaces : settings.wallpaperGlass !== false;

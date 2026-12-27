@@ -421,3 +421,55 @@ test('Plan suggests the next stocked weight in the display unit using only this 
   await first.click();
   await expect(page.locator('.plan-progress strong')).toHaveText('Try 75 lb');
 });
+
+test('Quick units, plate presets and individual counts survive reload at 320px',async ({page})=>{
+  await page.setViewportSize({width:320,height:710});
+  await demo(page);
+  const weights = page.locator('.gym-weights');
+  const gear = weights.locator('[data-load-equipment]');
+  async function openWeights() {
+    await page.locator('#bottomNav [data-page=plan]').click();
+    await page.locator('[data-plan-pane=training]').click();
+    await page.locator('#plan-pane-training').getByRole('tab',{name:/Weights/}).click();
+  }
+  await openWeights();
+  const plates = weights.locator('[data-gym-plates]');
+  const unit = weights.locator('[data-workout-unit=lb]');
+  await expect(plates.getByRole('button',{name:'Save plates'})).toBeInViewport({ratio:1});
+  await plates.getByRole('button',{name:'Select all'}).click();
+  await expect(plates.locator(':checked')).toHaveCount(9);
+  await plates.getByRole('button',{name:'Clear'}).click();
+  await expect(plates.locator(':checked')).toHaveCount(0);
+  // Plate art must never intercept the middle of a small number's tap target.
+  const five = plates.getByRole('checkbox',{name:'5 kg',exact:true});
+  await five.check();
+  await five.uncheck();
+  await plates.getByRole('checkbox',{name:'20 kg',exact:true}).check();
+  await plates.locator('[name=custom]').fill('2.25');
+  await unit.click();
+  await expect(unit).toHaveAttribute('aria-pressed','true');
+  await weights.locator('[data-key=load-equipment] summary').click();
+  await expect(gear.locator('[name=display]')).toHaveValue('lb');
+  await expect(gear.locator('[name=unit]')).toHaveValue('kg');
+  await gear.locator('[name=bar]').fill('20');
+  await gear.getByRole('button',{name:'Save equipment'}).click();
+  await expect(plates.locator('[data-plate-summary]')).toHaveText('2 selected');
+  await gear.locator('[data-stock-fill]').click();
+  await expect(gear.locator('[name=plates]')).toHaveValue('2.25, 20');
+  await gear.locator('[data-stock-pairs]').click();
+  const plus = gear.getByRole('button',{name:'Add one 20 kg plate'});
+  await plus.click();
+  await plus.click();
+  const minus = gear.getByRole('button',{name:'Remove one 2.25 kg plate'});
+  await minus.click();
+  await minus.click();
+  await expect(minus).toBeDisabled();
+  await expect(gear.locator('[name=counts]')).toHaveValue('0, 4');
+  await gear.getByRole('button',{name:'Save equipment'}).click();
+  await expect(plates.locator('.saved-plates li')).toHaveText(['0 × 2.25 kg','4 × 20 kg']);
+  await page.reload();
+  await openWeights();
+  await expect(unit).toHaveAttribute('aria-pressed','true');
+  await expect(plates.locator('.saved-plates li')).toHaveText(['0 × 2.25 kg','4 × 20 kg']);
+  expect(await weights.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
+});

@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview mobile weights, color restoration and dialogs · 5.5.2 build ec3bce4430d1b18a
+
+- Based on Preview c2681366. Training → Weights puts plate sizes and Save above other equipment. The kg/lb shortcut changes the workout display only. Markings, per-gym stock, exact entry and historical loads retain their existing rules. Count buttons use each size's position in the draft before sorting on save. A bar-only change keeps unsaved kg selections.
+- Dialogs inherit stars and wallpaper by default, including stacked and unnamed dialogs. Only the front dialog animates. Honor the star and motion settings. Keep exercise and equipment detail art, full-screen viewers and camera previews free of effects.
+- The phone wrapper restores each demo on reload. The launcher retains a startup palette separate from demo settings. Older launcher choices acquire this snapshot on their first load. Matching preset highlight fills follow the accent. Independently customized highlights stay separate.
+- Keep outgoing tabs in place through navigation and skip unchanged subtrees without selects. Chrome emulating a Pixel 7 at 3× CPU slowdown measured a median of one layout per switch, previously three. iOS respects side insets and makes room for gym search when the landscape keyboard opens. These are browser checks, without a native APK or physical phone.
+- Validation passed with lint, 191 unit tests, 193 Chrome UI tests, worker hash verification and offline reload. Eight focused WebKit cases passed across 320, 390 and 430 px and landscape. The plate workflow needed a longer timeout in Windows WebKit.
+
 ## Preview colors, effects and exercise selection · 5.5.2 build 51fae9230445dcb4
 
 - Built on Preview 8d9792b2. The 12 launcher and Settings swatches show the palette colors and plain names. Setup uses the same names. Existing IDs and colors are unchanged, and Settings search accepts the previous names.

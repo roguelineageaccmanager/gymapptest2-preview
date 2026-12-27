@@ -273,6 +273,19 @@ function appearancePreview() {
   </div></div>`;
 }
 
+// Presets copy their accent into both highlights. Return those matching
+// defaults to the CSS fallback and keep independently edited colors.
+function setAccent(settings, change) {
+  const previous = sanitizeTheme(settings.theme);
+  settings.theme = sanitizeTheme({ ...previous, ...change });
+  if (previous.color === settings.theme.color) return;
+  const preset = THEME_SETS.find(p => p.appearance.theme.color === previous.color);
+  if (!preset) return;
+  for (const key of ['selectedColor', 'navColor']) {
+    if (settings[key] === preset.appearance[key]) delete settings[key];
+  }
+}
+
 // Only the sample changes while a native color picker is open. The existing
 // change handlers commit settings; closing/canceling a picker restores the sample.
 function previewColor(input) {
@@ -281,8 +294,16 @@ function previewColor(input) {
   const set = (name, value) => preview.style.setProperty(name, value);
   const color = input.value;
   if (input.matches('[data-custom-color]')) {
-    const t = themeColors(sanitizeTheme({ ...currentTheme(), preset: 'custom', color }), currentTheme().shown);
+    const sample = {...state.settings};
+    setAccent(sample, {preset:'custom', color});
+    const t = currentTheme(sample);
     for (const [key, value] of [['--accent', t.accent], ['--accent-soft', t.soft], ['--accent-text', t.text], ['--accent-ink', t.ink]]) set(key, value);
+    const selected = sample.selectedColor || t.accent;
+    const nav = sample.navColor || selected;
+    set('--selected-bg', selected);
+    set('--selected-ink', selectionInk(selected, sample.selectedTextColor));
+    set('--nav-selected-bg', nav);
+    set('--nav-selected-ink', selectionInk(nav, sample.navTextColor));
   }
   const tokens = [
     ['background-color', '--page-bg'], ['surface-color', '--surface'], ['text-color', '--text'],
@@ -1081,7 +1102,7 @@ export function initSettings() {
     if (name) toast(`Username changed to @${name.toLowerCase()}.`);
   });
   const setTheme = (change) => {
-    state.settings.theme = sanitizeTheme({ ...sanitizeTheme(state.settings.theme), ...change });
+    setAccent(state.settings, change);
     saveSettings();
     applyTheme();
     renderSettings();

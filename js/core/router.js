@@ -119,85 +119,53 @@ export function animateAddedRows(rows) {
   }
 }
 
-function slidePanels({ departed, destination, direction, outgoingTop }) {
-  const app = document.getElementById('app');
-  const bounds = app.getBoundingClientRect();
-  const target = destination.getBoundingClientRect();
-  const stageTop = Math.max(0, target.top);
-  const height = innerHeight - stageTop;
-  if (!bounds.width || !target.width || height <= 0) return;
-  const stride = direction * bounds.width;
-  const distance = stride * departed.length;
-  const translation = x => ({ transform: `translate3d(${x}px, 0, 0)` });
-  const stage = document.createElement('div'), strip = document.createElement('div');
-  stage.className = 'tab-slide-stage';
-  stage.inert = true;
-  stage.setAttribute('aria-hidden', 'true');
-  Object.assign(stage.style, {
-    width: bounds.width + 'px', height: height + 'px',
-    left: bounds.left + 'px', top: stageTop + 'px',
-  });
-  stage.append(strip);
-  app.append(stage);
+// Keep the outgoing tab in its original DOM position. Reparenting a large
+// page into a temporary stage made WebView lay it out and restyle it twice.
+function pinPage(element, left, top, width, height) {
+  const inert = element.inert;
+  const ariaHidden = element.getAttribute('aria-hidden');
+  if (!element.contains(document.activeElement)) element.setAttribute('aria-hidden', 'true');
+  element.inert = true;
+  element.style.setProperty('--swipe-left', left + 'px');
+  element.style.setProperty('--swipe-top', top + 'px');
+  element.style.setProperty('--swipe-width', width + 'px');
+  element.style.setProperty('--swipe-height', height + 'px');
+  element.classList.add('swipe-preview');
+  return () => {
+    element.classList.remove('swipe-preview');
+    for (const key of ['left', 'top', 'width', 'height']) element.style.removeProperty('--swipe-' + key);
+    if (ariaHidden === null) element.removeAttribute('aria-hidden');
+    else element.setAttribute('aria-hidden', ariaHidden);
+    element.inert = inert;
+  };
+}
+
+function slidePanels(app, leaving, destination, bounds, distance) {
+  const unpin = pinPage(leaving, bounds.left, bounds.top, bounds.width, innerHeight - bounds.top);
   app.classList.add('sliding-panels');
-  const tiles = departed.map(({ panel, live }, index) => {
-    const tile = document.createElement('div');
-    tile.className = 'tab-slide-tile';
-    Object.assign(tile.style, {
-      left: stride * index + 'px',
-      paddingLeft: Math.max(0, target.left - bounds.left) + 'px',
-      paddingRight: Math.max(0, bounds.right - target.right) + 'px',
-    });
-    const slot = live ? document.createComment('sliding page') : null;
-    if (slot) panel.before(slot);
-    const content = document.createElement('div');
-    const parentPage = destination.parentElement.closest('.page');
-    if (parentPage) {
-      // Keep section typography and card spacing while the outgoing copy slides.
-      content.className = 'page';
-      content.dataset.slidePage = parentPage.id;
-    }
-    tile.append(content);
-    content.append(panel);
-    strip.append(tile);
-    return { content, panel, slot };
-  });
-  const offsets = tiles.map(({ panel }, index) => (
-    (index === 0 ? outgoingTop : target.top) - panel.getBoundingClientRect().top
-  ));
-  tiles.forEach(({ content }, index) => {
-    if (offsets[index]) content.style.transform = `translateY(${offsets[index]}px)`;
-  });
-  // Past several tabs: ease in as well as out, so the tabs in between can be seen.
-  const timing = departed.length > 1 ? { ...panelTiming, easing:'cubic-bezier(.55,0,.25,1)' } : panelTiming;
-  const incoming = playMotion(destination, [translation(distance), translation(0)], timing);
-  const outgoing = playMotion(strip, [translation(0), translation(-distance)], { ...timing, fill: 'forwards' });
-  // Tab copies take a phone a moment to draw: hold the first frame until they are
-  // painted, so the slide does not jump ahead and skip the tabs in between.
-  if (departed.length > 1) {
-    incoming.pause(); outgoing.pause();
-    incoming.play(); outgoing.play();
-  }
-  const scrollY = window.scrollY;
-  const settle = () => { if (stage.isConnected) cancelSlide(); };
-  const onScroll = () => { if (window.scrollY !== scrollY) settle(); };
+  const translation = x => ({ transform: `translate3d(${x}px, 0, 0)` });
+  const incoming = playMotion(destination, [translation(distance), translation(0)]);
+  const outgoing = playMotion(leaving, [translation(0), translation(-distance)], { ...panelTiming, fill: 'forwards' });
+  const onScroll = () => { if (window.scrollY !== 0) settle(); };
   const onWheel = event => { if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) settle(); };
   // A tap or keyboard click may scroll to content in the destination. Settle
   // first so its position is measured in the final, untransformed layout.
-  destination.addEventListener('click', settle, true);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('wheel', onWheel, { passive: true });
-  cancelSlide = () => {
+  function settle() {
+    // A previous animation's cancel event can arrive during the next slide.
+    if (cancelSlide !== settle) return;
     cancelSlide = () => {};
     destination.removeEventListener('click', settle, true);
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('wheel', onWheel);
-    tiles.forEach(({ slot, panel }) => slot?.replaceWith(panel));
-    stage.remove();
+    unpin();
     app.classList.remove('sliding-panels');
     incoming.cancel();
     outgoing.cancel();
-  };
+  }
+  cancelSlide = settle;
+  destination.addEventListener('click', settle, true);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('wheel', onWheel, { passive: true });
   outgoing.addEventListener('finish', settle, { once: true });
   outgoing.addEventListener('cancel', settle, { once: true });
   incoming.addEventListener('cancel', settle, { once: true });
@@ -217,15 +185,22 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
   cancelArrival();
   const changed = name !== current;
   const fromIndex = TABS.indexOf(current), toIndex = TABS.indexOf(name);
-  const distance = toIndex < 0 ? 1 : fromIndex < 0 ? -1 : toIndex - fromIndex;
   const leaving = document.getElementById('page-' + current);
-  const outgoingTop = leaving?.getBoundingClientRect().top;
-  const slide = changed && !fromSwipe && fromIndex >= 0 && toIndex >= 0 && canAnimate(leaving) && leaving.getBoundingClientRect().width > 0;
+  const destination = document.getElementById('page-' + name);
+  const app = document.getElementById('app');
+  // Read geometry before changing visibility. The fixed outgoing page keeps
+  // its viewport offset even when returning to the top of the new tab.
+  const mainTabs = fromIndex >= 0 && toIndex >= 0;
+  const slide = changed && !fromSwipe && mainTabs && canAnimate(leaving);
+  const bounds = slide ? leaving.getBoundingClientRect() : null;
+  const distance = bounds?.width ? Math.sign(toIndex - fromIndex) * app.getBoundingClientRect().width : 0;
+  const scrollToTop = changed && (window.scrollX !== 0 || window.scrollY !== 0);
   // Let the page we leave close its own history layers (e.g. the plan editor).
   if (changed) { pages[current]?.leave?.(); dismissUndo(); }
   // Focus inside the page being hidden would be lost: it moves to the new page's heading.
   const focusWasInPage = changed && !!leaving && leaving.contains(document.activeElement);
   current = name;
+  if (distance) slidePanels(app, leaving, destination, bounds, distance);
   document.querySelectorAll('.page').forEach((p) => {
     const active = p.id === 'page-' + name;
     p.classList.toggle('active', active);
@@ -238,13 +213,8 @@ export function go(name, { fromBack = false, fromSwipe = false } = {}) {
   document.body.dataset.page = name;
   pages[name].render?.();
   if (changed) pages[name].shown?.();
-  if (changed) window.scrollTo(0, 0);
-  if (changed) {
-    const direction = Math.sign(distance);
-    if (slide) {
-      slidePanels({ departed: [{panel:leaving, live:true}], destination: document.getElementById('page-' + name), direction, outgoingTop });
-    } else if (fromIndex < 0 || toIndex < 0) animateViewArrival(document.getElementById('page-' + name));
-  }
+  if (scrollToTop) window.scrollTo(0, 0);
+  if (changed && !mainTabs) animateViewArrival(destination);
   if (focusWasInPage) {
     const h = document.querySelector(`#page-${name} h1`);
     if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
@@ -330,11 +300,9 @@ function setupSwipe() {
   };
   function clearPreview() {
     if(!preview)return;
-    const {element,ariaHidden,inert}=preview;
-    element.classList.remove('swipe-preview','swipe-settling');element.style.removeProperty('transform');element.style.removeProperty('transition-duration');
-    for(const key of ['left','top','width','height'])element.style.removeProperty('--swipe-'+key);
-    if(ariaHidden===null)element.removeAttribute('aria-hidden');else element.setAttribute('aria-hidden',ariaHidden);
-    element.inert=inert;preview=null;
+    const {element,unpin}=preview;
+    element.classList.remove('swipe-settling');element.style.removeProperty('transform');element.style.removeProperty('transition-duration');
+    unpin();preview=null;
   }
   function cleanup() {
     clearTimeout(settleTimer);settleTimer=0;clearPreview();
@@ -350,12 +318,9 @@ function setupSwipe() {
       clearPreview();pages[next]?.render?.();
       const element=document.getElementById('page-'+next),app=document.getElementById('app'),rect=source.getBoundingClientRect();
       const top=parseFloat(getComputedStyle(app).paddingTop)+(window.visualViewport?.offsetTop||0);
-      preview={name:next,element,direction,ariaHidden:element.getAttribute('aria-hidden'),inert:element.inert};
-      element.inert=true;element.setAttribute('aria-hidden','true');
-      element.style.setProperty('--swipe-left',(rect.x-(Number(source.dataset.swipeOffset)||0))+'px');
-      element.style.setProperty('--swipe-top',top+'px');element.style.setProperty('--swipe-width',rect.width+'px');
-      element.style.setProperty('--swipe-height',Math.max(0,(window.visualViewport?.height||innerHeight)-top)+'px');
-      element.classList.add('swipe-preview');
+      const left = rect.x - (Number(source.dataset.swipeOffset) || 0);
+      const height = Math.max(0, (window.visualViewport?.height || innerHeight) - top);
+      preview = { name:next, element, direction, unpin:pinPage(element, left, top, rect.width, height) };
     }
     const offset=Math.max(-width,Math.min(width,dx));source.dataset.swipeOffset=String(offset);
     source.style.transform='translateX('+offset+'px)';preview.element.style.transform='translateX('+(preview.direction*width+offset)+'px)';

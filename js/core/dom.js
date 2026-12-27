@@ -145,11 +145,13 @@ function sameKind(a, b) {
 }
 
 function morphChildren(from, to) {
-  const wanted = new Set([...to.childNodes].map(keyOf).filter(Boolean));
+  if (!from.firstChild && !to.firstChild) return;
+  const children = [...to.childNodes];
+  const wanted = new Set(children.map(keyOf).filter(Boolean));
   const keyed = new Map();
   [...from.childNodes].forEach((n) => { const k = keyOf(n); if (k) keyed.set(k, n); });
   let cursor = from.firstChild;
-  [...to.childNodes].forEach((next) => {
+  children.forEach((next) => {
     // Keyed nodes that are no longer wanted go first, so they never stand
     // between an unkeyed node and its match.
     while (cursor && keyOf(cursor) && !wanted.has(keyOf(cursor))) { const n = cursor.nextSibling; cursor.remove(); cursor = n; }
@@ -191,7 +193,7 @@ function morphChildren(from, to) {
 // one a few elements further on, unless the current one is itself wanted a
 // little later (then something was inserted instead, and nothing matches).
 const LOOKAHEAD = 6;
-const actionOf = (n) => [...n.attributes].map((a) => a.name).filter((a) => a.startsWith('data-')).sort().join(',');
+const actionOf = (n) => n.getAttributeNames().filter((a) => a.startsWith('data-')).sort().join(',');
 const signature = (n) => (n.nodeType === 1 ? n.tagName + '|' + (n.getAttribute('type') || '') + '|' + (n.getAttribute('class') || '') + '|' + actionOf(n) : null);
 // Two unkeyed elements of the same kind are only the same control if they do
 // the same thing (same data-* attributes): Share must never turn into Delete.
@@ -221,8 +223,12 @@ function morphNode(a, b) {
     if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue;
     return;
   }
-  const focused = a === document.activeElement;
+  // Compare unchanged cards and icons in the browser instead of visiting
+  // every descendant in JS. A select's live selectedIndex still needs to
+  // follow the declared option even when its markup has not changed.
+  if (a.isEqualNode(b) && a.tagName !== 'SELECT' && !a.querySelector('select')) return;
   const isField = a.matches('input, textarea, select');
+  const focused = isField && a === document.activeElement;
   const oldValue = a.getAttribute('value'), oldChecked = a.hasAttribute('checked');
   // Headings made focusable as a focus fallback (tabindex="-1") stay focusable.
   const keep = (name) => name === 'tabindex' && /^H[1-6]$/.test(a.tagName) && a.getAttribute('tabindex') === '-1';

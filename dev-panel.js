@@ -516,8 +516,11 @@ function mountPreviewEntry() {
   });
   glass.addEventListener('change', () => choose(previewEntryPalette().id.replace(/-glass$/, '')));
   function choose(id) {
-    write('previewEntryTheme', {id, glass:glass.checked, revision:crypto.randomUUID()});
-    markTheme(previewEntryPalette());
+    const choice = {id, glass:glass.checked, revision:crypto.randomUUID()};
+    const palette = previewEntryPalette(choice);
+    // The blocking boot script runs before the palette module is available.
+    if (!write('previewEntryTheme', {...choice, boot:palette.appearance})) return;
+    markTheme(palette);
     applyTheme();
   }
   $('previewEntryThemes').hidden = false;

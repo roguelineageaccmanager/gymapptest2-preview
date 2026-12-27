@@ -19,8 +19,7 @@ export function paintPaletteSwatches(container) {
   }
 }
 
-export function previewEntryPalette() {
-  const choice = readPreviewEntryTheme();
+export function previewEntryPalette(choice = readPreviewEntryTheme()) {
   const saved = THEME_SETS.find(p => p.id === choice?.id);
   if (saved && typeof choice.glass !== 'boolean') return saved;
   const preset = saved || graphite;
@@ -134,6 +133,7 @@ export function applyTheme(appearance = activeAppearance()) {
   // The phone's status bar matches the page.
   const styles = getComputedStyle(root);
   const bg = styles.getPropertyValue('--page-bg').trim() || styles.getPropertyValue('--bg').trim();
+  root.style.setProperty('--boot-bg', bg || '#0d0e10');
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg || '#0d0e10');
 }
 
@@ -183,10 +183,14 @@ function initVisualEffects() {
 
 /** Follows the phone's dark/light setting while "Match phone" is chosen. */
 export function initTheme() {
-  const choice = previewDemoProfile && readPreviewEntryTheme();
+  const choice = readPreviewEntryTheme();
   const appliedKey = 'previewAppliedEntryTheme';
   const preset = choice && THEME_SETS.find(p => p.id === choice.id);
-  if (preset && choice.revision && choice.revision !== read(appliedKey, null)) {
+  if (!previewDemoProfile && preset && choice.revision && !choice.boot) {
+    // Prime the next launch without marking an old selection as a new one.
+    write('previewEntryTheme', {...choice, boot:previewEntryPalette(choice).appearance});
+  }
+  if (previewDemoProfile && preset && choice.revision && choice.revision !== read(appliedKey, null)) {
     // Older launcher choices stored only a palette ID. Keep its original Glass
     // mode and preserve the demo's own visibility settings when changing colors.
     const glass = typeof choice.glass === 'boolean' ? choice.glass : usesGlassSurfaces(preset.appearance);

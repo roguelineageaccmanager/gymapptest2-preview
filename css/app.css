@@ -114,10 +114,6 @@ p { margin: 0; }
 }
 .sliding-panels .rank-in-view::before,
 .sliding-panels .rank-in-view::after { animation-play-state: paused !important; }
-.tab-slide-stage { position: fixed; z-index: 5; overflow: hidden; pointer-events: none; }
-.tab-slide-stage > div, .tab-slide-tile { position: absolute; inset: 0; }
-.tab-slide-tile { width: 100%; overflow: hidden; background: var(--page-bg, var(--bg)); }
-.tab-slide-tile .page { display: block; }
 @keyframes rise { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
 .top {
@@ -1668,7 +1664,7 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); 
 .muscle-rank-name > b, .rank-ladder b, .rank-guide b { font: 600 14px/1.35 var(--font); }
 
 /* Plain member names; the rank glow sits only immediately left of the emblem. */
-:is(#page-crew, [data-slide-page="page-crew"]) .leaderboard-controls, .tab-slide-stage .leaderboard-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+:is(#page-crew, [data-slide-page="page-crew"]) .leaderboard-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
 .board-picker small { display: none; }
 .board-picker .icon { width: 16px; height: 16px; }
 
@@ -1962,7 +1958,7 @@ html[data-wallpaper] #loadingScreen { background-image: var(--wallpaper); }
 html[data-wallpaper][data-third-stop] {
   --wallpaper: linear-gradient(var(--wallpaper-angle, 145deg), var(--page-bg, var(--bg)), var(--wallpaper-middle), var(--wallpaper-end));
 }
-html body, html[data-glass-surfaces] body, .tab-slide-tile, .page.swipe-preview {
+html body, html[data-glass-surfaces] body, .page.swipe-preview {
   background: transparent;
   box-shadow: none;
 }
@@ -3237,11 +3233,6 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
    phones draw a thick overlay bar here that ignores sizing. */
 :is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .strength-detail .sheet-head h2) { scrollbar-width: none; }
 :is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .strength-detail .sheet-head h2)::-webkit-scrollbar { display: none; }
-/* Tab slides stay smooth: the moving strip gets its own layer, and the pages sliding
-   out skip the expensive glass blur and looping animations while they move. */
-.tab-slide-stage > div { will-change: transform; }
-.tab-slide-tile { contain: layout paint; }
-.tab-slide-stage * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; animation: none !important; }
 /* Friends requests and news use the same small dot as Plan (no red number bubble). */
 .nav-btn .badge, .nav-btn[data-page="crew"].has-news::after { top: 5px; left: calc(50% + 7px); right: auto; width: 7px; min-width: 0; height: 7px; padding: 0;
   border-radius: 50%; background: var(--accent); box-shadow: none; font-size: 0; line-height: 0; color: transparent; }
@@ -5806,15 +5797,58 @@ html:root body #page-plan .training-setting .choice-trigger:not(:focus-visible) 
   background:transparent;
   border:1px solid var(--form-edge);
 }
-#page-plan .training-plates .plate-disc-slot { height:auto; flex:none; }
-#page-plan .training-plates .plate-disc {
-  width:17px; border:1.5px solid currentColor; box-shadow:none; opacity:.72;
-  background:radial-gradient(circle,transparent 11%,currentColor 13% 25%,transparent 27% 48%,currentColor 51% 58%,transparent 61%);
+#page-plan .training-plates .plate-option input { margin:0; z-index:1; }
+#page-plan .training-plates .plate-disc-slot { height:auto; flex:none; pointer-events:none; }
+#page-plan .training-plates .plate-disc { width:20px; border:0; box-shadow:none; background:none; opacity:.85; }
+#page-plan .training-plates .plate-disc .icon { width:100%; height:100%; display:block; }
+#page-plan .gym-weights .training-plates { margin:0 0 10px; }
+#page-plan .gym-weights form[data-gym-plates] {
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:12px 8px;
+}
+#page-plan [data-gym-plates] :is(header,.plate-options) { grid-column:1/-1; }
+#page-plan [data-gym-plates] header { justify-content:space-between; }
+#page-plan [data-gym-plates] h2 { font-size:1.12rem; }
+#page-plan [data-gym-plates] h2 span { color:var(--muted); font-weight:550; }
+#page-plan [data-gym-plates] output { display:block; margin-top:3px; }
+#page-plan .gym-weights .link-btn {
+  display:inline-flex; justify-content:center; align-items:center; gap:5px; min-height:44px;
+  padding:0 4px; color:var(--accent-text); font-size:.84rem; font-weight:650;
+}
+#page-plan [data-gym-plates] .btn { padding-inline:5px; font-size:.88rem; }
+#page-plan [data-gym-plates] input[name=custom] { width:100%; padding-inline:10px; font-size:1rem; }
+#page-plan [data-gym-plates] input[name=custom]::placeholder { font-size:.8rem; }
+#page-plan [data-gym-plates] .plate-option { font-size:1rem; gap:7px; }
+#page-plan [data-gym-plates] .plate-option:has(:checked) .plate-disc { opacity:1; }
+#page-plan .weights-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:4px 2px 8px; }
+#page-plan .weight-units { display:flex; align-items:center; gap:2px; flex:none; }
+#page-plan .weight-units span { margin-right:4px; font-size:.76rem; font-weight:550; color:var(--muted); }
+#page-plan .weight-units button, #page-plan .plate-count button {
+  display:grid; place-items:center; width:46px; height:44px; padding:0; border:0;
+  background:none; color:var(--muted); border-radius:var(--r-md); font-size:.94rem; font-weight:650;
+}
+#page-plan .weight-units button[aria-pressed=true] {
+  background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink));
+}
+#page-plan .equipment-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 8px; }
+#page-plan .equipment-pair .field { display:grid; gap:6px; margin:0; min-width:0; align-content:end; font-size:.82rem; font-weight:600; }
+#page-plan .plate-count { display:grid; grid-template-columns:minmax(0,1fr) 46px minmax(36px,auto) 46px; align-items:center; }
+#page-plan .plate-count button { color:var(--accent-text); }
+#page-plan .plate-count button[aria-disabled=true] { opacity:.45; }
+#page-plan .plate-count b { display:flex; align-items:center; gap:6px; font-size:.92rem; }
+#page-plan .plate-count output { font-size:1rem; font-weight:700; margin:0; text-align:center; color:var(--text); overflow-wrap:anywhere; }
+#page-plan .plate-count .icon, #page-plan .gym-weights .link-btn .icon { width:18px; height:18px; flex:none; }
+@media (prefers-reduced-motion: no-preference) {
+  #page-plan .gym-weights :is(.plate-option,.weight-units button,.plate-count button) {
+    transition:transform .15s var(--ease);
+  }
+  #page-plan .gym-weights :is(.plate-option,.weight-units button,.plate-count button):active { transform:scale(.94); }
+  #page-plan .weight-tools summary .icon:last-child { transition:transform .18s var(--ease); }
 }
 #page-plan .training-plates .plate-option:focus-within:not(:has(:focus-visible)) { outline:none; }
 #page-plan .training-plates form > label .input { min-width:0; min-height:44px; font-weight:450; }
 #page-plan .weights-location {
-  display:flex; align-items:center; gap:6px; margin:0 2px 9px; color:var(--muted);
+  display:flex; align-items:center; gap:6px; margin:0; color:var(--muted);
   font-size:.82rem; font-weight:600; overflow-wrap:anywhere;
 }
 #page-plan .weights-location .icon { width:16px; height:16px; flex:none; }
@@ -5826,7 +5860,7 @@ html:root body #page-plan .training-setting .choice-trigger:not(:focus-visible) 
 #page-plan .weight-tools summary::-webkit-details-marker { display:none; }
 #page-plan .weight-tools summary .icon { width:100%; color:var(--accent-text); }
 #page-plan .weight-tools summary .icon:last-child { color:var(--muted); }
-#page-plan .weight-tools details[open] > summary .icon:last-child { transform:rotate(90deg); }
+#page-plan .weight-tools details[open] > summary .icon:last-child { transform:rotate(45deg); color:var(--accent-text); }
 #page-plan .weight-tools summary b { display:block; font-size:.94rem; font-weight:680; line-height:1.2; }
 #page-plan .weight-tools summary small { display:block; margin-top:3px; font-size:.79rem; line-height:1.3; color:var(--muted); }
 #page-plan .weight-tools form { padding:8px 0 16px; }
