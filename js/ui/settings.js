@@ -65,7 +65,7 @@ const settingsLinks = [
   ['Backup files','[data-backup-file]','Sicherungen'],
   ['Themes and colors','[data-settings-section="appearance"]','Designs und Farben','customize appearance wallpaper background glass themes hintergrund glas'],
   ['Calendar','[data-settings-section="calendar"]','Kalender'],
-  ['Gym weight plates','#plan-pane-training [data-gym-plates] :is(input,button)','Gewichtsscheiben','equipment gewichte platten'],
+  ['Weights','#plan-pane-training .gym-weights summary','Gewichte','gym weight plates dumbbells rack machine stack add-ons equipment gewichte platten kurzhanteln'],
   ['Gym membership','[data-pref="gym"]','Studio und Mitgliedschaft','graz gym membership fitnessstudio'],
   ['Language','[data-settings-section="language"]','Sprache','english deutsch german englisch'],
   ['Personal setup','[data-pref="setup"]','Persönliche Einrichtung','onboarding resume fortsetzen'],
@@ -764,7 +764,7 @@ export function initSettings() {
       if(owner!==account.user?.id || currentPage()!=='settings')return;
       go('plan');
       $('plan-tab-training')?.click();
-      const tab = selector.includes('[data-gym-plates]') ? '1' : '0';
+      const tab = selector.includes('.gym-weights') ? '1' : '0';
       $('plan-pane-training')?.querySelector('[data-seg-tab="'+tab+'"]')?.click();
     }
     if(selector==='[data-rest-timers]')openSettingsSection('training');

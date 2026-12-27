@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Weights and programmed warm-ups · Preview 5.5.2 build be4036c75c8aee83
+
+- **Plan → Training → Weights** groups plates, the per-gym dumbbell rack, machine loading and unit settings. The dumbbell picker accepts common sizes, ranges and custom decimals. Save one dumbbell’s weight. The rack, counted plates and machine settings remain independent and use the existing gym preference store.
+- Optional stack add-ons belong to one exercise or setup at the current gym. Only offer the original pins or a pin plus one configured machine add-on. Prefer bare pins for equal totals. Show the breakdown and enforce the maximum total including the add-on. See [exercise weight rules](EXERCISE_WEIGHT_RULES.md).
+- Programmed warm-ups now use the same available weights as the wheel when automatic suggestions are enabled. Calculate each side separately, reserve lighter steps, and protect recorded, annotated and manually changed sets. With 20 kg pairs the linear leg press uses 80 → 120 → 160 kg, or 40 → 80 → 120 kg when the work weight drops. A rounded lb total still resolves to its exact working plate layout. Existing workout history, sign-in and social remain unchanged.
+- Passed lint, generated load data, load and rank audits, service-worker verification, 174 unit tests, 142 Chrome UI tests and 33 update and recovery tests. The production-only update case was skipped. Checked 320, 390 and 430 px and verified offline reload with counted plates, custom dumbbells and a 1 kg stack add-on. Independent arithmetic checks covered 225,480 plate totals and 253,861 stack choices. Used demo sessions in Chrome. Physical devices and live account sync were outside these checks.
+
 ## Plate loading in Preview 5.5.2 · build e3d35d0ec7a1f26d
 
 - Start with the working set's plate layout when suggesting automatic warm-ups on bars and plate-loaded machines. Choose the fewest plates and favor one size when tied. Select a stage that lets the lifter keep the existing plates and add the rest. On a mixed rack, a 120 kg linear leg press uses two 20s per side for 80 kg, followed by one additional 20 per side. At 160 kg the suggestion becomes three 20s per side for 120 kg.

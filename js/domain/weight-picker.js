@@ -108,15 +108,46 @@ export function warmupChoices(values, workingKg, fractions, preference={}, exclu
   return [...rounds.values()].sort((a,b)=>a.kg-b.kg);
 }
 
+// A programmed count is different from a list of independent percentages.
+// Choose the last load first and reserve enough lighter steps for earlier
+// rounds. A finished or manually entered round bounds its neighbors.
+export function programmedWarmups({values,workingKg,rule}, slots) {
+  const rounds = Array(slots.length).fill(null);
+  if (!positive(workingKg)) return rounds;
+  const lighter = warmupOptions(values,workingKg);
+  const steps = lighter.filter(v=>v.warmupStep);
+  const candidates = steps.length ? steps : lighter;
+  const final = warmupFraction(rule);
+  let start = 0, lower = 0;
+  for (let end=0;end<=slots.length;end++) {
+    if (end < slots.length && !positive(slots[end])) continue;
+    const upper = Number(slots[end] || workingKg);
+    let options = candidates.filter(v=>v.kg > lower+precision && v.kg < upper-precision);
+    const count = Math.min(end-start,options.length);
+    for (let i=count-1;i>=0;i--) {
+      const fraction = final * (start+i+2) / (slots.length+1);
+      const pick = closest(options.slice(i),workingKg*fraction,same(fraction,0.75));
+      rounds[start+i] = pick;
+      options = options.slice(0,options.indexOf(pick));
+    }
+    start = end+1;
+    lower = upper;
+  }
+  return rounds;
+}
+
 function ceiling(spec, context, workingKg, unit) {
   const high = Math.max(workingKg || 0, present(context.currentKg) ? Number(context.currentKg) : 0);
   // This is a search window only. Exact entry is independent of it.
-  if (positive(context.ceilingKg)) return Math.max(high,Number(context.ceilingKg));
+  // A stored lb total can round just below its native plate combination.
+  if (positive(context.ceilingKg)) return Math.max(high,Number(context.ceilingKg),(workingKg || 0)+precision);
+  const extra = spec.type === 'stack' && Array.isArray(spec.addons)
+    ? Math.max(0,...spec.addons.filter(Number.isFinite)) : 0;
   const explicit = spec.stack || spec.rack;
-  if (explicit?.length) return Math.max(high,toKg(Math.max(...explicit),spec.unit));
+  if (explicit?.length) return Math.max(high,toKg(+(Math.max(...explicit)+extra).toFixed(2),spec.unit));
   if (spec.type === 'stack' && positive(spec.max)) return Math.max(high,toKg(spec.max,spec.unit));
   if (spec.type === 'stack' && positive(spec.start) && positive(spec.increment))
-    return Math.max(toKg(spec.start+spec.increment*39,spec.unit),high+toKg(spec.increment*10,spec.unit));
+    return Math.max(toKg(+(spec.start+spec.increment*39+extra).toFixed(2),spec.unit),high+toKg(spec.increment*10,spec.unit));
   const base = spec.type === 'bar' ? toKg(spec.bar,spec.barUnit || spec.unit) || 0 : 0;
   if (spec.counts && spec.plates?.length) {
     const total = spec.plates.reduce((sum,size) =>
@@ -130,7 +161,7 @@ function ceiling(spec, context, workingKg, unit) {
 export function weightPickerOptions(exercise, settings={}, context={}) {
   const rule = exerciseLoad(exercise,{historical:!!context.historical});
   const unit = settings.weightUnit === 'lb' ? 'lb' : 'kg';
-  const label = rule.label.replace('kg',unit);
+  let label = rule.label.replace('kg',unit);
   const currentKg = present(context.currentKg) ? Number(context.currentKg) : null;
   const empty = {rule,unit,label,values:[],warmups:[],currentKg,selectedIndex:-1,
     exactAllowed:rule.canEnterWeight,workingKg:null,source:null};
@@ -138,6 +169,7 @@ export function weightPickerOptions(exercise, settings={}, context={}) {
   if (!rule.complete || rule.legacyTotalLoad) return {...empty,reason:context.historical ? 'historical' : 'select-setup'};
   const {workingKg,source} = reference(exercise,rule,settings,context);
   const spec = equipmentSpec(rule,settings);
+  if (spec.addons?.length) label = unit+' including add-on'+(rule.unilateral ? ' / side' : '');
   const limit = ceiling(spec,context,workingKg,unit);
   const stock = equipmentValues(spec,limit,workingKg);
   if (rule.convention === 'added-only') stock.unshift({kg:0,detail:'Bodyweight only'});
@@ -146,7 +178,7 @@ export function weightPickerOptions(exercise, settings={}, context={}) {
     ? warmupChoices(values,workingKg,context.fractions ?? [warmupFraction(rule)],context.preference,context.excludeKg)
     : [];
   const selectedIndex = currentKg == null ? -1 : values.findIndex(v=>same(v.kg,currentKg));
-  return {...empty,values,warmups,selectedIndex,stockUnit:spec.unit,ceilingKg:limit,
+  return {...empty,label,values,warmups,selectedIndex,stockUnit:spec.unit,ceilingKg:limit,
     workingKg:workingKg ?? null,source:source ?? null,
     reason:values.length ? null : 'exact-only'};
 }

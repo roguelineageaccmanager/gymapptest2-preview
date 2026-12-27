@@ -3,7 +3,7 @@ import { plannedOn } from '../domain/workout-launch.js';
 import { warmupProfile } from '../domain/auto-warmup.js';
 import { exerciseLoad } from '../domain/exercise-loads.js';
 import { equipmentSpec, gymPlateInventory } from '../domain/load-equipment.js';
-import { weightPickerOptions, entryKilograms, loadHistoryRows, warmupOptions } from '../domain/weight-picker.js';
+import { weightPickerOptions, entryKilograms, loadHistoryRows, warmupOptions, programmedWarmups } from '../domain/weight-picker.js';
 import { fromKg } from '../domain/load-values.js';
 import { baseLift, recordedSetup, setupKey, timerElapsed } from '../domain/set-setup.js';
 import { chooseOption } from "./choice.js";
@@ -410,19 +410,33 @@ function warmupPreferenceKey(exercise,side) {
   if (state.settings.locationId) key.push(state.settings.locationId);
   return 'gymWarmup:'+JSON.stringify(key);
 }
-function warmupSuggestion(exercise,profile,index,draftRows = []) {
-  const side = exercise.unilateral ? (index%2 ? 'R' : 'L') : '';
-  const saved = read(warmupPreferenceKey(exercise,side),{});
-  // Keep the preferred reps. An older weight without a matching working
-  // load must not pin later workouts to a stale absolute suggestion.
-  const preference = saved.from ? saved : undefined;
-  const {workingKg, warmups, stockUnit} = weightPickerOptions(exercise,state.settings,{
-    workingRows:draftRows, logs:s.test ? null : state.logs, date:s.date, side, preference,
-  });
-  const pick = warmups[0];
-  const load = pick?.detail && (stockUnit !== displayUnit() ? pick.detail+' '+stockUnit : pick.detail);
-  return {w:pick ? +pick.kg.toFixed(6) : '',r:saved.r ?? profile.reps,auto:true,
-    ...(load ? {load} : {}),...(workingKg ? {from:workingKg} : {})};
+const fixedWarmup = row => row && (row.done || row.note || row.manualWeight ||
+  (!row.auto && (row.w !== '' || row.r !== '')));
+
+function warmupSuggestions(exercise,profile,count,workingRows,source=[]) {
+  const sides = exercise.unilateral ? ['L','R'] : [''];
+  const rounds = count/sides.length;
+  const result = [...source];
+  for (const [offset,side] of sides.entries()) {
+    const indices = Array.from({length:rounds},(_,i)=>i*sides.length+offset);
+    if (indices.every(i=>fixedWarmup(source[i]))) continue;
+    // A single saved load must never pin multiple rounds to the same weight.
+    const saved = rounds === 1 ? read(warmupPreferenceKey(exercise,side),{}) : {};
+    const plan = weightPickerOptions(exercise,state.settings,{
+      workingRows, logs:s.test ? null : state.logs, date:s.date, side,
+      preference:saved.from ? saved : undefined,
+    });
+    const picks = rounds === 1 ? plan.warmups : programmedWarmups(plan,
+      indices.map(i=>fixedWarmup(source[i]) ? source[i].w : null));
+    for (const [index,i] of indices.entries()) {
+      if (fixedWarmup(source[i])) continue;
+      const pick = picks[index];
+      const load = pick?.detail && (plan.stockUnit !== displayUnit() ? pick.detail+' '+plan.stockUnit : pick.detail);
+      result[i] = {w:pick ? +pick.kg.toFixed(6) : '',r:source[i]?.r ?? saved.r ?? profile.reps,auto:true,
+        ...(load ? {load} : {}),...(plan.workingKg ? {from:plan.workingKg} : {})};
+    }
+  }
+  return result;
 }
 let plateQuestionOpen = false;
 async function askAboutPlates() {
@@ -436,6 +450,8 @@ async function askAboutPlates() {
         const exercise = current.exercises[Number(card.dataset.index)];
         if (!['plate-loaded machine','barbell','smith machine','e-z curl bar'].includes(warmupProfile(exercise)?.equipment)) return false;
         const spec = equipmentSpec(exerciseLoad(exercise),state.settings);
+        // A plate list alone cannot fill programmed sets on an unknown bar.
+        if (exercise.warmupSets && spec.type === 'bar' && spec.bar == null) return false;
         return (spec.type === 'plates' || spec.type === 'bar') && !spec.plates;
       })) return;
   plateQuestionOpen = true;
@@ -467,34 +483,26 @@ async function askAboutPlates() {
 }
 function warmupRows(e, resume) {
   const logged=s.existing?.exercises.find(x=>x.name===e.name)?.warmups;
-  const source=[...(resume?.warmups?.[e.name] || logged || [])];
+  let source=resume?.warmups?.[e.name] || logged || [];
   const skipped = s.skippedWarmups?.includes(e.name);
   let count=Math.max(s.existing || skipped ? 0 : e.warmupSets || 0,source.length);
   const profile = warmupProfile(e);
   const enabled = profile && !s.preview && !s.retro && !s.existing && state.settings.autoWarmup !== false;
-  // Recheck earlier automatic choices against today's stock on resume.
-  // Preserve every completed, edited or annotated row and all history.
-  if (enabled && source.length && source.every(row=>row.auto && row.from && !row.manualWeight && !row.done && !row.note)) {
-    for (let i=0;i<source.length;i++) {
-      const next = warmupSuggestion(e,profile,i,resume?.ex?.[e.name]);
-      if (next.w === '') return {view:'',offer:true,needsPlates:true};
-      source[i] = {...next,r:source[i].r};
-    }
-  }
   const first = s.exercises.find(item => warmupProfile(item)?.compound) || s.exercises.find(item => warmupProfile(item));
   const hasPreference = enabled && (e.unilateral ? ['L','R'] : ['']).some(side=>
     Object.keys(read(warmupPreferenceKey(e,side),{})).length>0);
   const suggested = enabled && !count && !skipped && !resume?.ex?.[e.name]?.some(row=>row.done)
     && (state.settings.warmupEveryLift || first === e || hasPreference);
-  if (suggested) {
-    count = e.unilateral ? 2 : 1;
-    for (let i=0;i<count;i++) source[i]=warmupSuggestion(e,profile,i,resume?.ex?.[e.name]);
-    // An empty suggestion must not lock the first working set. The optional
-    // warm-up action still permits a manually entered round.
-    if (source.some(row => row.w === '')) return {view:'',offer:true,needsPlates:true};
-  }
+  if (suggested) count = e.unilateral ? 2 : 1;
   if (e.unilateral && count % 2) count++;
   if (!count) return { view:'', offer:enabled };
+  // A programmed count opts this lift into suggestions, even when the
+  // default is first lift only. Preserve manually requested blank rows.
+  if (enabled && !skipped && (suggested || e.warmupSets || source.some(row=>row.auto))) {
+    const optional = suggested || (!e.warmupSets && source.every(row=>row.from && !fixedWarmup(row)));
+    source = warmupSuggestions(e,profile,count,resume?.ex?.[e.name],source);
+    if (optional && source.some(row=>row.w === '')) return {view:'',offer:true,needsPlates:true};
+  }
   const canSkip = !s.preview && !s.retro && !skipped;
   return { offer:false, view:html`<section class="session-warmups" aria-label="Warm-up">
     <div class="warmup-head"><h4>Warm-up</h4>
@@ -940,15 +948,17 @@ function refreshWarmup(card, exercise, final) {
     return;
   }
   const rows = [...table.tBodies[0].rows];
-  const pending = rows.filter(row=>row.dataset.auto && !row.dataset.manualWeight &&
-    !row.dataset.note && !row.querySelector('.d').checked);
+  const source = collectSets(card,true);
+  const pending = rows.filter((row,i)=>row.dataset.auto && !fixedWarmup(source[i]));
+  if (!pending.length) return;
+  const plans = warmupSuggestions(exercise,profile,rows.length,working,source);
   for (const row of pending) {
-    const plan = warmupSuggestion(exercise,profile,row.sectionRowIndex,working);
+    const plan = plans[row.sectionRowIndex];
     if (plan.w === '') {
       // Avoid dropping the row mid-keystroke. Once committed, an impossible
       // suggestion must neither block work nor leave the old load on screen.
       if (!final) continue;
-      if (pending.length === rows.length && rows.every(item=>item.dataset.from)) {
+      if (!exercise.warmupSets && pending.length === rows.length && rows.every(item=>item.dataset.from)) {
         table.closest('.session-warmups').remove();
         card.querySelector('.working-caption')?.remove();
         menu.dataset.needsPlates = menu.dataset.warmupAvailable = '1';
@@ -1982,7 +1992,7 @@ export function initSession() {
     const draft=saveDraft(), profile=warmupProfile(exercise);
     if (!profile || !draft) return;
     s.skippedWarmups=s.skippedWarmups.filter(name=>name!==exercise.name);
-    draft.warmups[exercise.name]=Array.from({length:exercise.unilateral ? 2 : 1},(_,i)=>warmupSuggestion(exercise,profile,i,draft.ex[exercise.name]));
+    draft.warmups[exercise.name]=warmupSuggestions(exercise,profile,exercise.unilateral ? 2 : 1,draft.ex[exercise.name]);
     renderSession(draft);saveDraft();
     void askAboutPlates();
   }
@@ -2334,7 +2344,8 @@ export function initSession() {
         const hint=row.querySelector('.wu-load');
         if (hint) hint.hidden=true;
       }
-      write(key,pref);
+      if (row.parentElement.rows.length === (ex.unilateral ? 2 : 1)) write(key,pref);
+      else if (field==='w' && row.dataset.manualWeight) refreshWarmup(card,ex,true);
       saveDraft(card);
     }
     if (e.target.matches('.work-sets .w')) {

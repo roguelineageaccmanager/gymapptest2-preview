@@ -146,6 +146,34 @@ function plateLoads(spec, top, add, workTicks) {
   }
 }
 
+function stackLoads(spec, top, add) {
+  const pins = weights(spec.stack,top);
+  if (spec.stack === undefined) {
+    const start = hundredths(spec.start), step = hundredths(spec.increment);
+    if (!(start > 0 && step > 0)) return;
+    for (let i = 0; i < MAX_STACK_VALUES && start + i * step <= top; i++) pins.push(start + i * step);
+  }
+  const addons = weights(spec.addons,top).slice(0,32);
+  if (!addons.length) {
+    for (const pin of pins) add(pin);
+    return;
+  }
+  // Only extend original pins. A bare pin wins ties, followed by the
+  // smallest single add-on. All arithmetic uses native hundredths.
+  const totals = new Map();
+  for (const extra of [0,...addons]) {
+    for (const pin of pins) {
+      const total = pin + extra;
+      if (total > top || totals.size >= MAX_STACK_VALUES) break;
+      if (!totals.has(total)) totals.set(total,extra);
+    }
+  }
+  for (const total of [...totals.keys()].sort((a,b)=>a-b)) {
+    const extra = totals.get(total);
+    add(total,extra ? (total-extra)/100 + ' + ' + extra/100 : '');
+  }
+}
+
 /**
  * Ascending distinct positive values available at or below ceilingKg.
  * All other inputs, including max and plate sizes in the loading detail,
@@ -171,12 +199,10 @@ export function loadValues(spec, ceilingKg, workingKg) {
     const ticks = Math.round(fromKg(workingKg,unit)*100);
     const exact = ticks <= top && Math.abs(toKg(ticks/100,unit)-workingKg) <= 0.00000051;
     plateLoads(spec, top, add, exact ? ticks : 0);
-  } else if (type === 'rack' || (type === 'stack' && spec.stack !== undefined)) {
-    for (const ticks of weights(spec[type], top)) add(ticks);
+  } else if (type === 'rack') {
+    for (const ticks of weights(spec.rack, top)) add(ticks);
   } else if (type === 'stack') {
-    const start = hundredths(spec.start), step = hundredths(spec.increment);
-    if (!(start > 0 && step > 0)) return [];
-    for (let i = 0; i < MAX_STACK_VALUES && start + i * step <= top; i++) add(start + i * step);
+    stackLoads(spec,top,add);
   }
   return result;
 }

@@ -28,6 +28,12 @@ function cleanStock(data) {
   return clean;
 }
 
+function addStackOptions(profile, data) {
+  if (!profile.stack?.length && !profile.increment) return;
+  const addons = list(data.addons,32);
+  if (addons.length) profile.addons = addons;
+}
+
 function cleanOverride(data) {
   if (!record(data)) return {};
   const out = cleanStock(data);
@@ -39,6 +45,7 @@ function cleanOverride(data) {
     out.start = data.start;
     out.increment = data.increment;
   }
+  addStackOptions(out,data);
   return out;
 }
 
@@ -58,6 +65,7 @@ export function cleanMachineLoads(input) {
       const weights = list(stack,150).filter(w => w <= 1000);
       if (weights.length) next = {stack:weights};
       else if (positive(start) && start <= 1000 && positive(increment) && increment <= 1000) next = {start,increment};
+      if (next) addStackOptions(next,data);
     } else if (['dumbbell','kettlebell'].includes(kind)) {
       const weights = list(rack);
       if (weights.length) next = {rack:weights};
@@ -128,7 +136,8 @@ export function equipmentSpec(rule, settings = {}) {
   if (kind === 'bodyweight' && !profile.rack && !profile.plates)
     return {type:'rack',unit:native};
   if (stackKinds.has(kind) || kind === 'manual' && (profile.stack || profile.increment)) {
-    return {type:'stack',unit,stack:profile.stack,start:profile.start,increment:profile.increment,max:profile.max};
+    return {type:'stack',unit,stack:profile.stack,start:profile.start,increment:profile.increment,
+      max:profile.max,addons:profile.addons};
   }
   if (kind === 'dumbbell' || kind === 'kettlebell' || kind === 'manual' || profile.rack) {
     const stock = kind === 'dumbbell' ? site.dumbbellRack : kind === 'kettlebell' ? site.kettlebellRack : undefined;

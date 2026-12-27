@@ -24,12 +24,12 @@ for (const [theme,width] of [['Graphite',320],['Midnight',390],['Ultra White',43
     await page.locator('[data-search-settings]').fill('picker');
     await page.locator('[data-settings-jump]').first().click();
     const panel = page.locator('#plan-pane-training');
+    await panel.getByRole('tab',{name:/Weights/}).click();
     await panel.getByText('Weight units and equipment',{exact:true}).click();
     const gear = panel.locator('[data-load-equipment]');
     await gear.locator('[name=display]').selectOption('lb');
     await gear.locator('[name=unit]').selectOption('lb');
     await gear.locator('[name=bar]').fill('45');
-    await gear.locator('[name=dumbbellRack]').fill('10, 15, 20, 25, 30');
     await gear.locator('[name=plates]').fill('5, 10, 25');
     await gear.locator('[name=counts]').fill('2, 4, 2');
     await gear.getByRole('button',{name:'Save equipment'}).click();
@@ -37,6 +37,12 @@ for (const [theme,width] of [['Graphite',320],['Midnight',390],['Ultra White',43
     await gear.scrollIntoViewIfNeeded();
     expect(await panel.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
     await page.screenshot({path:testInfo.outputPath('equipment.png'),scale:'css'});
+    await panel.getByText('Dumbbells',{exact:true}).click();
+    const rack = panel.locator('[data-dumbbell-rack]');
+    for (const size of [10,15,20,25,30]) await rack.getByRole('checkbox',{name:size+' lb',exact:true}).check();
+    await expect(rack.locator('[data-rack-summary]')).toHaveText('5 selected');
+    await rack.getByRole('button',{name:'Save dumbbells'}).click();
+    await panel.getByRole('tab',{name:'Defaults'}).click();
     await panel.locator('[data-plan-weight-picker]').check();
     await page.reload();
     await expect(page.locator('#bottomNav')).toBeVisible();
@@ -87,7 +93,8 @@ test('gym plates show the counted equipment and restore the kg selector when cle
   await page.locator('[data-plan-pane=training]').click();
   const panel = page.locator('#plan-pane-training');
   const gear = panel.locator('[data-load-equipment]');
-  const tab = panel.getByRole('tab',{name:/Gym weight plates/});
+  const tab = panel.getByRole('tab',{name:/Weights/});
+  await tab.click();
   const hint = tab.locator('.seg-hint');
   await expect(hint).toBeVisible();
   await panel.getByText('Weight units and equipment',{exact:true}).click();
@@ -251,6 +258,7 @@ test('a saved wide row pin list only applies to that grip at this gym',async ({p
   await page.locator('[data-search-settings]').fill('picker');
   await page.locator('[data-settings-jump]').first().click();
   const panel = page.locator('#plan-pane-training');
+  await panel.getByRole('tab',{name:/Weights/}).click();
   await panel.getByText('Stack and bar loading',{exact:true}).click();
   const machine = panel.locator('[data-machine-load]');
   await machine.locator('select[name=exercise]').selectOption('machine low row');
@@ -276,6 +284,60 @@ test('a saved wide row pin list only applies to that grip at this gym',async ({p
     return [...saved,plan('wide').values].map(rows=>rows.map(v=>v.value));
   });
   expect(result).toEqual([[10,20,40,60],[7,14,21,28],[21],[]]);
+});
+
+test('Weights keeps a custom dumbbell rack separate from optional machine add-ons after reload',async ({page},testInfo)=>{
+  await page.setViewportSize({width:320,height:780});
+  await page.getByRole('button',{name:'Volt',exact:true}).click();
+  await page.locator('[data-entry-glass]').check();
+  await demo(page);
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.locator('[data-search-settings]').fill('dumbbells');
+  await page.locator('[data-settings-jump]').first().click();
+  const weights = page.getByRole('tabpanel',{name:'Weights',exact:true});
+  await expect(weights).toBeVisible();
+  await weights.getByText('Dumbbells',{exact:true}).click();
+  const rack = weights.locator('[data-dumbbell-rack]');
+  await rack.locator('[data-rack-add=light]').click();
+  await expect(rack.locator('[data-rack-summary]')).toHaveText('10 selected');
+  await rack.locator('[data-rack-add=clear]').click();
+  for (const n of [1,6,12]) await rack.getByRole('checkbox',{name:n+' kg',exact:true}).check();
+  await rack.locator('[name=customRack]').fill('3.5, 6, 8.25');
+  await expect(rack.locator('[data-rack-summary]')).toHaveText('5 selected');
+  expect(await weights.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
+  await page.screenshot({path:testInfo.outputPath('dumbbells.png'),scale:'css',animations:'disabled'});
+  await rack.getByRole('button',{name:'Save dumbbells'}).click();
+  await weights.getByText('Stack and bar loading',{exact:true}).click();
+  const pins = weights.locator('[data-machine-load]');
+  await pins.locator('[name=exercise]').selectOption('cable lateral raise');
+  await pins.locator('[name=stack]').fill('5, 10, 15, 20, 21');
+  await pins.locator('[name=addons]').fill('1');
+  await expect(pins.locator('[data-stack-preview]')).toHaveText('5 + 1 = 6 kg');
+  await pins.getByRole('button',{name:'Save loading'}).click();
+  expect(await weights.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
+  await page.screenshot({path:testInfo.outputPath('stack.png'),scale:'css',animations:'disabled'});
+  await page.reload();
+  await expect(page.locator('#bottomNav')).toBeVisible();
+  expect(await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    const {weightPickerOptions} = await import('/js/domain/weight-picker.js');
+    const rack = weightPickerOptions({name:'Dumbbell Lateral Raise'},state.settings);
+    state.workouts.Push=[{name:'Cable Lateral Raise',attachment:'handle',unilateral:true,sets:2,target:'8',rest:60}];
+    Object.assign(state.settings,{weightPicker:true,autoWarmup:true});
+    state.logs={};
+    (await import('/js/ui/session.js')).openSession('Push',undefined,{autoStart:true,fresh:true});
+    return rack.values.map(item=>item.value);
+  })).toEqual([1,3.5,6,8.25,12]);
+  const sheet = page.getByRole('dialog',{name:'Pick weight'});
+  for (const button of await page.locator('.work-sets [data-pick-weight]').all()) {
+    await button.click();
+    await expect(sheet.getByRole('option')).toHaveText(['5','6','10','11','15','16','20','21','22']);
+    await sheet.getByRole('option',{name:'22',exact:true}).click();
+    await expect(sheet.locator('[data-weight-detail]')).toContainText('21 + 1');
+    await sheet.getByRole('button',{name:'Apply'}).click();
+  }
+  await expect(page.locator('.warmup-sets .wu-load')).toHaveText(['10 + 1','10 + 1']);
+  await expect(page.locator('.warmup-sets .w').first()).toHaveValue('11');
 });
 
 test('adding lb to a pull-up keeps old kg intact and distinguishes assistance, bands and plank time',async ({page})=>{

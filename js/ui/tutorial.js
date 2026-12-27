@@ -79,7 +79,7 @@ const PLAN_UPDATE = [
   { page: 'plan', before: clickTab('#plan-tab-schedule'), target: ['#plan-pane-schedule [data-day]', '#plan-pane-schedule [data-edit-rotation]'],
     title: 'Change a day', text: 'In a weekly schedule, tap a date to change or swap its workout. Turn on Repeat weekly to change that weekday going forward. In Rotation, use Edit order.' },
   { page: 'plan', before: clickTab('#plan-tab-training'), target: '#plan-tab-training',
-    title: 'Set your training defaults', text: 'Training is where you adjust automatic warm-ups, weight increase suggestions, weight and rep entry, and Deload week. Select Gym weight plates to set available sizes.' },
+    title: 'Set your training defaults', text: 'Training is where you adjust automatic warm-ups, weight increase suggestions, weight and rep entry, and Deload week. Open Weights to set up plates, dumbbells and machine stacks for this gym.' },
 ];
 
 const flag = (key, memory) => ({

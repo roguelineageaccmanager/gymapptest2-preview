@@ -129,7 +129,7 @@ for (const defaults of [true,false]) test('plate chevron clears only on a valid 
   const plates=page.locator('[data-seg=training] [data-seg-tab="1"]');
   const hint=plates.locator('.seg-hint');
   await expect(hint).toBeVisible();
-  await expect(plates).toHaveAccessibleName(/Gym weight plates.*Set up plates/);
+  await expect(plates).toHaveAccessibleName(/Weights.*Set up plates/);
   await expect(plates).toBeInViewport({ratio:1});
   await page.locator('[data-seg=training] [data-seg-tab="0"]').press('ArrowRight');
   await expect(plates).toBeFocused();
@@ -173,7 +173,7 @@ for (const defaults of [true,false]) test('plate chevron clears only on a valid 
   await expect(hint).toHaveCount(0);
   await page.reload();
   await training();
-  await expect(plates).toHaveAccessibleName('Gym weight plates');
+  await expect(plates).toHaveAccessibleName('Weights');
   await expect(hint).toHaveCount(0);
   await plates.click();
   await expect(custom).toHaveValue(defaults?'':'3.75');

@@ -1350,7 +1350,7 @@ test('Training keeps plate inventory in its own tab and preserves saved machine 
   await expect(page.locator('.plan-section-tabs [role=tab]')).toHaveCount(3);
   await expect(panel.locator('[data-machine-load]')).toHaveCount(0);
   await expect(panel.locator('[data-gym-plates]')).toBeHidden();
-  await panel.getByRole('tab',{name:'Gym weight plates'}).click();
+  await panel.getByRole('tab',{name:/Weights/}).click();
   await panel.getByRole('checkbox',{name:'15 kg',exact:true}).check();
   await panel.getByRole('button',{name:'Save plates'}).click();
   const load = () => page.evaluate(async () => {

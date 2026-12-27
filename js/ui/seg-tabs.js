@@ -44,14 +44,13 @@ function wire() {
 }
 
 function tabContent(tab) {
-  const icon = ({Defaults:icons.sliders,'Gym weight plates':icons.plate,Overview:icons.label,Equipment:icons.dumbbell,Variants:icons.copy,Exercises:icons.dumbbell,Basics:icons.label,Workout:icons.dumbbell,Meals:navIcons.diet,Stats:navIcons.stats})[tab.label] || icons.label;
+  const icon = ({Defaults:icons.sliders,Weights:icons.plate,Overview:icons.label,Equipment:icons.dumbbell,Variants:icons.copy,Exercises:icons.dumbbell,Basics:icons.label,Workout:icons.dumbbell,Meals:navIcons.diet,Stats:navIcons.stats})[tab.label] || icons.label;
   return html`${icon}<span>${tab.label}</span>${tab.hint ? html`<span class="seg-hint">${icons.chevron}<span class="sr-only">${tab.hint}</span></span>` : ''}`;
 }
 
-// Refresh one tab without replacing open editors in its siblings.
-export function updateSegTab(box, index, tab) {
+// Refresh a label without replacing open editors in the panel.
+export function updateSegTabLabel(box, index, tab) {
   render(box.querySelector(`:scope > .segmented [data-seg-tab="${index}"]`), tabContent(tab));
-  render(box.querySelector(`:scope > [data-seg-panel="${index}"]`), tab.body);
 }
 
 /** tabs: [{ label, body, hint? }]; key: remembers the chosen tab across re-renders. */
