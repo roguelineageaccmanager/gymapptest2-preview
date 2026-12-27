@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview release · 5.5.2 build d8b02733c71f436f
+
+- Release source is 2ace1a44. Only the access verifier and this note changed after the integration tests. The app and service-worker fingerprint are unchanged.
+- Gym Tracker Preview received the tracked friend_workout_progress migration (file 20261227084841, hosted version 20261227144315). Do not reapply it by filename. All five function bodies match, the access verifier passes, and unauthenticated checks returned no workout details or writes.
+- The verifier now recognizes the existing food diary, live workout plan and progress collaborator migrations. Matched their existing functions and policies before adding their signatures and names. The verifier grants no access. Production is separate.
+
 ## Preview integration · 5.5.2 build d8b02733c71f436f
 
 - Based on Preview 45564068. Integrated profiles and sign-in from 69c31506 and Social from 42f7937f. Friends keeps the profile palette and full demo viewer alongside the completed-sets leaderboard, training roster and opt-in progress.
