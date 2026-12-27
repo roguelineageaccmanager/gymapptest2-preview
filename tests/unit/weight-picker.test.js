@@ -97,6 +97,27 @@ describe('exercise load conventions',()=>{
 });
 
 describe('one set of achievable weights for history, the picker and warm-ups',()=>{
+  it('updates a leg press on a new first working load even if an old warm-up is available',()=>{
+    const config = gym({plates:[5,10,20],overrides:{'leg press':{stack:[40,80,120,160]}}});
+    for (const name of ['Leg Press','Linear Leg Press','Plate-Loaded Leg Press']) {
+      const lift = {name,grip:'feetStandard'};
+      const logs = {'2026-03-04':[session(lift,120)]};
+      const preference = {from:120,w:80};
+      expect(warm(weightPickerOptions(lift,config,{logs,preference}))).toEqual([80]);
+      const workingRows = [row(160),row(120)];
+      const plan = weightPickerOptions(lift,config,{logs,preference,workingRows});
+      expect(plan.workingKg).toBe(160);
+      expect(warm(plan)).toEqual([120]);
+      expect(warm(weightPickerOptions(lift,config,{workingRows:[row(40)],preference})))
+        .toEqual(name === 'Leg Press' ? [] : [30]);
+    }
+    const linear = {name:'Linear Leg Press',grip:'feetStandard'};
+    expect(warm(weightPickerOptions(linear,gym({plates:[10]}),{workingKg:120}))).toEqual([80]);
+    expect(warm(weightPickerOptions(linear,gym({plates:[20],counts:{20:4}}),{workingKg:160}))).toEqual([80]);
+    expect(warm(weightPickerOptions(linear,{}, {workingKg:160}))).toEqual([]);
+    expect(warm(weightPickerOptions(bench,gym({bar:20,plates:[1]}),{workingKg:160}))).toEqual([112]);
+  });
+
   it('does not select a first-use weight or manufacture stock',()=>{
     expect(weightPickerOptions(press,stock)).toMatchObject({workingKg:null,selectedIndex:-1,warmups:[]});
     expect(weightPickerOptions(press,{}, {workingKg:20})).toMatchObject({

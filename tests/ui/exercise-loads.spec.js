@@ -143,6 +143,75 @@ test('the first plate save adds an eligible warm-up to the running workout immed
   await expect(page.locator('.work-sets .d:checked')).toHaveCount(0);
 });
 
+for (const [name,picker] of [['Leg Press',false],['Linear Leg Press',true]]) {
+  test(`${name} updates the pending warm-up when set 1 changes via ${picker ? 'picker' : 'keyboard'}`,async ({page}) => {
+    await page.setViewportSize({width:picker ? 390 : 320,height:780});
+    await demo(page);
+    await page.evaluate(async ({name,picker}) => {
+      const {state} = await import('/js/state.js');
+      const gym = state.settings.locationId || 'other';
+      const setup = {name,grip:'feetStandard'};
+      Object.assign(state.settings,{weightPicker:picker,weightUnit:'kg',autoWarmup:true,gymPlates:[20],
+        loadEquipment:{[gym]:{unit:'kg',overrides:{'leg press':{stack:[40,80,120,160,200]}}}}});
+      state.workouts.Push=[{...setup,sets:2,target:'8',rest:60}];
+      state.logs={'2025-11-18':[{day:'Push',exercises:[{...setup,sets:[
+        {w:'120',r:'8',done:true},{w:'80',r:'10',done:true}
+      ]}]}]};
+      (await import('/js/ui/session.js')).openSession('Push',undefined,{autoStart:true,fresh:true});
+    },{name,picker});
+
+    const warm = page.locator('.warmup-sets tbody tr');
+    const work = page.locator('.work-sets tbody tr');
+    const first = work.first();
+    const weightControl = picker ? '[data-pick-weight]' : '.w';
+    const weight = first.locator(weightControl);
+    const reps = first.locator(picker ? '[data-pick-reps]' : '.r');
+    const changeWeight = async value => {
+      if (!picker) {
+        await weight.selectText();
+        return weight.pressSequentially(value);
+      }
+      await weight.click();
+      const sheet = page.getByRole('dialog',{name:'Pick weight'});
+      await sheet.getByRole('option',{name:value,exact:true}).click();
+      await sheet.getByRole('button',{name:'Apply'}).click();
+    };
+    await expect(first.locator('.w')).toHaveValue('120');
+    await expect(warm.locator('.w')).toHaveValue('80');
+    await expect(weight).toBeEnabled();
+    await changeWeight('160');
+    await expect(warm.locator('.w')).toHaveValue('120');
+    if (picker) {
+      await expect(warm.locator('[data-pick-weight] [data-weight-value]')).toHaveText('120');
+      await expect(warm.locator('.wu-load')).toHaveText('3×20/side');
+    } else await expect(weight).toBeFocused();
+    await expect(warm).toHaveAttribute('aria-current','step');
+    await expect(reps).toBeDisabled();
+    await expect(first.locator('.d')).toBeDisabled();
+    await expect(work.nth(1).locator(weightControl)).toBeDisabled();
+    await expect(first.locator('.w')).toHaveValue('160');
+    await expect(first.locator('.r')).toHaveValue('8');
+    await expect(first.locator('.set-previous')).toHaveText('120 × 8');
+    await expect(work.nth(1).locator('.w')).toHaveValue('80');
+    await expect(work.nth(1).locator('.r')).toHaveValue('10');
+    await expect(work.locator('.d:checked')).toHaveCount(0);
+
+    // Neither a completed round nor an exact manual correction follows later edits.
+    if (picker) {
+      await warm.locator('.d').check();
+      await expect(reps).toBeEnabled();
+    } else await warm.locator('.w').fill('70');
+    await changeWeight('200');
+    await expect(first.locator('.w')).toHaveValue('200');
+    await expect(warm.locator('.w')).toHaveValue(picker ? '120' : '70');
+    await page.locator('#sessionBack').click();
+    await page.locator('#activeBar button').click();
+    await expect(warm.locator('.w')).toHaveValue(picker ? '120' : '70');
+    await expect(warm.locator('.d')).toBeChecked({checked:picker});
+    await expect(first.locator('.w')).toHaveValue('200');
+  });
+}
+
 test('unknown gear starts in exact entry and never assigns a working or warm-up weight', async ({page}) => {
   await demo(page);
   await page.evaluate(async () => {

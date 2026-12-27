@@ -333,7 +333,10 @@ for(const action of ['complete','skip']) test('automatic warm-up gates work unti
   const first=page.locator('.ex-card').first();
   const work=first.locator('.work-sets');
   await expect(first.locator('[data-exercise-note]')).toHaveCount(0);
-  await expect(work.locator('.w').first()).toBeDisabled();
+  await expect(work.locator('.w').first()).toBeEnabled();
+  await expect(work.locator('.w').nth(1)).toBeEnabled();
+  await expect(work.locator('.w').nth(2)).toBeDisabled();
+  await expect(work.locator('.r').first()).toBeDisabled();
   await expect(work.locator('.d').first()).toBeDisabled();
   await expect(work.locator('.set-round-number:not([hidden])')).toHaveText(['1','2','3']);
   if(action==='skip') await first.locator('[data-skip-warmup]').click();
@@ -343,7 +346,7 @@ for(const action of ['complete','skip']) test('automatic warm-up gates work unti
       await warm.nth(i).locator('.w').fill('2');
       await warm.nth(i).locator('.r').fill('5');
       await warm.nth(i).locator('.d').check();
-      if(!i)await expect(work.locator('.w').first()).toBeDisabled();
+      if(!i)await expect(work.locator('.d').first()).toBeDisabled();
     }
   }
   await expect(work.locator('.w').first()).toBeEnabled();
@@ -363,6 +366,37 @@ for(const action of ['complete','skip']) test('automatic warm-up gates work unti
   await page.locator('#restSkip').click();
   await page.locator('.ex-card').nth(1).locator('.ex-count').click();
   await expect(page.locator('#restBar')).toBeHidden();
+});
+
+test('a first working weight can suggest a warm-up without history and releases the gate at the lowest load',async ({page})=>{
+  await enter(page);
+  await page.evaluate(async ()=>{
+    const {state,savePlan,saveSettings}=await import('/js/state.js');
+    state.workouts.Push=[{name:'Linear Leg Press',grip:'feetStandard',sets:2,target:'8',rest:60}];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    Object.assign(state.settings,{weightPicker:false,autoWarmup:true,gymPlates:[20]});
+    saveSettings();savePlan();
+  });
+  await page.locator('[data-start-now=Push]').click();
+  const warm=page.locator('.warmup-sets .w');
+  const work=page.locator('.work-sets .w').first();
+  const done=page.locator('.work-sets .d').first();
+  await expect(warm).toHaveCount(0);
+  await work.fill('160');
+  await expect(warm).toHaveValue('120');
+  await expect(work).toBeFocused();
+  await expect(done).toBeDisabled();
+  await work.fill('40');
+  await work.blur();
+  await expect(warm).toHaveCount(0);
+  await expect(done).toBeEnabled();
+  await work.fill('120');
+  await expect(warm).toHaveValue('80');
+  await page.locator('[data-skip-warmup]').click();
+  await work.fill('160');
+  await work.blur();
+  await expect(warm).toHaveCount(0);
+  await expect(done).toBeEnabled();
 });
 
 test('failed finish retains draft, timer and checked set through reload and allows one retry',async ({page})=>{

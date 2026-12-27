@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Integrated Preview 5.5.2 · build fa83eb0f70fed00e
+
+- Merged Preview `9e105079` with Agent 2 `34f3f213` and Agent 3 `590c8782`. Kept the compact Plan UI and existing demo profiles. The final Pages tree excludes both source archives. They remain on the original branches and in the combined [artwork archive](https://github.com/roguelineageaccmanager/gymapptest2-preview/tree/a7798756bd550aee0b5f4750ac3731f4862dfbce/artwork-lab). All 479 reviewed setup keys for 473 exercises and 1,445 installed WebPs matched the assignments and source hashes. Original artwork stays available for every other setup.
+- The [equipment and weight rules](EXERCISE_WEIGHT_RULES.md) and [setup-aware scoring](RANK_CALIBRATION.md) are integrated. Training, gym preferences and the workout use the same gym inventory. A counted or unit-specific plate list links to its equipment editor. Removing that list restores any saved kg selection. A blank saved kg list requests exact entry and suppresses repeat setup prompts. The first plate selection refreshes eligible warm-ups in the active draft.
+- Change the first working weight while the automatic warm-up is pending. The suggestion, picker label and plate breakdown follow that weight per side. Leg presses target 75%, rounded to an achievable lighter load with ties going down. A change from 120 to 160 kg gives 80 to 120 kg on a stack with 20 kg steps. Preserve completed, skipped, manually adjusted and annotated warm-ups. Manual preferences are tied to the working load, exercise setup, side and gym. Keep reps and set completion gated until the warm-up is finished or skipped.
+- Three-dot buttons animate the icon inside a stationary 44 px target. The workout menu restores focus and scroll after dismissal, reopening, Edit and Back. The pointer and keyboard reorder test from Agent 2 is included.
+- Passed lint, generated load data, load and rank audits, service-worker verification, 161 unit tests, 137 Chrome UI tests and 33 applicable update and recovery tests. One production-only test was skipped. Verified the plate setup and weight picker at 320, 390 and 430 CSS px, including light Glass. Confirmed the selected rack, plate choices and automatic suggestions survive offline reload. Tested keyboard and picker changes along with manual edits, completion, skip and resume. Used synthetic accounts in Chrome. Physical devices and the live backend were outside this check.
+
 ## Compact Plan and star backgrounds · Preview 5.5.2 build 56cdd3c2d6257892
 
 - Each workout has its own surface and an 8 px gap. The dots have no circular fill. Keep the 44 px reorder and menu controls separate from the edit target. Only explicitly customized badges appear next to workout names. Schedule badges are unchanged.

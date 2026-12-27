@@ -4716,7 +4716,7 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
 #session .working-caption h4 { margin: 0; font-size: .81rem; }
 #session .warmup-lock-hint { font-size: .73rem; }
 #session .ex-card:not(.warmup-pending) .warmup-lock-hint { display: none; }
-#session .warmup-pending .work-sets { opacity: .64; }
+#session .warmup-pending .work-sets td:not(:has(:is(.w,[data-pick-weight]):enabled)) { opacity: .64; }
 #session .warmup-pending .work-sets :disabled { cursor: default; }
 #session .ex-actions { gap: 5px; margin-top: 0; border: 0; }
 #session .ex-actions .btn { flex: 0 1 auto; min-width: 44px; min-height: 44px; gap: 4px; padding: 3px 6px; font-size: .75rem; box-shadow: none; }

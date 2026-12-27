@@ -65,14 +65,15 @@ export function loadHistoryRows(exercise, settings, context, rule = exerciseLoad
 }
 
 export function warmupFraction(rule) {
+  if (rule.compound && /(?:^| )leg press$/.test(rule.id)) return 0.75;
   return rule.compound ? (rule.kind === 'cable' ? 0.6 : 0.7) : rule.kind === 'cable' ? 0.5 : 0.6;
 }
 
-function closest(options, target) {
+function closest(options, target, lighterTie) {
   let best;
   for (const item of options) {
     if (!best || Math.abs(target-item.kg) < Math.abs(target-best.kg) - precision ||
-        (same(Math.abs(target-item.kg),Math.abs(target-best.kg)) && item.kg > best.kg)) best = item;
+        (same(Math.abs(target-item.kg),Math.abs(target-best.kg)) && (lighterTie ? item.kg < best.kg : item.kg > best.kg))) best = item;
   }
   return best;
 }
@@ -93,8 +94,11 @@ export function warmupChoices(values, workingKg, fractions, preference={}, exclu
   const rounds = new Map();
   for (const [i,fraction] of requests.entries()) {
     const saved = i === requests.length-1 && Number.isFinite(preference?.w)
+      && (preference.from == null || same(preference.from,workingKg))
       && lighter.find(item => same(item.kg,preference.w));
-    const choice = saved || closest(lighter,workingKg*fraction);
+    // At the three-quarter target take the lighter option on a tie, e.g.
+    // an 80 kg warm-up for 120 kg on a stack with 20 kg steps.
+    const choice = saved || closest(lighter,workingKg*fraction,fraction === 0.75);
     rounds.set(choice.kg,choice);
   }
   return [...rounds.values()].sort((a,b)=>a.kg-b.kg);

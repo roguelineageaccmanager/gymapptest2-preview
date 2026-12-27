@@ -15,7 +15,7 @@ import { equipmentLabel, movementFor, movementVersions, changeMovement } from '.
 // The workout screen: log sets, smart rest timer, autosave, start/finish.
 // Every opened session has its own draft, so editing an old workout never
 // touches the one that is running.
-import { $, html, render, replaceContent, appendContent, on, toast, haptic, dismissUndo, reducedMotion } from '../core/dom.js';
+import { $, html, fragment, render, replaceContent, appendContent, on, toast, haptic, dismissUndo, reducedMotion } from '../core/dom.js';
 import { KEYS, read, write, remove, emit, listen, previewSession } from '../core/store.js';
 import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core/dates.js';
 import { animateAddedRows, playMotion, pushLayer } from '../core/router.js';
@@ -413,8 +413,11 @@ function warmupPreferenceKey(exercise,side) {
 function warmupSuggestion(exercise,profile,index,draftRows = []) {
   const side = exercise.unilateral ? (index%2 ? 'R' : 'L') : '';
   const saved = read(warmupPreferenceKey(exercise,side),{});
+  // Keep the preferred reps. An older weight without a matching working
+  // load must not pin later workouts to a stale absolute suggestion.
+  const preference = saved.from ? saved : undefined;
   const {workingKg, warmups, stockUnit} = weightPickerOptions(exercise,state.settings,{
-    workingRows:draftRows, logs:s.test ? null : state.logs, date:s.date, side, preference:saved,
+    workingRows:draftRows, logs:s.test ? null : state.logs, date:s.date, side, preference,
   });
   const pick = warmups[0];
   const load = pick?.detail && (stockUnit !== displayUnit() ? pick.detail+' '+stockUnit : pick.detail);
@@ -468,20 +471,20 @@ function warmupRows(e, resume) {
   const skipped = s.skippedWarmups?.includes(e.name);
   let count=Math.max(s.existing || skipped ? 0 : e.warmupSets || 0,source.length);
   const profile = warmupProfile(e);
-  const enabled = profile && !s.preview && !s.retro && state.settings.autoWarmup !== false;
+  const enabled = profile && !s.preview && !s.retro && !s.existing && state.settings.autoWarmup !== false;
   // Recheck earlier automatic choices against today's stock on resume.
   // Preserve every completed, edited or annotated row and all history.
   if (enabled && source.length && source.every(row=>row.auto && row.from && !row.manualWeight && !row.done && !row.note)) {
     for (let i=0;i<source.length;i++) {
       const next = warmupSuggestion(e,profile,i,resume?.ex?.[e.name]);
-      if (next.w === '') return {view:'',offer:true};
+      if (next.w === '') return {view:'',offer:true,needsPlates:true};
       source[i] = {...next,r:source[i].r};
     }
   }
   const first = s.exercises.find(item => warmupProfile(item)?.compound) || s.exercises.find(item => warmupProfile(item));
   const hasPreference = enabled && (e.unilateral ? ['L','R'] : ['']).some(side=>
     Object.keys(read(warmupPreferenceKey(e,side),{})).length>0);
-  const suggested = enabled && !count && !s.skippedWarmups?.includes(e.name)
+  const suggested = enabled && !count && !skipped && !resume?.ex?.[e.name]?.some(row=>row.done)
     && (state.settings.warmupEveryLift || first === e || hasPreference);
   if (suggested) {
     count = e.unilateral ? 2 : 1;
@@ -498,7 +501,10 @@ function warmupRows(e, resume) {
       ${canSkip ? html`<button class="link-btn" type="button" aria-label="Skip warm-up" data-skip-warmup>Skip</button>` : ''}
     </div>
     <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,source[i],true))}</tbody></table>
-  </section>` };
+  </section>
+  <div class="working-caption"><h4>Working sets</h4>
+    <span class="muted warmup-lock-hint">Finish or skip warm-up</span>
+  </div>` };
 }
 
 function setWeightHeading(e) {
@@ -648,9 +654,6 @@ function renderSession(resume) {
         ${partner ? html`<p class="ex-load-hint">Superset · ${exerciseDisplayName(partner.name)}</p>` : ''}
         ${simultaneousSides(e) && !s.existing && !s.preview ? html`<small class="sr-only" data-pair-hint hidden>Check once per working pair.</small>` : ''}
         ${warmup.view}
-        ${warmup.view ? html`<div class="working-caption"><h4>Working sets</h4>
-          <span class="muted warmup-lock-hint">Finish or skip warm-up</span>
-        </div>` : ''}
         <table class="sets work-sets${isSecondsTarget(e.target) ? ' timed-sets' : ''}">
           <thead><tr><th scope="col">Set</th>${previousColumn(e)}<th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
           <tbody>${rowsFor(e, resume)}</tbody>
@@ -717,8 +720,13 @@ function updateWarmupLock(card) {
   card.classList.toggle('warmup-pending', pending);
   const skip = card.querySelector('[data-skip-warmup]');
   if (skip) skip.hidden = !pending;
+  // The first working load on each side drives the automatic warm-up. Let
+  // the lifter adjust it before the round without unlocking set completion.
+  const adjustable = pending && !!card.querySelector('.warmup-sets tr[data-auto="1"]');
   for (const control of card.querySelectorAll('.work-sets input, .work-sets button, [data-add], [data-match-side]')) {
-    control.disabled = pending || (!s.started && control.matches('.d'));
+    const weight = adjustable && control.matches('.w,[data-pick-weight]') &&
+      control.closest('tr').sectionRowIndex < (exercise.unilateral ? 2 : 1);
+    control.disabled = (pending && !weight) || (!s.started && control.matches('.d'));
   }
 }
 
@@ -910,6 +918,52 @@ async function adjustSet(button) {
 function paintSetValue(input) {
   const display = input.parentElement.querySelector('[data-weight-value]');
   if (display) display.textContent = input.matches('.w') ? showLoad(input.value) : input.value || input.placeholder;
+}
+
+// Update the suggestion in place so typing a working load never moves focus
+// or resets the other sets. A lift without history can become eligible here.
+function refreshWarmup(card, exercise, final) {
+  if (s.retro || s.preview || s.existing || state.settings.autoWarmup === false || s.skippedWarmups?.includes(exercise.name)) return;
+  const menu = card.querySelector('[data-exercise-options]');
+  const table = card.querySelector('.warmup-sets');
+  if (!table && !menu?.dataset.needsPlates) return;
+  const profile = warmupProfile(exercise);
+  if (!profile) return;
+  const working = collectSets(card);
+  if (!table) {
+    if (working.some(row=>row.done) || !working.some(row=>Number(row.w)>0)) return;
+    const warmup = warmupRows(exercise,{ex:{[exercise.name]:working}});
+    if (!warmup.view) return;
+    card.querySelector('.work-sets').before(fragment(warmup.view));
+    menu.dataset.needsPlates = menu.dataset.warmupAvailable = '';
+    updateProgress(card);
+    return;
+  }
+  const rows = [...table.tBodies[0].rows];
+  const pending = rows.filter(row=>row.dataset.auto && !row.dataset.manualWeight &&
+    !row.dataset.note && !row.querySelector('.d').checked);
+  for (const row of pending) {
+    const plan = warmupSuggestion(exercise,profile,row.sectionRowIndex,working);
+    if (plan.w === '') {
+      // Avoid dropping the row mid-keystroke. Once committed, an impossible
+      // suggestion must neither block work nor leave the old load on screen.
+      if (!final) continue;
+      if (pending.length === rows.length && rows.every(item=>item.dataset.from)) {
+        table.closest('.session-warmups').remove();
+        card.querySelector('.working-caption')?.remove();
+        menu.dataset.needsPlates = menu.dataset.warmupAvailable = '1';
+        updateProgress(card);
+        return;
+      }
+    }
+    const input = row.querySelector('.w');
+    input.value = plan.w;
+    paintSetValue(input);
+    if (plan.load) row.dataset.load = plan.load; else delete row.dataset.load;
+    if (plan.from) row.dataset.from = plan.from; else delete row.dataset.from;
+    const hint = row.querySelector('.wu-load');
+    if (hint) { hint.textContent = plan.load || ''; hint.hidden = !plan.load; }
+  }
 }
 
 function repOptions(input,exercise) {
@@ -2232,6 +2286,7 @@ export function initSession() {
     const exercise = s.exercises[+card.dataset.index];
     if (e.target.matches('.work-sets .w,.work-sets .r')) {
       mirrorInput(e.target, exercise);
+      if (e.target.matches('.w') && e.target.valueAsNumber > 0) refreshWarmup(card,exercise,false);
       if (!e.target.closest('tr').querySelector('.d').checked) highlightSet(e.target.closest('tr'),card);
     }
     if (e.target.matches('.w')) offerNextWeight(e.target,exercise);
@@ -2271,6 +2326,8 @@ export function initSession() {
       if (!e.target.value) delete pref[field];
       else if (e.target.validity.valid && (field==='w' || validSetCount(e.target))) pref[field]=e.target.valueAsNumber;
       if (field==='w') {
+        if (row.dataset.from && pref.w != null) pref.from = Number(row.dataset.from);
+        else delete pref.from;
         if (e.target.value && e.target.validity.valid) row.dataset.manualWeight = '1';
         else delete row.dataset.manualWeight;
         delete row.dataset.load;
@@ -2280,23 +2337,9 @@ export function initSession() {
       write(key,pref);
       saveDraft(card);
     }
-    if (e.target.matches('.work-sets .w') && !s.retro && !s.preview && state.settings.autoWarmup !== false) {
-      const profile = warmupProfile(ex);
-      if (profile) {
-        const working = collectSets(card);
-        for (const auto of card.querySelectorAll('.warmup-sets tr[data-auto="1"]:not([data-manual-weight])')) {
-          if (auto.querySelector('.d').checked) continue;
-          const plan = warmupSuggestion(ex,profile,auto.sectionRowIndex,working);
-          const input = auto.querySelector('.w');
-          input.value = plan.w;
-          paintSetValue(input);
-          if (plan.load) auto.dataset.load = plan.load; else delete auto.dataset.load;
-          if (plan.from) auto.dataset.from = plan.from; else delete auto.dataset.from;
-          const hint = auto.querySelector('.wu-load');
-          if (hint) { hint.textContent = plan.load || ''; hint.hidden = !plan.load; }
-        }
-        saveDraft(card);
-      }
+    if (e.target.matches('.work-sets .w')) {
+      refreshWarmup(card,ex,true);
+      saveDraft(card);
     }
     if (e.target.classList.contains('d')) {
       const row = e.target.closest('tr');
