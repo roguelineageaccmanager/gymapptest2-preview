@@ -466,18 +466,41 @@ function openPanel() {
   });
 }
 
+// A fixed mesh follows the palette. Build once, with no animation loop.
+function entryLandscape() {
+  const ridges = Array.from({length:22}, (_,i) => {
+    const points = [];
+    for (let x=0; x<=480; x+=4) {
+      const t = i/21;
+      const wave = 9*Math.sin(x/36+t*4) + 4*Math.sin(x/18+t*2);
+      const rise = 55*Math.exp(-(((x-53-48*t)/75)**2)) + 70*Math.exp(-(((x-408+36*t)/85)**2));
+      points.push(x+','+Math.round(136+57*t+wave-rise*(1-.38*t)));
+    }
+    return html`<polyline points="${points.join(' ')}" opacity="${.56-i*.02}"/>`;
+  });
+  return html`<svg viewBox="0 0 480 190" preserveAspectRatio="none" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width=".8">${ridges}</g>
+    <g fill="currentColor" class="entry-stars">${Array.from({length:66},(_,i)=>
+      html`<circle cx="${(i*137)%479}" cy="${(i*i*31+29*i+7)%129}" r="${i%7===0?1.2:.68}" opacity="${.22+(i%6)/10}"/>`)}</g>
+  </svg>`;
+}
+
 function mountPreviewEntry() {
   const themeList = $('previewEntryThemeList');
-  render($('previewEntryMark'), icons.dumbbell);
-  render($('previewEntryDemoArrow'), icons.chevron);
+  render($('previewEntrySky'), entryLandscape());
+  render($('previewEntryTest'), icons.sliders);
+  render($('gateDownloadIcon'), icons.download);
+  render($('previewEntryDemoArrow'), icons.play);
   $('previewEntryTest').addEventListener('click', openPanel);
   $('previewEntryDemo').addEventListener('click', demoAccounts);
 
-  render(themeList, html`<label class="toggle"><input type="checkbox" data-entry-glass><span>Glass look</span></label>
-      <div class="preview-theme-grid">
+  render(themeList, html`<div class="entry-appearance">
+      <button type="button" class="entry-palette" aria-expanded="false" aria-controls="entrySwatches">Theme <b id="entryThemeName"></b>${icons.down}</button>
+      <label class="toggle"><input type="checkbox" data-entry-glass><span>Glass</span></label></div>
+      <div id="entrySwatches" class="preview-theme-grid" role="group" aria-label="Theme colors">
         ${PALETTES.map(({id, name}) => html`
-          <button type="button" class="preview-theme-tile" data-entry-theme="${id}" aria-pressed="false">
-            <span class="preview-theme-swatch" aria-hidden="true"></span><span>${name}</span>
+          <button type="button" class="preview-theme-tile" title="${name}" data-entry-theme="${id}" aria-pressed="false">
+            <span class="preview-theme-swatch" aria-hidden="true">${icons.check}</span><span class="sr-only">${name}</span>
           </button>`)}
       </div>`);
   const glass = themeList.querySelector('[data-entry-glass]');
@@ -494,14 +517,29 @@ function mountPreviewEntry() {
   function markTheme({id, appearance}) {
     id = id.replace(/-glass$/, '');
     glass.checked = !!appearance.glassSurfaces;
+    $('entryThemeName').textContent = PALETTES.find(p=>p.id === id)?.name || 'Custom';
     for (const tile of tiles) tile.setAttribute('aria-pressed', String(tile.dataset.entryTheme === id));
   }
+  const list = $('entrySwatches');
+  const expand = themeList.querySelector('.entry-palette');
+  function showSelectedTile() {
+    const tile = list.querySelector('[aria-pressed=true]');
+    if (!tile || !list.clientWidth || list.classList.contains('expanded')) return;
+    const left = tile.getBoundingClientRect().left - list.getBoundingClientRect().left;
+    if (left < 0 || left + tile.offsetWidth > list.clientWidth) list.scrollLeft += left - (list.clientWidth-tile.offsetWidth)/2;
+  }
+  expand.addEventListener('click', () => {
+    expand.setAttribute('aria-expanded', String(list.classList.toggle('expanded')));
+    showSelectedTile();
+  });
+  new ResizeObserver(showSelectedTile).observe(list);
   markTheme(previewEntryPalette());
   window.addEventListener('gym:account', () => markTheme(previewEntryPalette()));
   themeList.addEventListener('click', event => {
     const tile = event.target.closest('[data-entry-theme]');
     if (!tile) return;
     choose(tile.dataset.entryTheme);
+    showSelectedTile();
   });
   glass.addEventListener('change', () => choose(previewEntryPalette().id.replace(/-glass$/, '')));
   function choose(id) {

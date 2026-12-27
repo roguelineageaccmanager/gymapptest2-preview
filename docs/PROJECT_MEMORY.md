@@ -1,5 +1,18 @@
 # Gym app project memory
 
+## Friends and demo profiles · Preview 5.5.2 build ff6a8c47bdf7e9e1
+
+- Based on Preview 45564068 with the sign-in and quick setup work below. Friends uses the same theme fill and optional outline on the tabs, friend requests, leaderboard rows, metric picker and friends list. Keep rank colors on badges and body maps. Avatar initials use the theme unless a member customized them.
+- Open the full demo viewer from Friends, Progress or Settings → View my profile. It uses the same Stats, Meals, rank calculations, calendar and workout split UI as account profiles. The demo owner reads this device’s workouts and food diary. The three sample friends have local history. Newly accepted demo contacts with no data stay empty. Only other people’s shared routines can be copied.
+- Verified 174 unit tests, 150 Chrome suite tests and four additional Chrome checks for palette consistency and the signed-in viewer. Lint and service-worker verification passed. Checked Graphite, Crimson Glass, Ultra White Glass and custom colors at 320, 390 and 430 CSS px, including clear fills and outlines. Demo profile tests blocked outbound HTTP and WebSockets. The viewer, calendar, meals and routine list also worked after an offline reload. Signed-in tests used local fixtures.
+
+## Preview sign-in and quick setup · build c1e037dc397dd111
+
+- The signed-out screen uses a palette-colored landscape, a compact form with password visibility, a demo shortcut and expandable theme swatches. Keep email recovery, confirmation, age consent and the profile visibility notice available.
+- Newly confirmed accounts with no workouts, logs or existing setup progress can choose a gym and unit, experience and routine, then logging style and rest timers. Each submitted page saves the usual preferences. Closing leaves a resume link under Settings → Your setup on that device. The full nine-step setup is still available. Demo accounts skip the prompt.
+- Weight and rep pickers keep Close, Apply and manual entry. The rank calculator puts benchmarks and sources under Calculation details. This change leaves warm-up settings, load rules and rank math alone.
+- Lint, generated load and rank checks, 161 unit tests, service-worker hash verification and offline sign-in screen reload passed. Local Chrome passed 140 of 141 tests on the first run. After restoring transparent sign-in inputs, all nine focused checks passed, including the original failure and three new launcher tests. Tested 320, 390 and 430 CSS px with synthetic accounts. No live signups or physical device tests.
+
 ## Weights and programmed warm-ups · Preview 5.5.2 build be4036c75c8aee83
 
 - **Plan → Training → Weights** groups plates, the per-gym dumbbell rack, machine loading and unit settings. The dumbbell picker accepts common sizes, ranges and custom decimals. Save one dumbbell’s weight. The rack, counted plates and machine settings remain independent and use the existing gym preference store.

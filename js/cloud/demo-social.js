@@ -1,8 +1,11 @@
 // Preview-only social data. Never create a session or send these records to Supabase.
 import { previewDemoProfile, read, write } from '../core/store.js';
-import { addDays, ymd } from '../core/dates.js';
+import { addDays, mondayIndex, ymd } from '../core/dates.js';
+import { CATALOG } from '../domain/catalog.js';
 import { bestWeight, leaderboardStats } from '../domain/logs.js';
-import { nextPlannedWorkout } from '../domain/plan.js';
+import { nextPlannedWorkout, sanitizeExercise } from '../domain/plan.js';
+import { strengthStats } from '../domain/ranks.js';
+import { sharedRankSnapshot } from '../domain/shared-ranks.js';
 import { state, streaks, currentStrengthStats } from '../state.js';
 import { account } from './sync.js';
 import { demoProgressFriends } from './demo-progress.js';
@@ -56,6 +59,86 @@ export function demoCrew() {
     if (stats) nextWorkouts.push({ user_id: f.userId, workout_name: stats.workout, workout_date: ymd(addDays(new Date(), 1)) });
   }
   return { friendships: { friends, incoming, outgoing }, leaderboard, nextWorkouts, loadedFor: me, error: '' };
+}
+
+// The three local friends use the regular strength calculation and shared profile
+// format. Loads are for Alex, Mia and Jay respectively, never copied into Plan.
+const examples = {
+  'Upper body': [
+    ['Barbell Bench Press', 72.5, 82.5, 45], ['Incline Dumbbell Press', 26, 32, 16],
+    ['Dumbbell Shoulder Press', 22, 26, 14], ['Dumbbell Lateral Raise', 10, 12, 6],
+    ['EZ-Bar Skull Crusher', 37.5, 42.5, 22.5], ['Dumbbell Fly', 16, 20, 10],
+  ],
+  Pull: [
+    ['Barbell Row', 65, 75, 42.5], ['Dumbbell Pullover', 30, 32, 22],
+    ['EZ-Bar Curl', 30, 32.5, 20], ['Incline Dumbbell Curl', 14, 16, 8],
+    ['Dumbbell Shrug', 32, 34, 22], ['Wrist Curl', 17.5, 20, 10],
+  ],
+  Legs: [
+    ['Barbell Back Squat', 105, 135, 65], ['Romanian Deadlift', 80, 110, 50],
+    ['Leg Extension', 75, 80, 45], ['Hip Thrust', 107.5, 157.5, 65], ['Standing Calf Raise', 70, 100, 45],
+  ],
+};
+
+function sampleTraining(person, index, today) {
+  const names = Object.keys(examples);
+  const first = names.indexOf(person.workout);
+  const split = names.map((_, i) => {
+    const name = names[(first + i) % names.length];
+    return {name, days:[mondayIndex(addDays(today, 1 + i * 3).getDay())],
+      exercises:examples[name].map(([lift]) => sanitizeExercise({
+        name:lift, cat:CATALOG.find(entry => entry.name === lift)?.cat, sets:3, target:'6–8 reps',
+      }))};
+  });
+  const logs = {}, dates = new Map();
+  for (let i = 0; i < person.workouts_count; i++) {
+    const back = Math.floor(i / 3) * 7 + (i % 3) * 3;
+    const date = ymd(addDays(today, -back));
+    const day = split[2 - i % 3].name;
+    dates.set(date, [day]);
+    // Keep only the recent working sets for the graph. The rest of the
+    // calendar needs just the workout names and dates.
+    if (back >= 21) continue;
+    logs[date] = [{day, exercises:examples[day].map(([name, ...loads]) => ({
+      name, sets:[8,7,6].map(reps => ({w:String(loads[index]), r:String(reps - Math.floor(back / 7)), done:true})),
+    }))}];
+  }
+  return {split, rank_details:sharedRankSnapshot(strengthStats(logs)), readMonth(key) {
+    const names = new Map([...dates].filter(([date]) => date.startsWith(key.slice(0,7))));
+    return {names, counts:new Map([...names.keys()].map(date => [date,1]))};
+  }};
+}
+
+function sampleMeals(date, today, index) {
+  if (date > ymd(today) || date < ymd(addDays(today,-29))) return [];
+  const oats = (Number(date.slice(-2)) + index) % 2;
+  return [
+    oats ? {meal:'Breakfast', name:'Porridge with banana', kcal:395, protein:16, carbs:67, fat:7}
+      : {meal:'Breakfast', name:'Eggs on toast', kcal:352, protein:22, carbs:30, fat:16},
+    {meal:'Lunch', name:'Chicken and rice bowl', kcal:580, protein:45, carbs:64, fat:16},
+    {meal:'Dinner', name:'Pasta with lentils', kcal:610, protein:30, carbs:91, fat:14},
+  ];
+}
+
+export function demoProfileData(row) {
+  const me = demoViewer();
+  if (!me || !row?.user_id) return null;
+  if (row.user_id === me) {
+    const split = Object.entries(state.workouts).map(([name, exercises]) => ({
+      name, exercises, days:Object.keys(state.schedule).filter(day => state.schedule[day] === name).map(Number),
+    }));
+    return {row:{...row, weight_date:state.weights.at(-1)?.date, rank_details:sharedRankSnapshot(currentStrengthStats())},
+      split, readMeals(date) {
+        const diary = demoViewer() === me && read('dietDiary:guest', []);
+        return Array.isArray(diary) ? diary.filter(item => item?.date === date) : [];
+      }};
+  }
+  if (!local().friends.some(friend => friend.userId === row.user_id)) return null;
+  const index = people.findIndex(person => person.userId === row.user_id);
+  if (index < 0) return {row, split:[], readMonth:() => ({counts:new Map(), names:new Map()}), readMeals:() => []};
+  const today = new Date();
+  const {split, rank_details, readMonth} = sampleTraining(people[index], index, today);
+  return {row:{...row, rank_details}, split, readMonth, readMeals:date => sampleMeals(date, today, index)};
 }
 
 export const demoSocial = {

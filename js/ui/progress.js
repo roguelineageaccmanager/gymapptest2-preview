@@ -7,7 +7,7 @@ import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { loadProfileBanners } from '../cloud/profile-banners.js';
 import { loadFriendships } from '../cloud/social.js';
 import { profileAvatar, paintProfileBanners } from './profile-banner.js';
-import { openMemberProfile } from './profile.js';
+import { openMemberProfile, openDemoProfile } from './profile.js';
 import { validProgressImage, prepareProgressImage } from '../domain/progress.js';
 import * as cloud from '../cloud/progress.js';
 import { demoProgress, demoProgressFriends } from '../cloud/demo-progress.js';
@@ -22,12 +22,7 @@ const viewerId = () => previewDemoProfile?.id ?? account.user?.id;
 const viewerReady = () => Boolean(previewDemoProfile || account.ready);
 
 function openProgressProfile(id) {
-  if (!previewDemoProfile) return openMemberProfile(id);
-  const person = demoProgressFriends.find(friend => friend.userId === id);
-  return openSheet({ title: person ? '@' + person.username : 'Your demo profile',
-    body: html`<p class="muted">This profile is part of your local Progress demo.</p>`,
-    actions: [{label:'Done', value:true}],
-  });
+  return previewDemoProfile ? openDemoProfile(id) : openMemberProfile(id);
 }
 
 let reactions=[], reactionRevision=0;

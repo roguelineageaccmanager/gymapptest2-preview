@@ -282,7 +282,7 @@ function friendsPanel() {
       const score = Array.isArray(crew.leaderboard) && crew.leaderboard.find(row => row.user_id === x.userId);
       const rank = score?.rank_score != null ? rankFromScore(score.rank_score) : null;
       return html`
-      <div class="row friend-row friend-card${rank ? ' has-strength-rank' : ''}" data-key="friend-${x.id}"${rank ? html` data-rank-color="${rank.color}"` : ''}><button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile">${presenceAvatar(x.username, 'md', x.userId, status)}<span class="row-main"><b>${x.username}${roleBadge(x.userId)}${trainedMark(score)}</b>
+      <div class="row friend-row friend-card" data-key="friend-${x.id}"${rank ? html` data-rank-color="${rank.color}"` : ''}><button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile">${presenceAvatar(x.username, 'md', x.userId, status)}<span class="row-main"><b>${x.username}${roleBadge(x.userId)}${trainedMark(score)}</b>
         ${memberStatus(x.userId, status, next)}
         </span>
         <span class="leaderboard-strength friend-strength" title="${rank ? rankText(score.rank_score) : 'Unranked'}">${rankBadge(rank)}<span class="leaderboard-score">${rank ? html`<b class="rank-label">${rank.name}</b><small>${rank.lp} LP</small>` : html`<b>—</b>`}</span></span></button></div>`;
@@ -331,7 +331,7 @@ export function leaderboardRow(r, rank, score, board, activity, next) {
   const strengthRank = strengthScore == null ? null : rankFromScore(strengthScore);
   const strengthLabel = strengthRank ? rankText(strengthScore) : 'Unranked';
   return html`
-    <button type="button" class="row leaderboard-row${strengthRank ? ' has-strength-rank' : ''}" data-position="${rank}" data-key="rank-${r.user_id}" data-view-profile="${r.user_id}" data-name="${r.username}" data-rank-color="${strengthRank?.color || 'var(--line)'}" aria-label="View ${r.username} profile · ${score == null ? 'Unranked' : scoreText(score, board)}">
+    <button type="button" class="row leaderboard-row" data-position="${rank}" data-key="rank-${r.user_id}" data-view-profile="${r.user_id}" data-name="${r.username}" data-rank-color="${strengthRank?.color || 'var(--line)'}" aria-label="View ${r.username} profile · ${score == null ? 'Unranked' : scoreText(score, board)}">
       <span class="rank" aria-label="${rank ? 'Rank ' + rank : 'Unranked'}" title="${rank ? 'Rank ' + rank : 'Unranked'}">${rank || '–'}</span>${presenceAvatar(r.username, 'md', r.user_id, status)}
       <span class="leaderboard-identity"><span class="row-main"><b>${r.username}${roleBadge(r.user_id)}${trainedMark(r)}</b>
         ${memberStatus(r.user_id, status, next)}</span></span>
@@ -456,8 +456,7 @@ export function initCrew() {
     const f = crew.friendships || { friends: [], incoming: [], outgoing: [] };
     const friend = f.friends.find(x => x.userId === userId);
     if (demoViewer()) {
-      const row = crew.leaderboard.find(r => r.user_id === userId);
-      if (row) openDemoProfile(row, friend ? () => removeOrBlock(friend.id, userId, friend.username, 'friend') : null);
+      openDemoProfile(userId, friend ? () => removeOrBlock(friend.id, userId, friend.username, 'friend') : null);
       return;
     }
     const name = button.dataset.name || button.querySelector('b')?.firstChild?.textContent?.trim() || '';

@@ -1,0 +1,73 @@
+/* Keep the selected setup, lift, and result together above the sheet action. */
+#rankCalculator .sheet-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-content: start;
+  padding-block: 4px;
+}
+#rankCalculator :is([data-rank-setup], [data-rank-positions]):not(:has(.form-choice)),
+#rankCalculator #rankCalculatorResult:empty { display: none; }
+#rankCalculator [data-rank-setup] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+#rankCalculator :is(label, .field.compact, .rank-selection) {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+}
+#rankCalculator :is(label, label > span, .field.compact > span, .rank-selection > label) {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--muted);
+}
+#rankCalculator .input { min-height: 46px; margin: 0; font-size: 16px; font-weight: 600; }
+#rankCalculator .rank-calculator-fields { align-items: end; }
+#rankCalculator .rank-movement-picker { margin: 0 !important; }
+#rankCalculator .rank-movement-picker > span { flex: 1; }
+#rankCalculator .rank-movement-picker > svg { width: 18px; height: 18px; color: var(--muted); }
+#rankCalculator button.input { height: auto; font-size: 14px; gap: 8px; padding: 10px 12px; }
+#rankCalculator button.input > span { overflow-wrap: anywhere; white-space: normal; text-align: left; }
+#rankCalculator [data-rank-weight-help] { margin: -8px 0 0; font-size: 12px; }
+
+#rankCalculator .calculator-result {
+  padding: 14px 14px 0;
+  border-radius: 18px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+:root:is([data-no-backgrounds],[data-clear-fill]) #rankCalculator .calculator-result { background: transparent; padding-inline: 0; }
+#rankCalculator .calculator-rank { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+#rankCalculator .calculator-score { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+#rankCalculator .calculator-score h3 { margin: 0; font-size: 17px; font-weight: 800; text-transform: none; }
+#rankCalculator .calculator-score b { font-size: 14px; }
+#rankCalculator .rank-progress { margin: 8px 0 0; max-width: none; }
+#rankCalculator .calculator-values { display: flex; gap: 12px; margin: 12px 0 0; }
+#rankCalculator .calculator-values:empty { display: none; }
+#rankCalculator .calculator-values div { flex: 1; min-width: 0; }
+#rankCalculator .calculator-values dt { font-size: 12px; color: var(--muted); }
+#rankCalculator .calculator-values dd { margin: 2px 0 0; font-size: 16px; font-weight: 750; overflow-wrap: anywhere; }
+#rankCalculator .calculator-result p { font-size: 12px; line-height: 1.45; margin: 4px 0 0; }
+#rankCalculator .calculator-breakdown summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  list-style: none;
+}
+#rankCalculator .calculator-breakdown summary::-webkit-details-marker { display: none; }
+#rankCalculator .calculator-breakdown summary svg { width: 16px; height: 16px; }
+#rankCalculator .calculator-breakdown[open] summary svg { transform: rotate(180deg); }
+#rankCalculator .calculator-breakdown[open], #rankCalculator .calculator-result > p:last-child { padding-bottom: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  #rankCalculator .calculator-breakdown summary svg { transition: transform 160ms ease; }
+}

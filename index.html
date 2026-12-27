@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="css/refine-routines.css">
   <link rel="stylesheet" href="css/refine-exercise.css">
   <link rel="stylesheet" href="css/refine-choices.css">
+  <link rel="stylesheet" href="css/preview-onboarding.css">
+  <link rel="stylesheet" href="css/preview-rank.css">
   <title>Gym Tracker</title>
 <link rel="stylesheet" href="dev-panel.css?v=5.5.2"><script type="module" src="dev-panel.js?v=5.5.2"></script></head>
 <body data-page="today">
@@ -49,27 +51,31 @@
     <div class="account-gate-content">
       <header class="account-gate-intro">
         <div class="preview-entry-top">
-          <span id="previewEntryMark" class="preview-entry-mark" aria-hidden="true"></span>
-          <button type="button" class="preview-entry-test" id="previewEntryTest" aria-label="Preview tools">Test</button>
+          <span class="entry-status" title="Separate from your live account">Preview</span>
+          <button type="button" class="preview-entry-test" id="previewEntryTest" aria-label="Preview tools" title="Preview tools"></button>
         </div>
-        <p class="account-gate-brand">Gym Tracker Preview</p>
-        <h1 id="accountGateTitle" tabindex="-1">Track workouts. Get stronger.</h1>
-        <p>Preview accounts are separate from the live app.</p>
+        <div class="entry-sky" id="previewEntrySky" aria-hidden="true"></div>
+        <span class="preview-entry-mark" aria-hidden="true">
+          <svg viewBox="0 0 96 68" width="82" height="58" fill="currentColor">
+            <g transform="skewX(-11) translate(7 0)">
+              <path d="M7 25h5v18H7l-4-4V29zm9-8h8v34h-8l-1-2V19zm12-7h9v48h-9l-1-2V12zM59 10h9l1 2v44l-1 2h-9zm13 7h8l1 2v30l-1 2h-8zm12 8h5l4 4v10l-4 4h-5z"/>
+              <path d="M33 30h30v8H33z"/>
+            </g>
+          </svg>
+        </span>
+        <h1 id="accountGateTitle" tabindex="-1">Gym Tracker</h1>
       </header>
-      <div id="accountGateForm"><p class="account-gate-status" role="status">Checking your sign-in…</p></div>
-      <div class="gate-download" id="gateDownload" hidden>
-        <a class="link-btn" target="_blank" rel="noopener noreferrer">Download Android APK</a>
-        <small>Signed release on GitHub</small>
-      </div>
+      <div id="accountGateForm"><p class="account-gate-status" role="status">Signing in…</p></div>
       <button type="button" class="preview-entry-demo" id="previewEntryDemo">
-        <span><strong>Try a demo account</strong><small>Explore sample workouts without signing in</small></span>
-        <span id="previewEntryDemoArrow" aria-hidden="true"></span>
+        <span id="previewEntryDemoArrow" aria-hidden="true"></span>Try a demo account
       </button>
       <section id="previewEntryThemes" class="preview-entry-themes" aria-labelledby="previewEntryThemesTitle" hidden>
-        <h2 id="previewEntryThemesTitle">Themes from the live app</h2>
-        <p>Try a theme here and in the demo.</p>
+        <h2 id="previewEntryThemesTitle" class="sr-only">Appearance</h2>
         <div id="previewEntryThemeList"></div>
       </section>
+      <div class="gate-download" id="gateDownload" hidden>
+        <a class="link-btn" aria-label="Download Android APK" target="_blank" rel="noopener noreferrer"><span id="gateDownloadIcon" aria-hidden="true"></span>Android APK</a>
+      </div>
     </div>
   </main>
 

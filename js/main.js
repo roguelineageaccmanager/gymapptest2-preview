@@ -218,8 +218,12 @@ function updateAccountGate() {
   renderAccountGate();
   if (!id || id === previous) return;
   const firstLoginHere = !opened && !hadAccountOnThisDevice && !isOpen();
-  const age = Date.now() - Date.parse(account.user.created_at);
-  const newAccount = firstLoginHere && age >= 0 && age < 86400000
+  // Confirmation can follow registration by several days. A new user may
+  // also be signing in on a device previously used by a different account.
+  const confirmed = Date.parse(account.user.email_confirmed_at || account.user.created_at);
+  const age = Date.now() - confirmed;
+  const newAccount = !previewDemoProfile && !isOpen() && !state.settings.setupStep
+    && age >= -60000 && age < 86400000
     && !Object.keys(state.workouts).length && !Object.keys(state.logs).length;
   if (firstLoginHere) go('today');
   else refresh();

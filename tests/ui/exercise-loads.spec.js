@@ -5,7 +5,7 @@ test.beforeEach(async ({page,baseURL}) => {
   expect(local).toMatch(/^http:\/\/127\.0\.0\.1:/);
   await page.route('**/*',route => new URL(route.request().url()).origin === local ? route.continue() : route.abort());
   await page.goto('/');
-  await expect(page.getByRole('heading', {name:'Track workouts. Get stronger.'})).toBeVisible();
+  await expect(page.locator('#accountGateTitle')).toBeVisible();
 });
 
 async function demo(page) {
@@ -65,9 +65,16 @@ for (const [theme,width] of [['Graphite',320],['Midnight',390],['Ultra White',43
     await expect(sheet.locator('[aria-selected=true]')).toHaveText('20');
     expect(await sheet.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
     await page.screenshot({path:testInfo.outputPath('wheel.png'),scale:'css',animations:'disabled'});
-    await sheet.getByRole('button',{name:'Cancel'}).click();
+    await expect(sheet.getByRole('button',{name:'Cancel'})).toHaveCount(0);
+    await expect(sheet.locator('.sheet-actions button')).toHaveText(['Apply']);
+    await sheet.getByRole('button',{name:'Close',exact:true}).click();
+    await expect(first).toContainText('20');
     await page.locator('[data-skip-warmup]').click();
     const working = page.locator('.work-sets tr').nth(1);
+    await working.locator('[data-pick-reps]').click();
+    const reps = page.getByRole('dialog',{name:'Pick reps'});
+    await expect(reps.locator('.sheet-actions button')).toHaveText(['Apply']);
+    await reps.getByRole('button',{name:'Close',exact:true}).click();
     await working.locator('[data-pick-weight]').click();
     await sheet.getByRole('option',{name:'25',exact:true}).click();
     await sheet.getByRole('button',{name:'Apply'}).click();
@@ -81,7 +88,7 @@ for (const [theme,width] of [['Graphite',320],['Midnight',390],['Ultra White',43
     await expect(working.locator('[data-pick-weight] [data-weight-value]')).toHaveText('26');
     await working.locator('[data-pick-weight]').click();
     await expect(sheet.locator('[data-weight-manual] input')).toHaveValue('26');
-    await sheet.getByRole('button',{name:'Cancel'}).click();
+    await sheet.getByRole('button',{name:'Close',exact:true}).click();
   });
 }
 
@@ -364,7 +371,7 @@ test('adding lb to a pull-up keeps old kg intact and distinguishes assistance, b
   await cards.nth(1).locator('[data-pick-weight]').click();
   const sheet = page.getByRole('dialog',{name:'Pick weight'});
   await expect(sheet.getByRole('option')).toHaveText(['15','30','45']);
-  await sheet.getByRole('button',{name:'Cancel'}).click();
+  await sheet.getByRole('button',{name:'Close',exact:true}).click();
   const pull = cards.first();
   await expect(pull.locator('thead')).toContainText('Added lb');
   await expect(pull.locator('.w')).toHaveValue('');

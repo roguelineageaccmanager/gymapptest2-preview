@@ -7,14 +7,16 @@ const apk = 'https://github.com/roguelineageaccmanager/gymapptest2/releases/down
 // Exercise the real auth UI and SDK on clean storage. No Supabase traffic.
 test.beforeEach(async ({page,baseURL}) => {
   const origin = new URL(baseURL).origin;
+  const sessionUser = { ...user };
   expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
   await page.context().route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
     if (url.pathname === '/cloud-config.js') return route.fulfill({ contentType:'text/javascript', body:'window.GYM_CLOUD_CONFIG={url:location.origin,anonKey:"mock"};' });
     if (url.pathname.startsWith('/auth/v1/')) {
-      if (url.pathname.endsWith('/token')) return route.fulfill({ json:{ user, access_token:'synthetic',refresh_token:'synthetic', token_type:'bearer',expires_in:3600 } });
-      return route.fulfill({ json:user });
+      if (url.pathname.endsWith('/signup')) sessionUser.created_at = new Date().toISOString();
+      if (url.pathname.endsWith('/token')) return route.fulfill({ json:{ user:sessionUser, access_token:'synthetic',refresh_token:'synthetic', token_type:'bearer',expires_in:3600 } });
+      return route.fulfill({ json:sessionUser });
     }
     if (url.pathname.startsWith('/rest/v1/')) return route.fulfill({ json:url.pathname.endsWith('/profiles') ? [{id:uid,username:'fixture',public_profile:true}] : [] });
     return route.continue();
@@ -27,7 +29,7 @@ async function gate(page) {
   await page.goto('/');
   await page.locator('#loadingScreen').waitFor({state:'detached'});
   await expect(page.locator('#app')).toBeHidden();
-  await expect(page.locator('#accountGateTitle')).toHaveText('Track workouts. Get stronger.');
+  await expect(page.locator('#accountGateTitle')).toHaveText('Gym Tracker');
 }
 async function enter(page, register = false) {
   await gate(page);
@@ -50,6 +52,10 @@ async function enter(page, register = false) {
   await expect(page.locator('.nav-btn[data-page=today]')).toHaveAttribute('aria-current','page');
   await expect(page.locator('#page-today')).toBeVisible();
   await expect(page.locator('#accountGate')).toBeHidden();
+  if (register) {
+    await page.locator('.welcome-setup [data-sheet-close]').click();
+    await expect(page.locator('.welcome-setup')).toHaveCount(0);
+  }
   // The preview site must not prompt demo users to install the production APK.
   await expect(page.locator('#installBanner')).toBeHidden();
 }
@@ -89,6 +95,23 @@ for (const [platform,width] of [['Android',320],['desktop',375],['iPhone',360],[
     expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
+
+test('signed-in profile keeps the account viewer and the owner’s local diary', async ({page}) => {
+  await enter(page);
+  await page.evaluate(async id=>{
+    const {write}=await import('/js/core/store.js');
+    const {ymd}=await import('/js/core/dates.js');
+    write('dietDiary:'+id,[{date:ymd(),name:'Account breakfast',meal:'Breakfast',kcal:340,portions:1}]);
+  },uid);
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.locator('[data-view-my-profile]').click();
+  const profile = page.getByRole('dialog',{name:'Profile',exact:true});
+  await expect(profile.locator('.profile-identity')).toContainText('fixture');
+  await expect(profile.locator('[data-profile-calendar]')).toBeVisible();
+  await expect(profile.locator('[data-copy-split]')).toHaveCount(0);
+  await profile.getByRole('tab',{name:'Meals'}).click();
+  await expect(profile.locator('.day-meals')).toContainText('Account breakfast');
+});
 
 test('returning account on a fresh phone opens Today once',async ({page})=>{
   await enter(page);

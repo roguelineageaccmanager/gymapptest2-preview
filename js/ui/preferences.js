@@ -1,4 +1,5 @@
 import { html, raw, replaceContent } from '../core/dom.js';
+import { readText, writeText } from '../core/store.js';
 import { state, saveSettings } from '../state.js';
 import { account, setPublicProfile } from '../cloud/sync.js';
 import { locations, locationById, switchLocation } from '../domain/locations.js';
@@ -30,11 +31,20 @@ export function locationField(shared = false) {
         option(g.id, g.name + (shared && g.id === active ? tr(' (my gym)',' (mein Studio)') : ''), shared ? '' : active))}</optgroup>`)}
     </select></label>`;
 }
+function welcomeStep(id) {
+  const match = id && /^step-([012])$/.exec(readText('welcome:' + id));
+  return match ? Number(match[1]) : null;
+}
+
 export function preferenceCard() {
+  const pending = welcomeStep(account.user?.id);
   const step = state.settings.setupStep || 0;
   const resume = step > 0 && step < 9;
   return html`<section class="settings-destinations settings-menu" data-key="personal-setup" aria-labelledby="setup-heading">
     <h2 id="setup-heading">${tr('Your setup','Deine Einstellungen')}</h2>
+    ${pending === null ? '' : html`<button type="button" class="row row-btn" data-pref="welcome"><span>${icons.bolt}<span class="settings-menu-text">
+      <b>${tr('Resume quick setup','Schnellstart fortsetzen')}</b>
+      <small>${tr('Step ','Schritt ') + (pending + 1)} / 3</small></span></span>${icons.chevron}</button>`}
     <button type="button" class="row row-btn" data-pref="gym"><span>${icons.dumbbell}<span class="settings-menu-text">
       <b>${locationById(state.settings.locationId)?.name || tr('Choose gym','Studio wählen')}</b>
       <small>${tr('Membership and plate sizes','Mitgliedschaft und Scheiben')}</small></span></span>${icons.edit}</button>
@@ -136,7 +146,89 @@ function setupAppearance(sheet) {
   return paletteAppearance(palette?.appearance || state.settings, glass, state.settings);
 }
 
+function welcomeChoices(name, label, options, value) {
+  return html`<fieldset class="welcome-choice"><legend>${label}</legend>
+    <div>${options.map(([id,text])=>html`<label>
+      <input type="radio" name="${name}" value="${id}"${id === value ? raw(' checked') : ''}>
+      <span>${text}</span></label>`)}</div>
+  </fieldset>`;
+}
+
+function welcomePages() {
+  const s = state.settings;
+  return [
+    {icon:icons.pin, title:tr('Where do you train?','Wo trainierst du?'),
+      body:html`${locationField()}<p class="muted small" data-address></p>
+        ${welcomeChoices('weightUnit',tr('Show weights in','Gewichtseinheit'),[['kg','kg'],['lb','lb']],s.weightUnit || 'kg')}`,
+      mount(sheet) {
+        const gym = sheet.elements.locationId;
+        const show = () => { sheet.querySelector('[data-address]').textContent = locationById(gym.value)?.address || ''; };
+        gym.addEventListener('change',show);
+        show();
+      },
+      save(data) {
+        switchLocation(state.settings,data.get('locationId'));
+        state.settings.weightUnit = data.get('weightUnit');
+      }},
+    {icon:icons.dumbbell, title:tr('Your training','Dein Training'),
+      body:html`${welcomeChoices('experience',tr('Lifting experience','Erfahrung im Krafttraining'),[
+        ['new',tr('New','Neu')],['regular',tr('Regular','Regelmäßig')],['experienced',tr('Advanced','Erfahren')]
+      ],s.experience)}
+      ${welcomeChoices('splitStatus',tr('Already have a routine?','Schon einen Trainingsplan?'),[
+        ['existing',tr('Yes','Ja')],['none',tr('No','Nein')],['unsure',tr('Not sure','Unsicher')]
+      ],s.splitStatus)}`,
+      save(data) {
+        for (const key of ['experience','splitStatus']) if (data.has(key)) state.settings[key] = data.get(key);
+      }},
+    {icon:icons.sliders, title:tr('Workout tools','Trainingshilfen'),
+      body:html`${welcomeChoices('entry',tr('Enter weights and reps','Gewicht und Wiederholungen'),[
+        ['type',tr('Keyboard','Tastatur')],['scroll',tr('Scroll wheel','Drehrad')]
+      ],s.weightPicker ? 'scroll' : 'type')}
+      <label class="toggle">${icons.clock}<span>${tr('Rest timers','Pausentimer')}</span>
+        <input type="checkbox" name="restTimers"${s.restTimers !== false ? raw(' checked') : ''}></label>`,
+      save(data) {
+        state.settings.weightPicker = data.get('entry') === 'scroll';
+        state.settings.restTimers = data.has('restTimers');
+      }}
+  ];
+}
+
+// Only the resume point is local. Each submitted page saves ordinary
+// account settings without advancing the separate nine-step setup.
+async function quickSetup() {
+  const owner = account.user?.id;
+  if (!owner) return;
+  const key = 'welcome:' + owner;
+  let index = welcomeStep(owner) ?? 0;
+  while (owner === account.user?.id) {
+    const pages = welcomePages(), page = pages[index], last = index === pages.length - 1;
+    writeText(key, 'step-' + index);
+    const result = await openSheet({
+      title:html`${page.icon}<span>${page.title}</span>`,
+      className:'welcome-setup', navigation:'close', settleHistory:true, onMount:page.mount,
+      body:html`<div class="welcome-progress" aria-hidden="true">
+        ${pages.map((_,i)=>html`<span class="${i <= index ? 'on' : ''}"></span>`)}
+        </div><span class="sr-only">${tr('Step ','Schritt ') + (index + 1)} / ${pages.length}</span>${page.body}`,
+      actions:[
+        ...(index ? [{label:tr('Back','Zurück'),tone:'ghost',value:'back'}] : []),
+        {label:last ? tr('Finish','Fertig') : tr('Next','Weiter'),tone:'primary',submit:true,
+          onClick(close,sheet) {
+            if (owner !== account.user?.id) return;
+            // Sync may replace state.settings while this page is open.
+            page.save(new FormData(sheet));
+            saveSettings();
+            writeText(key, last ? '1' : 'step-' + (index + 1));
+            close('next');
+          }}
+      ]
+    });
+    if (!result || (result === 'next' && last)) break;
+    index += result === 'back' ? -1 : 1;
+  }
+}
+
 export async function editPreferences(mode = 'setup') {
+  if (mode === 'welcome') return quickSetup();
   const owner = account.user?.id, wizard = mode === 'setup';
   let index = wizard ? (state.settings.setupStep || 0) % 9 : mode === 'gym' ? 1 : 0;
   while (index < 9 && owner === account.user?.id) {

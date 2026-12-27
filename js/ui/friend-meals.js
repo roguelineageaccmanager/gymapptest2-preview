@@ -14,6 +14,8 @@ export function macroLine(rows) {
 
 const dayOf = new Map(), cache = new Map();
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+// A local reader belongs only to its profile, and never enters the shared cache.
+const localReaders = new WeakMap();
 let wired = false;
 
 export const friendMealsMarkup = member => html`<div class="friend-meals" data-friend-meals="${member}"></div>`;
@@ -30,15 +32,15 @@ function list(rows, own) {
 async function paint(box) {
   const member = box.dataset.friendMeals, date = dayOf.get(member) || ymd(), key = member + date;
   // Your own profile reads this phone's diary, so it is always current.
+  const local = localReaders.get(box);
   const own = member === account.user?.id;
-  if (own) cache.set(key, myMealsOn(date));
+  const rows = local ? local(date) : own ? myMealsOn(date) : cache.get(key);
   render(box, html`<div class="friend-meals-nav">
       <button type="button" class="btn btn-soft btn-sm" data-meals-day="-1" aria-label="Previous day">‹</button>
       <b>${date === ymd() ? 'Today' : fmtLong(date)}</b>
       <button type="button" class="btn btn-soft btn-sm" data-meals-day="1" aria-label="Next day"${date >= ymd() ? html` disabled` : ''}>›</button></div>
-    <div>${cache.has(key) ? list(cache.get(key), own) : html`<p class="muted small">Loading meals…</p>`}</div>`);
-  if (own) cache.delete(key);
-  if (own || cache.has(key) || !supabase) return;
+    <div>${rows ? list(rows, own || !!local) : html`<p class="muted small">Loading meals…</p>`}</div>`);
+  if (local || own || rows || !supabase) return;
   const { data, error } = await supabase.rpc('member_meals', { member, meal_date: date });
   if (error) { if (box.isConnected) render(box.lastElementChild, html`<p class="muted small">Could not load meals. Try again later.</p>`); return; }
   cache.set(key, Array.isArray(data) ? data : []);
@@ -46,7 +48,7 @@ async function paint(box) {
 }
 
 /** Fills the Meals panel after the profile renders. */
-export function connectFriendMeals(root) {
+export function connectFriendMeals(root, readMeals) {
   if (!wired) {
     wired = true;
     document.addEventListener('click', event => {
@@ -59,5 +61,7 @@ export function connectFriendMeals(root) {
     });
   }
   const box = root?.querySelector('[data-friend-meals]');
-  if (box) paint(box);
+  if (!box) return;
+  if (readMeals) localReaders.set(box, readMeals);
+  paint(box);
 }

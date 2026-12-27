@@ -18,7 +18,7 @@ import { toast, html, render } from '../core/dom.js';
 import { listen } from '../core/store.js';
 import { fmtClock, fmtShort } from '../core/dates.js';
 import { account } from '../cloud/sync.js';
-import { demoViewer } from '../cloud/demo-social.js';
+import { demoViewer, demoCrew, demoProfileData } from '../cloud/demo-social.js';
 import { loadMemberProfile, loadProfileBanners } from '../cloud/profile-banners.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { addPlanRoutines, state, streaks, currentStrengthStats } from '../state.js';
@@ -56,20 +56,61 @@ function profileStats(row, strengthScore) {
   return html`<dl class="profile-stats">${cells.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd>${label === 'Latest weight' && /^\d{4}-\d{2}-\d{2}$/.test(row.weight_date || '') ? html`<small class="muted">${fmtShort(row.weight_date)}</small>` : ''}</div>`)}</dl>`;
 }
 
-export async function openDemoProfile(row, removeFriend) {
+const currentViewer = () => account.user?.id || demoViewer();
+
+export async function openDemoProfile(userId, removeFriend) {
   const viewer = demoViewer();
   if (!viewer) return;
+  const member = demoCrew().leaderboard.find(item => item.user_id === userId);
+  const data = member && demoProfileData(member);
+  if (!data) { toast('This profile is no longer available.'); return; }
+  const { row, split, readMonth, readMeals } = data;
+  const own = userId === viewer;
+  const ranks = sharedRankStats(row.rank_details);
+  const isCurrent = () => viewer === demoViewer();
+  const calendar = friendCalendar(userId, viewer, { isCurrent, readMonth: own ? undefined : readMonth || (() => ({})) });
+  calendar.ranks(row.rank_details);
+  let stop;
   const action = await openSheet({
-    title: 'Demo profile', className: 'member-profile-sheet',
-    body: html`<div class="member-profile">${profileIdentity(row)}${profileStats(row, row.rank_score)}</div>`,
+    title: own ? 'Your demo profile' : 'Demo profile', className: 'member-profile-sheet',
+    body: profileBody(row, ranks, split, calendar.markup(split)),
     actions: removeFriend ? [
       { label: 'Remove friend', tone: 'ghost', value: 'remove' },
       { label: 'Invite to gym date', tone: 'primary', value: 'invite' },
     ] : [],
-  });
-  if (viewer !== demoViewer()) return;
+    onMount(sheet, close) {
+      const body = sheet.querySelector('.sheet-body');
+      stop = listen('gym:account', () => { if (!isCurrent()) close(); });
+      calendar.connect(body.querySelector('[data-profile-calendar]'));
+      connectFriendMeals(body, readMeals || (() => []));
+      connectSplit(body, () => split, viewer, !own, sheet);
+      connectProfileRanks(body, viewer, () => ranks);
+      paintProfileBanners(body);
+      paintStrength(body, {animate:false});
+    },
+  }).finally(() => { calendar.close(); stop?.(); });
+  if (!isCurrent()) return;
   if (action === 'remove') removeFriend();
-  if (action === 'invite') inviteToGymDate(row.user_id);
+  if (action === 'invite') inviteToGymDate(userId);
+}
+
+function connectProfileRanks(body, viewer, getRanks, onOpen) {
+  body.addEventListener('click', event => {
+    if (currentViewer() !== viewer) return;
+    const muscle = event.target.closest('[data-muscle]');
+    if (muscle) revealMuscleCard(body, muscle.dataset.muscle, 'nearest');
+    const button = event.target.closest('[data-strength-lift]');
+    if (!button) return;
+    const lift = getRanks()?.exercises.find(e => rankSetupKey(e) === button.dataset.strengthKey);
+    if (lift) openSharedCalculation(lift, viewer, close => onOpen?.(close, rankSetupKey(lift)));
+  });
+  body.addEventListener('keydown', event => {
+    const muscle = event.target.closest('[data-muscle]');
+    if (muscle && ['Enter',' '].includes(event.key)) {
+      event.preventDefault();
+      muscle.dispatchEvent(new MouseEvent('click', { bubbles:true }));
+    }
+  });
 }
 
 function profileBody(row, ranks, split, calendar) {
@@ -84,7 +125,7 @@ function profileBody(row, ranks, split, calendar) {
       : row.workouts_count != null ? html`<p class="muted small">No shared body graph yet. It appears after your friend syncs from an updated app.</p>` : ''}
     ${calendar}
     ${profileStats(row, strengthScore)}
-    ${split?.length ? splitPanel(split, row.user_id !== account.user?.id) : ''}`)}
+    ${split?.length ? splitPanel(split, row.user_id !== currentViewer()) : ''}`)}
   </div>`;
 }
 
@@ -133,9 +174,9 @@ async function openRoutinePreview(routine, viewer, canCopy) {
       </article>`;
     })}` : html`<p class="muted">No exercises yet.</p>`,
     actions: canCopy ? [{label:'Copy workout', tone:'primary', value:true}] : [],
-    onMount(sheet, close) { stop = listen('gym:account', () => { if (account.user?.id !== viewer) close(); }); },
+    onMount(sheet, close) { stop = listen('gym:account', () => { if (currentViewer() !== viewer) close(); }); },
   }).finally(() => stop?.());
-  if (!copy || account.user?.id !== viewer) return;
+  if (!copy || currentViewer() !== viewer) return;
   const label = capitalizedWorkoutName(routine.name);
   const name = Object.hasOwn(state.workouts,label) ? copyName(label,state.workouts) : label;
   addPlanRoutines([{name, exercises:structuredClone(routine.exercises)}]);
@@ -144,7 +185,7 @@ async function openRoutinePreview(routine, viewer, canCopy) {
 
 function connectSplit(root, getSplit, viewer, canCopy, sheet) {
   root.addEventListener('click', event => {
-    if (account.user?.id !== viewer) return;
+    if (currentViewer() !== viewer) return;
     const split = getSplit();
     const button = event.target.closest('[data-routine-preview]');
     const routine = button && split[Number(button.dataset.routinePreview)];
@@ -187,7 +228,7 @@ async function copySplit(split, viewer, profile) {
     actions: [{label: 'Copy to Plan', tone: 'primary', onClick: (finish, sheet) => finish({schedule: sheet.querySelector('[data-copy-schedule]').checked})},
       {label: 'Cancel', tone: 'ghost'}]
   });
-  if (!choice || viewer !== account.user?.id || !profile.isConnected) return;
+  if (!choice || viewer !== currentViewer() || !profile.isConnected) return;
   const names = new Set(Object.keys(state.workouts));
   const schedule = choice.schedule ? emptySchedule() : null;
   const routines = split.map(r => {
@@ -279,14 +320,13 @@ export async function openMemberProfile(userId, { removeFriend, friendAction } =
           }
         }
         connectSplit(body, () => splitToCopy, viewer, userId !== viewer, sheet);
-        body.addEventListener('click',event=>{
-          if(event.target.closest('[data-retry-profile]'))refresh();
-          const muscle=event.target.closest('[data-muscle]');
-          if(muscle)revealMuscleCard(body,muscle.dataset.muscle,'nearest');
-          const button=event.target.closest('[data-strength-lift]');
-          if(button&&account.user?.id===viewer){const lift=displayedRanks?.exercises.find(e=>rankSetupKey(e)===button.dataset.strengthKey);if(lift)openSharedCalculation(lift,viewer,close=>{closeCalculation=close;openLiftName=rankSetupKey(lift);});}
+        connectProfileRanks(body, viewer, () => displayedRanks, (close, key) => {
+          closeCalculation = close;
+          openLiftName = key;
         });
-        body.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&event.target.closest('[data-muscle]')){event.preventDefault();event.target.closest('[data-muscle]').dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+        body.addEventListener('click', event => {
+          if (event.target.closest('[data-retry-profile]')) refresh();
+        });
         removers.push(listen('gym:account', () => { if (account.user?.id !== viewer) close(); }));
         removers.push(listen('gym:crew-updated', refresh));
         refresh();
@@ -308,5 +348,5 @@ function openSharedCalculation(lift,viewer,onOpen){
   <p class="rank-next">${rank.next ? rank.lpToNext + ' LP to ' + rank.next.name : 'Highest tier reached'}</p>
   <h3 class="section-title">Workout used for rank · ${fmtShort(s.date)}</h3>
   <ol class="strength-history"><li><span>${s.paired ? 'Both sides' : 'Scoring set'}</span><b>${s.w} ${rank.unit} × ${s.r}</b></li></ol>
-`,actions:[{label:'Done',value:true}],onMount:(sheet,close)=>{onOpen?.(close);paintStrength(sheet);off=listen('gym:account',()=>{if(account.user?.id!==viewer)close();});}}).finally(()=>off?.());
+`,actions:[{label:'Done',value:true}],onMount:(sheet,close)=>{onOpen?.(close);paintStrength(sheet);off=listen('gym:account',()=>{if(currentViewer()!==viewer)close();});}}).finally(()=>off?.());
 }

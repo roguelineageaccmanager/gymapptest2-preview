@@ -4,7 +4,7 @@ test.beforeEach(async ({page, baseURL}) => {
   await page.route('**/*', route =>
     new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
   await page.goto(new URL('index.html', baseURL).href);
-  await expect(page.getByRole('heading', {name:'Track workouts. Get stronger.'})).toBeVisible();
+  await expect(page.locator('#previewEntryDemo')).toBeVisible();
 });
 
 async function selectWhiteGlass(page) {
@@ -18,7 +18,7 @@ for (const [theme, width] of [['Midnight',320], ['Ultra White Glass',390], ['Gra
     await page.setViewportSize({width, height:760});
     if (theme === 'Ultra White Glass') await selectWhiteGlass(page);
     else await page.getByRole('button', {name:theme, exact:true}).click();
-    await page.getByRole('button', {name:'Try a demo account'}).click();
+    await page.locator('#previewEntryDemo').click();
     await page.locator('[data-create-demo="lab"]').click();
     await page.locator('#bottomNav').getByRole('button', {name:'Stats'}).click();
     await page.locator('[data-open-calculator]').click();
@@ -41,7 +41,8 @@ for (const [theme, width] of [['Midnight',320], ['Ultra White Glass',390], ['Gra
       await page.getByRole('button',{name:'Calculate', exact:true}).click();
     };
     await pick('Plate-Loaded Row', 'Both arms');
-    await expect(form.locator('[data-rank-weight-help]')).toContainText('160 kg');
+    await expect(form.locator('[data-rank-weight-label]')).toHaveText('Both sides (kg)');
+    await expect(form.locator('[data-rank-weight-help]')).toBeHidden();
     await expect(form.locator('[name=grip]')).toHaveValue('closeNeutral');
     await expect(form.locator('[data-rank-setup]')).not.toContainText('Unspecified');
     await calculate('160');
@@ -51,11 +52,16 @@ for (const [theme, width] of [['Midnight',320], ['Ultra White Glass',390], ['Gra
     await expect(result).toContainText('Grandmaster');
     await expect(result).toContainText('140 LP');
     await expect(result).toContainText('202.7 kg');
-    await expect(result.getByRole('link',{name:'Setup data'})).toHaveAttribute('href', /^https:\/\/jhk\.termedia\.pl\//);
-    await result.scrollIntoViewIfNeeded();
+    await expect(form.locator('[data-pick-rank-exercise]')).toBeInViewport({ratio:1});
+    await expect(result.locator('summary')).toBeInViewport({ratio:1});
+    await expect(result.getByRole('link',{name:'Setup data'})).toHaveCount(0);
+    await expect(form.getByRole('button',{name:'Cancel'})).toHaveCount(0);
     expect(await form.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-    await page.screenshot({path:testInfo.outputPath('lp-row.png')});
+    await page.screenshot({path:testInfo.outputPath('lp-row.png'),scale:'css'});
+    await result.locator('summary').click();
+    await expect(result.getByRole('link',{name:'Setup data'})).toHaveAttribute('href', /^https:\/\/jhk\.termedia\.pl\//);
     await pick('Plate-Loaded Row', 'One arm');
+    await expect(form.locator('[data-rank-weight-label]')).toHaveText('Per side (kg)');
     await setup('Grip', 'Wide neutral');
     await calculate('80');
     await expect(result).toContainText('36.16 kg Gold 4 benchmark per side');
@@ -67,6 +73,11 @@ for (const [theme, width] of [['Midnight',320], ['Ultra White Glass',390], ['Gra
     await setup('Attachment','Wide neutral handle');
     await expect(result).toContainText('65.08 kg');
     await expect(result).toContainText('480 kg');
+    await form.locator('[name=reps]').fill('15');
+    await page.getByRole('button',{name:'Calculate',exact:true}).click();
+    await expect(result).toContainText('Endurance');
+    await expect(result).toContainText('900 kg');
+    await calculate('60');
     await setup('Attachment','Straight bar');
     await expect(form.locator('[name=grip]')).toHaveValue('overhand');
     await setup('Grip','Underhand');

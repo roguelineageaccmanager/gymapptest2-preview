@@ -179,7 +179,7 @@ export function yourRankPanel(stats, { workouts = Infinity, allRankUps = false }
     </div>
     <section class="card score-card"><header class="card-head"><h2>Strength score</h2>${scoreHead(stats, workouts)}</header>${scoreChart(stats, workouts)}</section>
     ${rankUpHistory(stats, allRankUps)}
-    <button type="button" class="rank-calculator-launch card" data-open-calculator aria-haspopup="dialog">Rank calculator<span>Preview a lift ${icons.chevron}</span></button>`;
+    <button type="button" class="rank-calculator-launch card" data-open-calculator aria-haspopup="dialog">Rank calculator${icons.chevron}</button>`;
 }
 const liftSearch = new WeakMap();
 export function exerciseRankingList(stats, query = '') {
@@ -374,9 +374,21 @@ export function openRankCalculator() {
   return openSheet({
     title: 'Rank calculator',
     className: 'rank-calculator',
-    body: html`<label for="rankMovementName">Exercise</label><input type="hidden" name="exercise" value="Barbell Bench Press"><button type="button" id="rankMovementName" class="rank-movement-picker input" data-pick-rank-exercise><span>${exerciseDisplayName('Barbell Bench Press')}</span>${icons.chevron}</button>
+    body: html`<div class="rank-selection">
+        <label for="rankMovementName">Exercise</label><input type="hidden" name="exercise" value="Barbell Bench Press">
+        <button type="button" id="rankMovementName" class="rank-movement-picker input" data-pick-rank-exercise>
+          ${icons.dumbbell}<span>${exerciseDisplayName('Barbell Bench Press')}</span>${icons.swap}
+        </button>
+      </div>
       <div data-rank-setup></div>
-      <div class="rank-calculator-fields"><label><span data-rank-weight-label>Weight</span> <span data-rank-unit>kg total</span><input class="input" type="number" name="weight" inputmode="decimal" min="0" max="${MAX_CALCULATOR_LOAD}" step="any" placeholder="0" required></label><label>Reps in one set<input class="input" type="number" name="reps" inputmode="numeric" min="1" step="1" value="1" required aria-describedby="rankCalculatorHelp"></label></div><p class="muted small" data-rank-weight-help hidden>Leave added weight blank for a bodyweight set.</p><p class="muted small" id="rankCalculatorHelp">1–${MAX_STRENGTH_REPS} reps estimate strength. Higher reps show endurance and set volume.</p><div id="rankCalculatorResult" aria-live="polite"></div>`,
+      <div class="rank-calculator-fields">
+        <label><span data-rank-weight-label>Total (kg)</span>
+          <input class="input" type="number" name="weight" inputmode="decimal" min="0" max="${MAX_CALCULATOR_LOAD}" step="any" placeholder="0" required aria-describedby="rankWeightHelp">
+        </label>
+        <label>Reps<input class="input" type="number" name="reps" inputmode="numeric" min="1" step="1" value="1" required></label>
+      </div>
+      <p class="muted small" data-rank-weight-help id="rankWeightHelp" hidden></p>
+      <div id="rankCalculatorResult" aria-live="polite"></div>`,
     actions: [{ label: 'Calculate', tone: 'primary', submit: true, onClick: (_, form) => {
       if (form.reportValidity()) calculateRank(form);
     } }],
@@ -430,13 +442,17 @@ export async function pickRankExercise(form) {
   const load = form.elements.weight;
   load.required = !bodyweight;
   load.value = '';
-  form.querySelector('[data-rank-weight-label]').textContent = bodyweight ? 'Added weight' : 'Weight';
-  form.querySelector('[data-rank-unit]').textContent = bodyweight ? 'kg' : model.unit;
-  const help = form.querySelector('[data-rank-weight-help]');
   const plateTotal = picked?.equipment === 'plate-loaded machine' && model.unit === 'kg total';
-  help.textContent = bodyweight ? 'Leave added weight blank for a bodyweight set.'
-    : plateTotal ? 'Add all plates together. For 80 kg on each side, enter 160 kg.' : '';
-  help.hidden = !help.textContent;
+  const units = {
+    'kg total': plateTotal ? 'Both sides (kg)' : 'Total (kg)',
+    'kg per side': 'Per side (kg)',
+    'kg per dumbbell': 'Per dumbbell (kg)',
+    'kg per kettlebell': 'Per kettlebell (kg)',
+  };
+  form.querySelector('[data-rank-weight-label]').textContent = bodyweight ? 'Added (kg)' : units[model.unit] || `Weight (${model.unit})`;
+  const help = form.querySelector('[data-rank-weight-help]');
+  help.textContent = bodyweight ? 'Leave blank for bodyweight only.' : '';
+  help.hidden = !bodyweight;
   form.querySelector('[data-pick-rank-exercise] span').textContent = exerciseDisplayName(name);
   render(form.querySelector('#rankCalculatorResult'), '');
 }
@@ -455,28 +471,30 @@ export function calculateRank(form) {
   });
   const result = form.querySelector('#rankCalculatorResult');
   if (!set) {
-    render(result, html`<p class="form-error">Enter a positive load and a whole number of reps. For bodyweight sets, added weight can be blank.</p>`);
+    render(result, html`<p class="form-error">Check the weight and enter whole reps.</p>`);
     return;
   }
   const { rank, reps, weight, usesBodyWeight, weighIn, load, volume, perSide } = set;
   const format = value => value.toLocaleString(undefined, { maximumFractionDigits: 2 });
-  const details = load === null
-    ? html`<p>${weight ? format(weight) + ' kg added. ' : 'Bodyweight only. '}Log a weigh-in to see estimated set volume.</p>`
-    : html`<dl class="calculator-metrics">
-        <div><dt>${usesBodyWeight ? 'Estimated load per rep' : 'Load per rep'}</dt><dd>${format(load)} kg${perSide ? ' / side' : ''}</dd></div>
-        <div><dt>${usesBodyWeight ? 'Estimated set volume' : 'Set volume'}</dt><dd>${format(volume)} kg${perSide ? ' / side' : ''}</dd></div>
-      </dl>${usesBodyWeight ? html`<p>Uses your latest weigh-in of ${format(weighIn)} kg${weight ? ' and ' + format(weight) + ' kg added' : ''}.</p>` : ''}`;
-  render(result, rank
-    ? html`<div class="calculator-result" data-rank-color="${color(rank)}">
-        ${rankBadge(rank, 'large')}<h3>${rank.name}</h3><b>${rank.lp} LP</b>${rankMeter(rank)}
-        <p>${rank.max} kg estimated 1RM · ${formatKg(rank.fixedReferenceKg)} kg Gold 4 benchmark${perSide ? ' per side' : ''}</p>
-        ${benchmarkNote(rank, values.get('attachment') || values.get('grip'))}
-        ${usesBodyWeight ? html`<p>The strength rank uses ${rank.standardBodyLoadKg} kg standard body load.</p>` : ''}
-        ${details}
-      </div>`
-    : html`<div class="calculator-result calculator-endurance">
-        <small>Endurance result</small><h3>${format(reps)} reps</h3>${details}
-        <p>Strength ranks use a hard set of 1–${MAX_STRENGTH_REPS} reps.</p>
-      </div>`);
+  const suffix = perSide ? ' / side' : '';
+  render(result, html`<div class="calculator-result" data-rank-color="${color(rank)}">
+      ${rank ? html`<div class="calculator-rank">
+        ${rankBadge(rank)}<div><div class="calculator-score"><h3>${rank.name}</h3><b>${rank.lp} LP</b></div>${rankMeter(rank)}</div>
+      </div>` : html`<div class="calculator-score"><h3>Endurance</h3><b>${format(reps)} reps</b></div>
+        <p>Strength ranks use 1–${MAX_STRENGTH_REPS} reps.</p>`}
+      <dl class="calculator-values">
+        ${rank ? html`<div><dt>Est. 1RM</dt><dd>${rank.max} kg${suffix}</dd></div>` : ''}
+        ${volume === null ? '' : html`<div><dt>${usesBodyWeight ? 'Est. set volume' : 'Set volume'}</dt><dd>${format(volume)} kg${suffix}</dd></div>`}
+      </dl>
+      ${load === null ? html`<p>Log a weigh-in for set volume.</p>` : ''}
+      ${rank || load !== null ? html`<details class="calculator-breakdown">
+        <summary>Calculation details${icons.down}</summary>
+        ${load === null ? '' : html`<p>${usesBodyWeight ? 'Estimated load' : 'Load'} per rep · ${format(load)} kg${suffix}</p>
+          ${usesBodyWeight ? html`<p>Weigh-in · ${format(weighIn)} kg${weight ? ' + ' + format(weight) + ' kg added' : ''}</p>` : ''}`}
+        ${rank ? html`<p>${formatKg(rank.fixedReferenceKg)} kg Gold 4 benchmark${perSide ? ' per side' : ''}</p>
+          ${benchmarkNote(rank, values.get('attachment') || values.get('grip'))}
+          ${usesBodyWeight ? html`<p>Standard body load for rank · ${rank.standardBodyLoadKg} kg</p>` : ''}` : ''}
+      </details>` : ''}
+    </div>`);
   if (rank) paintStrength(result);
 }

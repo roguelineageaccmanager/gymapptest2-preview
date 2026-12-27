@@ -4,6 +4,11 @@ import { raw } from '../core/dom.js';
 const svg = (d) => raw(`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
 
 export const icons = {
+  envelope: svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'),
+  padlock: svg('<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/>'),
+  reveal: svg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'),
+  conceal: svg('<path d="M3 3l18 18M10 5.2c6-1.6 12 6.8 12 6.8l-3 3.8M6 7c-2.6 2-4 5-4 5s4 7 10 7c2 0 3.6-.6 5-1.5M10 10a3 3 0 0 0 4 4"/>'),
+  proceed: svg('<path d="M4 12h16m-6-6 6 6-6 6"/>'),
   trend: svg('<path d="m3 17 6-6 4 4 8-9M14 6h7v7"/>'),
   scale: svg('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 9a7 7 0 0 1 10 0M12 12l2-4"/>'),
   plate: svg('<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2"/><path d="M7.4 7.4a6.5 6.5 0 0 1 9.2 0m0 9.2a6.5 6.5 0 0 1-9.2 0"/>'),

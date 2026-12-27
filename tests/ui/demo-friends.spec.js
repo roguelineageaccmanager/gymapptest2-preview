@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('Guest Friends keeps requests, profiles and gym dates local to the demo', async ({page, baseURL}) => {
+async function openDemoFriends(page, baseURL, width) {
   const errors = [], remote = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => {
@@ -9,13 +9,22 @@ test('Guest Friends keeps requests, profiles and gym dates local to the demo', a
     remote.push(url.pathname);
     return route.abort();
   });
-  await page.setViewportSize({width:320, height:760});
+  await page.routeWebSocket(/.*/, socket => { remote.push(socket.url()); return socket.close(); });
+  await page.setViewportSize({width, height:760});
   await page.goto(baseURL);
   await page.locator('#previewEntryDemo').click();
   await page.locator('[data-create-demo="lab"]').click();
   await page.locator('.nav-btn[data-page=crew]').click();
   await expect(page.locator('[data-demo-friends]')).toBeVisible();
   await expect(page.locator('.leaderboard-row')).toHaveCount(4);
+  return () => {
+    expect(errors).toEqual([]);
+    expect(remote).toEqual([]);
+  };
+}
+
+test('Guest Friends keeps requests, profiles and gym dates local to the demo', async ({page, baseURL}) => {
+  const expectLocal = await openDemoFriends(page, baseURL, 320);
   await page.locator('[data-leaderboard-picker]').click();
   await page.locator('[data-board="body-weight"]').click();
   await expect(page.locator('.leaderboard-row').first()).toContainText('kg');
@@ -23,7 +32,15 @@ test('Guest Friends keeps requests, profiles and gym dates local to the demo', a
   await page.getByRole('button',{name:'Accept request from sam'}).click();
   await expect(page.locator('.friend-profile-link')).toHaveCount(4);
   await page.getByRole('button',{name:'View mia profile'}).click();
-  await expect(page.getByRole('dialog')).toContainText('Training time');
+  const profile = page.locator('.member-profile-sheet');
+  await expect(profile).toContainText('Training time');
+  await expect(profile.locator('[data-copy-split]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'View sam profile'}).click();
+  await expect(profile.locator('.profile-identity')).toContainText('sam');
+  await expect(profile.locator('[data-strength-lift], [data-copy-split], .cal-cell.logged')).toHaveCount(0);
+  await profile.getByRole('tab',{name:'Meals'}).click();
+  await expect(profile.locator('.friend-meals')).toContainText('Nothing logged');
   await page.keyboard.press('Escape');
   await page.locator('#friendName').fill('chris');
   await page.locator('#addFriendForm button').click();
@@ -47,6 +64,62 @@ test('Guest Friends keeps requests, profiles and gym dates local to the demo', a
   await page.locator('#crew-tab-friends').click();
   await expect(page.getByRole('button',{name:'View sam profile'})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  expect(errors).toEqual([]);
-  expect(remote).toEqual([]);
+  expectLocal();
+});
+
+test('Demo profiles show local training and meals and let you copy only a friend’s routines', async ({page,baseURL}) => {
+  const expectLocal = await openDemoFriends(page, baseURL, 390);
+  const profile = page.locator('.member-profile-sheet');
+  const preview = page.locator('.shared-workout-preview');
+  const planSize = () => page.evaluate(async () => Object.keys((await import('/js/state.js')).state.workouts).length);
+  const before = await planSize();
+  await page.getByRole('button',{name:/View You profile/}).click();
+  await expect(profile.getByRole('tab',{name:'Stats'})).toHaveAttribute('aria-selected','true');
+  await expect(profile.locator('[data-routine-preview]')).toHaveCount(before);
+  await expect(profile.locator('[data-copy-split]')).toHaveCount(0);
+  await profile.locator('[data-routine-preview]').first().click();
+  await expect(preview.locator('.ex-card').first()).toBeVisible();
+  await expect(preview.getByRole('button',{name:'Copy workout'})).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await profile.getByRole('tab',{name:'Meals'}).click();
+  const breakfast = await page.evaluate(async () => {
+    const {read} = await import('/js/core/store.js');
+    const {ymd} = await import('/js/core/dates.js');
+    return read('dietDiary:guest', []).find(meal=>meal.date === ymd()).name;
+  });
+  await expect(profile.locator('.day-meals')).toContainText(breakfast);
+  await page.keyboard.press('Escape');
+
+  const mia = page.getByRole('button',{name:/View mia profile/});
+  const rank = await mia.locator('.leaderboard-strength').getAttribute('title');
+  await mia.click();
+  await expect(profile.locator('.profile-overall-rank')).toContainText(rank);
+  await profile.locator('[data-muscle]:not(.unranked)').first().press('Enter');
+  await profile.locator('[open] [data-strength-lift]').first().click();
+  const calculation = page.locator('.shared-rank-calculation');
+  await expect(calculation.locator('.scoring-set')).toContainText('×');
+  await calculation.locator('.rank-formula summary').click();
+  await expect(calculation.locator('.rank-formula p').last()).toContainText('LP');
+  await page.keyboard.press('Escape');
+
+  const month = profile.locator('[data-current-month]');
+  const current = await month.getAttribute('aria-label');
+  await profile.getByRole('button',{name:'Previous month'}).click();
+  await expect(month).not.toHaveAttribute('aria-label',current);
+  await expect(month.locator('.cal-cell.logged').first()).toBeVisible();
+  await profile.getByRole('tab',{name:'Meals'}).click();
+  await expect(profile.locator('.day-meals')).toContainText('kcal');
+  await profile.getByRole('button',{name:'Previous day'}).click();
+  await expect(profile.getByRole('button',{name:'Next day'})).toBeEnabled();
+  await profile.getByRole('tab',{name:'Stats'}).click();
+
+  const routines = profile.locator('[data-routine-preview]');
+  const count = await routines.count();
+  await routines.first().click();
+  await preview.getByRole('button',{name:'Copy workout'}).click();
+  await expect.poll(planSize).toBe(before+1);
+  await profile.locator('[data-copy-split]').click();
+  await page.getByRole('button',{name:'Copy to Plan'}).click();
+  await expect.poll(planSize).toBe(before+1+count);
+  expectLocal();
 });

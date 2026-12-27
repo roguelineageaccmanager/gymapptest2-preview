@@ -7,7 +7,7 @@ test.beforeEach(async ({page, baseURL}) => {
   await page.route('**/*', route =>
     new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort());
   await page.goto(new URL('index.html', baseURL).href);
-  await expect(page.getByRole('heading', {name:'Track workouts. Get stronger.'})).toBeVisible();
+  await expect(page.getByRole('heading', {name:'Gym Tracker'})).toBeVisible();
 });
 
 async function selectWhiteGlass(page) {
@@ -424,8 +424,10 @@ test('demo Progress can invite, accept, tag, react and save a comment draft', as
   await friendPhoto.getByRole('button',{name:'Accept',exact:true}).click();
   await expect(friendPhoto.getByRole('button',{name:'With @you'})).toBeVisible();
   await friendPhoto.getByRole('button',{name:'With @you'}).click();
-  await expect(page.getByRole('dialog',{name:'Your demo profile'})).toBeVisible();
-  await page.getByRole('button',{name:'Done',exact:true}).click();
+  const profile = page.getByRole('dialog',{name:'Your demo profile'});
+  await expect(profile.getByRole('tab',{name:'Meals'})).toBeVisible();
+  await expect(profile.getByText('Workout calendar')).toBeVisible();
+  await profile.locator('[data-sheet-close]').click();
   await friendPhoto.getByRole('button',{name:/💪: 1 reactions/}).click();
   await expect(friendPhoto.getByRole('button',{name:/💪: 2 reactions/})).toHaveAttribute('aria-pressed','true');
   const comments=friendPhoto.getByRole('button',{name:'Comments'});

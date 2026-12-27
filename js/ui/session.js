@@ -1016,14 +1016,15 @@ async function pickSetValue(button) {
   const exactFirst = !options.length || !state.settings.weightPicker || (initial !== '' && index < 0);
   let selected = index;
   const optionId = 'weight-' + newSessionId();
+  const toggleLabel = manual => manual ? (reps ? 'Pick reps' : 'Available weights') : 'Enter manually';
   const value = await openSheet({
-    title:reps ? 'Pick reps' : 'Pick weight', subtitle:exerciseDisplayName(exercise.name) + ' · ' + label, className:'weight-picker-sheet', navigation:'close',
+    title:reps ? 'Pick reps' : 'Pick weight', subtitle:reps ? '' : label, className:'weight-picker-sheet', navigation:'close',
     body:html`<div class="weight-wheel" role="listbox" aria-label="${label}" tabindex="0"${exactFirst ? ' hidden' : ''}>
       ${options.map((option,i)=>html`<div id="${optionId}-${i}" role="option" aria-selected="${i===selected?'true':'false'}" data-weight-option="${i}">${option.detail==='Bodyweight only' ? option.detail : option.value}</div>`)}
     </div>
     <p class="muted small" data-weight-detail hidden></p>
     <label class="field" data-weight-manual${exactFirst ? '' : ' hidden'}><span>${reps ? 'Exact reps' : 'Exact weight ('+unit+')'}</span><input class="input" type="number" min="${reps ? 1 : 0}" step="${reps ? 1 : 'any'}" inputmode="${reps ? 'numeric' : 'decimal'}" value="${initial === '' ? '' : reps ? initial : showLoad(initial)}"></label>
-    ${options.length ? html`<button class="link-btn weight-picker-exact" type="button" data-weight-exact>${exactFirst ? 'Available weights' : reps ? 'Type exact reps' : 'Type exact weight'}</button>` : ''}`,
+    ${options.length ? html`<button class="link-btn weight-picker-exact" type="button" data-weight-exact>${toggleLabel(exactFirst)}</button>` : ''}`,
     actions:[{label:'Apply',tone:'primary',onClick:(close,sheet)=>{
       const manual = sheet.querySelector('[data-weight-manual]');
       if (manual.hidden) {
@@ -1043,7 +1044,7 @@ async function pickSetValue(button) {
       if (kg != null && exact.validity.valid) {
         close(initial !== '' && Number(exact.value) === Number(showLoad(initial)) ? initial : String(kg));
       } else { sheet.querySelector('.form-status').textContent = 'Enter a valid weight.'; exact.focus(); }
-    }},{label:'Cancel'}],
+    }}],
     onMount(sheet) {
       const wheel = sheet.querySelector('.weight-wheel');
       const manual = sheet.querySelector('[data-weight-manual]');
@@ -1081,7 +1082,7 @@ async function pickSetValue(button) {
       sheet.querySelector('[data-weight-exact]').onclick = event => {
         wheel.hidden = !wheel.hidden;
         manual.hidden = !wheel.hidden;
-        event.currentTarget.textContent = reps ? (wheel.hidden ? 'Pick reps' : 'Type exact reps') : wheel.hidden ? 'Available weights' : 'Type exact weight';
+        event.currentTarget.textContent = toggleLabel(wheel.hidden);
         if (manual.hidden) {
           if (selected >= 0) center(selected);
           wheel.focus();

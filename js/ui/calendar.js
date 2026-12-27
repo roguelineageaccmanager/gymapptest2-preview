@@ -309,7 +309,7 @@ export function initCalendar() {
   });
 }
 
-export function friendCalendar(member, viewer, { readMonth } = {}) {
+export function friendCalendar(member, viewer, { readMonth, isCurrent = () => account.user?.id === viewer } = {}) {
   const now = new Date();
   let month = new Date(now.getFullYear(), now.getMonth(), 1);
   let schedule = new Map(), days = new Map();
@@ -362,7 +362,7 @@ export function friendCalendar(member, viewer, { readMonth } = {}) {
         // Your own profile reads this phone's workouts, so unsynced ones show too.
         const days = Object.entries(state.logs).filter(([date, list]) => date.startsWith(key.slice(0, 7)) && list?.length);
         loaded.set(key, { counts: new Map(days.map(([date, list]) => [date, list.length])), names: new Map(days.map(([date, list]) => [date, list.map(session => String(session.day || '').slice(0, 40)).filter(Boolean)])) });
-        if (rail?.isConnected && account.user?.id === viewer) { render(rail, html`${months()}`); paint(); }
+        if (rail?.isConnected && isCurrent()) { render(rail, html`${months()}`); paint(); }
         return;
       } else {
         // Newer database: workout names per day; older one: counts only.
@@ -378,7 +378,7 @@ export function friendCalendar(member, viewer, { readMonth } = {}) {
       loaded.set(key, {error: true});
     }
     if (loaded.size > 12) loaded.delete(loaded.keys().next().value);
-    if (rail?.isConnected && account.user?.id === viewer) { render(rail, html`${months()}`); paint(); }
+    if (rail?.isConnected && isCurrent()) { render(rail, html`${months()}`); paint(); }
   }
 
   function move(offset) {

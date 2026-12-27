@@ -4,12 +4,13 @@ import { applyLanguage, editPreferences, preferenceCard, tr } from './preference
 import { dateAlertsOn, setDateAlerts, updateAlertsOn, setUpdateAlerts, updateAlertsSupport } from '../update-push.js';
 import { foodBackupControls, bindFoodBackup, setMealReminders } from './diet.js';
 // Settings: account, privacy, training options, rest-day image, backup, about.
-import { $, html, raw, render, on, toast, toastLater, busyAttr } from '../core/dom.js';
+import { $, html, raw, render, replaceContent, on, toast, toastLater, busyAttr } from '../core/dom.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { loadProfileBanners } from '../cloud/profile-banners.js';
 import { editProfileAppearance } from './profile-editors.js';
 import { bannerMarkup, paintProfileBanners, profileAvatar } from './profile-banner.js';
-import { openMemberProfile } from './profile.js';
+import { openMemberProfile, openDemoProfile } from './profile.js';
+import { demoViewer } from '../cloud/demo-social.js';
 import { listen, readText, write, KEYS, previewStorage } from '../core/store.js';
 import { animateViewArrival, pushLayer, go, currentPage, switchSectionTab } from '../core/router.js';
 import { state, saveSettings, loadState, planTombstones, setPlanTombstones, localPlan, approvePlanLoss, preservePlanCopy } from '../state.js';
@@ -187,21 +188,30 @@ export function renderAccountGate() {
         <button type="button" role="tab" id="auth-tab-signup" aria-controls="authPanel" aria-selected="${signup ? 'true' : 'false'}" tabindex="${signup ? '0' : '-1'}" data-auth-mode="signup">${icons.plus}<span>Create account</span></button>
       </div>
       <div id="authPanel" role="tabpanel" aria-labelledby="auth-tab-${authMode}">
-      ${confirmationEmail && !signup ? html`<p class="account-entry-note" role="status"><b>Check your email.</b> We sent a confirmation link to ${confirmationEmail}. Confirm your account, then sign in here to bring over data on this device.</p>` : ''}
-      <label class="field"><span>Email</span><input class="input" name="email" type="email" autocomplete="email" inputmode="email" required></label>
-      <label class="field"><span>Password</span><input class="input" name="password" type="password" minlength="8" autocomplete="${signup ? 'new-password' : 'current-password'}" ${signup ? html` placeholder="At least 8 characters"` : ''} required></label>
-      ${signup ? html`<div class="field"><label for="authUsername">Username</label><div class="input-row"><span class="input-prefix" aria-hidden="true">@</span><input class="input" id="authUsername" name="username" autocomplete="nickname" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="3–20 letters, numbers or _"></div></div>
+      ${confirmationEmail && !signup ? html`<p class="account-entry-note" role="status"><b>Check your email.</b> Open the link we sent to ${confirmationEmail}, then sign in.</p>` : ''}
+      <label class="field entry-input"><span class="sr-only">Email</span>${icons.envelope}<input placeholder="Email address" class="input" name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <div class="field entry-input"><label for="entryPassword" class="sr-only">Password</label>${icons.padlock}
+        <input class="input" id="entryPassword" name="password" type="password" minlength="8" autocomplete="${signup ? 'new-password' : 'current-password'}" placeholder="${signup ? 'Password · 8+ characters' : 'Password'}" required>
+        <button type="button" data-reveal-password aria-label="Show password" aria-controls="entryPassword">${icons.reveal}</button>
+      </div>
+      ${signup ? html`<div class="field entry-input"><label for="authUsername" class="sr-only">Username</label><span class="entry-at" aria-hidden="true">@</span><input class="input" id="authUsername" name="username" autocomplete="nickname" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="Username"></div>
         <label class="check-row consent"><span class="check"><input type="checkbox" name="consent"><span>${icons.check}</span></span> <span>I am ${MIN_AGE} or older, or a parent or guardian agreed.</span></label>` : ''}
       <p class="form-error" aria-live="polite">${authError}</p>
-      <button class="btn btn-primary btn-block" type="submit"${busyAttr(busy)}>${busy ? (signOutFinishing() ? 'Finishing the last sign-out…' : 'Please wait…') : signup ? 'Create account' : 'Sign in'}</button>
-      ${signup ? html`<p class="account-entry-sharing">Profiles are public by default. Signed-in members can see shared workouts, recent meals and your latest shared weight.</p>` : html`<div class="account-entry-links"><button type="button" class="link-btn" data-forgot>Forgot password?</button>
-        <button type="button" class="link-btn" data-resend-confirmation>Resend confirmation</button></div>`}
+      <button class="btn btn-primary btn-block" type="submit"${busyAttr(busy)}>${busy ? (signOutFinishing() ? 'Finishing the last sign-out…' : 'Please wait…') : signup ? 'Create account' : 'Sign in'}${busy ? '' : icons.proceed}</button>
+      ${signup ? html`<p class="account-entry-sharing">Public by default. Members can see shared workouts, recent meals and your latest shared weight.</p>` : html`<div class="account-entry-links"><button type="button" class="link-btn" data-forgot>Forgot password?</button>
+        <button type="button" class="link-btn" data-resend-confirmation aria-label="Resend confirmation">Resend email</button></div>`}
       </div>
     </form>`);
 }
 
 function accountCard() {
-  if (!account.user) return '';
+  if (!account.user) {
+    const id = demoViewer();
+    return id ? html`<section class="settings-destinations">
+      <button type="button" class="row row-btn" data-view-my-profile>
+        <span>${profileAvatar('You', 'sm', id)} ${tr('View my profile','Mein Profil ansehen')}</span>${icons.chevron}
+      </button></section>` : '';
+  }
   const p = account.profile;
   return html`<section class="card">
     ${bannerMarkup(account.user.id, 'account-banner-preview')}
@@ -976,6 +986,13 @@ export function initSettings() {
     renderAccountGate();
     $('auth-tab-' + authMode)?.focus({ preventScroll: true });
   });
+  on(gate, 'click', '[data-reveal-password]', (_, button) => {
+    const field = $('entryPassword');
+    const reveal = field.type === 'password';
+    field.type = reveal ? 'text' : 'password';
+    button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+    replaceContent(button, reveal ? icons.conceal : icons.reveal);
+  });
   on(gate, 'submit', '#authForm', submitAccountForm);
   on(gate, 'click', '[data-forgot]', forgotPassword);
   on(gate, 'click', '[data-resend-confirmation]', requestConfirmation);
@@ -1183,7 +1200,7 @@ export function initSettings() {
   listen('gym:theme-changed', () => { if (currentPage() === 'settings') renderSettings(); });
   on(page, 'click', '[data-edit-picture]', () => editProfileAppearance('picture'));
   on(page, 'click', '[data-edit-banner]', () => editProfileAppearance('banner'));
-  on(page, 'click', '[data-view-my-profile]', () => openMemberProfile(account.user?.id));
+  on(page, 'click', '[data-view-my-profile]', () => account.user ? openMemberProfile(account.user.id) : openDemoProfile(demoViewer()));
   listen('gym:banners', () => { if (currentPage() === 'settings') renderSettings(); });
   listen('gym:pictures', () => { if (currentPage() === 'settings') renderSettings(); });
   listen('gym:open-update', async () => {

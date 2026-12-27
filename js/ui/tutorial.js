@@ -2,14 +2,12 @@
 // spotlighted, and a small card says what it does and what to tap next. It moves
 // between tabs by itself. Skip any time; replay it from Settings.
 // The same spotlight tour shows "What's new" once to people who update.
-import { previewStorage, readText, writeText } from '../core/store.js';
+import { previewStorage, readText } from '../core/store.js';
 import { supabase } from '../cloud/client.js';
 import { account } from '../cloud/sync.js';
-import { html } from '../core/dom.js';
 import { state } from '../state.js';
 import { APP_VERSION, isBundledVersion, isPreviewSite } from '../version.js';
 import { go } from '../core/router.js';
-import { openSheet } from './sheet.js';
 
 const SEEN_KEY = 'gym:tutorial-seen';
 export const PLAN_UPDATE_VERSION = '5.6.0';
@@ -249,25 +247,9 @@ export function dismissTutorial() { running?.close(); }
 export async function welcomeNewAccount(id) {
   const key = 'welcome:' + id;
   if (readText(key) || account.user?.id !== id) return;
-  writeText(key, '1');
   markSeen();
-  const choice = await openSheet({
-    title: 'Welcome to Gym Tracker',
-    body: html`<p>Build a workout, then log your sets as you train. You can set your schedule whenever you’re ready.</p>`,
-    actions: [
-      {label:'Create my first workout', value:'plan', tone:'primary'},
-      {label:'Personal setup', value:'setup', tone:'secondary'},
-      {label:'Look around', value:'browse', tone:'secondary'},
-    ],
-  });
-  if (choice === 'setup' && account.user?.id === id) {
-    const { editPreferences } = await import('./preferences.js');
-    if (account.user?.id === id) await editPreferences();
-  }
-  if (choice === 'plan' && account.user?.id === id) {
-    go('plan');
-    document.querySelector('#page-plan [data-new]')?.click();
-  }
+  const { editPreferences } = await import('./preferences.js');
+  if (account.user?.id === id && !readText(key)) await editPreferences('welcome');
 }
 
 /** Shown once per device; replay with Settings → Patch notes. */
