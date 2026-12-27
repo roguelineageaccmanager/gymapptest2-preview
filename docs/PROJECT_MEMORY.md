@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview sign-in, motion and gym selection · 5.5.2 build 17d10c25a72929ac
+
+- Built on Preview ffd3d585, which already includes both Social and profile branches. No backend, production, artwork, workout or demo data changes.
+- Sign-in uses the loader’s tinted emblem and uppercase display type over the same two drifting star layers as the app. Removed the separate wave illustration and glow. Only the foremost eligible menu or setup sheet animates its stars. Exercise and photo viewers keep their images clear. Reduced Motion keeps the stars and emblem still. The explicit Full visual effects override belongs to one Preview phone across the launcher and its demos. When the phone has no choice yet, an existing demo preference can seed it.
+- Glass defaults on for a fresh appearance. Explicit off, older wallpaper choices and custom colors still apply. The expanded launcher grid, Settings and setup use the same 12 palettes. THEME_SETS retains the older IDs so saved colors remain recognizable. Switching between sign-in and registration masks revealed passwords, and a validation error preserves the field.
+- Settings → Your gym now groups the current gym, pass and other Graz locations in a searchable sheet. The address search normalizes accents and ß. Changing gyms protects unsaved plate edits, updates the unit and inventory together and commits only on Save. Gym dates still start with no location shared.
+- Inspected sign-in at 320, 390 and 430 px and verified movement and reduced motion in the phone wrapper. Lint and 191 unit checks passed before the final gym selection color fallback. Regenerated the Preview hash. Published on request before remaining browser and offline reruns finished.
+
 ## Preview release · 5.5.2 build d8b02733c71f436f
 
 - Release source is 2ace1a44. Only the access verifier and this note changed after the integration tests. The app and service-worker fingerprint are unchanged.

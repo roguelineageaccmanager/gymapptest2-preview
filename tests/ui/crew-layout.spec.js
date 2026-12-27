@@ -15,7 +15,7 @@ for (const [width,theme,glass] of [[320,'Graphite',false],[390,'Midnight',false]
     await page.setViewportSize({width,height:790});
     await page.goto('/');
     await page.getByRole('button',{name:theme,exact:true}).click();
-    if (glass) await page.locator('[data-entry-glass]').check();
+    await page.locator('[data-entry-glass]').setChecked(glass);
     await page.locator('#previewEntryDemo').click();
     await page.locator('[data-create-demo="lab"]').click();
     await page.locator('.nav-btn[data-page=crew]').click();

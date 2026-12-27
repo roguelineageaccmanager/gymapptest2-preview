@@ -182,6 +182,10 @@ export function renderAccountGate() {
     return;
   }
   const signup = authMode === 'signup';
+  // The DOM reconciler matches input types. Mask a revealed field before
+  // validation redraws it to keep its value and restore the reveal button.
+  const password = panel.querySelector('#entryPassword');
+  if (password?.type === 'text') password.type = 'password';
   render(panel, html`<form class="auth account-entry" id="authForm" novalidate>
       <div class="segmented small app-section-tabs" role="tablist" aria-label="Account">
         <button type="button" role="tab" id="auth-tab-signin" aria-controls="authPanel" aria-selected="${!signup ? 'true' : 'false'}" tabindex="${!signup ? '0' : '-1'}" data-auth-mode="signin">${navIcons.crew}<span>Sign in</span></button>
@@ -887,7 +891,10 @@ export function initSettings() {
   const useTheme = (appearance, message) => changeAppearance(appearance, () => {
     if (currentPage() === 'settings') renderSettings();
   }, message);
-  on(page, 'click', '[data-reset-appearance]', () => useTheme(THEME_SETS.find(p => p.id === 'graphite').appearance, 'Appearance reset.'));
+  on(page, 'click', '[data-reset-appearance]', () => {
+    const graphite = THEME_SETS.find(p => p.id === 'graphite');
+    useTheme(paletteAppearance(graphite.appearance, true, {}), 'Appearance reset.');
+  });
   on(page, 'click', '[data-readable]', () => {
     const next = cleanAppearance(state.settings);
     for (const [fill, ink] of clashingColors()) next[ink] = inkFor(next[fill]);

@@ -13,7 +13,8 @@
     var second = params.get('preview-phone') === 'b';
     var phone = second ? 'B' : 'A';
     var demo = params.get('demo-account');
-    var prefix = second ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
+    var devicePrefix = second ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
+    var prefix = devicePrefix;
     if (/^[0-9a-f-]{36}$/.test(demo || '')) {
       var accounts = JSON.parse(localStorage.getItem('gymTrackerDemoIndex:' + phone) || '[]');
       if (Array.isArray(accounts) && accounts.some(function (row) { return row && row.id === demo && typeof row.name === 'string'; })) {
@@ -23,7 +24,7 @@
     var settings = JSON.parse(localStorage.getItem(prefix + 'gymSettings') || '{}') || {};
     var t = settings.theme || {};
     var light = t.base === 'light' || (t.base === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
-    var glass = typeof settings.glassSurfaces === 'boolean' ? settings.glassSurfaces : settings.wallpaperGlass === true;
+    var glass = typeof settings.glassSurfaces === 'boolean' ? settings.glassSurfaces : settings.wallpaperGlass !== false;
     var clear = settings.clearBackgrounds === true;
     root.toggleAttribute('data-glass-surfaces', glass);
     root.toggleAttribute('data-no-backgrounds', clear);
@@ -44,7 +45,9 @@
     root.toggleAttribute('data-keep-outlines', settings.keepOutlines ?? glass);
     root.toggleAttribute('data-star-background', settings.starBackground !== false);
     try {
-      root.toggleAttribute('data-full-visual-effects', JSON.parse(localStorage.getItem(prefix + 'gymFullVisualEffects') || 'false') === true);
+      var effects = localStorage.getItem(devicePrefix + 'gymFullVisualEffects');
+      if (effects === null && prefix !== devicePrefix) effects = localStorage.getItem(prefix + 'gymFullVisualEffects');
+      root.toggleAttribute('data-full-visual-effects', effects === 'true');
     } catch { root.removeAttribute('data-full-visual-effects'); }
     var isColor = function (value) { return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value); };
     if (isColor(t.color)) root.style.setProperty('--accent', t.color);

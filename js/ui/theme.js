@@ -2,7 +2,8 @@ import { toast } from '../core/dom.js';
 import { withGlass, THEME_SETS, cleanAppearance, applyAppearance, keepsOutlines, usesGlassSurfaces } from '../domain/appearance.js';
 // Applies the chosen theme (Settings → Appearance) to the page.
 import { state, saveSettings } from '../state.js';
-import { listen, emit, previewDemoProfile, readPreviewEntryTheme, read, write } from '../core/store.js';
+import { listen, emit, previewDemoProfile, readPreviewEntryTheme, read, write,
+  previewEffectsKey, readPreviewEffects, writePreviewEffects } from '../core/store.js';
 import { sanitizeTheme, resolveBase, themeColors, inkFor, selectionInk } from '../domain/theme.js';
 import { navOpacity } from '../domain/settings.js';
 
@@ -10,8 +11,10 @@ const light = typeof matchMedia === 'function' ? matchMedia('(prefers-color-sche
 const graphite = THEME_SETS.find(p => p.id === 'graphite');
 export function previewEntryPalette() {
   const choice = readPreviewEntryTheme();
-  const preset = THEME_SETS.find(p => p.id === choice?.id) || graphite;
-  return typeof choice?.glass === 'boolean' ? {...preset, appearance:withGlass(preset.appearance, choice.glass)} : preset;
+  const saved = THEME_SETS.find(p => p.id === choice?.id);
+  if (saved && typeof choice.glass !== 'boolean') return saved;
+  const preset = saved || graphite;
+  return {...preset, appearance:withGlass(preset.appearance, choice?.glass ?? true)};
 }
 
 function activeAppearance() {
@@ -123,7 +126,6 @@ export function applyTheme(appearance = activeAppearance()) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg || '#0d0e10');
 }
 
-const effectsKey = 'gymFullVisualEffects';
 const effectQueries = new Map([
   ['(prefers-reduced-motion:reduce)', 'not all'],
   ['(prefers-reduced-motion:no-preference)', 'all'],
@@ -131,10 +133,12 @@ const effectQueries = new Map([
 ]);
 let effectRules;
 
-export const fullVisualEffects = () => read(effectsKey, false) === true;
+export const fullVisualEffects = () => readPreviewEffects() === 'true';
 
 function applyVisualEffects(enabled) {
   document.documentElement.toggleAttribute('data-full-visual-effects', enabled);
+  const control = document.querySelector('[data-visual-effects]');
+  if (control) control.checked = enabled;
   effectRules ??= [...document.styleSheets]
     .filter(sheet => sheet.href && new URL(sheet.href).origin === location.origin)
     .flatMap(sheet => [...sheet.cssRules])
@@ -145,8 +149,19 @@ function applyVisualEffects(enabled) {
 }
 
 export function setVisualEffects(enabled) {
-  write(effectsKey, enabled);
+  writePreviewEffects(enabled);
   applyVisualEffects(enabled);
+}
+
+function initVisualEffects() {
+  // Only adopt an earlier demo choice if the phone has no explicit setting.
+  const saved = readPreviewEffects();
+  const legacy = saved === null && previewDemoProfile ? read('gymFullVisualEffects', null) : null;
+  if (typeof legacy === 'boolean') writePreviewEffects(legacy);
+  if (saved === 'true' || legacy === true) applyVisualEffects(true);
+  window.addEventListener('storage', event => {
+    if (event.key === previewEffectsKey || event.key === null) applyVisualEffects(fullVisualEffects());
+  });
 }
 
 /** Follows the phone's dark/light setting while "Match phone" is chosen. */
@@ -161,7 +176,7 @@ export function initTheme() {
     }
   }
   applyTheme();
-  if (fullVisualEffects()) applyVisualEffects(true);
+  initVisualEffects();
   light?.addEventListener?.('change', () => { if (sanitizeTheme(state.settings.theme).base === 'system') { applyTheme(); emit('gym:theme-changed'); } });
   // Settings removed at sign-out, or another account's on this phone: the page follows.
   listen('gym:account', () => applyTheme());

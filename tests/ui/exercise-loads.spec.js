@@ -18,7 +18,7 @@ for (const [theme,width] of [['Graphite',320],['Midnight',390],['Ultra White',43
   test(`Training inventory drives the picker and automatic warm-up at ${width}px`,async ({page},testInfo)=>{
     await page.setViewportSize({width,height:780});
     await page.getByRole('button',{name:theme,exact:true}).click();
-    if (width === 430) await page.locator('[data-entry-glass]').check();
+    await page.locator('[data-entry-glass]').setChecked(width === 430);
     await demo(page);
     await page.locator('#page-today [data-open-settings]').click();
     await page.locator('[data-search-settings]').fill('picker');

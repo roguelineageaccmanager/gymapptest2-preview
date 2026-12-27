@@ -20,7 +20,7 @@ import { pickWorkoutExercise } from './js/ui/exercise-picker.js';
 import { exerciseDisplayName, exerciseId } from './js/domain/exercises.js';
 import { CATALOG } from './js/domain/catalog.js';
 import { sanitizeExercise } from './js/domain/plan.js';
-import { PALETTES } from './js/domain/appearance.js';
+import { PALETTES, THEME_SETS } from './js/domain/appearance.js';
 import { targetValue } from './js/domain/measurement.js';
 import { bodyLoadMode, bodyWeightOn, withLoggingSides } from './js/domain/exercise-logging.js';
 import { segTabs } from './js/ui/seg-tabs.js';
@@ -466,28 +466,8 @@ function openPanel() {
   });
 }
 
-// A fixed mesh follows the palette. Build once, with no animation loop.
-function entryLandscape() {
-  const ridges = Array.from({length:22}, (_,i) => {
-    const points = [];
-    for (let x=0; x<=480; x+=4) {
-      const t = i/21;
-      const wave = 9*Math.sin(x/36+t*4) + 4*Math.sin(x/18+t*2);
-      const rise = 55*Math.exp(-(((x-53-48*t)/75)**2)) + 70*Math.exp(-(((x-408+36*t)/85)**2));
-      points.push(x+','+Math.round(136+57*t+wave-rise*(1-.38*t)));
-    }
-    return html`<polyline points="${points.join(' ')}" opacity="${.56-i*.02}"/>`;
-  });
-  return html`<svg viewBox="0 0 480 190" preserveAspectRatio="none" focusable="false">
-    <g fill="none" stroke="currentColor" stroke-width=".8">${ridges}</g>
-    <g fill="currentColor" class="entry-stars">${Array.from({length:66},(_,i)=>
-      html`<circle cx="${(i*137)%479}" cy="${(i*i*31+29*i+7)%129}" r="${i%7===0?1.2:.68}" opacity="${.22+(i%6)/10}"/>`)}</g>
-  </svg>`;
-}
-
 function mountPreviewEntry() {
   const themeList = $('previewEntryThemeList');
-  render($('previewEntrySky'), entryLandscape());
   render($('previewEntryTest'), icons.sliders);
   render($('gateDownloadIcon'), icons.download);
   render($('previewEntryDemoArrow'), icons.play);
@@ -495,9 +475,9 @@ function mountPreviewEntry() {
   $('previewEntryDemo').addEventListener('click', demoAccounts);
 
   render(themeList, html`<div class="entry-appearance">
-      <button type="button" class="entry-palette" aria-expanded="false" aria-controls="entrySwatches">Theme <b id="entryThemeName"></b>${icons.down}</button>
+      <button type="button" class="entry-palette" aria-expanded="true" aria-controls="entrySwatches">Theme <b id="entryThemeName"></b>${icons.down}</button>
       <label class="toggle"><input type="checkbox" data-entry-glass><span>Glass</span></label></div>
-      <div id="entrySwatches" class="preview-theme-grid" role="group" aria-label="Theme colors">
+      <div id="entrySwatches" class="preview-theme-grid expanded" role="group" aria-label="Theme colors">
         ${PALETTES.map(({id, name}) => html`
           <button type="button" class="preview-theme-tile" title="${name}" data-entry-theme="${id}" aria-pressed="false">
             <span class="preview-theme-swatch" aria-hidden="true">${icons.check}</span><span class="sr-only">${name}</span>
@@ -517,7 +497,7 @@ function mountPreviewEntry() {
   function markTheme({id, appearance}) {
     id = id.replace(/-glass$/, '');
     glass.checked = !!appearance.glassSurfaces;
-    $('entryThemeName').textContent = PALETTES.find(p=>p.id === id)?.name || 'Custom';
+    $('entryThemeName').textContent = THEME_SETS.find(p=>p.id === id)?.name || 'Custom';
     for (const tile of tiles) tile.setAttribute('aria-pressed', String(tile.dataset.entryTheme === id));
   }
   const list = $('entrySwatches');

@@ -34,6 +34,14 @@ test.beforeEach(async ({page,baseURL,browserName})=>{
 });
 
 const settings = page=>page.evaluate(async()=> (await import('/js/state.js')).state.settings);
+
+async function chooseGym(page,id) {
+  const parent=page.getByRole('dialog');
+  await parent.locator('[data-choose-gym]').click();
+  await page.locator('.gym-picker-sheet button[data-gym-id="'+id+'"]').click();
+  await expect(parent.locator('input[name=locationId]')).toHaveValue(id);
+}
+
 test('gym setup keeps counted lb plates separate from the kg list at another location',async({page})=>{
   await page.setViewportSize({width:320,height:740});
   await page.evaluate(async () => {
@@ -49,13 +57,89 @@ test('gym setup keeps counted lb plates separate from the kg list at another loc
   await dialog.getByText('Available plates (lb)',{exact:true}).click();
   await expect(dialog.locator('.saved-plates li')).toHaveText('4 × 5 lb');
   await expect(dialog.locator('[name=custom]')).toHaveCount(0);
-  await dialog.locator('[name=locationId]').selectOption('fitinn-liebenau');
+  await chooseGym(page,'fitinn-liebenau');
   await expect(dialog.getByRole('checkbox',{name:'15 kg',exact:true})).toBeChecked();
   await dialog.locator('[type=submit]').click();
   await expect(dialog).toHaveCount(0);
   expect(await settings(page)).toMatchObject({gymPlates:[15],plateInventories:{'injoy-nord':[10]},
     loadEquipment:{'injoy-nord':{unit:'lb',plates:[5],counts:{5:4}}}});
 });
+
+for(const [language,width] of [['en',320],['de',390]]) {
+  test('gym search, membership and unsaved plate changes stay independent in '+language,async({page})=>{
+    await page.setViewportSize({width,height:740});
+    await page.evaluate(async language=>{
+      const {state,saveSettings}=await import('/js/state.js');
+      Object.assign(state.settings,{language,locationId:'fitinn-liebenau',passLocations:[]});
+      saveSettings();
+    },language);
+    await page.locator('#page-today [data-open-settings]').click();
+    await page.locator('[data-pref=gym]').click();
+    const parent=page.locator('.preferences-sheet');
+    const trigger=parent.locator('[data-choose-gym]');
+    const location=parent.locator('input[name=locationId]');
+    const chooser=page.locator('.gym-picker-sheet');
+    const search=chooser.locator('[type=search]');
+    const results=chooser.locator('button[data-gym-id]:not([data-gym-id=""]):visible');
+    await expect(trigger).toContainText('FITINN Graz Liebenau');
+    await trigger.click();
+    const active = chooser.locator('.gym-result[aria-pressed=true]');
+    await expect(active).not.toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    await search.fill('gosting');
+    await expect(results).toHaveCount(1);
+    await expect(results).toContainText('INJOY Graz Nord');
+    await search.fill('Ivica-Osim');
+    await expect(results).toHaveCount(1);
+    await expect(results).toContainText('FITINN Graz Liebenau');
+    await search.fill('zzzzzz');
+    await expect(results).toHaveCount(0);
+    await search.fill('Gösting');
+    await expect(results).toHaveCount(1);
+    expect(await chooser.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+    await results.click();
+    await expect(trigger).toContainText('INJOY Graz Nord');
+    await expect(location).toHaveValue('injoy-nord');
+    await parent.locator('summary').first().click();
+    await expect(parent.locator('[name=pass]:checked')).toHaveCount(0);
+    const pass=parent.locator('[name=pass][value=injoy-ost]');
+    await pass.check();
+    await expect(location).toHaveValue('injoy-nord');
+    await parent.locator('summary').last().click();
+    const custom=parent.locator('[name=custom]');
+    const plate=parent.locator('.plate-option').first();
+    await plate.locator('input').check();
+    await expect(plate).not.toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    await plate.locator('input').uncheck();
+    await custom.fill('3.75');
+    for (const dismiss of ['Escape','Back']) {
+      await trigger.click();
+      await search.fill('Liebenau');
+      if (dismiss==='Escape') await page.keyboard.press('Escape');
+      else await page.goBack();
+      await expect(chooser).toHaveCount(0);
+      await expect(trigger).toBeFocused();
+      await expect(location).toHaveValue('injoy-nord');
+      await expect(custom).toHaveValue('3.75');
+      await expect(pass).toBeChecked();
+    }
+    await trigger.click();
+    await chooser.locator('button[data-gym-id="fitinn-liebenau"]').click();
+    const confirm=page.getByRole('dialog',{name:language==='de'?'Studio wechseln':'Switch gym'});
+    await confirm.getByRole('button',{name:language==='de'?'Abbrechen':'Cancel'}).click();
+    await expect(location).toHaveValue('injoy-nord');
+    await expect(trigger).toContainText('INJOY Graz Nord');
+    await expect(custom).toHaveValue('3.75');
+    expect(await settings(page)).toMatchObject({locationId:'fitinn-liebenau',passLocations:[]});
+    await parent.locator('[type=submit]').click();
+    await expect(parent).toHaveCount(0);
+    expect(await settings(page)).toMatchObject({locationId:'injoy-nord',passLocations:['injoy-ost'],gymPlates:[3.75]});
+    await page.locator('[data-pref=gym]').click();
+    await chooseGym(page,'');
+    await parent.locator('[type=submit]').click();
+    await expect(parent).toHaveCount(0);
+    expect(await settings(page)).toMatchObject({locationId:'',passLocations:['injoy-ost'],plateInventories:{'injoy-nord':[3.75]}});
+  });
+}
 
 test('Graz, German, interruption, weight preview and switching gyms at 320px',async({page})=>{
   await page.setViewportSize({width:320,height:700});
@@ -66,7 +150,7 @@ test('Graz, German, interruption, weight preview and switching gyms at 320px',as
   await page.locator('[data-pref=setup]').click();
   await dialog.locator('[name=language]').selectOption('de');
   await save();
-  await dialog.locator('[name=locationId]').selectOption('fitinn-liebenau');
+  await chooseGym(page,'fitinn-liebenau');
   await dialog.locator('summary').first().click();
   await dialog.locator('[name=pass][value=fitinn-liebenau]').check();
   await dialog.locator('summary').last().click();
@@ -96,7 +180,7 @@ test('Graz, German, interruption, weight preview and switching gyms at 320px',as
   await expect(dialog).toHaveCount(0);
   for(const id of ['injoy-nord','fitinn-liebenau']){
     await page.locator('[data-pref=gym]').click();
-    await dialog.locator('[name=locationId]').selectOption(id);
+    await chooseGym(page,id);
     await save();
     await expect(dialog).toHaveCount(0);
     expect((await settings(page)).gymPlates).toEqual(id==='injoy-nord'?undefined:[3.75,7.5]);
@@ -113,7 +197,7 @@ test(profile+' logs food before targets, then checks the Clear Glass summary',as
     const sheet=page.getByRole('dialog');
     const next=()=>sheet.locator('[type=submit]').click();
     for(const key of ['language','locationId','ageGroup','experience','splitStatus','entry','privacy','dietExperience','themeChoice']){
-      const input=sheet.locator('[name='+key+']');
+      const input=sheet.locator(key==='locationId'?'[data-choose-gym]':'[name='+key+']');
       await expect(input).toBeVisible();
       if(key==='experience') await input.selectOption(profile==='beginner'?'new':'experienced');
       if(key==='splitStatus') await input.selectOption(profile==='beginner'?'none':'existing');
@@ -165,7 +249,7 @@ test(profile+' logs food before targets, then checks the Clear Glass summary',as
 test('Social shares a location only after an explicit selection',async({page})=>{
   await page.locator('#page-today [data-open-settings]').click();
   await page.locator('[data-pref=gym]').click();
-  await page.getByRole('dialog').locator('[name=locationId]').selectOption('injoy-ost');
+  await chooseGym(page,'injoy-ost');
   await page.getByRole('dialog').locator('[type=submit]').click();
   await expect(page.locator('[data-pref=gym]')).toContainText('INJOY Graz Ost');
   await page.locator('[data-settings-back]').click();
@@ -350,9 +434,11 @@ test('search locates presets without applying them, and glass works on a small p
   await expect(skyline).toBeFocused();
   await expect(skyline).toHaveAttribute('aria-pressed','false');
   await expect(page.locator('.theme-grid')).toHaveCount(1);
-  await expect(page.locator('[data-theme-set]')).toHaveCount(26);
+  await expect(page.locator('[data-theme-set]')).toHaveCount(12);
   const glass=page.locator('[data-glass-look]');
   const root=page.locator('html');
+  await expect(glass).toBeChecked();
+  await glass.uncheck();
   await page.locator('[data-theme-set=volt]').click();
   await expect(glass).not.toBeChecked();
   await expect(root).toHaveAttribute('data-keep-outlines','');

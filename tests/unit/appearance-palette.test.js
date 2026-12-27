@@ -1,6 +1,17 @@
 import { expect, test } from 'vitest';
-import { activePalette, keepsOutlines, paletteAppearance, PALETTES, withGlass } from '../../js/domain/appearance.js';
+import { activePalette, keepsOutlines, paletteAppearance, PALETTES, THEME_SETS, usesGlassSurfaces, withGlass } from '../../js/domain/appearance.js';
 import { contrast, selectionInk } from '../../js/domain/theme.js';
+
+test('the short picker keeps legacy colors readable and honors existing surface choices', () => {
+  expect(new Set(PALETTES.map(p => p.appearance.selectedColor)).size).toBe(12);
+  expect(PALETTES).toHaveLength(12);
+  expect(usesGlassSurfaces({})).toBe(true);
+  expect(usesGlassSurfaces({wallpaperGlass:false})).toBe(false);
+  expect(usesGlassSurfaces({glassSurfaces:false,wallpaperGlass:true})).toBe(false);
+  for (const {id, appearance} of THEME_SETS) {
+    expect(activePalette(appearance)?.id).toBe(id.replace(/-glass$/, ''));
+  }
+});
 
 test('Glass has its own tint and preserves independent visibility and glow choices', () => {
   for (const {appearance} of PALETTES) {

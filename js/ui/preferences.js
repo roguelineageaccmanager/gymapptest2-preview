@@ -47,73 +47,112 @@ export function preferenceCard() {
       <small>${tr('Step ','Schritt ') + (pending + 1)} / 3</small></span></span>${icons.chevron}</button>`}
     <button type="button" class="row row-btn" data-pref="gym"><span>${icons.dumbbell}<span class="settings-menu-text">
       <b>${locationById(state.settings.locationId)?.name || tr('Choose gym','Studio wählen')}</b>
-      <small>${tr('Membership and plate sizes','Mitgliedschaft und Scheiben')}</small></span></span>${icons.edit}</button>
+      <small>${tr('Gym, membership and plates','Studio, Mitgliedschaft und Scheiben')}</small></span></span>${icons.chevron}</button>
     <button type="button" class="row row-btn" data-pref="setup"><span>${icons.sliders}<span class="settings-menu-text">
       <b>${resume ? tr('Resume setup','Einrichtung fortsetzen') : tr('Personal setup','Persönliche Einrichtung')}</b>
       <small>${resume ? tr('Step ','Schritt ') + (step + 1) + ' / 9' : tr('Experience, goals and preferences','Erfahrung, Ziele und Vorlieben')}</small></span></span>${icons.edit}</button>
   </section>`;
 }
-function findGym(current, pass) {
-  const title = tr('Find a gym','Studio suchen');
-  const label = tr('Name, street or district','Name, Straße oder Bezirk');
-  const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss');
-  const gyms = [{id:'',name:tr('Other / no gym','Anderes / kein Studio')}, ...locations];
+const gymSearchText = text => text.toLowerCase().replaceAll('ß','ss').normalize('NFD')
+  .replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim();
+
+function chooseGym(active,pass) {
+  const title = tr('Choose gym','Studio wählen');
+  const sorted = [...locations].sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  const address = g => g.district+' · '+g.address;
+  const search = tr('Name, district or street','Name, Bezirk oder Straße');
   return openSheet({
-    title, className:'gym-search', navigation:'back', settleHistory:true,
-    body:html`<input type="search" class="input" placeholder="${label}" aria-label="${label}" autofocus autocomplete="off">
-      <div data-gym-results>${gyms.map(g => html`
-        <button type="button" class="row row-btn" data-gym-result="${g.id}" aria-current="${current === g.id ? 'true' : 'false'}">
-          <span class="row-main"><b>${g.name}</b>
-            ${g.id ? html`<small>${g.district} · ${g.address}${pass.has(g.id) ? tr(' · My pass',' · Meine Mitgliedschaft') : ''}</small>` : ''}
-          </span>${current === g.id ? icons.check : ''}
-        </button>`)}
-      </div>
-      <p class="muted small" role="status" hidden>${tr('No gyms found.','Keine Studios gefunden.')}</p>`,
+    title, className:'gym-picker-sheet choice-sheet', navigation:'back',settleHistory:true,
+    body:html`<label class="gym-search">${icons.search}
+        <input type="search" class="input" aria-label="${search}" placeholder="${search}" autocomplete="off" enterkeyhint="search" autofocus>
+      </label>
+      <div class="gym-results" data-gym-results></div>`,
     onMount(sheet,close) {
-      const field = sheet.querySelector('input');
-      const results = [...sheet.querySelectorAll('[data-gym-result]')];
-      const names = results.map(row => normalize(row.textContent));
-      field.addEventListener('input', () => {
-        const words = normalize(field.value).trim().split(/\s+/);
-        results.forEach((row,i) => { row.hidden = !words.every(word => names[i].includes(word)); });
-        sheet.querySelector('[role=status]').hidden = results.some(row => !row.hidden);
+      const input = sheet.querySelector('[type=search]');
+      const results = sheet.querySelector('[data-gym-results]');
+      const option = (g,icon) => html`<button type="button" class="gym-result" data-gym-id="${g.id}"
+        aria-pressed="${String(g.id === active)}">${icon}
+        <span><b>${g.name}</b><small>${address(g)}</small></span></button>`;
+      function searchLocations() {
+        const words = gymSearchText(input.value).split(' ');
+        const matches = sorted.filter(g=>{
+          const text = gymSearchText([g.id,g.name,g.district,g.address].join(' '));
+          return words.every(w=>text.includes(w));
+        });
+        const current = matches.find(g=>g.id === active);
+        const members = matches.filter(g=>g!==current && pass.includes(g.id));
+        const others = matches.filter(g=>g!==current && !pass.includes(g.id));
+        replaceContent(results,html`
+          <span class="sr-only" role="status">${matches.length} ${tr('gyms','Studios')}</span>
+          ${current ? html`<h3>${tr('Selected','Ausgewählt')}</h3>${option(current,icons.pin)}` : ''}
+          ${members.length ? html`<h3>${tr('My pass','Meine Mitgliedschaft')}</h3>
+            ${members.map(g=>option(g,icons.label))}` : ''}
+          ${others.length ? html`<h3>${tr('Gyms in Graz','Studios in Graz')}</h3>
+            ${others.map(g=>option(g,icons.pin))}` : ''}
+          ${!matches.length ? html`<p class="muted" role="status">${tr('No gyms found. Try a different name or street.','Keine Studios gefunden. Versuche einen anderen Namen oder eine andere Straße.')}</p>` : ''}
+          <button type="button" class="gym-result" data-gym-id="" aria-pressed="${String(!active)}">${icons.dumbbell}
+            <span><b>${tr('Other / no gym','Anderes / kein Studio')}</b></span></button>`);
+        results.scrollTop = 0;
+      }
+      searchLocations();
+      input.addEventListener('input',searchLocations);
+      results.addEventListener('click',event=>{
+        const button = event.target.closest('[data-gym-id]');
+        if (button) close(button.dataset.gymId);
       });
-      results.forEach(row => row.addEventListener('click', () => close(row.dataset.gymResult)));
+      sheet.addEventListener('keydown',event=>{
+        if (event.key!=='ArrowDown' && event.key!=='ArrowUp') return;
+        const buttons = [...results.querySelectorAll('button')];
+        const index = buttons.indexOf(event.target);
+        if (index===-1 && event.target!==input) return;
+        event.preventDefault();
+        (event.key==='ArrowDown' ? buttons[index+1] : buttons[index-1] || input)?.focus();
+      });
     }
   });
 }
+
 function gymBody() {
   const pass = state.settings.passLocations || [];
-  return html`<div class="gym-lookup">${locationField()}
-      <button type="button" class="icon-btn" data-find-gym aria-label="${tr('Find a gym','Studio suchen')}" aria-haspopup="dialog">${icons.search}</button>
-    </div><p class="muted small" data-address></p>
-    <details><summary>${tr('Locations covered by my pass','Studios in meiner Mitgliedschaft')}</summary>
-      <p class="muted small">${tr('Select only locations included in your membership.','Wähle nur Studios, die dein Vertrag abdeckt.')}</p>
-      ${locations.map(g => html`<label class="toggle"><input type="checkbox" name="pass" value="${g.id}"${pass.includes(g.id) ? raw(' checked') : ''}><span>${g.name}</span></label>`)}
+  return html`<input type="hidden" name="locationId" value="${state.settings.locationId || ''}">
+    <button type="button" class="gym-current" data-choose-gym aria-haspopup="dialog" aria-expanded="false">
+      ${icons.pin}<span><b data-gym-name></b><small data-address></small></span>${icons.chevron}
+    </button>
+    <details class="gym-group"><summary>${icons.label}<span><b>${tr('My pass','Meine Mitgliedschaft')}</b>
+      <small data-pass-count></small></span>${icons.chevron}</summary>
+      <p class="muted small">${tr('Select the locations included in your membership.','Wähle die Studios, die dein Vertrag abdeckt.')}</p>
+      <div class="gym-pass">${locations.map(g => html`<label>
+        <span><b>${g.name}</b><small>${g.district} · ${g.address}</small></span>
+        <input type="checkbox" name="pass" value="${g.id}"${pass.includes(g.id) ? raw(' checked') : ''}>
+      </label>`)}</div>
     </details>
-    <details><summary data-plate-title></summary>
+    <details class="gym-group"><summary>${icons.plate}<span><b data-plate-title></b>
+      <small data-gym-stock></small></span>${icons.chevron}</summary>
       <div data-inventory></div>
     </details>`;
 }
 function mountGym(sheet) {
   const s = state.settings, select = sheet.elements.locationId;
-  sheet.querySelector('[data-find-gym]').addEventListener('click', async () => {
-    const pass = new Set(new FormData(sheet).getAll('pass'));
-    const id = await findGym(select.value,pass);
-    if (id == null || !sheet.isConnected || id === select.value) return;
-    select.value = id;
-    select.dispatchEvent(new Event('change',{bubbles:true}));
-  });
+  const trigger = sheet.querySelector('[data-choose-gym]');
+  const pass = () => [...sheet.querySelectorAll('[name=pass]:checked')].map(input=>input.value);
   function address() {
-    const id = select.value;
-    const covered = [...sheet.querySelectorAll('[name=pass]:checked')].some(input=>input.value === id);
-    sheet.querySelector('[data-address]').textContent = (locationById(id)?.address || '') + (covered ? tr(' · My pass',' · Meine Mitgliedschaft') : '');
+    const gym = locationById(select.value), selected = pass();
+    sheet.querySelector('[data-gym-name]').textContent = gym?.name || tr('Choose gym','Studio wählen');
+    sheet.querySelector('[data-address]').textContent = gym ? gym.district+' · '+gym.address : tr('Search gyms in Graz','Studios in Graz suchen');
+    sheet.querySelector('[data-pass-count]').textContent = !selected.length
+      ? tr('Choose covered locations','Studios auswählen')
+      : selected.length + tr(' selected',' ausgewählt') + (selected.includes(select.value) ? tr(' · Includes this gym',' · Dieses Studio ist dabei') : '');
   }
   sheet.querySelectorAll('[name=pass]').forEach(input=>input.addEventListener('change',address));
+  function stock(plates) {
+    sheet.querySelector('[data-gym-stock]').textContent = plates === null ? tr('Check sizes','Größen prüfen')
+      : plates?.length ? plates.join(' · ') : plates ? tr('Exact entry','Manuelle Eingabe') : tr('Set up for this gym','Für dieses Studio einrichten');
+  }
   function show() {
     address();
     const id = select.value;
     const inventory = gymPlateInventory(s,id);
+    stock(inventory.plates);
     sheet.querySelector('[data-plate-title]').textContent = tr('Available plates','Verfügbare Scheiben') + ' (' + inventory.unit + ')';
     replaceContent(sheet.querySelector('[data-inventory]'), inventory.fromEquipment ? html`
       ${savedPlateList(inventory)}
@@ -124,16 +163,22 @@ function mountGym(sheet) {
     if (sheet.elements.custom && s.language === 'de') sheet.elements.custom.parentElement.firstChild.textContent = 'Weitere Größen in kg';
     sheet.dataset.edited = '';
   }
-  sheet.querySelector('[data-inventory]').addEventListener('input', () => { sheet.dataset.edited = 'yes'; });
-  let last = select.value;
-  select.addEventListener('change', async () => {
-    if (sheet.dataset.edited && !await confirmDialog(tr('Discard unsaved plate changes?', 'Ungespeicherte Scheiben verwerfen?'),
-      {title:tr('Switch gym','Studio wechseln'),ok:tr('Discard','Verwerfen'),cancel:tr('Cancel','Abbrechen')})) {
-      select.value = last;
-      return;
-    }
-    last = select.value;
-    show();
+  sheet.querySelector('[data-inventory]').addEventListener('input', () => {
+    sheet.dataset.edited = 'yes';
+    stock(readPlateFields(sheet));
+  });
+  trigger.addEventListener('click',async ()=>{
+    if (trigger.getAttribute('aria-expanded') === 'true') return;
+    trigger.setAttribute('aria-expanded','true');
+    try {
+      const id = await chooseGym(select.value,pass());
+      if (id == null || id === select.value || !sheet.isConnected) return;
+      if (sheet.dataset.edited && !await confirmDialog(tr('Discard unsaved plate changes?', 'Ungespeicherte Scheiben verwerfen?'),
+        {title:tr('Switch gym','Studio wechseln'),ok:tr('Discard','Verwerfen'),cancel:tr('Cancel','Abbrechen')})) return;
+      select.value = id;
+      sheet.querySelector('.form-status').textContent = '';
+      show();
+    } finally { trigger.setAttribute('aria-expanded','false'); }
   });
   show();
 }
@@ -272,7 +317,7 @@ export async function editPreferences(mode = 'setup') {
   while (index < 9 && owner === account.user?.id) {
     const {key,title,body,mount} = steps()[index];
     const next = await openSheet({
-      title, className:'preferences-sheet', subtitle:wizard ? tr('Step ','Schritt ') + (index+1)+' / 9' : '', body, onMount:mount, settleHistory:true,
+      title, className:key==='gym' ? 'preferences-sheet gym-settings-sheet choice-sheet' : 'preferences-sheet', subtitle:wizard ? tr('Step ','Schritt ') + (index+1)+' / 9' : '', body, onMount:mount, settleHistory:true,
       actions:[
         {label:wizard && index < 8 ? tr('Save and continue','Speichern und weiter') : tr('Save','Speichern'),tone:'primary',submit:true,
           async onClick(close,sheet,button) {

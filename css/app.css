@@ -3768,13 +3768,9 @@ html:root[data-no-backgrounds] #diet-panel .meal-add { color: var(--text); }
   background-position: 31px 47px;
   opacity: .35;
 }
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-star-background] body::before { animation: star-twinkle 6.5s ease-in-out infinite alternate; }
-  :root[data-star-background] body::after { animation: star-twinkle 9.7s ease-in-out -4s infinite alternate-reverse; }
-}
 @keyframes star-twinkle {
-  from { opacity: var(--twinkle-low, .12); }
-  to { opacity: var(--twinkle-high, .75); }
+  from { opacity: var(--twinkle-low, .42); }
+  to { opacity: var(--twinkle-high, .82); }
 }
 
 /* Falling stars: each layer is one tile taller than the screen and slides down by
@@ -3782,11 +3778,29 @@ html:root[data-no-backgrounds] #diet-panel .meal-add { color: var(--text); }
 :root[data-star-background] body::before { inset: -211px 0 0 0; }
 :root[data-star-background] body::after { inset: -281px 0 0 0; }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-star-background] body::before { animation: star-fall-a 38s linear infinite, star-twinkle 6.5s ease-in-out infinite alternate; }
-  :root[data-star-background] body::after { animation: star-fall-b 22s linear infinite, star-twinkle 9.7s ease-in-out -4s infinite alternate-reverse; }
+  :root[data-star-background] body::before { animation: star-fall-a 17s linear -6s infinite, star-twinkle 6.5s ease-in-out -3s infinite alternate; }
+  :root[data-star-background] body::after { animation: star-fall-b 11s linear -3s infinite, star-twinkle 9.7s ease-in-out -4s infinite alternate-reverse; }
 }
 @keyframes star-fall-a { from { transform: translateY(0); } to { transform: translateY(211px); } }
 @keyframes star-fall-b { from { transform: translateY(0); } to { transform: translateY(281px); } }
+
+/* Animate newly exposed content once. Keep hit areas and scroll anchors still. */
+@media (prefers-reduced-motion:no-preference) {
+  #page-settings :is(.settings-menu,.customize-panel:not([hidden])),
+  :is(#page-settings,#page-plan,#sheetRoot) details[open] > :not(summary),
+  #sheetRoot .gym-settings-sheet .gym-current span {
+    animation: reveal-content .18s var(--ease);
+  }
+  #page-settings .theme-tile, #sheetRoot .gym-result, .gym-pass label {
+    transition:background-color .15s, border-color .15s, box-shadow .15s;
+  }
+  #page-settings .theme-tile[aria-pressed=true] b, .gym-current:active > .icon:last-child,
+  .gym-result:active > .icon, .gym-pass input:checked {
+    animation: choice-feedback .2s var(--ease);
+  }
+  @keyframes reveal-content { from { opacity:.35; translate:0 4px; } }
+  @keyframes choice-feedback { from { scale:.92; } 60% { scale:1.04; } }
+}
 
 /* Settings: every group sits on its own card (Owner, Customization, appearance sections). */
 html:root #page-settings .settings-destinations { gap: 0; padding: 6px 16px; border: 1px solid var(--line); border-radius: 20px; }
@@ -5241,7 +5255,7 @@ html:root body .app-section-tabs > button[role=tab] { position: relative; }
   cursor: pointer;
 }
 .plate-option input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.plate-option:has(input:checked) { background: var(--selected-bg); color: var(--selected-ink); }
+.plate-option:has(input:checked) { background: var(--selected-bg,var(--accent)); color: var(--selected-ink,var(--accent-ink)); }
 .plate-option:focus-within { outline: 2px solid currentColor; outline-offset: -3px; }
 .plate-disc-slot { display: grid; place-items: center; height: 54px; }
 .plate-disc {
@@ -5367,13 +5381,51 @@ html:root body #page-settings .language-options { display:grid; gap:4px; padding
 .preferences-sheet .sheet-body > .field { margin:0; }
 .preferences-sheet .sheet-body summary { cursor:pointer; font-weight:650; padding-block:14px; }
 .preferences-sheet .sheet-body [data-address]:empty { display:none; }
-.gym-lookup { display:grid; grid-template-columns:minmax(0,1fr) 44px; align-items:end; gap:8px; }
-.gym-lookup .field { margin:0; }
-.gym-search [data-gym-results] { margin-top:10px; }
-.gym-search .row-main b, .gym-search .row-main small { white-space:normal; overflow-wrap:anywhere; }
-.gym-search .row { min-height:48px; }
-.gym-search .row[hidden] { display:none; }
-.gym-search [aria-current="true"] > .icon { color:var(--accent); flex:none; }
+.sheet:is(.gym-settings-sheet,.gym-picker-sheet) .sheet-head { align-items:center; }
+.sheet:is(.gym-settings-sheet,.gym-picker-sheet) .sheet-head h2 { font-size:clamp(1.3rem,5.9vw,1.5rem); letter-spacing:-.025em; }
+.sheet .gym-current, .gym-settings-sheet .gym-group > summary, .sheet .gym-result, .gym-pass label {
+  display:grid; grid-template-columns:22px minmax(0,1fr) 18px; align-items:center; gap:11px;
+  width:100%; min-height:60px; padding:11px; border:0; background:none; color:var(--text);
+  text-align:start; border-radius:var(--r-md); cursor:pointer; font:inherit; margin:0;
+}
+.sheet .gym-current { margin-bottom:5px; }
+.gym-group summary::-webkit-details-marker { display:none; }
+.gym-settings-sheet :is(.gym-current,summary) > .icon:first-child { color:var(--accent-text); }
+.gym-settings-sheet :is(.gym-current,summary) > .icon:last-child { color:var(--muted); width:17px; }
+.gym-group[open] > summary > .icon:last-child { transform:rotate(90deg); }
+:is(.gym-group,.gym-result,.gym-current) span { min-width:0; overflow-wrap:anywhere; }
+:is(.gym-group,.gym-result,.gym-current) b { display:block; font-size:.94rem; font-weight:690; line-height:1.25; }
+:is(.gym-group,.gym-result,.gym-current) small { display:block; font-size:.79rem; line-height:1.35; margin-top:3px; color:var(--muted); }
+.gym-group p { margin:6px 6px 10px; line-height:1.4; }
+.gym-pass, .gym-results { display:grid; gap:5px; grid-template-columns:minmax(0,1fr); align-content:start; }
+.gym-pass label { grid-template-columns:minmax(0,1fr) auto; }
+.gym-pass input { width:20px; height:20px; margin:0; accent-color:var(--accent-text); }
+.gym-pass label:has(:checked), .gym-settings-sheet .gym-current {
+  background:color-mix(in srgb,var(--selected-bg,var(--accent)) 12%,transparent);
+}
+.gym-settings-sheet .plate-disc-slot { height:26px; }
+.gym-settings-sheet .plate-disc { width:23px; }
+.gym-settings-sheet .plate-options { gap:6px; }
+.gym-settings-sheet [data-inventory] > label { display:grid; gap:6px; font-size:.86rem; }
+.gym-settings-sheet [data-inventory] .input { min-width:0; }
+.gym-picker-sheet .sheet-body { display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+.gym-picker-sheet .gym-search { position:relative; flex:none; margin:2px 0 7px; }
+.gym-search .icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:18px; color:var(--muted); }
+.gym-search .input { padding-inline:38px 10px; height:46px; }
+.gym-search input::placeholder { font-size:.86rem; }
+.gym-picker-sheet .gym-results { overflow:auto; overscroll-behavior:contain; height:min(62svh,570px); }
+.gym-results h3 { margin:10px 4px 2px; color:var(--muted); font-size:.8rem; font-weight:650; }
+.sheet .gym-result { grid-template-columns:22px minmax(0,1fr); background:color-mix(in srgb,var(--text) 6%,transparent); }
+.gym-result .icon { width:19px; color:var(--accent-text); }
+:root:is([data-no-backgrounds],[data-clear-fill]) .sheet :is(.gym-current,.gym-result,.gym-pass label) { background:none; }
+html:root .sheet .gym-result[aria-pressed=true] { background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink)); }
+.gym-result[aria-pressed=true] :is(.icon,small) { color:inherit; }
+.sheet .gym-result:focus-visible { outline-offset:-3px; }
+@media (prefers-reduced-motion:no-preference) {
+  .gym-group summary .icon:last-child { transition:transform .16s var(--ease); }
+  .gym-group[open] > :is(.gym-pass,[data-inventory]) { animation:gym-reveal .17s var(--ease); }
+  @keyframes gym-reveal { from { opacity:0; transform:translateY(-5px); } }
+}
 .preferences-sheet .sheet-body .toggle { min-height:44px; margin-block:0; }
 .preferences-sheet [data-inventory] { margin-block:12px; }
 .preferences-sheet .sheet-body label:has(> select) { min-width:0; }

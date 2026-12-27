@@ -110,11 +110,8 @@ for (const preset of additions) {
 
 // Keep legacy IDs readable for saved previews. The picker offers each color once.
 export const PALETTES = [
-  'ultra-white','graphite','ultra-dark',
-  'crimson','afterglow','espresso','copper','ember','linen',
-  'volt','moss','forest','sage','aurora','borealis','lagoon',
-  'neon-tide','icy-blue','skyline','abyss','midnight','amethyst',
-  'plum','orchid','mulberry','blossom'
+  'ultra-white','graphite','ultra-dark','espresso','crimson','ember',
+  'volt','forest','lagoon','skyline','midnight','orchid'
 ].map(id => THEME_SETS.find(p => p.id === id));
 
 /** Glass, outlines and wallpaper are presentation choices for the same palette. */
@@ -127,10 +124,10 @@ export function activePalette(settings) {
   const preset = THEME_SETS.find(({appearance: candidate}) =>
     candidate.theme.base === theme.base && candidate.theme.color === theme.color &&
     ['backgroundColor','surfaceColor','textColor'].every(key => candidate[key] === appearance[key]));
-  return preset && PALETTES.find(p => p.id === preset.id.replace(/-glass$/, ''));
+  return preset && THEME_SETS.find(p => p.id === preset.id.replace(/-glass$/, ''));
 }
 
-export const usesGlassSurfaces = settings => settings.glassSurfaces ?? (settings.wallpaperGlass === true);
+export const usesGlassSurfaces = settings => settings.glassSurfaces ?? settings.wallpaperGlass ?? true;
 export const keepsOutlines = settings => settings.keepOutlines
   ?? (usesGlassSurfaces(settings) || activePalette(settings)?.isNew === true);
 

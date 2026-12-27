@@ -319,6 +319,7 @@ test('Graphite round trip, Undo, independent glass and themed field',async ({pag
   await page.locator('#page-today [data-open-settings]').click();
   await page.locator('[data-settings-section=appearance]').click();
   const graphite=page.locator('[data-theme-set=graphite]');
+  await page.locator('[data-glass-look]').uncheck();
   await graphite.click();
   await page.locator('[data-theme-set=ultra-dark]').click();
   await graphite.click();
@@ -653,6 +654,26 @@ test('view workout leaves the clock stopped and the exercise note remains in Pla
   await note.fill('Seat five');
   await note.blur();
   await expect.poll(()=>page.evaluate(async()=>(await import('/js/state.js')).state.workouts.Push[0].note)).toBe('Seat five');
+});
+
+test('a revealed password survives validation and is masked again for retry',async ({page})=>{
+  await gate(page);
+  const form=page.locator('#authForm');
+  const email=form.locator('[name=email]');
+  const password=form.getByLabel('Password',{exact:true});
+  const reveal=form.getByRole('button',{name:'Show password'});
+  await email.fill('incomplete');
+  await password.fill('synthetic-only');
+  await reveal.click();
+  await expect(password).toHaveAttribute('type','text');
+  await form.locator('[type=submit]').click();
+  await expect(form.locator('.form-error')).toContainText('Enter a valid email address');
+  await expect(password).toHaveValue('synthetic-only');
+  await expect(password).toHaveAttribute('type','password');
+  await expect(reveal).toBeVisible();
+  await email.fill(user.email);
+  await email.press('Enter');
+  await expect(page.locator('#page-today')).toBeVisible();
 });
 
 test('failed login and recovery keep a single download and return focus',async ({page})=>{

@@ -16,6 +16,17 @@ export const previewDemoProfile = previewDemoAccounts().find(row => row.id === p
 const guestPrefix = secondPreviewPhone ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
 const prefix = previewDemoProfile ? 'gymTrackerDemo' + phone + ':' + previewDemoProfile.id + ':'
   : guestPrefix;
+// Motion is a device preference. Keep each simulated phone independent,
+// while the launcher and its demo accounts share the same override.
+export const previewEffectsKey = guestPrefix + 'gymFullVisualEffects';
+export function readPreviewEffects() {
+  try { return localStorage.getItem(previewEffectsKey); } catch { return null; }
+}
+export function writePreviewEffects(enabled) {
+  try { localStorage.setItem(previewEffectsKey, JSON.stringify(enabled)); }
+  catch { emit('gym:storage-error', {key:'gymFullVisualEffects'}); }
+}
+
 const entryThemeKey = guestPrefix + 'previewEntryTheme';
 export function readPreviewEntryTheme() {
   try {

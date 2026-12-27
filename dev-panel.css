@@ -28,7 +28,7 @@ html[data-account-required] .dev-fab { display: none; }
   --gate-panel: color-mix(in srgb, var(--surface) var(--surface-alpha,92%), transparent);
   --gate-border: color-mix(in srgb, var(--text) 19%, transparent);
   --gate-pad: clamp(16px,5vw,25px);
-  --gate-sky: clamp(150px,23svh,210px);
+  --gate-sky: clamp(156px,24svh,230px);
   position:relative; isolation:isolate; overflow:clip; grid-template-columns:minmax(0,1fr);
   place-items:start center; padding:var(--safe-t) var(--gate-pad) calc(var(--safe-b) + 10px);
   color:var(--text); min-height:100svh;
@@ -36,23 +36,7 @@ html[data-account-required] .dev-fab { display: none; }
 #accountGate .account-gate-content { gap:10px; align-content:start; width:min(100%,400px); }
 #accountGate .account-gate-intro {
   position:relative; min-height:var(--gate-sky); display:flex; flex-direction:column;
-  align-items:center; justify-content:center; padding:18px 0 12px; gap:0;
-}
-.entry-sky {
-  position:absolute; z-index:-1; inset-block:0; left:50%; transform:translateX(-50%);
-  width:min(100vw,760px); pointer-events:none; color:var(--gate-accent);
-  background:radial-gradient(ellipse at 50% 47%,color-mix(in srgb,currentColor 14%,transparent), transparent 68%);
-  mask-image:linear-gradient(to bottom,transparent 0%,black 22%,black 70%,transparent);
-}
-.entry-sky svg {
-  display:block; width:100%; height:100%;
-  mask-image:radial-gradient(ellipse 42% 33% at 50% 65%,transparent 40%,black 90%);
-}
-:root[data-theme="light"] .entry-sky { color:var(--accent-text); }
-:root:not([data-star-background]) .entry-stars { display:none; }
-:root[data-no-backgrounds] .entry-sky { background:none; opacity:.5; }
-@media (min-width:500px) {
-  .entry-sky { mask-image:radial-gradient(ellipse 52% 56% at 50% 50%,black 47%,transparent); }
+  align-items:center; justify-content:center; padding:20px 0 10px; gap:10px;
 }
 .preview-entry-top {
   position:absolute;top:8px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
@@ -71,15 +55,26 @@ html[data-account-required] .dev-fab { display: none; }
 }
 .preview-entry-test .icon { width:20px; height:20px; }
 .preview-entry-mark { display:grid; place-items:center; color:var(--accent-text); }
-.preview-entry-mark svg { width:clamp(72px,21vw,88px); height:auto; }
-#accountGateTitle { font:850 clamp(30px,8.5vw,38px)/1.13 var(--display);letter-spacing:-.055em; }
+.preview-entry-mark svg { width:clamp(86px,27vw,116px); height:auto; }
+.preview-entry-mark feFlood { flood-color:currentColor; }
+#accountGateTitle {
+  font:800 clamp(19px,5.7vw,25px)/1.4 var(--display); letter-spacing:.19em;
+  padding-inline-start:.19em; text-transform:uppercase; text-align:center;
+}
 #accountGate #authForm {
-  display:block; padding:0; background:none;outline:0; box-shadow:none;
-  border:0; border-radius:0;
+  display:block; padding:clamp(10px,3.8vw,16px) clamp(10px,3.8vw,16px) 9px;
+  background:var(--gate-panel); border:1px solid var(--gate-border); outline:0; box-shadow:none; border-radius:24px;
+}
+@media not (prefers-reduced-transparency:reduce) {
+  :root[data-glass-surfaces]:not([data-clear-fill],[data-no-backgrounds]) #accountGate #authForm {
+    background-image:linear-gradient(145deg,color-mix(in srgb,var(--text) 6%,transparent),transparent 58%);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2);
+    box-shadow:0 10px 24px color-mix(in srgb,var(--page-bg,var(--bg)) 26%,transparent);
+  }
 }
 #accountGate #authForm .app-section-tabs {
-  display:grid; grid-template-columns:1fr 1.15fr; padding:4px; gap:4px; margin:0 0 16px;
-  min-height:52px; border:0; background:var(--gate-panel); border-radius:15px; outline:var(--panel-frame);
+  display:grid; grid-template-columns:1fr 1.22fr; padding:4px; gap:4px; margin:0 0 14px;
+  min-height:52px; border:0; background:color-mix(in srgb,var(--page-bg,var(--bg)) 74%,transparent); border-radius:15px; outline:0;
 }
 #accountGate #authForm .app-section-tabs button {
   flex-direction:row;align-items:center;justify-content:center;min-height:44px; min-width:0;
@@ -87,9 +82,13 @@ html[data-account-required] .dev-fab { display: none; }
 }
 #accountGate #authForm .app-section-tabs button .icon {width:17px;height:17px;}
 #accountGate #authForm .app-section-tabs button[aria-selected=true] {
-  background:var(--surface-3)!important; color:var(--text)!important; box-shadow:none;
+  background:color-mix(in srgb,var(--gate-accent) 18%,var(--surface))!important; color:var(--text)!important; box-shadow:none;
 }
 #accountGate #authForm .app-section-tabs button[aria-selected=true] .icon { color:var(--accent-text); }
+:root[data-theme=light] #accountGate #authForm .app-section-tabs button[aria-selected=true] {
+  background:color-mix(in srgb,var(--gate-accent) 72%,var(--surface))!important;
+  color:var(--gate-ink)!important;
+}
 #accountGate #authPanel { gap:11px; }
 #accountGate .entry-input { display:block; position:relative; }
 #accountGate .entry-input > :is(.icon,.entry-at) {
@@ -102,7 +101,8 @@ html[data-account-required] .dev-fab { display: none; }
   color:var(--text); border-radius:13px;border:1px solid var(--gate-border); outline:0; box-shadow:none;
 }
 #accountGate #authForm .entry-input input[name=password] { padding-right:45px; }
-#accountGate #authForm .entry-input input:focus { border-color:var(--accent-text); }
+#accountGate #authForm .entry-input input:focus { border-color:var(--accent-text); box-shadow:0 0 0 3px var(--accent-soft); }
+#accountGate .entry-input:focus-within > :is(.icon,.entry-at) { color:var(--accent-text); }
 #accountGate .entry-input input::placeholder { font-size:14px; color:var(--gate-muted); opacity:1; }
 #accountGate [data-reveal-password] {
   position:absolute; right:3px; top:3px;display:grid;place-items:center;width:44px;
@@ -121,7 +121,7 @@ html[data-account-required] .dev-fab { display: none; }
 #accountGate .account-entry-sharing {font-size:12px;line-height:1.45;color:var(--gate-muted); }
 #accountGate .consent { gap:10px;font-size:13px; line-height:1.4; }
 #accountGate .preview-entry-demo {
-  background:var(--gate-panel); color:var(--text); border:0;outline:var(--panel-frame); font-size:14px;
+  background:var(--gate-panel); color:var(--text); border:1px solid var(--gate-border);outline:0; font-size:14px; border-radius:16px;
 }
 #previewEntryDemoArrow,#gateDownloadIcon { display: inline-flex; color:var(--accent-text); }
 #previewEntryDemoArrow .icon {width:18px;height:18px;}
@@ -134,23 +134,24 @@ html[data-account-required] .dev-fab { display: none; }
 #accountGate .entry-palette b {color:var(--text);}
 #accountGate .entry-palette .icon { width:16px; height:16px; }
 #accountGate .entry-palette[aria-expanded=true] .icon { transform:rotate(180deg); }
-#accountGate .entry-appearance .toggle { margin:0; padding:0; }
+#accountGate .entry-appearance .toggle { margin:0; padding:0; background:none; outline:0; }
 #accountGate .preview-theme-grid {
   display:flex; gap:2px; overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:none;
   scroll-snap-type:x proximity; padding:1px 0; margin-inline:-3px;
   mask-image:linear-gradient(90deg,black 96%,transparent);
 }
 #accountGate .preview-theme-grid.expanded {
-  overflow:visible; flex-wrap:wrap; mask-image:none;
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px 2px;
+  margin:0; overflow:visible; mask-image:none;
 }
 #accountGate .preview-theme-tile {
   display:grid; place-items:center; padding:0; flex:0 0 44px; min-height:44px; background:none;
   border:0; border-radius:13px; scroll-snap-align:start;
 }
 .preview-theme-swatch {
-  width:34px; height:34px; display:grid; place-items:center; border-radius:11px;
-  background:linear-gradient(135deg,var(--swatch-accent) 24%,var(--swatch-middle) 130%);
-  color:var(--gate-ink); border:1px solid color-mix(in srgb, var(--swatch-accent) 80%,transparent);
+  width:clamp(33px,9.5vw,40px); aspect-ratio:1; display:grid; place-items:center; border-radius:12px;
+  background:linear-gradient(135deg,var(--swatch-start),var(--swatch-middle) 49%,var(--swatch-accent) 50%);
+  color:var(--gate-ink); border:1px solid color-mix(in srgb, var(--swatch-accent) 55%,transparent);
 }
 .preview-theme-tile[aria-pressed=true] .preview-theme-swatch {
   background:var(--swatch-accent); outline:2px solid var(--accent-text); outline-offset:3px;
@@ -164,16 +165,17 @@ html[data-account-required] .dev-fab { display: none; }
 html:root:is([data-no-backgrounds],[data-clear-fill]) #accountGate {
   --gate-panel:transparent;
 }
+html:root:is([data-no-backgrounds],[data-clear-fill]) #accountGate #authForm .app-section-tabs { background:none; }
 #accountGate :is(button,a):focus-visible {outline:2px solid var(--accent-text);outline-offset:-2px;}
 @media (max-width:350px) {
-  #accountGate #authForm .app-section-tabs button { font-size:13px;gap:4px; }
+  #accountGate #authForm .app-section-tabs button { font-size:13px;gap:4px; padding:0 2px; }
   #accountGate .account-entry-links .link-btn {font-size:12px;}
   #accountGate .entry-input input::placeholder {font-size:13px;}
 }
 @media (max-height:680px) {
   #accountGate { --gate-sky:124px; }
-  .preview-entry-mark svg {width:63px;}
-  #accountGateTitle {font-size:29px;}
+  #accountGate .account-gate-intro {padding:12px 0 4px;gap:5px;}
+  .preview-entry-mark svg {width:74px;}
 }
 @media (hover:hover) {
   #accountGate :is(.link-btn,.preview-entry-test,[data-reveal-password]):hover { color:var(--text); }
@@ -181,7 +183,12 @@ html:root:is([data-no-backgrounds],[data-clear-fill]) #accountGate {
 }
 @media (prefers-reduced-motion:no-preference) {
   #accountGate .entry-input input, #accountGate button, .entry-palette .icon, .preview-theme-swatch { transition:background-color .15s, color .15s, border-color .15s, transform .15s; }
-  #authPanel {animation:entry-arrive .18s var(--ease);}
+  #accountGate .entry-input input { transition:border-color .15s, box-shadow .15s; }
+  #accountGate #authPanel[aria-labelledby=auth-tab-signin] { animation:entry-arrive .2s var(--ease); }
+  #accountGate #authPanel[aria-labelledby=auth-tab-signup] { animation:entry-create .2s var(--ease); }
+  #accountGate .preview-theme-grid.expanded, #accountGate .account-entry .form-error:not(:empty) { animation:entry-arrive .18s var(--ease); }
+  #accountGate .preview-theme-tile[aria-pressed=true] .preview-theme-swatch { animation:choice-feedback .22s var(--ease); }
   .preview-entry-mark {animation:entry-arrive .38s var(--ease);}
+  @keyframes entry-create { from {opacity:.25; transform:translateX(6px)} }
   @keyframes entry-arrive { from {opacity:0;transform:translateY(5px)} }
 }

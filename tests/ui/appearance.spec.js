@@ -192,10 +192,13 @@ test('Glass look defaults to a visible button glow and keeps a saved 0% glow', a
   await page.locator('[data-create-demo="lab"]').evaluate(button => button.click());
   await expect(page.locator('#page-today')).toBeVisible();
   const root = page.locator('html');
-  await expect(root).toHaveCSS('--glow-opacity','0%');
-  await expect(root).not.toHaveAttribute('data-keep-outlines','');
+  await expect(root).toHaveAttribute('data-glass-surfaces','');
+  await expect(root).toHaveCSS('--glow-opacity','32%');
   await page.locator('#page-today [data-open-settings]').click();
   await page.getByRole('button',{name:/^Customize/}).click();
+  await page.getByRole('checkbox',{name:'Glass look'}).uncheck();
+  await expect(root).toHaveCSS('--glow-opacity','0%');
+  await expect(root).not.toHaveAttribute('data-keep-outlines','');
   await page.getByRole('checkbox',{name:'Glass look'}).check();
   await expect(root).toHaveAttribute('data-glass-surfaces','');
   await expect(root).toHaveAttribute('data-keep-outlines','');

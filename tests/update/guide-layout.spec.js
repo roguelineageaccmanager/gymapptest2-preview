@@ -14,7 +14,7 @@ for (const [width,theme,glass] of [[320,'Midnight'],[360,'Graphite'],[375,'Ultra
       await page.setViewportSize({width,height:780});
       await page.goto(site.url);
       await page.getByRole('button',{name:theme,exact:true}).click();
-      if (glass) await page.locator('[data-entry-glass]').check();
+      await page.locator('[data-entry-glass]').setChecked(!!glass);
       await page.getByRole('button',{name:'Try a demo account'}).click();
       await page.locator('[data-create-demo="lab"]').click();
       await page.locator('#page-today [data-open-settings]').click();
