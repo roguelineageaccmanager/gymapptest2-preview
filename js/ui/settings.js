@@ -494,7 +494,7 @@ function settingsSectionBody(section) {
     <div><label class="toggle"><input type="checkbox" data-public-profile${account.profile?.public_profile !== false ? raw(' checked') : ''}><span>${tr('Public profile','Öffentliches Profil')}</span></label>
       <p class="muted small">${account.profile?.public_profile !== false ? tr('Signed-in members can find your profile.','Angemeldete Mitglieder können dein Profil finden.') : tr('Only accepted friends can find and open your profile. You can still invite others.','Nur Freunde können dein Profil finden und öffnen. Du kannst weiterhin andere einladen.')}</p></div>
     <div><label class="toggle"><input type="checkbox" data-score-sharing${account.profile?.share_scores === true ? raw(' checked') : ''}><span>${tr('Join friends leaderboard','An der Rangliste teilnehmen')}</span></label>
-      <p class="muted small">${tr('Accepted friends can see your rank and published workout totals.','Freunde sehen deinen Rang und veröffentlichte Trainingssummen.')}</p></div>
+      <p class="muted small">${tr('Accepted friends can see your rank, workouts and completed set totals.','Freunde sehen deinen Rang, deine Trainings und die Zahl abgeschlossener Sätze.')}</p></div>
     <div><label class="toggle"><input type="checkbox" data-share-weight${account.profile?.share_latest_weight === true ? raw(' checked') : ''}><span>${tr('Share latest weigh-in','Letztes Gewicht teilen')}</span></label>
       <p class="muted small">${tr('Shares one weigh-in with accepted friends.','Teilt nur das letzte Gewicht mit Freunden.')}</p></div>
     <div><label class="field"><span>${tr('Workout reminder','Trainingserinnerung')}</span>
@@ -720,6 +720,14 @@ async function submitAccountForm(event) {
 }
 
 export function initSettings() {
+  listen('gym:open-score-sharing', () => {
+    if (!account.user || currentPage() !== 'crew') return;
+    openSettings();
+    openSettingsSection('privacy');
+    const toggle = $('page-settings').querySelector('[data-score-sharing]');
+    toggle?.focus({preventScroll:true});
+    toggle?.scrollIntoView({block:'center'});
+  });
   applyLanguage();
   listen('gym:preferences-updated', applyLanguage);
   const page = $('page-settings');

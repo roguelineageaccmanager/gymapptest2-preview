@@ -1,0 +1,74 @@
+/* Compact social summaries use the saved surface, outline and rank palettes. */
+:is(#page-crew,[data-slide-page="page-crew"]) .app-section-tabs { margin-bottom:12px; }
+.crew-today { grid-template-columns: minmax(0,1fr); gap:8px; margin-bottom:12px; }
+.crew-today:has(.crew-live):has(.crew-requests) { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
+.crew-today .gd-teaser { grid-column:1/-1; }
+.crew-today .teaser, #crew-panel > .crew-live {
+  min-width:0; min-height:52px; padding:8px 10px; gap:8px; border-radius:var(--r-md);
+}
+#crew-panel > .crew-live { margin:0 0 10px; width:100%; }
+#crew-panel .crew-live, #crew-panel .crew-requests {
+  display:flex; text-align:left; align-items:center;
+}
+#crew-panel .crew-live .teaser-copy, #crew-panel .crew-requests .teaser-copy { flex:1; min-width:0; display:grid; gap:2px; }
+#crew-panel :is(.crew-requests,.crew-live) .teaser-copy b { font-size:13px; white-space:normal; line-height:1.2; }
+#crew-panel :is(.crew-requests,.crew-live) .teaser-copy small { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:12px; color:var(--muted); }
+#crew-panel .crew-live-avatars { position:relative; }
+#crew-panel .crew-live-avatars .avatar { width:26px; height:26px; min-width:26px; font-size:12px; }
+#crew-panel .crew-live-avatars::after, .training-live::before {
+  content:""; width:7px; height:7px; display:inline-block; border-radius:50%; background:var(--success,var(--accent));
+}
+#crew-panel .crew-live-avatars::after { position:absolute; bottom:0; right:0; box-shadow:0 0 0 2px var(--surface); }
+#crew-panel .crew-requests .teaser-icon { width:27px; height:27px; }
+#crew-panel .teaser .chev .icon { width:16px; height:16px; }
+#crew-panel .leaderboard-controls h2 { font-size:16px; }
+#crew-panel .ranking { gap:6px; }
+html:root :is(#page-crew,[data-slide-page="page-crew"]) .ranking .leaderboard-row {
+  min-height:58px; padding:7px 10px; column-gap:8px; grid-template-columns:2ch auto minmax(0,1fr) auto;
+}
+#crew-panel .leaderboard-identity { padding:0; min-width:0; }
+#crew-panel .leaderboard-row .rank { font-size:12px; }
+#crew-panel :is(.leaderboard-identity,.friend-profile-link) .row-main { display:grid; min-width:0; grid-template-columns:minmax(0,1fr); gap:3px; }
+#crew-panel :is(.leaderboard-identity,.friend-profile-link) .row-main b { font-size:14px; line-height:1.22; overflow-wrap:anywhere; }
+#crew-panel :is(.member-next-workout,.member-presence) { font-size:12px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#crew-panel :is(.leaderboard-row,.friend-profile-link):has([data-status="training"]) .member-next-workout,
+#crew-panel :is(.leaderboard-row,.friend-profile-link):not(:has([data-status="training"])) .member-presence:has(+.member-next-workout) { display:none; }
+#crew-panel .leaderboard-row[data-self=true] .avatar { outline:2px solid var(--text); outline-offset:2px; }
+#crew-panel .leaderboard-row:not(.has-strength-rank) .leaderboard-strength { display:block; font-variant-numeric:tabular-nums; }
+#crew-panel .board-hint { margin:4px 2px; }
+#crew-panel .leaderboard-score b { overflow-wrap:anywhere; }
+html:root :is(#page-crew,[data-slide-page="page-crew"]) .friend-cards > .friend-card { padding:6px 10px; min-height:58px; }
+#crew-panel .friend-row .friend-profile-link { gap:10px; }
+#crew-panel .friend-cards .avatar { width:34px; min-width:34px; height:34px; }
+#crew-panel .add-friend { padding:10px 12px; }
+#crew-panel .add-friend-label { font-size:13px; }
+#crew-panel .section-title { margin:15px 2px 7px; }
+#crew-panel .row-request { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:6px; }
+#crew-panel .row-request .row-main { overflow-wrap:anywhere; }
+#crew-panel .row-request .btn { padding:0 10px; min-width:44px; min-height:44px; }
+#crew-panel .row-request .btn-ghost { padding:0; }
+.training-roster-sheet .training-count { margin:0 0 6px; font-size:13px; color:var(--muted); }
+.training-person { gap:10px; padding:10px 0; min-height:60px; }
+.training-person .row-main { min-width:0; overflow-wrap:anywhere; }
+.training-live { display:inline-flex; gap:6px; align-items:center; font-weight:700; font-size:12px; }
+.training-empty { margin:8px 0 16px; }
+.training-summary { display:flex; align-items:center; justify-content:space-between; margin:4px 0 10px; gap:8px; font-size:14px; }
+.training-workout-sheet progress { appearance:none; width:100%; height:7px; border:0; border-radius:7px; overflow:hidden; background:var(--surface-2); accent-color:var(--accent); }
+.training-workout-sheet progress::-webkit-progress-bar { background:var(--surface-2); }
+.training-workout-sheet progress::-webkit-progress-value { background:var(--accent); border-radius:7px; }
+.training-lifts { padding:0; margin:8px 0 0; list-style:none; }
+.training-lifts li { display:grid; align-items:center; grid-template-columns:24px minmax(0,1fr) auto; gap:9px; font-size:14px; min-height:52px; padding:6px 0; overflow-wrap:anywhere; }
+.training-lifts li > span:first-child { text-align:center; color:var(--muted); font-variant-numeric:tabular-nums; }
+.training-lifts .training-complete > span:first-child { color:var(--accent-text,var(--text)); }
+.training-lifts li > b { font-size:13px; font-variant-numeric:tabular-nums; }
+.training-lifts small { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+@media (max-width:380px) {
+  #crew-panel .crew-today:has(.crew-live):has(.crew-requests) :is(.teaser-icon,.crew-live-avatars > * + *) { display:none; }
+  #crew-panel .crew-today .teaser { gap:5px; padding-inline:8px; }
+  #crew-panel .leaderboard-controls h2 { font-size:15px; }
+  #crew-panel .leaderboard-controls .board-picker { padding:7px 9px; gap:5px; }
+  #crew-panel :is(.friend-card,.leaderboard-row) .leaderboard-strength { display:grid; grid-template-columns:auto auto; max-width:110px; gap:4px; }
+  #crew-panel :is(.leaderboard-row,.friend-card) .leaderboard-strength .rank-emblem { width:19px; height:23px; }
+  #crew-panel .leaderboard-score { font-size:12px; }
+  #crew-panel .row-request .avatar { width:28px; min-width:28px; height:28px; }
+}

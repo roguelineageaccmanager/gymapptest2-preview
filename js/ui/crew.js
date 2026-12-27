@@ -1,3 +1,4 @@
+import { openTrainingRoster, trainingFriends } from './training-now.js';
 import { activityFor, activityLabel, initPresence, refreshPresence } from '../cloud/activity.js';
 import { streakBadge } from './streak.js';
 import { rankText, rankFromScore } from '../domain/ranks.js';
@@ -51,6 +52,8 @@ let loadingFor = null;
 let queued = null; // { promise, resolve } of the load that runs after the current one
 let leaderboardRequest = null;
 let leaderboardOwner = null;
+let trainingKey = '';
+const friendsKey = () => (crew.friendships?.friends || []).map(x=>x.userId).sort().join('|');
 let retrying = false; // a "Try again" the user pressed is running
 /**
  * Reloads friends and next-workout summaries. A call while a load runs queues one more, so
@@ -71,13 +74,20 @@ function refreshCrew() {
 
       includeNextWorkouts ? Promise.resolve(supabase.rpc('friend_next_workouts', { from_day: ymd() })).catch(() => ({ data: [] })) : null,
     ]);
-    if (me() !== forUser) return; // signed out or switched account meanwhile
+    if (me() !== forUser || !account.ready) return; // signed out or switched account meanwhile
     crew.error = f.error && !f.missing ? f.error : '';
     if (!f.error) {
+      const previous = friendsKey();
       const known = new Set(crew.friendships?.incoming.map(request => request.id));
       const incoming = f.data.incoming.filter(request => !known.has(request.id));
       const test = crew.friendships?.incoming.find(r => r.id === 'preview-request'); // preview test tools
       crew.friendships = f.data;
+      if (previous !== friendsKey()) {
+        // Remove former friends immediately, including when a previous read is slow.
+        const allowed = new Set([forUser,...f.data.friends.map(x=>x.userId)]);
+        if (Array.isArray(crew.leaderboard)) crew.leaderboard = crew.leaderboard.filter(x=>allowed.has(x.user_id));
+        if (leaderboardOwner === forUser || leaderboardRequest) loadLeaderboard(true);
+      }
       if (test && !f.data.incoming.some(r => r.id === test.id)) f.data.incoming.unshift(test);
       if (incoming.length) requestNotice(incoming.length === 1 ? 'Friend request from @' + incoming[0].username
         : incoming.length + ' new friend requests', incoming);
@@ -96,19 +106,30 @@ function refreshCrew() {
   return loading;
 }
 
-function loadLeaderboard() {
+function loadLeaderboard(invalidate = false) {
   const owner = me();
   if (!account.user || !owner || !account.ready) return;
-  if (leaderboardRequest?.owner === owner) return leaderboardRequest.promise;
+  if (leaderboardRequest?.owner === owner) {
+    if (invalidate) leaderboardRequest.stale = true;
+    return leaderboardRequest.promise;
+  }
+  if (!crew.friendships) {
+    if (crew.error) return;
+    return (loading || refreshCrew()).then(()=>{ if (me() === owner && crew.friendships) return loadLeaderboard(); });
+  }
   const request = { owner };
   leaderboardRequest = request;
   request.promise = (async () => {
     const r = await social.loadLeaderboard(crew.friendships?.friends || [])
       .catch(() => ({ error: 'Could not load the leaderboard.' }));
-    if (leaderboardRequest !== request || me() !== owner) return;
+    if (leaderboardRequest !== request || me() !== owner || !account.ready) return;
+    if (request.stale) {
+      leaderboardRequest = null;
+      return loadLeaderboard();
+    }
     leaderboardOwner = owner;
     crew.leaderboard = r.error ? { error: r.error } : r.data;
-    if (currentPage() === 'crew' && crew.tab === 'ranking') renderCrew();
+    if (currentPage() === 'crew' && ['ranking','friends'].includes(crew.tab)) renderCrew();
     if (!r.error) {
       const ids = r.data.map(row => row.user_id);
       loadProfilePictures(ids);
@@ -122,7 +143,7 @@ function loadLeaderboard() {
 
 async function loadTabData() {
   if (!account.user) return;
-  if (crew.tab === 'ranking') await loadLeaderboard();
+  if (crew.tab === 'ranking' || crew.tab === 'friends') await loadLeaderboard();
   if (crew.tab === 'announcements') await refreshAnnouncements();
   if (crew.tab === 'dates') await refreshGymDates();
 }
@@ -246,12 +267,14 @@ export function renderCrew() {
     return;
   }
   if (currentPage() === 'crew' && crew.loadedFor !== me() && !loading) refreshCrew();
+  trainingKey = trainingSignature();
   render(page, html`${head(guest ? 'demo' : 'crew')}
     <div class="segmented app-section-tabs" role="tablist" data-section-tabs="friends" aria-label="Friends sections">
       ${SECTIONS.filter(([id]) => id !== 'announcements').map(([id, label]) => html`<button type="button" role="tab" id="crew-tab-${id}" aria-controls="crew-panel" aria-selected="${crew.tab === id ? 'true' : 'false'}" tabindex="${crew.tab === id ? '0' : '-1'}" data-crew-tab="${id}">${CREW_TAB_ICONS[id]}<span>${label}</span>${sectionNotice(id)}</button>`)}
     </div>
     ${crew.error || retrying ? html`<div class="notice error" data-key="crew-error"><span>${crew.error || 'Loading…'}</span> <button type="button" class="link-btn inline" data-retry${busyAttr(retrying)}>${retrying ? 'Trying…' : 'Try again'}</button></div>` : ''}
     <div id="crew-panel" data-key="crew-${crew.tab}" role="tabpanel" aria-labelledby="crew-tab-${crew.tab}">
+      ${crew.tab === 'ranking' ? todayStrip() : crew.tab === 'friends' ? trainingNowCard(trainingFriends(crew.friendships?.friends)) : ''}
       ${crewPanel(crew.tab)}
     </div>`);
   paintProfileBanners(page);
@@ -268,13 +291,13 @@ function friendsPanel() {
   if (!f) return loadingCard('Loading friends…');
   return html`
     <form class="card add-friend" id="addFriendForm" data-key="add-friend">
-      <label class="add-friend-label" for="friendName"><span class="add-friend-icon" aria-hidden="true">${icons.plus}</span>Add a friend by username</label>
+      <label class="add-friend-label" for="friendName">Add a friend by username</label>
       <div class="input-row"><span class="input-prefix" aria-hidden="true">@</span><input class="input" id="friendName" data-section-draft autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21" placeholder="username" enterkeyhint="send"><button class="btn btn-primary" type="submit"${busyAttr(pending.has('add'))}>Add</button></div>
     </form>
     ${f.incoming.length ? html`<h2 class="section-title" data-key="req-title">Requests <span class="muted">${f.incoming.length}</span></h2><div class="friend-cards" data-key="req-list">${f.incoming.map((x) => html`
-      <div class="row row-request friend-card" data-key="req-${x.id}">${profileAvatar(x.username, 'md', x.userId)}<div class="row-main"><b>@${x.username}</b><small>wants to be friends</small></div>
+      <div class="row row-request friend-card" data-key="req-${x.id}">${profileAvatar(x.username, 'md', x.userId)}<div class="row-main"><b>@${x.username}</b></div>
         <button type="button" class="btn btn-primary btn-sm" data-accept="${x.id}"${busyAttr(pending.has(x.id))} aria-label="Accept request from ${x.username}">Accept</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-decline="${x.id}" data-user="${x.userId}" data-name="${x.username}"${busyAttr(pending.has(x.id))} aria-label="Decline request from ${x.username}">Decline</button></div>`)}</div>` : ''}
+        <button type="button" class="btn btn-ghost btn-sm" data-decline="${x.id}" data-user="${x.userId}" data-name="${x.username}"${busyAttr(pending.has(x.id))} aria-label="Decline request from ${x.username}">${icons.x}</button></div>`)}</div>` : ''}
     <h2 class="section-title" data-key="friends-title">Friends ${f.friends.length ? html`<span class="muted">${f.friends.length}</span>` : ''}</h2>
     ${f.friends.length ? html`<div class="friend-cards" data-key="friends-list">${byRank(f.friends).map((x) => {
       const next = crew.nextWorkouts.find(w => w.user_id === x.userId);
@@ -302,7 +325,9 @@ function timeText(seconds) {
 
 function scoreFor(row, board) {
   let value;
-  if (board === 'gym-time') value = row.total_seconds;
+  if (board === 'sets') value = row.sets_count;
+  else if (board === 'workouts') value = row.workouts_count;
+  else if (board === 'gym-time') value = row.total_seconds;
   else if (board === 'rank') value = row.rank_score;
   else if (board === 'streak') value = row.best_streak;
   else if (board === 'body-weight') value = row.weight_kg;
@@ -312,16 +337,25 @@ function scoreFor(row, board) {
 }
 
 function scoreText(value, board) {
+  if (board === 'sets' || board === 'workouts') return Number(value).toLocaleString() + ' ' + (value === 1 ? board.slice(0,-1) : board);
   if (board === 'gym-time') return timeText(value);
   if (board === 'rank') return rankText(value);
   if (board === 'streak') return value + (value === 1 ? ' day' : ' days');
   return Number(value).toLocaleString() + ' kg';
 }
 
+const boardDescriptions = {
+  rank:[icons.star, 'Highest strength rank first'],
+  sets:[icons.list, 'All completed working sets'],
+  workouts:[navIcons.calendar, 'Saved training sessions'],
+  'gym-time':[icons.clock, 'Time spent training'],
+  streak:[icons.flame, 'Longest training streak'],
+  'body-weight':[icons.scale, 'Latest weigh-in · heaviest first'],
+};
 function leaderboardBoards() {
   const customBoards = (Array.isArray(state.settings.leaderboardExercises) ? state.settings.leaderboardExercises : [])
     .filter((name) => typeof name === 'string' && name.trim()).slice(0, 8);
-  return [['rank', 'Strength rank'], ['gym-time', 'Gym time'], ['streak', 'Best streak'], ['body-weight', 'Body weight'],
+  return [['rank', 'Strength rank'], ['sets', 'Completed sets'], ['workouts', 'Workouts'], ['gym-time', 'Gym time'], ['streak', 'Best streak'], ['body-weight', 'Body weight'],
     ...customBoards.map((name) => ['exercise:' + name, name])];
 }
 
@@ -331,11 +365,11 @@ export function leaderboardRow(r, rank, score, board, activity, next) {
   const strengthRank = strengthScore == null ? null : rankFromScore(strengthScore);
   const strengthLabel = strengthRank ? rankText(strengthScore) : 'Unranked';
   return html`
-    <button type="button" class="row leaderboard-row${strengthRank ? ' has-strength-rank' : ''}" data-position="${rank}" data-key="rank-${r.user_id}" data-view-profile="${r.user_id}" data-name="${r.username}" data-rank-color="${strengthRank?.color || 'var(--line)'}" aria-label="View ${r.username} profile · ${score == null ? 'Unranked' : scoreText(score, board)}">
+    <button type="button" class="row leaderboard-row${strengthRank && board === 'rank' ? ' has-strength-rank' : ''}" data-position="${rank}" data-self="${String(r.user_id === me())}" data-key="rank-${r.user_id}" data-view-profile="${r.user_id}" data-name="${r.username}" data-rank-color="${strengthRank?.color || 'var(--line)'}" aria-label="View ${r.username} profile · ${score == null ? 'Unranked' : scoreText(score, board)}">
       <span class="rank" aria-label="${rank ? 'Rank ' + rank : 'Unranked'}" title="${rank ? 'Rank ' + rank : 'Unranked'}">${rank || '–'}</span>${presenceAvatar(r.username, 'md', r.user_id, status)}
       <span class="leaderboard-identity"><span class="row-main"><b>${r.username}${roleBadge(r.user_id)}${trainedMark(r)}</b>
         ${memberStatus(r.user_id, status, next)}</span></span>
-      <span class="leaderboard-strength" title="${strengthLabel}">${rankBadge(strengthRank)}<span class="leaderboard-score">${board === 'rank' && strengthRank ? html`<b class="rank-label">${strengthRank.name}</b><small>${strengthRank.lp} LP</small>` : html`<b>${score == null ? '—' : scoreText(score, board)}</b>`}</span></span>
+      <span class="leaderboard-strength" title="${strengthLabel}">${board === 'rank' ? rankBadge(strengthRank) : ''}<span class="leaderboard-score">${board === 'rank' && strengthRank ? html`<b class="rank-label">${strengthRank.name}</b><small>${strengthRank.lp} LP</small>` : html`<b>${score == null ? '—' : scoreText(score, board)}</b>`}</span></span>
     </button>`;
 }
 
@@ -354,44 +388,54 @@ function rankingPanel() {
   const unranked = visible.filter((r) => scoreFor(r, crew.leaderboardBoard) == null);
   const row = (r, rank, score) => leaderboardRow(r, rank, score, crew.leaderboardBoard,
     activityFor(r.user_id), r.user_id === me() ? nextPlannedWorkout(state) : crew.nextWorkouts.find(w => w.user_id === r.user_id));
-  const mine = ranked.findIndex(x => x.row.user_id === me());
+  let position = 0;
+  ranked.forEach((entry,index) => {
+    if (!index || entry.score !== ranked[index-1].score) position = index+1;
+    entry.position = position;
+  });
+  const mine = ranked.find(x => x.row.user_id === me());
   return html`
-    ${todayStrip()}
     <section class="card leaderboard-controls" data-key="leaderboard-controls">
-      <h2>Friends leaderboard${mine >= 0 ? html`<small class="leaderboard-you">You're #${mine + 1} of ${ranked.length}</small>` : ''}</h2>
+      <h2>Leaderboard${mine ? html`<small class="leaderboard-you">You're #${mine.position} of ${ranked.length}</small>` : ''}</h2>
       <button type="button" class="board-picker" data-leaderboard-picker aria-label="Choose leaderboard" aria-haspopup="dialog"><span><b>${boards.find(([id]) => id === crew.leaderboardBoard)[1]}</b></span>${icons.chevron}</button>
 
     </section>
     <div class="ranking" data-key="ranking-list">
-      ${ranked.map((x, i) => row(x.row, i + 1, x.score))}
+      ${ranked.map(x => row(x.row, x.position, x.score))}
       ${unranked.map(r => row(r, 0, null))}
-      ${visible.length ? '' : html`<p class="muted">People appear here after joining in Privacy &amp; notifications.</p>`}
+      ${crew.leaderboardBoard === 'sets' && unranked.length ? html`<p class="small muted board-hint">A dash means no set total has been synced yet.</p>` : ''}
+      ${account.user && account.profile?.share_scores === false ? html`
+        <button type="button" class="row row-btn board-privacy" data-board-privacy>
+          <span class="row-main"><b>Your scores are private</b><small>Manage leaderboard sharing</small></span>
+          <span class="chev">${icons.chevron}</span>
+        </button>` : !visible.length ? html`<p class="muted">No shared scores yet.</p>` : ''}
     </div>`;
 }
 
 export function trainingNowCard(training) {
   if (!training.length) return '';
   const shown = training.slice(0,2);
-  return html`<button type="button" class="teaser crew-live" data-crew-jump="friends" data-key="crew-live"
+  return html`<button type="button" class="teaser crew-live" data-training-now aria-haspopup="dialog" data-key="crew-live"
     aria-label="Training now, ${training.length} ${training.length === 1 ? 'friend' : 'friends'}">
     <span class="crew-live-avatars" aria-hidden="true">${shown.map(f=>profileAvatar(f.username,'sm',f.userId))}</span>
-    <span class="teaser-copy"><small>Training now</small><span class="crew-live-summary"><b>${shown.map(f=>f.username).join(', ')}</b>
-      ${training.length > shown.length ? html`<span class="crew-live-more" aria-hidden="true">+${training.length-shown.length}</span>` : ''}</span></span>
+    <span class="teaser-copy"><b>${training.length} training now</b><small>${shown.map(f=>f.username).join(', ')}${training.length > shown.length ? ' +' + (training.length-shown.length) : ''}</small></span>
     <span class="chev">${icons.chevron}</span>
   </button>`;
 }
 
+const trainingSignature = () => JSON.stringify(trainingFriends(crew.friendships?.friends).map(x=>[x.userId,x.workout]));
+
 // Above the leaderboard: who is training now, friend requests and the next gym date.
 function todayStrip() {
   const friends = crew.friendships?.friends || [];
-  const training = friends.filter(f => activityLabel(activityFor(f.userId)).startsWith('In workout'));
+  const training = trainingFriends(friends);
   const incoming = crew.friendships?.incoming.length || 0;
   const date = gymDatesTeaser();
   if (!training.length && !incoming && !date) return '';
   return html`<section class="crew-today" data-key="crew-today" aria-label="Today with friends">
     ${trainingNowCard(training)}
     ${incoming ? html`<button type="button" class="teaser crew-requests" data-crew-jump="friends" data-key="crew-requests"><span class="teaser-icon">${icons.users}</span>
-      <span class="teaser-copy"><small>Friend requests</small><b>${incoming} waiting for you</b></span><span class="chev">${icons.chevron}</span></button>` : ''}
+      <span class="teaser-copy"><b>${pendingLabel(incoming,'request')}</b><small>Review</small></span><span class="chev">${icons.chevron}</span></button>` : ''}
     ${date}
   </section>`;
 }
@@ -472,6 +516,11 @@ export function initCrew() {
       if (current) return removeOrBlock(current.id, current.userId, current.username, 'friend');
     } : null });
   });
+  on(page, 'click', '[data-board-privacy]', () => emit('gym:open-score-sharing'));
+  on(page, 'click', '[data-training-now]', () => openTrainingRoster(me,()=>crew.friendships?.friends || []));
+  listen('gym:presence', () => {
+    if (currentPage()==='crew' && ['ranking','friends'].includes(crew.tab) && trainingKey !== trainingSignature()) renderCrew();
+  });
   on(page, 'click', '[data-gd-open]', () => emit('gym:open-dates'));
   on(page, 'click', '[data-crew-jump]', (e, b) => { crew.tab = b.dataset.crewJump; renderCrew(); loadTabData(); $('crew-tab-' + crew.tab)?.focus({ preventScroll: true }); });
   on(page, 'click', '[data-add-friend-open]', () => {
@@ -507,7 +556,15 @@ export function initCrew() {
     const boards = leaderboardBoards();
     const picked = await openSheet({
       title: 'Leaderboard category', className: 'board-sheet',
-      body: html`<div class="board-options" role="listbox" aria-label="Leaderboard category">${boards.map(([id, label]) => html`<button type="button" class="board-option${id === crew.leaderboardBoard ? ' selected' : ''}" role="option" aria-selected="${id === crew.leaderboardBoard ? 'true' : 'false'}" data-board="${id}"><span class="board-symbol" aria-hidden="true">${id === 'gym-time' ? icons.clock : id === 'streak' ? icons.flame : icons.dumbbell}</span><span class="row-main"><b>${label}</b><small>${id === 'rank' ? 'Highest strength rank first' : id === 'gym-time' ? 'Time spent training' : id === 'streak' ? 'Longest training streak' : id === 'body-weight' ? 'Latest weigh-in · heaviest first' : 'Best weight lifted'}</small></span>${id === crew.leaderboardBoard ? html`<span class="tick">${icons.check}</span>` : ''}</button>`)}</div>`,
+      body: html`<div class="board-options" role="listbox" aria-label="Leaderboard category">${boards.map(([id,label]) => {
+        const [icon, description] = boardDescriptions[id] || [icons.dumbbell, 'Best weight lifted'];
+        const selected = id === crew.leaderboardBoard;
+        return html`<button type="button" class="board-option${selected ? ' selected' : ''}" role="option" aria-selected="${String(selected)}" data-board="${id}">
+          <span class="board-symbol" aria-hidden="true">${icon}</span>
+          <span class="row-main"><b>${label}</b><small>${description}</small></span>
+          ${selected ? html`<span class="tick">${icons.check}</span>` : ''}
+        </button>`;
+      })}</div>`,
       onMount: (sheet, close) => sheet.querySelectorAll('[data-board]').forEach((button) => { button.onclick = () => close(button.dataset.board); }),
     });
     if (!picked || !boards.some(([id]) => id === picked)) return;
@@ -551,7 +608,12 @@ export function initCrew() {
   on(page, 'click', '[data-accept]', async (e, b) => { if (await act(b.dataset.accept, () => socialActions().acceptRequest(b.dataset.accept), 'You are now friends.')) refreshCrew(); });
   on(page, 'click', '[data-decline]', (e, b) => removeOrBlock(b.dataset.decline, b.dataset.user, b.dataset.name, 'request'));
   on(page, 'click', '[data-cancel-request]', async (e, b) => { if (await act(b.dataset.cancelRequest, () => socialActions().removeFriendship(b.dataset.cancelRequest), 'Request cancelled.')) refreshCrew(); });
-  listen('gym:scores-updated', () => { if (crew.tab === 'ranking' && currentPage() === 'crew') loadTabData(); });
+  listen('gym:scores-updated', () => {
+    if (currentPage() === 'crew' && ['ranking','friends'].includes(crew.tab)) {
+      if (demoViewer()) renderCrew();
+      else loadLeaderboard(true);
+    } else if (leaderboardRequest) leaderboardRequest.stale = true;
+  });
 
   listen('gym:account', () => {
     if (!account.user || (crew.loadedFor && crew.loadedFor !== me()) ||
@@ -567,7 +629,7 @@ export function initCrew() {
     refresh('crew');
   });
   initPresence();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && account.user) refreshCrew(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && account.user) { refreshCrew(); if (currentPage() === 'crew') { refreshPresence(); loadTabData(); } } });
   // Keep friend requests current across visible app pages.
   setInterval(() => {
     if (document.hidden || !account.user || loading) return;

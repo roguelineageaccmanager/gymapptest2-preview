@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Social and live workouts · Preview 5.5.2 build 872e62360930d094
+
+- Based on Preview 4556406. [Friends in Preview](../README.md#friends-in-preview) covers the compact leaderboard, active friends list and workout options. New categories are Completed sets and Workouts. Tied scores share the same position. An opted-out user can reach Privacy directly without turning sharing on.
+- Count completed working rounds from merged logs through today, including timed and bodyweight entries. A finished pair counts once. Warm-ups and incomplete pairs are excluded. Stats and the leaderboard use the same session calculation. Upload sets_count inside the existing shared rank snapshot after workout data and the plan sync. Read just that number for eligible friends. Missing values stay unranked until the next sync from a compatible app. Membership changes and edits during uploads or reads invalidate stale results.
+- Training now uses accepted friends and fresh activity, independently of leaderboard opt-in. The roster opens the actual progress when shared, otherwise a name-matched saved routine labelled as planned or a message if unavailable. The live update contains exercise names and working-set counts only. Consent is local to this running workout and page. Foreground details expire after 18 seconds and background details after 90 seconds. Existing name-only presence may outlast the details.
+- [Database migration](../supabase/migrations/20261227084841_friend_workout_progress.sql) is required for real live progress. It has not been applied to any hosted database. The roster, existing routine preview and set totals work independently of the new endpoints. A local PGlite run exercised the migration with simulated authentication and [rollback checks](../tests/integration/friend-workout-progress.sql) for access, invalid payloads, expiry and clearing.
+- Lint, schema verification, service-worker metadata, 190 unit tests and 33 targeted Chromium checks passed on this base. Checked the offline demo, Graphite at 320 px, Midnight at 390 px and Ultra White Glass at 430 px. The earlier base passed 134 other browser tests and the Social suite separately. No production service, physical device or live-account tests.
+
 ## Weights and programmed warm-ups · Preview 5.5.2 build be4036c75c8aee83
 
 - **Plan → Training → Weights** groups plates, the per-gym dumbbell rack, machine loading and unit settings. The dumbbell picker accepts common sizes, ranges and custom decimals. Save one dumbbell’s weight. The rack, counted plates and machine settings remain independent and use the existing gym preference store.

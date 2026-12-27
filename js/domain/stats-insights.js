@@ -4,7 +4,7 @@
 import { addDays, parseYmd, startOfWeek, ymd } from '../core/dates.js';
 import { isSecondsTarget } from './measurement.js';
 import { exerciseId, exerciseName } from './exercises.js';
-import { eachSession, usesSideRows, workingSetProgress, workoutVolume } from './logs.js';
+import { eachSession, sessionLoad, usesSideRows, workingSetProgress } from './logs.js';
 import { rankFromScore } from './ranks.js';
 import { hasComparableWeight } from './exercise-logging.js';
 import { setupRuns } from './set-setup.js';
@@ -20,12 +20,6 @@ export function epley(weight, reps) {
   return r === 1 ? w : w * (1 + r / 30);
 }
 const round1 = value => Math.round(value * 10) / 10;
-
-/** Working sets and tonnage (kg × reps) of one session. */
-function sessionLoad(session) {
-  const sets = (session.exercises || []).reduce((total, exercise) => total + workingSetProgress(exercise).done, 0);
-  return { sets, volume: workoutVolume(session) };
-}
 
 /** Last `weeks` Monday-based weeks, oldest first: [{ start, sets, volume, workouts }]. */
 export function weeklyVolume(logs, today = ymd(), weeks = 12) {

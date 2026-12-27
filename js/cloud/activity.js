@@ -1,21 +1,43 @@
+import { demoActivity } from './demo-social.js';
 import { supabase } from './client.js';
 import { account } from './sync.js';
 import { emit, listen } from '../core/store.js';
-import { getActive } from '../ui/session.js';
+import { getActive, activeProgress } from '../ui/session.js';
 
 const activeWindowSeconds = 18;
 let lastSeen = new Map();
 let owner;
 let reading;
-let writing;
-let again = false; // a heartbeat was asked for while one was being sent
+let pendingWrite = Promise.resolve();
+let shared = null;
+const sessionKey = active => active && account.ready && account.user?.id
+  ? JSON.stringify([account.user.id,active.date,active.key,active.startedAt]) : null;
+
+// Consent lives only in this page, for the current user and running workout.
+export function progressShared() {
+  return !!shared && shared.key === sessionKey(getActive());
+}
+
+export async function setProgressSharing(enable) {
+  const active = getActive(), key = sessionKey(active);
+  if (!key) return 'This workout is no longer active.';
+  if (enable && !activeProgress(active).length) return 'Add an exercise before sharing.';
+  const request = enable ? {key} : null;
+  shared = request;
+  const sent = await heartbeat();
+  if (!enable) return sent ? 'Stopped sharing progress.' : 'Sharing stopped here. The last update will expire shortly.';
+  if (sent && request === shared && progressShared()) return 'Sharing progress with friends.';
+  if (shared === request) shared = null;
+  return 'Live sharing is unavailable. Try again after reconnecting or updating.';
+}
 
 function readyUser() {
   return !document.hidden && account.ready ? account.user?.id : undefined;
 }
 
 export function activityFor(id) {
-  return owner === account.user?.id ? lastSeen.get(id) : undefined;
+  if (!account.user) return demoActivity(id);
+  return owner === account.user.id ? lastSeen.get(id) : undefined;
 }
 
 export async function refreshPresence() {
@@ -41,35 +63,57 @@ export async function refreshPresence() {
 // for up to three hours, or until the next heartbeat. Saving or discarding the
 // workout sends a normal heartbeat without a workout, which ends that hold.
 // Older servers keep it for 90 s instead of 18 s, so this is safe either way.
-async function heartbeat() {
-  const hidden = document.hidden, workout = getActive()?.day || null;
-  const user = account.ready ? account.user?.id : undefined;
-  if (!user || (hidden && !workout)) return;
-  if (writing === user) { again = true; return; } // e.g. the app was hidden mid-request
-  writing = user;
-  try {
-    await supabase.rpc('touch_activity', { workout_name: workout, fast: !hidden });
-  } catch {
-    // The next heartbeat retries.
-  } finally {
-    if (writing === user) writing = undefined;
-  }
-  if (again) { again = false; heartbeat(); }
+function heartbeat() {
+  const ownerId = account.user?.id;
+  // Serialize opt-in, background and stop writes. Re-read the current session
+  // at send time so an old payload can never follow a stop or account change.
+  pendingWrite = pendingWrite.then(async () => {
+    const hidden = document.hidden, active = getActive();
+    const workout = active?.day || null;
+    if (!account.ready || !ownerId || ownerId !== account.user?.id) return false;
+    if (shared?.key !== sessionKey(active)) shared = null;
+    if (hidden && !workout && !shared) {
+      // A finish event while backgrounded must still clear the last workout.
+      if (!lastWorkoutSent) return false;
+    }
+    const args = {workout_name:workout,fast:!hidden};
+    lastWorkoutSent = !!workout;
+    const consent = shared;
+    if (consent && active) {
+      const progress = activeProgress(active);
+      if (progress.length && progress.length <= 80) {
+        try {
+          const result = await supabase.rpc('touch_workout_progress',{...args,share_progress:true,progress});
+          if (!result.error && result.data === true) return true;
+          if (result.error?.code === 'PGRST202' || result.data === false) {
+            if (shared === consent) shared = null;
+          }
+        } catch { /* Older servers keep the original presence call. */ }
+      }
+      if (ownerId === account.user?.id && account.ready) await supabase.rpc('touch_activity',args);
+      return false;
+    }
+    const result = await supabase.rpc('touch_activity',args);
+    return !result.error;
+  }).catch(()=>false);
+  return pendingWrite;
 }
+let lastWorkoutSent = false;
 
 export function initPresence() {
   listen('gym:account', () => {
+    if (!progressShared()) shared = null;
     if (owner !== account.user?.id) { owner = undefined; lastSeen.clear(); }
     heartbeat();
   });
   listen('gym:active-changed', heartbeat);
   document.addEventListener('visibilitychange', heartbeat);
   window.addEventListener('pagehide', heartbeat);
-  setInterval(heartbeat, 8000);
+  setInterval(() => { if (!document.hidden) heartbeat(); }, 8000);
   // "Active now" labels tick every second, but the server is asked only every 5 s.
   let tick = 0;
   setInterval(() => {
-    if (!readyUser() || !document.querySelector('#page-crew.active [data-member-status], .member-profile-sheet [data-member-avatar]')) { tick = 0; return; }
+    if (!readyUser() || !document.querySelector('#page-crew.active #crew-panel, .member-profile-sheet [data-member-avatar], .training-roster-sheet')) { tick = 0; return; }
     emit('gym:presence');
     if (tick++ % 5 === 0) refreshPresence();
   }, 1000);
