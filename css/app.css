@@ -5367,6 +5367,13 @@ html:root body #page-settings .language-options { display:grid; gap:4px; padding
 .preferences-sheet .sheet-body > .field { margin:0; }
 .preferences-sheet .sheet-body summary { cursor:pointer; font-weight:650; padding-block:14px; }
 .preferences-sheet .sheet-body [data-address]:empty { display:none; }
+.gym-lookup { display:grid; grid-template-columns:minmax(0,1fr) 44px; align-items:end; gap:8px; }
+.gym-lookup .field { margin:0; }
+.gym-search [data-gym-results] { margin-top:10px; }
+.gym-search .row-main b, .gym-search .row-main small { white-space:normal; overflow-wrap:anywhere; }
+.gym-search .row { min-height:48px; }
+.gym-search .row[hidden] { display:none; }
+.gym-search [aria-current="true"] > .icon { color:var(--accent); flex:none; }
 .preferences-sheet .sheet-body .toggle { min-height:44px; margin-block:0; }
 .preferences-sheet [data-inventory] { margin-block:12px; }
 .preferences-sheet .sheet-body label:has(> select) { min-width:0; }

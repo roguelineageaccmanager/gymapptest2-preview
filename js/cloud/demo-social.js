@@ -17,10 +17,24 @@ export function demoViewer() {
 
 const alex = demoProgressFriends[0];
 const people = [
-  { ...alex, rank_score: 345, workouts_count: 63, weight_kg: 78, best_streak: 15, workout: 'Upper body' },
-  { username: 'mia', userId: 'demo-mia', rank_score: 427, workouts_count: 90, weight_kg: 65, best_streak: 21, workout: 'Legs' },
-  { username: 'jay', userId: 'demo-jay', rank_score: 215, workouts_count: 37, weight_kg: 88, best_streak: 9, workout: 'Pull' },
+  { ...alex, rank_score: 345, sets_count: 846, workouts_count: 63, weight_kg: 78, best_streak: 15, workout: 'Upper body' },
+  { username: 'mia', userId: 'demo-mia', rank_score: 427, sets_count: 1270, workouts_count: 90, weight_kg: 65, best_streak: 21, workout: 'Legs' },
+  { username: 'jay', userId: 'demo-jay', rank_score: 215, sets_count: 489, workouts_count: 37, weight_kg: 88, best_streak: 9, workout: 'Pull' },
 ];
+// Locally simulated shared workouts. Never publish demo activity.
+const training = new Map([
+  [alex.userId,[['Barbell Bench Press',3,3],['Machine Low Row',2,3],['Cable Curl',0,2],['Plank',0,2]]],
+  ['demo-mia',[['Leg Press',3,3],['Dumbbell Romanian Deadlift',2,3],['Seated Leg Curl',0,3],['Standing Calf Raise',0,3]]],
+]);
+export function demoActivity(userId) {
+  if (!demoViewer() || !training.has(userId)) return;
+  return {user_id:userId, workout:people.find(p=>p.userId===userId).workout, seen_at:new Date().toISOString()};
+}
+export function demoTraining(userId) {
+  if (!demoViewer()) return [];
+  return training.get(userId)?.map(([name,done,total])=>({name,done,total})) || [];
+}
+
 const person = username => ({ username, userId: 'demo-' + username, id: 'request-' + username });
 const key = 'demoFriends';
 function local() {

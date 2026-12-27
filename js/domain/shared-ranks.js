@@ -1,7 +1,7 @@
 // Share qualifying ranks and their calculation inputs, never full workout logs.
 import {MUSCLES,rankFromScore,movement,rankSetupKey} from './ranks.js';
 import {rankSetup} from './rank-setups.js';
-export function sharedRankSnapshot(stats){
+export function sharedRankSnapshot(stats, setsCount = stats.sets){
  const snapshot = {version:1,calculated_at:new Date().toISOString(),overall:stats.overall?.score??null,exercises:stats.exercises.filter(e=>e.rank&&e.bestSet).slice(0,2000).map(e=>{
   const r=e.rank,s=e.bestSet,model=movement(e.name);
   return {name:e.name,...(e.attachment?{attachment:e.attachment}:{}),...(e.grip?{grip:e.grip}:{}),calibration:r.calibration,muscle:e.muscle,score:r.score,reference:r.reference,mode:r.mode,unit:r.unit,multiplier:r.multiplier,
@@ -11,7 +11,9 @@ export function sharedRankSnapshot(stats){
    ...(r.mode==='bodyweight'?{factor:model.factor}:{} )};
  }),
  // Overall rank after each trained day, for friends' calendars (newest 1500 days).
- days:Object.fromEntries((stats.history||[]).slice(-1500).map(point=>[point.date,point.w]))};
+ days:Object.fromEntries((stats.history||[]).slice(-1500).map(point=>[point.date,point.w])),
+ // Includes working sets that do not qualify for LP. No extra lift details.
+ ...(Number.isSafeInteger(setsCount) && setsCount >= 0 ? {sets_count:setsCount} : {})};
  // Leave room for PostgreSQL JSON formatting under the existing 1 MiB limit.
  const size = value => new TextEncoder().encode(JSON.stringify(value)).length;
  let remainingDetailBytes = 800000 - size(snapshot);

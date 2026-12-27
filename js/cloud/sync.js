@@ -66,7 +66,11 @@ export function initAccount() {
     if (previewStorageEventKey(e.key) === KEYS.signingOut && e.newValue && account.user) { retire(); account.ready = false; setStatus(''); }
   });
   listen('gym:plan-changed', () => { planEditVersion++; queue('plan'); });
-  listen('gym:logs-changed', () => queue('data'));
+  listen('gym:logs-changed', () => {
+    logEditVersion++;
+    scoreDataReady = null;
+    queue('data');
+  });
   // Last-used values change on every keystroke during a workout: upload them calmly.
   listen('gym:progress-changed', () => queue('data', 10000));
   listen('gym:weight-changed', () => queue('weights'));
@@ -353,6 +357,12 @@ function run(area) {
     try {
       do {
         again[area] = false;
+        // A manual sync or an in-flight retry also covers any pending
+        // debounce. Avoid publishing the same score twice after a save.
+        if (area === 'scores' || area === 'data') {
+          clearTimeout(timers[area]?.id);
+          timers[area] = null;
+        }
         ok = await SYNC[area](stale);
         if (ok && !stale() && ['plan','weights'].includes(area)) queue('scores');
       } while (again[area] && account.user && account.ready && !stale());
@@ -389,6 +399,7 @@ function settleTrust() {
 }
 
 let scoreDataReady = null;
+let logEditVersion = 0;
 let planEditVersion = 0;
 let syncedPlanVersion = -1;
 let lastRemoteWorkouts = null; // the account's routines, from the plan sync that runs first
@@ -561,26 +572,36 @@ const SYNC = {
     if (stale()) return false;
     if (profile.error) throw profile.error;
     account.profile = { ...account.profile, ...profile.data };
-    const enabled = profile.data.share_scores !== false;
+    if (typeof profile.data?.share_scores !== 'boolean') return false;
+    const enabled = profile.data.share_scores;
     if (state.settings.shareScores !== enabled) { state.settings.shareScores = enabled; saveSettings(); }
     if (!enabled) {
       const result = await supabase.from('leaderboard_stats').delete().eq('user_id',uid);
       if (result.error) throw result.error;
     } else {
-      if (syncedPlanVersion !== planEditVersion) return true;
+      if (scoreDataReady !== uid || syncedPlanVersion !== planEditVersion) return true;
       const {current,best} = streaks();
       const exercises = (state.settings.leaderboardExercises || []).slice(0,8);
       const strength=currentStrengthStats();
-      const row = {user_id:uid,...leaderboardStats(state.logs),rank_score:strength.overall?.score ?? null,rank_details:sharedRankSnapshot(strength),current_streak:current,best_streak:best,
+      // The deployed schema has no sets_count column. Keep this score in
+      // the same opt-in snapshot as LP, including when a lift has no LP.
+      const {sets_count, ...totals} = leaderboardStats(state.logs);
+      const row = {user_id:uid,...totals,rank_score:strength.overall?.score ?? null,rank_details:sharedRankSnapshot(strength,sets_count),current_streak:current,best_streak:best,
         exercise_bests:Object.fromEntries(exercises.map(name=>[name,bestWeight(state.logs,name)]).filter(([,value])=>value>0)),updated_at:new Date().toISOString()};
       let result = await supabase.from('leaderboard_stats').upsert(row,{onConflict:'user_id'});
+      if (stale()) return false;
       if(isMissingSchema(result.error)||result.error?.code==='PGRST204'){
         const legacy={...row};delete legacy.rank_details;
         result=await supabase.from('leaderboard_stats').upsert(legacy,{onConflict:'user_id'});
+        if (stale()) return false;
       }
       if (result.error) {
-        // Another device can opt out while this upload is in flight.
-        if (result.error.code === '23514') { queue('scores'); return true; }
+        // Only a concurrent opt-out warrants checking sharing again.
+        // Other constraint violations would otherwise retry forever.
+        if (result.error.code === '23514' && /score sharing is disabled/i.test(result.error.message)) {
+          queue('scores');
+          return true;
+        }
         throw result.error;
       }
     }
@@ -643,6 +664,7 @@ const SYNC = {
         const t = when(src[d]);
         if (t && t <= latest) deletedDates[d] = Math.max(deletedDates[d] || 0, t);
       }));
+      const editVersion = logEditVersion;
       const logs = mergeLogs(remote.logs || {}, state.logs, { deleted, deletedDates });
       const progress = mergeProgress(remote.progress, state.lastUsed);
       const bypass = mergeBypass(remote.bypass_days, state.bypassState);
@@ -652,7 +674,7 @@ const SYNC = {
       state.deletedDates = deletedDates;
       saveTombstones();
       write(KEYS.legacyStats, legacy);
-      if (!same(logs, state.logs)) { state.logs = logs; saveLogs({ silent: true }); }
+      if (!same(logs, state.logs)) { scoreDataReady = null; state.logs = logs; saveLogs({ silent: true }); }
       if (!same(progress, state.lastUsed)) { state.lastUsed = progress; saveLastUsed({ silent: true }); }
       if (!same(bypass, state.bypassState)) { state.bypassState = bypass; saveBypass({ silent: true }); }
 
@@ -662,8 +684,13 @@ const SYNC = {
       const changed = !r.data || Object.keys(row).some((k) => k !== 'updated_at' && k !== 'user_id' && !same(remote[k] ?? null, row[k]));
       if (!changed || await casWrite('workout_data', uid, r.data?.updated_at ?? null, row)) {
         if (!stale()) {
-          scoreDataReady = uid;
-          queue('scores');
+          // A new local edit during the upload needs another merge before
+          // its totals can be advertised as part of the synced history.
+          if (editVersion !== logEditVersion) again.data = true;
+          else {
+            scoreDataReady = uid;
+            queue('scores');
+          }
           const today = ymd();
           syncedToday = new Map((logs[today] || []).map(workout => [sessionKey(today, workout), workout.time]));
           emit('gym:workouts-synced');

@@ -35,7 +35,17 @@ customize it, then use **Save current theme**. Saved presets can be shared with
 everyone signed in; the gallery appears in **Settings → Shared themes**.
 Existing themes previously sent privately remain private.
 
-Friends opens on **Leaderboard**, followed by **Friends**, then **Announcements**.
+## Friends in Preview
+
+Open **Friends → Leaderboard** and tap the category to switch between strength rank, completed sets, workouts, gym time, best streak, body weight and your chosen exercises. **Completed sets** counts working sets from saved sessions through today. A finished left/right pair counts once. Warm-ups and incomplete pairs are excluded. Edits and deletions update the total on the next successful sync. A dash means the app has no published count. To join, use **Settings → Privacy & notifications → Join friends leaderboard**.
+
+Tap **Training now** from the leaderboard or friends list, then select a friend to see their workout. Only accepted friends appear. The app marks a matching saved routine as **Planned routine** when live counts are unavailable. A missing match leaves just the workout name.
+
+To share progress, open **Workout options → Share live progress** during a running session and confirm. This shares exercise names and completed and total working sets with accepted friends. Weights, reps and notes are excluded from the live update. Choose **Stop sharing progress** from the same menu to stop. Consent applies to this workout and page only. The last update expires after 18 seconds without a foreground update, or up to 90 seconds after a background update. The existing workout name can remain visible longer.
+
+The [optional database migration](supabase/migrations/20261227084841_friend_workout_progress.sql) enables live progress. The leaderboard count uses the existing shared rank snapshot and works independently. Test the migration with the [local SQL checks](tests/integration/friend-workout-progress.sql) in a disposable database.
+
+Preview also has **Friends** and **Gym dates** tabs. Signed-in users can open **Announcements** from the header.
 The Friends section shows next-workout summaries beside each friend. The leaderboard opens on **Strength rank**, sorted by the same overall strength score shown in Stats. Rank scores publish after sync with score sharing enabled; older clients show no rank until an updated device syncs. Total weight lifted is no longer a profile tile or leaderboard category. Exercise weights and body-weight logs remain available for logging and rank calculations.
 Use **Plan → Share routines** to select individual routines or all current routines.
 **Announcements** contains posts from server-appointed app admins. Admins can publish,
@@ -46,7 +56,6 @@ existing server history remains for older installed versions. Updated devices
 unsubscribe from old chat delivery. Historical chat setup notes are archival.
 Choose **Settings → pencil → Display name** to edit the name shown on your profile
 and leaderboard; unique @usernames still identify accounts and find friends.
-Gym Dates is removed from Today, Calendar and Friends. Existing records remain stored for older clients; current screens no longer request or display bookings.
 
 A **Preview update available** banner appears above the page headers. **Update**
 starts the update and shows its progress. **Later** dismisses the banner for that
@@ -137,7 +146,7 @@ The app has **no build step**. Edit a file, reload, done. npm is only needed for
   - routines you choose to share;
   - the name and date of your next scheduled workout, without your full plan or history;
   - your latest weigh-in when you enable sharing in Settings. Accepted friends can see that entry. Your weigh-in history stays private.
-- **Legacy Gym dates** (retained for older clients; absent from current screens) are visible only to your friends, or only to the friends you pick. A date can be cancelled but not changed, so a reply always refers to the time and place it was given for. If someone is a friend of your friend but not yours, they appear only as a number ("+2"), never by name.
+- **Gym dates** are visible only to your friends, or only to the friends you pick. A date can be cancelled but not changed, so a reply always refers to the time and place it was given for. If someone is a friend of your friend but not yours, they appear only as a number ("+2"), never by name.
 - **Ending things:** you can decline or cancel requests, remove friends and block people. A removed or blocked person immediately loses access, and their replies to your gym dates (and yours to theirs) are removed; a blocked person can't find you or send requests again. Username searches are limited to 30 an hour, and friend requests to 20 a day. A blocked person gets no error message: their requests just never arrive (they could still notice that nothing happens).
 - **Age:** creating an account requires confirming you are 14 or older, or that a parent or guardian agreed.
 - **Deleting your account** (Settings → Account settings → Delete account) removes your account, everything stored for it in the cloud, and its entries in the sign-in audit log.

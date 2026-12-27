@@ -1,5 +1,14 @@
 # Gym app project memory
 
+## Preview integration · 5.5.2 build d8b02733c71f436f
+
+- Based on Preview 45564068. Integrated profiles and sign-in from 69c31506 and Social from 42f7937f. Friends keeps the profile palette and full demo viewer alongside the completed-sets leaderboard, training roster and opt-in progress.
+- Checked all 35 remote branches. Keep the existing setup-aware LP, picker, warm-up rounds and stack add-ons. Recovered Plan progression from 0af758e using the current equipment rules. Plan checks matching history, shows the next available load in the selected unit and skips suggestions during a deload. Historical logs without a gym still follow the existing legacy fallback.
+- Settings and personal setup now support offline gym search by name, street or district in English and German. Selection passes through the existing unsaved-plate check. Only Save changes the active gym. Gym date location sharing and quick setup are unchanged.
+- Verified 479 reviewed setups across 473 canonical exercises and 1,445 installed WebPs. Artwork archives and drafts stay on the original branches per ca5a223.
+- The [workout progress migration](../supabase/migrations/20261227084841_friend_workout_progress.sql) is included. Real-time details require it on the target database. The integration used a disposable local PGlite harness with simulated authentication. No hosted database changes or deployment.
+- Lint, schema verification, service-worker verification, 190 unit tests and 168 distinct Chromium tests passed across the full and focused runs. Checked demo workout details offline and inspected phone layouts at 320, 390 and 430 CSS px. Authenticated browser cases used fixtures.
+
 ## Friends and demo profiles · Preview 5.5.2 build ff6a8c47bdf7e9e1
 
 - Based on Preview 45564068 with the sign-in and quick setup work below. Friends uses the same theme fill and optional outline on the tabs, friend requests, leaderboard rows, metric picker and friends list. Keep rank colors on badges and body maps. Avatar initials use the theme unless a member customized them.
@@ -12,6 +21,14 @@
 - Newly confirmed accounts with no workouts, logs or existing setup progress can choose a gym and unit, experience and routine, then logging style and rest timers. Each submitted page saves the usual preferences. Closing leaves a resume link under Settings → Your setup on that device. The full nine-step setup is still available. Demo accounts skip the prompt.
 - Weight and rep pickers keep Close, Apply and manual entry. The rank calculator puts benchmarks and sources under Calculation details. This change leaves warm-up settings, load rules and rank math alone.
 - Lint, generated load and rank checks, 161 unit tests, service-worker hash verification and offline sign-in screen reload passed. Local Chrome passed 140 of 141 tests on the first run. After restoring transparent sign-in inputs, all nine focused checks passed, including the original failure and three new launcher tests. Tested 320, 390 and 430 CSS px with synthetic accounts. No live signups or physical device tests.
+
+## Social and live workouts · Preview 5.5.2 build 872e62360930d094
+
+- Based on Preview 4556406. [Friends in Preview](../README.md#friends-in-preview) covers the compact leaderboard, active friends list and workout options. New categories are Completed sets and Workouts. Tied scores share the same position. An opted-out user can reach Privacy directly without turning sharing on.
+- Count completed working rounds from merged logs through today, including timed and bodyweight entries. A finished pair counts once. Warm-ups and incomplete pairs are excluded. Stats and the leaderboard use the same session calculation. Upload sets_count inside the existing shared rank snapshot after workout data and the plan sync. Read just that number for eligible friends. Missing values stay unranked until the next sync from a compatible app. Membership changes and edits during uploads or reads invalidate stale results.
+- Training now uses accepted friends and fresh activity, independently of leaderboard opt-in. The roster opens the actual progress when shared, otherwise a name-matched saved routine labelled as planned or a message if unavailable. The live update contains exercise names and working-set counts only. Consent is local to this running workout and page. Foreground details expire after 18 seconds and background details after 90 seconds. Existing name-only presence may outlast the details.
+- [Database migration](../supabase/migrations/20261227084841_friend_workout_progress.sql) is required for real live progress. It has not been applied to any hosted database. The roster, existing routine preview and set totals work independently of the new endpoints. A local PGlite run exercised the migration with simulated authentication and [rollback checks](../tests/integration/friend-workout-progress.sql) for access, invalid payloads, expiry and clearing.
+- Lint, schema verification, service-worker metadata, 190 unit tests and 33 targeted Chromium checks passed on this base. Checked the offline demo, Graphite at 320 px, Midnight at 390 px and Ultra White Glass at 430 px. The earlier base passed 134 other browser tests and the Social suite separately. No production service, physical device or live-account tests.
 
 ## Weights and programmed warm-ups · Preview 5.5.2 build be4036c75c8aee83
 

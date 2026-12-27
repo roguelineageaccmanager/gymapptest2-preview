@@ -76,25 +76,58 @@ export async function removeFriendship(id) {
   return ok(true);
 }
 
-/** Friends' summaries plus your own row, for the leaderboard. */
+// Bound the length of PostgREST's user_id=in.(...) query for large friend lists.
+const memberBatch = 40;
+const accountChanged = () => fail(new Error('The account changed.'));
+
+/** Friends' published summaries plus your own row, for the leaderboard. */
 export async function loadLeaderboard(friends) {
   const owner = account.user?.id;
   if (!owner) return fail(new Error('Sign in to see the leaderboard.'));
-  const ids = [owner, ...friends.map(friend => friend.userId)];
-  const members = new Set(ids);
+  const members = new Set([owner, ...friends.map(friend => friend.userId)]);
   const r = await supabase.rpc('friend_summaries');
-  if (account.user?.id !== owner) return fail(new Error('The account changed.'));
-  if (!r.error) return ok((r.data || []).filter(row => members.has(row.user_id) && row.workouts_count != null));
-  if (!isMissingSchema(r.error)) return fail(r.error);
-  const stats = await supabase.from('leaderboard_stats').select('user_id,workouts_count,volume_kg_reps').in('user_id', ids);
-  if (stats.error) return fail(stats.error);
-  if (account.user?.id !== owner) return fail(new Error('The account changed.'));
-  const names = new Map([[owner, account.profile?.username || 'you'], ...friends.map(friend => [friend.userId, friend.username])]);
-  return ok((stats.data || []).filter(row => members.has(row.user_id)).map(row => ({...row, username:names.get(row.user_id)})));
+  if (account.user?.id !== owner) return accountChanged();
+  let summaries = r.data || [];
+  if (r.error) {
+    if (!isMissingSchema(r.error)) return fail(r.error);
+    const names = new Map([[owner, account.profile?.username || 'you'], ...friends.map(friend => [friend.userId, friend.username])]);
+    const ids = [...members];
+    summaries = [];
+    for (let i = 0; i < ids.length; i += memberBatch) {
+      const stats = await supabase.from('leaderboard_stats').select('user_id,workouts_count,volume_kg_reps')
+        .in('user_id', ids.slice(i, i + memberBatch));
+      if (account.user?.id !== owner) return accountChanged();
+      if (stats.error) return fail(stats.error);
+      for (const row of stats.data || []) summaries.push({...row, username:names.get(row.user_id)});
+    }
+  }
+  const rows = summaries.filter(row => members.has(row.user_id) && row.workouts_count != null);
+  const ids = [...new Set(rows.map(row => row.user_id))];
+  const counts = new Map();
+  // Only request the aggregate for people already on this board. Table RLS
+  // checks sharing again. Old snapshots and unavailable counts stay unranked.
+  for (let i = 0; i < ids.length; i += memberBatch) {
+    const batch = ids.slice(i, i + memberBatch);
+    let result;
+    try {
+      result = await supabase.from('leaderboard_stats').select('user_id,sets_count:rank_details->sets_count')
+        .in('user_id', batch);
+    } catch { /* Optional data. Keep the other leaderboard categories available. */ }
+    if (account.user?.id !== owner) return accountChanged();
+    if (!result || isMissingSchema(result.error) || result.error?.code === 'PGRST204') break;
+    if (result.error || !Array.isArray(result.data)) continue;
+    for (const {user_id, sets_count} of result.data) {
+      if (batch.includes(user_id) && Number.isSafeInteger(sets_count) && sets_count >= 0) counts.set(user_id, sets_count);
+    }
+  }
+  return ok(rows.map(row => ({...row, sets_count:counts.get(row.user_id) ?? null})));
 }
 
 export async function publishStats(stats) {
-  const row = { user_id: account.user.id, ...stats, updated_at: new Date().toISOString() };
+  const {sets_count,...totals} = stats;
+  const row = { ...totals, user_id: account.user.id, updated_at: new Date().toISOString() };
+  if (row.rank_details && Number.isSafeInteger(sets_count) && sets_count >= 0)
+    row.rank_details = {...row.rank_details,sets_count};
   let r = await supabase.from('leaderboard_stats').upsert(row, { onConflict: 'user_id' });
   if (isMissingSchema(r.error)) {
     // Database without the streak/time columns.

@@ -47,11 +47,13 @@ function profileIdentity(row) {
 }
 
 function profileStats(row, strengthScore) {
+  const completed = row.sets_count ?? row.rank_details?.sets_count;
   const cells = [
-    ['Workouts', number(row.workouts_count)], ['Training time', duration(row.total_seconds)],
+    ['Workouts', number(row.workouts_count)], ['Completed sets', Number.isSafeInteger(completed) && completed >= 0 ? number(completed) : '—'],
+    ['Training time', duration(row.total_seconds)],
     ['Strength rank', strengthScore == null ? 'Unranked' : html`<span class="rank-label">${rankText(strengthScore)}</span>`], ['Current streak', number(row.current_streak, ' days')],
     ['Best streak', number(row.best_streak, ' days')], ['Latest weight', number(row.weight_kg, ' kg')],
-    ['Routines', number(row.routines)], ['Exercises', number(row.exercises)],
+    ['Exercises', number(row.exercises)], ['Routines', number(row.routines)],
   ];
   return html`<dl class="profile-stats">${cells.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd>${label === 'Latest weight' && /^\d{4}-\d{2}-\d{2}$/.test(row.weight_date || '') ? html`<small class="muted">${fmtShort(row.weight_date)}</small>` : ''}</div>`)}</dl>`;
 }
@@ -138,7 +140,7 @@ function profileTabs(userId, stats) {
 
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-function sharedRoutines(rows) {
+export function sharedRoutines(rows) {
   return (Array.isArray(rows) ? deepPlain(rows) : []).map(row => ({
     name: sanitizeWorkoutName(row.workout_name),
     days: (row.weekdays || []).filter(i => Number.isInteger(i) && i >= 0 && i < 7),

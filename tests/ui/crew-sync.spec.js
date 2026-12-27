@@ -1,0 +1,230 @@
+import {test, expect} from '@playwright/test';
+
+const uid = '00000000-0000-4000-8000-000000000022';
+const robin = '00000000-0000-4000-8000-000000000023';
+const sam = '00000000-0000-4000-8000-000000000024';
+const stranger = '00000000-0000-4000-8000-000000000025';
+const user = {id:uid,email:'fixture@example.invalid',user_metadata:{username:'fixture'},app_metadata:{}};
+const friend = (id, username) => ({
+  id:'request-'+username,requester_id:uid,target_id:id,status:'accepted',target:{username},
+});
+const summary = (user_id,username,workouts_count) => ({user_id,username,workouts_count,rank_score:320});
+const scoresUpdated = page => page.evaluate(() => window.dispatchEvent(new CustomEvent('gym:scores-updated')));
+
+// Hold a real SDK request until the test has performed the racing action.
+function gate() {
+  const {promise,resolve} = Promise.withResolvers();
+  return {promise,release:resolve};
+}
+
+async function signIn({page, baseURL}, overrides = {}) {
+  const origin = new URL(baseURL).origin;
+  expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
+  const cloud = {
+    friends:[friend(robin,'robin'),friend(sam,'sam')],
+    summaries:[summary(uid,'fixture',3),summary(robin,'robin',6),summary(sam,'sam',null),summary(stranger,'stranger',8)],
+    activity:[], sets:17, projections:[], friendReads:0, progressReads:[], progress:[], split:[],
+    presenceWrites:[],shared:[],
+    ...overrides,
+  };
+  await page.context().routeWebSocket(/.*/,socket=>socket.close());
+  await page.context().route('**/*',async route=>{
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.origin !== origin) return route.abort();
+    const path = url.pathname;
+    if (path === '/cloud-config.js') return route.fulfill({contentType:'text/javascript',
+      body:'window.GYM_CLOUD_CONFIG={url:location.origin,anonKey:"mock"};'});
+    if (path.startsWith('/auth/')) return route.fulfill({json:path.endsWith('/token') ?
+      {user,access_token:'synthetic',refresh_token:'synthetic',token_type:'bearer',expires_in:3600} : user});
+    if (!path.startsWith('/rest/')) return route.continue();
+    const send = json => route.fulfill({json});
+    if (path.endsWith('/profiles')) {
+      const profile = {id:uid,username:'fixture',public_profile:true,share_scores:cloud.sharing ?? true};
+      return send(request.headers().accept?.includes('object+json') ? profile : [profile]);
+    }
+    if (path.endsWith('/friend_requests')) {
+      cloud.friendReads++;
+      if (cloud.delayFriends) await cloud.delayFriends.promise;
+      return send(cloud.friends);
+    }
+    if (path.endsWith('/rpc/friend_summaries')) return send(cloud.summaries);
+    if (path.endsWith('/rpc/touch_workout_progress')) { cloud.shared.push(request.postDataJSON()); return send(true); }
+    if (path.endsWith('/rpc/touch_activity')) { cloud.presenceWrites.push(request.postDataJSON()); return send(null); }
+    if (path.endsWith('/rpc/friend_activity')) return send(cloud.activity);
+    if (path.endsWith('/rpc/friend_workout_progress')) {
+      cloud.progressReads.push(request.postDataJSON());
+      return send(cloud.progress);
+    }
+    if (path.endsWith('/rpc/member_workout_split')) return send(cloud.split);
+    if (path.endsWith('/leaderboard_stats') && request.method()==='GET' &&
+        url.searchParams.get('select')==='user_id,sets_count:rank_details->sets_count') {
+      cloud.projections.push(url.searchParams.get('user_id'));
+      const rows = [{user_id:uid,sets_count:0},{user_id:robin,sets_count:cloud.sets}];
+      if (cloud.delaySets) await cloud.delaySets.promise;
+      return send(rows);
+    }
+    return send([]);
+  });
+  page.on('pageerror',error=>{throw error;});
+  await page.goto('/');
+  const form = page.locator('#authForm');
+  await form.locator('[name=email]').fill(user.email);
+  await form.locator('[name=password]').fill('synthetic-only');
+  await form.locator('[name=password]').press('Enter');
+  await expect(page.locator('#page-today')).toBeVisible();
+  return cloud;
+}
+
+const openCrew = page => page.locator('.nav-btn[data-page=crew]').click();
+const friendRow = page => page.locator('.leaderboard-row[data-view-profile="'+robin+'"]');
+
+test('slow friend discovery on first open only ranks accepted members sharing scores', async ({page,baseURL})=>{
+  const delayFriends = gate();
+  const cloud = await signIn({page,baseURL},{delayFriends});
+  try {
+    await expect.poll(()=>cloud.friendReads).toBeGreaterThan(0);
+    await openCrew(page);
+  } finally { delayFriends.release(); }
+  await expect(friendRow(page)).toBeVisible();
+  await expect(page.locator('.leaderboard-row')).toHaveCount(2);
+  await page.locator('[data-leaderboard-picker]').click();
+  await page.locator('[data-board=sets]').click();
+  await expect(page.locator('.leaderboard-row').first()).toContainText('robin');
+  await expect(friendRow(page)).toContainText('17 sets');
+  await expect(page.locator('.leaderboard-row').last()).toContainText('0 sets');
+  expect(cloud.projections.some(filter=>filter.includes(robin))).toBe(true);
+  expect(cloud.projections.every(filter=>!filter.includes(sam) && !filter.includes(stranger))).toBe(true);
+});
+
+test('a score change during a delayed read refreshes the selected board without leaving Friends',async ({page,baseURL})=>{
+  const cloud = await signIn({page,baseURL});
+  await openCrew(page);
+  await expect(friendRow(page)).toBeVisible();
+  await page.locator('[data-leaderboard-picker]').click();
+  await page.locator('[data-board=sets]').click();
+  await expect(friendRow(page)).toContainText('17 sets');
+  const prior = cloud.projections.length;
+  const delaySets = cloud.delaySets = gate();
+  try {
+    cloud.sets = 21;
+    await scoresUpdated(page);
+    await expect.poll(()=>cloud.projections.length).toBeGreaterThan(prior);
+    cloud.sets = 14; // A corrected log can reduce a score.
+    await scoresUpdated(page);
+  } finally { delaySets.release(); }
+  await expect(friendRow(page)).toContainText('14 sets');
+});
+
+test('removed friends disappear even when the summary RPC still lists their profile',async ({page,baseURL})=>{
+  const cloud = await signIn({page,baseURL});
+  await openCrew(page);
+  await expect(friendRow(page)).toBeVisible();
+  const prior = cloud.friendReads;
+  cloud.friends = [friend(sam,'sam')];
+  await page.locator('.nav-btn[data-page=today]').click();
+  await openCrew(page);
+  await expect.poll(()=>cloud.friendReads).toBeGreaterThan(prior);
+  await expect(friendRow(page)).toHaveCount(0);
+  await expect(page.locator('.leaderboard-row')).toHaveCount(1);
+});
+
+test('active workouts appear and clear even when no one shares leaderboard scores',async ({page,baseURL})=>{
+  const cloud = await signIn({page,baseURL},{summaries:[]});
+  await openCrew(page);
+  await expect(page.locator('#crew-panel')).toBeVisible();
+  await expect(page.locator('.leaderboard-row')).toHaveCount(0);
+  cloud.activity = [robin,stranger].map(user_id=>({
+    user_id,workout:'Push',seen_at:new Date().toISOString(),heartbeat_seconds:60,
+  }));
+  const training = page.locator('[data-training-now]');
+  await expect(training).toHaveAccessibleName('Training now, 1 friend');
+  await training.click();
+  const people = page.locator('[data-training-member]');
+  await expect(people).toHaveCount(1);
+  await expect(people.first()).toContainText('robin');
+  cloud.progress = [{progress:[{name:'Bench Press',done:3,total:3},{name:'Push-Up',done:1,total:2}]}];
+  await people.first().click();
+  const detail = page.locator('[data-training-detail]');
+  await expect(detail).toContainText('4 / 5 sets');
+  await expect(detail).toContainText('Bench Press');
+  expect(cloud.progressReads[0]).toEqual({member:robin,workout_name:'Push'});
+  cloud.activity = [];
+  await expect(detail).toContainText('no longer available');
+  await expect(detail).not.toContainText('Bench Press');
+  await expect(people).toHaveCount(0);
+  await expect(training).toBeHidden();
+});
+
+test('a saved split without live progress only shows the matching planned workout',async ({page,baseURL})=>{
+  const cloud = await signIn({page,baseURL});
+  cloud.activity = [{user_id:robin,workout:'Push',seen_at:new Date().toISOString(),heartbeat_seconds:60}];
+  cloud.split = [
+    {workout_name:'Legs',exercises:[{name:'Leg Press',sets:4,target:'8'}]},
+    {workout_name:'Push',exercises:[{name:'Barbell Bench Press',sets:3,target:'10'}]},
+  ];
+  await openCrew(page);
+  await page.locator('[data-training-now]').click();
+  await page.locator('[data-training-member]').click();
+  const detail = page.locator('[data-training-detail]');
+  await expect(detail).toContainText('Planned routine');
+  await expect(detail).toContainText('Bench Press');
+  await expect(detail).not.toContainText('Leg Press');
+  await expect(detail.locator('progress')).toHaveCount(0);
+});
+
+test('progress opt-in only shares the current exercise names and working rounds', async ({page,baseURL})=>{
+  const cloud = await signIn({page,baseURL});
+  await page.evaluate(async () => {
+    const {state,savePlan,saveSettings} = await import('/js/state.js');
+    state.settings.autoWarmup=false;
+    state.settings.weightPicker=false;
+    state.workouts.Push=[{name:'Barbell Bench Press',sets:2,rest:0,note:'keep this private',target:'8'}];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    saveSettings(); savePlan();
+  });
+  await page.locator('[data-start-now=Push]').click();
+  const work = page.locator('.work-sets tbody tr').first();
+  await work.locator('.w').fill('40');
+  await work.locator('.r').fill('8');
+  await work.locator('.d').check();
+  await expect.poll(()=>cloud.presenceWrites.some(item=>item.workout_name==='Push')).toBe(true);
+  expect(cloud.shared).toEqual([]);
+  const menu = page.locator('#sessionOptions');
+  await menu.click();
+  const share = page.locator('[data-option=share]');
+  await share.click();
+  await page.getByRole('button',{name:'Cancel',exact:true}).click();
+  expect(cloud.shared).toEqual([]);
+  await menu.click();
+  await share.click();
+  await page.getByRole('button',{name:'Share this workout',exact:true}).click();
+  await expect.poll(()=>cloud.shared.length).toBeGreaterThan(0);
+  expect(cloud.shared.at(-1)).toEqual({workout_name:'Push',fast:true,share_progress:true,
+    progress:[{name:'Bench Press',done:1,total:2}]});
+  await expect(page.locator('#sessionDate')).toContainText('Sharing');
+  await work.locator('.d').uncheck();
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('gym:active-changed')));
+  await expect.poll(()=>cloud.shared.at(-1)?.progress[0].done).toBe(0);
+  await menu.click();
+  await expect(share).toHaveText('Stop sharing progress');
+  const before = cloud.presenceWrites.length;
+  await share.click();
+  await expect.poll(()=>cloud.presenceWrites.length).toBeGreaterThan(before);
+  await expect(page.locator('#sessionDate')).not.toContainText('Sharing');
+  const count = cloud.shared.length;
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('gym:active-changed')));
+  await expect.poll(()=>cloud.presenceWrites.length).toBeGreaterThan(before+1);
+  expect(cloud.shared).toHaveLength(count);
+  expect(cloud.presenceWrites.at(-1)).toEqual({workout_name:'Push',fast:true});
+});
+
+test('private scores link opens the sharing control without changing consent', async ({page,baseURL})=>{
+  await signIn({page,baseURL},{sharing:false,summaries:[summary(robin,'robin',6)]});
+  await openCrew(page);
+  await page.locator('[data-board-privacy]').click();
+  const toggle = page.locator('[data-score-sharing]');
+  await expect(toggle).toBeVisible();
+  await expect(toggle).not.toBeChecked();
+  await expect(toggle).toBeFocused();
+});

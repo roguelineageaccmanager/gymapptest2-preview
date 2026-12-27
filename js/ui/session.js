@@ -1,3 +1,4 @@
+import { progressShared, setProgressSharing } from '../cloud/activity.js';
 import { focusPanel, suggestedSetup } from './setup-focus.js';
 import { plannedOn } from '../domain/workout-launch.js';
 import { warmupProfile } from '../domain/auto-warmup.js';
@@ -119,6 +120,17 @@ function readDrafts() {
     remove(KEYS.draft);
   }
   return drafts;
+}
+
+// Only return the fields a user explicitly opted to share for this session.
+// A running workout can be minimized while a different log is being edited.
+export function activeProgress(active) {
+  const draft = readDrafts()[draftId(active.day,active.date,active.key)];
+  if (!draft || draft.startedAt !== active.startedAt) return [];
+  return (draft.sessionExercises || draft.quickExercises || []).map(exercise => {
+    const {done, total} = workingSetProgress({...exercise,sets:draft.ex[exercise.name] || []});
+    return {name:workoutExerciseTitle(exercise.name,exercise.unilateral).slice(0,80),done,total};
+  });
 }
 
 function writeDraft(id, draft) {
@@ -1260,7 +1272,7 @@ function updateProgress(changedCard) {
   progress.parentElement.setAttribute('aria-valuenow', String(Math.round(percent)));
   $('sessionSets').textContent = done + '/' + total + ' sets' + partialSetText(partial);
   progress.parentElement.setAttribute('aria-valuetext', $('sessionSets').textContent);
-  if (!s.retro && !s.preview && !s.test && total) $('sessionDate').textContent = done + '/' + total + ' sets';
+  if (!s.retro && !s.preview && !s.test && total) $('sessionDate').textContent = done + '/' + total + ' sets' + (s.started && progressShared() ? ' · Sharing' : '');
   syncWorkoutStatus();
 }
 
@@ -1871,6 +1883,7 @@ export function initSession() {
   $('sessionOptions').onclick = async () => {
     if (!s?.started || s.preview || s.existing) return;
     const current = s, button = $('sessionOptions');
+    const sharing = progressShared();
     const action = await actionSheet(button, s.day, [
       s.exercises.length > 1 && {key:'jump', label:'Jump to exercise', icon:icons.list},
       s.quick && {key:'add', label:'Add exercise', icon:icons.plus},
@@ -1878,9 +1891,20 @@ export function initSession() {
         key:'plan', label:'Edit plan', icon:icons.edit,
         detail:s.quick ? 'Changes apply to future workouts' : '',
       },
+      account.ready && account.user && !s.test && (sharing || s.exercises.length) &&
+        {key:'share', label:sharing ? 'Stop sharing progress' : 'Share live progress', icon:icons.users},
       {key:'cancel', label:'Cancel workout', icon:icons.trash, danger:true},
     ]);
     if (!action || current !== s) return;
+    if (action === 'share') {
+      if (!sharing && !await confirmDialog('Accepted friends can see exercise names and completed set counts for this workout. Weights, reps and notes stay private. Sharing ends when you stop or finish. Offline changes can take up to 90 seconds to clear.',
+        {title:'Share live progress?',ok:'Share this workout'})) return;
+      if (current !== s || current.owner !== account.user?.id || !s.started || getActive()?.key !== s.key) return;
+      if (!sharing) saveDraft();
+      const message = await setProgressSharing(!sharing);
+      if (current === s && current.owner === account.user?.id) { updateProgress(); toast(message); }
+      return;
+    }
     if (action === 'cancel') return cancelWorkout();
     if (action === 'add') return list.querySelector('[data-quick-exercise]')?.click();
     if (action === 'jump') {

@@ -393,3 +393,25 @@ test('adding lb to a pull-up keeps old kg intact and distinguishes assistance, b
   });
   expect(logged).toEqual(['6.25','4.535924']);
 });
+
+test('Plan suggests the next stocked weight in the display unit using only this gym',async ({page})=>{
+  await demo(page);
+  await page.evaluate(async () => {
+    const {state}=await import('/js/state.js');
+    const lift=state.workouts['Free weights'][0];
+    const site=state.settings.locationId || 'other';
+    Object.assign(state.settings,{weightUnit:'lb',progressSuggestions:true,progressIncreaseKg:2.5,
+      loadEquipment:{[site]:{unit:'lb',bar:45,plates:[5],counts:{5:10}}}});
+    const sets = kg => Array.from({length:3},()=>({w:String(kg),r:'12',done:true}));
+    state.logs={
+      '2025-11-18':[{exercises:[{...lift,sets:sets(29.483504)}]}],
+      '2025-11-19':[{locationId:'different-gym',exercises:[{...lift,sets:sets(34.019428)}]}],
+    };
+  });
+  await page.locator('#bottomNav [data-page=plan]').click();
+  await page.locator('[data-edit="Free weights"]').click();
+  const first=page.locator('[data-open-exercise]').first();
+  await expect(first).toContainText('next 75 lb');
+  await first.click();
+  await expect(page.locator('.plan-progress strong')).toHaveText('Try 75 lb');
+});

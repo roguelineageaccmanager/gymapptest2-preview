@@ -22,7 +22,8 @@ import { editRestSound } from './rest-sound-editor.js';
 import { restSound } from '../domain/rest-sounds.js';
 import { editRestDay } from './rest-day-editor.js';
 import { capitalizedWorkoutName, sanitizeWorkout, workoutBadge, displaySets, workoutSummary, renameInSchedule, MAX_SETS, DEFAULT_TARGET, copyName, moveWorkout, progressionHint, supersetLinks, weeklyMuscleSets } from '../domain/plan.js';
-import { baseLift, comparableRows } from '../domain/set-setup.js';
+import { baseLift } from '../domain/set-setup.js';
+import { loadHistoryRows, weightPickerOptions } from '../domain/weight-picker.js';
 import { catalogueRegionLabels, CATALOG } from '../domain/catalog.js';
 import { account } from '../cloud/sync.js';
 import { PROGRESSION_INCREMENTS, trainingIncrease } from '../domain/settings.js';
@@ -665,14 +666,20 @@ function executionControl(e) {
   return html`<span class="exercise-execution">${e.unilateral ? (/leg/i.test(e.name) ? 'One leg / side' : /alternat/i.test(e.name) ? 'Alternating sides' : 'Left/right separately') : 'Both sides together'}</span>`;
 }
 
-function lastRows(e) {
-  return comparableRows(state.logs, withLoggingSides(e));
-}
-
 function planProgression(e) {
   const step = trainingIncrease(state.settings, e);
   const exercise = withLoggingSides(e);
-  return step > 0 && measurement(exercise) !== 'seconds' ? progressionHint(exercise, lastRows(exercise), step) : null;
+  if (!(step > 0) || measurement(exercise) === 'seconds' || state.settings.deloadWeek) return null;
+  const rows = loadHistoryRows(exercise, state.settings, {logs:state.logs,date:ymd()});
+  const hint = progressionHint(exercise, rows, step);
+  if (!hint) return null;
+  const unit = state.settings.weightUnit || 'kg';
+  const display = kg => +fromKg(kg,unit).toFixed(2);
+  const next = hint.ready
+    ? weightPickerOptions(exercise,state.settings,{workingKg:hint.next}).values.find(item=>item.kg >= hint.next-1e-7)?.value
+    : hint.last != null ? display(hint.last) : null;
+  return {...hint,unit,step:display(step),last:hint.last == null ? null : display(hint.last),
+    next:next != null && exerciseLoad(exercise).canWarmup ? next : null};
 }
 
 function exerciseRow(e, index, link = {}) {
@@ -681,7 +688,7 @@ function exerciseRow(e, index, link = {}) {
   const count = displaySets(e);
   const sets = count + (count === 1 ? ' set' : ' sets') + (e.unilateral ? '/side' : '');
   const target = targetValue(e) + (measurement(e) === 'seconds' ? ' s' : ' reps');
-  const summary = [sets, target, gripLabel(e), hint?.next ? 'next ' + hint.next + ' kg' : ''].filter(Boolean).join(' · ');
+  const summary = [sets, target, gripLabel(e), hint?.next ? 'next ' + hint.next + ' ' + hint.unit : ''].filter(Boolean).join(' · ');
   return html`<li class="ex-edit plan-summary-row ${link.out ? 'ss-out' : ''} ${link.in ? 'ss-in' : ''}" data-ex="${e.name}" data-key="ex-${e.name}">
     <span data-ex-position aria-hidden="true">${index + 1}.</span>
     ${exerciseGuideButton(e, { thumbnail:true })}
@@ -694,15 +701,16 @@ function exerciseRow(e, index, link = {}) {
 function progressionAdvice(e) {
   const hint = planProgression(e);
   if (!hint) return '';
-  const {step, top, last, next, ready} = hint;
+  const {step, top, last, next, ready, unit} = hint;
   const reps = top + (top === 1 ? ' rep' : ' reps');
   const advice = !top ? 'Set a rep target to see your next weight.'
-    : next == null ? `Log a working weight. Add ${step} kg once every set reaches ${reps}.`
-    : ready ? `You reached ${reps} on every set at ${last} kg.`
-    : `Add ${step} kg once you reach ${reps} on every set.`;
+    : ready && next == null ? `You reached ${reps} on every set. Check the available weights at this gym.`
+    : last == null ? `Log a working weight. Add ${step} ${unit} once every set reaches ${reps}.`
+    : ready ? `You reached ${reps} on every set at ${last} ${unit}.`
+    : `Add ${step} ${unit} once you reach ${reps} on every set.`;
   return html`<div class="plan-progress" data-key="progress-hint">
     ${icons.trend}<h3>Progression</h3>
-    ${next != null ? html`<strong>${ready ? 'Try' : 'Stay at'} ${next} kg</strong>` : ''}
+    ${next != null ? html`<strong>${ready ? 'Try' : 'Stay at'} ${next} ${unit}</strong>` : ''}
     <p class="hint progress-hint">${advice}</p>
   </div>`;
 }

@@ -105,13 +105,16 @@ export function workingSetProgress(exercise) {
   }
   return countProgress(exercise);
 }
+// A legacy or imported checkbox without positive reps/seconds is incomplete.
+const completed = row => row?.done && Number.isSafeInteger(Number(row.r)) && Number(row.r) > 0;
 function countProgress(exercise){
   const sets = exercise.sets || [];
-  if (!usesSideRows(exercise)) return { done: sets.filter(set => set?.done).length, total: sets.length, partial: 0 };
+  if (!usesSideRows(exercise)) return { done: sets.filter(completed).length, total: sets.length, partial: 0 };
   let done = 0, partial = 0;
   for (let i = 0; i < sets.length; i += 2) {
-    if (sets[i]?.done && sets[i + 1]?.done) done++;
-    else if (sets[i]?.done || sets[i + 1]?.done) partial++;
+    const left = completed(sets[i]), right = completed(sets[i+1]);
+    if (left && right) done++;
+    else if (left || right) partial++;
   }
   return {done, total: Math.ceil(sets.length / 2), partial};
 }
@@ -317,15 +320,24 @@ export function exerciseNames(logs) {
   return [...names.values()].sort((a, b) => a.localeCompare(b));
 }
 
-/** Aggregates published to the friends leaderboard. */
-export function leaderboardStats(logs) {
-  let workouts = 0, volume = 0, seconds = 0;
-  eachSession(logs, (s) => {
+/** Completed working rounds, including holds, unranked movements and bodyweight. */
+export function sessionLoad(session) {
+  const sets = (session.exercises || []).reduce((total, exercise) => total + workingSetProgress(exercise).done, 0);
+  return { sets, volume: workoutVolume(session) };
+}
+
+/** Rebuild from merged history so corrections and deletions can reduce the total. */
+export function leaderboardStats(logs, today = ymd()) {
+  let workouts = 0, volume = 0, seconds = 0, sets = 0;
+  eachSession(logs, (s, date) => {
+    if (date > today) return;
     workouts++;
     seconds += Math.max(0, Number(s.duration) || 0);
-    volume += workoutVolume(s);
+    const load = sessionLoad(s);
+    sets += load.sets;
+    volume += load.volume;
   });
-  return { workouts_count: workouts, volume_kg_reps: Math.round(volume), total_seconds: seconds };
+  return { workouts_count: workouts, sets_count: sets, volume_kg_reps: Math.round(volume), total_seconds: seconds };
 }
 
 /** Calendar days, without DST changing the length of a day. */
