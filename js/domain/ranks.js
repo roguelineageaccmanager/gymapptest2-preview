@@ -1,13 +1,18 @@
 import { cleanBodyWeight, needsLoggingSides, workingRowVolume, withLoggingSides } from './exercise-logging.js';
 // Gym Tracker game scale v2. These are explicit app reference targets, not population percentiles.
-import { setupRuns,baseLift } from './set-setup.js';
+import { comparableRows, setupRuns,baseLift } from './set-setup.js';
 import { measurement } from './measurement.js';
 import { exerciseId, exerciseName } from './exercises.js';
 import { rankModel, rankModelEntry, catalogueRankModel, RANK_REFERENCE_BODYWEIGHT } from './rank-models.js';
-import {attachmentFor} from './attachments.js';
+import {attachmentFor, needsSetup, withPlannedPlacement} from './attachments.js';
+import {rankSetup, setupBenchmark} from './rank-setups.js';
 import { SIDE_VARIANTS } from './side-variants.js';
-export const rankAttachment=exercise=>{const a=attachmentFor(exercise.name,exercise.attachment);return a&&a!=='none'?a:'';};
-export const rankSetupKey=exercise=>JSON.stringify([exerciseId(exercise.name),rankAttachment(exercise),exercise.unilateral ?? (exercise.unit ? exercise.unit === 'kg per side' : rankModel(exercise.name).unilateral)]);
+export const rankAttachment = exercise => rankSetup(exercise).attachment;
+export function rankSetupKey(exercise) {
+  const {attachment, grip} = rankSetup(exercise);
+  const unilateral = exercise.unilateral ?? (exercise.unit ? exercise.unit === 'kg per side' : rankModel(exercise.name).unilateral);
+  return JSON.stringify([exerciseId(exercise.name), attachment, unilateral, grip]);
+}
 const eligibilityKey = (setup, unilateral, unit) => JSON.stringify([setup, unilateral, unit]);
 const singleSideNames = new Map(SIDE_VARIANTS.map(([both, one]) => [exerciseId(both), one]));
 const recordedSideMode = exercise => exercise.unilateral ?? (exercise.sides === 'both' ? true : undefined);
@@ -38,7 +43,7 @@ const normalize = exerciseId;
 export function cleanRankColors(input) {
   return Object.fromEntries(RANKS.filter(rank => /^#[a-f0-9]{6}$/i.test(input?.[rank.id] || '')).map(rank => [rank.id, input[rank.id].toLowerCase()]));
 }
-export function movement(name, workouts = {}, unilateral) {
+export function movement(name, workouts = {}, unilateral, setup) {
   let base = rankModel(name);
   if (typeof unilateral === 'boolean' && base.unilateral !== unilateral) {
     const entry = rankModelEntry(name);
@@ -49,6 +54,7 @@ export function movement(name, workouts = {}, unilateral) {
     const item = Object.values(workouts).flatMap(list => Array.isArray(list) ? list : []).find(e => normalize(e.name) === normalize(name));
     if (item) base = catalogueRankModel({name,cat:item.cat,equipment:'other',unilateral:unilateral ?? !!item.unilateral});
   }
+  base = setupBenchmark(base, name, setup);
   // Express the existing game benchmark in per-side kg. This preserves the
   // score while the logged load, estimated max and next target all stay per side.
   if (base.unilateral && base.reference && base.multiplier > 1) {
@@ -87,17 +93,21 @@ export function rankText(value) {
 }
 
 // The old bodyweight argument remains in the position existing callers use.
-export function rankSet(name, weight, reps, _bodyweight, workouts = {}, unilateral) {
+export function rankSet(name, weight, reps, _bodyweight, workouts = {}, unilateral, setup) {
   if (!Number.isSafeInteger(reps) || reps < 1 || reps > MAX_STRENGTH_REPS) return null;
-  const model = movement(name, workouts, unilateral);
+  const model = movement(name, workouts, unilateral, setup);
   return scoreMax(model, equivalentMax(model, weight, reps));
 }
 
 // A calculator entry represents one set. High reps can describe endurance
 // without estimating a one-rep max or assigning league points.
-export function calculatorSet(name, weight, reps, { bodyWeightKg, workouts = {} } = {}) {
+export function calculatorSet(name, weight, reps, { bodyWeightKg, workouts = {}, unilateral, attachment, grip } = {}) {
   if (!Number.isSafeInteger(reps) || reps < 1 || !Number.isFinite(weight) || weight < 0 || weight > MAX_CALCULATOR_LOAD) return null;
-  const model = movement(name, workouts);
+  // Historical rankSet can read a blank setup. A new calculator request
+  // must resolve the actual hardware and every applicable position.
+  const setup = rankSetup({name,attachment,grip});
+  if (needsSetup({name,unilateral,...setup})) return null;
+  const model = movement(name, workouts, unilateral, setup);
   const usesBodyWeight = model.mode === 'bodyweight';
   if (!model.reference || (!usesBodyWeight && weight === 0)) return null;
   const weighIn = usesBodyWeight ? cleanBodyWeight(bodyWeightKg) : null;
@@ -125,11 +135,12 @@ function scoreMax(model, max) {
   const rank = rankFromScore(ratio * 300);
   return { ...rank, muscle: model.muscle, max: Math.round(max * 10) / 10, ratio, reference: model.reference, fixedReferenceKg,
     ...(model.mode === 'bodyweight' ? {standardBodyLoadKg: RANK_REFERENCE_BODYWEIGHT * model.factor} : {}),
+    ...(model.setupAdjustment ? {setupAdjustment:model.setupAdjustment} : {}),
     mode: model.mode, unit:model.unit, multiplier:model.multiplier,calibration:model.calibration,source:model.source };
 }
 function trackedLift(exercise, model) {
   return {
-    name: exerciseName(exercise.name), unilateral:model.unilateral, attachment: rankAttachment(exercise), muscle: model.muscle,
+    name: exerciseName(exercise.name), unilateral:model.unilateral, ...rankSetup(exercise), muscle: model.muscle,
     active: false, rank: null, best: 0, max: 0, sets: 0, points: [], timedPoints: [],
     pairedSets: 0, unpairedSets: 0, timedSets: 0, bestSeconds: 0, timedBestWeight: 0, trainingDays: 0,
   };
@@ -173,21 +184,29 @@ export function strengthStats(logs, _weights, workouts = null, today = '9999-12-
   const assigned = planned.length ? new Set(planned) : null;
   const active = workouts ? new Set() : null;
   const plannedLifts = new Map();
+  let eligibleLogs;
   for (const [routine, exercises] of Object.entries(workouts || {})) {
     if ((assigned && !assigned.has(routine)) || !Array.isArray(exercises)) continue;
     for (const saved of exercises) {
-      const planned = withLoggingSides(saved);
+      let setup = withPlannedPlacement(saved);
+      // A blank legacy plan keeps its old LP until the first completed set
+      // at the visible starting placement. Never relabel an earlier set.
+      if (setup !== saved) {
+        eligibleLogs ??= Object.fromEntries(Object.entries(logs).filter(([date])=>date <= today));
+        if (!comparableRows(eligibleLogs,setup).length && comparableRows(eligibleLogs,saved).length) setup = saved;
+      }
+      const planned = withLoggingSides(setup);
       const oldMode = recordedSideMode(saved);
-      if (planned !== saved) {
+      if (planned !== setup) {
         const legacy = rankedSetup(saved, oldMode);
-        const model = movement(legacy.name, workouts, oldMode);
+        const model = movement(legacy.name, workouts, oldMode, legacy);
         active.add(eligibilityKey(rankSetupKey(legacy), model.unilateral, measurement(legacy)));
       }
       const unilateral = recordedSideMode(planned);
       const exercise = rankedSetup(planned, unilateral);
       if (hidden.has(normalize(planned.name)) || hidden.has(normalize(exercise.name))) continue;
       const key = rankSetupKey(exercise);
-      const model = movement(exercise.name, workouts, unilateral);
+      const model = movement(exercise.name, workouts, unilateral, exercise);
       active.add(eligibilityKey(key, model.unilateral, measurement(exercise)));
       if (assigned && !plannedLifts.has(key)) plannedLifts.set(key, trackedLift(exercise, model));
     }
@@ -205,7 +224,7 @@ export function strengthStats(logs, _weights, workouts = null, today = '9999-12-
         const key = rankSetupKey(exercise), unit = measurement(exercise, false), timed = unit === 'seconds';
         if(hidden.has(normalize(exercise.name)) || hidden.has(normalize(recorded.name)))continue;
         const unilateral = sideMode ?? (rankModel(exercise.name).muscle ? undefined : false);
-        const model = movement(exercise.name, workouts || {}, unilateral);
+        const model = movement(exercise.name, workouts || {}, unilateral, exercise);
         const inSplit = !active || active.has(eligibilityKey(key, model.unilateral, unit));
         let lift = lifts.get(key);
         const working = exercise.sets || [];

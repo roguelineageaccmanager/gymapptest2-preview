@@ -5,7 +5,7 @@ import { setupArtwork, exerciseGuideButton, openExerciseGuide } from './exercise
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
-import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, setupPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, withPlannedPlacement, loggingPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
 import { dayUnset, setRestDay, missingAttachments, incompleteSetups, attentionCount, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
@@ -13,7 +13,7 @@ import { exerciseFamily, sideLabel, changeExerciseVariant, variantAlreadyIn } fr
 import { exerciseDisplayName, exerciseId, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
 // Plan: weekly schedule, routine library and the routine editor.
 import { sharedRoutinesPanel, loadSharing } from './sharing.js';
-import { $, html, raw, render, replaceContent, on, toast } from '../core/dom.js';
+import { $, html, raw, render, fragment, replaceContent, on, toast } from '../core/dom.js';
 import { DOW, fmtClock, mondayIndex, addDays, parseYmd, MONTHS_SHORT, ymd } from '../core/dates.js';
 import { animateViewArrival, go, pushLayer, switchSectionTab } from '../core/router.js';
 import { emit, listen, read, write } from '../core/store.js';
@@ -22,11 +22,16 @@ import { editRestSound } from './rest-sound-editor.js';
 import { restSound } from '../domain/rest-sounds.js';
 import { editRestDay } from './rest-day-editor.js';
 import { capitalizedWorkoutName, sanitizeWorkout, workoutBadge, displaySets, workoutSummary, renameInSchedule, MAX_SETS, DEFAULT_TARGET, copyName, moveWorkout, progressionHint, supersetLinks, weeklyMuscleSets } from '../domain/plan.js';
-import { baseLift, comparableRows } from '../domain/set-setup.js';
+import { baseLift } from '../domain/set-setup.js';
+import { loadHistoryRows, weightPickerOptions } from '../domain/weight-picker.js';
+import { fromKg } from '../domain/load-values.js';
 import { catalogueRegionLabels, CATALOG } from '../domain/catalog.js';
 import { account } from '../cloud/sync.js';
 import { PROGRESSION_INCREMENTS, trainingIncrease } from '../domain/settings.js';
-import { segTabs } from './seg-tabs.js';
+import { segTabs, segHint } from './seg-tabs.js';
+import { cleanMachineLoads, cleanLoadEquipment } from '../domain/load-equipment.js';
+import { exerciseLoad } from '../domain/exercise-loads.js';
+import { isSelectableGuideExercise } from '../domain/exercise-guide-data.js';
 import { plateFields, readPlateFields } from './plate-picker.js';
 import { actionSheet, confirmDialog, promptDialog, openSheet } from './sheet.js';
 import { rotationOn, saveRotation } from './rotation.js';
@@ -419,7 +424,8 @@ async function quickScheduleSetup(event, trigger) {
   if (!name) {
     const entries = starterNames.map(n=>CATALOG.find(entry=>entry.name === n));
     if (entries.some(entry=>!entry)) return;
-    const exercises = entries.map(defaultExerciseSetup);
+    // Only a newly created starter gets this default. Never backfill saved sets.
+    const exercises = entries.map(entry => defaultExerciseSetup(withPlannedPlacement(entry)));
     for (const exercise of exercises) {
       if (!await completeGrip(trigger,exercise) || owner !== account.user?.id || !scheduleEmpty()) return;
     }
@@ -509,22 +515,34 @@ function routineRow(name, index, reorderable) {
   </div>`;
 }
 
-const plateSummary = sizes => sizes === null ? 'Check sizes' : sizes?.length ? sizes.length + ' selected' : 'Default set';
+const plateSummary = sizes => sizes === null ? 'Check sizes' : sizes?.length ? sizes.length + ' selected' : 'Exact entry';
+const plateHint = () => Array.isArray(equipmentHere().plates ?? state.settings.gymPlates) ? '' : 'Set up plates';
+
+function platePanel() {
+  const {plates, counts, unit} = equipmentHere();
+  // A counted or lb inventory takes priority over the simple kg selector.
+  // Show the actual stock here so saving a second list cannot silently do nothing.
+  if (plates) return html`<header>
+    <h2>Plates at this gym</h2><output>${plateSummary(plates)}</output>
+    <p class="muted">The weight picker and warm-ups use this gym’s inventory.</p>
+  </header>
+  <ul class="gym-stock">${plates.map(size => html`<li><b>${size} ${unit}</b>${counts ? html`<span>× ${counts[size] ?? 0}</span>` : ''}</li>`)}</ul>
+  <button type="button" class="btn btn-soft" data-edit-gym-stock>${icons.edit} Edit gym equipment</button>`;
+  return html`<form data-gym-plates>
+    <header>
+      <h2>Gym weight plates</h2>
+      <output data-plate-summary>${plateSummary(state.settings.gymPlates)}</output>
+      <p class="muted">Pick kg sizes for the weight picker and warm-ups. Leave blank for exact entry.</p>
+    </header>
+    ${plateFields(state.settings.gymPlates)}
+    <button class="btn btn-primary" type="submit">Save plates</button>
+  </form>`;
+}
 
 function planPaneBody(pane) {
   if (pane === 'training') return segTabs('training', [
     {label:'Defaults',body:trainingSettings()},
-    {label:'Gym weight plates',hint:Array.isArray(state.settings.gymPlates) ? '' : 'Set up plates',body:html`<section class="card training-plates" data-key="gym-plates">
-    <form data-gym-plates>
-      <header>
-        <h2>Warm-up plates</h2>
-        <output data-plate-summary>${plateSummary(state.settings.gymPlates)}</output>
-        <p class="muted">Pick sizes or leave blank for defaults.</p>
-      </header>
-      ${plateFields(state.settings.gymPlates)}
-      <button class="btn btn-primary" type="submit">Save plates</button>
-    </form>
-    </section>`}
+    {label:'Gym weight plates',hint:plateHint(),body:html`<section class="card training-plates" data-key="gym-plates">${platePanel()}</section>`}
   ]);
   if (pane === 'schedule') return html`${scheduleSetupCard()}
     ${scheduleWeek()}
@@ -563,7 +581,7 @@ function weekView() {
 // A one-arm exercise can't keep a bar, and a two-arm one can't keep a single
 // handle or cuff: clear it so the Plan reminder asks for a fitting one.
 function dropMismatchedAttachment(ex) {
-  if (!setupPositions(ex.name,ex.attachment,ex.unilateral).includes(ex.grip)) delete ex.grip;
+  if (!loggingPositions(ex.name,ex.attachment,ex.unilateral).includes(ex.grip)) delete ex.grip;
   const arms = ex.attachment ? attachmentArms(ex.name, ex.attachment) : null;
   if ((arms === 'one' && !ex.unilateral) || (arms === 'two' && ex.unilateral) || (ex.attachment && !attachmentFor(ex.name, ex.attachment))) delete ex.attachment;
 }
@@ -577,14 +595,20 @@ function executionControl(e) {
   return html`<span class="exercise-execution">${e.unilateral ? (/leg/i.test(e.name) ? 'One leg / side' : /alternat/i.test(e.name) ? 'Alternating sides' : 'Left/right separately') : 'Both sides together'}</span>`;
 }
 
-function lastRows(e) {
-  return comparableRows(state.logs, withLoggingSides(e));
-}
-
 function planProgression(e) {
   const step = trainingIncrease(state.settings, e);
   const exercise = withLoggingSides(e);
-  return step > 0 && measurement(exercise) !== 'seconds' ? progressionHint(exercise, lastRows(exercise), step) : null;
+  if (!(step > 0) || measurement(exercise) === 'seconds' || state.settings.deloadWeek) return null;
+  const rows = loadHistoryRows(exercise, state.settings, {logs:state.logs,date:ymd()});
+  const hint = progressionHint(exercise, rows, step);
+  if (!hint) return null;
+  const unit = state.settings.weightUnit || 'kg';
+  const display = kg => +fromKg(kg,unit).toFixed(2);
+  const next = hint.ready
+    ? weightPickerOptions(exercise,state.settings,{workingKg:hint.next}).values.find(item=>item.kg >= hint.next-1e-7)?.value
+    : hint.last != null ? display(hint.last) : null;
+  return {...hint,unit,step:display(step),last:hint.last == null ? null : display(hint.last),
+    next:next != null && exerciseLoad(exercise).canWarmup ? next : null};
 }
 
 function exerciseRow(e, index, link = {}) {
@@ -593,7 +617,7 @@ function exerciseRow(e, index, link = {}) {
   const count = displaySets(e);
   const sets = count + (count === 1 ? ' set' : ' sets') + (e.unilateral ? '/side' : '');
   const target = targetValue(e) + (measurement(e) === 'seconds' ? ' s' : ' reps');
-  const summary = [sets, target, gripLabel(e), hint?.next ? 'next ' + hint.next + ' kg' : ''].filter(Boolean).join(' · ');
+  const summary = [sets, target, gripLabel(e), hint?.next ? 'next ' + hint.next + ' ' + hint.unit : ''].filter(Boolean).join(' · ');
   return html`<li class="ex-edit plan-summary-row ${link.out ? 'ss-out' : ''} ${link.in ? 'ss-in' : ''}" data-ex="${e.name}" data-key="ex-${e.name}">
     <span data-ex-position aria-hidden="true">${index + 1}.</span>
     ${exerciseGuideButton(e, { thumbnail:true })}
@@ -606,15 +630,16 @@ function exerciseRow(e, index, link = {}) {
 function progressionAdvice(e) {
   const hint = planProgression(e);
   if (!hint) return '';
-  const {step, top, last, next, ready} = hint;
+  const {step, top, last, next, ready, unit} = hint;
   const reps = top + (top === 1 ? ' rep' : ' reps');
   const advice = !top ? 'Set a rep target to see your next weight.'
-    : next == null ? `Log a working weight. Add ${step} kg once every set reaches ${reps}.`
-    : ready ? `You reached ${reps} on every set at ${last} kg.`
-    : `Add ${step} kg once you reach ${reps} on every set.`;
+    : ready && next == null ? `You reached ${reps} on every set. Check the available weights at this gym.`
+    : last == null ? `Log a working weight. Add ${step} ${unit} once every set reaches ${reps}.`
+    : ready ? `You reached ${reps} on every set at ${last} ${unit}.`
+    : `Add ${step} ${unit} once you reach ${reps} on every set.`;
   return html`<div class="plan-progress" data-key="progress-hint">
     ${icons.trend}<h3>Progression</h3>
-    ${next != null ? html`<strong>${ready ? 'Try' : 'Stay at'} ${next} kg</strong>` : ''}
+    ${next != null ? html`<strong>${ready ? 'Try' : 'Stay at'} ${next} ${unit}</strong>` : ''}
     <p class="hint progress-hint">${advice}</p>
   </div>`;
 }
@@ -688,7 +713,7 @@ function equipmentControls(e) {
     ? choiceField({label:'Attachment',value:needsNewAttachment(e) && !e.attachment ? 'Choose…' : attachmentLabel(e) || ATTACHMENTS.none,
       field:'attachment',context:e.name,attention:needsNewAttachment(e) ? 'Pick the one you use' : ''}) : '';
   const position = positionTitle(e.name);
-  const grip = setupPositions(e.name,e.attachment,e.unilateral).length
+  const grip = loggingPositions(e.name,e.attachment,e.unilateral).length
     ? choiceField({label:position, value:gripLabel(e) || 'Choose…', field:'grip', context:exerciseDisplayName(e.name),
       attention:needsGrip(e) ? 'Pick a ' + position.toLowerCase() : ''}) : '';
 
@@ -799,6 +824,92 @@ function searchResults(list) {
     ${!hits.length ? html`<div class="exercise-library-empty"><b>No matching exercises</b><p class="muted">${filtered ? 'Reset the filters to search the full library.' : 'Try a shorter name or the equipment you use.'}</p></div>` : ''}`;
 }
 
+const equipmentExercises = CATALOG.filter(e => isSelectableGuideExercise(e) &&
+  ['machine','cable','barbell','smith machine','e-z curl bar'].includes(e.equipment) &&
+  ['barbell','ez-bar','smith','stack','cable','manual','assistance'].includes(exerciseLoad(e).kind))
+  .sort((a,b)=>a.name.localeCompare(b.name));
+
+const gymKey = () => state.settings.locationId || 'other';
+// At first save, keep older kg overrides with the gym they were reviewed for.
+const equipmentIds = new Set(equipmentExercises.map(e=>exerciseId(e.name)));
+const equipmentHere = () => state.settings.loadEquipment?.[gymKey()] ||
+  {unit:'kg',overrides:Object.fromEntries(Object.entries(state.settings.machineLoads || {})
+    .filter(([id])=>equipmentIds.has(id)))};
+function saveEquipment(profile) {
+  state.settings.loadEquipment = {...state.settings.loadEquipment,[gymKey()]:profile};
+  saveSettings();
+}
+
+function gymLoadFields() {
+  const saved = equipmentHere();
+  const unitChoice = (label,name,current) => html`<label class="field">${label}
+    <select class="input" name="${name}">${['kg','lb'].map(u=>html`<option value="${u}"${current===u?' selected':''}>${u}</option>`)}</select>
+  </label>`;
+  const rack = (label,key) => html`<label class="field">${label}
+    <input class="input" name="${key}" value="${saved[key]?.join(', ') || ''}" placeholder="List each available size">
+  </label>`;
+  const bar = (label,key) => html`<label class="field">${label}
+    <input class="input" type="number" step=".01" min="0" max="1000" name="${key}" value="${saved[key] ?? ''}">
+  </label>`;
+  return html`<details class="card training-plates" data-key="load-equipment">
+    <summary>Weight units and equipment</summary>
+    <form data-load-equipment>
+      ${unitChoice('Workout display','display',state.settings.weightUnit || 'kg')}
+      ${unitChoice('Equipment markings at this gym','unit',saved.unit)}
+      <p class="muted small">Use the numbers on the equipment. Separate sizes with commas. Leave unknown fields blank.</p>
+      ${bar('Standard empty bar','bar')}${bar('Empty EZ bar','ezBar')}
+      ${rack('Dumbbells, one per hand','dumbbellRack')}${rack('Kettlebells, one per bell','kettlebellRack')}
+      ${rack('Plate sizes for this gym','plates')}
+      <label class="field">Optional plate counts in the same order
+        <input class="input" name="counts" placeholder="Total plates of each size" value="${saved.counts && saved.plates ? saved.plates.map(w=>saved.counts[w] ?? 0).join(', ') : ''}">
+      </label>
+      <p class="muted small">If you enter plates here, the Gym weight plates tab shows this inventory. Changing display units keeps saved sets intact.</p>
+      <button class="btn btn-soft" type="submit">Save equipment</button>
+    </form>
+  </details>`;
+}
+
+function loadSetups(entry) {
+  const {name} = entry;
+  const modes = exerciseId(name) === 'cable curl' ? [false,true] : [exerciseLoad(entry).unilateral];
+  const options = [];
+  for (const unilateral of modes) {
+    const hardware = setupAttachments(name,unilateral).filter(key=>!['none','liftingstraps'].includes(key));
+    for (const attachment of hardware.length ? hardware : ['']) {
+      const positions = loggingPositions(name,attachment,unilateral);
+      for (const grip of positions.length ? positions : ['']) {
+        const setup = {name,unilateral,attachment,grip};
+        const rule = exerciseLoad(setup);
+        const label = [modes.length>1 && (unilateral ? 'Single arm' : 'Both arms'),
+          attachment && attachmentLabel(setup),grip && gripLabel(setup)].filter(Boolean).join(' · ');
+        if (rule.complete && label) options.push([rule.key,label]);
+      }
+    }
+  }
+  return options;
+}
+
+function machineLoadFields(id,key = '') {
+  const entry = equipmentExercises.find(e=>exerciseId(e.name)===id);
+  if (!entry) return '';
+  const site = equipmentHere(), unit = site.unit;
+  const setups = loadSetups(entry);
+  const saved = site.overrides?.[key || id] ?? {};
+  const bar = ['barbell','smith','ez-bar'].includes(exerciseLoad(entry).kind);
+  return html`${setups.length ? html`<label>Apply to
+    <select class="input" name="loadSetup"><option value="">All setups for this exercise</option>
+      ${setups.map(([value,label])=>html`<option value="${value}"${value===key?' selected':''}>${label}</option>`)}
+    </select>
+  </label>` : ''}${bar ? html`<label>Empty bar weight in ${unit}
+      <input class="input" type="number" min="0" max="1000" step=".01" name="bar" value="${saved.bar ?? ''}">
+    </label>` : html`
+    <label>First stack weight in ${unit} <input class="input" name="start" type="number" min=".01" max="1000" step=".01" value="${saved.start ?? ''}"></label>
+    <label>Increment in ${unit} <input class="input" name="increment" type="number" min=".01" max="1000" step=".01" value="${saved.increment ?? ''}"></label>
+    <label>Optional last weight in ${unit} <input class="input" name="max" type="number" min=".01" max="1000" step=".01" value="${saved.max ?? ''}"></label>
+    <label>Or list the available weights in ${unit} <input class="input" name="stack" value="${saved.stack?.join(', ') || ''}" placeholder="8, 16, 24, 32"></label>`}
+    <button class="btn btn-soft" type="submit">Save loading</button>`;
+}
+
 function trainingSettings() {
   const warmupsOn = state.settings.autoWarmup !== false;
   const warmup = state.settings.warmupEveryLift ? 'all' : 'first';
@@ -838,6 +949,14 @@ function trainingSettings() {
       ${row('suggest-next',icons.copy,'Suggest the same weight',raw('data-suggest-next-weight'),state.settings.suggestNextWeight,
         html`<small>Offer it for the other side or next set</small>`)}
     </div>
+  </section>
+  <section class="training-group" aria-labelledby="training-equipment">
+    <h2 id="training-equipment">Equipment at this gym</h2>
+    ${gymLoadFields()}
+    <details class="card training-plates" data-key="machine-loading">
+      <summary data-open-machine-load>Exercise-specific weights</summary>
+      <div data-loading-editor></div>
+    </details>
   </section>`;
 }
 
@@ -850,7 +969,7 @@ function editorView() {
       <input class="input routine-badge-input" aria-label="Workout badge" data-workout-badge value="${workoutBadge(name, state.settings)}" maxlength="3" autocomplete="off" placeholder="${Array.from(name)[0] || 'W'}">
       ${routineOptions(name)}
     </header>
-    ${list.some(needsSetup) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Choose the missing grip or attachment for each marked exercise.</span></p>` : ''}
+    ${list.some(needsSetup) ? html`<p class="attn-note" data-key="attn-note"><span class="attn-pop attn-pulse" aria-hidden="true">!</span><span>Choose the missing attachment, grip or foot placement for each marked exercise.</span></p>` : ''}
     ${list.length ? html`<div class="plan-exercise-list-head" data-key="jump-add"><h2>${list.length} ${list.length === 1 ? 'exercise' : 'exercises'}</h2><button type="button" class="link-btn jump-add" aria-label="Add exercises" data-jump-exercises>${icons.plus} Add</button></div><ol class="ex-edit-list" data-surface="group" data-key="ex-list">${(links => list.map((e, i) => exerciseRow(e, i, links[i])))(supersetLinks(list))}</ol>`
       : html`<div class="empty-inline" data-key="ex-empty"><p>Start with one exercise.</p><p class="muted">Search the library below.</p></div>`}
     <section class="card add-ex exercise-library" data-key="add-ex">
@@ -907,7 +1026,7 @@ export function renderPlan() {
   render(page, editing ? editorView() : weekView());
 }
 
-function openEditor(name, opener = '') {
+function openEditor(name, opener = '', listScroll = window.scrollY) {
   if (exerciseEditor) void closeExerciseEditor({restore:false});
   editing = name;
   libraryLimit = libraryPageSize;
@@ -917,12 +1036,15 @@ function openEditor(name, opener = '') {
     closeEditorLayer = null;
     editing = null;
     renderPlan();
-    // The list was rebuilt. Restore the actual control, including a renamed
-    // workout, without moving the browser's saved scroll position.
+    // Opening from a sheet can leave the browser with the editor's scroll
+    // offset. Restore the list after native Back has finished its traversal.
     if (opener) {
       const routine = Object.hasOwn(state.workouts, name) ? name : previous;
       $('page-plan').querySelector(`[${opener}="${CSS.escape(routine)}"]`)?.focus({preventScroll:true});
     }
+    if (opener) requestAnimationFrame(() => {
+      if (!editing && $('page-plan').classList.contains('active')) window.scrollTo(0, listScroll);
+    });
     animateViewArrival($('page-plan'));
   });
   renderPlan();
@@ -1274,6 +1396,104 @@ export function initPlan() {
     state.settings.warmupEveryLift = input.value === 'all';
     saveSettings();
   });
+  on(page,'click','[data-edit-gym-stock]',()=>{
+    page.querySelector('[data-seg="training"] [data-seg-tab="0"]').click();
+    const details = page.querySelector('[data-key="load-equipment"]');
+    details.open = true;
+    details.querySelector('[name="plates"]').focus();
+  });
+  on(page,'submit','[data-load-equipment]',(event,form)=>{
+    event.preventDefault();
+    const data = new FormData(form), saved = equipmentHere();
+    const unit = data.get('unit');
+    // A brand new lb inventory must never reinterpret older global kg pins.
+    const inherited = !state.settings.loadEquipment?.[gymKey()] && unit !== saved.unit;
+    const next = {unit,overrides:inherited ? {} : saved.overrides};
+    for (const key of ['bar','ezBar']) if (data.get(key) !== '') next[key] = Number(data.get(key));
+    for (const key of ['dumbbellRack','kettlebellRack','plates','counts']) {
+      const text = data.get(key).trim();
+      if (!text) continue;
+      const values = text.split(/[,;\s]+/).map(Number);
+      if (key === 'counts') {
+        if (values.length !== next.plates?.length || values.some(n=>!Number.isSafeInteger(n) || n < 0)) {
+          toast('Enter one whole count for each plate size.'); return;
+        }
+        next.counts = Object.fromEntries(next.plates.map((size,i)=>[size,values[i]]));
+      } else {
+        if (new Set(values).size !== values.length || values.length > (key === 'plates' ? 32 : 200) ||
+            values.some(n=>!(n > 0 && n <= 10000) || n !== Math.round(n*100)/100)) {
+          toast('Use distinct positive weights with up to two decimals.'); return;
+        }
+        next[key] = values;
+      }
+    }
+    if (unit !== saved.unit && (Object.keys(next.overrides || {}).length ||
+        ['bar','ezBar','plates','dumbbellRack','kettlebellRack'].some(k=>saved[k] != null && next[k] != null &&
+          JSON.stringify(saved[k]) === JSON.stringify(next[k])))) {
+      toast('Change only the display unit, or clear the old equipment and overrides before changing markings.'); return;
+    }
+    const profile = cleanLoadEquipment({[gymKey()]:next})[gymKey()];
+    if (!profile) return;
+    state.settings.weightUnit = data.get('display');
+    saveEquipment(profile);
+    const tab = page.querySelector('[data-seg="training"] [data-seg-tab="1"]');
+    tab.querySelector('.seg-hint')?.remove();
+    if (plateHint()) tab.append(fragment(segHint(plateHint())));
+    replaceContent(page.querySelector('[data-key="gym-plates"]'),platePanel());
+    const machine = page.querySelector('[data-machine-load]');
+    if (machine) replaceContent(machine.querySelector('[data-machine-fields]'),machineLoadFields(machine.elements.exercise.value));
+    toast('Equipment saved for this gym.');
+  });
+  // Defer building the catalogue of stations until the editor is opened.
+  on(page,'click','[data-open-machine-load]',(_,summary)=>{
+    const editor = summary.parentElement.querySelector('[data-loading-editor]');
+    if (!editor.firstElementChild) replaceContent(editor,html`
+      <form data-machine-load>
+        <p class="muted">Use the markings for this exercise. List exact pins for uneven stacks. Clear all fields to remove the override.</p>
+        <label>Exercise
+          <select class="input" name="exercise"><option value="">Choose an exercise</option>
+            ${equipmentExercises.map(e=>html`<option value="${exerciseId(e.name)}">${e.name}</option>`)}
+          </select>
+        </label>
+        <div data-machine-fields></div>
+      </form>
+    `);
+  });
+  on(page,'change','[data-machine-load] select',(event,select)=>{
+    const id = select.form.elements.exercise.value;
+    const form = select.form, scope = select.name === 'loadSetup';
+    // Each selection owns a different override. In-place rendering preserves
+    // edits to a blank field, which would carry the last grip's pins across.
+    replaceContent(form.querySelector('[data-machine-fields]'),machineLoadFields(id,scope ? select.value : ''));
+    if (scope) form.elements.loadSetup?.focus({preventScroll:true});
+  });
+  on(page,'submit','[data-machine-load]',(event,form)=>{
+    event.preventDefault();
+    const data = new FormData(form);
+    const id = data.get('exercise');
+    if (!id) return;
+    const rawStack = String(data.get('stack') || '').trim();
+    const stack = rawStack.split(/[,;\s]+/).filter(Boolean).map(Number);
+    const bar = data.get('bar');
+    const start = data.get('start');
+    const increment = data.get('increment');
+    const max = data.get('max');
+    if (max && (Number(max) < Number(start) || stack.some(w=>w>Number(max)))) {
+      toast('The last weight must cover the listed weights.'); return;
+    }
+    const value = bar!=null && bar!=='' ? {bar:Number(bar)} :
+      {...(stack.length ? {stack} : {start:Number(start),increment:Number(increment)}),...(max ? {max:Number(max)} : {})};
+    const profile = cleanMachineLoads({[id]:value})[id];
+    if (((rawStack || bar || start || increment || max) && !profile) || profile?.stack && stack.some(n=>!profile.stack.includes(n))) {
+      toast('Enter a first weight and increment, or list the available weights.'); return;
+    }
+    const site = equipmentHere();
+    const profiles = {...site.overrides};
+    const key = data.get('loadSetup') || id;
+    if (profile) profiles[key] = profile; else delete profiles[key];
+    saveEquipment({...site,overrides:profiles});
+    toast('Exercise loading saved.');
+  });
   on(page, 'input', '[data-gym-plates]', (_, form) => {
     const summary = form.querySelector('[data-plate-summary]');
     const text = plateSummary(readPlateFields(form));
@@ -1315,7 +1535,7 @@ export function initPlan() {
     [...page.querySelectorAll('[data-routine]')].find(r => r.dataset.routine === name)?.querySelector('[data-drag-workout]')?.focus();
   });
   on(page, 'click', '[data-routine-options]', async (_, button) => {
-    const name = button.dataset.routineOptions;
+    const name = button.dataset.routineOptions, listScroll = window.scrollY;
     const owner = account.user?.id, view = editing;
     const missing = missingAttachments(name).length;
     const available = !!state.workouts[name]?.length && !missing;
@@ -1330,7 +1550,7 @@ export function initPlan() {
       {key:'delete', label:'Delete workout', icon:icons.trash, danger:true},
     ], workoutSummary(state.workouts[name]));
     if (!choice || editing !== view || account.user?.id !== owner || !Object.hasOwn(state.workouts, name)) return;
-    if (choice === 'edit') openEditor(name, 'data-routine-options');
+    if (choice === 'edit') openEditor(name, 'data-routine-options', listScroll);
     if (choice === 'start' && !getActive()) emit('gym:start-routine', name);
     if (choice === 'resume' && active && getActive()?.key === active.key) openSession(name, active.date, {key:active.key});
     if (choice === 'duplicate') await duplicateRoutine(name);
@@ -1479,7 +1699,7 @@ export function initPlan() {
         }
         if (!result.error) {
           result.exercise.attachment = attachmentFor(result.exercise.name, value);
-          if (!setupPositions(result.exercise.name,value,result.exercise.unilateral).includes(ex.grip)) delete result.exercise.grip;
+          if (!loggingPositions(result.exercise.name,value,result.exercise.unilateral).includes(ex.grip)) delete result.exercise.grip;
           if (ex.attachment === 'liftingstraps') result.exercise.straps = true;
         }
       }else if(field==='grip'){
@@ -1519,7 +1739,7 @@ export function initPlan() {
       if (!chosen || editing !== routine || (account.user?.id || null) !== owner || !button.isConnected) return;
       const result = changeExerciseVariant(ex, chosen, l);
       if(result.exercise && ex.name==='Cable Curl')result.exercise.name=ex.name;
-      if(result.exercise)dropMismatchedAttachment(result.exercise);
+      if (result.exercise) dropMismatchedAttachment(result.exercise);
       if(result.exercise && !await completePlanSetup(button,result.exercise))return;
       if (editing !== routine || (account.user?.id || null) !== owner || !button.isConnected) return;
       const current = exerciseOf(button);

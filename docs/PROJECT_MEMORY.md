@@ -1,5 +1,27 @@
 # Gym app project memory
 
+## Combined Preview · 5.5.2 build ee1cda3c599c6833
+
+- Integrated the compact Plan UI from `9e105079` with Agent 3’s complete LP and equipment changes at `590c8782`. Earlier standalone LP and weight branches are superseded. The [handoff](AGENT3_HANDOFF.md) records the source branch state before integration.
+- Plan → Training → Defaults → Weight units and equipment stores display units and gym stock independently. Gym weight plates shows counted or lb stock when configured and links back to edit it. Otherwise its compact kg selector is active. Blank means exact entry. Exercise-specific weights supports machine pins and bar overrides. Preferences shows the active inventory. The first plate save refreshes eligible automatic warm-ups without losing the draft.
+- Plan suggests the same available next load and display unit as the workout, excluding other gyms. The weight and reps dialogs use one close button. Workout menus animate the dots inside a stationary button and restore the list on Back. No changes to nutrition, demo data, authentication or backend configuration.
+- Verified 1,135 exercise IDs, 1,312 current and 1,098 historical loading setups and 1,470 LP combinations. See [47 equipment exceptions](LOAD_EXCEPTIONS.md) and [rank calibration](RANK_CALIBRATION.md) for missing specifications and proxy benchmarks.
+- Compared the three source inventories at `8af0de45`, `3287d81f` and `4d89cb3a` with the installed artwork. All 479 approved or reviewed setup keys across 473 exercises are present, including all 1,445 matching WebPs. Retained existing shared assets. No studies, provisional entries, ambiguous MG25 grips, unfinished MNFC, held press or T-Bar grips, or Agent 3 drafts promoted. Lab archives remain on their separate source branches.
+- Verified generated load and ranking reports, ESLint, 159 unit tests, the worker hash and 132 Chrome UI tests. Checked 320, 390 and 430 px layouts, light and dark themes, custom colors, stars, clear fills, outlines, reduced motion and offline reload. The workout menu scroll regression passed six consecutive repeats. Synthetic local data only. Physical devices and live account writes were not tested.
+
+## Agent 3 integrated Preview · build 4547588794a94053
+
+- [Continuation prompt and handoff](AGENT3_HANDOFF.md). The integrated branch is codex/agent3-preview. Its archived artwork tree matches 4d89cb3. Keep the 43 drafts outside the app.
+- The [load rules](EXERCISE_WEIGHT_RULES.md) and [exceptions](LOAD_EXCEPTIONS.md) cover 1,135 IDs, 1,312 current and 1,098 historical load combinations. Settings → Training → Defaults now has unit, rack, plate, bar and stack controls per gym. The picker and automatic warm-ups use the same available weights. Exact entry stays available for missing inventory. The Previous column can show a recorded weight even if today's stock excludes it.
+- Earlier missing hardware stays missing during history edits and sync. Older plans keep their previous leg-press LP until a comparable Standard set is logged. A sync of an identical plan preserves the open session's visible placement and focus. A changed handle or arm mode cannot inherit the prior grip.
+- Local checks passed for the generated load map and audit, rank audit, lint, service worker metadata and 159 unit tests. Verified the same available weight and warm-up after offline reload with all five new modules cached. The first Chromium run passed 119 of 129 tests. All 22 focused checks passed after fixes, including all ten failed cases. No live backend or physical phone checks.
+
+## Preview setup and artwork handoff
+
+- Based on Preview 5c2686a. The complete [Agent 3 artwork archive](https://github.com/roguelineageaccmanager/gymapptest2-preview/blob/4d89cb3a4f9cee52c56ef4e2e380e2624158eb45/artwork-lab/comparisons/library/agent3-shortlist/README.md) matches the published 4d89cb3 tree. All 900 WebPs were checked against the assignment and SHA-256 manifest. The app already uses exactly the 771 files for 257 reviewed exercises. The 43 drafts stay in the lab. Another 92 assigned exercises have no new renders.
+- The [LP calibration](RANK_CALIBRATION.md) and [setup audit](RANK_SETUPS.csv) follow the separate b2d40d1 work. The calculator and workout use the same compatible attachment and position menus, including independent one-arm row grips. A foot placement is required for all three configurable leg presses. New Full body starters and fresh leg presses from older blank plans use Standard. Keep completed sets, old drafts and legacy history intact. No blank choice in a new calculator preview.
+- A change in setup keeps completed sets and their rank colors. Plate-loaded bilateral rows use combined kg. Keep earlier setups without known grip separate from a recorded grip. Where comparative evidence is missing, retain the movement benchmark. Run node tools/rank-audit.mjs after changing the setup vocabulary.
+
 ## Compact Plan and star backgrounds · Preview 5.5.2 build 56cdd3c2d6257892
 
 - Each workout has its own surface and an 8 px gap. The dots have no circular fill. Keep the 44 px reorder and menu controls separate from the edit target. Only explicitly customized badges appear next to workout names. Schedule badges are unchanged.

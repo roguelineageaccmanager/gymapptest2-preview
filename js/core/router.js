@@ -277,7 +277,10 @@ function tapFeedback(event) {
   if (!control || control.matches(':disabled,[aria-disabled=true]') || !canAnimate(control)) return;
   taps.get(control)?.cancel();
   const minimum = control.clientWidth > 150 ? .98 : .95;
-  taps.set(control, playMotion(control, [
+  // A menu can be dismissed while its trigger is still animating. Keep the
+  // focus and hit rectangle stationary when the same button is used again.
+  const visual = control.matches('.more-trigger') ? control.querySelector('.icon') || control : control;
+  taps.set(control, playMotion(visual, [
     {scale:1, easing:'ease-out'}, {scale:minimum, offset:.28, easing:panelTiming.easing}, {scale:1},
   ], {duration:150}));
 }

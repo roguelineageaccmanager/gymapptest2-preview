@@ -320,6 +320,10 @@ export function mergePlans(remote, local, base = null) {
       for(const field of ['warmupSets','attachment','grip','progressKg','supersetNext']){
         if(Object.hasOwn(e,field))continue;
         const known=[...(R.workouts[n]||[]),...(L.workouts[n]||[])].find(x=>x.name===e.name&&Object.hasOwn(x,field));
+        // A missing grip can be intentional after changing the handle or
+        // side mode. Preserve older-client fields only on the same setup.
+        if (known && (field==='grip' || field==='attachment') && !!known.unilateral !== !!out.unilateral) continue;
+        if (known && field==='grip' && known.attachment !== out.attachment) continue;
         if(known)out[field]=known[field];
       }
       return out;

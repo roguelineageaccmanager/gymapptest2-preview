@@ -49,8 +49,8 @@ function gymBody() {
       <p class="muted small">${tr('Select only locations included in your membership.','Wähle nur Studios, die dein Vertrag abdeckt.')}</p>
       ${locations.map(g => html`<label class="toggle"><input type="checkbox" name="pass" value="${g.id}"${pass.includes(g.id) ? raw(' checked') : ''}><span>${g.name}</span></label>`)}
     </details>
-    <details><summary>${tr('Available plates (kg)','Verfügbare Scheiben (kg)')}</summary>
-      <p class="muted small">${tr('Use a decimal point. Separate sizes with spaces.','Dezimalpunkt verwenden. Größen mit Leerzeichen trennen.')}</p>
+    <details><summary data-plate-title></summary>
+      <p class="muted small" data-plate-tip>${tr('Use a decimal point. Separate sizes with spaces.','Dezimalpunkt verwenden. Größen mit Leerzeichen trennen.')}</p>
       <div data-inventory></div>
     </details>`;
 }
@@ -65,11 +65,21 @@ function mountGym(sheet) {
   function show() {
     address();
     const id = select.value;
+    const profile = s.loadEquipment?.[id || 'other'];
+    sheet.querySelector('[data-plate-title]').textContent = profile?.plates
+      ? tr('Available plates','Verfügbare Scheiben') : tr('Available plates (kg)','Verfügbare Scheiben (kg)');
+    sheet.querySelector('[data-plate-tip]').hidden = !!profile?.plates;
+    sheet.dataset.edited = '';
+    if (profile?.plates) {
+      const sizes = profile.plates.map(w=>w+' '+profile.unit+(profile.counts ? ' × '+(profile.counts[w] ?? 0) : ''));
+      replaceContent(sheet.querySelector('[data-inventory]'),html`<p>${sizes.join(' · ')}</p>
+        <p class="muted small">${tr('Edit these sizes under Training → Defaults → Weight units and equipment.','Bearbeite die Größen unter Training → Defaults → Weight units and equipment.')}</p>`);
+      return;
+    }
     const plates = id === (s.locationId || '') ? s.gymPlates : s.plateInventories?.[id || 'other'];
     replaceContent(sheet.querySelector('[data-inventory]'), plateFields(plates));
     const customLabel = sheet.elements.custom.parentElement;
     if (state.settings.language === 'de') customLabel.firstChild.textContent = 'Weitere Größen in kg';
-    sheet.dataset.edited = '';
   }
   sheet.querySelector('[data-inventory]').addEventListener('input', () => { sheet.dataset.edited = 'yes'; });
   let last = select.value;

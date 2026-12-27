@@ -124,6 +124,7 @@ async function scheduled(page, picker = false, name = 'Flat Dumbbell Bench Press
     const {state,savePlan,saveSettings}=await import('/js/state.js');
     state.workouts.Push=[{name,sets:3,target:'8–12',rest:90}];
     state.schedule[(new Date().getDay()+6)%7]='Push';
+    if (picker) state.settings.loadEquipment={[state.settings.locationId || 'other']:{unit:'kg',dumbbellRack:[5,10,15],bar:20,plates:[5,10]}};
     Object.assign(state.settings,{weightPicker:picker,autoWarmup:false,clearBackgrounds:true,keepOutlines:true});
     saveSettings();savePlan();
     (await import('/js/ui/theme.js')).applyTheme();
@@ -180,7 +181,7 @@ test('shared reps and weight wheel and independent edit survive resume',async ({
     await expect(page.locator('.weight-picker-sheet')).toHaveCount(0);
   }
   await a.locator('[data-pick-weight]').click();
-  await page.locator('[data-increment="5"]').click();
+  await expect(page.locator('.weight-wheel [role=option]')).toHaveText(['5','10','15']);
   await page.locator('.weight-wheel').press('ArrowDown');
   await expect(page.locator('.weight-wheel [aria-selected=true]')).toHaveText('5');
   await page.locator('.weight-picker-sheet [data-sheet-close]').click();
@@ -319,6 +320,12 @@ for(const action of ['complete','skip']) test('automatic warm-up gates work unti
     const {state,savePlan}=await import('/js/state.js');
     state.workouts.Push=[{name:'Flat Dumbbell Bench Press',sets:3,target:'8–12',rest:90,note:'Editor only'},
       {name:'Leg Press',sets:2,target:'8–12',rest:30}];
+    const {saveSettings,saveLogs}=await import('/js/state.js');
+    state.settings.loadEquipment={[state.settings.locationId || 'other']:{unit:'kg',dumbbellRack:[2,4,6,8]}};
+    state.logs={'2026-03-04':[{day:'Push',exercises:[{...state.workouts.Push[0],unilateral:true,sets:[
+      {w:'4',r:'10',done:true},{w:'4',r:'10',done:true}
+    ]}]}]};
+    saveSettings();saveLogs();
     state.schedule[(new Date().getDay()+6)%7]='Push';
     savePlan();
   });
@@ -345,6 +352,7 @@ for(const action of ['complete','skip']) test('automatic warm-up gates work unti
   await work.locator('.w').first().fill('4');
   await work.locator('.r').first().fill('10');
   await work.locator('.d').first().check();
+  await work.locator('.d').nth(1).check();
   const deadline=()=>page.evaluate(()=>JSON.parse(localStorage['gymTrackerPreview:gymActive']).status.restUntil);
   const due=await deadline();
   expect(due).toBeGreaterThan(Date.now()+70000);
@@ -513,8 +521,8 @@ test('new quick exercise can skip automatic warm-up and save the two sides once'
   await page.locator('[data-quick-pick]').first().click();
   await page.getByRole('button',{name:/Flat Dumbbell Bench Press.*Both arms/i}).click();
   await page.getByRole('button',{name:'Confirm exercise'}).click();
-  await expect(page.locator('.work-sets .r').first()).toBeDisabled();
-  await page.locator('[data-skip-warmup]').click();
+  await expect(page.locator('.work-sets .r').first()).toBeEnabled();
+  await expect(page.locator('.warmup-sets')).toHaveCount(0);
   const rows=page.locator('.work-sets tbody tr');
   await rows.nth(1).locator('.w').fill('4');
   await rows.nth(1).locator('.r').fill('10');
@@ -977,8 +985,8 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   });
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   await expect(page.locator('#session .ex-card')).toHaveCount(1);
-  const skip = page.locator('[data-skip-warmup]');
-  await skip.click();
+  await expect(page.locator('.warmup-sets')).toHaveCount(0);
+  await expect(page.locator('[data-exercise-options]').first()).toHaveAttribute('data-warmup-available','1');
   const sets = page.locator('#session .work-sets tbody tr');
   const log = async (index,kg) => {
     const row = sets.nth(index);
@@ -1082,7 +1090,28 @@ test('starter workout waits for both machine grips and supports cancel', async (
   expect(await saved()).toBeUndefined();
   await start();
   await page.getByRole('option',{name:'Close',exact:true}).click();
-  await expect.poll(async ()=>(await saved())?.map(e=>e.grip || '')).toEqual(['','overhand','close']);
+  await expect.poll(async ()=>(await saved())?.map(e=>e.grip || '')).toEqual(['feetStandard','overhand','close']);
+  await page.reload();
+  await page.locator('[data-start-now="Full body"]').first().click();
+  const first = page.locator('#session .ex-card').first();
+  const skip = first.locator('[data-skip-warmup]');
+  if (await skip.isVisible()) await skip.click();
+  const work = first.locator('.work-sets tbody tr').first();
+  await work.locator('.w').fill('40');
+  await work.locator('.r').fill('8');
+  await work.locator('.d').check();
+  await page.locator('#sessionMain').click();
+  await page.getByRole('button',{name:'Save workout',exact:true}).click();
+  await expect(page.locator('#session')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#page-today')).toBeVisible();
+  const logged = await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    return Object.values(state.logs).flat().find(s=>s.day==='Full body').exercises[0];
+  });
+  expect(logged).toMatchObject({name:'Leg Press',grip:'feetStandard'});
+  expect(logged.sets[0]).toMatchObject({w:'40',r:'8',setup:{grip:'feetStandard'}});
+
 });
 
 test('Plan changes cable hardware and grip together or cancels both',async({page})=>{
@@ -1267,7 +1296,7 @@ for (const width of [320,360,390,430]) test('plate prompt is optional and fits a
   if(width===320){
     await dialog.getByRole('checkbox',{name:'1.25 kg',exact:true}).check();
     await dialog.getByRole('button',{name:'Save plates'}).click();
-  } else await dialog.getByRole('button',{name:'Use defaults'}).click();
+  } else await dialog.getByRole('button',{name:'Skip for now'}).click();
   await expect(dialog).toBeHidden();
   const saved = await page.evaluate(async()=> (await import('/js/state.js')).state.settings.gymPlates);
   expect(saved).toEqual(width===320?[1.25]:[]);

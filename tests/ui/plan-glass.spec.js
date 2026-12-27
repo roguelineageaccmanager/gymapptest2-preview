@@ -118,7 +118,7 @@ test('Glass is independent of clear panels, outlines, stars and custom selection
   await expect(page.locator('[data-schedule-type]')).toBeFocused();
 });
 
-for (const defaults of [true,false]) test('plate chevron clears only on a valid save with '+(defaults?'defaults':'an inventory'),async ({page,baseURL})=>{
+for (const defaults of [true,false]) test('plate chevron clears only on a valid save with '+(defaults?'exact entry':'an inventory'),async ({page,baseURL})=>{
   await demo(page,baseURL,defaults?320:430);
   const training=async()=>{
     await nav(page,'plan').click();
@@ -139,7 +139,7 @@ for (const defaults of [true,false]) test('plate chevron clears only on a valid 
   const custom=form.locator('[name=custom]');
   const save=form.getByRole('button',{name:'Save plates'});
   const summary=form.locator('[data-plate-summary]');
-  await expect(summary).toHaveText('Default set');
+  await expect(summary).toHaveText('Exact entry');
   const sizes=await form.locator('.plate-option').evaluateAll(tiles=>tiles.map(tile=>{
     const disc=tile.querySelector('.plate-disc');
     return [tile.offsetWidth,tile.offsetHeight,disc.offsetWidth,disc.offsetHeight];
@@ -162,7 +162,7 @@ for (const defaults of [true,false]) test('plate chevron clears only on a valid 
   expect(await tile.evaluate(fill)).not.toBe(idle);
   expect(await tile.evaluate(el=>getComputedStyle(el,'::after').content)).toBe('none');
   await plate.press('Space');
-  await expect(summary).toHaveText('Default set');
+  await expect(summary).toHaveText('Exact entry');
   await custom.fill('400');
   await expect(summary).toHaveText('Check sizes');
   await save.click();
@@ -178,7 +178,7 @@ for (const defaults of [true,false]) test('plate chevron clears only on a valid 
   await plates.click();
   await expect(custom).toHaveValue(defaults?'':'3.75');
   await expect(form.locator('[name=plate]:checked')).toHaveCount(defaults?0:1);
-  await expect(summary).toHaveText(defaults?'Default set':'2 selected');
+  await expect(summary).toHaveText(defaults?'Exact entry':'2 selected');
   const saved=await page.evaluate(async ()=>(await import('/js/state.js')).state.settings.gymPlates);
   expect(saved.slice().sort((a,b)=>a-b)).toEqual(defaults?[]:[3.75,10]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
