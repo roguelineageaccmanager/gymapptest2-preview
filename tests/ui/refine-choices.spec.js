@@ -19,7 +19,7 @@ async function expectReadableSelection(dialog) {
     const {contrast} = await import('/js/domain/theme.js');
     const {color, backgroundColor} = getComputedStyle(item);
     // Measure rendered colors, including the badge and secondary text. A stale
-    // 23% tint used to put dark lettering on an olive background in Volt.
+    // 23% tint used to put dark lettering on an olive background in Lime.
     const hex = rgb => '#' + rgb.match(/\d+/g).map(v => Number(v).toString(16).padStart(2,'0')).join('');
     if (!backgroundColor.startsWith('rgb(') || !color.startsWith('rgb(')) return 0;
     const details = item.querySelectorAll('.choice-badge, b, small');

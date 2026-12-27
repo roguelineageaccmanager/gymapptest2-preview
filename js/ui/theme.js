@@ -1,5 +1,5 @@
 import { toast } from '../core/dom.js';
-import { withGlass, THEME_SETS, cleanAppearance, applyAppearance, keepsOutlines, usesGlassSurfaces } from '../domain/appearance.js';
+import { withGlass, THEME_SETS, cleanAppearance, applyAppearance, keepsOutlines, paletteAppearance, usesClearBackgrounds, usesGlassSurfaces } from '../domain/appearance.js';
 // Applies the chosen theme (Settings → Appearance) to the page.
 import { state, saveSettings } from '../state.js';
 import { listen, emit, previewDemoProfile, readPreviewEntryTheme, read, write,
@@ -9,6 +9,16 @@ import { navOpacity } from '../domain/settings.js';
 
 const light = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: light)') : null;
 const graphite = THEME_SETS.find(p => p.id === 'graphite');
+
+export function paintPaletteSwatches(container) {
+  for (const swatch of container.querySelectorAll('[data-theme-swatch]')) {
+    const {appearance} = THEME_SETS.find(p => p.id === swatch.dataset.themeSwatch);
+    swatch.style.setProperty('--swatch-start', appearance.backgroundColor);
+    swatch.style.setProperty('--swatch-middle', appearance.wallpaperMiddle || appearance.surfaceColor);
+    swatch.style.setProperty('--swatch-accent', appearance.selectedColor);
+  }
+}
+
 export function previewEntryPalette() {
   const choice = readPreviewEntryTheme();
   const saved = THEME_SETS.find(p => p.id === choice?.id);
@@ -19,7 +29,7 @@ export function previewEntryPalette() {
 
 function activeAppearance() {
   if (!previewDemoProfile && document.documentElement.hasAttribute('data-account-required')) {
-    return previewEntryPalette().appearance;
+    return {...previewEntryPalette().appearance, clearBackgrounds:usesClearBackgrounds(state.settings)};
   }
   return state.settings;
 }
@@ -46,10 +56,11 @@ export function applyTheme(appearance = activeAppearance()) {
   const root = document.documentElement;
   if (t.shown === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
   const glass = usesGlassSurfaces(settings);
+  const clear = usesClearBackgrounds(settings);
   const outlines = keepsOutlines(appearance);
   root.toggleAttribute('data-glass-surfaces', glass);
   root.toggleAttribute('data-clear-badges', settings.clearBadgeBackgrounds !== false);
-  root.toggleAttribute('data-no-backgrounds', settings.clearBackgrounds === true);
+  root.toggleAttribute('data-no-backgrounds', clear);
   root.toggleAttribute('data-keep-outlines', outlines);
   root.toggleAttribute('data-star-background', settings.starBackground !== false);
   root.style.setProperty('--calendar-outline', (settings.calendarOutline ?? 65) + '%');
@@ -59,7 +70,7 @@ export function applyTheme(appearance = activeAppearance()) {
   root.dataset.wallpaperAngle = settings.wallpaperAngle ?? 'diagonal';
   root.style.setProperty('--button-alpha', (settings.buttonAlpha ?? 55) + '%');
   const docked = settings.workoutDock === 'docked'
-    || (!settings.workoutDock || settings.workoutDock === 'auto') && settings.clearBackgrounds === true && !glass;
+    || (!settings.workoutDock || settings.workoutDock === 'auto') && clear && !glass;
   root.toggleAttribute('data-workout-docked', docked);
   root.toggleAttribute('data-third-stop', settings.thirdWallpaperColor === true);
   root.style.setProperty('--wallpaper-middle', settings.wallpaperMiddle || settings.surfaceColor || (t.shown === 'light' ? '#ffffff' : '#16181b'));
@@ -127,30 +138,36 @@ export function applyTheme(appearance = activeAppearance()) {
 }
 
 const effectQueries = new Map([
-  ['(prefers-reduced-motion:reduce)', 'not all'],
-  ['(prefers-reduced-motion:no-preference)', 'all'],
-  ['not(prefers-reduced-transparency:reduce)', 'all'],
+  ['(prefers-reduced-motion:reduce)', {on:'not all', off:'all'}],
+  ['(prefers-reduced-motion:no-preference)', {on:'all', off:'not all'}],
+  ['not(prefers-reduced-transparency:reduce)', {on:'all', off:'not all'}],
 ]);
 let effectRules;
 
-export const fullVisualEffects = () => readPreviewEffects() === 'true';
+export const fullVisualEffects = () => readPreviewEffects() !== 'false';
 
-function applyVisualEffects(enabled) {
+function applyVisualEffects(choice) {
+  // An untouched phone starts with effects on and live OS media queries.
+  // Do not save that default as an override of Reduce Motion.
+  const enabled = choice !== 'false';
   document.documentElement.toggleAttribute('data-full-visual-effects', enabled);
+  document.documentElement.toggleAttribute('data-force-motion', choice === 'true');
   const control = document.querySelector('[data-visual-effects]');
   if (control) control.checked = enabled;
+  if (choice == null && !effectRules) return;
   effectRules ??= [...document.styleSheets]
     .filter(sheet => sheet.href && new URL(sheet.href).origin === location.origin)
     .flatMap(sheet => [...sheet.cssRules])
     .filter(rule => rule instanceof CSSMediaRule && effectQueries.has(rule.media.mediaText.replaceAll(/\s/g, '')))
-    .map(rule => ({rule, original:rule.media.mediaText, full:effectQueries.get(rule.media.mediaText.replaceAll(/\s/g, ''))}));
-  for (const {rule, original, full} of effectRules) rule.media.mediaText = enabled ? full : original;
+    .map(rule => ({rule, original:rule.media.mediaText, ...effectQueries.get(rule.media.mediaText.replaceAll(/\s/g, ''))}));
+  for (const {rule, original, on, off} of effectRules)
+    rule.media.mediaText = choice === 'true' ? on : choice === 'false' ? off : original;
   emit('gym:effects-changed');
 }
 
 export function setVisualEffects(enabled) {
   writePreviewEffects(enabled);
-  applyVisualEffects(enabled);
+  applyVisualEffects(String(enabled));
 }
 
 function initVisualEffects() {
@@ -158,9 +175,9 @@ function initVisualEffects() {
   const saved = readPreviewEffects();
   const legacy = saved === null && previewDemoProfile ? read('gymFullVisualEffects', null) : null;
   if (typeof legacy === 'boolean') writePreviewEffects(legacy);
-  if (saved === 'true' || legacy === true) applyVisualEffects(true);
+  applyVisualEffects(typeof legacy === 'boolean' ? String(legacy) : saved);
   window.addEventListener('storage', event => {
-    if (event.key === previewEffectsKey || event.key === null) applyVisualEffects(fullVisualEffects());
+    if (event.key === previewEffectsKey || event.key === null) applyVisualEffects(readPreviewEffects());
   });
 }
 
@@ -170,7 +187,10 @@ export function initTheme() {
   const appliedKey = 'previewAppliedEntryTheme';
   const preset = choice && THEME_SETS.find(p => p.id === choice.id);
   if (preset && choice.revision && choice.revision !== read(appliedKey, null)) {
-    if (applyAppearance(state.settings, previewEntryPalette().appearance)) {
+    // Older launcher choices stored only a palette ID. Keep its original Glass
+    // mode and preserve the demo's own visibility settings when changing colors.
+    const glass = typeof choice.glass === 'boolean' ? choice.glass : usesGlassSurfaces(preset.appearance);
+    if (applyAppearance(state.settings, paletteAppearance(preset.appearance, glass, state.settings))) {
       saveSettings();
       write(appliedKey, choice.revision);
     }

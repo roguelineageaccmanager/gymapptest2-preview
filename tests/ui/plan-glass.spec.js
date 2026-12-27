@@ -80,11 +80,15 @@ test('Glass is independent of clear panels, outlines, stars and custom selection
   await page.locator('[data-settings-section=appearance]').click();
   const root=page.locator('html');
   const glass=page.locator('[data-glass-look]');
+  const toggle=key=>page.locator('[data-wallpaper-toggle="'+key+'"]');
+  await page.locator('[data-customize-tab=background]').click();
+  await toggle('clearBackgrounds').uncheck();
+  await page.locator('[data-customize-tab=theme]').click();
+  await glass.uncheck();
   await glass.check();
   await expect(root).not.toHaveAttribute('data-no-backgrounds','');
   await expect(page.locator('.customize-tabs')).toHaveCSS('background-image',/linear-gradient/);
   await page.locator('[data-customize-tab=background]').click();
-  const toggle=key=>page.locator('[data-wallpaper-toggle="'+key+'"]');
   await toggle('starBackground').uncheck();
   await toggle('keepOutlines').uncheck();
   await toggle('clearBackgrounds').check();

@@ -69,6 +69,7 @@ test('phone wrapper upgrades both documents and preserves the preview account an
     await page.getByRole('link', {name:'Refresh preview'}).click();
     const recovery = await recoveryOpened;
     await expect(recovery.getByRole('heading', {name:'Refresh Gym Tracker Preview'})).toBeVisible();
+    expect(new URL(recovery.url()).searchParams.get('demo-account')).toBe(demo);
     await expect(app.locator('#sessionMain')).toHaveText('Finish workout');
     await recovery.close();
     site.publish(build('B'));
@@ -105,6 +106,39 @@ test('phone wrapper upgrades both documents and preserves the preview account an
     const saved = app.locator('.work-sets .set-row').first();
     await expect(saved.locator('.d')).toBeChecked();
     await expect(saved.locator('.r')).toHaveValue('13');
+  } finally { await site.close(); }
+});
+
+test('switching phone layouts keeps each demo separate and updates the recovery link', async ({page}) => {
+  const site = await server(build('A'));
+  try {
+    await page.goto(site.url + 'phone.html');
+    const startDemo = async frame => {
+      await frame.locator('#previewEntryDemo').click();
+      await frame.locator('[data-create-demo="lab"]').click();
+      await expect(frame.locator('#page-today')).toBeVisible();
+      return new URL(frame.url()).searchParams.get('demo-account');
+    };
+    const first = await startDemo(await appFrame(page));
+    const two = page.getByRole('link', {name:'Two phones'});
+    await expect(two).toHaveAttribute('href',new RegExp('demo-account=' + first));
+    await two.click();
+    await expect(page.locator('iframe')).toHaveCount(2);
+    const [,a,b] = page.frames();
+    await expect(a.locator('#page-today')).toBeVisible();
+    expect(new URL(a.url()).searchParams.get('demo-account')).toBe(first);
+    expect(new URL(b.url()).searchParams.has('demo-account')).toBe(false);
+    const second = await startDemo(b);
+    expect(second).not.toBe(first);
+    const recovery = page.getByRole('link',{name:'Refresh preview'});
+    await expect(recovery).toHaveAttribute('href',new RegExp('secondDemo=' + second));
+    const target = new URL(await recovery.getAttribute('href'),site.url);
+    expect(target.searchParams.get('demo-account')).toBe(first);
+    expect(target.searchParams.get('phones')).toBe('2');
+    await page.getByRole('link',{name:'One phone'}).click();
+    await expect(page.locator('iframe')).toHaveCount(1);
+    await expect(page.frameLocator('iframe').locator('#page-today')).toBeVisible();
+    expect(new URL((await appFrame(page)).url()).searchParams.get('demo-account')).toBe(first);
   } finally { await site.close(); }
 });
 

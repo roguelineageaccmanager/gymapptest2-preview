@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 
-for (const [width, palette] of [[320,'Graphite'], [390,'Crimson'], [430,'Ultra White']]) {
+for (const [width, palette] of [[320,'Gray'], [390,'Red'], [430,'White']]) {
   test('Friends uses a single palette across ranks and profiles at ' + width, async ({page, baseURL}, info) => {
     const origin = new URL(baseURL).origin;
     await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());

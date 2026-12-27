@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { build, server } from './fixture.js';
 
-for (const [width,theme,glass] of [[320,'Midnight'],[360,'Graphite'],[375,'Ultra White',true],[390,'Graphite'],[412,'Midnight'],[430,'Ultra White',true]]) {
+for (const [width,theme,glass] of [[320,'Purple'],[360,'Gray'],[375,'White',true],[390,'Gray'],[412,'Purple'],[430,'White',true]]) {
   test('guide navigation and positions at ' + width, async ({page}) => {
     const site = await server(build('positions'));
     const capture = async name => {

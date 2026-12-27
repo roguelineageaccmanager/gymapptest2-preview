@@ -21,6 +21,11 @@ const title = page => page.locator('.plan-routine-top h1');
 
 test('workouts have separate compact surfaces and full-size controls', async ({page}) => {
   await demo(page,320);
+  await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    state.settings.clearBackgrounds = false;
+    (await import('/js/ui/theme.js')).applyTheme();
+  });
   await page.locator('.nav-btn[data-page=plan]').click();
   await page.locator('[data-plan-pane=workouts]').click();
   const rows = page.locator('[data-routine]');

@@ -26,7 +26,7 @@ import { bodyLoadMode, bodyWeightOn, withLoggingSides } from './js/domain/exerci
 import { segTabs } from './js/ui/seg-tabs.js';
 import { installLatestUpdate } from './js/native.js';
 import { PLAN_UPDATE_NOTES } from './js/ui/patch-notes.js';
-import { applyTheme, fullVisualEffects, previewEntryPalette, setVisualEffects } from './js/ui/theme.js';
+import { applyTheme, fullVisualEffects, paintPaletteSwatches, previewEntryPalette, setVisualEffects } from './js/ui/theme.js';
 import { icons } from './js/ui/icons.js';
 
 const signedIn = () => { if (account.user) return true; try { return !!(supabase && localStorage.getItem(supabase.auth.storageKey)); } catch { return false; } };
@@ -480,20 +480,13 @@ function mountPreviewEntry() {
       <div id="entrySwatches" class="preview-theme-grid expanded" role="group" aria-label="Theme colors">
         ${PALETTES.map(({id, name}) => html`
           <button type="button" class="preview-theme-tile" title="${name}" data-entry-theme="${id}" aria-pressed="false">
-            <span class="preview-theme-swatch" aria-hidden="true">${icons.check}</span><span class="sr-only">${name}</span>
+            <span class="theme-palette preview-theme-swatch" data-theme-swatch="${id}" aria-hidden="true"></span><span class="preview-theme-label">${name}</span>
           </button>`)}
       </div>`);
   const glass = themeList.querySelector('[data-entry-glass]');
 
   const tiles = [...themeList.querySelectorAll('[data-entry-theme]')];
-  for (const tile of tiles) {
-    const {appearance} = PALETTES.find(({id}) => id === tile.dataset.entryTheme);
-    const swatch = tile.firstElementChild;
-    swatch.style.setProperty('--swatch-start', appearance.backgroundColor);
-    swatch.style.setProperty('--swatch-middle', appearance.wallpaperMiddle || appearance.surfaceColor);
-    swatch.style.setProperty('--swatch-end', appearance.wallpaperEnd || appearance.buttonColor);
-    swatch.style.setProperty('--swatch-accent', appearance.selectedColor);
-  }
+  paintPaletteSwatches(themeList);
   function markTheme({id, appearance}) {
     id = id.replace(/-glass$/, '');
     glass.checked = !!appearance.glassSurfaces;

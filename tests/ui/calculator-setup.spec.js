@@ -8,15 +8,15 @@ test.beforeEach(async ({page, baseURL}) => {
 });
 
 async function selectWhiteGlass(page) {
-  await page.getByRole('button', {name:'Ultra White', exact:true}).click();
+  await page.getByRole('button', {name:'White', exact:true}).click();
   await page.locator('[data-entry-glass]').check();
   await expect(page.locator('html')).toHaveAttribute('data-glass-surfaces','');
 }
 
-for (const [theme, width] of [['Midnight',320], ['Ultra White Glass',390], ['Graphite',430]]) {
+for (const [theme, width] of [['Purple',320], ['White Glass',390], ['Gray',430]]) {
   test(`LP calculator compares row setups in ${theme} at ${width}px`, async ({page}, testInfo) => {
     await page.setViewportSize({width, height:760});
-    if (theme === 'Ultra White Glass') await selectWhiteGlass(page);
+    if (theme === 'White Glass') await selectWhiteGlass(page);
     else await page.getByRole('button', {name:theme, exact:true}).click();
     await page.locator('#previewEntryDemo').click();
     await page.locator('[data-create-demo="lab"]').click();

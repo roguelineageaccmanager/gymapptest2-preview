@@ -11,15 +11,15 @@ test.beforeEach(async ({page, baseURL}) => {
 });
 
 async function selectWhiteGlass(page) {
-  await page.getByRole('button', {name:'Ultra White', exact:true}).click();
+  await page.getByRole('button', {name:'White', exact:true}).click();
   await page.locator('[data-entry-glass]').check();
   await expect(page.locator('html')).toHaveAttribute('data-glass-surfaces','');
 }
 
-for (const [theme, width] of [['Graphite', 390], ['Midnight', 320], ['Ultra White Glass', 390]]) {
+for (const [theme, width] of [['Gray', 390], ['Purple', 320], ['White Glass', 390]]) {
   test(`${theme} keeps button, tab and row appearances distinct at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height:760});
-    if (theme === 'Ultra White Glass') await selectWhiteGlass(page);
+    if (theme === 'White Glass') await selectWhiteGlass(page);
     else await page.getByRole('button', {name:theme, exact:true}).click();
     const signIn = page.getByRole('button', {name:'Sign in', exact:true});
     await expect(signIn).toBeVisible();
@@ -90,6 +90,7 @@ test('empty Schedule opens straight to days and keeps the editor within the phon
   await page.getByRole('button', {name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   await expect(page.locator('#bottomNav')).toBeVisible();
+  await setClearPanels(page,false);
   await page.locator('.page.active .dev-fab').click();
   await page.getByRole('tab', {name:'Scenarios'}).click();
   await page.getByRole('button', {name:'Empty week', exact:true}).click();
@@ -159,12 +160,12 @@ test('a stale cloud schedule does not trigger a write back or exclude the active
   expect(result).toEqual({edits:0,day:'Legs and machines',legsRanked:true});
 });
 
-test('saved workout tiles and the upcoming list stay visible in clear Ultra White Glass', async ({page}) => {
+test('saved workout tiles and the upcoming list stay visible in clear White Glass', async ({page}) => {
   await selectWhiteGlass(page);
   await page.getByRole('button', {name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   await expect(page.locator('#bottomNav')).toBeVisible();
-  await enableClearPanels(page);
+  await expect(page.locator('html')).toHaveAttribute('data-no-backgrounds','');
   await page.locator('.page.active .dev-fab').click();
   await page.getByRole('tab', {name:'Scenarios'}).click();
   await page.getByRole('button', {name:'Finish workout', exact:true}).click();
@@ -319,26 +320,27 @@ test('food entry uses transparent inputs, defaults scanned amounts and scales ma
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
 
-async function enableClearPanels(page) {
-  await expect(page.locator('html')).not.toHaveAttribute('data-no-backgrounds','');
-  await page.evaluate(async () => {
+async function setClearPanels(page,enabled) {
+  await page.evaluate(async enabled => {
     const {state} = await import('./js/state.js');
-    state.settings.clearBackgrounds = true;
+    state.settings.clearBackgrounds = enabled;
     (await import('./js/ui/theme.js')).applyTheme();
-  });
-  await expect(page.locator('html')).toHaveAttribute('data-no-backgrounds','');
+  },enabled);
+  expect(await page.locator('html').evaluate(root => root.hasAttribute('data-no-backgrounds'))).toBe(enabled);
 }
 
 test('workout backgrounds and outlines respect their settings and leave room between rows', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
-  await page.getByRole('button',{name:'Lagoon',exact:true}).click();
+  await page.getByRole('button',{name:'Teal',exact:true}).click();
   await page.locator('[data-entry-glass]').check();
   await page.getByRole('button',{name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   const today = page.locator('#page-today');
   const nav = page.locator('#bottomNav');
+  await expect(today).toBeVisible();
+  await setClearPanels(page,false);
   await expect(today.locator('.fuel-item').first()).not.toHaveCSS('background-color',clear);
-  await enableClearPanels(page);
+  await setClearPanels(page,true);
   await expect(today.locator('.ready-list')).toHaveCSS('background-color',clear);
   await expect(today.locator('.fuel-item').first()).toHaveCSS('background-color',clear);
   await expect(today.locator('.ready-start')).not.toHaveCSS('box-shadow','none');

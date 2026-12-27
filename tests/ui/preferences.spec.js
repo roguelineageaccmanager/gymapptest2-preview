@@ -425,6 +425,8 @@ test('search locates presets without applying them, and glass works on a small p
   await page.getByRole('radio',{name:'English'}).check();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await page.locator('#page-settings [data-settings-back]').click();
+  await search.fill('blue');
+  await expect(page.locator('[data-find-theme=skyline]')).toContainText('Blue');
   await search.fill('skyline');
   await expect(page.locator('[data-find-theme=skyline]')).toBeVisible();
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('gym:theme-changed')));
@@ -460,7 +462,7 @@ test('search locates presets without applying them, and glass works on a small p
   await expect(skyline).not.toHaveCSS('box-shadow','none');
   await glass.uncheck();
   await expect(page.locator('html')).not.toHaveAttribute('data-glass-surfaces','');
-  await expect(page.locator('[data-current-theme]')).toHaveText('Skyline');
+  await expect(page.locator('[data-current-theme]')).toHaveText('Blue');
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
   await expect(page.locator('html')).not.toHaveAttribute('data-keep-outlines','');
   await page.reload();

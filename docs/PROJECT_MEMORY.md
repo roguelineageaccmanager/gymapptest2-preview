@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview colors, effects and exercise selection · 5.5.2 build 51fae9230445dcb4
+
+- Built on Preview 8d9792b2. The 12 launcher and Settings swatches show the palette colors and plain names. Setup uses the same names. Existing IDs and colors are unchanged, and Settings search accepts the previous names.
+- Clear interface backgrounds, Glass and Full visual effects start on. Preserve explicit Off choices. A fresh phone follows the system’s Reduce Motion setting until the user chooses to play animations. An explicit effects choice applies to the launcher and its demos on that phone only. Resuming a demo after a palette change preserves its clear, outline, zero opacity, zero glow and star choices.
+- Choose a version now uses the workout menu star layer behind the artwork. Keep idle tiles transparent in Clear mode and retain the selection ring and accessible pressed state. Stars stay still with Reduce Motion and disappear when disabled.
+- Compare sorted equipment lists before allowing a change of markings. Reordering the same plates or kettlebells must never relabel them as kg or lb. Refresh Preview and the phone layout links keep the current demo for each phone separate.
+- Lint, worker verification and 191 unit tests passed. Focused Chrome runs covered appearance, motion, equipment and gym selection at 320, 390 and 430 CSS px. All 34 applicable update and recovery cases passed across local runs, including offline reopening and recovery from 8d9792b2. The legacy test now serves intact archived files with loopback restrictions and checks scoped cache cleanup. The production-only case was skipped. No database or production changes.
+
 ## Preview sign-in, motion and gym selection · 5.5.2 build 17d10c25a72929ac
 
 - Built on Preview ffd3d585, which already includes both Social and profile branches. No backend, production, artwork, workout or demo data changes.

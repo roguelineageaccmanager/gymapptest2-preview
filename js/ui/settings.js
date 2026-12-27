@@ -22,13 +22,13 @@ import {
   deleteAccount, stopSyncs, signOutFinishing, refreshCalendarData, setPublicProfile, setScoreSharing, setShareWeight,
 } from '../cloud/sync.js';
 import { shareTheme } from '../cloud/themes.js';
-import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, activePalette, paletteAppearance, cleanAppearance, cleanThemePresets, keepsOutlines, usesGlassSurfaces } from '../domain/appearance.js';
+import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, activePalette, paletteAppearance, cleanAppearance, cleanThemePresets, keepsOutlines, usesClearBackgrounds, usesGlassSurfaces } from '../domain/appearance.js';
 import { MIN_NAV_OPACITY, navOpacity } from '../domain/settings.js';
 import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
 import { APP_VERSION } from '../version.js';
 import { PRESETS, sanitizeTheme, themeColors, inkFor, contrast, selectionInk } from '../domain/theme.js';
-import { applyTheme, buttonGlow, changeAppearance, currentTheme, fullVisualEffects, setVisualEffects } from './theme.js';
+import { applyTheme, buttonGlow, changeAppearance, currentTheme, fullVisualEffects, paintPaletteSwatches, setVisualEffects } from './theme.js';
 import { storeUpdateLink, previewBuilds, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
 import { sharedThemesPanel, loadSharing } from './sharing.js';
 import { showPatchNotes } from './patch-notes.js';
@@ -293,7 +293,7 @@ function previewColor(input) {
   ];
   for (const [attribute, token] of tokens) if (input.hasAttribute('data-' + attribute)) set(token, color);
   if (input.matches('[data-surface-color]')) {
-    set('--panel-fill', state.settings.clearBackgrounds ? 'transparent' : 'color-mix(in srgb, var(--surface) var(--surface-alpha,100%), transparent)');
+    set('--panel-fill', usesClearBackgrounds(state.settings) ? 'transparent' : 'color-mix(in srgb, var(--surface) var(--surface-alpha,100%), transparent)');
     set('--surface-2', 'color-mix(in srgb, var(--surface) 88%, var(--text))');
     set('--surface-3', 'color-mix(in srgb, var(--surface) 78%, var(--text))');
   }
@@ -398,7 +398,7 @@ function appearanceCard() {
   const backgroundPanel = html`
     ${customizeGroup('glass', 'Glass, outlines and stars', '', html`
       ${toggle(' data-glass-surfaces', 'Glass surfaces', usesGlassSurfaces(state.settings))}
-      ${toggle(' data-wallpaper-toggle="clearBackgrounds"', 'Clear interface backgrounds', state.settings.clearBackgrounds)}
+      ${toggle(' data-wallpaper-toggle="clearBackgrounds"', 'Clear interface backgrounds', usesClearBackgrounds(state.settings))}
       ${toggle(' data-wallpaper-toggle="keepOutlines"', 'Keep outlines', keepsOutlines(state.settings))}
       ${toggle(' data-wallpaper-toggle="starBackground"', 'Animated stars', state.settings.starBackground !== false)}`)}
 ${customizeGroup('wallpaper', 'Wallpaper', '', html`
@@ -421,7 +421,10 @@ ${customizeGroup('wallpaper', 'Wallpaper', '', html`
     ${customizeGroup('nav', 'Bottom bar', 'The tab bar at the bottom of the screen.', html`
       ${toggle(' data-nav-glass', 'Glass bottom bar', glass)}
       <label class="field nav-opacity-control"><span>Bottom bar opacity <output>${opacity}%</output></span><input type="range" min="${MIN_NAV_OPACITY}" max="100" step="1" value="${opacity}" data-nav-opacity aria-label="Bottom navigation opacity"${glass ? '' : raw(' disabled')}></label>`)}
-    ${customizeGroup('device', 'This device', 'Show animations and glass even when your device asks for less motion.', toggle(' data-visual-effects', 'Full visual effects on this device', fullVisualEffects()))}`;
+    ${customizeGroup('device', 'This device', '', html`
+      ${toggle(' data-visual-effects', 'Full visual effects on this device', fullVisualEffects())}
+      <div class="motion-preference"><p class="hint">Reduce Motion is on. Animations are paused.</p>
+        <button type="button" class="link-btn" data-allow-motion>Play animations on this device</button></div>`)}`;
 
   const colorsPanel = html`${customizeGroup('colors', 'Colors by element', 'Open a group and tap a circle. The preview shows the change.', html`<div class="customize-colors" data-key="customize-colors">
       ${groups.map(([title, colors]) => html`<details class="color-group" data-color-group="${title}"${openColorGroups.has(title) ? raw(' open') : ''}><summary>${title}</summary>
@@ -541,7 +544,7 @@ function settingsMatches(value) {
     (account.user || !selector.includes('"privacy"')) && [label,de,keywords].join(' ').toLowerCase().includes(query)
       ? [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${tr(label,de || label)} ${icons.chevron}</button>`] : []);
   if (query.length >= 2) {
-    for (const preset of PALETTES.filter(item => item.name.toLowerCase().includes(query))) {
+    for (const preset of PALETTES.filter(item => item.name.toLowerCase().includes(query) || item.id.replaceAll('-', ' ').includes(query))) {
       matches.push(html`<button type="button" class="row row-btn" data-find-theme="${preset.id}">${tr('Theme','Design')} · ${preset.name} ${icons.chevron}</button>`);
     }
   }
@@ -584,14 +587,7 @@ export function renderSettings() {
   // Color dots as they are shown in this theme (set through the CSS object model; inline styles are blocked).
   const shown = currentTheme().shown;
   $('page-settings').querySelectorAll('[data-swatch]').forEach((el) => { el.style.setProperty('background', themeColors({ preset: el.dataset.swatch }, shown).accent); });
-  $('page-settings').querySelectorAll('[data-theme-swatch]').forEach(el => {
-    const theme = THEME_SETS.find(p => p.id === el.dataset.themeSwatch);
-    const a=theme.appearance;
-    el.style.setProperty('--swatch-start', a.backgroundColor);
-    el.style.setProperty('--swatch-middle', a.wallpaperMiddle || a.surfaceColor);
-    el.style.setProperty('--swatch-end', a.wallpaperEnd || a.buttonColor);
-    el.style.setProperty('--swatch-accent', a.selectedColor);
-  });
+  paintPaletteSwatches($('page-settings'));
   paintProfileBanners($('page-settings'));
   // Signed in or out from within the account card: focus its new heading.
   const card = $('page-settings').querySelector('[data-key^="account-"]');
@@ -938,6 +934,10 @@ export function initSettings() {
     if (group.open) openColorGroups.add(group.dataset.colorGroup); else openColorGroups.delete(group.dataset.colorGroup);
   }, true);
   on(page, 'change', '[data-visual-effects]', (event, input) => setVisualEffects(input.checked));
+  on(page, 'click', '[data-allow-motion]', () => {
+    setVisualEffects(true);
+    page.querySelector('[data-visual-effects]')?.focus({preventScroll:true});
+  });
   on(page, 'change', '[data-glass-surfaces]', (event, input) => {
     state.settings.wallpaperGlass ??= usesGlassSurfaces(state.settings);
     state.settings.glassSurfaces = input.checked;

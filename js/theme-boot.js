@@ -25,7 +25,7 @@
     var t = settings.theme || {};
     var light = t.base === 'light' || (t.base === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
     var glass = typeof settings.glassSurfaces === 'boolean' ? settings.glassSurfaces : settings.wallpaperGlass !== false;
-    var clear = settings.clearBackgrounds === true;
+    var clear = settings.clearBackgrounds !== false;
     root.toggleAttribute('data-glass-surfaces', glass);
     root.toggleAttribute('data-no-backgrounds', clear);
     if (['solid','tinted','glass','outline'].includes(settings.buttonFinish)) root.dataset.buttonFinish = settings.buttonFinish;
@@ -47,8 +47,9 @@
     try {
       var effects = localStorage.getItem(devicePrefix + 'gymFullVisualEffects');
       if (effects === null && prefix !== devicePrefix) effects = localStorage.getItem(prefix + 'gymFullVisualEffects');
-      root.toggleAttribute('data-full-visual-effects', effects === 'true');
-    } catch { root.removeAttribute('data-full-visual-effects'); }
+      root.toggleAttribute('data-full-visual-effects', effects !== 'false');
+      root.toggleAttribute('data-force-motion', effects === 'true');
+    } catch { root.setAttribute('data-full-visual-effects',''); }
     var isColor = function (value) { return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value); };
     if (isColor(t.color)) root.style.setProperty('--accent', t.color);
     if (light) root.setAttribute('data-theme', 'light');

@@ -14,7 +14,7 @@ async function demo(page) {
   await expect(page.locator('#page-today')).toBeVisible();
 }
 
-for (const [theme,width] of [['Graphite',320],['Midnight',390],['Ultra White',430]]) {
+for (const [theme,width] of [['Gray',320],['Purple',390],['White',430]]) {
   test(`Training inventory drives the picker and automatic warm-up at ${width}px`,async ({page},testInfo)=>{
     await page.setViewportSize({width,height:780});
     await page.getByRole('button',{name:theme,exact:true}).click();
@@ -94,7 +94,7 @@ for (const [theme,width] of [['Graphite',320],['Midnight',390],['Ultra White',43
 
 test('gym plates show the counted equipment and restore the kg selector when cleared', async ({page},testInfo) => {
   await page.setViewportSize({width:320,height:740});
-  await page.getByRole('button',{name:'Graphite',exact:true}).click();
+  await page.getByRole('button',{name:'Gray',exact:true}).click();
   await demo(page);
   await page.locator('#bottomNav [data-page=plan]').click();
   await page.locator('[data-plan-pane=training]').click();
@@ -118,6 +118,12 @@ test('gym plates show the counted equipment and restore the kg selector when cle
   await page.screenshot({path:testInfo.outputPath('counted-plates.png'),scale:'css',animations:'disabled'});
   await panel.getByRole('button',{name:'Edit equipment'}).click();
   await expect(gear.locator('[name=plates]')).toBeFocused();
+  // The field still has the original order, while the saved inventory is sorted.
+  await gear.locator('[name=unit]').selectOption('kg');
+  await gear.getByRole('button',{name:'Save equipment'}).click();
+  await expect(page.locator('#toast')).toContainText('Change only the display unit');
+  await expect(panel.locator('.saved-plates li')).toHaveText(['4 × 5 lb','2 × 25 lb']);
+  await gear.locator('[name=unit]').selectOption('lb');
   await gear.locator('[name=plates]').fill('');
   await gear.locator('[name=counts]').fill('');
   await gear.getByRole('button',{name:'Save equipment'}).click();
@@ -295,7 +301,7 @@ test('a saved wide row pin list only applies to that grip at this gym',async ({p
 
 test('Weights keeps a custom dumbbell rack separate from optional machine add-ons after reload',async ({page},testInfo)=>{
   await page.setViewportSize({width:320,height:780});
-  await page.getByRole('button',{name:'Volt',exact:true}).click();
+  await page.getByRole('button',{name:'Lime',exact:true}).click();
   await page.locator('[data-entry-glass]').check();
   await demo(page);
   await page.locator('#page-today [data-open-settings]').click();

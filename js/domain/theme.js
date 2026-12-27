@@ -4,15 +4,15 @@
 export const BASES = ['dark', 'light', 'system'];
 
 export const PRESETS = [
-  { id: 'graphite', name: 'Graphite', color: '#d6e1eb' },
+  { id: 'graphite', name: 'Gray', color: '#d6e1eb' },
   { id: 'lime', name: 'Lime', color: '#c8f53d' },
-  { id: 'ocean', name: 'Ocean', color: '#38bdf8' },
-  { id: 'grape', name: 'Grape', color: '#a78bfa' },
-  { id: 'ember', name: 'Ember', color: '#fb923c' },
-  { id: 'rose', name: 'Rose', color: '#f472b6' },
+  { id: 'ocean', name: 'Blue', color: '#38bdf8' },
+  { id: 'grape', name: 'Purple', color: '#a78bfa' },
+  { id: 'ember', name: 'Orange', color: '#fb923c' },
+  { id: 'rose', name: 'Pink', color: '#f472b6' },
   { id: 'mint', name: 'Mint', color: '#34d399' },
   { id: 'coral', name: 'Coral', color: '#fb7185' },
-  { id: 'ice', name: 'Ice', color: '#67e8f9' },
+  { id: 'ice', name: 'Cyan', color: '#67e8f9' },
   { id: 'violet', name: 'Violet', color: '#818cf8' },
   { id: 'gold', name: 'Gold', color: '#facc15' },
 ];

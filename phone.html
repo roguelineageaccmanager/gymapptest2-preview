@@ -35,6 +35,22 @@
   params.delete('phones');
   const secondDemo = params.get('secondDemo');
   params.delete('secondDemo');
+  const layout = document.querySelector('a[href="?phones=2"]');
+  // Demo navigation happens inside each phone. Keep the two links in sync
+  // without copying account callbacks or other frame parameters into them.
+  function followDemo(frame, key) {
+    frame.addEventListener('load', () => {
+      let demo;
+      try { demo = new URL(frame.contentWindow.location.href).searchParams.get('demo-account'); }
+      catch { return; }
+      for (const link of [layout, recovery]) {
+        const url = new URL(link.href);
+        if (demo) url.searchParams.set(key, demo);
+        else url.searchParams.delete(key);
+        link.href = url.href;
+      }
+    });
+  }
   const separate = navigator.serviceWorker?.controller?.scriptURL === new URL('sw.js?phone',location.href).href;
   const app = new URL(separate ? 'phone-app.html' : 'index.html', location.href);
   app.search = params.toString();
@@ -43,15 +59,16 @@
   if (!twoPhones && (document.documentElement.hasAttribute('data-ios-web') || matchMedia('(pointer: coarse)').matches)) {
     location.replace(appUrl);
   } else {
-    document.querySelector('iframe').src = appUrl;
+    const first = document.querySelector('iframe');
+    followDemo(first, 'demo-account');
+    first.src = appUrl;
     if (twoPhones) {
-      const frame = document.querySelector('iframe').cloneNode();
+      const frame = first.cloneNode();
       frame.title = 'Gym Tracker phone B';
       app.searchParams.set('preview-phone', 'b');
-      if (secondDemo !== null) {
-        app.searchParams.delete('demo-account');
-        if (secondDemo) app.searchParams.set('demo-account',secondDemo);
-      }
+      app.searchParams.delete('demo-account');
+      if (secondDemo) app.searchParams.set('demo-account',secondDemo);
+      followDemo(frame, 'secondDemo');
       frame.src = app.href;
       const both = document.createElement('button');
       both.textContent = 'Update both';
@@ -64,9 +81,12 @@
       };
       recovery.before(both);
       document.querySelector('main').append(frame);
-      const link = document.querySelector('a[href="?phones=2"]');
-      link.href = 'phone.html';
-      link.textContent = 'One phone';
+      layout.href = 'phone.html';
+      layout.textContent = 'One phone';
+    } else if (secondDemo) {
+      const pair = new URL(layout.href);
+      pair.searchParams.set('secondDemo', secondDemo);
+      layout.href = pair.href;
     }
   }
 </script>

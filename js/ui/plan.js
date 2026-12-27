@@ -761,7 +761,7 @@ async function pickVersion(ex) {
     const current = sameExercise(variant.name, ex.name);
     return html`<button type="button" data-machine="${variant.name}" aria-pressed="${String(current)}"${current ? raw(' autofocus') : ''}>
       ${setupArtwork('exercise', variant.name, current ? ex.attachment : undefined, {detail:true, grip:current ? ex.grip : undefined})}
-      ${current ? icons.check : ''}<b>${exerciseDisplayName(variant.name)}</b>
+      <b>${exerciseDisplayName(variant.name)}</b>
     </button>`;
   };
   const picked = await openSheet({
@@ -1560,13 +1560,14 @@ export function initPlan() {
         next[key] = values;
       }
     }
-    if (unit !== saved.unit && (Object.keys(next.overrides || {}).length ||
-        ['bar','ezBar','plates','dumbbellRack','kettlebellRack'].some(k=>saved[k] != null && next[k] != null &&
-          JSON.stringify(saved[k]) === JSON.stringify(next[k])))) {
-      toast('Change only the display unit, or clear the old equipment and overrides before changing markings.'); return;
-    }
+    // Compare sorted inventories so reordering sizes cannot relabel the same weights.
     const profile = cleanLoadEquipment({[gymKey()]:next})[gymKey()];
     if (!profile) return;
+    if (unit !== saved.unit && (Object.keys(profile.overrides || {}).length ||
+        ['bar','ezBar','plates','dumbbellRack','kettlebellRack'].some(k=>saved[k] != null && profile[k] != null &&
+          JSON.stringify(saved[k]) === JSON.stringify(profile[k])))) {
+      toast('Change only the display unit, or clear the old equipment and overrides before changing markings.'); return;
+    }
     state.settings.weightUnit = data.get('display');
     saveEquipment(profile);
     refreshPlates(form.closest('[data-seg="training"]'));

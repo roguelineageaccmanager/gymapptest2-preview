@@ -9,12 +9,12 @@ html:root body #sheetRoot .sheet:is(.schedule-choices, .schedule-day-sheet, .sch
   }
 }
 /* Use the page's star pattern inside the panel. Keep labels on the page
-   below from showing through the list. Keep artwork and photo viewers clear. */
-html[data-star-background] #sheetRoot :is(.choice-sheet,.schedule-day-sheet,.schedule-batch,.schedule-review-sheet,.workout-options,.preferences-sheet,.rest-sound-sheet) {
+   below from showing through the list. Keep full-screen photo viewers clear. */
+html[data-star-background] #sheetRoot :is(.choice-sheet,.version-gallery,.schedule-day-sheet,.schedule-batch,.schedule-review-sheet,.workout-options,.preferences-sheet,.rest-sound-sheet) {
   position: relative;
   isolation: isolate;
 }
-html[data-star-background] #sheetRoot :is(.choice-sheet,.schedule-day-sheet,.schedule-batch,.schedule-review-sheet,.workout-options,.preferences-sheet,.rest-sound-sheet)::before {
+html[data-star-background] #sheetRoot :is(.choice-sheet,.version-gallery,.schedule-day-sheet,.schedule-batch,.schedule-review-sheet,.workout-options,.preferences-sheet,.rest-sound-sheet)::before {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -26,7 +26,7 @@ html[data-star-background] #sheetRoot :is(.choice-sheet,.schedule-day-sheet,.sch
   opacity: .58;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-star-background] #sheetRoot .sheet-backdrop:not([inert]) :is(.choice-sheet,.schedule-day-sheet,.schedule-batch,.schedule-review-sheet,.workout-options,.preferences-sheet,.rest-sound-sheet)::before {
+  html[data-star-background] #sheetRoot .sheet-backdrop:not([inert]) :is(.choice-sheet,.version-gallery,.schedule-day-sheet,.schedule-batch,.schedule-review-sheet,.workout-options,.preferences-sheet,.rest-sound-sheet)::before {
     animation: star-fall-a 17s linear -2s infinite, star-twinkle 7s ease-in-out -3s infinite alternate;
     --twinkle-low: .36;
     --twinkle-high: .7;

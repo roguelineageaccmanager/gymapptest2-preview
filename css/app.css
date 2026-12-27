@@ -1161,8 +1161,6 @@ html[data-account-required] #accountGate { display: grid; }
 .theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
 .theme-tile { min-height: 52px; padding: 6px 7px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--control-bg, var(--surface)); color: var(--button-text, var(--control-ink, var(--text))); text-align: left; overflow-wrap: anywhere; }
 .theme-tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.theme-palette { display: flex; gap: 3px; margin-bottom: 3px; }
-.theme-palette i { display: block; width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--line); }
 .theme-tile b { display: block; font-size: 12px; line-height: 1; }
 .quick-exercise-add { margin-top: 10px; }
 .log-warmups { margin-top: 4px; }
@@ -2149,9 +2147,11 @@ html:root :is(#toast, #activeBar .active-btn) { background: var(--surface); }
 .loading-emblem { width: 140px; height: 140px; }
 .loading-emblem feFlood { flood-color: var(--accent); }
 .loading-still { display: none; }
+.motion-preference { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .loading-motion { display: none; }
   .loading-still { display: inline; }
+  :root[data-full-visual-effects]:not([data-force-motion]) .motion-preference { display: block; }
 }
 .update-notice [data-preview-builds] {
   flex-basis: 100%;
@@ -3809,7 +3809,7 @@ html:root #page-settings .settings-destinations h2 { padding: 10px 0 4px; }
 html:root #page-settings .settings-destinations button + button { border-top: 1px solid var(--line); border-radius: 0; }
 html:root :is([data-key="appearance"], .customize-panel) > .theme-section { border: 1px solid var(--line) !important; border-radius: 20px; padding: 16px !important; min-width: 0; }
 :root[data-keep-outlines] :is([data-key="appearance"], .customize-panel) > .theme-section:not(:focus-visible) { outline: 1px solid var(--keep-outline) !important; outline-offset: -1px; }
-html:root [data-key="appearance"] .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html:root [data-key="appearance"] .theme-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 html:root [data-key="appearance"] .theme-tile { min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
 /* The leaderboard header sits flush on the page: no square frame around it. */
 :root[data-keep-outlines] .leaderboard-controls:not(:focus-visible) { outline: 0; }
@@ -3999,8 +3999,14 @@ html:has(.coach) body::before, html:has(.coach) body::after { animation-play-sta
   :root[data-star-background] #loadingScreen::before { animation: star-fall-a 42s linear infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-star-background][data-full-visual-effects] #loadingScreen::before { animation: star-fall-a 42s linear infinite !important; }
+  :root[data-star-background][data-force-motion] #loadingScreen::before { animation: star-fall-a 42s linear infinite !important; }
 }
+/* The boot screen appears before the module applies saved media overrides. */
+:root:not([data-full-visual-effects]) #loadingScreen::before { animation:none; }
+:root:not([data-full-visual-effects]) #loadingScreen .loading-motion { display:none; }
+:root:not([data-full-visual-effects]) #loadingScreen .loading-still { display:inline; }
+:root[data-force-motion] #loadingScreen .loading-motion { display:inline; }
+:root[data-force-motion] #loadingScreen .loading-still { display:none; }
 :root[data-star-background] body:has(#loadingScreen)::before,
 :root[data-star-background] body:has(#loadingScreen)::after { animation-play-state: paused; }
 /* Smaller "!" on the Plan tab. */
@@ -5318,38 +5324,41 @@ html:root body .app-section-tabs > button[role=tab] { position: relative; }
   .diary-macro-fields { grid-template-columns: 1fr; }
 }
 
-/* Appearance picker. Swatches reflect each preset even on a transparent page. */
+/* Use the same color sample in the launcher and in Settings. Keep the
+   wallpaper, midtone and accent visible even when the tile is selected. */
+.theme-palette {
+  display: block;
+  width: clamp(32px, 9vw, 36px);
+  aspect-ratio: 1;
+  border-radius: 32%;
+  --swatch-tone: color-mix(in srgb, var(--swatch-accent) 46%, var(--swatch-middle));
+  background:
+    radial-gradient(ellipse 104% 105% at 92% 105%,
+      var(--swatch-accent) 0 65%, var(--swatch-tone) 67% 84%, transparent 86%),
+    linear-gradient(140deg, var(--swatch-start), var(--swatch-middle));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--text) 20%,transparent);
+}
+.theme-palette[data-theme-swatch=ultra-dark] {
+  --swatch-tone: color-mix(in srgb, var(--swatch-start) 80%, var(--swatch-accent));
+  background: linear-gradient(145deg, var(--swatch-tone), var(--swatch-start) 70%);
+}
+.theme-palette[data-theme-swatch=ultra-white] {
+  background: linear-gradient(145deg, var(--swatch-start) 30%, var(--swatch-accent));
+}
 #page-settings .theme-grid { gap: 8px; }
 #page-settings [data-customize-group="themes"] .toggle { min-height: 48px; }
 #page-settings .theme-grid .theme-tile {
   display: grid;
-  grid-template-rows: 29px auto;
-  align-content: start;
+  place-items: center;
+  align-content: center;
   gap: 6px;
-  padding: 5px;
+  padding: 7px 2px;
   text-align: center;
   border-radius: 13px;
   color: var(--text);
   cursor: pointer;
 }
-#page-settings .theme-grid .theme-palette {
-  display: flex;
-  align-items: flex-end;
-  height: 29px;
-  border-radius: 9px;
-  padding: 6px;
-  margin: 0;
-  background: linear-gradient(120deg,var(--swatch-start),var(--swatch-middle),var(--swatch-end));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--text) 16%,transparent);
-}
-#page-settings .theme-palette::after {
-  content: "";
-  background: var(--swatch-accent);
-  width: 42%;
-  height: 9px;
-  border-radius: 10px;
-}
-#page-settings .theme-grid .theme-tile b { line-height: 1.25; padding-bottom: 3px; }
+#page-settings .theme-grid .theme-tile b { line-height: 1.25; }
 html:root #page-settings .theme-grid .theme-tile[aria-pressed=true] {
   box-shadow: inset 0 0 0 2px var(--text);
   background: color-mix(in srgb,var(--text) 10%,transparent);
@@ -5434,7 +5443,7 @@ html:root .sheet .gym-result[aria-pressed=true] { background:var(--selected-bg,v
 .preferences-sheet .sheet-body .field:has(> .sr-only) { display:block; }
 #page-stats .muscle-unranked-names { white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
 @media (max-width: 360px) {
-  html:root #page-settings [data-key="appearance"] .theme-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  html:root #page-settings [data-key="appearance"] .theme-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
   #page-settings .customize-tabs button { font-size: 11px; }
   #diet-panel .macro-line { display: grid; gap: 1px; }
   #diet-panel .no-energy-goal .macro-line { display: flex; }
@@ -5635,8 +5644,8 @@ html:root body #page-today .evening-card {padding:8px 14px;margin:8px 0}
 .machine-grid small {display:block;color:var(--muted);margin-top:3px}
 html:root body .version-gallery .machine-grid .setup-art {flex:none;width:88px;height:88px;overflow:hidden;position:relative}
 html:root body :is(.machine-grid button,.weight-steps button) {appearance:none;border:0;color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent);position:relative}
+html:root:is([data-no-backgrounds],[data-clear-fill]) body :is(.machine-grid button,.weight-steps button):not([aria-pressed=true]) {background:transparent}
 html:root body .weight-steps [aria-pressed=true] {background:var(--selected-bg,var(--accent));color:var(--selected-ink,var(--accent-ink))}
-.machine-grid button > svg {position:absolute;right:4px;top:3px;width:13px;height:13px}
 html:root body :is(.machine-grid button,.setup-variant)[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--accent-text,var(--text));background:color-mix(in srgb,var(--accent) 15%,transparent)}
 html:root body #page-plan .plan-exercise-detail .exercise-options {display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
 #page-plan .exercise-options .warmup-toggle {min-height:44px;display:flex;align-items:center;gap:10px;width:100%}
@@ -5662,7 +5671,6 @@ html:root body #page-plan .current-version {
 html:root body :is(.machine-grid button,.exercise-setup-sheet .setup-variant) {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-radius:var(--r-md);padding:10px 6px;min-width:0;font-size:.84rem;text-align:center;line-height:1.27;overflow-wrap:anywhere}
 html:root body .exercise-setup-sheet .setup-variant .setup-art {width:84px;height:84px}
 .exercise-setup-sheet .setup-variant > svg {display:none}
-.version-gallery .machine-grid button > svg {width:20px;height:20px;top:8px;right:8px}
 #session .ex-head .ex-count {border-radius:16px;min-width:42px}
 #session .ex-head .exercise-title-link {text-align:left;width:100%}
 #session .ex-card.folded .ex-head {margin:0}

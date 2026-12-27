@@ -42,9 +42,15 @@ export function applyAppearance(settings, appearance) {
   Object.assign(settings, safe);
   return true;
 }
+// Display names can change without invalidating older launcher or demo IDs.
+const paletteNames = {
+  'ultra-white':'White', graphite:'Gray', 'ultra-dark':'Black', espresso:'Brown',
+  crimson:'Red', ember:'Orange', volt:'Lime', forest:'Green', lagoon:'Teal',
+  skyline:'Blue', midnight:'Purple', orchid:'Pink',
+};
 function palette(id, name, base, accent, bg, surface, text, button, border, body) {
   const ink = base === 'light' ? '#173047' : '#f1f7ff';
-  return { id, name, appearance: { theme: { base, preset: 'custom', color: accent }, backgroundColor: bg, surfaceColor: surface, textColor: text, buttonColor: button, buttonTextColor: ink, borderColor: border, inputColor: button, updateColor: surface, selectedColor: accent, selectedTextColor: '#10212e', navColor: accent, navTextColor: '#10212e', badgeColor: button, streakColor: button, bodyColor: body } };
+  return { id, name:paletteNames[id] ?? name, appearance: { theme: { base, preset: 'custom', color: accent }, backgroundColor: bg, surfaceColor: surface, textColor: text, buttonColor: button, buttonTextColor: ink, borderColor: border, inputColor: button, updateColor: surface, selectedColor: accent, selectedTextColor: '#10212e', navColor: accent, navTextColor: '#10212e', badgeColor: button, streakColor: button, bodyColor: body, clearBackgrounds:true } };
 }
 export const THEME_SETS = [
   palette('ultra-white', 'Ultra White', 'light', '#d2deea', '#ffffff', '#ffffff', '#16212b', '#f0f3f6', '#cbd1d7', '#bac5cf'),
@@ -57,7 +63,7 @@ export const THEME_SETS = [
   palette('ember', 'Ember', 'dark', '#ffc17b', '#17110c', '#281c13', '#fff0df', '#3c2819', '#674833', '#79503b'),
   palette('aurora', 'Aurora', 'dark', '#8ef3d8', '#09151a', '#132631', '#e2f9f5', '#1d3944', '#3a5965', '#456978'),
   palette('plum', 'Plum', 'dark', '#eeabf7', '#170e1b', '#26172e', '#fff0ff', '#3d2348', '#5d4367', '#73517d'),
-].map(p => ({...p, appearance: {...p.appearance, wallpaperGlass: false, glassSurfaces: false, thirdWallpaperColor: false, clearBackgrounds: false, surfaceAlpha: 100, outlineAlpha: 35}}));
+].map(p => ({...p, appearance: {...p.appearance, wallpaperGlass: false, glassSurfaces: false, thirdWallpaperColor: false, surfaceAlpha: 100, outlineAlpha: 35}}));
 
 const glassPalettes = [
   ['Ultra Dark Glass', '#000000', '#0a0c0f', '#030405', '#acbac9'],
@@ -72,13 +78,13 @@ const glassPalettes = [
 ];
 for (const [name, start, middle, end, accent] of glassPalettes) {
   const preset = palette(name.toLowerCase().replaceAll(' ', '-'), name, 'dark', accent, start, middle, '#f2f3f5', middle, accent, middle);
-  Object.assign(preset.appearance, {wallpaperGlass: true, glassSurfaces: true, clearBackgrounds: false, keepOutlines: true, starBackground: true,
+  Object.assign(preset.appearance, {wallpaperGlass: true, glassSurfaces: true, keepOutlines: true, starBackground: true,
     thirdWallpaperColor: true, wallpaperMiddle: middle, wallpaperEnd: end, surfaceAlpha: 62, outlineAlpha: 24});
   THEME_SETS.push(preset);
 }
 
 const whiteGlass = palette('ultra-white-glass','Ultra White Glass','light','#ccdae8','#ffffff','#fafcff','#16212b','#eff4fa','#cdd5dc','#bcc8d4');
-Object.assign(whiteGlass.appearance,{wallpaperGlass:true,glassSurfaces:true,clearBackgrounds:false,keepOutlines:true,starBackground:true,
+Object.assign(whiteGlass.appearance,{wallpaperGlass:true,glassSurfaces:true,keepOutlines:true,starBackground:true,
   thirdWallpaperColor:true,wallpaperMiddle:'#edf3f9',wallpaperEnd:'#ffffff',surfaceAlpha:65,outlineAlpha:24});
 THEME_SETS.push(whiteGlass);
 
@@ -100,7 +106,7 @@ const gradients = {
 for (const preset of additions) {
   const stops = gradients[preset.id], glass = !!stops;
   Object.assign(preset.appearance, {
-    wallpaperGlass:glass, glassSurfaces:glass, thirdWallpaperColor:glass, clearBackgrounds:false, keepOutlines:true,
+    wallpaperGlass:glass, glassSurfaces:glass, thirdWallpaperColor:glass, keepOutlines:true,
     surfaceAlpha:glass ? 68 : 100, outlineAlpha:glass ? 28 : 35,
     starBackground:true,
     ...(glass ? {wallpaperMiddle:stops[0], wallpaperEnd:stops[1]} : {})
@@ -109,10 +115,7 @@ for (const preset of additions) {
 }
 
 // Keep legacy IDs readable for saved previews. The picker offers each color once.
-export const PALETTES = [
-  'ultra-white','graphite','ultra-dark','espresso','crimson','ember',
-  'volt','forest','lagoon','skyline','midnight','orchid'
-].map(id => THEME_SETS.find(p => p.id === id));
+export const PALETTES = Object.keys(paletteNames).map(id => THEME_SETS.find(p => p.id === id));
 
 /** Glass, outlines and wallpaper are presentation choices for the same palette. */
 export function activePalette(settings) {
@@ -128,6 +131,7 @@ export function activePalette(settings) {
 }
 
 export const usesGlassSurfaces = settings => settings.glassSurfaces ?? settings.wallpaperGlass ?? true;
+export const usesClearBackgrounds = settings => settings.clearBackgrounds !== false;
 export const keepsOutlines = settings => settings.keepOutlines
   ?? (usesGlassSurfaces(settings) || activePalette(settings)?.isNew === true);
 

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-for (const [width,theme,glass,language] of [[320,'Graphite',false,'de'],[390,'Midnight',false,'en'],[430,'Ultra White',true,'en']]) {
+for (const [width,theme,glass,language] of [[320,'Gray',false,'de'],[390,'Purple',false,'en'],[430,'White',true,'en']]) {
   test('gym search, cancel and inventory at '+width+'px', async ({page,baseURL},testInfo) => {
     const origin = new URL(baseURL).origin;
     expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:/);

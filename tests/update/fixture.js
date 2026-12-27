@@ -50,10 +50,11 @@ export function build(revision, { env = environment, display = version, native =
 }
 
 export function legacy(root) {
+  // The installed worker verifies the published cloud-config.js too. Restrict
+  // the document and worker to loopback without changing any archived bytes.
   return {
-    file: path => path === 'cloud-config.js'
-      ? Buffer.from('window.GYM_CLOUD_CONFIG = null;\n')
-      : read(root, path),
+    file: path => read(root, path),
+    headers: { 'content-security-policy': "default-src 'self'; img-src 'self' data: blob:" },
   };
 }
 
@@ -76,6 +77,7 @@ export async function server(initial) {
       res.writeHead(response?.status || 200, {
         'content-type': mime[extname(path)] ?? 'application/octet-stream',
         'cache-control': 'max-age=600',
+        ...fixture.headers,
       });
       res.end(body);
     } catch { if (!res.destroyed) res.writeHead(404).end(); }

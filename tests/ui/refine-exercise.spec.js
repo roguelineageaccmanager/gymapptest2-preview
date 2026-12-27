@@ -15,6 +15,31 @@ async function openExercise(page, baseURL, routine, exercise) {
   return editor;
 }
 
+test('Choose a version follows the star wallpaper and Reduce Motion', async ({page,baseURL}) => {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const editor = await openExercise(page,baseURL,'Logging sampler','Barbell Bench Press');
+  await editor.locator('[data-choice=exercise-equipment]').click();
+  const gallery = page.getByRole('dialog',{name:'Choose a version'});
+  await expect(gallery).toBeVisible();
+  const stars = () => gallery.evaluate(el => {
+    const style = getComputedStyle(el,'::before');
+    return {image:style.backgroundImage, pointer:style.pointerEvents, motion:style.animationName, position:style.transform};
+  });
+  const moving = await stars();
+  expect(moving.image).toContain('radial-gradient');
+  expect(moving.pointer).toBe('none');
+  expect(moving.motion).toContain('star-fall-a');
+  await expect.poll(async () => (await stars()).position).not.toBe(moving.position);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect.poll(stars).toMatchObject({image:moving.image, motion:'none', position:'none'});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    (await import('/js/ui/theme.js')).applyTheme({...state.settings,starBackground:false});
+  });
+  await expect.poll(stars).toMatchObject({image:'none', motion:'none'});
+});
+
 test('Set targets stays in place while editing and returns to the updated workout row', async ({page,baseURL}) => {
   await page.setViewportSize({width:320,height:680});
   const editor = await openExercise(page,baseURL,'Logging sampler','Barbell Bench Press');
@@ -37,6 +62,14 @@ test('Set targets stays in place while editing and returns to the updated workou
   await change.click();
   const gallery = page.getByRole('dialog',{name:'Choose a version'});
   await expect(gallery.locator('[aria-pressed=true]')).toBeFocused();
+  await expect(gallery.locator('[aria-pressed=true] > svg')).toHaveCount(0);
+  const idle = gallery.locator('[data-machine][aria-pressed=false]').first();
+  for (const mode of ['data-no-backgrounds','data-clear-fill']) {
+    await page.locator('html').evaluate((root,mode) => root.setAttribute(mode,''),mode);
+    await expect(idle).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    await expect(gallery.locator('[aria-pressed=true]')).not.toHaveCSS('box-shadow','none');
+    await page.locator('html').evaluate((root,mode) => root.removeAttribute(mode),mode);
+  }
   await page.keyboard.press('Escape');
   await expect(change).toBeFocused();
   await change.click();

@@ -314,7 +314,7 @@ test('all built-in themes pair visible foregrounds with their own backing and cl
   await matrix('plan');
 });
 
-test('Graphite round trip, Undo, independent glass and themed field',async ({page})=>{
+test('Gray round trip, Undo, independent glass and themed field',async ({page})=>{
   await enter(page);
   await page.locator('#page-today [data-open-settings]').click();
   await page.locator('[data-settings-section=appearance]').click();
@@ -330,7 +330,7 @@ test('Graphite round trip, Undo, independent glass and themed field',async ({pag
   await page.locator('[data-reset-appearance]').click();
   await page.locator('[data-customize-tab=background]').click();
   await page.locator('[data-glass-surfaces][type=checkbox]').check();
-  await expect(page.getByLabel('Clear interface backgrounds')).not.toBeChecked();
+  await expect(page.getByLabel('Clear interface backgrounds')).toBeChecked();
   const finish = page.getByRole('button',{name:/^Button finish:/});
   await finish.click();
   await page.getByRole('option',{name:'Outline'}).click();
@@ -512,7 +512,8 @@ test('opacity, custom ink, navigation and device preferences survive rerender an
   await expect(panel).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
   await expect(panel).toHaveCSS('outline-width','1px');
   await expect(page.locator('html')).not.toHaveAttribute('data-clear-badges','');
-  await expect(page.locator('html')).not.toHaveAttribute('data-full-visual-effects','');
+  await expect(page.locator('html')).toHaveAttribute('data-full-visual-effects','');
+  await expect(page.locator('html')).not.toHaveAttribute('data-force-motion','');
   await expect(page.locator('.nav-btn.active')).toHaveCSS('background-color','rgb(0, 0, 0)');
   await expect(page.locator('.nav-btn.active')).toHaveCSS('color','rgb(255, 255, 255)');
   await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});

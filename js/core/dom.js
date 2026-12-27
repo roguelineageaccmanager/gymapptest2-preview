@@ -623,5 +623,9 @@ export function avatar(name, size = 'md', picture = '') {
   return html`<span class="avatar avatar-${size} hue-${avatarHue(name)}" aria-hidden="true">${safe ? html`<img src="${picture}" alt="">` : label}</span>`;
 }
 
-/** Whether the user asked the system for less motion. */
-export const reducedMotion = () => !globalThis.document?.documentElement.hasAttribute('data-full-visual-effects') && globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+/** Default effects follow the OS. An explicit device choice takes priority. */
+export function reducedMotion() {
+  const root = globalThis.document?.documentElement;
+  if (root && !root.hasAttribute('data-full-visual-effects')) return true;
+  return !root?.hasAttribute('data-force-motion') && globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}

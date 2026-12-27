@@ -273,7 +273,7 @@ test('production older published display version receives no upgrade offer', asy
   await expectRevision(page, 'A');
 });
 
-test('legacy installed worker upgrades through recovery without deleting stored data', async ({ page, site }) => {
+test('legacy installed worker upgrades through recovery without deleting stored data', async ({ page, context, site }) => {
   const root = process.env.GYM_UPDATE_LEGACY_REPO;
   test.skip(!root, 'Set GYM_UPDATE_LEGACY_REPO to an unmodified snapshot of the prior deployed repo.');
   site.publish(legacy(root));
@@ -282,9 +282,15 @@ test('legacy installed worker upgrades through recovery without deleting stored 
     scope: './', updateViaCache: 'none',
   }));
   await workerReady(page);
-  const old = await page.evaluate(async () => (await caches.keys()).find(key => key.includes('tracker-')));
+  const prefix = environment === 'preview' ? 'preview-tracker-' : 'tracker-';
+  const suffix = '@' + encodeURIComponent(scopePath);
+  const shellKeys = () => page.evaluate(async prefix => (await caches.keys()).filter(key => key.startsWith(prefix)), prefix);
+  const installed = await shellKeys();
+  expect(installed).toHaveLength(1);
+  const [old] = installed;
   await page.evaluate(() => localStorage.setItem('test-user-data', 'untouched'));
-  site.publish(build('B'));
+  const next = build('B');
+  site.publish(next);
 
   // The legacy protocol also had a hidden-page caller. A waiting replacement
   // must not take over just because that legacy caller sends skip-waiting.
@@ -299,12 +305,21 @@ test('legacy installed worker upgrades through recovery without deleting stored 
   // activate naturally or allow the recovery UI to request activation.
   await page.goto(site.url + recovery);
   await page.getByRole('button', { name: 'Check and refresh' }).click();
-  if (environment === 'preview') {
-    await expect(page.frameLocator('iframe').locator('meta[name=test-revision]')).toHaveAttribute('content', 'B');
-  } else {
-    await expectRevision(page, 'B');
+  async function checkRecoveredApp() {
+    await expect(page.locator('meta[name=test-revision]')).toHaveAttribute('content', 'B');
+    const app = environment === 'preview' ? await (await page.locator('iframe').elementHandle()).contentFrame() : page;
+    await expectRevision(app, 'B');
+    await workerReady(app);
+    await expect(app.locator('#loadingScreen')).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem('test-user-data'))).toBe('untouched');
   }
-  expect(await page.evaluate(() => localStorage.getItem('test-user-data'))).toBe('untouched');
-  expect(await page.evaluate(async key => (await caches.keys()).includes(key), old)).toBe(true);
+  await checkRecoveredApp();
+  // Only a shell explicitly owned by this scope may be removed. Earlier
+  // unscoped caches can belong to another installation on the same origin.
+  const current = prefix + next.identity.version + '-' + next.identity.build + suffix;
+  await expect.poll(shellKeys).toEqual(old.endsWith(suffix) ? [current] : [old, current]);
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).scope)).toBe(site.origin + scopePath);
+  await context.setOffline(true);
+  await page.reload();
+  await checkRecoveredApp();
 });
