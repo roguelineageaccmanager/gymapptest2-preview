@@ -5512,19 +5512,12 @@ html:root body #page-today .up-row {display:grid;grid-template-columns:74px minm
   display:inline-grid;place-items:center;flex:none;width:15px;height:15px;line-height:1;
   background:var(--text);color:var(--page-bg);font-size:11px;font-weight:800;font-style:normal;border-radius:50%;
 }
-#plan-tab-workouts {position:relative}
-#plan-tab-workouts .plan-warning, #plan-tab-training .training-arrow {
+:is(#plan-tab-workouts, #plan-tab-training) {position:relative}
+:is(#plan-tab-workouts, #plan-tab-training) .plan-warning {
   position:absolute; top:4px; left:calc(50% + 12px); pointer-events:none;
 }
-#plan-tab-training .training-arrow { display:grid; color:var(--accent-text); }
-#plan-tab-training[aria-selected=true] .training-arrow { color:inherit; }
-#page-plan #plan-tab-training .training-arrow .icon { width:15px; height:15px; stroke-width:3; transform:rotate(165deg); }
-@media (prefers-reduced-motion: no-preference) {
-  #plan-tab-training .training-arrow { animation:training-nudge 1.6s ease-in-out infinite; }
-}
-@keyframes training-nudge { 50% { transform:translate(-3px,1px); } }
 #page-plan .routine-missing {display:flex;align-items:center;gap:5px;font-weight:600}
-#page-plan #plan-tab-workouts[aria-selected=true] .plan-warning {
+#page-plan :is(#plan-tab-workouts, #plan-tab-training)[aria-selected=true] .plan-warning {
   --attn-color:var(--selected-ink,var(--accent-ink));
   background:var(--attn-color); color:var(--selected-bg,var(--accent));
 }

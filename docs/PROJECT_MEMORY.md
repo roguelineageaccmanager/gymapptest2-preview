@@ -1,5 +1,10 @@
 # Gym app project memory
 
+## Preview Training setup badge · 5.5.2 build 4fb97a176aced491
+
+- On Plan, Training uses the same pulsing ! as My workouts in place of the arrow. Training and Weights share the same plate reminder and accessible “Set up plates” text. Both clear when the selected gym has a valid plate selection or an explicitly saved empty list for exact entry.
+- Verified at 320, 390 and 430 CSS px in Chrome, including White Clear Glass, selected contrast, Reduce Motion, invalid entries, saving and reloading. The three focused Chrome checks, targeted lint and service-worker hash verification passed.
+
 ## Preview exercise targets, rank visuals and tab slides · 5.5.2 build 7cb8a2f25b459aa4
 
 - Based on Preview b33a1e9e, including Meals, Training setup controls, Friends activity and rank fades. Use the main text color for small LP values over tinted scores. The exercise guide now filters by muscle and equipment and can show results beyond the first 24. Plan, exercise guides and strength details show primary and secondary targets and front/back highlights. For example, Bench Press lists Chest, then Shoulders and Triceps. Compact workout rows show a muscle when space permits. Recorded setups take precedence over defaults. Do not invent a grip for earlier workouts.

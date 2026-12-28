@@ -543,13 +543,16 @@ function planWarning(description,extraClass='') {
   return html`<i class="plan-warning attn-pulse ${extraClass}" aria-hidden="true">!</i><span class="sr-only">${description}</span>`;
 }
 
+function plateWarning(inventory,extraClass) {
+  return inventory.plates ? '' : planWarning('Set up plates',extraClass);
+}
+
 function weightsLabel(inventory) {
-  return {label:'Weights',badge:inventory.plates ? '' : planWarning('Set up plates','seg-hint')};
+  return {label:'Weights',badge:plateWarning(inventory,'seg-hint')};
 }
 
 function trainingLabel(inventory) {
-  return html`${icons.bolt}<span>Training</span>${inventory.plates ? '' :
-    html`<span class="training-arrow" aria-hidden="true">${icons.proceed}</span>`}`;
+  return html`${icons.bolt}<span>Training</span>${plateWarning(inventory)}`;
 }
 
 function refreshPlates(box) {
