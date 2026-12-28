@@ -206,7 +206,7 @@ export function recordGoalChange(history, previous, next, today) {
 // These are display checkpoints for a user's own target. Small differences
 // around the target remain in range even when viewing a finished day.
 export function calorieStatus(kcal, goal, date, now = new Date()) {
-  if (!(goal > 0) || !Number.isFinite(kcal)) return '';
+  if (!(goal > 0) || !Number.isFinite(kcal) || date > ymd(now)) return '';
   const tolerance = Math.max(75, goal * .05);
   if (kcal > goal + tolerance) return 'over';
   if (kcal >= goal * .9) return 'near';

@@ -308,10 +308,12 @@ function fuel() {
   const f = todayFuel();
   const meter = (section, label, value, goal, unit) => {
     const pct = goal ? Math.min(100, Math.round(value / goal * 100)) : 0;
-    const status = section === 'Overview' ? calorieStatus(value, goal, ymd()) : '';
+    const estimate = section === 'Overview' && f.kcalEstimate;
+    const display = estimate || value.toLocaleString();
+    const status = section === 'Overview' && !estimate ? calorieStatus(value, goal, ymd()) : '';
     return html`<div class="fuel-item" data-calorie-status="${status}">
-      <button type="button" class="fuel-open" id="todayFuel${section}" data-fuel="${section}" aria-label="${label}: ${value.toLocaleString()} ${goal ? 'of ' + goal.toLocaleString() + ' ' : ''}${unit}.${status ? ' ' + CALORIE_STATUS_TEXT[status] + '.' : ''} Open ${section}">
-      <span class="fuel-label">${label}</span><b>${value.toLocaleString()}</b><small>${goal ? html`of ${goal.toLocaleString()} ` : ''}${unit}</small>
+      <button type="button" class="fuel-open" id="todayFuel${section}" data-fuel="${section}" aria-label="${label}: ${display} ${goal ? 'of ' + goal.toLocaleString() + ' ' : ''}${unit}.${status ? ' ' + CALORIE_STATUS_TEXT[status] + '.' : ''} Open ${section}">
+      <span class="fuel-label">${label}</span><b>${display}</b><small>${goal ? html`of ${goal.toLocaleString()} ` : ''}${unit}</small>
       <progress max="100" value="${pct}" aria-hidden="true"></progress></button>
       </div>`;
   };
@@ -433,7 +435,14 @@ export function initToday() {
   });
   on(page, 'click', '[data-gd-open]', () => emit('gym:open-dates'));
   listen('gym:dates', () => { if (page.classList.contains('active')) renderToday(); });
-  on(page, 'click', '[data-fuel]', (e, b) => { showDietSection(b.dataset.fuel); go('diet'); });
+  on(page, 'click', '[data-fuel]', (e, b) => {
+    showDietSection(b.dataset.fuel);
+    go('diet');
+    if (b.dataset.fuel === 'Water') {
+      $('water-title')?.focus({preventScroll:true});
+      $('water-title')?.closest('.meals-water')?.scrollIntoView({block:'center',behavior:'instant'});
+    }
+  });
   on(page, 'click', '[data-evening-time]', async () => {
     let time = eveningReminder() || '20:00';
     const choice = await openSheet({

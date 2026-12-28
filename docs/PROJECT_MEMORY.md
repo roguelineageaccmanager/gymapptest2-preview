@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview Meals · 5.5.2 build 4c2e4f11fa4e90b9
+
+- Local branch `codex/preview-meals` includes the Training and Friends update from Preview `f0f8bdc4`. The owner requested a branch and no publishing. Keep this work local until the owner authorizes publishing.
+- Quick log sits beside the date. The new month picker marks food, water and checklist activity. Day arrows and Today preserve local calendar dates. Returning to Today follows the midnight rollover. The energy ring, three macro totals and water controls precede a grouped food diary. Totals only hides food rows while keeping meal actions available. Logged meals have a backgroundless options button for recipes and repeating an earlier meal. Empty meals keep a direct repeat shortcut when history exists.
+- The Add food sheet keeps long food names and quick-add controls within the screen. Gemini remains the primary action when available. Quick log accepts optional macros on one row. Water now sits with the main targets in Daily goals. The seven-day preview expands there and opens by default from Carb cycling.
+- Missing nutrients use a dash for unknown and ≥ for partial totals. Incomplete energy data suppresses exact remaining calories and pace feedback. Future dates have no pace feedback. Today → Water focuses the water panel. Failed water saves retain the input, and failed checklist saves revert the check. Existing diary, recipe, goal history, workout and preference formats are unchanged.
+- In the combined checkout, lint, 191 unit tests, 18 focused Chrome UI tests, worker hash verification and fresh install with offline reopen passed. Mobile layouts checked in Chrome and WebKit at 320, 390 and 430 CSS px, including German on the small screen. These checks used local browser emulation and demo data.
+
 ## Preview Friends and simplified Training · 5.5.2 build 7b3e183e8063455b
 
 - Built on Preview 5538ec22. Plan → Training → Weights now shows only the gym, kg/lb display shortcut and plate selection. The pulsing ! on Weights means plate setup has never been saved. A valid selection or explicitly saving an empty list for exact entry clears it. My workouts uses the same pulse for incomplete setups. Both badges keep their accessible text and follow the motion preference.
