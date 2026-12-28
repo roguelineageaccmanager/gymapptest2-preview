@@ -42,11 +42,26 @@ for (const [width, palette] of [[320,'Gray'], [390,'Red'], [430,'White']]) {
       },selector);
       expect(results).toEqual([]);
     };
+    const checkRankAndActivity = async () => {
+      const jay = page.locator('#crew-panel [data-view-profile="demo-jay"]');
+      await expect(jay.locator('.member-seen')).toBeVisible();
+      await expect(jay.locator('.member-seen')).toHaveAttribute('title',/^Last seen \d+m ago$/);
+      await expect(jay).toHaveAccessibleDescription(/Last seen \d+m ago.*Tomorrow: Pull/i);
+      await expect(jay.locator('.member-next-workout')).toBeVisible();
+      await expect(page.locator('#crew-panel [data-seen-for="demo-mia"]')).toBeHidden();
+      const fade = await jay.evaluate(el => {
+        const styles = getComputedStyle(el.closest('.leaderboard-row,.friend-row'),'::after');
+        return [styles.backgroundImage,styles.pointerEvents];
+      });
+      expect(fade).toEqual([expect.stringContaining('linear-gradient'),'none']);
+    };
     await checkPanels('#page-crew :is(.app-section-tabs,.leaderboard-row,.crew-requests,.board-picker)');
+    await checkRankAndActivity();
     await capture('Leaderboard');
     await page.locator('#crew-tab-friends').click();
     await expect(page.locator('.friend-card').first()).toBeVisible();
     await checkPanels('#page-crew :is(.app-section-tabs,.friend-card)');
+    await checkRankAndActivity();
     await capture('Friends');
     await page.getByRole('button',{name:'View mia profile'}).click();
     const dialog = page.locator('.member-profile-sheet');

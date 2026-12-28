@@ -547,8 +547,14 @@ function weightsLabel(inventory) {
   return {label:'Weights',badge:inventory.plates ? '' : planWarning('Set up plates','seg-hint')};
 }
 
+function trainingLabel(inventory) {
+  return html`${icons.bolt}<span>Training</span>${inventory.plates ? '' :
+    html`<span class="training-arrow" aria-hidden="true">${icons.proceed}</span>`}`;
+}
+
 function refreshPlates(box) {
   const inventory = gymPlateInventory(state.settings);
+  render($('plan-tab-training'),trainingLabel(inventory));
   updateSegTabLabel(box,1,weightsLabel(inventory));
   render(box.querySelector('[data-key="gym-plates"]'),plateEditor(inventory));
 }
@@ -596,12 +602,17 @@ function planPaneBody(pane) {
 
 function weekView() {
   const pending = attentionCount();
+  const tabs = [
+    ['workouts',html`${icons.dumbbell}<span>My workouts</span>${pending ? planWarning(`${pending} incomplete ${pending === 1 ? 'setup' : 'setups'}`) : ''}`],
+    ['schedule',html`${navIcons.calendar}<span>Schedule</span>`],
+    ['training',trainingLabel(gymPlateInventory(state.settings))],
+  ];
   return html`
     <header class="top" data-view="week"><h1>${navIcons.plan}<span>Plan</span></h1>
       <div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div class="section-tabs app-section-tabs plan-section-tabs" role="tablist" data-section-tabs="plan" aria-label="Plan sections" data-key="plan-tabs">
-      ${[['workouts','My workouts',icons.dumbbell],['schedule','Schedule',navIcons.calendar],['training','Training',icons.bolt]].map(([id,label,icon])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
-        data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${icon}<span>${label}</span>${id==='workouts' && pending ? planWarning(`${pending} incomplete ${pending === 1 ? 'setup' : 'setups'}`) : ''}</button>`)}
+      ${tabs.map(([id,label])=>html`<button type="button" role="tab" id="plan-tab-${id}" data-key="plan-tab-${id}"
+        data-plan-pane="${id}" aria-controls="plan-pane-${id}" aria-selected="${planPane === id ? 'true' : 'false'}" tabindex="${planPane === id ? 0 : -1}">${label}</button>`)}
     </div>
     ${['schedule','workouts','training'].map(pane => html`<section class="plan-pane" id="plan-pane-${pane}" role="tabpanel"
       aria-labelledby="plan-tab-${pane}" data-key="${pane}-pane"${planPane === pane ? '': raw(' hidden')}>

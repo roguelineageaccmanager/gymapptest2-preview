@@ -3022,15 +3022,13 @@ html:root[data-no-backgrounds] :is(.segmented, .section-tabs) { border-color: tr
   .update-notice-pill, .update-icon, .update-banner[data-busy] .update-icon { animation: none; }
 }
 
-/* Announcements: News / Updates tabs, unread dots, and the latest update card. */
+/* News and Updates tabs, unread marks and the latest update card. */
 .ann-tabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--text) 6%, transparent); }
 .ann-tabs button { flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .ann-tabs button[aria-selected="true"] { background: var(--selected-bg, var(--surface)); color: var(--selected-ink, var(--text)); }
-.ann-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
-[data-crew-tab] .ann-dot { display: inline-block; margin-left: 6px; vertical-align: middle; }
+.ann-mark { width: 13px; height: 13px; margin: 0; font-size: 9px; pointer-events: none; }
+.ann-tabs .ann-mark { position: absolute; top: 2px; left: calc(50% + 12px); }
 .nav-btn[data-page="crew"] { position: relative; }
-.nav-btn[data-page="crew"].has-news::after { content: ''; position: absolute; top: 6px; right: calc(50% - 16px); width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 2px var(--nav-bg, var(--surface)); }
 .ann-version { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-text, var(--text)); font-size: 12px; font-weight: 800; }
 .ann-latest { padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink, #fff); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .announcement-post.is-latest { border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
@@ -3112,10 +3110,6 @@ html:root[data-no-backgrounds] :is(.segmented, .section-tabs) { border-color: tr
 /* Skip sits in the empty header cell above the check column, inside the group. */
 .session-warmups ~ .work-sets { margin-top: 0; }
 
-/* Friends badge: a clear red count with a ring, sitting on the icon's corner. */
-.nav-btn .badge { top: 3px; left: calc(50% + 4px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
-  background: var(--danger, #e5484d); color: #fff; font-size: 11px; line-height: 18px; box-shadow: 0 0 0 2px var(--nav-bg, var(--surface)); }
-.nav-btn[data-page="crew"]:has(.badge:not([hidden])).has-news::after { display: none; }
 
 /* Gym dates */
 .gd-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; margin-bottom: 14px; }
@@ -3233,10 +3227,8 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
    phones draw a thick overlay bar here that ignores sizing. */
 :is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .strength-detail .sheet-head h2) { scrollbar-width: none; }
 :is(.ex-title h3, .plan-exercise-top h1, .plan-exercise-open .row-main b, .strength-detail .sheet-head h2)::-webkit-scrollbar { display: none; }
-/* Friends requests and news use the same small dot as Plan (no red number bubble). */
-.nav-btn .badge, .nav-btn[data-page="crew"].has-news::after { top: 5px; left: calc(50% + 7px); right: auto; width: 7px; min-width: 0; height: 7px; padding: 0;
-  border-radius: 50%; background: var(--accent); box-shadow: none; font-size: 0; line-height: 0; color: transparent; }
-.nav-btn.active .badge, .nav-btn[data-page="crew"].active.has-news::after { background: var(--nav-selected-ink, var(--selected-ink, var(--accent-ink))); }
+/* Requests, invitations and announcements share Plan's attention mark. */
+.nav-btn .badge.nav-attn { min-width:0; right:auto; padding:0; }
 
 /* Exercise header in the workout: rest beside the muscle, one meta line with the
    last result in bold. */
@@ -3932,7 +3924,7 @@ html:root[data-no-backgrounds] #page-settings .customize-tabs { border: 1px soli
 #page-crew .top-actions { gap: 6px; }
 .crew-bell { position: relative; }
 .crew-bell[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text, var(--text)); }
-.crew-bell .ann-dot { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+.crew-bell .ann-mark { position: absolute; top: 2px; right: 2px; box-shadow: 0 0 0 2px var(--bg); }
 .crew-today { display: grid; gap: 8px; margin: 0 0 14px; }
 .crew-today .teaser { margin: 0; padding: 10px 14px; min-height: 56px; }
 .crew-today .teaser-copy b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -5732,7 +5724,16 @@ html:root body #page-today .up-row {display:grid;grid-template-columns:74px minm
   background:var(--text);color:var(--page-bg);font-size:11px;font-weight:800;font-style:normal;border-radius:50%;
 }
 #plan-tab-workouts {position:relative}
-#plan-tab-workouts .plan-warning {position:absolute;top:4px;left:calc(50% + 12px)}
+#plan-tab-workouts .plan-warning, #plan-tab-training .training-arrow {
+  position:absolute; top:4px; left:calc(50% + 12px); pointer-events:none;
+}
+#plan-tab-training .training-arrow { display:grid; color:var(--accent-text); }
+#plan-tab-training[aria-selected=true] .training-arrow { color:inherit; }
+#page-plan #plan-tab-training .training-arrow .icon { width:15px; height:15px; stroke-width:3; transform:rotate(165deg); }
+@media (prefers-reduced-motion: no-preference) {
+  #plan-tab-training .training-arrow { animation:training-nudge 1.6s ease-in-out infinite; }
+}
+@keyframes training-nudge { 50% { transform:translate(-3px,1px); } }
 #page-plan .routine-missing {display:flex;align-items:center;gap:5px;font-weight:600}
 #page-plan #plan-tab-workouts[aria-selected=true] .plan-warning {
   --attn-color:var(--selected-ink,var(--accent-ink));

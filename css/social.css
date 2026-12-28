@@ -29,6 +29,33 @@ html:root :is(#page-crew,[data-slide-page="page-crew"]) .ranking .leaderboard-ro
 #crew-panel .leaderboard-row .rank { font-size:12px; }
 #crew-panel :is(.leaderboard-identity,.friend-profile-link) .row-main { display:grid; min-width:0; grid-template-columns:minmax(0,1fr); gap:3px; }
 #crew-panel :is(.leaderboard-identity,.friend-profile-link) .row-main b { font-size:14px; line-height:1.22; overflow-wrap:anywhere; }
+/* The activity time shares the name line when there's room. Keep long names
+   intact and leave the next workout on its own line. */
+#crew-panel .member-heading {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 6px; min-width:0;
+  container-type:inline-size;
+}
+#crew-panel .member-heading > b { min-width:0; white-space:normal; }
+#crew-panel .member-seen {
+  font-size:11px; font-weight:550; line-height:1.3; color:var(--muted);
+  font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:0;
+}
+#crew-panel .member-seen::before { content:"Last seen "; }
+@container (max-width:145px) {
+  #crew-panel .member-seen::before { content:none; }
+  #crew-panel .member-seen::after { content:" ago"; }
+}
+#crew-panel .member-seen:empty,
+#crew-panel .row-main:has(.member-seen:not(:empty)) .member-presence,
+#crew-panel .row-main:has(.member-seen:not(:empty)) .friend-activity:not(:has(.member-next-workout)) { display:none; }
+/* Tint just the score end of ranked rows. Both lists already isolate and clip
+   their contents, so this doesn't cover text or change the panel fill. */
+:is(#page-crew,[data-slide-page="page-crew"]) :is(.friend-row,.leaderboard-row):has(.rank-emblem:not([data-rank-mark="unranked"]))::after {
+  content:""; position:absolute; inset-block:0; inset-inline-end:0; width:min(52%,165px);
+  z-index:-1; pointer-events:none;
+  background:linear-gradient(to left,color-mix(in srgb,var(--rank-color) 26%,transparent),
+    color-mix(in srgb,var(--rank-color) 12%,transparent) 58%,transparent);
+}
 #crew-panel :is(.member-next-workout,.member-presence) { font-size:12px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #crew-panel :is(.leaderboard-row,.friend-profile-link):has([data-status="training"]) .member-next-workout,
 #crew-panel :is(.leaderboard-row,.friend-profile-link):not(:has([data-status="training"])) .member-presence:has(+.member-next-workout) { display:none; }

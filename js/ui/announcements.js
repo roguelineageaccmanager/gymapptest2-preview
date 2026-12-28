@@ -18,17 +18,12 @@ const kindOf=post=>post.kind==='update'?'update':'news';
 const seenKey=()=>'announcementsSeen:'+(account.user?.id||'guest');
 const seen=()=>read(seenKey(),null);
 export function unreadAnnouncements(kind){
- const marks=seen();if(!posts||!marks)return 0;
+ const marks=seen();if(!posts||!marks||owner!==account.user?.id)return 0;
  return posts.filter(p=>(!kind||kindOf(p)===kind)&&p.created_at>(marks[kindOf(p)]||'')).length;
 }
 function markSeen(kind){
  const newest=posts?.find(p=>kindOf(p)===kind)?.created_at,marks=seen()||{};
- if(newest&&(marks[kind]||'')<newest){write(seenKey(),{...marks,[kind]:newest});paintAnnouncementDots();}
-}
-/** Dots on the Friends nav button and the Announcements tab while something is unread. */
-export function paintAnnouncementDots(){
- const n=unreadAnnouncements();
- document.querySelector('.nav-btn[data-page="crew"]')?.classList.toggle('has-news',n>0);
+ if(newest&&(marks[kind]||'')<newest){write(seenKey(),{...marks,[kind]:newest});emit('gym:announcements-read');}
 }
 const authorName=post=>post.author_id===account.user?.id?(account.profile?.username||roleName(post.author_id)||'You'):(roleName(post.author_id)||'The team');
 const versionChip=post=>post.version?html`<span class="ann-version">v${post.version}</span>`:'';
@@ -53,7 +48,7 @@ export function announcementsPanel(){
  const shownTab=tab;
  queueMicrotask(()=>{if(posts&&tab===shownTab&&document.querySelector('#page-crew.active .announcements-panel'))markSeen(shownTab);});
  return html`<section class="announcements-panel" aria-label="Announcements">
-  <div class="ann-tabs" role="tablist" data-section-tabs="announcements" aria-label="Announcement type">${KINDS.map(([id,label])=>{const n=id===tab?0:unreadAnnouncements(id);return html`<button type="button" role="tab" id="ann-tab-${id}" aria-controls="ann-panel" aria-selected="${id===tab?'true':'false'}" tabindex="${id===tab?'0':'-1'}" data-ann-tab="${id}">${id === 'news' ? icons.announcement : icons.download}<span>${label}</span>${n?html`<span class="ann-dot" aria-hidden="true"></span><span class="sr-only">, ${n} new</span>`:''}</button>`;})}</div>
+  <div class="ann-tabs" role="tablist" data-section-tabs="announcements" aria-label="Announcement type">${KINDS.map(([id,label])=>{const n=id===tab?0:unreadAnnouncements(id);return html`<button type="button" role="tab" id="ann-tab-${id}" aria-controls="ann-panel" aria-selected="${id===tab?'true':'false'}" tabindex="${id===tab?'0':'-1'}" data-ann-tab="${id}">${id === 'news' ? icons.announcement : icons.download}<span>${label}</span>${n?html`<span class="attn-pop ann-mark" aria-hidden="true">!</span><span class="sr-only">, ${n} new</span>`:''}</button>`;})}</div>
   <div id="ann-panel" data-key="ann-${tab}" role="tabpanel" aria-labelledby="ann-tab-${tab}">
   ${announcementBody(tab)}
   </div>

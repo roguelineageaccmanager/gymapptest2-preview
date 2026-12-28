@@ -119,7 +119,8 @@ test('Friends displays Plan’s mark and counts requests separately from invitat
   await expect(friends.locator('.plan-warning')).toHaveCount(0);
   await expect(nav).toHaveAccessibleName('Friends, 1 gym invitation');
   await expect(badge).toBeVisible();
-  await expect(badge).toHaveText('');
+  await expect(badge).toHaveText('!');
+  await expect(badge).toHaveClass(/nav-attn/);
   await dates.click();
   await page.locator('[data-gd-reply="going"]').click();
   await expect(badge).toBeHidden();

@@ -11,7 +11,7 @@ import { openTutorial } from './js/ui/tutorial.js';
 import { setEveningReminder } from './js/ui/diet.js';
 import { go } from './js/core/router.js';
 import { openAnnouncements } from './js/ui/announcements.js';
-import { previewFriendRequest } from './js/ui/crew.js';
+import { previewFriendBadge, previewFriendRequest } from './js/ui/crew.js';
 import { supabase } from './js/cloud/client.js';
 
 const signedIn = () => { try { return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.endsWith('-auth-token')); } catch { return false; } };
@@ -135,7 +135,7 @@ const ACTIONS = {
   friendRequest() {
     if (!previewFriendRequest()) setTimeout(() => toast('Sign in to see the request card in Friends; the badge and toast work signed out too.'), 2500);
   },
-  friendDot() { document.querySelector('.nav-btn[data-page="crew"]')?.classList.add('has-news'); toast('The Friends button now shows an unread dot.'); },
+  friendDot() { previewFriendBadge(); toast('The Friends button now shows an exclamation mark.'); },
   gymDate: () => toast('@alex is going to the gym tomorrow at 18:00', { tone: 'accent', action: { label: 'See', onClick: () => emit('gym:open-dates') } }),
   updatePost: () => toast('Gym Tracker 5.1.0 is out.', { tone: 'accent', ms: 8000, action: { label: 'What’s new', onClick: () => openAnnouncements('update') } }),
   rankUp: () => toast('Rank up · Barbell Bench Press is now Gold 2', { tone: 'accent' }),
@@ -178,7 +178,7 @@ const ACTIONS = {
 const BUTTONS = [
   ['Data', [['demo', 'Load demo account'], ['clear', 'Clear this phone']]],
   ['Workout', [['exerciseTest', 'Exercise test'],['workout', 'Start today’s workout'], ['warmups', 'Warm-up test workout'], ['savedToday', 'Finish today’s workout'], ['planNone', 'Plan: all days “None”']]],
-  ['Friends', [['friendRequest', 'Friend request'], ['friendDot', 'Unread dot on Friends'], ['gymDate', 'Gym date invite']]],
+  ['Friends', [['friendRequest', 'Friend request'], ['friendDot', 'Unread Friends badge'], ['gymDate', 'Gym date invite']]],
   ['Screens', [['update', 'Show update pill'], ['tour', 'Show app tour'], ['evening', 'Evening check-in now']]],
   ['Messages', [['toast', 'New PR'], ['rankUp', 'Rank up'], ['restOver', 'Rest over'], ['updatePost', 'New update posted'], ['undo', 'Toast with Undo'], ['error', 'Error toast'], ['longToast', 'Long toast'], ['burst', 'Three at once']]],
 ];

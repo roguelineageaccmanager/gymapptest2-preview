@@ -22,17 +22,38 @@ export function presenceAvatar(name, size, id, status) {
   return html`<span class="presence-avatar" data-member-avatar="${id}" data-status="${presence}">${profileAvatar(name, size, id)}<span class="presence-dot" data-presence="${presence}" role="img" title="${label}" aria-label="${label}"></span></span>`;
 }
 
+// The full status remains on the avatar and in profile details. Use the same
+// presence clock for the compact timestamp, including after a workout ends.
+function seenAge(status) {
+  return /^Last seen (\d+[smhd]) ago$/.exec(status)?.[1] || '';
+}
+
+export function memberHeading(id, status, name) {
+  const age = seenAge(status);
+  return html`<span class="member-heading"><b>${name}</b>
+    <span class="member-seen" data-seen-for="${id}" title="${age ? status : ''}" aria-hidden="true">${age}</span>
+  </span>`;
+}
+
 export function memberStatus(id, status, next) {
   const date = next?.workout_date;
   const days = isYmd(date) ? Math.round((Date.parse(date) - Date.parse(ymd())) / 86400000) : null;
   const when = days === null ? '' : days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days > 1 ? 'In ' + days + ' days' : relativeDay(parseYmd(date));
-  return html`<small class="member-presence" data-member-status="${id}">${status || 'Offline'}</small>
-    ${next && when ? html`<small class="member-next-workout"><time datetime="${date}">${when}</time>: ${next.workout_name}</small>` : ''}`;
+  return html`<small class="member-presence" data-member-status="${id}" id="member-status-${id}">${status || 'Offline'}</small>
+    ${next && when ? html`<small class="member-next-workout" id="member-next-${id}"><time datetime="${date}">${when}</time>: ${next.workout_name}</small>` : ''}`;
 }
 
 listen('gym:presence', () => {
   const selector = '#page-crew.active, .member-profile-sheet';
   for (const root of document.querySelectorAll(selector)) {
+    for (const seen of root.querySelectorAll('[data-seen-for]')) {
+      const status = activityLabel(activityFor(seen.dataset.seenFor));
+      const age = seenAge(status);
+      if (seen.textContent !== age) {
+        seen.textContent = age;
+        seen.title = age ? status : '';
+      }
+    }
     for (const label of root.querySelectorAll('[data-member-status]')) {
       const status = activityLabel(activityFor(label.dataset.memberStatus)) || 'Offline';
       if (label.textContent !== status) label.textContent = status;

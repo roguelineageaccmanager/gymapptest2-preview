@@ -16,10 +16,10 @@ import { supabase, cloudConfigured } from '../cloud/client.js';
 import { account } from '../cloud/sync.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { loadProfileBanners } from '../cloud/profile-banners.js';
-import { memberStatus, paintProfileBanners, profileAvatar, presenceAvatar } from './profile-banner.js';
+import { memberStatus, memberHeading, paintProfileBanners, profileAvatar, presenceAvatar } from './profile-banner.js';
 import { openMemberProfile, openDemoProfile } from './profile.js';
 import { gymDatesPanel, gymDatesTeaser, initGymDates, refreshGymDates, openInvites } from './gym-dates.js';
-import { announcementsPanel, initAnnouncements, refreshAnnouncements, paintAnnouncementDots, unreadAnnouncements } from './announcements.js';
+import { announcementsPanel, initAnnouncements, refreshAnnouncements, unreadAnnouncements } from './announcements.js';
 import * as social from '../cloud/social.js';
 import { demoCrew, demoSocial, demoViewer } from '../cloud/demo-social.js';
 import { openSheet } from './sheet.js';
@@ -190,22 +190,28 @@ function pendingLabel(count, kind) {
   return count + ' ' + kind + (count === 1 ? '' : 's');
 }
 
-function updateBadge() {
+/** Preview only. The next normal refresh restores the real counts. */
+export function previewFriendBadge() {
+  updateBadge(1);
+}
+
+function updateBadge(news = account.user ? unreadAnnouncements() : 0) {
   const button = document.querySelector('#bottomNav [data-page="crew"]');
   const badge = button?.querySelector('.badge');
   if (!badge) return;
   const incoming = crew.friendships?.incoming.length || 0;
   const invites = openInvites();
+  const pending = incoming + invites + news > 0;
   const labels = ['Friends'];
   if (incoming) labels.push(pendingLabel(incoming, 'new friend request'));
   if (invites) labels.push(pendingLabel(invites, 'gym invitation'));
+  if (news) labels.push(pendingLabel(news, 'unread announcement'));
   button.setAttribute('aria-label', labels.join(', '));
-  button.classList.toggle('needs-attention', incoming > 0);
-  // Keep the existing date-only dot independent from the friend-request mark.
-  for (const name of ['attn-pop', 'attn-pulse', 'nav-attn']) badge.classList.toggle(name, incoming > 0);
+  button.classList.toggle('needs-attention', pending);
+  badge.classList.add('attn-pop', 'attn-pulse', 'nav-attn');
   badge.setAttribute('aria-hidden', 'true');
-  badge.textContent = incoming ? '!' : '';
-  badge.hidden = !incoming && !invites;
+  badge.textContent = pending ? '!' : '';
+  badge.hidden = !pending;
 }
 
 function sectionNotice(id) {
@@ -236,7 +242,7 @@ export function renderCrew() {
   page.classList.remove('chat-view');
   const unread = account.user && unreadAnnouncements();
   // Signed in: add a friend and announcements sit in the header instead of taking a tab.
-  const extra = (view) => view === 'crew' ? html`<button type="button" class="icon-btn crew-bell" id="crew-tab-announcements" data-crew-tab="announcements" aria-pressed="${crew.tab === 'announcements' ? 'true' : 'false'}" aria-label="Announcements${unread ? ', new posts' : ''}">${icons.announcement}${unread ? html`<span class="ann-dot" aria-hidden="true"></span>` : ''}</button>` : '';
+  const extra = (view) => view === 'crew' ? html`<button type="button" class="icon-btn crew-bell" id="crew-tab-announcements" data-crew-tab="announcements" aria-pressed="${crew.tab === 'announcements' ? 'true' : 'false'}" aria-label="Announcements${unread ? ', new posts' : ''}">${icons.announcement}${unread ? html`<span class="attn-pop ann-mark" aria-hidden="true">!</span>` : ''}</button>` : '';
   const title = html`<h1>${navIcons.crew}<span>Friends</span></h1>`;
   const head = (view) => html`<header class="top" data-view="${view}">
     ${view === 'demo' ? html`<div>${title}<p class="today-date" data-demo-friends>Demo · Nothing is sent</p></div>` : title}
@@ -323,10 +329,10 @@ function friendsPanel() {
       const rank = score?.rank_score != null ? rankFromScore(score.rank_score) : null;
       return html`
       <div class="row friend-row friend-card" data-key="friend-${x.id}"${rank ? html` data-rank-color="${rank.color}"` : ''}>
-        <button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile" aria-describedby="friend-activity-${x.id} friend-score-${x.id}">
+        <button type="button" class="friend-profile-link" data-view-profile="${x.userId}" aria-label="View ${x.username} profile" aria-describedby="member-status-${x.userId}${next ? ' member-next-' + x.userId : ''} friend-score-${x.id}">
           ${presenceAvatar(x.username, 'md', x.userId, status)}
-          <span class="row-main"><b>${x.username}${roleBadge(x.userId)}${trainedMark(score)}</b>
-            <span class="friend-activity" id="friend-activity-${x.id}">${memberStatus(x.userId, status, next)}</span>
+          <span class="row-main">${memberHeading(x.userId,status,html`${x.username}${roleBadge(x.userId)}${trainedMark(score)}`)}
+            <span class="friend-activity">${memberStatus(x.userId, status, next)}</span>
           </span>
           <span class="leaderboard-strength friend-strength" title="${rank ? rankText(score.rank_score) : 'Unranked'}">${rankBadge(rank)}
             <span class="leaderboard-score" id="friend-score-${x.id}">${rank ? html`<b class="rank-label">${rank.name}</b><small>${rank.lp} LP</small>` : html`<small>Unranked</small>`}</span>
@@ -387,9 +393,9 @@ export function leaderboardRow(r, rank, score, board, activity, next) {
   const strengthRank = strengthScore == null ? null : rankFromScore(strengthScore);
   const strengthLabel = strengthRank ? rankText(strengthScore) : 'Unranked';
   return html`
-    <button type="button" class="row leaderboard-row" data-position="${rank}" data-self="${String(r.user_id === me())}" data-key="rank-${r.user_id}" data-view-profile="${r.user_id}" data-name="${r.username}" data-rank-color="${strengthRank?.color || 'var(--line)'}" aria-label="View ${r.username} profile · ${score == null ? 'Unranked' : scoreText(score, board)}">
+    <button type="button" class="row leaderboard-row" data-position="${rank}" data-self="${String(r.user_id === me())}" data-key="rank-${r.user_id}" data-view-profile="${r.user_id}" data-name="${r.username}" data-rank-color="${strengthRank?.color || 'var(--line)'}" aria-label="View ${r.username} profile · ${score == null ? 'Unranked' : scoreText(score, board)}" aria-describedby="member-status-${r.user_id}${next ? ' member-next-' + r.user_id : ''}">
       <span class="rank" aria-label="${rank ? 'Rank ' + rank : 'Unranked'}" title="${rank ? 'Rank ' + rank : 'Unranked'}">${rank || '–'}</span>${presenceAvatar(r.username, 'md', r.user_id, status)}
-      <span class="leaderboard-identity"><span class="row-main"><b>${r.username}${roleBadge(r.user_id)}${trainedMark(r)}</b>
+      <span class="leaderboard-identity"><span class="row-main">${memberHeading(r.user_id,status,html`${r.username}${roleBadge(r.user_id)}${trainedMark(r)}`)}
         ${memberStatus(r.user_id, status, next)}</span></span>
       <span class="leaderboard-strength" title="${strengthLabel}">${board === 'rank' ? rankBadge(strengthRank) : ''}<span class="leaderboard-score">${board === 'rank' && strengthRank ? html`<b class="rank-label">${strengthRank.name}</b><small>${strengthRank.lp} LP</small>` : html`<b>${score == null ? '—' : scoreText(score, board)}</b>`}</span></span>
     </button>`;
@@ -670,7 +676,11 @@ listen('gym:pictures', () => { if (currentPage() === 'crew') renderCrew(); });
 
 listen('gym:banners', () => { if (currentPage() === 'crew') renderCrew(); });
 
-listen('gym:announcements',()=>{if(currentPage()==='crew'&&crew.tab==='announcements')renderCrew();paintAnnouncementDots();});
+listen('gym:announcements',()=>{
+  updateBadge();
+  if(currentPage()==='crew') renderCrew();
+});
+listen('gym:announcements-read', () => updateBadge());
 listen('gym:roles',()=>{if(currentPage()==='crew')renderCrew();});
 listen('gym:dates', () => {
   updateBadge();

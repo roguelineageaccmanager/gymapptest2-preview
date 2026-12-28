@@ -26,8 +26,11 @@ const training = new Map([
   [alex.userId,[['Barbell Bench Press',3,3],['Machine Low Row',2,3],['Cable Curl',0,2],['Plank',0,2]]],
   ['demo-mia',[['Leg Press',3,3],['Dumbbell Romanian Deadlift',2,3],['Seated Leg Curl',0,3],['Standing Calf Raise',0,3]]],
 ]);
+const demoLastSeen = new Date(Date.now() - 12 * 60 * 1000).toISOString();
 export function demoActivity(userId) {
-  if (!demoViewer() || !training.has(userId)) return;
+  if (!demoViewer()) return;
+  if (userId === 'demo-jay') return {user_id:userId, seen_at:demoLastSeen};
+  if (!training.has(userId)) return;
   return {user_id:userId, workout:people.find(p=>p.userId===userId).workout, seen_at:new Date().toISOString()};
 }
 export function demoTraining(userId) {

@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Preview Friends activity and Training reminder · 5.5.2 build cdaefd4e1f496bb0
+
+- Built on Preview f0f8bdc4. Friends uses one pulsing ! for pending requests, gym invitations and unread announcements. Screen readers get separate totals. The announcement bell and unread tab use the same symbol. Avatar dots still indicate presence.
+- Friends and the strength leaderboard fade the rank color behind the score. When a shared timestamp is available, a small last-seen label sits next to the handle and shortens on narrow rows. The next workout stays on its own line. The demo gives Jay a sample timestamp. Presence permissions and backend behavior are unchanged.
+- Plan shows a small arrow above Training until plates are saved for the selected gym. Saving an empty list for exact entry clears it too. Weights keeps its ! and the arrow respects reduced motion.
+- All ten focused Chrome tests passed, covering 320, 390 and 430 px layouts, long handles, live presence, unread state, invitations, reduced motion and both plate save modes. Lint and the service-worker hash check passed.
+
 ## Preview Friends and simplified Training · 5.5.2 build 7b3e183e8063455b
 
 - Built on Preview 5538ec22. Plan → Training → Weights now shows only the gym, kg/lb display shortcut and plate selection. The pulsing ! on Weights means plate setup has never been saved. A valid selection or explicitly saving an empty list for exact entry clears it. My workouts uses the same pulse for incomplete setups. Both badges keep their accessible text and follow the motion preference.

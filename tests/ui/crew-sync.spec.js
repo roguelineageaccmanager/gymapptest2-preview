@@ -52,6 +52,7 @@ async function signIn({page, baseURL}, overrides = {}) {
     if (path.endsWith('/rpc/touch_workout_progress')) { cloud.shared.push(request.postDataJSON()); return send(true); }
     if (path.endsWith('/rpc/touch_activity')) { cloud.presenceWrites.push(request.postDataJSON()); return send(null); }
     if (path.endsWith('/rpc/friend_activity')) return send(cloud.activity);
+    if (path.endsWith('/announcements')) return send(cloud.announcements || []);
     if (path.endsWith('/rpc/friend_workout_progress')) {
       cloud.progressReads.push(request.postDataJSON());
       return send(cloud.progress);
@@ -78,6 +79,40 @@ async function signIn({page, baseURL}, overrides = {}) {
 
 const openCrew = page => page.locator('.nav-btn[data-page=crew]').click();
 const friendRow = page => page.locator('.leaderboard-row[data-view-profile="'+robin+'"]');
+
+test('last seen updates next to the handle and clears for online or missing activity', async ({page,baseURL}) => {
+  const cloud = await signIn({page,baseURL},{activity:[{user_id:robin,seen_at:new Date(Date.now()-3*3600000).toISOString()}]});
+  await openCrew(page);
+  const row = friendRow(page);
+  const stamp = row.locator('.member-heading .member-seen');
+  await expect(stamp).toHaveText('3h');
+  await expect(row).toHaveAccessibleDescription('Last seen 3h ago');
+  const refresh = () => page.evaluate(async ()=>(await import('/js/cloud/activity.js')).refreshPresence());
+  cloud.activity = [{user_id:robin,seen_at:new Date().toISOString(),heartbeat_seconds:60}];
+  await refresh();
+  await expect(stamp).toBeHidden();
+  await expect(row.locator('.member-presence')).toHaveText('Online');
+  cloud.activity = [];
+  await refresh();
+  await expect(stamp).toBeHidden();
+  await expect(row.locator('.member-presence')).toHaveText('Offline');
+});
+
+test('unread announcements share the Friends mark until the last unread tab is opened',async ({page,baseURL})=>{
+  const post = {author_id:sam,title:'Latest',body:'Preview',created_at:new Date().toISOString()};
+  await signIn({page,baseURL},{announcements:[{...post,id:'1',kind:'update'}]});
+  const nav = page.locator('#bottomNav [data-page=crew]');
+  await expect(nav).toHaveAccessibleName('Friends, 1 unread announcement');
+  await expect(nav.locator('.badge')).toHaveText('!');
+  await openCrew(page);
+  await expect(page.locator('#crew-tab-announcements .ann-mark')).toHaveText('!');
+  await page.locator('#crew-tab-announcements').click();
+  await expect(page.locator('#ann-tab-update .ann-mark')).toHaveText('!');
+  await expect(nav.locator('.badge')).toBeVisible();
+  await page.locator('#ann-tab-update').click();
+  await expect(nav.locator('.badge')).toBeHidden();
+  await expect(nav).toHaveAccessibleName('Friends');
+});
 
 test('slow friend discovery on first open only ranks accepted members sharing scores', async ({page,baseURL})=>{
   const delayFriends = gate();

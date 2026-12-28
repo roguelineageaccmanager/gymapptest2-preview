@@ -10,7 +10,7 @@ import { openSession, openExerciseTest } from './js/ui/session.js';
 import { openTutorial, openWhatsNew, PLAN_UPDATE_VERSION } from './js/ui/tutorial.js';
 import { chooseFoodMethod, editFood, setEveningReminder } from './js/ui/diet.js';
 import { go } from './js/core/router.js';
-import { previewFriendRequest, trainingNowCard } from './js/ui/crew.js';
+import { previewFriendBadge, previewFriendRequest, trainingNowCard } from './js/ui/crew.js';
 import { supabase } from './js/cloud/client.js';
 import { account } from './js/cloud/sync.js';
 import { friendCalendar } from './js/ui/calendar.js';
@@ -380,7 +380,7 @@ const ACTIONS = {
   friendRequest() {
     if (!previewFriendRequest()) setTimeout(() => toast('Sign in to see the request card in Friends; the badge and toast work signed out too.'), 2500);
   },
-  friendDot() { document.querySelector('.nav-btn[data-page="crew"]')?.classList.add('has-news'); toast('The Friends button now shows an unread dot.'); },
+  friendDot() { previewFriendBadge(); toast('The Friends button now shows an exclamation mark.'); },
   gymDate: () => toast('@alex is going to the gym tomorrow at 18:00', { tone: 'accent', action: { label: 'See', onClick: () => emit('gym:open-dates') } }),
   updatePost: () => openSheet({title:'Gym Tracker v'+PLAN_UPDATE_VERSION,subtitle:'Announcement preview',settleHistory:true,
     body:html`<ul class="dev-release-notes">${PLAN_UPDATE_NOTES.map(note=>html`<li>${note}</li>`)}</ul>`,
@@ -429,7 +429,7 @@ const BUTTONS = [
   ['Playground', [['demoAccounts','Demo account'],['socialTesting','Friends and Socials'],['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
   ['Screens', [['updateTour','Update tour'],['updatePost','Update announcement'],['progress','Progress pictures'],['calendar','My calendar'],['profileCalendar','Profile calendar sample'],['exerciseLibrary','Exercise library'],['meal','Add meal'],['rankCalculator','Rank calculator'],['blackStars','Pure black stars'],['reload','Check preview update']]],
   ['Scenarios', [['exerciseTest','Exercise test'],['layoutWorkout','Workout layout'],['workout','Today’s workout'],['warmups','Warm-up test'],['savedToday','Finish workout'],['crowd','12 friends training'],['evening','Evening check-in'],['planNone','Empty week']]],
-  ['Alerts', [['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendAccepted','Friend accepted'],['friendDot','Unread friends dot'],['gymDate','Gym date invite'],['gymReminder','Gym date reminder'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
+  ['Alerts', [['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendAccepted','Friend accepted'],['friendDot','Unread Friends badge'],['gymDate','Gym date invite'],['gymReminder','Gym date reminder'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
   ['Setup', [['effects','Full effects'],['tour','App tour'],['demo','Load guest sample data'],['clear','Clear this phone']]],
 ];
 
