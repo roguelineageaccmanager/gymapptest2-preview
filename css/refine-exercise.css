@@ -14,12 +14,23 @@
 }
 #page-plan .plan-exercise-detail .plan-exercise-top {
   display: grid;
-  grid-template-columns: 44px clamp(48px, 15vw, 64px) minmax(0, 1fr) 44px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
   gap: 7px;
   margin: 0;
   padding-inline: 0;
 }
+#page-plan .plan-exercise-top:has(.exercise-guide-button) {
+  grid-template-columns: 44px 48px minmax(0, 1fr) 44px;
+}
+#page-plan .plan-target-summary {
+  display: grid;
+  grid-template-columns: clamp(58px, 20vw, 92px) minmax(0, 1fr);
+  gap: clamp(10px, 3.5vw, 16px);
+  align-items: center;
+  margin: -4px 4px 6px;
+}
+#page-plan .plan-target-summary .exercise-targets { margin: 0; }
 #page-plan .plan-exercise-top .grow small {
   display: block;
   margin-bottom: 3px;
@@ -27,13 +38,13 @@
   font-size: .76rem;
   font-weight: 600;
 }
-#page-plan .plan-exercise-top .exercise-guide-button {
+#page-plan :is(.plan-exercise-top,.plan-target-summary) .exercise-guide-button {
   width: 100%;
   height: auto;
   aspect-ratio: 1;
   border-radius: var(--r-md);
 }
-#page-plan .plan-exercise-top .exercise-guide-button:has(canvas,img:not([hidden])) > .icon {
+#page-plan :is(.plan-exercise-top,.plan-target-summary) .exercise-guide-button:has(canvas,img:not([hidden])) > .icon {
   position: absolute;
   visibility: visible;
   z-index: 1;
@@ -193,8 +204,6 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
 #page-plan .equipment-line { display: flex; align-items: center; gap: 8px; }
 #page-plan .target-equipment:not(:has(.field,.toggle)) { padding-block: 4px; }
 #page-plan .target-equipment .exercise-setup > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-#page-plan .target-equipment .setup-focus { margin: 10px 0 0; }
-#page-plan .target-equipment .focus-map { width: 70px; }
 #page-plan .plan-exercise-detail .target-options {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

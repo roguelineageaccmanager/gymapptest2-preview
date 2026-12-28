@@ -126,10 +126,9 @@ for (const defaults of [true,false]) test('Weights reminder clears only on a val
   await page.emulateMedia({reducedMotion:defaults?'reduce':'no-preference'});
   await demo(page,baseURL,defaults?320:430);
   const tab=pane(page,'training');
-  const arrow=tab.locator('.training-arrow');
+  const reminder=tab.locator('.plan-warning');
   const training=async()=>{
     await nav(page,'plan').click();
-    await expect(tab).toHaveAccessibleName('Training');
     await tab.click();
     await expect(page.locator('[data-plan-pane]')).toHaveCount(3);
   };
@@ -138,13 +137,13 @@ for (const defaults of [true,false]) test('Weights reminder clears only on a val
   const hint=plates.locator('.seg-hint');
   const workouts=pane(page,'workouts');
   const incomplete=workouts.locator('.plan-warning');
-  await expect(arrow).toBeVisible();
-  await expect(arrow).toHaveAttribute('aria-hidden','true');
-  await expect(arrow).toHaveCSS('pointer-events','none');
-  await expect(arrow).toHaveCSS('animation-name',defaults?'none':'training-nudge');
-  expect(await arrow.evaluate(el=>el.offsetTop)).toBe(await incomplete.evaluate(el=>el.offsetTop));
+  await expect(tab).toHaveAccessibleName(/Training.*Set up plates/);
+  await expect(tab.locator('svg')).toHaveCount(1);
+  await expect(reminder).toBeVisible();
+  await expect(reminder).toHaveCSS('pointer-events','none');
+  expect(await reminder.evaluate(el=>el.offsetTop)).toBe(await incomplete.evaluate(el=>el.offsetTop));
   await expect(workouts).toHaveAccessibleName(/My workouts.*\d+ incomplete setup/);
-  for(const badge of [incomplete,hint]){
+  for(const badge of [incomplete,reminder,hint]){
     await expect(badge).toHaveText('!');
     await expect(badge).toHaveAttribute('aria-hidden','true');
     await expect(badge).toHaveCSS('animation-name',defaults?'none':/attn-pulse/);
@@ -189,18 +188,20 @@ for (const defaults of [true,false]) test('Weights reminder clears only on a val
   await expect(summary).toHaveText('Check sizes');
   await save.click();
   await expect(hint).toBeVisible();
-  await expect(arrow).toBeVisible();
+  await expect(reminder).toBeVisible();
   await custom.fill(defaults?'':'3.75');
   if(!defaults) await form.locator('[name=plate][value="10"]').check();
   await save.click();
   await expect(hint).toHaveCount(0);
-  await expect(arrow).toHaveCount(0);
+  await expect(reminder).toHaveCount(0);
+  await expect(tab).toHaveAccessibleName('Training');
   await expect(incomplete).toBeVisible();
   await expect(plates).toHaveAccessibleName('Weights');
   await page.reload();
   await training();
   await expect(plates).toHaveAccessibleName('Weights');
-  await expect(arrow).toHaveCount(0);
+  await expect(reminder).toHaveCount(0);
+  await expect(tab).toHaveAccessibleName('Training');
   await expect(hint).toHaveCount(0);
   await plates.click();
   await expect(custom).toHaveValue(defaults?'':'3.75');

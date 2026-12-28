@@ -224,7 +224,9 @@ test('body maps have accessible view names without visible captions', async ({pa
   await page.locator('.nav-btn[data-page=stats]').click();
   const map = page.locator('#page-stats .bodygraph-panel');
   await expect(map).toBeVisible();
-  await expect(map).toHaveCSS('outline-style','solid');
+  await expect(map).toHaveCSS('outline-style','none');
+  await expect(map).toHaveCSS('border-style','none');
+  await expect(map.locator('.bodygraph-legend')).toBeVisible();
   await expect(map.locator('figcaption')).toHaveCount(0);
   await expect(map.getByRole('group',{name:'Front muscle ranks'})).toBeVisible();
   await expect(map.getByRole('group',{name:'Back muscle ranks'})).toBeVisible();
@@ -837,7 +839,7 @@ for (const reducedMotion of ['no-preference','reduce']) test('exercise panels ke
   await expect(workout).toBeVisible();
 });
 
-test('compact workout actions start a routine, compare working sets and jump to a lift', async ({page}) => {
+test('compact workout actions prefill sets without a previous column and jump to a lift', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
   await selectWhiteGlass(page);
   await page.getByRole('button',{name:'Try a demo account'}).click();
@@ -859,8 +861,11 @@ test('compact workout actions start a routine, compare working sets and jump to 
   const bench = page.locator('.ex-card').first();
   await bench.locator('[data-skip-warmup]').click();
   await expect(page.locator('#bottomNav')).toBeHidden();
-  const previous = bench.locator('td.set-previous');
-  await expect(previous).toHaveText(['60 × 8','60 × 9','60 × 8']);
+  const rows = bench.locator('.work-sets tbody tr');
+  await expect(page.locator('#session .set-previous')).toHaveCount(0);
+  await expect(bench.locator('.work-sets thead th')).toHaveCount(4);
+  expect(await rows.evaluateAll(sets=>sets.map(row=>[row.querySelector('.w').value,row.querySelector('.r').value])))
+    .toEqual([['60','8'],['60','9'],['60','8']]);
   await bench.locator('.exercise-title-link').click();
   await expect(bench.locator('.work-sets')).toBeHidden();
   await bench.locator('.exercise-title-link').click();
@@ -870,9 +875,11 @@ test('compact workout actions start a routine, compare working sets and jump to 
   await bench.locator('[data-exercise-options]').click();
   await page.locator('[data-option=remove-set]').click();
   await page.getByRole('option',{name:/Set 1/}).click();
-  await expect(previous).toHaveText(['60 × 8','60 × 9']);
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first().locator('.r')).toHaveValue('9');
   await bench.locator('[data-add]').click();
-  await expect(previous).toHaveText(['60 × 8','60 × 9','60 × 8']);
+  await expect(rows).toHaveCount(3);
+  await expect(rows.last().locator('td')).toHaveCount(4);
   await page.locator('#sessionOptions').click();
   await page.locator('[data-option=jump]').click();
   await page.getByRole('option',{name:/Barbell Row/}).click();

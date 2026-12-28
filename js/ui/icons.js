@@ -4,6 +4,12 @@ import { raw } from '../core/dom.js';
 const svg = (d) => raw(`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
 
 export const icons = {
+  coffee: svg('<path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h1.5a3 3 0 0 1 0 6H17M6 3v2m4-2v2m4-2v2"/>'),
+  bowl: svg('<path d="M2 12h20a10.5 10.5 0 0 1-6.5 8h-7A10.5 10.5 0 0 1 2 12ZM4 12a5 5 0 0 1 7-5 5.5 5.5 0 0 1 9 5M10 10l3-1M15 7l4-5"/>'),
+  cloche: svg('<path d="M2 17h20M4 20h16M3.5 17a8.5 8.5 0 0 1 17 0M12 8.5V5m-2 0h4"/>'),
+  apple: svg('<path d="M12 8c-5.5-3-10 .7-8.3 7 1.2 4.5 3.5 7.6 6.4 6.3a4.6 4.6 0 0 1 3.8 0c2.9 1.3 5.2-1.8 6.4-6.3C22 8.7 17.5 5 12 8ZM12 8c0-3.5-1.5-5-3-6m4 3q.7-3 4-3-1 3-4 3Z"/>'),
+  water: svg('<path d="M12 2C10 6 5 10 5 14.5a7 7 0 0 0 14 0C19 10 14 6 12 2Z"/><path d="M8.5 14.5a3.5 3.5 0 0 0 3 3.5"/>'),
+  undo: svg('<path d="M8 4 3 9l5 5M3 9h11a5.5 5.5 0 0 1 0 11h-3"/>'),
   envelope: svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'),
   padlock: svg('<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/>'),
   reveal: svg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'),

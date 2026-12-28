@@ -20,8 +20,6 @@ const locale = () => tr('en-GB', 'de-AT');
 const mlText = ml => ml.toLocaleString(locale());
 const waterName = () => tr('Water', 'Wasser');
 const dayLabel = (date, format) => parseYmd(date).toLocaleDateString(locale(), format);
-const drop = html`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12Z"/><path d="M8.5 14.5a3.5 3.5 0 0 0 3 3.2"/></svg>`;
 
 let period = 'week', anchor = null;
 export function resetGoalRange() { anchor = null; }
@@ -41,10 +39,10 @@ const targetOn = (drinks, date) => date === ymd() ? waterGoal() :
 function waterRow(date, drinks, reached) {
   const total = drinks.reduce((sum,entry)=>sum+entry.ml,0), target = targetOn(drinks,date);
   const last = drinks.at(-1);
-  return html`<div class="goal-water" data-key="drinks" data-reached="${String(reached)}">
+  return html`<div class="goal-water meals-water" data-key="drinks" data-reached="${String(reached)}">
     <div class="goal-line">
-      <span class="goal-drop" aria-hidden="true">${reached ? icons.check : drop}</span>
-      <h3>${waterName()}</h3>
+      <span class="goal-drop" aria-hidden="true">${reached ? icons.check : icons.water}</span>
+      <h3 id="water-title" tabindex="-1">${waterName()}</h3>
       <span class="water-total" aria-live="polite"><b>${mlText(total)}</b> / ${mlText(target)} ml${reached ? html`<span class="sr-only">${tr(' · Goal reached',' · Ziel erreicht')}</span>` : ''}</span>
       ${date === ymd() ? html`<button class="icon-btn goal-edit" type="button" data-water-target aria-label="${tr('Edit water goal','Trinkziel ändern')}">${icons.edit}</button>` : ''}
     </div>

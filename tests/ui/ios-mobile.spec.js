@@ -24,6 +24,13 @@ async function openDemo(page, width, height, top, bottom, side) {
     style.setProperty('--safe-b', bottom + 'px');
     style.setProperty('--ios-side-inset', side + 'px');
   }, {top, bottom, side});
+  // A synthetic inset can land during the launcher's last paint. Confirm
+  // both ends of the viewport have picked it up before measuring the page.
+  await expect.poll(async () => {
+    const pageBox = await page.locator('#page-today').boundingBox();
+    const dock = await page.locator('#bottomNav').boundingBox();
+    return !!pageBox && !!dock && pageBox.y >= top && dock.y + dock.height <= height - bottom;
+  }).toBe(true);
   const content = await page.locator('#page-today').boundingBox();
   const nav = await page.locator('#bottomNav').boundingBox();
   expect(content.y).toBeGreaterThanOrEqual(top);

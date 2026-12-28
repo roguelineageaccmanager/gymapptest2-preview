@@ -14,6 +14,8 @@ Use **Stack and bar loading** for an individual exercise. A single override can 
 
 The picker starts with no selection on first use. A known inventory can be browsed immediately. Exact entry accepts a value outside the inventory without changing the saved equipment. Unknown equipment stays on exact entry. Warm-ups need a comparable working load and a lighter achievable choice. The optional Warm-up action lets the lifter enter a round manually.
 
+Programmed automatic warm-ups on a regular straight bar can prefill editable totals before the gym is fully set up. A missing bar uses 20 kg or 45 lb. An unset plate list uses common sizes for rounding. A saved plate list, counts and bar weight take precedence. An explicitly empty plate list keeps exact entry. These suggestions never populate the gym inventory, show an unconfirmed plate breakdown or apply to specialty bars. The weight picker still requires confirmed equipment for its list.
+
 ## Reading one number
 
 | Setup | Entry |

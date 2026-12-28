@@ -11,6 +11,22 @@ const precision = 0.00000051;
 const same = (a,b) => Math.abs(a-b) <= precision;
 const display = (kg,unit) => +fromKg(kg,unit).toFixed(5);
 
+// Only explicitly programmed, automatic straight-bar rounds can use estimates.
+// The equipment picker, gym inventory and specialty bars stay exact-only.
+function planningSpec(rule,settings,context) {
+  const spec = equipmentSpec(rule,settings);
+  if (!context.programmed || settings.autoWarmup === false || !rule.canWarmup ||
+      rule.kind !== 'barbell' || rule.specialBar || rule.issue || rule.horns !== 2 ||
+      spec.type !== 'bar' || spec.plates?.length === 0 || (spec.bar != null && spec.plates)) return spec;
+  const gym = settings.loadEquipment?.[settings.locationId || 'other'];
+  const unit = spec.plates ? spec.unit : gym?.unit || (spec.bar != null ? spec.barUnit : settings.weightUnit) || 'kg';
+  const barUnit = spec.bar != null ? spec.barUnit : gym?.unit || unit;
+  const bar = spec.bar ?? (barUnit === 'lb' ? 45 : 20);
+  // These are loading increments for an estimated total, never plate instructions.
+  return {...spec,unit,barUnit,bar,estimated:true,unknownPlates:!spec.plates,
+    plates:spec.plates ?? (unit === 'lb' ? [2.5,5,10,25,35,45] : [2.5,5,10,15,20,25])};
+}
+
 // logs.cleanSet stores a 12-character decimal. Convert only on a user action,
 // never while displaying an existing entry or toggling the display unit.
 export function entryKilograms(value, unit='kg') {
@@ -50,9 +66,10 @@ export function loadHistoryRows(exercise, settings, context, rule = exerciseLoad
       (s.locationId == null || s.locationId === (settings.locationId || '')) &&
       (context.excludeSessionId == null || s.id !== context.excludeSessionId))]));
   const rows = comparableRows(history,base);
-  // The Previous column shows the recorded load even if the gym changed its rack.
+  // Display-only history preserves the original load even after a rack change.
   if (!rows.length || context.displayOnly) return rows;
-  const spec = equipmentSpec(rule,settings);
+  const spec = planningSpec(rule,settings,context);
+  if (spec.unknownPlates) return rows;
   const configured = spec.rack || spec.stack || spec.plates || spec.increment || spec.bar != null;
   const top = rows.reduce((max,row)=>positive(row.w) ? Math.max(max,Number(row.w)) : max,0);
   const values = rule.canEnterWeight && configured ? equipmentValues(spec,top+precision) : [];
@@ -116,7 +133,9 @@ export function programmedWarmups({values,workingKg,rule}, slots) {
   if (!positive(workingKg)) return rounds;
   const lighter = warmupOptions(values,workingKg);
   const steps = lighter.filter(v=>v.warmupStep);
-  const candidates = steps.length ? steps : lighter;
+  // A bare bar is also a valid first stage when only one lighter pair fits.
+  const candidates = steps.length ? lighter.filter(v=>v.warmupStep ||
+    (steps.length < slots.length && v.detail==='bar only')) : lighter;
   const final = warmupFraction(rule);
   let start = 0, lower = 0;
   for (let end=0;end<=slots.length;end++) {
@@ -168,7 +187,7 @@ export function weightPickerOptions(exercise, settings={}, context={}) {
   if (!rule.canEnterWeight) return {...empty,reason:'no-weight'};
   if (!rule.complete || rule.legacyTotalLoad) return {...empty,reason:context.historical ? 'historical' : 'select-setup'};
   const {workingKg,source} = reference(exercise,rule,settings,context);
-  const spec = equipmentSpec(rule,settings);
+  const spec = planningSpec(rule,settings,context);
   if (spec.addons?.length) label = unit+' including add-on'+(rule.unilateral ? ' / side' : '');
   const limit = ceiling(spec,context,workingKg,unit);
   const stock = equipmentValues(spec,limit,workingKg);
@@ -179,6 +198,7 @@ export function weightPickerOptions(exercise, settings={}, context={}) {
     : [];
   const selectedIndex = currentKg == null ? -1 : values.findIndex(v=>same(v.kg,currentKg));
   return {...empty,label,values,warmups,selectedIndex,stockUnit:spec.unit,ceilingKg:limit,
+    ...(spec.estimated ? {estimated:true} : {}),
     workingKg:workingKg ?? null,source:source ?? null,
     reason:values.length ? null : 'exact-only'};
 }

@@ -32,6 +32,27 @@ async function expectWarmups(page,weights) {
   for (const [i,w] of weights.entries()) await expect(inputs.nth(i)).toHaveValue(String(w));
 }
 
+test('Logging sampler prefills both bench warm-ups and dims every working cell until Skip',async({page})=>{
+  await page.setViewportSize({width:390,height:790});
+  await page.locator('#startToday').click();
+  const bench = page.locator('#session .ex-card').first();
+  await bench.locator('.exercise-title-link').click();
+  const warm=bench.locator('.warmup-sets');
+  await expect(warm).toBeVisible();
+  await expect(warm.locator('[data-pick-weight] [data-weight-value]')).toHaveText(['30','40']);
+  await expect(warm.locator('.wu-load:visible')).toHaveCount(0);
+  await expect(bench.locator('.set-previous')).toHaveCount(0);
+  const work=bench.locator('.work-sets');
+  const load=work.locator('[data-pick-weight]').first();
+  await expect(load).toBeEnabled();
+  await expect(load.locator('[data-weight-value]')).toHaveText('60');
+  await expect(work.locator('.d').first()).toBeDisabled();
+  const opacity=async()=>work.locator('tbody td').evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).opacity))]);
+  expect(await opacity()).toEqual(['0.64']);
+  await bench.locator('[data-skip-warmup]').click();
+  await expect.poll(opacity).toEqual(['1']);
+});
+
 test('two leg press warm-ups build to the first working weight and keep recorded rounds on resume',async ({page})=>{
   await start(page,legPress,[160],mixed);
   const first = page.locator('.work-sets .w').first();

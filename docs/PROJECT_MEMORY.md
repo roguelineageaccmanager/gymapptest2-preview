@@ -1,11 +1,38 @@
 # Gym app project memory
 
+## Preview workout prefills and Daily Goals integration · 5.5.2 build 8d26490de973ae72
+
+- Integrated bdbbce11 with Preview b5ad367a. Meals keeps the latest diary layout, quick log and date navigation. Daily Goals combines water and personal goals, and the Today water shortcut opens the selected day’s water controls. The pulsing Training badge and the newer exercise, ranking and navigation changes remain.
+- Removed the duplicate Previous column from working sets. All cells dim while warm-ups are pending. The first working load remains editable so it can update the automatic rounds. Completing or skipping the warm-up restores full brightness.
+- With automatic warm-ups enabled, programmed standard-barbell rounds can use a provisional 20 kg or 45 lb bar and common plate increments for missing settings. The 60 kg sampler prefills 30 and 40 kg. The screen omits provisional loading instructions. Confirmed bar weights, plate sizes, counts, manual edits and exact-entry opt-outs take priority. Specialty bars still require explicit equipment.
+
 ## Preview Meals and Daily Goals · 5.5.2 build 95dfb0ed4fa75824
 
 - Built on Preview 85683f2e. Daily Goals takes the place of Checklist in Meals. Water logging, custom amounts, target editing and Undo sit above the personal goals. Today’s water shortcut and evening check-in open the same view. Nutrition targets remain available from Overview.
 - Goals can be added, renamed, checked by local date and deleted with confirmation and Undo. The private diary still uses the checklist and water buckets, including existing JSON backups. Renames retain check history. Old goals start at the earliest known check or the first day the goals view is opened when there are no checks. New ones start on the selected day. Cloud merge keeps the earliest known start and independent check edits.
 - Progress covers Monday to Sunday, calendar months or calendar years. Arrows below the period selector browse earlier periods. Percentages use completed and missed days since tracking began. An unchecked today stays open until local midnight. Water starts at the first recorded drink and completes automatically. Drinks retain their target, with legacy entries using the existing goal until a target change records it.
 - Validation passed for 202 unit tests, 13 focused Chrome tests, lint and the service-worker hash check. Inspected 320, 390 and 430 px layouts including clear backgrounds. A local Chrome offline reload retained a checked goal and the drink log and accepted a new water entry.
+
+## Preview Training setup badge · 5.5.2 build 4fb97a176aced491
+
+- On Plan, Training uses the same pulsing ! as My workouts in place of the arrow. Training and Weights share the same plate reminder and accessible “Set up plates” text. Both clear when the selected gym has a valid plate selection or an explicitly saved empty list for exact entry.
+- Verified at 320, 390 and 430 CSS px in Chrome, including White Clear Glass, selected contrast, Reduce Motion, invalid entries, saving and reloading. The three focused Chrome checks, targeted lint and service-worker hash verification passed.
+
+## Preview exercise targets, rank visuals and tab slides · 5.5.2 build 7cb8a2f25b459aa4
+
+- Based on Preview b33a1e9e, including Meals, Training setup controls, Friends activity and rank fades. Use the main text color for small LP values over tinted scores. The exercise guide now filters by muscle and equipment and can show results beyond the first 24. Plan, exercise guides and strength details show primary and secondary targets and front/back highlights. For example, Bench Press lists Chest, then Shoulders and Triceps. Compact workout rows show a muscle when space permits. Recorded setups take precedence over defaults. Do not invent a grip for earlier workouts.
+- Stats uses an unboxed body map, a legend for the displayed tiers, progress to the next division, a rank ladder that highlights the current division, and exercise images in the muscle list. Label estimated targets separately from logged sets. Reapply the visible rank effect after a redraw. Respect reduced motion and leave ranking, loads and warm-up calculations unchanged.
+- Main tabs slide for 260 ms with gentler acceleration. A height-only viewport resize can no longer cancel travel. The iOS layout test waits for simulated insets to reach both page and navigation before measuring.
+- Validation passed with lint, 191 unit tests, worker hash verification and offline reload. The full 206-test Chrome suite passed before the Meals merge. Seven focused Chrome retests checked score contrast and target labels. After integrating Meals, 25 focused Chrome checks passed on the combined build. Seven Windows WebKit checks passed across 320, 390 and 430 px and landscape, including a separate rerun after the 430 px launcher timed out. These checks used browser emulation without a physical phone or native APK.
+
+## Preview Meals · 5.5.2 build 9912329830393b0b
+
+- Merged Meals from `9d525ff2` with Preview main `85683f2e`. Preserves the Friends activity labels, rank fades, alerts and Training reminder.
+- Quick log sits beside the date. The new month picker marks food, water and checklist activity. Day arrows and Today preserve local calendar dates. Returning to Today follows the midnight rollover. The energy ring, three macro totals and water controls precede a grouped food diary. Totals only hides food rows while keeping meal actions available. Logged meals have a backgroundless options button for recipes and repeating an earlier meal. Empty meals keep a direct repeat shortcut when history exists.
+- The Add food sheet keeps long food names and quick-add controls within the screen. Gemini remains the primary action when available. Quick log accepts optional macros on one row. Water now sits with the main targets in Daily goals. The seven-day preview expands there and opens by default from Carb cycling.
+- Missing nutrients use a dash for unknown and ≥ for partial totals. Incomplete energy data suppresses exact remaining calories and pace feedback. Future dates have no pace feedback. Today → Water focuses the water panel. Failed water saves retain the input, and failed checklist saves revert the check. Existing diary, recipe, goal history, workout and preference formats are unchanged.
+- The Meals branch passed 191 unit tests and 18 focused Chrome UI checks. Mobile layouts checked in Chrome and WebKit at 320, 390 and 430 CSS px, including German on the small screen. These checks used local browser emulation and demo data.
+- After merging with the Friends and Training changes, lint, 14 focused Chrome checks, worker verification and offline reopening passed. Keep the outer Quick log dialog fixed while the body scrolls. Expanding macros and saving with a short viewport were verified at all three widths.
 
 ## Preview Friends activity and Training reminder · 5.5.2 build cdaefd4e1f496bb0
 

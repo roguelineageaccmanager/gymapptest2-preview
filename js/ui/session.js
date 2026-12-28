@@ -27,6 +27,7 @@ import { trainingIncrease } from '../domain/settings.js';
 import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, workingSetProgress, sessionKey, newSessionId } from '../domain/logs.js';
 import { restState, muscleGroup } from '../domain/rest-timer.js';
 import { CATALOG } from '../domain/catalog.js';
+import { guideCatalogEntry, guideMuscleLabel } from '../domain/exercise-guide-data.js';
 import { actionSheet, confirmDialog, openSheet, promptDialog } from './sheet.js';
 import { attachmentTiles, chooseAttachment, canAddExercise, completeGrip, defaultExerciseSetup, libraryEntry, pickWorkoutExercise } from './exercise-picker.js';
 import { exerciseGuideButton, openExerciseGuide, setupArtwork } from './exercise-guide.js';
@@ -338,9 +339,10 @@ function mountWorkoutSample() {
 
 const updatesLastUsed = () => !!s && s.updatesLastUsed;
 
-function previousUse(e, displayOnly = false) {
+function previousUse(e) {
   if (s?.test) return null;
-  const sets = loadHistoryRows(e,state.settings,{logs:state.logs,date:s?.date,excludeSessionId:s?.existing?.id,displayOnly});
+  const sets = loadHistoryRows(e,state.settings,{logs:state.logs,date:s?.date,excludeSessionId:s?.existing?.id,
+    programmed:!!e.warmupSets && !s?.existing && !s?.retro && !s?.preview});
   return sets.length ? {sets} : null;
 }
 
@@ -401,7 +403,6 @@ function applyRunningPlan(previous, routine, draft) {
 function rowsFor(e, resume) {
   // Edits never get pre-filled values: only what was logged (or drafted) is shown.
   const lastUsed = s.existing ? [] : previousUse(e)?.sets || [];
-  if (showPrevious(e)) s.previousSets.set(historyKey(e,recordedSetup(e)), previousUse(e,true)?.sets || []);
   const drafted = resume?.ex[e.name];
   const logged = s.existing?.exercises.find((x) => x.name === e.name)?.sets;
   const source = drafted || logged || null;
@@ -435,7 +436,7 @@ function warmupSuggestions(exercise,profile,count,workingRows,source=[]) {
     // A single saved load must never pin multiple rounds to the same weight.
     const saved = rounds === 1 ? read(warmupPreferenceKey(exercise,side),{}) : {};
     const plan = weightPickerOptions(exercise,state.settings,{
-      workingRows, logs:s.test ? null : state.logs, date:s.date, side,
+      workingRows, logs:s.test ? null : state.logs, date:s.date, side, programmed:!!exercise.warmupSets,
       preference:saved.from ? saved : undefined,
     });
     const picks = rounds === 1 ? plan.warmups : programmedWarmups(plan,
@@ -443,7 +444,7 @@ function warmupSuggestions(exercise,profile,count,workingRows,source=[]) {
     for (const [index,i] of indices.entries()) {
       if (fixedWarmup(source[i])) continue;
       const pick = picks[index];
-      const load = pick?.detail && (plan.stockUnit !== displayUnit() ? pick.detail+' '+plan.stockUnit : pick.detail);
+      const load = !plan.estimated && pick?.detail && (plan.stockUnit !== displayUnit() ? pick.detail+' '+plan.stockUnit : pick.detail);
       result[i] = {w:pick ? +pick.kg.toFixed(6) : '',r:source[i]?.r ?? saved.r ?? profile.reps,auto:true,
         ...(load ? {load} : {}),...(plan.workingKg ? {from:plan.workingKg} : {})};
     }
@@ -542,14 +543,6 @@ function setLabel(e, r) {
   return e.unilateral ? (r % 2 ? 'R' : 'L') + (Math.floor(r / 2) + 1) : String(r + 1);
 }
 
-function showPrevious(e) {
-  return !s.existing && !s.retro && !s.preview && !s.test && !isSecondsTarget(e.target);
-}
-
-function previousColumn(e) {
-  return showPrevious(e) ? html`<th scope="col" class="set-previous">Previous</th>` : '';
-}
-
 function setRow(e, r, w, reps, done, data = {}, warmup = false) {
   const noLoad = !exerciseLoad(e,{historical:!!s.existing}).canEnterWeight;
   const pickReps = !isSecondsTarget(e.target) && !s.preview && state.settings.weightPicker === true;
@@ -562,7 +555,6 @@ function setRow(e, r, w, reps, done, data = {}, warmup = false) {
   const clock = data?.clock;
   return html`<tr data-links="${data?.links ? JSON.stringify(data.links) : ''}" data-touched="${data?.touched ? '1' : ''}" data-round="${data?.round || ''}" data-note="${data?.note || ''}" data-has-note="${data?.note !== undefined ? '1' : ''}" data-setup="${setup ? JSON.stringify(setup) : ''}" data-auto="${data?.auto ? '1' : ''}"${data?.manualWeight ? html` data-manual-weight="1"` : ''}${data?.auto && data.load ? html` data-load="${data.load}"` : ''}${data?.auto && data.from ? html` data-from="${data.from}"` : ''} class="set-row${done ? ' done' : ''}"${warmup ? html` data-warmup="true"` : ''}>
     <td>${s.preview ? html`<span class="set-label">${label}</span>` : html`<button type="button" class="set-label set-adjust" data-adjust-set aria-label="Adjust set ${label}">${label}</button>`}<span class="set-round-number" aria-hidden="true" hidden></span></td>
-    ${!warmup && showPrevious(e) ? html`<td class="set-previous"></td>` : ''}
     <td><input class="w" type="number" inputmode="decimal" enterkeyhint="next" step="any" min="0" value="${w}" placeholder="${noLoad ? '–' : 'kg'}" aria-label="${exerciseDisplayName(e.name)}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(e)}"${noLoad ? ' readonly' : ''}${pickWeight ? ' hidden' : ''}>
     ${pickWeight ? html`<button type="button" class="weight-pick" data-pick-weight aria-haspopup="dialog"><span class="sr-only">Pick weight for ${label} (${kgLabel(e)}), </span><span data-weight-value>${showLoad(w)}</span></button>` : ''}
     ${warmup ? html`<small class="wu-load"${data?.auto && data.load ? '' : html` hidden`}>${data?.auto && data.load || ''}</small>` : ''}</td>
@@ -628,7 +620,8 @@ function exerciseMeta(e, setup, target) {
   const kit = [setup, recorded.attachment !== 'none' ? attachmentLabel(e,recorded.attachment) : '',
     gripLabel({name:e.name,grip:recorded.grip})].filter(Boolean).join(' · ');
   const reps = target ? (isSecondsTarget(e.target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
-  return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}</p>`;
+  const muscle = !kit && !isSecondsTarget(e.target) && guideCatalogEntry(e.name)?.primaryMuscles.map(guideMuscleLabel).join(', ');
+  return html`<p class="ex-meta">${[kit || muscle, reps].filter(Boolean).join(' · ')}</p>`;
 }
 
 function nextLoad(e) {
@@ -641,7 +634,6 @@ function nextLoad(e) {
 
 function renderSession(resume) {
   const expanded = new Set(cards().filter(c=>!c.classList.contains('folded')).map(c=>c.dataset.index));
-  s.previousSets = new Map();
   $('session').classList.toggle('session-preview', !!s.preview);
   $('sessionMain').closest('footer').hidden = !!s.preview;
   $('sessionTitle').textContent = s.day;
@@ -675,7 +667,7 @@ function renderSession(resume) {
         ${simultaneousSides(e) && !s.existing && !s.preview ? html`<small class="sr-only" data-pair-hint hidden>Check once per working pair.</small>` : ''}
         ${warmup.view}
         <table class="sets work-sets${isSecondsTarget(e.target) ? ' timed-sets' : ''}">
-          <thead><tr><th scope="col">Set</th>${previousColumn(e)}<th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
+          <thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
           <tbody>${rowsFor(e, resume)}</tbody>
         </table>
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}
@@ -1112,29 +1104,6 @@ async function pickSetValue(button) {
   input.dispatchEvent(new Event('change',{bubbles:true}));
 }
 
-const historyKey = (exercise, setup) => JSON.stringify([exercise.name, setupKey(setup)]);
-
-// Recalculate the comparison after adding, removing or reordering sets. A grip
-// change starts a new sequence, and a missing side keeps its place in a pair.
-function labelPreviousSets(rows, exercise, sets) {
-  const offsets = new Map();
-  sets.forEach((set, index) => {
-    const setup = recordedSetup(exercise, set);
-    const key = historyKey(exercise, setup);
-    if (!s.previousSets.has(key)) {
-      s.previousSets.set(key, previousUse({...exercise,...setup},true)?.sets || []);
-    }
-    let offset = offsets.get(key) || 0;
-    const side = set.setup?.side;
-    if (setup.unilateral && side && (offset % 2 ? 'R' : 'L') !== side) offset++;
-    offsets.set(key, offset + 1);
-    const prior = s.previousSets.get(key)[offset];
-    const value = prior?.r ? [bodyLoadMode(exercise.name) === 'band' || !prior.w ? '' : showLoad(prior.w), prior.r]
-      .filter(v => v !== '' && v != null).join(' × ') : '';
-    rows[index].querySelector('.set-previous').textContent = value;
-  });
-}
-
 function labelSetRounds(rows, exercise, sets, warmup = false) {
   let round = 0;
   let pending = null;
@@ -1231,7 +1200,6 @@ function updateProgress(changedCard) {
     const sets = collectSets(card);
     const rows = card.querySelector('.work-sets tbody').rows;
     labelSetRounds(rows, exercise, sets);
-    if (showPrevious(exercise)) labelPreviousSets(rows, exercise, sets);
     card.toggleAttribute('data-removable-set', [...rows].filter(row => !row.classList.contains('second-side')).length > 1);
     const warmups = card.querySelector('.warmup-sets tbody');
     if (warmups) labelSetRounds(warmups.rows, exercise, collectSets(card,true), true);

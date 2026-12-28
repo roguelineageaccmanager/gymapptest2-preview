@@ -30,6 +30,7 @@ it('evaluates calories against a time-aware allowance and ignores a one-calorie 
   const afternoon = new Date(2026, 11, 13, 16);
   expect(calorieStatus(100, 2000, date, morning)).toBe('');
   expect(calorieStatus(100, 2000, date, afternoon)).toBe('behind');
+  expect(calorieStatus(0, 2000, '2026-12-14', afternoon)).toBe('');
   expect(calorieStatus(2001, 2000, date, afternoon)).toBe('near');
   expect(calorieStatus(2150, 2000, date, afternoon)).toBe('over');
   expect(calorieStatus(0, 0, date, afternoon)).toBe('');

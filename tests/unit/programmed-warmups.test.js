@@ -8,6 +8,22 @@ const press = {name:'Linear Leg Press',grip:'feetStandard'};
 const loads = (plan,slots=[null,null]) => programmedWarmups(plan,slots).map(row=>row?.kg ?? null);
 
 describe('programmed warm-up rounds',()=>{
+  it('prefills programmed straight-bar sets without changing an unconfigured picker or gym',()=>{
+    const bench = {name:'Barbell Bench Press'};
+    const logs = {'2026-01-01':[{exercises:[{...bench,sets:[{w:'60',r:'8',done:true}]}]}]};
+    const context = {programmed:true,logs};
+    const settings = {};
+    expect(loads(weightPickerOptions(bench,settings,context))).toEqual([30,40]);
+    expect(settings).toEqual({});
+    expect(weightPickerOptions(bench,settings,{logs}).values).toEqual([]);
+    expect(loads(weightPickerOptions(bench,{gymPlates:[]},context))).toEqual([null,null]);
+    expect(loads(weightPickerOptions(bench,{gymPlates:[10,20]},context))).toEqual([20,40]);
+    expect(loads(weightPickerOptions(bench,{loadEquipment:{other:{bar:20,plates:[10,20]}}},context))).toEqual([20,40]);
+    for (const name of ['Smith Machine Bench Press','EZ-Bar Curl','T-Bar Row']) {
+      expect(weightPickerOptions({name},{},{programmed:true,workingKg:60}).values).toEqual([]);
+    }
+  });
+
   it('reserves the lighter stage when two targets would choose the same pair of plates',()=>{
     for (const gymPlates of [[20],[5,10,15,20,25]]) {
       const plan = w => weightPickerOptions(press,{gymPlates},{workingRows:[{w},{w:120}]});

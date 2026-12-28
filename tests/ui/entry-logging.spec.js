@@ -1073,7 +1073,7 @@ test('row handle buttons preserve completed sets when changing width', async ({p
     await row.locator('.r').fill('8');
     await row.locator('.d').check();
   };
-  await expect(sets.first().locator('.set-previous')).toHaveText('45 × 8');
+  await expect(sets.first().locator('.w')).toHaveValue('45');
   await log(0,'50');
   await page.locator('[data-exercise-options]').first().click();
   await page.getByRole('button',{name:'Change setup',exact:true}).click();
@@ -1084,8 +1084,9 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   await expect(change.locator('.setup-focus span.focus-main')).toContainText('Mid-back');
   await change.getByRole('button',{name:'Apply'}).click();
   await expect(sets.first().locator('.d')).toBeChecked();
-  await expect(sets.first().locator('.set-previous')).toHaveText('45 × 8');
-  await expect(sets.nth(1).locator('.set-previous')).toHaveText('30 × 8');
+  await expect(sets.first().locator('.w')).toHaveValue('50');
+  await expect(sets.nth(1).locator('.w')).toHaveValue('30');
+  await expect(sets.locator('.set-previous')).toHaveCount(0);
   await log(1,'35');
   await page.locator('#sessionMain').click();
   await page.getByRole('button',{name:'Save workout',exact:true}).click();

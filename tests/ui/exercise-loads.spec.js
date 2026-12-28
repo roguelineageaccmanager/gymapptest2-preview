@@ -238,7 +238,7 @@ for (const [name,picker] of [['Leg Press',false],['Linear Leg Press',true]]) {
     await expect(work.nth(1).locator(weightControl)).toBeDisabled();
     await expect(first.locator('.w')).toHaveValue('160');
     await expect(first.locator('.r')).toHaveValue('8');
-    await expect(first.locator('.set-previous')).toHaveText('120 × 8');
+    await expect(work.locator('.set-previous')).toHaveCount(0);
     await expect(work.nth(1).locator('.w')).toHaveValue('80');
     await expect(work.nth(1).locator('.r')).toHaveValue('10');
     await expect(work.locator('.d:checked')).toHaveCount(0);

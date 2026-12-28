@@ -11,6 +11,70 @@ test.beforeEach(async ({ page, baseURL }) => {
   await expect(page.locator('#page-today')).toBeVisible();
 });
 
+test('both pages travel together through a visible midpoint in each direction', async ({ page }) => {
+  for (const [tab,direction] of [['stats',1],['today',-1]]) {
+    const motion = await page.evaluate(({tab,direction}) => {
+      const rail = document.getElementById('bottomNav');
+      const outgoing = document.querySelector('.page.active');
+      const start = outgoing.getBoundingClientRect().left;
+      const width = document.getElementById('app').getBoundingClientRect().width;
+      const dock = rail.getBoundingClientRect().left;
+      rail.querySelector('[data-page="'+tab+'"]').click();
+      const incoming = document.querySelector('.page.active');
+      const animations = [outgoing, incoming].map(panel => panel.getAnimations()
+        .find(animation => animation.effect.getKeyframes().some(frame => 'transform' in frame)));
+      // Seek the real page transforms. At 30 Hz a slide that is almost done by
+      // the second frame looks instantaneous, even though animations exist.
+      const samples = [0, 65, 100, 200].map(ms => {
+        for (const animation of animations) {
+          animation.pause();
+          animation.currentTime = ms;
+        }
+        const from = (start - outgoing.getBoundingClientRect().left) * direction / width;
+        const to = (incoming.getBoundingClientRect().left - start) * direction / width;
+        return { from, to, dockShift:rail.getBoundingClientRect().left - dock };
+      });
+      animations.forEach(animation => animation.finish());
+      return samples;
+    }, {tab,direction});
+    for (const frame of motion) {
+      expect(frame.from + frame.to).toBeCloseTo(1,2);
+      expect(frame.dockShift).toBe(0);
+    }
+    expect(motion[0].from).toBeCloseTo(0);
+    expect(motion[1].from).toBeGreaterThan(.1);
+    expect(motion[1].from).toBeLessThan(.55);
+    expect(motion[2].from).toBeGreaterThan(.35);
+    expect(motion[2].from).toBeLessThan(.75);
+    expect(motion[3].from).toBeGreaterThan(.85);
+    await expect(page.locator('#app')).not.toHaveClass(/sliding-panels/);
+  }
+});
+
+test('a changing browser toolbar keeps the slide while rotation settles it', async ({page}) => {
+  const size = page.viewportSize();
+  await page.evaluate(() => {
+    document.querySelector('.nav-btn[data-page=plan]').click();
+    for (const panel of document.querySelectorAll('.page')) {
+      for (const animation of panel.getAnimations()) {
+        animation.pause();
+        animation.currentTime = 90;
+      }
+    }
+  });
+  const pinned = page.locator('#page-today.swipe-preview');
+  await page.setViewportSize({width:size.width,height:size.height-60});
+  await expect.poll(() => pinned.evaluateAll(nodes => {
+    const rect = nodes[0]?.getBoundingClientRect();
+    return rect && Math.round(rect.bottom);
+  })).toBe(size.height-60);
+  await expect(page.locator('#app')).toHaveClass(/sliding-panels/);
+  await page.setViewportSize({width:size.height,height:size.width});
+  await expect(page.locator('#app')).not.toHaveClass(/sliding-panels/);
+  await expect(pinned).toHaveCount(0);
+  await expect(page.locator('#page-plan')).toHaveClass(/active/);
+});
+
 test('scrolled and interrupted tab slides keep pages mounted and release focus', async ({ page }) => {
   await page.locator('.nav-btn[data-page=stats]').click();
   await expect(page.locator('#app')).not.toHaveClass(/sliding-panels/);

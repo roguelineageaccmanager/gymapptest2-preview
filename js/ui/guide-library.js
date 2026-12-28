@@ -34,8 +34,8 @@ const integrations = {
   getGuideMedia,
   getExerciseGuide,
   openExerciseGuide,
-  searchExerciseGuide(query, { limit = 24 } = {}) {
-    return searchExerciseGuide(query).slice(0, limit).map(getExerciseGuide).filter(Boolean);
+  searchExerciseGuide(query, { group, equipment, offset = 0, limit = 24 } = {}) {
+    return searchExerciseGuide(query,{group,equipment}).slice(offset, offset+limit).map(getExerciseGuide).filter(Boolean);
   },
 };
 
