@@ -1,6 +1,9 @@
 # Gym app project memory
 
-## Preview workout prefills and Daily Goals integration · 5.5.2 build 8d26490de973ae72
+## Preview workout prefills and Daily Goals integration · 5.5.2 build ad74355d35dabea3
+
+- Merged the centered workout rows from c5dd0123. Kept the shared header gutter at 320 px and removed obsolete sizing for the previous-set column. Verified the first editable weight matches the dimmed reps until the warm-up is finished or skipped.
+- Validation passed with 203 unit tests, 14 workout and alignment checks in Chrome and 17 Meals, Daily Goals and appearance checks during integration. Lint, worker hash verification and a local offline reload with goal and water logging passed.
 
 - Integrated bdbbce11 with Preview b5ad367a. Meals keeps the latest diary layout, quick log and date navigation. Daily Goals combines water and personal goals, and the Today water shortcut opens the selected day’s water controls. The pulsing Training badge and the newer exercise, ranking and navigation changes remain.
 - Removed the duplicate Previous column from working sets. All cells dim while warm-ups are pending. The first working load remains editable so it can update the automatic rounds. Completing or skipping the warm-up restores full brightness.
@@ -12,6 +15,12 @@
 - Goals can be added, renamed, checked by local date and deleted with confirmation and Undo. The private diary still uses the checklist and water buckets, including existing JSON backups. Renames retain check history. Old goals start at the earliest known check or the first day the goals view is opened when there are no checks. New ones start on the selected day. Cloud merge keeps the earliest known start and independent check edits.
 - Progress covers Monday to Sunday, calendar months or calendar years. Arrows below the period selector browse earlier periods. Percentages use completed and missed days since tracking began. An unchecked today stays open until local midnight. Water starts at the first recorded drink and completes automatically. Drinks retain their target, with legacy entries using the existing goal until a target change records it.
 - Validation passed for 202 unit tests, 13 focused Chrome tests, lint and the service-worker hash check. Inspected 320, 390 and 430 px layouts including clear backgrounds. A local Chrome offline reload retained a checked goal and the drink log and accepted a new water entry.
+
+## Preview workout row alignment · 5.5.2 build 42fd4a2424ab59c4
+
+- Built on Preview b5ad367a. Give the thumbnail, set count and overflow menu their own 44 px controls. Use the same centered header and side insets before and during a workout. Keep the title group vertically aligned even when names wrap.
+- Exercise names no longer underline on hover. The hover and press tint follows the card edges without an inset frame. Keep the keyboard focus ring on the individual control.
+- Verified at 320, 390 and 430 CSS px in Chrome, including White, Graphite and Purple. Lint, 191 unit tests, worker hash verification and 22 distinct browser tests passed. The three alignment cases also passed on rerun with additional assertions for the stopped clock, matching side insets and header size when expanded.
 
 ## Preview Training setup badge · 5.5.2 build 4fb97a176aced491
 
