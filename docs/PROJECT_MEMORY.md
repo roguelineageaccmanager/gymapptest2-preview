@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview workout row alignment · 5.5.2 build 42fd4a2424ab59c4
+
+- Built on Preview b5ad367a. Give the thumbnail, set count and overflow menu their own 44 px controls. Use the same centered header and side insets before and during a workout. Keep the title group vertically aligned even when names wrap.
+- Exercise names no longer underline on hover. The hover and press tint follows the card edges without an inset frame. Keep the keyboard focus ring on the individual control.
+- Verified at 320, 390 and 430 CSS px in Chrome, including White, Graphite and Purple. Lint, 191 unit tests, worker hash verification and 22 distinct browser tests passed. The three alignment cases also passed on rerun with additional assertions for the stopped clock, matching side insets and header size when expanded.
+
 ## Preview Training setup badge · 5.5.2 build 4fb97a176aced491
 
 - On Plan, Training uses the same pulsing ! as My workouts in place of the arrow. Training and Weights share the same plate reminder and accessible “Set up plates” text. Both clear when the selected gym has a valid plate selection or an explicitly saved empty list for exact entry.

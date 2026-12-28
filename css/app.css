@@ -4516,8 +4516,24 @@ body.session-open > :is(#bottomNav,#activeBar) { visibility: hidden; }
 #session #restSkip { color: var(--text); }
 
 /* Logging cards keep the column positions stable across warm-up and working sets. */
-#session .ex-card { max-width: var(--workout-width); padding: 12px 12px 4px; margin-bottom: 10px; scroll-margin-top: 10px; }
-#session .ex-head { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: 8px; margin-bottom: 4px; }
+#session .ex-card {
+  --exercise-gutter: 11px;
+  max-width: var(--workout-width); padding: 0 var(--exercise-gutter) 5px;
+  margin-bottom: 10px; scroll-margin-top: 10px;
+}
+#session .ex-card.folded { padding-bottom: 0; }
+/* Keep the header in the same place as sets open and close. Its tint follows
+   the card edges, while the controls line up with the inset set table. */
+#session .ex-head {
+  display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: 8px;
+  margin-inline: calc(-1 * var(--exercise-gutter)); padding: 8px var(--exercise-gutter);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+#session .ex-card.folded .ex-head { border-radius: inherit; }
+#session .ex-head:has(button:enabled:active) { background-color: color-mix(in srgb,var(--accent) 12%,transparent); }
+@media (hover: hover) {
+  #session .ex-head:has(button:enabled:hover) { background-color: color-mix(in srgb,var(--accent) 10%,transparent); }
+}
 html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px; border-radius: 9px; box-shadow: none; }
 #session .ex-head .ex-title h3 {
   margin: 0; font-size: clamp(.98rem,4.25vw,1.14rem); line-height: 1.2;
@@ -4837,12 +4853,12 @@ html:root[data-no-backgrounds] body :is(.exercise-library-result.best-match,.exe
 #page-plan .routine-badge-input { width: 48px; min-height: 44px; padding: 4px; text-align: center; flex: none; }
 
 /* Keep the thumbnail and text under one non-interactive highlight. */
-.exercise-guide-result-line, .setup-variant, .exercise-guide-version, #session .ex-head {
+.exercise-guide-result-line, .setup-variant, .exercise-guide-version {
   position: relative;
   isolation: isolate;
   border-radius: var(--r-md);
 }
-:is(.plan-summary-row,.exercise-guide-result-line,.setup-variant,.exercise-guide-version,#session .ex-head)::after {
+:is(.plan-summary-row,.exercise-guide-result-line,.setup-variant,.exercise-guide-version)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -4850,11 +4866,11 @@ html:root[data-no-backgrounds] body :is(.exercise-library-result.best-match,.exe
   border-radius: inherit;
   pointer-events: none;
 }
-:is(.plan-summary-row,.exercise-guide-result-line,.setup-variant,.exercise-guide-version,#session .ex-head):is(:focus-visible,:has(:focus-visible),:active)::after {
+:is(.plan-summary-row,.exercise-guide-result-line,.setup-variant,.exercise-guide-version):is(:focus-visible,:has(:focus-visible),:active)::after {
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 @media (any-hover: hover) {
-  :is(.plan-summary-row,.exercise-guide-result-line,.setup-variant,.exercise-guide-version,#session .ex-head):hover::after {
+  :is(.plan-summary-row,.exercise-guide-result-line,.setup-variant,.exercise-guide-version):hover::after {
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 36%, transparent);
   }
@@ -5297,7 +5313,7 @@ body:has(#page-diet.active):has(#toast.has-action.show):not(.session-open, .keyb
 }
 @media (hover:hover) {
   .workout-option:hover, .ready-exercise:hover { background: color-mix(in srgb,var(--text) 6%,transparent); }
-  .exercise-title-link:hover, .ready-view:hover { text-decoration: underline; text-underline-offset: .15em; }
+  .ready-view:hover { text-decoration: underline; text-underline-offset: .15em; }
 }
 
 /* Today. Keep week, prescription and the main action in one glance. */
@@ -5344,9 +5360,8 @@ body:has(#page-diet.active):has(#toast.has-action.show):not(.session-open, .keyb
 #page-plan .plan-exercise-list-head { margin-block: 4px; }
 
 /* Active logging. Leave the input and completion hit areas at 44px. */
-#session .ex-head:has(.more-trigger) { grid-template-columns: 44px minmax(0,1fr) auto 40px; gap: 5px; }
-#session .ex-head .more-trigger { margin-inline-end: -4px; }
-#session .ex-card .ex-count { min-width: 0; font-size: .75rem; }
+#session .ex-head:has(.more-trigger) { grid-template-columns: 44px minmax(0,1fr) auto 44px; }
+#session .ex-card .ex-count { font-size: .75rem; }
 #session .ex-head .exercise-title-link { color: var(--accent-text,var(--text)); max-width: 100%; overflow-wrap: anywhere; line-height: 1.25; }
 #session .ex-head .ex-target-line { margin-top: 2px; }
 #session .sets { --set-row-gap: 3px; margin-block: 4px; }
@@ -5359,7 +5374,6 @@ body:has(#page-diet.active):has(#toast.has-action.show):not(.session-open, .keyb
 #session .ex-actions [data-add] { flex: 1; width: 100%; min-height: 44px; color: var(--accent-text,var(--text)); font-size: .85rem; }
 #session .ex-actions [data-add]:disabled { color: var(--muted); }
 #session .ex-actions:has([data-add]:disabled) { display: none; }
-#session .ex-card { padding: 10px 11px 5px; }
 
 /* Shared picker. The picture and name preview the exercise. The trailing icon chooses it. */
 html:root body :is(.quick-exercise-sheet,#page-plan) .exercise-guide-result-line.picker-result {
@@ -5387,7 +5401,7 @@ html:root body :is(.quick-exercise-sheet,#page-plan) .exercise-library-filters .
   #page-today .ready-exercise { gap: 6px; font-size: .84rem; }
   #page-today .ready-facts { font-size: .71rem; }
   #session .sets th.set-previous { font-size: .58rem; }
-  #session .ex-card { padding-inline: 8px; }
+  #session .ex-card { --exercise-gutter: 8px; }
   #session .ex-head:has(.more-trigger) { gap: 4px; }
   #page-plan .compact-routines .routine-days { max-width: 15vw; }
 }
@@ -5446,9 +5460,8 @@ html:root body #page-plan .current-version {
 html:root body :is(.machine-grid button,.exercise-setup-sheet .setup-variant) {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-radius:var(--r-md);padding:10px 6px;min-width:0;font-size:.84rem;text-align:center;line-height:1.27;overflow-wrap:anywhere}
 html:root body .exercise-setup-sheet .setup-variant .setup-art {width:84px;height:84px}
 .exercise-setup-sheet .setup-variant > svg {display:none}
-#session .ex-head .ex-count {border-radius:16px;min-width:42px}
+#session .ex-head .ex-count {border-radius:16px}
 #session .ex-head .exercise-title-link {text-align:left;width:100%}
-#session .ex-card.folded .ex-head {margin:0}
 #page-plan .plan-exercise-detail .choice-trigger > svg:last-child {display:none}
 
 
