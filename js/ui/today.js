@@ -15,7 +15,9 @@ import { icons, navIcons } from './icons.js';
 import { gymDatesTeaser } from './gym-dates.js';
 import { sessionKey, workingSetProgress, bestCompletedWeight } from '../domain/logs.js';
 import { account, refreshCalendarData } from '../cloud/sync.js';
-import { listen, emit } from '../core/store.js';
+import { listen, emit, read, write } from '../core/store.js';
+import { isPreviewSite } from '../version.js';
+import { tr } from './preferences.js';
 import { todayFuel, showDietSection, eveningReminder, setEveningReminder, syncEveningReminder } from './diet.js';
 import { rotationOn } from './rotation.js';
 import { dayUnset, missingAttachments } from './plan-attention.js';
@@ -359,12 +361,28 @@ function upcoming() {
     ${!rotationOn() && upcomingDays < UPCOMING_MAX ? html`<button type="button" class="btn btn-soft btn-block" data-more data-key="more">Show more days</button>` : ''}`;
 }
 
+// Keep the opt-out across Preview builds. Closing with × lasts until the next launch.
+const betaNoticeKey = 'betaNoticeHidden';
+let betaClosed = false;
+function betaNotice() {
+  if (betaClosed || !isPreviewSite() || read(betaNoticeKey, false)) return '';
+  return html`<aside class="card beta-notice" data-key="beta-notice" aria-labelledby="beta-title">
+    <div class="beta-heading">
+      <h2 id="beta-title">${icons.announcement}${tr('Beta update','Beta-Update')}</h2>
+      <button type="button" class="link-btn" data-beta-dismiss="always">${tr('Don’t show again','Nicht mehr anzeigen')}</button>
+      <button type="button" class="icon-btn" data-beta-dismiss="once" aria-label="${tr('Dismiss beta update for now','Beta-Hinweis vorerst schließen')}">${icons.x}</button>
+    </div>
+    <p>${tr('You may run into bugs. If you do, please DM me.', 'Es kann noch Fehler geben. Schreib mir bitte eine DM, wenn dir einer auffällt.')}</p>
+  </aside>`;
+}
+
 export function renderToday() {
   const today = ymd();
   render($('page-today'), html`
     <header class="top" data-key="top"><div><h1>${navIcons.today}<span>Today</span></h1><p class="today-date">${fmtLong(today)}</p></div>
       <div class="top-actions">${streakBadge()}
       <button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
+    ${betaNotice()}
     ${weekStrip()}
     ${hero()}
     ${gymDatesTeaser()}
@@ -377,6 +395,12 @@ export function renderToday() {
 
 export function initToday() {
   const page = $('page-today');
+  on(page, 'click', '[data-beta-dismiss]', (event, button) => {
+    betaClosed = true;
+    if (button.dataset.betaDismiss === 'always') write(betaNoticeKey, true);
+    button.closest('.beta-notice').remove();
+    if (event.detail === 0) page.querySelector('[data-week-day][aria-current="date"]')?.focus({preventScroll:true});
+  });
   // The date is read when tapped, so a page left open overnight logs to the right day.
   on(page, 'click', '[data-start]', (_, b) => {
     if (isOpen()) return;

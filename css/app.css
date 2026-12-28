@@ -5317,6 +5317,24 @@ body:has(#page-diet.active):has(#toast.has-action.show):not(.session-open, .keyb
 }
 
 /* Today. Keep week, prescription and the main action in one glance. */
+html:root body #page-today .beta-notice { margin: 0 0 10px; padding: 2px 14px 12px; }
+.beta-notice .beta-heading { display: flex; align-items: center; gap: 4px; margin-inline-end: -9px; }
+.beta-notice .beta-heading h2 {
+  display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; margin: 0;
+  font-size: .96rem; font-weight: 750; line-height: 1.2; color: var(--text); overflow-wrap: anywhere;
+}
+.beta-notice h2 .icon { width: 18px; height: 18px; flex: none; color: var(--accent-text,var(--text)); }
+.beta-notice .beta-heading .link-btn {
+  min-height: 44px; padding: 0 4px; max-width: 44%; font-size: .78rem;
+  color: var(--accent-text,var(--text)); line-height: 1.25; overflow-wrap: anywhere;
+}
+.beta-notice .beta-heading .icon-btn { width: 44px; height: 44px; background: transparent; color: var(--muted); }
+.beta-notice p { margin: 0; font-size: .85rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+@media (max-width: 360px) {
+  .beta-notice .beta-heading h2 { font-size: .9rem; gap: 5px; }
+  .beta-notice .beta-heading .link-btn { font-size: .75rem; padding-inline: 1px; }
+}
+
 #page-today .week:not(.week-boxes) .week-day { gap: 4px; padding-block: 4px; }
 #page-today .week:not(.week-boxes) .wd-dot { font-size: .78rem; font-weight: 680; font-variant-numeric: tabular-nums; }
 #page-today .week:not(.week-boxes) .wd-initial { color: var(--muted); font-size: .63rem; }

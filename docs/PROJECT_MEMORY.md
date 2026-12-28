@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview beta notice · 5.5.2 build 8840e7d787455470
+
+- Based on Preview 6bcbc609. Today shows a compact beta notice above the week, in English or German. It asks testers to DM the author about bugs, without a contact link. Leave the login and workout screens unobstructed.
+- The × closes the notice for the current page lifetime, including tab switches. “Don’t show again” stores an opt-out in the current Preview storage namespace across launches and build refreshes. It stays local to the browser or demo profile. Keyboard dismissal moves focus to the current day.
+- Lint, 203 unit tests, the worker hash check and 16 Chrome checks passed. Verified temporary dismissal, persistent opt-out, keyboard focus, launcher, account setup and workout rows at 320, 390 and 430 CSS px.
+
 ## Preview workout prefills and Daily Goals integration · 5.5.2 build ad74355d35dabea3
 
 - Merged the centered workout rows from c5dd0123. Kept the shared header gutter at 320 px and removed obsolete sizing for the previous-set column. Verified the first editable weight matches the dimmed reps until the warm-up is finished or skipped.
