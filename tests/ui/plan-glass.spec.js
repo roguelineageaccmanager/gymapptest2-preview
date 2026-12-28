@@ -122,7 +122,8 @@ test('Glass is independent of clear panels, outlines, stars and custom selection
   await expect(page.locator('[data-schedule-type]')).toBeFocused();
 });
 
-for (const defaults of [true,false]) test('plate chevron clears only on a valid save with '+(defaults?'exact entry':'an inventory'),async ({page,baseURL})=>{
+for (const defaults of [true,false]) test('Weights reminder clears only on a valid save with '+(defaults?'exact entry':'an inventory'),async ({page,baseURL})=>{
+  await page.emulateMedia({reducedMotion:defaults?'reduce':'no-preference'});
   await demo(page,baseURL,defaults?320:430);
   const training=async()=>{
     await nav(page,'plan').click();
@@ -132,6 +133,15 @@ for (const defaults of [true,false]) test('plate chevron clears only on a valid 
   await training();
   const plates=page.locator('[data-seg=training] [data-seg-tab="1"]');
   const hint=plates.locator('.seg-hint');
+  const workouts=pane(page,'workouts');
+  const incomplete=workouts.locator('.plan-warning');
+  await expect(workouts).toHaveAccessibleName(/My workouts.*\d+ incomplete setup/);
+  for(const badge of [incomplete,hint]){
+    await expect(badge).toHaveText('!');
+    await expect(badge).toHaveAttribute('aria-hidden','true');
+    await expect(badge).toHaveCSS('animation-name',defaults?'none':/attn-pulse/);
+  }
+  await expect(hint.locator('svg')).toHaveCount(0);
   await expect(hint).toBeVisible();
   await expect(plates).toHaveAccessibleName(/Weights.*Set up plates/);
   await expect(plates).toBeInViewport({ratio:1});
@@ -143,7 +153,7 @@ for (const defaults of [true,false]) test('plate chevron clears only on a valid 
   const custom=form.locator('[name=custom]');
   const save=form.getByRole('button',{name:'Save plates'});
   const summary=form.locator('[data-plate-summary]');
-  await expect(summary).toHaveText('Exact entry');
+  await expect(summary).toHaveText('Choose your sizes');
   const sizes=await form.locator('.plate-option').evaluateAll(tiles=>tiles.map(tile=>{
     const disc=tile.querySelector('.plate-disc');
     return [tile.offsetWidth,tile.offsetHeight,disc.offsetWidth,disc.offsetHeight];
@@ -175,6 +185,8 @@ for (const defaults of [true,false]) test('plate chevron clears only on a valid 
   if(!defaults) await form.locator('[name=plate][value="10"]').check();
   await save.click();
   await expect(hint).toHaveCount(0);
+  await expect(incomplete).toBeVisible();
+  await expect(plates).toHaveAccessibleName('Weights');
   await page.reload();
   await training();
   await expect(plates).toHaveAccessibleName('Weights');

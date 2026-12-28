@@ -3,10 +3,9 @@
 .crew-today { grid-template-columns: minmax(0,1fr); gap:8px; margin-bottom:12px; }
 .crew-today:has(.crew-live):has(.crew-requests) { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
 .crew-today .gd-teaser { grid-column:1/-1; }
-.crew-today .teaser, #crew-panel > .crew-live {
+.crew-today .teaser {
   min-width:0; min-height:52px; padding:8px 10px; gap:8px; border-radius:var(--r-md);
 }
-#crew-panel > .crew-live { margin:0 0 10px; width:100%; }
 #crew-panel .crew-live, #crew-panel .crew-requests {
   display:flex; text-align:left; align-items:center;
 }
@@ -38,15 +37,28 @@ html:root :is(#page-crew,[data-slide-page="page-crew"]) .ranking .leaderboard-ro
 #crew-panel .board-hint { margin:4px 2px; }
 #crew-panel .leaderboard-score b { overflow-wrap:anywhere; }
 html:root :is(#page-crew,[data-slide-page="page-crew"]) .friend-cards > .friend-card { padding:6px 10px; min-height:58px; }
-#crew-panel .friend-row .friend-profile-link { gap:10px; }
-#crew-panel .friend-cards .avatar { width:34px; min-width:34px; height:34px; }
-#crew-panel .add-friend { padding:10px 12px; }
-#crew-panel .add-friend-label { font-size:13px; }
 #crew-panel .section-title { margin:15px 2px 7px; }
-#crew-panel .row-request { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:6px; }
-#crew-panel .row-request .row-main { overflow-wrap:anywhere; }
-#crew-panel .row-request .btn { padding:0 10px; min-width:44px; min-height:44px; }
-#crew-panel .row-request .btn-ghost { padding:0; }
+
+/* Friends list and requests */
+#crew-panel .friend-form .btn { padding-inline:12px; gap:5px; font-size:14px; }
+#crew-panel [data-key="panel-friends"] .section-title { color:var(--text); font-size:15px; align-items:center; }
+#crew-panel .friends-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:4px 2px 0; min-height:44px; }
+#crew-panel .friends-heading .section-title { margin:0; }
+#crew-panel .friends-heading .link-btn { display:flex; align-items:center; gap:5px; font-size:13px; min-height:44px; }
+#crew-panel .friends-heading .icon { width:16px; height:16px; }
+#crew-panel .friend-cards .avatar { width:34px; min-width:34px; height:34px; }
+#crew-panel .friend-row .friend-profile-link { gap:9px; }
+#crew-panel .friend-profile-link .row-main b { white-space:normal; }
+#crew-panel .friend-strength { flex:none; font-size:12px; }
+#crew-panel .friend-activity { min-width:0; overflow-wrap:anywhere; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+#crew-panel .friend-activity small { white-space:normal; overflow:visible; }
+#crew-panel .friend-profile-link:has([data-status="training"]) .member-presence { color:var(--accent-text,var(--text)); }
+/* Allow both buttons to move to a second line together for long handles. */
+#crew-panel .row-request { display:flex; flex-wrap:wrap; gap:8px; }
+#crew-panel .request-person { display:flex; align-items:center; gap:9px; flex:100 1 auto; min-width:0; font-size:14px; overflow-wrap:anywhere; }
+#crew-panel .request-actions { display:flex; gap:6px; flex:1 0 auto; }
+#crew-panel .request-actions .btn { flex:1 0 auto; padding:0 10px; min-height:44px; }
+
 .training-roster-sheet .training-count { margin:0 0 6px; font-size:13px; color:var(--muted); }
 .training-person { gap:10px; padding:10px 0; min-height:60px; }
 .training-person .row-main { min-width:0; overflow-wrap:anywhere; }
@@ -70,5 +82,5 @@ html:root :is(#page-crew,[data-slide-page="page-crew"]) .friend-cards > .friend-
   #crew-panel :is(.friend-card,.leaderboard-row) .leaderboard-strength { display:grid; grid-template-columns:auto auto; max-width:110px; gap:4px; }
   #crew-panel :is(.leaderboard-row,.friend-card) .leaderboard-strength .rank-emblem { width:19px; height:23px; }
   #crew-panel .leaderboard-score { font-size:12px; }
-  #crew-panel .row-request .avatar { width:28px; min-width:28px; height:28px; }
+  #crew-panel .friend-cards .avatar { width:30px; min-width:30px; height:30px; }
 }

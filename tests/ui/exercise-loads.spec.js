@@ -14,6 +14,20 @@ async function demo(page) {
   await expect(page.locator('#page-today')).toBeVisible();
 }
 
+async function openEquipment(page) {
+  await page.locator('.page.active [data-open-settings]').first().click();
+  await page.locator('[data-settings-section=training]').click();
+  await page.locator('[data-advanced-equipment]').click();
+  return page.locator('.equipment-settings');
+}
+
+async function leaveEquipment(page) {
+  const back=page.locator('#page-settings [data-settings-back]');
+  await back.click();
+  await back.click();
+  await expect(page.locator('#page-settings')).toBeHidden();
+}
+
 for (const [theme,width] of [['Gray',320],['Purple',390],['White',430]]) {
   test(`Training inventory drives the picker and automatic warm-up at ${width}px`,async ({page},testInfo)=>{
     await page.setViewportSize({width,height:780});
@@ -25,9 +39,11 @@ for (const [theme,width] of [['Gray',320],['Purple',390],['White',430]]) {
     await page.locator('[data-settings-jump]').first().click();
     const panel = page.locator('#plan-pane-training');
     await panel.getByRole('tab',{name:/Weights/}).click();
-    await panel.getByText('Weight units and equipment',{exact:true}).click();
-    const gear = panel.locator('[data-load-equipment]');
-    await gear.locator('[name=display]').selectOption('lb');
+    await expect(panel.locator('.weight-tools,[data-load-equipment],[data-dumbbell-rack],[data-open-machine-load]')).toHaveCount(0);
+    await panel.locator('[data-workout-unit=lb]').click();
+    const tools = await openEquipment(page);
+    await tools.getByText('Plates and bars',{exact:true}).click();
+    const gear = tools.locator('[data-load-equipment]');
     await gear.locator('[name=unit]').selectOption('lb');
     await gear.locator('[name=bar]').fill('45');
     await gear.locator('[name=plates]').fill('5, 10, 25');
@@ -35,13 +51,14 @@ for (const [theme,width] of [['Gray',320],['Purple',390],['White',430]]) {
     await gear.getByRole('button',{name:'Save equipment'}).click();
     await expect.poll(()=>page.evaluate(async()=>(await import('/js/state.js')).state.settings.weightUnit)).toBe('lb');
     await gear.scrollIntoViewIfNeeded();
-    expect(await panel.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
+    expect(await tools.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
     await page.screenshot({path:testInfo.outputPath('equipment.png'),scale:'css'});
-    await panel.getByText('Dumbbells',{exact:true}).click();
-    const rack = panel.locator('[data-dumbbell-rack]');
+    await tools.getByText('Dumbbells',{exact:true}).click();
+    const rack = tools.locator('[data-dumbbell-rack]');
     for (const size of [10,15,20,25,30]) await rack.getByRole('checkbox',{name:size+' lb',exact:true}).check();
     await expect(rack.locator('[data-rack-summary]')).toHaveText('5 selected');
     await rack.getByRole('button',{name:'Save dumbbells'}).click();
+    await leaveEquipment(page);
     await panel.getByRole('tab',{name:'Defaults'}).click();
     await panel.locator('[data-plan-weight-picker]').check();
     await page.reload();
@@ -99,16 +116,18 @@ test('gym plates show the counted equipment and restore the kg selector when cle
   await page.locator('#bottomNav [data-page=plan]').click();
   await page.locator('[data-plan-pane=training]').click();
   const panel = page.locator('#plan-pane-training');
-  const gear = panel.locator('[data-load-equipment]');
+  const gear = page.locator('#page-settings [data-load-equipment]');
   const tab = panel.getByRole('tab',{name:/Weights/});
   await tab.click();
   const hint = tab.locator('.seg-hint');
   await expect(hint).toBeVisible();
-  await panel.getByText('Weight units and equipment',{exact:true}).click();
+  const tools=await openEquipment(page);
+  await tools.getByText('Plates and bars',{exact:true}).click();
   await gear.locator('[name=unit]').selectOption('lb');
   await gear.locator('[name=plates]').fill('25, 5');
   await gear.locator('[name=counts]').fill('2, 4');
   await gear.getByRole('button',{name:'Save equipment'}).click();
+  await leaveEquipment(page);
   await expect(hint).toHaveCount(0);
   await tab.click();
   await expect(panel.locator('[data-gym-plates] input')).toHaveCount(0);
@@ -116,9 +135,9 @@ test('gym plates show the counted equipment and restore the kg selector when cle
   await expect(panel.locator('[data-plate-summary]')).toHaveText('2 selected');
   expect(await panel.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
   await page.screenshot({path:testInfo.outputPath('counted-plates.png'),scale:'css',animations:'disabled'});
-  await panel.getByRole('button',{name:'Edit equipment'}).click();
+  await panel.getByRole('button',{name:'Edit plates'}).click();
   await expect(gear.locator('[name=plates]')).toBeFocused();
-  // The field still has the original order, while the saved inventory is sorted.
+  // The saved inventory is sorted without separating plate sizes from counts.
   await gear.locator('[name=unit]').selectOption('kg');
   await gear.getByRole('button',{name:'Save equipment'}).click();
   await expect(page.locator('#toast')).toContainText('Change only the display unit');
@@ -127,6 +146,7 @@ test('gym plates show the counted equipment and restore the kg selector when cle
   await gear.locator('[name=plates]').fill('');
   await gear.locator('[name=counts]').fill('');
   await gear.getByRole('button',{name:'Save equipment'}).click();
+  await page.locator('#page-settings [data-settings-back]').click();
   await expect(hint).toBeVisible();
   await tab.click();
   await panel.getByRole('checkbox',{name:'10 kg',exact:true}).check();
@@ -267,12 +287,8 @@ test('unknown gear starts in exact entry and never assigns a working or warm-up 
 test('a saved wide row pin list only applies to that grip at this gym',async ({page})=>{
   await page.setViewportSize({width:360,height:800});
   await demo(page);
-  await page.locator('#page-today [data-open-settings]').click();
-  await page.locator('[data-search-settings]').fill('picker');
-  await page.locator('[data-settings-jump]').first().click();
-  const panel = page.locator('#plan-pane-training');
-  await panel.getByRole('tab',{name:/Weights/}).click();
-  await panel.getByText('Stack and bar loading',{exact:true}).click();
+  const panel = await openEquipment(page);
+  await panel.getByText('Machines',{exact:true}).click();
   const machine = panel.locator('[data-machine-load]');
   await machine.locator('select[name=exercise]').selectOption('machine low row');
   await machine.locator('input[name=stack]').fill('10, 20, 40, 60');
@@ -299,7 +315,7 @@ test('a saved wide row pin list only applies to that grip at this gym',async ({p
   expect(result).toEqual([[10,20,40,60],[7,14,21,28],[21],[]]);
 });
 
-test('Weights keeps a custom dumbbell rack separate from optional machine add-ons after reload',async ({page},testInfo)=>{
+test('Equipment settings keep a custom dumbbell rack separate from optional machine add-ons after reload',async ({page},testInfo)=>{
   await page.setViewportSize({width:320,height:780});
   await page.getByRole('button',{name:'Lime',exact:true}).click();
   await page.locator('[data-entry-glass]').check();
@@ -307,7 +323,7 @@ test('Weights keeps a custom dumbbell rack separate from optional machine add-on
   await page.locator('#page-today [data-open-settings]').click();
   await page.locator('[data-search-settings]').fill('dumbbells');
   await page.locator('[data-settings-jump]').first().click();
-  const weights = page.getByRole('tabpanel',{name:'Weights',exact:true});
+  const weights = page.locator('.equipment-settings');
   await expect(weights).toBeVisible();
   await weights.getByText('Dumbbells',{exact:true}).click();
   const rack = weights.locator('[data-dumbbell-rack]');
@@ -320,7 +336,7 @@ test('Weights keeps a custom dumbbell rack separate from optional machine add-on
   expect(await weights.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
   await page.screenshot({path:testInfo.outputPath('dumbbells.png'),scale:'css',animations:'disabled'});
   await rack.getByRole('button',{name:'Save dumbbells'}).click();
-  await weights.getByText('Stack and bar loading',{exact:true}).click();
+  await weights.getByText('Machines',{exact:true}).click();
   const pins = weights.locator('[data-machine-load]');
   await pins.locator('[name=exercise]').selectOption('cable lateral raise');
   await pins.locator('[name=stack]').fill('5, 10, 15, 20, 21');
@@ -426,7 +442,7 @@ test('Quick units, plate presets and individual counts survive reload at 320px',
   await page.setViewportSize({width:320,height:710});
   await demo(page);
   const weights = page.locator('.gym-weights');
-  const gear = weights.locator('[data-load-equipment]');
+  const gear = page.locator('#page-settings [data-load-equipment]');
   async function openWeights() {
     await page.locator('#bottomNav [data-page=plan]').click();
     await page.locator('[data-plan-pane=training]').click();
@@ -448,12 +464,13 @@ test('Quick units, plate presets and individual counts survive reload at 320px',
   await plates.locator('[name=custom]').fill('2.25');
   await unit.click();
   await expect(unit).toHaveAttribute('aria-pressed','true');
-  await weights.locator('[data-key=load-equipment] summary').click();
-  await expect(gear.locator('[name=display]')).toHaveValue('lb');
+  await expect(plates.locator('[data-plate-summary]')).toHaveText('2 selected');
+  await plates.getByRole('button',{name:'Save plates'}).click();
+  const tools=await openEquipment(page);
+  await tools.locator('[data-key=load-equipment] summary').click();
   await expect(gear.locator('[name=unit]')).toHaveValue('kg');
   await gear.locator('[name=bar]').fill('20');
   await gear.getByRole('button',{name:'Save equipment'}).click();
-  await expect(plates.locator('[data-plate-summary]')).toHaveText('2 selected');
   await gear.locator('[data-stock-fill]').click();
   await expect(gear.locator('[name=plates]')).toHaveValue('2.25, 20');
   await gear.locator('[data-stock-pairs]').click();
@@ -466,6 +483,7 @@ test('Quick units, plate presets and individual counts survive reload at 320px',
   await expect(minus).toBeDisabled();
   await expect(gear.locator('[name=counts]')).toHaveValue('0, 4');
   await gear.getByRole('button',{name:'Save equipment'}).click();
+  await leaveEquipment(page);
   await expect(plates.locator('.saved-plates li')).toHaveText(['0 × 2.25 kg','4 × 20 kg']);
   await page.reload();
   await openWeights();

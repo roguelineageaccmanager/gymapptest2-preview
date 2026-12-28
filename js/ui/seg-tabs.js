@@ -45,7 +45,8 @@ function wire() {
 
 function tabContent(tab) {
   const icon = ({Defaults:icons.sliders,Weights:icons.plate,Overview:icons.label,Equipment:icons.dumbbell,Variants:icons.copy,Exercises:icons.dumbbell,Basics:icons.label,Workout:icons.dumbbell,Meals:navIcons.diet,Stats:navIcons.stats})[tab.label] || icons.label;
-  return html`${icon}<span>${tab.label}</span>${tab.hint ? html`<span class="seg-hint">${icons.chevron}<span class="sr-only">${tab.hint}</span></span>` : ''}`;
+  const hint = tab.hint ? html`<span class="seg-hint">${icons.chevron}<span class="sr-only">${tab.hint}</span></span>` : '';
+  return html`${icon}<span>${tab.label}</span>${tab.badge || hint}`;
 }
 
 // Refresh a label without replacing open editors in the panel.
@@ -53,7 +54,7 @@ export function updateSegTabLabel(box, index, tab) {
   render(box.querySelector(`:scope > .segmented [data-seg-tab="${index}"]`), tabContent(tab));
 }
 
-/** tabs: [{ label, body, hint? }]; key: remembers the chosen tab across re-renders. */
+/** tabs: [{ label, body, hint?, badge? }]; key: remembers the chosen tab across re-renders. */
 export function segTabs(key, tabs) {
   wire();
   const active = String(Math.min(Number(chosen.get(key) || 0), tabs.length - 1));

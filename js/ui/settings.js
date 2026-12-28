@@ -1,3 +1,4 @@
+import { equipmentSettings, bindEquipmentSettings } from './gym-equipment.js';
 import { showExerciseGuide } from './guide-library.js';
 import { formChoice } from './choice.js';
 import { applyLanguage, editPreferences, preferenceCard, tr } from './preferences.js';
@@ -66,7 +67,8 @@ const settingsLinks = [
   ['Backup files','[data-backup-file]','Sicherungen'],
   ['Themes and colors','[data-settings-section="appearance"]','Designs und Farben','customize appearance wallpaper background glass themes hintergrund glas'],
   ['Calendar','[data-settings-section="calendar"]','Kalender'],
-  ['Weights','#plan-pane-training .gym-weights summary','Gewichte','gym weight plates dumbbells rack machine stack add-ons equipment gewichte platten kurzhanteln'],
+  ['Weights','#plan-pane-training .gym-weights [data-workout-unit][aria-pressed=true]','Gewichte','gym weight plates gewichte platten'],
+  ['Gym equipment','[data-advanced-equipment]','Studiogeräte','dumbbells rack machine stack add-ons equipment kurzhanteln bar plate counts'],
   ['Gym membership','[data-pref="gym"]','Studio und Mitgliedschaft','graz gym membership fitnessstudio'],
   ['Language','[data-settings-section="language"]','Sprache','english deutsch german englisch'],
   ['Personal setup','[data-pref="setup"]','Persönliche Einrichtung','onboarding resume fortsetzen'],
@@ -526,7 +528,7 @@ function settingsSectionBody(section) {
         <span lang="${value}">${label}</span>${icons.check}
       </label>`)}
   </div>`;
-  if (section === 'training') return html`${trainingCard()}${account.user ? exerciseLeaderboardsCard() : ''}`;
+  if (section === 'training') return html`${trainingCard()}${equipmentSettings()}${account.user ? exerciseLeaderboardsCard() : ''}`;
   if (section === 'backup') return html`${backupCard()}${foodBackupControls()}`;
   if (section === 'privacy') return html`<section class="card settings-privacy" data-key="privacy-options">
     <div><label class="toggle"><input type="checkbox" data-public-profile${account.profile?.public_profile !== false ? raw(' checked') : ''}><span>${tr('Public profile','Öffentliches Profil')}</span></label>
@@ -763,6 +765,22 @@ export function initSettings() {
   listen('gym:preferences-updated', applyLanguage);
   const page = $('page-settings');
   bindFoodBackup(page);
+  bindEquipmentSettings(page);
+  function openEquipment(editPlates) {
+    const tools = page.querySelector('.equipment-settings');
+    tools.open = true;
+    if (editPlates) tools.querySelector('[data-key="load-equipment"]').open = true;
+    const target = tools.querySelector(editPlates ? '[name=plates]' : '[data-advanced-equipment]');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:editPlates ? 'center' : 'start'});
+  }
+  listen('gym:edit-plates', () => {
+    if (currentPage() !== 'plan') return;
+    openSettings();
+    settingsSection = 'training';
+    renderSettings();
+    openEquipment(true);
+  });
   on(page,'change','[data-language]',(_,input)=>{
     state.settings.language = input.value;
     saveSettings();
@@ -805,6 +823,11 @@ export function initSettings() {
       $('plan-tab-training')?.click();
       const tab = selector.includes('.gym-weights') ? '1' : '0';
       $('plan-pane-training')?.querySelector('[data-seg-tab="'+tab+'"]')?.click();
+    }
+    if(selector==='[data-advanced-equipment]') {
+      openSettingsSection('training');
+      openEquipment(false);
+      return;
     }
     if(selector==='[data-rest-timers]')openSettingsSection('training');
     if(selector==='[data-backup-file]')openSettingsSection('backup');

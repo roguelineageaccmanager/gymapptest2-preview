@@ -67,6 +67,45 @@ test('Guest Friends keeps requests, profiles and gym dates local to the demo', a
   expectLocal();
 });
 
+test('Friends keeps long handles, requests and live workout details readable at 320px', async ({page,baseURL}) => {
+  const expectLocal = await openDemoFriends(page, baseURL, 320);
+  await page.locator('#crew-tab-friends').click();
+  await expect(page.getByRole('button',{name:'View mia profile'})).toHaveAccessibleDescription(/In workout · Legs.*Platinum 3/i);
+  await expect(page.getByRole('button',{name:'View jay profile'})).toHaveAccessibleDescription(/Tomorrow: Pull/i);
+  const live = page.getByRole('button',{name:'Training now, 2 friends'});
+  await live.click();
+  await expect(page.locator('[data-training-member]')).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  await expect(live).toBeFocused();
+
+  const name = 'w'.repeat(20);
+  const showList = async withPeople => page.evaluate(async ({name,withPeople}) => {
+    const {write} = await import('/js/core/store.js');
+    const {renderCrew} = await import('/js/ui/crew.js');
+    const person = (id,username) => ({id,username,userId:'demo-'+id});
+    write('demoFriends',{
+      friends:withPeople ? [person('mia',name)] : [],
+      incoming:withPeople ? [person('incoming',name.slice(1))] : [],
+      outgoing:withPeople ? [person('outgoing','another_long_handle')] : [],
+      dates:[],comments:[],rsvps:[],
+    });
+    renderCrew();
+  },{name,withPeople});
+  await showList(true);
+  await expect(page.getByRole('button',{name:'View '+name+' profile'})).toBeVisible();
+  await expect(page.locator('[data-decline]')).toHaveText('Decline');
+  await expect(page.locator('.friend-card')).toHaveCount(3);
+  const overflow = await page.locator('.friend-card, .request-person b, .friend-profile-link .row-main b').evaluateAll(
+    nodes => nodes.filter(el=>el.scrollWidth>el.clientWidth+1 || el.scrollHeight>el.clientHeight+1).map(el=>el.className));
+  expect(overflow).toEqual([]);
+  await page.locator('[data-cancel-request]').click();
+  await expect(page.locator('[data-cancel-request]')).toHaveCount(0);
+  await showList(false);
+  await expect(page.locator('.friends-empty')).toContainText('Enter a username');
+  await expect(page.locator('[data-training-now], .friend-card')).toHaveCount(0);
+  expectLocal();
+});
+
 test('Demo profiles show local training and meals and let you copy only a friend’s routines', async ({page,baseURL}) => {
   const expectLocal = await openDemoFriends(page, baseURL, 390);
   const profile = page.locator('.member-profile-sheet');

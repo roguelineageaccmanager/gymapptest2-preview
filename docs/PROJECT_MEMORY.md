@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Preview Friends and simplified Training · 5.5.2 build 7b3e183e8063455b
+
+- Built on Preview 5538ec22. Plan → Training → Weights now shows only the gym, kg/lb display shortcut and plate selection. The pulsing ! on Weights means plate setup has never been saved. A valid selection or explicitly saving an empty list for exact entry clears it. My workouts uses the same pulse for incomplete setups. Both badges keep their accessible text and follow the motion preference.
+- Settings → Training & rankings → Gym equipment holds optional counted plates, bars, kettlebells, dumbbell racks and machine overrides. Search can open these controls directly. Edit plates links to the existing counted inventory and Back returns to Weights. The kg/lb display switch never changes gym markings. No changes to workout calculations or saved data formats.
+- Friends keeps adding by username, incoming requests and live training together above the roster. Long handles wrap without shrinking the actions. Sent requests are separate, and profile links describe workout activity and rank. No changes to sharing permissions or the backend.
+- Verified at 320, 390 and 430 CSS px in Chrome. The nine targeted Training checks and ten targeted Friends checks passed across runs, including one retry of the Friends badge test after a startup timeout. Lint and the service-worker hash check passed.
+
 ## Preview mobile weights, color restoration and dialogs · 5.5.2 build ec3bce4430d1b18a
 
 - Based on Preview c2681366. Training → Weights puts plate sizes and Save above other equipment. The kg/lb shortcut changes the workout display only. Markings, per-gym stock, exact entry and historical loads retain their existing rules. Count buttons use each size's position in the draft before sorting on save. A bar-only change keeps unsaved kg selections.

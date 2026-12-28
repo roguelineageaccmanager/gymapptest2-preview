@@ -3248,7 +3248,10 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 /* Choices still to make in Plan: a pulsing "!" on the field, and a note above the
    list saying what the "!" marks mean. */
 .attn-pulse { animation: attn-pop .5s var(--ease) both, attn-pulse 1.6s ease-in-out .5s infinite; }
-@keyframes attn-pulse { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent), 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); } }
+@keyframes attn-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--attn-color,var(--accent)) 22%, transparent); }
+  50% { box-shadow: 0 0 0 7px transparent, 0 0 0 3px color-mix(in srgb, var(--attn-color,var(--accent)) 35%, transparent); }
+}
 /* The "!" sits beside the label without making it taller, so fields in a row still line up. */
 .field.needs-pick > span .attn-pop { display: inline-grid; width: 14px; height: 14px; margin: -4px 0 -4px 6px; font-size: 10px; vertical-align: middle; }
 .field.needs-pick .choice-trigger { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
@@ -5731,7 +5734,10 @@ html:root body #page-today .up-row {display:grid;grid-template-columns:74px minm
 #plan-tab-workouts {position:relative}
 #plan-tab-workouts .plan-warning {position:absolute;top:4px;left:calc(50% + 12px)}
 #page-plan .routine-missing {display:flex;align-items:center;gap:5px;font-weight:600}
-#page-plan #plan-tab-workouts[aria-selected=true] .plan-warning { background:var(--selected-ink,var(--accent-ink));color:var(--selected-bg,var(--accent)); }
+#page-plan #plan-tab-workouts[aria-selected=true] .plan-warning {
+  --attn-color:var(--selected-ink,var(--accent-ink));
+  background:var(--attn-color); color:var(--selected-bg,var(--accent));
+}
 html:root body #page-plan [data-seg="training"] > .segmented {
   display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:4px; background:none; outline:none; padding:0; border:0; margin-bottom:12px;
 }
@@ -5747,12 +5753,10 @@ html:root body #page-plan [data-seg="training"] > .segmented button[aria-selecte
   color:var(--text); box-shadow:none;
 }
 #page-plan [data-seg="training"] > .segmented .icon { width:17px; height:17px; }
-#page-plan [data-seg="training"] .seg-hint {
-  display: inline-grid; place-items: center; flex: none; width: 21px; height: 21px;
-  background: var(--selected-bg,var(--accent)); color: var(--selected-ink,var(--accent-ink)); border-radius: 50%;
+#page-plan [data-seg="training"] .seg-hint.plan-warning {
+  --attn-color:var(--selected-bg,var(--accent));
+  background:var(--attn-color); color:var(--selected-ink,var(--accent-ink));
 }
-#page-plan [data-seg="training"] .seg-hint .icon { stroke-width: 2.5; }
-#page-plan [data-seg="training"] [aria-selected=true] .seg-hint .icon { transform: rotate(90deg); }
 #page-plan .training-group h2 { font-size:1rem; line-height:1.35; margin:0 2px 8px; }
 #page-plan .training-group { margin:18px 0; }
 html:root body #page-plan .training-settings { padding:6px 14px; }
@@ -5771,36 +5775,36 @@ html:root body #page-plan .training-setting :is(.choice-trigger,.training-sound)
 }
 html:root body #page-plan .training-setting .choice-trigger:not(:focus-visible) { outline:none; }
 #page-plan .training-description .icon { width:14px; height:14px; flex:none; }
-#page-plan .training-plates :is(form,[data-gym-plates]) { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+:is(#page-plan,#page-settings) .training-plates :is(form,[data-gym-plates]) { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
 .saved-plates { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:7px; padding:0; margin:0; list-style:none; }
 .saved-plates li {
   padding:12px 4px; text-align:center; font-size:.85rem; font-variant-numeric:tabular-nums;
   color:var(--text); border:1px solid var(--form-edge); border-radius:var(--r-md); overflow-wrap:anywhere;
 }
 .saved-plates li span { color:var(--muted); }
-#page-plan .training-plates header { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
-#page-plan .training-plates h2 { margin:0; font-size:1rem; line-height:1.25; }
-#page-plan .training-plates output { margin-left:auto; font-size:.78rem; font-weight:650; color:var(--accent-text); }
-#page-plan .training-plates p { width:100%; font-size:.8rem; line-height:1.35; margin:0; }
-#page-plan .training-plates form > label { display:grid; gap:6px; margin:0; font-size:.82rem; font-weight:600; }
-#page-plan .training-plates .plate-options { margin:0; gap:7px; grid-auto-rows:1fr; }
-#page-plan .training-plates .plate-option {
+:is(#page-plan,#page-settings) .training-plates header { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+:is(#page-plan,#page-settings) .training-plates h2 { margin:0; font-size:1rem; line-height:1.25; }
+:is(#page-plan,#page-settings) .training-plates output { margin-left:auto; font-size:.78rem; font-weight:650; color:var(--accent-text); }
+:is(#page-plan,#page-settings) .training-plates p { width:100%; font-size:.8rem; line-height:1.35; margin:0; }
+:is(#page-plan,#page-settings) .training-plates form > label { display:grid; gap:6px; margin:0; font-size:.82rem; font-weight:600; }
+:is(#page-plan,#page-settings) .training-plates .plate-options { margin:0; gap:7px; grid-auto-rows:1fr; }
+:is(#page-plan,#page-settings) .training-plates .plate-option {
   display:flex; align-items:center; justify-content:center; min-height:46px; gap:clamp(4px,1.6vw,8px);
   padding:6px 2px; border:0; border-radius:var(--r-md); font-size:clamp(.8rem,3.8vw,.9rem);
   font-variant-numeric:tabular-nums; font-weight:680; line-height:1.2;
   color:var(--text); background:color-mix(in srgb,var(--text) 7%,transparent);
 }
-#page-plan .training-plates .plate-option:has(:checked) {
+:is(#page-plan,#page-settings) .training-plates .plate-option:has(:checked) {
   background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink));
 }
-:root:is([data-no-backgrounds],[data-clear-fill]) #page-plan .training-plates .plate-option:not(:has(:checked)) {
+:root:is([data-no-backgrounds],[data-clear-fill]) :is(#page-plan,#page-settings) .training-plates .plate-option:not(:has(:checked)) {
   background:transparent;
   border:1px solid var(--form-edge);
 }
-#page-plan .training-plates .plate-option input { margin:0; z-index:1; }
-#page-plan .training-plates .plate-disc-slot { height:auto; flex:none; pointer-events:none; }
-#page-plan .training-plates .plate-disc { width:20px; border:0; box-shadow:none; background:none; opacity:.85; }
-#page-plan .training-plates .plate-disc .icon { width:100%; height:100%; display:block; }
+:is(#page-plan,#page-settings) .training-plates .plate-option input { margin:0; z-index:1; }
+:is(#page-plan,#page-settings) .training-plates .plate-disc-slot { height:auto; flex:none; pointer-events:none; }
+:is(#page-plan,#page-settings) .training-plates .plate-disc { width:20px; border:0; box-shadow:none; background:none; opacity:.85; }
+:is(#page-plan,#page-settings) .training-plates .plate-disc .icon { width:100%; height:100%; display:block; }
 #page-plan .gym-weights .training-plates { margin:0 0 10px; }
 #page-plan .gym-weights form[data-gym-plates] {
   grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
@@ -5811,7 +5815,7 @@ html:root body #page-plan .training-setting .choice-trigger:not(:focus-visible) 
 #page-plan [data-gym-plates] h2 { font-size:1.12rem; }
 #page-plan [data-gym-plates] h2 span { color:var(--muted); font-weight:550; }
 #page-plan [data-gym-plates] output { display:block; margin-top:3px; }
-#page-plan .gym-weights .link-btn {
+:is(#page-plan .gym-weights,#page-settings .weight-tools) .link-btn {
   display:inline-flex; justify-content:center; align-items:center; gap:5px; min-height:44px;
   padding:0 4px; color:var(--accent-text); font-size:.84rem; font-weight:650;
 }
@@ -5823,56 +5827,68 @@ html:root body #page-plan .training-setting .choice-trigger:not(:focus-visible) 
 #page-plan .weights-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:4px 2px 8px; }
 #page-plan .weight-units { display:flex; align-items:center; gap:2px; flex:none; }
 #page-plan .weight-units span { margin-right:4px; font-size:.76rem; font-weight:550; color:var(--muted); }
-#page-plan .weight-units button, #page-plan .plate-count button {
+#page-plan .weight-units button, #page-settings .plate-count button {
   display:grid; place-items:center; width:46px; height:44px; padding:0; border:0;
   background:none; color:var(--muted); border-radius:var(--r-md); font-size:.94rem; font-weight:650;
 }
 #page-plan .weight-units button[aria-pressed=true] {
   background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink));
 }
-#page-plan .equipment-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 8px; }
-#page-plan .equipment-pair .field { display:grid; gap:6px; margin:0; min-width:0; align-content:end; font-size:.82rem; font-weight:600; }
-#page-plan .plate-count { display:grid; grid-template-columns:minmax(0,1fr) 46px minmax(36px,auto) 46px; align-items:center; }
-#page-plan .plate-count button { color:var(--accent-text); }
-#page-plan .plate-count button[aria-disabled=true] { opacity:.45; }
-#page-plan .plate-count b { display:flex; align-items:center; gap:6px; font-size:.92rem; }
-#page-plan .plate-count output { font-size:1rem; font-weight:700; margin:0; text-align:center; color:var(--text); overflow-wrap:anywhere; }
-#page-plan .plate-count .icon, #page-plan .gym-weights .link-btn .icon { width:18px; height:18px; flex:none; }
+#page-settings .equipment-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 8px; }
+#page-settings .equipment-pair .field { display:grid; gap:6px; margin:0; min-width:0; align-content:end; font-size:.82rem; font-weight:600; }
+#page-settings .plate-count { display:grid; grid-template-columns:minmax(0,1fr) 46px minmax(36px,auto) 46px; align-items:center; }
+#page-settings .plate-count button { color:var(--accent-text); }
+#page-settings .plate-count button[aria-disabled=true] { opacity:.45; }
+#page-settings .plate-count b { display:flex; align-items:center; gap:6px; font-size:.92rem; }
+#page-settings .plate-count output { font-size:1rem; font-weight:700; margin:0; text-align:center; color:var(--text); overflow-wrap:anywhere; }
+#page-settings .plate-count .icon, :is(#page-plan .gym-weights,#page-settings .weight-tools) .link-btn .icon { width:18px; height:18px; flex:none; }
 @media (prefers-reduced-motion: no-preference) {
-  #page-plan .gym-weights :is(.plate-option,.weight-units button,.plate-count button) {
+  :is(#page-plan .gym-weights,#page-settings .weight-tools) :is(.plate-option,.weight-units button,.plate-count button) {
     transition:transform .15s var(--ease);
   }
-  #page-plan .gym-weights :is(.plate-option,.weight-units button,.plate-count button):active { transform:scale(.94); }
-  #page-plan .weight-tools summary .icon:last-child { transition:transform .18s var(--ease); }
+  :is(#page-plan .gym-weights,#page-settings .weight-tools) :is(.plate-option,.weight-units button,.plate-count button):active { transform:scale(.94); }
+  #page-settings .weight-tools summary .icon:last-child { transition:transform .18s var(--ease); }
 }
-#page-plan .training-plates .plate-option:focus-within:not(:has(:focus-visible)) { outline:none; }
-#page-plan .training-plates form > label .input { min-width:0; min-height:44px; font-weight:450; }
+:is(#page-plan,#page-settings) .training-plates .plate-option:focus-within:not(:has(:focus-visible)) { outline:none; }
+:is(#page-plan,#page-settings) .training-plates form > label .input { min-width:0; min-height:44px; font-weight:450; }
 #page-plan .weights-location {
   display:flex; align-items:center; gap:6px; margin:0; color:var(--muted);
   font-size:.82rem; font-weight:600; overflow-wrap:anywhere;
 }
 #page-plan .weights-location .icon { width:16px; height:16px; flex:none; }
-#page-plan .gym-weights .weight-tools { padding-block:4px; margin-bottom:10px; }
-#page-plan .weight-tools summary {
+#page-settings .equipment-settings .weight-tools { padding-block:4px; margin-bottom:10px; }
+#page-settings .weight-tools summary {
   display:grid; grid-template-columns:22px minmax(0,1fr) 18px; align-items:center;
   gap:10px; min-height:62px; padding:9px 0; cursor:pointer; list-style:none; color:var(--text);
 }
-#page-plan .weight-tools summary::-webkit-details-marker { display:none; }
-#page-plan .weight-tools summary .icon { width:100%; color:var(--accent-text); }
-#page-plan .weight-tools summary .icon:last-child { color:var(--muted); }
-#page-plan .weight-tools details[open] > summary .icon:last-child { transform:rotate(45deg); color:var(--accent-text); }
-#page-plan .weight-tools summary b { display:block; font-size:.94rem; font-weight:680; line-height:1.2; }
-#page-plan .weight-tools summary small { display:block; margin-top:3px; font-size:.79rem; line-height:1.3; color:var(--muted); }
-#page-plan .weight-tools form { padding:8px 0 16px; }
-#page-plan .weight-tools [data-machine-fields] { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
-#page-plan .weight-tools [data-machine-fields] label { display:grid; gap:6px; font-size:.82rem; font-weight:600; }
-#page-plan .weight-tools .input { min-height:44px; min-width:0; max-width:100%; font-weight:450; }
-#page-plan .weight-tools [data-stack-preview] { margin:0; font-size:.9rem; }
-#page-plan .weight-tools [data-stack-preview]:empty { display:none; }
-#page-plan .weight-tools .rack-options { grid-template-columns:repeat(5,minmax(0,1fr)); }
-#page-plan .weight-tools .rack-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-block:-8px; }
-#page-plan .weight-tools .rack-actions button { display:flex; gap:3px; align-items:center; min-height:44px; padding:0 3px; font-size:.82rem; }
-#page-plan .weight-tools .rack-actions .icon { width:15px; }
+#page-settings .weight-tools summary::-webkit-details-marker { display:none; }
+#page-settings .weight-tools summary .icon { width:100%; color:var(--accent-text); }
+#page-settings .weight-tools summary .icon:last-child { color:var(--muted); }
+#page-settings .weight-tools details[open] > summary .icon:last-child { transform:rotate(45deg); color:var(--accent-text); }
+#page-settings .weight-tools summary b { display:block; font-size:.94rem; font-weight:680; line-height:1.2; }
+#page-settings .weight-tools summary small { display:block; margin-top:3px; font-size:.79rem; line-height:1.3; color:var(--muted); }
+#page-settings .weight-tools form { padding:8px 0 16px; }
+#page-settings .weight-tools [data-machine-fields] { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+#page-settings .weight-tools [data-machine-fields] label { display:grid; gap:6px; font-size:.82rem; font-weight:600; }
+#page-settings .weight-tools .input { min-height:44px; min-width:0; max-width:100%; font-weight:450; }
+#page-settings .weight-tools [data-stack-preview] { margin:0; font-size:.9rem; }
+#page-settings .weight-tools [data-stack-preview]:empty { display:none; }
+#page-settings .weight-tools .rack-options { grid-template-columns:repeat(5,minmax(0,1fr)); }
+#page-settings .weight-tools .rack-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-block:-8px; }
+#page-settings .weight-tools .rack-actions button { display:flex; gap:3px; align-items:center; min-height:44px; padding:0 3px; font-size:.82rem; }
+#page-settings .weight-tools .rack-actions .icon { width:15px; }
+#page-settings .equipment-settings { padding-block:4px; }
+#page-settings .equipment-settings > summary {
+  display:flex; align-items:center; gap:10px; min-height:58px; padding:6px 0;
+  color:var(--text); font-weight:650; list-style:none; cursor:pointer;
+}
+#page-settings .equipment-settings > summary::-webkit-details-marker { display:none; }
+#page-settings .equipment-settings > summary small { display:block; font-size:.8rem; color:var(--muted); font-weight:500; margin-top:3px; }
+#page-settings .equipment-settings > summary .icon { color:var(--accent-text); flex:none; }
+#page-settings .equipment-settings > summary .icon:last-child { margin-left:auto; width:17px; color:var(--muted); }
+#page-settings .equipment-settings[open] > summary .icon:last-child { transform:rotate(90deg); }
+#page-settings .equipment-settings .weight-tools { border-top:1px solid var(--line); }
+
 #page-plan .compact-routines { border-radius:var(--r-lg); gap:2px; padding-block:4px; }
 html:root body #page-plan .compact-routines .routine-item .routine:not(:focus-visible) { outline:0; background:transparent; }
 @media (max-width:360px) {

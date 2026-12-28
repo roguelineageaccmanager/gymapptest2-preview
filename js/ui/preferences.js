@@ -156,8 +156,8 @@ function mountGym(sheet) {
     sheet.querySelector('[data-plate-title]').textContent = tr('Available plates','Verfügbare Scheiben') + ' (' + inventory.unit + ')';
     replaceContent(sheet.querySelector('[data-inventory]'), inventory.fromEquipment ? html`
       ${savedPlateList(inventory)}
-      <p class="muted small">${tr('Edit these plates in Plan → Training → Weights → Weight units and equipment.',
-        'Scheiben unter Plan → Training → Gewichte → Gewichtseinheiten und Geräte ändern.')}</p>` : html`
+      <p class="muted small">${tr('Edit these plates in Plan → Training → Weights → Edit plates.',
+        'Unter Plan → Training → Gewichte kannst du die Scheiben bearbeiten.')}</p>` : html`
       <p class="muted small">${tr('Use a decimal point. Separate sizes with spaces.','Dezimalpunkt verwenden. Größen mit Leerzeichen trennen.')}</p>
       ${plateFields(inventory.plates)}`);
     if (sheet.elements.custom && s.language === 'de') sheet.elements.custom.parentElement.firstChild.textContent = 'Weitere Größen in kg';
