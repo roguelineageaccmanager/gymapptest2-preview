@@ -25,7 +25,7 @@ import { calorieStatus, CALORIE_STATUS_TEXT } from '../domain/food-diary.js';
 import { freestyleOn } from '../domain/week-plan.js';
 import { lastPerformance, missingPick, plannedOn, yesterdayChoice } from '../domain/workout-launch.js';
 import { actionSheet, openSheet } from './sheet.js';
-import { exerciseIcon, openExerciseGuide } from './exercise-guide.js';
+import { exerciseIcon, openExerciseGuide, routineCover } from './exercise-guide.js';
 
 // Coming up starts with one week; each "Show more days" doubles it (7 → 14 → 28 → 56).
 const UPCOMING_START = 7, UPCOMING_MAX = 56;
@@ -343,12 +343,16 @@ function upcoming() {
     if (item.rest) {
       const first = item.days[0], last = item.days.at(-1), many = item.days.length > 1;
       const day = DOW[first.idx].slice(0, 3) + (many ? '–' + DOW[last.idx].slice(0, 3) : '');
-      const dates = !many ? fmtShort(first.ds) : first.d.getMonth() === last.d.getMonth() ? first.d.getDate() + '–' + fmtShort(last.ds) : fmtShort(first.ds) + '–' + fmtShort(last.ds);
+      const dates = !many ? fmtShort(first.ds) : first.d.getMonth() === last.d.getMonth()
+        ? first.d.getDate() + '–' + fmtShort(last.ds)
+        : html`${fmtShort(first.ds)}–<wbr>${fmtShort(last.ds)}`;
       return html`<li data-key="up-${first.ds}"><div class="up-row rest${many ? ' up-rest-group' : ''}"><span class="up-day"><b>${day}</b><small>${dates}</small></span>
+        <span class="routine-cover" aria-hidden="true">${icons.moon}</span>
         <span class="up-name">Rest<small>${many ? item.days.length + ' days' : ''}</small></span></div></li>`;
     }
     const { w, ds, idx } = item, done = loggedOn(ds, w);
     return html`<li data-key="up-${ds}"><button type="button" class="up-row${done ? ' done' : ''}" data-preview="${ds}"><span class="up-day"><b>${DOW[idx].slice(0, 3)}</b><small>${fmtShort(ds)}</small></span>
+      ${routineCover(w,state.workouts[w]?.[0],state.settings)}
       <span class="up-name">${w}<small>${done ? 'Logged' : state.bypass[ds] ? 'Bypass day' : workoutSummary(state.workouts[w])}</small></span></button></li>`;
   };
   return html`<div class="up-weeks" data-surface="group" data-key="up-weeks" role="group" aria-label="Upcoming days">${[...weeks].map(([monday, items]) => {

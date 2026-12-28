@@ -92,6 +92,35 @@ test('workout illustrations respect saved badges, repeated days and setup remind
   await expect(title(page)).toHaveText('Cables and sides');
 });
 
+test('upcoming icons follow the saved workout and open its read-only preview', async ({page}) => {
+  await page.clock.setFixedTime(new Date(2026,11,28,12));
+  await demo(page,320);
+  const list = page.locator('#page-today .up-weeks');
+  const covers = list.locator('.routine-cover');
+  await expect(covers).toHaveCount(7);
+  const cables = list.locator('[data-preview="2027-01-01"]');
+  await expect(cables.locator('[data-setup-art]')).toHaveAttribute('src', /lat-pulldown--latbar--wide-thumb/);
+  await cables.locator('.routine-cover').scrollIntoViewIfNeeded();
+  await cables.locator('.guide-cutout').click();
+  await expect(page.locator('#session.session-preview .preview-note')).toBeVisible();
+  await expect(page.locator('#session')).toContainText('Cables and sides');
+  await page.locator('#sessionBack').click();
+  await page.locator('#page-today [data-more]').click();
+  await expect(covers).toHaveCount(14);
+  await expect(list.locator('[data-preview="2027-01-08"] [data-setup-art]')).toHaveAttribute('src', /lat-pulldown--latbar--wide-thumb/);
+  await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    state.settings.workoutBadges = {Bodyweight:'BW'};
+    Object.assign(state.schedule,{2:null,3:null,4:null});
+    (await import('/js/ui/today.js')).renderToday();
+  });
+  await expect(list.locator('[data-preview="2026-12-29"] .routine-mark')).toHaveText('BW');
+  const rest = list.locator('.up-rest-group').first();
+  await expect(rest.locator('.routine-cover .icon')).toBeVisible();
+  await expect(rest.locator('.up-name')).toContainText('3 days');
+  expect(await list.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
+
 test('Workout menu opens the intended editor, returns focus and keeps the drag target separate', async ({page}) => {
   await demo(page, 320);
   await page.locator('.nav-btn[data-page=plan]').click();

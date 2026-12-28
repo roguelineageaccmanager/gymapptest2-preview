@@ -58,7 +58,7 @@ html:root body #page-plan .compact-routines .routine-item.dragging { background:
   overflow: visible;
 }
 #page-plan #plan-pane-workouts .compact-routines:not(.reorderable) .routine { padding-inline-start: 10px; }
-#page-plan .compact-routines .routine-cover {
+.routine-cover {
   display: grid;
   grid-template-columns: minmax(0,1fr);
   place-items: center;
@@ -66,8 +66,8 @@ html:root body #page-plan .compact-routines .routine-item.dragging { background:
   height: var(--art-size);
   color: var(--accent-text);
 }
-#page-plan .compact-routines .routine-cover .setup-art { width: 100%; }
-#page-plan .compact-routines .routine-mark {
+.routine-cover .setup-art { width: 100%; }
+.routine-cover .routine-mark {
   display: block;
   width: 100%;
   height: auto;
@@ -78,7 +78,7 @@ html:root body #page-plan .compact-routines .routine-item.dragging { background:
   padding-block: 6px;
   color: var(--badge-ink, var(--control-ink, var(--accent-text)));
 }
-:root:is([data-clear-badges],[data-no-backgrounds]) #page-plan .compact-routines .routine-mark {
+:root:is([data-clear-badges],[data-no-backgrounds]) :is(#page-plan,#page-today) .routine-cover .routine-mark {
   background: transparent;
   color: var(--accent-text);
 }

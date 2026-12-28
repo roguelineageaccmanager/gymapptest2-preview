@@ -541,7 +541,6 @@ button.up-row { border-radius: var(--r-md); }
 .up-name { flex: 1; min-width: 0; font-weight: 800; font-size: 16px; overflow-wrap: anywhere; }
 .up-name small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
 .up-row.rest .up-name { color: var(--dim); font-weight: 600; }
-.up-thumb { flex: none; width: 32px; height: 32px; margin-left: auto; border-radius: 8px; object-fit: cover; }
 .up-row.done .up-name small { color: var(--accent-text); }
 
 /* ---------- calendar ---------- */
@@ -5523,7 +5522,18 @@ html:root body #page-today .week-boxes .week-day.done {color:var(--text)}
 #page-today .up-weeks > section + section {padding-top:0}
 #page-today .up-weeks {margin-top:10px;padding:6px;gap:4px}
 #page-today .up-list {display:grid;gap:4px;padding:0}
-html:root body #page-today .up-row {display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;text-align:left;gap:12px;padding:8px 10px}
+html:root body #page-today .up-row {
+  --art-size: clamp(38px, 11vw, 44px);
+  display: grid;
+  grid-template-columns: 3.75rem var(--art-size) minmax(0, 1fr);
+  align-items: center;
+  text-align: left;
+  gap: clamp(7px, 3vw, 12px);
+  padding: 5px 10px;
+}
+#page-today .up-row.rest { opacity: 1; }
+#page-today .up-rest-group .up-day small { text-wrap: balance; }
+#page-today .up-row.rest :is(.routine-cover,.up-name) { color: var(--muted); }
 #page-today .up-row :is(.up-day,.up-name) {display:grid;gap:2px;min-width:0;white-space:normal;line-height:1.24}
 #page-today .up-row .up-day b {font-size:.84rem}
 #page-today .up-row .up-name {font-size:.9rem}

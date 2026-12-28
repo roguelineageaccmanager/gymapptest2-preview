@@ -1,5 +1,10 @@
 # Gym app project memory
 
+## Preview upcoming workout icons · 5.5.2 build 2e5b42fcbcc26a30
+
+- Based on c2afeae4. Upcoming days on Today reuse the My workouts illustration and badge logic, including saved exercise setup and the dumbbell fallback. Rest days use the Schedule moon. Tapping the illustration opens the same read-only workout preview as the row. The dates, summaries and Show more days behavior stay intact.
+- Passed lint, service worker verification, 203 unit tests and 12 focused Chrome checks. Checked 320, 390 and 430 px with light, dark and colored themes, including long names, custom badges, a rest period crossing New Year, logged and bypassed days and expansion to 14 days.
+
 ## Preview exercise editor and guide · 5.5.2 build b90f6984b26be88e
 
 - Integrated f7d64da5 with the My workouts update from 5817cd16. The workout list keeps its compact illustrated rows and inline reminders. The larger drawing appears when an exercise is opened.

@@ -1,6 +1,7 @@
 import { html, on, raw, render, reducedMotion } from '../core/dom.js';
 import { ATTACHMENTS, attachmentLabel, positionTitle, gripLabel, loggingPositions } from '../domain/attachments.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
+import { workoutBadge } from '../domain/plan.js';
 import {
   getExerciseGuide, guideCatalogueImages, guideCatalogEntry, guideEquipmentId, guideInstructionSource,
   guideVariantDetail, isSelectableGuideExercise,
@@ -116,6 +117,14 @@ export function setupArtwork(kind, key, attachment, { detail = false, closeup = 
   const hands = closeup && art?.closeup && positionTitle(key) === 'Grip';
   return html`<span class="setup-art${hands ? ' setup-hand-detail' : ''}" data-key="art-${kind}-${id}-${attachment || 'standard'}-${grip || 'default'}" aria-hidden="true">${icons.dumbbell}${src
     ? html`<img data-setup-art${localGuideSource(src)}${detail ? thumbnailFallback(art,src) : ''} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
+}
+
+// Today and My workouts show the same badge or saved first exercise.
+export function routineCover(name, first, settings) {
+  const art = settings.workoutBadges?.[name]
+    ? html`<span class="routine-mark">${workoutBadge(name,settings)}</span>`
+    : first ? setupArtwork('exercise',first.name,first.attachment,{grip:first.grip}) : icons.dumbbell;
+  return html`<span class="routine-cover" aria-hidden="true">${art}</span>`;
 }
 
 export function exerciseIcon(exercise, thumbnail = true, detail = false) {

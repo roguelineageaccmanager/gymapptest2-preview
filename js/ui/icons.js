@@ -4,6 +4,7 @@ import { raw } from '../core/dom.js';
 const svg = (d) => raw(`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
 
 export const icons = {
+  moon: svg('<path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/>'),
   coffee: svg('<path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h1.5a3 3 0 0 1 0 6H17M6 3v2m4-2v2m4-2v2"/>'),
   bowl: svg('<path d="M2 12h20a10.5 10.5 0 0 1-6.5 8h-7A10.5 10.5 0 0 1 2 12ZM4 12a5 5 0 0 1 7-5 5.5 5.5 0 0 1 9 5M10 10l3-1M15 7l4-5"/>'),
   cloche: svg('<path d="M2 17h20M4 20h16M3.5 17a8.5 8.5 0 0 1 17 0M12 8.5V5m-2 0h4"/>'),

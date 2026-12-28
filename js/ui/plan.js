@@ -1,7 +1,7 @@
 import { exerciseTargets } from './setup-focus.js';
 import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
 import { exactEntry, canAddExercise, configureLibraryExercise, chooseAttachment, chooseGrip, completeGrip, defaultExerciseSetup, libraryMatches, libraryResult, chooseLibraryFilter, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
-import { setupArtwork, exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
+import { routineCover, setupArtwork, exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
@@ -79,7 +79,6 @@ function rotationCard() {
 
 const planMode = () => (freestyleOn(state.settings.weekPlan) ? 'freestyle' : weekPlanOn() && !state.settings.weekPlan.repeats ? 'this-week' : rotationOn() ? 'rotation' : 'week');
 const repeatIcon = html`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V9a3 3 0 0 1 3-3h14m-3-3 3 3-3 3M21 13v2a3 3 0 0 1-3 3H4m3 3-3-3 3-3"/></svg>`;
-const restIcon = html`<svg class="icon schedule-rest" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></svg>`;
 const SCHEDULE_TYPES = [
   {value:'week', label:'Repeat weekly', badge:repeatIcon, description:'Same days each week.'},
   {value:'this-week', label:'Plan by week', badge:navIcons.calendar, description:'Set each week separately.'},
@@ -88,7 +87,7 @@ const SCHEDULE_TYPES = [
 ];
 const scheduleChoice = options => chooseOption({ ...options, className:'schedule-choices', layout:'schedule', navigation:'close' });
 function scheduleBadge(name) {
-  if (!name) return restIcon;
+  if (!name) return icons.moon;
   const badge = workoutBadge(name, state.settings);
   return Array.from(badge).length > 1 ? html`<span class="schedule-initials">${badge}</span>` : badge;
 }
@@ -261,7 +260,7 @@ async function editScheduledDay(trigger, i) {
       pick.onclick = async () => {
         const choice = await scheduleChoice({trigger:pick,title:'Choose workout',subtitle:scheduleDayTitle(i,when),selected,
           options:[...names.map(name=>({value:name,label:name,badge:scheduleBadge(name),
-            description:workoutSummary(state.workouts[name])})),{value:'',label:'Rest day',badge:restIcon,description:'No workout scheduled'}]});
+            description:workoutSummary(state.workouts[name])})),{value:'',label:'Rest day',badge:icons.moon,description:'No workout scheduled'}]});
         if (choice === null || !pick.isConnected) return;
         selected = choice;
         replaceContent(pick.querySelector('.choice-badge'),html`${workoutMark()}`);
@@ -357,7 +356,7 @@ async function editWeek() {
       setFormPicker(sheet, picker => scheduleChoice({
         ...picker,
         options:picker.options.map(option => ({...option, badge:!option.value ? icons.minus
-          : option.value === 'rest' ? restIcon : scheduleBadge(option.label)})),
+          : option.value === 'rest' ? icons.moon : scheduleBadge(option.label)})),
       }));
     },
     actions:[{label:'Save schedule',tone:'primary',submit:true,onClick:(close,sheet)=>{
@@ -499,13 +498,6 @@ function routineSetupHint(name) {
     : `${missing.length} incomplete setups`;
 }
 
-function routineCover(name, first) {
-  if (state.settings.workoutBadges?.[name]) {
-    return html`<span class="routine-mark">${workoutBadge(name,state.settings)}</span>`;
-  }
-  return first ? setupArtwork('exercise',first.name,first.attachment,{grip:first.grip}) : icons.dumbbell;
-}
-
 function routineRow(name, index, reorderable) {
   const exercises = state.workouts[name];
   const hint = routineSetupHint(name);
@@ -516,7 +508,7 @@ function routineRow(name, index, reorderable) {
       aria-label="${name}: position ${index + 1}. Drag to reorder or use Alt and arrow up or down."
       aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${icons.grip}</button>` : ''}
     <button type="button" class="routine" data-edit="${name}">
-      <span class="routine-cover" aria-hidden="true">${routineCover(name,exercises[0])}</span>
+      ${routineCover(name,exercises[0],state.settings)}
       <span class="row-main">
         <span class="routine-name"><b class="routine-title">${name}</b>
           ${hint ? html`<span class="routine-missing" title="${hint}">${planWarning(hint)}</span>` : ''}</span>
