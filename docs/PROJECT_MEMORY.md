@@ -1,11 +1,19 @@
 # Gym app project memory
 
-## Preview exercise editor and guide · 5.5.2 build f170da70c828b9fb
+## Preview exercise editor and guide · 5.5.2 build b90f6984b26be88e
 
-- Based on Preview d12551ad. The Plan editor pairs a larger exercise drawing with front and back muscle maps. The primary and secondary labels sit below the drawings. Equipment and setup controls now sit above Set targets. The guide and setup sheets also use larger maps.
+- Integrated f7d64da5 with the My workouts update from 5817cd16. The workout list keeps its compact illustrated rows and inline reminders. The larger drawing appears when an exercise is opened.
+
+- The Plan editor pairs a larger exercise drawing with front and back muscle maps. The primary and secondary labels sit below the drawings. Equipment and setup controls now sit above Set targets. The guide and setup sheets also use larger maps.
 - The attachment, grip and foot placement controls show the selected artwork. The Plan chooser previews a highlighted option on hover or keyboard focus. Choosing a fixed handle clears any incompatible grip. The guide updates the start and finish frames, muscle targets and Equipment details independently of the saved workout. Adding a lift from a guide carries the preview into setup confirmation.
 - Reused the existing catalogue and reviewed artwork. Where available, enlarged drawings fall back to their matching thumbnails if the full frame cannot load offline.
 - Lint, the service worker hash check, 203 unit tests and 38 distinct Chrome checks passed across the work. Checked 320, 390 and 430 px, clear Glass, Reduce Motion, artwork changes, setup confirmation, cancellation, guide navigation and offline behavior.
+
+## Preview My workouts · 5.5.2 build a2a86451f6282f64
+
+- Based on Preview d12551ad. Plan shows the first exercise’s existing artwork with the saved attachment and grip. A custom workout badge takes priority. Empty workouts and missing artwork use the dumbbell. Tapping the image opens the workout. The drag grip and backgroundless menu keep separate 44 px targets.
+- Weekdays sit beside exercise and set totals. Long names and repeated days wrap. With Clear enabled, Keep outlines controls inset separators. Filled rows keep their individual surfaces. A pulsing ! by the title identifies incomplete setups, with the reason in the menu and accessible label. Reduce Motion stops the pulse. Start still requires the necessary attachments.
+- Passed lint, worker hash verification, 203 unit tests, 25 targeted Chrome checks and the fresh install/offline reopen check. Reviewed Chrome and WebKit at 320, 390 and 430 CSS px. All seven sample workouts fit in 56 px rows at each width.
 
 ## Preview beta notice · 5.5.2 build 8840e7d787455470
 

@@ -4355,7 +4355,6 @@ html:root[data-no-backgrounds] body :is(
 .plan-workout-list .routine { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content) auto; align-items: center; gap: 8px; }
 .plan-workout-list .row-main { min-width: 0; }
 .plan-workout-list .row-main b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.plan-workout-list .routine-days { max-width: clamp(60px, 23vw, 128px); overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 11px; text-align: end; white-space: nowrap; }
 .shared-plan-list > .shared-profile-row { gap: 10px; }
 .shared-plan-list > .shared-profile-row .row-main { min-width: 0; overflow-wrap: anywhere; }
 .shared-plan-list > .shared-profile-row > .icon { flex: none; width: 16px; }
@@ -5415,7 +5414,6 @@ html:root body :is(.quick-exercise-sheet,#page-plan) .exercise-library-filters .
   #page-today .ready-facts { font-size: .71rem; }
   #session .ex-card { --exercise-gutter: 8px; }
   #session .ex-head:has(.more-trigger) { gap: 4px; }
-  #page-plan .compact-routines .routine-days { max-width: 15vw; }
 }
 
 html[data-no-backgrounds] #session .sets { --set-row-gap: 6px; }

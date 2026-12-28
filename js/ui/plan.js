@@ -491,25 +491,38 @@ function routineOptions(name) {
   return html`<button type="button" class="more-trigger" data-routine-options="${name}" aria-label="More options for ${name}" aria-haspopup="dialog">${icons.more}</button>`;
 }
 
-function routineRow(name, index, reorderable) {
+function routineSetupHint(name) {
   const missing = incompleteSetups(name);
-  const hint = missing.length === 1
+  if (!missing.length) return '';
+  return missing.length === 1
     ? (needsNewAttachment(missing[0]) ? 'Attachment' : positionTitle(missing[0].name)) + ' needed'
     : `${missing.length} incomplete setups`;
+}
+
+function routineCover(name, first) {
+  if (state.settings.workoutBadges?.[name]) {
+    return html`<span class="routine-mark">${workoutBadge(name,state.settings)}</span>`;
+  }
+  return first ? setupArtwork('exercise',first.name,first.attachment,{grip:first.grip}) : icons.dumbbell;
+}
+
+function routineRow(name, index, reorderable) {
+  const exercises = state.workouts[name];
+  const hint = routineSetupHint(name);
   const days = DOW.filter((_,i) => state.schedule[i] === name);
   const schedule = days.length === 7 ? 'Daily' : days.map(d => d.slice(0,3)).join(', ');
-  const badge = state.settings.workoutBadges?.[name] ? workoutBadge(name,state.settings) : '';
   return html`<div class="routine-item" data-surface="group" data-key="routine-${name}" data-routine="${name}">
     ${reorderable ? html`<button type="button" class="drag-handle routine-drag" data-drag-workout
       aria-label="${name}: position ${index + 1}. Drag to reorder or use Alt and arrow up or down."
       aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${icons.grip}</button>` : ''}
     <button type="button" class="routine" data-edit="${name}">
+      <span class="routine-cover" aria-hidden="true">${routineCover(name,exercises[0])}</span>
       <span class="row-main">
-        <b class="routine-title">${name}${badge ? html`<span class="routine-mark" aria-hidden="true">${badge}</span>` : ''}</b>
-        <small>${workoutSummary(state.workouts[name])}</small>
-        ${missing.length ? html`<small class="routine-missing"><i class="plan-warning" aria-hidden="true">!</i>${hint}</small>` : ''}
+        <span class="routine-name"><b class="routine-title">${name}</b>
+          ${hint ? html`<span class="routine-missing" title="${hint}">${planWarning(hint)}</span>` : ''}</span>
+        <small>${schedule ? html`<span class="routine-days">${schedule}</span>` : ''}
+          <span>${workoutSummary(exercises)}</span></small>
       </span>
-      ${schedule ? html`<span class="routine-days">${schedule}</span>` : ''}
     </button>
     ${routineOptions(name)}
   </div>`;
@@ -587,8 +600,9 @@ function planPaneBody(pane) {
     ${scheduleWeek()}
     ${account.statusTone === 'error' && account.status ? html`<p class="hint" role="status" data-key="schedule-sync-error">${account.status}</p>` : ''}`;
   const names = Object.keys(state.workouts);
-  return html`<div class="plan-routines-heading"><h2 data-key="mine">Workouts <small>${names.length}</small></h2>
-      <button type="button" class="btn btn-primary" data-new data-key="new">${icons.plus} New workout</button></div>
+  const heading = names.length ? `${names.length} ${names.length === 1 ? 'workout' : 'workouts'}` : 'Workouts';
+  return html`<div class="plan-routines-heading"><h2 data-key="mine">${heading}</h2>
+      <button type="button" class="btn btn-primary" data-new data-key="new" aria-label="New workout">${icons.plus} New</button></div>
     ${names.length ? html`<div class="routine-list plan-workout-list compact-routines${names.length > 1 ? ' reorderable' : ''}" data-key="routines">
       ${names.map((name,index) => routineRow(name, index, names.length > 1))}
     </div>` : html`<div class="empty-inline" data-key="no-routines"><p>No workouts yet.</p><p class="muted">Create one like Push, Pull, Legs, Upper or Lower.</p></div>`}
@@ -1411,7 +1425,7 @@ export function initPlan() {
       active?.day === name && {key:'resume', label:'Resume workout', icon:icons.play},
       available && !active && {key:'start', label:'Start workout', icon:icons.play},
       !view && {key:'edit', label:'Edit workout', icon:icons.edit,
-        detail:missing ? (missing === 1 ? 'Choose an attachment to start' : 'Choose attachments to start') : ''},
+        detail:missing ? (missing === 1 ? 'Choose an attachment to start' : 'Choose attachments to start') : routineSetupHint(name)},
       {key:'rename', label:'Rename workout', icon:icons.label},
       {key:'duplicate', label:'Duplicate workout', icon:icons.copy},
       {key:'delete', label:'Delete workout', icon:icons.trash, danger:true},
