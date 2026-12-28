@@ -3,6 +3,7 @@
 import { supabase, isMissingSchema } from './client.js';
 import { read, readText, write, writeText, remove, emit } from '../core/store.js';
 import { favoriteKey } from '../domain/food-diary.js';
+import { goalStart, validDay } from '../domain/daily-goals.js';
 import { stableStringify } from '../domain/plan.js';
 
 const prefix = uid => 'dietDiary:' + uid;
@@ -35,6 +36,16 @@ const byId = (rows, key) => new Map((Array.isArray(rows) ? rows : [])
 const checklistDays = (row, fallback = []) => new Set(Array.isArray(row?.days)
   ? row.days.filter(day => typeof day === 'string') : fallback);
 
+// Backdating may extend a goal's history. A later sync or an older client
+// must never shorten it. Leave undated legacy rows for the local UI to date.
+function checklistRow(row, days, ...starts) {
+  const merged = { ...row, days: [...days] };
+  const startedOn = [row.startedOn, ...starts].filter(validDay).sort()[0];
+  if (startedOn) merged.startedOn = goalStart({ startedOn, days: merged.days });
+  else delete merged.startedOn;
+  return merged;
+}
+
 function mergeChecklist(before, current, result) {
   for (const [id, local] of current) {
     const base = before.get(id), remote = result.get(id);
@@ -49,10 +60,10 @@ function mergeChecklist(before, current, result) {
 
     // A rename and a completion change can arrive independently.
     const label = remote && local.label === base?.label ? remote.label : local.label;
-    result.set(id, { ...local, ...remote, label, days: [...days] });
+    result.set(id, checklistRow({ ...local, ...remote, label }, days, local.startedOn, base?.startedOn));
   }
   for (const [id, row] of result) {
-    if (!current.has(id)) result.set(id, { ...row, days: [...checklistDays(row)] });
+    if (!current.has(id)) result.set(id, checklistRow(row, checklistDays(row)));
   }
 }
 

@@ -47,7 +47,7 @@ const ALL_STEPS = [
   { page: 'diet', before: showOverview, target: '#page-diet .diet-energy', title: 'Meals · calories', text: 'Calories left for the day, with protein, carbs and fat. Set your goals with Set goal or Edit goal.' },
   { page: 'diet', before: showOverview, target: '#page-diet [data-meal="Breakfast"] .meal-add', title: 'Meals · add food', text: 'Tap + on a meal. Talk with Gemini by typing, attaching a photo, or sending both. You can also scan a barcode or nutrition label. Foods you had before come back with one tap.' },
   { page: 'diet', before: showOverview, target: '#page-diet .meals-water', title: 'Meals · water', text: 'Tap +250, +500 or +750 ml as you drink, or enter any amount.' },
-  { page: 'diet', before: dietTab('Checklist'), target: '#page-diet .section-tabs', title: 'Meals · checklist', text: 'Daily things like creatine or vitamins. Tick them off, they reset every day.' },
+  { page: 'diet', before: dietTab('Checklist'), target: '#page-diet .section-tabs', title: 'Meals · Daily Goals', text: 'Log water, check off your own goals and review your progress by week, month or year.' },
   // Friends
   { page: 'crew', before: clickTab('#crew-tab-ranking'), target: '#crew-tab-ranking, #page-crew .crew-intro', title: 'Friends · leaderboard', text: 'Compare ranks with your friends and everyone in the app.' },
   { page: 'crew', before: clickTab('#crew-tab-friends'), target: '#crew-tab-friends, #page-crew .crew-intro', title: 'Friends · friends', text: 'Add friends by username, accept requests and open their profiles to see their plan, calendar and meals.' },

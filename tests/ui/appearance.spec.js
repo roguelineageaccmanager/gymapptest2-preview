@@ -41,7 +41,7 @@ for (const [theme, width] of [['Gray', 390], ['Purple', 320], ['White Glass', 39
     await nav.getByRole('button', {name:'Meals'}).click();
     const meal = page.locator('.meal-row').first();
     const checkMeals = async () => {
-      await expect(page.getByRole('tab', {name:'Checklist'})).toHaveCSS('background-color', clear);
+      await expect(page.getByRole('tab', {name:'Daily Goals'})).toHaveCSS('background-color', clear);
       await expect(page.getByRole('button', {name:'Edit goal'})).toHaveCSS('box-shadow', 'none');
       await expect(meal).toHaveCSS('background-color', clear);
       await expect(meal).toHaveCSS('box-shadow', 'none');

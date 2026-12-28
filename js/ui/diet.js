@@ -6,6 +6,8 @@ import { streakBadge } from './streak.js';
 import { icons, navIcons } from './icons.js';
 import { switchSectionTab, animateViewArrival, refresh, go } from '../core/router.js';
 import { tr } from './preferences.js';
+import { diaryOwnerKey as key, checklistKey, checklist, waterKey, waterEntries, waterGoal, dailyGoalsPanel, initDailyGoals, resetGoalRange } from './daily-goals.js';
+import { validDay, validWaterAmount } from '../domain/daily-goals.js';
 import { isQuiet, trainingDue } from '../domain/reminders.js';
 import { plannedOn } from '../domain/workout-launch.js';
 import { state, saveSettings } from '../state.js';
@@ -26,7 +28,6 @@ const mealName = name => tr(name, {Breakfast:'Frühstück',Lunch:'Mittagessen',D
 const nutrientName = label => tr(label, {Energy:'Energie',Protein:'Eiweiß',Carbs:'Kohlenhydrate',Fat:'Fett'}[label] || label);
 const nutrients = [['kcal','Energy','kcal'],['protein','Protein','g'],['carbs','Carbs','g'],['fat','Fat','g']];
 let selected, owner;
-const key = () => 'dietDiary:' + (account.user?.id || 'guest');
 let diaryKey, diarySource, diaryRows = [];
 function diary() {
   const activeKey = key(), source = readText(activeKey);
@@ -100,9 +101,7 @@ function overview(entries,goals,past,date,dayTarget) {
       </button>`}
     ${partial ? html`<small class="diary-target-note">${tr('≥ shows the known amount when some values are missing.','≥ zeigt die bekannte Menge bei fehlenden Angaben.')}</small>` : ''}
     </section>
-    ${mealDiary(entries,date)}
-    ${waterPanel(date)}
-    `;
+    ${mealDiary(entries,date)}`;
 }
 function mealDiary(entries,date) {
   const earlier = meal => diary().some(row=>row.meal===meal && row.date<date);
@@ -262,34 +261,6 @@ async function takeFoodPhoto(mode) {
     stop();
   }
 }
-const waterKey = () => key()+':water';
-const waterEntries = () => read(waterKey(),[]);
-const waterGoal = () => read(waterKey()+':goal',2000);
-const validWaterAmount = value => Number.isInteger(value) && value>0 && value<=10000;
-
-const checklistKey=()=>key()+':checklist';
-const checklist=()=>read(checklistKey(),[]);
-
-
-function checklistPanel(date){
-  const items=checklist();
-  return html`<section class="card water-log" data-key="checklist-${date}"><header class="card-head"><h2>${tr('Daily checklist','Tagescheckliste')}</h2><small>${items.filter(item=>item.days.includes(date)).length} / ${items.length}</small></header>
-    ${items.length ? html`<div class="check-list">${items.map(item=>html`<div class="meal-check-row" data-key="${item.id}"><label><span class="check"><input type="checkbox" data-meal-check="${item.id}" ${item.days.includes(date)?html`checked`:''}><span aria-hidden="true">${icons.check}</span></span><span>${item.label}</span></label>
-      <button class="icon-btn" type="button" data-remove-check="${item.id}" aria-label="Remove ${item.label}">${icons.trash}</button></div>`)}</div>` : ''}
-    <form data-add-check><label class="sr-only" for="meal-check-name">${tr('Daily checklist item','Täglicher Eintrag')}</label><input class="input" id="meal-check-name" data-section-draft name="label" maxlength="100" required placeholder="${tr('Add a daily item','Neuer Eintrag')}"><button class="btn btn-soft" type="submit">${tr('Add','Hinzufügen')}</button></form></section>`;
-}
-
-// Water lives on Overview (no tab of its own): total, quick adds, a custom amount and undo.
-function waterPanel(date) {
-  const drinks=waterEntries().filter(entry=>entry.date===date);
-  const consumed=drinks.reduce((sum,entry)=>sum+entry.ml,0), goal=waterGoal();
-  return html`<section class="card water-log meals-water">
-    <header class="card-head"><h2>${tr('Water','Wasser')}</h2><p class="water-total"><strong>${numberText(consumed)}</strong> / ${numberText(goal)} ml</p></header>
-    <progress aria-label="${tr('Daily water goal','Tägliches Trinkziel')}" value="${Math.min(consumed,goal)}" max="${goal}"></progress>
-    <div class="water-quick">${[250,500,750].map(ml=>html`<button class="chip" type="button" data-water-add="${ml}">+ ${ml} ml</button>`)}</div>
-    <form data-custom-water class="water-custom"><label class="sr-only" for="custom-water">Custom amount in ml</label><input id="custom-water" name="ml" class="input" type="number" inputmode="numeric" min="1" max="10000" step="1" required placeholder="${tr('Other amount (ml)','Andere Menge (ml)')}"><button class="btn btn-soft" type="submit">${tr('Add','Hinzufügen')}</button></form>
-    <div class="water-links">${drinks.length?html`<button type="button" class="link-btn" data-remove-water="${drinks.at(-1).id}">${tr('Undo last drink','Letzten Eintrag entfernen')} · ${drinks.at(-1).ml} ml</button>`:html`<span></span>`}</div></section>`;
-}
 
 export function foodBackupControls() {
   return html`<details class="card" data-key="food-backup"><summary>Food backup</summary>
@@ -304,14 +275,14 @@ let lastReminder = '';
 export function syncEveningReminder() {
   const time = eveningReminder(), items = checklist();
   let plan = null;
-  if (time && items.length) {
+  if (time && (items.length || waterEntries().length)) {
     const [h, m] = time.split(':').map(Number), now = new Date(), at = new Date(now);
     at.setHours(h, m, 0, 0);
     const today = ymd(), open = items.filter(item => !item.days.includes(today));
     const waterLeft = waterEntries().length ? Math.max(0, waterGoal() - waterEntries().filter(e => e.date === today).reduce((s, e) => s + e.ml, 0)) : 0;
     const list = labels => labels.length === 1 ? labels[0] + ' is still open.' : labels.slice(0, 4).join(', ') + (labels.length > 4 ? ' and ' + (labels.length - 4) + ' more' : '') + ' are still open.';
     if (at > now && (open.length || waterLeft)) plan = [at.getTime(), open.length ? list(open.map(item => item.label)) : waterLeft.toLocaleString() + ' ml water left today.'];
-    else if (at <= now) { at.setDate(at.getDate() + 1); plan = [at.getTime(), list(items.map(item => item.label))]; }
+    else if (at <= now) { at.setDate(at.getDate() + 1); plan = [at.getTime(), items.length ? list(items.map(item => item.label)) : 'Check your water goal.']; }
   }
   const value = plan ? plan.join('|') : '';
   if (value === lastReminder) return;
@@ -321,7 +292,7 @@ export function syncEveningReminder() {
 
 export function addTodayWater() {
   const storage = waterKey(), id = newSessionId();
-  if (!write(storage,[...waterEntries(),{id,date:ymd(),ml:250}])) return;
+  if (!write(storage,[...waterEntries(),{id,date:ymd(),ml:250,target:waterGoal()}])) return;
   syncEveningReminder();
   refresh('today');
   toast('Added 250 ml.', {action:{label:'Undo',onClick(){
@@ -345,7 +316,10 @@ const reminderKey = () => key() + ':evening-reminder';
 export const eveningReminder = () => { const v = read(reminderKey(), '20:00'); return v === '' || /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : '20:00'; };
 export const setEveningReminder = value => write(reminderKey(), value);
 /** Opens Meals on today's date at the given section the next time it renders. */
-export function showDietSection(name) { if (name === 'Water') name = 'Overview'; if (sections.includes(name)) { owner = key(); section = name; selected = null; } }
+export function showDietSection(name) {
+  if (name === 'Water' || name === 'Daily Goals') name = 'Checklist';
+  if (sections.includes(name)) { owner = key(); section = name; selected = null; resetGoalRange(); }
+}
 
 function dietBackupText() {
   const status = foodBackupStatus(account.user?.id);
@@ -392,7 +366,7 @@ function mountCarbPreview(sheet) {
 
 function dietSection(name) {
   const date = selected || ymd();
-  if (name !== 'Overview') return checklistPanel(date);
+  if (name !== 'Overview') return dailyGoalsPanel(date);
   const entries = diary().filter(row => row.date === date);
   const goals = goalsOn(read(goalKey()+':history',null), read(goalKey(),{}) || {}, date, ymd());
   const target = carbTarget(date,goals);
@@ -401,7 +375,8 @@ function dietSection(name) {
 }
 
 export function renderDiet() {
-  if (owner !== key()) { owner=key();selected=null;section='Overview'; }
+  if (owner !== key()) { owner=key();selected=null;section='Overview';resetGoalRange(); }
+  if (section==='Checklist' && selected>=ymd()) selected=null;
   if(read(key()+':schema',0)!==2){
     const raw=read(key(),null);
     if(raw===null)write(key()+':schema',2);
@@ -410,8 +385,8 @@ export function renderDiet() {
   const date = selected || ymd();
   render($('page-diet'),html`<header class="top"><h1>${navIcons.diet}<span>${tr('Meals','Mahlzeiten')}</span></h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     ${hasDeferredGuestFood(account.user?.id) ? html`<button class="link-btn" type="button" data-import-device-meals>Bring over meals saved on this device</button>` : ''}
-    <div role="tablist" data-section-tabs="meals" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name === 'Overview' ? navIcons.diet : navIcons.plan}<span>${name==='Overview'?tr('Overview','Übersicht'):tr('Checklist','Checkliste')}</span></button>`)}</div>
-    <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="${tr('Previous day','Vorheriger Tag')}">${icons.back}</button><b class="diet-day-label" data-key="diet-day-label-${date}">${dateLabel(date)}</b><button class="icon-btn" data-diet-action="next" aria-label="${tr('Next day','Nächster Tag')}">${icons.chevron}</button></div>
+    <div role="tablist" data-section-tabs="meals" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name === 'Overview' ? navIcons.diet : navIcons.plan}<span>${name==='Overview'?tr('Overview','Übersicht'):tr('Daily Goals','Tagesziele')}</span></button>`)}</div>
+    <div class="diet-date"><button class="icon-btn" data-diet-action="prev" aria-label="${tr('Previous day','Vorheriger Tag')}">${icons.back}</button><b class="diet-day-label" data-key="diet-day-label-${date}">${dateLabel(date)}</b><button class="icon-btn" data-diet-action="next" ${section==='Checklist' && date===ymd() ? html`disabled` : ''} aria-label="${tr('Next day','Nächster Tag')}">${icons.chevron}</button></div>
     <div role="tabpanel" id="diet-panel" data-key="diet-${section}" aria-labelledby="diet-tab-${section}">
     <div class="diet-day" data-key="diet-day">${dietSection(section)}</div></div>`);
   syncEveningReminder();
@@ -1172,24 +1147,31 @@ function checkMealReminder() {
   else void show();
 }
 
-// Write the current goals last so sync observes one complete change. Revert earlier
-// local writes if a full device prevents a later value from being saved.
+// Only the last write notifies sync. A water-only change leaves nutrition
+// targets alone, including a diary that has never set them.
 function saveTargets(goals, history, water) {
   const changes = [];
   if (history) changes.push([goalKey()+':history',history]);
-  if (water != null) changes.push([waterKey()+':goal',water]);
+  if (water != null) {
+    // Stamp existing drinks before changing the target. A later edit must not
+    // change how a past day scores, even for an older diary without targets.
+    const previous=waterGoal(), today=ymd(), entries=waterEntries();
+    if (previous!==water && entries.length) {
+      changes.push([waterKey(),entries.map(row=>({...row,target:row.date>=today ? water : row.target ?? previous}))]);
+    }
+    changes.push([waterKey()+':goal',water]);
+  }
+  if (goals!=null) changes.push([goalKey(),goals]);
   const restore = [];
-  for (const [name,value] of changes) {
+  for (const [index,[name,value]] of changes.entries()) {
     const old = readText(name);
-    if (!write(name,value,{silent:true})) {
+    if (!write(name,value,{silent:index<changes.length-1})) {
       restore.forEach(undo=>undo());
       return false;
     }
     restore.unshift(()=>old===null ? remove(name) : writeText(name,old));
   }
-  if (write(goalKey(),goals)) return true;
-  restore.forEach(undo=>undo());
-  return false;
+  return true;
 }
 
 async function quickEntry(date) {
@@ -1250,39 +1232,26 @@ export function initDiet() {
   on(page,'click','[data-diet-tab]',(_,tab)=>switchSectionTab(tab,()=>{
     section=tab.dataset.dietTab;renderDiet();
   }));
-  on(page,'submit','[data-add-check]',(event,form)=>{
-    event.preventDefault();
-    const label=form.elements.label.value.trim();
-    if(label && write(checklistKey(),[...checklist(),{id:newSessionId(),label,days:[]}])){
-      form.reset();renderDiet();
+  initDailyGoals(page,{
+    day:()=>selected || ymd(),refresh:renderDiet,
+    saveTarget:target=>saveTargets(null,null,target),
+  });
+  // An open checklist follows the local date, including after the app wakes.
+  let lastDay=ymd();
+  const rollDay=()=>{
+    if (lastDay===ymd()) return;
+    lastDay=ymd();
+    if (page.classList.contains('active') && section==='Checklist' && !selected) {
+      resetGoalRange();
+      renderDiet();
     }
-  });
-  on(page,'change','[data-meal-check]',(_,input)=>{
-    const date=selected||ymd();
-    const items=checklist().map(item=>item.id===input.dataset.mealCheck ? {...item,days:input.checked?[...new Set([...item.days,date])]:item.days.filter(day=>day!==date)} : item);
-    write(checklistKey(),items);renderDiet();
-  });
-  on(page,'click','[data-remove-check]',(_,button)=>{
-    const items=checklist(),removed=items.find(item=>item.id===button.dataset.removeCheck),owner=key();
-    if(removed && write(checklistKey(),items.filter(item=>item.id!==removed.id))){
-      renderDiet();toast('Item removed.',{action:{label:'Undo',onClick:()=>{if(key()===owner&&!checklist().some(i=>i.id===removed.id)){write(checklistKey(),[...checklist(),removed]);renderDiet();}}}});
-    }
-  });
-  function logWater(ml) {
-    if(validWaterAmount(ml) && write(waterKey(),[...waterEntries(),{id:newSessionId(),date:selected||ymd(),ml}]))renderDiet();
-  }
-  on(page,'click','[data-water-add]',(_,button)=>logWater(Number(button.dataset.waterAdd)));
-  on(page,'submit','[data-custom-water]',(event,form)=>{
-    event.preventDefault();
-    if(form.reportValidity()){logWater(form.elements.ml.valueAsNumber);form.reset();}
-  });
-  on(page,'click','[data-remove-water]',(_,button)=>{
-    if(write(waterKey(),waterEntries().filter(entry=>entry.id!==button.dataset.removeWater)))renderDiet();
-  });
+  };
+  document.addEventListener('visibilitychange',rollDay);
+  setInterval(rollDay,30000);
   on(page,'click','[data-diet-goals], [data-carb-cycle]',async(_,button)=>{
     const cycle = button.hasAttribute('data-carb-cycle');
     const ownerKey=key(), goals=read(goalKey(),{});
-    await openSheet({title:cycle ? tr('Carb cycling','Carb Cycling') : tr('Daily goals','Tagesziele'),subtitle:tr('Changes apply from today.','Änderungen gelten ab heute.'),className:'diary-goal-sheet',
+    await openSheet({title:cycle ? tr('Carb cycling','Carb Cycling') : tr('Nutrition targets','Nährwertziele'),subtitle:tr('Changes apply from today.','Änderungen gelten ab heute.'),className:'diary-goal-sheet',
       onMount: mountCarbPreview,
       body:html`${cycle ? '' : html`<p class="muted small">${tr('Leave a field blank to skip that nutrient.','Lass nicht benötigte Nährwertfelder leer.')}</p>`}
       <div class="diet-goals">${cycle ? '' : html`${nutrients.map(([id,label,unit])=>field(id,nutrientName(label)+' ('+unit+')',goals[id]??'',html`type="number" step="any" min="0" max="10000" placeholder="Optional" inputmode="numeric"`))}
@@ -1348,6 +1317,7 @@ export function initDiet() {
   on(page,'click','[data-diet-action]',async (_,btn)=>{
     const action=btn.dataset.dietAction,meal=btn.closest('[data-meal]')?.dataset.meal,date=selected || ymd();
     if(action==='prev'||action==='next'){
+      resetGoalRange();
       selected=ymd(addDays(parseYmd(date),action==='prev'?-1:1));renderDiet();
       // The day's content slides in from the side of the arrow that was tapped.
       animateViewArrival($('page-diet').querySelector('.diet-day'));
@@ -1395,9 +1365,12 @@ export function bindFoodBackup(page){
         r.food=recipeFood(r.name,r.ingredients,r.yieldGrams,r.servings);
       }
       validateGoalBackup(data.goals,data.goalHistory);
-      if(data.water!==undefined && (!Array.isArray(data.water)||data.water.some(r=>!r||typeof r.id!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!validWaterAmount(r.ml))))throw Error('Invalid water entries.');
+      if(data.water!==undefined && (!Array.isArray(data.water)||data.water.some(r=>!r||typeof r.id!=='string'||!validDay(r.date)||
+          !validWaterAmount(r.ml)||(r.target!==undefined&&!validWaterAmount(r.target)))))throw Error('Invalid water entries.');
       if(data.waterGoal!==undefined && !validWaterAmount(data.waterGoal))throw Error('Invalid water goal.');
-      if(data.checklist!==undefined && (!Array.isArray(data.checklist)||data.checklist.some(item=>!item||typeof item.id!=='string'||typeof item.label!=='string'||!item.label.trim()||item.label.length>100||!Array.isArray(item.days)||item.days.some(day=>typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day)))))throw Error('Invalid checklist.');
+      if(data.checklist!==undefined && (!Array.isArray(data.checklist)||data.checklist.some(item=>!item||typeof item.id!=='string'||
+          typeof item.label!=='string'||!item.label.trim()||item.label.length>100||!Array.isArray(item.days)||
+          item.days.some(day=>!validDay(day))||(item.startedOn!==undefined&&!validDay(item.startedOn)))))throw Error('Invalid checklist.');
       const merge=(existing,incoming)=>[...new Map([...incoming,...existing].map(r=>[r.id,r])).values()];
       if(!write(accountKey+':favorites',merge(favorites(),data.favorites || []))||!write(accountKey,merge(diary(),data.entries))||!write(accountKey+':recipes',merge(recipes(),data.recipes)))throw Error('Storage full. Free space and retry.');
       // Restore dated goals together. Never change an existing timeline or re-enable cleared targets.

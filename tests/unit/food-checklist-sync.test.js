@@ -108,6 +108,38 @@ test.each([true, false])('a rename survives a completion regardless of upload or
   expect(b.get()).toEqual(a.get());
 });
 
+test.each([true, false])('two upgrades keep the earliest start, a rename and each completion (%s)', async (earliestFirst) => {
+  const [a, b] = await pair();
+  a.put(checklist, [{ ...item([mon]), startedOn: mon }]);
+  b.put(checklist, [{ ...item([wed], 'Evening walk'), startedOn: wed }]);
+  for (const phone of earliestFirst ? [a, b, a] : [b, a, b]) await phone.sync();
+  const expected = { ...item(earliestFirst ? [mon, wed] : [wed, mon], 'Evening walk'), startedOn: mon };
+  expect(a.get()).toEqual([expected]);
+  expect(b.get()).toEqual([expected]);
+  expect(cloud.get(owner).diary[checklist]).toEqual([expected]);
+  const writes = supabase.rpc.mock.calls.length;
+  expect(await b.sync()).toBe(true);
+  expect(supabase.rpc).toHaveBeenCalledTimes(writes);
+});
+
+test('a saved start survives legacy edits and clearing all completion days', async () => {
+  const [a] = await pair([{ ...item([tue]), startedOn: mon }]);
+  publish({ [checklist]: [item([])] });
+  a.put(checklist, [item([tue], 'Run')]);
+  expect(await a.sync()).toBe(true);
+  expect(a.get()).toEqual([{ ...item([], 'Run'), startedOn: mon }]);
+});
+
+test('a backdated check extends goal history and invalid start dates are ignored', async () => {
+  const a = device();
+  publish({ [checklist]: [
+    { ...item([mon]), startedOn: wed },
+    { ...item(), id: 'legacy', startedOn: '2026-02-31' },
+  ] });
+  expect(await a.sync()).toBe(true);
+  expect(a.get()).toEqual([{ ...item([mon]), startedOn: mon }, { ...item(), id: 'legacy' }]);
+});
+
 test.each([true, false])('deleting an item wins against editing the same ID (%s)', async (deleteFirst) => {
   const [a, b] = await pair([item([mon])]);
   const replacement = { ...item([wed]), id: 'check-2' };

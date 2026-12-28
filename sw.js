@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = 'cdaefd4e1f496bb0';
-const SHELL_HASH = 'd1e69f898887148683824af5180ee1744af50bdb3a962ecac6a216ef1674a60a';
+const BUILD = '95dfb0ed4fa75824';
+const SHELL_HASH = 'a34c4c713d220858bec7183e781ca16b1668bb2430ec37cfcc8530d07a3e370b';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -24,6 +24,7 @@ const FILES = [
   'cloud-config.js',
   'css/app.css',
   'css/social.css',
+  'css/daily-goals.css',
   'css/refine-routines.css',
   'css/refine-exercise.css',
   'css/refine-choices.css',
@@ -152,6 +153,7 @@ const FILES = [
   'js/domain/food-label.js',
   'js/barcode-worker.js',
   'js/domain/food-diary.js',
+  'js/domain/daily-goals.js',
   'vendor/bls-foods.json',
   'vendor/BLS-NOTICE.txt',
   'js/ui/plan.js',
@@ -177,6 +179,7 @@ const FILES = [
   'js/ui/sheet.js',
   'js/ui/stats.js',
   'js/ui/diet.js',
+  'js/ui/daily-goals.js',
   'js/meal-worker.js',
   'js/domain/meal-scanner.js',
   'vendor/meal/NOTICE.txt',

@@ -334,6 +334,7 @@ for(const [width,theme,language] of [[320,'graphite','en'],[390,'ultra-white-gla
     await page.reload();
     await page.locator('.nav-btn[data-page=diet]').click();
     await expect(page.locator('[data-meal=Lunch]')).toContainText('Oats');
+    await page.locator('#diet-tab-Checklist').click();
     await expect(page.locator('.water-total')).toContainText(/1\D?900/);
     await fits(page.locator('#diet-panel'));
   });

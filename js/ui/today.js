@@ -300,7 +300,7 @@ function eveningCheck() {
   return html`<section class="card evening-card" data-key="evening" aria-label="Evening check-in">
     <div class="evening-head">${icons.clock}<b>Evening check-in</b><button type="button" class="link-btn" data-evening-time>${time}</button></div>
     <ul>${waterLeft ? html`<li><button type="button" data-fuel="Water"><span>${waterLeft.toLocaleString()} ml water left</span>${icons.chevron}</button></li>` : ''}
-      ${open.length ? html`<li><button type="button" data-fuel="Checklist"><span>${open.length === 1 ? open[0] : open.length + ' checklist items open'}</span>${icons.chevron}</button></li>` : ''}</ul></section>`;
+      ${open.length ? html`<li><button type="button" data-fuel="Checklist"><span>${open.length === 1 ? open[0] : open.length + ' daily goals open'}</span>${icons.chevron}</button></li>` : ''}</ul></section>`;
 }
 
 /** Calories and water so far today; each opens its Meals section. */
@@ -438,7 +438,7 @@ export function initToday() {
     let time = eveningReminder() || '20:00';
     const choice = await openSheet({
       title: 'Evening check-in',
-      subtitle: 'After this time Today reminds you about water and checklist items left for the day.',
+      subtitle: 'After this time Today reminds you about water and daily goals left for the day.',
       body: html`<label class="field"><span>Show it from</span><input class="input" type="time" data-evening-input value="${time}" required></label>`,
       actions: [{ label: 'Save', tone: 'primary', value: 'save' }, { label: 'Turn off', tone: 'ghost', value: 'off' }],
       onMount(sheet) { sheet.querySelector('[data-evening-input]').addEventListener('input', (event) => { time = event.target.value; }); },

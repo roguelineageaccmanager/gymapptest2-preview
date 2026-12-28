@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Preview Meals and Daily Goals · 5.5.2 build 95dfb0ed4fa75824
+
+- Built on Preview 85683f2e. Daily Goals takes the place of Checklist in Meals. Water logging, custom amounts, target editing and Undo sit above the personal goals. Today’s water shortcut and evening check-in open the same view. Nutrition targets remain available from Overview.
+- Goals can be added, renamed, checked by local date and deleted with confirmation and Undo. The private diary still uses the checklist and water buckets, including existing JSON backups. Renames retain check history. Old goals start at the earliest known check or the first day the goals view is opened when there are no checks. New ones start on the selected day. Cloud merge keeps the earliest known start and independent check edits.
+- Progress covers Monday to Sunday, calendar months or calendar years. Arrows below the period selector browse earlier periods. Percentages use completed and missed days since tracking began. An unchecked today stays open until local midnight. Water starts at the first recorded drink and completes automatically. Drinks retain their target, with legacy entries using the existing goal until a target change records it.
+- Validation passed for 202 unit tests, 13 focused Chrome tests, lint and the service-worker hash check. Inspected 320, 390 and 430 px layouts including clear backgrounds. A local Chrome offline reload retained a checked goal and the drink log and accepted a new water entry.
+
 ## Preview Friends activity and Training reminder · 5.5.2 build cdaefd4e1f496bb0
 
 - Built on Preview f0f8bdc4. Friends uses one pulsing ! for pending requests, gym invitations and unread announcements. Screen readers get separate totals. The announcement bell and unread tab use the same symbol. Avatar dots still indicate presence.
