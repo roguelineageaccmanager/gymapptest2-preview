@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Preview exercise editor and guide · 5.5.2 build f170da70c828b9fb
+
+- Based on Preview d12551ad. The Plan editor pairs a larger exercise drawing with front and back muscle maps. The primary and secondary labels sit below the drawings. Equipment and setup controls now sit above Set targets. The guide and setup sheets also use larger maps.
+- The attachment, grip and foot placement controls show the selected artwork. The Plan chooser previews a highlighted option on hover or keyboard focus. Choosing a fixed handle clears any incompatible grip. The guide updates the start and finish frames, muscle targets and Equipment details independently of the saved workout. Adding a lift from a guide carries the preview into setup confirmation.
+- Reused the existing catalogue and reviewed artwork. Where available, enlarged drawings fall back to their matching thumbnails if the full frame cannot load offline.
+- Lint, the service worker hash check, 203 unit tests and 38 distinct Chrome checks passed across the work. Checked 320, 390 and 430 px, clear Glass, Reduce Motion, artwork changes, setup confirmation, cancellation, guide navigation and offline behavior.
+
 ## Preview beta notice · 5.5.2 build 8840e7d787455470
 
 - Based on Preview 6bcbc609. Today shows a compact beta notice above the week, in English or German. It asks testers to DM the author about bugs, without a contact link. Leave the login and workout screens unobstructed.

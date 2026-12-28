@@ -1,5 +1,5 @@
 import { html, on, raw, render, reducedMotion } from '../core/dom.js';
-import { ATTACHMENTS, attachmentLabel, positionTitle, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentLabel, positionTitle, gripLabel, loggingPositions } from '../domain/attachments.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import {
   getExerciseGuide, guideCatalogueImages, guideCatalogEntry, guideEquipmentId, guideInstructionSource,
@@ -40,7 +40,12 @@ function wireArtwork() {
     if (event.target.matches?.(sourceSelector)) cutout(event.target);
   }, true);
   document.addEventListener('error', event => {
-    if (event.target.matches?.('.exercise-guide-thumb, [data-setup-art]')) event.target.hidden = true;
+    const img = event.target;
+    if (!img.matches?.('.exercise-guide-thumb, [data-setup-art]')) return;
+    // The workout list may have cached only the small drawing before going offline.
+    const fallback = img.dataset.guideFallback;
+    if (fallback && fallback !== img.src) img.src = fallback;
+    else img.hidden = true;
   }, true);
   // A keyed rerender can remove the generated canvas without reloading the image.
   // Restore it before paint, including for images already in the browser cache.
@@ -96,7 +101,13 @@ function readMedia(key,attachment,grip) {
   catch { return {}; }
 }
 
+function thumbnailFallback(art,src) {
+  const thumb = sourceUrl(art?.thumbnail);
+  return thumb && thumb !== src ? html` data-guide-fallback="${thumb}"` : '';
+}
+
 export function setupArtwork(kind, key, attachment, { detail = false, closeup = false, grip } = {}) {
+  if (kind === 'exercise' && attachment === 'none') attachment = undefined;
   const guide = kind === 'exercise' && getExerciseGuide(key);
   const id = guide ? guide.mediaKey : key;
   const showAttachmentOnly = kind === 'exercise' && attachment && !attachmentsFor?.(id).includes(attachment);
@@ -104,21 +115,22 @@ export function setupArtwork(kind, key, attachment, { detail = false, closeup = 
   const src = sourceUrl((closeup && art?.closeup) || (detail && !art?.representative && art?.images?.[0]) || art?.thumbnail);
   const hands = closeup && art?.closeup && positionTitle(key) === 'Grip';
   return html`<span class="setup-art${hands ? ' setup-hand-detail' : ''}" data-key="art-${kind}-${id}-${attachment || 'standard'}-${grip || 'default'}" aria-hidden="true">${icons.dumbbell}${src
-    ? html`<img data-setup-art${localGuideSource(src)} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
+    ? html`<img data-setup-art${localGuideSource(src)}${detail ? thumbnailFallback(art,src) : ''} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
 }
 
-export function exerciseIcon(exercise, thumbnail = true) {
+export function exerciseIcon(exercise, thumbnail = true, detail = false) {
   const name = typeof exercise === 'string' ? exercise : exercise.name;
   const guide = thumbnail && getGuideMedia ? getExerciseGuide(name) : null;
-  const thumb = guide && sourceUrl(readMedia(guide.mediaKey,attachmentsFor?.(guide.mediaKey).includes(exercise.attachment) ? exercise.attachment : undefined,exercise.grip).thumbnail);
-  return html`${info}${thumb ? html`<img class="exercise-guide-thumb"${localGuideSource(thumb)} src="${thumb}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}`;
+  const media = guide && readMedia(guide.mediaKey,attachmentsFor?.(guide.mediaKey).includes(exercise.attachment) ? exercise.attachment : undefined,exercise.grip);
+  const thumb = media && sourceUrl((detail && !media.representative && media.images?.[0]) || media.thumbnail);
+  return html`${info}${thumb ? html`<img class="exercise-guide-thumb" data-key="thumb-${thumb}"${localGuideSource(thumb)}${detail ? thumbnailFallback(media,thumb) : ''} src="${thumb}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}`;
 }
 
-export function exerciseGuideButton(exercise, { thumbnail = false } = {}) {
+export function exerciseGuideButton(exercise, { thumbnail = false, detail = false } = {}) {
   const name = typeof exercise === 'string' ? exercise : exercise.name;
   return html`<button type="button" class="icon-btn exercise-guide-button" data-exercise-guide="${name}"
     aria-label="Exercise guide for ${exerciseDisplayName(name)}" aria-haspopup="dialog" title="Exercise guide">
-    ${exerciseIcon(exercise, thumbnail)}
+    ${exerciseIcon(exercise, thumbnail, detail)}
   </button>`;
 }
 
@@ -143,7 +155,7 @@ function positionLabel(index, length) {
 }
 
 function exercisePhoto(image, label) {
-  return html`<img${localGuideSource(image.src)} src="${image.src}" alt="${image.alt || label}" width="360" height="300"
+  return html`<img data-key="photo-${image.src}"${localGuideSource(image.src)} src="${image.src}" alt="${image.alt || label}" width="360" height="300"
     decoding="async" loading="lazy" referrerpolicy="no-referrer">
     <span class="exercise-guide-media-error" hidden>Image unavailable</span>`;
 }
@@ -182,7 +194,7 @@ function cutout(img) {
   const style = getComputedStyle(document.documentElement);
   const hex = style.getPropertyValue('--accent').trim();
   const accent = /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1).match(/../g).map(x => parseInt(x,16)) : [128,128,128];
-  const text = getComputedStyle(img.closest('.sheet') || img.parentElement).color.match(/\d+/g);
+  const text = getComputedStyle(img.closest('.choice-option, .sheet') || img.parentElement).color.match(/\d+/g);
   const dark = text && Number(text[1]) > 145;
   let left = w, top = h, right = 0, bottom = 0;
   for (let i = 0; i < count; i++) {
@@ -210,7 +222,8 @@ function cutout(img) {
   // A single bilinear reduction can lose an entire thin cable. Pre-filter
   // small drawings at display density and keep the full source for zoom.
   let output = layer;
-  const target = img.closest('.plan-target-summary, .guide-tile') ? 96 :
+  const target = img.closest('.plan-target-summary') ? 180 : img.closest('.guide-tile') ? 96 :
+    img.closest('.choice-illustrated,.guide-preview-choice,.choice-badge,.guide-current-grip') ? 48 :
     img.closest('.guide-exercises-panel') ? 60 : img.matches('.guide-list-thumb, .exercise-guide-thumb') ? 48 : img.closest('.exercise-guide-photo') ? 180 : w;
   const thumbnail = img.matches('[data-setup-art], .exercise-guide-thumb, .guide-list-thumb');
   const inkSize = Math.max(right - left + 1, bottom - top + 1);
@@ -323,6 +336,42 @@ function linkArt(kind, id) {
   return src ? html`<img class="guide-list-thumb"${localGuideSource(src)} src="${src}" width="48" height="48" alt="" loading="lazy" decoding="async">` : '';
 }
 
+// A native control owns the full tap area and keyboard interaction. The visible
+// copy can wrap without truncating long handle names or their illustrations.
+function previewFields(setup, hardware) {
+  if (!setup) return '';
+  const {name,unilateral,attachment,grip} = setup;
+  const positions = loggingPositions(name,attachment,unilateral);
+  const field = (kind,title,choices,selected,art,label) => {
+    if (!choices.length) return '';
+    const empty = kind === 'attachment' ? 'Standard' : 'Choose';
+    const value = selected && label(selected) ? selected : '';
+    return html`<label class="guide-preview-choice" data-key="preview-${kind}">
+      ${value ? art(value) : html`<span class="guide-preview-default" aria-hidden="true">${icons.sliders}</span>`}
+      <span class="guide-preview-copy" aria-hidden="true"><small>${title}</small><b>${value ? label(value) : empty}</b></span>
+      ${icons.down}
+      <select ${kind==='attachment' ? html`data-guide-attachment` : html`data-guide-grip`} aria-label="${title}">
+        <option value="">${empty}</option>
+        ${value && !choices.includes(value) ? html`<option value="${value}" selected disabled>${label(value)}</option>` : ''}
+        ${choices.map(id=>html`<option value="${id}" ${value===id ? 'selected' : ''}>${label(id)}</option>`)}
+      </select>
+    </label>`;
+  };
+  return html`${field('attachment','Attachment',hardware,attachment,id=>setupArtwork('attachment',id),
+    id=>attachmentLabel(setup,id) || ATTACHMENTS[id])}
+    ${field('grip',positionTitle(name),positions,grip,id=>setupArtwork('exercise',name,attachment,{grip:id,closeup:true}),
+      id=>gripLabel({name,grip:id}))}`;
+}
+
+function setupFacts(actual) {
+  const attachment = actual && attachmentLabel(actual);
+  const grip = actual && gripLabel(actual);
+  return html`${attachment && attachment!==ATTACHMENTS.none ? html`<div><dt>Attachment</dt>
+      <dd class="guide-current-grip">${setupArtwork('attachment',actual.attachment)}${attachment}</dd></div>` : ''}
+    ${grip ? html`<div><dt>${positionTitle(actual.name)}</dt><dd class="guide-current-grip">
+      ${setupArtwork('exercise',actual.name,actual.attachment,{grip:actual.grip,closeup:true})}${grip}</dd></div>` : ''}`;
+}
+
 function equipmentPanel(guide, actual) {
   if (!guide) return '';
   const entry = guideCatalogEntry(guide.id);
@@ -341,10 +390,7 @@ function equipmentPanel(guide, actual) {
     }
   }
   if (!guide.equipmentIds.length && !guide.attachmentIds.length && !attachment && !grip && !related.size) return '';
-  return html`<dl class="exercise-guide-facts">
-      ${attachment && attachment !== ATTACHMENTS.none ? html`<div><dt>Current attachment</dt><dd>${attachment}</dd></div>` : ''}
-      ${grip ? html`<div><dt>Current ${positionTitle(guide.name).toLowerCase()}</dt><dd class="guide-current-grip">${setupArtwork('exercise',guide.name,actual.attachment,{grip:actual.grip,closeup:true})}${grip}</dd></div>` : ''}
-    </dl>
+  return html`<dl class="exercise-guide-facts">${setupFacts(actual)}</dl>
     ${guide.equipmentIds.length ? html`<h3>Equipment</h3><ul class="exercise-guide-equipment">
       ${guide.equipmentIds.map(id => openEquipmentGuide ? html`<li>${equipmentRow('equipment',id,gear)}</li>` : equipmentRow('equipment',id,gear))}
     </ul>` : ''}
@@ -367,29 +413,28 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
   const key = 'exercise-guide-' + ++serial;
   const choices = () => guide && attachmentsFor ? attachmentsFor(guide.mediaKey) : [];
   const previews = new Map();
-  if (choices().includes(setup?.attachment)) previews.set(guide.id,setup.attachment);
   const previewSetup = () => {
     if (!guide) return null;
     const saved = guide === initial ? setup : null;
-    const attachment = previews.get(guide.id) ?? saved?.attachment;
-    return {name:guide.name, unilateral:saved?.unilateral, attachment,
-      grip:attachment === saved?.attachment ? saved?.grip : undefined};
+    return previews.get(guide.id) || {name:guide.name, unilateral:saved?.unilateral,
+      attachment:saved?.attachment==='none' ? undefined : saved?.attachment, grip:saved?.grip};
   };
-  const pictures = () => mediaFor(guide,previews.get(guide?.id),previewSetup()?.grip);
+  const pictures = () => {
+    const current = previewSetup();
+    return mediaFor(guide,choices().includes(current?.attachment) ? current.attachment : undefined,current?.grip);
+  };
+  const techniqueTitle = current => current?.attachment || current?.grip ? 'Standard setup instructions' : 'How to do it';
   let media = pictures(), allVariants = false;
   const canSelect = () => guide && onSelect && allowed(guideCatalogEntry(guide.id));
   const body = () => {
     const name = exerciseTitle(guide,fallback), source = guide && guideInstructionSource(guide.id);
     const variants = guide?.variantIds || [], visible = allVariants ? variants : variants.slice(0,8);
-    const actual = guide === initial ? setup : null;
+    const actual = previewSetup();
     const equipment = equipmentPanel(guide,actual);
-    const options = choices();
-    const overview = html`<div data-guide-pictures>${mediaOverview(media,name)}</div>${options.length ? html`<label class="exercise-guide-preview"><span>Attachment</span>
-      <select data-guide-attachment><option value="">Standard</option>
-        ${options.map(id => html`<option value="${id}" ${previews.get(guide.id) === id ? 'selected' : ''}>${ATTACHMENTS[id] || id}</option>`)}
-      </select></label>` : ''}
-      ${guide ? html`<div data-guide-targets>${exerciseTargets(previewSetup())}</div>` : html`<p class="muted">This custom exercise has no catalogue guide yet.</p>`}
-      ${guide?.steps.length ? html`<h3 data-guide-technique>${previews.get(guide.id) ? 'Standard setup instructions' : 'How to do it'}</h3><ol class="exercise-guide-instructions">${guide.steps.map(step => html`<li>${step}</li>`)}</ol>` : ''}
+    const overview = html`<div data-guide-pictures>${mediaOverview(media,name)}</div>
+      <div class="guide-preview-fields">${previewFields(actual,choices())}</div>
+      ${guide ? html`<div data-guide-targets aria-live="polite">${exerciseTargets(actual)}</div>` : html`<p class="muted">This custom exercise has no catalogue guide yet.</p>`}
+      ${guide?.steps.length ? html`<h3 data-guide-technique>${techniqueTitle(actual)}</h3><ol class="exercise-guide-instructions">${guide.steps.map(step => html`<li>${step}</li>`)}</ol>` : ''}
       ${guide?.commonMistakes.length ? html`<details class="guide-notes"><summary>Common mistakes</summary><ul class="exercise-guide-instructions">${guide.commonMistakes.map(tip => html`<li>${tip}</li>`)}</ul></details>` : ''}
       ${source ? html`<a class="link-btn" href="${source}" target="_blank" rel="noopener noreferrer">Instruction source</a>` : ''}
       ${guide?.aliases.length ? html`<details class="guide-notes"><summary>Also called</summary><p class="muted">${guide.aliases.join(' · ')}</p></details>` : ''}`;
@@ -443,14 +488,24 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
           title.tabIndex = -1;
           title.focus({ preventScroll:true });
         };
-        on(content,'change','[data-guide-attachment]', (_,select) => {
-          if (!guide || (select.value && !choices().includes(select.value))) return;
-          previews.set(guide.id,select.value);
+        on(content,'change','[data-guide-attachment], [data-guide-grip]', (_,select) => {
+          if (!guide) return;
+          const current = previewSetup();
+          const value = select.value || undefined;
+          const hardware = select.hasAttribute('data-guide-attachment');
+          if (hardware && value && !choices().includes(value)) return;
+          const attachment = hardware ? value : current.attachment;
+          const positions = loggingPositions(current.name,attachment,current.unilateral);
+          const grip = hardware ? current.grip : value;
+          const next = {...current,attachment,grip:positions.includes(grip) ? grip : undefined};
+          previews.set(guide.id,next);
           media = pictures();
           const heading = content.querySelector('[data-guide-technique]');
-          if (heading) heading.textContent = select.value ? 'Standard setup instructions' : 'How to do it';
+          if (heading) heading.textContent = techniqueTitle(next);
+          render(content.querySelector('.guide-preview-fields'),previewFields(next,choices()));
           render(content.querySelector('[data-guide-pictures]'),mediaOverview(media,exerciseTitle(guide,fallback)));
-          render(content.querySelector('[data-guide-targets]'),exerciseTargets(previewSetup()));
+          render(content.querySelector('[data-guide-targets]'),exerciseTargets(next));
+          render(content.querySelector('.exercise-guide-facts'),setupFacts(next));
         });
         on(content,'click','[data-guide-variant]', (_,button) => {
           const next = getExerciseGuide(button.dataset.guideVariant);
@@ -480,6 +535,9 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
       },
     });
   } finally { resetSegTabs(key); }
-  if (selected && onSelect && (!trigger || trigger.isConnected) && allowed(guideCatalogEntry(selected))) await onSelect(selected,previews.get(selected));
+  if (selected && onSelect && (!trigger || trigger.isConnected) && allowed(guideCatalogEntry(selected))) {
+    const current = previewSetup();
+    await onSelect(selected,current?.attachment,current?.grip);
+  }
   return selected;
 }

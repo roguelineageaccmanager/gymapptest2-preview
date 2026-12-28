@@ -755,10 +755,12 @@ function equipmentControls(e) {
   const canChooseSides = exerciseFamily(e.name)?.variants.length > 1 || !entry;
   const attachment = setupAttachments(e.name, e.unilateral).some(id => !['none','liftingstraps'].includes(id))
     ? choiceField({label:'Attachment',value:needsNewAttachment(e) && !e.attachment ? 'Choose…' : attachmentLabel(e) || ATTACHMENTS.none,
+      artwork:!needsNewAttachment(e) && e.attachment ? setupArtwork('attachment',e.attachment) : '',
       field:'attachment',context:e.name,attention:needsNewAttachment(e) ? 'Pick the one you use' : ''}) : '';
   const position = positionTitle(e.name);
   const grip = loggingPositions(e.name,e.attachment,e.unilateral).length
     ? choiceField({label:position, value:gripLabel(e) || 'Choose…', field:'grip', context:exerciseDisplayName(e.name),
+      artwork:!needsGrip(e) && e.grip ? setupArtwork('exercise',e.name,e.attachment,{grip:e.grip,closeup:true}) : '',
       attention:needsGrip(e) ? 'Pick a ' + position.toLowerCase() : ''}) : '';
 
   return html`<section class="card target-equipment" data-key="target-equipment" aria-label="Equipment and setup">
@@ -791,7 +793,8 @@ function exerciseEditorView(e) {
         title="${favorite ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${favorite ? 'true' : 'false'}">${icons.star}</button>
     </header>
 
-    ${targets ? html`<div class="plan-target-summary">${exerciseGuideButton(e, { thumbnail:true })}${targets}</div>` : ''}
+    ${targets ? html`<div class="plan-target-summary">${exerciseGuideButton(e, { thumbnail:true, detail:true })}${targets}</div>` : ''}
+    ${equipmentControls(e)}
     <section class="card target-goals" aria-labelledby="exerciseGoalTitle" data-key="target-goals">
       <div class="target-heading">
         <h2 id="exerciseGoalTitle">${icons.sliders} Set targets</h2>
@@ -816,7 +819,6 @@ function exerciseEditorView(e) {
       </div>
       ${progressionAdvice(e)}
     </section>
-    ${equipmentControls(e)}
     ${trainingOptions(e)}
     <button type="button" class="btn btn-ghost plan-remove-exercise" data-remove aria-label="Remove ${e.name}">${icons.trash} Remove exercise</button>
     <p class="sr-only" role="status" id="planStatus"></p>
@@ -1734,12 +1736,12 @@ export function initPlan() {
     const allowed = entry => enabled.has(guideCatalogEntry(entry.name)) && !variantAlreadyIn(list() || [],entry);
     await openExerciseGuide({
       exerciseId:item.name, trigger:button, allowed,
-      async onSelect(id, previewAttachment) {
+      async onSelect(id, previewAttachment, previewGrip) {
         const entry = guideCatalogEntry(id);
         if (editing !== routine || (account.user?.id || null) !== owner || !allowed(entry)) return;
         const requested = previewAttachment || (sameExercise(entry.name,item.name) ? item.attachment : null);
         const attachment = requested && acceptsGuideAttachment(entry,requested) ? requested : null;
-        const choice = await configureLibraryExercise(button, {...exactEntry(entry), attachment}, allowed);
+        const choice = await configureLibraryExercise(button, {...exactEntry(entry), attachment, grip:previewGrip}, allowed);
         if (choice && button.isConnected && editing === routine && (account.user?.id || null) === owner && allowed(choice)) add(choice);
       },
     });

@@ -145,14 +145,14 @@ export function exerciseTargets(exercise) {
   </section>`;
 }
 
-export function focusPanel(exercise, available, hardwareOnly) {
+export function focusPanel(exercise, available, hardwareOnly, {showTitle=false}={}) {
   const focus = setupFocus(exercise,available,hardwareOnly);
   if (!focus) return '';
   const names = groups => groups.map(id => labels.get(id)).join(' · ');
   return html`<div class="setup-focus">
     ${focus.main.includes('other') ? '' : html`<div class="focus-map">${figure('front',focus)}${figure('back',focus)}</div>`}
     <div class="focus-copy" aria-live="polite">
-      ${focus.suggested ? html`<strong>Suggested · ${focus.title}</strong>` : ''}
+      ${focus.suggested || showTitle ? html`<strong>${focus.suggested ? 'Suggested · ' : ''}${focus.title}</strong>` : ''}
       <span class="focus-main">${names(focus.main)}</span>
       ${focus.assist.length ? html`<span class="focus-assist">${names(focus.assist)}</span>` : ''}
     </div></div>`;

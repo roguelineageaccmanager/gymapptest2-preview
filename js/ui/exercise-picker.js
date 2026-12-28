@@ -32,10 +32,21 @@ export function attachmentTiles(exercise, ids) {
   });
 }
 
+function setupChoicePreview(exercise,hardware,attachmentOnly=false) {
+  const {name,attachment,grip}=exercise;
+  const art=attachmentOnly && attachment && attachment!=='none'
+    ? setupArtwork('attachment',attachment,undefined,{detail:true})
+    : setupArtwork('exercise',name,attachment,{grip,detail:!grip,closeup:!!grip});
+  return html`<div class="setup-overview choice-setup-preview">
+    <div class="setup-preview">${art}</div>
+    ${focusPanel(exercise,hardware,attachmentOnly,{showTitle:true})}
+  </div>`;
+}
+
 export function chooseAttachment(trigger, exercise, ids = setupAttachments(exercise.name,exercise.unilateral).filter(id=>id !== 'none')) {
   return chooseOption({
     trigger, title:'Attachment', subtitle:exerciseDisplayName(exercise.name), selected:exercise.attachment,
-    detail:value => focusPanel({...exercise,attachment:value,grip:undefined},ids,true),
+    detail:value => setupChoicePreview({...exercise,attachment:value,grip:undefined},ids,true),
     layout:'equipment', options:attachmentTiles(exercise,ids),
   });
 }
@@ -44,7 +55,7 @@ export function chooseGrip(trigger, exercise) {
   const {name, attachment, unilateral, grip} = exercise;
   return chooseOption({
     trigger, title:positionTitle(name), subtitle:exerciseDisplayName(name), selected:grip, layout:'equipment',
-    detail:value => focusPanel({...exercise,grip:value}),
+    detail:value => setupChoicePreview({...exercise,grip:value}),
     options:loggingPositions(name,attachment,unilateral).map(value => ({
       value, label:gripLabel({name,grip:value}),
       badge:setupArtwork('exercise',name,attachment,{grip:value, closeup:true}),
@@ -169,7 +180,8 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
   const versions = [...new Map(base.flatMap(version => {
     const family = exerciseFamily(version.name);
     const related = item.exact && item.unilateral ? [] : family?.variants || [];
-    return [version, ...related];
+    // Keep an explicit guide preview when the family also lists the same exercise.
+    return [version, ...related.filter(other => other.name !== version.name)];
   }).filter(allowed).map(entry => [entry.name, entry])).values()];
   if (!versions.length) return null;
   let entry = versions.find(version => version.name === item.name) || versions[0];
@@ -405,12 +417,12 @@ export function pickWorkoutExercise(exercises, lastUsed) {
           if (!item) return;
           await openExerciseGuide({
             exerciseId:item.name, trigger:preview, allowed,
-            async onSelect(id, previewAttachment) {
+            async onSelect(id, previewAttachment, previewGrip) {
               const entry = guideCatalogEntry(id);
               if (!allowed(entry) || !preview.isConnected) return;
               const requested = previewAttachment || (id === exerciseId(item.name) ? item.attachment : null);
               const attachment = requested && acceptsGuideAttachment(entry,requested) ? requested : null;
-              const choice = await configureLibraryExercise(preview, {...exactEntry(entry), attachment}, allowed);
+              const choice = await configureLibraryExercise(preview, {...exactEntry(entry), attachment, grip:previewGrip}, allowed);
               if (choice && preview.isConnected) close(choice);
             },
           });

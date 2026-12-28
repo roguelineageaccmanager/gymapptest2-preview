@@ -27,6 +27,12 @@ for (const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]) {
       await expect(targets.locator('dd')).toHaveText(['Chest','Shoulders, Triceps']);
       await expect(targets.locator('svg')).toHaveCount(2);
       await expect(targets.locator('.focus-main').first()).toBeVisible();
+      const map = await targets.locator('.focus-map').boundingBox();
+      expect(map.width).toBeGreaterThan(width*.34);
+      if (key==='plan') {
+        const art = await editor.locator('[data-exercise-guide]').boundingBox();
+        expect(art.x+art.width).toBeLessThanOrEqual(map.x);
+      }
       await expect(targets).toBeInViewport({ratio:1});
       expect(await surface.evaluate(root=>[root,...root.querySelectorAll('.exercise-targets, .exercise-targets dd')]
         .every(el=>el.scrollWidth <= el.clientWidth+1))).toBe(true);
@@ -39,6 +45,23 @@ for (const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]) {
     await expect(editor.locator('.exercise-targets g.focus-main').first()).toHaveCSS('fill','rgb(255, 128, 64)');
   });
 }
+
+test('editor can use the workout thumbnail when the larger frame is unavailable', async ({page})=>{
+  await page.goto('./index.html');
+  await page.locator('#previewEntryDemo').click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('[data-plan-pane=workouts]').click();
+  await page.locator('[data-edit="Logging sampler"]').click();
+  const row = page.locator('[data-ex="Barbell Bench Press"]');
+  const thumbnail = await row.locator('.exercise-guide-thumb').getAttribute('src');
+  await page.route('**/*.webp', route => route.request().url() === thumbnail ? route.continue() : route.abort());
+  await row.locator('[data-open-exercise]').click();
+  const art = page.locator('.plan-target-summary .exercise-guide-button');
+  await expect(art.locator('img')).toHaveAttribute('data-guide-fallback',thumbnail);
+  await expect(art.locator('img')).toHaveAttribute('src',thumbnail);
+  await expect(art.locator('canvas')).toBeVisible();
+});
 
 test('Target maps use the recorded grip and do not invent one for history', async ({page})=>{
   await page.goto('./index.html');

@@ -146,25 +146,6 @@ html:root body .setup-sheet .exercise-guide-version small { flex: 0 1 auto; }
   gap: 2px;
 }
 .exercise-guide-photo .exercise-guide-caption { font-size: 13px; font-weight: 650; padding-bottom: 10px; }
-.exercise-guide-preview {
-  display: grid;
-  grid-template-columns: auto minmax(0,1fr);
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-.exercise-guide-preview select {
-  min-width: 0;
-  min-height: 44px;
-  font-size: 16px;
-  padding-inline: 10px;
-  border-radius: 12px;
-  border: 0;
-  color: var(--text);
-  background: var(--surface-2);
-}
 .exercise-guide-facts { grid-template-columns: repeat(auto-fit,minmax(min(100%,115px),1fr)); gap: 12px; margin: 16px 0 20px; }
 .exercise-guide-facts dt { font-size: 12px; color: var(--muted); font-weight: 500; }
 .exercise-guide-facts dd { font-size: 15px; font-weight: 650; margin-top: 4px; color: var(--text); }
@@ -302,13 +283,6 @@ html:root body img[data-guide-source][data-cutout="ready"] {
   padding: 0;
   color: var(--text);
 }
-.exercise-guide-content .exercise-guide-preview {
-  margin: 4px 0 0;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 13px;
-}
-.exercise-guide-preview select { width: 100%; min-width: 0; text-overflow: ellipsis; font: inherit; }
 .exercise-guide-content .exercise-guide-facts {
   grid-template-columns: 1fr;
   margin: 8px 0;
@@ -387,7 +361,7 @@ html:root body :is(.guide-library,.exercise-guide-sheet) .segmented.small [aria-
   color:var(--selected-ink,var(--accent-ink)); background:var(--selected-bg,var(--accent));
 }
 .sheet:is(.guide-sheet,.exercise-guide-sheet) .sheet-head { padding-block: 0 2px; }
-.exercise-guide-content .exercise-guide-preview, .exercise-guide-facts > div {
+.exercise-guide-facts > div {
   grid-template-columns: minmax(80px,30%) minmax(0,1fr);
 }
 .exercise-guide-content .exercise-guide-facts { margin-block: 12px; }
@@ -409,6 +383,31 @@ html:root body :is(.guide-library,.exercise-guide-sheet) .segmented.small [aria-
   text-align: start;
 }
 .exercise-targets .focus-map { width: clamp(76px, 23vw, 94px); }
+:is(.exercise-targets,.setup-overview) .focus-map svg { fill:color-mix(in srgb,currentColor 14%,transparent); }
+:is(.exercise-targets,.setup-overview) .focus-map g:not(.focus-main,.focus-assist) { opacity:.15; }
+.exercise-guide-sheet .exercise-targets .focus-map {
+  width:min(50%,clamp(128px,41vw,178px));
+}
+.exercise-guide-sheet .exercise-targets dl { gap:14px; }
+.exercise-guide-sheet .exercise-targets dd { font-size:.96rem; margin-top:4px; }
+.exercise-guide-sheet .exercise-targets dt { font-size:.8rem; }
+.setup-overview .focus-map { width:min(100%,clamp(126px,39vw,174px)); }
+.setup-overview { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.setup-overview .setup-preview { max-width:100%; min-width:0; }
+.setup-overview .setup-preview .setup-art { max-width:100%; }
+.choice-setup-preview .setup-preview .setup-art { width:clamp(108px,32vw,150px); }
+.choice-setup-preview .setup-preview .setup-art :is(img,canvas) { width:100%; height:100%; object-fit:contain; }
+.choice-setup-preview .focus-copy strong { font-size:14px; margin-bottom:2px; }
+/* Keep the sheet handle and title fixed when the selected option scrolls into view. */
+.choice-sheet:has(.choice-setup-preview) { overflow:clip; }
+.choice-sheet:has(.choice-setup-preview) .choice-equipment {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,clamp(74px,23vw,104px)),1fr));
+}
+.choice-sheet:has(.choice-setup-preview) .choice-copy b { font-size:12px; }
+@media (prefers-reduced-motion:no-preference) {
+  .choice-illustrated .setup-art,.choice-setup-preview .setup-art { animation:setup-choice-in .16s ease-out; }
+}
+@keyframes setup-choice-in { from { opacity:.3; transform:translateY(3px); } }
 .exercise-targets dl { display: grid; min-width: 0; margin: 0; gap: 7px; }
 .exercise-targets dt {
   display: flex;
@@ -433,5 +432,50 @@ html:root body :is(.guide-library,.exercise-guide-sheet) .segmented.small [aria-
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-.exercise-guide-content ol.exercise-guide-instructions { gap: 12px; }
-.exercise-guide-content ol.exercise-guide-instructions li { line-height: 1.55; }
+.exercise-guide-content [data-guide-technique] { font-size: 17px; margin: 16px 0 10px; }
+.exercise-guide-content ol.exercise-guide-instructions { gap: 10px; }
+.exercise-guide-content ol.exercise-guide-instructions li {
+  font-size: 14px; line-height: 1.5; grid-template-columns: 23px minmax(0,1fr); gap: 9px;
+}
+.exercise-guide-content ol.exercise-guide-instructions li::before {
+  height: 23px; font-size: 12px; color: var(--accent-text,var(--text));
+  background: color-mix(in srgb,var(--accent) 15%,transparent);
+}
+.exercise-guide-content .exercise-guide-facts > div { align-items: center; }
+.exercise-guide-content .exercise-guide-facts:not(:has(> div)),
+.guide-preview-fields:not(:has(.guide-preview-choice)) { display: none; }
+.guide-preview-fields {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr);
+  gap: 8px; margin-top: 10px;
+}
+.guide-preview-choice {
+  position: relative; display: grid; align-items: center; min-width: 0; min-height: 58px;
+  grid-template-columns: auto minmax(0,1fr) auto; gap: 6px; padding: 6px 8px;
+  background: color-mix(in srgb,var(--text) 6%,transparent);
+  color: var(--text); border-radius: var(--r-md);
+}
+:root[data-no-backgrounds] .guide-preview-choice { background: transparent; }
+:root[data-keep-outlines] .guide-preview-choice { outline: 1px solid var(--form-edge,var(--line)); }
+.guide-preview-choice :is(.setup-art,.guide-preview-default) {
+  width: clamp(36px,10.6vw,46px); aspect-ratio: 1; display: grid; place-items: center;
+}
+.guide-preview-choice > .icon { width: 14px; height: 14px; color: var(--muted); }
+.guide-preview-default { color: var(--accent-text,var(--text)); }
+.guide-preview-copy { min-width: 0; display: grid; gap: 3px; text-align: start; }
+.guide-preview-copy small { color: var(--muted); font-size: 11px; font-weight: 550; line-height: 1.2; }
+.guide-preview-copy b { font-size: 13px; font-weight: 650; line-height: 1.25; }
+.guide-preview-choice select {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0;
+  cursor: pointer; margin: 0; padding: 0; opacity: 0; font-size: 16px;
+}
+html:root .guide-preview-choice:has(select:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 372px) {
+  .guide-preview-fields:has(> :nth-child(2)) .guide-preview-choice {
+    grid-template-columns: minmax(0,1fr) auto; gap: 3px; padding: 6px 8px 8px;
+  }
+  .guide-preview-fields:has(> :nth-child(2)) .guide-preview-copy { grid-area: 2 / 1 / 3 / -1; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .guide-preview-choice .setup-art { animation: guide-setup-in .15s ease-out; }
+}
+@keyframes guide-setup-in { from { opacity: 0; transform: translateY(3px); } }
