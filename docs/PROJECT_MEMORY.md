@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview My workouts · 5.5.2 build a2a86451f6282f64
+
+- Based on Preview d12551ad. Plan shows the first exercise’s existing artwork with the saved attachment and grip. A custom workout badge takes priority. Empty workouts and missing artwork use the dumbbell. Tapping the image opens the workout. The drag grip and backgroundless menu keep separate 44 px targets.
+- Weekdays sit beside exercise and set totals. Long names and repeated days wrap. With Clear enabled, Keep outlines controls inset separators. Filled rows keep their individual surfaces. A pulsing ! by the title identifies incomplete setups, with the reason in the menu and accessible label. Reduce Motion stops the pulse. Start still requires the necessary attachments.
+- Passed lint, worker hash verification, 203 unit tests, 25 targeted Chrome checks and the fresh install/offline reopen check. Reviewed Chrome and WebKit at 320, 390 and 430 CSS px. All seven sample workouts fit in 56 px rows at each width.
+
 ## Preview beta notice · 5.5.2 build 8840e7d787455470
 
 - Based on Preview 6bcbc609. Today shows a compact beta notice above the week, in English or German. It asks testers to DM the author about bugs, without a contact link. Leave the login and workout screens unobstructed.

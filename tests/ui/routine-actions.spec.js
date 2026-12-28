@@ -42,7 +42,7 @@ test('workouts have separate compact surfaces and full-size controls', async ({p
       const gap = i ? box.top - items[i - 1].getBoundingClientRect().bottom : 8;
       return {
         spaced:gap>=7 && parseFloat(getComputedStyle(item).borderRadius)>0,
-        compact:item.querySelector('.routine-missing') ? box.height<=80 : box.height<=56,
+        compact:box.height<=56,
         fits:box.right<=innerWidth && item.scrollWidth<=item.clientWidth,
         reachable:controls.every((b,j)=>b.width>=44 && b.height>=44 && (!j || controls[j-1].right<=b.left)),
       };
@@ -58,6 +58,38 @@ test('workouts have separate compact surfaces and full-size controls', async ({p
     await expect(el).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
     await expect(el).toHaveCSS('backdrop-filter','none');
   }
+});
+
+test('workout illustrations respect saved badges, repeated days and setup reminders', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await demo(page,320);
+  await page.locator('.nav-btn[data-page=plan]').click();
+  const cables = page.locator('[data-edit="Cables and sides"]');
+  await expect(cables.locator('.routine-cover [data-setup-art]')).toHaveAttribute('src', /lat-pulldown--latbar--wide-thumb/);
+  await expect(cables.locator('.guide-cutout')).toBeVisible();
+  await expect(cables).toHaveAccessibleName(/Cables and sides.*Attachment needed/);
+  const reminder = cables.locator('.routine-missing .plan-warning');
+  await expect(reminder).toBeVisible();
+  await expect(reminder).toHaveCSS('animation-name','none');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await expect(reminder).toHaveCSS('animation-name',/attn-pulse/);
+  await menu(page,'Legs and machines').click();
+  await expect(action(page,'edit')).toHaveAccessibleDescription('2 incomplete setups');
+  await page.keyboard.press('Escape');
+  await page.evaluate(async () => {
+    const {state,savePlan} = await import('/js/state.js');
+    state.settings.workoutBadges = {'Cables and sides':'WWW'};
+    state.schedule = {0:'Cables and sides',2:'Cables and sides',4:'Cables and sides'};
+    savePlan();
+  });
+  await expect(cables.locator('.routine-mark')).toHaveText('WWW');
+  await expect(cables.locator('[data-setup-art]')).toHaveCount(0);
+  await expect(cables.locator('.routine-days')).toHaveText('Mon, Wed, Fri');
+  await expect(cables.locator('small')).toContainText('5 exercises · 10 sets');
+  expect(await cables.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await expect(page.locator('[data-edit=Bodyweight] .routine-days')).toHaveCount(0);
+  await cables.locator('.routine-cover').click();
+  await expect(title(page)).toHaveText('Cables and sides');
 });
 
 test('Workout menu opens the intended editor, returns focus and keeps the drag target separate', async ({page}) => {
