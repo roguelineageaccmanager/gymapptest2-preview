@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Preview exercise targets, rank visuals and tab slides · 5.5.2 build 7cb8a2f25b459aa4
+
+- Based on Preview b33a1e9e, including Meals, Training setup controls, Friends activity and rank fades. Use the main text color for small LP values over tinted scores. The exercise guide now filters by muscle and equipment and can show results beyond the first 24. Plan, exercise guides and strength details show primary and secondary targets and front/back highlights. For example, Bench Press lists Chest, then Shoulders and Triceps. Compact workout rows show a muscle when space permits. Recorded setups take precedence over defaults. Do not invent a grip for earlier workouts.
+- Stats uses an unboxed body map, a legend for the displayed tiers, progress to the next division, a rank ladder that highlights the current division, and exercise images in the muscle list. Label estimated targets separately from logged sets. Reapply the visible rank effect after a redraw. Respect reduced motion and leave ranking, loads and warm-up calculations unchanged.
+- Main tabs slide for 260 ms with gentler acceleration. A height-only viewport resize can no longer cancel travel. The iOS layout test waits for simulated insets to reach both page and navigation before measuring.
+- Validation passed with lint, 191 unit tests, worker hash verification and offline reload. The full 206-test Chrome suite passed before the Meals merge. Seven focused Chrome retests checked score contrast and target labels. After integrating Meals, 25 focused Chrome checks passed on the combined build. Seven Windows WebKit checks passed across 320, 390 and 430 px and landscape, including a separate rerun after the 430 px launcher timed out. These checks used browser emulation without a physical phone or native APK.
+
 ## Preview Meals · 5.5.2 build 9912329830393b0b
 
 - Merged Meals from `9d525ff2` with Preview main `85683f2e`. Preserves the Friends activity labels, rank fades, alerts and Training reminder.

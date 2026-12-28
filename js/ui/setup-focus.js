@@ -3,7 +3,7 @@ import { BODY_GEOMETRY } from './body-geometry.js';
 import { bodyGroups, halfBody, musclePaths } from './body-map.js';
 import { BODY_REGION_GROUPS, liftBodyRegion } from '../domain/body-regions.js';
 import { attachmentLabel, gripLabel, setupAttachments, loggingPositions } from '../domain/attachments.js';
-import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
+import { guideCatalogEntry, guideMuscleLabel } from '../domain/exercise-guide-data.js';
 
 const labels = new Map([...BODY_REGION_GROUPS, ['rear','Rear delts'], ['front','Front delts'], ['other','Neck']]);
 const cues = {
@@ -117,10 +117,32 @@ function figure(side, {main,assist}) {
     <path d="${halfBody}"/><path d="${halfBody}" transform="translate(1000 0) scale(-1 1)"/>
     ${BODY_GEOMETRY[side].filter(part => part.muscle !== 'head').map(part => {
       const id = bodyGroups[part.muscle];
-      const matches = groups => groups.includes(id) || (id === 'shoulders' && groups.includes(side === 'front' ? 'front' : 'rear'));
+      const matches = groups => groups.includes(id) ||
+        (groups.includes('back') && ['traps','midback','lats'].includes(id)) || (id === 'shoulders' && groups.includes(side === 'front' ? 'front' : 'rear'));
       return html`<g class="${matches(main) ? 'focus-main' : matches(assist) ? 'focus-assist' : ''}">${musclePaths(side,part)}</g>`;
     })}
   </svg>`;
+}
+
+// A recorded lift may not include a grip. Never assign the setup picker's
+// suggested position to past sets or to a guide showing the standard version.
+export function exerciseTargets(exercise) {
+  const entry = exercise?.name && guideCatalogEntry(exercise.name);
+  if (!entry) return '';
+  const selected = (exercise.grip || exercise.attachment) && setupFocus(exercise);
+  const focus = selected && !selected.suggested ? selected : {
+    main: entry.primaryMuscles,
+    assist: entry.secondaryMuscles.filter(group => !entry.primaryMuscles.includes(group)),
+  };
+  const names = groups => [...new Set(groups)].map(id => labels.get(id) || guideMuscleLabel(id)).join(', ');
+  const showMap = !focus.main.some(id => id === 'other' || id === 'conditioning');
+  return html`<section class="setup-focus exercise-targets" aria-label="Muscles worked">
+    <dl>
+      <div><dt class="focus-main">Primary</dt><dd>${names(focus.main)}</dd></div>
+      ${focus.assist.length ? html`<div><dt class="focus-assist">Secondary</dt><dd>${names(focus.assist)}</dd></div>` : ''}
+    </dl>
+    ${showMap ? html`<div class="focus-map" aria-hidden="true">${figure('front',focus)}${figure('back',focus)}</div>` : ''}
+  </section>`;
 }
 
 export function focusPanel(exercise, available, hardwareOnly) {

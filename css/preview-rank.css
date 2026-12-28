@@ -71,3 +71,123 @@
 @media (prefers-reduced-motion: no-preference) {
   #rankCalculator .calculator-breakdown summary svg { transition: transform 160ms ease; }
 }
+
+/* A tier's color annotates the badge, independent of decorative card fills. */
+:is(.strength-hero:has([data-rank-width]),.rank-ladder .current,
+    .muscle-rank-card:not(.muscle-unranked-chip) > summary,
+    .strength-detail .lift-rank-heading:has([data-rank-mark]:not([data-rank-mark="unranked"])))::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(103deg, color-mix(in srgb,var(--rank-color) 20%,transparent), transparent 68%);
+}
+#page-stats .rank-overview .strength-hero::after {
+  background: radial-gradient(ellipse 75% 150% at 0% 50%,color-mix(in srgb,var(--rank-color) 31%,transparent),transparent);
+}
+html:root body #page-stats .rank-overview .strength-hero {
+  gap: clamp(12px,4vw,20px);
+  margin: 0 0 24px;
+  padding: clamp(16px,5vw,22px) clamp(12px,4vw,20px);
+}
+#page-stats .rank-overview .rank-emblem.large { width:clamp(54px,17vw,80px); }
+#page-stats .rank-overview .eyebrow { font-size:.69rem; font-weight:650; letter-spacing:.09em; margin:0 0 5px; }
+#page-stats .strength-hero .rank-help { padding:10px; align-items:start; justify-items:end; color:var(--text); }
+.rank-help .icon { width:19px; height:19px; }
+#page-stats .rank-hero-heading { align-items:baseline; gap:4px 8px; margin-bottom:11px; }
+#page-stats .rank-hero-heading h2 { font-size:clamp(1.32rem,6.6vw,1.8rem); line-height:1.12; }
+.rank-hero-lp { font-size:clamp(.97rem,4.6vw,1.22rem); }
+.rank-overview .rank-progress, .lift-overview .rank-progress { height:7px; }
+:is(.rank-overview,.lift-overview,.muscle-rank-body) .rank-progress > span {
+  background:linear-gradient(90deg,color-mix(in srgb,var(--rank-color) 62%,var(--muted)),var(--rank-color));
+}
+#page-stats .strength-hero-main .division-goal { margin-top:7px; line-height:1.3; font-size:.78rem; }
+#page-stats .bodygraph-panel { margin:0 0 32px; }
+html:root body #page-stats .bodygraph-figures {
+  max-width:410px; margin:auto; padding:4px 10px 0; gap:clamp(12px,5vw,28px);
+}
+#page-stats .rank-body { height:clamp(210px,70vw,296px); }
+.bodygraph-legend { margin-top:17px; gap:8px 16px; }
+.bodygraph-legend span { font-size:.77rem; gap:6px; font-weight:550; }
+.bodygraph-legend i { width:9px; height:9px; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 18%,transparent); }
+.bodygraph-legend i.legend-unranked { background:color-mix(in srgb,var(--muted) 24%,transparent); }
+#page-stats .strength-section-head { margin:0 0 14px; align-items:baseline; }
+#page-stats .strength-section-head small { font-size:.82rem; }
+#page-stats .muscle-rankings { gap:12px; }
+#page-stats .muscle-rank-card:not(.muscle-unranked-chip) > summary {
+  gap:12px; padding:13px 14px; min-height:72px;
+}
+#page-stats .muscle-rank-name b { font-size:.98rem; letter-spacing:-.02em; }
+#page-stats .muscle-rank-name strong, #page-stats .rank-exercise-result > b {
+  font-size:.76rem; font-weight:650; letter-spacing:.03em;
+  color:color-mix(in srgb,var(--rank-color) 48%,var(--text));
+}
+#page-stats .muscle-rank-score { font-size:.83rem; text-align:end; }
+#page-stats .muscle-rank-body { padding:14px 12px 8px; }
+#page-stats .muscle-rank-body .rank-next { margin:8px 0; font-size:.78rem; }
+#page-stats .rank-exercise { gap:10px; padding:10px 0; min-height:66px; }
+.rank-exercise .rank-lift-art { display:grid; place-items:center; flex:0 0 40px; width:40px; height:44px; }
+#page-stats .rank-exercise-name b { font-size:.89rem; line-height:1.3; }
+#page-stats .rank-exercise small { font-size:.74rem; line-height:1.4; }
+#page-stats .rank-exercise-result { max-width:34%; }
+html:root body #page-stats .tiles.rank-coverage { margin:22px 0; gap:12px; }
+#page-stats .rank-up-history, #page-stats .score-card { margin-bottom:20px; }
+.rank-info-sheet .rank-ladder > div { gap:10px; padding:12px 8px; }
+.rank-info-sheet .rank-ladder > div > span:last-child { text-align:end; }
+.rank-info-sheet .rank-ladder b { overflow-wrap:anywhere; }
+.rank-info-sheet .rank-formula p { line-height:1.55; }
+
+/* Keep an exercise's rank, goal and muscle emphasis above the set log. */
+.strength-detail .lift-overview { display:grid; gap:10px; }
+.strength-detail .lift-rank-heading {
+  position:relative; isolation:isolate; overflow:hidden;
+  display:flex; align-items:center; gap:14px; padding:12px; margin:0;
+}
+.strength-detail .lift-rank-heading .rank-emblem { width:clamp(46px,14vw,64px); height:auto; aspect-ratio:8/9; }
+.strength-detail .lift-rank-heading h3 { margin:3px 0; font-size:clamp(1.1rem,5.6vw,1.55rem); line-height:1.14; overflow-wrap:anywhere; }
+.strength-detail .lift-rank-heading .eyebrow { font-size:.66rem; }
+.strength-detail .lift-rank-heading b { font-size:.87rem; color:var(--text); }
+.strength-detail .lift-goal { display:flex; flex-wrap:wrap; gap:5px 12px; justify-content:space-between; color:var(--muted); font-size:.79rem; }
+.strength-detail .lift-goal b { color:var(--text); }
+.strength-detail .exercise-targets { margin-block:22px; }
+.strength-detail .strength-metrics {
+  display:flex; justify-content:space-evenly; align-items:start; gap:10px; margin:22px 0 24px;
+}
+.strength-detail .strength-metrics > div { flex:1; padding:0; border:0; }
+.strength-detail .strength-metrics b { font-size:1.2rem; overflow-wrap:anywhere; }
+.strength-detail .strength-metrics b small { font-size:.72rem; }
+.strength-detail .strength-metrics span { font-size:.73rem; line-height:1.3; }
+.strength-detail .section-title {
+  display:flex; align-items:center; gap:8px; color:var(--text); font-size:1rem;
+  font-weight:680; line-height:1.35; letter-spacing:normal; margin:24px 0 12px;
+}
+.strength-detail .section-title .icon { color:var(--accent-text); width:18px; height:18px; flex:none; }
+.strength-detail .section-title time { margin-inline-start:auto; color:var(--muted); font-size:.8rem; }
+.strength-detail .strength-history li { font-size:.84rem; line-height:1.45; }
+.strength-detail .rank-formula summary { font-size:.83rem; }
+.strength-detail .rank-formula p { font-size:.81rem; line-height:1.5; }
+.strength-detail .lift-timeline [data-log-day] { min-height:44px; }
+.strength-detail .lift-timeline .strength-history { margin-block:4px 16px; }
+@media (max-width:350px) {
+  #page-stats .rank-exercise { gap:7px; }
+  #page-stats .rank-exercise .rank-lift-art { flex-basis:34px; width:34px; }
+  #page-stats .rank-exercise .rank-lift-art img { max-width:100%; }
+  #page-stats .muscle-rank-card:not(.muscle-unranked-chip) > summary { padding-inline:10px; gap:9px; }
+}
+
+.rank-info-sheet .rank-ladder { gap:6px; }
+.rank-info-sheet .rank-ladder > div { min-height:52px; padding-block:8px; }
+.rank-info-sheet .rank-ladder .current { border-color:transparent; }
+.rank-info-sheet .rank-ladder .rank-steps { display:flex; align-items:center; gap:3px; }
+.rank-info-sheet .rank-steps span { display:grid; place-items:center; width:clamp(20px,6.6vw,28px); aspect-ratio:1; border-radius:50%; font-weight:600; }
+.rank-info-sheet .rank-ladder .rank-steps .current-step { background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink)); }
+.strength-detail [data-hide-lift] { min-height:44px; margin:18px auto 0; color:var(--muted); display:block; font-size:.86rem; }
+
+/* Pale tiers need a distinct endpoint on light wallpapers. */
+:root[data-theme=light] :is(.rank-overview,.lift-overview,.muscle-rank-body) .rank-progress > span {
+  background:linear-gradient(90deg,color-mix(in srgb,var(--rank-color) 76%,var(--text)),color-mix(in srgb,var(--rank-color) 44%,var(--text)));
+}
+:root[data-theme=light] #page-stats :is(.rank-hero-lp,.muscle-rank-score,.muscle-rank-name strong,.rank-exercise-result > b) {
+  color:color-mix(in srgb,var(--rank-color) 22%,var(--text));
+}

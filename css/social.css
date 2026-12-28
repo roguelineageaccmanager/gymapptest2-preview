@@ -63,6 +63,8 @@ html:root :is(#page-crew,[data-slide-page="page-crew"]) .ranking .leaderboard-ro
 #crew-panel .leaderboard-row:not(:has(.rank-emblem)) .leaderboard-strength { display:block; font-variant-numeric:tabular-nums; }
 #crew-panel .board-hint { margin:4px 2px; }
 #crew-panel .leaderboard-score b { overflow-wrap:anywhere; }
+/* Keep small LP values legible over the tier color. */
+#crew-panel .leaderboard-score .rank-label + small { color:var(--text); }
 html:root :is(#page-crew,[data-slide-page="page-crew"]) .friend-cards > .friend-card { padding:6px 10px; min-height:58px; }
 #crew-panel .section-title { margin:15px 2px 7px; }
 

@@ -1,8 +1,9 @@
-import { suggestedSetup } from './setup-focus.js';
+import { exerciseTargets, suggestedSetup } from './setup-focus.js';
 import { formChoice } from './choice.js';
 import { bodyWeightOn, needsLoggingSides, bodyLoadMode, cleanBodyWeight, effectiveLoadKg } from '../domain/exercise-logging.js';
 import {baseLift,liftTimeline,setupText} from '../domain/set-setup.js';
 import { attachmentLabel, gripLabel, positionTitle, loggingPositions, needsSetup, setupAttachments, setupShortcut } from '../domain/attachments.js';
+import { exerciseIcon } from './exercise-guide.js';
 import { bodyRegions } from '../domain/body-regions.js';
 import { html, render, toast } from '../core/dom.js';
 import { fmtShort, ymd } from '../core/dates.js';
@@ -25,20 +26,40 @@ import { rankUps } from '../domain/stats-insights.js';
 
 let rankObserver;
 const observedRanks = new Set();
+const visibleRanks = new WeakSet();
 const rankMotionTargets = '.strength-hero, .rank-ladder .current, .rank-emblem.large:not([data-rank-mark="unranked"])';
 export function paintStrength(root, { animate = true } = {}) {
   if (animate && typeof IntersectionObserver !== 'undefined') {
-    rankObserver ||= new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('rank-in-view',entry.isIntersecting)));
-    for (const node of observedRanks) if (!node.isConnected) { rankObserver.unobserve(node); observedRanks.delete(node); }
-    root?.querySelectorAll(rankMotionTargets).forEach(node=>{ if (!observedRanks.has(node)) { observedRanks.add(node); rankObserver.observe(node); } });
+    rankObserver ||= new IntersectionObserver(entries=>{
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) visibleRanks.add(target);
+        else visibleRanks.delete(target);
+        target.classList.toggle('rank-in-view',isIntersecting);
+      }
+    });
+    for (const node of observedRanks) {
+      if (node.isConnected) continue;
+      rankObserver.unobserve(node);
+      observedRanks.delete(node);
+      visibleRanks.delete(node);
+    }
+    root?.querySelectorAll(rankMotionTargets).forEach(node=>{
+      // A render can replace class names without changing the intersection.
+      if (visibleRanks.has(node)) node.classList.add('rank-in-view');
+      if (observedRanks.has(node)) return;
+      observedRanks.add(node);
+      rankObserver.observe(node);
+    });
   } else if (animate) root?.querySelectorAll(rankMotionTargets).forEach(node=>node.classList.add('rank-in-view'));
   root?.querySelectorAll('[data-rank-color]').forEach(node => node.style.setProperty('--rank-color', node.dataset.rankColor));
   root?.querySelectorAll('[data-muscle-color]').forEach(node => node.style.setProperty('--muscle-color', node.dataset.muscleColor));
   root?.querySelectorAll('[data-rank-width]').forEach(node => { node.style.width = Math.max(0, Math.min(100, Number(node.dataset.rankWidth) || 0)) + '%'; });
 }
 
-const ladderName = rank => rank.index < 7 ? rank.name + ' 4 → 1' : rank.name;
-const ladderPoints = rank => rank.index < 7 ? '100 LP / division' : rank.index === 7 ? '0–99 LP' : rank.index === 8 ? '100–199 LP' : '200+ LP';
+function ladderSteps(rank, current) {
+  if (rank.index >= 7) return html`<span>${['0–99 LP','100–199 LP','200+ LP'][rank.index-7]}</span>`;
+  return html`<span class="rank-steps">${[4,3,2,1].map(n=>html`<span class="${current?.division===n?'current-step':''}"${current?.division===n ? html` aria-current="step"` : ''}>${n}</span>`)}</span>`;
+}
 
 const color = rank => rank?.color || 'var(--muted)';
 // Original emblems: metal bars, chevrons, gems and crowns.
@@ -63,18 +84,23 @@ export function rankBadge(rank, size = '') {
 export function rankMeter(rank) {
   return html`<div class="rank-progress" role="progressbar" aria-label="Progress to ${rank.next?.name || 'maximum rank'}" aria-valuenow="${rank.progress}" aria-valuemin="0" aria-valuemax="100"><span data-rank-width="${rank.progress}" data-rank-color="${color(rank)}"></span></div>`;
 }
+function nextRankLabel(rank) {
+  return rank.next ? rank.lpToNext+' LP to '+rank.next.name : 'Highest tier reached';
+}
+
 function rankHero(stats) {
   const rank = stats.overall;
   return html`<section class="strength-hero" data-rank-color="${color(rank)}">
     ${rankBadge(rank, 'large')}<div class="strength-hero-main">
-      <p class="eyebrow">Your strength rank</p>
+      <p class="eyebrow">Strength rank</p>
       <div class="rank-hero-heading">
         <h2>${rank?.name || 'Unranked'}</h2>
         ${rank ? html`<span class="rank-hero-lp"><strong>${rank.lp}</strong> <small>LP</small></span>` : ''}
       </div>
-      ${rank ? rankMeter(rank) : html`<p>Complete a working set to get a strength rank.</p>`}
+      ${rank ? html`${rankMeter(rank)}
+        <p class="division-goal">${nextRankLabel(rank)}</p>` : html`<p>Complete a working set to get a strength rank.</p>`}
     </div>
-    <button type="button" class="rank-help" data-rank-info aria-label="Rank ladder" aria-haspopup="dialog">?</button>
+    <button type="button" class="rank-help" data-rank-info aria-label="Rank ladder" aria-haspopup="dialog">${icons.list}</button>
     </section>`;
 }
 function bodyFigure(side, stats, scope = 'original-body') {
@@ -107,19 +133,33 @@ function exerciseRow(lift) {
   const best = lift.estimatedBestSet || lift.bestSet;
   const side = best?.singleSide ? 'One side' : best?.paired ? 'Left/right pair' : '';
   const count = countLabel(workingRounds(lift), 'working set');
-  const summary = bodyLoadMode(lift.name)==='assisted' ? count : best ? `${best.w} ${side ? 'kg/side' : 'kg'} × ${best.r} · ${side || fmtShort(best.date)}`
+  const summary = bodyLoadMode(lift.name)==='assisted' ? count
+    : best && best.w===0 && bodyLoadMode(lift.name) ? `Bodyweight × ${best.r} · ${fmtShort(best.date)}` : best ? `${best.w} ${side ? 'kg/side' : 'kg'} × ${best.r} · ${side || fmtShort(best.date)}`
     : lift.timedSets ? `${lift.bestSeconds} s best · ${count}` : lift.sets ? count : 'Ready to train';
   const setup = setupLabel(lift);
-  return html`<button type="button" class="rank-exercise" data-key="${rankSetupKey(lift)}" data-strength-key="${rankSetupKey(lift)}" data-strength-lift="${lift.name}" data-strength-setup="${lift.attachment||''}" data-strength-grip="${lift.grip||''}" data-rank-color="${color(rank)}">${rankBadge(rank, 'mini')}<span class="rank-exercise-name"><b>${exerciseDisplayName(lift.name)}${lift.unilateral && needsLoggingSides(lift.name) ? ' · L/R' : ''}${setup ? ' · '+setup : ''}</b><small>${summary}</small></span><span class="rank-exercise-result"><b>${rank?.name || 'History only'}</b><small>${rank ? lpLabel(rank, liftRankType(lift)) : 'View history'}</small></span>${icons.chevron}</button>`;
+  return html`<button type="button" class="rank-exercise" data-key="${rankSetupKey(lift)}" data-strength-key="${rankSetupKey(lift)}" data-strength-lift="${lift.name}" data-strength-setup="${lift.attachment||''}" data-strength-grip="${lift.grip||''}" data-rank-color="${color(rank)}"><span class="rank-lift-art exercise-guide-button" aria-hidden="true">${exerciseIcon(lift)}</span><span class="rank-exercise-name"><b>${exerciseDisplayName(lift.name)}${lift.unilateral && needsLoggingSides(lift.name) ? ' · L/R' : ''}${setup ? ' · '+setup : ''}</b><small>${summary}</small></span><span class="rank-exercise-result"><b>${rank?.name || 'History only'}</b><small>${rank ? lpLabel(rank, liftRankType(lift)) : 'View history'}</small></span></button>`;
 }
+
+function mapLegend(ranked, unranked) {
+  if (!ranked.length) return '';
+  const tiers = new Map(ranked.map(({rank})=>[rank.index,rank]));
+  const keys = [...tiers.values()].sort((a,b)=>a.index-b.index);
+  return html`<div class="bodygraph-legend" role="group" aria-label="Rank colors">
+    ${keys.map(rank=>html`<span><i data-rank-color="${color(rank)}"></i>${rank.tierName || RANKS[rank.index]?.name}</span>`)}
+    ${unranked.length ? html`<span><i class="legend-unranked"></i>Unranked</span>` : ''}
+  </div>`;
+}
+
 export function bodygraphPanel(stats, {groupSetups=true, regions=bodyRegions(stats)} = {}) {
   stats = { ...stats, muscles: regions };
   const rankedMuscles = [...stats.muscles].sort((a, b) => (b.rank?.score ?? -1) - (a.rank?.score ?? -1));
-  const body = muscle => html`<div class="muscle-rank-body">${muscle.rank ? html`${rankMeter(muscle.rank)}<div class="rank-next"><span>${lpLabel(muscle.rank, muscle)}</span><span>${muscle.rank.next?.name || 'Maximum rank'}</span></div>` : ''}${muscle.exercises.length ? (groupSetups ? strongestSetups(muscle.exercises) : muscle.exercises).map(exerciseRow) : html`<p class="muted small">No completed ${muscle.name.toLowerCase()} sets yet.</p>`}</div>`;
+  const body = muscle => html`<div class="muscle-rank-body">${muscle.rank ? html`${rankMeter(muscle.rank)}<div class="rank-next">${nextRankLabel(muscle.rank)}</div>` : ''}${muscle.exercises.length ? (groupSetups ? strongestSetups(muscle.exercises) : muscle.exercises).map(exerciseRow) : html`<p class="muted small">No completed ${muscle.name.toLowerCase()} sets yet.</p>`}</div>`;
   const ranked = rankedMuscles.filter(muscle => muscle.rank), unranked = rankedMuscles.filter(muscle => !muscle.rank);
   // Unranked muscles fold into one line; each stays a card the bodygraph can open.
   const fold = unranked.length ? html`<details class="muscle-unranked-fold" data-unranked-fold data-key="muscle-unranked"><summary><span class="muscle-unranked-label">Unranked <small>${unranked.length}</small></span><span class="muscle-unranked-names">${unranked.map(muscle => muscle.name).join(', ')}</span>${icons.chevron}</summary><div class="muscle-unranked-list">${unranked.map(muscle => html`<details class="muscle-rank-card muscle-unranked-chip" data-key="muscle-${muscle.id}" data-rank-muscle="${muscle.id}" data-rank-color="${color(null)}"><summary><span class="muscle-rank-name"><b>${muscle.name}</b><strong class="sr-only">Unranked</strong></span></summary>${body(muscle)}</details>`)}</div></details>` : '';
-  return html`<section class="bodygraph-panel" aria-label="Bodygraph"><div class="bodygraph-figures">${bodyFigure('front', stats)}${bodyFigure('back', stats)}</div></section>
+  return html`<section class="bodygraph-panel" aria-label="Bodygraph"><div class="bodygraph-figures">${bodyFigure('front', stats)}${bodyFigure('back', stats)}</div>
+      ${mapLegend(ranked,unranked)}
+    </section>
     <header class="strength-section-head"><h2>Muscle rankings</h2><small>${ranked.length} / ${stats.muscles.length}</small></header>
     <div class="muscle-rankings">${ranked.map(muscle => html`<details class="muscle-rank-card " data-key="muscle-${muscle.id}" data-rank-muscle="${muscle.id}" data-rank-color="${color(muscle.rank)}"><summary>${rankBadge(muscle.rank)}<span class="muscle-rank-name"><b>${muscle.name}</b><strong>${muscle.rank.name}</strong></span><span class="muscle-rank-score">${lpLabel(muscle.rank, muscle)}</span>${icons.chevron}</summary>${body(muscle)}</details>`)}${fold}</div>`;
 }
@@ -235,7 +275,7 @@ function rankWorkout(lift, best, rank) {
   if (!best || !lift.rankSession?.length) return '';
   const perSide = best.singleSide || best.paired;
   return html`<section class="rank-workout" data-rank-color="${color(rank)}" aria-label="Workout used for rank">
-    <h3 class="section-title">Workout used for rank · ${fmtShort(best.date)}</h3>
+    <h3 class="section-title">${icons.dumbbell} Ranked workout <time datetime="${best.date}">${fmtShort(best.date)}</time></h3>
     <ol class="strength-history">${lift.rankSession.map(set => html`<li${set.round === best.round ? html` class="scoring-set"` : ''}>
       <span>Set ${set.round}${set.singleSide ? ' · ' + set.side + ' only' : set.paired ? ' · both sides' : ''}${set.round === best.round ? html`<small>Used for rank</small>` : ''}</span>
       <b>${set.w} ${rank.unit} × ${set.r}</b>
@@ -314,6 +354,7 @@ export async function openStrengthLift(lift, {shared=false,onOpen} = {}) {
   const nextLoad = nextDivisionLoad(rank,best);
   const result=await openSheet({ title: exerciseDisplayName(lift.name), className: shared ? 'strength-detail shared-rank-calculation' : 'strength-detail', onMount(sheet,close){onOpen?.(close);paintStrength(sheet);
     if(!shared)sheet.addEventListener('click',event=>{
+      if (event.target.closest('[data-hide-lift]') && owner===account.user?.id) { close('hide'); return; }
       const date=event.target.closest('[data-log-day]')?.dataset.logDay;
       if(date && owner===account.user?.id)close({date});
     });
@@ -321,34 +362,40 @@ export async function openStrengthLift(lift, {shared=false,onOpen} = {}) {
       if(event.target.matches('[data-timeline-filter]'))render(sheet.querySelector('[data-lift-timeline]'),timelinePanel(timeline,event.target.value));
     });
     off=listen('gym:account',()=>{if(owner!==account.user?.id)close();});}, body: html`
-    ${liftRankHeading(lift)}
-    ${!shared && nextLoad !== null ? html`<p>Next division at ${nextLoad} ${rank.unit} × ${best.r}</p>` : ''}
+    <section class="lift-overview">
+      ${liftRankHeading(lift)}
+      ${lift.rank && !estimate ? html`<div class="lift-goal"><span>${nextRankLabel(rank)}</span>
+        ${!shared && nextLoad !== null ? html`<b>Target ≈ ${nextLoad} ${rank.unit} × ${best.r}</b>` : ''}</div>` : ''}
+    </section>
+    ${exerciseTargets(lift)}
     ${estimate ? html`
       <p class="muted small">Only one side was logged for this set. Log the other side to confirm the pair.</p>
-      <p class="muted small">${lift.rank ? `Last confirmed for your overall rank: ${lift.rank.name} · ${lift.rank.lp} LP.` : 'Confirmed scores count toward your overall rank.'}</p>` : lift.rank ? html`<p class="rank-next">${rank.next ? rank.lpToNext + ' LP to ' + rank.next.name : 'Highest tier reached'}</p>` : html`<p class="muted small">${unrankedReason(lift, onlyTimed)}</p>`}
+      <p class="muted small">${lift.rank ? `Last confirmed for your overall rank: ${lift.rank.name} · ${lift.rank.lp} LP.` : 'Confirmed scores count toward your overall rank.'}</p>` : lift.rank ? '' : html`<p class="muted small">${unrankedReason(lift, onlyTimed)}</p>`}
     <div class="strength-metrics">${assisted ? '' : html`<div><b>${onlyTimed ? lift.bestSeconds : Math.round(max * 10) / 10 || '—'}<small>${onlyTimed ? ' s' : ' kg'}</small></b><span>${onlyTimed ? cardio ? 'Longest interval' : 'Longest hold' : 'Equivalent 1RM'}</span></div>${!(onlyTimed && cardio) ? html`<div><b>${onlyTimed ? lift.timedBestWeight : lift.best}<small> kg</small></b><span>${onlyTimed ? 'Added weight' : best?.paired || estimate?.singleSide ? 'All-time heaviest / side' : 'All-time heaviest'}</span></div>` : ''}`}<div><b>${workingRounds(lift)}</b><span>Working sets</span>${lift.unpairedSets ? html`<span>${countLabel(lift.unpairedSets, 'one-sided set')}</span>` : ''}</div></div>
     ${rankWorkout(lift, best, rank)}
-    ${localTimeline ? html`<section data-lift-timeline><h3 class="section-title">Exercise log</h3>${timelinePanel(timeline,'')}</section>` : ''}
+    ${localTimeline ? html`<section class="lift-timeline"><h3 class="section-title">${icons.clock} Exercise log</h3><div data-lift-timeline>${timelinePanel(timeline,'')}</div></section>` : ''}
     ${lift.timedSets ? html`<h3 class="section-title">${cardio ? 'Cardio duration' : 'Hold duration'}</h3>${lineChart(lift.timedPoints.slice(-60), {unit:'s',label:lift.name+' duration'})}<ol class="strength-history">${lift.timedPoints.slice(-12).reverse().map(point=>html`<li><time datetime="${point.date}">${fmtShort(point.date)}</time><b>${point.w} s</b></li>`)}</ol>` : ''}
-    ${lift.points.length ? lineChart(lift.points.slice(-60), { label: lift.name + ' equivalent 1RM' }) : ''}
-    ${onlyTimed ? '' : html`<h3 class="section-title">Recent rep sessions</h3><ol class="strength-history">${lift.points.slice(-12).reverse().map(point => html`<li><time datetime="${point.date}">${fmtShort(point.date)}</time><b>${point.w} kg <small>${point.singleSide ? 'one-side estimate' : 'e1RM'}</small></b></li>`)}</ol>`}`,
-    actions: [...(shared ? [] : [{label:'Remove from Stats',value:'hide',tone:'ghost'}]),{ label: 'Done', value: true, tone:'primary' }],
+    ${lift.points.length ? html`<h3 class="section-title">${icons.trend} Estimated 1RM</h3>${lineChart(lift.points.slice(-60), { label: lift.name + ' equivalent 1RM' })}` : ''}
+    ${onlyTimed || !lift.points.length ? '' : html`<h3 class="section-title">Recent rep sessions</h3><ol class="strength-history">${lift.points.slice(-12).reverse().map(point => html`<li><time datetime="${point.date}">${fmtShort(point.date)}</time><b>${point.w} kg <small>${point.singleSide ? 'one-side estimate' : 'e1RM'}</small></b></li>`)}</ol>`}
+    ${!shared ? html`<button type="button" class="link-btn" data-hide-lift>Remove from Stats</button>` : ''}`,
   }).finally(()=>off?.());
   if(result?.date && owner===account.user?.id)return result.date;
   if(result==='hide' && owner===account.user?.id&&setStatsExerciseHidden(lift.name,true)){toast('Removed from Stats.',{placement:'top',action:{label:'Undo',onClick:()=>{if(owner===account.user?.id)setStatsExerciseHidden(lift.name,false);}}});}
 }
 export function showRankInfo(overall) {
   return openSheet({
-    title:'Rank ladder', onMount:paintStrength,
+    title:'Rank ladder', className:'rank-info-sheet', onMount:paintStrength,
     body:html`<div class="rank-ladder">${RANKS.map(rank => {
       const current = overall?.id === rank.id ? overall : null;
       return html`<div data-rank-color="${color(rank)}"${current ? html` class="current" aria-current="true"` : ''}>
         ${rankBadge(current || rank)}
-        <b>${ladderName(rank)}${current ? html`<small>You · ${current.name} · ${current.lp} LP</small>` : ''}</b>
-        <span>${ladderPoints(rank)}</span>
+        <b>${rank.name}${current ? html`<small>You · ${current.lp} LP</small>` : ''}</b>
+        ${ladderSteps(rank,current)}
       </div>`;
-    })}</div><p class="muted small">100 LP per division. Working sets only. Paired sides use the weaker side. Exercise LP uses the best working set from your latest scored session. Overall rank averages the best confirmed score from each ranked muscle group. The bodygraph shows more regions because it splits Back and separates Adductors from Glutes.</p>`,
-    actions:[{label:'Done',value:true}],
+    })}</div><details class="rank-formula"><summary>How ranks work</summary>
+      <p>Each division takes 100 LP. Your exercise rank comes from the best working set in your latest scored session. For pairs, the weaker side counts.</p>
+      <p>Overall rank averages the best confirmed score in each ranked muscle group. The map shows separate regions for the back, glutes and adductors.</p>
+    </details>`,
   });
 }
 function calculatorPositions(name, unilateral, attachment, selected) {

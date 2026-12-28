@@ -1,4 +1,4 @@
-import { focusPanel } from './setup-focus.js';
+import { exerciseTargets } from './setup-focus.js';
 import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
 import { exactEntry, canAddExercise, configureLibraryExercise, chooseAttachment, chooseGrip, completeGrip, defaultExerciseSetup, libraryMatches, libraryResult, chooseLibraryFilter, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
 import { setupArtwork, exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
@@ -24,7 +24,7 @@ import { editRestDay } from './rest-day-editor.js';
 import { capitalizedWorkoutName, sanitizeWorkout, workoutBadge, displaySets, workoutSummary, renameInSchedule, MAX_SETS, DEFAULT_TARGET, copyName, moveWorkout, progressionHint, supersetLinks, weeklyMuscleSets } from '../domain/plan.js';
 import { baseLift } from '../domain/set-setup.js';
 import { loadHistoryRows, weightPickerOptions } from '../domain/weight-picker.js';
-import { catalogueRegionLabels, CATALOG } from '../domain/catalog.js';
+import { CATALOG } from '../domain/catalog.js';
 import { account } from '../cloud/sync.js';
 import { PROGRESSION_INCREMENTS, trainingIncrease } from '../domain/settings.js';
 import { segTabs, updateSegTabLabel } from './seg-tabs.js';
@@ -765,14 +765,13 @@ function equipmentControls(e) {
         aria-label="Change equipment or version for ${exerciseDisplayName(e.name)}" aria-haspopup="dialog">${icons.swap} Change</button>` : ''}
     </div>` : ''}
     <div class="exercise-setup">${attachment}${grip}${canChooseSides ? executionControl(e) : ''}</div>
-    ${attachment || grip ? focusPanel(e) : ''}
   </section>`;
 }
 
 function exerciseEditorView(e) {
   const name = workoutExerciseTitle(baseLift(e.name), e.unilateral);
   const favorite = (state.settings.favoriteExercises || []).includes(e.name);
-  const muscles = catalogueRegionLabels(e).join(' · ');
+  const targets = exerciseTargets(e);
   const timed = measurement(e) === 'seconds';
   const unit = timed ? 'Seconds' : 'Reps';
   // Saving an edit re-renders the controls. Keep the help open so the fields stay under the user's finger.
@@ -780,16 +779,16 @@ function exerciseEditorView(e) {
   return html`<div class="plan-exercise-detail" data-ex="${e.name}" data-key="exercise-detail" data-view="exercise">
     <header class="top editor-top plan-exercise-top">
       <button type="button" class="icon-btn" data-close-exercise aria-label="Back to ${editing}">${icons.back}</button>
-      ${exerciseGuideButton(e, { thumbnail:true })}
+      ${targets ? '' : exerciseGuideButton(e, { thumbnail:true })}
       <div class="grow">
         <small>${editing}</small>
         <h1 class="h1-sm" tabindex="-1">${name}</h1>
-        ${muscles ? html`<p class="plan-exercise-muscles muted">${muscles}</p>` : ''}
       </div>
       <button type="button" class="icon-btn plan-favorite" data-favorite="${e.name}" aria-label="Favorite ${name}"
         title="${favorite ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${favorite ? 'true' : 'false'}">${icons.star}</button>
     </header>
 
+    ${targets ? html`<div class="plan-target-summary">${exerciseGuideButton(e, { thumbnail:true })}${targets}</div>` : ''}
     <section class="card target-goals" aria-labelledby="exerciseGoalTitle" data-key="target-goals">
       <div class="target-heading">
         <h2 id="exerciseGoalTitle">${icons.sliders} Set targets</h2>

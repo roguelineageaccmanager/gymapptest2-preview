@@ -1,5 +1,8 @@
 import { localGuideSource, wireGuideArt } from './exercise-guide.js';
-import { html, replaceContent } from '../core/dom.js';
+import { equipmentLabel } from '../domain/movement-groups.js';
+import { exerciseDisplayName } from '../domain/exercises.js';
+import { chooseLibraryFilter } from './exercise-picker.js';
+import { html, fragment, replaceContent } from '../core/dom.js';
 import { isMenuAttachment, setupAttachments } from '../domain/attachments.js';
 import { EQUIPMENT_GUIDE_CATEGORIES, getEquipmentExercises, getEquipmentGuide, searchEquipmentGuide } from '../domain/equipment-guide-data.js';
 import { guideMuscleLabel, guideCatalogEntry, isSelectableGuideExercise } from '../domain/exercise-guide-data.js';
@@ -72,14 +75,17 @@ function detailLinks(sheet, integrations) {
   });
 }
 
-function exerciseRow(item, canOpen, integrations) {
+function exerciseRow(item, canOpen, integrations, library = false) {
   const guide = integrations.getExerciseGuide?.(item.id);
   const photo = guide && guidePhoto({kind:'exercise', mediaKey:guide.mediaKey}, integrations.getGuideMedia, false);
   const muscle = guide?.primaryMuscles?.map(guideMuscleLabel).join(', ');
+  const name = library ? exerciseDisplayName(item.name) : item.name;
+  const equipment = library && guideCatalogEntry(item.id)?.equipment;
+  const gear = equipment && equipment !== 'other' ? equipmentLabel(equipment) : '';
   return html`<li>${canOpen
-    ? html`<button type="button" class="row-btn guide-exercise" data-guide-exercise="${item.id}" aria-label="${item.name}">
+    ? html`<button type="button" class="row-btn guide-exercise" data-guide-exercise="${item.id}" aria-haspopup="dialog">
         ${photo ? html`<img class="guide-list-thumb"${localGuideSource(photo.url)} src="${photo.url}" alt="" loading="lazy" decoding="async" width="54" height="54">` : ''}
-        <span class="guide-list-copy">${item.name}${muscle ? html`<small>${muscle}</small>` : ''}</span>${icons.chevron}</button>`
+        <span class="guide-list-copy">${name}${muscle || gear ? html`<small>${muscle ? html`<span>${muscle}</span>` : ''}${muscle && gear ? ' · ' : ''}${gear || ''}</small>` : ''}</span>${library ? '' : icons.chevron}</button>`
     : html`<span class="guide-exercise-name">${item.name}</span>`}</li>`;
 }
 
@@ -173,7 +179,15 @@ function equipmentPanel() {
 function exercisesPanel(integrations) {
   return typeof integrations.searchExerciseGuide === 'function'
     ? html`<div class="guide-exercises-panel">${searchField('Search exercises', 'exercises')}
-        <div data-exercise-results aria-live="polite"></div></div>`
+        <div class="guide-exercise-filters">
+          <button type="button" class="input" data-choice="muscle" aria-haspopup="dialog" aria-expanded="false"><span>All muscles</span>${icons.down}</button>
+          <button type="button" class="input" data-choice="equipment" aria-haspopup="dialog" aria-expanded="false"><span>All equipment</span>${icons.down}</button>
+        </div>
+        <div class="guide-result-head"><span role="status" data-guide-exercise-count></span>
+          <button type="button" class="link-btn" data-guide-reset hidden>Reset</button></div>
+        <div data-exercise-results></div>
+        <button type="button" class="btn btn-soft" data-guide-next hidden>Show more exercises</button>
+      </div>`
     : html`<p class="guide-empty">Exercise previews and search are unavailable here. You can still browse equipment and learn the basics.</p>`;
 }
 
@@ -219,23 +233,64 @@ function wireExerciseSearch(sheet, integrations) {
   const field = sheet.querySelector('[data-guide-search=exercises]');
   if (!field) return;
   const results = sheet.querySelector('[data-exercise-results]');
-  let version = 0, searched = false;
-  const search = async () => {
+  const muscle = sheet.querySelector('[data-choice=muscle]');
+  const gear = sheet.querySelector('[data-choice=equipment]');
+  const reset = sheet.querySelector('[data-guide-reset]');
+  const more = sheet.querySelector('[data-guide-next]');
+  const count = sheet.querySelector('[data-guide-exercise-count]');
+  const pageSize = 24;
+  let version = 0, searched = false, group = 'All', equipment = 'All equipment';
+  const search = async (append = false) => {
     searched = true;
     const current = ++version;
+    const offset = append ? results.querySelectorAll('li').length : 0;
+    more.disabled = true;
+    const query = field.value.trim();
+    muscle.querySelector('span').textContent = group === 'All' ? 'All muscles' : group;
+    gear.querySelector('span').textContent = equipmentLabel(equipment);
+    reset.hidden = !query && group === 'All' && equipment === 'All equipment';
     try {
-      const found = await integrations.searchExerciseGuide(field.value.trim(), { limit: 24 });
+      const found = await integrations.searchExerciseGuide(query,{group,equipment,offset,limit:pageSize+1});
       if (current !== version || !results.isConnected) return;
       const items = (Array.isArray(found) ? found : [])
-        .filter(item => typeof item?.id === 'string' && typeof item.name === 'string').slice(0, 24);
-      replaceContent(results, items.length
-        ? html`<ul class="guide-exercise-list">${items.map(item => exerciseRow(item, Boolean(integrations.openExerciseGuide), integrations))}</ul>`
-        : html`<p class="guide-empty">${field.value.trim() ? 'No exercises found.' : 'Enter an exercise name to start.'}</p>`);
+        .filter(item => typeof item?.id === 'string' && typeof item.name === 'string');
+      more.hidden = items.length <= pageSize;
+      const rows = items.slice(0,pageSize).map(item=>exerciseRow(item, Boolean(integrations.openExerciseGuide), integrations, true));
+      if (append) {
+        const list = results.querySelector('ul');
+        list.append(fragment(html`${rows}`));
+        list.children[offset]?.querySelector('button')?.focus({preventScroll:true});
+      } else {
+        replaceContent(results, rows.length ? html`<ul class="guide-exercise-list">${rows}</ul>`
+          : html`<p class="guide-empty">No matches. Try another name or reset the filters.</p>`);
+      }
+      const total = offset + rows.length;
+      count.textContent = total + (more.hidden ? (total === 1 ? ' exercise' : ' exercises') : ' exercises shown');
     } catch {
-      if (current === version && results.isConnected) replaceContent(results, html`<p class="guide-empty">Exercise search is unavailable right now.</p>`);
+      if (current !== version || !results.isConnected) return;
+      more.hidden = true;
+      count.textContent = '';
+      replaceContent(results, html`<p class="guide-empty">Exercise search is unavailable right now.</p>`);
+    } finally {
+      if (current === version) more.disabled = false;
     }
   };
-  field.addEventListener('input', search);
+  for (const button of [muscle,gear]) button.addEventListener('click',async ()=>{
+    const value = await chooseLibraryFilter(button,group,equipment);
+    if (!value || !sheet.isConnected) return;
+    if (button === muscle) group = value;
+    else equipment = value;
+    void search();
+  });
+  reset.addEventListener('click',()=>{
+    group = 'All';
+    equipment = 'All equipment';
+    field.value = '';
+    void search();
+    field.focus();
+  });
+  more.addEventListener('click',()=>void search(true));
+  field.addEventListener('input',()=>void search());
   field.addEventListener('keydown', event => {
     if (event.key === 'Enter') {
       event.preventDefault();

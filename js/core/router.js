@@ -140,12 +140,23 @@ function pinPage(element, left, top, width, height) {
   };
 }
 
+// A full-screen move needs more travel time than the 8px section reveal.
+// The control easing covered most of a tab in two frames on a 30 Hz phone.
+const slideTiming = { duration:260, easing:'cubic-bezier(.28,.08,.28,1)' };
+
 function slidePanels(app, leaving, destination, bounds, distance) {
+  const viewportWidth = innerWidth;
   const unpin = pinPage(leaving, bounds.left, bounds.top, bounds.width, innerHeight - bounds.top);
   app.classList.add('sliding-panels');
   const translation = x => ({ transform: `translate3d(${x}px, 0, 0)` });
-  const incoming = playMotion(destination, [translation(distance), translation(0)]);
-  const outgoing = playMotion(leaving, [translation(0), translation(-distance)], { ...panelTiming, fill: 'forwards' });
+  const incoming = playMotion(destination, [translation(distance), translation(0)], slideTiming);
+  const outgoing = playMotion(leaving, [translation(0), translation(-distance)], { ...slideTiming, fill: 'forwards' });
+  // Mobile browser controls can resize the viewport as a tab scrolls
+  // back to the top. Only a width change invalidates horizontal travel.
+  const onResize = () => {
+    if (innerWidth !== viewportWidth) settle();
+    else leaving.style.setProperty('--swipe-height', (innerHeight - bounds.top) + 'px');
+  };
   const onScroll = () => { if (window.scrollY !== 0) settle(); };
   const onWheel = event => { if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) settle(); };
   // A tap or keyboard click may scroll to content in the destination. Settle
@@ -155,6 +166,7 @@ function slidePanels(app, leaving, destination, bounds, distance) {
     if (cancelSlide !== settle) return;
     cancelSlide = () => {};
     destination.removeEventListener('click', settle, true);
+    window.removeEventListener('resize', onResize);
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('wheel', onWheel);
     unpin();
@@ -164,6 +176,7 @@ function slidePanels(app, leaving, destination, bounds, distance) {
   }
   cancelSlide = settle;
   destination.addEventListener('click', settle, true);
+  window.addEventListener('resize', onResize);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('wheel', onWheel, { passive: true });
   outgoing.addEventListener('finish', settle, { once: true });
@@ -260,7 +273,8 @@ export function initNav() {
   document.addEventListener('click',tapFeedback,true);
   document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => go(b.dataset.page)));
   const settleMotion = () => { cancelNavigationSwipe(); cancelSectionMotion(); cancelSlide(); cancelArrival(); };
-  for (const event of ['resize', 'blur']) window.addEventListener(event, settleMotion);
+  window.addEventListener('blur', settleMotion);
+  window.addEventListener('resize', () => { cancelSectionMotion(); cancelArrival(); });
   // Only a different account stops a slide: sync status updates (sent on every
   // sync while signed in) used to cut the tab slide off after its first frame.
   let accountId = null;

@@ -1551,7 +1551,7 @@ html[data-theme="light"] :is(.rank-guide b, .rank-ladder b, .muscle-rank-name st
 /* A composited sheen avoids repainting every card's full gradient each frame. */
 .strength-hero, .muscle-rank-card summary, .rank-ladder > div { position:relative; isolation:isolate; overflow:hidden; }
 @media(prefers-reduced-motion:no-preference) {
- .strength-hero::before, .rank-ladder .current::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--rank-color) 12%,transparent) 50%,transparent 85%); animation:rank-gradient-flow 7s ease-in-out infinite alternate; animation-play-state:paused; }
+ .strength-hero:has([data-rank-width])::before, .rank-ladder .current::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--rank-color) 12%,transparent) 50%,transparent 85%); animation:rank-gradient-flow 7s ease-in-out infinite alternate; animation-play-state:paused; }
  .rank-in-view::before { animation-play-state:running !important; }
 }
 @keyframes rank-gradient-flow { from { transform:translate3d(-85%,0,0); } to { transform:translate3d(85%,0,0); } }
@@ -4774,7 +4774,6 @@ html:root body :is(.input, .choice-trigger):focus-visible {
 html:root body :is(.bottom-nav, .app-section-tabs, .sheet, .session-top, .evening-card, .teaser, .date-card.live, .analytics-overview, .strength-hero, .rank-ladder > div, .muscle-rank-card summary, .lift-rank-heading) {
   background-image: none;
 }
-html:root body :is(.strength-hero, .rank-ladder .current)::before { background-image: none; }
 html:root body .teaser, html:root body .date-card.live { background-color: var(--panel-fill); }
 html:root[data-keep-outlines] body :is(#session .ex-card, #page-plan .plan-summary-row):not(:focus-visible) {
   background-color: var(--panel-fill);
@@ -4794,7 +4793,6 @@ html:root[data-glass-surfaces] body :is(#session .ex-card.complete, #page-today 
   background-image: none;
 }
 /* Clear backgrounds leaves the page wallpaper, selection and focus intact. */
-html:root[data-no-backgrounds] body :is(.strength-hero,.rank-ladder .current)::before,
 html:root[data-no-backgrounds] body :is(.app-section-tabs,.preview-nav,.bottom-nav,.sheet,.session-top,
   .analytics-overview,.strength-hero,.rank-ladder > div,.muscle-rank-card summary,.lift-rank-heading) {
   background-image: none !important;
@@ -5163,11 +5161,10 @@ html:root #page-settings .theme-grid .theme-tile[aria-pressed=true] {
 }
 #page-settings .theme-tile:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
 /* One frame per group. The active fill or checkmark indicates selection. */
-html:root[data-keep-outlines] body :is(.bodygraph-panel,.guide-tile,.sheet):not(:focus-visible) {
+html:root[data-keep-outlines] body :is(.guide-tile,.sheet):not(:focus-visible) {
   outline: var(--panel-frame);
   outline-offset: -1px;
 }
-:root[data-keep-outlines] .bodygraph-panel { border-radius: var(--r-md); }
 #page-settings .settings-search { margin-bottom: 12px; }
 #page-settings [data-search-results]:not(:empty) { padding: 6px 0; color: var(--muted); }
 #page-settings .settings-search { position:relative; }

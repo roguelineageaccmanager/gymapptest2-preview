@@ -27,6 +27,7 @@ import { trainingIncrease } from '../domain/settings.js';
 import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, workingSetProgress, sessionKey, newSessionId } from '../domain/logs.js';
 import { restState, muscleGroup } from '../domain/rest-timer.js';
 import { CATALOG } from '../domain/catalog.js';
+import { guideCatalogEntry, guideMuscleLabel } from '../domain/exercise-guide-data.js';
 import { actionSheet, confirmDialog, openSheet, promptDialog } from './sheet.js';
 import { attachmentTiles, chooseAttachment, canAddExercise, completeGrip, defaultExerciseSetup, libraryEntry, pickWorkoutExercise } from './exercise-picker.js';
 import { exerciseGuideButton, openExerciseGuide, setupArtwork } from './exercise-guide.js';
@@ -628,7 +629,8 @@ function exerciseMeta(e, setup, target) {
   const kit = [setup, recorded.attachment !== 'none' ? attachmentLabel(e,recorded.attachment) : '',
     gripLabel({name:e.name,grip:recorded.grip})].filter(Boolean).join(' · ');
   const reps = target ? (isSecondsTarget(e.target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
-  return html`<p class="ex-meta">${[kit, reps].filter(Boolean).join(' · ')}</p>`;
+  const muscle = !kit && !isSecondsTarget(e.target) && guideCatalogEntry(e.name)?.primaryMuscles.map(guideMuscleLabel).join(', ');
+  return html`<p class="ex-meta">${[kit || muscle, reps].filter(Boolean).join(' · ')}</p>`;
 }
 
 function nextLoad(e) {

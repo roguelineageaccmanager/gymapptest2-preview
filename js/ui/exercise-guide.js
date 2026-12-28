@@ -3,10 +3,11 @@ import { ATTACHMENTS, attachmentLabel, positionTitle, gripLabel } from '../domai
 import { exerciseDisplayName } from '../domain/exercises.js';
 import {
   getExerciseGuide, guideCatalogueImages, guideCatalogEntry, guideEquipmentId, guideInstructionSource,
-  guideMuscleLabel, guideVariantDetail, isSelectableGuideExercise,
+  guideVariantDetail, isSelectableGuideExercise,
 } from '../domain/exercise-guide-data.js';
 import { equipmentLabel, movementFor } from '../domain/movement-groups.js';
 import { icons } from './icons.js';
+import { exerciseTargets } from './setup-focus.js';
 import { segTabs, resetSegTabs } from './seg-tabs.js';
 import { openSheet } from './sheet.js';
 
@@ -209,8 +210,8 @@ function cutout(img) {
   // A single bilinear reduction can lose an entire thin cable. Pre-filter
   // small drawings at display density and keep the full source for zoom.
   let output = layer;
-  const target = img.matches('.guide-list-thumb, .exercise-guide-thumb') ? 48 :
-    img.closest('.guide-tile') ? 96 : img.closest('.exercise-guide-photo') ? 180 : w;
+  const target = img.closest('.plan-target-summary, .guide-tile') ? 96 :
+    img.closest('.guide-exercises-panel') ? 60 : img.matches('.guide-list-thumb, .exercise-guide-thumb') ? 48 : img.closest('.exercise-guide-photo') ? 180 : w;
   const thumbnail = img.matches('[data-setup-art], .exercise-guide-thumb, .guide-list-thumb');
   const inkSize = Math.max(right - left + 1, bottom - top + 1);
   // Keep the whole drawing, including handles and cables. Keep the guide's
@@ -322,10 +323,6 @@ function linkArt(kind, id) {
   return src ? html`<img class="guide-list-thumb"${localGuideSource(src)} src="${src}" width="48" height="48" alt="" loading="lazy" decoding="async">` : '';
 }
 
-function muscleLine(label, values) {
-  return values?.length ? html`<div><dt>${label}</dt><dd>${values.map(guideMuscleLabel).join(', ')}</dd></div>` : '';
-}
-
 function equipmentPanel(guide, actual) {
   if (!guide) return '';
   const entry = guideCatalogEntry(guide.id);
@@ -371,7 +368,14 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
   const choices = () => guide && attachmentsFor ? attachmentsFor(guide.mediaKey) : [];
   const previews = new Map();
   if (choices().includes(setup?.attachment)) previews.set(guide.id,setup.attachment);
-  const pictures = () => mediaFor(guide,previews.get(guide?.id),guide === initial ? setup?.grip : undefined);
+  const previewSetup = () => {
+    if (!guide) return null;
+    const saved = guide === initial ? setup : null;
+    const attachment = previews.get(guide.id) ?? saved?.attachment;
+    return {name:guide.name, unilateral:saved?.unilateral, attachment,
+      grip:attachment === saved?.attachment ? saved?.grip : undefined};
+  };
+  const pictures = () => mediaFor(guide,previews.get(guide?.id),previewSetup()?.grip);
   let media = pictures(), allVariants = false;
   const canSelect = () => guide && onSelect && allowed(guideCatalogEntry(guide.id));
   const body = () => {
@@ -384,10 +388,7 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
       <select data-guide-attachment><option value="">Standard</option>
         ${options.map(id => html`<option value="${id}" ${previews.get(guide.id) === id ? 'selected' : ''}>${ATTACHMENTS[id] || id}</option>`)}
       </select></label>` : ''}
-      ${guide ? html`<dl class="exercise-guide-facts">
-        ${muscleLine('Primary',guide.primaryMuscles)}
-        ${muscleLine('Secondary',guide.secondaryMuscles)}
-      </dl>` : html`<p class="muted">This custom exercise has no catalogue guide yet.</p>`}
+      ${guide ? html`<div data-guide-targets>${exerciseTargets(previewSetup())}</div>` : html`<p class="muted">This custom exercise has no catalogue guide yet.</p>`}
       ${guide?.steps.length ? html`<h3 data-guide-technique>${previews.get(guide.id) ? 'Standard setup instructions' : 'How to do it'}</h3><ol class="exercise-guide-instructions">${guide.steps.map(step => html`<li>${step}</li>`)}</ol>` : ''}
       ${guide?.commonMistakes.length ? html`<details class="guide-notes"><summary>Common mistakes</summary><ul class="exercise-guide-instructions">${guide.commonMistakes.map(tip => html`<li>${tip}</li>`)}</ul></details>` : ''}
       ${source ? html`<a class="link-btn" href="${source}" target="_blank" rel="noopener noreferrer">Instruction source</a>` : ''}
@@ -449,6 +450,7 @@ export async function openExerciseGuide({ exerciseId, trigger, onSelect, allowed
           const heading = content.querySelector('[data-guide-technique]');
           if (heading) heading.textContent = select.value ? 'Standard setup instructions' : 'How to do it';
           render(content.querySelector('[data-guide-pictures]'),mediaOverview(media,exerciseTitle(guide,fallback)));
+          render(content.querySelector('[data-guide-targets]'),exerciseTargets(previewSetup()));
         });
         on(content,'click','[data-guide-variant]', (_,button) => {
           const next = getExerciseGuide(button.dataset.guideVariant);

@@ -328,3 +328,32 @@
   padding-inline-end: 24px;
 }
 .guide-library .guide-filters .chip { scroll-snap-align: start; }
+
+/* Browse by lift, muscle or equipment with the same controls as workout selection. */
+.guide-library .guide-exercises-panel { gap:10px; }
+.guide-library .guide-exercise-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.guide-library .guide-exercise-filters button {
+  display:flex; align-items:center; justify-content:space-between; gap:4px;
+  min-height:44px; height:auto; padding:8px 10px; font-size:.82rem;
+  font-weight:580; line-height:1.3; white-space:normal; text-align:start; overflow-wrap:anywhere; cursor:pointer;
+}
+.guide-exercise-filters button .icon { width:16px; height:16px; color:var(--accent-text); flex:none; }
+.guide-library .guide-result-head {
+  display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:32px;
+  margin:0 1px -6px; color:var(--muted); font-weight:600; font-size:.79rem;
+}
+.guide-result-head .link-btn { padding:0 4px; min-height:44px; margin-block:-6px; }
+.guide-library .guide-exercise-list li { border:none; }
+.guide-library .guide-exercise-list .guide-exercise {
+  padding:9px 0; gap:13px; min-height:72px; border-radius:var(--r-md);
+}
+.guide-library .guide-list-copy { gap:5px; font-size:.97rem; line-height:1.25; }
+.guide-library .guide-list-copy small { line-height:1.4; font-size:.81rem; }
+.guide-library .guide-list-copy small span { color:var(--accent-text); font-weight:600; }
+.guide-library .guide-exercises-panel :is(.guide-list-thumb,.guide-list-thumb + .guide-cutout) {
+  width:clamp(48px,14vw,58px); height:clamp(48px,14vw,58px);
+}
+@media (max-width:350px) {
+  .guide-library .guide-exercise-filters button { padding-inline:7px; font-size:.76rem; }
+  .guide-library .guide-exercise-list .guide-exercise { gap:10px; }
+}

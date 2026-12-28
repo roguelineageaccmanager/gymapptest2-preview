@@ -5,6 +5,7 @@ for (const [width, palette] of [[320,'Gray'], [390,'Red'], [430,'White']]) {
     const origin = new URL(baseURL).origin;
     await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     await page.setViewportSize({width,height:width === 320 ? 700 : 844});
+    await page.emulateMedia({reducedMotion:'no-preference'});
     await page.goto('/');
     await page.getByRole('button',{name:palette,exact:true}).click();
     await page.locator('[data-entry-glass]').setChecked(width !== 320);
@@ -32,6 +33,19 @@ for (const [width, palette] of [[320,'Gray'], [390,'Red'], [430,'White']]) {
             return [c.backgroundColor,c.backgroundImage,c.outlineWidth,c.outlineColor,c.color,
               getComputedStyle(node,'::before').backgroundImage];
           });
+          const ranked = nodes.filter(node=>node.querySelector('.rank-label'));
+          const fades = ranked.map(node=>getComputedStyle(node,'::after'));
+          for (const row of ranked) {
+            const score = row.querySelector('.leaderboard-score');
+            if (getComputedStyle(score.querySelector('small')).color !== getComputedStyle(row).color) {
+              failures.push({clearBackgrounds,keepOutlines,score:score.textContent});
+            }
+          }
+          if (new Set(fades.map(c=>c.backgroundImage)).size < 2 ||
+              fades.some((c,i)=>!c.backgroundImage.includes('linear-gradient') || c.pointerEvents !== 'none'
+                || c.getPropertyValue('--rank-color').trim() !== ranked[i].dataset.rankColor)) {
+            failures.push({clearBackgrounds,keepOutlines,rankFades:fades.map(c=>c.backgroundImage)});
+          }
           const [fill, image, outline] = styles[0];
           if (new Set(styles.map(row=>JSON.stringify(row))).size !== 1 || image !== 'none'
             || styles.some(row=>row[5] !== 'none') || outline !== (keepOutlines?'1px':'0px')
@@ -57,12 +71,33 @@ for (const [width, palette] of [[320,'Gray'], [390,'Red'], [430,'White']]) {
     };
     await checkPanels('#page-crew :is(.app-section-tabs,.leaderboard-row,.crew-requests,.board-picker)');
     await checkRankAndActivity();
+    if (width === 320) {
+      await page.emulateMedia({reducedMotion:'reduce'});
+      const staticFade = await rows.first().evaluate(row=>{
+        const c = getComputedStyle(row,'::after');
+        return [c.backgroundImage.includes('linear-gradient'),c.animationName];
+      });
+      expect(staticFade).toEqual([true,'none']);
+      await page.emulateMedia({reducedMotion:'no-preference'});
+    }
     await capture('Leaderboard');
+    if (width === 390) {
+      await page.locator('[data-leaderboard-picker]').click();
+      await page.locator('[data-board="body-weight"]').click();
+      await expect(rows.first()).toContainText('kg');
+      expect(await rows.evaluateAll(nodes=>nodes.every(row=>getComputedStyle(row,'::after').backgroundImage==='none'))).toBe(true);
+    }
     await page.locator('#crew-tab-friends').click();
     await expect(page.locator('.friend-card').first()).toBeVisible();
     await checkPanels('#page-crew :is(.app-section-tabs,.friend-card)');
     await checkRankAndActivity();
     await capture('Friends');
+    if (width === 390) {
+      await page.getByRole('button',{name:'Accept request from sam'}).click();
+      const unranked = page.locator('.friend-row:has([data-rank-mark="unranked"])');
+      await expect(unranked).toContainText('sam');
+      expect(await unranked.evaluate(row=>getComputedStyle(row,'::after').backgroundImage)).toBe('none');
+    }
     await page.getByRole('button',{name:'View mia profile'}).click();
     const dialog = page.locator('.member-profile-sheet');
     await expect(dialog.locator('.profile-rank-graph')).toBeVisible();
