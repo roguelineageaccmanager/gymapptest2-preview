@@ -23,7 +23,7 @@ import { openSheet, confirmDialog, promptDialog } from './sheet.js';
 import { icons } from './icons.js';
 import { chooseOption } from './choice.js';
 import { rankBadge } from './strength.js';
-import { foodOn, foodDays, foodKcal } from './diet.js';
+import { foodOn, foodDays, foodKcalText, rowKcal } from './diet.js';
 import { rankFromScore } from '../domain/ranks.js';
 import { sharedRankDays } from '../domain/shared-ranks.js';
 
@@ -194,9 +194,9 @@ function dayTabs(food, workout) {
 
 function mealsEaten(food) {
   if (!food.length) return '';
-  return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${foodKcal(food).toLocaleString()} kcal</small></header>${macroLine(food)}
-    ${MEALS.filter(meal => food.some(row => row.meal === meal)).map(meal => { const rows = food.filter(row => row.meal === meal); return html`<div class="day-meal"><div class="day-meal-head"><b>${meal}</b><small>${foodKcal(rows).toLocaleString()} kcal</small></div>
-      <ul>${rows.map(row => html`<li><span>${row.name}</span><small>${portionText(row)} · ${Math.round(row.kcal * row.portions)} kcal</small></li>`)}</ul></div>`; })}</section>`;
+  return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${foodKcalText(food)} kcal</small></header>${macroLine(food)}
+    ${MEALS.filter(meal => food.some(row => row.meal === meal)).map(meal => { const rows = food.filter(row => row.meal === meal); return html`<div class="day-meal"><div class="day-meal-head"><b>${meal}</b><small>${foodKcalText(rows)} kcal</small></div>
+      <ul>${rows.map(row => html`<li><span>${row.name}</span><small>${portionText(row)} · ${rowKcal(row)} kcal</small></li>`)}</ul></div>`; })}</section>`;
 }
 
 /** Overall rank after a trained day, or null. */
@@ -216,7 +216,7 @@ export async function openDay(ds) {
   if (logs.length) {
     const action = await openSheet({
       title: fmtLong(ds),
-      subtitle: (logs.length === 1 ? '1 workout logged' : logs.length + ' workouts logged') + (food.length ? ' · ' + foodKcal(food).toLocaleString() + ' kcal eaten' : ''),
+      subtitle: (logs.length === 1 ? '1 workout logged' : logs.length + ' workouts logged') + (food.length ? ' · ' + foodKcalText(food) + ' kcal eaten' : ''),
       className: 'day-sheet',
       body: dayTabs(food, html`${rankLine(ds)}<h3 class="day-section-title">Exercises done</h3>${logs.map((s) => html`
         <section class="log-session">
@@ -252,7 +252,7 @@ export async function openDay(ds) {
     const label = freestyleOn(state.settings.weekPlan) && ds >= today ? 'No workout scheduled' : 'Rest day';
     if (ds > today) { toast(label); return; }
     if (food.length) {
-      const action = await openSheet({ title: fmtLong(ds), subtitle: label + ' · ' + foodKcal(food).toLocaleString() + ' kcal eaten', className: 'day-sheet',
+      const action = await openSheet({ title: fmtLong(ds), subtitle: label + ' · ' + foodKcalText(food) + ' kcal eaten', className: 'day-sheet',
         body: dayTabs(food, html`<p class="muted small">No exercises done.</p>`),
         actions: [{ label: 'Log workout', tone: 'secondary', value: 'log' }] });
       if (action !== 'log') return;
@@ -265,7 +265,7 @@ export async function openDay(ds) {
   const isBypass = !!state.bypass[ds];
   const action = await openSheet({
     title: fmtLong(ds),
-    subtitle: planned + (isBypass ? ' · bypass day' : '') + (food.length ? ' · ' + foodKcal(food).toLocaleString() + ' kcal eaten' : ''),
+    subtitle: planned + (isBypass ? ' · bypass day' : '') + (food.length ? ' · ' + foodKcalText(food) + ' kcal eaten' : ''),
     className: 'day-sheet',
     body: dayTabs(food, html`${food.length ? html`<h3 class="day-section-title">Planned exercises</h3>` : ''}<div class="list">${list.map((e) => html`<div class="row"><div class="row-main"><b>${exerciseDisplayName(e.name)}${e.attachment && e.attachment!=='none' ? ' · '+attachmentLabel(e) : ''}${gripLabel(e) ? ' · '+gripLabel(e) : ''}</b><small>${categoryLabel(e.cat)}</small></div><span class="row-end muted">${displaySets(e)} sets${e.unilateral ? ' · L/R' : ''}</span></div>`)}</div>`),
     actions: [
