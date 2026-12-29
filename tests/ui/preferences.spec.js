@@ -265,9 +265,136 @@ test('Social shares a location only after an explicit selection',async({page})=>
   expect((await sent).postDataJSON().gym).toBe('INJOY Graz Ost');
 });
 
+async function mockPushPhone(page) {
+  await page.evaluate(async () => {
+    const { state, saveSettings } = await import('/js/state.js');
+    Object.assign(state.settings, { updateAlerts: false, dateAlerts: false, quietStart: '22:30', quietEnd: '06:00' });
+    saveSettings();
+    const log = window.mockPush = { permission: 'default', prompts: 0, subscriptions: 0, removed: 0, messages: [] };
+    Object.defineProperty(Notification, 'permission', { get: () => log.permission });
+    Notification.requestPermission = async () => { log.prompts++; return log.permission = 'granted'; };
+    let active;
+    const pushManager = {
+      getSubscription: async () => active,
+      subscribe: async options => {
+        log.subscriptions++;
+        log.options = options;
+        const keys = { auth: 'fixture-auth', p256dh: 'fixture-key' };
+        active = { toJSON: () => ({ endpoint: 'https://push.example.invalid/fixture', keys }),
+          unsubscribe: async () => { active = null; log.removed++; return true; } };
+        return active;
+      },
+    };
+    navigator.serviceWorker.getRegistration = async () => ({
+      scope: new URL('./', location.href).href, active: { postMessage: message => log.messages.push(message) }, pushManager,
+    });
+  });
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.locator('[data-settings-section=privacy]').click();
+}
+
+test('Preview web push registers one subscription, keeps social preferences independent and revokes on sign-out',async({page})=>{
+  const registrations = [], removals = [];
+  await page.route('**/rest/v1/rpc/register_preview_push',route=>{
+    registrations.push(route.request().postDataJSON());
+    return route.fulfill({ status: 204 });
+  });
+  await page.route('**/rest/v1/chat_push_devices?*',route=>{
+    if(route.request().method()==='DELETE') removals.push(route.request().url());
+    return route.fulfill({ status: 204 });
+  });
+  await mockPushPhone(page);
+  const requests = page.locator('[data-request-alerts]'), dates = page.locator('[data-date-alerts]');
+  await expect(requests).not.toBeChecked();
+  await requests.check();
+  await expect.poll(()=>registrations.length).toBe(1);
+  expect(registrations[0]).toMatchObject({
+    request_alerts:true, date_alerts:null, update_alerts:null, quiet_start:'22:30', quiet_end:'06:00',
+    quiet_zone:expect.any(String), device_token:expect.stringMatching(/^wp1_[a-zA-Z0-9_-]+$/),
+  });
+  const token = JSON.parse(Buffer.from(registrations[0].device_token.slice(4),'base64url').toString());
+  expect(token).toEqual({endpoint:'https://push.example.invalid/fixture',keys:{auth:'fixture-auth',p256dh:'fixture-key'}});
+  await dates.check();
+  await expect.poll(()=>registrations.at(-1)).toMatchObject({request_alerts:true,date_alerts:true,update_alerts:null});
+  await requests.uncheck();
+  await expect.poll(()=>registrations.at(-1)).toMatchObject({request_alerts:false,date_alerts:true,update_alerts:null});
+  await page.locator('[data-alert-time=quietStart]').fill('21:00');
+  await expect.poll(()=>registrations.at(-1)).toMatchObject({quiet_start:'21:00',date_alerts:true});
+  expect(await page.evaluate(()=>window.mockPush)).toMatchObject({prompts:1,subscriptions:1,removed:0,options:{userVisibleOnly:true,applicationServerKey:expect.any(String)}});
+  await page.evaluate(async()=> (await import('/js/cloud/sync.js')).signOut({force:true}));
+  await expect.poll(()=>removals.length).toBe(1);
+  expect(removals[0]).toContain(registrations[0].device_id);
+  expect(await page.evaluate(()=>window.mockPush)).toMatchObject({removed:1,messages:[{type:'gym:clear-alerts'}]});
+});
+
+test('Preview push fails closed without a migrated backend and retries without another permission prompt',async({page})=>{
+  let attempts = 0, legacy = 0;
+  await page.route('**/rest/v1/rpc/register_chat_push',route=>{legacy++;return route.fulfill({status:204});});
+  await page.route('**/rest/v1/rpc/register_preview_push',route=>++attempts===1 ?
+    route.fulfill({status:404,json:{code:'PGRST202'}}) : route.fulfill({status:204}));
+  await mockPushPhone(page);
+  const requests = page.locator('[data-request-alerts]');
+  await requests.click();
+  await expect(page.locator('#toast')).toContainText('In-app alerts only until the notification server is updated.');
+  await expect(requests).not.toBeChecked();
+  expect(legacy).toBe(0);
+  await requests.click();
+  await expect.poll(()=>attempts).toBe(2);
+  await expect(requests).toBeEnabled();
+  await expect(requests).toBeChecked();
+  expect(await page.evaluate(()=>window.mockPush)).toMatchObject({prompts:1,subscriptions:1});
+  await requests.uncheck();
+  await expect.poll(()=>page.evaluate(()=>window.mockPush.removed)).toBe(1);
+});
+
+test('Preview notifications respect browser permission and the recovered phone worker scope',async({page})=>{
+  const registrations = [];
+  await page.route('**/rest/v1/rpc/register_preview_push',route=>{
+    registrations.push(route.request().postDataJSON());
+    return route.fulfill({ status:204 });
+  });
+  await mockPushPhone(page);
+  const alerts = page.locator('[data-update-alerts]');
+  await page.evaluate(()=> { window.mockPush.permission='denied'; });
+  await alerts.click();
+  await expect(page.locator('#toast')).toContainText('Notifications are blocked.');
+  await expect(alerts).not.toBeChecked();
+  await page.evaluate(()=>{
+    window.mockPush.permission='granted';
+    history.replaceState(history.state,'','/phone-app.html');
+  });
+  // The registration at / must never substitute for the recovered worker.
+  await alerts.click();
+  await expect(page.locator('#toast')).toContainText('offline setup');
+  await expect(alerts).not.toBeChecked();
+  expect(registrations).toHaveLength(0);
+  expect(await page.evaluate(()=>window.mockPush)).toMatchObject({prompts:0,subscriptions:0});
+  await page.evaluate(()=>{
+    const original = navigator.serviceWorker.getRegistration;
+    navigator.serviceWorker.getRegistration=async url=>{
+      const registration = await original();
+      if (new URL(url).pathname.startsWith('/phone')) registration.scope = location.origin + '/phone';
+      return registration;
+    };
+  });
+  await alerts.check();
+  await expect.poll(()=>registrations.at(-1)).toMatchObject({update_alerts:true,date_alerts:null,request_alerts:null});
+  await expect(alerts).toBeEnabled();
+  await page.evaluate(async()=>{
+    const {account}=await import('/js/cloud/sync.js');
+    const {emit}=await import('/js/core/store.js');
+    account.user=null;
+    account.ready=false;
+    emit('gym:account');
+  });
+  await expect.poll(()=>page.evaluate(()=>window.mockPush.removed)).toBeGreaterThan(0);
+});
+
 test('disabling updates retains gym date alerts and quiet hours survive reload',async({page})=>{
   await page.evaluate(async()=>{
     const {state,saveSettings}=await import('/js/state.js');
+    const {write}=await import('/js/core/store.js');
+    write('gymUpdatePushInstall',{id:crypto.randomUUID(),key:'1'.repeat(64)}); // existing pre-migration installation
     Object.defineProperty(Notification,'permission',{get:()=> 'granted'});
     Object.assign(state.settings,{updateAlerts:true,dateAlerts:true});
     saveSettings();

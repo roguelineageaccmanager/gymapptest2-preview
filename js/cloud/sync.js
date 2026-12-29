@@ -45,6 +45,8 @@ let accountSwitchHandler = async () => 'cancel';
  * an account). Returns 'replace' | 'merge' | 'cancel' ('replace' only if not first).
  */
 export function onAccountSwitch(handler) { accountSwitchHandler = handler; }
+let beforeSignOut;
+export function onBeforeSignOut(handler) { beforeSignOut = handler; }
 
 function setStatus(text, tone = 'default', area = null) {
   account.status = text;
@@ -950,6 +952,12 @@ export async function signOut({ removeLocalData = false, force = false, everywhe
   // With force the user has just been told it did not sync, so it is not tried again.
   if (account.user && account.ready && !force) synced = await Promise.race([syncAll(), new Promise((r) => { setTimeout(() => r(false), SIGN_OUT_SYNC_MS); })]);
   if (removeLocalData && !synced && !force) return 'not-synced';
+  // Give this installation a chance to revoke its push token while authenticated.
+  // A slow connection must never prevent local sign-out.
+  if (account.user && beforeSignOut) await Promise.race([
+    beforeSignOut(account.user.id).catch(() => {}),
+    new Promise(resolve => setTimeout(resolve, 1500)),
+  ]);
   account.ready = false;
   retire(); // a sync still in flight must not write the account's data back
   const uid = account.user?.id;

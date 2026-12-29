@@ -1,7 +1,7 @@
 // App start-up: load data, wire pages and events, then connect the cloud.
 import { initSharedMeals } from './cloud/shared-meals.js';
 import { $, html, render, on, toast, enableArrowKeys } from './core/dom.js';
-import { listen, emit, previewStorageEventKey, previewSession, previewDemoProfile } from './core/store.js';
+import { listen, emit, previewStorageEventKey, previewSession, previewDemoProfile, secondPreviewPhone } from './core/store.js';
 import { registerPage, initNav, go, refresh, currentPage, TABS } from './core/router.js';
 import { loadState, state } from './state.js';
 import { initAccount, onAccountSwitch, account, answeredElsewhere, refreshCalendarData } from './cloud/sync.js';
@@ -16,6 +16,7 @@ import { renderCrew, initCrew, onCrewShown, onCrewHidden } from './ui/crew.js';
 import { renderSettings, initSettings, openSettings, onSettingsShown, renderAccountGate } from './ui/settings.js';
 import { retireChat } from './chat-retirement.js';
 import { initUpdatePush } from './update-push.js';
+import { notificationTarget, takeNotificationTarget, watchNotificationTaps } from './notification-target.js';
 import { openAnnouncements } from './ui/announcements.js';
 import { initSharing } from './ui/sharing.js';
 import { initSession, getActive, isOpen, openSession, closeSession } from './ui/session.js';
@@ -173,29 +174,52 @@ onAccountSwitch(({ email, first, guestFoodOnly, hasGuestFood, deleted }) => open
 }));
 
 go('today');
+const launchTarget = takeNotificationTarget();
+const receivesNotifications = !previewDemoProfile && !secondPreviewPhone;
+let pendingOpen = receivesNotifications ? launchTarget : null;
 const unfinished = getActive();
 const openSessionKey = previewSession.getItem('gymOpenSession');
 if (unfinished && (openSessionKey === unfinished.key || (openSessionKey === null && isNativeApp()))) {
   const restore = () => {
     if (!account.ready || state.sync.accountId !== account.user?.id) return;
     stopListening();
-    if (!isOpen() && getActive()?.key === unfinished.key) openSession(unfinished.day, unfinished.date, {key:unfinished.key});
+    if (!pendingOpen && !isOpen() && getActive()?.key === unfinished.key) openSession(unfinished.day, unfinished.date, {key:unfinished.key});
   };
   const stopListening = listen('gym:account', restore);
   restore();
 }
 const root = document.documentElement;
-const url = new URL(location.href);
-let pendingOpen = url.searchParams.get('open');
-if (pendingOpen === 'updates' || pendingOpen === 'dates') {
-  url.searchParams.delete('open');
-  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
-} else pendingOpen = null;
-
 const hadAccountOnThisDevice = Boolean(state.sync.accountId);
 let activeAccount = null;
 let sessionAccount = null;
 let opened = false;
+// Wait for sign-in and any open dialog. A tap never confirms or discards a
+// dialog. Minimize an active workout just as Back does, retaining its draft.
+const waitForDialog = new MutationObserver(openPendingNotification);
+async function openPendingNotification() {
+  const target = pendingOpen, owner = activeAccount;
+  if (!target || !owner) return;
+  if (root.classList.contains('sheet-open')) {
+    waitForDialog.observe(root, { attributes: true, attributeFilter: ['class'] });
+    return;
+  }
+  waitForDialog.disconnect();
+  if (isOpen()) await closeSession(false);
+  if (activeAccount !== owner || pendingOpen !== target) return;
+  pendingOpen = null;
+  if (target.open === 'updates') openAnnouncements('update');
+  else emit('gym:open-' + target.open, target);
+}
+function receiveNotification(target) {
+  if (!target || (target.recipientId && sessionAccount && target.recipientId !== sessionAccount)) return;
+  pendingOpen = target;
+  void openPendingNotification();
+}
+if (receivesNotifications) {
+  watchNotificationTaps(receiveNotification);
+  if (window.parent !== window) listen('gym:notification-click', event => receiveNotification(notificationTarget(event.detail)));
+}
+
 function updateAccountGate() {
   const id = account.ready ? account.user?.id : null;
   const previous = activeAccount;
@@ -203,6 +227,10 @@ function updateAccountGate() {
   if (sessionAccount && sessionAccount !== nextSessionAccount) accountQuestion?.('cancel');
   sessionAccount = nextSessionAccount;
   activeAccount = id;
+  if ((previous && previous !== id) || (id && pendingOpen?.recipientId && pendingOpen.recipientId !== id)) {
+    pendingOpen = null;
+    waitForDialog.disconnect();
+  }
   const needsAccount = !id && !previewDemoProfile;
   if (root.hasAttribute('data-account-required') !== needsAccount) {
     root.toggleAttribute('data-account-required', needsAccount);
@@ -228,11 +256,7 @@ function updateAccountGate() {
   if (firstLoginHere) go('today');
   else refresh();
   if (pendingOpen) {
-    const open = pendingOpen;
-    pendingOpen = null;
-    setTimeout(() => {
-      if (activeAccount === id) { if (open === 'updates') openAnnouncements('update'); else emit('gym:open-dates'); }
-    }, 600);
+    void openPendingNotification();
   } else if (newAccount) {
     void welcomeNewAccount(id);
   } else if (opened || hadAccountOnThisDevice) {

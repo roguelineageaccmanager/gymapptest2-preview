@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '4e15c63c133c76b7';
-const SHELL_HASH = '9231b48336d285eb97b58fddeece5d5c7ee4f98e17b7ffe123363d94c58a310d';
+const BUILD = '868757a70ae603e3';
+const SHELL_HASH = '47a4607354b3478d7fd63c7c47ff9470f9b9a8baeccfb903714f0214013b47d5';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -14,6 +14,8 @@ const CACHE_PREFIX = ENVIRONMENT === 'preview' ? 'preview-tracker-' : 'tracker-'
 const CACHE_SCOPE = '@' + encodeURIComponent(CLIENT_SCOPE.pathname);
 const CACHE = CACHE_PREFIX + VERSION + '-' + BUILD + CACHE_SCOPE;
 const VERIFIED_SHELL = new URL('__gym_verified_shell__', SCOPE);
+// The same registration owns offline updates and background notifications.
+if (ENVIRONMENT === 'preview' && typeof importScripts === 'function') importScripts('./firebase-messaging-sw.js');
 
 const FILES = [
   'index.html',
@@ -49,6 +51,7 @@ const FILES = [
   'js/native.js',
   'js/web-update.js',
   'js/workout-notification.js',
+  'js/notification-target.js',
   'js/chat-retirement.js',
   'js/cloud/announcements.js',
   'js/cloud/food-vision.js',
