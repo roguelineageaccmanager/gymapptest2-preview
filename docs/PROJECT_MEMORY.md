@@ -1,12 +1,12 @@
 # Gym app project memory
 
-## Preview workout and weigh-in sync · local 5.5.2 build f0ebcec4ae4d9aaf
+## Preview workout and weigh-in sync · 5.5.2 build f0ebcec4ae4d9aaf
 
 - Migration `20261229103000_workout_history_integrity` gives each workout history write a server timestamp so a repeated phone timestamp cannot defeat the stale-write check. It accepts completed warm-ups with bounded setup and note fields. Older copies retain omitted details on matching sets. Explicit clears and changed equipment still take effect.
 - When a plan changes during an upload, the next merge uses the phone snapshot the user edited. This protects unrelated changes made on another device. Approved removals remain in effect.
 - Cloud corrections and deletions win for previously synced weigh-ins unless this phone has a pending edit. Failed uploads remember confirmed dates, including partial responses. Backup imports skip impossible calendar days and weights that round outside storage limits, and keep valid entries with unusable edit times.
 - Local verification passed lint, 281 unit tests, 9 PostgreSQL tests including the access audit, 25 focused Chrome checks with coverage at 320, 390 and 430 px, and the schema and service worker checks. The new Chrome regression saves a wide-grip warm-up, switches to a V-bar and verifies both after reload.
-- Release pending. Apply the migration to Preview before shipping the client. No hosted database changes or deployment in this work.
+- Applied `20261229103000_workout_history_integrity` to Preview only. Verified setup preservation and explicit clearing with sample data, rejected a stale update on a temporary table and confirmed the live trigger and migration record. No existing workout rows were rewritten.
 
 ## Preview friend and gym invite acceptances · 5.5.2 build 95e52a46c06bb2cf
 
