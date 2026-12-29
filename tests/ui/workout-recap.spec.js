@@ -105,7 +105,14 @@ test('saving a workout opens one recap and editing the log does not replay it', 
   await expect(recap).toHaveAccessibleName('Workout saved');
   await expect(recap.locator('.recap-records')).toContainText('95 kg');
   await recap.getByRole('button',{name:'Done'}).click();
-  await page.locator('.hero-card.done [data-session-key]').click();
+  const options = page.locator('.hero-card.done [data-saved-options]');
+  await expect(options).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  await options.click();
+  await page.locator('.workout-options [data-option=view]').click();
+  await expect(page.locator('.day-sheet .log-session')).toContainText('95 kg');
+  await page.locator('.day-sheet [data-sheet-close]').click();
+  await options.click();
+  await page.locator('.workout-options [data-option=edit]').click();
   await expect(first.locator('.d')).toBeChecked();
   await first.locator('.r').fill('9');
   await finish();

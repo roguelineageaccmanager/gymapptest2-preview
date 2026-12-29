@@ -158,10 +158,6 @@ function poster(ctx) {
   function label(value, x, y, max = span, fill = muted, align = 'left') {
     text(value, x, y, 38, max, fill, 400, align, 0);
   }
-  function rule(y) {
-    ctx.fillStyle = ink + '36';
-    ctx.fillRect(left, y, span, 2);
-  }
   function orbit(x, y, radius) {
     ctx.save();
     ctx.translate(x, y);
@@ -192,7 +188,7 @@ function poster(ctx) {
     arc(1.075, 0, Math.PI * 2, '80', 11);
     ctx.restore();
   }
-  return { text, label, rule, orbit, ink, muted, accent };
+  return { text, label, orbit, ink, muted, accent };
 }
 
 export async function renderRecapCard(canvas, recap, style = 'summary') {
@@ -204,7 +200,7 @@ export async function renderRecapCard(canvas, recap, style = 'summary') {
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
-  const { text, label, rule, orbit, ink, muted, accent } = poster(ctx);
+  const { text, label, orbit, ink, muted, accent } = poster(ctx);
   const [art, mark] = await Promise.all([artwork(highlights), ouroboros(accent),
     document.fonts.load('800 90px "Inter Display"').catch(() => {}),
     document.fonts.load('600 40px Inter').catch(() => {}),
@@ -223,7 +219,6 @@ export async function renderRecapCard(canvas, recap, style = 'summary') {
   if (showBrand) ctx.drawImage(mark, left - 6, 50, 106, 106);
   text('Gym Tracker', showBrand ? left + 122 : left, 106, 48, 420, ink, 400, 'left', 0);
   label(fmtShort(date) + ' ' + date.slice(0, 4), right, 108, 355, muted, 'right');
-  rule(180);
   const center = performance ? 'center' : 'left';
   const anchor = performance ? 540 : left;
   if (title.length === 2) {
@@ -258,13 +253,11 @@ export async function renderRecapCard(canvas, recap, style = 'summary') {
   // Use the entire width when a session has no clock or only timed work.
   const stats = metrics.slice(1).filter(([id]) => metrics.length <= 5 || id !== 'exercises');
   const step = span / Math.max(1, stats.length);
-  rule(969);
   stats.forEach(([, title, total], i) => {
     const x = left + step * (i + .5);
     text(total, x, 1050, 70, step - 28, ink, 800, 'center');
     label(title, x, 1125, step - 16, muted, 'center');
   });
-  rule(1192);
 
   // Sections collapse independently for first sessions, unranked movements,
   // and workouts with no comparable history.
@@ -310,15 +303,10 @@ export async function renderRecapCard(canvas, recap, style = 'summary') {
   if (muscles.length) sections.push(y => {
     const top = muscles.slice(0, 3);
     const gap = 54, cell = (span + gap) / top.length - gap;
-    label('Sets by muscle', left, y - 58);
     top.forEach(({ name, sets }, i) => {
       const x = left + i * (cell + gap);
-      ctx.fillStyle = accent + '33';
-      ctx.fillRect(x, y - 5, cell, 7);
-      ctx.fillStyle = accent;
-      ctx.fillRect(x, y - 5, cell * sets / top[0].sets, 7);
-      text(name, x, y + 54, 45, cell - 62, ink, 600);
-      text(sets, x + cell, y + 54, 40, 48, accent, 600, 'right');
+      label(name, x, y - 39, cell);
+      text(sets + (sets === 1 ? ' set' : ' sets'), x, y + 32, 54, cell, ink, 800);
     });
   });
   const spacing = 674 / Math.max(1, sections.length);

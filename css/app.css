@@ -2371,7 +2371,6 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 #page-today .hero-card.done > * { margin:0; }
 #page-today .hero-card.done .eyebrow, #page-today .hero-card.done .hero-title { grid-column:1; }
 #page-today .hero-card.done .hero-meta { grid-column:1/-1; font-size:12px; }
-#page-today .hero-card.done .btn-row { grid-area:1/2/3/3; flex-wrap:wrap; }
 #page-today .hero-card.done .btn { min-height:44px; padding:6px 12px; }
 .strength-detail .lift-rank-heading { padding:10px 12px; border-radius:var(--r-md); background:linear-gradient(110deg,color-mix(in srgb,var(--rank-color) 14%,transparent),transparent 80%); }
 .strength-detail .lift-rank-heading .rank-emblem { filter:drop-shadow(0 0 7px color-mix(in srgb,var(--rank-color) 58%,transparent)); }
@@ -2390,7 +2389,6 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
   display:block; white-space:nowrap; overflow-x:auto; overflow-y:hidden; text-overflow:clip; scrollbar-width: none;
 }
 .strength-detail .sheet-head > div { flex:1; }
-#page-today .hero-card.done .btn-row { grid-row:1/4; align-self:center; justify-self:end; }
 #page-today .hero-card.done .hero-meta { grid-column:1; }
 .ranking .leaderboard-row { min-height:56px; padding:6px 10px; }
 .ranking .leaderboard-row .row-main { gap:1px; }
@@ -2608,16 +2606,36 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .up-row.rest { min-height: 40px; padding-block: 6px; opacity: .7; }
 .up-row.rest .up-name { font-size: 14px; }
 .up-row.rest .up-day b { font-size: 13px; }
-.fuel-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: -4px 0 16px; }
-.fuel-item { display: grid; gap: 4px; min-width: 0; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
-.fuel-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.fuel-value { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.fuel-value b { font-size: 17px; }
-.fuel-value small { font-size: 11px; color: var(--muted); }
-.fuel-item progress { appearance: none; -webkit-appearance: none; width: 100%; height: 4px; border: 0; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--accent) 16%, transparent); }
-.fuel-item progress::-webkit-progress-bar { background: color-mix(in srgb, var(--accent) 16%, transparent); }
-.fuel-item progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
-.fuel-item progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+/* Today uses the same calorie and water symbols as Meals. */
+.fuel-card { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-block:10px; }
+.fuel-item { min-width:0; border-radius:var(--r-md); color:var(--text); }
+.fuel-open {
+  --fuel-tint:light-dark(#b7481a,#ff995e);
+  width:100%; min-height:56px; height:100%; display:flex; align-items:center;
+  gap:clamp(7px,2.4vw,12px); padding:7px clamp(8px,3vw,16px);
+  text-align:start; font:inherit; border:0; border-radius:inherit; color:inherit; background:none; cursor:pointer;
+}
+.fuel-item:is([data-calorie-status="near"],[data-calorie-status="over"]) .fuel-open { --fuel-tint:var(--calorie-meter); }
+.fuel-open[data-fuel="Water"] { --fuel-tint:light-dark(#116baa,#65baff); }
+.fuel-ring {
+  flex:none; width:clamp(36px,10.6vw,44px); aspect-ratio:1; display:grid; place-items:center;
+  color:color-mix(in srgb,var(--fuel-tint) 88%,var(--accent-text));
+}
+.fuel-ring > svg { grid-area:1/1; }
+.fuel-ring .icon { width:52%; height:52%; stroke-width:2; fill:color-mix(in srgb,currentColor 14%,transparent); }
+.fuel-dial { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:3.3; stroke-linecap:round; }
+.fuel-track { opacity:.2; }
+.fuel-value {
+  display:grid; min-width:0; gap:1px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+  font-size:12px; font-weight:550; color:var(--muted); line-height:1.25;
+}
+.fuel-value b { color:var(--text); font-size:clamp(16px,4.6vw,19px); letter-spacing:-.025em; font-weight:750; }
+.fuel-value small { font-size:12px; font-weight:450; }
+@media (prefers-reduced-motion:no-preference) {
+  :root[data-full-visual-effects] .fuel-arc { transition:stroke-dasharray .22s var(--ease); }
+  :root[data-full-visual-effects] .fuel-ring { transition:color .18s ease, transform .15s var(--ease); }
+  :root[data-full-visual-effects] .fuel-open:active .fuel-ring { transform:scale(.94); }
+}
 /* Plan: rest days in the weekly schedule are quieter than workout days. */
 .plan-week .row-main b.muted { color: var(--dim, var(--muted)); font-weight: 600; }
 
@@ -2853,9 +2871,6 @@ html:root[data-no-backgrounds] #toast .toast-action { background: var(--selected
 :root[data-no-backgrounds] .check-list .meal-check-row:has(input:checked) { background: transparent; }
 :root[data-no-backgrounds] :is(.segmented, .section-tabs) { border-color: color-mix(in srgb, var(--text) 14%, transparent) !important; }
 
-/* Saved workout card: the View or edit button is centred against all four lines
-   (label, name, rank, time) now that the rank sits under the name. */
-#page-today .hero-card.done .btn-row { grid-row: 1 / span 4; align-self: center; justify-self: end; }
 
 /* Tour: a hidden button really disappears (Back on the first step). */
 .coach-actions [hidden] { display: none !important; }
@@ -3380,7 +3395,6 @@ html:root .food-sheet .diet-nutrients-basis { grid-column: 1 / -1; margin: 3px 0
 html:root #page-today .ready-start { background: var(--selected-bg, var(--accent)); color: var(--selected-ink, var(--accent-ink)); border-color: transparent; }
 .ready-start .icon { width: 16px; height: 16px; fill: currentColor; }
 /* Saved workout: summary tiles under the name, button beside the first two lines. */
-#page-today .hero-card.done .btn-row { grid-row: 1 / span 2; }
 #page-today .hero-card.done .post-stats {
   grid-column: 1 / -1; list-style: none; padding: 0; margin: 6px 0 0;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
@@ -4017,7 +4031,6 @@ html:root body .section-tabs.app-section-tabs button { min-height: 44px; padding
 /* Today */
 html:root body #page-today .week { padding-block: 4px; }
 html:root body #page-today .hero-card { padding: 14px; }
-html:root body #page-today .fuel-item { padding: 8px 12px; }
 html:root body #page-today .up-row { min-height: 48px; padding-block: 6px; }
 /* Plan */
 html:root body #page-plan .plan-week .week-slot { min-height: 42px; padding-block: 4px; }
@@ -4757,12 +4770,6 @@ html:root body :is(.quick-exercise-sheet,#page-plan) .exercise-library-search .i
 .quick-exercise-sheet .exercise-library-name { gap: 2px; }
 .quick-exercise-sheet .exercise-library-section { margin: 10px 0 4px; }
 
-.fuel-open { display: grid; align-content: start; gap: 4px; padding: 0; min-width: 0; min-height: 44px; background: none; border: 0; font: inherit; text-align: left; color: inherit; }
-.fuel-item { grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto 1fr; align-items: center; gap: 0 4px; cursor: default; }
-.fuel-item .fuel-label { grid-area: 1 / 1; cursor: pointer; }
-.fuel-item .link-btn { grid-area: 1 / 2; padding: 0; min-height: 44px; margin-block: -6px; font-size: 12px; }
-.fuel-item .fuel-open { grid-column: 1 / -1; align-self: stretch; grid-template-rows: 1fr auto; align-items: center; cursor: pointer; }
-.fuel-card:has([data-today-water]) .fuel-label { display: flex; align-items: center; min-height: 32px; }
 .meal-check-row .check { width: 44px; height: 44px; flex: none; }
 
 :root[data-no-backgrounds] .post-stats li { background: transparent; padding: 2px 0; }
@@ -4931,8 +4938,6 @@ html:root[data-no-backgrounds] body :is(.exercise-library-result.best-match,.exe
 [data-calorie-status="over"] { --calorie-meter: var(--danger-text); }
 [data-calorie-status] .dial-fill { stroke: var(--calorie-meter, var(--accent)); }
 [data-calorie-status] .calorie-status { color: var(--calorie-meter, var(--muted)); }
-.fuel-item[data-calorie-status] progress::-webkit-progress-value { background: var(--calorie-meter, var(--accent)); }
-.fuel-item[data-calorie-status] progress::-moz-progress-bar { background: var(--calorie-meter, var(--accent)); }
 
 /* Setup fields change with the selected arm mode and attachment. */
 html:root body .setup-sheet fieldset + [data-this-version]:not(:empty):not([hidden]),
@@ -5427,9 +5432,6 @@ html:root body #session .session-top { background:transparent!important; box-sha
 #session #sessionList { mask-image:linear-gradient(to bottom,transparent,#000 15px,#000 calc(100% - var(--workout-end) - 16px),transparent calc(100% - var(--workout-end) - 4px)); }
 #session .ex-card.folded > :not(.ex-head) {display:none!important}
 #session .ex-count {min-height:44px;cursor:pointer}
-html:root body #page-today .fuel-item {min-height:0;padding:8px 10px;gap:2px}
-html:root body #page-today .fuel-open {min-height:32px;gap:3px}
-#page-today .fuel-value b {font-size:1rem}
 html:root body #page-today .evening-card {padding:8px 14px;margin:8px 0}
 .evening-card .evening-head {display:flex;align-items:center;gap:8px}
 .evening-head b {flex:1}
@@ -5447,7 +5449,6 @@ html:root:is([data-no-backgrounds],[data-clear-fill]) body :is(.machine-grid but
 html:root body .weight-steps [aria-pressed=true] {background:var(--selected-bg,var(--accent));color:var(--selected-ink,var(--accent-ink))}
 html:root body :is(.machine-grid button,.setup-variant)[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--accent-text,var(--text));background:color-mix(in srgb,var(--accent) 15%,transparent)}
 html:root body #page-plan .plan-exercise-detail .exercise-options {display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
-html:root body #page-today .fuel-value b {color:var(--text)}
 
 
 html:root body #page-plan .current-version {
@@ -5478,15 +5479,6 @@ html:root body #page-today .week:not(.week-boxes) .week-day .wd-dot { position:s
 #page-today .week .wd-initial .icon { width:14px;height:14px; }
 #page-today .week .week-day.today .wd-initial { color:inherit; }
 #page-today .week .wd-dot::before,#page-today .week .wd-dot::after {content:none}
-html:root body #page-today .fuel-item {display:block;padding:0 10px}
-html:root body #page-today .fuel-open {width:100%;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 5px;min-height:48px;align-content:center;padding-block:6px}
-@media (max-width:375px) {
-  #page-today .fuel-open small { flex-basis:100%; text-align:center; }
-}
-#page-today .fuel-item .fuel-label {font-size:.77rem;text-transform:none;letter-spacing:0}
-#page-today .fuel-open b {font-weight:730;font-size:.96rem;color:var(--text);font-variant-numeric:tabular-nums}
-#page-today .fuel-open small {color:var(--muted);white-space:nowrap;font-size:.72rem}
-#page-today .fuel-open progress {margin:6px 0 2px;flex:0 0 100%;height:4px}
 
 /* Workout stars share the existing motion layers and remain visible in reduced motion. */
 :root[data-star-background] body.session-open {
@@ -5533,7 +5525,6 @@ html:root body #page-today .up-row {
 #page-today .up-row :is(.up-day,.up-name) {display:grid;gap:2px;min-width:0;white-space:normal;line-height:1.24}
 #page-today .up-row .up-day b {font-size:.84rem}
 #page-today .up-row .up-name {font-size:.9rem}
-#page-today .fuel-card {gap:8px;margin-block:10px}
 #page-today .workout-ready {margin-bottom:10px}
 #page-today .evening-card {margin-block:10px}
 #page-today .ready-list .ready-exercise {gap:10px}

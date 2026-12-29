@@ -103,7 +103,8 @@ test('phone wrapper upgrades both documents and preserves the preview account an
         exercise.sets.some(set => +set.r === 13 && set.done)));
     })).toBe(true);
     await expect(app.locator('#updateBanner')).toBeHidden();
-    await app.locator('[data-start="UpdateTest"][data-session-key]').first().click();
+    await app.locator('[data-saved-options]').click();
+    await app.locator('.workout-options [data-option=edit]').click();
     const saved = app.locator('.work-sets .set-row').first();
     await expect(saved.locator('.d')).toBeChecked();
     await expect(saved.locator('.r')).toHaveValue('13');

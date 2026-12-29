@@ -1,7 +1,7 @@
 /* Saved sessions stay distinct even on a day with more than one workout. */
 #page-today .hero-card.done .hero-title { font-size:clamp(20px,5.6vw,26px); line-height:1.13; }
-#page-today .hero-card.done .btn-row { grid-row:1/4; }
-#page-today .hero-card.done .btn-row .btn { padding-inline:9px; font-size:13px; }
+#page-today .hero-card.done > .more-trigger { grid-area:1/2/3/3; justify-self:end; margin-right:-6px; }
+#page-today .hero-card.done .hero-rank { grid-column:1/-1; }
 #page-today .hero-card.done .post-stats { grid-template-columns:repeat(auto-fit,minmax(28%,1fr)); gap:6px; }
 #page-today .hero-card.done .post-stats li { padding-inline:4px; }
 #page-today .hero-card.done .post-stats small { text-wrap:balance; }

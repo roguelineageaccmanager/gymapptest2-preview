@@ -183,8 +183,40 @@ test('saved workout tiles and the upcoming list stay visible in clear White Glas
   const fuel = page.locator('#page-today .fuel-item').first();
   await expect(fuel).toHaveCSS('background-color', clear);
   await expect(fuel).toHaveCSS('outline-style', 'solid');
-  await expect(fuel.locator('progress')).toBeVisible();
-  await expect(page.locator('#todayFuelWater progress')).toBeVisible();
+  for (const id of ['Overview','Water']) {
+    const meter = page.locator('#todayFuel' + id);
+    await expect(meter.locator('.fuel-dial')).toBeVisible();
+    await expect(meter.locator('.fuel-ring .icon')).toBeVisible();
+    await expect(meter.locator('.fuel-value b')).toBeVisible();
+  }
+});
+
+test('Today rings show partial calories, unclipped totals and capped progress at 320px', async ({page}) => {
+  await page.setViewportSize({width:320,height:568});
+  await page.getByRole('button',{name:'Try a demo account'}).click();
+  await page.locator('[data-create-demo=lab]').click();
+  await expect(page.locator('#page-today')).toBeVisible();
+  await page.evaluate(async () => {
+    const {write} = await import('./js/core/store.js');
+    const {ymd} = await import('./js/core/dates.js');
+    const {diaryOwnerKey,waterKey} = await import('./js/ui/daily-goals.js');
+    const date = ymd();
+    write(diaryOwnerKey(),[{id:'known',date,kcal:380},{id:'missing',date}]);
+    write(diaryOwnerKey()+':goals',{kcal:1900});
+    write(waterKey(),[{id:'drink',date,ml:3250}]);
+    write(waterKey()+':goal',3000);
+    (await import('./js/ui/today.js')).renderToday();
+  });
+  const calories = page.locator('#todayFuelOverview'), water = page.locator('#todayFuelWater');
+  await expect(calories.locator('b')).toHaveText('≥ 380');
+  await expect(calories.locator('.fuel-arc')).toHaveAttribute('stroke-dasharray','20 101');
+  await expect(water.locator('b')).toHaveText('3,250');
+  await expect(water.locator('.fuel-arc')).toHaveAttribute('stroke-dasharray','100 101');
+  for (const tile of [calories,water]) {
+    expect(await tile.evaluate(el => el.clientHeight >= 44 && el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  }
+  await calories.click();
+  await expect(page.locator('#diet-panel .energy-overview')).toBeVisible();
 });
 
 test('Glass look defaults to a visible button glow and keeps a saved 0% glow', async ({page}) => {

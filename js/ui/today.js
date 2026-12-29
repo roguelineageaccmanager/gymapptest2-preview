@@ -126,10 +126,8 @@ function doneHero(today, logs, session, name) {
     <p class="eyebrow">${icons.check} ${more ? logs.length + ' workouts saved' : 'Workout saved'}</p>
     <h2 class="hero-title">${more ? fmtLong(today) : session.day}</h2>
     ${rank ? html`<p class="hero-rank" data-rank-color="${rank.color}">${rankBadge(rank, 'cal')}<span>${rank.name}${change ? ' · ' + (change > 0 ? '+' : '') + change + ' LP' : ''}</span></p>` : ''}
-    <div class="btn-row">
-      ${more ? html`<button type="button" class="btn btn-soft" data-view-day>View workouts</button>` :
-        html`<button type="button" class="btn btn-soft" data-start="${session.day}" data-session-key="${sessionKey(today, session)}" data-key="hero-action">View or edit</button>`}
-    </div>
+    <button type="button" class="more-trigger" data-saved-options="${today}" data-key="hero-action"
+      aria-label="${tr('More workout options','Weitere Trainingsoptionen')}" aria-haspopup="dialog">${icons.more}</button>
     <ul class="post-stats" aria-label="Workout summary">
       ${seconds ? html`<li><b>${fmtClock(seconds)}</b> <small>in the gym</small></li>` : ''}
       <li><b>${sets}</b> <small>${sets === 1 ? 'completed set' : 'completed sets'}${partial ? ' · ' + partial + ' one-sided' : ''}</small></li>
@@ -295,19 +293,33 @@ function eveningCheck() {
 /** Calories and water so far today; each opens its Meals section. */
 function fuel() {
   const f = todayFuel();
-  const meter = (section, label, value, goal, unit) => {
-    const pct = goal ? Math.min(100, Math.round(value / goal * 100)) : 0;
-    const estimate = section === 'Overview' && f.kcalEstimate;
-    const display = estimate || value.toLocaleString();
-    const status = section === 'Overview' && !estimate ? calorieStatus(value, goal, ymd()) : '';
+  const number = value => value.toLocaleString(tr('en-GB','de-AT'));
+  const meter = (section, label, value, goal, unit, icon) => {
+    const food = section === 'Overview';
+    const estimate = food && f.kcalEstimate;
+    const display = estimate || number(value);
+    const status = food && !estimate ? calorieStatus(value, goal, ymd()) : '';
+    const percent = goal > 0 ? Math.min(100, value / goal * 100) : 0;
+    const goalText = goal > 0 ? tr('Goal ','Ziel ') + number(goal) : tr('No goal','Kein Ziel');
+    const description = [label, display + ' ' + unit, goalText, CALORIE_STATUS_TEXT[status]].filter(Boolean).join(', ');
     return html`<div class="fuel-item" data-calorie-status="${status}">
-      <button type="button" class="fuel-open" id="todayFuel${section}" data-fuel="${section}" aria-label="${label}: ${display} ${goal ? 'of ' + goal.toLocaleString() + ' ' : ''}${unit}.${status ? ' ' + CALORIE_STATUS_TEXT[status] + '.' : ''} Open ${section}">
-      <span class="fuel-label">${label}</span><b>${display}</b><small>${goal ? html`of ${goal.toLocaleString()} ` : ''}${unit}</small>
-      <progress max="100" value="${pct}" aria-hidden="true"></progress></button>
-      </div>`;
+      <button type="button" class="fuel-open" id="todayFuel${section}" data-fuel="${section}" aria-label="${description}">
+        <span class="fuel-ring" aria-hidden="true">
+          ${goal > 0 ? html`<svg viewBox="0 0 44 44" class="fuel-dial">
+            <circle class="fuel-track" cx="22" cy="22" r="19"/>
+            ${percent > 0 ? html`<circle class="fuel-arc" cx="22" cy="22" r="19" pathLength="100"
+              stroke-dasharray="${percent} 101" transform="rotate(-90 22 22)"/>` : ''}
+          </svg>` : ''}
+          ${icon}
+        </span>
+        <span class="fuel-value"><span><b>${display}</b> ${unit}</span><small>${goalText}</small></span>
+      </button>
+    </div>`;
   };
-  return html`<section class="fuel-card" data-key="fuel" aria-label="Food and water today">
-    ${meter('Overview', 'Eaten', f.kcal, f.kcalGoal, 'kcal')}${meter('Water', 'Water', f.water, f.waterGoal, 'ml')}</section>`;
+  return html`<section class="fuel-card" data-key="fuel" aria-label="${tr('Food and water today','Essen und Wasser heute')}">
+    ${meter('Overview',tr('Calories eaten','Kalorien gegessen'),f.kcal,f.kcalGoal,'kcal',icons.flame)}
+    ${meter('Water',tr('Water','Wasser'),f.water,f.waterGoal,'ml',icons.water)}
+  </section>`;
 }
 
 /** The most recent day before `today` on which this workout was logged. */
@@ -423,7 +435,23 @@ export function initToday() {
     if (action === 'empty') launch('empty');
     if (action === 'edit') emit('gym:edit-running-plan', name);
   });
-  on(page, 'click', '[data-view-day]', () => openDay(ymd()));
+  on(page, 'click', '[data-saved-options]', async (_, button) => {
+    const date = button.dataset.savedOptions, owner = account.user?.id;
+    const logs = state.logs[date];
+    if (!logs?.length || isOpen()) return;
+    // The day sheet already gives each session its own edit and recap actions.
+    if (logs.length > 1) return openDay(date);
+    const log = logs[0], key = sessionKey(date,log);
+    const action = await actionSheet(button,log.day,[
+      { key:'view', label:tr('View workout','Training ansehen'), icon:icons.list },
+      { key:'edit', label:tr('Edit workout','Training bearbeiten'), icon:icons.edit },
+    ]);
+    if (!action || owner !== account.user?.id || isOpen() || getActive()) return;
+    const saved = state.logs[date]?.find(item => sessionKey(date,item) === key);
+    if (!saved) return;
+    if (action === 'view') openDay(date);
+    if (action === 'edit') openSession(saved.day,date,{key});
+  });
   on(page, 'click', '[data-recap]', (_, b) => openWorkoutRecap(ymd(), b.dataset.recap));
   on(page, 'click', '[data-empty]', () => launch('empty'));
   on(page, 'click', '[data-repeat]', () => launch('repeat'));

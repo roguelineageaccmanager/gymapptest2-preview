@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Preview Today and share card refinements · codex/workout-recap · 5.5.2 build da59cb95a9aa39e0
+
+- The saved workout uses the same unfilled three-dot control as the planned workout. For a single log it offers View workout and Edit workout. For several it opens the day with per-session controls. Recap remains a direct action.
+- Today uses compact calorie and water rings with flame and drop icons. They keep the saved theme, outline and clear background behavior. Totals can exceed the target while rings stop at 100%. Partial totals retain their lower bound, unknown calories remain unknown and missing targets show No goal. The buttons still open the Meals overview and water section.
+- Both portrait exports use whitespace in place of horizontal dividers and show per-muscle set totals as text. No change to log storage or ranking rules.
+- Passed focused lint, worker verification, ten Chrome checks and two offline/update checks. Reviewed the three-dot menu, ring states and both PNG styles at 320, 390 and 430 CSS px.
+
 ## Preview workout recap · integration branch codex/workout-recap · 5.5.2 build 27ea14e21b90bbcd
 
 - Based on Preview 5cede8b6. A new workout opens its recap after the log is saved and the running session closes. Edits keep a short confirmation. Today and Calendar reopen individual recaps, including multiple sessions on the same day. Saved panels follow the usual Today colors and clear backgrounds. Completed exercises retain their in-session highlight.
