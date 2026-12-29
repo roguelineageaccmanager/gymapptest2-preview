@@ -59,15 +59,38 @@ test('sync restores an omitted grip only for unchanged hardware and side mode', 
   const session = (time, setup) => ({[date]:[{
     id:'saved', day:'Pull', time:date+'T'+time+'Z', exercises:[{name,sets:[row],...setup}],
   }]});
-  const earlier = session('12:00:00',{attachment:'bar',grip:'underhand'});
+  const earlier = session('12:00:00',{attachment:'bar',grip:'underhand',straps:true});
   const fixed = {name,attachment:'neutralhandle'};
   const changed = session('12:01:00',fixed);
   for (const merged of [mergeLogs(earlier,changed),mergeLogs(changed,earlier)]) {
     expect(first(merged)).not.toHaveProperty('grip');
+    expect(first(merged)).not.toHaveProperty('straps');
     expect(comparableRows(merged,fixed)).toEqual([row]);
   }
   const otherMode = session('12:01:00',{unilateral:true});
   expect(first(mergeLogs(earlier,otherMode))).not.toHaveProperty('grip');
   const olderClient = session('12:01:00',{});
-  expect(first(mergeLogs(earlier,olderClient))).toMatchObject({attachment:'bar',grip:'underhand'});
+  expect(first(mergeLogs(earlier,olderClient))).toMatchObject({attachment:'bar',grip:'underhand',straps:true});
+  expect(first(mergeLogs(earlier,session('12:01:00',{straps:false})))).toHaveProperty('straps',false);
+});
+
+test('older clients keep setup and notes only for matching warm-up rows', () => {
+  const session = (time, warmups) => ({[date]:[{
+    id:'saved', day:'Pull', time:date+'T'+time+'Z',
+    exercises:[{name:'Seated Cable Row',attachment:'neutralhandle',sets:[row],warmups}],
+  }]});
+  const captured = {...row,setup:{attachment:'bar',unilateral:false,grip:'underhand',straps:true},note:'First handle'};
+  const saved = session('12:00:00',[captured]);
+  const legacy = session('12:01:00',[row]);
+  for (const merged of [mergeLogs(saved,legacy),mergeLogs(legacy,saved)]) {
+    expect(first(merged).warmups).toEqual([captured]);
+  }
+  const partial = {...row,setup:{attachment:'bar',unilateral:false}};
+  expect(first(mergeLogs(saved,session('12:01:00',[partial]))).warmups).toEqual([captured]);
+  const withoutStraps = {...captured,setup:{...captured.setup,straps:false}};
+  expect(first(mergeLogs(saved,session('12:01:00',[withoutStraps]))).warmups).toEqual([withoutStraps]);
+  const replacement = {...row,setup:{attachment:'neutralhandle',unilateral:false},note:''};
+  for (const rows of [[replacement],[],[{...row,w:'16'}],[{...row,r:'5'}],[{...row,done:false}],[row,row]]) {
+    expect(first(mergeLogs(saved,session('12:01:00',rows))).warmups).toEqual(rows);
+  }
 });

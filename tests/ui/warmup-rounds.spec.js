@@ -82,6 +82,38 @@ test('two leg press warm-ups build to the first working weight and keep recorded
   await expect(page.locator('.work-sets .d').first()).toBeEnabled();
 });
 
+test('a saved warm-up keeps the original grip after changing attachments mid-workout',async ({page})=>{
+  await page.setViewportSize({width:390,height:790});
+  const pull = {name:'Lat Pulldown',attachment:'latbar',grip:'wide',sets:1,warmupSets:1};
+  await start(page,pull,[],mixed,{autoWarmup:false,restTimers:false});
+  const warm = page.locator('.warmup-sets');
+  await warm.locator('.w').fill('20');
+  await warm.locator('.r').fill('5');
+  await warm.locator('.d').check();
+  await page.locator('#session [data-session-setup]').click();
+  const sheet = page.locator('.setup-sheet');
+  await sheet.locator('[name=attachment][value=vbar]').check();
+  await sheet.getByRole('button',{name:'Apply',exact:true}).click();
+  await expect(warm.locator('.d')).toBeChecked();
+  const work = page.locator('.work-sets');
+  await work.locator('.w').fill('40');
+  await work.locator('.r').fill('8');
+  await work.locator('.d').check();
+  await page.locator('#sessionMain').click();
+  await page.getByRole('button',{name:'Save workout',exact:true}).click();
+  await expect(page.locator('#session')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#page-today')).toBeVisible();
+  const logged = await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    return Object.values(state.logs).flat().find(s => s.day === 'Push')?.exercises[0];
+  });
+  expect(logged).toMatchObject({
+    attachment:'vbar',sets:[{w:'40',r:'8',done:true}],
+    warmups:[{w:'20',r:'5',done:true,setup:{attachment:'latbar',grip:'wide',unilateral:false}}],
+  });
+});
+
 test('the first typed load uses the counted plates even with a different legacy selection',async ({page})=>{
   // Only one 20 is available. The two sides can use eight 10s each.
   await start(page,legPress,[],{plates:[10,20],counts:{10:16,20:1}},{gymPlates:[20,25]});

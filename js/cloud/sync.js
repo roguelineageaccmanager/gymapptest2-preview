@@ -12,11 +12,11 @@ import {
 import { cleanPreferences, mergePreferences } from '../domain/settings.js';
 import { mergePlans, planHashes, stableStringify, hashOf, defang, stringsOf, defangUnknown } from '../domain/plan.js';
 import { mergeLogs, mergeProgress, mergeBypass, dailySummaries, sessionKey, sanitizeLogs, leaderboardStats, bestWeight } from '../domain/logs.js';
-import { mergeWeights } from '../domain/weights.js';
+import { isWeightDate, mergeWeights } from '../domain/weights.js';
 import { emit, listen, writeText, readText, read, write, remove, KEYS, previewStorage, previewStorageEventKey } from '../core/store.js';
 import { makeBackup } from '../domain/backup.js';
 import { wantsGuestFoodDecision, setGuestFoodDecision, migrateGuestFood, removeFoodCopy, syncFoodDiary, markFoodBackupPending } from './food-diary.js';
-import { ymd, addDays, isYmd } from '../core/dates.js';
+import { ymd, addDays } from '../core/dates.js';
 
 export const account = {
   user: null,
@@ -554,7 +554,6 @@ const SYNC = {
         }
       }
       const outgoingLoss = r.data?.plan ? planLosses(r.data.plan, merged) : null;
-      const sentHashes = planHashes(merged);
       const done = r.data && same(r.data.plan, merged);
       const upload = outgoingLoss && hasPlanLoss(outgoingLoss)
         ? { ...merged, _lossApproval: { base_updated_at: r.data.updated_at, losses: outgoingLoss } } : merged;
@@ -562,13 +561,17 @@ const SYNC = {
       const wrote = done || await casWrite('workout_plans', uid, r.data?.updated_at ?? null, { user_id: uid, plan: upload, updated_at: writeRevision });
       if (stale()) return false;
       if (wrote) {
-        if (editVersion === planEditVersion &&
+        const edited = editVersion !== planEditVersion;
+        if (!edited &&
             (!same(merged.workouts, local.workouts) || !same(merged.schedule, local.schedule) ||
              merged.restImage !== local.restImage ||
              !same(merged.scheduleHistory || {}, local.scheduleHistory || {}))) applyPlan(merged);
         planRevision = done ? r.data.updated_at : writeRevision;
         syncedPlanVersion = editVersion;
-        setPlanBase(sentHashes);
+        // A mid-upload edit started from the frozen phone copy. Comparing it
+        // to an unseen merge would treat remote changes as local reversions.
+        setPlanBase(planHashes(edited ? local : merged));
+        if (edited) again.plan = true;
         if (intent) settlePlanRemovalIntent(intent.id);
         if (state.sync.untrusted?.plan) { state.sync.untrusted = { ...state.sync.untrusted, plan: false }; settleTrust(); }
         return true;
@@ -744,9 +747,9 @@ const SYNC = {
       if (!Array.isArray(data) || data.length > WEIGHT_PAGE) throw new Error('Invalid weigh-in page.');
       if (!data.length) break;
       for (const row of data) {
-        const date = row?.log_date, parsed = new Date(date);
+        const date = row?.log_date;
         const kg = typeof row?.weight_kg === 'string' ? Number(row.weight_kg) : row?.weight_kg;
-        if (!isYmd(date) || date <= after || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date ||
+        if (!isWeightDate(date) || date <= after ||
             !Number.isFinite(kg) || kg <= 0 || kg >= 1000 || (row.updated_at != null && !Number.isFinite(Date.parse(row.updated_at)))) {
           throw new Error('Invalid or out-of-order weigh-in.');
         }
@@ -771,9 +774,7 @@ const SYNC = {
     // the server doesn't accept (phone clock off) stay here.
     const saved = new Map(), refused = new Set();
     let rpc = true;
-    for (let i = 0; i < changed.length; i += WEIGHT_BATCH) {
-      const batch = changed.slice(i, i + WEIGHT_BATCH).filter((x) => !state.sync.pendingWeightDeletes[x.date]);
-      if (!batch.length) continue;
+    const uploadBatch = async (batch) => {
       if (rpc) {
         // Server time decides; only entries changed here may override a deletion made elsewhere.
         const entries = batch.map((x) => ({ log_date: x.date, weight_kg: x.weight, fresh: fresh(x), ...(x.updatedAt ? { updated_at: new Date(x.updatedAt).toISOString() } : {}) }));
@@ -790,11 +791,15 @@ const SYNC = {
         }
         if (!isMissingSchema(up.error)) {
           if (up.error) throw up.error;
-          (up.data || []).forEach((row) => {
+          const awaiting = new Set(batch.map(x => x.date));
+          for (const row of up.data || []) {
+            if (!awaiting.delete(row.log_date)) throw new Error('Unexpected weigh-in result.');
             if (row.outcome === 'saved') saved.set(row.log_date, Date.parse(row.updated_at) || 0);
             else if (row.outcome === 'deleted') refused.add(row.log_date);
-          });
-          continue;
+            else if (row.outcome !== 'date') throw new Error('Unknown weigh-in result.');
+          }
+          if (awaiting.size) throw new Error('Incomplete weigh-in results.');
+          return true;
         }
         rpc = false; // older database: plain upsert
       }
@@ -803,25 +808,45 @@ const SYNC = {
       if (!ownsSync()) return false;
       if (up.error) throw up.error;
       batch.forEach((x) => saved.set(x.date, x.updatedAt || 0));
-    }
-    if (changed.length) {
-      // Entries edited again during the upload stay as they are (and stay dirty).
+      return true;
+    };
+    // Settle all acknowledged batches together, even if a later one failed.
+    // Replaying them as fresh on retry could overwrite another phone's edits.
+    const settle = () => {
       const sent = new Map(changed.map((x) => [x.date, x]));
-      const untouched = (x) => sent.has(x.date) && sent.get(x.date).weight === x.weight && sent.get(x.date).updatedAt === x.updatedAt;
-      const current = new Map(state.weights.map((x) => [x.date, x]));
-      const answered = (d) => saved.has(d) || refused.has(d);
-      const settled = new Set(changed.filter((x) => answered(x.date) && (!current.has(x.date) || untouched(current.get(x.date)))).map((x) => x.date));
-      state.weights = state.weights
-        .filter((x) => !untouched(x) || !refused.has(x.date))
-        .map((x) => (untouched(x) && saved.get(x.date) ? { ...x, updatedAt: saved.get(x.date) } : x));
-      state.sync.dirtyWeightDates = state.sync.dirtyWeightDates.filter((d) => !settled.has(d));
-      saveWeights({ silent: true });
+      const pending = new Set(state.sync.dirtyWeightDates);
+      const weights = [], synced = [], pendingMerges = [];
+      // Reconcile against current state so a later edit, deletion or undo wins.
+      for (const x of state.weights) {
+        const before = sent.get(x.date);
+        const sameEdit = before && before.weight === x.weight && before.updatedAt === x.updatedAt
+          && (dirty.has(x.date) || !pending.has(x.date));
+        if (sameEdit && refused.has(x.date)) { pending.delete(x.date); continue; }
+        const written = sameEdit && saved.has(x.date);
+        if (written) pending.delete(x.date);
+        weights.push(written && saved.get(x.date) ? { ...x, updatedAt: saved.get(x.date) } : x);
+        if (!pending.has(x.date) && (written || remote.get(x.date) === x.weight)) synced.push(x.date);
+        else if (mergedIn.has(x.date)) pendingMerges.push(x.date);
+      }
+      state.sync.dirtyWeightDates = [...pending];
+      state.sync.syncedWeightDates = synced;
+      state.sync.mergedWeightDates = pendingMerges;
+      if (saved.size || refused.size) {
+        state.weights = weights;
+        saveWeights({ silent: true });
+      }
+      saveSync();
+    };
+    try {
+      for (let i = 0; i < changed.length; i += WEIGHT_BATCH) {
+        const batch = changed.slice(i, i + WEIGHT_BATCH).filter((x) => !state.sync.pendingWeightDeletes[x.date]);
+        if (batch.length && (!await uploadBatch(batch) || !ownsSync())) return false;
+      }
+    } catch (error) {
+      if (ownsSync() && (saved.size || refused.size)) settle();
+      throw error;
     }
-    // Synced means: in the cloud now. Only those can later be "deleted elsewhere".
-    const inCloud = new Set([...remote.keys(), ...saved.keys()]);
-    state.sync.syncedWeightDates = state.weights.filter((x) => inCloud.has(x.date) && !state.sync.dirtyWeightDates.includes(x.date)).map((x) => x.date);
-    state.sync.mergedWeightDates = [];
-    saveSync();
+    settle();
     return true;
   },
 };

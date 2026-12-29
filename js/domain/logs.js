@@ -182,6 +182,20 @@ export function sanitizeLogs(source) {
   return out;
 }
 
+// Older clients can send working sets and warm-ups without their setup or
+// notes. Only inherit missing fields when the same set is still in place.
+function mergeSetDetails(row, old) {
+  if (row.w !== old.w || row.r !== old.r || row.done !== old.done) return row;
+  const merged = {...row};
+  if (row.note === undefined && old.note !== undefined) merged.note = old.note;
+  if (!row.setup && old.setup) merged.setup = old.setup;
+  if (row.setup && old.setup &&
+      row.setup.attachment === old.setup.attachment && row.setup.unilateral === old.setup.unilateral &&
+      row.setup.side === old.setup.side && (row.setup.grip === undefined || row.setup.grip === old.setup.grip))
+    merged.setup = {...old.setup,...row.setup};
+  return merged;
+}
+
 /**
  * Merges two histories. The same session (same key) keeps its most recently
  * saved copy. Sessions listed in `deleted`, or saved on a date before that date
@@ -216,18 +230,16 @@ export function mergeLogs(remote, local, { deleted = [], deletedDates = {} } = {
           for(const field of ['warmups','attachment','unilateral','note','bodyWeightKg'])if(!Object.hasOwn(e,field)&&known&&Object.hasOwn(known,field))out[field]=known[field];
           // A client that changed the hardware or side mode may deliberately
           // omit the previous grip, e.g. a fixed handle replacing a bar.
-          if (known?.grip !== undefined && out.grip === undefined &&
-              out.attachment === known.attachment && usesSideRows(out) === usesSideRows(known))
-            out.grip = known.grip;
-          if(known && known.sets.length===e.sets.length)out.sets=e.sets.map((row,i)=>{
-            const old=known.sets[i];
-            if(row.w!==old.w || row.r!==old.r || row.done!==old.done)return row;
-            const merged={...(old.setup ? {setup:old.setup} : {}),...(old.note!==undefined ? {note:old.note} : {}),...row};
-            if (row.setup && old.setup?.grip !== undefined && row.setup.grip === undefined &&
-                row.setup.attachment === old.setup.attachment && row.setup.unilateral === old.setup.unilateral &&
-                row.setup.side === old.setup.side) merged.setup = {...row.setup,grip:old.setup.grip};
-            return merged;
-          });
+          if (known && out.attachment === known.attachment && usesSideRows(out) === usesSideRows(known)) {
+            if (out.grip === undefined && known.grip !== undefined) out.grip = known.grip;
+            if (out.grip === known.grip && out.straps === undefined && known.straps !== undefined)
+              out.straps = known.straps;
+          }
+          for (const field of ['sets','warmups']) {
+            const rows = e[field], before = known?.[field];
+            if (rows && before?.length === rows.length)
+              out[field] = rows.map((row, i) => mergeSetDetails(row, before[i]));
+          }
           return out;
         }),
       };

@@ -1,4 +1,5 @@
 import {afterEach, beforeEach, expect, it, vi} from 'vitest';
+import {sanitizeWeights} from '../../js/domain/weights.js';
 
 const user = {id:'owner'};
 const first = '2025-01-01', second = '2025-01-02', third = '2025-01-03';
@@ -53,6 +54,75 @@ afterEach(() => {
   vi.doUnmock('../../js/cloud/client.js');
   vi.doUnmock('../../js/cloud/food-diary.js');
   vi.resetModules();
+});
+
+it('accepts a correction and a deletion when an older synced phone has no timestamps or dirty list', async () => {
+  const {loadState} = await import('../../js/state.js');
+  const {KEYS, previewStorage} = await import('../../js/core/store.js');
+  const stored = {
+    [KEYS.weights]: [{date:first,weight:75},{date:second,weight:73}],
+    [KEYS.sync]: {accountId:user.id, syncedWeightDates:[first,second]},
+  };
+  vi.spyOn(previewStorage,'getItem').mockImplementation(key => JSON.stringify(stored[key]) ?? null);
+  loadState();
+  const stamp = '2025-01-03T10:00:00Z';
+  read.mockResolvedValueOnce({data:[{...row(first,76),updated_at:stamp}]});
+  await syncWeights();
+  expect(state.weights).toEqual([{date:first,weight:76,updatedAt:Date.parse(stamp)}]);
+  expect(state.sync.syncedWeightDates).toEqual([first]);
+  expect(rpc).not.toHaveBeenCalled();
+});
+
+it('keeps cloud corrections to clean dates even when the phone clock is ahead or timestamps tie', async () => {
+  const stamp = '2025-01-03T10:00:00.123900Z';
+  state.weights = [
+    {date:first,weight:75,updatedAt:Date.parse(stamp) + 3600000},
+    {date:second,weight:70,updatedAt:Date.parse('2025-01-03T10:00:00.123100Z')},
+  ];
+  state.sync.syncedWeightDates = [first,second];
+  read.mockResolvedValueOnce({data:[row(first,76),row(second,71)].map(x => ({...x,updated_at:stamp}))});
+  await syncWeights();
+  expect(state.weights.map(x => x.weight)).toEqual([76,71]);
+  expect(rpc).not.toHaveBeenCalled();
+});
+
+it('keeps a local correction, restored entry and never-synced legacy entry eligible for upload', async () => {
+  const stamp = '2025-01-03T10:00:00Z';
+  state.weights = [{date:first,weight:75},{date:second,weight:77},{date:third,weight:78}];
+  state.sync.syncedWeightDates = [first];
+  // Restore marks every entry in the backup dirty. A legacy import has no metadata.
+  state.sync.dirtyWeightDates = [second];
+  setWeight(first,76);
+  expect(state.sync.syncedWeightDates).toEqual([]);
+  expect(state.sync.dirtyWeightDates).toContain(first);
+  read.mockResolvedValueOnce({data:[first,second,third].map(date => ({...row(date),updated_at:stamp}))});
+  rpc.mockResolvedValueOnce({data:[first,second,third].map(log_date => ({log_date,outcome:'saved',updated_at:stamp}))});
+  await syncWeights();
+  expect(rpc).toHaveBeenCalledWith('save_my_weights', {expected_user:user.id, entries:[
+    expect.objectContaining({...row(first,76),fresh:true}),
+    {...row(second,77),fresh:true},
+    {...row(third,78),fresh:false},
+  ]});
+  expect(state.sync.dirtyWeightDates).toEqual([]);
+  expect(state.sync.syncedWeightDates).toEqual([first,second,third]);
+});
+
+it('keeps valid backup entries uploadable when an imported date or timestamp is impossible', async () => {
+  state.weights = sanitizeWeights([
+    {date:'2024-02-29',weight:77.55},
+    {date:'2025-02-29',weight:72},
+    {date:'2025-13-01',weight:76},
+    {date:first,weight:75,updatedAt:1e28},
+    {date:second,weight:0.001},
+    {date:third,weight:999.999},
+  ]);
+  state.sync.dirtyWeightDates = state.weights.map(x=>x.date);
+  rpc.mockImplementation(acknowledge);
+  await syncWeights();
+  expect(rpc).toHaveBeenCalledWith('save_my_weights', {expected_user:user.id, entries:[
+    {...row('2024-02-29',77.55),fresh:true}, {...row(first,75),fresh:true},
+  ]});
+  expect(state.sync.dirtyWeightDates).toEqual([]);
 });
 
 it('keeps the following date when another device deletes an earlier row between short pages', async () => {
@@ -123,6 +193,98 @@ it('uploads an edit made during the read and preserves a newer edit and deletion
   expect(state.weights).toMatchObject([{date:first, weight:78}]);
   expect(state.sync.dirtyWeightDates).toEqual([first]);
   expect(state.sync.pendingWeightDeletes).toEqual({[second]:true});
+  expect(state.sync.syncedWeightDates).toEqual([]);
+});
+
+// A backup restore can dirty the entire history in one step.
+function restoreHistory(size=201) {
+  const days = Array.from({length:size}, (_,i) => new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10));
+  state.weights = days.map(date => ({date,weight:70}));
+  state.sync.dirtyWeightDates = [...days];
+  return days;
+}
+
+const ackStamp = '2025-08-01T10:00:00Z';
+const acknowledge = async (_, {entries}) => ({
+  data:entries.map(({log_date}) => ({log_date,outcome:'saved',updated_at:ackStamp})),
+});
+
+it('retains earlier acknowledgments on a later failure so retries respect cloud edits and deletions', async () => {
+  const dates = restoreHistory(401);
+  rpc.mockImplementationOnce(acknowledge).mockImplementationOnce(acknowledge)
+    .mockResolvedValueOnce({error:{message:'Offline'}}).mockImplementation(acknowledge);
+  await syncWeights();
+  expect(account.statusArea).toBe('weights');
+  expect(state.sync.dirtyWeightDates).toEqual(dates.slice(400));
+  expect(state.sync.syncedWeightDates).toEqual(dates.slice(0,400));
+  expect(state.weights[0].updatedAt).toBe(Date.parse(ackStamp));
+  const savedStates = localStorage.setItem.mock.calls.filter(([key]) => key.endsWith('gymSyncState'));
+  expect(savedStates).toHaveLength(1);
+  expect(JSON.parse(savedStates[0][1]).dirtyWeightDates).toEqual(dates.slice(400));
+
+  // Another device corrects day one and deletes day two before we reconnect.
+  read.mockResolvedValueOnce({data:dates.slice(0,400).filter(d => d !== second).map(d => row(d,d === first ? 76 : 70))});
+  await syncWeights();
+  expect(rpc).toHaveBeenCalledTimes(4);
+  expect(rpc.mock.lastCall[1].entries).toEqual([{...row(dates[400]),fresh:true}]);
+  expect(state.weights[0]).toMatchObject({date:first,weight:76});
+  expect(state.weights.some(x => x.date === second)).toBe(false);
+  expect(state.sync.dirtyWeightDates).toEqual([]);
+});
+
+it('keeps edits, deletions and an undo during a later failed upload', async () => {
+  const dates = restoreHistory();
+  rpc.mockImplementationOnce(acknowledge).mockImplementationOnce(async () => {
+    setWeight(first,79);
+    deleteWeight(second);
+    deleteWeight(third);
+    setWeight(third,70);
+    throw new Error('Offline');
+  });
+  await syncWeights();
+  expect(account.statusArea).toBe('weights');
+  expect(state.sync.syncedWeightDates).toEqual(dates.slice(3,200));
+  expect([...state.sync.dirtyWeightDates].sort()).toEqual([first,third,dates[200]]);
+  expect(state.sync.pendingWeightDeletes).toEqual({[second]:true});
+  expect(state.weights.slice(0,2)).toMatchObject([{date:first,weight:79},{date:third,weight:70}]);
+});
+
+it('keeps an unacknowledged imported date eligible for a fresh retry', async () => {
+  state.weights = [{date:first,weight:75},{date:second,weight:76}];
+  state.sync.mergedWeightDates = [first,second];
+  rpc.mockResolvedValueOnce({data:[{log_date:first,outcome:'saved',updated_at:ackStamp}]});
+  await syncWeights();
+  expect(account.statusArea).toBe('weights');
+  expect(state.sync.syncedWeightDates).toEqual([first]);
+  expect(state.sync.mergedWeightDates).toEqual([second]);
+  read.mockResolvedValueOnce({data:[row(first,75)]});
+  rpc.mockImplementation(acknowledge);
+  await syncWeights();
+  expect(rpc.mock.lastCall[1].entries).toEqual([{...row(second,76),fresh:true}]);
+  expect(state.sync.mergedWeightDates).toEqual([]);
+});
+
+it('keeps acknowledged legacy upserts clean when a later batch fails', async () => {
+  const dates = restoreHistory();
+  rpc.mockResolvedValue(missing);
+  upsert.mockResolvedValueOnce({}).mockResolvedValueOnce({error:{message:'Offline'}});
+  await syncWeights();
+  expect(account.statusArea).toBe('weights');
+  expect(state.sync.syncedWeightDates).toEqual(dates.slice(0,200));
+  expect(state.sync.dirtyWeightDates).toEqual([dates[200]]);
+});
+
+it('does not apply earlier batch results to a retired session', async () => {
+  restoreHistory();
+  rpc.mockImplementationOnce(acknowledge).mockImplementationOnce(async () => {
+    stopSyncs();
+    state.weights = [{date:first, weight:70}];
+    state.sync.dirtyWeightDates = [first];
+    throw new Error('Offline');
+  });
+  await syncWeights();
+  expect(state.weights).toEqual([{date:first,weight:70}]);
+  expect(state.sync.dirtyWeightDates).toEqual([first]);
   expect(state.sync.syncedWeightDates).toEqual([]);
 });
 
