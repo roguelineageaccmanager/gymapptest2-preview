@@ -547,8 +547,9 @@ function settingsSectionBody(section) {
     <div><label class="toggle"><input type="checkbox" data-meal-reminders${state.settings.mealReminders === true ? raw(' checked') : ''}><span>${tr('Meal reminders','Mahlzeitenerinnerungen')}</span></label>
       <p class="muted small">${tr('Remind me about unlogged meals while the app is open.','Bei geöffneter App an fehlende Mahlzeiten erinnern.')}</p></div>
     ${previewWeb() ? html`<div><label class="toggle"><input type="checkbox" data-request-alerts${requestAlertsOn() ? raw(' checked') : ''}><span>${tr('Friend requests','Freundschaftsanfragen')}</span></label>
-      <p class="muted small">${updateAlertsSupport().supported ? tr('Notify me on this phone even when the app is closed.','Auch bei geschlossener App auf diesem Gerät benachrichtigen.') : updateAlertsSupport().hint}</p></div>` : ''}
-    <div><label class="toggle"><input type="checkbox" data-date-alerts${dateAlertsOn() ? raw(' checked') : ''}><span>${tr('Friends’ gym dates','Studiotreffen mit Freunden')}</span></label></div>
+      <p class="muted small">${updateAlertsSupport().supported ? tr('Get new requests and know when someone accepts yours, even with the app closed.','Neue Anfragen und Zusagen auch bei geschlossener App erhalten.') : updateAlertsSupport().hint}</p></div>` : ''}
+    <div><label class="toggle"><input type="checkbox" data-date-alerts${dateAlertsOn() ? raw(' checked') : ''}><span>${tr('Friends’ gym dates','Studiotreffen mit Freunden')}</span></label>
+      ${previewWeb() ? html`<p class="muted small">${tr('Get gym invites and see who accepts yours.','Erhalte Einladungen und sieh, wer deine annimmt.')}</p>` : ''}</div>
     <div><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>${tr('App updates','App-Updates')}</span></label>
       <p class="muted small">${previewWeb() || updateAlertsSupport().supported ? tr('New versions of the app.','Neue App-Versionen.') : updateAlertsSupport().hint}</p></div>
   </section>`;

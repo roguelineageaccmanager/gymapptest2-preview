@@ -50,6 +50,8 @@ async function signIn({page, baseURL}, overrides = {}, start = '/') {
     }
     if (path.endsWith('/rpc/friend_summaries')) return send(cloud.summaries);
     if (path.endsWith('/gym_dates')) return send(cloud.dates || []);
+    if (path.endsWith('/gym_date_invites')) return send(cloud.invites || []);
+    if (path.endsWith('/gym_date_rsvps')) return send(url.searchParams.has('user_id') ? [] : cloud.rsvps || []);
     if (path.endsWith('/profile_pictures')) {
       const requested = url.searchParams.get('user_id') || '';
       return send((cloud.pictures || []).filter(p=>requested.includes(p.user_id)));
@@ -94,6 +96,87 @@ const gymInvitation = () => ({id:dateId,host_id:robin,host:{username:'robin'},in
 const tap = (page,data) => page.evaluate(payload => {
   navigator.serviceWorker.dispatchEvent(new MessageEvent('message',{data:payload}));
 },data);
+const refreshSocial = page => page.evaluate(() => new Promise(resolve => {
+  window.addEventListener('gym:crew-updated', () => resolve(), {once:true});
+  document.dispatchEvent(new Event('visibilitychange'));
+}));
+const refreshDates = page => page.evaluate(async () => (await import('/js/ui/gym-dates.js')).refreshGymDates());
+
+test('a friend acceptance shows the new friend’s photo once and opens their own row', async ({page,baseURL}) => {
+  await page.setViewportSize({width:320,height:740});
+  const picture = await page.evaluate(()=>document.createElement('canvas').toDataURL('image/jpeg'));
+  const sent = {...friend(robin,'robin'),id:requestId,status:'pending',target:{username:'robin',display_name:'@Robin Lee'}};
+  const cloud = await signIn({page,baseURL},{friends:[sent,friend(sam,'sam')]});
+  await openCrew(page);
+  await page.locator('#crew-tab-friends').click();
+  await expect(page.locator(`[data-cancel-request="${requestId}"]`)).toBeVisible();
+  await expect(page.locator('#toast.show')).toHaveCount(0);
+  cloud.pictures = [{user_id:robin,image_data:picture,updated_at:'2026-01-03'}];
+  sent.status = 'accepted';
+  await refreshSocial(page);
+  const toast = page.locator('#toast.show');
+  await expect(toast).toContainText('Robin Lee accepted your friend request');
+  await expect(toast).not.toContainText('@');
+  await expect(toast.locator('.toast-person img')).toHaveAttribute('src',picture);
+  await toast.getByRole('button',{name:'See'}).click();
+  await expect(page.locator(`.friend-row [data-view-profile="${robin}"]`)).toBeFocused();
+  await refreshSocial(page);
+  await expect(toast).toHaveCount(0);
+});
+
+test('friend acceptance taps only reveal the matching account’s current friend', async ({page,baseURL}) => {
+  const sent = {...friend(sam,'sam'),status:'pending'};
+  await signIn({page,baseURL},{friends:[friend(robin,'robin'),sent]},
+    `/?open=friends&friendId=${robin}&recipientId=${uid}`);
+  const row = page.locator(`.friend-row [data-view-profile="${robin}"]`);
+  await expect(row).toBeFocused();
+  await expect(page).toHaveURL(baseURL + '/');
+  await expect(page.locator('#toast.show')).toHaveCount(0);
+  await tap(page,{type:'gym:open-friends',friendId:sam,recipientId:stranger});
+  await tap(page,{type:'gym:open-friends',friendId:'invalid',recipientId:uid});
+  await expect(row).toBeFocused();
+  await tap(page,{type:'gym:open-friends',friendId:sam,recipientId:uid});
+  await expect(page.locator('#crew-tab-friends')).toBeFocused();
+  await expect(page.locator('#toast')).toContainText('no longer on your friends list');
+  await expect(page.locator('[data-cancel-request]')).not.toBeFocused();
+});
+
+test('an invitee’s first positive reply shows their picture, while public joins and later changes stay quiet', async ({page,baseURL}) => {
+  await page.setViewportSize({width:430,height:860});
+  const picture = await page.evaluate(()=>document.createElement('canvas').toDataURL('image/jpeg'));
+  const own = {...gymInvitation(),host_id:uid,host:{username:'fixture'}};
+  const other = {...own,id:'public',invite_only:false};
+  const reply = {date_id:dateId,user_id:robin,status:'maybe',user:{username:'robin'}};
+  const cloud = await signIn({page,baseURL},{
+    dates:[own,other],invites:[{date_id:dateId,user_id:robin},{date_id:dateId,user_id:sam}],
+    rsvps:[reply,{date_id:dateId,user_id:sam,status:'going'}],
+    friends:[{...friend(robin,'robin'),target:{username:'robin',display_name:'@Robin Lee'}},friend(sam,'sam')],
+    pictures:[{user_id:robin,image_data:picture,updated_at:'2026-01-03'}],
+  });
+  const toast = page.locator('#toast.show');
+  await refreshDates(page);
+  await refreshSocial(page);
+  await expect(toast).toHaveCount(0);
+  cloud.rsvps.push({date_id:other.id,user_id:robin,status:'going'}, {date_id:dateId,user_id:stranger,status:'going'});
+  reply.status='no';
+  await refreshDates(page);
+  await expect(toast).toHaveCount(0);
+  reply.status='late';
+  await refreshDates(page);
+  await expect(toast).toContainText('Robin Lee accepted your gym invite');
+  await expect(toast).not.toContainText('@');
+  await expect(toast.locator('.toast-person img')).toHaveAttribute('src',picture);
+  await toast.getByRole('button',{name:'See'}).click();
+  await expect(page.locator(`[data-key="gd-${dateId}"]`)).toBeFocused();
+  for (const status of ['going','maybe','late']) {
+    reply.status=status;
+    await refreshDates(page);
+    await expect(toast).toHaveCount(0);
+  }
+  reply.checked_in_at=new Date().toISOString();
+  await refreshDates(page);
+  await expect(toast).toHaveCount(0);
+});
 
 test('notification taps survive sign-in, focus the matching rows and ignore stale or wrong-account targets', async ({page,baseURL}) => {
   const delayFriends = gate();

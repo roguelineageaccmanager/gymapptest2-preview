@@ -15,6 +15,28 @@ const device = { recipient_id: owner, token: token(endpoint), preview: true };
 const request = { request_id: id, username: '@robin', display_name: '@Robin Lee' };
 
 describe('Preview web push sender', () => {
+  it('distinguishes acceptances from incoming requests and routes them to the new friend or date', () => {
+    const acceptance = crypto.randomUUID(), sender = crypto.randomUUID();
+    const common = { acceptance_id:acceptance, sender_id:sender, username:'@alex', display_name:'@Alex Lee' };
+    expect(payloadFor({ ...common, request_id:id },owner,'photo')).toEqual({
+      target:'friends', friendId:sender, recipientId:owner, acceptanceId:acceptance, icon:'photo',
+      title:'Alex Lee', body:'Accepted your friend request',
+    });
+    expect(payloadFor({ ...common, date_id:id, display_name:'' },owner)).toEqual({
+      target:'dates', dateId:id, recipientId:owner, acceptanceId:acceptance, icon:'',
+      title:'alex', body:'Accepted your gym invite',
+    });
+  });
+  it('sends distinct push topics for two people accepting the same invitation', async () => {
+    const topics = [];
+    for (const acceptance_id of [crypto.randomUUID(),crypto.randomUUID()]) {
+      await deliver(device, { date_id:id, acceptance_id, sender_id:crypto.randomUUID() }, '', async message => {
+        topics.push(message.options.topic);
+        return {method:'POST'};
+      }, async () => new Response(null,{status:201}));
+    }
+    expect(new Set(topics).size).toBe(2);
+  });
   it('only lets the receiving phone resolve its signed private gym photo and rechecks access', async () => {
     const secret = 'fixture'.repeat(8), now = Date.now();
     const sender = crypto.randomUUID(), installation = crypto.randomUUID();
@@ -76,11 +98,14 @@ describe('Preview web push sender', () => {
 
 describe('Preview service worker tap routing', () => {
   const scope = 'https://example.org/gymapptest2-preview/';
-  it('resolves a private invitation photo without storing the grant and falls back when access ends', async () => {
+  it.each(['invitation','accepted friend','accepted invite'])('resolves a private %s photo without storing the grant and falls back when access ends', async kind => {
     const secret = 'fixture'.repeat(8), sender = crypto.randomUUID();
-    const grant = await friendPhotoGrant({ sender_id:sender, date_id:id, public_profile:false },
-      { ...device, id:crypto.randomUUID() },endpoint,secret);
-    const push = { target:'dates', dateId:id, recipientId:owner, title:'Robin', friendPhoto:grant };
+    const installation = crypto.randomUUID(), acceptance = kind === 'invitation' ? null : crypto.randomUUID();
+    const friend = kind === 'accepted friend';
+    const job = { sender_id:sender, acceptance_id:acceptance, ...(friend ? {request_id:id} : {date_id:id}), public_profile:false };
+    const grant = await friendPhotoGrant(job,{ ...device, id:installation },endpoint,secret);
+    const route = friend ? {target:'friends', friendId:sender} : {target:'dates',dateId:id};
+    const push = { ...route, acceptanceId:acceptance, recipientId:owner, title:'Robin', friendPhoto:grant };
     const image = 'data:image/jpeg;base64,/9j/2Q==';
     const db = vi.fn().mockResolvedValueOnce(image).mockResolvedValue(null);
     const fetch = vi.fn(async (_url, init) => {
@@ -98,22 +123,30 @@ describe('Preview service worker tap routing', () => {
       const [title, options] = showNotification.mock.lastCall;
       expect(title).toBe('Robin');
       expect(options.icon).toBe(icon);
-      expect(options.data).toEqual({target:'dates', dateId:id, recipientId:owner});
+      expect(options.data).toEqual({...route, recipientId:owner});
+      if (acceptance) {
+        expect(options.tag).toBe('gym-preview-accepted-'+acceptance);
+        expect(db).toHaveBeenCalledWith('rpc/preview_acceptance_push_photo', 'POST', { sender, recipient:owner, installation, acceptance });
+      }
     }
     expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/preview-push\?friend-photo=1$/),
       expect.objectContaining({method:'POST', cache:'no-store', redirect:'error'}));
   });
-  const click = async windows => {
+  const click = async (windows, target = {target:'requests', requestId:id}) => {
     const clients = { matchAll: async () => windows, openWindow: vi.fn() };
     const events = {};
     const self = { registration: { scope: scope + 'phone' }, clients, addEventListener(type, cb) { events[type] = cb; } };
     runInNewContext(readFileSync('firebase-messaging-sw.js', 'utf8'), { self, URL });
-    const data = { target: 'requests', requestId: id, recipientId: owner, url: 'https://example.net' };
+    const data = { ...target, recipientId: owner, url: 'https://example.net' };
     let work;
     events.notificationclick({ notification: { tag: 'gym-preview-requests-' + id, data, close() {} }, waitUntil(p) { work = p; } });
     await work;
     return clients.openWindow;
   };
+  it('opens the new friend rather than the pending requests after an acceptance', async () => {
+    const open = await click([], {target:'friends', friendId:id});
+    expect(open).toHaveBeenCalledWith(scope+'phone.html?open=friends&recipientId='+owner+'&friendId='+id);
+  });
   it('opens a clean primary phone when only demos, phone B or other projects are running', async () => {
     const postMessage = vi.fn();
     const open = await click(['index.html?demo-account=x', 'index.html?preview-phone=b', '../gymapptest2/index.html'].map(path =>

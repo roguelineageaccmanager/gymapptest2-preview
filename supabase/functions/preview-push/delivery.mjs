@@ -21,6 +21,13 @@ export function subscriptionFor(token) {
 
 const plain = value => String(value || '').trim().replace(/^@+\s*/, '').slice(0, 40);
 export function payloadFor(row, recipientId, icon = '', now = Date.now()) {
+  if (row.acceptance_id) return {
+    acceptanceId: row.acceptance_id, recipientId, icon,
+    title: plain(row.display_name) || plain(row.username) || 'A friend',
+    ...(row.date_id
+      ? { target: 'dates', dateId: row.date_id, body: 'Accepted your gym invite' }
+      : { target: 'friends', friendId: row.sender_id, body: 'Accepted your friend request' }),
+  };
   if (row.request_id) return {
     target: 'requests', requestId: row.request_id, recipientId, icon,
     title: plain(row.display_name) || plain(row.username) || 'Someone',
@@ -35,7 +42,7 @@ export async function deliver(device, row, icon, build, send) {
   const subscription = subscriptionFor(device.token);
   if (!subscription) return 'skip';
   const data = payloadFor(row, device.recipient_id, icon);
-  const topic = (row.request_id || row.date_id || row.announcement_id).replaceAll('-', '');
+  const topic = (row.acceptance_id || row.request_id || row.date_id || row.announcement_id).replaceAll('-', '');
   const options = { topic, ttl: row.date_id ? 1800 : 86400, urgency: row.announcement_id ? 'normal' : 'high' };
   try {
     const payload = await build({ data, options }, subscription);

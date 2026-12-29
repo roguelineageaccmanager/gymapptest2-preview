@@ -3,22 +3,23 @@
   const base = new URL('./', self.registration.scope);
   const fallback = new URL('icon-192.png', base).href;
   const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
-  const fields = new Map([['dates', 'dateId'], ['requests', 'requestId'], ['updates', 'announcementId']]);
+  const fields = new Map([['dates', 'dateId'], ['requests', 'requestId'], ['friends', 'friendId'], ['updates', 'announcementId']]);
   const prefix = 'gym-preview-';
   const sender = 'https://okllgncansrwqabmxhlc.supabase.co/functions/v1/preview-push';
 
   async function notificationIcon(push) {
     if (typeof push.icon === 'string' && push.icon.startsWith(sender + '?avatar=')) return push.icon;
-    if (push.target !== 'dates' || !push.friendPhoto) return fallback;
+    if (!push.friendPhoto || !['dates', 'friends'].includes(push.target)) return fallback;
     try {
       const subscription = await self.registration.pushManager.getSubscription();
       if (!subscription) return fallback;
       const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(new URL(subscription.endpoint).href));
       const phone = btoa(String.fromCharCode(...new Uint8Array(digest)));
       // Private grants stay out of URLs, notification metadata and the app cache.
+      const event = push.acceptanceId ? { acceptance: push.acceptanceId } : { date: push.dateId };
       const response = await fetch(sender + '?friend-photo=1', {
         method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error',
-        body: JSON.stringify({ ...push.friendPhoto, phone, recipient: push.recipientId, date: push.dateId }),
+        body: JSON.stringify({ ...push.friendPhoto, phone, recipient: push.recipientId, ...event }),
         signal: AbortSignal.timeout(4500),
       });
       if (!response.ok) return fallback;
@@ -39,7 +40,8 @@
     try { push = event.data?.json(); } catch { return; }
     const field = fields.get(push?.target);
     if (!field || !uuid.test(push[field]) || !uuid.test(push.recipientId)) return;
-    const tag = prefix + push.target + '-' + push[field];
+    if (push.acceptanceId != null && (!uuid.test(push.acceptanceId) || !['friends','dates'].includes(push.target))) return;
+    const tag = prefix + (push.acceptanceId ? 'accepted-' + push.acceptanceId : push.target + '-' + push[field]);
     const data = { target: push.target, [field]: push[field], recipientId: push.recipientId };
     event.waitUntil(notificationIcon(push).then(icon => self.registration.showNotification(String(push.title || 'Gym Tracker').slice(0, 80), {
       body: String(push.body || '').slice(0, 200), icon, tag, data, renotify: false,

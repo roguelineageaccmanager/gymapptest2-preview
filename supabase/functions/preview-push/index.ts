@@ -45,16 +45,20 @@ async function photo(url: URL) {
 
 type Device = { id: string, token: string, recipient_id: string, preview: boolean };
 type Job = {
-  request_id?: string, date_id?: string, announcement_id?: string, device_id?: string,
+  request_id?: string, date_id?: string, announcement_id?: string, device_id?: string, acceptance_id?: string,
   sender_id?: string, public_profile?: boolean, devices: Device[],
 };
 
 // The only data source for a send is the service-role queue, never an HTTP body.
 async function processBatch() {
   const claim = (name: string, batch_size: number) => database('rpc/claim_' + name + '_pushes', 'POST', { batch_size });
-  const [requests, dates, updates] = await Promise.all([claim('friend_request', 20), claim('gym_date', 10), claim('announcement', 5)]);
+  const [requests, dates, updates, acceptances] = await Promise.all([
+    claim('friend_request', 20), claim('gym_date', 10), claim('announcement', 5), claim('acceptance', 20),
+  ]);
   const jobs: Job[] = [];
-  for (const row of requests) jobs.push({ ...row, devices: [
+  // Both of these queues lease one row per receiving installation. Each
+  // acceptance has its own ID so separate guests never replace one another.
+  for (const row of [...requests, ...acceptances.map(row => ({ ...row, acceptance_id: row.id }))]) jobs.push({ ...row, devices: [
     { id: row.device_id, token: row.token, recipient_id: row.recipient_id, preview: true },
   ] });
   if (dates.length) {
@@ -88,7 +92,8 @@ async function processBatch() {
       }));
     }
     if (retry) continue;
-    const route = job.request_id ? 'friend_request_push_queue?request_id=eq.' + job.request_id + '&device_id=eq.' + job.device_id
+    const route = job.acceptance_id ? 'acceptance_push_queue?id=eq.' + job.acceptance_id
+      : job.request_id ? 'friend_request_push_queue?request_id=eq.' + job.request_id + '&device_id=eq.' + job.device_id
       : job.date_id ? 'gym_date_push_queue?date_id=eq.' + job.date_id : 'announcement_push_queue?announcement_id=eq.' + job.announcement_id;
     await database(route, 'PATCH', { delivered_at: new Date().toISOString() });
   }
@@ -107,6 +112,7 @@ async function health() {
   }, vapid);
   if (!request.body) throw new Error('Web Push unavailable');
   await database('friend_request_push_queue?select=request_id&limit=0');
+  await database('acceptance_push_queue?select=id&limit=0');
   return { ready: true, publicKey: vapid.publicKey };
 }
 

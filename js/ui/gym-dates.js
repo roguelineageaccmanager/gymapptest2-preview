@@ -11,6 +11,7 @@ import { state } from '../state.js';
 import { account } from '../cloud/sync.js';
 import { locationField } from './preferences.js';
 import { locationById } from '../domain/locations.js';
+import { isQuiet } from '../domain/reminders.js';
 import * as api from '../cloud/gym-dates.js';
 import { demoDates, demoViewer } from '../cloud/demo-social.js';
 import { DURATIONS, phase, canCheckIn, startOf, endOf, quickStartTime, validateDraft, groupDates, unanswered } from '../domain/gym-dates.js';
@@ -21,6 +22,9 @@ import { icons } from './icons.js';
 
 let data = null, error = '', loading = null, owner = null, friendsOf = () => [], missing = false;
 let openingDate = null;
+// Keep the first positive reply per hosted invitation, including after a
+// change of mind. Only active invitations from the current account survive.
+let acceptedInvites = new Set();
 let lastDateLoad = 0;
 const expanded = new Set(), sending = new Set(); // date ids: all comments shown / a comment on its way
 const me = () => account.user?.id || demoViewer();
@@ -49,13 +53,14 @@ export function refreshGymDates(dateId) {
 async function loadGymDates(user) {
   try {
     const r = await datesApi().loadDates();
-    if (me() !== user) return;
+    if (me() !== user || (!account.ready && !demoViewer())) return;
     missing = !!r.missing;
     if (r.error && !r.missing) error = r.error;
     else {
       const before = data?.comments;
       const known = data && new Set(data.dates.map(date=>date.id));
       error = ''; data = r.data || { dates: [], rsvps: [], counts: {}, invites: [], comments: null };
+      if (!demoViewer()) checkGuestReplies(user,known);
       // Private invitations become visible on an UPDATE after the date was
       // created. Compare authorized results instead of relying on INSERT.
       if (known && !demoViewer() && state.settings.dateAlerts !== false) {
@@ -251,6 +256,35 @@ async function openDateSheet(quick, inviteId = '') {
     finish(true);
   }
   if (result) { haptic(20); toast(demoViewer() ? 'Gym date saved to this preview.' : quick === 0 ? 'Posted. Friends can see you’re at the gym.' : 'Gym date posted. Friends can join now.', { tone: 'accent' }); refreshGymDates(); }
+}
+
+const invitationKey = row => row.date_id + ':' + row.user_id;
+const attending = reply => reply.status === 'going' || reply.status === 'late';
+
+function checkGuestReplies(user, known) {
+  const hosted = new Map(data.dates.filter(date => date.host_id === user && date.invite_only &&
+    ['live', 'upcoming'].includes(phase(date))).map(date => [date.id, date]));
+  const invited = new Set(data.invites.filter(row => hosted.has(row.date_id)).map(invitationKey));
+  acceptedInvites = new Set(known ? [...acceptedInvites].filter(key => invited.has(key)) : []);
+  const canAlert = known && state.settings.dateAlerts !== false && !isQuiet(state.settings);
+  for (const reply of data.rsvps) {
+    const key = invitationKey(reply);
+    if (reply.user_id === user || !attending(reply) || !invited.has(key) || acceptedInvites.has(key)) continue;
+    acceptedInvites.add(key);
+    // Seed existing acceptances silently, including an already-opened push.
+    if (!canAlert || !known.has(reply.date_id) || reply.checked_in_at || reply.date_id === openingDate) continue;
+    const date = hosted.get(reply.date_id), guest = reply.user_id;
+    const name = senderName(friendsOf().find(f => f.userId === guest) || reply.user);
+    void loadProfilePictures([guest]);
+    const isCurrent = () => user === me() && account.ready && acceptedInvites.has(key) &&
+      ['live', 'upcoming'].includes(phase(date)) && data?.rsvps.some(row => invitationKey(row) === key && attending(row));
+    toast(`${name} accepted your gym invite · ${relativeDay(startOf(date))} at ${fmtTime(startOf(date))}`, {
+      leading: () => senderAvatar(name, guest), isCurrent, tone: 'accent', background: true,
+      action: {label:'See', shortcut:false, onClick() {
+        if (isCurrent()) emit('gym:open-dates', {dateId: date.id});
+      }},
+    });
+  }
 }
 
 function notifyDate(date,user) {

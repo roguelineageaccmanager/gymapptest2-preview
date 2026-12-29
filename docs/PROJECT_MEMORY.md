@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview friend and gym invite acceptances · 5.5.2 build c0dcac5359d1906a
+
+- The original requester gets an alert when their outgoing request becomes an accepted friendship. The host of an explicit gym invitation gets one alert per person on the first Going or Later response. No alerts for public drop-ins, Maybe, declines, check-ins, repeat answers or older acceptances. Taps open the new friend’s row or the hosted date.
+- Existing Friend requests and Friends’ gym dates switches control background delivery. The sender’s plain name and permitted photo appear in the app and on supported browsers. Private acceptance photos have a separate signed grant bound to the receiving installation and acceptance. The service rechecks the relationship and consent at delivery. Each guest gets a distinct notification tag, so one reply does not replace another.
+- Applied `20261229100000_acceptance_push` and redeployed the `preview-push` Edge Function on Preview only. SQL fixtures cover eligibility, replays, revocations and photo access after delivery acknowledgement. Access audit, schema and worker checks, lint, 217 unit tests and targeted Chrome tests for in-app alerts, settings, taps and closed-tab delivery passed.
+
 ## Preview private friend pictures · 5.5.2 build e49b92380a8d5807
 
 - Gym date notifications can show a private host’s picture to accepted friends. The encrypted push carries a 15-minute photo grant bound to the invitation, owner, installation and browser subscription. Only the worker redeems it by POST. The existing public avatar route stays public-profile-only. Missing, expired or inaccessible pictures fall back to the app icon. A pending request does not confer access.

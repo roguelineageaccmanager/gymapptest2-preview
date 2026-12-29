@@ -4,6 +4,7 @@ import { streakBadge } from './streak.js';
 import { rankText, rankFromScore } from '../domain/ranks.js';
 import { rankBadge, paintStrength } from './strength.js';
 import { nextPlannedWorkout } from '../domain/plan.js';
+import { isQuiet } from '../domain/reminders.js';
 import { exerciseBest } from '../domain/exercises.js';
 // Friends tab: announcements, friends and the leaderboard. All server traffic runs in
 // the background; results patch the page in place (render() keeps focus).
@@ -77,6 +78,8 @@ function refreshCrew() {
     ]);
     if (me() !== forUser || !account.ready) return; // signed out or switched account meanwhile
     crew.error = f.error && !f.missing ? f.error : '';
+    const sent = new Map(crew.friendships?.outgoing.map(request => [request.id,request.userId]));
+    const accepted = [];
     if (!f.error) {
       const previous = friendsKey();
       const known = new Set(crew.friendships?.incoming.map(request => request.id));
@@ -91,10 +94,19 @@ function refreshCrew() {
       }
       if (test && !f.data.incoming.some(r => r.id === test.id)) f.data.incoming.unshift(test);
       if (incoming.length) requestNotice(incoming);
+      // Only a request we saw ourselves send can become an acceptance alert.
+      // A freshly loaded friends list and our own Accept action stay silent.
+      if (crew.loadedFor === forUser && sent.size && !isQuiet(state.settings)) {
+        for (const friend of f.data.friends) {
+          if (sent.get(friend.id) !== friend.userId || friend.userId === openingNotice?.id) continue;
+          accepted.push(friend);
+          friendAcceptedNotice(friend, forUser);
+        }
+      }
     }
     if (next) crew.nextWorkouts = next.error ? [] : next.data || [];
     const {incoming = [], friends = [], outgoing = []} = crew.friendships || {};
-    loadProfilePictures([...incoming,...friends,...outgoing].map(f=>f.userId));
+    loadProfilePictures([...accepted,...incoming,...friends,...outgoing].map(f=>f.userId));
     loadProfileBanners((crew.friendships?.friends || []).map(f => f.userId));
     crew.loadedFor = forUser;
     updateBadge();
@@ -151,6 +163,7 @@ async function loadTabData() {
 
 function clearCrew() {
   clearSenderToasts();
+  openingNotice = null;
   closeCrewAnnouncements(false,true);
   leaderboardRequest = null;
   leaderboardOwner = null;
@@ -168,8 +181,20 @@ function requestNotice(requests) {
   const isCurrent = () => owner === me() && crew.friendships?.incoming.some(r => r.id === first.id);
   toast(message, {leading:()=>senderAvatar(name, first.userId), isCurrent, background:true, action:{label:'See', shortcut:false, onClick(){
     if (!isCurrent()) return;
-    void openSocialNotice('friends', first.id);
+    void openSocialNotice('requests', first.id);
   }}});
+}
+
+function friendAcceptedNotice(friend, owner) {
+  const name = senderName(friend);
+  const isCurrent = () => me() === owner && account.ready &&
+    crew.friendships?.friends.some(row => row.id === friend.id && row.userId === friend.userId);
+  toast(name + ' accepted your friend request', {
+    leading: () => senderAvatar(name, friend.userId), isCurrent, background:true,
+    action: {label:'See', shortcut:false, onClick() {
+      if (isCurrent()) void openSocialNotice('friends', friend.userId);
+    }},
+  });
 }
 
 /** Preview test tools only: shows a pretend friend request (nothing is sent). */
@@ -693,12 +718,14 @@ listen('gym:dates', () => {
 });
 // Only reveal rows returned by this account's normal, authorized list reads.
 // Never fetch arbitrary IDs from a link or focus an Accept / Decline button.
-async function openSocialNotice(tab, id) {
+async function openSocialNotice(kind, id) {
   const notice = openingNotice = { id, owner: me() };
   closeCrewAnnouncements(false, true);
+  const dates = kind === 'dates', friend = kind === 'friends';
+  const tab = dates ? 'dates' : 'friends';
   crew.tab = tab;
-  const dates = tab === 'dates';
-  const ready = dates ? refreshGymDates(id) : (loadingFor === me() && loading) || refreshCrew();
+  const initialLoad = loadingFor === me() && crew.loadedFor !== me() && loading;
+  const ready = dates ? refreshGymDates(id) : initialLoad || refreshCrew();
   if (currentPage() === 'crew') renderCrew(); else go('crew');
   await ready;
   if (openingNotice !== notice) return;
@@ -706,19 +733,22 @@ async function openSocialNotice(tab, id) {
   if (notice.owner !== me() || currentPage() !== 'crew' || crew.tab !== tab) return;
   const page = $('page-crew');
   const key = (dates ? 'gd-' : 'req-') + id;
-  const row = id && page.querySelector(`${dates ? '.gd-card' : '.row-request'}[data-key="${CSS.escape(key)}"]`);
+  const row = id && (friend
+    ? page.querySelector(`.friend-row .friend-profile-link[data-view-profile="${CSS.escape(id)}"]`)
+    : page.querySelector(`${dates ? '.gd-card' : '.row-request'}[data-key="${CSS.escape(key)}"]`));
   if (row) {
     row.focus({ preventScroll: true });
     row.scrollIntoView({ block: 'center', behavior: 'instant' });
   } else {
     $('crew-tab-' + tab)?.focus();
     if (id && !(dates ? page.querySelector('.gd-panel .notice') : crew.error)) {
-      toast(dates ? 'This gym date is no longer available.' : 'This friend request is no longer pending.');
+      toast(dates ? 'This gym date is no longer available.' : friend ? 'This person is no longer on your friends list.' : 'This friend request is no longer pending.');
     }
   }
 }
 listen('gym:open-dates', event => openSocialNotice('dates', event.detail?.dateId));
-listen('gym:open-requests', event => openSocialNotice('friends', event.detail?.requestId));
+listen('gym:open-requests', event => openSocialNotice('requests', event.detail?.requestId));
+listen('gym:open-friends', event => openSocialNotice('friends', event.detail?.friendId));
 let announcementScroll = 0, announcementMotion;
 function renderAnnouncementNavigation(scroll, direction) {
   announcementMotion?.cancel();

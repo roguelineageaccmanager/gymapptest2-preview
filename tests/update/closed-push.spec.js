@@ -2,9 +2,7 @@ import { test, expect } from '@playwright/test';
 import { build, server, workerReady } from './fixture.js';
 
 // Exercise replacement and independent delivery in fresh browser contexts.
-for (const retry of [false, true]) test(retry
-  ? 'closed Preview replaces a retried request and clears on logout'
-  : 'closed Preview receives both kinds of social alert and clears on logout', async ({ context, page }) => {
+for (const mode of ['incoming','retry','acceptances','guests']) test('closed Preview handles ' + mode + ' and clears on logout', async ({ context, page }) => {
   const site = await server(build('closed-push'));
   try {
     await context.grantPermissions(['notifications'], { origin: site.origin });
@@ -30,15 +28,19 @@ for (const retry of [false, true]) test(retry
     });
     const read = () => context.serviceWorkers()[0].evaluate(async () =>
       (await self.registration.getNotifications()).map(n => ({ title: n.title, tag: n.tag, data: n.data, icon: n.icon })));
-    const request = { target: 'requests', requestId, title: 'Sam', body: 'Sent you a friend request', icon: 'https://example.org/unsafe' };
+    const accepted = mode === 'acceptances' || mode === 'guests';
+    const first = mode === 'guests' ? {target:'dates',dateId} : mode === 'acceptances'
+      ? {target:'friends',friendId:requestId} : {target:'requests',requestId};
+    const request = { ...first, title:'Sam', icon:'https://example.org/unsafe',
+      ...(accepted ? {acceptanceId:requestId} : {}) };
     await send(request);
-    await expect.poll(read).toEqual([{ title: 'Sam', tag: 'gym-preview-requests-' + requestId, icon: site.url + 'icon-192.png',
-      data: { target: 'requests', requestId, recipientId } }]);
-    if (retry) {
+    await expect.poll(read).toEqual([{ title: 'Sam', tag: 'gym-preview-' + (accepted ? 'accepted-' : 'requests-') + requestId,
+      icon: site.url + 'icon-192.png', data: { ...first, recipientId } }]);
+    if (mode === 'retry') {
       await send({ ...request, title: 'Sam Lee' });
       await expect.poll(async () => (await read()).map(n => n.title)).toEqual(['Sam Lee']);
     } else {
-      await send({ target: 'dates', dateId, title: 'Taylor', body: 'Invited you to the gym' });
+      await send({ target: 'dates', dateId, title: 'Taylor', ...(accepted ? {acceptanceId:dateId} : {}) });
       await expect.poll(async () => (await read()).map(n => n.title).sort()).toEqual(['Sam', 'Taylor']);
       expect((await read()).find(n => n.title === 'Taylor').data).toEqual({ target:'dates', dateId, recipientId });
     }

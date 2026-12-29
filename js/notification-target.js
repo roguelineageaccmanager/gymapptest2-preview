@@ -1,14 +1,14 @@
 // Notification clicks can only open an existing view. Never interpret a push
 // payload as a URL, a query selector or permission to respond to an invitation.
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
-const views = ['dates', 'requests', 'updates'];
-const fields = ['open', 'dateId', 'requestId', 'recipientId'];
+const views = new Map([['dates', 'dateId'], ['requests', 'requestId'], ['friends', 'friendId'], ['updates', null]]);
+const fields = ['open', 'dateId', 'requestId', 'friendId', 'recipientId'];
 
 export function notificationTarget(data) {
-  const open = views.find(view => data?.type === 'gym:open-' + view);
+  const open = [...views.keys()].find(view => data?.type === 'gym:open-' + view);
   if (!open) return null;
   const target = { open };
-  for (const key of ['recipientId', open === 'dates' ? 'dateId' : open === 'requests' ? 'requestId' : null]) {
+  for (const key of ['recipientId', views.get(open)]) {
     if (!key || data[key] == null) continue;
     if (typeof data[key] !== 'string' || !uuid.test(data[key])) return null;
     target[key] = data[key].toLowerCase();
@@ -21,11 +21,12 @@ export function notificationTarget(data) {
 export function takeNotificationTarget() {
   const url = new URL(location.href);
   const open = url.searchParams.get('open');
-  if (!views.includes(open)) return null;
+  if (!views.has(open)) return null;
   const target = notificationTarget({
     type: 'gym:open-' + open,
     dateId: url.searchParams.get('dateId'),
     requestId: url.searchParams.get('requestId'),
+    friendId: url.searchParams.get('friendId'),
     recipientId: url.searchParams.get('recipientId'),
   });
   for (const field of fields) url.searchParams.delete(field);
