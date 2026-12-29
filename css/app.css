@@ -2394,10 +2394,6 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 #page-plan .plan-routines-heading [data-new] { min-height:50px; width:100%; }
 :root:not([data-no-backgrounds]) #page-plan :is(.routine-list .routine,.plan-rest,.plan-week) { background:var(--surface); }
 #page-plan .routine-list .routine { min-height:58px; }
-.food-methods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
-.food-methods .btn { display:grid; grid-template-columns:18px minmax(0,1fr); align-items:center; justify-content:stretch; gap:8px; padding:8px 10px; min-height:46px; text-align:start; line-height:1.15; }
-.food-methods .icon { width:18px; height:18px; color:var(--accent); }
-
 #page-today .hero-card.done { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; align-items:center; padding:12px 14px; }
 #page-today .hero-card.done > * { margin:0; }
 #page-today .hero-card.done .eyebrow, #page-today .hero-card.done .hero-title { grid-column:1; }
@@ -2570,7 +2566,6 @@ input[type=range].cp-hue::-webkit-slider-thumb { margin-top: -6px; border-color:
 .food-sheet .food-favorite-toggle { min-height: 40px; padding: 0 2px; }
 .food-sheet .sheet-actions { padding-top: 10px; }
 .food-sheet .sheet-actions .btn { min-height: 46px; }
-.food-sheet .food-methods { gap: 8px; }
 .diet-nutrients-basis { grid-column: 1 / -1; margin: 2px 0 -4px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .food-sheet .sheet-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .food-sheet .diet-food-fields > legend { font-size: 12px; }
@@ -3210,8 +3205,8 @@ html:root #toast, .toast-stack .toast-ghost { border-radius: 28px; }
 /* Meals, redesigned (Dec 2026): the energy card leads with what's left, water sits
    under it, and each meal is one card with a single + and compact food rows. */
 .food-sheet [hidden], .food-add-sheet [hidden] { display: none !important; }
-.meal-row-kcal, .food-hit-kcal { flex: none; display: grid; justify-items: end; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.meal-row-kcal small, .food-hit-kcal small { color: var(--muted); font-size: 11px; font-weight: 600; }
+.meal-row-kcal { flex: none; display: grid; justify-items: end; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.meal-row-kcal small { color: var(--muted); font-size: 11px; font-weight: 600; }
 [data-food-hits] .row-btn { display: flex; align-items: center; gap: 10px; text-align: left; }
 [data-food-hits] .row-main { flex: 1 1 auto; min-width: 0; }
 .food-describe { display: grid; gap: 8px; margin-bottom: 14px; }
@@ -3245,9 +3240,6 @@ html:root .food-sheet :is(.food-scan-panel,.food-barcode-lookup,.diet-food-field
   background: var(--food-panel); border: 1px solid var(--food-line); min-width: 0;
 }
 html:root .food-sheet .diet-food-fields { grid-template-columns: minmax(0,1fr) minmax(76px,.54fr); }
-.food-scan-prompt { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
-.food-scan-prompt .icon { color: var(--accent-text,var(--text)); }
-.food-scan-panel:has([data-package-preview]:not([hidden])) .food-scan-prompt { display: none; }
 .food-scan-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
 .food-scan-actions .btn { min-height: 44px; gap: 6px; font-size: 14px; padding-inline: 5px; }
 .food-scan-actions .icon { width: 17px; height: 17px; }
@@ -3944,34 +3936,9 @@ html:root .confirmation-danger .sheet-actions .btn-danger:not(:focus-visible) { 
 .equip-tag.more { color: var(--text); }
 .attach-needed-sheet [data-fix-routine] { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 6%, transparent); }
 .attach-needed-sheet [data-fix-routine] small { color: var(--muted); }
-html:root .sheet.food-add-sheet .btn.food-talk {
-  display: grid; grid-template-columns: 39px minmax(0,1fr) 20px; align-items: center; justify-content: stretch;
-  min-height: 68px; gap: 11px; padding: 11px 12px; margin-block-end: 10px; border: 1px solid var(--selected-bg,var(--accent)); border-radius: 16px;
-  background-color: var(--selected-bg,var(--accent)) !important; color: var(--selected-ink,var(--accent-ink)); text-align: left;
-}
-.food-talk-copy { display: grid; gap: 5px; min-width: 0; }
-.food-talk-copy strong { font-size: 17px; line-height: 1.12; }
-.food-talk-copy small { font-size: 12px; line-height: 1.25; opacity: .86; }
-.food-talk-icon { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; background: color-mix(in srgb,currentColor 13%,transparent); }
-.food-talk-icon .icon { width: 22px; height: 22px; }
-.food-favorite-list { display: grid; gap: 6px; }
-.food-favorite-row { display: grid; grid-template-columns:minmax(0,1fr) 42px; align-items: stretch; gap: 3px; }
-.food-favorite-row .row-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 54px; padding: 8px 10px; min-width: 0; border: 1px solid color-mix(in srgb,var(--text) 15%,transparent); border-radius: 11px; }
-html:root .food-favorite-row .row-btn[aria-pressed=true] { border-color: var(--accent); background-color: color-mix(in srgb,var(--accent) 10%,transparent) !important; }
-.food-favorite-row .row-main { min-width: 0; overflow-wrap: anywhere; }
-.food-favorite-row .row-main small { color: var(--muted); }
-.food-favorite-row .icon-btn { width: 42px; height: 100%; min-height: 44px; color: var(--muted); }
-.favorite-search { position: relative; }
-.favorite-search > .icon { position: absolute; inset: 14px auto auto 12px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
-html:root .food-sheet .favorite-search .input { padding-inline-start: 36px; }
-.favorite-empty { display: grid; justify-items: start; gap: 6px; padding: 12px; border: 1px solid color-mix(in srgb,var(--text) 15%,transparent); border-radius: 12px; }
-.favorite-empty > .icon { width: 22px; height: 22px; color: var(--accent-text,var(--accent)); }
-.favorite-empty p { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
 .food-sheet .food-favorite-toggle { justify-content: space-between; gap: 8px; min-height: 44px; padding: 7px 10px; border: 1px solid color-mix(in srgb,var(--text) 16%,transparent); border-radius: 11px; }
 .food-sheet .food-favorite-toggle span { display: flex; align-items: center; gap: 7px; font-size: 13px; }
 .food-sheet .food-favorite-toggle span .icon { width: 15px; height: 15px; color: var(--accent-text,var(--accent)); }
-.favorite-undo { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0; color: var(--muted); font-size: 12px; }
-.favorite-undo .link-btn { min-height: 36px; }
 .sheet-backdrop:has(> :is(.food-sheet,.food-add-sheet)) { padding-inline: max(8px, env(safe-area-inset-left), env(safe-area-inset-right)); }
 :is(.food-sheet,.food-add-sheet) {
   --food-panel: var(--surface);
@@ -3991,7 +3958,7 @@ html:root .food-sheet :is(.food-scan-panel .btn-soft,.food-barcode-lookup [data-
   min-height: 44px; border: 1px solid var(--food-line);
 }
 .food-sheet .sheet-actions:not(:has(> button:not([hidden]) ~ button:not([hidden]))) { grid-template-columns: minmax(0,1fr); }
-html:root[data-star-background] body .sheet-backdrop :is(.food-add-sheet,.dev-panel-sheet,.member-profile-sheet) {
+html:root[data-star-background] body .sheet-backdrop :is(.dev-panel-sheet,.member-profile-sheet) {
   background: var(--surface) !important;
 }
 /* Invite stays available while scrolling. Friendship actions live in the header menu. */

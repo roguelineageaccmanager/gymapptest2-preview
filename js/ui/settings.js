@@ -3,7 +3,7 @@ import { showExerciseGuide } from './guide-library.js';
 import { formChoice } from './choice.js';
 import { applyLanguage, editPreferences, preferenceCard, tr } from './preferences.js';
 import { dateAlertsOn, setDateAlerts, requestAlertsOn, setRequestAlerts, updateAlertsOn, setUpdateAlerts, updateAlertsSupport, syncPushQuietHours, previewWeb } from '../update-push.js';
-import { foodBackupControls, bindFoodBackup, setMealReminders } from './diet.js';
+import { foodBackupControls, bindFoodBackup, setMealReminders, sharesFood, setFoodSharing } from './diet.js';
 // Settings: account, privacy, training options, rest-day image, backup, about.
 import { $, html, raw, render, replaceContent, on, toast, toastLater, busyAttr } from '../core/dom.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
@@ -72,7 +72,7 @@ const settingsLinks = [
   ['Gym membership','[data-pref="gym"]',icons.pin,'Studio und Mitgliedschaft','graz gym membership fitnessstudio'],
   ['Language','[data-settings-section="language"]',icons.globe,'Sprache','english deutsch german englisch'],
   ['Personal setup','[data-pref="setup"]',icons.sliders,'Persönliche Einrichtung','onboarding resume fortsetzen'],
-  ['Privacy and notifications','[data-settings-section="privacy"]',icons.shield,'Datenschutz und Mitteilungen','quiet hours alerts reminders meals friend requests invites gym dates push ruhezeiten erinnerungen freundschaftsanfragen studioeinladungen sharing public'],
+  ['Privacy and notifications','[data-settings-section="privacy"]',icons.shield,'Datenschutz und Mitteilungen','quiet hours alerts reminders meals friend requests invites gym dates push ruhezeiten erinnerungen freundschaftsanfragen studioeinladungen sharing public gemini share recent foods chat scan essen teilen'],
   ['App and updates','[data-settings-section="app"]',icons.update,'App und Updates','version patch notes tour'],
   ['View my profile','[data-view-my-profile]',icons.person,'Mein Profil ansehen','profile stats ranks'],
   ['Account settings','[data-account-settings]',icons.padlock,'Kontoeinstellungen','password email username passwort benutzername'],
@@ -555,7 +555,7 @@ function settingsSectionBody(section) {
       </label>`;
     return html`<div class="settings-privacy" data-key="privacy-options">
       <section class="card" aria-labelledby="sharing-title">
-        <h2 id="sharing-title">${icons.users}${tr('Profile sharing','Profilfreigabe')}</h2>
+        <h2 id="sharing-title">${icons.users}${tr('Sharing','Freigaben')}</h2>
         ${toggle('public-profile', visible, tr('Public profile','Öffentliches Profil'), visible
           ? tr('Anyone signed in can find and view your profile.','Alle angemeldeten Mitglieder können dein Profil finden und ansehen.')
           : tr('Only friends can see your profile. You can still invite others.','Nur Freunde sehen dein Profil. Du kannst weiterhin andere einladen.'))}
@@ -563,6 +563,8 @@ function settingsSectionBody(section) {
           tr('Accepted friends see your rank, workouts and completed set totals.','Freunde sehen deinen Rang, deine Trainings und die Zahl abgeschlossener Sätze.'))}
         ${toggle('share-weight', account.profile?.share_latest_weight === true, tr('Share latest weigh-in','Letztes Gewicht teilen'),
           tr('Share your most recent weight with accepted friends.','Teile nur dein letztes Gewicht mit Freunden.'))}
+        ${toggle('chat-history', sharesFood(), tr('Share with Gemini','Mit Gemini teilen'),
+          tr('Include recent foods and portions in meal scans and chats.','Letzte Lebensmittel und Portionen bei Scans und Chats einbeziehen.'))}
       </section>
       <section class="card" aria-labelledby="reminders-title">
         <h2 id="reminders-title">${icons.clock}${tr('Reminders','Erinnerungen')}</h2>
@@ -975,6 +977,9 @@ export function initSettings() {
     if (input.dataset.alertTime === 'trainingReminder' && input.value && globalThis.Notification?.permission === 'default') {
       void Notification.requestPermission().catch(()=>{});
     }
+  });
+  on(page, 'change', '[data-chat-history]', (_, input) => {
+    if (!account.user || !setFoodSharing(input.checked)) input.checked = sharesFood();
   });
   on(page, 'change', '[data-meal-reminders]', async (_, input) => {
     input.disabled = true;

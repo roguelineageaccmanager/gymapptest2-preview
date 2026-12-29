@@ -4,6 +4,8 @@ import { raw } from '../core/dom.js';
 const svg = (d) => raw(`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
 
 export const icons = {
+  mealLens: svg('<path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/><path d="M5.5 15h13M6.5 15a5.5 5.5 0 0 1 11 0M12 9.5V8m-1 0h2"/>'),
+  geminiBubble: svg('<path d="M12 4H8a5 5 0 0 0-5 5v5a4 4 0 0 0 3 4v3l5-3h5a5 5 0 0 0 5-5v-1M7.5 11h3"/><path d="M17 1.8c0 3-2.2 5.2-5.2 5.2 3 0 5.2 2.2 5.2 5.2 0-3 2.2-5.2 5.2-5.2-3 0-5.2-2.2-5.2-5.2Z"/>'),
   target: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
   layers: svg('<path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/>'),
   trophy: svg('<path d="M6.5 3.5h11v5a5.5 5.5 0 0 1-11 0zM6.5 5H3v2a5 5 0 0 0 4.5 5M17.5 5H21v2a5 5 0 0 1-4.5 5M12 14v4m-5 3h10M9 21l1-3h4l1 3"/>'),

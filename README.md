@@ -389,7 +389,7 @@ Plan’s exercise library uses paired Muscle/Equipment filters, searchable movem
 
 ### Meals
 
-Tap a meal's score to compare food quality and your protein, carbohydrate and fat goals for that day. **Search foods** fills in values from the offline catalogue. You can also scan a barcode or label, enter **Nutrition details** on a food, or preview a meal in **Quick log**. Tap **Carbs** to adjust carb cycling.
+Tap a meal's score to compare food quality with your protein, carbohydrate and fat goals for that day. In **Add food**, tap a recent food, favorite or recipe to review its portion, or use **+** to repeat the portion. Choose **Create food** to enter nutrition values manually. Tap **Carbs** to adjust carb cycling.
 
 The app compares fiber, saturated fat, salt and added sugar with [FDA Daily Values](https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels) scaled to the meal's share of 2,000 kcal. The reference amounts are 28 g fiber, 20 g saturated fat, 2.3 g sodium (equivalent to 5.75 g salt) and 50 g added sugar. Fiber earns credit up to its reference. The other three earn full credit up to their references, then decrease linearly to zero at twice those amounts. This is the app's own estimate of nutrient balance. It cannot assess a whole diet or individual health needs.
 
@@ -397,9 +397,13 @@ With macro goals and complete macros, each nutrient known for every food contrib
 
 **Macros** means only the macro comparison is available. **Quality** means the app used fiber and at least two other nutrients without a macro comparison. Tap a dash to fill in missing values or set goals. Scores are calculated on the device. Diary CSV files now include optional label values and older exports still import.
 
-Diet stores food and recipe snapshots locally under the active account or guest profile. Goals offers JSON backup/restore and CSV diary export/import. BLS search works offline for all 7,140 foods. Values in the BLS catalogue refer to 100 g, including liquids reported by weight. Product lookup uses the exact scanned code on Open Food Facts API v3 after confirmation. The app keeps the chosen product snapshot in the personal diary. A different pack size may have its own code. Retailer-only or discontinued codes can be entered from the current label. Product lookup requires a connection. Local scanning uses ZXing for barcode fallback and Tesseract for German and English labels. Nutrient and portion suggestions are editable.
+Food and recipe snapshots stay available locally under the active account or guest profile. Goals offers JSON backup/restore and CSV diary export/import. Previous BLS entries keep their original values per 100 g, including liquids reported by weight.
 
-BLS data attribution and conversion details are in [the bundled notice](vendor/BLS-NOTICE.txt). Open Food Facts product data is offered under the [ODbL](https://world.openfoodfacts.org/terms-of-use). Branded product data is fetched independently from the offline BLS catalogue.
+**Scan meal**, **Barcode** and **Scan label** use Gemini for photo recognition. Sign in and go online to scan. Selecting, rotating and cropping stay on the device until you tap **Scan with Gemini**. Check the estimated foods and portions before logging. **Settings → Privacy & notifications → Share with Gemini** includes recent foods and portions with meal scans and Gemini chats by default. This preference is saved per account on this device. Barcode and label scans do not include recent foods.
+
+You can also type a barcode. The app checks saved products and looks up the exact code on Open Food Facts API v3 when necessary. Only the code goes to Open Food Facts. If a product is missing, scan its label or enter the values manually.
+
+BLS data attribution and conversion details are in [the bundled notice](vendor/BLS-NOTICE.txt). Open Food Facts product data is offered under the [ODbL](https://world.openfoodfacts.org/terms-of-use).
 
 ### Android distribution and Play Protect
 

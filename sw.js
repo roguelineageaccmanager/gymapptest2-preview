@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = 'c918c9ee562c2658';
-const SHELL_HASH = '9259332cdf1040c0ce2ff74546b2a5982f792a608540536b0d5f8cc7991b6dbb';
+const BUILD = '80feb1810ceaf7ce';
+const SHELL_HASH = '01721a78e3cb8fffebe3445ab58cc41cbe35730d27920bd1a052a216eb5c4859';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -147,21 +147,12 @@ const FILES = [
   'js/ui/graph.js',
   'js/ui/icons.js',
   'js/ui/food-library.js',
+  'js/ui/food-scan.js',
   'js/ui/package-scan.js',
-  'vendor/food-scan/core-LICENSE.txt',
-  'vendor/food-scan/core.wasm.js',
-  'vendor/food-scan/deu.traineddata.gz',
-  'vendor/food-scan/eng.traineddata.gz',
-  'vendor/food-scan/tesseract-LICENSE.txt',
-  'vendor/food-scan/worker-NOTICE.txt',
-  'vendor/food-scan/worker.min.js',
-  'vendor/food-scan/zxing-LICENSE.txt',
-  'vendor/food-scan/zxing.min.js',
   'js/domain/food-label.js',
   'js/barcode-worker.js',
   'js/domain/food-diary.js',
   'js/domain/daily-goals.js',
-  'vendor/bls-foods.json',
   'vendor/BLS-NOTICE.txt',
   'js/ui/plan.js',
   'js/ui/plate-picker.js',

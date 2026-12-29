@@ -1,7 +1,6 @@
-import {packageCanvas,scanPackage} from './package-scan.js';
-import {labelColumns,parseLabel} from '../domain/food-label.js';
+import {scanFields,mountScanner} from './food-scan.js';
 import { libraryFields, mountLibrary } from './food-library.js';
-import { mealScore, qualityKeys, qualityAmount, macroKeys, validateGoalBackup, goalKeys, validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount, calorieStatus, CALORIE_STATUS_TEXT, dueMealReminder } from '../domain/food-diary.js';
+import { normalizeGTIN, mealScore, qualityKeys, qualityAmount, macroKeys, validateGoalBackup, goalKeys, validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, productAmount, calorieStatus, CALORIE_STATUS_TEXT, dueMealReminder } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons, navIcons } from './icons.js';
 import { switchSectionTab, animateViewArrival, refresh, go } from '../core/router.js';
@@ -16,11 +15,10 @@ import { read, readText, write, writeText, remove, listen, previewStorageEventKe
 import { addDays, ymd, parseYmd } from '../core/dates.js';
 import { account, retryFoodBackup } from '../cloud/sync.js';
 import { foodBackupStatus, hasDeferredGuestFood, setGuestFoodDecision } from '../cloud/food-diary.js';
-import { choiceField, chooseOption } from './choice.js';
 import { actionSheet, openSheet } from './sheet.js';
 import { pickDiaryDate } from './diary-date.js';
 import { newSessionId } from '../domain/logs.js';
-import { analyzeFood, talkToGemini, checkFoodVision, foodVisionReady, foodVisionStatus } from '../cloud/food-vision.js';
+import { talkToGemini, checkFoodVision, foodVisionReady, foodVisionStatus } from '../cloud/food-vision.js';
 import { scheduleChecklistReminder } from '../workout-notification.js';
 import { nativeCameraAvailable, takeNativePhoto } from '../native.js';
 
@@ -604,14 +602,6 @@ function checkQuality(row, group, error) {
   return true;
 }
 
-// Keep product identity across scans, but never mix nutrition values from
-// different labels or column bases, even if the second scan is incomplete.
-function labelIdentity(row) {
-  const identity = {...row};
-  for (const key of [...foodKeys,'sodiumGrams','sugar','kJ','kcalCorrected','basis']) delete identity[key];
-  return identity;
-}
-
 function foodFields(row={}, removable=false, compact=false) {
   const measured = row.gramsPerServing || row.mlPerServing;
   const measure = row.mlPerServing ? 'ml' : row.gramsPerServing ? 'g' : '';
@@ -621,7 +611,7 @@ function foodFields(row={}, removable=false, compact=false) {
   const sizes = [['One item',row.itemAmount],['Pack',row.packAmount],['Serving',row.servingAmount],['Drained pack',row.drainedAmount]]
     .filter(([,n])=>Number.isFinite(n)&&n>0);
   return html`<fieldset class="diet-food-fields${compact ? ' diet-food-card' : ''}" data-grams="${row.gramsPerServing || ''}" data-ml="${row.mlPerServing || ''}"><legend>${tr('Food','Lebensmittel')}</legend>
-    ${field('food','Name',row.name || '',html`required maxlength="100" placeholder="e.g. oats"`)}
+    ${field('food','Name',row.name || '',html`required maxlength="100" placeholder="${tr('e.g. oats','z. B. Haferflocken')}"`)}
     ${field('portions',measure ? tr('Amount','Menge')+' ('+measure+')' : tr('Servings','Portionen'),portions,html`type="number" inputmode="decimal" step="any" min="0.01" max="100000" required`)}
     ${sizes.length && measure ? html`<div class="food-amounts" data-amount-unit="${measure}">${sizes.map(([label,n])=>html`<button type="button" class="btn btn-soft btn-sm" data-food-amount="${n}">${label} · ${n} ${measure}</button>`)}</div>` : ''}
     ${chooseBasis ? html`<label class="field diet-basis-field"><span>${tr('Nutrition values','Nährwerte')}</span><select class="input" name="foodBasis">
@@ -629,9 +619,9 @@ function foodFields(row={}, removable=false, compact=false) {
     </select></label>` : ''}
     ${compact ? html`<details class="diet-values"><summary>Values ${basis}${icons.chevron}</summary>` : ''}
     <div class="diet-nutrients">${!chooseBasis && !compact ? html`<p class="diet-nutrients-basis" aria-hidden="true">${basis[0].toUpperCase()+basis.slice(1)}</p>` : ''}
-      ${nutrients.map(([key,label,unit])=>html`<label class="field"><span>${nutrientName(label)}<span class="sr-only" data-nutrient-basis> ${basis}</span> (${unit})</span>
-  <input class="input" name="${key}" value="${row[key] ?? ''}" type="number" step="any" min="0" max="10000" inputmode="decimal" placeholder="${key === 'kcal' ? '0' : 'Optional'}"></label>`)}</div>
-    <details class="nutrition-details"><summary>${tr('Nutrition details','Weitere Nährwerte')}<small>${qualityKeys.filter(id=>qualityAmount(row,id)!=null).length}/4</small></summary>
+      ${nutrients.map(([key,label,unit])=>html`<label class="field"><span>${compact?'':nutrientIcons[key]}${nutrientName(label)}<span class="sr-only" data-nutrient-basis> ${basis}</span> (${unit})</span>
+  <input class="input" name="${key}" value="${row[key] ?? ''}" type="number" step="any" min="0" max="10000" inputmode="decimal" placeholder="${key === 'kcal' ? '0' : '–'}"></label>`)}</div>
+    <details class="nutrition-details"><summary>${tr('Nutrition details','Weitere Nährwerte')}<small>${qualityKeys.filter(id=>qualityAmount(row,id)!=null).length}/4</small>${compact?'':icons.down}</summary>
       ${qualityFields(row,basis)}
     </details>${compact ? html`</details>` : ''}
     <p class="diet-row-total" data-row-total aria-live="polite"></p>
@@ -701,72 +691,140 @@ function chatComposer(){
 }
 
 const sharingKey=owner=>'foodVisionShare:'+owner;
-const sharesFood=owner=>read(sharingKey(owner),true)!==false;
+export const sharesFood=(owner=key())=>read(sharingKey(owner),true)!==false;
+export const setFoodSharing=enabled=>write(sharingKey(key()),enabled);
 function geminiEntry(status) {
-  const title=tr('Talk with Gemini','Mit Gemini sprechen');
-  if (status==='ready') return html`<button type="button" class="btn btn-primary btn-block food-talk" data-food-method="chat" aria-label="${title}">
-    <span class="food-talk-icon">${icons.sparkle}</span><span class="food-talk-copy"><strong>${title}</strong><small>${tr('Text or meal photo','Text oder Foto')}</small></span>${icons.chevron}</button>`;
-  const label={
-    checking:tr('Checking connection…','Verbindung wird geprüft…'),
-    disabled:tr('Unavailable in this build','Hier nicht verfügbar'),
-    disconnected:tr('Not connected','Nicht verbunden'),
-    unreachable:tr('Can’t reach the service','Dienst nicht erreichbar'),
-    offline:'Offline',
-    signedOut:tr('Sign in to chat','Zum Chatten anmelden'),
-    connecting:tr('Signing in…','Anmeldung läuft…'),
+  const available=status==='ready';
+  const chat=available || status==='disconnected' || status==='unreachable';
+  const message={
+    checking:tr('Connecting…','Verbinden…'),connecting:tr('Signing in…','Anmeldung läuft…'),
+    disconnected:tr('Not connected','Nicht verbunden'),unreachable:tr('Can’t reach Gemini','Gemini nicht erreichbar'),
+    offline:'Offline',disabled:tr('Unavailable','Nicht verfügbar'),signedOut:tr('Sign in to chat or scan','Zum Chatten und Scannen anmelden'),
   }[status];
-  return html`<div class="food-ai-status" data-gemini-state="${status}">
-    ${['disconnected','unreachable'].includes(status)
-      ? html`<button type="button" class="food-chat-link" data-food-method="chat" aria-label="${title}">${icons.sparkle}Gemini${icons.chevron}</button>`
-      : html`${icons.sparkle}<b>Gemini</b>`}
-    <span>${label}</span>
-    ${['unreachable','disconnected','offline','connecting'].includes(status) ?
-      html`<button type="button" class="icon-btn" data-refresh-gemini aria-label="${tr('Check Gemini connection','Gemini-Verbindung prüfen')}">${icons.rotate}</button>` : ''}
-  </div>`;
+  return html`<section class="food-gemini" data-gemini-state="${status}">
+    ${chat?html`<div class="food-feature-pair">
+      <button type="button" class="food-feature" data-food-method="meal">${icons.mealLens}<b>${tr('Scan meal','Essen scannen')}</b></button>
+      <button type="button" class="food-feature food-talk" data-food-method="chat" aria-label="${tr('Talk with Gemini','Mit Gemini sprechen')}">${icons.geminiBubble}<b>${tr('Gemini chat','Gemini-Chat')}</b></button>
+    </div>`:''}
+    ${available?'':html`<div class="food-ai-status">${icons.sparkle}<b>Gemini</b><span>${message}</span>
+      ${['unreachable','disconnected','offline','connecting'].includes(status) ?
+        html`<button type="button" class="icon-btn" data-refresh-gemini aria-label="${tr('Check Gemini connection','Gemini-Verbindung prüfen')}">${icons.rotate}</button>` : ''}
+    </div>`}
+  </section>`;
 }
 
-export async function chooseFoodMethod(meal) {
-  while (await chooseFoodMethodOnce(meal)) { /* show the menu again */ }
-}
-async function chooseFoodMethodOnce(meal) {
-  const owner=key();
-  const methods=[
-    ['barcode','Barcode',icons.barcode],['label',tr('Nutrition label','Nährwerte'),icons.label],
-    ['manual',tr('Create food','Manuell'),icons.edit],
-  ];
-  // One tap logs the same food and amount again: this meal's usual foods first, then the rest.
-  const seen=new Set(), quick=[], entries=diary();
+function pantryRows(meal,section){
+  if(section==='favorites')return favorites().sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
+  if(section==='recipes'){
+    const latest=new Map(recipes().map(r=>[r.name,{...r.food,recipeVersion:r.id}]));
+    return [...latest.values()].reverse();
+  }
+  const seen=new Set(), rows=[], entries=diary();
   for(const sameMeal of [true,false]){
-    for(let i=entries.length-1;i>=0 && quick.length<5;i--){
+    for(let i=entries.length-1;i>=0 && rows.length<20;i--){
       const row=entries[i], name=row.name.toLowerCase();
       if((row.meal===meal)!==sameMeal || seen.has(name))continue;
       seen.add(name);
-      quick.push(row);
+      rows.push(row);
     }
   }
-  const ai=foodVisionStatus(), favoriteCount=favorites().length, menu=new AbortController();
-  let stopStatus;
-  const choice=await openSheet({title:tr('Add food','Essen hinzufügen'),subtitle:mealName(meal)+' · '+dateLabel(selected||ymd()),settleHistory:true,className:'food-add-sheet',navigation:'close',
+  return rows;
+}
+
+function pantryContent(rows,section){
+  if(!rows.length){
+    const empty={
+      recent:[icons.clock,tr('No recent foods','Noch keine Einträge'),tr('Foods you log will appear here.','Deine Einträge erscheinen hier.')],
+      favorites:[icons.star,tr('No favorites yet','Noch keine Favoriten'),tr('Star a food when you log it.','Markiere einen Eintrag mit einem Stern.')],
+      recipes:[icons.book,tr('No recipes yet','Noch keine Rezepte'),tr('Save a recipe from a meal’s ••• menu.','Speichere ein Rezept im ••• Menü einer Mahlzeit.')],
+    }[section];
+    return html`<div class="pantry-empty">${empty[0]}<b>${empty[1]}</b><span>${empty[2]}</span></div>`;
+  }
+  return html`${rows.map((row,i)=>{
+    const serving=rowAmount(row), kcal=rowKcal(row);
+    return html`<div class="pantry-row" data-pantry-row>
+      <button type="button" class="row row-btn" data-review-food="${i}">
+        ${section==='recipes'?icons.book:mealIcons[row.meal] || navIcons.diet}
+        <span class="row-main"><b>${row.name}</b><small>${serving}${row.protein!=null?' · '+gramText(row.protein*(row.portions??1))+tr(' g protein',' g Eiweiß'):''}</small></span>
+        <span class="pantry-energy">${kcal}<small> kcal</small></span>
+      </button>
+      ${section==='favorites'?html`<button type="button" class="pantry-star" data-remove-favorite="${i}" aria-label="${tr('Remove '+row.name+' from favorites',row.name+' aus Favoriten entfernen')}">${icons.star}</button>`:''}
+      <button type="button" class="pantry-add" data-quick-food="${i}" aria-label="${tr('Add '+row.name,row.name+' hinzufügen')}, ${serving}, ${kcal} kcal">${icons.plus}</button>
+    </div>`;
+  })}`;
+}
+
+export async function chooseFoodMethod(meal) {
+  const view={section:'recent',scroll:0};
+  while (await chooseFoodMethodOnce(meal,view)) { /* Return to the same section and row. */ }
+}
+async function chooseFoodMethodOnce(meal,view) {
+  const owner=key();
+  const methods=[['barcode','Barcode',icons.barcode],['label',tr('Scan label','Etikett'),icons.label],['manual',tr('Create food','Manuell'),icons.edit]];
+  const sections=[['recent',tr('Recent','Zuletzt')],['favorites',tr('Favorites','Favoriten')],['recipes',tr('Recipes','Rezepte')]];
+  let rows=pantryRows(meal,view.section),stopStatus;
+  const ai=foodVisionStatus(), menu=new AbortController();
+  const choice=await openSheet({title:tr('Add food','Essen hinzufügen'),subtitle:html`${mealIcons[meal]} ${mealName(meal)} · ${dateLabel(selected||ymd())}`,settleHistory:true,className:'food-add-sheet',navigation:'back',fullScreen:true,
     body:html`<div data-food-ai aria-live="polite">${geminiEntry(ai)}</div>
-      <label class="meal-chat-share"><span>${tr('Share recent foods with Gemini','Letzte Einträge mit Gemini teilen')}</span>
-        <input type="checkbox" role="switch" data-chat-history${sharesFood(owner)?html` checked`:''}>
-      </label>
-      <button type="button" class="btn btn-soft food-search-entry" data-food-method="search">${icons.search}<span>${tr('Search foods','Lebensmittel suchen')}</span><small>Offline</small></button>
-      <div class="food-methods">${methods.map(([id,label,icon])=>html`<button type="button" class="btn btn-soft" data-food-method="${id}">${icon}<span>${label}</span></button>`)}</div>
-      <div class="food-saved-links">
-        <button type="button" class="row row-btn food-library-link" data-food-method="favorite">${icons.star}<b>${tr('Favorite foods','Favoriten')}</b>${favoriteCount ? html`<small>${favoriteCount}</small>` : ''}</button>
-        ${entries.length || recipes().length ? html`<button type="button" class="row row-btn food-library-link" data-food-method="saved">${icons.book}<b>${tr('Recent & recipes','Zuletzt und Rezepte')}</b></button>` : ''}</div>
-      ${quick.length ? html`<h3 class="food-quick-title section-symbol">${icons.bolt}${tr('Quick add','Schnell hinzufügen')}</h3>
-        <div class="food-quick">${quick.map((row,i)=>html`<button type="button" class="row row-btn" data-quick-food="${i}" aria-label="${tr('Add '+row.name,row.name+' hinzufügen')}, ${rowAmount(row)}, ${rowKcal(row)} kcal">
-          ${mealIcons[row.meal] || navIcons.diet}
-          <span class="row-main"><b>${row.name}</b><small>${rowAmount(row)} · ${rowKcal(row)} kcal</small></span>
-          <span class="food-quick-plus" aria-hidden="true">${icons.plus}</span></button>`)}</div>` : ''}
-      `,
+    <div class="food-tools">${methods.map(([id,label,icon])=>html`<button type="button" class="food-tool" data-food-method="${id}"><span>${icon}</span>${label}</button>`)}</div>
+    <div class="app-section-tabs pantry-tabs" role="tablist" aria-label="${tr('Your foods','Deine Einträge')}">
+      ${sections.map(([id,label])=>html`<button type="button" id="pantry-${id}" data-pantry-tab="${id}" role="tab" aria-controls="pantry-rows" aria-selected="${String(view.section===id)}" tabindex="${view.section===id?0:-1}">${label}</button>`)}
+    </div>
+    <div class="pantry-undo" data-pantry-undo role="status" hidden><span></span><button type="button" class="link-btn" data-undo-favorite>${tr('Undo','Rückgängig')}</button></div>
+    <div class="pantry-rows" role="tabpanel" id="pantry-rows" aria-labelledby="pantry-${view.section}">${pantryContent(rows,view.section)}</div>`,
     onMount(sheet,close){
-      const aiEntry=sheet.querySelector('[data-food-ai]');
-      on(sheet,'change','[data-chat-history]',(_,input)=>{
-        if(key()===owner && !write(sharingKey(owner),input.checked)) input.checked=sharesFood(owner);
+      const body=sheet.querySelector('.sheet-body'), panel=sheet.querySelector('#pantry-rows');
+      const notice=sheet.querySelector('[data-pantry-undo]');
+      let removed;
+      body.scrollTop=view.scroll;
+      const tabs=[...sheet.querySelectorAll('[data-pantry-tab]')];
+      const refreshRows=()=>{
+        rows=pantryRows(meal,view.section);
+        render(panel,pantryContent(rows,view.section));
+      };
+      const switchTo=btn=>{
+        view.section=btn.dataset.pantryTab;
+        notice.hidden=view.section!=='favorites'||!removed;
+        for(const tab of tabs){
+          tab.setAttribute('aria-selected',String(tab===btn));
+          tab.tabIndex=tab===btn?0:-1;
+        }
+        panel.setAttribute('aria-labelledby',btn.id);
+        refreshRows();
+      };
+      on(sheet,'click','[data-pantry-tab]',(_,btn)=>switchTo(btn));
+      on(sheet,'keydown','[data-pantry-tab]',(event,btn)=>{
+        const i=tabs.indexOf(btn);
+        const dest={Home:0,End:tabs.length-1,ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length}[event.key];
+        if(dest===undefined)return;
+        event.preventDefault();
+        tabs[dest].focus();switchTo(tabs[dest]);
       });
+      on(sheet,'click','[data-review-food]',(_,btn)=>{
+        view.scroll=body.scrollTop;
+        close({review:rows[+btn.dataset.reviewFood]});
+      });
+      on(sheet,'click','[data-remove-favorite]',(_,btn)=>{
+        if(key()!==owner)return;
+        const row=rows[+btn.dataset.removeFavorite],id=favoriteKey(row);
+        if(!write(owner+':favorites',favorites().filter(item=>favoriteKey(item)!==id)))return;
+        refreshRows();
+        removed=row;
+        notice.querySelector('span').textContent=tr(row.name+' removed',row.name+' entfernt');
+        notice.hidden=false;
+        notice.querySelector('button').focus();
+      });
+      on(sheet,'click','[data-undo-favorite]',()=>{
+        if(!removed || key()!==owner)return;
+        const saved=favorites();
+        if(!saved.some(row=>favoriteKey(row)===favoriteKey(removed)) && !write(owner+':favorites',[...saved,removed]))return;
+        const id=favoriteKey(removed);
+        removed=null;
+        notice.hidden=true;
+        refreshRows();
+        panel.querySelector('[data-review-food="'+rows.findIndex(row=>favoriteKey(row)===id)+'"]')?.focus();
+      });
+      const aiEntry=sheet.querySelector('[data-food-ai]');
       let shown=ai;
       async function updateGemini(retry=false) {
         if (retry) render(aiEntry,geminiEntry('checking'));
@@ -782,20 +840,20 @@ async function chooseFoodMethodOnce(meal) {
       window.addEventListener('offline',()=>updateGemini(),{signal:menu.signal});
       on(sheet,'click','[data-refresh-gemini]',()=>updateGemini(true));
       on(sheet,'click','[data-food-method]',(_,button)=>close(button.dataset.foodMethod));
-      on(sheet,'click','[data-quick-food]',(_,button)=>close({quick:quick[+button.dataset.quickFood]}));
+      on(sheet,'click','[data-quick-food]',(_,button)=>close({quick:rows[+button.dataset.quickFood]}));
     }});
   menu.abort();
   stopStatus?.();
   if(!choice || owner!==key())return false;
   if(choice.quick){
-    const row={...choice.quick,id:newSessionId(),date:selected||ymd(),meal};
+    const row={...choice.quick,schemaVersion:2,id:newSessionId(),date:selected||ymd(),meal};
     if(write(owner,[...diary(),row])){
       renderDiet();
       toast(tr('Added '+row.name+'.',row.name+' hinzugefügt.'),{action:{label:tr('Undo','Rückgängig'),onClick:()=>{if(key()===owner&&write(owner,diary().filter(r=>r.id!==row.id)))renderDiet();}}});
     }
     return false;
   }
-  const saved=await editFood(meal,null,choice);
+  const saved=await editFood(meal,null,choice.review?'review':choice,false,choice.review);
   return !saved && owner===key();
 }
 
@@ -816,7 +874,11 @@ function aiContext(text=''){
 }
 
 // One editable row per food the AI found; the caption says it is an estimate and why.
-const aiRound=(value,step=1)=>value==null||!Number.isFinite(value)?null:Math.round(value/step)*step;
+const aiRound=(value,step=1)=>value==null||!Number.isFinite(value)||value<0?null:Math.round(value/step)*step;
+function estimatedItems(result){
+  return Array.isArray(result?.items)?result.items.slice(0,20).filter(item=>item && typeof item.name==='string' && item.name.trim() &&
+    Number.isFinite(item.grams) && item.grams>0 && Number.isFinite(item.kcal_100g) && item.kcal_100g>=0):[];
+}
 function aiRow(list,item,pinned){
   const range=item.grams_low&&item.grams_high&&item.grams_high>item.grams_low?'Estimate '+aiRound(item.grams_low)+'–'+aiRound(item.grams_high)+' g':'Estimate';
   appendContent(list,foodFields({name:String(item.name).slice(0,100),gramsPerServing:100,portions:Math.max(1,aiRound(item.grams))/100,
@@ -945,8 +1007,7 @@ function mountMealChat(sheet, list, owner, signal) {
       if(url){sentPhotos.add(url);url=null;}
       choosePhoto();
       if (result.update_estimate && Array.isArray(result.items)) {
-        const items = result.items.slice(0,20).filter(item => item && typeof item.name === 'string' && item.name.trim() &&
-          Number.isFinite(item.grams) && item.grams > 0 && Number.isFinite(item.kcal_100g) && item.kcal_100g >= 0);
+        const items=estimatedItems(result);
         if (!result.items.length || items.length) {
           const pinned = new Map(rows().map(group =>
             [favoriteKey({name:group.querySelector('[name=food]').value}), group.querySelector('[data-save-favorite]')?.checked]));
@@ -1024,57 +1085,42 @@ function mountMealChat(sheet, list, owner, signal) {
 }
 
 
-function packageScanFields(kind) {
-  const barcode = kind === 'barcode';
-  return html`<section class="food-scan-panel" aria-label="Package photo">
-    <p class="food-scan-prompt">${icons[barcode ? 'barcode' : 'label']}
-      <span>${barcode ? 'Keep the barcode and its numbers in frame.' : 'Keep the full nutrition table in frame and tilt the pack to avoid glare.'}</span>
-    </p>
-    <div class="food-scan-actions">
-      <button type="button" class="btn btn-primary" data-package-camera>${icons.camera} Take photo</button>
-      <button type="button" class="btn btn-soft" data-package-choose>${icons.image} Choose photo</button>
-    </div>
-    <input hidden type="file" accept="image/*" data-package-file>
-    <div class="package-preview" data-package-preview hidden>
-      <canvas class="package-crop-photo" aria-label="Selected package photo"></canvas>
-      <div class="btn-row">
-        <button type="button" class="link-btn" data-rotate-package>${icons.rotate} Rotate</button>
-        <button type="button" class="link-btn" data-crop-package>${icons.crop} Crop</button>
-      </div>
-      <p data-crop-hint hidden></p>
-      <button type="button" class="btn btn-primary" data-read-package>${barcode ? 'Read barcode' : 'Scan label'}</button>
-      <button type="button" class="btn btn-soft" data-read-gemini hidden>${icons.sparkle} ${tr('Read with Gemini','Mit Gemini lesen')}</button>
-    </div>
-    <p class="muted small" role="status" data-package-status></p>
-    ${!barcode ? html`<details data-label-transcript hidden><summary>Detected label text</summary><pre></pre></details>` : ''}
-  </section>`;
+function scannedLabel(raw,product){
+  if(!raw?.readable || !Number.isFinite(raw.kcal) || raw.kcal<0 || !['100g','100ml','serving'].includes(raw.basis))return null;
+  const sameUnit=raw.basis==='100ml' ? product?.mlPerServing : raw.basis==='100g' && product?.gramsPerServing;
+  const keep=sameUnit ? product : product ? {gtin:product.gtin,sourceId:product.sourceId} : {};
+  const number=key=>Number.isFinite(raw[key]) && raw[key]>=0 ? raw[key] : null;
+  const basis=raw.basis==='100ml'?{mlPerServing:100}:raw.basis==='100g'?{gramsPerServing:100}:{};
+  return {...keep, name:String(product?.name || raw.name || '').slice(0,100),
+    kcal:raw.kcal,protein:number('protein'),carbs:number('carbs'),fat:number('fat'),sugar:number('sugar')??undefined,
+    portions:keep.portions || 1,...basis,
+    fiber:number('fiber'),saturatedFat:number('saturated_fat'),saltGrams:number('salt'),
+    ...(raw.basis==='serving'&&number('serving_amount')?{servingAmount:raw.serving_amount}:{}),
+    source:keep.gtin?'Own entry':'AI label read'};
 }
 
-export async function editFood(meal, existing, mode='manual', showQuality=false) {
-  const accountKey=key(), date=selected || ymd(), recent=[...new Set(diary().slice().reverse().map(row=>row.name))].slice(0,8);
-  const chat = mode === 'chat', scanning = mode === 'barcode' || mode === 'label';
-  const picking = mode === 'saved' || mode === 'favorite' || mode === 'search';
+export async function editFood(meal, existing, mode='manual', showQuality=false, preset=null) {
+  const accountKey=key(), date=selected || ymd();
+  const chat=mode==='chat', mealScan=mode==='meal', multiple=chat || mealScan;
+  const scanning=mealScan || mode==='barcode' || mode==='label';
   const lifetime=new AbortController();
   const stopAccount=listen('gym:account',()=>{if(key()!==accountKey)lifetime.abort();});
-  const title = {chat:'Gemini',barcode:'Scan barcode',label:'Scan nutrition label',search:tr('Search foods','Lebensmittel suchen'),favorite:'Favorite foods',saved:'Recent & recipes',manual:existing?tr('Edit food','Eintrag bearbeiten'):tr('Create food','Essen eintragen')}[mode];
+  const title={chat:'Gemini',meal:tr('Scan meal','Essen scannen'),barcode:tr('Scan barcode','Barcode scannen'),
+    label:tr('Scan nutrition label','Etikett scannen'),review:tr('Add portion','Portion hinzufügen'),
+    manual:existing?tr('Edit food','Eintrag bearbeiten'):tr('Create food','Essen eintragen')}[mode];
   const saved=await openSheet({title:chat?html`<span class="meal-chat-avatar">${icons.sparkle}</span>Gemini`:title,
-    fullScreen:chat,settleHistory:true,subtitle:chat?mealName(meal)+' · '+dateLabel(date):mealName(meal),navigation:'back',
-    className:'food-sheet'+(chat?' meal-chat-sheet':''), body:html`
-    ${scanning ? packageScanFields(mode) : ''}
+    fullScreen:true,settleHistory:true,subtitle:mealName(meal)+' · '+dateLabel(date),navigation:'back',
+    className:'food-sheet '+(chat?'meal-chat-sheet':'food-editor'), body:html`
+    ${scanning ? scanFields(mode) : ''}
     ${chat ? chatStart() : ''}
-    ${mode==='barcode' ? libraryFields() : ''}
-    ${mode==='search' ? libraryFields(tr('Food name','Lebensmittel'),tr('Try oats','z. B. Haferflocken')) : ''}
-    ${mode==='favorite' ? html`<div class="favorite-search"${favorites().length ? '' : html` hidden`}>${icons.search}
-      <label class="sr-only" for="favoriteFoodSearch">Search favorite foods</label>
-      <input id="favoriteFoodSearch" class="input" type="search" placeholder="Search favorite foods" autocomplete="off"></div>
-      <div data-food-favorites>${favoriteList()}</div>` : ''}
-    ${mode==='saved' && recipes().length ? choiceField({label:'Saved meals',value:'Choose recipe',field:'diet-recipe'}) : ''}
-    ${mode==='saved' && recent.length ? choiceField({label:'Recent foods',value:'Choose food',field:'diet-recent'}) : ''}
-    <div data-food-list>${chat || picking ? '' : foodFields(existing || {})}</div>
-    ${chat ? chatComposer() : favoriteCheckbox(existing)}
+    ${mode==='barcode' ? libraryFields(tr) : ''}
+    ${scanning&&!mealScan?html`<button type="button" class="link-btn" data-enter-values>${icons.edit} ${tr('Enter values manually','Werte selbst eintragen')}</button>`:''}
+    <div data-food-list>${chat||scanning ? '' : foodFields(existing||preset||{})}</div>
+    ${chat ? chatComposer() : mealScan ? html`<button type="button" class="link-btn" data-extra-food hidden>${icons.plus} ${tr('Add another food','Essen ergänzen')}</button>` : favoriteCheckbox(existing||preset)}
     <p class="form-error" aria-live="polite"></p>`,
-    onMount(sheet, close) {
-      const field = name=>sheet.querySelector('[name="'+name+'"]'), list=sheet.querySelector('[data-food-list]');
+    onMount(sheet) {
+      const list=sheet.querySelector('[data-food-list]'), submit=sheet.querySelector('button[type=submit]');
+      if(preset)list.querySelector('fieldset').foodSnapshot=preset;
       if (showQuality) {
         const details=list.querySelector('.nutrition-details');
         details.open=true;
@@ -1105,22 +1151,24 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
       });
       sheet.addEventListener('click',event=>{if(event.target.closest('[data-remove-food],[data-extra-food],[data-add-oil],[data-add-sauce]'))setTimeout(()=>updateFoodTotals(sheet));});
       function selectFood(row) {
-        if(picking){
-          const favorite = sheet.querySelector('[data-save-favorite]');
-          favorite.closest('label').hidden=false;
-          favorite.checked=favorites().some(item => favoriteKey(item) === favoriteKey(row));
-          sheet.querySelector('button[type=submit]').hidden=false;
-        }
+        const favorite=sheet.querySelector('[data-save-favorite]');
+        favorite.closest('label').hidden=false;
+        favorite.checked=favorites().some(item=>favoriteKey(item)===favoriteKey(row));
+        sheet.querySelector('[data-enter-values]').hidden=true;
+        submit.hidden=false;
         replaceContent(list,foodFields(row));
-        list.querySelector('fieldset').foodSnapshot = row;
+        list.querySelector('fieldset').foodSnapshot=row;
         updateFoodTotals(sheet);
+        list.scrollIntoView({block:'nearest'});
       }
-      if(picking){
-        sheet.querySelector('[data-save-favorite]').closest('label').hidden=true;
-        sheet.querySelector('button[type=submit]').hidden=true;
+      if(scanning) {
+        submit.hidden=true;
+        if(!mealScan)sheet.querySelector('[data-save-favorite]').closest('label').hidden=true;
       }
+      let labelProduct;
       const savedForCode=code=>favorites().findLast(r=>r.gtin===code)||diary().findLast(r=>r.gtin===code);
-      mountLibrary(sheet,selectFood,()=>key()===accountKey && sheet.isConnected && !sheet.closest('.sheet-backdrop')?.inert,{
+      const cancelLookup=mountLibrary(sheet,selectFood,()=>key()===accountKey && sheet.isConnected && !sheet.closest('.sheet-backdrop')?.inert,{
+        tr,
         saved:code=>{
           const row=savedForCode(code);
           if(!row)return null;
@@ -1131,19 +1179,11 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         missing(code,name,partial){
           // New product: the barcode goes with the food, and saving it makes the next scan instant.
           const product = {gtin:code,sourceId:'own:'+code,source:'Own entry'};
-          const group = list.querySelector('fieldset');
-          const size=partial && productAmount(partial);
-          if (size && (size.packAmount || size.servingAmount) && (!group || !group.querySelector('[name=kcal]').value && !group.querySelector('[name=portions]').dataset.entered)) {
-            selectFood({name:group?.querySelector('[name=food]').value || name,...product,...size});
-          } else if (group) {
-            group.foodSnapshot = {...group.foodSnapshot,...product};
-            const input = group.querySelector('[name=food]');
-            if (!input.value.trim() && name) input.value = name;
-          } else selectFood({name,...product,gramsPerServing:100,portions:1});
+          selectFood({name,...product,...productAmount(partial)});
           const favorite = sheet.querySelector('[data-save-favorite]');
           if (favorite) favorite.checked = true;
           list.querySelector('.diet-missing-actions')?.remove();
-          const action = packageFile ? 'Read the nutrition label from this photo' : 'Scan the nutrition label';
+          const action = tr('Scan nutrition label','Etikett scannen');
           const row = document.createElement('div');
           row.className = 'btn-row diet-missing-actions';
           const button = document.createElement('button');
@@ -1157,219 +1197,75 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         },
       });
       updateFoodTotals(sheet);
-      let scanNumber=0, packageFile, firstCorner, crop, turns=0, cropping=false;
-      const preview=sheet.querySelector('[data-package-preview]'), status=sheet.querySelector('[data-package-status]');
-      let recognition;
-      if(scanning) void checkFoodVision().then(status=>{
-        if(!lifetime.signal.aborted && key()===accountKey) preview.querySelector('[data-read-gemini]').hidden=status!=='ready';
-      });
-      lifetime.signal.addEventListener('abort',()=>recognition?.abort(),{once:true});
-      async function showPreview(){
-        recognition?.abort();
-        const request=++scanNumber;
-        const canvas=await packageCanvas(packageFile,crop,turns,720);
-        if(request!==scanNumber||lifetime.signal.aborted)return;
-        const shown=preview.querySelector('canvas');shown.width=canvas.width;shown.height=canvas.height;
-        shown.getContext('2d').drawImage(canvas,0,0);
-        preview.hidden=false;
-      }
-      async function selectPackage(file){
-        if(!file || lifetime.signal.aborted)return;
-        packageFile=file;crop=null;turns=0;cropping=false;
-        preview.hidden=true;preview.querySelector('[data-crop-hint]').hidden=true;
-        status.textContent='';
-        try{
-          await showPreview();
-          if(file!==packageFile||lifetime.signal.aborted)return;
-          render(sheet.querySelector('[data-package-choose]'),html`${icons.image} Replace photo`);
-          if(mode==='barcode')await reviewPackage(preview.querySelector('[data-read-package]'));
-        }catch(error){status.textContent=error.message;}
-      }
-      on(sheet,'click','[data-package-choose]',()=>sheet.querySelector('[data-package-file]').click());
-      on(sheet,'click','[data-rotate-package]',async()=>{
-        turns=(turns+1)%4;cropping=false;preview.querySelector('[data-crop-hint]').hidden=true;
-        status.textContent='';await showPreview();
-      });
-      on(sheet,'click','[data-crop-package]',()=>{
-        ++scanNumber;firstCorner=null;cropping=true;
-        const hint=preview.querySelector('[data-crop-hint]');hint.hidden=false;hint.textContent='Tap two opposite corners around the area to read.';
-      });
-      on(sheet,'click','.package-crop-photo',async(event,img)=>{
-        if(!cropping)return;
-        const rect=img.getBoundingClientRect();
-        let x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
-        for(let i=0;i<turns;i++)[x,y]=[y,1-x];
-        const parent=crop||{x:0,y:0,w:1,h:1};
-        x=parent.x+x*parent.w;y=parent.y+y*parent.h;
-        if(!firstCorner){firstCorner={x,y};preview.querySelector('[data-crop-hint]').textContent='Now tap the opposite corner.';return;}
-        const w=Math.abs(x-firstCorner.x),h=Math.abs(y-firstCorner.y);
-        if(w<0.01||h<0.01)return;
-        crop={x:Math.min(x,firstCorner.x),y:Math.min(y,firstCorner.y),w,h};
-        cropping=false;preview.querySelector('[data-crop-hint]').hidden=true;status.textContent='';await showPreview();
-      });
-      async function reviewPackage(trigger,kind=mode,local=true){
-        if(!packageFile)return;
-        // Only a tap on Read with Gemini may send a package photo.
-        let fellBack=false;
-        if(kind==='barcode'&&!local&&foodVisionReady()){
-          recognition?.abort();recognition=new AbortController();
-          if(await aiBarcode(trigger))return;
-          fellBack=true;
-        }
-        if(kind==='label'&&!local&&foodVisionReady()){
-          const outcome=await aiLabel(trigger);
-          if(outcome!=='fallback')return;
-          fellBack=true;
-        }
-        recognition?.abort();recognition=new AbortController();
-        const request=++scanNumber;
-        const active=()=>request===scanNumber && !lifetime.signal.aborted && sheet.isConnected && key()===accountKey;
-        status.textContent=fellBack?'Gemini didn’t answer. Reading on this device…':'Reading photo on this device…';
-        try{
-          const result=await scanPackage(packageFile,kind,recognition.signal,crop,turns);
-          if(!active())return;
-          const text=kind==='barcode'?result:result.text;
-          if(kind==='barcode'){
-            const input=sheet.querySelector('[data-food-query]');input.value=text;input.dispatchEvent(new Event('input'));
-            status.textContent='Read '+text+'.';
-            sheet.querySelector('[data-barcode]')?.click(); // look it up straight away
-            return;
+      lifetime.signal.addEventListener('abort',cancelLookup,{once:true});
+      if(scanning){
+        const valid=()=>key()===accountKey && !lifetime.signal.aborted;
+        const more=sheet.querySelector('[data-extra-food]');
+        const syncMeal=()=>{
+          submit.hidden=more.hidden=!list.querySelector('fieldset');
+          updateFoodTotals(sheet);
+        };
+        const clearResult=kind=>{
+          if(kind!=='label')labelProduct=null;
+          list.replaceChildren();
+          submit.hidden=true;
+          sheet.querySelector('.form-error').textContent='';
+          if(mealScan)more.hidden=true;
+          else {
+            sheet.querySelector('[data-save-favorite]').closest('label').hidden=true;
+            sheet.querySelector('[data-enter-values]').hidden=false;
           }
-          const transcript=sheet.querySelector('[data-label-transcript]');if(transcript){transcript.hidden=false;transcript.querySelector('pre').textContent=text;}
-          if(!Object.keys(parseLabel(text,0,result.blocks)).length && !Object.keys(parseLabel(text,1,result.blocks)).length){
-            status.textContent='Could not read the nutrition values. Crop the table and scan again, or enter them below.';
-            return;
+        };
+        on(sheet,'click','[data-barcode-label]',()=>{
+          const group=list.querySelector('fieldset');
+          labelProduct={...group.foodSnapshot,name:group.querySelector('[name=food]').value.trim()};
+        });
+        on(sheet,'click','[data-enter-values]',()=>{
+          stopScan();
+          cancelLookup();
+          selectFood(labelProduct || {});
+          list.querySelector('[name=food]').focus();
+        });
+        if(mealScan){
+          on(sheet,'click','[data-remove-food]',(_,btn)=>{btn.closest('fieldset').remove();syncMeal();});
+          on(sheet,'click','[data-extra-food]',()=>{
+            appendContent(list,foodFields({},true));
+            appendContent(list.lastElementChild,favoriteCheckbox());
+            syncMeal();
+            list.lastElementChild.querySelector('[name=food]').focus();
+          });
+        }
+        const stopScan=mountScanner(sheet,{mode,signal:lifetime.signal,valid,camera:takeFoodPhoto,cancelLookup,clearResult,
+          context:note=>sharesFood(accountKey)?aiContext(note):'',
+          onScan(kind,result){
+            if(kind==='barcode'){
+              const digits=normalizeGTIN(result?.digits);
+              if(!digits || result.found===false)return tr('Check the digits or try a closer photo.','Prüfe die Nummer oder fotografiere den Code aus der Nähe.');
+              const input=sheet.querySelector('[data-food-query]');
+              input.value=digits;
+              input.dispatchEvent(new Event('input'));
+              sheet.querySelector('[data-barcode]')?.click();
+              return '';
+            }
+            if(kind==='label'){
+              const gtin=normalizeGTIN(result?.barcode);
+              if(gtin && labelProduct && gtin!==labelProduct.gtin)return tr('That label has a different barcode. Check the package.','Anderer Barcode auf dem Etikett. Prüfe die Verpackung.');
+              const row=scannedLabel(result,labelProduct);
+              if(!row)return tr('Couldn’t read the label. Try a closer photo.','Etikett nicht erkannt. Versuche eine Nahaufnahme.');
+              selectFood(row);
+              if(labelProduct)sheet.querySelector('[data-save-favorite]').checked=true;
+              return tr('Check the values against the label.','Vergleiche die Werte mit dem Etikett.');
+            }
+            const foods=estimatedItems(result);
+            if(!foods.length)return result?.note||tr('No food found. Try a clearer photo.','Kein Essen erkannt. Versuche ein schärferes Foto.');
+            replaceContent(list,html``);
+            for(const item of foods) aiRow(list,item);
+            syncMeal();
+            list.scrollIntoView({block:'start'});
+            return result.question||result.note||tr('Review your portions before logging.','Prüfe die Portionen vor dem Speichern.');
           }
-          const bases=labelColumns(text), options=bases.length?bases:['100g','100ml','portion'];
-          const basis=options.length===1?options[0]:await chooseOption({trigger,title:'Choose label column',options:options.map(value=>({value,label:value}))});
-          if(!basis||!active())return;
-          const values=parseLabel(text,Math.max(0,bases.indexOf(basis)),result.blocks);
-          if(!Object.keys(values).length){status.textContent='No readable values in this column. Enter them below.';return;}
-          // Keep what is already known (name, barcode); only the read values change.
-          const keep=labelIdentity(list.querySelector('fieldset')?.foodSnapshot);
-          selectFood({...keep,name:field('food')?.value||keep.name||'',...values,portions:1,gramsPerServing:undefined,mlPerServing:undefined,...(basis==='100g'?{gramsPerServing:100}:basis==='100ml'?{mlPerServing:100}:{}),source:keep.gtin?'Own entry':'Private label'});
-          status.textContent='Check the values, enter the product name and confirm your amount.';
-        }catch(error){
-          if(!active()||error?.name==='AbortError')return;
-          if(active())status.textContent=error.message;
-        }
+        });
       }
-      async function readWithGemini(file,kind,signal){
-        // Match the edited preview and keep everything outside the crop local.
-        const source=await packageCanvas(file,crop,turns,1568);
-        signal.throwIfAborted();
-        return analyzeFood(source,kind,'',signal);
-      }
-      // Gemini reads the barcode digits from the photo when the phone's decoder can't. True when it found them.
-      async function aiBarcode(btn){
-        const request=++scanNumber, file=packageFile;
-        const active=()=>request===scanNumber && file===packageFile && sheet.isConnected && key()===accountKey;
-        btn.disabled=true;status.textContent='Reading the barcode with AI…';
-        try{
-          const r=await readWithGemini(file,'barcode',recognition.signal);
-          if(!active())return true;
-          const digits=String(r?.digits||'').replace(/\D/g,'');
-          if(!/^\d{8,14}$/.test(digits)){status.textContent='No barcode found in this photo. Take it closer and straight on, or type the number below.';return true;}
-          const input=sheet.querySelector('[data-food-query]');input.value=digits;input.dispatchEvent(new Event('input'));
-          status.textContent='Read '+digits+'.';
-          sheet.querySelector('[data-barcode]')?.click();
-          return true;
-        }catch(error){
-          if(error?.name==='AbortError'||!active())return true;
-          return false;
-        }finally{btn.disabled=false;}
-      }
-      on(sheet,'click','[data-read-package]',(_,btn)=>reviewPackage(btn));
-      on(sheet,'click','[data-read-gemini]',(_,btn)=>reviewPackage(btn,mode,false));
-      // Returns 'done', 'stale' (another scan started) or 'fallback' (use the on-device reader).
-      async function aiLabel(btn){
-        recognition?.abort();recognition=new AbortController();
-        const request=++scanNumber, file=packageFile;
-        const active=()=>request===scanNumber && file===packageFile && sheet.isConnected && key()===accountKey;
-        btn.disabled=true;status.textContent='Reading the label…';
-        try{
-          const raw=await readWithGemini(file,'label',recognition.signal);
-          if(!active())return 'stale';
-          // -1 (or a missing value) means the AI couldn't read it: leave that field empty.
-          const r={...raw};
-          for(const k of ['kcal','protein','carbs','fat','sugar','saturated_fat','fiber','salt','serving_amount'])if(!(typeof r[k]==='number'&&r[k]>=0))r[k]=null;
-          if(!r.readable||r.kcal==null){status.textContent='The AI couldn’t find a nutrition table here. Crop closer, or enter the values.';return 'done';}
-          const keep=labelIdentity(list.querySelector('fieldset')?.foodSnapshot);
-          const basis=r.basis==='100ml'?{mlPerServing:100}:r.basis==='100g'?{gramsPerServing:100}:{};
-          selectFood({...keep,name:field('food')?.value||keep.name||r.name||'',kcal:r.kcal,protein:r.protein,carbs:r.carbs,fat:r.fat,sugar:r.sugar??undefined,portions:1,gramsPerServing:undefined,mlPerServing:undefined,...basis,
-            fiber:r.fiber,saturatedFat:r.saturated_fat,saltGrams:r.salt,
-            ...(r.basis==='serving'&&r.serving_amount?{servingAmount:r.serving_amount}:{}),source:keep.gtin?'Own entry':'AI label read'});
-          status.textContent='Read by AI'+(r.basis==='serving'?' (per serving)':'')+'. Check each value against the pack.';
-          return 'done';
-        }catch(error){
-          if(error?.name==='AbortError'||!active())return 'stale';
-          return 'fallback';
-        }finally{btn.disabled=false;}
-      }
-      on(sheet,'click','[data-barcode-label]',async(_,btn)=>{
-        if(!packageFile){const file=await takeFoodPhoto('label');if(!file||key()!==accountKey)return;packageFile=file;crop=null;turns=0;await showPreview();}
-        btn.closest('.diet-missing-actions')?.remove();
-        await reviewPackage(btn,'label');
-      });
-      on(sheet,'click','[data-package-camera]',async()=>{const file=await takeFoodPhoto(mode);if(file && key()===accountKey)await selectPackage(file);});
-      on(sheet,'change','[data-package-file]',(_,input)=>{const file=input.files[0];input.value='';void selectPackage(file);});
-      const favoritesPanel = sheet.querySelector('[data-food-favorites]');
-      const favoriteSearch = sheet.querySelector('#favoriteFoodSearch');
-      let removedFavorite, selectedFavorite;
-      const refreshFavorites = () => {
-        if (!favoritesPanel?.isConnected || key()!==accountKey) return;
-        const showSearch = favorites().length > 0;
-        favoriteSearch.closest('.favorite-search').hidden = !showSearch;
-        if (!showSearch) favoriteSearch.value = '';
-        render(favoritesPanel,html`${favoriteList(favoriteSearch.value,selectedFavorite)}
-          ${removedFavorite ? html`<p class="favorite-undo" role="status"><span>Removed ${removedFavorite.name}.</span><button type="button" class="link-btn" data-undo-favorite>Undo</button></p>` : ''}`);
-      };
-      favoriteSearch?.addEventListener('input',refreshFavorites);
-      on(sheet,'click','[data-create-favorite]',async () => {
-        if(key()===accountKey && await editFood(meal,null) && sheet.isConnected && key()===accountKey)close(true);
-      });
-      on(sheet,'click','[data-use-favorite]',(_,button)=>{
-        const selected = favorites().find(item => favoriteKey(item)===button.dataset.useFavorite);
-        if (selected && key()===accountKey) {
-          selectedFavorite=favoriteKey(selected);
-          selectFood(selected);
-          refreshFavorites();
-          list.querySelector('[name=portions]')?.focus();
-        }
-      });
-      on(sheet,'click','[data-remove-favorite]',(_,button)=>{
-        if(key()!==accountKey)return;
-        const id=button.dataset.removeFavorite, current=favorites(), item=current.find(food=>favoriteKey(food)===id);
-        if(!item||!write(accountKey+':favorites',current.filter(food=>favoriteKey(food)!==id)))return;
-        removedFavorite=item;
-        refreshFavorites();
-        const editor=list.querySelector('fieldset'), input=sheet.querySelector('[data-save-favorite]');
-        if(input && editor?.foodSnapshot && favoriteKey(editor.foodSnapshot)===id)input.checked=false;
-        favoritesPanel.querySelector('[data-undo-favorite]')?.focus();
-      });
-      on(sheet,'click','[data-undo-favorite]',()=>{
-        if(key()!==accountKey||!removedFavorite)return;
-        const id=favoriteKey(removedFavorite), saved=favorites();
-        if(!saved.some(food=>favoriteKey(food)===id) && !write(accountKey+':favorites',[...saved,removedFavorite]))return;
-        removedFavorite=undefined;
-        refreshFavorites();
-        [...favoritesPanel.querySelectorAll('[data-use-favorite]')].find(button=>button.dataset.useFavorite===id)?.focus();
-      });
-      on(sheet,'click','[data-choice=diet-recipe]',async (_,trigger)=>{
-        const versions=recipes().filter((r,i,all)=>all.findLastIndex(v=>v.name===r.name)===i);
-        const id=await chooseOption({trigger,title:'Saved meals',options:versions.map(r=>({value:r.id,label:r.name})).sort(byLabel)});
-        const found=versions.find(r=>r.id===id);
-        if(found && key()===accountKey && sheet.isConnected) selectFood({...found.food,recipeVersion:id});
-      });
-      on(sheet,'click','[data-choice=diet-recent]',async (_,trigger)=>{
-        const value = await chooseOption({trigger,title:'Recent foods',options:recent.map(name=>({value:name,label:name})).sort(byLabel)});
-        if (!value || accountKey !== key() || !sheet.isConnected) return;
-        const row = diary().slice().reverse().find(item=>item.name===value);
-        if (!row) return;
-        selectFood(row);
-        trigger.querySelector('span').textContent = value;
-        trigger.setAttribute('aria-label','Recent foods: '+value);
-      });
       if (chat) mountMealChat(sheet, list, accountKey, lifetime.signal);
     },
     actions:[...(existing ? [{label:tr('Remove','Entfernen'),tone:'ghost',onClick:close=>{
@@ -1377,9 +1273,9 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         close(true);
         toast('Food removed.',{action:{label:'Undo',onClick:()=>{if(key()===accountKey && !diary().some(r=>r.id===existing.id)){write(accountKey,[...diary(),existing]);renderDiet();}}}});
       }
-    }}] : []),{label:chat?tr('Log meal','Mahlzeit eintragen'):existing?tr('Save food','Speichern'):tr('Log food','Eintragen'),tone:'primary',submit:true,onClick:(close,sheet)=>{
+    }}] : []),{label:multiple?tr('Log meal','Mahlzeit eintragen'):existing?tr('Save food','Speichern'):tr('Log food','Eintragen'),tone:'primary',submit:true,onClick:(close,sheet)=>{
       if(accountKey!==key()){close();return;}
-      if(chat && sheet.querySelector('button[type=submit]').disabled)return;
+      if((chat || scanning) && sheet.querySelector('button[type=submit]').matches('[disabled],[hidden]'))return;
       const groups=[...sheet.querySelectorAll('fieldset')];
       if(!groups.length){sheet.querySelector('.form-error').textContent='Add a food first.';return;}
       const rows=[], pinned=[];
@@ -1415,7 +1311,7 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
           sheet.querySelector('.form-error').textContent=tr('Enter calories.','Kalorien eingeben.');return;
         }
         rows.push(row);
-        if ((chat ? group : sheet).querySelector('[data-save-favorite]')?.checked) pinned.push(row);
+        if ((multiple ? group : sheet).querySelector('[data-save-favorite]')?.checked) pinned.push(row);
       }
       if (!write(accountKey,[...diary().filter(item=>item.id!==existing?.id),...rows])) {
         sheet.querySelector('.form-error').textContent='Could not save this meal on this device. Your entries are still here.';
@@ -1433,8 +1329,6 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
   return saved===true;
 }
 
-// Choice lists of foods read A to Z (accents and case ignored, numbers in order).
-const byLabel = (a,b) => a.label.localeCompare(b.label, undefined, {sensitivity:'base', numeric:true});
 const favorites = () => [...new Map(read(key()+':favorites',[]).map(row=>[favoriteKey(row),row])).values()];
 
 function favoriteCheckbox(row,pinned) {
@@ -1442,18 +1336,6 @@ function favoriteCheckbox(row,pinned) {
   return html`<label class="toggle compact food-favorite-toggle"><span>${icons.star} ${tr('Save as favorite','Als Favorit speichern')}</span><input type="checkbox" aria-label="${tr('Save as favorite','Als Favorit speichern')}" data-save-favorite${checked ? html` checked` : ''}></label>`;
 }
 
-function favoriteList(query = '', selectedFavorite) {
-  const foods = favorites();
-  const normalize = value => String(value).normalize('NFKD').replace(/\p{M}+/gu,'').trim().toLowerCase();
-  const needle=normalize(query);
-  const matches = foods.filter(row=>normalize(row.name).includes(needle)).map(row=>({row,label:row.name})).sort(byLabel);
-  if (!foods.length) return html`<div class="favorite-empty">${icons.star}<b>No favorite foods yet</b><p>Save a food as a favorite when you log it.</p><button type="button" class="btn btn-soft" data-create-favorite>${icons.plus} Create food</button></div>`;
-  if (!matches.length) return html`<p class="muted small favorite-no-results" role="status">No favorite foods match that search.</p>`;
-  return html`<div class="food-favorite-list">${matches.map(({row})=>html`<div class="food-favorite-row">
-    <button type="button" class="row row-btn" data-use-favorite="${favoriteKey(row)}" aria-pressed="${selectedFavorite===favoriteKey(row) ? 'true' : 'false'}"><span class="row-main"><b>${row.name}</b><small>${rowAmount(row)} · ${rowKcal(row)} kcal</small></span><span class="chev">${selectedFavorite===favoriteKey(row) ? icons.check : icons.chevron}</span></button>
-    <button type="button" class="icon-btn" data-remove-favorite="${favoriteKey(row)}" aria-label="Remove ${row.name} from favorites">${icons.x}</button>
-  </div>`)}</div>`;
-}
 const recipes = () => read(key()+':recipes',[]);
 async function saveRecipe(meal,date) {
   const accountKey=key(), ingredients=diary().filter(r=>r.meal===meal && r.date===date);

@@ -77,7 +77,8 @@ test('Gemini reconnects without a reload and keeps food edits local until confir
   await page.locator('.nav-btn[data-page=diet]').click();
   await add.click();
   await expect(page.locator('[data-gemini-state=disconnected]')).toBeVisible();
-  await expect(page.locator('[data-food-method=search]')).toBeEnabled();
+  await expect(page.locator('[data-food-method=search]')).toHaveCount(0);
+  await expect(page.locator('[data-food-method=manual]')).toBeEnabled();
   await page.screenshot({path:info.outputPath('gemini-disconnected.png'),scale:'css',animations:'disabled'});
   await page.locator('[data-food-method=chat]').click();
   await page.locator('#mealChatMessage').fill('oats');
@@ -93,8 +94,7 @@ test('Gemini reconnects without a reload and keeps food edits local until confir
   await expect(chat).toBeVisible();
   await page.screenshot({path:info.outputPath('gemini-connected.png'),scale:'css',animations:'disabled'});
   const history=page.locator('[data-chat-history]');
-  await expect(history).toBeChecked();
-  await expect(history).toBeVisible();
+  await expect(history).toHaveCount(0);
   await chat.click();
   await expect(page.locator('.meal-chat-sheet [data-chat-history]')).toHaveCount(0);
   await expectFullScreen(page.locator('.meal-chat-sheet'),page.viewportSize());
@@ -139,14 +139,27 @@ test('Gemini reconnects without a reload and keeps food edits local until confir
   expect(sent[2].context).toContain('Rolled oats');
   expect(sent[2].turns).toHaveLength(3);
   await page.locator('.meal-chat-sheet [data-sheet-close]').click();
+  await page.locator('.food-add-sheet [data-sheet-close]').click();
+  await page.locator('#page-diet [data-open-settings]').click();
+  await page.locator('[data-settings-section=privacy]').click();
+  await expect(history).toBeChecked();
+  await page.screenshot({path:info.outputPath('gemini-settings.png'),scale:'css',animations:'disabled'});
   await history.uncheck();
+  const back=page.locator('#page-settings [data-settings-back]');
+  await back.click();
+  await page.locator('[data-settings-section=privacy]').click();
+  await expect(history).not.toBeChecked();
+  await back.click();
+  await expect(page.locator('[data-settings-section=privacy]')).toBeVisible();
+  await back.click();
+  await add.click();
   await chat.click();
   await page.locator('#mealChatMessage').fill('Another portion');
   await page.locator('[data-chat-send]').click();
   await expect(estimate).toBeVisible();
   expect(sent[3].context).toBe('');
   await page.locator('.meal-chat-sheet [data-sheet-close]').click();
-  await expect(history).not.toBeChecked();
+  await expect(history).toHaveCount(0);
   await page.locator('[data-food-method=label]').click();
   const png=await page.evaluate(()=>{
     const c=document.createElement('canvas');
@@ -155,7 +168,8 @@ test('Gemini reconnects without a reload and keeps food edits local until confir
     return c.toDataURL().split(',')[1];
   });
   await page.locator('[data-package-file]').setInputFiles({name:'label.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
-  await expect(page.locator('[data-read-package]')).toBeVisible();
+  await expect(page.locator('[data-read-package]')).toHaveCount(0);
+  await expect(page.locator('[data-read-gemini]')).toBeVisible();
   await expect(page.locator('[data-rotate-package]')).toBeVisible();
   await page.locator('[data-crop-package]').click();
   const canvas=page.locator('canvas.package-crop-photo');
@@ -175,6 +189,12 @@ test('Gemini reconnects without a reload and keeps food edits local until confir
     return [image.naturalWidth,image.naturalHeight];
   },sent[4].image);
   expect(size).toEqual(await canvas.evaluate(c=>[c.width,c.height]));
+  await page.locator('.food-editor [data-sheet-close]').click();
+  await page.locator('[data-food-method=meal]').click();
+  await page.locator('[data-package-file]').setInputFiles({name:'meal.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+  await page.locator('[data-read-gemini]').click();
+  await expect(page.locator('.food-editor [name=food]')).toHaveValue('Rolled oats');
+  expect(sent[5]).toMatchObject({mode:'meal',context:''});
 });
 
 for(const [width,theme] of [[390,'Purple'],[430,'White']]){
@@ -214,6 +234,120 @@ for(const [width,theme] of [[390,'Purple'],[430,'White']]){
     await capture('short-screen');
   });
 }
+
+test('Gemini scans meals and barcodes only on request, with retry and review',async({page,baseURL},info)=>{
+  await page.setViewportSize({width:390,height:844});
+  const sent=[];
+  await page.route('**/cloud-config.js',route=>route.fulfill({contentType:'text/javascript',
+    body:'window.GYM_CLOUD_CONFIG={url:location.origin,anonKey:"mock",foodVision:true};'}));
+  await page.route('**/functions/v1/food-vision',route=>{
+    const req=route.request();
+    if(req.method()==='GET') return route.fulfill({json:{ready:true}});
+    const body=req.postDataJSON();
+    sent.push(body);
+    if(sent.length===1)return route.fulfill({status:503,json:{error:'unavailable'}});
+    return route.fulfill({json:{result:body.mode==='barcode'?{found:true,digits:'3017620422003'}:
+      {items:[{name:'Oats',grams:50,kcal_100g:340,protein_100g:12,carbs_100g:55,fat_100g:7},
+        {name:'Blueberries',grams:30,kcal_100g:55,protein_100g:.5,carbs_100g:12,fat_100g:0}]}}});
+  });
+  await page.route('https://world.openfoodfacts.org/api/v3/product/4006381333931.json*',route=>
+    route.fulfill({status:404,headers:{'access-control-allow-origin':'*'},json:{}}));
+  let lookups=0;
+  await page.route('https://world.openfoodfacts.org/api/v3/product/3017620422003.json*',route=>{
+    lookups++;
+    return route.fulfill({headers:{'access-control-allow-origin':'*'},json:{product:{
+      product_name:'Milk',quantity:'250 ml',nutrition_data_per:'100g',nutriments:{'energy-kcal_100g':46}}}});
+  });
+  await enter(page,baseURL,false,{theme:'Purple',preferences:{clearBackgrounds:false}});
+  const breakfast=page.locator('[data-meal=Breakfast]'),add=breakfast.locator('[data-diet-action=add]');
+  const snap=name=>page.screenshot({path:info.outputPath(name+'.png'),scale:'css',animations:'disabled'});
+  const png=await page.evaluate(()=>{
+    const c=document.createElement('canvas');
+    c.width=240;c.height=180;
+    c.getContext('2d').fillRect(30,40,120,40);
+    return c.toDataURL().split(',')[1];
+  });
+  const attach=()=>page.locator('[data-package-file]').setInputFiles({name:'meal.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+  const scan=page.locator('[data-read-gemini]'),editor=page.locator('.food-editor');
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await add.click();
+  await page.locator('[data-food-method=meal]').click();
+  await expect(page.locator('[data-package-camera]')).toBeVisible();
+  await snap('meal-scanner');
+  await attach();
+  await editor.locator('[data-scan-note]').fill('No sugar');
+  await expect(scan).toBeEnabled();
+  await expect(editor.locator('[type=submit]')).toBeHidden();
+  expect(sent).toHaveLength(0);
+  await scan.click();
+  await expect(editor.locator('[data-package-status]')).toContainText('Try again');
+  await expect(scan).toBeEnabled();
+  await expect(editor.locator('[data-package-preview]')).toBeVisible();
+  await scan.click();
+  await expect(editor.locator('fieldset')).toHaveCount(2);
+  expect(sent.map(x=>x.mode)).toEqual(['meal','meal']);
+  expect(sent[1].note).toBe('No sugar');
+  await expect(breakfast.locator('[data-edit-food]')).toHaveCount(0);
+  await editor.locator('[name=portions]').first().fill('75');
+  await editor.locator('[type=submit]').click();
+  await expect(breakfast.locator('[data-edit-food]')).toHaveCount(2);
+  await expect(breakfast).toContainText('75 g');
+  await add.click();
+  await expect(page.locator('[data-food-method=meal]')).toBeVisible();
+  await snap('picker-with-foods');
+  await page.locator('[data-food-method=meal]').click();
+  await attach();
+  await scan.click();
+  await expect(editor.locator('fieldset')).toHaveCount(2);
+  expect(sent[2].context).toContain('Blueberries');
+  await editor.locator('[data-sheet-close]').click();
+  await page.locator('[data-food-method=barcode]').click();
+  await attach();
+  await expect(scan).toBeVisible();
+  expect(sent).toHaveLength(3);
+  await scan.click();
+  await expect(editor.locator('[name=food]')).toHaveValue('Milk');
+  expect(lookups).toBe(1);
+  expect(sent[3]).toMatchObject({mode:'barcode',context:''});
+  await expect(editor.locator('[name=portions]')).toHaveValue('250');
+  await editor.locator('[data-food-query]').fill('4006381333931');
+  await expect(editor.locator('[type=submit]')).toBeHidden();
+  await editor.locator('[data-barcode]').click();
+  await expect(editor.locator('[data-barcode-label]')).toBeVisible();
+  await expect(editor.locator('[name=food]')).toHaveValue('');
+  await expect(editor.locator('[name=kcal]')).toHaveValue('');
+  await editor.locator('[name=food]').fill('Granola');
+  await editor.locator('[data-barcode-label]').click();
+  let code='3017620422003';
+  await page.route('**/functions/v1/food-vision',route=>{
+    if(route.request().method()==='GET')return route.fulfill({json:{ready:true}});
+    const body=route.request().postDataJSON();
+    sent.push(body);
+    return route.fulfill({json:{result:{name:'Cereal',basis:'100g',barcode:code,readable:true,kcal:340,protein:12}}});
+  });
+  await attach();
+  await scan.click();
+  await expect(editor.locator('[data-package-status]')).toContainText('different barcode');
+  await expect(editor.locator('[type=submit]')).toBeHidden();
+  code='4006381333931';
+  await scan.click();
+  await expect(editor.locator('[name=food]')).toHaveValue('Granola');
+  await expect(editor.locator('[name=kcal]')).toHaveValue('340');
+  expect(sent[5]).toMatchObject({mode:'label',context:''});
+  await expect(editor.locator('[data-save-favorite]')).toBeChecked();
+  await editor.locator('[type=submit]').click();
+  await expect(breakfast).toContainText('Granola');
+  await add.click();
+  await page.locator('[data-food-method=label]').click();
+  await attach();
+  await scan.click();
+  await expect(editor.locator('[name=food]')).toHaveValue('Cereal');
+  await attach();
+  await expect(editor.locator('[type=submit]')).toBeHidden();
+  await editor.locator('[data-enter-values]').click();
+  await expect(editor.locator('[name=food]')).toHaveValue('');
+  await expect(scan).toBeHidden();
+});
 
 async function expectFullScreen(dialog,{width,height},y=0) {
   await expect(dialog.locator('.sheet-handle')).toHaveCount(0);

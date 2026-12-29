@@ -60,11 +60,11 @@ const MESSAGES = {
 
 /**
  * Sends one photo for analysis, or (mode 'describe', file null) a typed
- * description of a meal. mode: 'meal' | 'label' | 'describe'. Returns the
+ * description of a meal. mode: 'meal' | 'barcode' | 'label' | 'describe'. Returns the
  * result object or throws an Error with a readable message.
  */
 async function requestFoodVision(body, signal) {
-  if (!foodVisionReady()) throw Error(navigator.onLine === false ? 'You’re offline. Use the on-device scan or enter the food yourself.' : MESSAGES.not_configured);
+  if (!foodVisionReady()) throw Error(navigator.onLine === false ? 'You’re offline. Enter the food manually or try again when connected.' : MESSAGES.not_configured);
   const { data } = await supabase.auth.getSession();
   if (!data.session) throw Error(MESSAGES.sign_in);
   let response;
