@@ -1,0 +1,127 @@
+/* Saved sessions stay distinct even on a day with more than one workout. */
+#page-today .hero-card.done .hero-title { font-size:clamp(20px,5.6vw,26px); line-height:1.13; }
+#page-today .hero-card.done > .more-trigger { grid-area:1/2/3/3; justify-self:end; margin-right:-6px; }
+#page-today .hero-card.done .hero-rank { grid-column:1/-1; }
+#page-today .hero-card.done .post-stats { grid-template-columns:repeat(auto-fit,minmax(28%,1fr)); gap:6px; }
+#page-today .hero-card.done .post-stats li { padding-inline:4px; }
+#page-today .hero-card.done .post-stats small { text-wrap:balance; }
+#page-today .hero-card.done .launch-actions .btn { padding-inline:6px; font-size:14px; }
+.recap-sessions { grid-column:1/-1; }
+.recap-sessions button {
+  display:flex; align-items:center; gap:9px; width:100%; min-height:46px; text-align:left;
+  color:var(--text); font-size:14px; background:transparent; padding:2px 0; border:0;
+}
+.recap-sessions b, .day-sheet .log-head > div { min-width:0; overflow-wrap:anywhere; }
+.recap-sessions .routine-cover { width:36px; height:36px; flex:none; }
+.recap-sessions .setup-art { width:100%; }
+.recap-sessions button > span:last-child {
+  display:flex; align-items:center; gap:4px; flex:none; margin-left:auto; font-size:13px; color:var(--accent-text);
+}
+.day-sheet .log-head { align-items:center; gap:8px; }
+.day-sheet .log-head h3 { margin:0; }
+.day-sheet .log-head [data-recap] { min-height:44px; flex:none; }
+
+/* Shared sheet chrome supplies the Glass layer, moving stars and close motion. */
+.sheet:is(.workout-recap,.recap-share) { max-width:470px; max-height:min(93dvh,100%); }
+.sheet:is(.workout-recap,.recap-share) .sheet-head { padding-block:2px 4px; }
+.sheet:is(.workout-recap,.recap-share) .sheet-actions {
+  display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:8px; padding-top:10px;
+}
+.sheet:is(.workout-recap,.recap-share) .sheet-actions .btn {
+  min-height:46px; min-width:0; padding:8px 4px; font-size:14px;
+}
+.sheet:is(.workout-recap,.recap-share) .sheet-actions .btn:is(:only-child,:has(+ [hidden])) { grid-column:1/-1; }
+.workout-recap .sheet-head h2, .workout-recap .recap-records h3 {
+  display:flex; align-items:center; gap:6px; color:var(--accent-text);
+}
+.workout-recap .sheet-head h2 { font-size:14px; }
+.workout-recap .sheet-head h2 .icon, .workout-recap .sheet-body .icon { width:17px; height:17px; flex:none; }
+.workout-recap .sheet-body { font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.workout-recap .sheet-body h3 { margin:0; font-size:16px; }
+.recap-intro { display:flex; align-items:center; gap:6px; justify-content:space-between; }
+.workout-recap .recap-intro h3 { font:800 clamp(22px,6.6vw,30px)/1.07 var(--display); letter-spacing:-.035em; text-wrap:balance; }
+.recap-intro .setup-art { width:clamp(58px,18vw,82px); flex:none; }
+.recap-intro p, .workout-recap small, .recap-note { color:var(--muted); font-size:12px; line-height:1.35; }
+.recap-intro p { margin:5px 0 0; text-wrap:balance; }
+.recap-totals { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 2px; }
+.recap-totals > div { flex:1 0 auto; display:flex; flex-direction:column-reverse; gap:1px; }
+.recap-totals dt { color:var(--muted); font-weight:550; font-size:12px; }
+.recap-totals dd { font:780 clamp(18px,5.4vw,24px)/1.1 var(--display); margin:0; letter-spacing:-.02em; }
+.workout-recap details { margin:0; }
+.workout-recap summary {
+  display:flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; font-weight:650;
+  min-height:44px; color:var(--accent-text); list-style:none;
+}
+.workout-recap summary::-webkit-details-marker { display:none; }
+.workout-recap summary > .icon:last-child { margin-left:auto; transform:rotate(90deg); }
+.workout-recap details[open] summary > .icon:last-child { transform:rotate(-90deg); }
+.recap-compare table { width:100%; table-layout:fixed; font-size:12px; border-collapse:collapse; }
+.recap-compare :is(td,th) { text-align:right; padding:5px 0; }
+.recap-compare th:first-child { text-align:left; width:26%; }
+.recap-compare thead { color:var(--muted); }
+.recap-compare td:last-child { font-weight:750; }
+.recap-rank {
+  display:grid; grid-template-columns:clamp(50px,16vw,72px) minmax(0,1fr); gap:12px;
+  align-items:center; padding:10px; margin-top:12px;
+  border-radius:var(--r-md); border:1px solid var(--line);
+  background:linear-gradient(112deg,color-mix(in srgb,var(--rank-color) 17%,transparent),color-mix(in srgb,var(--text) 3%,transparent));
+}
+:root[data-no-backgrounds] .recap-rank { background:transparent; }
+:root[data-no-backgrounds]:not([data-keep-outlines]) .recap-rank { padding-inline:0; border:0; }
+.recap-rank .rank-emblem.large { width:100%; height:auto; aspect-ratio:64/72; margin:0; }
+.recap-emblem { position:relative; display:grid; }
+.recap-sparks { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+.recap-sparks .icon { grid-area:1/1; opacity:0; color:color-mix(in srgb,var(--rank-color) 66%,var(--text)); }
+.recap-rank .eyebrow { font-size:10px; color:var(--muted); margin:0; }
+.recap-rank-line { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 6px; font-size:12px; font-weight:600; }
+.recap-rank-line b { font-size:clamp(18px,5.25vw,23px); font-weight:800; letter-spacing:-.025em; }
+.recap-rank-line strong { margin-left:auto; font-size:14px; color:var(--accent-text); }
+.recap-rank .rank-progress { margin:5px 0 3px; }
+:root[data-theme=light] .recap-rank .rank-progress > span {
+  background:linear-gradient(90deg,color-mix(in srgb,var(--rank-color) 76%,var(--text)),color-mix(in srgb,var(--rank-color) 44%,var(--text)));
+}
+.recap-rank small { display:block; }
+.recap-records, .recap-muscles, .workout-recap [data-recap-routine] { margin-top:16px; }
+.recap-lifts:not([open]) + .recap-records, .recap-compare:not([open]) + .recap-rank { margin-top:4px; }
+.workout-recap ul { padding:0; margin:4px 0 0; list-style:none; }
+.recap-records h3 span, .recap-lifts summary span { color:var(--muted); font-size:13px; font-weight:600; }
+.recap-result { display:grid; grid-template-columns:38px minmax(0,1fr) auto; align-items:center; gap:8px; min-height:50px; padding-block:4px; }
+.recap-result .setup-art { width:100%; }
+.recap-result .rank-emblem { width:32px; height:36px; }
+.recap-result > div:last-child { text-align:right; }
+.recap-result :is(b,strong,small) { display:block; }
+.recap-result b { font-size:14px; line-height:1.2; }
+.recap-result strong { font-size:15px; }
+.recap-muscles {
+  display:grid; align-items:center; grid-template-columns:minmax(0,1fr) auto;
+  column-gap:12px; padding-bottom:6px;
+}
+.recap-muscles h3 { align-self:end; }
+.recap-muscles .focus-map { grid-column:2; grid-row:1/3; width:clamp(100px,29vw,128px); }
+.recap-muscles .focus-main { --target:color-mix(in srgb,var(--accent-text) 65%,var(--accent)); }
+.recap-muscles ul { align-self:start; }
+.recap-muscles li { display:flex; justify-content:space-between; align-items:baseline; color:var(--muted); font-size:12px; gap:4px; padding:3px 0; }
+.recap-muscles li b { color:var(--text); font-size:13px; }
+.recap-styles { display:flex; gap:4px; margin:0 auto 10px; }
+.recap-styles button {
+  display:flex; align-items:center; justify-content:center; gap:4px; background:transparent; color:var(--muted);
+  font-size:13px; min-height:44px; flex:1; font-weight:650; border:0; border-radius:var(--r-md); padding:4px;
+}
+.recap-styles button .icon { width:16px; height:16px; }
+.recap-styles button[aria-pressed=true] { color:var(--selected-ink,var(--accent-ink)); background:var(--selected-bg,var(--accent)); }
+.recap-preview {
+  width:min(100%, max(142px, calc((93dvh - 218px) * .5625))); aspect-ratio:9/16;
+  display:grid; place-items:center; margin:0 auto; border-radius:var(--r-md); overflow:hidden;
+  outline:1px solid var(--line); outline-offset:-1px; color:var(--muted); font-size:13px;
+}
+.recap-preview canvas { display:block; width:100%; height:auto; min-width:0; }
+.recap-preview[aria-busy=true] canvas { opacity:.5; }
+.recap-preview:empty { display:none; }
+@media (max-width:355px) {
+  .recap-rank { gap:8px; padding-inline:6px; }
+  .recap-rank-line strong { font-size:12px; }
+  .recap-totals { gap:6px; }
+  .recap-result { grid-template-columns:32px minmax(0,1fr) auto; gap:6px; }
+  .recap-result b { font-size:13px; }
+  .recap-styles button { font-size:12px; }
+}

@@ -13,7 +13,9 @@ import { openDay, rankOn } from './calendar.js';
 import { rankBadge } from './strength.js';
 import { icons, navIcons } from './icons.js';
 import { gymDatesTeaser } from './gym-dates.js';
-import { sessionKey, workingSetProgress, bestCompletedWeight } from '../domain/logs.js';
+import { sessionKey, workingSetProgress } from '../domain/logs.js';
+import { rankDelta, recordCount } from '../domain/workout-recap.js';
+import { openWorkoutRecap } from './workout-recap.js';
 import { account, refreshCalendarData } from '../cloud/sync.js';
 import { listen, emit, read, write } from '../core/store.js';
 import { isPreviewSite } from '../version.js';
@@ -99,33 +101,14 @@ function lastTopSet(name) {
   return '';
 }
 
-/** Exercises whose heaviest completed weight today beats every earlier workout. */
-function personalBests(today, sessions) {
-  const before = Object.fromEntries(Object.entries(state.logs).filter(([date]) => date < today));
-  const found = new Map();
-  for (const session of sessions) {
-    for (const entry of session.exercises || []) {
-      if (isSecondsTarget(entry.target)) continue;
-      const now = bestCompletedWeight({ [today]: [session] }, entry), was = bestCompletedWeight(before, entry);
-      const name = exerciseDisplayName(entry.name);
-      if (was > 0 && now > was && now > (found.get(name) || 0)) found.set(name, now);
-    }
-  }
-  return [...found];
-}
-
 /** Rank movement from the last trained day before today, or null. */
-function rankChange(today) {
-  const now = rankOn(today);
+function rankChange(today, now) {
   if (!now) return null;
   const earlier = Object.keys(state.logs).filter(date => date < today).sort().reverse();
   for (const date of earlier) {
     const was = rankOn(date);
     if (!was) continue;
-    if (was.score === now.score) return null;
-    const totalLP = score => Math.min(700, score) * 4 + Math.max(0, score - 700);
-    const lp = totalLP(now.score) - totalLP(was.score);
-    return { now, was, lp, moved: was.name !== now.name };
+    return rankDelta(was, now);
   }
   return null;
 }
@@ -136,25 +119,27 @@ function doneHero(today, logs, session, name) {
   const sets = progress.reduce((n, e) => n + e.done, 0);
   const partial = progress.reduce((n, e) => n + e.partial, 0);
   const seconds = logs.reduce((n, workout) => n + (workout.duration || 0), 0);
-  const bests = personalBests(today, logs);
-  const rank = rankOn(today), change = rankChange(today);
-  const changeText = change && (change.moved ? 'from ' + change.was.name : 'rank points');
+  const records = recordCount(state, today, logs);
+  const rank = rankOn(today), change = rankChange(today, rank);
+  const more = logs.length > 1;
   return html`<section class="card hero-card done" data-key="hero">
-    <p class="eyebrow">${icons.check} ${logs.length > 1 ? logs.length + ' workouts saved' : 'Workout saved'}</p>
-    <h2 class="hero-title">${logs.length > 1 ? fmtLong(today) : session.day}</h2>
-    ${rank ? html`<p class="hero-rank" data-rank-color="${rank.color}">${rankBadge(rank, 'cal')}<span>${rank.name}</span></p>` : ''}
+    <p class="eyebrow">${icons.check} ${more ? logs.length + ' workouts saved' : 'Workout saved'}</p>
+    <h2 class="hero-title">${more ? fmtLong(today) : session.day}</h2>
+    ${rank ? html`<p class="hero-rank" data-rank-color="${rank.color}">${rankBadge(rank, 'cal')}<span>${rank.name}${change ? ' · ' + (change > 0 ? '+' : '') + change + ' LP' : ''}</span></p>` : ''}
+    <button type="button" class="more-trigger" data-saved-options="${today}" data-key="hero-action"
+      aria-label="${tr('More workout options','Weitere Trainingsoptionen')}" aria-haspopup="dialog">${icons.more}</button>
     <ul class="post-stats" aria-label="Workout summary">
       ${seconds ? html`<li><b>${fmtClock(seconds)}</b> <small>in the gym</small></li>` : ''}
       <li><b>${sets}</b> <small>${sets === 1 ? 'completed set' : 'completed sets'}${partial ? ' · ' + partial + ' one-sided' : ''}</small></li>
-      <li class="${bests.length ? 'post-pr' : ''}"><b>${bests.length}</b> <small>${bests.length === 1 ? 'new best' : 'new bests'}</small></li>
-      ${change ? html`<li class="${change.lp > 0 ? 'post-up' : ''}"><b>${change.moved ? (change.lp > 0 ? 'Rank up' : 'Rank down') : (change.lp > 0 ? '+' : '') + change.lp + ' LP'}</b> <small>${changeText}</small></li>` : ''}
+      ${records ? html`<li><b>${records}</b> <small>${records === 1 ? 'new record' : 'new records'}</small></li>` : ''}
     </ul>
-    <div class="btn-row">
-      ${logs.length > 1 ? html`<button type="button" class="btn btn-soft" data-view-day>View workouts</button>` :
-        html`<button type="button" class="btn btn-soft" data-start="${session.day}" data-session-key="${sessionKey(today, session)}" data-key="hero-action">View or edit</button>`}
-    </div>
+    ${more ? html`<div class="recap-sessions">${logs.map(log => html`
+      <button type="button" data-recap="${sessionKey(today, log)}" aria-label="Recap for ${log.day}">
+        ${routineCover(log.day, log.exercises[0], state.settings)} <b>${log.day}</b><span>Recap ${icons.chevron}</span>
+      </button>`)}</div>` : ''}
     <div class="launch-actions">
-      <button type="button" class="btn btn-primary" data-log-any>Start another</button>
+      ${more ? '' : html`<button type="button" class="btn btn-primary" data-recap="${sessionKey(today,session)}">${icons.sparkle} Recap</button>`}
+      <button type="button" class="btn ${more ? 'btn-primary' : 'btn-soft'}" data-log-any>Start another</button>
       ${name && !loggedOn(today,name) && usable(name) ? html`<button type="button" class="btn btn-soft" data-start-now="${name}">Start ${name}</button>` : ''}
     </div></section>`;
 }
@@ -308,19 +293,33 @@ function eveningCheck() {
 /** Calories and water so far today; each opens its Meals section. */
 function fuel() {
   const f = todayFuel();
-  const meter = (section, label, value, goal, unit) => {
-    const pct = goal ? Math.min(100, Math.round(value / goal * 100)) : 0;
-    const estimate = section === 'Overview' && f.kcalEstimate;
-    const display = estimate || value.toLocaleString();
-    const status = section === 'Overview' && !estimate ? calorieStatus(value, goal, ymd()) : '';
+  const number = value => value.toLocaleString(tr('en-GB','de-AT'));
+  const meter = (section, label, value, goal, unit, icon) => {
+    const food = section === 'Overview';
+    const estimate = food && f.kcalEstimate;
+    const display = estimate || number(value);
+    const status = food && !estimate ? calorieStatus(value, goal, ymd()) : '';
+    const percent = goal > 0 ? Math.min(100, value / goal * 100) : 0;
+    const goalText = goal > 0 ? tr('Goal ','Ziel ') + number(goal) : tr('No goal','Kein Ziel');
+    const description = [label, display + ' ' + unit, goalText, CALORIE_STATUS_TEXT[status]].filter(Boolean).join(', ');
     return html`<div class="fuel-item" data-calorie-status="${status}">
-      <button type="button" class="fuel-open" id="todayFuel${section}" data-fuel="${section}" aria-label="${label}: ${display} ${goal ? 'of ' + goal.toLocaleString() + ' ' : ''}${unit}.${status ? ' ' + CALORIE_STATUS_TEXT[status] + '.' : ''} Open ${section}">
-      <span class="fuel-label">${label}</span><b>${display}</b><small>${goal ? html`of ${goal.toLocaleString()} ` : ''}${unit}</small>
-      <progress max="100" value="${pct}" aria-hidden="true"></progress></button>
-      </div>`;
+      <button type="button" class="fuel-open" id="todayFuel${section}" data-fuel="${section}" aria-label="${description}">
+        <span class="fuel-ring" aria-hidden="true">
+          ${goal > 0 ? html`<svg viewBox="0 0 44 44" class="fuel-dial">
+            <circle class="fuel-track" cx="22" cy="22" r="19"/>
+            ${percent > 0 ? html`<circle class="fuel-arc" cx="22" cy="22" r="19" pathLength="100"
+              stroke-dasharray="${percent} 101" transform="rotate(-90 22 22)"/>` : ''}
+          </svg>` : ''}
+          ${icon}
+        </span>
+        <span class="fuel-value"><span><b>${display}</b> ${unit}</span><small>${goalText}</small></span>
+      </button>
+    </div>`;
   };
-  return html`<section class="fuel-card" data-key="fuel" aria-label="Food and water today">
-    ${meter('Overview', 'Eaten', f.kcal, f.kcalGoal, 'kcal')}${meter('Water', 'Water', f.water, f.waterGoal, 'ml')}</section>`;
+  return html`<section class="fuel-card" data-key="fuel" aria-label="${tr('Food and water today','Essen und Wasser heute')}">
+    ${meter('Overview',tr('Calories eaten','Kalorien gegessen'),f.kcal,f.kcalGoal,'kcal',icons.flame)}
+    ${meter('Water',tr('Water','Wasser'),f.water,f.waterGoal,'ml',icons.water)}
+  </section>`;
 }
 
 /** The most recent day before `today` on which this workout was logged. */
@@ -436,7 +435,24 @@ export function initToday() {
     if (action === 'empty') launch('empty');
     if (action === 'edit') emit('gym:edit-running-plan', name);
   });
-  on(page, 'click', '[data-view-day]', () => openDay(ymd()));
+  on(page, 'click', '[data-saved-options]', async (_, button) => {
+    const date = button.dataset.savedOptions, owner = account.user?.id;
+    const logs = state.logs[date];
+    if (!logs?.length || isOpen()) return;
+    // The day sheet already gives each session its own edit and recap actions.
+    if (logs.length > 1) return openDay(date);
+    const log = logs[0], key = sessionKey(date,log);
+    const action = await actionSheet(button,log.day,[
+      { key:'view', label:tr('View workout','Training ansehen'), icon:icons.list },
+      { key:'edit', label:tr('Edit workout','Training bearbeiten'), icon:icons.edit },
+    ]);
+    if (!action || owner !== account.user?.id || isOpen() || getActive()) return;
+    const saved = state.logs[date]?.find(item => sessionKey(date,item) === key);
+    if (!saved) return;
+    if (action === 'view') openDay(date);
+    if (action === 'edit') openSession(saved.day,date,{key});
+  });
+  on(page, 'click', '[data-recap]', (_, b) => openWorkoutRecap(ymd(), b.dataset.recap));
   on(page, 'click', '[data-empty]', () => launch('empty'));
   on(page, 'click', '[data-repeat]', () => launch('repeat'));
   on(page, 'click', '[data-log-any]', (_, b) => chooseWorkout(b));
