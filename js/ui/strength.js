@@ -98,11 +98,13 @@ function rankHero(stats) {
     ${rankBadge(rank, 'large')}<div class="strength-hero-main">
       <div class="rank-hero-heading">
         <h2>${rank?.name || 'Unranked'}</h2>
-        ${rank ? html`<span class="rank-hero-lp"><strong>${rank.lp}</strong> <small>LP</small></span>` : ''}
+        <span class="rank-hero-end">
+          <button type="button" class="rank-help" data-rank-info aria-label="Rank ladder" aria-haspopup="dialog"><span aria-hidden="true">?</span></button>
+          ${rank ? html`<span class="rank-hero-lp"><strong>${rank.lp}</strong> <small>LP</small></span>` : ''}
+        </span>
       </div>
       ${rank ? rankMeter(rank) : html`<p>Complete a working set to get a strength rank.</p>`}
     </div>
-    <button type="button" class="rank-help" data-rank-info aria-label="Rank ladder" aria-haspopup="dialog">${icons.list}</button>
     </section>`;
 }
 function bodyFigure(side, stats, scope = 'original-body') {

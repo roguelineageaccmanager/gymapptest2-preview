@@ -92,10 +92,12 @@ html:root body #page-stats .rank-overview .strength-hero {
   padding:9px 13px 9px 10px;
 }
 #page-stats .rank-overview .rank-emblem.large { width:clamp(42px,12.5vw,50px); aspect-ratio:1; }
-#page-stats .strength-hero .rank-help { padding:0; place-items:center; color:var(--muted); top:50%; transform:translateY(-50%); }
-.rank-help .icon { width:19px; height:19px; }
-#page-stats .strength-hero-main { padding-inline-end:31px; }
-#page-stats .rank-hero-heading { align-items:baseline; gap:3px 8px; margin:0 0 7px; }
+.rank-hero-end { display:inline-flex; align-items:center; position:relative; margin-inline-start:auto; min-height:18px; padding-inline-start:18px; }
+#page-stats .strength-hero .rank-help {
+  inset-inline:-16px auto; top:50%; transform:translateY(-50%); padding:0;
+  place-items:center; color:var(--muted); font:700 11px/1 var(--font);
+}
+#page-stats .rank-hero-heading { align-items:center; gap:3px 8px; margin:0 0 7px; }
 #page-stats .rank-hero-heading h2 { font-size:clamp(18px,5vw,20px); line-height:1.2; }
 #page-stats .rank-hero-lp { margin-inline-start:0; font-size:14px; }
 #page-stats .rank-hero-lp small { font-size:11px; }

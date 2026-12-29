@@ -44,7 +44,11 @@ function wire() {
 }
 
 function tabContent(tab) {
-  const icon = ({Defaults:icons.sliders,Weights:icons.plate,Overview:icons.label,Equipment:icons.dumbbell,Variants:icons.copy,Exercises:icons.dumbbell,Basics:icons.label,Workout:icons.dumbbell,Meals:navIcons.diet,Stats:navIcons.stats})[tab.label] || icons.label;
+  const icon = ({
+    Defaults:icons.sliders,Weights:icons.plate,Overview:icons.label,Equipment:icons.dumbbell,Variants:icons.copy,
+    Exercises:icons.dumbbell,Basics:icons.label,Workout:icons.dumbbell,Meals:navIcons.diet,Stats:navIcons.stats,
+    Demo:icons.users,Screens:icons.layers,Scenarios:icons.play,Alerts:icons.announcement,Setup:icons.sliders,
+  })[tab.label] || icons.label;
   const hint = tab.hint ? html`<span class="seg-hint">${icons.chevron}<span class="sr-only">${tab.hint}</span></span>` : '';
   return html`${icon}<span>${tab.label}</span>${tab.badge || hint}`;
 }

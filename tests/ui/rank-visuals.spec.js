@@ -30,6 +30,16 @@ for(const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]){
     await expect(hero).toHaveClass(/rank-in-view/);
     await expect(hero.getByRole('progressbar')).toBeVisible();
     await expect(hero.locator('.rank-hero-lp')).toContainText('LP');
+    const help=hero.getByRole('button',{name:'Rank ladder'});
+    await expect(help).toHaveText('?');
+    expect(await help.evaluate(el=>{
+      const target=el.getBoundingClientRect();
+      const mark=el.querySelector('span').getBoundingClientRect();
+      const points=el.closest('.rank-hero-heading').querySelector('strong').getBoundingClientRect();
+      const gap=points.left-mark.right;
+      return target.width>=44 && target.height>=44 && gap>=2 && gap<=12
+        && Math.abs(mark.top+mark.height/2-points.top-points.height/2)<3;
+    })).toBe(true);
     await expect(hero).not.toContainText('LP to');
     expect(await hero.evaluate(el=>el.offsetHeight)).toBeLessThan(84);
     await expect(body).toHaveCSS('outline-style','none');

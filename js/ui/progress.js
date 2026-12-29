@@ -11,7 +11,7 @@ import { openMemberProfile, openDemoProfile } from './profile.js';
 import { validProgressImage, prepareProgressImage } from '../domain/progress.js';
 import * as cloud from '../cloud/progress.js';
 import { demoProgress, demoProgressFriends } from '../cloud/demo-progress.js';
-import { openSheet, confirmDialog, markBusy } from './sheet.js';
+import { actionSheet, openSheet, confirmDialog, markBusy } from './sheet.js';
 import { pickEmoji } from './emoji-picker.js';
 import { openProgressComments } from './progress-comments.js';
 import { icons } from './icons.js';
@@ -125,13 +125,13 @@ export function progressPanel() {
   return html`<section class="card progress-intro">
     <header class="progress-heading">
       <h2>Progress pictures</h2>
-      <button type="button" class="btn btn-primary btn-sm" data-add-progress aria-label="Add picture">${icons.plus} Add</button>
       <small class="muted">${previewDemoProfile ? icons.padlock : icons.users}${previewDemoProfile ? 'Demo pictures stay on this device' : 'Visible to accepted friends'}</small>
+      <button type="button" class="more-trigger" data-progress-options aria-label="Progress picture options" aria-haspopup="dialog">${icons.more}</button>
     </header>
     <div class="progress-filters" role="group" aria-label="Progress feed">
-      <button type="button" class="chip${mineOnly ? '' : ' on'}" aria-label="All pictures" aria-pressed="${!mineOnly}" data-progress-filter="all">All</button>
-      <button type="button" class="chip${mineOnly ? ' on' : ''}" aria-pressed="${mineOnly}" data-progress-filter="mine">My pictures</button>
-      <button type="button" class="link-btn" data-refresh-progress>Refresh</button>
+      <button type="button" class="chip${mineOnly ? '' : ' on'}" aria-label="All pictures" aria-pressed="${String(!mineOnly)}" data-progress-filter="all">All</button>
+      <button type="button" class="chip${mineOnly ? ' on' : ''}" aria-pressed="${String(mineOnly)}" data-progress-filter="mine">My pictures</button>
+      <button type="button" class="btn btn-primary btn-sm" data-add-progress aria-label="Add picture">${icons.plus} Add</button>
     </div></section>
     ${error ? html`<p class="notice error">${error} <button type="button" class="link-btn inline" data-refresh-progress>Try again</button></p>` : ''}
     <div class="progress-feed">${visible.map(row => html`<article class="progress-post" data-key="photo-${row.id}">
@@ -244,6 +244,13 @@ export function initProgress(root) {
 
   on(root, 'click', '[data-add-progress]', addPicture);
   on(root, 'click', '[data-progress-filter]', (_, button) => { mineOnly = button.dataset.progressFilter === 'mine'; repaint(); });
+  on(root, 'click', '[data-progress-options]', async (_, button) => {
+    const viewer = viewerId();
+    const choice = await actionSheet(button, 'Progress picture options', [
+      { key: 'refresh', label: 'Refresh', icon: icons.update },
+    ]);
+    if (choice === 'refresh' && viewerId() === viewer) await loadProgress();
+  });
   on(root, 'click', '[data-collab-accept]', (_, button) => changeCollaboration(button.dataset.collabAccept, viewer => api.respondToProgressCollaboration(button.dataset.collabAccept, true, viewer)));
   on(root, 'click', '[data-collab-remove]', (_, button) => changeCollaboration(button.dataset.collabRemove, viewer => api.respondToProgressCollaboration(button.dataset.collabRemove, false, viewer)));
   on(root, 'click', '[data-refresh-progress]', () => loadProgress());

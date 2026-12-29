@@ -3,7 +3,7 @@
 // (signed-out) data only, so a real account is never touched.
 import { state, savePlan, saveLogs, saveBypass, saveSettings, setWeight } from './js/state.js';
 import { $, html, render, toast } from './js/core/dom.js';
-import { read, write, emit, previewStorage, previewSession, previewDemoAccounts, previewDemoProfile, savePreviewDemoAccount } from './js/core/store.js';
+import { read, write, emit, listen, previewStorage, previewSession, previewDemoAccounts, previewDemoProfile, savePreviewDemoAccount } from './js/core/store.js';
 import { ymd, addDays, mondayIndex } from './js/core/dates.js';
 import { openSheet, confirmDialog } from './js/ui/sheet.js';
 import { openSession, openExerciseTest } from './js/ui/session.js';
@@ -426,7 +426,7 @@ const ACTIONS = {
 };
 
 const BUTTONS = [
-  ['Playground', [['demoAccounts','Demo account'],['socialTesting','Friends and Socials'],['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
+  ['Demo', [['demoAccounts','Demo account'],['socialTesting','Friends and Socials'],['twoPhones','Two phones'],['training','Training settings'],['barcodeScan','Product-code scanner'],['nutritionScan','Nutrition-label scanner']]],
   ['Screens', [['updateTour','Update tour'],['updatePost','Update announcement'],['progress','Progress pictures'],['calendar','My calendar'],['profileCalendar','Profile calendar sample'],['exerciseLibrary','Exercise library'],['meal','Add meal'],['rankCalculator','Rank calculator'],['blackStars','Pure black stars'],['reload','Check preview update']]],
   ['Scenarios', [['exerciseTest','Exercise test'],['layoutWorkout','Workout layout'],['workout','Today’s workout'],['warmups','Warm-up test'],['savedToday','Finish workout'],['crowd','12 friends training'],['evening','Evening check-in'],['planNone','Empty week']]],
   ['Alerts', [['toast','New PR'],['rankUp','Rank up'],['restOver','Rest over'],['friendRequest','Friend request'],['friendAccepted','Friend accepted'],['friendDot','Unread Friends badge'],['gymDate','Gym date invite'],['gymReminder','Gym date reminder'],['undo','Toast with Undo'],['error','Error toast'],['longToast','Long toast'],['burst','Toast burst']]],
@@ -526,9 +526,7 @@ function mountPreviewEntry() {
   $('previewEntryThemes').hidden = false;
 }
 
-document.addEventListener('click', event => {
-  if (event.target.closest('.dev-fab')) openPanel();
-});
+listen('gym:preview-tools', openPanel);
 mountPreviewEntry();
 // Earlier profiles retain their original plans even if they predate the seed flag.
 if (previewDemoProfile?.combined) seedDemoAccount();

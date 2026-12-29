@@ -12,7 +12,7 @@ import { editProfileAppearance } from './profile-editors.js';
 import { bannerMarkup, paintProfileBanners, profileAvatar } from './profile-banner.js';
 import { openMemberProfile, openDemoProfile } from './profile.js';
 import { demoViewer } from '../cloud/demo-social.js';
-import { listen, readText, write, KEYS, previewStorage, previewDemoProfile } from '../core/store.js';
+import { emit, listen, readText, write, KEYS, previewStorage, previewDemoProfile } from '../core/store.js';
 import { animateViewArrival, pushLayer, go, currentPage, switchSectionTab } from '../core/router.js';
 import { state, saveSettings, loadState, planTombstones, setPlanTombstones, localPlan, approvePlanLoss, preservePlanCopy } from '../state.js';
 import { makeBackup, parseBackup, BACKUP_KEYS } from '../domain/backup.js';
@@ -27,7 +27,7 @@ import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, activePalette, paletteAppeara
 import { MIN_NAV_OPACITY, navOpacity } from '../domain/settings.js';
 import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
-import { APP_VERSION } from '../version.js';
+import { APP_VERSION, isPreviewSite } from '../version.js';
 import { PRESETS, sanitizeTheme, themeColors, inkFor, contrast, selectionInk } from '../domain/theme.js';
 import { applyTheme, buttonGlow, changeAppearance, currentTheme, fullVisualEffects, paintPaletteSwatches, setVisualEffects } from './theme.js';
 import { storeUpdateLink, previewBuilds, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
@@ -79,6 +79,7 @@ const settingsLinks = [
   ['Weigh-in reminder','[data-training-pref="weighInReminder"]',icons.scale,'Wiegeerinnerung','weigh in weighin wiegen training'],
   ['Exercise leaderboards','#exerciseBoardName',icons.trophy,'Übungsranglisten','rankings'],
   ['Exercise Guide','[data-guide-library]',icons.list,'Übungsanleitung','training'],
+  ['Preview tools','[data-preview-tools]',icons.sliders,'Vorschau-Tools','test scenarios screens demo'],
 ];
 let closeSectionLayer = null;
 let closeSettingsLayer = null;
@@ -131,14 +132,14 @@ function leaveSettings() {
   if (wasHere) document.querySelector('.page.active [data-open-settings]')?.focus({ preventScroll: true });
 }
 
-async function tourFromSettings(tour) {
+async function launchFromSettings(open) {
   await closeSectionLayer?.();
   closeSectionLayer = null;
   await closeSettingsLayer?.();
   closeSettingsLayer = null;
   settingsSection = '';
   leaveSettings();
-  return tour();
+  return open();
 }
 
 function closeAccountSettings(fromBack=false) {
@@ -623,6 +624,7 @@ function settingsMatches(value) {
   const matches = settingsLinks.flatMap(([label,selector,icon,de,keywords],index) => {
     if (!account.user && ['[data-settings-section="privacy"]','[data-account-settings]','#exerciseBoardName'].includes(selector)) return [];
     if (selector === '[data-view-my-profile]' && !account.user && !demoViewer()) return [];
+    if (selector === '[data-preview-tools]' && !isPreviewSite()) return [];
     if (![label,de,keywords].join(' ').toLowerCase().includes(query)) return [];
     return [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${icon}<span>${tr(label,de)}</span>${icons.chevron}</button>`];
   });
@@ -667,6 +669,9 @@ export function renderSettings() {
     <section class="settings-destinations settings-menu" aria-label="Settings sections" data-key="settings-menu">
       ${SETTINGS_SECTIONS.filter(([id]) => id !== 'privacy' || account.user).map(([id,title,help,icon]) => html`
         <button type="button" class="row row-btn" data-settings-section="${id}" data-key="settings-${id}"><span>${icon}<span class="settings-menu-text"><b>${tr(title,sectionDE[id][0])}</b><small>${sectionHint(id,tr(help,sectionDE[id][1]))}</small></span></span>${icons.chevron}</button>`)}
+      ${isPreviewSite() ? html`<button type="button" class="row row-btn" data-preview-tools data-key="preview-tools" aria-haspopup="dialog">
+        <span>${icons.sliders}<span class="settings-menu-text"><b>${tr('Preview tools','Vorschau-Tools')}</b><small>${tr('Test screens and scenarios','Ansichten und Szenarien testen')}</small></span></span>${icons.chevron}
+      </button>` : ''}
     </section>`);
   // Color dots as they are shown in this theme (set through the CSS object model; inline styles are blocked).
   const shown = currentTheme().shown;
@@ -869,7 +874,7 @@ export function initSettings() {
   on(page,'click','[data-settings-jump]',async (_,button)=>{
     const [,selector]=settingsLinks[Number(button.dataset.settingsJump)];
     const owner=account.user?.id;
-    if(selector.startsWith('[data-pref=') || selector==='[data-account-settings]' || selector==='[data-view-my-profile]') {
+    if(selector.startsWith('[data-pref=') || selector==='[data-account-settings]' || selector==='[data-view-my-profile]' || selector==='[data-preview-tools]') {
       page.querySelector(selector)?.click();
       return;
     }
@@ -939,10 +944,11 @@ export function initSettings() {
     saveSettings();
     applyTheme();
   });
-  on(page, 'click', '[data-patch-notes]', () => showPatchNotes(() => tourFromSettings(openWhatsNew)));
-  on(page, 'click', '[data-plan-update-tour]', () => tourFromSettings(openWhatsNew));
+  on(page, 'click', '[data-preview-tools]', () => launchFromSettings(() => emit('gym:preview-tools')));
+  on(page, 'click', '[data-patch-notes]', () => showPatchNotes(() => launchFromSettings(openWhatsNew)));
+  on(page, 'click', '[data-plan-update-tour]', () => launchFromSettings(openWhatsNew));
   on(page, 'click', '[data-guide-library]', (_, button) => void showExerciseGuide(button));
-  on(page, 'click', '[data-show-tutorial]', () => tourFromSettings(openTutorial));
+  on(page, 'click', '[data-show-tutorial]', () => launchFromSettings(openTutorial));
   const alertSwitches = '[data-update-alerts],[data-date-alerts],[data-request-alerts]';
   on(page, 'change', alertSwitches, async (event, input) => {
     const on = input.checked;

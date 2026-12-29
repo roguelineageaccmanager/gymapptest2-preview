@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview headers, Today and Progress pictures · 5.5.2 build f80b5415fe90648e
+
+- Built on Preview `f4a7a8f8`, including the Add food, Gemini scanning and Privacy changes. Main headers have less space below the title. The old Test action moved to Settings → Preview tools and is searchable by “test”. The launcher keeps its existing shortcut.
+- On the Stats card a small question mark just before the LP value opens the rank ladder with a 44 px target. The original emblems, rank calculations, body map and progress bar are unchanged.
+- Today shows the beta message on first display and folds it on later loads. Temporary dismissal and permanent opt-out still work. The default week shows three-letter days, dates and status marks. Custom workout badges and the Boxes option remain available.
+- Progress pictures keeps the visibility hint with the heading. Filters and Add share one row. Refresh is under the three-dot menu and keeps the selected feed. A failed load still offers a direct retry.
+- Lint, worker fingerprint verification, 290 unit tests and 17 focused Chrome checks passed. Inspected 320, 390 and 430 px layouts, including clear Glass, reduced motion, German notice text, custom badges, Boxes and unranked Stats. An installed Chrome demo reloaded offline and opened the rank ladder, Progress pictures and Preview tools.
+
 ## Preview Add food and Gemini settings · 5.5.2 build 80feb1810ceaf7ce
 
 - Includes the active workout and reconnect fixes from `58faa3bf` and the Friends, Settings and rank update from Preview main `b1da9fc3`. The current Add food screen has Scan meal and Gemini chat for connected accounts, barcode, label and manual entry, and Recent, Favorites and Recipes. Food name search was removed. Tap a row to change the portion or + to repeat it. Removing a favorite has an inline Undo.

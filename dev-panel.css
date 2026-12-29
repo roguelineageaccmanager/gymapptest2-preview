@@ -1,14 +1,9 @@
 /* Preview-only test tools (see dev-panel.js). */
-.top-actions .dev-fab { position: static; min-width: 44px; min-height: 44px; padding: 4px; font-size: 13px; }
-.top:has(.dev-fab) { flex-wrap: wrap; }
-.top:has(.dev-fab) .top-actions { margin-inline-start: auto; gap: 4px; }
-@media (max-width: 359px) {
-  #page-crew .top .dev-fab { display: none; }
-  .top:has(.dev-fab) .streak { padding-inline: 6px; }
+.dev-panel-sheet .sheet-body { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+.dev-panel-sheet .segmented { gap: 1px; margin-bottom: 8px; }
+html:root body .dev-panel-sheet .seg-tabs > .segmented > button[role=tab] {
+  flex: 1 0 auto; padding-inline: 1px; font-size: clamp(10px, 3.15vw, 12px);
 }
-.dev-panel-sheet .sheet-body { display: grid; gap: 8px; }
-.dev-panel-sheet .segmented { margin-bottom: 8px; }
-.dev-panel-sheet [role=tab] { min-width: 0; min-height: 38px; padding-inline: 5px; font-size: 12px; }
 .dev-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .dev-buttons .btn { min-height: 44px; padding: 6px 8px; font-size: 12px; line-height: 1.15; }
 .dev-status { margin: 4px 0; }
@@ -17,8 +12,6 @@
 .demo-template small { font-size: 12px; font-weight: 500; line-height: 1.4; }
 .dev-release-notes { margin-block: 4px; padding-inline-start: 20px; }
 .dev-release-notes li + li { margin-top: 6px; }
-body.session-open .dev-fab { display: none; }
-html[data-account-required] .dev-fab { display: none; }
 
 /* Preview launcher. The palette and saved surface preferences also apply here. */
 #accountGate {

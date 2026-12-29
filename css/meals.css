@@ -417,7 +417,6 @@ html:root .meal-chat-input [data-chat-send]:disabled { opacity: .48; }
 }
 @media (max-width: 350px) {
   #page-diet .top h1:lang(de) { font-size: 19px; gap: 4px; }
-  #page-diet .top:has(.dev-fab) .top-actions { gap: 1px; }
   #page-diet .diet-date:not(:only-child) .diet-day-label { gap: 5px; font-size: 13px; }
   #page-diet .diet-date:not(:only-child) .diet-day-label:not(:has(time span)) .icon { display: none; }
   .diary-toolbar [data-quick-entry] { padding-inline: 10px; }

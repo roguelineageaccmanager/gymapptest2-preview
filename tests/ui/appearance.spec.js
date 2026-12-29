@@ -91,7 +91,8 @@ test('empty Schedule opens straight to days and keeps the editor within the phon
   await page.locator('[data-create-demo="lab"]').click();
   await expect(page.locator('#bottomNav')).toBeVisible();
   await setClearPanels(page,false);
-  await page.locator('.page.active .dev-fab').click();
+  await page.locator('.page.active .top [data-open-settings]').click();
+  await page.locator('#page-settings [data-preview-tools]').click();
   await page.getByRole('tab', {name:'Scenarios'}).click();
   await page.getByRole('button', {name:'Empty week', exact:true}).click();
   await page.locator('#bottomNav').getByRole('button', {name:/^Plan/}).click();
@@ -166,7 +167,8 @@ test('saved workout tiles and the upcoming list stay visible in clear White Glas
   await page.locator('[data-create-demo="lab"]').click();
   await expect(page.locator('#bottomNav')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-no-backgrounds','');
-  await page.locator('.page.active .dev-fab').click();
+  await page.locator('.page.active .top [data-open-settings]').click();
+  await page.locator('#page-settings [data-preview-tools]').click();
   await page.getByRole('tab', {name:'Scenarios'}).click();
   await page.getByRole('button', {name:'Finish workout', exact:true}).click();
   const tile = page.locator('.post-stats li').first();
@@ -442,7 +444,9 @@ test('tab jumps go straight to the destination and Settings can replay the 5.6 P
   await expect(page.getByRole('dialog',{name:'Change a day'})).toContainText('In Rotation, use Edit order.');
   await page.getByRole('button',{name:'Skip tour'}).click();
   await expect(page.locator('#page-today')).toHaveClass(/active/);
-  await page.locator('.page.active .dev-fab').click();
+  await page.locator('.page.active .top [data-open-settings]').click();
+  await page.locator('[data-search-settings]').fill('test');
+  await page.locator('[data-search-results]').getByRole('button',{name:'Preview tools'}).click();
   await page.getByRole('tab',{name:'Screens'}).click();
   await page.getByRole('button',{name:'Update announcement',exact:true}).click();
   await expect(page.getByRole('dialog',{name:'Gym Tracker v5.6.0'})).toContainText('repeating, dated or rotating schedule');
@@ -457,6 +461,15 @@ test('demo Progress can invite, accept, tag, react and save a comment draft', as
   await expect(page.getByText('Demo pictures stay on this device')).toBeVisible();
   const myPhoto=page.locator('.progress-post').filter({hasText:'First check-in'});
   const friendPhoto=page.locator('.progress-post').filter({hasText:'Training together this week'});
+  const mine=page.getByRole('button',{name:'My pictures',exact:true});
+  await mine.click();
+  await expect(friendPhoto).toHaveCount(0);
+  await page.getByRole('button',{name:'Progress picture options'}).click();
+  await page.getByRole('dialog',{name:'Progress picture options'}).getByRole('button',{name:'Refresh'}).click();
+  await expect(mine).toHaveAttribute('aria-pressed','true');
+  await expect(myPhoto).toBeVisible();
+  await page.getByRole('button',{name:'All pictures'}).click();
+  await expect(friendPhoto).toBeVisible();
   await myPhoto.getByRole('button',{name:'Invite collaborator'}).click();
   await page.getByRole('dialog',{name:'Invite a collaborator'}).getByRole('button',{name:'@alex_demo'}).click();
   await expect(myPhoto.getByText('Invitation pending')).toBeVisible();

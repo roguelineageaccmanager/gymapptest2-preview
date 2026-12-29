@@ -17,7 +17,7 @@ import { sessionKey, workingSetProgress } from '../domain/logs.js';
 import { rankDelta, recordCount } from '../domain/workout-recap.js';
 import { openWorkoutRecap } from './workout-recap.js';
 import { account } from '../cloud/sync.js';
-import { listen, emit, read, write } from '../core/store.js';
+import { listen, emit, read, write, previewDemoProfile } from '../core/store.js';
 import { isPreviewSite } from '../version.js';
 import { tr } from './preferences.js';
 import { todayFuel, showDietSection, eveningReminder, setEveningReminder, syncEveningReminder } from './diet.js';
@@ -47,15 +47,25 @@ function dayStatus(date, planned, today) {
   return { done, cls, label };
 }
 
-// Restored from the pre-module weekStripHTML design (e863676).
+function weekMarker(name, done) {
+  if (done) return icons.check;
+  if (!name) return '';
+  if (state.settings.workoutBadges?.[name]) return workoutBadge(name, state.settings);
+  return html`<span class="wd-scheduled"></span>`;
+}
+
 function weekStrip() {
   const start = startOfWeek(), today = ymd();
   if (state.settings.weekStyle === 'boxes') return boxWeek(start, today);
   return html`<ol class="week" data-surface="group" aria-label="This week" data-key="week">${DOW.map((day, i) => {
-    const date = ymd(addDays(start, i)), planned = plannedOn(state, date);
+    const d = addDays(start, i), date = ymd(d), planned = plannedOn(state, date);
     const { done, cls, label } = dayStatus(date, planned, today);
     const name = (state.logs[date] || []).at(-1)?.day || planned;
-    return html`<li><button type="button" class="${cls}" data-week-day="${date}" aria-label="${day + ': ' + label}"${date === today ? html` aria-current="date"` : ''}><span class="wd-letter" aria-hidden="true">${day.slice(0, 1)}</span><span class="wd-dot" aria-hidden="true">${addDays(start,i).getDate()}</span><span class="wd-initial" aria-hidden="true">${done ? icons.check : name ? workoutBadge(name, state.settings) : ''}</span></button></li>`;
+    return html`<li><button type="button" class="${cls}" data-week-day="${date}" title="${label}" aria-label="${fmtLong(date) + ': ' + label}"${date === today ? html` aria-current="date"` : ''}>
+      <span class="wd-letter" aria-hidden="true">${day.slice(0, 3)}</span>
+      <span class="wd-dot" aria-hidden="true">${d.getDate()}</span>
+      <span class="wd-initial" aria-hidden="true">${weekMarker(name, done)}</span>
+    </button></li>`;
   })}</ol>`;
 }
 
@@ -371,15 +381,22 @@ function upcoming() {
 // Keep the opt-out across Preview builds. Closing with × lasts until the next launch.
 const betaNoticeKey = 'betaNoticeHidden';
 let betaClosed = false;
+let betaExpanded;
 function betaNotice() {
   if (betaClosed || !isPreviewSite() || read(betaNoticeKey, false)) return '';
+  if (betaExpanded === undefined && (previewDemoProfile || !document.documentElement.hasAttribute('data-account-required'))) {
+    betaExpanded = !read('betaNoticeSeen', false);
+    if (betaExpanded) write('betaNoticeSeen', true, { silent:true });
+  }
   return html`<aside class="card beta-notice" data-key="beta-notice" aria-labelledby="beta-title">
     <div class="beta-heading">
-      <h2 id="beta-title">${icons.announcement}${tr('Beta update','Beta-Update')}</h2>
-      <button type="button" class="link-btn" data-beta-dismiss="always">${tr('Don’t show again','Nicht mehr anzeigen')}</button>
+      <h2 id="beta-title"><button type="button" data-beta-toggle aria-expanded="${String(!!betaExpanded)}" aria-controls="beta-detail">
+        ${icons.announcement}${tr('Beta update','Beta-Info')}${icons.down}
+      </button></h2>
+      <button type="button" class="link-btn" data-beta-dismiss="always"${betaExpanded ? '' : ' hidden'}>${tr('Don’t show again','Nicht mehr zeigen')}</button>
       <button type="button" class="icon-btn" data-beta-dismiss="once" aria-label="${tr('Dismiss beta update for now','Beta-Hinweis vorerst schließen')}">${icons.x}</button>
     </div>
-    <p>${tr('You may run into bugs. If you do, please DM me.', 'Es kann noch Fehler geben. Schreib mir bitte eine DM, wenn dir einer auffällt.')}</p>
+    <p id="beta-detail"${betaExpanded ? '' : ' hidden'}>${tr('If you find a bug, please DM me.', 'Fehler entdeckt? Schreib mir bitte eine DM.')}</p>
   </aside>`;
 }
 
@@ -402,6 +419,12 @@ export function renderToday() {
 
 export function initToday() {
   const page = $('page-today');
+  on(page, 'click', '[data-beta-toggle]', (_, button) => {
+    betaExpanded = !betaExpanded;
+    button.setAttribute('aria-expanded', String(betaExpanded));
+    page.querySelector('#beta-detail').hidden = !betaExpanded;
+    page.querySelector('[data-beta-dismiss="always"]').hidden = !betaExpanded;
+  });
   on(page, 'click', '[data-beta-dismiss]', (event, button) => {
     betaClosed = true;
     if (button.dataset.betaDismiss === 'always') write(betaNoticeKey, true);
