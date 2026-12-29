@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview Stats contrast and exercise editor · 5.5.2 build 3d9fb00121835894
+
+- Preserve the original flat, stylized front and back figures in Stats. Keep future refinements small. The figure geometry, positions, tap regions, scoring and fixed tier colors are unchanged. Stats uses clearer neutral outlines, a subtler Glass reflection and the selected body color for the Unranked key.
+- Removed the Warm-up toggle and count stepper from the exercise editor. Automatic warm-ups remain in Training. Existing programmed counts still apply and survive exercise edits. Supersets, notes, live warm-ups and saved workouts keep their behavior.
+- Based on 36c15ff4. Passed lint, worker verification, 203 unit tests and 10 targeted Chrome checks. Checked the original map on White, Gray and Lime, phone widths 320, 390 and 430 px, reduced motion, muscle navigation and retention of saved warm-up counts.
+
 ## Preview upcoming workout icons · 5.5.2 build 2e5b42fcbcc26a30
 
 - Based on c2afeae4. Upcoming days on Today reuse the My workouts illustration and badge logic, including saved exercise setup and the dumbbell fallback. Rest days use the Schedule moon. Tapping the illustration opens the same read-only workout preview as the row. The dates, summaries and Show more days behavior stay intact.

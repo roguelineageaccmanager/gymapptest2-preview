@@ -78,7 +78,12 @@ test('Set targets stays in place while editing and returns to the updated workou
   await expect(change).toBeFocused();
   await expect(editor.locator('.equipment-line h2')).toContainText('Dumbbell');
   await expect(editor.locator('input[data-field=note]')).toHaveValue('Seat 4');
-  await expect(editor.locator('.warmup-count output')).toHaveText('2');
+  await expect(editor.locator('[data-field=warmup], [data-warmup-count]')).toHaveCount(0);
+  const saved = await page.evaluate(async () => {
+    const {read,KEYS} = await import('/js/core/store.js');
+    return read(KEYS.workouts,{})['Logging sampler'][0];
+  });
+  expect(saved).toMatchObject({name:'Flat Dumbbell Bench Press',warmupSets:2});
   await expect(editor.locator('[data-field=superset]')).toBeChecked();
   await page.goBack();
   const row = page.locator('.plan-summary-row[data-ex="Flat Dumbbell Bench Press"]');
@@ -89,6 +94,7 @@ test('Set targets stays in place while editing and returns to the updated workou
 
 test('equipment and grip show the saved setup in the editor and version gallery', async ({page,baseURL}) => {
   const editor = await openExercise(page,baseURL,'Cables and sides','Lat Pulldown');
+  await expect(editor.locator('.target-options')).not.toContainText('Warm-up');
   for (const width of [320,390,430]) {
     await page.setViewportSize({width,height:700});
     const layout = await editor.evaluate(el => {

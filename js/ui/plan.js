@@ -696,20 +696,7 @@ function progressionAdvice(e) {
 
 function trainingOptions(e) {
   const routine = list() || [], index = routine.findIndex(x => x.name === e.name), next = routine[index + 1];
-  const manual = e.warmupSets > 0;
   return html`<section class="card target-options" data-key="target-options" aria-label="Exercise options">
-    <label class="toggle target-switch" data-key="warmup">
-      ${icons.flame}<span>Warm-up${!manual && state.settings.autoWarmup !== false
-        ? html`<small>Automatic in Training. Turn on to set your own count.</small>` : ''}</span>
-      <input type="checkbox" data-field="warmup" aria-label="Warm-up sets for ${e.name}"${manual ? ' checked' : ''}>
-    </label>
-    ${manual ? html`<div class="warmup-count" data-key="warmup-count"><span>${e.unilateral ? 'Sets per side' : 'Warm-up sets'}</span>
-      <div class="stepper">
-        <button type="button" data-warmup-count="-1" aria-label="Fewer warm-up sets for ${e.name}">${icons.minus}</button>
-        <output>${e.unilateral ? e.warmupSets / 2 : e.warmupSets}</output>
-        <button type="button" data-warmup-count="1" aria-label="More warm-up sets for ${e.name}">${icons.plus}</button>
-      </div>
-    </div>` : ''}
     ${next ? html`<label class="toggle target-switch superset-toggle" data-key="superset">
       ${icons.swap}<span>Superset<small>With ${exerciseDisplayName(next.name)}</small></span>
       <input type="checkbox" data-field="superset" aria-label="Superset ${e.name} with ${next.name}"${e.supersetNext ? ' checked' : ''}>
@@ -1503,12 +1490,6 @@ export function initPlan() {
       r.splice(Math.min(index,r.length),0,removed);savePlan();
     }}});
   });
-  on(page,'click','[data-warmup-count]',(event,button)=>{
-    const {l,i}=exerciseOf(button); if(!l || i<0) return;
-    const ex=l[i],step=ex.unilateral ? 2 : 1;
-    ex.warmupSets=Math.max(step,Math.min(step*6,ex.warmupSets+Number(button.dataset.warmupCount)*step));
-    savePlan();
-  });
   on(page, 'click', '[data-sets]', (e, b) => {
     const { l, i } = exerciseOf(b);
     if (!l || i < 0) return;
@@ -1685,7 +1666,6 @@ export function initPlan() {
       if (input.checked) ex.sides = 'both'; else delete ex.sides;
       dropMismatchedAttachment(ex);
     } else if (field === 'target') ex.target = withUnit(input.value, measurement(ex));
-    else if (field === 'warmup') ex.warmupSets = input.checked ? (ex.unilateral ? 2 : 1) : 0;
     else if (field === 'superset') ex.supersetNext = input.checked;
     else ex[field] = input.value.trim().slice(0, field === 'note' ? 200 : 20);
     savePlan();
