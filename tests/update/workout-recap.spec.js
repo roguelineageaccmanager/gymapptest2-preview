@@ -41,6 +41,8 @@ test('workout recap opens a saved log and exports both PNG layouts after an offl
     await expect(share).toHaveCount(0);
     await page.goBack();
     await expect(recap).toHaveCount(0);
-    await expect(day.locator('[data-edit]').first()).toBeEnabled();
+    await day.locator('[data-log-options]').first().click();
+    await expect(page.locator('.workout-options [data-option=edit]')).toBeEnabled();
+    await expect(page.locator('.workout-options [data-option=del]')).toBeEnabled();
   } finally { await site.close(); }
 });

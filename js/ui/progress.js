@@ -122,9 +122,14 @@ export function progressPanel() {
   reset();
   if (!owner) return html`<section class="card empty"><h2>Progress pictures</h2><button type="button" class="btn btn-soft" data-open-settings>Sign in</button></section>`;
   const visible = rows.filter(row => (!mineOnly || row.user_id === owner) && validProgressImage(row.image_data));
-  return html`<section class="card progress-intro"><div class="progress-heading"><div><h2>Progress pictures</h2><small class="muted">${previewDemoProfile ? 'Demo pictures stay on this device' : 'Visible to accepted friends'}</small></div><button type="button" class="btn btn-primary btn-sm" data-add-progress>${icons.plus} Add picture</button></div>
+  return html`<section class="card progress-intro">
+    <header class="progress-heading">
+      <h2>Progress pictures</h2>
+      <button type="button" class="btn btn-primary btn-sm" data-add-progress aria-label="Add picture">${icons.plus} Add</button>
+      <small class="muted">${previewDemoProfile ? icons.padlock : icons.users}${previewDemoProfile ? 'Demo pictures stay on this device' : 'Visible to accepted friends'}</small>
+    </header>
     <div class="progress-filters" role="group" aria-label="Progress feed">
-      <button type="button" class="chip${mineOnly ? '' : ' on'}" aria-pressed="${!mineOnly}" data-progress-filter="all">All pictures</button>
+      <button type="button" class="chip${mineOnly ? '' : ' on'}" aria-label="All pictures" aria-pressed="${!mineOnly}" data-progress-filter="all">All</button>
       <button type="button" class="chip${mineOnly ? ' on' : ''}" aria-pressed="${mineOnly}" data-progress-filter="mine">My pictures</button>
       <button type="button" class="link-btn" data-refresh-progress>Refresh</button>
     </div></section>
@@ -136,7 +141,7 @@ export function progressPanel() {
       ${collaborators.has(row.id) ? collaboratorLabel(row.id) : row.user_id === owner ? html`<button type="button" class="link-btn progress-collaborator" data-invite-progress="${row.id}">${icons.users} Invite collaborator</button>` : ''}
       <footer>${reactionBar(row.id)}<button type="button" class="photo-comments-link btn btn-ghost btn-sm" data-photo-comments="${row.id}">Comments</button></footer>
     </article>`)}</div>
-    ${!visible.length ? html`<div class="card empty-inline progress-empty" role="status">${icons.image}<b>${loading ? 'Loading pictures…' : mineOnly ? 'No pictures by you here yet' : 'No progress pictures yet'}</b>${loading ? '' : html`<p class="muted">Add a picture to mark where you started.</p>`}</div>` : ''}
+    ${!error && !visible.length ? html`<div class="card empty-inline progress-empty" role="status">${icons.image}<b>${loading ? 'Loading pictures…' : mineOnly ? 'No pictures by you here yet' : 'No progress pictures yet'}</b>${loading ? '' : html`<p class="muted">Add a picture to mark where you started.</p>`}</div>` : ''}
     ${older ? html`<button type="button" class="btn btn-soft btn-block" data-more-progress${loading ? ' disabled' : ''}>${loading ? 'Loading…' : 'Earlier pictures'}</button>` : ''}`;
 }
 function repaint() { if (currentPage() === 'stats' && $('page-stats').querySelector('[data-add-progress]')) { refresh('stats'); paintProfileBanners($('page-stats')); } }

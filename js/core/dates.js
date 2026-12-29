@@ -36,6 +36,11 @@ export function fmtShort(s) {
   return d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()];
 }
 
+export function historyDate(s) {
+  const year = parseYmd(s).getFullYear();
+  return fmtShort(s) + (year === new Date().getFullYear() ? '' : ' ' + year);
+}
+
 export function fmtLong(s) {
   const d = parseYmd(s);
   return DOW[mondayIndex(d.getDay())] + ', ' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()];

@@ -5,7 +5,8 @@ import { listen } from '../core/store.js';
 import { currentPage, go, switchSectionTab } from '../core/router.js';
 // Stats: totals, body weight and per-exercise progress.
 import { $, html, render, on, toast } from '../core/dom.js';
-import { ymd, fmtShort } from '../core/dates.js';
+import { ymd, historyDate } from '../core/dates.js';
+import { tr } from './preferences.js';
 import { state, setWeight, deleteWeight, streaks, currentStrengthStats as statsData } from '../state.js';
 import { totals } from '../domain/logs.js';
 import { rankSetupKey } from '../domain/ranks.js';
@@ -30,13 +31,20 @@ function tiles() {
   return html`<div class="tiles">${tile(t.workouts, 'Workouts', icons.dumbbell)}${tile(t.month, 'This month', navIcons.calendar)}${tile(t.seconds ? (t.seconds >= 3600 ? Math.round(t.seconds / 3600) + 'h' : Math.max(1, Math.round(t.seconds / 60)) + 'm') : '–', 'Total time', icons.clock)}${tile(st + (best > st ? ' / ' + best : ''), best > st ? 'Streak / best' : 'Streak', icons.flame)}</div>`;
 }
 
+function weightChange({ latest, change, since }) {
+  if (since === latest.date) return '';
+  return `${change > 0 ? '+' : ''}${change.toLocaleString()} kg ${tr('since','seit')} ${historyDate(since)}`;
+}
+
 function weightCard() {
   const list = state.weights;
   const trend = weightTrend(list);
   const points = list.slice(-60).map((x) => ({ date: x.date, w: x.weight }));
   return html`<section class="card" id="weightCard">
     <header class="card-head"><h2>${icons.scale}Body weight</h2>
-      ${trend ? html`<div class="big-num"><span data-chart-value>${trend.latest.weight}</span><small> kg</small><span class="chart-current-date" data-chart-date>${fmtShort(trend.latest.date)}</span>${trend.change ? html`<span class="delta">${trend.change > 0 ? '+' : ''}${trend.change} kg / 30 d</span>` : ''}</div>` : ''}</header>
+      ${trend ? html`<div class="big-num"><span data-chart-value>${trend.latest.weight.toLocaleString()}</span><small> kg</small></div>
+        <span class="delta" data-weight-change>${weightChange(trend)}</span>
+        <span class="chart-current-date" data-chart-date>${historyDate(trend.latest.date)}</span>` : ''}</header>
     ${points.length > 1 ? lineChart(points, { label: 'Body weight over time', summaryInHeader: true }) : ''}
     <form class="input-row" id="weightForm">
       <label class="sr-only" for="weightInput">Body weight in kg</label>
@@ -44,10 +52,22 @@ function weightCard() {
       <button class="btn btn-primary" type="submit">Log</button>
     </form>
     ${list.length ? html`
-      <button type="button" class="link-btn" data-toggle-entries aria-expanded="${showEntries ? 'true' : 'false'}">${showEntries ? 'Hide entries' : 'Show all ' + list.length + ' entries'}</button>
-      ${showEntries ? html`<ol class="entries">${[...list].reverse().map((x) => html`<li data-key="w-${x.date}"><span>${fmtShort(x.date)}</span><b>${x.weight} kg</b><button type="button" class="icon-btn sm" data-del-weight="${x.date}" aria-label="Delete weigh-in from ${fmtShort(x.date)}">${icons.x}</button></li>`)}</ol>` : ''}`
+      <button type="button" class="link-btn" data-toggle-entries aria-expanded="${String(showEntries)}">${icons.list}${showEntries ? 'Hide entries' : list.length === 1 ? 'Show entry' : 'Show all ' + list.length + ' entries'}${showEntries ? icons.up : icons.down}</button>
+      ${showEntries ? html`<ol class="entries">${[...list].reverse().map((x) => html`<li data-key="w-${x.date}"><span>${historyDate(x.date)}</span><b>${x.weight.toLocaleString()} kg</b><button type="button" class="icon-btn" data-del-weight="${x.date}" aria-label="Delete weigh-in from ${historyDate(x.date)}">${icons.trash}</button></li>`)}</ol>` : ''}`
       : html`<p class="muted small">Log your weight now and then to see the trend.</p>`}
   </section>`;
+}
+
+function liftResults() {
+  const stats = statsData();
+  if (liftQuery.trim()) return exerciseRankingList(stats,liftQuery);
+  // Use the visible history only, including timed exercises and older setups.
+  const recent = stats.exercises.map(lift => ({
+    lift, date:[lift.lastTrainingDay, lift.points.at(-1)?.date, lift.timedPoints.at(-1)?.date].filter(Boolean).sort().at(-1),
+  })).filter(item => item.date).sort((a,b) => b.date.localeCompare(a.date)).slice(0,5);
+  if (!recent.length) return html`<p class="empty-inline">${tr('Log a set to see your exercise history here.','Protokolliere einen Satz, um deinen Verlauf zu sehen.')}</p>`;
+  return html`<header class="strength-section-head"><h2>${tr('Recent exercises','Letzte Übungen')}</h2></header>
+    ${exerciseRankingList({exercises:recent.map(item => item.lift)})}`;
 }
 
 function analyticsPanel() {
@@ -57,7 +77,7 @@ function analyticsPanel() {
     <label class="sr-only" for="strengthSearch">Search your exercises</label>
     <input class="input" id="strengthSearch" type="search" placeholder="Find a logged exercise" value="${liftQuery}" autocomplete="off">
     ${count ? html`<button type="button" class="link-btn" data-hidden-stats>Hidden exercises (${count})</button>` : ''}
-    <div id="strengthExerciseResults">${liftQuery.trim() ? exerciseRankingList(statsData(),liftQuery) : ''}</div>
+    <div id="strengthExerciseResults">${liftResults()}</div>
   </section>`;
 }
 
@@ -77,7 +97,7 @@ export function renderStats() {
   if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; findingLift = false; showAllRankUps = false; showEntries = false; }
   const tabIcons = {rank:icons.star, calendar:navIcons.calendar, analytics:navIcons.stats, progress:icons.camera};
   const tabs = [['rank', 'Your rank'], ['calendar', 'Calendar'], ['analytics', 'Analytics'], ['progress', 'Progress']];
-  render($('page-stats'), html`<header class="top"><h1>${navIcons.stats}<span>Stats</span></h1><div class="top-actions">${statsTab === 'analytics' ? html`<button type="button" class="icon-btn" data-find-lift aria-label="${findingLift ? 'Close search' : 'Search logged exercises'}" aria-expanded="${findingLift}">${findingLift ? icons.x : icons.search}</button>` : ''}${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
+  render($('page-stats'), html`<header class="top"><h1>${navIcons.stats}<span>Stats</span></h1><div class="top-actions">${statsTab === 'analytics' ? html`<button type="button" class="icon-btn" data-find-lift aria-label="${findingLift ? 'Close search' : 'Search logged exercises'}" aria-expanded="${String(findingLift)}">${findingLift ? icons.x : icons.search}</button>` : ''}${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div class="section-tabs app-section-tabs stats-tabs" role="tablist" data-section-tabs="stats" aria-label="Stats sections">${tabs.map(([id, label]) => html`<button type="button" role="tab" data-stats-tab="${id}" id="stats-tab-${id}" aria-controls="stats-panel" aria-selected="${statsTab === id ? 'true' : 'false'}" tabindex="${statsTab === id ? '0' : '-1'}">${tabIcons[id]}<span>${label}</span></button>`)}</div>
     <div id="stats-panel" data-key="stats-${statsTab}" data-stats-panel="${statsTab}" role="tabpanel" aria-labelledby="stats-tab-${statsTab}">${statsPanel(statsTab)}</div>`);
   if (statsTab === 'calendar') paintCalendar($('page-stats'));
@@ -140,7 +160,7 @@ export function initStats() {
     searchTimer = setTimeout(() => {
       if (currentPage() !== 'stats' || !input.isConnected) return;
       const results = $('strengthExerciseResults');
-      render(results, liftQuery.trim() ? exerciseRankingList(statsData(), liftQuery) : html``);
+      render(results, liftResults());
       paintStrength(results);
     }, 100);
   });
@@ -164,9 +184,14 @@ export function initStats() {
     const value = card?.querySelector('[data-chart-value]');
     const date = card?.querySelector('[data-chart-date]');
     if (value) value.textContent = Number(point.dataset.value).toLocaleString();
-    if (date) date.textContent = fmtShort(point.dataset.date);
+    if (date) date.textContent = historyDate(point.dataset.date);
+    const change = card?.querySelector('[data-weight-change]');
+    if (change) {
+      const end = state.weights.findIndex(entry => entry.date === point.dataset.date);
+      change.textContent = end < 0 ? '' : weightChange(weightTrend(state.weights.slice(0,end + 1)));
+    }
     const output = svg.closest('.chart-wrap')?.querySelector('[data-chart-selection-output]');
-    if (output) output.textContent = `${fmtShort(point.dataset.date)} · ${Number(point.dataset.value).toLocaleString()} ${point.dataset.unit}`;
+    if (output) output.textContent = `${historyDate(point.dataset.date)} · ${Number(point.dataset.value).toLocaleString()} ${point.dataset.unit}`;
   };
   on(document, 'click', '[data-chart-point]', (e, point) => selectPoint(point));
   on(document, 'focusin', '[data-chart-point]', (e, point) => selectPoint(point));

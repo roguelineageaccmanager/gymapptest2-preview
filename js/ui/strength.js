@@ -6,7 +6,7 @@ import { attachmentLabel, gripLabel, positionTitle, loggingPositions, needsSetup
 import { exerciseIcon } from './exercise-guide.js';
 import { bodyRegions } from '../domain/body-regions.js';
 import { html, render, toast } from '../core/dom.js';
-import { fmtShort, ymd } from '../core/dates.js';
+import { fmtShort, historyDate, ymd } from '../core/dates.js';
 import { refresh } from '../core/router.js';
 import { listen } from '../core/store.js';
 import { cleanHiddenStatsExercises } from '../domain/settings.js';
@@ -167,7 +167,6 @@ export function revealMuscleCard(root, id, block = 'center') {
   return card;
 }
 const MIN_SCORE_WORKOUTS = 3;
-const historyDate = date => fmtShort(date) + (date.slice(0, 4) === String(new Date().getFullYear()) ? '' : ' ' + date.slice(0, 4));
 function scoreChart(stats, workouts) {
   if (workouts < MIN_SCORE_WORKOUTS) {
     const left = MIN_SCORE_WORKOUTS - workouts;
@@ -183,7 +182,7 @@ function scoreHead(stats, workouts) {
   const cut = since.toISOString().slice(0, 10);
   const base = [...list].reverse().find(point => point.date <= cut) || list[0];
   const change = latest.w - base.w;
-  return html`<div class="big-num"><span data-chart-value>${latest.w.toLocaleString()}</span><span class="chart-current-date" data-chart-date>${fmtShort(latest.date)}</span>${change && base !== latest ? html`<span class="delta${change > 0 ? ' up' : ''}">${change > 0 ? '+' : ''}${change} / 30 d</span>` : ''}</div>`;
+  return html`<div class="big-num"><span data-chart-value>${latest.w.toLocaleString()}</span><span class="chart-current-date" data-chart-date>${historyDate(latest.date)}</span>${change && base !== latest ? html`<span class="delta${change > 0 ? ' up' : ''}">${change > 0 ? '+' : ''}${change} / 30 d</span>` : ''}</div>`;
 }
 const RANK_UPS_SHOWN = 6;
 function rankUpHistory(stats, showAll) {

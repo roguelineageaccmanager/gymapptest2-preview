@@ -122,3 +122,85 @@ test('saving a workout opens one recap and editing the log does not replay it', 
   await page.locator('.hero-card.done [data-recap]').click();
   await expect(recap.locator('.recap-totals')).toContainText('855');
 });
+
+test('Calendar opens the current month and keeps same-day workout details and actions separate', async ({page}) => {
+  await page.setViewportSize({width:320,height:640});
+  await page.clock.setFixedTime(new Date(2026,0,10,12));
+  await demo(page,'Gray');
+  await page.evaluate(async () => {
+    const {state,saveLogs} = await import('./js/state.js');
+    const workout = (hour, kg) => ({
+      id:crypto.randomUUID(), time:'2025-12-30T'+hour+':00:00', duration:1200,
+      day:'Full body strength and conditioning', exercises:[{
+        name:'Barbell Bench Press',target:'8',
+        warmups:[{w:'20',r:'10',done:true}],
+        sets:[{w:kg,r:'8',done:true},{w:kg,r:'8',done:true},
+          {w:kg,r:'8',done:true,note:'Pause at the bottom'},{w:kg,r:'6',done:false}],
+      }],
+    });
+    state.logs = {'2025-12-30':[workout(10,'55'),workout(16,'65')]};
+    saveLogs();
+  });
+  await page.locator('.nav-btn[data-page=stats]').click();
+  await page.locator('[data-stats-tab=calendar]').click();
+  const month = page.locator('[data-pick-month]').first();
+  await expect(month).toHaveText('January 2026');
+  await month.click();
+  await page.getByRole('option',{name:'December 2025'}).click();
+  await expect(month).toHaveText('December 2025');
+  await page.locator('.cal-month [data-day="2025-12-30"]').click();
+  const day = page.locator('.day-sheet');
+  await fits(day);
+  await expect(day.locator('h2').first()).toContainText('2025');
+  const logs = day.locator('.log-session');
+  await expect(logs).toHaveCount(2);
+  await expect(logs.first().locator('.setup-art')).toBeVisible();
+  await expect(logs.first().locator('.log-warmups')).toContainText('20 kg');
+  await expect(logs.first()).toContainText('2 × 8 reps · 55 kg');
+  await expect(logs.first()).toContainText('Pause at the bottom');
+  await expect(logs.first()).toContainText('Unfinished');
+  const more = logs.last().locator('[data-log-options]');
+  await expect(more).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  await more.click();
+  await page.goBack();
+  await expect(page.locator('.workout-options')).toHaveCount(0);
+  await more.click();
+  await page.locator('.workout-options [data-option=del]').click();
+  await page.getByRole('button',{name:'Delete',exact:true}).click();
+  const loads = () => page.evaluate(async () => (await import('./js/state.js')).state.logs['2025-12-30'].map(s=>s.exercises[0].sets[0].w));
+  await expect.poll(loads).toEqual(['55']);
+  await page.locator('#toast .toast-action').click();
+  await expect.poll(loads).toEqual(['55','65']);
+  await page.locator('.cal-month [data-day="2025-12-30"]').click();
+  await more.click();
+  await page.locator('.workout-options [data-option=edit]').click();
+  await expect(page.locator('.work-sets tbody tr .w').first()).toHaveValue('65');
+});
+
+test('Analytics compares the selected weigh-in against its own history and restores recent exercises', async ({page}) => {
+  await page.clock.setFixedTime(new Date(2026,0,10,12));
+  await demo(page,'White');
+  await page.evaluate(async () => {
+    const {state,saveWeights} = await import('./js/state.js');
+    state.weights = [{date:'2025-12-05',weight:75},{date:'2025-12-20',weight:74},{date:'2026-01-10',weight:76}];
+    saveWeights();
+  });
+  await page.locator('.nav-btn[data-page=stats]').click();
+  await page.locator('[data-stats-tab=analytics]').click();
+  const chart = page.locator('#weightCard'), points = chart.locator('[data-chart-point]');
+  await expect(chart.locator('[data-weight-change]')).toHaveText('+2 kg since 20 Dec 2025');
+  await points.nth(1).focus();
+  await expect(chart.locator('[data-chart-date]')).toHaveText('20 Dec 2025');
+  await expect(chart.locator('[data-weight-change]')).toHaveText('-1 kg since 5 Dec 2025');
+  await points.first().focus();
+  await expect(chart.locator('[data-weight-change]')).toBeEmpty();
+  await chart.locator('[data-toggle-entries]').click();
+  await expect(chart.getByRole('button',{name:'Delete weigh-in from 5 Dec 2025'})).toBeVisible();
+  await page.locator('[data-find-lift]').click();
+  const results = page.locator('#strengthExerciseResults');
+  await expect(results.locator('[data-strength-lift]')).toHaveCount(5);
+  await page.locator('#strengthSearch').fill('missing exercise');
+  await expect(results).toContainText('No matching exercises');
+  await page.locator('#strengthSearch').clear();
+  await expect(results).toContainText('Recent exercises');
+});
