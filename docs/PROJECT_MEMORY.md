@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Preview Gemini chat and Meals · 5.5.2 build 46f47d98b50a5ddc
+
+- Built on Preview main `3cf86591`, including the workout history and weigh-in fixes. Meals opens a full-screen conversation with a fixed message bar, inline photo tools, timestamped replies, typing feedback and an editable estimate. Failed sends keep the draft and attachment. Only Log meal writes to the diary.
+- The recent foods switch belongs in Add food, outside the conversation. It starts on and remembers the account’s choice on this device. No photo is sent by selecting it. Label and barcode scans offer an explicit Gemini action alongside local scanning and use the edited crop. Offline search, favorite foods and quick add remain available. Added theme-aware icons across Today, Plan, Stats, Meals and Friends.
+- Preview had lost the food vision flag when its backend was separated. Restored the flag and deployed the Preview-only `food-vision` function with a non-cached configuration check. GET sends no meal and uses no quota. POST still validates the session and quota. The function reported no configured Gemini key at verification. Configure `GEMINI_API_KEY` in the Preview project's Edge Function secrets, then retry in Add food. Never put it in the client or source control. Signed-out demos have local tools only.
+- Lint and worker checks, 282 unit tests, 43 Chrome UI tests and five iPhone-sized WebKit tests passed. Checked phone layouts at 320, 390 and 430 px, including a short keyboard viewport, Glass, clear backgrounds, stars, outlines and custom colors. Model responses were simulated with synthetic accounts and images. No real Gemini request or physical device test.
+
 ## Preview workout and weigh-in sync · 5.5.2 build f0ebcec4ae4d9aaf
 
 - Migration `20261229103000_workout_history_integrity` gives each workout history write a server timestamp so a repeated phone timestamp cannot defeat the stale-write check. It accepts completed warm-ups with bounded setup and note fields. Older copies retain omitted details on matching sets. Explicit clears and changed equipment still take effect.
@@ -7,6 +14,12 @@
 - Cloud corrections and deletions win for previously synced weigh-ins unless this phone has a pending edit. Failed uploads remember confirmed dates, including partial responses. Backup imports skip impossible calendar days and weights that round outside storage limits, and keep valid entries with unusable edit times.
 - Local verification passed lint, 281 unit tests, 9 PostgreSQL tests including the access audit, 25 focused Chrome checks with coverage at 320, 390 and 430 px, and the schema and service worker checks. The new Chrome regression saves a wide-grip warm-up, switches to a V-bar and verifies both after reload.
 - Applied `20261229103000_workout_history_integrity` to Preview only. Verified setup preservation and explicit clearing with sample data, rejected a stale update on a temporary table and confirmed the live trigger and migration record. No existing workout rows were rewritten.
+
+## Preview release verified · 5.5.2 build 95e52a46c06bb2cf
+
+- Preview main `cb940367` already contains the five commits through `c31b4a43` via `662d4059`, together with workout recaps and acceptance alerts. Compared the integrated tree before publication checks. No extra app push was needed. Production was untouched.
+- Applied the existing member summary batches migration to Gym Tracker Preview only. The repository file starts with `20261228201500` and the hosted migration service recorded the same SQL as `20261229161032_member_summary_batches`. Do not reapply it. The original no-argument function remains for existing clients. Verified member access, anonymous denial, empty and oversized requests, and the complete read-only database access audit.
+- Against the published tree, lint, schema and worker checks, 266 unit tests, 6 local database checks and 11 targeted Chrome checks passed. Verified 29 live files byte for byte, including the phone wrapper, worker, offline food catalogue, setup and Meals. On the hosted phone page a temporary demo logged 50 g of oats and displayed the three available nutrients and quality-only score. No real account data was used.
 
 ## Preview friend and gym invite acceptances · 5.5.2 build 95e52a46c06bb2cf
 

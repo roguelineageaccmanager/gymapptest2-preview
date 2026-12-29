@@ -20,12 +20,13 @@ import { choiceField, chooseOption } from './choice.js';
 import { actionSheet, openSheet } from './sheet.js';
 import { pickDiaryDate } from './diary-date.js';
 import { newSessionId } from '../domain/logs.js';
-import { analyzeFood, talkToGemini, foodVisionReady, foodVisionStatus } from '../cloud/food-vision.js';
+import { analyzeFood, talkToGemini, checkFoodVision, foodVisionReady, foodVisionStatus } from '../cloud/food-vision.js';
 import { scheduleChecklistReminder } from '../workout-notification.js';
 import { nativeCameraAvailable, takeNativePhoto } from '../native.js';
 
 const meals = ['Breakfast','Lunch','Dinner','Snacks'];
 export const mealIcons = {Breakfast:icons.coffee,Lunch:icons.bowl,Dinner:icons.cloche,Snacks:icons.apple};
+const nutrientIcons = {kcal:icons.flame,protein:icons.egg,carbs:icons.grain,fat:icons.avocado};
 export const mealName = name => tr(name, {Breakfast:'Frühstück',Lunch:'Mittagessen',Dinner:'Abendessen',Snacks:'Snacks'}[name] || name);
 const nutrientName = label => tr(label, {Energy:'Energie',Protein:'Eiweiß',Carbs:'Kohlenhydrate',Fat:'Fett'}[label] || label);
 const macroLabel = label => label==='Carbs' ? tr(label,html`<abbr title="Kohlenhydrate" aria-label="Kohlenhydrate">KH</abbr>`) : nutrientName(label);
@@ -100,7 +101,7 @@ const dateLabel = date => date === ymd() ? tr('Today','Heute') :
 
 function macroStat({id,label,goal,text,value},past,dayTarget) {
   const cycle = !past && id==='carbs';
-  const content = html`<b>${macroLabel(label)}${cycle ? icons.swap : ''}</b>
+  const content = html`<b>${nutrientIcons[id]}${macroLabel(label)}${cycle ? icons.swap : ''}</b>
     ${goal ? html`<progress aria-label="${nutrientName(label)} ${tr('goal','Ziel')}" max="${goal}" value="${Math.min(value,goal)}"></progress>` : ''}
     <span>${text}${goal ? html`<small> / ${numberText(goal)} g</small>` : ''}</span>`;
   if (!cycle) return html`<div data-macro="${id}">${content}</div>`;
@@ -155,8 +156,8 @@ function mealBreakdown(rows,{score,actual,target,macroScore,quality},past) {
     ${!quality ? html`<p>${tr('Macro match only. Add nutrition details to include food quality.','Nur Makros. Ergänze Nährwerte für die Qualität.')}</p>` :
       macroScore == null ? html`<p>${tr('Food quality only','Nur Nährwertqualität')}</p>` :
       html`<dl class="score-parts">
-        <div><dt>${foodQuality()}</dt><dd>${quality.score}</dd></div>
-        <div><dt>${macroFit()}</dt><dd>${macroScore}</dd></div>
+        <div><dt>${icons.leaf}${foodQuality()}</dt><dd>${quality.score}</dd></div>
+        <div><dt>${icons.target}${macroFit()}</dt><dd>${macroScore}</dd></div>
       </dl>`}
   </div>`}
   ${target ? '' : html`<p class="score-notice">${past ?
@@ -257,7 +258,7 @@ const repeatLabel = () => tr('Repeat meal','Mahlzeit wiederholen');
 
 function mealDiary(entries,date,goals) {
   return html`<section class="food-diary">
-    <header class="diary-heading"><h2>${tr('Food diary','Tagebuch')}</h2>
+    <header class="diary-heading"><h2 class="section-symbol">${icons.book}${tr('Food diary','Tagebuch')}</h2>
       ${entries.length ? html`<button class="link-btn" type="button" data-show-foods aria-expanded="${String(!totalsOnly)}">
         ${totalsOnly ? tr('Show foods','Einträge zeigen') : tr('Totals only','Nur Summen')}${totalsOnly ? icons.down : icons.up}
       </button>` : ''}
@@ -639,36 +640,91 @@ function foodFields(row={}, removable=false, compact=false) {
 
 // Update the totals as quantities or nutrients change.
 function updateFoodTotals(sheet){
-  let kcal=0, protein=0, count=0;
+  const total=sheet.querySelector('[data-food-total]'), portions=[];
+  let kcal=0, protein=0;
   for(const group of sheet.querySelectorAll('fieldset.diet-food-fields')){
     const value=name=>group.querySelector('[name="'+name+'"]')?.valueAsNumber;
     const base=Number(group.dataset.grams||group.dataset.ml)||1, factor=(value('portions')||0)/base;
     const rowKcal=(value('kcal')||0)*factor, rowProtein=(value('protein')||0)*factor;
-    kcal+=rowKcal; protein+=rowProtein; count++;
+    kcal+=rowKcal; protein+=rowProtein;
+    if(total){
+      const name=group.querySelector('[name=food]').value.trim();
+      const unit=group.dataset.grams?' g':group.dataset.ml?' ml':' ×';
+      portions.push([value('portions') ? amount(value('portions'))+unit : '', name].filter(Boolean).join(' '));
+    }
     const line=group.querySelector('[data-row-total]');
     if(line) {
       const label = Number.isFinite(value('kcal')) ? kcalText(rowKcal)+tr(' kcal for this amount',' kcal für diese Menge')+(rowProtein?' · '+gramText(rowProtein)+tr(' g protein',' g Eiweiß'):'') : '';
       if (line.textContent !== label) line.textContent=label;
     }
   }
-  const total=sheet.querySelector('[data-food-total]');
-  if(total){total.hidden=!count;total.querySelector('b').textContent=kcalText(kcal)+' kcal';total.querySelector('small').textContent=(protein?gramText(protein)+' g protein · ':'')+count+(count===1?' food':' foods');}
+  if(total){
+    total.hidden=!portions.length;
+    if(total.hidden) total.setAttribute('aria-expanded','false');
+    total.querySelector('b').textContent=kcalText(kcal)+' kcal';
+    total.querySelector('small').textContent=[protein?gramText(protein)+tr(' g protein',' g Eiweiß'):'',...portions].filter(Boolean).join(' · ');
+  }
 }
 
-const MEAL_EXAMPLES = [
-  ['Two eggs, a slice of toast and 10 g butter','Zwei Eier, eine Scheibe Toast und 10 g Butter'],
-  ['A chicken döner with yogurt sauce','Ein Hühnerdöner mit Joghurtsauce'],
-  ['200 g plain yogurt, a banana and 40 g oats','200 g Naturjoghurt, eine Banane und 40 g Haferflocken'],
-  ['A bowl of lentil soup and a bread roll','Eine Schüssel Linsensuppe und eine Semmel'],
-];
-let mealExampleIndex = Math.floor(Math.random() * MEAL_EXAMPLES.length);
-function nextMealExample() {
-  const offset = 1 + Math.floor(Math.random() * (MEAL_EXAMPLES.length - 1));
-  mealExampleIndex = (mealExampleIndex + offset) % MEAL_EXAMPLES.length;
-  return tr(...MEAL_EXAMPLES[mealExampleIndex]);
+function chatStart(){
+  return html`<div class="meal-chat-thread">
+  <ol class="meal-chat-messages" data-chat-log role="log" aria-label="${tr('Meal conversation','Mahlzeiten-Chat')}" aria-live="polite">
+    <li class="meal-chat-gemini"><p>${tr('What did you eat? Send me a photo or describe your meal.','Was hast du gegessen? Schick mir ein Foto oder beschreibe dein Essen.')}</p></li>
+  </ol>
+  <div class="meal-chat-result">
+  <button type="button" class="meal-chat-estimate" data-food-total hidden aria-expanded="false">
+    <span class="meal-estimate-body"><span>${tr('Estimate','Schätzung')} · <b></b></span><small></small></span>
+    <span class="meal-estimate-edit">${icons.edit}${tr('Edit','Ändern')}</span>
+    <span class="meal-estimate-done">${icons.check}${tr('Done','Fertig')}</span>
+  </button></div></div>`;
 }
 
-// Backing out of a scan or form (say Barcode instead of Label) returns to this menu.
+function chatComposer(){
+  return html`<button type="button" class="link-btn" data-extra-food hidden>${icons.plus}${tr('Add another food','Essen ergänzen')}</button>
+  <div class="meal-chat-composer">
+    <p data-chat-status role="status" class="muted small" hidden></p>
+    <div class="meal-chat-attachment" data-chat-attachment hidden>
+      <img alt="${tr('Meal photo','Foto der Mahlzeit')}" data-chat-preview>
+      <button type="button" aria-label="${tr('Remove photo','Foto entfernen')}" data-chat-remove-photo>${icons.x}</button>
+    </div>
+    <input type="file" accept="image/*" data-chat-file hidden>
+    <div class="meal-photo-tools" data-chat-tools hidden>
+      <button class="btn btn-soft" type="button" data-chat-camera>${icons.camera} ${tr('Take photo','Kamera')}</button>
+      <button class="btn btn-soft" type="button" data-chat-gallery>${icons.image} ${tr('Choose photo','Mediathek')}</button>
+    </div>
+    <div class="meal-chat-input">
+      <button type="button" data-chat-pick-photo aria-expanded="false" aria-label="${tr('Add photo','Foto hinzufügen')}">${icons.plus}</button>
+      <textarea id="mealChatMessage" rows="1" maxlength="600" enterkeyhint="send" aria-label="${tr('Message Gemini','Nachricht an Gemini')}" placeholder="${tr('Message Gemini','Nachricht an Gemini')}"></textarea>
+      <button type="button" data-chat-send aria-label="${tr('Send','Senden')}">${icons.send}</button>
+    </div>
+  </div>`;
+}
+
+const sharingKey=owner=>'foodVisionShare:'+owner;
+const sharesFood=owner=>read(sharingKey(owner),true)!==false;
+function geminiEntry(status) {
+  const title=tr('Talk with Gemini','Mit Gemini sprechen');
+  if (status==='ready') return html`<button type="button" class="btn btn-primary btn-block food-talk" data-food-method="chat" aria-label="${title}">
+    <span class="food-talk-icon">${icons.sparkle}</span><span class="food-talk-copy"><strong>${title}</strong><small>${tr('Text or meal photo','Text oder Foto')}</small></span>${icons.chevron}</button>`;
+  const label={
+    checking:tr('Checking connection…','Verbindung wird geprüft…'),
+    disabled:tr('Unavailable in this build','Hier nicht verfügbar'),
+    disconnected:tr('Not connected','Nicht verbunden'),
+    unreachable:tr('Can’t reach the service','Dienst nicht erreichbar'),
+    offline:'Offline',
+    signedOut:tr('Sign in to chat','Zum Chatten anmelden'),
+    connecting:tr('Signing in…','Anmeldung läuft…'),
+  }[status];
+  return html`<div class="food-ai-status" data-gemini-state="${status}">
+    ${['disconnected','unreachable'].includes(status)
+      ? html`<button type="button" class="food-chat-link" data-food-method="chat" aria-label="${title}">${icons.sparkle}Gemini${icons.chevron}</button>`
+      : html`${icons.sparkle}<b>Gemini</b>`}
+    <span>${label}</span>
+    ${['unreachable','disconnected','offline','connecting'].includes(status) ?
+      html`<button type="button" class="icon-btn" data-refresh-gemini aria-label="${tr('Check Gemini connection','Gemini-Verbindung prüfen')}">${icons.rotate}</button>` : ''}
+  </div>`;
+}
+
 export async function chooseFoodMethod(meal) {
   while (await chooseFoodMethodOnce(meal)) { /* show the menu again */ }
 }
@@ -688,31 +744,48 @@ async function chooseFoodMethodOnce(meal) {
       quick.push(row);
     }
   }
-  const ai=foodVisionStatus(), favoriteCount=favorites().length;
-  const unavailable = {
-    disabled:tr('Gemini is unavailable in this build.','Gemini ist hier nicht verfügbar.'),
-    offline:tr('Go online to talk with Gemini.','Gehe für Gemini online.'),
-    signedOut:tr('Sign in to talk with Gemini.','Melde dich für Gemini an.'),
-    connecting:tr('Finish signing in to talk with Gemini.','Schließe die Anmeldung für Gemini ab.'),
-  };
+  const ai=foodVisionStatus(), favoriteCount=favorites().length, menu=new AbortController();
+  let stopStatus;
   const choice=await openSheet({title:tr('Add food','Essen hinzufügen'),subtitle:mealName(meal)+' · '+dateLabel(selected||ymd()),settleHistory:true,className:'food-add-sheet',navigation:'close',
-    body:html`${ai==='ready' ? html`<button type="button" class="btn btn-primary btn-block food-talk" data-food-method="chat" aria-label="${tr('Talk with Gemini','Mit Gemini sprechen')}">
-        <span class="food-talk-icon">${icons.sparkle}</span><span class="food-talk-copy"><strong>${tr('Talk with Gemini','Mit Gemini sprechen')}</strong><small>${tr('Describe your meal or add a photo','Beschreibe dein Essen oder füge ein Foto hinzu')}</small></span>${icons.chevron}</button>` : ''}
+    body:html`<div data-food-ai aria-live="polite">${geminiEntry(ai)}</div>
+      <label class="meal-chat-share"><span>${tr('Share recent foods with Gemini','Letzte Einträge mit Gemini teilen')}</span>
+        <input type="checkbox" role="switch" data-chat-history${sharesFood(owner)?html` checked`:''}>
+      </label>
+      <button type="button" class="btn btn-soft food-search-entry" data-food-method="search">${icons.search}<span>${tr('Search foods','Lebensmittel suchen')}</span><small>Offline</small></button>
       <div class="food-methods">${methods.map(([id,label,icon])=>html`<button type="button" class="btn btn-soft" data-food-method="${id}">${icon}<span>${label}</span></button>`)}</div>
       <div class="food-saved-links">
-        <button type="button" class="row row-btn food-library-link" data-food-method="search">${icons.search}<b>${tr('Search foods','Lebensmittel suchen')}</b><small>Offline</small>${icons.chevron}</button>
-        <button type="button" class="row row-btn food-library-link" data-food-method="favorite">${icons.star}<b>${tr('Favorite foods','Favoriten')}</b>${favoriteCount ? html`<small>${favoriteCount} ${tr('saved','gespeichert')}</small>` : ''}${icons.chevron}</button>
-        ${entries.length || recipes().length ? html`<button type="button" class="row row-btn food-library-link" data-food-method="saved">${icons.clock}<b>${tr('Recent & recipes','Zuletzt und Rezepte')}</b>${icons.chevron}</button>` : ''}</div>
-      ${quick.length ? html`<h3 class="food-quick-title">${tr('Quick add','Schnell hinzufügen')}</h3>
+        <button type="button" class="row row-btn food-library-link" data-food-method="favorite">${icons.star}<b>${tr('Favorite foods','Favoriten')}</b>${favoriteCount ? html`<small>${favoriteCount}</small>` : ''}</button>
+        ${entries.length || recipes().length ? html`<button type="button" class="row row-btn food-library-link" data-food-method="saved">${icons.book}<b>${tr('Recent & recipes','Zuletzt und Rezepte')}</b></button>` : ''}</div>
+      ${quick.length ? html`<h3 class="food-quick-title section-symbol">${icons.bolt}${tr('Quick add','Schnell hinzufügen')}</h3>
         <div class="food-quick">${quick.map((row,i)=>html`<button type="button" class="row row-btn" data-quick-food="${i}" aria-label="${tr('Add '+row.name,row.name+' hinzufügen')}, ${rowAmount(row)}, ${rowKcal(row)} kcal">
+          ${mealIcons[row.meal] || navIcons.diet}
           <span class="row-main"><b>${row.name}</b><small>${rowAmount(row)} · ${rowKcal(row)} kcal</small></span>
           <span class="food-quick-plus" aria-hidden="true">${icons.plus}</span></button>`)}</div>` : ''}
-      ${unavailable[ai] ? html`<p class="muted small food-unavailable">${icons.sparkle}${unavailable[ai]}</p>` : ''}`,
+      `,
     onMount(sheet,close){
+      const aiEntry=sheet.querySelector('[data-food-ai]');
+      on(sheet,'change','[data-chat-history]',(_,input)=>{
+        if(key()===owner && !write(sharingKey(owner),input.checked)) input.checked=sharesFood(owner);
+      });
+      let shown=ai;
+      async function updateGemini(retry=false) {
+        if (retry) render(aiEntry,geminiEntry('checking'));
+        const status=await checkFoodVision(retry);
+        if (menu.signal.aborted || !sheet.isConnected || key()!==owner) return;
+        if (retry || status!==shown) render(aiEntry,geminiEntry(status));
+        shown=status;
+        if (retry) aiEntry.querySelector('button')?.focus({preventScroll:true});
+      }
+      void updateGemini();
+      stopStatus=listen('gym:account',()=>updateGemini());
+      window.addEventListener('online',()=>updateGemini(true),{signal:menu.signal});
+      window.addEventListener('offline',()=>updateGemini(),{signal:menu.signal});
+      on(sheet,'click','[data-refresh-gemini]',()=>updateGemini(true));
       on(sheet,'click','[data-food-method]',(_,button)=>close(button.dataset.foodMethod));
       on(sheet,'click','[data-quick-food]',(_,button)=>close({quick:quick[+button.dataset.quickFood]}));
-    },
-    actions:[{label:tr('Cancel','Abbrechen')}]});
+    }});
+  menu.abort();
+  stopStatus?.();
   if(!choice || owner!==key())return false;
   if(choice.quick){
     const row={...choice.quick,id:newSessionId(),date:selected||ymd(),meal};
@@ -761,15 +834,48 @@ function mountMealChat(sheet, list, owner, signal) {
   const attachment = sheet.querySelector('[data-chat-attachment]'), send = sheet.querySelector('[data-chat-send]');
   const status = sheet.querySelector('[data-chat-status]'), add = sheet.querySelector('[data-extra-food]');
   const submit = sheet.querySelector('button[type=submit]');
-  const turns = [];
+  const turns = [], sentPhotos = new Set();
+  const summary=sheet.querySelector('[data-food-total]'), thread=sheet.querySelector('.meal-chat-thread');
+  sheet.querySelector('.meal-chat-result').append(sheet.querySelector('.sheet-actions'));
+  const scrollChat=()=>{thread.scrollTop=thread.scrollHeight;};
+  const resizeBox=()=>{
+    box.style.height='auto';
+    box.style.height=Math.min(96,box.scrollHeight)+'px';
+  };
+  const editEstimate=open=>{
+    summary.setAttribute('aria-expanded',String(open));
+    sheet.classList.toggle('editing-estimate',open);
+    sheet.querySelector('.sheet-body').scrollTop=0;
+    if(!open) scrollChat();
+  };
+  summary.addEventListener('click',()=>editEstimate(summary.getAttribute('aria-expanded')!=='true'));
+  sheet.querySelector('[data-sheet-close]').addEventListener('click',event=>{
+    if(summary.getAttribute('aria-expanded')==='true'){
+      event.stopImmediatePropagation();
+      editEstimate(false);
+    }
+  },true);
+  sheet.addEventListener('invalid',()=>editEstimate(true),true);
   let file, photo, photoAt = -1, url, pending = false;
-  const say = (role, text, photoSent = false) => {
-    appendContent(log, html`<li class="${role === 'user' ? 'meal-chat-user' : 'meal-chat-gemini'}">
-      <b>${role === 'user' ? 'You' : 'Gemini'}</b><p>${text}</p>${photoSent && text !== 'Meal photo' ? html`<small>Meal photo</small>` : ''}</li>`);
-    log.scrollTop = log.scrollHeight;
+  const say = (role, text, photoUrl) => {
+    const mine=role==='user';
+    const now=new Date();
+    appendContent(log, html`<li class="${mine ? 'meal-chat-user' : 'meal-chat-gemini'}">
+      <span class="sr-only">${mine ? tr('You','Du') : 'Gemini'}</span>
+      ${photoUrl ? html`<img alt="${tr('Meal photo','Foto der Mahlzeit')}">` : ''}
+      ${text?html`<p>${text}</p>`:''}<time datetime="${now.toISOString()}">${now.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}</time></li>`);
+    if(photoUrl) log.lastElementChild.querySelector('img').src=photoUrl;
+    scrollChat();
     return log.lastElementChild;
   };
   const showStatus = text => { status.textContent = text; status.hidden = !text; };
+  const photoTools=sheet.querySelector('[data-chat-tools]'), photoButton=sheet.querySelector('[data-chat-pick-photo]');
+  function showPhotoTools(open){
+    photoTools.hidden=!open;
+    photoButton.setAttribute('aria-expanded',String(open));
+  }
+  const unavailable=tr('Gemini isn’t connected. Tap Send to retry.','Gemini ist nicht verbunden. Tippe auf Senden, um es erneut zu versuchen.');
+  if(!foodVisionReady()) showStatus(unavailable);
   const choosePhoto = next => {
     if (url) URL.revokeObjectURL(url);
     file = next;
@@ -784,8 +890,10 @@ function mountMealChat(sheet, list, owner, signal) {
     submit.hidden = !hasFood;
     submit.disabled = pending || !hasFood;
     add.hidden = !hasFood;
+    summary.disabled = pending;
+    if(!hasFood && sheet.classList.contains('editing-estimate'))editEstimate(false);
     box.readOnly = pending;
-    sheet.querySelector('[data-chat-pick-photo]').disabled = pending;
+    photoButton.disabled = pending;
     sheet.querySelector('[data-chat-remove-photo]').disabled = pending;
   };
   const rows = () => [...list.querySelectorAll('fieldset')];
@@ -797,24 +905,44 @@ function mountMealChat(sheet, list, owner, signal) {
   }).filter(Boolean).join('\n');
   async function sendTurn() {
     if (pending || signal.aborted || owner !== key() || (!box.value.trim() && !file)) return;
-    const text = box.value.trim(), image = file, message = text || 'Meal photo';
-    const currentTurns = [...turns, {role:'user',text:text || 'Estimate the food in this photo.'}];
+    const raw=box.value, text=raw.trim(), image=file;
+    const currentTurns = [...turns, {role:'user',text:text || tr('Estimate the food in this photo.','Schätze die Mahlzeit auf diesem Foto.')}];
     const currentPhoto = image || photo, currentPhotoAt = image ? turns.length : photoAt;
+    showPhotoTools(false);
     pending = true;
     updateActions();
+    if(!foodVisionReady()){
+      showStatus(tr('Connecting…','Verbinden…'));
+      const state=await checkFoodVision(true);
+      if(signal.aborted || owner!==key() || !sheet.isConnected)return;
+      if(state!=='ready'){
+        pending=false;
+        updateActions();
+        showStatus(state==='offline'?tr('You’re offline.','Du bist offline.'):unavailable);
+        return;
+      }
+    }
     const currentDraft = draft();
     for (const group of rows()) group.disabled = true;
-    const outgoing = say('user', message, !!image);
-    showStatus('Gemini is thinking…');
+    showStatus('');
+    box.value='';
+    resizeBox();
+    attachment.hidden=true;
+    const outgoing=say('user',text,url);
+    appendContent(log,html`<li class="meal-chat-gemini meal-chat-typing">${icons.sparkle}<span class="sr-only">${tr('Gemini is typing','Gemini schreibt')}</span><i></i><i></i><i></i></li>`);
+    const typing=log.lastElementChild;
+    scrollChat();
     try {
-      const result = await talkToGemini(currentTurns, currentPhoto, currentPhotoAt, currentDraft, signal, aiContext(text));
+      const context=sharesFood(owner) ? aiContext(text) : '';
+      const result = await talkToGemini(currentTurns, currentPhoto, currentPhotoAt, currentDraft, signal, context);
       if (signal.aborted || owner !== key() || !sheet.isConnected) return;
       const reply = typeof result?.reply === 'string' ? result.reply.trim().slice(0,600) : '';
       if (!reply) throw Error('Gemini sent an empty reply. Try again.');
       turns.push(currentTurns.at(-1), {role:'model',text:reply});
       photo = currentPhoto; photoAt = currentPhotoAt;
+      typing.remove();
       say('model', reply);
-      box.value = '';
+      if(url){sentPhotos.add(url);url=null;}
       choosePhoto();
       if (result.update_estimate && Array.isArray(result.items)) {
         const items = result.items.slice(0,20).filter(item => item && typeof item.name === 'string' && item.name.trim() &&
@@ -828,21 +956,32 @@ function mountMealChat(sheet, list, owner, signal) {
       }
       showStatus('');
     } catch (error) {
+      typing.remove();
       outgoing.remove();
-      if (!signal.aborted && owner === key()) showStatus(error.message || 'Gemini couldn’t send that. Try again.');
+      if (!signal.aborted && owner === key()) {
+        box.value=raw;
+        resizeBox();
+        attachment.hidden=!file;
+        showStatus(error.message || 'Gemini couldn’t send that. Try again.');
+      }
     } finally {
       if (!signal.aborted && owner === key()) {
         for (const group of rows()) group.disabled = false;
         pending = false;
         updateFoodTotals(sheet);
         updateActions();
-        log.scrollTop = log.scrollHeight;
+        scrollChat();
       }
     }
   }
-  signal.addEventListener('abort', () => { if (url) URL.revokeObjectURL(url); }, {once:true});
-  box.addEventListener('input',updateActions);
-  box.addEventListener('click',() => { box.placeholder = nextMealExample(); });
+  const layout=new ResizeObserver(scrollChat);
+  layout.observe(thread);
+  signal.addEventListener('abort', () => {
+    layout.disconnect();
+    if (url) URL.revokeObjectURL(url);
+    for (const sent of sentPhotos) URL.revokeObjectURL(sent);
+  }, {once:true});
+  box.addEventListener('input',()=>{resizeBox();updateActions();});
   box.addEventListener('keydown',event => {
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); void sendTurn(); }
   });
@@ -851,15 +990,18 @@ function mountMealChat(sheet, list, owner, signal) {
     if (!next || signal.aborted || owner !== key() || pending) return;
     if (next.size > 12*1024*1024) { showStatus('Choose an image smaller than 12 MB.'); return; }
     choosePhoto(next);
-    showStatus('');
+    showStatus(foodVisionReady()?'':unavailable);
     updateActions();
   };
-  on(sheet, 'click', '[data-chat-pick-photo]', async () => {
-    const source = await openSheet({ title: 'Add photo', settleHistory: true, actions: [
-      { label: 'Take photo', tone: 'primary', value: 'camera' },
-      { label: 'Choose photo', onClick: close => { close(); fileInput.click(); } },
-    ] });
-    if (source === 'camera' && !signal.aborted && owner === key()) addPhoto(await takeFoodPhoto('meal'));
+  photoButton.addEventListener('click',()=>showPhotoTools(photoTools.hidden));
+  box.addEventListener('focus',()=>showPhotoTools(false));
+  on(sheet,'click','[data-chat-gallery]',()=>{
+    showPhotoTools(false);
+    fileInput.click();
+  });
+  on(sheet,'click','[data-chat-camera]',async()=>{
+    showPhotoTools(false);
+    if(!signal.aborted && owner===key()) addPhoto(await takeFoodPhoto('meal'));
   });
   on(sheet,'click','[data-chat-remove-photo]',() => { choosePhoto(); updateActions(); });
   fileInput.addEventListener('change', () => {
@@ -881,10 +1023,8 @@ function mountMealChat(sheet, list, owner, signal) {
   updateActions();
 }
 
-// No consent popup (the owner's call, 7 Dec 2026): the sheets say the AI is Google's Gemini instead.
-const aiConsent=async()=>true;
 
-function packageScanFields(kind, ai) {
+function packageScanFields(kind) {
   const barcode = kind === 'barcode';
   return html`<section class="food-scan-panel" aria-label="Package photo">
     <p class="food-scan-prompt">${icons[barcode ? 'barcode' : 'label']}
@@ -892,18 +1032,18 @@ function packageScanFields(kind, ai) {
     </p>
     <div class="food-scan-actions">
       <button type="button" class="btn btn-primary" data-package-camera>${icons.camera} Take photo</button>
-      <button type="button" class="btn btn-soft" data-package-choose>Choose photo</button>
+      <button type="button" class="btn btn-soft" data-package-choose>${icons.image} Choose photo</button>
     </div>
     <input hidden type="file" accept="image/*" data-package-file>
-    <div class="package-preview${ai ? ' ai-scan' : ''}" data-package-preview hidden>
+    <div class="package-preview" data-package-preview hidden>
       <canvas class="package-crop-photo" aria-label="Selected package photo"></canvas>
       <div class="btn-row">
-        <button type="button" class="link-btn" data-rotate-package>Rotate</button>
-        <button type="button" class="link-btn" data-crop-package>Crop</button>
+        <button type="button" class="link-btn" data-rotate-package>${icons.rotate} Rotate</button>
+        <button type="button" class="link-btn" data-crop-package>${icons.crop} Crop</button>
       </div>
       <p data-crop-hint hidden></p>
       <button type="button" class="btn btn-primary" data-read-package>${barcode ? 'Read barcode' : 'Scan label'}</button>
-      ${!barcode && ai ? html`<button type="button" class="btn btn-soft" data-read-local>Read on this device</button>` : ''}
+      <button type="button" class="btn btn-soft" data-read-gemini hidden>${icons.sparkle} ${tr('Read with Gemini','Mit Gemini lesen')}</button>
     </div>
     <p class="muted small" role="status" data-package-status></p>
     ${!barcode ? html`<details data-label-transcript hidden><summary>Detected label text</summary><pre></pre></details>` : ''}
@@ -916,24 +1056,12 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
   const picking = mode === 'saved' || mode === 'favorite' || mode === 'search';
   const lifetime=new AbortController();
   const stopAccount=listen('gym:account',()=>{if(key()!==accountKey)lifetime.abort();});
-  const title = {chat:'Talk with Gemini',barcode:'Scan barcode',label:'Scan nutrition label',search:tr('Search foods','Lebensmittel suchen'),favorite:'Favorite foods',saved:'Recent & recipes',manual:existing?tr('Edit food','Eintrag bearbeiten'):tr('Create food','Essen eintragen')}[mode];
-  const saved=await openSheet({title, settleHistory:true, subtitle:mealName(meal), navigation:'back',
+  const title = {chat:'Gemini',barcode:'Scan barcode',label:'Scan nutrition label',search:tr('Search foods','Lebensmittel suchen'),favorite:'Favorite foods',saved:'Recent & recipes',manual:existing?tr('Edit food','Eintrag bearbeiten'):tr('Create food','Essen eintragen')}[mode];
+  const saved=await openSheet({title:chat?html`<span class="meal-chat-avatar">${icons.sparkle}</span>Gemini`:title,
+    fullScreen:chat,settleHistory:true,subtitle:chat?mealName(meal)+' · '+dateLabel(date):mealName(meal),navigation:'back',
     className:'food-sheet'+(chat?' meal-chat-sheet':''), body:html`
-    ${scanning ? packageScanFields(mode, foodVisionReady()) : ''}
-    ${chat ? html`<div class="meal-chat">
-      <ol class="meal-chat-messages" data-chat-log role="log" aria-label="Meal conversation" aria-live="polite">
-        <li class="meal-chat-gemini"><b>Gemini</b><p>${tr('What did you eat? Add a photo or describe the food and portion.','Was hast du gegessen? Füge ein Foto hinzu oder beschreibe das Essen und die Menge.')}</p></li>
-      </ol>
-      <div class="meal-chat-composer">
-        <label class="sr-only" for="mealChatMessage">Message Gemini</label>
-        <textarea id="mealChatMessage" class="input" rows="3" maxlength="600" placeholder="${nextMealExample()}"></textarea>
-        <div class="meal-chat-attachment" data-chat-attachment hidden><img alt="" data-chat-preview><span>Meal photo attached</span><button type="button" class="link-btn" data-chat-remove-photo>Remove</button></div>
-        <input type="file" accept="image/*" data-chat-file hidden>
-        <div class="meal-chat-actions"><button type="button" class="btn btn-soft" data-chat-pick-photo>${icons.camera} Add photo</button>
-          <button type="button" class="btn btn-primary" data-chat-send>Send</button></div>
-        <p data-chat-status role="status" class="muted small" hidden></p>
-      </div>
-    </div><div class="diet-food-total" data-food-total hidden><span>Meal estimate</span><b></b><small></small></div>` : ''}
+    ${scanning ? packageScanFields(mode) : ''}
+    ${chat ? chatStart() : ''}
     ${mode==='barcode' ? libraryFields() : ''}
     ${mode==='search' ? libraryFields(tr('Food name','Lebensmittel'),tr('Try oats','z. B. Haferflocken')) : ''}
     ${mode==='favorite' ? html`<div class="favorite-search"${favorites().length ? '' : html` hidden`}>${icons.search}
@@ -943,8 +1071,7 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
     ${mode==='saved' && recipes().length ? choiceField({label:'Saved meals',value:'Choose recipe',field:'diet-recipe'}) : ''}
     ${mode==='saved' && recent.length ? choiceField({label:'Recent foods',value:'Choose food',field:'diet-recent'}) : ''}
     <div data-food-list>${chat || picking ? '' : foodFields(existing || {})}</div>
-    ${chat ? html`<button type="button" class="link-btn" data-extra-food hidden>Add another food</button>` : ''}
-    ${!chat ? favoriteCheckbox(existing) : ''}
+    ${chat ? chatComposer() : favoriteCheckbox(existing)}
     <p class="form-error" aria-live="polite"></p>`,
     onMount(sheet, close) {
       const field = name=>sheet.querySelector('[name="'+name+'"]'), list=sheet.querySelector('[data-food-list]');
@@ -974,7 +1101,7 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         if(target.name==='portions') target.dataset.entered='true';
         const details=target.closest('.nutrition-details');
         if (details) details.querySelector('summary small').textContent=[...details.querySelectorAll('input')].filter(el=>el.value!=='').length+'/4';
-        if(target.matches('input[type=number]') && target.closest('.diet-food-fields')) updateFoodTotals(sheet);
+        if((target.matches('input[type=number]') || (chat && target.name==='food')) && target.closest('.diet-food-fields')) updateFoodTotals(sheet);
       });
       sheet.addEventListener('click',event=>{if(event.target.closest('[data-remove-food],[data-extra-food],[data-add-oil],[data-add-sauce]'))setTimeout(()=>updateFoodTotals(sheet));});
       function selectFood(row) {
@@ -1033,6 +1160,9 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
       let scanNumber=0, packageFile, firstCorner, crop, turns=0, cropping=false;
       const preview=sheet.querySelector('[data-package-preview]'), status=sheet.querySelector('[data-package-status]');
       let recognition;
+      if(scanning) void checkFoodVision().then(status=>{
+        if(!lifetime.signal.aborted && key()===accountKey) preview.querySelector('[data-read-gemini]').hidden=status!=='ready';
+      });
       lifetime.signal.addEventListener('abort',()=>recognition?.abort(),{once:true});
       async function showPreview(){
         recognition?.abort();
@@ -1051,8 +1181,8 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         try{
           await showPreview();
           if(file!==packageFile||lifetime.signal.aborted)return;
-          sheet.querySelector('[data-package-choose]').textContent='Replace photo';
-          if(mode==='barcode'||mode==='label'&&foodVisionReady())await reviewPackage(preview.querySelector('[data-read-package]'));
+          render(sheet.querySelector('[data-package-choose]'),html`${icons.image} Replace photo`);
+          if(mode==='barcode')await reviewPackage(preview.querySelector('[data-read-package]'));
         }catch(error){status.textContent=error.message;}
       }
       on(sheet,'click','[data-package-choose]',()=>sheet.querySelector('[data-package-file]').click());
@@ -1077,16 +1207,16 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         crop={x:Math.min(x,firstCorner.x),y:Math.min(y,firstCorner.y),w,h};
         cropping=false;preview.querySelector('[data-crop-hint]').hidden=true;status.textContent='';await showPreview();
       });
-      async function reviewPackage(trigger,kind=mode,local=false){
+      async function reviewPackage(trigger,kind=mode,local=true){
         if(!packageFile)return;
-        // Labels: the AI reads them far better than on-device text recognition; it falls back here on failure.
+        // Only a tap on Read with Gemini may send a package photo.
         let fellBack=false;
         if(kind==='barcode'&&!local&&foodVisionReady()){
           recognition?.abort();recognition=new AbortController();
           if(await aiBarcode(trigger))return;
           fellBack=true;
         }
-        if(kind==='label'&&!local&&foodVisionReady()&&await aiConsent('The label photo is sent to read the values.')){
+        if(kind==='label'&&!local&&foodVisionReady()){
           const outcome=await aiLabel(trigger);
           if(outcome!=='fallback')return;
           fellBack=true;
@@ -1094,7 +1224,7 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         recognition?.abort();recognition=new AbortController();
         const request=++scanNumber;
         const active=()=>request===scanNumber && !lifetime.signal.aborted && sheet.isConnected && key()===accountKey;
-        status.textContent=fellBack?'The AI didn’t answer, so this phone is reading the label. This can take a while…':'Reading photo on this device…';
+        status.textContent=fellBack?'Gemini didn’t answer. Reading on this device…':'Reading photo on this device…';
         try{
           const result=await scanPackage(packageFile,kind,recognition.signal,crop,turns);
           if(!active())return;
@@ -1121,9 +1251,14 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
           status.textContent='Check the values, enter the product name and confirm your amount.';
         }catch(error){
           if(!active()||error?.name==='AbortError')return;
-          if(kind==='barcode'&&!local&&!fellBack&&foodVisionReady()&&await aiBarcode(trigger))return;
           if(active())status.textContent=error.message;
         }
+      }
+      async function readWithGemini(file,kind,signal){
+        // Match the edited preview and keep everything outside the crop local.
+        const source=await packageCanvas(file,crop,turns,1568);
+        signal.throwIfAborted();
+        return analyzeFood(source,kind,'',signal);
       }
       // Gemini reads the barcode digits from the photo when the phone's decoder can't. True when it found them.
       async function aiBarcode(btn){
@@ -1131,7 +1266,7 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         const active=()=>request===scanNumber && file===packageFile && sheet.isConnected && key()===accountKey;
         btn.disabled=true;status.textContent='Reading the barcode with AI…';
         try{
-          const r=await analyzeFood(file,'barcode','',recognition.signal);
+          const r=await readWithGemini(file,'barcode',recognition.signal);
           if(!active())return true;
           const digits=String(r?.digits||'').replace(/\D/g,'');
           if(!/^\d{8,14}$/.test(digits)){status.textContent='No barcode found in this photo. Take it closer and straight on, or type the number below.';return true;}
@@ -1145,7 +1280,7 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         }finally{btn.disabled=false;}
       }
       on(sheet,'click','[data-read-package]',(_,btn)=>reviewPackage(btn));
-      on(sheet,'click','[data-read-local]',(_,btn)=>reviewPackage(btn,'label',true));
+      on(sheet,'click','[data-read-gemini]',(_,btn)=>reviewPackage(btn,mode,false));
       // Returns 'done', 'stale' (another scan started) or 'fallback' (use the on-device reader).
       async function aiLabel(btn){
         recognition?.abort();recognition=new AbortController();
@@ -1153,7 +1288,7 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         const active=()=>request===scanNumber && file===packageFile && sheet.isConnected && key()===accountKey;
         btn.disabled=true;status.textContent='Reading the label…';
         try{
-          const raw=await analyzeFood(file,'label','',recognition.signal);
+          const raw=await readWithGemini(file,'label',recognition.signal);
           if(!active())return 'stale';
           // -1 (or a missing value) means the AI couldn't read it: leave that field empty.
           const r={...raw};
@@ -1237,13 +1372,14 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
       });
       if (chat) mountMealChat(sheet, list, accountKey, lifetime.signal);
     },
-    actions:[...(!chat ? [{label:tr('Cancel','Abbrechen')}] : []),...(existing ? [{label:tr('Remove','Entfernen'),tone:'ghost',onClick:close=>{
+    actions:[...(existing ? [{label:tr('Remove','Entfernen'),tone:'ghost',onClick:close=>{
       if(accountKey===key() && write(accountKey,diary().filter(row=>row.id!==existing.id))){
         close(true);
         toast('Food removed.',{action:{label:'Undo',onClick:()=>{if(key()===accountKey && !diary().some(r=>r.id===existing.id)){write(accountKey,[...diary(),existing]);renderDiet();}}}});
       }
     }}] : []),{label:chat?tr('Log meal','Mahlzeit eintragen'):existing?tr('Save food','Speichern'):tr('Log food','Eintragen'),tone:'primary',submit:true,onClick:(close,sheet)=>{
       if(accountKey!==key()){close();return;}
+      if(chat && sheet.querySelector('button[type=submit]').disabled)return;
       const groups=[...sheet.querySelectorAll('fieldset')];
       if(!groups.length){sheet.querySelector('.form-error').textContent='Add a food first.';return;}
       const rows=[], pinned=[];
@@ -1268,7 +1404,16 @@ export async function editFood(meal, existing, mode='manual', showQuality=false)
         }
         if (row.saltGrams !== qualityAmount(original,'saltGrams')) delete row.sodiumGrams;
         if (!checkQuality(row,group,sheet.querySelector('.form-error'))) return;
-        if(row.kcal == null){sheet.querySelector('.form-error').textContent=tr('Enter calories.','Kalorien eingeben.');return;}
+        if(row.kcal == null){
+          if(chat) {
+            const summary=sheet.querySelector('[data-food-total]');
+            if(summary.getAttribute('aria-expanded')==='false') summary.click();
+            const details=field('kcal').closest('details');
+            if(details) details.open=true;
+            field('kcal').focus();
+          }
+          sheet.querySelector('.form-error').textContent=tr('Enter calories.','Kalorien eingeben.');return;
+        }
         rows.push(row);
         if ((chat ? group : sheet).querySelector('[data-save-favorite]')?.checked) pinned.push(row);
       }
@@ -1668,7 +1813,7 @@ async function editDietGoals(cycle) {
   await openSheet({title:cycle ? tr('Carb cycling','Carb Cycling') : tr('Nutrition targets','Nährwertziele'),subtitle:tr('Changes apply from today.','Änderungen gelten ab heute.'),className:'diary-goal-sheet',navigation:'close',
     onMount: mountCarbPreview,
     body:html`${cycle ? '' : html`<p class="muted small">${tr('Leave a field blank to skip that nutrient.','Lass nicht benötigte Nährwertfelder leer.')}</p>`}
-    <div class="diet-goals">${cycle ? '' : html`${nutrients.map(([id,label,unit])=>field(id,nutrientName(label)+' ('+unit+')',goals[id]??'',html`type="number" step="any" min="0" max="10000" placeholder="Optional" inputmode="numeric"`))}
+    <div class="diet-goals">${cycle ? '' : html`${nutrients.map(([id,label,unit])=>field(id,html`<span class="goal-field-title">${nutrientIcons[id]}${nutrientName(label)} (${unit})</span>`,goals[id]??'',html`type="number" step="any" min="0" max="10000" placeholder="Optional" inputmode="numeric"`))}
     ${field('water',tr('Water (ml)','Wasser (ml)'),waterGoal(),html`type="number" step="1" min="1" max="10000" required inputmode="numeric"`)}
     <h2>${tr('Carb cycling','Carb Cycling')}</h2>`}
     <p class="muted small">${tr('Scheduled or logged workouts count as training. Leave blank for the daily target.','Geplantes oder erfasstes Training zählt. Leer lassen für das Tagesziel.')}</p>

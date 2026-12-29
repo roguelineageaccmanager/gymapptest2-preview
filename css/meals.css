@@ -64,7 +64,13 @@
   width: 100%; min-height: 44px; margin: 0; padding: 0; border: 0; background: transparent;
   text-align: start; color: inherit; cursor: pointer; font-family: inherit;
 }
-.diary-cycle b { display: flex; align-items: center; gap: 5px; }
+.diary-nutrients [data-macro] b, .score-parts dt, .diary-goal-sheet .goal-field-title {
+  display: inline-flex; align-items: center; gap: 5px; line-height: 1.25;
+}
+.diary-nutrients [data-macro] b > .icon, .score-parts .icon, .diary-goal-sheet .goal-field-title .icon {
+  width: 16px; height: 16px; flex: none; color: var(--accent-text);
+}
+.diary-nutrients .diary-cycle b > .icon:last-child { width: 13px; }
 .diary-cycle .icon, .diary-heading .icon { width: 16px; height: 16px; color: var(--accent-text); }
 
 /* Keep an active meal and its foods together. Unused slots stay compact. */
@@ -150,14 +156,154 @@
 }
 .food-add-sheet .food-methods .icon { width: 20px; height: 20px; color: inherit; }
 .food-saved-links, .food-quick { display: grid; grid-template-columns: minmax(0,1fr); }
-.food-add-sheet .food-library-link { display: flex; gap: 10px; min-height: 46px; padding: 6px 0; border: 0; }
-.food-library-link b { flex: 1; min-width: 0; font-size: 14px; }
-.food-library-link small { color: var(--muted); font-size: 12px; }
+.food-add-sheet .food-saved-links:has([data-food-method=saved]) { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.food-add-sheet .food-library-link { display: flex; gap: 7px; min-height: 46px; padding: 6px 0; border: 0; }
+.food-library-link b { min-width: 0; }
+.food-library-link small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.food-add-sheet .food-library-link.row-btn { justify-content: flex-start; }
 .food-library-link .icon { width: 18px; height: 18px; color: var(--accent-text); }
 .food-add-sheet .food-quick-title { margin: 12px 0 4px; font-size: 16px; }
 .food-quick-plus { display: grid; flex: none; place-items: center; width: 32px; color: var(--accent-text); }
-.food-unavailable { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 12px; }
-.food-unavailable .icon { width: 16px; height: 16px; }
+.food-add-sheet .food-ai-status { display: flex; align-items: center; min-height: 44px; gap: 8px; margin: -4px 0 6px; }
+.food-ai-status b { font-size: 15px; }
+.food-chat-link {
+  display: inline-flex; gap: 7px; align-items: center; padding: 0; min-height: 44px; border: 0;
+  background: transparent; color: var(--text); font-size: 15px; font-weight: 720;
+}
+.food-chat-link .icon { width: 20px; height: 20px; color: var(--accent-text); }
+.food-chat-link .icon:last-child { width: 14px; height: 14px; }
+.food-ai-status > .icon { color: var(--accent-text); width: 20px; height: 20px; }
+.food-ai-status > span { flex: 1; text-align: end; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.food-add-sheet .food-search-entry { width: 100%; padding-inline: 14px; gap: 10px; min-height: 46px; font-size: 15px; margin-bottom: 4px; }
+.food-search-entry span { flex: 1; text-align: start; white-space: normal; }
+.food-search-entry small { font-size: 12px; font-weight: 560; }
+.food-add-sheet .food-quick .row-btn > .icon { width: 19px; height: 19px; flex: none; color: var(--muted); }
+.food-quick .food-quick-plus { width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb,var(--accent) 10%,transparent); }
+:root:is([data-no-backgrounds],[data-clear-fill]) .food-quick-plus { background: transparent; }
+.food-add-sheet .sheet-body > .form-status:empty { display: none; }
+.food-add-sheet .food-library-link b { font-size: 13px; white-space: normal; overflow-wrap: anywhere; }
+.food-add-sheet .food-quick .row-btn { min-height: 54px; }
+.package-preview .icon { width: 18px; height: 18px; flex: none; }
+/* Gemini conversation. The estimate opens in place so the transcript and draft survive edits. */
+#sheetRoot .sheet-fullscreen > .meal-chat-sheet {
+  padding-inline: max(10px,calc(var(--ios-side-inset,0px) + 8px));
+}
+.meal-chat-sheet .sheet-head { padding: 2px 0 16px; }
+.meal-chat-sheet .sheet-head > div { position: relative; padding-inline-start: 55px; }
+.meal-chat-sheet .sheet-head h2 { font-size: 19px; }
+.meal-chat-sheet .sheet-sub { font-size: 13px; font-weight: 520; }
+.meal-chat-avatar {
+  position: absolute; inset-inline-start: 0; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 43px; height: 43px;
+  color: var(--accent-text); background: color-mix(in srgb,var(--accent) 15%,transparent); border-radius: 50%;
+}
+.meal-chat-avatar .icon { width: 26px; height: 26px; }
+.meal-chat-sheet .sheet-body { display: flex; flex-direction: column; gap: 12px; }
+.meal-chat-sheet:not(.editing-estimate) .sheet-body { overflow: hidden; }
+.meal-chat-sheet .sheet-body > :not(.meal-chat-thread) { flex-shrink: 0; }
+.meal-chat-sheet :is([data-food-list], .form-error, .form-status):empty,
+.meal-chat-sheet .meal-chat-result:has([data-food-total][hidden]),
+.meal-chat-sheet:not(.editing-estimate) :is([data-food-list],[data-extra-food]),
+.meal-chat-sheet.editing-estimate :is(.meal-chat-composer,.meal-chat-messages) { display: none; }
+.meal-chat-sheet [data-food-list] { display: grid; gap: 10px; }
+.meal-chat-sheet [data-extra-food] { align-self: flex-start; }
+.meal-chat-thread { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.editing-estimate .meal-chat-thread { flex: none; overflow: visible; }
+.meal-chat-messages { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 14px 0; list-style: none; }
+.meal-chat-messages li { flex: none; min-width: 0; max-width: 85%; overflow-wrap: anywhere; padding: 12px 15px; }
+.meal-chat-messages p { margin: 0; white-space: pre-wrap; font-size: 16px; line-height: 1.45; }
+.meal-chat-messages time { display: block; margin-top: 5px; text-align: end; font-size: 11px; opacity: .76; }
+.meal-chat-gemini {
+  align-self: flex-start; color: var(--text); background: var(--surface);
+  border-radius: 19px 19px 19px 5px;
+}
+.meal-chat-user {
+  align-self: flex-end; background: var(--selected-bg,var(--accent)); color: var(--selected-ink,var(--accent-ink));
+  border-radius: 19px 19px 5px 19px;
+}
+.meal-chat-user img { display: block; max-width: 100%; width: 170px; height: 120px; object-fit: cover; border-radius: 11px; }
+.meal-chat-user img + p { margin-top: 7px; }
+.meal-chat-typing { display: flex; align-items: center; gap: 5px; color: var(--muted); }
+.meal-chat-typing .icon { margin-inline-end: 6px; }
+.meal-chat-typing i { border-radius: 50%; width: 5px; height: 5px; background: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .meal-chat-messages li:not(:first-child) { animation: meal-message-in .16s ease-out; }
+  .meal-chat-typing i { animation: meal-typing .9s ease-in-out infinite alternate; }
+  .meal-chat-typing i:nth-of-type(2) { animation-delay: .15s; }
+  .meal-chat-typing i:nth-of-type(3) { animation-delay: .3s; }
+}
+@keyframes meal-message-in { from { opacity: .2; transform: translateY(5px); } }
+@keyframes meal-typing { from { opacity: .35; } to { opacity: 1; transform: translateY(-2px); } }
+.meal-chat-result {
+  display: grid; gap: 10px; padding: 12px 14px; margin: 4px 0 8px; border-radius: 18px;
+  background: color-mix(in srgb,var(--accent) 10%,transparent);
+}
+.meal-chat-result .sheet-actions { padding-top: 0; }
+.meal-chat-result .sheet-actions .btn { min-height: 44px; }
+.meal-chat-estimate {
+  display: flex; align-items: center; text-align: start; gap: 10px; width: 100%; min-height: 44px; padding: 0;
+  border: 0; color: var(--text); background: transparent;
+}
+.meal-estimate-body { flex: 1; min-width: 0; display: grid; gap: 4px; font-size: 14px; }
+.meal-estimate-body b { font-size: 16px; }
+.meal-estimate-body small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meal-estimate-edit, .meal-estimate-done { display: inline-flex; gap: 5px; color: var(--accent-text); font-size: 13px; font-weight: 700; }
+.meal-chat-estimate .icon { width: 16px; height: 16px; }
+.meal-chat-estimate[aria-expanded=true] .meal-estimate-edit,
+.meal-chat-estimate[aria-expanded=false] .meal-estimate-done { display: none; }
+.meal-chat-composer { display: grid; gap: 4px; padding: 2px 0 0; }
+.meal-chat-composer [data-chat-status] { font-size: 13px; margin: 0 3px 6px; }
+.meal-chat-input {
+  display: flex; align-items: flex-end; gap: 3px; padding: 3px; min-width: 0; border-radius: 27px;
+  background: var(--field-bg,var(--surface-2)); border: 1px solid var(--line);
+}
+.meal-chat-input:focus-within { border-color: color-mix(in srgb,var(--accent-text) 55%,transparent); }
+.meal-chat-input button, .meal-chat-attachment button {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0;
+  border-radius: 50%; background: transparent; color: var(--text);
+}
+.meal-chat-input .icon { width: 22px; height: 22px; }
+.meal-chat-input [data-chat-send] .icon { width: 19px; height: 19px; margin-inline-end: 2px; }
+html:root .meal-chat-input [data-chat-send]:disabled { opacity: .48; }
+.meal-chat-input #mealChatMessage {
+  align-self: center; flex: 1; min-width: 0; height: 22px; min-height: 22px; max-height: 96px; padding: 0;
+  font: inherit; font-size: 16px; line-height: 22px; resize: none; color: var(--text);
+  background: transparent; border: 0; border-radius: 0; box-shadow: none; outline: none;
+}
+.meal-chat-input #mealChatMessage::placeholder { color: var(--muted); opacity: .95; }
+.meal-chat-attachment { display: flex; align-items: center; justify-self: start; gap: 2px; margin-bottom: 4px; }
+.meal-chat-attachment img { width: 62px; height: 52px; border-radius: 12px; object-fit: cover; }
+.meal-chat-attachment .icon { width: 17px; height: 17px; }
+.meal-chat-share {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 6px;
+  color: var(--muted); font-size: 12px; font-weight: 550; cursor: pointer;
+}
+.meal-chat-share input { appearance: none; flex: none; display: grid; align-items: center; width: 34px; height: 20px; margin: 0; padding: 3px; border-radius: 20px; border: 0; background: var(--surface-2); color: var(--muted); cursor: pointer; }
+.meal-chat-share input::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+.meal-chat-share input:checked { background: var(--selected-bg,var(--accent)); color: var(--selected-ink,var(--accent-ink)); }
+.meal-chat-share input:checked::before { transform: translateX(14px); }
+.meal-photo-tools { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 6px; }
+.meal-photo-tools .btn { flex-direction: column; gap: 5px; font-size: 13px; min-height: 64px; padding: 6px; }
+.meal-chat-input [data-chat-pick-photo][aria-expanded=true] .icon { transform: rotate(45deg); }
+:root:is([data-no-backgrounds],[data-clear-fill]) .meal-chat-result { padding-inline: 3px; background: transparent; }
+:root:is([data-no-backgrounds],[data-clear-fill]) .meal-chat-gemini { background: color-mix(in srgb,var(--text) 7%,transparent); }
+.food-add-sheet:not(:has([data-food-method=chat])) .meal-chat-share { display: none; }
+.food-add-sheet .meal-chat-share { margin: -7px 0 6px; }
+@media (max-height: 500px) {
+  .meal-chat-sheet .sheet-head { padding-block: 0 5px; }
+  .meal-chat-sheet .sheet-body { gap: 6px; }
+  .meal-chat-input #mealChatMessage { max-height: 66px; }
+}
+
+@container (max-width:330px) {
+  .diary-nutrients [data-macro] b { gap: 3px; }
+  .diary-nutrients [data-macro] b > .icon { width: 14px; height: 14px; }
+}
+@media (max-width:360px) {
+  .food-add-sheet .food-library-link { gap: 5px; }
+  .food-add-sheet .food-library-link b { font-size: 12px; }
+  .score-parts dt { font-size: 13px; }
+}
 /* Expanding optional fields should scroll the body, never the outer dialog. */
 .sheet.diary-quick-sheet { overflow: clip; }
 .diary-goal-sheet .sheet-actions { grid-template-columns: minmax(0,1fr); }

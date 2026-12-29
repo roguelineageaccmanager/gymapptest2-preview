@@ -5,13 +5,32 @@ import { supabase } from './client.js';
 import { account } from './sync.js';
 
 const cfg = window.GYM_CLOUD_CONFIG || {};
+const endpoint = cfg.url?.replace(/\/$/, '') + '/functions/v1/food-vision';
+let availability = 'checking', pending, checkedAt = 0;
 export function foodVisionStatus() {
   if (cfg.foodVision !== true || !cfg.url) return 'disabled';
   if (navigator.onLine === false) return 'offline';
   if (!account.user) return 'signedOut';
-  return account.ready ? 'ready' : 'connecting';
+  return account.ready ? availability : 'connecting';
 }
 export const foodVisionReady = () => foodVisionStatus() === 'ready';
+
+// Never block the offline food tools on a model connection. Recheck on
+// reopening Add food so a new server key works without another app update.
+export async function checkFoodVision(force = false) {
+  if (!['checking','ready','disconnected','unreachable'].includes(foodVisionStatus())) return foodVisionStatus();
+  if (!force && Date.now()-checkedAt < 60000) return foodVisionStatus();
+  pending ??= fetch(endpoint,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6000)})
+    .then(async response=>{
+      if (!response.ok) return 'unreachable';
+      const {ready}=await response.json();
+      return ready===true ? 'ready' : ready===false ? 'disconnected' : 'unreachable';
+    })
+    .catch(()=>'unreachable')
+    .then(status=>{ availability=status; checkedAt=Date.now(); pending=null; });
+  await pending;
+  return foodVisionStatus();
+}
 
 // Long edge 1568 px is what the model looks at anyway; smaller uploads are faster.
 async function photoData(file) {
@@ -50,7 +69,7 @@ async function requestFoodVision(body, signal) {
   if (!data.session) throw Error(MESSAGES.sign_in);
   let response;
   try {
-    response = await fetch(cfg.url.replace(/\/$/, '') + '/functions/v1/food-vision', {
+    response = await fetch(endpoint, {
       method: 'POST', signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(60000)]) : AbortSignal.timeout(60000),
       headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + data.session.access_token, 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -60,6 +79,7 @@ async function requestFoodVision(body, signal) {
     throw Error('Couldn’t reach Gemini. Check your connection and try again.', { cause: error });
   }
   const payload = await response.json().catch(() => ({}));
+  if (payload.error === 'not_configured') { availability='disconnected'; checkedAt=0; }
   if (!response.ok) throw Object.assign(Error(MESSAGES[payload.error] || 'Gemini couldn’t answer. Try again or enter the food yourself.'), {code: payload.error});
   return payload.result;
 }

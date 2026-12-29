@@ -32,7 +32,7 @@ const HEDGE_MS = 6000, MEAL_TRY_MS = 20000;
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
 };
 const reply = (body, status = 200) => Response.json(body, { status, headers: cors });
 
@@ -197,8 +197,11 @@ async function analyze(mode, media, image, note, context, chat) {
 
 Deno.serve(async request => {
   if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
+  // A configuration check needs no meal, account data or model request.
+  if (request.method === 'GET') return Response.json({ready:!!env('GEMINI_API_KEY').trim()},
+    {headers:{...cors, 'Cache-Control':'no-store'}});
   if (request.method !== 'POST') return reply({ error: 'method' }, 405);
-  if (!env('GEMINI_API_KEY')) return reply({ error: 'not_configured' }, 503);
+  if (!env('GEMINI_API_KEY').trim()) return reply({ error: 'not_configured' }, 503);
   let body;
   try { body = await request.json(); } catch { return reply({ error: 'bad_request' }, 400); }
   const mode = ['label', 'describe', 'barcode', 'chat'].includes(body?.mode) ? body.mode : 'meal';

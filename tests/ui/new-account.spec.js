@@ -57,6 +57,164 @@ async function enter(page, baseURL, signup = true, options = {}) {
   return {photos,user};
 }
 
+test('Gemini reconnects without a reload and keeps food edits local until confirmed',async({page,baseURL},info)=>{
+  await page.setViewportSize({width:320,height:680});
+  const sent=[];
+  let ready=false;
+  await page.route('**/cloud-config.js',route=>route.fulfill({contentType:'text/javascript',
+    body:'window.GYM_CLOUD_CONFIG={url:location.origin,anonKey:"mock",foodVision:true};'}));
+  await page.route('**/functions/v1/food-vision',route=>{
+    const request=route.request();
+    if(request.method()==='GET') return route.fulfill({json:{ready}});
+    const payload=request.postDataJSON();
+    sent.push(payload);
+    const result=payload.mode==='label' ? {readable:true,kcal:340,protein:12,basis:'100g'} :
+      {reply:'Please review the estimate.',update_estimate:true,items:[{name:'Rolled oats',grams:50,kcal_100g:340,protein_100g:12,carbs_100g:55,fat_100g:7}]};
+    return route.fulfill({json:{result}});
+  });
+  await enter(page,baseURL,false);
+  const add=page.locator('[data-meal=Breakfast] [data-diet-action=add]');
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await add.click();
+  await expect(page.locator('[data-gemini-state=disconnected]')).toBeVisible();
+  await expect(page.locator('[data-food-method=search]')).toBeEnabled();
+  await page.screenshot({path:info.outputPath('gemini-disconnected.png'),scale:'css',animations:'disabled'});
+  await page.locator('[data-food-method=chat]').click();
+  await page.locator('#mealChatMessage').fill('oats');
+  await page.locator('[data-chat-send]').click();
+  await expect(page.locator('[data-chat-status]')).toContainText('connected');
+  await expect(page.locator('#mealChatMessage')).toHaveValue('oats');
+  expect(sent).toHaveLength(0);
+  await page.locator('.meal-chat-sheet [data-sheet-close]').click();
+  await expect(page.locator('[data-refresh-gemini]')).toBeVisible();
+  ready=true;
+  await page.locator('[data-refresh-gemini]').click();
+  const chat=page.locator('[data-food-method=chat]');
+  await expect(chat).toBeVisible();
+  await page.screenshot({path:info.outputPath('gemini-connected.png'),scale:'css',animations:'disabled'});
+  const history=page.locator('[data-chat-history]');
+  await expect(history).toBeChecked();
+  await expect(history).toBeVisible();
+  await chat.click();
+  await expect(page.locator('.meal-chat-sheet [data-chat-history]')).toHaveCount(0);
+  await expectFullScreen(page.locator('.meal-chat-sheet'),page.viewportSize());
+  await page.locator('[data-chat-pick-photo]').click();
+  await expect(page.locator('[data-chat-gallery]')).toBeVisible();
+  await expect(page.locator('[data-chat-camera]')).toBeVisible();
+  await page.screenshot({path:info.outputPath('gemini-photo.png'),scale:'css',animations:'disabled'});
+  const choose=page.waitForEvent('filechooser');
+  await page.locator('[data-chat-gallery]').click();
+  await (await choose).setFiles([]);
+  await expect(page.locator('[data-chat-tools]')).toBeHidden();
+  await page.locator('#mealChatMessage').fill('50g rolled oats');
+  await expect(page.locator('[data-chat-send]')).toBeEnabled();
+  await page.screenshot({path:info.outputPath('gemini-chat.png'),scale:'css'});
+  expect(sent).toHaveLength(0);
+  await page.locator('[data-chat-send]').click();
+  await expect(page.locator('.food-sheet [name=food]')).toHaveValue('Rolled oats');
+  expect(sent).toMatchObject([{mode:'chat',context:'',image:''}]);
+  await expect(page.locator('#page-diet')).not.toContainText('Rolled oats');
+  const estimate=page.locator('[data-food-total]');
+  await expect(estimate).toContainText('170 kcal');
+  await expect(page.locator('[data-food-list]')).toBeHidden();
+  await page.screenshot({path:info.outputPath('gemini-reply.png'),scale:'css',animations:'disabled'});
+  await estimate.click();
+  await page.locator('.food-sheet [name=portions]').fill('60');
+  await expect(estimate).toContainText('204 kcal');
+  await estimate.click();
+  await expect(page.locator('[data-chat-send]')).toBeVisible();
+  await page.getByRole('button',{name:'Log meal',exact:true}).click();
+  await expect(page.locator('#page-diet')).toContainText('Rolled oats');
+
+  await add.click();
+  await chat.click();
+  await page.locator('#mealChatMessage').fill('Same oats');
+  await page.locator('#mealChatMessage').press('Enter');
+  await expect(estimate).toBeVisible();
+  expect(sent[1].context).toContain('Rolled oats');
+  await page.locator('#mealChatMessage').fill('Change to 60 grams');
+  await page.locator('[data-chat-send]').click();
+  await expect(page.locator('.meal-chat-user')).toHaveCount(2);
+  await expect(page.locator('.meal-chat-typing')).toHaveCount(0);
+  expect(sent[2].context).toContain('Rolled oats');
+  expect(sent[2].turns).toHaveLength(3);
+  await page.locator('.meal-chat-sheet [data-sheet-close]').click();
+  await history.uncheck();
+  await chat.click();
+  await page.locator('#mealChatMessage').fill('Another portion');
+  await page.locator('[data-chat-send]').click();
+  await expect(estimate).toBeVisible();
+  expect(sent[3].context).toBe('');
+  await page.locator('.meal-chat-sheet [data-sheet-close]').click();
+  await expect(history).not.toBeChecked();
+  await page.locator('[data-food-method=label]').click();
+  const png=await page.evaluate(()=>{
+    const c=document.createElement('canvas');
+    c.width=240; c.height=120;
+    c.getContext('2d').fillRect(20,20,60,45);
+    return c.toDataURL().split(',')[1];
+  });
+  await page.locator('[data-package-file]').setInputFiles({name:'label.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+  await expect(page.locator('[data-read-package]')).toBeVisible();
+  await expect(page.locator('[data-rotate-package]')).toBeVisible();
+  await page.locator('[data-crop-package]').click();
+  const canvas=page.locator('canvas.package-crop-photo');
+  const {width,height}=await canvas.boundingBox();
+  await canvas.click({position:{x:width*.25,y:height*.25}});
+  await canvas.click({position:{x:width*.75,y:height*.75}});
+  await expect.poll(()=>canvas.evaluate(c=>c.width)).toBeLessThan(130);
+  expect(sent).toHaveLength(4);
+  await page.locator('[data-read-gemini]').click();
+  await expect(page.locator('.food-sheet [name=kcal]')).toHaveValue('340');
+  expect(sent).toHaveLength(5);
+  expect(sent[4].mode).toBe('label');
+  const size=await page.evaluate(async data=>{
+    const image=new Image();
+    image.src='data:image/jpeg;base64,'+data;
+    await image.decode();
+    return [image.naturalWidth,image.naturalHeight];
+  },sent[4].image);
+  expect(size).toEqual(await canvas.evaluate(c=>[c.width,c.height]));
+});
+
+for(const [width,theme] of [[390,'Purple'],[430,'White']]){
+  test('Gemini keeps the composer in reach at '+width,async({page,baseURL},info)=>{
+    await page.setViewportSize({width,height:820});
+    await page.route('**/cloud-config.js',route=>route.fulfill({contentType:'text/javascript',
+      body:'window.GYM_CLOUD_CONFIG={url:location.origin,anonKey:"mock",foodVision:true};'}));
+    let turns=0;
+    await page.route('**/functions/v1/food-vision',route=>{
+      if(route.request().method()==='GET') return route.fulfill({json:{ready:true}});
+      const result=++turns===1 ? {reply:'How much milk did you use?',update_estimate:false,items:[]} :
+        {reply:'That comes to about 245 calories. I used semi-skimmed milk.',update_estimate:true,items:[
+          {name:'Rolled oats',grams:50,kcal_100g:340,protein_100g:12},
+          {name:'Milk',grams:150,kcal_100g:50,protein_100g:3.4}]};
+      return route.fulfill({json:{result}});
+    });
+    await enter(page,baseURL,false,{theme,glass:width===430,preferences:{clearBackgrounds:false}});
+    await page.locator('.nav-btn[data-page=diet]').click();
+    await page.locator('[data-meal=Breakfast] [data-diet-action=add]').click();
+    await page.locator('[data-food-method=chat]').click();
+    const box=page.locator('#mealChatMessage'), send=page.locator('[data-chat-send]');
+    const capture=async name=>page.screenshot({path:info.outputPath(name+'.png'),scale:'css',animations:'disabled'});
+    await box.fill('50 g oats with milk');
+    await send.click();
+    await expect(page.locator('[data-chat-log]')).toContainText('How much milk');
+    await box.fill('About 150 ml');
+    await send.click();
+    await expect(page.locator('[data-food-total]')).toContainText('245 kcal');
+    await expect(send).toBeInViewport();
+    await capture('conversation');
+    await page.setViewportSize({width,height:414});
+    await box.fill('One more thing. '.repeat(22));
+    await expect(send).toBeInViewport({ratio:0.99});
+    await expect(page.locator('[data-chat-pick-photo]')).toBeInViewport({ratio:0.99});
+    const sheet=page.locator('.meal-chat-sheet');
+    expect(await sheet.evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
+    await capture('short-screen');
+  });
+}
+
 async function expectFullScreen(dialog,{width,height},y=0) {
   await expect(dialog.locator('.sheet-handle')).toHaveCount(0);
   await expect(dialog).toHaveCSS('border-radius','0px');
@@ -336,4 +494,74 @@ test.describe('full-screen setup with a phone keyboard',()=>{
       await expect(dialog.locator('[data-choose-picture]')).toBeVisible();
     });
   }
+});
+
+test('Gemini keeps a failed photo and message for retry, then waits for meal confirmation',async({page,baseURL})=>{
+  const sent=[];
+  let release;
+  const pending=new Promise(resolve=>{release=resolve;});
+  await page.route('**/cloud-config.js',route=>route.fulfill({contentType:'text/javascript',
+    body:'window.GYM_CLOUD_CONFIG={url:location.origin,anonKey:"mock",foodVision:true};'}));
+  await page.route('**/functions/v1/food-vision',async route=>{
+    const request=route.request();
+    if(request.method()==='GET') return route.fulfill({json:{ready:true}});
+    sent.push(request.postDataJSON());
+    if(sent.length===1){
+      await pending;
+      return route.fulfill({status:503,json:{error:'unavailable'}});
+    }
+    return route.fulfill({json:{result:{reply:'Review your toast.',update_estimate:true,
+      items:[{name:'Rye toast',grams:40,kcal_100g:250,protein_100g:8,carbs_100g:48,fat_100g:3}]}}});
+  });
+  await enter(page,baseURL,false);
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await page.locator('[data-meal=Breakfast] [data-diet-action=add]').click();
+  await page.locator('[data-food-method=chat]').click();
+  const message=page.locator('#mealChatMessage'), send=page.locator('[data-chat-send]');
+  const preview=page.locator('[data-chat-preview]'), attachment=page.locator('[data-chat-attachment]');
+  const diary=()=>page.evaluate(async()=>{
+    const {foodOn}=await import('/js/ui/diet.js');
+    const {ymd}=await import('/js/core/dates.js');
+    return foodOn(ymd()).map(row=>row.name);
+  });
+  const png=await page.evaluate(()=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=96; canvas.height=64;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#be8749';
+    ctx.fillRect(20,8,56,48);
+    return canvas.toDataURL().split(',')[1];
+  });
+  const text='One slice of rye toast';
+  await message.fill(text);
+  await page.locator('[data-chat-file]').setInputFiles({name:'toast.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+  await expect(attachment).toBeVisible();
+  await expect(preview).toHaveJSProperty('naturalWidth',96);
+  expect(sent).toHaveLength(0);
+  try{
+    await send.click();
+    await expect.poll(()=>sent.length).toBe(1);
+    await expect(send).toBeDisabled();
+    await expect(page.locator('[data-chat-pick-photo]')).toBeDisabled();
+  }finally{release();}
+  await expect(send).toBeEnabled();
+  await expect(page.locator('[data-chat-status]')).toBeVisible();
+  await expect(message).toHaveValue(text);
+  await expect(attachment).toBeVisible();
+  await expect(preview).toHaveJSProperty('naturalWidth',96);
+  expect(sent).toMatchObject([{mode:'chat',turns:[{role:'user',text}],image:expect.stringMatching(/^\/9j\//)}]);
+  expect(await diary()).toEqual([]);
+  await send.click();
+  await expect(page.locator('.food-sheet [name=food]')).toHaveValue('Rye toast');
+  expect(sent).toEqual([sent[0],sent[0]]);
+  await expect(attachment).toBeHidden();
+  await expect(message).toHaveValue('');
+  const photo=page.locator('[data-chat-log] .meal-chat-user img');
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveJSProperty('naturalWidth',96);
+  await expect(page.getByRole('button',{name:'Log meal',exact:true})).toBeEnabled();
+  expect(await diary()).toEqual([]);
+  await page.locator('.meal-chat-sheet [data-sheet-close]').click();
+  await expect(page.locator('.food-add-sheet')).toBeVisible();
+  expect(await diary()).toEqual([]);
 });

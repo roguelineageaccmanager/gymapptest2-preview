@@ -255,7 +255,6 @@ function hero() {
   const list = deload ? deloadWorkout(state.workouts[name]) : state.workouts[name] || [];
   const sets = list.reduce((n, e) => n + displaySets(e), 0), minutes = estimateMinutes(list);
   const last = lastDone(name, today);
-  const facts = [plural(list.length, 'exercise'), plural(sets, 'set'), Number.isFinite(minutes) ? '≈ ' + minutes + ' min' : ''].filter(Boolean);
   return html`<section class="card hero-card workout-ready" data-key="hero">
     <div class="ready-head">
       <div>
@@ -264,7 +263,12 @@ function hero() {
       </div>
       <button type="button" class="more-trigger" data-today-options="${name}" aria-label="More workout options" aria-haspopup="dialog">${icons.more}</button>
     </div>
-    <p class="ready-facts">${facts.join(' · ')}${last ? html`<span>Last ${fmtShort(last)}</span>` : ''}</p>
+    <p class="ready-facts">
+      <span>${icons.dumbbell}${plural(list.length, 'exercise')}</span>
+      <span>${icons.layers}${plural(sets, 'set')}</span>
+      ${Number.isFinite(minutes) ? html`<span>${icons.clock}≈ ${minutes} min</span>` : ''}
+      ${last ? html`<span class="ready-last">${navIcons.calendar}<span class="sr-only">Last </span>${fmtShort(last)}</span>` : ''}
+    </p>
     <ol class="ready-list${list.length > 4 ? ' scrolls' : ''}" aria-label="Planned exercises">${list.map((e, i) => {
       const top = lastTopSet(e.name);
       return html`<li><button type="button" class="ready-exercise" data-today-exercise="${i}" aria-haspopup="dialog">

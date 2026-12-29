@@ -13,6 +13,19 @@ test.beforeEach(async ({page,baseURL}) => {
   await expect(page.locator('#page-today')).toBeVisible();
 });
 
+test('Demo keeps Gemini visible without requesting account services',async({page})=>{
+  let probes=0;
+  await page.route('**/functions/v1/food-vision',route=>{ probes++; return route.abort(); });
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await page.locator('[data-meal=Breakfast] [data-diet-action=add]').click();
+  await expect(page.locator('[data-gemini-state=signedOut]')).toContainText('Sign in to chat');
+  await expect(page.locator('[data-food-method=chat]')).toHaveCount(0);
+  await page.locator('[data-food-method=manual]').click();
+  await expect(page.locator('.food-sheet [data-sheet-close]')).toBeVisible();
+  await expect(page.locator('.food-sheet').getByRole('button',{name:'Cancel'})).toHaveCount(0);
+  expect(probes).toBe(0);
+});
+
 test('Meals shows partial totals and fits long quick-add names at 320px', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
   const name = 'Wholegrain'.repeat(10);

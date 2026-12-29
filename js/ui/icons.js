@@ -4,6 +4,18 @@ import { raw } from '../core/dom.js';
 const svg = (d) => raw(`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
 
 export const icons = {
+  target: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+  layers: svg('<path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/>'),
+  trophy: svg('<path d="M6.5 3.5h11v5a5.5 5.5 0 0 1-11 0zM6.5 5H3v2a5 5 0 0 0 4.5 5M17.5 5H21v2a5 5 0 0 1-4.5 5M12 14v4m-5 3h10M9 21l1-3h4l1 3"/>'),
+  medal: svg('<path d="m10 10-5-7h4l3 4 3-4h4l-5 7"/><circle cx="12" cy="15.5" r="6"/><path d="m10 15.5 1.5 1.5 2.5-3"/>'),
+  egg: svg('<path d="M19.5 14a7.5 7.5 0 0 1-15 0C4.5 9 8.5 2.5 12 2.5S19.5 9 19.5 14Z"/><path d="M8 14a4 4 0 0 0 3 4"/>'),
+  grain: svg('<path d="M3 21 18 6m-2 2c0-3 2-5 5-5 0 3-2 5-5 5ZM8 16c-3-1-4-4-3-7 3 1 4 4 3 7Zm0 0c1 3 4 4 7 3-1-3-4-4-7-3Zm5-5c-3-1-4-4-3-7 3 1 4 4 3 7Zm0 0c1 3 4 4 7 3-1-3-4-4-7-3Z"/>'),
+  avocado: svg('<path d="M12 2.5c4.5 0 4.5 5 6.5 8.5A7.5 7.5 0 1 1 5.5 11c2-3.5 2-8.5 6.5-8.5Z"/><circle cx="12" cy="14.5" r="3.5"/>'),
+  book: svg('<path d="M12 6Q7 3 2.5 5v14q4.5-2 9.5 1 5-3 9.5-1V5Q17 3 12 6Zm0 0v14"/>'),
+  leaf: svg('<path d="M5 18C.5 9 10 5 20.5 3c0 11-2.5 18-12.5 16M3 21l12-12"/>'),
+  send: svg('<path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/>'),
+  rotate: svg('<path d="M4 10a8 8 0 1 1 2 7M4 4v6h6"/>'),
+  crop: svg('<path d="M6 3v15h15M3 6h15v15"/>'),
   moon: svg('<path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/>'),
   coffee: svg('<path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h1.5a3 3 0 0 1 0 6H17M6 3v2m4-2v2m4-2v2"/>'),
   bowl: svg('<path d="M2 12h20a10.5 10.5 0 0 1-6.5 8h-7A10.5 10.5 0 0 1 2 12ZM4 12a5 5 0 0 1 7-5 5.5 5.5 0 0 1 9 5M10 10l3-1M15 7l4-5"/>'),

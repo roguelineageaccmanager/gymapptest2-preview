@@ -62,7 +62,7 @@ function muscleSetsCard() {
   const counts = weeklyMuscleSets(state.workouts, state.schedule);
   const trained = counts.filter(c => c.sets > 0), missing = counts.filter(c => !c.sets);
   return html`<section class="card plan-muscles" data-key="muscle-sets" aria-labelledby="muscleSetsTitle">
-    <h3 id="muscleSetsTitle">Weekly sets per muscle</h3>
+    <h3 class="section-symbol" id="muscleSetsTitle">${icons.layers}Weekly sets per muscle</h3>
     <ul class="muscle-sets">${trained.map(c => html`<li><span>${c.muscle}</span><b>${c.sets}</b></li>`)}</ul>
     ${missing.length ? html`<p class="muscle-sets-warn"><span class="attn-pop" aria-hidden="true">!</span><span>No sets: ${missing.map(c => c.muscle).join(', ')}</span></p>` : ''}
   </section>`;

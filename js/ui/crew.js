@@ -452,7 +452,7 @@ function rankingPanel() {
   const mine = ranked.find(x => x.row.user_id === me());
   return html`
     <section class="card leaderboard-controls" data-key="leaderboard-controls">
-      <h2>Leaderboard${mine ? html`<small class="leaderboard-you">You're #${mine.position} of ${ranked.length}</small>` : ''}</h2>
+      <h2><span class="section-symbol">${icons.trophy}Leaderboard</span>${mine ? html`<small class="leaderboard-you">You're #${mine.position} of ${ranked.length}</small>` : ''}</h2>
       <button type="button" class="board-picker" data-leaderboard-picker aria-label="Choose leaderboard" aria-haspopup="dialog"><span><b>${boards.find(([id]) => id === crew.leaderboardBoard)[1]}</b></span>${icons.chevron}</button>
 
     </section>
