@@ -4,6 +4,8 @@ import { supabase } from '../cloud/client.js';
 import { account } from '../cloud/sync.js';
 import { myMealsOn } from '../cloud/shared-meals.js';
 import { addDays, ymd, parseYmd, fmtLong } from '../core/dates.js';
+import { icons, navIcons } from './icons.js';
+import { foodKcalText, mealIcons, mealName, rowKcal } from './diet.js';
 
 /** "P 120 g · C 210 g · F 60 g" for a list of rows with per-serving macros and portions. */
 export function macroLine(rows) {
@@ -22,11 +24,15 @@ export const friendMealsMarkup = member => html`<div class="friend-meals" data-f
 
 function list(rows, own) {
   if (!rows.length) return html`<p class="muted small">${own ? 'Nothing logged for this day.' : 'Nothing logged for this day. Meals show here once they log food in an up-to-date app.'}</p>`;
-  const kcal = items => Math.round(items.reduce((sum, row) => sum + (row.kcal || 0) * (row.portions || 1), 0));
   const meals = [...MEALS, ...new Set(rows.map(row => row.meal).filter(meal => !MEALS.includes(meal)))];
-  return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${kcal(rows).toLocaleString()} kcal</small></header>${macroLine(rows)}
-    ${meals.filter(meal => rows.some(row => row.meal === meal)).map(meal => { const items = rows.filter(row => row.meal === meal); return html`<div class="day-meal"><div class="day-meal-head"><b>${meal || 'Other'}</b><small>${kcal(items).toLocaleString()} kcal</small></div>
-      <ul>${items.map(row => html`<li><span>${row.name}</span><small>${row.serving ? row.serving + ' · ' : ''}${Math.round((row.kcal || 0) * (row.portions || 1))} kcal</small></li>`)}</ul></div>`; })}</section>`;
+  return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${foodKcalText(rows)} kcal</small></header>${macroLine(rows)}
+    ${meals.map(meal => {
+      const items = rows.filter(row => row.meal === meal);
+      if (!items.length) return '';
+      return html`<div class="day-meal"><div class="day-meal-head">
+        <b>${MEALS.includes(meal) ? html`${mealIcons[meal]}${mealName(meal)}` : html`${navIcons.diet}${meal || 'Other'}`}</b><small>${foodKcalText(items)} kcal</small></div>
+        <ul>${items.map(row => html`<li><span>${row.name}${row.serving ? html`<small>${row.serving}</small>` : ''}</span>${items.length > 1 ? html`<small>${rowKcal(row)} kcal</small>` : ''}</li>`)}</ul></div>`;
+    })}</section>`;
 }
 
 async function paint(box) {
@@ -36,9 +42,9 @@ async function paint(box) {
   const own = member === account.user?.id;
   const rows = local ? local(date) : own ? myMealsOn(date) : cache.get(key);
   render(box, html`<div class="friend-meals-nav">
-      <button type="button" class="btn btn-soft btn-sm" data-meals-day="-1" aria-label="Previous day">‹</button>
-      <b>${date === ymd() ? 'Today' : fmtLong(date)}</b>
-      <button type="button" class="btn btn-soft btn-sm" data-meals-day="1" aria-label="Next day"${date >= ymd() ? html` disabled` : ''}>›</button></div>
+      <button type="button" class="icon-btn" data-meals-day="-1" aria-label="Previous day">${icons.back}</button>
+      <b>${navIcons.calendar}${date === ymd() ? 'Today' : fmtLong(date)}</b>
+      <button type="button" class="icon-btn" data-meals-day="1" aria-label="Next day"${date >= ymd() ? html` disabled` : ''}>${icons.chevron}</button></div>
     <div>${rows ? list(rows, own || !!local) : html`<p class="muted small">Loading meals…</p>`}</div>`);
   if (local || own || rows || !supabase) return;
   const { data, error } = await supabase.rpc('member_meals', { member, meal_date: date });

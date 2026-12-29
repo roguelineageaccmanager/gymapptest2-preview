@@ -533,6 +533,43 @@ test('a failed goal save rolls back history and water and keeps edits for retry'
   await expect(page.locator('[data-macro=protein]')).toContainText('100 g');
 });
 
+test('Account details stay on their own settings page and Back returns to the profile controls',async({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.locator('#page-today [data-open-settings]').click();
+  const root = page.locator('#page-settings');
+  await expect(root).not.toContainText('fixture@example.invalid');
+  await expect(root.locator('.profile-edit-actions button')).toHaveCount(2);
+  const account = root.getByRole('button',{name:'Account settings'});
+  await account.click();
+  await expect(root.locator('[data-account-email]')).toHaveText('fixture@example.invalid');
+  await expect(root.getByRole('button',{name:'Change password'})).toBeVisible();
+  await expect(root.getByRole('button',{name:'Delete account'})).toBeVisible();
+  await root.locator('[data-settings-back]').click();
+  await expect(account).toBeFocused();
+  await expect(root).not.toContainText('fixture@example.invalid');
+});
+
+test('Settings search opens profiles and locates rank and weigh-in controls without opting in',async({page})=>{
+  await page.setViewportSize({width:320,height:700});
+  await page.locator('#page-today [data-open-settings]').click();
+  const search = page.locator('[data-search-settings]');
+  const results = page.locator('[data-search-results]');
+  const before = await settings(page);
+  for (const [query,target] of [['rankings','#exerciseBoardName'],['weigh-in','[data-training-pref="weighInReminder"]']]) {
+    await search.fill(query);
+    await results.getByRole('button').first().click();
+    await expect(page.locator(target)).toBeFocused();
+    await page.locator('[data-settings-back]').click();
+  }
+  await search.fill('profile');
+  await results.getByRole('button',{name:'View my profile'}).click();
+  await expect(page.locator('.member-profile-sheet .profile-identity')).toContainText('fixture');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.member-profile-sheet')).toHaveCount(0);
+  expect((await settings(page)).weighInReminder).toBe(before.weighInReminder);
+  expect((await settings(page)).leaderboardExercises).toEqual(before.leaderboardExercises);
+});
+
 test('search locates presets without applying them, and glass works on a small phone',async({page})=>{
   await page.setViewportSize({width:320,height:680});
   await page.locator('#page-today [data-open-settings]').click();

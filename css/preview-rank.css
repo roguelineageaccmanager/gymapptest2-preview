@@ -86,22 +86,23 @@
   background: radial-gradient(ellipse 75% 150% at 0% 50%,color-mix(in srgb,var(--rank-color) 31%,transparent),transparent);
 }
 html:root body #page-stats .rank-overview .strength-hero {
-  gap: clamp(12px,4vw,20px);
-  margin: 0 0 24px;
-  padding: clamp(16px,5vw,22px) clamp(12px,4vw,20px);
+  width:min(calc(100% - 16px),336px);
+  gap:clamp(9px,2.8vw,12px);
+  margin:0 auto 14px;
+  padding:9px 13px 9px 10px;
 }
-#page-stats .rank-overview .rank-emblem.large { width:clamp(54px,17vw,80px); }
-#page-stats .rank-overview .eyebrow { font-size:.69rem; font-weight:650; letter-spacing:.09em; margin:0 0 5px; }
-#page-stats .strength-hero .rank-help { padding:10px; align-items:start; justify-items:end; color:var(--text); }
+#page-stats .rank-overview .rank-emblem.large { width:clamp(46px,14vw,54px); aspect-ratio:10/9; }
+#page-stats .strength-hero .rank-help { padding:0; place-items:center; color:var(--muted); top:50%; transform:translateY(-50%); }
 .rank-help .icon { width:19px; height:19px; }
-#page-stats .rank-hero-heading { align-items:baseline; gap:4px 8px; margin-bottom:11px; }
-#page-stats .rank-hero-heading h2 { font-size:clamp(1.32rem,6.6vw,1.8rem); line-height:1.12; }
-.rank-hero-lp { font-size:clamp(.97rem,4.6vw,1.22rem); }
-.rank-overview .rank-progress, .lift-overview .rank-progress { height:7px; }
+#page-stats .strength-hero-main { padding-inline-end:31px; }
+#page-stats .rank-hero-heading { align-items:baseline; gap:3px 8px; margin:0 0 7px; }
+#page-stats .rank-hero-heading h2 { font-size:clamp(18px,5vw,20px); line-height:1.2; }
+#page-stats .rank-hero-lp { margin-inline-start:0; font-size:14px; }
+#page-stats .rank-hero-lp small { font-size:11px; }
+.rank-overview .rank-progress, .lift-overview .rank-progress { height:6px; }
 :is(.rank-overview,.lift-overview,.muscle-rank-body) .rank-progress > span {
   background:linear-gradient(90deg,color-mix(in srgb,var(--rank-color) 62%,var(--muted)),var(--rank-color));
 }
-#page-stats .strength-hero-main .division-goal { margin-top:7px; line-height:1.3; font-size:.78rem; }
 #page-stats .bodygraph-panel { margin:0 0 24px; }
 html:root body #page-stats .bodygraph-figures {
   max-width:410px; margin:auto; padding:4px 10px 0; gap:clamp(12px,5vw,28px);
@@ -116,9 +117,9 @@ html:root body #page-stats .bodygraph-figures {
 #page-stats .body-muscle:not(.unranked) path { fill:var(--muscle-color); }
 #page-stats .strength-section-head { margin:0 0 14px; align-items:baseline; }
 #page-stats .strength-section-head small { font-size:.82rem; }
-#page-stats .muscle-rankings { gap:12px; }
+#page-stats .muscle-rankings { gap:8px; }
 #page-stats .muscle-rank-card:not(.muscle-unranked-chip) > summary {
-  gap:12px; padding:13px 14px; min-height:72px;
+  gap:11px; padding:10px 12px; min-height:62px;
 }
 #page-stats .muscle-rank-name b { font-size:.98rem; letter-spacing:-.02em; }
 #page-stats .muscle-rank-name strong, #page-stats .rank-exercise-result > b {
@@ -127,7 +128,7 @@ html:root body #page-stats .bodygraph-figures {
 }
 #page-stats .muscle-rank-score { font-size:.83rem; text-align:end; }
 #page-stats .muscle-rank-body { padding:14px 12px 8px; }
-#page-stats .muscle-rank-body .rank-next { margin:8px 0; font-size:.78rem; }
+.muscle-rank-body .rank-progress { margin-bottom:8px; }
 #page-stats .rank-exercise { gap:10px; padding:10px 0; min-height:66px; }
 .rank-exercise .rank-lift-art { display:grid; place-items:center; flex:0 0 40px; width:40px; height:44px; }
 #page-stats .rank-exercise-name b { font-size:.89rem; line-height:1.3; }
@@ -135,7 +136,11 @@ html:root body #page-stats .bodygraph-figures {
 #page-stats .rank-exercise-result { max-width:34%; }
 html:root body #page-stats .tiles.rank-coverage { margin:22px 0; gap:12px; }
 #page-stats .rank-up-history, #page-stats .score-card { margin-bottom:20px; }
-.rank-info-sheet .rank-ladder > div { gap:10px; padding:12px 8px; }
+.rank-info-sheet .ladder-head {
+  display:flex; justify-content:space-between; margin:0 10px 6px;
+  color:var(--muted); font-weight:600; font-size:12px;
+}
+.rank-info-sheet .rank-ladder > div { gap:10px; padding:5px 8px; min-height:48px; }
 .rank-info-sheet .rank-ladder > div > span:last-child { text-align:end; }
 .rank-info-sheet .rank-ladder b { overflow-wrap:anywhere; }
 .rank-info-sheet .rank-formula p { line-height:1.55; }
@@ -211,18 +216,37 @@ html:root body #page-stats .tiles.rank-coverage { margin:22px 0; gap:12px; }
   #page-stats .muscle-rank-card:not(.muscle-unranked-chip) > summary { padding-inline:10px; gap:9px; }
 }
 
-.rank-info-sheet .rank-ladder { gap:6px; }
-.rank-info-sheet .rank-ladder > div { min-height:52px; padding-block:8px; }
-.rank-info-sheet .rank-ladder .current { border-color:transparent; }
+.rank-info-sheet .rank-ladder { gap:3px; }
+.rank-info-sheet .rank-ladder b { font-size:14px; font-weight:700; color:var(--text); }
+.rank-info-sheet .rank-ladder b small { color:var(--muted); }
+.rank-info-sheet .rank-ladder .current { border-color:transparent; min-height:54px; }
+.rank-info-sheet .rank-ladder .current::after {
+  background:linear-gradient(90deg,color-mix(in srgb,var(--rank-color) 28%,transparent),color-mix(in srgb,var(--selected-bg,var(--accent)) 16%,transparent));
+}
+.rank-info-sheet .rank-ladder > div > span:last-child { font-variant-numeric:tabular-nums; font-size:12px; }
 .rank-info-sheet .rank-ladder .rank-steps { display:flex; align-items:center; gap:3px; }
 .rank-info-sheet .rank-steps span { display:grid; place-items:center; width:clamp(20px,6.6vw,28px); aspect-ratio:1; border-radius:50%; font-weight:600; }
 .rank-info-sheet .rank-ladder .rank-steps .current-step { background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink)); }
 .strength-detail [data-hide-lift] { min-height:44px; margin:18px auto 0; color:var(--muted); display:block; font-size:.86rem; }
 
 /* Pale tiers need a distinct endpoint on light wallpapers. */
-:root[data-theme=light] :is(.rank-overview,.lift-overview,.muscle-rank-body) .rank-progress > span {
+:root[data-theme=light] :is(.rank-overview,.lift-overview,.muscle-rank-body,.profile-overall-rank) .rank-progress > span {
   background:linear-gradient(90deg,color-mix(in srgb,var(--rank-color) 76%,var(--text)),color-mix(in srgb,var(--rank-color) 44%,var(--text)));
 }
-:root[data-theme=light] #page-stats :is(.rank-hero-lp,.muscle-rank-score,.muscle-rank-name strong,.rank-exercise-result > b) {
+:root[data-theme=light] :is(#page-stats,.member-profile) :is(.rank-hero-lp,.muscle-rank-score,.muscle-rank-name strong,.rank-exercise-result > b) {
   color:color-mix(in srgb,var(--rank-color) 22%,var(--text));
+}
+:root[data-theme=light] :is(#page-stats,.member-profile) .body-muscle[data-muscle-tier="2"] path {
+  fill:color-mix(in srgb,var(--muscle-color) 79%,var(--text));
+}
+:root .rank-emblem:not(.large)::after { content:none; }
+:root :is(.rank-ladder b,.rank-label,.muscle-rank-name strong,
+    .lift-rank-heading h3,.profile-overall-rank b,.rank-up-list b,.hero-rank > span:not(.rank-emblem)) {
+  text-transform:none; letter-spacing:normal;
+}
+:root .rank-hero-heading h2 { letter-spacing:-.03em; }
+:root .rank-ladder .rank-steps span { font-size:12px; }
+:root .rank-emblem:not(.large):not(.cal) { filter:drop-shadow(0 1px 2px color-mix(in srgb,var(--rank-color) 18%,transparent)); }
+:root[data-theme=light] :is(.profile-overall-rank b,.leaderboard-score .rank-label,.lift-rank-heading h3,.rank-up-list b) {
+  color:var(--text);
 }

@@ -96,8 +96,10 @@ function emblem(ctx, rank, x, y, size) {
   document.body.append(badge);
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(size / 72, size / 72);
-  ctx.translate(-32, -36);
+  const {width, height} = badge.querySelector('svg').viewBox.baseVal;
+  const scale = size / Math.max(width, height);
+  ctx.scale(scale, scale);
+  ctx.translate(-width / 2, -height / 2);
   try {
     for (const path of badge.querySelectorAll('path')) {
       const style = getComputedStyle(path);

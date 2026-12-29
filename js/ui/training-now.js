@@ -8,6 +8,7 @@ import { demoViewer, demoTraining } from '../cloud/demo-social.js';
 import { supabase } from '../cloud/client.js';
 import { profileAvatar } from './profile-banner.js';
 import { sharedRoutines } from './profile.js';
+import { setupArtwork } from './exercise-guide.js';
 import { icons } from './icons.js';
 import { openSheet } from './sheet.js';
 
@@ -84,11 +85,15 @@ function workoutBody(rows,live) {
   return html`<div class="training-summary"><span class="${live ? 'training-live' : 'muted'}">${live ? 'Live progress' : 'Planned routine'}</span>
     <b>${live ? done+' / '+countText(total) : countText(total)}</b></div>
     ${live && total ? html`<progress value="${done}" max="${total}" aria-label="Completed working sets"></progress>` : ''}
-    <ol class="training-lifts">${rows.map((row,index)=>html`<li data-key="lift-${index}" class="${live && row.done === row.total && row.total ? 'training-complete' : ''}">
-      <span aria-hidden="true">${live && row.done === row.total && row.total ? icons.check : index+1}</span>
-      <span><b>${row.name}</b>${row.detail ? html`<small>${row.detail}</small>` : ''}</span>
-      <b>${live ? row.done+' / '+row.total : countText(row.total)}</b>
-    </li>`)}</ol>
+    <ol class="training-lifts">${rows.map((row,index)=>{
+      const complete = live && row.total > 0 && row.done === row.total;
+      const exercise = live ? {name:row.name} : row.exercise;
+      return html`<li data-key="lift-${index}" class="${complete ? 'training-complete' : ''}">
+        ${setupArtwork('exercise',exercise.name,exercise.attachment,{grip:exercise.grip})}
+        <span><b>${row.name}</b>${row.detail ? html`<small>${row.detail}</small>` : ''}</span>
+        <b>${complete ? icons.check : ''}${live ? row.done+' / '+row.total : countText(row.total)}</b>
+      </li>`;
+    })}</ol>
     ${live ? '' : html`<p class="small muted">This is the saved plan. Changes during the workout and completed sets are private.</p>`}`;
 }
 
@@ -131,7 +136,7 @@ async function openTrainingDetail(person, members, sameViewer) {
               if (split.error) throw split.error;
               const match = sharedRoutines(split.data).find(x=>x.name === workout);
               plan = match?.exercises.map(e=>({
-                name:workoutExerciseTitle(e.name,e.unilateral),total:displaySets(e),
+                exercise:e,name:workoutExerciseTitle(e.name,e.unilateral),total:displaySets(e),
                 detail:[e.unilateral ? 'Per side' : '',e.target,e.attachment && e.attachment !== 'none' ? attachmentLabel(e) : '',gripLabel(e)].filter(Boolean).join(' · ')
               })) || [];
             }

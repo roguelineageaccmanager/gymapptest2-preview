@@ -62,43 +62,114 @@ function ladderSteps(rank, current) {
 }
 
 const color = rank => rank?.color || 'var(--muted)';
-// Original emblems: metal bars, chevrons, gems and crowns.
-const RANK_MARKS = [
-  'M24 19h16v6h-5v20h5v6H24v-6h5V25h-5Z',
-  'm17 25 15 10 15-10v9L32 45 17 34Zm0-12 15 10 15-10v7L32 30 17 20Z',
-  'm15 17 17 9 17-9v8L32 35l-17-10Zm0 18 17 10 17-10v8L32 53 15 43Z',
-  'm15 24 10 7 7-15 7 15 10-7-4 23H19Zm7 27h20v5H22Z',
-  'm32 13 13 20-13 23-13-23Zm0 10-6 10 6 12 6-12ZM9 26l9 5-3 14-6-6Zm46 0-9 5 3 14 6-6Z',
-  'm23 15 18 0 12 18-12 21H23L11 33Zm3 7-7 11 7 14h12l7-14-7-11Zm6 3 6 9-6 10-6-10Z',
-  'm20 17 24 0 11 15-23 25L9 32Zm3 6-6 7h10l5-7Zm14 0 5 7h7l-6-7ZM18 35l10 11-4-11Zm12 0 2 13 2-13Zm10 0-4 11 10-11Z',
-  'm11 25 13 6 8-17 8 17 13-6-7 25H18Zm12 30h18v5H23Zm9-24 6 9-6 9-6-9Z',
-  'm11 19 11 11 10-18 10 18 11-11-6 32H17Zm11 37h20v5H22Zm10-25 6 9-6 9-6-9Z',
-  'm12 26 10 8 10-20 10 20 10-8-6 26H18Zm10 31h20v5H22Zm10-21 5 8-5 8-5-8Z',
-];
+// Each layer is a filled path, shared with the workout card painter.
+// Mirroring the wing coordinates keeps the two halves aligned at small sizes.
+function wings(path) {
+  let x = true;
+  return path + path.replace(/\d+/g, n => { x = !x; return x ? n : 100 - Number(n); });
+}
+
+const crests = {
+  iron: {
+    edge:'M18 29L33 13H67L82 29L76 59L50 78L24 59Z',
+    rim:'M22 30L35 17H65L78 30L72 56L50 72L28 56Z',
+    face:'M32 34L39 26H61L68 34L64 52L50 62L36 52Z',
+    mark:'M38 34H62L58 41H54V52L50 55L46 52V41H42Z',
+  },
+  bronze: {
+    edge:'M50 10L78 24L87 20L80 50L73 51L72 63L50 79L28 63L27 51L20 50L13 20L22 24Z',
+    rim:'M50 14L74 26L71 58L50 74L29 58L26 26Z',
+    face:'M50 22L68 30L66 54L50 65L34 54L32 30Z',
+    mark:'M37 33L50 39L63 33V43L50 54L37 43Z',
+    wing:wings('M17 25L27 30L31 52L23 46Z'),
+  },
+  silver: {
+    edge:'M50 8L75 24L91 17L85 42L78 47L78 54L50 80L22 54L22 47L15 42L9 17L25 24Z',
+    rim:'M50 12L74 27L69 56L50 74L31 56L26 27Z',
+    face:'M50 21L69 31L66 54L50 68L34 54L31 31Z',
+    mark:'M32 28L50 38L68 28L67 39L50 49L33 39ZM35 45L50 54L65 45L63 54L50 64L37 54Z',
+    wing:wings('M13 22L29 30L32 57L18 41Z'),
+  },
+  gold: {
+    edge:'M50 5L66 27L92 13L86 39L79 42L79 55L50 81L21 55L21 42L14 39L8 13L34 27Z',
+    rim:'M50 10L65 32L86 21L76 51L50 76L24 51L14 21L35 32Z',
+    face:'M50 21L62 39L76 32L69 52L50 69L31 52L24 32L38 39Z',
+    mark:'M50 28L56 40L68 45L56 50L50 63L44 50L32 45L44 40Z',
+    wing:wings('M14 23L24 30L31 51L18 37ZM22 44L33 50L39 66L25 54Z'),
+  },
+  platinum: {
+    edge:'M50 5L72 27L96 12Q93 32 84 41L91 38Q85 56 65 64L50 81L35 64Q15 56 9 38L16 41Q7 32 4 12L28 27Z',
+    rim:'M50 10L78 40L50 77L22 40Z',
+    face:'M50 20L70 40L50 68L30 40Z',
+    mark:'M50 26L62 41L50 61L38 41Z',
+    cut:'M50 26L62 41L50 61V41H38Z',
+    wing:wings('M9 19L29 31L36 56Q16 45 9 19ZM15 43L31 51L40 65Q22 57 15 43Z'),
+  },
+  emerald: {
+    edge:'M50 5L70 18L91 10L86 35L94 31L83 52L50 81L17 52L6 31L14 35L9 10L30 18Z',
+    rim:'M32 17L50 10L68 17L79 33L72 56L50 75L28 56L21 33Z',
+    face:'M36 21H64L73 34L67 53L50 68L33 53L27 34Z',
+    mark:'M40 26H60L67 35L61 51L50 61L39 51L33 35Z',
+    cut:'M40 26H60L50 37Z',
+    wing:wings('M13 15L30 22L23 36L29 55L19 44ZM11 37L24 44L30 59L20 50Z'),
+  },
+  diamond: {
+    edge:'M50 6L65 16L84 10L80 27L97 19L87 44L77 50L87 49L69 64L50 82L31 64L13 49L23 50L13 44L3 19L20 27L16 10L35 16Z',
+    rim:'M27 21L50 11L73 21L83 38L50 77L17 38Z',
+    face:'M32 21H68L79 37L50 70L21 37Z',
+    mark:'M35 26H65L73 37L50 63L27 37Z',
+    cut:'M27 37H73L55 41L50 63L45 41Z',
+    wing:wings('M8 25L24 33L35 59L17 43ZM21 16L32 20L24 32ZM19 52L34 56L41 69Z'),
+  },
+  master: {
+    edge:'M50 2L66 23L84 7L80 28L98 16Q95 37 83 46L93 44L76 61L62 67L50 83L38 67L24 61L7 44L17 46Q5 37 2 16L20 28L16 7L34 23Z',
+    rim:'M50 7L69 31L80 15L75 47L50 78L25 47L20 15L31 31Z',
+    face:'M50 18L72 43L50 70L28 43Z',
+    mark:'M50 24L56 36L68 42L56 49L50 64L44 49L32 42L44 36Z',
+    wing:wings('M6 22L24 34L35 59Q14 48 6 22ZM14 48L32 54L42 69L26 59Z'),
+  },
+  grandmaster: {
+    edge:'M50 3L65 27L84 4L82 31L98 16L93 40L81 49L91 48L72 66L60 69L50 84L40 69L28 66L9 48L19 49L7 40L2 16L18 31L16 4L35 27Z',
+    rim:'M50 8L65 32L79 14L75 49L50 79L25 49L21 14L35 32Z',
+    face:'M50 18L63 37L71 31L68 51L50 72L32 51L29 31L37 37Z',
+    mark:'M49 25Q62 34 57 45L65 40Q65 56 50 65Q32 56 36 42L42 46Q50 39 49 25Z',
+    cut:'M51 43L56 54L50 65L44 55Z',
+    wing:wings('M7 25L26 39L37 60L12 39ZM17 51L34 56L41 67L28 62Z'),
+  },
+  challenger: {
+    edge:'M50 2L66 23L80 5L77 27L99 12Q97 32 86 43L97 39L76 61L63 66L50 86L37 66L24 61L3 39L14 43Q3 32 1 12L23 27L20 5L34 23Z',
+    rim:'M50 7L65 29L76 15L73 39L83 33L71 57L50 81L29 57L17 33L27 39L24 15L35 29Z',
+    face:'M50 16L62 34L74 39L65 55L50 73L35 55L26 39L38 34Z',
+    mark:'M50 21L59 37L69 41L59 51L50 68L41 51L31 41L41 37Z',
+    cut:'M50 28L54 39L65 42L54 46L50 59L46 46L35 42L46 39Z',
+    wing:wings('M5 19L28 32L37 57Q14 45 5 19ZM12 45L31 51L43 69L26 59Z'),
+  },
+  unranked: {
+    edge:'M50 9L78 24L75 58L50 78L25 58L22 24Z',
+    face:'M50 15L73 27L70 55L50 71L30 55L27 27Z',
+    mark:'M37 36Q37 24 50 24Q64 24 64 36Q64 42 54 48V51H46V44Q55 39 55 36Q55 31 50 31Q45 31 45 36ZM46 55H54V62H46Z'
+  }
+};
 
 export function rankBadge(rank, size = '') {
-  const stage = rank?.division ? 5 - rank.division : 0;
-  const evolution = ['', '', 'M12 48l8 6v5l-8-6Zm40 0-8 6v5l8-6Z', 'M7 43l12 9v6L7 49Zm50 0-12 9v6l12-9ZM17 57l9 5v4l-9-5Zm30 0-9 5v4l9-5Z', 'M2 38l16 12v7L2 45Zm60 0L46 50v7l16-12ZM12 55l13 8v5l-13-8Zm40 0-13 8v5l13-8ZM24 4l8-4 8 4-8 7Z'][stage];
-  return html`<span class="rank-emblem ${size}" data-rank-division="${rank?.division || 'none'}" data-rank-color="${color(rank)}" data-rank-mark="${rank?.index ?? 'unranked'}" aria-hidden="true"><svg viewBox="0 0 64 72"><path class="emblem-wing" d="M2 19 17 23 17 45 6 38ZM62 19 47 23 47 45 58 38Z"/><path class="emblem-edge" d="m32 2 24 14v32L32 68 8 48V16Z"/><path class="emblem-face" d="m32 10 17 10v24L32 59 15 44V20Z"/><path class="emblem-shine" d="m32 10 17 10-17 39Z"/><path class="emblem-mark" fill-rule="evenodd" d="${RANK_MARKS[rank?.index] || 'M25 23q7-8 14 0 5 7-4 12v5h-6v-8q9-5 4-8-4-2-5 3ZM29 45h6v6h-6Z'}"/>${evolution ? html`<path class="emblem-evolution" d="${evolution}"/>` : ''}${stage ? html`<g class="emblem-division">${Array.from({length:stage},(_,i)=>html`<path d="M${32 - (stage-1)*4 + i*8} 59l3 3-3 3-3-3Z"/>`)}</g>` : ''}</svg></span>`;
+  const art = crests[rank?.id] || crests.unranked;
+  return html`<span class="rank-emblem ${size}" data-rank-division="${rank?.division || 'none'}" data-rank-color="${color(rank)}" data-rank-mark="${rank?.index ?? 'unranked'}" aria-hidden="true">
+    <svg viewBox="0 0 100 90">${Object.entries(art).map(([layer,d]) => html`<path class="emblem-${layer}" d="${d}"/>`)}</svg>
+  </span>`;
 }
 export function rankMeter(rank) {
   return html`<div class="rank-progress" role="progressbar" aria-label="Progress to ${rank.next?.name || 'maximum rank'}" aria-valuenow="${rank.progress}" aria-valuemin="0" aria-valuemax="100"><span data-rank-width="${rank.progress}" data-rank-color="${color(rank)}"></span></div>`;
 }
-function nextRankLabel(rank) {
-  return rank.next ? rank.lpToNext+' LP to '+rank.next.name : 'Highest tier reached';
-}
 
 function rankHero(stats) {
   const rank = stats.overall;
-  return html`<section class="strength-hero" data-rank-color="${color(rank)}">
+  return html`<section class="strength-hero" aria-label="Strength rank" data-rank-color="${color(rank)}">
     ${rankBadge(rank, 'large')}<div class="strength-hero-main">
-      <p class="eyebrow">Strength rank</p>
       <div class="rank-hero-heading">
         <h2>${rank?.name || 'Unranked'}</h2>
         ${rank ? html`<span class="rank-hero-lp"><strong>${rank.lp}</strong> <small>LP</small></span>` : ''}
       </div>
-      ${rank ? html`${rankMeter(rank)}
-        <p class="division-goal">${nextRankLabel(rank)}</p>` : html`<p>Complete a working set to get a strength rank.</p>`}
+      ${rank ? rankMeter(rank) : html`<p>Complete a working set to get a strength rank.</p>`}
     </div>
     <button type="button" class="rank-help" data-rank-info aria-label="Rank ladder" aria-haspopup="dialog">${icons.list}</button>
     </section>`;
@@ -108,7 +179,7 @@ function bodyFigure(side, stats, scope = 'original-body') {
   return html`<figure><svg class="rank-body" viewBox="-65 -15 1130 2090" role="group" aria-label="${side === 'front' ? 'Front' : 'Back'} muscle ranks"><defs><clipPath id="${scope}-${side}"><path d="${halfBody}"/><path d="${halfBody}" transform="translate(1000 0) scale(-1 1)"/></clipPath><linearGradient id="${glassId}" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset=".23" stop-color="currentColor" stop-opacity=".06"/><stop offset=".36" stop-color="currentColor" stop-opacity=".22"/><stop offset=".58" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><g class="body-outline"><path d="${halfBody}"/><path d="${halfBody}" transform="translate(1000 0) scale(-1 1)"/></g><g clip-path="url(#${scope}-${side})"><rect class="body-glass-reflection" x="-65" width="1130" height="2060" fill="url(#${glassId})" aria-hidden="true"/>${BODY_GEOMETRY[side].filter(part => part.muscle !== 'head').map(part => {
     const id = bodyGroups[part.muscle], muscle = stats.muscles.find(muscle => muscle.id === id);
     const label = ({'back-deltoids':'Rear delt',brachialis:'Brachialis (Biceps)',adductor:'Adductors',brachioradialis:'Brachioradialis (Forearms)'})[part.muscle] || muscle?.name || part.muscle;
-    return html`<g class="body-muscle ${id ? 'interactive' : 'body-neutral'} ${muscle?.rank ? '' : 'unranked'}" data-region="${part.muscle}" data-muscle-color="${color(muscle?.rank)}"${id ? html` data-muscle="${id}" role="button" tabindex="0" aria-label="${label}: ${muscle.rank?.name || 'Unranked'}"` : ''}><title>${label}${muscle ? ': ' + (muscle.rank?.name || 'Unranked') : ''}</title>${musclePaths(side, part)}</g>`;
+    return html`<g class="body-muscle ${id ? 'interactive' : 'body-neutral'} ${muscle?.rank ? '' : 'unranked'}" data-muscle-tier="${muscle?.rank?.index ?? ''}" data-region="${part.muscle}" data-muscle-color="${color(muscle?.rank)}"${id ? html` data-muscle="${id}" role="button" tabindex="0" aria-label="${label}: ${muscle.rank?.name || 'Unranked'}"` : ''}><title>${label}${muscle ? ': ' + (muscle.rank?.name || 'Unranked') : ''}</title>${musclePaths(side, part)}</g>`;
   })}</g></svg></figure>`;
 }
 // strengthStats retains a local estimate alongside a confirmed score only when it is higher.
@@ -143,7 +214,7 @@ function exerciseRow(lift) {
 export function bodygraphPanel(stats, {groupSetups=true, regions=bodyRegions(stats), expandedRanks} = {}) {
   stats = { ...stats, muscles: regions };
   const rankedMuscles = [...stats.muscles].sort((a, b) => (b.rank?.score ?? -1) - (a.rank?.score ?? -1));
-  const body = muscle => html`<div class="muscle-rank-body">${muscle.rank ? html`${rankMeter(muscle.rank)}<div class="rank-next">${nextRankLabel(muscle.rank)}</div>` : ''}${muscle.exercises.length ? (groupSetups ? strongestSetups(muscle.exercises) : muscle.exercises).map(exerciseRow) : html`<p class="muted small">No completed ${muscle.name.toLowerCase()} sets yet.</p>`}</div>`;
+  const body = muscle => html`<div class="muscle-rank-body">${muscle.rank ? rankMeter(muscle.rank) : ''}${muscle.exercises.length ? (groupSetups ? strongestSetups(muscle.exercises) : muscle.exercises).map(exerciseRow) : html`<p class="muted small">No completed ${muscle.name.toLowerCase()} sets yet.</p>`}</div>`;
   const ranked = rankedMuscles.filter(muscle => muscle.rank), unranked = rankedMuscles.filter(muscle => !muscle.rank);
   const expanded = key => expandedRanks?.has(key) ? html` open` : '';
   // Unranked muscles fold into one line; each stays a card the bodygraph can open.
@@ -294,8 +365,8 @@ export function liftRankHeading(lift, nextLoad = null) {
           ${rank ? html`<b>${lpLabel(rank, liftRankType(lift))}</b>` : ''}
         </div>
         ${rank ? rankMeter(rank) : ''}
-        ${lift.rank && !estimate ? html`<div class="lift-goal"><span>${nextRankLabel(rank)}</span>
-          ${nextLoad !== null ? html`<b>Target ≈ ${nextLoad} ${rank.unit} × ${lift.bestSet.r}</b>` : ''}</div>` : ''}
+        ${lift.rank && !estimate && nextLoad !== null ? html`<div class="lift-goal">
+          <b>Target ≈ ${nextLoad} ${rank.unit} × ${lift.bestSet.r}</b></div>` : ''}
       </div>
     </div>
     ${setupLabel(lift) ? html`<p class="muted small">${setupLabel(lift)}</p>` : ''}
@@ -395,11 +466,12 @@ export async function openStrengthLift(lift, {shared=false,onOpen} = {}) {
 export function showRankInfo(overall) {
   return openSheet({
     title:'Rank ladder', className:'rank-info-sheet', onMount:paintStrength,
-    body:html`<div class="rank-ladder">${RANKS.map(rank => {
+    body:html`<div class="ladder-head"><span>Tier</span><span>Division or LP</span></div>
+    <div class="rank-ladder">${RANKS.map(rank => {
       const current = overall?.id === rank.id ? overall : null;
       return html`<div data-rank-color="${color(rank)}"${current ? html` class="current" aria-current="true"` : ''}>
         ${rankBadge(current || rank)}
-        <b>${rank.name}${current ? html`<small>You · ${current.lp} LP</small>` : ''}</b>
+        <b>${current?.name || rank.name}${current ? html`<small>You · ${current.lp} LP</small>` : ''}</b>
         ${ladderSteps(rank,current)}
       </div>`;
     })}</div><details class="rank-formula"><summary>How ranks work</summary>

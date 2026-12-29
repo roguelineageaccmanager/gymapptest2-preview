@@ -41,12 +41,12 @@ export function preferenceCard() {
     ${pending === null ? '' : html`<button type="button" class="row row-btn" data-pref="welcome"><span>${icons.bolt}<span class="settings-menu-text">
       <b>${tr('Resume quick setup','Schnellstart fortsetzen')}</b>
       <small>${tr('Step ','Schritt ') + (pending + 1)} / ${welcomeCount}</small></span></span>${icons.chevron}</button>`}
-    <button type="button" class="row row-btn" data-pref="gym"><span>${icons.dumbbell}<span class="settings-menu-text">
+    <button type="button" class="row row-btn" data-pref="gym"><span>${icons.pin}<span class="settings-menu-text">
       <b>${locationById(state.settings.locationId)?.name || tr('Choose gym','Studio wählen')}</b>
-      <small>${tr('Gym, membership and plates','Studio, Mitgliedschaft und Scheiben')}</small></span></span>${icons.chevron}</button>
+      <small>${tr('Membership and plates','Mitgliedschaft und Scheiben')}</small></span></span>${icons.chevron}</button>
     <button type="button" class="row row-btn" data-pref="setup"><span>${icons.sliders}<span class="settings-menu-text">
       <b>${resume ? tr('Resume setup','Einrichtung fortsetzen') : tr('Personal setup','Persönliche Einrichtung')}</b>
-      <small>${resume ? tr('Step ','Schritt ') + (step + 1) + ' / 9' : tr('Experience, goals and preferences','Erfahrung, Ziele und Vorlieben')}</small></span></span>${icons.edit}</button>
+      <small>${resume ? tr('Step ','Schritt ') + (step + 1) + ' / 9' : tr('Experience, goals and preferences','Erfahrung, Ziele und Vorlieben')}</small></span></span>${icons.chevron}</button>
   </section>`;
 }
 const gymSearchText = text => text.toLowerCase().replaceAll('ß','ss').normalize('NFD')

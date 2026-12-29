@@ -25,6 +25,26 @@
 #crew-panel .crew-requests .teaser-icon { width:27px; height:27px; }
 #crew-panel .teaser .chev .icon { width:16px; height:16px; }
 #crew-panel .leaderboard-controls h2 { font-size:16px; }
+#crew-panel .leaderboard-controls h2:has(.leaderboard-you) { font:550 12px/1.3 var(--font); color:var(--muted); letter-spacing:0; }
+#crew-panel .leaderboard-you { font:800 17px/1.15 var(--display); color:var(--text); font-variant-numeric:tabular-nums; }
+#crew-panel .board-picker { display:flex; align-items:center; gap:7px; padding:8px 11px; }
+#crew-panel .board-picker .icon { width:17px; height:17px; flex:none; }
+#crew-panel .board-picker .icon:last-child { width:14px; height:14px; }
+#crew-panel .board-picker b { min-width:0; }
+#crew-panel .section-title > .icon { width:17px; height:17px; color:var(--accent-text); }
+#crew-panel .request-person > div { min-width:0; }
+#crew-panel .request-person small { display:block; font-size:12px; color:var(--muted); }
+#crew-panel :is(.member-next-workout,.member-presence) .icon { width:14px; height:14px; margin-inline-end:4px; vertical-align:-2px; }
+#crew-panel :is(.leaderboard-row,.friend-profile-link):not(:has([data-status="training"])) .member-presence .icon { display:none; }
+#crew-panel .crew-live-avatars > * + * { margin-left:-6px; }
+.board-sheet .board-options { gap:4px; }
+.board-sheet .board-option { min-height:56px; padding:9px 10px; gap:10px; }
+html:root body .board-sheet .board-option { border-color:transparent; color:var(--text); background:transparent; box-shadow:none; }
+html:root body .board-sheet .board-option[aria-selected=true] { color:var(--selected-ink,var(--accent-ink)); background:var(--selected-bg,var(--accent)); }
+html:root body .board-sheet .board-option .board-symbol { width:28px; height:28px; color:inherit; background:none; }
+.board-sheet .board-symbol .icon { width:20px; height:20px; }
+html:root body .board-sheet .board-option .row-main small { color:var(--muted); margin-top:2px; font-size:12px; }
+html:root body .board-sheet .board-option[aria-selected=true] .row-main small { color:inherit; }
 #crew-panel .ranking { gap:6px; }
 html:root :is(#page-crew,[data-slide-page="page-crew"]) .ranking .leaderboard-row {
   min-height:58px; padding:7px 10px; column-gap:8px; grid-template-columns:2ch auto minmax(0,1fr) auto;
@@ -57,8 +77,11 @@ html:root :is(#page-crew,[data-slide-page="page-crew"]) .ranking .leaderboard-ro
 :is(#page-crew,[data-slide-page="page-crew"]) :is(.friend-row,.leaderboard-row):has(.rank-emblem:not([data-rank-mark="unranked"]))::after {
   content:""; position:absolute; inset-block:0; inset-inline-end:0; width:min(52%,165px);
   z-index:-1; pointer-events:none;
-  background:linear-gradient(to left,color-mix(in srgb,var(--rank-color) 26%,transparent),
-    color-mix(in srgb,var(--rank-color) 12%,transparent) 58%,transparent);
+  background:linear-gradient(to left,color-mix(in srgb,var(--score-tint,var(--rank-color)) 26%,transparent),
+    color-mix(in srgb,var(--score-tint,var(--rank-color)) 12%,transparent) 58%,transparent);
+}
+:root[data-theme=light] :is(.friend-row,.leaderboard-row):has([data-rank-mark="2"]) {
+  --score-tint:color-mix(in srgb,var(--rank-color) 47%,var(--text));
 }
 #crew-panel :is(.member-next-workout,.member-presence) { font-size:12px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #crew-panel :is(.leaderboard-row,.friend-profile-link):has([data-status="training"]) .member-next-workout,
@@ -98,14 +121,15 @@ html:root :is(#page-crew,[data-slide-page="page-crew"]) .friend-cards > .friend-
 .training-live { display:inline-flex; gap:6px; align-items:center; font-weight:700; font-size:12px; }
 .training-empty { margin:8px 0 16px; }
 .training-summary { display:flex; align-items:center; justify-content:space-between; margin:4px 0 10px; gap:8px; font-size:14px; }
-.training-workout-sheet progress { appearance:none; width:100%; height:7px; border:0; border-radius:7px; overflow:hidden; background:var(--surface-2); accent-color:var(--accent); }
+.training-workout-sheet progress { display:block; appearance:none; width:100%; height:6px; border:0; border-radius:7px; overflow:hidden; background:var(--surface-2); accent-color:var(--accent); }
 .training-workout-sheet progress::-webkit-progress-bar { background:var(--surface-2); }
 .training-workout-sheet progress::-webkit-progress-value { background:var(--accent); border-radius:7px; }
 .training-lifts { padding:0; margin:8px 0 0; list-style:none; }
-.training-lifts li { display:grid; align-items:center; grid-template-columns:24px minmax(0,1fr) auto; gap:9px; font-size:14px; min-height:52px; padding:6px 0; overflow-wrap:anywhere; }
-.training-lifts li > span:first-child { text-align:center; color:var(--muted); font-variant-numeric:tabular-nums; }
-.training-lifts .training-complete > span:first-child { color:var(--accent-text,var(--text)); }
-.training-lifts li > b { font-size:13px; font-variant-numeric:tabular-nums; }
+.training-lifts li { display:grid; align-items:center; grid-template-columns:clamp(38px,11vw,44px) minmax(0,1fr) auto; gap:9px; font-size:14px; line-height:1.35; min-height:52px; padding:6px 0; overflow-wrap:anywhere; }
+.training-lifts .setup-art { width:100%; }
+.training-lifts li > b { display:flex; align-items:center; gap:5px; font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.training-lifts .training-complete > b { color:var(--accent-text,var(--text)); }
+.training-lifts .training-complete > b .icon { width:16px; height:16px; }
 .training-lifts small { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
 @media (max-width:380px) {
   #crew-panel .crew-today:has(.crew-live):has(.crew-requests) :is(.teaser-icon,.crew-live-avatars > * + *) { display:none; }
@@ -117,3 +141,55 @@ html:root :is(#page-crew,[data-slide-page="page-crew"]) .friend-cards > .friend-
   #crew-panel .leaderboard-score { font-size:12px; }
   #crew-panel .friend-cards .avatar { width:30px; min-width:30px; height:30px; }
 }
+
+/* The profile starts with the member's identity even without a custom banner. */
+.member-profile-sheet .sheet-head > .more-trigger { margin-left:auto; flex:none; }
+.member-profile .profile-hero-banner:not([style*="background-image"],[style*="background-color"],:has(img)) { display:none; }
+.member-profile .profile-identity > div { min-width:0; margin-top:27px; overflow-wrap:anywhere; }
+.member-profile .profile-hero-banner:not([style*="background-image"],[style*="background-color"],:has(img)) + .profile-identity {
+  margin:0 0 12px;
+  & > div { margin:0; }
+  & .avatar { box-shadow:none; width:50px; height:50px; }
+}
+.member-profile .profile-identity h3 { margin:0; font-size:20px; letter-spacing:-.02em; }
+.member-profile :is(.profile-identity,.profile-overall-rank) small { display:block; margin-top:3px; font-size:12px; color:var(--muted); }
+.member-profile .profile-overall-rank > div { flex:1; min-width:0; }
+.member-profile .profile-overall-rank .rank-progress { margin:7px 0 5px; }
+.member-profile .profile-rank-graph { margin-block:8px; }
+.member-profile .profile-rank-graph .rank-body { height:clamp(170px,27svh,235px); }
+.member-totals { display:grid; margin:0; gap:10px 6px; overflow-wrap:anywhere; }
+.member-totals dt { color:var(--muted); font-size:12px; font-weight:500; line-height:1.35; }
+.member-totals dd { margin:0; font-variant-numeric:tabular-nums; font-weight:750; font-size:16px; }
+.member-totals .icon { width:17px; height:17px; color:var(--accent-text,var(--text)); }
+.member-highlights { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr) minmax(0,1fr); padding:6px 0; text-align:center; }
+.member-highlights > div { display:grid; justify-items:center; align-content:start; gap:4px; }
+.member-highlights dt { display:contents; font-size:clamp(11px,3.2vw,12px); }
+.member-highlights dt .icon { grid-row:1; }
+.member-highlights dd { grid-row:2; }
+.member-more summary {
+  display:flex; align-items:center; justify-content:center; gap:7px; cursor:pointer;
+  min-height:44px; list-style:none; font-size:13px; font-weight:650;
+}
+.member-more summary::-webkit-details-marker { display:none; }
+.member-more summary .icon { width:16px; height:16px; }
+.member-more[open] summary .icon:last-child { transform:rotate(180deg); }
+.member-breakdown { grid-template-columns:repeat(2,minmax(0,1fr)); padding:8px 6px 12px; }
+.member-breakdown dt { display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; }
+.member-breakdown dt small { flex:1 0 100%; padding-left:23px; font-size:11px; }
+.member-breakdown dd { padding:3px 0 0 23px; }
+.member-profile :is(.shared-routines-heading h3,.friend-month-nav h3,.friend-meals-nav b) {
+  display:flex; align-items:center; gap:7px; margin:0; font-size:16px;
+  & .icon { width:18px; height:18px; flex:none; }
+}
+.member-profile .shared-routines-heading { margin:0; flex-wrap:wrap; gap:6px; }
+.member-profile .profile-workouts .routine { --art-size:40px; }
+.shared-workout-preview .ex-card {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:6px 10px;
+  padding:10px;
+}
+.shared-workout-preview .ex-card .setup-art { width:clamp(44px,14vw,56px); }
+.shared-workout-preview .ex-title > * { margin:0; overflow-wrap:anywhere; }
+.shared-workout-preview .ex-title h3 { margin-block:3px; font-size:15px; white-space:normal; overflow:visible; }
+.shared-workout-preview .ex-title .ex-cat { text-transform:none; letter-spacing:normal; font-weight:550; }
+.shared-workout-preview :is(.ex-cat,.ex-meta,.ex-note) { font-size:12px; line-height:1.4; color:var(--muted); }
+.shared-workout-preview .ex-note { grid-column:1/-1; margin:0; overflow-wrap:anywhere; }

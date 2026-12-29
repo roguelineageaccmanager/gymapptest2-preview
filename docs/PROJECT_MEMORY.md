@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview Friends, profiles and Settings · 5.5.2 build 9119a62a76b02921
+
+- Local branch `codex/friends-and-settings` includes Preview main through `3cf86591`. No backend changes or deployment in this branch.
+- Friends shows leaderboard position, category explanations, clearer request and activity icons, workout illustrations and compact gym date replies. Ultra White uses stronger Silver emblem, progress and muscle shading with the existing rank formulas and artwork.
+- Profiles keep custom banners and skip blank ones. The shared rank, LP to the next tier and training totals appear first. More stats shows available details, including streaks and weight. Invite stays visible while Remove friend is in Friend options and still requires confirmation. Shared workout and meal previews reuse the app's artwork and nutrition formatting.
+- Settings has compact navigation, active appearance details, search shortcuts and theme swatches. Profile, account, training and backup controls use consistent icons. Privacy groups sharing, reminders and notifications while keeping the existing permission and support checks. Account email stays on the account page.
+- Verified at 320, 390 and 430 px using the local demo and mocked accounts. Lint, worker fingerprint verification, 281 unit tests and 43 distinct focused Chrome checks passed across the work. New regression tests cover Ultra White Silver 2 contrast, menu dismissal, account details and Settings search. Privacy layout also checked in WebKit.
+
 ## Preview Gemini chat and Meals · 5.5.2 build 46f47d98b50a5ddc
 
 - Built on Preview main `3cf86591`, including the workout history and weigh-in fixes. Meals opens a full-screen conversation with a fixed message bar, inline photo tools, timestamped replies, typing feedback and an editable estimate. Failed sends keep the draft and attachment. Only Log meal writes to the diary.
