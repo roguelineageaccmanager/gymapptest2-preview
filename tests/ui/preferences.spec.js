@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
+import {mockWebKitPresence} from './mock-presence.js';
 
-test.beforeEach(async ({page,baseURL,browserName})=>{
+test.beforeEach(async ({page,baseURL})=>{
   const origin = new URL(baseURL).origin;
   expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:/);
   const user = {id:'00000000-0000-4000-8000-000000000022',email:'fixture@example.invalid',user_metadata:{username:'fixture'},app_metadata:{}};
@@ -14,17 +15,7 @@ test.beforeEach(async ({page,baseURL,browserName})=>{
     return route.continue();
   });
   await page.context().routeWebSocket(/.*/,socket=>socket.close());
-  // WebKit can cancel an intercepted heartbeat during navigation. Presence is
-  // outside these tests, so return the same mock result within the document.
-  if (browserName==='webkit') await page.addInitScript(()=>{
-    const fetchResource = window.fetch.bind(window);
-    window.fetch = (input, ...options) => {
-      const url = new URL(input instanceof Request ? input.url : input, location.href);
-      if (url.origin===location.origin && url.pathname==='/rest/v1/rpc/touch_activity')
-        return Promise.resolve(new Response('[]',{headers:{'Content-Type':'application/json'}}));
-      return fetchResource(input,...options);
-    };
-  });
+  await mockWebKitPresence(page);
   page.on('pageerror',error=>{throw error;});
   await page.goto('/');
   await page.locator('#authForm [name=email]').fill(user.email);
@@ -395,6 +386,8 @@ test('disabling updates retains gym date alerts and quiet hours survive reload',
     const {state,saveSettings}=await import('/js/state.js');
     const {write}=await import('/js/core/store.js');
     write('gymUpdatePushInstall',{id:crypto.randomUUID(),key:'1'.repeat(64)}); // existing pre-migration installation
+    // Mobile WebKit can omit Notification entirely outside an installed app.
+    window.Notification ??= class {};
     Object.defineProperty(Notification,'permission',{get:()=> 'granted'});
     Object.assign(state.settings,{updateAlerts:true,dateAlerts:true});
     saveSettings();

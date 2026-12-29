@@ -29,6 +29,25 @@ test('fresh install, scoped offline reopen, and current version has no offer', a
   await expect(page.locator('#loadingScreen')).toHaveCount(0);
 });
 
+for (const method of ['open', 'match']) {
+  test('an online cache ' + method + ' failure falls back once for app files and artwork', async ({ page, context, site }) => {
+    await open(page, site);
+    // Fault only the active worker, after its verified installation.
+    await context.serviceWorkers()[0].evaluate(method => {
+      const storage = method === 'open' ? self.caches : Cache.prototype;
+      storage[method] = async () => { throw new Error('Cache unavailable'); };
+    }, method);
+    for (const path of ['js/version.js', 'assets/guide/positions/leg-extension-1.webp']) {
+      const status = await page.evaluate(async path => {
+        const response = await fetch(path + '?cache-failure', {cache:'no-store'});
+        return response.status;
+      }, path);
+      expect(status).toBe(200);
+      expect(site.requests.filter(r => r.path === path && r.query.has('cache-failure'))).toHaveLength(1);
+    }
+  });
+}
+
 test('foreground visibility event checks for a deployment staged while hidden', async ({ page, site }) => {
   await page.clock.install();
   await open(page, site);

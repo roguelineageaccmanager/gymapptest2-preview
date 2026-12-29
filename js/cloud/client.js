@@ -65,12 +65,18 @@ export async function requestProfileBanners(session, ids, banner, columns = 'use
   return ids ? response.json() : null;
 }
 
-export async function requestProfileSummary(session) {
-  const response = await boundedFetch(cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/friend_summaries', {
-    method: 'POST', headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' }, body: '{}',
+// Profile requests stay bound to the session captured when the sheet opened.
+export async function requestProfileSummary(session, userId, scoped) {
+  const filter = scoped ? '' : '?user_id=eq.' + encodeURIComponent(userId);
+  const response = await boundedFetch(cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/friend_summaries' + filter, {
+    method: 'POST', headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(scoped ? {member_ids:[userId]} : {}),
   });
-  if (!response.ok) throw new Error('Could not load this profile. Try again.');
-  return response.json();
+  if (!response.ok) {
+    const {code} = await response.json().catch(() => ({}));
+    return { error:{code, message:'Could not load this profile. Try again.'} };
+  }
+  return { data:await response.json() };
 }
 
 // Every community request uses the account token captured when the action began.

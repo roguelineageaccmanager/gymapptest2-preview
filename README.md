@@ -14,6 +14,15 @@ explicit saved custom themes/colors remain intact. Workout editor exercises are 
 in order; drag a numbered handle, or focus it and press Alt + Up/Down, to reorder.
 See [the v4.7.0 update notes](docs/BIG_UPDATE.md).
 
+The first sign-in after confirming a new account opens full-screen setup.
+Search for your gym in Graz or choose **Home or another gym**.
+Choose the units you log in, then
+select plate sizes in the units printed on the plates. Skip this step if
+you’re unsure. Preview an optional profile picture and tap **Save photo**
+to upload it. Two short steps cover your routine, weight entry and rest timers.
+If you close early, continue on the same device from **Settings → Your setup →
+Resume quick setup**.
+
 Profile pictures: in Settings, use **Edit picture** under your account.
 JPEG, PNG and WebP uploads are cropped to a small square; **Remove picture**
 restores initials. Only the owner and accepted friends can read pictures.
@@ -44,6 +53,8 @@ Tap **Training now** from the leaderboard or friends list, then select a friend 
 To share progress, open **Workout options → Share live progress** during a running session and confirm. This shares exercise names and completed and total working sets with accepted friends. Weights, reps and notes are excluded from the live update. Choose **Stop sharing progress** from the same menu to stop. Consent applies to this workout and page only. The last update expires after 18 seconds without a foreground update, or up to 90 seconds after a background update. The existing workout name can remain visible longer.
 
 The [optional database migration](supabase/migrations/20261227084841_friend_workout_progress.sql) enables live progress. The leaderboard count uses the existing shared rank snapshot and works independently. Test the migration with the [local SQL checks](tests/integration/friend-workout-progress.sql) in a disposable database.
+
+The [member summary migration](supabase/migrations/20261228201500_member_summary_batches.sql) limits profile and leaderboard calculations to requested accounts. The app batches up to 40 members per request. On older databases it filters the existing summary function by user ID before the API row limit applies. The original function remains available to older clients.
 
 Preview also has **Friends** and **Gym dates** tabs. Signed-in users can open **Announcements** from the header.
 The Friends section shows next-workout summaries beside each friend. The leaderboard opens on **Strength rank**, sorted by the same overall strength score shown in Stats. Rank scores publish after sync with score sharing enabled; older clients show no rank until an updated device syncs. Total weight lifted is no longer a profile tile or leaderboard category. Exercise weights and body-weight logs remain available for logging and rank calculations.
@@ -158,7 +169,7 @@ The app has **no build step**. Edit a file, reload, done. npm is only needed for
 - **Shared phone:** when you sign out you can remove your data from the phone (only after it reached your account, unless you accept losing what didn't). If a different account signs in, the app asks before mixing anyone's workouts, and nothing syncs until that is answered.
 - **Live updates** carry only gym-date changes your friendship allows you to see; who replied to a date is never broadcast.
 
-All of this is enforced by row-level security in the database, not just by the app. `tests/integration/rls.test.js` checks it against a real database.
+All of this is enforced by row-level security in the database, not just by the app. The [database tests](tests/integration/database.test.js) check the access allowlist, workout progress and member summary visibility.
 
 **Hosting limit:** the web app is served from `roguelineageaccmanager.github.io`, an
 origin shared by every GitHub Pages site of that account. Any other page published
@@ -234,14 +245,15 @@ npx playwright install chromium # browser for the end-to-end tests (once)
 npm run serve                   # http://127.0.0.1:4173 (uses cloud-config.js, i.e. the live project)
 npm run lint
 npm test                        # unit tests (pure logic + project consistency)
-npx supabase start              # local database in Docker
-npm run test:db                 # row-level security tests against the local database
+npm run test:db                 # disposable PostgreSQL in memory, no Docker or credentials
+npx supabase start              # local Supabase in Docker for end-to-end and Android tests
 npm run test:e2e                # browser tests (Pixel 7 viewport) against the local database
 npm run test:android            # builds the APK, boots an Android emulator, runs tests/android
 ```
 
-The browser and Android tests refuse to run unless the local database is up, so
-they can never create test accounts on the live project.
+`npm run test:db` applies the migrations to a fresh PGlite database and runs `supabase/verify-access.sql` and the SQL tests under `tests/integration/`. It provides local substitutes for Supabase roles, Auth and Vault objects and skips the `pg_net` extension. This checks SQL behavior without exercising hosted Auth, Realtime or notification delivery.
+
+The end-to-end and Android tests require local Supabase so they cannot create test accounts on the live project.
 
 For account work, start in `js/ui/settings.js` for the forms and
 `js/cloud/sync.js` for sign-in and sync. Supabase Auth owns credentials and
@@ -376,6 +388,14 @@ LP tracks each exercise, side mode, attachment and grip separately. In Stats, us
 Plan’s exercise library uses paired Muscle/Equipment filters, searchable movement cards and a reset action. New custom-exercise creation is removed; previously saved custom exercises and history remain usable.
 
 ### Meals
+
+Tap a meal's score to compare food quality and your protein, carbohydrate and fat goals for that day. **Search foods** fills in values from the offline catalogue. You can also scan a barcode or label, enter **Nutrition details** on a food, or preview a meal in **Quick log**. Tap **Carbs** to adjust carb cycling.
+
+The app compares fiber, saturated fat, salt and added sugar with [FDA Daily Values](https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels) scaled to the meal's share of 2,000 kcal. The reference amounts are 28 g fiber, 20 g saturated fat, 2.3 g sodium (equivalent to 5.75 g salt) and 50 g added sugar. Fiber earns credit up to its reference. The other three earn full credit up to their references, then decrease linearly to zero at twice those amounts. This is the app's own estimate of nutrient balance. It cannot assess a whole diet or individual health needs.
+
+With macro goals and complete macros, each nutrient known for every food contributes 12.5% and the macro match covers the rest. The macro match adds the smaller of the meal and target energy shares for each macro. The app rounds the final score once. Doubling a whole meal leaves its score unchanged. Blank amounts are unknown and total sugars never substitute for added sugars.
+
+**Macros** means only the macro comparison is available. **Quality** means the app used fiber and at least two other nutrients without a macro comparison. Tap a dash to fill in missing values or set goals. Scores are calculated on the device. Diary CSV files now include optional label values and older exports still import.
 
 Diet stores food and recipe snapshots locally under the active account or guest profile. Goals offers JSON backup/restore and CSV diary export/import. BLS search works offline for all 7,140 foods. Values in the BLS catalogue refer to 100 g, including liquids reported by weight. Product lookup uses the exact scanned code on Open Food Facts API v3 after confirmation. The app keeps the chosen product snapshot in the personal diary. A different pack size may have its own code. Retailer-only or discontinued codes can be entered from the current label. Product lookup requires a connection. Local scanning uses ZXing for barcode fallback and Tesseract for German and English labels. Nutrient and portion suggestions are editable.
 

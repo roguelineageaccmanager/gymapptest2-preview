@@ -3,7 +3,7 @@ import { bodyLoadMode } from '../domain/exercise-logging.js';
 // Today: this week, today's workout and what is coming up.
 import { $, html, render, on } from '../core/dom.js';
 import { ymd, fmtLong, fmtShort, mondayIndex, addDays, startOfWeek, DOW, MONTHS, fmtClock } from '../core/dates.js';
-import { animateAddedRows, go, refresh } from '../core/router.js';
+import { animateAddedRows, go } from '../core/router.js';
 import { state, restImage } from '../state.js';
 import { workoutSummary, workoutBadge, displaySets, estimateMinutes, deloadWorkout } from '../domain/plan.js';
 import { exerciseDisplayName, sameExercise } from '../domain/exercises.js';
@@ -16,7 +16,7 @@ import { gymDatesTeaser } from './gym-dates.js';
 import { sessionKey, workingSetProgress } from '../domain/logs.js';
 import { rankDelta, recordCount } from '../domain/workout-recap.js';
 import { openWorkoutRecap } from './workout-recap.js';
-import { account, refreshCalendarData } from '../cloud/sync.js';
+import { account } from '../cloud/sync.js';
 import { listen, emit, read, write } from '../core/store.js';
 import { isPreviewSite } from '../version.js';
 import { tr } from './preferences.js';
@@ -235,7 +235,7 @@ function hero() {
   const running = active && active.date <= today;
   if (running) {
     return html`<section class="card hero-card" data-key="hero">
-      <p class="eyebrow">Workout running · ${Math.floor((Date.now() - active.startedAt) / 60000)} min</p><h2 class="hero-title">${active.day}</h2>
+      <p class="eyebrow">Workout running · <span id="activeMinutes">${Math.floor((Date.now() - active.startedAt) / 60000)}</span> min</p><h2 class="hero-title">${active.day}</h2>
       <button type="button" class="btn btn-primary" id="startToday" data-resume data-start="${active.day}" data-session-key="${active.key || ''}" data-key="hero-action">Resume workout</button></section>`;
   }
   const session = logs.filter(workout => workout.day === name).at(-1) || logs.at(-1);
@@ -513,22 +513,5 @@ export function initToday() {
     const next = [...page.querySelectorAll('.up-weeks [data-preview]')].find(button => button.dataset.preview >= first);
     next?.focus({ preventScroll: true });
   });
-  // Redraw when the app comes back and at midnight, so "today" is never stale.
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) return;
-    refreshToday();
-    if (page.classList.contains('active')) refreshCalendarData();
-  });
-  scheduleMidnight();
-}
-
-let shownDay = ymd();
-function refreshToday() {
-  if (ymd() !== shownDay) { shownDay = ymd(); renderToday(); refresh(); }
-}
-
-function scheduleMidnight() {
-  const now = new Date();
-  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
-  setTimeout(() => { refreshToday(); scheduleMidnight(); }, next - now);
+  // main.js owns the day change and refreshes the visible page once.
 }

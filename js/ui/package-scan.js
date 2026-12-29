@@ -1,4 +1,4 @@
-import {labelColumns,parseLabel} from '../domain/food-label.js';
+import {labelCompleteness} from '../domain/food-label.js';
 import {scriptURL} from '../core/dom.js';
 
 export async function packageCanvas(file,crop,turns,maxEdge,maxScale=1) {
@@ -61,9 +61,8 @@ export async function scanPackage(file, mode, signal, crop, turns=0) {
     }
     // At most three passes (each takes seconds on a phone): as shot, a cleaned copy
     // (glare flattened, light-on-dark flipped), then one sideways turn if both read almost nothing.
-    const score=result=>Math.min(...(labelColumns(result.text).length?labelColumns(result.text):['portion']).map((_,i)=>Object.keys(parseLabel(result.text,i,result.blocks)).length));
     let best=null, bestScore=-1;
-    const attempt=async (image, pageMode='6')=>{const r=await recognize(image,pageMode);const n=score(r);if(n>bestScore){best=r;bestScore=n;}return n;};
+    const attempt=async (image, pageMode='6')=>{const r=await recognize(image,pageMode);const n=labelCompleteness(r);if(n>bestScore){best=r;bestScore=n;}return n;};
     if(await attempt(canvas)===4)return best;
     const cleaned=cleanLabel(canvas);
     if(await attempt(cleaned)===4)return best;

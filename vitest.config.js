@@ -1,7 +1,6 @@
 import { defineConfig } from 'vitest/config';
 
-// `npm test` runs the unit tests only; the database tests need `npx supabase start`
-// and run with `npm run test:db` (vitest.db.config.js).
+// Run the in-memory PostgreSQL checks separately with `npm run test:db`.
 export default defineConfig({
   test: {
     environment: 'node',

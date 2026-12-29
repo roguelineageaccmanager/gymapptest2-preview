@@ -16,7 +16,7 @@ import { mergeWeights } from '../domain/weights.js';
 import { emit, listen, writeText, readText, read, write, remove, KEYS, previewStorage, previewStorageEventKey } from '../core/store.js';
 import { makeBackup } from '../domain/backup.js';
 import { wantsGuestFoodDecision, setGuestFoodDecision, migrateGuestFood, removeFoodCopy, syncFoodDiary, markFoodBackupPending } from './food-diary.js';
-import { ymd, addDays } from '../core/dates.js';
+import { ymd, addDays, isYmd } from '../core/dates.js';
 
 export const account = {
   user: null,
@@ -55,7 +55,7 @@ function setStatus(text, tone = 'default', area = null) {
   emit('gym:account');
 }
 
-export function initAccount() {
+export function initAccount({calendarVisible = () => false} = {}) {
   if (!supabase) { account.checked = true; emit('gym:account'); return; }
   supabase.auth.onAuthStateChange((event, session) => {
     // supabase-js advises against awaiting other client calls inside this callback.
@@ -86,10 +86,13 @@ export function initAccount() {
   // A second phone can stay online throughout a remote edit. Only fetch the
   // revision while visible, then use the normal guarded merge for changes.
   setInterval(checkPlanRevision, 10000);
-  document.addEventListener('visibilitychange', checkPlanRevision);
   window.addEventListener('online', () => { if (account.user && account.ready) syncAll(); });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && account.user && account.ready && Date.now() - lastSyncAttempt > 5 * 60 * 1000) syncAll();
+    // One wake-up has one owner. A full sync already reads the plan and calendar.
+    if (document.hidden || !navigator.onLine || !account.user || !account.ready || fullSync) return;
+    if (Date.now() - lastSyncAttempt > 5 * 60 * 1000) syncAll();
+    else if (calendarVisible()) refreshCalendarData();
+    else checkPlanRevision();
   });
 }
 
@@ -118,6 +121,8 @@ function retire() {
   planRevision = undefined;
   fullSync = null;
   lastSyncAttempt = 0;
+  calendarRefresh = null;
+  lastCalendarRefresh = 0;
   Object.keys(timers).forEach((k) => { clearTimeout(timers[k]?.id); timers[k] = null; });
   // A sync still on its way no longer counts as running (the next account's
   // first sync must not join it), and nothing it learned carries over.
@@ -359,13 +364,18 @@ function run(area) {
     try {
       do {
         again[area] = false;
-        // A manual sync or an in-flight retry also covers any pending
-        // debounce. Avoid publishing the same score twice after a save.
-        if (area === 'scores' || area === 'data') {
-          clearTimeout(timers[area]?.id);
-          timers[area] = null;
+        // This pass includes edits already queued. Edits arriving after it
+        // starts still schedule their own follow-up.
+        clearTimeout(timers[area]?.id);
+        timers[area] = null;
+        try {
+          ok = await SYNC[area](stale);
+        } catch (error) {
+          // A newer save may have used up its debounce during this request.
+          // Run that queued pass, but never retry a failure on its own.
+          if (!again[area] || stale()) throw error;
+          ok = false;
         }
-        ok = await SYNC[area](stale);
         if (ok && !stale() && ['plan','weights'].includes(area)) queue('scores');
       } while (again[area] && account.user && account.ready && !stale());
     } catch (error) {
@@ -567,7 +577,7 @@ const SYNC = {
     throw new Error('Your plan changed on another device at the same time. It will sync again shortly.');
   },
 
-  async scores(stale) {
+  async scores(stale, sharingRejection = null) {
     if (scoreDataReady !== account.user.id) return true;
     const uid = account.user.id;
     const profile = await supabase.from('profiles').select('share_scores').eq('id',uid).single();
@@ -577,6 +587,9 @@ const SYNC = {
     if (typeof profile.data?.share_scores !== 'boolean') return false;
     const enabled = profile.data.share_scores;
     if (state.settings.shareScores !== enabled) { state.settings.shareScores = enabled; saveSettings(); }
+    // A concurrent opt-out can reject an upload. If the setting is still
+    // enabled, surface that rejection instead of re-queueing the same write.
+    if (enabled && sharingRejection) throw sharingRejection;
     if (!enabled) {
       const result = await supabase.from('leaderboard_stats').delete().eq('user_id',uid);
       if (result.error) throw result.error;
@@ -601,8 +614,7 @@ const SYNC = {
         // Only a concurrent opt-out warrants checking sharing again.
         // Other constraint violations would otherwise retry forever.
         if (result.error.code === '23514' && /score sharing is disabled/i.test(result.error.message)) {
-          queue('scores');
-          return true;
+          return SYNC.scores(stale, result.error);
         }
         throw result.error;
       }
@@ -707,32 +719,48 @@ const SYNC = {
 
   async weights(stale) {
     const uid = account.user.id;
+    const ownsSync = () => !stale() && account.ready && account.user?.id === uid;
     for (const date of Object.keys(state.sync.pendingWeightDeletes)) {
+      if (!state.sync.pendingWeightDeletes[date]) continue; // re-entered while another deletion was pending
       const del = await supabase.from('body_weight_logs').delete().eq('user_id', uid).eq('log_date', date);
-      if (stale()) return false;
+      if (!ownsSync()) return false;
       if (del.error) throw del.error;
       delete state.sync.pendingWeightDeletes[date];
       saveSync();
     }
-    // The server returns at most 1000 rows per request: read page by page, or
-    // rows beyond the first page would look deleted.
-    let withStamp = true;
-    const r = { data: [], error: null };
-    // Read until an empty page, so a server with a lower row limit can't cut the list short.
-    for (let from = 0; ;) {
-      const page = (cols) => supabase.from('body_weight_logs').select(cols).eq('user_id', uid).order('log_date').range(from, from + WEIGHT_PAGE - 1);
-      let p = await page(withStamp ? 'log_date,weight_kg,updated_at' : 'log_date,weight_kg');
-      if (withStamp && isMissingSchema(p.error)) { withStamp = false; p = await page('log_date,weight_kg'); }
-      if (stale()) return false;
-      if (p.error) throw p.error;
-      if (!p.data?.length) break;
-      r.data.push(...p.data);
-      from += p.data.length;
+    // A deletion on an earlier page shifts offsets. Seek by the unique date
+    // instead, and read to an empty page even if the server caps rows lower.
+    const history = [];
+    let withStamp = true, after = '';
+    for (;;) {
+      const columns = withStamp ? 'log_date,weight_kg,updated_at' : 'log_date,weight_kg';
+      const query = supabase.from('body_weight_logs').select(columns).eq('user_id', uid).order('log_date');
+      if (after) query.gt('log_date', after);
+      const { data, error } = await query.limit(WEIGHT_PAGE);
+      if (!ownsSync()) return false;
+      if (withStamp && isMissingSchema(error)) { withStamp = false; continue; }
+      if (error) throw error;
+      // Missing rows count as deletions. Never merge a partial or stalled read.
+      if (!Array.isArray(data) || data.length > WEIGHT_PAGE) throw new Error('Invalid weigh-in page.');
+      if (!data.length) break;
+      for (const row of data) {
+        const date = row?.log_date, parsed = new Date(date);
+        const kg = typeof row?.weight_kg === 'string' ? Number(row.weight_kg) : row?.weight_kg;
+        if (!isYmd(date) || date <= after || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date ||
+            !Number.isFinite(kg) || kg <= 0 || kg >= 1000 || (row.updated_at != null && !Number.isFinite(Date.parse(row.updated_at)))) {
+          throw new Error('Invalid or out-of-order weigh-in.');
+        }
+        history.push(row);
+        after = date;
+      }
     }
+    // A user can delete a date after its page was read. Keep that deletion
+    // queued for upload and out of the local history in the meantime.
+    const visible = history.filter((x) => !state.sync.pendingWeightDeletes[x.log_date]);
     const dirty = new Set(state.sync.dirtyWeightDates);
-    const merged = mergeWeights(r.data, state.weights, state.sync.syncedWeightDates, [...dirty]);
+    const merged = mergeWeights(visible, state.weights, state.sync.syncedWeightDates, [...dirty]);
     if (!same(merged, state.weights)) { state.weights = merged; saveWeights({ silent: true }); }
-    const remote = new Map((r.data || []).map((x) => [x.log_date, Number(x.weight_kg)]));
+    const remote = new Map(visible.map((x) => [x.log_date, Number(x.weight_kg)]));
     // Dates the server refuses (a phone clock far off) stay on the phone only.
     const latest = ymd(addDays(new Date(), 2));
     const changed = merged.filter((x) => x.date >= '1900-01-01' && x.date <= latest && (dirty.has(x.date) || remote.get(x.date) !== x.weight));
@@ -744,14 +772,22 @@ const SYNC = {
     const saved = new Map(), refused = new Set();
     let rpc = true;
     for (let i = 0; i < changed.length; i += WEIGHT_BATCH) {
-      const batch = changed.slice(i, i + WEIGHT_BATCH);
+      const batch = changed.slice(i, i + WEIGHT_BATCH).filter((x) => !state.sync.pendingWeightDeletes[x.date]);
+      if (!batch.length) continue;
       if (rpc) {
         // Server time decides; only entries changed here may override a deletion made elsewhere.
         const entries = batch.map((x) => ({ log_date: x.date, weight_kg: x.weight, fresh: fresh(x), ...(x.updatedAt ? { updated_at: new Date(x.updatedAt).toISOString() } : {}) }));
         // The server refuses it if another account signed in meanwhile (e.g. in another tab).
         let up = await supabase.rpc('save_my_weights', { entries, expected_user: uid });
-        if (isMissingSchema(up.error)) up = await supabase.rpc('save_my_weights', { entries }); // database without that update
-        if (stale()) return false;
+        if (!ownsSync()) return false;
+        if (isMissingSchema(up.error)) {
+          // Legacy RPCs have no expected_user argument. Recheck the session
+          // before retrying in case another tab switched accounts.
+          const session = await supabase.auth.getSession();
+          if (!ownsSync() || session.data?.session?.user?.id !== uid) return false;
+          up = await supabase.rpc('save_my_weights', { entries });
+          if (!ownsSync()) return false;
+        }
         if (!isMissingSchema(up.error)) {
           if (up.error) throw up.error;
           (up.data || []).forEach((row) => {
@@ -764,7 +800,7 @@ const SYNC = {
       }
       const rows = batch.map((x) => ({ user_id: uid, log_date: x.date, weight_kg: x.weight, ...(withStamp ? { updated_at: new Date(x.updatedAt || Date.now()).toISOString() } : {}) }));
       const up = await supabase.from('body_weight_logs').upsert(rows, { onConflict: 'user_id,log_date' });
-      if (stale()) return false;
+      if (!ownsSync()) return false;
       if (up.error) throw up.error;
       batch.forEach((x) => saved.set(x.date, x.updatedAt || 0));
     }
@@ -796,6 +832,7 @@ let calendarRefreshGeneration = -1;
 
 export function refreshCalendarData({ force = false } = {}) {
   if (!account.user || !account.ready) return Promise.resolve(false);
+  if (!force && fullSync) return fullSync;
   if (calendarRefreshGeneration === generation) {
     if (calendarRefresh) return calendarRefresh;
     if (!force && Date.now() - lastCalendarRefresh < 5000) return Promise.resolve(true);
@@ -836,11 +873,15 @@ async function finishFullSync(generationAtStart, uid) {
   if (!current()) return false;
   setStatus('Syncing…');
   const weightSync = run('weights');
-  const results = await Promise.all([run('settings'), run('plan'), run('food')]);
+  const [settingsSynced, planSynced, foodSynced] = await Promise.all([run('settings'), run('plan'), run('food')]);
   if (!current()) return false;
-  results.push(await run('data'));
+  const logsSynced = await run('data');
   if (!current()) return false;
-  results.push(await weightSync);
+  if (planSynced && logsSynced) {
+    calendarRefreshGeneration = generationAtStart;
+    lastCalendarRefresh = Date.now();
+  }
+  const results = [settingsSynced, planSynced, foodSynced, logsSynced, await weightSync];
   if (!current()) return false;
   results.push(await run('scores'));
   if (!current()) return false;

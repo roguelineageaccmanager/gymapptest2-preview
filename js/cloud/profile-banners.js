@@ -1,5 +1,6 @@
-import { supabase, requestProfileBanners, requestProfileSummary, requestRankDetails } from './client.js';
+import { supabase, requestProfileBanners, requestRankDetails } from './client.js';
 import { account } from './sync.js';
+import { memberSummaries } from './social.js';
 import { emit } from '../core/store.js';
 import { isHex } from '../domain/theme.js';
 
@@ -62,8 +63,9 @@ export async function loadMemberProfile(userId) {
   const id = reset();
   if (!id || !/^[0-9a-f-]{36}$/i.test(userId)) throw new Error('This profile is unavailable.');
   const session = await sessionFor(id);
-  const rows = await requestProfileSummary(session);
+  const { data:rows, error } = await memberSummaries([userId],session);
   if (account.user?.id !== id) throw new Error('The account changed.');
+  if (error) throw new Error('Could not load this profile. Try again.');
   const row = rows.find(row => row.user_id === userId);
   if (!row) return null;
   // The leaderboard table enforces friend access and score-sharing. A

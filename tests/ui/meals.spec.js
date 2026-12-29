@@ -140,7 +140,8 @@ test('Meals calendar jumps to logged dates and returns to a live Today', async (
   await expect(calendar).toBeFocused();
   await expect(page.locator('[data-water-target]')).toHaveCount(0);
   await calendar.click();
-  await page.locator('[data-diary-today]').click();
+  // The previous calendar can still be fading out behind the active dialog.
+  await page.getByRole('dialog').locator('[data-diary-today]').click();
   await expect(calendar.locator('time')).toHaveAttribute('datetime',today);
   await expect(page.locator('[data-water-target]')).toBeVisible();
   await page.getByRole('tab',{name:'Overview'}).click();
@@ -180,3 +181,263 @@ test('Meals totals keep repeat, undo and recipe actions available', async ({page
   const recipes = await page.evaluate(async ()=>(await import('/js/core/store.js')).read('dietDiary:guest:recipes',[]));
   expect(recipes).toMatchObject([{name:'My breakfast',ingredients:[{id:'a'}]}]);
 });
+
+const scoreOf = (page,meal) => page.locator(`[data-meal="${meal}"] [data-meal-score]`);
+
+test('nutrition details change the live and saved score even when macros match',async ({page},info)=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(async ()=>{
+    const {write}=await import('/js/core/store.js');
+    write('dietDiary:guest:goals',{protein:90,carbs:225,fat:60,kcal:1800});
+  });
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await page.locator('[data-quick-entry]').click();
+  const quick=page.locator('.diary-quick-sheet');
+  await quick.locator('[name=meal]').selectOption('Breakfast');
+  await quick.locator('[name=food]').fill('Granola with yogurt');
+  await quick.locator('summary').click();
+  const fill=async values=>{
+    for (const [k,v] of Object.entries(values)) await quick.locator(`[name=${k}]`).fill(String(v));
+  };
+  await fill({kcal:360,protein:18,carbs:45,fat:12});
+  const preview=quick.locator('[data-score-preview]');
+  await expect(preview).toContainText('100/100');
+  await fill({fiber:3,saturatedFat:4,saltGrams:'0,6',addedSugar:13});
+  await expect(preview).toContainText('88/100');
+  await expect(quick.locator('.sheet-actions [data-score-preview]')).toBeVisible();
+  // WebKit can retain the original IntersectionObserver root after resizing
+  // the emulated phone. Check the actual scroll area and visual viewport.
+  await expect.poll(()=>quick.evaluate(sheet=>{
+    const bounds=selector=>sheet.querySelector(selector).getBoundingClientRect();
+    const field=bounds('[name=addedSugar]'), body=bounds('.sheet-body');
+    const score=bounds('[data-score-preview]'), viewport=window.visualViewport;
+    return field.top>=body.top && field.bottom<=body.bottom && body.bottom<=score.top &&
+      score.bottom<=viewport.offsetTop+viewport.height && field.top>=viewport.offsetTop;
+  })).toBe(true);
+  await page.screenshot({path:info.outputPath('quick-quality.png'),animations:'disabled',scale:'css'});
+  await fill({saturatedFat:13});
+  await expect(preview).toBeHidden();
+  await quick.locator('[type=submit]').click();
+  await expect(quick.locator('.form-error')).toContainText('total fat');
+  await fill({saturatedFat:4});
+  await quick.locator('[type=submit]').click();
+  const score=scoreOf(page,'Breakfast');
+  await expect(score).toContainText('88/100');
+  await score.click();
+  const sheet=page.locator('.meal-score-sheet');
+  await expect(sheet.locator('.score-parts')).toContainText(/Food quality\s*76\s*Macro match\s*100/);
+  await expect(sheet.locator('.score-weight')).toContainText('50%');
+  await expect(sheet.locator('[data-quality=addedSugar]')).toContainText('13 g');
+  await expect(sheet.locator('[data-quality=fiber]')).toContainText('Below');
+  await page.screenshot({path:info.outputPath('nutrition.png'),animations:'disabled',scale:'css'});
+  await sheet.locator('[data-sheet-close]').click();
+  await page.locator('[data-edit-food]').click();
+  const food=page.locator('.food-sheet');
+  await food.locator('.nutrition-details summary').click();
+  await food.locator('[name=addedSugar]').clear();
+  await food.locator('[type=submit]').click();
+  await expect(score).toContainText('94/100');
+  await score.click();
+  await expect(sheet.locator('.score-weight')).toContainText('37.5%');
+  await sheet.locator('[data-quality-food]').click();
+  await expect(food.locator('[name=addedSugar]')).toBeVisible();
+  await food.locator('[name=addedSugar]').fill('13');
+  await food.locator('[type=submit]').click();
+  await page.reload();
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await expect(score).toContainText('88/100');
+});
+
+for (const [width,theme,language] of [[320,'midnight','de'],[430,'ultra-white-glass','en']]) {
+  test('offline food search gives a quality score without goals at '+width,async ({page},info)=>{
+    await page.setViewportSize({width,height:750});
+    await page.evaluate(async ({theme,language})=>{
+      const {state}=await import('/js/state.js');
+      const {applyAppearance,THEME_SETS}=await import('/js/domain/appearance.js');
+      applyAppearance(state.settings,THEME_SETS.find(t=>t.id===theme).appearance);
+      Object.assign(state.settings,{language,clearBackgrounds:language==='en',keepOutlines:language==='de'});
+      (await import('/js/ui/theme.js')).applyTheme();
+    },{theme,language});
+    await page.locator('.nav-btn[data-page=diet]').click();
+    await page.locator('[data-meal=Breakfast] [data-diet-action=add]').click();
+    await page.locator('[data-food-method=search]').click();
+    const food=page.locator('.food-sheet'), de=language==='de';
+    const query=de?'Hafer Flocken':'Oat flakes';
+    await food.locator('[data-food-query]').fill(de?'Haferflocken':'oats');
+    await food.locator('[data-food-hit="0"]').click();
+    await expect(food.locator('[name=food]')).toHaveValue(query);
+    await food.locator('.nutrition-details summary').click();
+    await expect(food.locator('[name=fiber]')).toHaveValue('10.983');
+    await expect(food.locator('[name=saturatedFat]')).toHaveValue('1.34');
+    await expect(food.locator('[name=addedSugar]')).toHaveValue('');
+    await food.locator('[name=portions]').fill('50');
+    await page.screenshot({path:info.outputPath('food.png'),animations:'disabled',scale:'css'});
+    await food.locator('[type=submit]').click();
+    const score=scoreOf(page,'Breakfast');
+    await expect(score).toContainText(de?'Qualität':'Quality');
+    await expect(score).toContainText('100/100');
+    await score.click();
+    const details=page.locator('.meal-score-sheet');
+    await expect(details.locator('[data-quality]')).toHaveCount(3);
+    await expect(details.locator('[data-quality=fiber]')).toContainText(de?'5,49 g':'5.49 g');
+    await expect(details.locator('.score-total')).toContainText(de?'Nur Nährwertqualität':'Food quality only');
+    expect(await details.locator('.sheet-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+    await page.screenshot({path:info.outputPath('quality-only.png'),animations:'disabled',scale:'css'});
+  });
+}
+
+test('meal score compares whole portions to dated targets, including in totals only',async ({page},info)=>{
+  await page.setViewportSize({width:390,height:810});
+  await page.evaluate(async ()=>{
+    const {write}=await import('/js/core/store.js');
+    const {ymd,addDays}=await import('/js/core/dates.js');
+    const today=ymd(), yesterday=ymd(addDays(new Date(),-1));
+    const goals={protein:90,carbs:225,fat:60,kcal:1800};
+    write('dietDiary:guest:goals',goals);
+    write('dietDiary:guest:goals:history',{'0000-00-00':{protein:18,carbs:9,fat:4},[today]:goals});
+    const rows=[
+      {id:'a',date:today,meal:'Breakfast',name:'Yogurt',portions:2,kcal:36,protein:9,carbs:0,fat:0},
+      {id:'b',date:today,meal:'Breakfast',name:'Granola',portions:0.5,kcal:144,protein:0,carbs:18,fat:8,source:'AI estimate'},
+      {id:'c',date:yesterday,meal:'Breakfast',name:'Yogurt with granola',portions:1,kcal:144,protein:18,carbs:9,fat:4},
+    ];
+    write('dietDiary:guest',rows);
+  });
+  await page.locator('.nav-btn[data-page=diet]').click();
+  const score=scoreOf(page,'Breakfast');
+  await expect(score).toContainText('70/100');
+  await expect(page.locator('[data-meal-score]')).toHaveCount(1);
+  await page.locator('[data-show-foods]').click();
+  await expect(page.locator('.meal-row')).toHaveCount(0);
+  await score.press('Enter');
+  const dialog=page.getByRole('dialog',{name:'Meal score'});
+  await expect(dialog.locator('tbody tr').first()).toContainText(/Protein\s*18 g\s*50%\s*20%/);
+  await expect(dialog).toContainText('Includes AI estimates');
+  await dialog.locator('.score-help summary').click();
+  await expect(dialog).toContainText('Doubling');
+  await page.screenshot({path:info.outputPath('explanation.png'),animations:'disabled',scale:'css'});
+  await page.goBack();
+  await expect(score).toBeFocused();
+  await page.locator('[data-diet-action=prev]').click();
+  await expect(score).toContainText('100/100');
+  await page.locator('[data-diet-action=next]').click();
+  await expect(score).toContainText('70/100');
+  await page.locator('[data-edit-food=b]').click();
+  await page.getByRole('button',{name:'Remove',exact:true}).click();
+  await expect(score).toContainText('20/100');
+  await page.locator('#toast .toast-action').click();
+  await expect(score).toContainText('70/100');
+  const saved=await page.evaluate(async()=>(await import('/js/core/store.js')).read('dietDiary:guest',[]));
+  expect(saved.every(row=>!('score' in row))).toBe(true);
+});
+
+test('missing food data and absent goals have direct fixes without invented scores',async ({page},info)=>{
+  await page.setViewportSize({width:320,height:630});
+  await page.evaluate(async ()=>{
+    const {write}=await import('/js/core/store.js');
+    const {ymd}=await import('/js/core/dates.js');
+    write('dietDiary:guest',[{id:'fruit',date:ymd(),name:'Fruit and yogurt',meal:'Lunch',kcal:144,portions:1,protein:18,carbs:null,fat:4}]);
+  });
+  await page.locator('.nav-btn[data-page=diet]').click();
+  const score=scoreOf(page,'Lunch');
+  await expect(score).toContainText('–');
+  await score.click();
+  const details=page.locator('.meal-score-sheet');
+  await expect(details.locator('[data-complete-food]')).toContainText('Carbs');
+  await page.screenshot({path:info.outputPath('missing.png'),animations:'disabled',scale:'css'});
+  await details.getByRole('button',{name:'Set goals'}).click();
+  const goals=page.locator('.diary-goal-sheet');
+  for(const [name,value] of [['protein','90'],['carbs','225'],['fat','60']]){
+    await goals.locator(`[name=${name}]`).fill(value);
+  }
+  await goals.locator('[type=submit]').click();
+  await expect(score).toContainText('–');
+  await score.click();
+  await expect(details.getByRole('button',{name:'Set goals'})).toHaveCount(0);
+  await details.locator('[data-complete-food]').click();
+  const food=page.locator('.food-sheet');
+  await food.locator('[name=carbs]').fill('9');
+  await food.locator('[type=submit]').click();
+  await expect(score).toContainText('70/100');
+  await page.reload();
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await expect(score).toContainText('70/100');
+});
+
+test('Quick log previews the whole meal, follows carb cycling and clears incomplete inputs',async ({page},info)=>{
+  await page.setViewportSize({width:390,height:760});
+  await page.evaluate(async ()=>{
+    const {write}=await import('/js/core/store.js');
+    const {ymd}=await import('/js/core/dates.js');
+    const {state}=await import('/js/state.js');
+    state.schedule=Array(7).fill('sample');
+    write('dietDiary:guest:goals',{protein:90,carbs:10,trainingCarbs:225,fat:60,kcal:1800});
+    write('dietDiary:guest',[{id:'a',date:ymd(),name:'Yogurt',meal:'Lunch',kcal:72,portions:1,protein:18,carbs:0,fat:0}]);
+  });
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await expect(scoreOf(page,'Lunch')).toContainText('20/100');
+  await page.locator('[data-quick-entry]').click();
+  const quick=page.locator('.diary-quick-sheet');
+  await quick.locator('[name=meal]').selectOption('Lunch');
+  await quick.locator('[name=kcal]').fill('72');
+  await quick.locator('summary').click();
+  const preview=quick.locator('[data-score-preview]');
+  await quick.locator('[name=protein]').fill('0');
+  await quick.locator('[name=carbs]').fill('9');
+  await expect(preview).toBeHidden();
+  await quick.locator('[name=fat]').fill('4,0');
+  await expect(preview).toContainText('70/100');
+  await quick.locator('[name=meal]').selectOption('Dinner');
+  await expect(preview).toContainText('80/100');
+  await quick.locator('[name=meal]').selectOption('Lunch');
+  await quick.locator('[name=carbs]').clear();
+  await expect(preview).toBeHidden();
+  await quick.locator('[name=carbs]').fill('9');
+  await page.screenshot({path:info.outputPath('quick.png'),animations:'disabled',scale:'css'});
+  await quick.locator('[type=submit]').click();
+  await expect(scoreOf(page,'Lunch')).toContainText('70/100');
+  await page.locator('#toast .toast-action').click();
+  await expect(scoreOf(page,'Lunch')).toContainText('20/100');
+});
+
+for (const [width,theme,language] of [[320,'midnight','de'],[430,'ultra-white-glass','en']]) {
+  test('meal scores fit long names and distinguish unknown and zero at '+width,async ({page},info)=>{
+    await page.setViewportSize({width,height:780});
+    await page.evaluate(async ({theme,language})=>{
+      const {write}=await import('/js/core/store.js');
+      const {ymd}=await import('/js/core/dates.js');
+      const {state}=await import('/js/state.js');
+      const {applyAppearance,THEME_SETS}=await import('/js/domain/appearance.js');
+      applyAppearance(state.settings,THEME_SETS.find(t=>t.id===theme).appearance);
+      Object.assign(state.settings,{language,clearBackgrounds:language==='en',keepOutlines:language==='de'});
+      (await import('/js/ui/theme.js')).applyTheme();
+      const date=ymd(), portions=1;
+      write('dietDiary:guest:goals',{protein:90,carbs:225,fat:60,kcal:1800});
+      write('dietDiary:guest',[
+        {id:'a',date,meal:'Lunch',name:'Cottage cheese and fruit',portions,protein:18,carbs:9,fat:4,kcal:144},
+        {id:'b',date,meal:'Dinner',name:'Filled pasta and seasonal vegetables',portions,protein:90,carbs:225,fat:60,kcal:1800},
+        {id:'c',date,meal:'Snacks',name:'Tea',portions,protein:0,carbs:0,fat:0,kcal:0}
+      ]);
+    },{theme,language});
+    await page.locator('.nav-btn[data-page=diet]').click();
+    await expect(scoreOf(page,'Breakfast')).toHaveCount(0);
+    await expect(scoreOf(page,'Dinner')).toContainText('100/100');
+    await expect(scoreOf(page,'Snacks')).toContainText('–');
+    const capture=async (locator,name)=>{
+      await expect(locator).toBeVisible();
+      expect(await locator.evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
+      await page.screenshot({path:info.outputPath(name+'.png'),animations:'disabled',scale:'css'});
+    };
+    const scores=await page.locator('[data-meal-score]').evaluateAll(buttons=>buttons.map(button=>button.getBoundingClientRect().left));
+    expect(new Set(scores).size).toBe(1);
+    await capture(page.locator('#diet-panel'),'diary');
+    await scoreOf(page,'Dinner').click();
+    const sheet=page.locator('.meal-score-sheet');
+    await expect(sheet.locator('h2')).toHaveText(language==='de'?'Mahlzeiten-Score':'Meal score');
+    await expect(sheet.locator('.score-total strong')).toHaveText('100/100');
+    await capture(sheet.locator('.sheet-body'),'score');
+    await sheet.locator('[data-sheet-close]').click();
+    await scoreOf(page,'Snacks').click();
+    await expect(sheet.locator('.score-notice')).toContainText('0 g');
+    await expect(sheet.locator('.score-total')).toHaveCount(0);
+  });
+}

@@ -2,12 +2,25 @@ import {html, render, on} from '../core/dom.js';
 import {normalizeGTIN, labelProduct} from '../domain/food-diary.js';
 
 let catalog;
+const searchPhrases = new Map([['oats','oat flakes'],['haferflocken','hafer flocken']]);
 const synonyms = {erdapfel:'kartoffel', erdäpfel:'kartoffel', paradeiser:'tomate', topfen:'quark', marille:'aprikose', faschiertes:'hackfleisch', karfiol:'blumenkohl'};
-export function libraryFields() {
+export function libraryFields(searchLabel, placeholder) {
   return html`<div class="food-barcode-lookup">
-    <label class="field"><span>Barcode number</span><input class="input" type="search" data-food-query placeholder="Enter barcode digits"></label>
+    <label class="field"><span>${searchLabel || 'Barcode number'}</span><input class="input" type="search" data-food-query ${searchLabel ? html`data-offline-only` : ''} placeholder="${placeholder || 'Enter barcode digits'}"></label>
     <div data-food-hits></div><p class="muted small" data-food-source role="status"></p>
   </div>`;
+}
+
+// BLS marks some amounts as traces or below the detection limit. Keep them
+// unknown in the diary while preserving measured zeros.
+export function blsFood([sourceId,name,,kcal,protein,carbs,fat,kJ,fiber,saturatedFat,saltGrams]) {
+  const numeric = v=>Number.isFinite(v) ? v : null;
+  return {
+    name:name.slice(0,100), sourceId, source:'BLS 4.0', gramsPerServing:100, portions:1,
+    kcal:numeric(kcal), protein:numeric(protein), carbs:numeric(carbs), fat:numeric(fat),
+    kJ, fiber:numeric(fiber), saturatedFat:numeric(saturatedFat), saltGrams:numeric(saltGrams),
+    carbDefinition:'available',
+  };
 }
 
 // saved(code): a food this person already saved for the barcode; missing(code): called when
@@ -22,13 +35,13 @@ export function mountLibrary(sheet, select, valid, {saved, missing} = {}) {
     const current = ++generation, query = input.value.trim().toLowerCase();
     render(hits,html``); status.textContent = ''; found = [];
     if (!query) return;
-    if (/^\d+$/.test(query)) {
+    if (!input.hasAttribute('data-offline-only') && /^\d+$/.test(query)) {
       if (normalizeGTIN(query)) render(hits,html`<button type="button" class="btn btn-soft" data-barcode>Look up barcode</button>`);
       else status.textContent = 'Enter a complete EAN or UPC.';
       return;
     }
     if (query.length < 2) return;
-    searchTimer = setTimeout(()=>searchFoods(query,current),120);
+    searchTimer = setTimeout(()=>searchFoods(searchPhrases.get(query) || query,current),120);
   };
   async function searchFoods(query,current) {
     if (!valid() || generation !== current) return;
@@ -51,9 +64,11 @@ export function mountLibrary(sheet, select, valid, {saved, missing} = {}) {
         ranked.push({row,score,english:names[1].startsWith(query)&&!names[0].startsWith(query)});
       }
       const top=ranked.sort((a,b)=>b.score-a.score || Math.min(a.row[1].length,a.row[2].length)-Math.min(b.row[1].length,b.row[2].length)).slice(0,20);
-      found=top.map(hit=>hit.row);
+      found=top;
       render(hits,html`${top.map(({row:[,de,en,kcal],english},i)=>html`<button type="button" class="row row-btn" data-food-hit="${i}"><span class="row-main"><b>${english?en:de}</b><small>${english?de:en}</small></span>${typeof kcal==='number'?html`<span class="food-hit-kcal">${Math.round(kcal)}<small>kcal/100 g</small></span>`:''}</button>`)}`);
-      status.textContent = found.length ? 'BLS 4.0 · Max Rubner-Institut · CC BY 4.0 · per 100 g' : 'No match. Enter the food below.';
+      const german = document.documentElement.lang.startsWith('de');
+      status.textContent = found.length ? 'BLS 4.0 · Max Rubner-Institut · CC BY 4.0 · '+(german?'pro':'per')+' 100 g' :
+        german ? 'Keine Treffer. Versuche einen anderen Namen.' : 'No matches. Try another name.';
     } catch { if (valid() && current === generation) status.textContent = 'Food catalogue unavailable. Enter the food below.'; }
   }
   // Enter in the search box looks the barcode up (or does nothing) instead of submitting the half-filled form.
@@ -63,9 +78,10 @@ export function mountLibrary(sheet, select, valid, {saved, missing} = {}) {
     sheet.querySelector('[data-barcode]')?.click();
   };
   on(sheet,'click','[data-food-hit]',(_,btn)=>{
-    const [sourceId,name,,kcal,protein,carbs,fat,kJ,fiber] = found[Number(btn.dataset.foodHit)];
-    const numeric = v=>typeof v==='number'?v:null;
-    select({name:name.slice(0,100),sourceId,source:'BLS 4.0',gramsPerServing:100,portions:1,kcal:numeric(kcal),protein:numeric(protein),carbs:numeric(carbs),fat:numeric(fat),kJ,fiber,carbDefinition:'available'});
+    const {row,english}=found[Number(btn.dataset.foodHit)];
+    const food=blsFood(row);
+    if (english) food.name=row[2].slice(0,100);
+    select(food);
     render(hits,html``); input.value='';
   });
   on(sheet,'click','[data-barcode]',async ()=>{

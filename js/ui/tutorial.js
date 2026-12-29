@@ -2,7 +2,7 @@
 // spotlighted, and a small card says what it does and what to tap next. It moves
 // between tabs by itself. Skip any time; replay it from Settings.
 // The same spotlight tour shows "What's new" once to people who update.
-import { previewStorage, readText } from '../core/store.js';
+import { previewStorage, readText, writeText } from '../core/store.js';
 import { supabase } from '../cloud/client.js';
 import { account } from '../cloud/sync.js';
 import { state } from '../state.js';
@@ -249,7 +249,13 @@ export async function welcomeNewAccount(id) {
   if (readText(key) || account.user?.id !== id) return;
   markSeen();
   const { editPreferences } = await import('./preferences.js');
-  if (account.user?.id === id && !readText(key)) await editPreferences('welcome');
+  if (account.user?.id !== id || !account.ready || readText(key)) return;
+  // A slow first sync must not interrupt a session or another open sheet.
+  if (document.body.dataset.page !== 'today' || document.querySelector('#sheetRoot .sheet-backdrop, #session:not([hidden])')) {
+    writeText(key, 'step-gym');
+    return;
+  }
+  await editPreferences('welcome');
 }
 
 /** Shown once per device; replay with Settings → Patch notes. */

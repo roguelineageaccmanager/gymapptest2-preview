@@ -1,10 +1,16 @@
 # Gym app project memory
 
-## Preview friend and gym invite acceptances · 5.5.2 build 30e1aed1aa6e7d8e
+## Preview friend and gym invite acceptances · 5.5.2 build 95e52a46c06bb2cf
 
 - The original requester gets an alert when their outgoing request becomes an accepted friendship. The host of an explicit gym invitation gets one alert per person on the first Going or Later response. No alerts for public drop-ins, Maybe, declines, check-ins, repeat answers or older acceptances. Taps open the new friend’s row or the hosted date.
 - Existing Friend requests and Friends’ gym dates switches control background delivery. The sender’s plain name and permitted photo appear in the app and on supported browsers. Private acceptance photos have a separate signed grant bound to the receiving installation and acceptance. The service rechecks the relationship and consent at delivery. Each guest gets a distinct notification tag, so one reply does not replace another.
-- Applied `20261229100000_acceptance_push` and redeployed the `preview-push` Edge Function on Preview only. SQL fixtures cover eligibility, replays, revocations and photo access after delivery acknowledgement. Access audit, schema and worker checks, lint, 229 unit tests and targeted Chrome tests for in-app alerts, settings, taps and closed-tab delivery passed.
+- Applied `20261229100000_acceptance_push` and redeployed the `preview-push` Edge Function on Preview only. SQL fixtures cover eligibility, replays, revocations and photo access after delivery acknowledgement. Access audit, schema and worker checks, lint, 266 unit tests, 6 local database tests and targeted Chrome tests for in-app alerts, settings, taps and closed-tab delivery passed.
+
+## Preview combined release candidate · 5.5.2 build 3ecc9e2366af32ea
+
+- Integrated the five local commits through `c31b4a43` with Preview main `f9fbed29` without replacing the other agents' workout recap, notifications, Stats or Schedule work. The original source commit remains intact.
+- Validated the combined build with lint, 261 unit tests, 5 local database tests including notifications and privacy, 66 focused Chromium browser checks, schema regeneration and service worker fingerprint verification. The local database harness uses real pgcrypto. No production or hosted database changes. The member summary overload is optional: the existing filtered endpoint is used until its migration is deployed.
+
 
 ## Preview workout recap release · 5.5.2 build ef8d473d7b11d716
 
@@ -46,6 +52,53 @@
 - The existing offline worker imports `firebase-messaging-sw.js` at startup. Preview uses standard Web Push with its own application server key. A tap opens the relevant pending request or gym date after sign-in. Account changes, a stale link or an open sheet cannot accept an invite or discard an unfinished set. The notification uses a plain name and, when publicly visible, a short-lived signed photo. A private profile uses the app icon.
 - Deployed migration `20261229090000_friend_request_push` and the `preview-push` Edge Function to the separate Gym Tracker Preview database. Keep the VAPID private key and webhook key in Edge secrets. Only the public key belongs in the client. The function verifies the Vault webhook header itself. Redeploy it only to Preview with `supabase functions deploy preview-push --no-verify-jwt --use-api --project-ref okllgncansrwqabmxhlc`. Pages publication alone does not update the backend. The `gym-preview-push-retry` cron job invokes `private.maintain_chat_push()` once per minute for retries and cleanup. Production and native delivery were left alone.
 - Verified the live path with disposable private test accounts and a real Chrome push subscription. Closed all app tabs before triggering a friend request and an invite-only gym date. Both arrived with the expected name and recipient on the first attempt. Removed the test accounts and verified cleanup. Also passed the database access audit, SQL integration fixtures, 210 unit tests, 33 Chrome social and preferences checks, lint, schema and worker verification. Physical iOS and Android devices were not tested.
+
+## Meal food quality · Preview 5.5.2 build 56d6a7e1f661060f
+
+- Local on `codex/preview-reliability`, with publishing still paused. Supersedes the macro-only score below. No database changes. Food snapshots and new CSV exports can contain optional nutrition fields. Keep old CSVs readable and scores derived locally.
+- Each fully reported factor (fiber, saturated fat, salt, added sugar) accounts for 12.5% with personal macro goals and complete macros. Use FDA label Daily Values scaled to meal calories as reference amounts. The weighting and scoring curve are app estimates. See README for the calculation. Count salt or sodium once. Never infer added sugar from total sugar, rate by name or fill an unknown amount with zero.
+- Mark macro-only and quality-only results. A standalone quality score requires fiber plus two other factors. Tap the score to see the amounts and edit incomplete foods. Quick log previews the whole meal beside Log food. Preserve nutrition details through recipes, favorites, label scans and repeat entries.
+- **Search foods** opens the offline BLS catalogue directly. Verified the pinned 4.0.3 SQLite file and preserved all prior fields for 7,140 foods. Of those, 7,028 have numeric fiber, salt and saturated fat. With positive calories and consistent values, 6,957 support a standalone score. Checked the full catalogue for range and portion invariance.
+- Checked English and German screens at 320, 390 and 430 px in dark, colored and light Glass/Clear themes. Used local demo data, Chrome, iPhone WebKit emulation, simulated labels and a first offline search after installation. No physical device or live account testing.
+- Passed lint, hash verification, 242 unit tests, 56 Chrome UI checks, 13 WebKit Meals checks and 5 install/offline tests. Reran the calendar and both Quick log checks on both browsers after pinning the preview beside the save button. Use the active calendar dialog during exit animation and compare focused controls against the sheet scroll area and visual viewport on WebKit.
+
+## Meal scores · Preview 5.5.2 build 9f00761d1defc0cd
+
+- Local on `codex/preview-reliability`. Publishing remains paused. The newer Web Push commit on origin/main is separate. No database or diary format changes.
+- Score each nonempty meal by the overlap of its portion-adjusted protein, carbohydrate and fat energy shares with the selected day’s personal macro targets, including training and rest days. Sum the smaller percentage for each pair before rounding. Doubling a whole meal leaves its score unchanged. This measures macro proportions only.
+- Missing targets, incomplete entries and zero total macro energy leave the score blank. Tap Score to compare the percentages, open the relevant food or set goals. Quick log previews the combined meal. Keep scores derived on the device and out of shared profiles, exports and sync.
+- Overview keeps logged foods under each meal, with compact empty slots. The Carbs control opens carb cycling. Quick log and target editing use one dismiss control.
+- Passed lint, 229 unit tests, 28 focused Chrome checks, 10 WebKit checks and four install/offline tests. Verified score alignment at 320 and 430 px in both browsers after the final spacing change. Inspected English and German screens including dark, Purple, White Glass and Clear at 320, 390 and 430 px. Used local demo data and phone emulation.
+
+## Full-screen first sign-in · Preview 5.5.2 build e9da64bc4b355ec0
+
+- All five quick setup steps and their gym search now fill the visible viewport. Keep the primary action and progress visible while the question scrolls. A device-local resume opens the same layout. Gallery selection still uses the platform picker.
+- The full-screen option on `openSheet` keeps focus restoration, dismissal and history but removes dragging and the sheet handle. The regular Settings gym picker stays inset. Honor the existing palette, stars, safe areas and keyboard bounds.
+- Measure keyboard changes without a transition on the container. Even the short reduced-motion transition left the previous height in place long enough to obscure the custom plate field on portrait and landscape phones.
+- Passed lint, service worker hash verification, 223 unit tests, 29 focused Chrome checks, 12 iPhone WebKit emulation checks and four install/offline tests. Inspected 320, 390 and 430 px layouts in Purple, dark and White Glass. Used synthetic accounts and a simulated keyboard. No physical phone test or publication.
+
+## First sign-in setup · Preview 5.5.2 build 6dddcd2dfca162f7
+
+- Local on `codex/preview-reliability`. Publishing remains paused. No migration or hosted data changes.
+- After initial sync, offer the five-step setup to newly confirmed accounts with no workouts, logs or existing setup. The screens cover gym and display units, plate sizes, optional profile picture, training experience and routine, then logging and rest timers. Keep demos out of this flow. The longer Personal setup stays available.
+- Use the existing Graz gym search or Home or another gym. Give the gym picker an explicit return target for Safari. Keep plate markings independent of logging units. Skip preserves existing plate inventory, including counted stock, and leaves unknown inventory unset. Keep bars, racks and overrides unchanged.
+- Process the picture on the device. Only **Save photo** uploads through the existing account picture service. Each completed preferences step saves normally. **Settings → Your setup → Resume quick setup** uses the device’s account-specific checkpoint, including the original three-step keys. Completion syncs via `quickSetupDone` in account preferences.
+- Lint, cache hash, 223 unit tests, 65 focused Chrome UI tests and four service worker checks passed. Reviewed 320, 390 and 430 px screenshots in dark, colored and light Glass themes. All 27 WebKit setup and preferences cases passed across runs, including retests for gym picker focus and the test browser’s missing Notification API. Used loopback accounts, simulated picture storage and iPhone emulation with reduced motion. No physical iPhone or hosted signup test.
+
+## Local Preview reliability review · 5.5.2 build e34d98f063d1293b
+
+- Local branch `codex/preview-reliability` includes Preview through `5cede8b6`. Publishing remains paused. No hosted database changes.
+- Compared Preview build `4e15c63c133c76b7` on Pages with `5cede8b6`. The Version file, phone wrapper, entry HTML, worker and 15 changed JS/CSS files matched. The deployed demo closed an open muscle card on each of the account, workout and weight refresh events.
+- Stats now carries the current account’s expanded muscle IDs through a render, including the Unranked section. Preserve manual closures. Set the trigger as the focus target before opening the lift or ladder because [Safari does not focus a tapped button by default](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#clicking_and_focus).
+- iOS uses the [visual viewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport) and rechecks after startup, page restore and foregrounding. Keep the existing safe insets and Android keyboard logic. The WebKit launch tests simulate stale dimensions, including a 122 px initial gap that should be 48 px with a 34 px inset.
+- In Plan, save a routine’s own scroll position before entering an exercise. Store zero in browser history for this transition so that opening a different routine from a running workout starts at its header. Both Back controls restore the original position when returning to the same routine.
+- A foreground resume chooses one sync path. A full sync absorbs pending saves and covers recent calendar reads. A save that arrives during a slow failed upload gets its own pass. A rejected score upload checks sharing once and removes the published score only after confirming an opt-out.
+- Body-weight history uses the last returned date as the next page cursor. Reject malformed or stalled pages before merging. Keep pending deletions out of fetched history and recheck the account before legacy writes.
+- The minimized workout clock pauses in hidden tabs and recomputes elapsed time when visible. One day-change handler updates the current page. Cache read failures fall back to a single network request while installation still verifies the shell.
+- Profile and leaderboard reads use `friend_summaries(member_ids)` in batches of up to 40. [The migration](../supabase/migrations/20261228201500_member_summary_batches.sql) retains the original signature. Until applied, the client can [filter the original function](https://docs.postgrest.org/en/stable/references/api/functions.html) by user ID before the API row cap, but that function may still compute all visible profiles.
+- Local comparison with 1,200 synthetic public accounts in PGlite returned 1,200 rows for the unfiltered query and one for the requested friend. The new row matched the original filtered result. No production timing was measured.
+- `npm run test:db` now tests migrations and SQL access in disposable PostgreSQL with local substitutes for Supabase platform objects. Hosted Auth, Realtime and push delivery need separate integration checks.
+- Validation on the integrated branch passed lint, schema generation checks, worker hashes, 223 unit tests, 3 database checks, all 244 Chrome UI tests and 10 focused WebKit tests. One WebKit demo launch timed out under concurrent load and passed in isolation. No physical iPhone or installed APK was tested. The earlier offline suite passed 36 checks with the production-only case skipped. Six critical install, recovery, cache and offline checks passed again on the final build.
 
 ## Preview workout setup, rank details and social alerts · 5.5.2 build 4e15c63c133c76b7
 

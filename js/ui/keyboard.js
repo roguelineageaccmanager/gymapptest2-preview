@@ -22,7 +22,11 @@ export function initKeyboard() {
       const ensureVisible = reveal;
       reveal = false;
       // Some Android WebViews resize innerHeight before visualViewport catches up.
-      const height = Math.min(window.innerHeight, viewport?.height || window.innerHeight), top = viewport?.offsetTop || 0;
+      // On iOS innerHeight may still describe the launch screen. Using the
+      // smaller of the two would double-count the browser's bottom inset.
+      const visibleHeight = viewport?.height || window.innerHeight;
+      const height = ios ? visibleHeight : Math.min(window.innerHeight, visibleHeight);
+      const top = viewport?.offsetTop || 0;
       // While typing, remember the height without the keyboard; otherwise follow the window (it may have been resized).
       const field = editable() ? document.activeElement : null;
       fullHeight = field || keyboard ? Math.max(fullHeight, height, window.innerHeight) : Math.max(height, window.innerHeight);
@@ -55,6 +59,21 @@ export function initKeyboard() {
       }
     });
   };
+  if (ios && viewport) {
+    // Safari can finish sizing the viewport after the splash disappears or
+    // a page is restored without firing resize. Measure again after paint.
+    let pending = 0;
+    const settle = () => {
+      if (document.hidden || pending) return;
+      pending = requestAnimationFrame(() => {
+        pending = 0;
+        update();
+      });
+    };
+    window.addEventListener('gym:startup-ready', settle, {once:true});
+    window.addEventListener('pageshow', settle);
+    document.addEventListener('visibilitychange', settle);
+  }
   viewport?.addEventListener('resize', () => update(true));
   viewport?.addEventListener('scroll', () => update());
   window.addEventListener('resize', () => update(true));
