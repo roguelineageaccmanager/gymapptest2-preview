@@ -23,7 +23,7 @@ import { openWorkoutRecap } from './workout-recap.js';
 import { actionSheet, openSheet, confirmDialog, promptDialog } from './sheet.js';
 import { routineCover, setupArtwork } from './exercise-guide.js';
 import { tr } from './preferences.js';
-import { icons } from './icons.js';
+import { icons, navIcons } from './icons.js';
 import { chooseOption } from './choice.js';
 import { rankBadge } from './strength.js';
 import { foodOn, foodDays, foodKcalText, rowKcal, mealIcons, mealName } from './diet.js';
@@ -457,9 +457,9 @@ export function friendCalendar(member, viewer, { readMonth, isCurrent = () => ac
     markup(split) {
       schedule = new Map(split.flatMap(routine => routine.days.map(day => [day, routine.name])));
       return html`<section class="profile-calendar" data-profile-calendar data-key="profile-calendar">
-        <div class="friend-month-nav"><h3>Workout calendar</h3>
-          <button type="button" class="icon-btn" data-month-step="-1" aria-label="Previous month">‹</button>
-          <button type="button" class="icon-btn" data-month-step="1" aria-label="Next month">›</button></div>
+        <div class="friend-month-nav"><h3>${navIcons.calendar}Workout calendar</h3>
+          <button type="button" class="icon-btn" data-month-step="-1" aria-label="Previous month">${icons.back}</button>
+          <button type="button" class="icon-btn" data-month-step="1" aria-label="Next month">${icons.chevron}</button></div>
         <div class="friend-month-rail" tabindex="0" aria-label="Swipe or use arrow keys to change months">${months()}</div>
       </section>`;
     },

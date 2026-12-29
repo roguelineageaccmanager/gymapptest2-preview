@@ -1,5 +1,71 @@
 import {test, expect} from '@playwright/test';
 
+test('Ultra White keeps Silver 2 legible on the leaderboard and profile', async ({page, baseURL}) => {
+  const origin = new URL(baseURL).origin;
+  expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
+  await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  await page.clock.setFixedTime(new Date(2026, 11, 28, 12));
+  await page.setViewportSize({width:390, height:844});
+  await page.goto('/');
+  await page.getByRole('button',{name:'White', exact:true}).click();
+  await page.locator('#previewEntryDemo').click();
+  await page.locator('[data-create-demo="lab"]').click();
+  await page.locator('.nav-btn[data-page=crew]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+
+  const checkSilver = async (container, label) => {
+    await expect(container.locator(label)).toBeVisible();
+    await expect(container.locator(label)).toContainText('Silver 2');
+    await expect(container.locator('.rank-emblem[data-rank-mark="2"]')).toBeVisible();
+    const ratios = await container.evaluate(async (el, label) => {
+      const {contrast} = await import('/js/domain/theme.js');
+      // Resolve color-mix() and SVG opacity to actual sRGB pixels.
+      const ctx = document.createElement('canvas').getContext('2d', {willReadFrequently:true});
+      const paint = (color, opacity = 1) => {
+        ctx.fillStyle = color;
+        ctx.globalAlpha = Number(opacity);
+        ctx.fillRect(0,0,1,1);
+        const rgb = ctx.getImageData(0,0,1,1).data.slice(0,3);
+        return '#' + Array.from(rgb, n=>n.toString(16).padStart(2,'0')).join('');
+      };
+      const style = getComputedStyle(el);
+      paint(style.getPropertyValue('--page-bg') || style.getPropertyValue('--bg'));
+      const background = paint(style.backgroundColor);
+      const copy = getComputedStyle(el.querySelector(label));
+      const text = paint(copy.color, copy.opacity);
+      const face = getComputedStyle(el.querySelector('.emblem-face'));
+      const mark = getComputedStyle(el.querySelector('.emblem-mark'));
+      paint(background);
+      const base = paint(face.fill, face.opacity);
+      return {text:contrast(background, text), emblem:contrast(base, paint(mark.fill, mark.opacity))};
+    }, label);
+    expect(ratios.text).toBeGreaterThanOrEqual(4.5);
+    expect(ratios.emblem).toBeGreaterThanOrEqual(3);
+  };
+  const self = page.locator('.leaderboard-row[data-self=true]');
+  await checkSilver(self, '.rank-label');
+  await self.click();
+  const profile = page.locator('.member-profile-sheet');
+  const rank = profile.locator('.profile-overall-rank');
+  await checkSilver(rank, 'b');
+  const progress = rank.getByRole('progressbar').locator('span');
+  await expect(progress).toBeVisible();
+  await expect(progress).toHaveCSS('background-image', /linear-gradient/);
+  expect(await progress.evaluate(el=>el.clientWidth)).toBeGreaterThan(1);
+  await profile.locator('[data-sheet-close]').click();
+
+  await page.locator('.leaderboard-row[data-view-profile="demo-mia"]').click();
+  await profile.getByText('More stats', {exact:true}).click();
+  await expect(profile.getByText('Best streak', {exact:true})).toBeVisible();
+  const options = profile.getByRole('button',{name:'Friend options'});
+  await options.click();
+  const menu = page.getByRole('dialog',{name:'Friend options'});
+  await expect(menu.getByRole('button',{name:'Remove friend'})).toBeVisible();
+  await menu.locator('[data-sheet-close]').click();
+  await expect(options).toHaveAttribute('aria-expanded','false');
+  await expect(profile.getByText('Best streak', {exact:true})).toBeVisible();
+});
+
 for (const [width, palette] of [[320,'Gray'], [390,'Red'], [430,'White']]) {
   test('Friends uses a single palette across ranks and profiles at ' + width, async ({page, baseURL}, info) => {
     const origin = new URL(baseURL).origin;

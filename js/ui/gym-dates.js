@@ -77,7 +77,6 @@ async function loadGymDates(user) {
 const myReply = d => data?.rsvps.find(r => r.date_id === d.id && r.user_id === me());
 const nameOf = id => id === me() ? 'You' : '@' + (friendsOf().find(f => f.userId === id)?.username || data?.rsvps.find(r => r.user_id === id)?.user?.username || 'friend');
 const hostName = d => d.host_id === me() ? 'You' : senderName(friendsOf().find(f=>f.userId===d.host_id) || d.host);
-const whenText = d => `${relativeDay(startOf(d))} · ${fmtTime(startOf(d))}–${fmtTime(endOf(d))}`;
 
 /** Friend dates that still need my answer (for the Friends badge and tab dot). */
 export function openInvites() { return data && me() ? unanswered(data.dates, data.rsvps, me()).length : 0; }
@@ -94,7 +93,7 @@ function answers(d, c) {
     const total = Math.max(people.length, status === 'no' ? 0 : (c[status] || 0));
     return { status, label, people, others: total - people.length };
   }).filter(g => g.people.length || g.others);
-  if (!groups.length) return html`<small class="muted">Nobody has answered yet.</small>`;
+  if (!groups.length) return html`<small class="muted">${icons.users}No replies yet</small>`;
   return groups.map(g => html`<div class="gd-answer" data-status="${g.status}"><small class="gd-answer-label">${g.label} · ${g.people.length + g.others}</small>
     <div class="gd-names">${g.people.map(r => html`<span class="gd-name">${profileAvatar(r.user?.username || '?', 'xs', r.user_id)}<span>${nameOf(r.user_id)}</span>${r.checked_in_at ? html`<span class="gd-there" title="At the gym now">${icons.check}</span>` : ''}</span>`)}${g.others ? html`<span class="gd-name muted">+${g.others} more</span>` : ''}</div></div>`);
 }
@@ -123,18 +122,20 @@ function comments(d) {
   </section>`;
 }
 
-function dateCard(d) {
+function dateCard(d, group) {
   const p = phase(d), mine = d.host_id === me(), reply = myReply(d), c = data.counts[d.id] || {};
   const checkIn = canCheckIn(d) && (mine || ['going', 'late'].includes(reply?.status)) && !reply?.checked_in_at;
-  return html`<article class="card gd-card${p === 'live' ? ' is-live' : ''}" data-key="gd-${d.id}" tabindex="-1">
+  const start = startOf(d), day = relativeDay(start), hours = fmtTime(start) + '–' + fmtTime(endOf(d));
+  const groupedByDay = group === 'today' || group === 'tomorrow';
+  return html`<article class="card gd-card${p === 'live' ? ' is-live' : ''}" data-key="gd-${d.id}" aria-label="${day} · ${hours}" tabindex="-1">
     <header class="gd-head">
-      <div class="gd-when"><b>${whenText(d)}</b>${p === 'live' ? html`<span class="gd-live">Live now</span>` : ''}</div>
+      <div class="gd-when"><b>${icons.clock}${groupedByDay ? hours : day + ' · ' + hours}</b>${p === 'live' ? html`<span class="gd-live">Live now</span>` : ''}</div>
       ${mine ? html`<button type="button" class="icon-btn sm" data-gd-cancel="${d.id}" aria-label="Cancel this gym date">${icons.x}</button>` : ''}
     </header>
     <div class="gd-host">${senderAvatar(hostName(d),d.host_id)}<span>${mine ? 'You’re hosting' : hostName(d) + (d.invite_only ? ' invited you' : ' is going')}${d.workout ? html` · <b>${d.workout}</b>` : ''}</span></div>
-    ${d.gym ? html`<p class="gd-note">${d.gym}</p>` : ''}
-    ${d.note ? html`<p class="gd-note">${d.note}</p>` : ''}
-    <div class="gd-answers">${answers(d, c)}${d.invite_only ? html`<small class="muted">Invite only</small>` : ''}</div>
+    ${d.gym ? html`<p class="gd-note">${icons.pin}<span>${d.gym}</span></p>` : ''}
+    ${d.note ? html`<p class="gd-note">${icons.note}<span>${d.note}</span></p>` : ''}
+    <div class="gd-answers">${answers(d, c)}${d.invite_only ? html`<small class="muted">${icons.padlock}Invite only</small>` : ''}</div>
     ${checkIn ? html`<button type="button" class="btn btn-primary btn-block gd-checkin" data-gd-checkin="${d.id}">${icons.check} I’m at the gym</button>` : ''}
     ${reply?.checked_in_at ? html`<p class="gd-here">${icons.check} You checked in at ${fmtTime(new Date(reply.checked_in_at))}</p>` : ''}
     ${mine ? '' : html`<div class="gd-reply" role="group" aria-label="Your answer">${REPLIES.map(([v, l, full]) => html`<button type="button" data-gd-reply="${v}" data-gd-id="${d.id}" aria-label="${full}" aria-pressed="${reply?.status === v ? 'true' : 'false'}">${l}</button>`)}</div>`}
@@ -154,7 +155,7 @@ export function gymDatesPanel() {
     ${!data && !error ? html`<div class="card skeleton" aria-busy="true"><p>Loading gym dates…</p></div>` : ''}
     ${data && !sections.length ? html`<div class="card gd-empty"><span class="big-icon">${icons.users}</span><h2>Train together</h2>
       <ol class="gd-steps"><li><b>Post when you’re going</b> – tap Going now, or plan a time and workout.</li><li><b>Friends answer</b> – Going, Later, Maybe or Can’t. You see who’s coming and who’s coming later.</li><li><b>Check in at the gym</b> – everyone sees who’s there now.</li></ol></div>` : ''}
-    ${sections.map(([k, label]) => html`<h2 class="section-title" data-key="gd-t-${k}">${label}</h2>${groups[k].map(dateCard)}`)}
+    ${sections.map(([k, label]) => html`<h2 class="section-title" data-key="gd-t-${k}">${label}</h2>${groups[k].map(d => dateCard(d, k))}`)}
   </section>`;
 }
 

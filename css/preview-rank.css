@@ -220,9 +220,22 @@ html:root body #page-stats .tiles.rank-coverage { margin:22px 0; gap:12px; }
 .strength-detail [data-hide-lift] { min-height:44px; margin:18px auto 0; color:var(--muted); display:block; font-size:.86rem; }
 
 /* Pale tiers need a distinct endpoint on light wallpapers. */
-:root[data-theme=light] :is(.rank-overview,.lift-overview,.muscle-rank-body) .rank-progress > span {
+:root[data-theme=light] :is(.rank-overview,.lift-overview,.muscle-rank-body,.profile-overall-rank) .rank-progress > span {
   background:linear-gradient(90deg,color-mix(in srgb,var(--rank-color) 76%,var(--text)),color-mix(in srgb,var(--rank-color) 44%,var(--text)));
 }
-:root[data-theme=light] #page-stats :is(.rank-hero-lp,.muscle-rank-score,.muscle-rank-name strong,.rank-exercise-result > b) {
+:root[data-theme=light] :is(#page-stats,.member-profile) :is(.rank-hero-lp,.muscle-rank-score,.muscle-rank-name strong,.rank-exercise-result > b) {
   color:color-mix(in srgb,var(--rank-color) 22%,var(--text));
+}
+:root[data-theme=light] :is(#page-stats,.member-profile) .body-muscle[data-muscle-tier="2"] path {
+  fill:color-mix(in srgb,var(--muscle-color) 79%,var(--text));
+}
+/* Give Silver a dark face on pale surfaces without changing the rank palette. */
+:root[data-theme=light] .rank-emblem[data-rank-mark="2"] {
+  & :is(.emblem-edge,.emblem-wing,.emblem-evolution) { fill:color-mix(in srgb,var(--rank-color) 50%,var(--text)); }
+  & .emblem-face { fill:color-mix(in srgb,var(--rank-color) 28%,var(--text)); }
+  & .emblem-mark { opacity:1; }
+  & .emblem-shine { opacity:.22; }
+}
+:root[data-theme=light] :is(.profile-overall-rank b,.leaderboard-score .rank-label,.lift-rank-heading h3,.rank-up-list b) {
+  color:var(--text);
 }
