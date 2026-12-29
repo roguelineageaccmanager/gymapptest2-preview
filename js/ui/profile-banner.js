@@ -1,7 +1,7 @@
 import { activityFor, activityLabel } from '../cloud/activity.js';
 import { isYmd, parseYmd, relativeDay, ymd } from '../core/dates.js';
 import { listen } from '../core/store.js';
-import { html, avatar } from '../core/dom.js';
+import { html, avatar, render } from '../core/dom.js';
 import { profileBanner } from '../cloud/profile-banners.js';
 import { profilePicture } from '../cloud/profile-pictures.js';
 import { inkFor } from '../domain/theme.js';
@@ -9,6 +9,23 @@ import { inkFor } from '../domain/theme.js';
 export function profileAvatar(name, size, id) {
   return html`<span class="profile-avatar" data-profile-avatar="${id}">${avatar(name, size, profilePicture(id))}</span>`;
 }
+
+export function senderName(profile, fallback = 'A friend') {
+  const plain = name => String(name || '').trim().replace(/^@+\s*/, '');
+  return plain(profile?.display_name) || plain(profile?.username) || fallback;
+}
+
+// A cached photo is available immediately. Refresh the same avatar if the
+// privacy-checked profile request finishes after the notification appears.
+export function senderAvatar(name, id) {
+  return html`<span class="sender-avatar" data-sender-name="${name}">${profileAvatar(name, 'sm', id)}</span>`;
+}
+listen('gym:pictures', () => {
+  document.querySelectorAll('.sender-avatar').forEach(el => {
+    const id = el.querySelector('[data-profile-avatar]')?.dataset.profileAvatar;
+    if (id) render(el,profileAvatar(el.dataset.senderName, 'sm', id));
+  });
+});
 
 function presenceKind(status) {
   if (status === 'Online') return 'online';

@@ -80,13 +80,32 @@ Deno.serve(async request => {
     }
     // Friends' gym dates go to their friends (or the people invited).
     const dates = await database('rpc/claim_gym_date_pushes', 'POST', { batch_size: 10 });
+    // The existing queue contains usernames only. Enrich a batch without
+    // delaying delivery on older installations that lack display names.
+    const hosts = new Map();
+    if (dates.length) {
+      try {
+        const ids = dates.map(row=>row.date_id).join(',');
+        const rows = await database('gym_dates?id=in.('+ids+')&select=id,host_id,invite_only,host:profiles!gym_dates_host_id_fkey(display_name,public_profile)','GET');
+        // Never expose a private picture via a service-role URL. The signed-in
+        // app can still display it for authorized friends through normal RLS.
+        const visible = rows.filter(d=>d.host?.public_profile).map(d=>d.host_id);
+        const photos = visible.length ? await database('profile_pictures?user_id=in.('+visible.join(',')+')&select=user_id','GET') : [];
+        for (const d of rows) {
+          const image = photos.some(p=>p.user_id===d.host_id)
+            ? await avatarLink(env('SUPABASE_URL')+'/functions/v1/chat-push',d.host_id,env('CHAT_PUSH_WEBHOOK_KEY')) : '';
+          hosts.set(d.id,{display_name:d.host?.display_name,invite_only:d.invite_only,image});
+        }
+      } catch { /* Plain username and app icon remain available. */ }
+    }
     for (const row of dates) {
       let retry = false;
+      const host = hosts.get(row.date_id);
       for (const device of row.devices || []) {
         try {
           const response = await fetch('https://fcm.googleapis.com/v1/projects/' + service.project_id + '/messages:send', {
             method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-            body: JSON.stringify(gymDatePayload(row, device.token)), signal: AbortSignal.timeout(15000),
+            body: JSON.stringify(gymDatePayload({...row,...host}, device.token, Date.now(), host?.image)), signal: AbortSignal.timeout(15000),
           });
           if (response.ok) continue;
           const failure = await response.json().catch(() => ({}));

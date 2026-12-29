@@ -23,16 +23,8 @@
   min-width: 0;
   align-items: center;
 }
-/* With Clear on, separate workouts with one inset edge instead of a box. */
-:root[data-no-backgrounds] #page-plan .compact-routines { --grip-inset: -10px; }
-:root[data-no-backgrounds] #page-plan .compact-routines .routine-item { outline: none; }
-:root[data-no-backgrounds][data-keep-outlines] #page-plan .compact-routines .routine-item + .routine-item::before {
-  content: "";
-  position: absolute;
-  inset: -4px 0 auto calc(44px + var(--grip-inset) + var(--art-size) + var(--art-gap));
-  height: 1px;
-  background: var(--keep-outline);
-}
+/* Each workout uses the shared group frame. Only frameless rows can outdent the grip. */
+:root[data-no-backgrounds]:not([data-keep-outlines]) #page-plan .compact-routines { --grip-inset: -10px; }
 #page-plan .compact-routines .routine-item.drop-before { box-shadow: 0 -3px 0 var(--accent); }
 html:root body #page-plan .compact-routines .routine-item.dragging { background: var(--surface); }
 #page-plan .compact-routines .routine-item > :is(.routine-drag,.more-trigger) {

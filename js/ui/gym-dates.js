@@ -15,7 +15,7 @@ import * as api from '../cloud/gym-dates.js';
 import { demoDates, demoViewer } from '../cloud/demo-social.js';
 import { DURATIONS, phase, canCheckIn, startOf, endOf, quickStartTime, validateDraft, groupDates, unanswered } from '../domain/gym-dates.js';
 import { openSheet, confirmDialog } from './sheet.js';
-import { profileAvatar } from './profile-banner.js';
+import { profileAvatar, senderName, senderAvatar } from './profile-banner.js';
 import { icons } from './icons.js';
 
 let data = null, error = '', loading = false, owner = null, friendsOf = () => [], missing = false;
@@ -38,7 +38,15 @@ export async function refreshGymDates() {
     if (r.error && !r.missing) error = r.error;
     else {
       const before = data?.comments;
+      const known = data && new Set(data.dates.map(date=>date.id));
       error = ''; data = r.data || { dates: [], rsvps: [], counts: {}, invites: [], comments: null };
+      // Private invitations become visible on an UPDATE after the date was
+      // created. Compare authorized results instead of relying on INSERT.
+      if (known && !demoViewer() && state.settings.dateAlerts !== false) {
+        for (const date of unanswered(data.dates,data.rsvps,user)) {
+          if (!known.has(date.id)) notifyDate(date,user);
+        }
+      }
       // A failed comment load keeps what was shown; a missing table (no migration yet) hides them.
       if (data.commentState === 'error') data.comments = before || null;
     }
@@ -48,7 +56,7 @@ export async function refreshGymDates() {
 
 const myReply = d => data?.rsvps.find(r => r.date_id === d.id && r.user_id === me());
 const nameOf = id => id === me() ? 'You' : '@' + (friendsOf().find(f => f.userId === id)?.username || data?.rsvps.find(r => r.user_id === id)?.user?.username || 'friend');
-const hostName = d => d.host_id === me() ? 'You' : '@' + (d.host?.username || nameOf(d.host_id).slice(1));
+const hostName = d => d.host_id === me() ? 'You' : senderName(friendsOf().find(f=>f.userId===d.host_id) || d.host);
 const whenText = d => `${relativeDay(startOf(d))} · ${fmtTime(startOf(d))}–${fmtTime(endOf(d))}`;
 
 /** Friend dates that still need my answer (for the Friends badge and tab dot). */
@@ -103,7 +111,7 @@ function dateCard(d) {
       <div class="gd-when"><b>${whenText(d)}</b>${p === 'live' ? html`<span class="gd-live">Live now</span>` : ''}</div>
       ${mine ? html`<button type="button" class="icon-btn sm" data-gd-cancel="${d.id}" aria-label="Cancel this gym date">${icons.x}</button>` : ''}
     </header>
-    <div class="gd-host">${profileAvatar(hostName(d).replace(/^@/, ''), 'sm', d.host_id)}<span>${mine ? 'You’re hosting' : hostName(d) + ' is going'}${d.workout ? html` · <b>${d.workout}</b>` : ''}</span></div>
+    <div class="gd-host">${senderAvatar(hostName(d),d.host_id)}<span>${mine ? 'You’re hosting' : hostName(d) + (d.invite_only ? ' invited you' : ' is going')}${d.workout ? html` · <b>${d.workout}</b>` : ''}</span></div>
     ${d.gym ? html`<p class="gd-note">${d.gym}</p>` : ''}
     ${d.note ? html`<p class="gd-note">${d.note}</p>` : ''}
     <div class="gd-answers">${answers(d, c)}${d.invite_only ? html`<small class="muted">Invite only</small>` : ''}</div>
@@ -133,14 +141,15 @@ export function gymDatesPanel() {
 /** Card on Today: your next gym date, or friends' dates waiting for your answer. */
 export function gymDatesTeaser() {
   if (!me() || !data) return '';
-  const next = myNext(), open = openInvites();
+  const next = myNext(), pending = unanswered(data.dates,data.rsvps,me()), open = pending.length;
   if (!next && !open) return '';
   if (next) return html`<button type="button" class="teaser gd-teaser" data-gd-open data-key="gd-teaser">
-    <span class="teaser-icon">${icons.users}</span>
+    ${next.host_id === me() ? html`<span class="teaser-icon">${icons.users}</span>` : senderAvatar(hostName(next),next.host_id)}
     <span class="teaser-copy"><small>${phase(next) === 'live' ? 'Gym date · live now' : 'Next gym date'}</small><b>${relativeDay(startOf(next))} ${fmtTime(startOf(next))}${next.workout ? ' · ' + next.workout : ''}</b>
       <small>${hostName(next)}${(data.counts[next.id]?.going) ? ' · ' + data.counts[next.id].going + ' going' : ''}</small></span><span class="chev">${icons.chevron}</span></button>`;
-  return html`<button type="button" class="teaser gd-teaser" data-gd-open data-key="gd-teaser"><span class="teaser-icon">${icons.users}</span>
-    <span class="teaser-copy"><small>Gym dates</small><b>${open} invite${open === 1 ? '' : 's'} from friends</b><small>Tap to answer</small></span><span class="chev">${icons.chevron}</span></button>`;
+  const first = pending[0], host = hostName(first);
+  return html`<button type="button" class="teaser gd-teaser" data-gd-open data-key="gd-teaser">${senderAvatar(host,first.host_id)}
+    <span class="teaser-copy"><small>Gym dates</small><b>${host}${first.invite_only ? ' invited you' : ' is going to the gym'}</b><small>${relativeDay(startOf(first))} · ${fmtTime(startOf(first))}${open > 1 ? ` · +${open - 1} more` : ''}</small></span><span class="chev">${icons.chevron}</span></button>`;
 }
 
 /** Plan a gym date with one friend already picked (from their profile). */
@@ -229,18 +238,22 @@ async function openDateSheet(quick, inviteId = '') {
   if (result) { haptic(20); toast(demoViewer() ? 'Gym date saved to this preview.' : quick === 0 ? 'Posted. Friends can see you’re at the gym.' : 'Gym date posted. Friends can join now.', { tone: 'accent' }); refreshGymDates(); }
 }
 
+function notifyDate(date,user) {
+  const host = hostName(date), when = startOf(date), day = relativeDay(when);
+  const isCurrent = () => user === me() && account.ready && data &&
+    unanswered(data.dates,data.rsvps,user).some(other=>other.id===date.id);
+  toast(`${host} ${date.invite_only ? 'invited you to the gym' : 'is going to the gym'} ${/^(Today|Tomorrow)$/.test(day) ? day.toLowerCase() : 'on ' + day} at ${fmtTime(when)}`,
+    { leading:()=>senderAvatar(host,date.host_id), isCurrent, tone: 'accent', ms: 4500, background: true,
+      action: { label: 'See', shortcut: false, onClick: () => { if (isCurrent()) emit('gym:open-dates'); } } });
+}
+
 let realtimeFor = null;
 function ensureRealtime() {
   if (!account.user || !account.ready || missing) { if (realtimeFor) { api.unsubscribe(); realtimeFor = null; } return; }
   if (realtimeFor === me()) return;
   realtimeFor = me();
   let timer = null;
-  api.subscribe(payload => {
-    if (payload.eventType === 'INSERT' && payload.new.host_id !== me()) {
-      const when = new Date(payload.new.starts_at), day = relativeDay(when), who = nameOf(payload.new.host_id);
-      toast(`${who === '@friend' ? 'A friend' : who} is going to the gym ${/^(Today|Tomorrow)$/.test(day) ? day.toLowerCase() : 'on ' + day} at ${fmtTime(when)}`,
-        { tone: 'accent', ms: 4500, background: true, action: { label: 'See', shortcut: false, onClick: () => emit('gym:open-dates') } });
-    }
+  api.subscribe(() => {
     clearTimeout(timer); timer = setTimeout(refreshGymDates, 400);
   }, () => refreshGymDates());
 }

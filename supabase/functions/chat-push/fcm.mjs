@@ -42,16 +42,18 @@ export function updatePayload(row, token) {
 }
 
 // A friend's gym date. Times are relative ("in 45 min"), so no time zone is needed.
-export function gymDatePayload(row, token, now = Date.now()) {
+export function gymDatePayload(row, token, now = Date.now(), avatar = '') {
   if (!row || !/^[0-9a-f-]{36}$/i.test(row.date_id) || typeof token !== 'string') throw new Error('Invalid queued gym date');
   const minutes = Math.round((Date.parse(row.starts_at) - now) / 60000);
   const when = minutes <= 5 ? 'now' : minutes < 60 ? 'in ' + minutes + ' min' : minutes < 20 * 60 ? 'in ' + Math.round(minutes / 60) + ' h' : minutes < 44 * 60 ? 'tomorrow' : 'in ' + Math.round(minutes / 1440) + ' days';
-  const who = '@' + String(row.host_username || 'A friend').slice(0, 20);
-  const title = who + (when === 'now' ? ' is at the gym now' : ' is going to the gym ' + when);
-  const body = [String(row.gym || '').slice(0, 60), row.workout ? String(row.workout).slice(0, 40) : ''].filter(Boolean).join(' · ') + ' · Tap to join';
-  return { message: { token, notification: { title, body },
+  const image = /^https:\/\/[a-z]+\.supabase\.co\/functions\/v1\/chat-push\?avatar=/.test(avatar) ? avatar : '';
+  const plain = value => String(value || '').trim().replace(/^@+\s*/, '').slice(0,40);
+  const title = plain(row.display_name) || plain(row.host_username) || 'A friend';
+  const invitation = row.invite_only ? 'Invited you to the gym ' + when : when === 'now' ? 'At the gym now' : 'Going to the gym ' + when;
+  const body = [invitation, String(row.gym || '').slice(0, 60), String(row.workout || '').slice(0, 40), 'Tap to join'].filter(Boolean).join(' · ');
+  return { message: { token, notification: { title, body, ...(image ? {image} : {}) },
     data: { target: 'dates', dateId: row.date_id },
-    android: { priority: 'HIGH', ttl: '21600s', collapse_key: 'gym_dates', notification: { channel_id: 'gym_dates', tag: 'gym-date-' + row.date_id, icon: 'ic_workout_notification', sound: 'default', visibility: 'PRIVATE' } },
-    webpush: { headers: { TTL: '21600', Urgency: 'high' }, notification: { tag: 'gym-date-' + row.date_id, icon: 'https://roguelineageaccmanager.github.io/gymapptest2/icon-192.png' }, fcm_options: { link: 'https://roguelineageaccmanager.github.io/gymapptest2/?open=dates' } },
+    android: { priority: 'HIGH', ttl: '21600s', collapse_key: 'gym_dates', notification: { channel_id: 'gym_dates', tag: 'gym-date-' + row.date_id, icon: 'ic_workout_notification', sound: 'default', visibility: 'PRIVATE', ...(image ? {image} : {}) } },
+    webpush: { headers: { TTL: '21600', Urgency: 'high' }, notification: { tag: 'gym-date-' + row.date_id, icon: image || 'https://roguelineageaccmanager.github.io/gymapptest2/icon-192.png' }, fcm_options: { link: 'https://roguelineageaccmanager.github.io/gymapptest2/?open=dates' } },
   } };
 }

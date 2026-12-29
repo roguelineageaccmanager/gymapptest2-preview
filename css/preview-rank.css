@@ -74,8 +74,7 @@
 
 /* A tier's color annotates the badge, independent of decorative card fills. */
 :is(.strength-hero:has([data-rank-width]),.rank-ladder .current,
-    .muscle-rank-card:not(.muscle-unranked-chip) > summary,
-    .strength-detail .lift-rank-heading:has([data-rank-mark]:not([data-rank-mark="unranked"])))::after {
+    .muscle-rank-card:not(.muscle-unranked-chip) > summary)::after {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -103,15 +102,11 @@ html:root body #page-stats .rank-overview .strength-hero {
   background:linear-gradient(90deg,color-mix(in srgb,var(--rank-color) 62%,var(--muted)),var(--rank-color));
 }
 #page-stats .strength-hero-main .division-goal { margin-top:7px; line-height:1.3; font-size:.78rem; }
-#page-stats .bodygraph-panel { margin:0 0 32px; }
+#page-stats .bodygraph-panel { margin:0 0 24px; }
 html:root body #page-stats .bodygraph-figures {
   max-width:410px; margin:auto; padding:4px 10px 0; gap:clamp(12px,5vw,28px);
 }
 #page-stats .rank-body { height:clamp(210px,70vw,296px); }
-.bodygraph-legend { margin-top:17px; gap:8px 16px; }
-.bodygraph-legend span { font-size:.77rem; gap:6px; font-weight:550; }
-.bodygraph-legend i { width:9px; height:9px; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 18%,transparent); }
-.bodygraph-legend i.legend-unranked { background:color-mix(in srgb,var(--muted) 24%,transparent); }
 #page-stats .strength-section-head { margin:0 0 14px; align-items:baseline; }
 #page-stats .strength-section-head small { font-size:.82rem; }
 #page-stats .muscle-rankings { gap:12px; }
@@ -139,33 +134,66 @@ html:root body #page-stats .tiles.rank-coverage { margin:22px 0; gap:12px; }
 .rank-info-sheet .rank-formula p { line-height:1.55; }
 
 /* Keep an exercise's rank, goal and muscle emphasis above the set log. */
-.strength-detail .lift-overview { display:grid; gap:10px; }
+.strength-detail .lift-overview { display:grid; gap:8px; margin:4px 0 18px; }
 .strength-detail .lift-rank-heading {
-  position:relative; isolation:isolate; overflow:hidden;
-  display:flex; align-items:center; gap:14px; padding:12px; margin:0;
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center;
+  gap:clamp(10px,3vw,16px); padding:14px 12px; margin:0;
+  background:color-mix(in srgb,var(--rank-color) 8%,transparent);
 }
-.strength-detail .lift-rank-heading .rank-emblem { width:clamp(46px,14vw,64px); height:auto; aspect-ratio:8/9; }
-.strength-detail .lift-rank-heading h3 { margin:3px 0; font-size:clamp(1.1rem,5.6vw,1.55rem); line-height:1.14; overflow-wrap:anywhere; }
-.strength-detail .lift-rank-heading .eyebrow { font-size:.66rem; }
-.strength-detail .lift-rank-heading b { font-size:.87rem; color:var(--text); }
-.strength-detail .lift-goal { display:flex; flex-wrap:wrap; gap:5px 12px; justify-content:space-between; color:var(--muted); font-size:.79rem; }
-.strength-detail .lift-goal b { color:var(--text); }
-.strength-detail .exercise-targets { margin-block:22px; }
-.strength-detail .strength-metrics {
-  display:flex; justify-content:space-evenly; align-items:start; gap:10px; margin:22px 0 24px;
+:root[data-keep-outlines] .strength-detail .lift-rank-heading { outline:1px solid var(--keep-outline); outline-offset:-1px; }
+.strength-detail .lift-rank-heading .rank-emblem { width:clamp(48px,15vw,70px); height:auto; aspect-ratio:8/9; }
+.strength-detail .lift-rank-copy { min-width:0; }
+.strength-detail .lift-rank-line { display:flex; align-items:baseline; gap:3px 8px; flex-wrap:wrap; justify-content:space-between; }
+.strength-detail .lift-rank-heading h3 { margin:0; font-size:clamp(1.15rem,5.9vw,1.55rem); line-height:1.14; overflow-wrap:anywhere; }
+.strength-detail .lift-rank-heading .eyebrow { display:block; font-size:.68rem; margin-bottom:4px; letter-spacing:.075em; }
+.strength-detail .lift-rank-line b { font-size:.95rem; color:var(--text); font-variant-numeric:tabular-nums; }
+.strength-detail .lift-overview .rank-progress { margin:9px 0 0; }
+.strength-detail .lift-goal { display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:7px; color:var(--muted); font-size:.78rem; }
+.strength-detail .lift-goal b { font-size:inherit; font-weight:600; color:var(--text); }
+.strength-detail .lift-summary {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:10px 12px; align-items:center; margin:0 4px 18px;
 }
-.strength-detail .strength-metrics > div { flex:1; padding:0; border:0; }
-.strength-detail .strength-metrics b { font-size:1.2rem; overflow-wrap:anywhere; }
-.strength-detail .strength-metrics b small { font-size:.72rem; }
-.strength-detail .strength-metrics span { font-size:.73rem; line-height:1.3; }
+.strength-detail .strength-metrics { display:grid; grid-template-columns:1fr; gap:14px; margin:0; }
+.strength-detail .strength-metrics > div { display:flex; align-items:center; gap:9px; text-align:start; padding:0; border:0; }
+.strength-detail .strength-metrics .icon { width:18px; height:18px; color:var(--muted); flex:none; }
+.strength-detail .strength-metrics b { font-size:1.28rem; line-height:1.2; overflow-wrap:anywhere; }
+.strength-detail .strength-metrics b small { font-size:.85rem; font-weight:600; }
+.strength-detail .strength-metrics span { font-size:.78rem; line-height:1.3; margin:0 0 3px; }
+.strength-detail .exercise-targets { display:contents; }
+.strength-detail .exercise-targets .focus-map {
+  grid-area:1/2; width:min(100%,150px); justify-self:center;
+}
+.strength-detail .exercise-targets dl {
+  grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+}
+.strength-detail .exercise-targets dl > :only-child { grid-column:1/-1; }
+.strength-detail .exercise-targets dd { font-size:.91rem; }
+.strength-detail .lift-summary:not(:has(.focus-map)) .strength-metrics {
+  grid-column:1/-1; grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));
+}
+@media (prefers-reduced-motion:no-preference) {
+  .strength-detail .rank-emblem.large.rank-in-view svg { animation:lift-badge-float 3s ease-in-out infinite; }
+  .strength-detail .rank-progress > span { transform-origin:left; animation:lift-rank-fill .38s var(--ease); }
+}
+@keyframes lift-badge-float { 0%,100% { transform:translateY(1px); } 50% { transform:translateY(-3px); } }
+@keyframes lift-rank-fill { from { transform:scaleX(0); } }
 .strength-detail .section-title {
   display:flex; align-items:center; gap:8px; color:var(--text); font-size:1rem;
   font-weight:680; line-height:1.35; letter-spacing:normal; margin:24px 0 12px;
 }
 .strength-detail .section-title .icon { color:var(--accent-text); width:18px; height:18px; flex:none; }
 .strength-detail .section-title time { margin-inline-start:auto; color:var(--muted); font-size:.8rem; }
-.strength-detail .strength-history li { font-size:.84rem; line-height:1.45; }
-.strength-detail .rank-formula summary { font-size:.83rem; }
+.strength-detail .strength-history li { font-size:.88rem; line-height:1.4; border:0; }
+.strength-detail .rank-workout .strength-history li { padding:9px 12px; min-height:42px; }
+.strength-detail .rank-workout .scoring-set { background:color-mix(in srgb,var(--rank-color) 14%,transparent); }
+.strength-detail .rank-workout .scoring-set small { font-size:.73rem; }
+.strength-detail .rank-formula summary {
+  display:flex; align-items:center; justify-content:space-between; list-style:none; padding-inline:0; font-size:.86rem;
+}
+.strength-detail .rank-formula summary::-webkit-details-marker { display:none; }
+.strength-detail .rank-formula summary .icon { width:16px; height:16px; }
+.strength-detail .rank-formula[open] summary .icon { transform:rotate(180deg); }
 .strength-detail .rank-formula p { font-size:.81rem; line-height:1.5; }
 .strength-detail .lift-timeline [data-log-day] { min-height:44px; }
 .strength-detail .lift-timeline .strength-history { margin-block:4px 16px; }

@@ -14,15 +14,18 @@ const fail = (error, fallback) => ({ data: null, error: errorText(error, fallbac
  */
 export async function loadFriendships() {
   const me = account.user.id;
-  const r = await supabase.from('friend_requests')
-    .select('id,requester_id,target_id,status,created_at,requester:profiles!friend_requests_requester_id_fkey(username),target:profiles!friend_requests_target_id_fkey(username)')
+  const query = fields => supabase.from('friend_requests')
+    .select(`id,requester_id,target_id,status,created_at,requester:profiles!friend_requests_requester_id_fkey(${fields}),target:profiles!friend_requests_target_id_fkey(${fields})`)
     .or(`requester_id.eq.${me},target_id.eq.${me}`)
     .order('created_at', { ascending: false });
+  let r = await query('username,display_name');
+  if (r.error?.code === '42703') r = await query('username');
   if (r.error) return fail(r.error);
   const out = { friends: [], incoming: [], outgoing: [] };
   (r.data || []).forEach((x) => {
     const mine = x.requester_id === me;
-    const entry = { id: x.id, userId: mine ? x.target_id : x.requester_id, username: (mine ? x.target : x.requester)?.username || 'unknown', since: x.created_at };
+    const profile = mine ? x.target : x.requester;
+    const entry = { id: x.id, userId: mine ? x.target_id : x.requester_id, username: profile?.username || 'unknown', display_name: profile?.display_name, since: x.created_at };
     if (x.status === 'accepted') out.friends.push(entry);
     else (mine ? out.outgoing : out.incoming).push(entry);
   });

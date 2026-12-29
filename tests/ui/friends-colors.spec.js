@@ -101,6 +101,7 @@ for (const [width, palette] of [[320,'Gray'], [390,'Red'], [430,'White']]) {
     await page.getByRole('button',{name:'View mia profile'}).click();
     const dialog = page.locator('.member-profile-sheet');
     await expect(dialog.locator('.profile-rank-graph')).toBeVisible();
+    await expect(dialog.locator('.bodygraph-legend')).toHaveCount(0);
     expect(await dialog.evaluate(el => [el,el.querySelector('.sheet-body'),el.querySelector('.sheet-actions')]
       .every(node=>node.scrollWidth<=node.clientWidth+1))).toBe(true);
     await capture('Profile');

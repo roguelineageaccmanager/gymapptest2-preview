@@ -614,14 +614,25 @@ function swapSessionExercise(index, name, draft, routine, selection) {
   void askAboutPlates();
 }
 
-// One quiet line: setup and target.
-function exerciseMeta(e, setup, target) {
+// Keep the live setup beside the lift, independent of earlier logged sets.
+function sessionSetupArt(e) {
+  const {name} = e;
+  const {attachment,grip,unilateral} = recordedSetup(e);
+  const kit = attachment && attachment !== 'none' && attachmentLabel(e,attachment);
+  const position = loggingPositions(name,attachment,unilateral).includes(grip) && gripLabel({name,grip});
+  if (!kit && !position) return '';
+  return html`${kit ? html`<span data-session-attachment>${setupArtwork('attachment',attachment)}${kit}</span>` : ''}
+    ${position ? html`<span data-session-position>${setupArtwork('exercise',name,attachment || undefined,{grip,closeup:true})}${position}</span>` : ''}
+    ${icons.chevron}`;
+}
+
+function exerciseMeta(e, setup, target, illustrated) {
   const recorded = recordedSetup(e);
-  const kit = [setup, recorded.attachment !== 'none' ? attachmentLabel(e,recorded.attachment) : '',
+  const kit = illustrated ? setup : [setup, recorded.attachment !== 'none' ? attachmentLabel(e,recorded.attachment) : '',
     gripLabel({name:e.name,grip:recorded.grip})].filter(Boolean).join(' · ');
   const reps = target ? (isSecondsTarget(e.target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
-  const muscle = !kit && !isSecondsTarget(e.target) && guideCatalogEntry(e.name)?.primaryMuscles.map(guideMuscleLabel).join(', ');
-  return html`<p class="ex-meta">${[kit || muscle, reps].filter(Boolean).join(' · ')}</p>`;
+  const muscle = !kit && !illustrated && !isSecondsTarget(e.target) && guideCatalogEntry(e.name)?.primaryMuscles.map(guideMuscleLabel).join(', ');
+  return html`<p class="${illustrated ? 'ex-metrics' : 'ex-meta'}">${[kit || muscle, reps].filter(Boolean).join(' · ')}</p>`;
 }
 
 function nextLoad(e) {
@@ -649,6 +660,7 @@ function renderSession(resume) {
       const label = equipmentLabel(equipment, movementFor(e.name));
       const setup = equipment === 'plate-loaded machine' || isTBarRow(e.name) || label === 'Weight stack' ? label : '';
       const increase = nextLoad(e);
+      const art = !s.preview && !s.existing && sessionSetupArt(e);
       const warmup = warmupRows(e,resume);
       const partner = e.supersetNext ? s.exercises[i+1] : s.exercises[i-1]?.supersetNext ? s.exercises[i-1] : null;
       return html`
@@ -657,10 +669,11 @@ function renderSession(resume) {
           ${exerciseGuideButton(e, { thumbnail:true })}
           <div class="ex-title">
             <h3 id="ex-title-${i}"><button type="button" class="exercise-title-link" ${s.preview ? html`aria-haspopup="dialog"` : html`aria-expanded="true"`}>${workoutExerciseTitle(baseLift(e.name), e.unilateral)}</button></h3>
-            <div class="ex-target-line">${exerciseMeta(e, setup, target)}${e.rest ? html`<span class="ex-rest" title="Rest between sets" aria-label="Rest ${fmtClock(e.rest)}">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
+            <div class="ex-target-line">${exerciseMeta(e, setup, target, art)}${e.rest ? html`<span class="ex-rest" title="Rest between sets" aria-label="Rest ${fmtClock(e.rest)}">${icons.clock}${fmtClock(e.rest)}</span>` : ''}</div>
           </div>
           <button type="button" class="ex-count" aria-expanded="true"><span aria-hidden="true">0/0</span>${icons.check}<span class="sr-only"></span></button>
           ${!s.preview ? html`<button type="button" class="more-trigger" data-exercise-options data-needs-plates="${warmup.needsPlates ? '1' : ''}" data-warmup-available="${warmup.offer ? '1' : ''}" aria-label="More options for ${exerciseDisplayName(e.name)}" aria-haspopup="dialog">${icons.more}</button>` : ''}
+          ${art ? html`<button type="button" class="ex-meta" data-session-setup aria-haspopup="dialog"><span class="sr-only">Change setup for ${exerciseDisplayName(e.name)} </span><span class="session-kit">${art}</span></button>` : ''}
         </div>
         ${increase != null ? html`<p class="ex-load-hint">Suggested load · ${increase} ${kgLabel(e)}</p>` : ''}
         ${partner ? html`<p class="ex-load-hint">Superset · ${exerciseDisplayName(partner.name)}</p>` : ''}
@@ -1958,6 +1971,15 @@ export function initSession() {
     if (button.dataset.setKeyboard === 'next') nextSetField(field);
     else field.blur();
   });
+  on(list,'click','[data-session-setup]',async (_,button) => {
+    if (!s || s.preview || s.existing) return;
+    const current = s, index = +button.closest('.ex-card').dataset.index;
+    await changeSetup(button);
+    if (s === current && !button.isConnected) {
+      const card = cards()[index];
+      (card?.querySelector('[data-session-setup]') || card?.querySelector('[data-exercise-options]'))?.focus({preventScroll:true});
+    }
+  });
   on(list,'click','[data-exercise-options]',async (_, button) => {
     if (!s || s.preview) return;
     const card = button.closest('.ex-card'), index = +card.dataset.index;
@@ -2032,6 +2054,7 @@ export function initSession() {
     const here = versions.find(v => sameVersion(v, exercise))?.name;
     const limb = family?.limb === 'leg' ? 'leg' : 'arm';
     const currentSetup = recordedSetup(exercise);
+    const kit = card.querySelector('.session-kit');
     const canChangeMode = !!family;
     const oneSideAtATime = needsLoggingSides(exercise.name)
       ? rankModelEntry(exercise.name)?.unilateral ?? false : exercise.unilateral;
@@ -2100,6 +2123,7 @@ export function initSession() {
             Object.assign(next,suggestedSetup(next));
             render(sheet.querySelector('[data-this-version]'),setupFields(next));
           }
+          if (kit && ['version','mode','attachment','grip'].includes(target.name)) render(kit,sessionSetupArt(selectedSetup(sheet)));
           validate();
         });
       },
@@ -2107,6 +2131,7 @@ export function initSession() {
         const selection = selectedSetup(sheet);
         if (!needsSetup(selection)) close({...selection,routine:!!sheet.querySelector('[name=routine]')?.checked});
       }}]});
+    if (kit && kit.isConnected) render(kit,sessionSetupArt(exercise));
     if (!result || s !== current || s.owner !== (account.user?.id ?? null) || !button.isConnected) return;
     const draft = saveDraft();
     const routine = result.routine && routineEntry();

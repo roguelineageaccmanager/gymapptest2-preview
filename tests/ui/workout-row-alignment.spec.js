@@ -37,10 +37,19 @@ for (const [width,theme] of [[320,'Gray'],[390,'White'],[430,'Purple']]) {
       };
       const label = card.querySelector('.exercise-title-link');
       const lines = Math.round(label.offsetHeight / parseFloat(getComputedStyle(label).lineHeight));
-      const parts = ['.ex-head','.exercise-guide-thumb','.ex-title','.ex-count','.more-trigger'];
-      const offsets = parts.map(selector => [selector, Math.abs(center(card.querySelector(selector)) - center(card))]);
       const head = card.querySelector('.ex-head');
       const box = el => el.getBoundingClientRect();
+      // The setup shortcut occupies its own row below the title and controls.
+      const setup = head.querySelector('[data-session-setup]');
+      const extra = setup ? box(setup).height + parseFloat(getComputedStyle(head).rowGap) : 0;
+      const rowCenter = center(card) - extra / 2;
+      const parts = ['.exercise-guide-thumb','.ex-title','.ex-count','.more-trigger'];
+      const offsets = parts.map(selector => [selector, Math.abs(center(card.querySelector(selector)) - rowCenter)]);
+      offsets.push(['.ex-head',Math.abs(center(head)-center(card))]);
+      if (setup) {
+        offsets.push(['setup left',Math.abs(box(setup).left-box(head.querySelector('[data-exercise-guide]')).left)],
+          ['setup right',Math.abs(box(setup).right-box(head.querySelector('.more-trigger')).right)]);
+      }
       const left = box(card.querySelector('[data-exercise-guide]')).left - box(head).left;
       const right = box(head).right - box(card.querySelector('.more-trigger')).right;
       offsets.push(['side insets',Math.abs(left-right)], ['header width',Math.abs(box(head).width-card.clientWidth)]);

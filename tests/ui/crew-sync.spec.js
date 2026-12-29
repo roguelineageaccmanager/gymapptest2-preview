@@ -49,6 +49,11 @@ async function signIn({page, baseURL}, overrides = {}) {
       return send(cloud.friends);
     }
     if (path.endsWith('/rpc/friend_summaries')) return send(cloud.summaries);
+    if (path.endsWith('/gym_dates')) return send(cloud.dates || []);
+    if (path.endsWith('/profile_pictures')) {
+      const requested = url.searchParams.get('user_id') || '';
+      return send((cloud.pictures || []).filter(p=>requested.includes(p.user_id)));
+    }
     if (path.endsWith('/rpc/touch_workout_progress')) { cloud.shared.push(request.postDataJSON()); return send(true); }
     if (path.endsWith('/rpc/touch_activity')) { cloud.presenceWrites.push(request.postDataJSON()); return send(null); }
     if (path.endsWith('/rpc/friend_activity')) return send(cloud.activity);
@@ -79,6 +84,36 @@ async function signIn({page, baseURL}, overrides = {}) {
 
 const openCrew = page => page.locator('.nav-btn[data-page=crew]').click();
 const friendRow = page => page.locator('.leaderboard-row[data-view-profile="'+robin+'"]');
+
+test('social alerts show permitted sender pictures and names without handles', async ({page,baseURL}) => {
+  await page.setViewportSize({width:320,height:760});
+  const picture = await page.evaluate(()=>document.createElement('canvas').toDataURL('image/jpeg'));
+  const cloud = await signIn({page,baseURL},{
+    friends:[
+      {...friend(robin,'robin'),target:{username:'robin',display_name:'Robin Lee'}},
+      {id:'request-sam',requester_id:sam,target_id:uid,status:'pending',requester:{username:'sam',display_name:'Sam Li'}},
+    ],
+    pictures:[robin,sam].map(user_id=>({user_id,image_data:picture,updated_at:'2026-01-02'})),
+  });
+  const toast = page.locator('#toast');
+  await expect(toast).toContainText('Sam Li sent you a friend request');
+  await expect(toast.locator('.toast-person img')).toHaveAttribute('src',picture);
+  await toast.getByRole('button',{name:'See'}).click();
+  await expect(page.locator('.request-person b')).toHaveText('Sam Li');
+  cloud.dates = [{id:'date-1',host_id:robin,host:{username:'robin'},invite_only:true,
+    starts_at:new Date(Date.now()+3600000).toISOString(),duration_min:60}];
+  await page.evaluate(async ()=>(await import('/js/ui/gym-dates.js')).refreshGymDates());
+  await expect(toast).toContainText('Robin Lee invited you to the gym');
+  await expect(toast.locator('.toast-person img')).toHaveAttribute('src',picture);
+  await page.locator('#crew-tab-ranking').click();
+  const date = page.locator('#page-crew .gd-teaser');
+  await expect(date).toContainText('Robin Lee invited you');
+  await expect(date.locator('img')).toHaveAttribute('src',picture);
+  await date.click();
+  await expect(page.locator('.gd-host')).toContainText('Robin Lee invited you');
+  await expect(page.locator('.gd-host img')).toHaveAttribute('src',picture);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
 
 test('last seen updates next to the handle and clears for online or missing activity', async ({page,baseURL}) => {
   const cloud = await signIn({page,baseURL},{activity:[{user_id:robin,seen_at:new Date(Date.now()-3*3600000).toISOString()}]});

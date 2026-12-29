@@ -7,7 +7,7 @@ import { nextPlannedWorkout } from '../domain/plan.js';
 import { exerciseBest } from '../domain/exercises.js';
 // Friends tab: announcements, friends and the leaderboard. All server traffic runs in
 // the background; results patch the page in place (render() keeps focus).
-import { $, html, render, on, toast, toastLater, busyAttr, reducedMotion } from '../core/dom.js';
+import { $, html, render, on, toast, toastLater, clearSenderToasts, busyAttr, reducedMotion } from '../core/dom.js';
 import { listen, emit } from '../core/store.js';
 import { ymd } from '../core/dates.js';
 import { refresh, currentPage, switchSectionTab, go, pushLayer } from '../core/router.js';
@@ -16,7 +16,7 @@ import { supabase, cloudConfigured } from '../cloud/client.js';
 import { account } from '../cloud/sync.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { loadProfileBanners } from '../cloud/profile-banners.js';
-import { memberStatus, memberHeading, paintProfileBanners, profileAvatar, presenceAvatar } from './profile-banner.js';
+import { memberStatus, memberHeading, paintProfileBanners, profileAvatar, presenceAvatar, senderName, senderAvatar } from './profile-banner.js';
 import { openMemberProfile, openDemoProfile } from './profile.js';
 import { gymDatesPanel, gymDatesTeaser, initGymDates, refreshGymDates, openInvites } from './gym-dates.js';
 import { announcementsPanel, initAnnouncements, refreshAnnouncements, unreadAnnouncements } from './announcements.js';
@@ -89,11 +89,11 @@ function refreshCrew() {
         if (leaderboardOwner === forUser || leaderboardRequest) loadLeaderboard(true);
       }
       if (test && !f.data.incoming.some(r => r.id === test.id)) f.data.incoming.unshift(test);
-      if (incoming.length) requestNotice(incoming.length === 1 ? 'Friend request from @' + incoming[0].username
-        : incoming.length + ' new friend requests', incoming);
+      if (incoming.length) requestNotice(incoming);
     }
     if (next) crew.nextWorkouts = next.error ? [] : next.data || [];
-    loadProfilePictures((crew.friendships?.friends || []).map(f=>f.userId));
+    const {incoming = [], friends = [], outgoing = []} = crew.friendships || {};
+    loadProfilePictures([...incoming,...friends,...outgoing].map(f=>f.userId));
     loadProfileBanners((crew.friendships?.friends || []).map(f => f.userId));
     crew.loadedFor = forUser;
     updateBadge();
@@ -149,6 +149,7 @@ async function loadTabData() {
 }
 
 function clearCrew() {
+  clearSenderToasts();
   closeCrewAnnouncements(false,true);
   leaderboardRequest = null;
   leaderboardOwner = null;
@@ -157,10 +158,15 @@ function clearCrew() {
   updateBadge();
 }
 
-function requestNotice(message, requests) {
-  const owner = me();
-  toast(message, {action:{label:'See', shortcut:false, onClick(){
-    if (owner !== me() || !crew.friendships?.incoming.some(r => requests.some(item => item.id === r.id))) return;
+function requestNotice(requests) {
+  const owner = me(), first = requests[0];
+  if (!first) return;
+  const name = senderName(first, 'Someone');
+  const message = requests.length === 1 ? `${name} sent you a friend request` :
+    `${name} and ${requests.length-1} other${requests.length===2 ? '' : 's'} sent you friend requests`;
+  const isCurrent = () => owner === me() && crew.friendships?.incoming.some(r => r.id === first.id);
+  toast(message, {leading:()=>senderAvatar(name, first.userId), isCurrent, background:true, action:{label:'See', shortcut:false, onClick(){
+    if (!isCurrent()) return;
     closeCrewAnnouncements(false,true);
     crew.tab = 'friends';
     if (currentPage() === 'crew') renderCrew(); else go('crew');
@@ -176,13 +182,13 @@ export function previewFriendRequest() {
     Object.assign(crew, demoCrew());
     updateBadge();
     if (currentPage() === 'crew') renderCrew();
-    requestNotice('Demo friend request from @alex', [{id:'request-alex'}]);
+    requestNotice(crew.friendships.incoming.filter(r => r.id === 'request-alex'));
     return true;
   }
   crew.friendships ||= { incoming: [], outgoing: [], friends: [] };
   if (!crew.friendships.incoming.some(r => r.id === 'preview-request')) crew.friendships.incoming.unshift({ id: 'preview-request', username: 'alex', userId: '' });
   updateBadge();
-  requestNotice('Friend request from @alex', [{id:'preview-request'}]);
+  requestNotice(crew.friendships.incoming.filter(r => r.id === 'preview-request'));
   return !!account.user;
 }
 
@@ -298,7 +304,7 @@ function requestList(requests, incoming) {
   return html`<h2 class="section-title" data-key="${key}-title">${incoming ? 'Requests' : 'Sent requests'} <span class="muted">${requests.length}</span></h2>
     <div class="friend-cards" data-key="${key}-list">${requests.map(x => html`
       <div class="row row-request friend-card" data-key="${key}-${x.id}">
-        <div class="request-person">${profileAvatar(x.username, 'md', x.userId)}<b>@${x.username}</b></div>
+        <div class="request-person">${profileAvatar(senderName(x), 'md', x.userId)}<b>${senderName(x)}</b></div>
         <div class="request-actions">${incoming ? html`
           <button type="button" class="btn btn-primary btn-sm" data-accept="${x.id}"${busyAttr(pending.has(x.id))} aria-label="Accept request from ${x.username}">Accept</button>
           <button type="button" class="btn btn-ghost btn-sm" data-decline="${x.id}" data-user="${x.userId}" data-name="${x.username}"${busyAttr(pending.has(x.id))} aria-label="Decline request from ${x.username}">Decline</button>` : html`
@@ -458,12 +464,13 @@ function todayStrip() {
   const friends = crew.friendships?.friends || [];
   const training = trainingFriends(friends);
   const incoming = crew.friendships?.incoming.length || 0;
+  const first = crew.friendships?.incoming[0];
   const date = gymDatesTeaser();
   if (!training.length && !incoming && !date) return '';
   return html`<section class="crew-today" data-key="crew-today" aria-label="Today with friends">
     ${trainingNowCard(training)}
-    ${incoming ? html`<button type="button" class="teaser crew-requests" data-crew-jump="friends" data-key="crew-requests"><span class="teaser-icon">${icons.users}</span>
-      <span class="teaser-copy"><b>${pendingLabel(incoming,'request')}</b><small>Review</small></span><span class="chev">${icons.chevron}</span></button>` : ''}
+    ${incoming ? html`<button type="button" class="teaser crew-requests" data-crew-jump="friends" data-key="crew-requests">${senderAvatar(senderName(first),first.userId)}
+      <span class="teaser-copy"><b>${senderName(first)}</b><small>${pendingLabel(incoming,'request')}</small></span><span class="chev">${icons.chevron}</span></button>` : ''}
     ${date}
   </section>`;
 }

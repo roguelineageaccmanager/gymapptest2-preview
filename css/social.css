@@ -3,6 +3,10 @@
 .crew-today { grid-template-columns: minmax(0,1fr); gap:8px; margin-bottom:12px; }
 .crew-today:has(.crew-live):has(.crew-requests) { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
 .crew-today .gd-teaser { grid-column:1/-1; }
+.toast-person, .sender-avatar { display:inline-flex; align-items:center; flex:none; }
+.toast-person .avatar, .gd-teaser .sender-avatar .avatar { width:36px; height:36px; }
+.toast:has(.toast-person) .toast-message { overflow-wrap:anywhere; }
+#crew-panel .crew-requests .teaser-copy b, .gd-teaser .teaser-copy b, .gd-host > span { overflow-wrap:anywhere; }
 .crew-today .teaser {
   min-width:0; min-height:52px; padding:8px 10px; gap:8px; border-radius:var(--r-md);
 }

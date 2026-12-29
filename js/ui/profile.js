@@ -347,7 +347,6 @@ function openSharedCalculation(lift,viewer,onOpen){
  let off;
  return openSheet({title:exerciseDisplayName(lift.name)+(lift.attachment?' · '+attachmentLabel(lift):''),className:'strength-detail shared-rank-calculation',body:html`
   ${liftRankHeading(lift)}
-  <p class="rank-next">${rank.next ? rank.lpToNext + ' LP to ' + rank.next.name : 'Highest tier reached'}</p>
   <h3 class="section-title">Workout used for rank · ${fmtShort(s.date)}</h3>
   <ol class="strength-history"><li><span>${s.paired ? 'Both sides' : 'Scoring set'}</span><b>${s.w} ${rank.unit} × ${s.r}</b></li></ol>
 `,actions:[{label:'Done',value:true}],onMount:(sheet,close)=>{onOpen?.(close);paintStrength(sheet);off=listen('gym:account',()=>{if(currentViewer()!==viewer)close();});}}).finally(()=>off?.());

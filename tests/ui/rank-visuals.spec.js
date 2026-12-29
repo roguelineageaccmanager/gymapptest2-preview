@@ -30,7 +30,7 @@ for(const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]){
     await expect(hero).toHaveClass(/rank-in-view/);
     await expect(hero.locator('.division-goal')).toHaveText(/LP to /);
     await expect(body).toHaveCSS('outline-style','none');
-    await expect(body.locator('.bodygraph-legend')).toContainText('Silver');
+    await expect(body.locator('.bodygraph-legend')).toHaveCount(0);
     expect(await hero.evaluate(el=>getComputedStyle(el,'::after').backgroundImage)).toContain('radial-gradient');
     await expect(page.locator('#app')).not.toHaveClass(/sliding-panels/);
     await page.evaluate(async ()=>(await import('/js/ui/stats.js')).renderStats());
@@ -53,6 +53,24 @@ for(const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]){
     await expect(lift.locator('.lift-goal')).toContainText('LP to');
     await expect(lift.locator('.lift-goal b')).toContainText('Target ≈');
     await expect(lift.locator('.rank-workout .scoring-set')).toBeVisible();
+    await expect(lift.locator('.strength-metrics')).toContainText('Working sets');
+    await expect(lift.locator('.strength-metrics')).not.toContainText('1RM');
+    await expect(lift.getByText('Estimated 1RM',{exact:true})).toHaveCount(0);
+    const badge=lift.locator('.rank-emblem.large');
+    await expect(badge).toHaveClass(/rank-in-view/);
+    const glint=()=>badge.evaluate(el=>{
+      const style=getComputedStyle(el,'::after');
+      return [style.animationName,style.animationPlayState];
+    });
+    if(width===390) {
+      await expect.poll(glint).toEqual(['rank-emblem-glint','running']);
+      const position=()=>badge.evaluate(el=>getComputedStyle(el,'::after').backgroundPosition);
+      const start=await position();
+      await expect.poll(position).not.toBe(start);
+    } else {
+      expect((await glint())[0]).toBe('none');
+      await expect(badge.locator('svg')).toHaveCSS('animation-name','none');
+    }
     await expect(lift).toHaveCSS('opacity','1');
     await check(lift.locator('.sheet-body'),'lift');
     await lift.locator('[data-sheet-close]').click();

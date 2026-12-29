@@ -336,6 +336,13 @@ function pushDownCurrent(el, group) {
   setTimeout(() => { ghost.classList.add('leaving'); setTimeout(() => ghost.remove(), 220); }, Math.min(left, 10000));
 }
 const nextWaiting = () => { const w = waiting.shift(); if (w) toast(w.message, { ...w.options, waited: true }); };
+// Clear account-bound senders immediately, including messages under a sheet.
+export function clearSenderToasts() {
+  for (let i=waiting.length-1;i>=0;i--) if (waiting[i].options.isCurrent) waiting.splice(i,1);
+  $('toastStack')?.querySelectorAll('.toast-ghost:has(.toast-person)').forEach(el=>el.remove());
+  const el = $('toast');
+  if (el && current?.options.isCurrent) { hideToast(el); el.replaceChildren(); }
+}
 /**
  * Short message. `action: { label, onClick }` adds a button (e.g. Undo).
  * Errors stay longer and are announced assertively (through a separate alert
@@ -346,6 +353,10 @@ const nextWaiting = () => { const w = waiting.shift(); if (w) toast(w.message, {
  * request is newer, so the answer then waits like a background message.
  */
 export function toast(message, options = {}) {
+  if (options.isCurrent && !options.isCurrent()) {
+    if (options.waited) queueMicrotask(nextWaiting);
+    return;
+  }
   // background: not caused by the user (e.g. a friend's gym date); such a
   // message never pushes aside an error the user still has to read.
   const { tone = 'default', ms = 2000, action = null, since = null } = options;
@@ -377,8 +388,9 @@ export function toast(message, options = {}) {
   const active = document.activeElement;
   if (active && active !== document.body && !el.contains(active)) toastOrigin = active;
   const symbol = document.createElement('span');
-  symbol.className = 'toast-symbol';
+  symbol.className = options.leading ? 'toast-person' : 'toast-symbol';
   symbol.setAttribute('aria-hidden', 'true');
+  if (options.leading) render(symbol, options.leading());
   const text = document.createElement('span');
   text.className = 'toast-message';
   text.textContent = message;
@@ -454,6 +466,7 @@ export function updateToastReach() {
       hideToast(el);
     }
   } else if (shown) {
+    if (current?.options.isCurrent && !current.options.isCurrent()) { hideToast(el); return; }
     positionTopToast();
     requestAnimationFrame(placeToastStack);
     el.replaceChildren(...el.childNodes); // read again by screen readers

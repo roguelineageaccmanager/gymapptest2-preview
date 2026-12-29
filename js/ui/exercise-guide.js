@@ -232,7 +232,7 @@ function cutout(img) {
   // small drawings at display density and keep the full source for zoom.
   let output = layer;
   const target = img.closest('.plan-target-summary') ? 180 : img.closest('.guide-tile') ? 96 :
-    img.closest('.choice-illustrated,.guide-preview-choice,.choice-badge,.guide-current-grip') ? 48 :
+    img.closest('.choice-illustrated,.guide-preview-choice,.choice-badge,.guide-current-grip,.session-kit') ? 48 :
     img.closest('.guide-exercises-panel') ? 60 : img.matches('.guide-list-thumb, .exercise-guide-thumb') ? 48 : img.closest('.exercise-guide-photo') ? 180 : w;
   const thumbnail = img.matches('[data-setup-art], .exercise-guide-thumb, .guide-list-thumb');
   const inkSize = Math.max(right - left + 1, bottom - top + 1);

@@ -226,7 +226,7 @@ test('body maps have accessible view names without visible captions', async ({pa
   await expect(map).toBeVisible();
   await expect(map).toHaveCSS('outline-style','none');
   await expect(map).toHaveCSS('border-style','none');
-  await expect(map.locator('.bodygraph-legend')).toBeVisible();
+  await expect(map.locator('.bodygraph-legend')).toHaveCount(0);
   await expect(map.locator('figcaption')).toHaveCount(0);
   await expect(map.getByRole('group',{name:'Front muscle ranks'})).toBeVisible();
   await expect(map.getByRole('group',{name:'Back muscle ranks'})).toBeVisible();

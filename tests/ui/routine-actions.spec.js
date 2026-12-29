@@ -60,6 +60,35 @@ test('workouts have separate compact surfaces and full-size controls', async ({p
   }
 });
 
+test('workouts follow Keep outlines without divider lines on clear backgrounds', async ({page},testInfo) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await demo(page,320);
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('[data-plan-pane=workouts]').click();
+  const rows = page.locator('.compact-routines [data-routine]');
+  await expect(rows).toHaveCount(7);
+  for (const [width,theme] of [[320,'Purple'],[390,'Gray'],[430,'White']]) {
+    await page.setViewportSize({width,height:800});
+    for (const keepOutlines of [true,false]) {
+      await page.evaluate(async ({theme,keepOutlines}) => {
+        const {THEME_SETS}=await import('/js/domain/appearance.js');
+        const {applyTheme}=await import('/js/ui/theme.js');
+        const palette=THEME_SETS.find(p=>p.name===theme);
+        applyTheme({...palette.appearance,glassSurfaces:true,clearBackgrounds:true,keepOutlines});
+      },{theme,keepOutlines});
+      await page.screenshot({path:testInfo.outputPath(width+'-'+keepOutlines+'.png'),scale:'css'});
+      const style = await rows.evaluateAll(items => items.map(item => ({
+        frame:getComputedStyle(item).outlineStyle,
+        divider:getComputedStyle(item,'::before').content,
+        fill:getComputedStyle(item).backgroundColor,
+      })));
+      for (const row of style) expect(row,theme+' outlines '+keepOutlines).toEqual({
+        frame:keepOutlines ? 'solid' : 'none',divider:'none',fill:'rgba(0, 0, 0, 0)',
+      });
+    }
+  }
+});
+
 test('workout illustrations respect saved badges, repeated days and setup reminders', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await demo(page,320);

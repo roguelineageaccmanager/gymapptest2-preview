@@ -1228,9 +1228,6 @@ html[data-theme="light"] .strength-hero .rank-help { color: color-mix(in srgb, v
   :root[data-glass-surfaces] :is([data-stats-panel="rank"],.member-profile) .body-outline { opacity: .44; }
   :root[data-glass-surfaces] :is([data-stats-panel="rank"],.member-profile) .body-glass-reflection { display: block; }
 }
-.bodygraph-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 12px; max-width: 340px; margin: 8px auto 0; }
-.bodygraph-legend span { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 9px; }
-.bodygraph-legend i { width: 6px; height: 6px; background: var(--rank-color); border-radius: 50%; }
 .muscle-rankings { display: grid; gap: 10px; }
 .muscle-rank-card { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); color: var(--text); }
 .muscle-rank-card summary { cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 10px 13px; list-style: none; background: linear-gradient(112deg, color-mix(in srgb, var(--rank-color) 20%, transparent) 0%, color-mix(in srgb, var(--rank-color) 8%, transparent) 28%, color-mix(in srgb, var(--rank-color) 32%, transparent) 49%, transparent 75%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rank-color) 25%, transparent); }
@@ -1714,7 +1711,7 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); 
     background: linear-gradient(122deg, transparent 42%, color-mix(in srgb, var(--rank-color) 25%, white) 50%, transparent 58%) 100% 50% / 250% 100%;
     animation: rank-emblem-glint 2.8s linear infinite both paused;
   }
-  .rank-emblem.rank-in-view::after { animation-play-state: running; }
+  .rank-emblem.large.rank-in-view::after { animation-play-state: running; }
   #page-stats.stats-scrolling .rank-in-view::before,
   #page-stats.stats-scrolling .rank-in-view::after { animation-play-state: paused !important; }
   #session:not([hidden]) .session-top { animation: workout-header-arrive 200ms var(--ease); }
@@ -4538,7 +4535,23 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
   white-space: normal; overflow: visible; overflow-wrap: anywhere;
 }
 #session .ex-head .ex-target-line { gap: 3px 8px; margin-top: 3px; }
-#session .ex-head :is(.ex-meta,.ex-rest) { font-size: .77rem; line-height: 1.3; }
+#session .ex-head :is(.ex-meta,.ex-rest,.ex-metrics) { font-size: .77rem; line-height: 1.3; }
+#session .ex-metrics { color:var(--muted); margin:0; overflow-wrap:anywhere; }
+#session .ex-head:has([data-session-setup]) { row-gap:2px; }
+#session [data-session-setup] {
+  grid-column:1/-1; min-height:44px; min-width:0; padding:0;
+  color:var(--text); background:transparent; border:0; text-align:start;
+  border-radius:var(--r-sm); font-weight:600;
+}
+#session .session-kit { display:flex; align-items:center; gap:8px; }
+#session .session-kit > span {
+  display:flex; align-items:center; gap:6px; flex:1; min-width:0; overflow-wrap:anywhere;
+}
+#session .session-kit > .icon { width:15px; height:15px; flex:none; color:var(--muted); }
+#session .session-kit .setup-art { flex:none; width:clamp(34px,10.5vw,44px); }
+@media (prefers-reduced-motion:no-preference) {
+  #session .session-kit .setup-art { animation:setup-choice-in .16s ease-out; }
+}
 #session .ex-card .ex-count { align-self: center; justify-content: center; min-width: 44px; padding: 0; font-size: .78rem; }
 #session .ex-card:not(.complete) .ex-count .icon { display: none; }
 #session .ex-load-hint { margin: 0 0 3px; font-size: .76rem; overflow-wrap: anywhere; }
