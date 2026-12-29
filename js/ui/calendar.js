@@ -19,6 +19,7 @@ import { displaySets, workoutBadge } from '../domain/plan.js';
 import { freestyleOn } from '../domain/week-plan.js';
 import { plannedOn } from '../domain/workout-launch.js';
 import { openSession } from './session.js';
+import { openWorkoutRecap } from './workout-recap.js';
 import { openSheet, confirmDialog, promptDialog } from './sheet.js';
 import { icons } from './icons.js';
 import { chooseOption } from './choice.js';
@@ -220,7 +221,8 @@ export async function openDay(ds) {
       className: 'day-sheet',
       body: dayTabs(food, html`${rankLine(ds)}<h3 class="day-section-title">Exercises done</h3>${logs.map((s) => html`
         <section class="log-session">
-          <header class="log-head"><h3>${s.day}</h3><small>${s.duration ? fmtClock(s.duration) : ''}</small></header>
+          <header class="log-head"><div><h3>${s.day}</h3>${s.duration ? html`<small>${fmtClock(s.duration)}</small>` : ''}</div>
+            <button type="button" class="btn btn-soft btn-sm" data-recap="${sessionKey(ds,s)}" aria-label="Recap for ${s.day}">${icons.sparkle} Recap</button></header>
 
           ${s.exercises.map((e) => html`<div class="log-ex"><b>${exerciseDisplayName(e.name)}${e.attachment && e.attachment!=='none' ? ' · '+attachmentLabel(e) : ''}${gripLabel(e) ? ' · '+gripLabel(e) : ''}</b>
             ${e.bodyWeightKg != null ? html`<p class="muted small">Body weight ${e.bodyWeightKg} kg</p>` : ''}
@@ -234,6 +236,7 @@ export async function openDay(ds) {
       actions: ds <= today ? [{ label: 'Log another workout', tone: 'secondary', value: { add: true } }] : [],
       onMount: (sheet, close) => {
         paintDayRank(sheet);
+        sheet.querySelectorAll('[data-recap]').forEach(b => { b.onclick = () => openWorkoutRecap(ds, b.dataset.recap); });
         sheet.querySelectorAll('[data-edit]').forEach((b) => { b.onclick = () => close({ edit: b.dataset.edit, name: b.dataset.name }); });
         sheet.querySelectorAll('[data-del]').forEach((b) => { b.onclick = () => close({ del: b.dataset.del, name: b.dataset.name }); });
 

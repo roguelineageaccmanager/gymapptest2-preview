@@ -171,7 +171,7 @@ test('saved workout tiles and the upcoming list stay visible in clear White Glas
   await page.getByRole('button', {name:'Finish workout', exact:true}).click();
   const tile = page.locator('.post-stats li').first();
   await expect(tile).toHaveCSS('background-color', clear);
-  await expect(page.locator('#page-today .hero-card.done')).not.toHaveCSS('background-color', clear);
+  await expect(page.locator('#page-today .hero-card.done')).toHaveCSS('background-color', clear);
   await expect(tile).toBeVisible();
   await expect(tile).not.toHaveCSS('border-radius', '0px');
   await expect(page.locator('#page-today .week-day')).toHaveCount(7);

@@ -112,7 +112,7 @@ export function setupFocus({name, attachment, grip, unilateral}, available, hard
   return {main, assist:[...new Set(assist)].filter(id => !main.includes(id)), title, suggested, cue, pick};
 }
 
-function figure(side, {main,assist}) {
+export function figure(side, {main,assist}) {
   return html`<svg viewBox="-65 -15 1130 2090" aria-hidden="true">
     <path d="${halfBody}"/><path d="${halfBody}" transform="translate(1000 0) scale(-1 1)"/>
     ${BODY_GEOMETRY[side].filter(part => part.muscle !== 'head').map(part => {

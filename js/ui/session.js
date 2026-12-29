@@ -36,7 +36,8 @@ import { icons } from './icons.js';
 import { playRestSound, unlockRestAudio } from './rest-sound-editor.js';
 import { initWorkoutStatus, publishWorkoutStatus, nativeRestAlerts } from '../workout-notification.js';
 import { account } from '../cloud/sync.js';
-import { rankSetupKey, rankText } from '../domain/ranks.js';
+import { rankSetupKey } from '../domain/ranks.js';
+import { openWorkoutRecap } from './workout-recap.js';
 import { rankModelEntry } from '../domain/rank-models.js';
 import { bodyLoadMode, bodyWeightOn, cleanBodyWeight, hasComparableWeight, simultaneousSides, needsLoggingSides, withLoggingSides } from '../domain/exercise-logging.js';
 
@@ -1597,10 +1598,6 @@ async function finish() {
   if (nutrition) record.nutrition = nutrition;
   if (duration) record.duration = duration;
   const previous = state.logs[s.date];
-  const scoring = updatesLastUsed() && entry.some(e =>
-    !isSecondsTarget(e.target) && e.sets.some(set => set.done));
-  const ranks = () => currentStrengthStats().exercises;
-  const before = scoring ? new Map(ranks().filter(lift => lift.rank).map(lift => [rankSetupKey(lift), lift.rank.score])) : null;
   let list = previous || [];
   const oldKey = s.existing ? sessionKey(s.date, s.existing) : null;
   if (oldKey) list = list.filter((x) => sessionKey(s.date, x) !== oldKey);
@@ -1624,22 +1621,23 @@ async function finish() {
   const active = getActive();
   if (active && active.key === s.key && active.date === s.date) setActive(null);
   const quickRoutine = s.quick && !s.existing ? sanitizeWorkout(s.exercises.filter(exercise => entry.some(logged => logged.name === exercise.name))) : null;
-  const changed = before && ranks().find(lift => lift.rank && lift.rank.score !== before.get(rankSetupKey(lift)));
-  const owner = s.owner;
+  const { owner, date, existing } = s;
   if(remindDate && Number.isFinite(answer.kg))setWeight(remindDate,answer.kg);
-  closeSession(false);
+  const closed = closeSession(false);
   haptic(30);
-  const oldScore = changed ? before.get(rankSetupKey(changed)) : undefined;
-  const totalLP = score => Math.min(700, score) * 4 + Math.max(0, score - 700);
-  const delta = oldScore === undefined ? 0 : totalLP(changed.rank.score) - totalLP(oldScore);
-  const earnedLP = delta ? ` (${delta > 0 ? '+' : ''}${delta} LP)` : '';
-  const savedMessage = changed
-    ? `Workout saved. ${changed.name}: ${rankText(changed.rank.score)}${earnedLP} from ${changed.bestSet.w} ${changed.rank.unit} × ${changed.bestSet.r}.`
-    : 'Workout saved' + (duration ? ' · ' + fmtClock(duration) : '') + '.';
-  toast(savedMessage, quickRoutine?.length ? {
-    ms: 10000, action: { label: 'Save as routine', shortcut: false, onClick: () => saveQuickRoutine(owner, quickRoutine) },
-  } : { ms: changed ? 5000 : 2600 });
-
+  if (existing) { toast('Workout saved.'); return; }
+  // Wait for Back to restore the page before anchoring it behind the recap.
+  await closed;
+  if (s || owner !== (account.user?.id ?? null)) return;
+  if (date === ymd()) {
+    const hero = document.querySelector('#page-today.active .hero-card.done');
+    const rect = hero?.getBoundingClientRect();
+    if (rect && (rect.top < 0 || rect.bottom > $('bottomNav').getBoundingClientRect().top)) {
+      hero.scrollIntoView({block:'center', behavior:'instant'});
+    }
+  }
+  openWorkoutRecap(date, id, { saved: true,
+    saveRoutine: quickRoutine?.length ? () => saveQuickRoutine(owner, quickRoutine) : null });
 }
 
 async function saveQuickRoutine(owner, exercises) {

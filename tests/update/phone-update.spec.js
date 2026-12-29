@@ -87,6 +87,7 @@ test('phone wrapper upgrades both documents and preserves the preview account an
     await app.locator('#sessionMain').click();
     await app.getByRole('button', {name:'Save workout', exact:true}).click();
     await expect(app.locator('#session')).toBeHidden();
+    await app.locator('.workout-recap').getByRole('button',{name:'Done',exact:true}).click();
     await expect(app.getByRole('button',{name:'Update Preview',exact:true})).toHaveCount(0);
     await manualCheck(app);
     await openOffer(app);

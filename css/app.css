@@ -2647,7 +2647,7 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .evening-card li .icon { width: 16px; height: 16px; color: var(--muted); flex: none; }
 
 /* Before a workout starts, "Start workout" is a filled accent button so it stands out from the exercises behind it. */
-#page-today .hero-card.done .hero-rank { grid-column: 1; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 700; color: var(--rank-color, var(--text)); }
+#page-today .hero-card.done .hero-rank { grid-column: 1; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 700; color: var(--text); }
 #page-today .hero-rank .rank-emblem.cal { width: 18px; height: 20px; margin: 0; }
 
 /* Today: the week row and the Coming up list sit on cards like the rest of the screen. */
@@ -3389,7 +3389,6 @@ html:root #page-today .ready-start { background: var(--selected-bg, var(--accent
 .post-stats small { display: block; line-height: 1.3; }
 .post-stats b { display: block; font-size: 17px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .post-stats small { font-size: 12px; color: var(--muted); }
-.post-stats .post-pr b, .post-stats .post-up b { color: var(--accent-text); }
 #page-today .hero-card.done .post-bests { grid-column: 1 / -1; margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 #page-today .hero-card.rest .rest-footer { padding-bottom: 8px; }
 /* Coming up: a run of rest days shares one row. */
@@ -4388,7 +4387,6 @@ html:root[data-no-backgrounds] body :is(
 .progress-collaborator { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent-text); text-align: start; }
 .progress-collaborator .icon { width: 16px; height: 16px; flex: none; }
 .progress-collaboration .btn-row { margin: 6px 0; }
-#page-today .hero-card.done .hero-rank { color: color-mix(in srgb, var(--rank-color, var(--text)) 50%, var(--text)); }
 #page-today .hero-rank .rank-emblem.cal {
   filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--rank-color, var(--text)) 52%, var(--page-bg, var(--bg))));
 }
@@ -4803,8 +4801,8 @@ html:root[data-keep-outlines] body #session .ex-card.complete:not(:focus-visible
 html:root[data-keep-outlines]:not([data-glass-surfaces]) body #session .ex-card.complete:not(:focus-visible) {
   background-color: color-mix(in srgb, var(--set-rank, var(--accent)) 7%, var(--panel-fill));
 }
-/* Completion is a status highlight, including when Glass clears panel fills. */
-html:root[data-glass-surfaces] body :is(#session .ex-card.complete, #page-today .hero-card.done) {
+/* Highlight completed exercises while logging. Saved workouts use Today's panel fill. */
+html:root[data-glass-surfaces] body #session .ex-card.complete {
   --completion-highlight: color-mix(in srgb, var(--selected-bg, var(--accent)), var(--accent-text));
   background-color: color-mix(in srgb, var(--completion-highlight) 16%, var(--panel-fill));
   background-image: none;

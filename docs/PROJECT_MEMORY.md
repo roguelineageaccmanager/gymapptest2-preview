@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview workout recap · integration branch codex/workout-recap · 5.5.2 build 27ea14e21b90bbcd
+
+- Based on Preview 5cede8b6. A new workout opens its recap after the log is saved and the running session closes. Edits keep a short confirmation. Today and Calendar reopen individual recaps, including multiple sessions on the same day. Saved panels follow the usual Today colors and clear backgrounds. Completed exercises retain their in-session highlight.
+- Recaps use completed working rounds, primary muscle groups, and the existing strength model and current plan settings. History is replayed through the selected session in performance order. New records need a prior comparable setup. The previous workout must have the same routine name and completed exercise setups. Warm-ups and incomplete pairs stay in the log. No fields are added to saved workouts.
+- Summary and Performance export 1080 × 1920 PNGs locally. Use the existing Ouroboros still and regular Gym Tracker text. One featured record and up to three muscle groups fit the cards. The recap shows the full lists. The platform share sheet is optional and user-initiated. Stars, Glass, custom colors and reduced motion follow appearance settings.
+- Integration touches the finish path in session.js, Today and Calendar entry points, the shared figure export, saved-panel rules in app.css and the shell lists in index.html and sw.js. Preserve parallel notification and bug-fix work when merging. Regenerate sw.js and Version together after integration.
+- Passed lint, worker verification, 217 unit tests, 15 targeted Chrome UI checks and three offline/update checks. Checked Gray, White and Lime at 320, 390 and 430 CSS px, actual PNG downloads, WebKit rendering and switching styles. Native file sharing was tested with a mock. No main or Pages release from this branch.
+
 ## Preview workout setup, rank details and social alerts · 5.5.2 build 4e15c63c133c76b7
 
 - Integrated the Stats contrast and Plan editor updates from e79d4f85. My workouts follows Keep outlines for individual frames and has no divider lines. Active workout setup icons open Change setup and reflect the selected attachment, grip or foot position. Cancel restores the original artwork. Apply keeps the selection and earlier completed sets retain their logged setup.

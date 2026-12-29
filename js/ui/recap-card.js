@@ -1,0 +1,327 @@
+// A self-contained, portrait export. Only workout data and local artwork go
+// into the pixels, never a screenshot of the account or the surrounding UI.
+import { fmtClock, fmtShort } from '../core/dates.js';
+import { fragment } from '../core/dom.js';
+import { recordLoadLabel } from '../domain/workout-recap.js';
+import { exerciseDisplayName } from '../domain/exercises.js';
+import { fromKg } from '../domain/load-values.js';
+import { readableOn } from '../domain/theme.js';
+import { state } from '../state.js';
+import { exerciseIcon, wireGuideArt } from './exercise-guide.js';
+import { rankBadge } from './strength.js';
+
+const width = 1080, height = 1920, left = 72, right = width - left, span = right - left;
+const number = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+const signed = n => (n > 0 ? '+' : '') + number(n);
+const clock = seconds => fmtClock(Math.round(seconds));
+
+function recordValue(record, unit) {
+  const { metric, weight, value } = record;
+  const load = kg => [number(fromKg(kg, unit)), unit, recordLoadLabel(record)].filter(Boolean).join(' ');
+  if (metric === 'weight') return load(value);
+  const result = metric === 'seconds' ? clock(value) : number(value) + ' reps';
+  return result + (weight > 0 ? ' at ' + load(weight) : '');
+}
+
+// Prefer a nearby word break, with a code-point-safe fallback for imported
+// names without spaces. The painter also limits each line to a readable size.
+function titleLines(name, limit) {
+  const letters = Array.from(name.trim());
+  if (letters.length <= limit) return [name];
+  const middle = Math.ceil(letters.length / 2);
+  let split = middle;
+  for (let d = 0; d < 5; d++) {
+    if (letters[middle + d] === ' ') { split = middle + d; break; }
+    if (letters[middle - d] === ' ') { split = middle - d; break; }
+  }
+  return [letters.slice(0, split).join(''), letters.slice(split).join('')];
+}
+
+// Use the guide's tint, transparent edges and exact attachment/grip. Dropping
+// the thumbnail class keeps the full resolution regardless of screen density.
+async function artwork(exercises) {
+  for (const exercise of exercises) {
+    const img = fragment(exerciseIcon(exercise, true, true)).querySelector('img[data-guide-source]');
+    if (!img) continue;
+    const host = document.createElement('div');
+    host.hidden = true;
+    img.className = '';
+    img.loading = 'eager';
+    // Let decode finish before the guide's load handler can cache a cutout.
+    // WebKit can otherwise capture the first WebP as a transparent bitmap.
+    img.removeAttribute('data-guide-source');
+    host.append(img);
+    document.body.append(host);
+    try {
+      try { await img.decode(); }
+      catch {
+        const thumb = img.dataset.guideFallback;
+        if (!thumb?.startsWith(location.origin + '/')) continue;
+        img.src = thumb;
+        await img.decode();
+      }
+      img.setAttribute('data-guide-source', '');
+      wireGuideArt(host);
+      return { image: host.querySelector('canvas') || img, exercise };
+    } catch { /* Offline without this drawing. Try another completed lift. */ }
+    finally { host.remove(); }
+  }
+  return null;
+}
+
+// The same still frame as the sign-in and loading screens, tinted for this theme.
+async function ouroboros(color) {
+  const image = new Image();
+  image.src = new URL('../../snake-still.png', import.meta.url).href;
+  try { await image.decode(); } catch { return null; }
+  const mark = document.createElement('canvas');
+  mark.width = image.naturalWidth;
+  mark.height = image.naturalHeight;
+  const ctx = mark.getContext('2d');
+  ctx.drawImage(image, 0, 0);
+  ctx.globalCompositeOperation = 'source-atop';
+  ctx.globalAlpha = .8;
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, mark.width, mark.height);
+  return mark;
+}
+
+// Paint the app's own vector paths and computed tier colors directly. No
+// external SVG fetch, serialized HTML, or temporary object URL is needed.
+function emblem(ctx, rank, x, y, size) {
+  const badge = fragment(rankBadge(rank)).firstElementChild;
+  badge.style.setProperty('--rank-color', rank.color);
+  badge.style.visibility = 'hidden';
+  badge.style.position = 'fixed';
+  document.body.append(badge);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 72, size / 72);
+  ctx.translate(-32, -36);
+  try {
+    for (const path of badge.querySelectorAll('path')) {
+      const style = getComputedStyle(path);
+      const shape = new Path2D(path.getAttribute('d'));
+      ctx.globalAlpha = Number(style.opacity);
+      ctx.fillStyle = style.fill;
+      ctx.fill(shape, style.fillRule);
+      if (style.stroke !== 'none') {
+        ctx.strokeStyle = style.stroke;
+        ctx.lineWidth = parseFloat(style.strokeWidth);
+        ctx.stroke(shape);
+      }
+    }
+  } finally { badge.remove(); ctx.restore(); }
+}
+
+function poster(ctx) {
+  const root = document.documentElement, css = getComputedStyle(root);
+  const color = key => css.getPropertyValue('--' + key).trim();
+  const bg = color('page-bg') || color('bg');
+  const ink = readableOn(color('text'), [bg]);
+  const accent = readableOn(color('accent-text'), [bg]);
+  const glass = root.hasAttribute('data-glass-surfaces');
+  const muted = ink + 'bf';
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, width, height);
+  if (root.hasAttribute('data-star-background')) {
+    // Identical sky for the preview and every export.
+    for (let i = 1; i < 260; i++) {
+      ctx.beginPath();
+      ctx.arc((i * 733) % width, (i * i * 701) % height, .9 + (i % 5) * .45, 0, Math.PI * 2);
+      ctx.fillStyle = i % 6 ? ink + '47' : accent + '99';
+      ctx.fill();
+    }
+  }
+  function text(value, x, y, size, max, fill = ink, weight = 800, align = 'left', tracking = -.012, min = 0) {
+    let str = String(value).trim();
+    // Static cuts keep bold numbers consistent on WebKit canvas, which can
+    // paint every weight of the variable face with its regular outlines.
+    const face = weight === 800 ? '800 ' + size + 'px "Inter Display"' : weight + ' ' + size + 'px Inter';
+    ctx.font = face + ', Geist, sans-serif';
+    ctx.letterSpacing = size * tracking + 'px';
+    if (min && ctx.measureText(str).width * min > max * size) {
+      const letters = Array.from(str);
+      do { letters.pop(); str = letters.join('') + '…'; }
+      while (letters.length && ctx.measureText(str).width * min > max * size);
+    }
+    const scale = Math.min(1, max / ctx.measureText(str).width);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = fill;
+    ctx.textAlign = align;
+    ctx.textBaseline = 'middle';
+    ctx.fillText(str, 0, 0);
+    ctx.restore();
+  }
+  function label(value, x, y, max = span, fill = muted, align = 'left') {
+    text(value, x, y, 38, max, fill, 400, align, 0);
+  }
+  function rule(y) {
+    ctx.fillStyle = ink + '36';
+    ctx.fillRect(left, y, span, 2);
+  }
+  function orbit(x, y, radius) {
+    ctx.save();
+    ctx.translate(x, y);
+    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 2.2);
+    glow.addColorStop(0, accent + (glass ? '51' : '33'));
+    glow.addColorStop(1, accent + '00');
+    ctx.fillStyle = glow;
+    ctx.fillRect(-width, -height, width * 2, height * 2);
+    const arc = (r, start, end, opacity, thickness) => {
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * r, start, end);
+      ctx.strokeStyle = accent + opacity;
+      ctx.lineWidth = thickness;
+      ctx.stroke();
+    };
+    arc(1, 0, 2 * Math.PI, '47', 2);
+    if (glass) {
+      const gloss = ctx.createLinearGradient(-radius, -radius, radius, radius);
+      gloss.addColorStop(0, ink + '28');
+      gloss.addColorStop(.52, ink + '03');
+      gloss.addColorStop(1, accent + '14');
+      ctx.fillStyle = gloss;
+      ctx.fill();
+    }
+    arc(1, 3.65, 4.77, 'cd', 6);
+    arc(1, .52, 1.15, 'ab', 6);
+    ctx.setLineDash([2, 14]);
+    arc(1.075, 0, Math.PI * 2, '80', 11);
+    ctx.restore();
+  }
+  return { text, label, rule, orbit, ink, muted, accent };
+}
+
+export async function renderRecapCard(canvas, recap, style = 'summary') {
+  const { date, day, records, lifts, muscles, overall, previous, highlights } = recap;
+  const { after: rank, delta } = overall;
+  const performance = style === 'performance';
+  const featuredRank = performance && rank;
+  const unit = state.settings.weightUnit === 'lb' ? 'lb' : 'kg';
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const { text, label, rule, orbit, ink, muted, accent } = poster(ctx);
+  const [art, mark] = await Promise.all([artwork(highlights), ouroboros(accent),
+    document.fonts.load('800 90px "Inter Display"').catch(() => {}),
+    document.fonts.load('600 40px Inter').catch(() => {}),
+    document.fonts.load('400 50px Inter').catch(() => {}),
+  ]);
+  const title = titleLines(day || 'Workout', 19);
+  const cx = performance ? 540 : 789, cy = performance ? 536 : 656;
+  const size = performance ? 350 : 494;
+  orbit(cx, cy, size * .465);
+  if (featuredRank) emblem(ctx, rank, cx, cy, 308);
+  else if (art) ctx.drawImage(art.image, cx - size / 2, cy - size / 2, size, size);
+  else if (mark) ctx.drawImage(mark, cx - size * .37, cy - size * .37, size * .74, size * .74);
+  else text(recap.sets, cx, cy, 140, size * .7, ink, 800, 'center');
+
+  const showBrand = mark && (art || featuredRank);
+  if (showBrand) ctx.drawImage(mark, left - 6, 50, 106, 106);
+  text('Gym Tracker', showBrand ? left + 122 : left, 106, 48, 420, ink, 400, 'left', 0);
+  label(fmtShort(date) + ' ' + date.slice(0, 4), right, 108, 355, muted, 'right');
+  rule(180);
+  const center = performance ? 'center' : 'left';
+  const anchor = performance ? 540 : left;
+  if (title.length === 2) {
+    title.forEach((line, i) => text(line, anchor, 236 + i * 66, 66, span, ink, 800, center, -.012, 46));
+  } else text(title[0], anchor, performance ? 266 : 314, performance ? 98 : 138, span, ink, 800, center, -.022);
+
+  const metrics = [
+    ['volume', 'Volume · ' + unit, number(fromKg(recap.volume, unit))],
+    ['reps', 'Reps', number(recap.reps)],
+    ['seconds', 'Timed work', clock(recap.seconds)],
+    ['sets', 'Sets', number(recap.sets)],
+    ['exercises', 'Exercises', number(recap.exercises)],
+    ['duration', 'Duration', clock(recap.duration)],
+  ].filter(([key]) => recap[key] > 0);
+  const [key, metric, value] = metrics[0] || ['sets', 'Sets', number(recap.sets)];
+  const change = previous?.[key] > 0 ? signed(Math.round((recap[key] / previous[key] - 1) * 1000) / 10) +
+    '% vs ' + fmtShort(previous.date) : '';
+  const gain = delta ? signed(delta) + ' LP' : '';
+  const lp = rank && number(rank.lp) + (gain ? ' LP now' : ' LP');
+  if (featuredRank) {
+    text(rank.name, 540, 778, 116, span, ink, 800, 'center');
+    text([gain, lp].filter(Boolean).join('   ·   '), 540, 882, 54, span, accent, 800, 'center');
+  } else if (performance) {
+    text(value, 540, 790, 142, span, ink, 800, 'center');
+    label(metric, 540, 899, span, accent, 'center');
+  } else {
+    label(metric, left, 526, 444, accent);
+    text(value, left, 655, 168, 431, ink, 800, 'left', -.022);
+    text(change || 'Workout saved', left, 772, 44, 436, muted, 600);
+  }
+
+  // Use the entire width when a session has no clock or only timed work.
+  const stats = metrics.slice(1).filter(([id]) => metrics.length <= 5 || id !== 'exercises');
+  const step = span / Math.max(1, stats.length);
+  rule(969);
+  stats.forEach(([, title, total], i) => {
+    const x = left + step * (i + .5);
+    text(total, x, 1050, 70, step - 28, ink, 800, 'center');
+    label(title, x, 1125, step - 16, muted, 'center');
+  });
+  rule(1192);
+
+  // Sections collapse independently for first sessions, unranked movements,
+  // and workouts with no comparable history.
+  const sections = [];
+  if (rank && !featuredRank) sections.push(y => {
+    emblem(ctx, rank, left + 74, y, 168);
+    label('Strength rank', left + 181, y - 43, 456);
+    text(rank.name, left + 181, y + 32, 71, 474);
+    text(gain || lp, right, y + (gain ? -25 : 0), 62, 250, accent, 800, 'right');
+    if (gain) text(lp, right, y + 39, 38, 250, muted, 600, 'right');
+  });
+  const focus = records[0] || lifts[0];
+  if (focus || highlights.length) sections.push(y => {
+    const exercise = focus?.exercise || art?.exercise || highlights[0];
+    const picture = featuredRank && art && art.exercise === highlights[0] && exercise.name === art.exercise.name;
+    const x = picture ? left + 196 : left;
+    if (picture) ctx.drawImage(art.image, left - 12, y - 94, 188, 188);
+    let best = '', heading = 'Exercise', headerWidth = 350;
+    if (records.length) {
+      best = recordValue(focus, unit);
+      heading = best.length > 15 ? 'PR' : 'Personal record';
+      if (heading === 'PR') headerWidth = 74;
+      if (records.length > 1) {
+        heading = 'PR 1 of ' + records.length;
+        headerWidth = 177;
+      }
+    } else if (focus) {
+      heading = 'Lift rank';
+      best = focus.delta == null ? focus.after.name : signed(focus.delta) + ' LP';
+    }
+    const lines = titleLines(exerciseDisplayName(exercise.name), picture ? 25 : 31);
+    const top = y - (lines.length > 1 ? 66 : 50);
+    label(heading, x, top, headerWidth, accent);
+    if (best) text(best, right, top, 44, right - x - headerWidth - 14, ink, 800, 'right');
+    lines.forEach((line, i) => text(line, x, lines.length > 1 ? y + 6 + i * 54 : y + 34,
+      lines.length > 1 ? 52 : 64, right - x, ink, 800, 'left', -.012, 38));
+  });
+  if (performance && (featuredRank || change)) sections.push(y => {
+    label(metric, left, y - (featuredRank ? 43 : 0), 405);
+    if (featuredRank) text(value, left, y + 36, 76, 404);
+    if (change) text(change, right, y, 52, 512, accent, 800, 'right');
+  });
+  if (muscles.length) sections.push(y => {
+    const top = muscles.slice(0, 3);
+    const gap = 54, cell = (span + gap) / top.length - gap;
+    label('Sets by muscle', left, y - 58);
+    top.forEach(({ name, sets }, i) => {
+      const x = left + i * (cell + gap);
+      ctx.fillStyle = accent + '33';
+      ctx.fillRect(x, y - 5, cell, 7);
+      ctx.fillStyle = accent;
+      ctx.fillRect(x, y - 5, cell * sets / top[0].sets, 7);
+      text(name, x, y + 54, 45, cell - 62, ink, 600);
+      text(sets, x + cell, y + 54, 40, 48, accent, 600, 'right');
+    });
+  });
+  const spacing = 674 / Math.max(1, sections.length);
+  sections.forEach((draw, i) => draw(1192 + spacing * (i + .5)));
+  return canvas;
+}
