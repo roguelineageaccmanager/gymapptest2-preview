@@ -49,6 +49,7 @@ const pending = new Set(); // keys of actions in flight, to block double taps
 // ---------- data ----------
 let loading = null;
 let loadingFor = null;
+let openingNotice = null;
 let queued = null; // { promise, resolve } of the load that runs after the current one
 let leaderboardRequest = null;
 let leaderboardOwner = null;
@@ -79,7 +80,7 @@ function refreshCrew() {
     if (!f.error) {
       const previous = friendsKey();
       const known = new Set(crew.friendships?.incoming.map(request => request.id));
-      const incoming = f.data.incoming.filter(request => !known.has(request.id));
+      const incoming = f.data.incoming.filter(request => !known.has(request.id) && request.id !== openingNotice?.id);
       const test = crew.friendships?.incoming.find(r => r.id === 'preview-request'); // preview test tools
       crew.friendships = f.data;
       if (previous !== friendsKey()) {
@@ -167,11 +168,7 @@ function requestNotice(requests) {
   const isCurrent = () => owner === me() && crew.friendships?.incoming.some(r => r.id === first.id);
   toast(message, {leading:()=>senderAvatar(name, first.userId), isCurrent, background:true, action:{label:'See', shortcut:false, onClick(){
     if (!isCurrent()) return;
-    closeCrewAnnouncements(false,true);
-    crew.tab = 'friends';
-    if (currentPage() === 'crew') renderCrew(); else go('crew');
-    const heading = document.querySelector('#page-crew [data-key=req-title]');
-    if (heading) { heading.tabIndex = -1; heading.focus(); heading.scrollIntoView({block:'center'}); }
+    void openSocialNotice('friends', first.id);
   }}});
 }
 
@@ -303,7 +300,7 @@ function requestList(requests, incoming) {
   const key = incoming ? 'req' : 'sent';
   return html`<h2 class="section-title" data-key="${key}-title">${incoming ? 'Requests' : 'Sent requests'} <span class="muted">${requests.length}</span></h2>
     <div class="friend-cards" data-key="${key}-list">${requests.map(x => html`
-      <div class="row row-request friend-card" data-key="${key}-${x.id}">
+      <div class="row row-request friend-card" data-key="${key}-${x.id}" tabindex="-1">
         <div class="request-person">${profileAvatar(senderName(x), 'md', x.userId)}<b>${senderName(x)}</b></div>
         <div class="request-actions">${incoming ? html`
           <button type="button" class="btn btn-primary btn-sm" data-accept="${x.id}"${busyAttr(pending.has(x.id))} aria-label="Accept request from ${x.username}">Accept</button>
@@ -694,7 +691,34 @@ listen('gym:dates', () => {
   // The dates indicator and the leaderboard teaser are visible outside the dates panel.
   if (currentPage() === 'crew' && crew.tab !== 'announcements') renderCrew();
 });
-listen('gym:open-dates',()=>{closeCrewAnnouncements(false,true);crew.tab='dates';if(currentPage()==='crew')renderCrew();else go('crew');});
+// Only reveal rows returned by this account's normal, authorized list reads.
+// Never fetch arbitrary IDs from a link or focus an Accept / Decline button.
+async function openSocialNotice(tab, id) {
+  const notice = openingNotice = { id, owner: me() };
+  closeCrewAnnouncements(false, true);
+  crew.tab = tab;
+  const dates = tab === 'dates';
+  const ready = dates ? refreshGymDates(id) : (loadingFor === me() && loading) || refreshCrew();
+  if (currentPage() === 'crew') renderCrew(); else go('crew');
+  await ready;
+  if (openingNotice !== notice) return;
+  openingNotice = null;
+  if (notice.owner !== me() || currentPage() !== 'crew' || crew.tab !== tab) return;
+  const page = $('page-crew');
+  const key = (dates ? 'gd-' : 'req-') + id;
+  const row = id && page.querySelector(`${dates ? '.gd-card' : '.row-request'}[data-key="${CSS.escape(key)}"]`);
+  if (row) {
+    row.focus({ preventScroll: true });
+    row.scrollIntoView({ block: 'center', behavior: 'instant' });
+  } else {
+    $('crew-tab-' + tab)?.focus();
+    if (id && !(dates ? page.querySelector('.gd-panel .notice') : crew.error)) {
+      toast(dates ? 'This gym date is no longer available.' : 'This friend request is no longer pending.');
+    }
+  }
+}
+listen('gym:open-dates', event => openSocialNotice('dates', event.detail?.dateId));
+listen('gym:open-requests', event => openSocialNotice('friends', event.detail?.requestId));
 let announcementScroll = 0, announcementMotion;
 function renderAnnouncementNavigation(scroll, direction) {
   announcementMotion?.cancel();
@@ -732,5 +756,5 @@ function closeCrewAnnouncements(fromBack = false, leaving = false) {
   }
 }
 
-export function onCrewHidden() { announcementMotion?.cancel(); closeCrewAnnouncements(false,true); }
+export function onCrewHidden() { openingNotice = null; announcementMotion?.cancel(); closeCrewAnnouncements(false,true); }
 listen('gym:open-announcements', showCrewAnnouncements);

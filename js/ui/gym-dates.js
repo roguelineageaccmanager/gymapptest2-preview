@@ -18,19 +18,34 @@ import { openSheet, confirmDialog } from './sheet.js';
 import { profileAvatar, senderName, senderAvatar } from './profile-banner.js';
 import { icons } from './icons.js';
 
-let data = null, error = '', loading = false, owner = null, friendsOf = () => [], missing = false;
+let data = null, error = '', loading = null, owner = null, friendsOf = () => [], missing = false;
+let openingDate = null;
 let lastDateLoad = 0;
 const expanded = new Set(), sending = new Set(); // date ids: all comments shown / a comment on its way
 const me = () => account.user?.id || demoViewer();
 const datesApi = () => demoViewer() ? demoDates : api;
 const changed = () => emit('gym:dates');
 
-export async function refreshGymDates() {
+export function refreshGymDates(dateId) {
   const user = me();
-  if (!user || (!account.ready && !demoViewer()) || loading) return;
+  if (!user || (!account.ready && !demoViewer())) return Promise.resolve();
+  if (typeof dateId === 'string') openingDate = dateId;
+  if (loading?.user === user) return loading.promise;
   if (owner !== user) { owner = user; data = null; error = ''; }
-  loading = true;
   lastDateLoad = Date.now();
+  // An alert can arrive during the initial account read. Wait for that same
+  // list so a still-loading invitation isn't mistaken for a deleted one.
+  const promise = loadGymDates(user).finally(() => {
+    if (loading?.promise !== promise) return;
+    loading = null;
+    openingDate = null;
+    changed();
+  });
+  loading = { user, promise };
+  return promise;
+}
+
+async function loadGymDates(user) {
   try {
     const r = await datesApi().loadDates();
     if (me() !== user) return;
@@ -44,14 +59,13 @@ export async function refreshGymDates() {
       // created. Compare authorized results instead of relying on INSERT.
       if (known && !demoViewer() && state.settings.dateAlerts !== false) {
         for (const date of unanswered(data.dates,data.rsvps,user)) {
-          if (!known.has(date.id)) notifyDate(date,user);
+          if (!known.has(date.id) && date.id !== openingDate) notifyDate(date,user);
         }
       }
       // A failed comment load keeps what was shown; a missing table (no migration yet) hides them.
       if (data.commentState === 'error') data.comments = before || null;
     }
   } catch { if (me() === user) error = 'Could not load gym dates. Check your connection.'; }
-  finally { loading = false; changed(); }
 }
 
 const myReply = d => data?.rsvps.find(r => r.date_id === d.id && r.user_id === me());
@@ -106,7 +120,7 @@ function comments(d) {
 function dateCard(d) {
   const p = phase(d), mine = d.host_id === me(), reply = myReply(d), c = data.counts[d.id] || {};
   const checkIn = canCheckIn(d) && (mine || ['going', 'late'].includes(reply?.status)) && !reply?.checked_in_at;
-  return html`<article class="card gd-card${p === 'live' ? ' is-live' : ''}" data-key="gd-${d.id}">
+  return html`<article class="card gd-card${p === 'live' ? ' is-live' : ''}" data-key="gd-${d.id}" tabindex="-1">
     <header class="gd-head">
       <div class="gd-when"><b>${whenText(d)}</b>${p === 'live' ? html`<span class="gd-live">Live now</span>` : ''}</div>
       ${mine ? html`<button type="button" class="icon-btn sm" data-gd-cancel="${d.id}" aria-label="Cancel this gym date">${icons.x}</button>` : ''}
@@ -244,7 +258,7 @@ function notifyDate(date,user) {
     unanswered(data.dates,data.rsvps,user).some(other=>other.id===date.id);
   toast(`${host} ${date.invite_only ? 'invited you to the gym' : 'is going to the gym'} ${/^(Today|Tomorrow)$/.test(day) ? day.toLowerCase() : 'on ' + day} at ${fmtTime(when)}`,
     { leading:()=>senderAvatar(host,date.host_id), isCurrent, tone: 'accent', ms: 4500, background: true,
-      action: { label: 'See', shortcut: false, onClick: () => { if (isCurrent()) emit('gym:open-dates'); } } });
+      action: { label: 'See', shortcut: false, onClick: () => { if (isCurrent()) emit('gym:open-dates', {dateId: date.id}); } } });
 }
 
 let realtimeFor = null;

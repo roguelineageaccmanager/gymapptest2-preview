@@ -2,7 +2,7 @@ import { equipmentSettings, bindEquipmentSettings } from './gym-equipment.js';
 import { showExerciseGuide } from './guide-library.js';
 import { formChoice } from './choice.js';
 import { applyLanguage, editPreferences, preferenceCard, tr } from './preferences.js';
-import { dateAlertsOn, setDateAlerts, updateAlertsOn, setUpdateAlerts, updateAlertsSupport } from '../update-push.js';
+import { dateAlertsOn, setDateAlerts, requestAlertsOn, setRequestAlerts, updateAlertsOn, setUpdateAlerts, updateAlertsSupport, syncPushQuietHours, previewWeb } from '../update-push.js';
 import { foodBackupControls, bindFoodBackup, setMealReminders } from './diet.js';
 // Settings: account, privacy, training options, rest-day image, backup, about.
 import { $, html, raw, render, replaceContent, on, toast, toastLater, busyAttr } from '../core/dom.js';
@@ -12,7 +12,7 @@ import { editProfileAppearance } from './profile-editors.js';
 import { bannerMarkup, paintProfileBanners, profileAvatar } from './profile-banner.js';
 import { openMemberProfile, openDemoProfile } from './profile.js';
 import { demoViewer } from '../cloud/demo-social.js';
-import { listen, readText, write, KEYS, previewStorage } from '../core/store.js';
+import { listen, readText, write, KEYS, previewStorage, previewDemoProfile } from '../core/store.js';
 import { animateViewArrival, pushLayer, go, currentPage, switchSectionTab } from '../core/router.js';
 import { state, saveSettings, loadState, planTombstones, setPlanTombstones, localPlan, approvePlanLoss, preservePlanCopy } from '../state.js';
 import { makeBackup, parseBackup, BACKUP_KEYS } from '../domain/backup.js';
@@ -72,7 +72,7 @@ const settingsLinks = [
   ['Gym membership','[data-pref="gym"]','Studio und Mitgliedschaft','graz gym membership fitnessstudio'],
   ['Language','[data-settings-section="language"]','Sprache','english deutsch german englisch'],
   ['Personal setup','[data-pref="setup"]','Persönliche Einrichtung','onboarding resume fortsetzen'],
-  ['Privacy and notifications','[data-settings-section="privacy"]','Datenschutz und Mitteilungen','quiet hours alerts reminders meals ruhezeiten erinnerungen'],
+  ['Privacy and notifications','[data-settings-section="privacy"]','Datenschutz und Mitteilungen','quiet hours alerts reminders meals friend requests invites gym dates push ruhezeiten erinnerungen freundschaftsanfragen studioeinladungen'],
   ['App and updates','[data-settings-section="app"]','App und Updates','version'],
 ];
 let closeSectionLayer = null;
@@ -540,14 +540,17 @@ function settingsSectionBody(section) {
     <div><label class="field"><span>${tr('Workout reminder','Trainingserinnerung')}</span>
       <input class="input" type="time" data-alert-time="trainingReminder" value="${state.settings.trainingReminder || ''}"></label>
       <button class="link-btn" data-clear-training>${tr('Turn off workout reminders','Trainingserinnerungen ausschalten')}</button>
-      <p class="muted small">${tr('For scheduled days while open. Quiet hours apply to workout and meal reminders only.','An Trainingstagen bei geöffneter App. Ruhezeiten gelten für Training und Mahlzeiten.')}</p>
+      <p class="muted small">${tr('For scheduled days while the app is open.','An Trainingstagen bei geöffneter App.')}</p>
       ${[['quietStart',tr('Quiet from','Ruhe ab')],['quietEnd',tr('Until','Bis')]].map(([key,title])=>html`<label class="field"><span>${title}</span><input class="input" type="time" data-alert-time="${key}" value="${state.settings[key] || ''}"></label>`)}
+      <p class="muted small">${previewWeb() ? tr('Quiet hours silence workout and meal reminders, gym invites and friend requests.','Ruhezeiten gelten für Trainings- und Mahlzeitenerinnerungen, Studioeinladungen und Freundschaftsanfragen.') : tr('Quiet hours apply to workout and meal reminders only.','Ruhezeiten gelten für Training und Mahlzeiten.')}</p>
     </div>
     <div><label class="toggle"><input type="checkbox" data-meal-reminders${state.settings.mealReminders === true ? raw(' checked') : ''}><span>${tr('Meal reminders','Mahlzeitenerinnerungen')}</span></label>
       <p class="muted small">${tr('Remind me about unlogged meals while the app is open.','Bei geöffneter App an fehlende Mahlzeiten erinnern.')}</p></div>
+    ${previewWeb() ? html`<div><label class="toggle"><input type="checkbox" data-request-alerts${requestAlertsOn() ? raw(' checked') : ''}><span>${tr('Friend requests','Freundschaftsanfragen')}</span></label>
+      <p class="muted small">${updateAlertsSupport().supported ? tr('Notify me on this phone even when the app is closed.','Auch bei geschlossener App auf diesem Gerät benachrichtigen.') : updateAlertsSupport().hint}</p></div>` : ''}
     <div><label class="toggle"><input type="checkbox" data-date-alerts${dateAlertsOn() ? raw(' checked') : ''}><span>${tr('Friends’ gym dates','Studiotreffen mit Freunden')}</span></label></div>
     <div><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>${tr('App updates','App-Updates')}</span></label>
-      <p class="muted small">${updateAlertsSupport().supported ? tr('New versions of the app.','Neue App-Versionen.') : updateAlertsSupport().hint}</p></div>
+      <p class="muted small">${previewWeb() || updateAlertsSupport().supported ? tr('New versions of the app.','Neue App-Versionen.') : updateAlertsSupport().hint}</p></div>
   </section>`;
   return html`
     <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${storeUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${storeUpdateLink().url}" target="_blank" rel="noopener">${storeUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div>
@@ -600,6 +603,7 @@ export function renderSettings() {
       <div data-search-results aria-live="polite">${settingsMatches(search)}</div>
     </div>
     <div data-key="account-${account.user ? 'in' : 'out'}">${accountCard()}</div>
+    ${previewDemoProfile ? html`<p class="muted small" data-key="demo-alerts">${tr('Demo alerts appear in the app. Sign in on the main Preview phone to get alerts while the app is closed.','In der Demo erscheinen Hinweise nur in der App. Melde dich auf dem ersten Preview-Gerät an, um auch bei geschlossener App Benachrichtigungen zu erhalten.')}</p>` : ''}
     ${account.user && isAppOwner() ? html`<section class="settings-destinations" aria-labelledby="owner-title" data-key="owner-tools"><h2 id="owner-title">Owner</h2>
       <button type="button" class="row row-btn" data-owner-tools><span>${icons.users} Manage members</span> ${icons.chevron}</button></section>` : ''}
     ${preferenceCard()}
@@ -880,12 +884,24 @@ export function initSettings() {
   on(page, 'click', '[data-plan-update-tour]', () => tourFromSettings(openWhatsNew));
   on(page, 'click', '[data-guide-library]', (_, button) => void showExerciseGuide(button));
   on(page, 'click', '[data-show-tutorial]', () => tourFromSettings(openTutorial));
-  on(page, 'change', '[data-update-alerts],[data-date-alerts]', async (event, input) => {
+  const alertSwitches = '[data-update-alerts],[data-date-alerts],[data-request-alerts]';
+  on(page, 'change', alertSwitches, async (event, input) => {
     const on = input.checked;
-    const pending = input.hasAttribute('data-date-alerts') ? setDateAlerts(on) : setUpdateAlerts(on); // starts the permission prompt straight from the tap
-    const switches = page.querySelectorAll('[data-update-alerts],[data-date-alerts]');
+    const change = input.hasAttribute('data-request-alerts') ? setRequestAlerts : input.hasAttribute('data-date-alerts') ? setDateAlerts : setUpdateAlerts;
+    const pending = change(on); // starts the permission prompt straight from the tap
+    const switches = page.querySelectorAll(alertSwitches);
     switches.forEach(control=>{ control.disabled = true; });
+    const status = document.createElement('p');
+    status.className = 'muted small';
+    status.setAttribute('role', 'status');
+    const delayed = setTimeout(() => {
+      if (!input.isConnected) return;
+      input.closest('label').after(status);
+      status.textContent = on ? tr('Connecting this phone to notifications…','Dieses Gerät wird für Benachrichtigungen registriert…') : tr('Saving…','Wird gespeichert…');
+    }, 750);
     const problem = await pending;
+    clearTimeout(delayed);
+    status.remove();
     switches.forEach(control=>{ control.disabled = false; });
     if (problem) { input.checked = !on; toast(problem, { tone: 'error' }); return; }
     toast(tr('Notification setting saved.','Benachrichtigungseinstellung gespeichert.'));
@@ -898,6 +914,7 @@ export function initSettings() {
   on(page,'change','[data-alert-time]',(_,input)=>{
     state.settings[input.dataset.alertTime] = input.value;
     saveSettings();
+    if (input.dataset.alertTime !== 'trainingReminder') void syncPushQuietHours().catch(error => toast(error.message, { tone: 'error' }));
     if (input.dataset.alertTime === 'trainingReminder' && input.value && globalThis.Notification?.permission === 'default') {
       void Notification.requestPermission().catch(()=>{});
     }

@@ -22,11 +22,14 @@
 <body>
 <nav class="preview-tools"><button type="button" id="checkPreview">Check update</button><a href="refresh-preview.html" target="_blank" rel="noopener">Refresh preview</a><a href="?phones=2">Two phones</a></nav>
 <main><iframe title="Gym Tracker phone A" allow="camera; clipboard-write"></iframe></main>
-<script>
+<script type="module">
+  import {takeNotificationTarget, watchNotificationTaps} from './js/notification-target.js';
+
   document.getElementById('checkPreview').onclick = () => {
     const phone = document.querySelector('iframe').contentWindow;
     phone.dispatchEvent(new phone.CustomEvent('gym:check-update', {detail:{manual:true}}));
   };
+  const launch = takeNotificationTarget();
   const params = new URLSearchParams(location.search);
   const recovery = document.querySelector('a[href="refresh-preview.html"]');
   recovery.search = location.search;
@@ -60,13 +63,29 @@
   const app = new URL(separate ? 'phone-app.html' : 'index.html', location.href);
   app.search = params.toString();
   app.hash = location.hash;
-  const appUrl = app.href;
+  // Only the primary, non-demo phone owns the browser push subscription.
+  // The second phone, recovery link and layout switch must not replay a tap.
+  const primary = !params.has('demo-account') && params.get('preview-phone') !== 'b';
+  const firstUrl = new URL(app);
+  if (primary && launch) for (const [key, value] of Object.entries(launch)) firstUrl.searchParams.set(key, value);
   if (!twoPhones && (document.documentElement.hasAttribute('data-ios-web') || matchMedia('(pointer: coarse)').matches)) {
-    location.replace(appUrl);
+    location.replace(firstUrl.href);
   } else {
     const first = document.querySelector('iframe');
     followDemo(first, 'demo-account');
-    first.src = appUrl;
+    // Some browsers expose only the top-level window to a notification click.
+    // Forward a validated target to the Preview app, never to an external frame.
+    watchNotificationTaps(target => {
+      try {
+        const phone = first.contentWindow;
+        const url = new URL(phone.location.href);
+        if (url.origin !== app.origin || url.pathname !== app.pathname ||
+            url.searchParams.has('demo-account') || url.searchParams.get('preview-phone') === 'b') return;
+        const detail = { ...target, type: 'gym:open-' + target.open };
+        phone.dispatchEvent(new phone.CustomEvent('gym:notification-click', { detail }));
+      } catch { /* The phone navigated away. */ }
+    });
+    first.src = firstUrl.href;
     if (twoPhones) {
       const frame = first.cloneNode();
       frame.title = 'Gym Tracker phone B';

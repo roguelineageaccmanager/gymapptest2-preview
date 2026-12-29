@@ -1,46 +1,78 @@
-import { FIREBASE_WEB_CONFIG, WEB_PUSH_VAPID_KEY } from './firebase-config.js';
+import { FIREBASE_WEB_CONFIG, WEB_PUSH_VAPID_KEY, PREVIEW_PUSH_KEY } from './firebase-config.js';
 import { webPushEligibility } from './domain/web-push.js';
+import { previewDemoProfile, secondPreviewPhone } from './core/store.js';
+import { isPreviewSite } from './version.js';
 
-let sdkPromise, messaging, foreground;
-const events = new Map();
-function fire(name, value) { for (const callback of events.get(name) || []) callback(value); }
+let sdkPromise, messaging;
+export const simulatedPhone = () => isPreviewSite() && !!(previewDemoProfile || secondPreviewPhone);
 export function webPushState() {
+  if (simulatedPhone()) return { supported: false, hint: 'In-app alerts only here. Sign in on the main Preview phone to get alerts while the app is closed.' };
+  if (globalThis.Notification?.permission === 'denied') return { supported: false, hint: 'Notifications are blocked. Allow them for Gym Tracker in your phone settings.' };
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  return webPushEligibility({ ios, standalone, secure: window.isSecureContext, apis: 'Notification' in window && 'PushManager' in window && 'serviceWorker' in navigator, configured: /^[A-Za-z0-9_-]{87}$/.test(WEB_PUSH_VAPID_KEY) && !!FIREBASE_WEB_CONFIG.appId });
+  const configured = isPreviewSite() ? /^[A-Za-z0-9_-]{87}$/.test(PREVIEW_PUSH_KEY) : /^[A-Za-z0-9_-]{87}$/.test(WEB_PUSH_VAPID_KEY) && !!FIREBASE_WEB_CONFIG.appId;
+  return webPushEligibility({ ios, standalone, secure: window.isSecureContext, apis: 'Notification' in window && 'PushManager' in window && 'serviceWorker' in navigator, configured });
 }
 async function load() {
-  sdkPromise ||= import('../vendor/firebase-messaging.js');
+  sdkPromise ||= import('../vendor/firebase-messaging.js').catch(error => { sdkPromise = null; throw error; });
   const sdk = await sdkPromise;
   if (!await sdk.isSupported()) throw new Error('This browser does not support web notifications.');
   messaging ||= sdk.getMessaging(sdk.getApps().find(app => app.name === 'gym-tracker-web') || sdk.initializeApp(FIREBASE_WEB_CONFIG, 'gym-tracker-web'));
-  foreground ||= sdk.onMessage(messaging, message => fire('pushNotificationReceived', { title: message.notification?.title, body: message.notification?.body, data: message.data }));
   return sdk;
 }
 async function registration() {
-  const scope = new URL('./', location.href);
-  const reg = await navigator.serviceWorker.getRegistration(scope.href);
-  if (!reg || reg.scope !== scope.href) throw new Error('Open Gym Tracker again after its offline setup finishes.');
-  // A token must attach to the app's existing scope, never create a second worker.
-  if (!reg.active) throw new Error('The app is updating. Reopen it and try again.');
+  const base = new URL('./', location.href);
+  const recovered = isPreviewSite() && location.pathname === base.pathname + 'phone-app.html';
+  const scope = recovered ? new URL('phone', base).href : base.href;
+  const reg = await navigator.serviceWorker.getRegistration(location.href);
+  // Never create another worker or use the broader GitHub Pages registration.
+  if (!reg || reg.scope !== scope || !reg.active) throw new Error('Open Gym Tracker again after its offline setup finishes.');
   return reg;
 }
+
+const base64url = value => btoa(value).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+async function previewToken(manager) {
+  let subscription = await manager.getSubscription();
+  const previous = subscription?.options?.applicationServerKey;
+  // Only migrate a subscription from the old Firebase key within Preview's own scope.
+  if (previous && base64url(String.fromCharCode(...new Uint8Array(previous))) !== PREVIEW_PUSH_KEY) {
+    await subscription.unsubscribe();
+    subscription = null;
+  }
+  subscription ||= await manager.subscribe({ userVisibleOnly: true, applicationServerKey: PREVIEW_PUSH_KEY });
+  const { endpoint, keys } = subscription.toJSON();
+  if (!endpoint || !keys?.p256dh || !keys?.auth) throw new Error('Could not subscribe this browser. Try again.');
+  return 'wp1_' + base64url(JSON.stringify({ endpoint, keys }));
+}
+
 export const webPushBridge = {
-  addListener: async (name, callback) => { const listeners = events.get(name) || new Set(); listeners.add(callback); events.set(name, listeners); return { remove: () => listeners.delete(callback) }; },
-  checkPermissions: async () => ({ receive: Notification.permission === 'granted' ? 'granted' : Notification.permission === 'denied' ? 'denied' : 'prompt' }),
-  // Called directly from the user's tap; do not move this behind an await.
-  requestPermissions: () => Notification.requestPermission().then(receive => ({ receive: receive === 'default' ? 'prompt' : receive })),
-  createChannel: async () => {},
+  // Start the permission prompt directly from the user's tap.
+  requestPermissions: async () => ({ receive: Notification.permission === 'default' ? await Notification.requestPermission() : Notification.permission }),
   register: async () => {
-    try { const sdk = await load(); const token = await sdk.getToken(messaging, { vapidKey: WEB_PUSH_VAPID_KEY, serviceWorkerRegistration: await registration() }); if (!token) throw new Error(); fire('registration', { value: token }); }
-    catch { fire('registrationError', {}); }
+    const support = webPushState();
+    if (!support.supported) throw new Error(support.hint);
+    const reg = await registration();
+    const token = isPreviewSite() ? await previewToken(reg.pushManager)
+      : await (await load()).getToken(messaging, { vapidKey: WEB_PUSH_VAPID_KEY, serviceWorkerRegistration: reg });
+    return { token };
   },
   unregister: async () => {
-    // Do not create an installation or subscribe just to clean up an unused browser.
-    if (sdkPromise) { const sdk = await sdkPromise; if (messaging) await sdk.deleteToken(messaging); }
-    if (!('serviceWorker' in navigator)) return;
-    const scope = new URL('./', location.href).href;
-    const reg = await navigator.serviceWorker.getRegistration(scope);
-    if (reg?.scope === scope) { const subscription = await reg.pushManager?.getSubscription(); if (subscription) await subscription.unsubscribe(); for (const alert of await reg.getNotifications()) if (alert.tag.startsWith('gym-chat')) alert.close(); }
+    // All simulated phones share the browser's worker with the signed-in primary phone.
+    if (simulatedPhone() || !('serviceWorker' in navigator)) return;
+    if (sdkPromise && messaging) await (await sdkPromise).deleteToken(messaging).catch(() => {});
+    const reg = await registration();
+    const scopes = [reg];
+    if (isPreviewSite()) {
+      // A recovered phone can coexist with the original directory worker.
+      const base = new URL('./', location.href);
+      const other = reg.scope === base.href ? new URL('phone', base).href : base.href;
+      const secondary = await navigator.serviceWorker.getRegistration(other).catch(() => null);
+      if (secondary?.scope === other) scopes.push(secondary);
+    }
+    await Promise.all(scopes.map(async worker => {
+      worker.active?.postMessage({ type: 'gym:clear-alerts' });
+      const subscription = await worker.pushManager?.getSubscription();
+      if (subscription && !await subscription.unsubscribe()) throw new Error('Could not remove browser notifications.');
+    }));
   },
 };

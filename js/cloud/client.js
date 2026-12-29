@@ -19,12 +19,16 @@ export async function requestProgressCollaborators(session, method, filter, body
 }
 
 export async function requestChatPush(session, action, body) {
-  const route = action === 'register' ? 'rpc/register_chat_push' : action === 'settings' ? 'chat_push_settings?on_conflict=user_id' : 'chat_push_devices?id=eq.' + body.device_id + '&user_id=eq.' + session.user.id;
+  const route = action === 'preview' ? 'rpc/register_preview_push' : action === 'register' ? 'rpc/register_chat_push' : action === 'settings' ? 'chat_push_settings?on_conflict=user_id' : 'chat_push_devices?id=eq.' + body.device_id + '&user_id=eq.' + session.user.id;
   const response = await boundedFetch(cfg.url.replace(/\/$/, '') + '/rest/v1/' + route, {
     method: action === 'remove' ? 'DELETE' : 'POST', headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
     ...(action === 'remove' ? {} : { body: JSON.stringify(body) }),
   });
-  if (!response.ok) throw new Error('Could not save notification settings. Try again.');
+  if (!response.ok) {
+    if (action === 'preview' && response.status === 404 && (await response.json().catch(() => null))?.code === 'PGRST202') return false;
+    throw new Error('Could not save notification settings. Try again.');
+  }
+  return true;
 }
 
 export async function requestProgressPhotos(session, method, body, cursor) {

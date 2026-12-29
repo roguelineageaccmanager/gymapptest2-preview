@@ -18,7 +18,6 @@ export function retireChat(){
   }else await webPushBridge.unregister();
  })().catch(()=>{deviceCleanup=null;});
  const cleanup=async()=>{
-  disableDevice();
   const owner=account.user?.id;
   if(state.settings.chatNotifications===true){state.settings.chatNotifications=false;saveSettings();}
   if(pending||!owner||!account.ready||cleanedFor===owner)return;
@@ -30,7 +29,11 @@ export function retireChat(){
    await requestChatPush(session,'settings',{user_id:owner,enabled:false});
    const install=read('gymChatPushInstall',null);
    if(account.user?.id!==owner)return;
-   if(/^[0-9a-f-]{36}$/i.test(install?.id||''))await requestChatPush(session,'remove',{device_id:install.id});
+   const current=read('gymUpdatePushInstall',null);
+   if(/^[0-9a-f-]{36}$/i.test(install?.id||'')&&install.id!==current?.id){
+    if(!current)disableDevice();
+    await requestChatPush(session,'remove',{device_id:install.id});
+   }
    if(account.user?.id===owner)cleanedFor=owner;
   }catch{/* Offline/older database: retry on the next ready/online event. */}
   finally{pending=false;if(account.user?.id&&account.user.id!==owner)cleanup();}

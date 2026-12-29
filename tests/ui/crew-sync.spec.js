@@ -17,7 +17,7 @@ function gate() {
   return {promise,release:resolve};
 }
 
-async function signIn({page, baseURL}, overrides = {}) {
+async function signIn({page, baseURL}, overrides = {}, start = '/') {
   const origin = new URL(baseURL).origin;
   expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
   const cloud = {
@@ -73,17 +73,95 @@ async function signIn({page, baseURL}, overrides = {}) {
     return send([]);
   });
   page.on('pageerror',error=>{throw error;});
-  await page.goto('/');
+  await page.goto(start);
   const form = page.locator('#authForm');
   await form.locator('[name=email]').fill(user.email);
   await form.locator('[name=password]').fill('synthetic-only');
   await form.locator('[name=password]').press('Enter');
-  await expect(page.locator('#page-today')).toBeVisible();
+  await expect(page.locator('html')).not.toHaveAttribute('data-account-required');
+  if (start === '/') await expect(page.locator('#page-today')).toBeVisible();
   return cloud;
 }
 
 const openCrew = page => page.locator('.nav-btn[data-page=crew]').click();
 const friendRow = page => page.locator('.leaderboard-row[data-view-profile="'+robin+'"]');
+
+const requestId = '00000000-0000-4000-8000-000000000033';
+const dateId = '00000000-0000-4000-8000-000000000034';
+const pendingRequest = {id:requestId,requester_id:sam,target_id:uid,status:'pending',requester:{username:'sam'}};
+const gymInvitation = () => ({id:dateId,host_id:robin,host:{username:'robin'},invite_only:true,
+  starts_at:new Date(Date.now()+3600000).toISOString(),duration_min:60});
+const tap = (page,data) => page.evaluate(payload => {
+  navigator.serviceWorker.dispatchEvent(new MessageEvent('message',{data:payload}));
+},data);
+
+test('notification taps survive sign-in, focus the matching rows and ignore stale or wrong-account targets', async ({page,baseURL}) => {
+  const delayFriends = gate();
+  const cloud = await signIn({page,baseURL},{
+    delayFriends, friends:[friend(robin,'robin'),pendingRequest],
+  }, `/?preview-build=demo&open=requests&requestId=${requestId}&recipientId=${uid}`);
+  try {
+    await expect(page).toHaveURL(/\/\?preview-build=demo$/);
+    await expect(page.locator('#page-crew')).toBeVisible();
+  } finally { delayFriends.release(); }
+  const request = page.locator(`[data-key="req-${requestId}"]`);
+  await expect(request).toBeFocused();
+  await expect(request.getByRole('button',{name:'Accept request from sam'})).toBeEnabled();
+  await tap(page,{type:'gym:open-dates',dateId,recipientId:stranger});
+  await tap(page,{type:'gym:open-dates',dateId:'../wrong-id'});
+  await expect(request).toBeFocused();
+  cloud.dates = [gymInvitation()];
+  await tap(page,{type:'gym:open-dates',dateId});
+  await expect(page.locator(`[data-key="gd-${dateId}"]`)).toBeFocused();
+  await tap(page,{type:'gym:open-updates'});
+  await expect(page.locator('#ann-tab-update')).toHaveAttribute('aria-selected','true');
+  cloud.friends = [friend(robin,'robin')];
+  await tap(page,{type:'gym:open-requests',requestId,recipientId:uid});
+  await expect(page.locator('#toast')).toContainText('no longer pending');
+  await expect(request).toHaveCount(0);
+});
+
+test('a notification tap waits for the workout menu and keeps the unfinished set and invitation intact', async ({page,baseURL}) => {
+  const writes = [];
+  page.on('request', request => {
+    if (/\/(gym_date_rsvps|friend_requests)\?/.test(request.url()) && request.method() !== 'GET') writes.push(request.method());
+  });
+  await signIn({page,baseURL},{dates:[gymInvitation()]}, `/?open=requests&requestId=${requestId}&recipientId=${stranger}`);
+  await expect(page.locator('#page-today')).toBeVisible();
+  await startBenchSession(page);
+  const work = page.locator('.work-sets tbody tr').first();
+  await work.locator('.w').fill('40');
+  await work.locator('.r').fill('7');
+  await page.locator('#sessionOptions').click();
+  await tap(page,{type:'gym:open-dates',dateId});
+  const sheet = page.getByRole('dialog',{name:'Push'}).and(page.locator('.workout-options'));
+  await expect(sheet).toBeVisible();
+  await expect(page.locator('#page-crew')).toBeHidden();
+  await sheet.getByRole('button',{name:'Close'}).click();
+  await expect(page.locator(`[data-key="gd-${dateId}"]`)).toBeFocused();
+  await page.goBack();
+  await expect(page.locator('#page-today')).toBeVisible();
+  await page.locator('#activeBar button').click();
+  await expect(work.locator('.w')).toHaveValue('40');
+  await expect(work.locator('.r')).toHaveValue('7');
+  await expect(work.locator('.d')).not.toBeChecked();
+  expect(writes).toEqual([]);
+});
+
+test('notification taps open only the primary Preview phone and clear one-shot URLs', async ({page,baseURL}) => {
+  await signIn({page,baseURL},{friends:[friend(robin,'robin'),pendingRequest],dates:[gymInvitation()]});
+  await page.goto(`/index.html?open=dates&dateId=${dateId}`);
+  await expect(page.locator(`[data-key="gd-${dateId}"]`)).toBeFocused();
+  await expect(page).toHaveURL(/\/index\.html$/);
+  await page.goto(`/phone.html?phones=2&open=requests&requestId=${requestId}&recipientId=${uid}`);
+  const first = page.frameLocator('iframe').first(), second = page.frameLocator('iframe').last();
+  await expect(first.locator(`[data-key="req-${requestId}"]`)).toBeFocused();
+  await expect(page).toHaveURL(/\/phone\.html\?phones=2$/);
+  for (const frame of page.frames()) expect(frame.url()).not.toMatch(/(open|requestId|recipientId)=/);
+  await tap(page,{type:'gym:open-dates',dateId});
+  await expect(first.locator(`[data-key="gd-${dateId}"]`)).toBeFocused();
+  await expect(second.locator('#authForm')).toBeVisible();
+});
 
 test('social alerts show permitted sender pictures and names without handles', async ({page,baseURL}) => {
   await page.setViewportSize({width:320,height:760});
@@ -243,8 +321,7 @@ test('a saved split without live progress only shows the matching planned workou
   await expect(detail.locator('progress')).toHaveCount(0);
 });
 
-test('progress opt-in only shares the current exercise names and working rounds', async ({page,baseURL})=>{
-  const cloud = await signIn({page,baseURL});
+async function startBenchSession(page) {
   await page.evaluate(async () => {
     const {state,savePlan,saveSettings} = await import('/js/state.js');
     state.settings.autoWarmup=false;
@@ -254,6 +331,11 @@ test('progress opt-in only shares the current exercise names and working rounds'
     saveSettings(); savePlan();
   });
   await page.locator('[data-start-now=Push]').click();
+}
+
+test('progress opt-in only shares the current exercise names and working rounds', async ({page,baseURL})=>{
+  const cloud = await signIn({page,baseURL});
+  await startBenchSession(page);
   const work = page.locator('.work-sets tbody tr').first();
   await work.locator('.w').fill('40');
   await work.locator('.r').fill('8');

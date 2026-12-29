@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview Schedule and Stats refinements · codex/workout-recap · 5.5.2 build a355554191e7a21c
+
+- Merged Preview main 9dcaeeb3 into the integration branch. Keep the notification worker import and target module alongside the offline recap modules. This branch requires no additional backend changes.
+- Weekly Schedule and the Calendar workout picker reuse the personalized workout cover. Planned and saved exercises use setup artwork. Calendar opens on the current month. Tap a month heading to jump back through workouts, bypass days and diary history. The Meals key explains the calendar dots.
+- Saved days group adjacent identical completed sets for display. Keep warm-ups, left and right sides, changes of setup, notes and unfinished sets distinct. Recap opens directly. Edit and Delete live in each session’s three-dot menu, with confirmation and Undo for deletion. The meal list uses diary icons, portions and per-meal totals.
+- Analytics keeps exercise history behind Search and shows up to five recent exercises on opening. Body weight compares the selected point with the earliest recorded weight in its preceding 30-day window and names that date. Progress keeps the privacy note visible and separates loading errors from an empty feed. The Stats figures, saved logs and ranking rules are unchanged.
+- Reviewed 320, 390 and 430 CSS px in Gray, White and Lime. Passed 19 distinct focused Chrome checks across the UI work, including same-day edit, delete and undo and cross-year weight comparisons. After merging main, lint, worker verification, 222 unit tests, 10 focused Chrome checks and all three targeted worker tests passed. The closed-app push simulation timed out once before passing alone and with the offline install and recap export tests.
+
 ## Preview Today and share card refinements · codex/workout-recap · 5.5.2 build da59cb95a9aa39e0
 
 - The saved workout uses the same unfilled three-dot control as the planned workout. For a single log it offers View workout and Edit workout. For several it opens the day with per-session controls. Recap remains a direct action.
@@ -14,6 +22,13 @@
 - Summary and Performance export 1080 × 1920 PNGs locally. Use the existing Ouroboros still and regular Gym Tracker text. One featured record and up to three muscle groups fit the cards. The recap shows the full lists. The platform share sheet is optional and user-initiated. Stars, Glass, custom colors and reduced motion follow appearance settings.
 - Integration touches the finish path in session.js, Today and Calendar entry points, the shared figure export, saved-panel rules in app.css and the shell lists in index.html and sw.js. Preserve parallel notification and bug-fix work when merging. Regenerate sw.js and Version together after integration.
 - Passed lint, worker verification, 217 unit tests, 15 targeted Chrome UI checks and three offline/update checks. Checked Gray, White and Lime at 320, 390 and 430 CSS px, actual PNG downloads, WebKit rendering and switching styles. Native file sharing was tested with a mock. No main or Pages release from this branch.
+
+## Preview background notifications · 5.5.2 build 868757a70ae603e3
+
+- On the signed-in primary phone, Settings → Privacy & notifications offers separate switches for Friend requests, Friends’ gym dates and App updates. New installations require explicit opt-in. The browser permission for reminders alone does not subscribe a device. Demo accounts and phone B keep in-app alerts. On iOS, launch the Home Screen web app before enabling notifications. Meal and workout reminders still run only while open.
+- The existing offline worker imports `firebase-messaging-sw.js` at startup. Preview uses standard Web Push with its own application server key. A tap opens the relevant pending request or gym date after sign-in. Account changes, a stale link or an open sheet cannot accept an invite or discard an unfinished set. The notification uses a plain name and, when publicly visible, a short-lived signed photo. A private profile uses the app icon.
+- Deployed migration `20261229090000_friend_request_push` and the `preview-push` Edge Function to the separate Gym Tracker Preview database. Keep the VAPID private key and webhook key in Edge secrets. Only the public key belongs in the client. The function verifies the Vault webhook header itself. Redeploy it only to Preview with `supabase functions deploy preview-push --no-verify-jwt --use-api --project-ref okllgncansrwqabmxhlc`. Pages publication alone does not update the backend. The `gym-preview-push-retry` cron job invokes `private.maintain_chat_push()` once per minute for retries and cleanup. Production and native delivery were left alone.
+- Verified the live path with disposable private test accounts and a real Chrome push subscription. Closed all app tabs before triggering a friend request and an invite-only gym date. Both arrived with the expected name and recipient on the first attempt. Removed the test accounts and verified cleanup. Also passed the database access audit, SQL integration fixtures, 210 unit tests, 33 Chrome social and preferences checks, lint, schema and worker verification. Physical iOS and Android devices were not tested.
 
 ## Preview workout setup, rank details and social alerts · 5.5.2 build 4e15c63c133c76b7
 
