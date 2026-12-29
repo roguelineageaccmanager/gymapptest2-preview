@@ -67,6 +67,8 @@ describe('score publishing', () => {
     vi.stubGlobal('window',new EventTarget());
     vi.stubGlobal('document',new EventTarget());
     const user = {id:'test-id'};
+    const reads = vi.fn();
+    const profile = vi.fn(async () => ({data:{share_scores:share}}));
     const upload = vi.fn(async () => ({}));
     const save = vi.fn(async () => ({}));
     const remove = vi.fn(async () => ({}));
@@ -75,9 +77,9 @@ describe('score publishing', () => {
       from(table) {
         if (table === 'leaderboard_stats') return {upsert:upload,delete:()=>({eq:remove})};
         return {
-          select(){return this;}, eq(){return this;}, order(){return this;},
-          single:async()=>({data:{share_scores:share}}),
-          maybeSingle:async()=>({data:null}), range:async()=>({data:[]}),
+          select(cols){reads(table,cols);return this;}, eq(){return this;}, order(){return this;},
+          single:profile,
+          maybeSingle:async()=>({data:null}), limit:async()=>({data:[]}),
           insert:table === 'workout_data' ? save : async()=>({}),
         };
       },
@@ -86,14 +88,70 @@ describe('score publishing', () => {
       supabase, isMissingSchema:()=>false, errorText:error=>error.message, requestAccountPreferences:async()=>({}),
     }));
     vi.doMock('../../js/cloud/food-diary.js',()=>({syncFoodDiary:async()=>true}));
-    const {account,initAccount,syncAll,stopSyncs} = await import('../../js/cloud/sync.js');
+    const {account,initAccount,syncAll,stopSyncs,refreshCalendarData} = await import('../../js/cloud/sync.js');
     const {state,saveLogs} = await import('../../js/state.js');
-    initAccount();
+    initAccount({calendarVisible:()=>true});
     Object.assign(account,{user,ready:true});
     state.settings.shareScores = share;
     state.logs = {[day]:[session('initial',[plank])]};
-    return {account,save,upload,remove,syncAll,stopSyncs,state,saveLogs};
+    return {account,save,upload,remove,syncAll,stopSyncs,state,saveLogs,reads,profile,refreshCalendarData};
   }
+
+  it('shares a full resume sync with Today and avoids redundant probes and pending saves', async () => {
+    const {reads,syncAll,refreshCalendarData,upload} = await phone();
+    vi.stubGlobal('navigator',{onLine:true});
+    window.dispatchEvent(new CustomEvent('gym:plan-changed'));
+    document.dispatchEvent(new Event('visibilitychange'));
+    const full = syncAll();
+    const calendar = refreshCalendarData();
+    await Promise.all([full,calendar]);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(reads.mock.calls.filter(([table])=>table==='workout_plans')).toHaveLength(1);
+    expect(reads.mock.calls.filter(([table])=>table==='workout_data')).toHaveLength(1);
+    expect(upload).toHaveBeenCalledTimes(1);
+  });
+
+  it('resumes with a calendar read after a short absence, without syncing offline or re-reading recent results', async () => {
+    const {reads,syncAll} = await phone();
+    await syncAll();
+    reads.mockClear();
+    const resume = async () => {
+      document.dispatchEvent(new Event('visibilitychange'));
+      await vi.advanceTimersByTimeAsync(0);
+    };
+    vi.stubGlobal('navigator',{onLine:true});
+    await resume();
+    expect(reads).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(6000);
+    vi.stubGlobal('navigator',{onLine:false});
+    await resume();
+    expect(reads).not.toHaveBeenCalled();
+    vi.stubGlobal('navigator',{onLine:true});
+    await resume();
+    expect(reads.mock.calls.map(([table])=>table)).toEqual(['workout_plans','workout_data']);
+  });
+
+  it('never retries a persistently rejected sharing write on a timer', async () => {
+    const {profile,upload,syncAll,account} = await phone();
+    upload.mockResolvedValue({error:{code:'23514',message:'Score sharing is disabled in Settings.'}});
+    const synced = await syncAll();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(upload).toHaveBeenCalledTimes(1);
+    expect(profile).toHaveBeenCalledTimes(2);
+    expect(synced).toBe(false);
+    expect(account.statusArea).toBe('scores');
+  });
+
+  it('checks a concurrent opt-out once and removes the old published score', async () => {
+    const {profile,upload,syncAll,remove} = await phone();
+    upload.mockImplementationOnce(async()=>{
+      profile.mockResolvedValue({data:{share_scores:false}});
+      return {error:{code:'23514',message:'Score sharing is disabled in Settings.'}};
+    });
+    expect(await syncAll()).toBe(true);
+    expect(remove).toHaveBeenCalledWith('user_id','test-id');
+    expect(upload).toHaveBeenCalledTimes(1);
+  });
 
   it('uploads the aggregate inside rank_details only, with one publication after a manual sync', async () => {
     const {syncAll,account,upload} = await phone();
@@ -119,6 +177,28 @@ describe('score publishing', () => {
     expect(upload).toHaveBeenCalledTimes(1);
     expect(upload.mock.calls[0][0].rank_details.sets_count).toBe(2);
     expect(upload.mock.invocationCallOrder[0]).toBeGreaterThan(save.mock.invocationCallOrder[1]);
+  });
+
+  it.each([true,false])('keeps a queued workout after a slow failed save, second save succeeds=%s', async succeeds => {
+    const {save,state,saveLogs,upload,syncAll,account} = await phone();
+    const first = Promise.withResolvers();
+    save.mockReturnValueOnce(first.promise);
+    const syncing = syncAll();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(save).toHaveBeenCalledTimes(1);
+    state.logs[day].push(session('second',[plank],15));
+    saveLogs();
+    // The edit's debounce expires while the first upload is still pending.
+    await vi.advanceTimersByTimeAsync(1200);
+    expect(save).toHaveBeenCalledTimes(1);
+    const offline = {error:{message:'Offline'}};
+    if (!succeeds) save.mockResolvedValue(offline);
+    first.resolve(offline);
+    expect(await syncing).toBe(succeeds);
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(save).toHaveBeenCalledTimes(2);
+    expect(upload.mock.calls.map(([row])=>row.rank_details.sets_count)).toEqual(succeeds ? [2] : []);
+    if (!succeeds) expect(account.statusArea).toBe('data');
   });
 
   it('honors disabled sharing and never sends scores', async () => {

@@ -10,8 +10,8 @@ import { renderPlan, initPlan, onPlanUpdated, leavePlan, onPlanShown } from './u
 import { initRotation } from './ui/rotation.js';
 import { initWeekPlan } from './ui/week-plan.js';
 import { initCalendar } from './ui/calendar.js';
-import { renderDiet, initDiet } from './ui/diet.js';
-import { renderStats, initStats, onStatsShown } from './ui/stats.js';
+import { renderDiet, initDiet, syncEveningReminder } from './ui/diet.js';
+import { renderStats, initStats, onStatsShown, isStatsCalendar } from './ui/stats.js';
 import { renderCrew, initCrew, onCrewShown, onCrewHidden } from './ui/crew.js';
 import { renderSettings, initSettings, openSettings, onSettingsShown, renderAccountGate } from './ui/settings.js';
 import { retireChat } from './chat-retirement.js';
@@ -74,10 +74,19 @@ function checkLocalDay() {
   const day = ymd();
   if (day === localDay) return;
   localDay = day;
-  if (currentPage() === 'plan') onPlanUpdated(); else refresh();
+  const page = currentPage();
+  if (page === 'plan') onPlanUpdated(); else refresh();
+  // Today and Meals already sync their reminder when rendered.
+  if (page !== 'today' && page !== 'diet') syncEveningReminder();
   emit('gym:day-changed');
 }
-setInterval(checkLocalDay, 60000);
+// Align the existing minute check to the clock so it also catches midnight.
+// Recompute the delay after sleep or a clock adjustment.
+function watchLocalDay() {
+  setTimeout(watchLocalDay, (60 - new Date().getSeconds()) * 1000);
+  checkLocalDay();
+}
+watchLocalDay();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkLocalDay(); });
 window.addEventListener('focus', checkLocalDay);
 
@@ -105,17 +114,35 @@ function paintActive() {
   }
   activeBar.hidden = !show;
   document.body.classList.toggle('has-active', show);
-  clearInterval(activeTimer);
-  if (!show) return;
-  // render() patches in place, so only the clock text changes each second.
-  const tick = () => {
-    // The running state expires after 12 hours; stop showing it then.
-    if (!getActive()) { paintActive(); return; }
-    render(activeBar, html`<button type="button" class="active-btn" aria-label="Open the running workout, ${a.day}"><span><small>Workout running</small><b>${a.day}</b></span><b class="clock" aria-hidden="true">${fmtClock((Date.now() - a.startedAt) / 1000)}</b></button>`);
-  };
-  tick();
-  activeTimer = setInterval(tick, 1000);
+  if (show) render(activeBar, html`<button type="button" class="active-btn" aria-label="Open the running workout, ${a.day}"><span><small>Workout running</small><b>${a.day}</b></span><b class="clock" aria-hidden="true"></b></button>`);
+  watchActiveClock();
 }
+
+function watchActiveClock() {
+  clearInterval(activeTimer);
+  if (activeBar.hidden || document.hidden) return;
+  const clock = activeBar.querySelector('.clock');
+  const tick = () => {
+    const active = getActive();
+    if (!active) {
+      // Expiration removes both the bar and Today's Resume button.
+      refresh('today');
+      paintActive();
+      return;
+    }
+    const elapsed = (Date.now() - active.startedAt) / 1000;
+    const time = fmtClock(elapsed);
+    if (clock.textContent !== time) clock.textContent = time;
+    const minutes = currentPage() === 'today' && $('activeMinutes');
+    if (minutes) {
+      const value = String(Math.floor(elapsed / 60));
+      if (minutes.textContent !== value) minutes.textContent = value;
+    }
+  };
+  activeTimer = setInterval(tick, 1000);
+  tick(); // Resume from the saved start time even after a suspended tab wakes.
+}
+document.addEventListener('visibilitychange', watchActiveClock);
 activeBar.addEventListener('click', () => { const a = getActive(); if (a) openSession(a.day, a.date, a.key ? { key: a.key } : {}); });
 listen('gym:active-changed', () => { paintActive(); if (currentPage() === 'today') refresh('today'); });
 paintActive();
@@ -220,6 +247,17 @@ if (receivesNotifications) {
   if (window.parent !== window) listen('gym:notification-click', event => receiveNotification(notificationTarget(event.detail)));
 }
 
+let welcomeOwner = null;
+// Give the first sync a chance to restore an existing setup or workout
+// before offering questions on a second device.
+listen('gym:synced', () => {
+  const id = welcomeOwner;
+  welcomeOwner = null;
+  if (id && account.ready && account.user?.id === id && !state.settings.setupStep &&
+      !state.settings.quickSetupDone && !Object.keys(state.workouts).length && !Object.keys(state.logs).length) {
+    void welcomeNewAccount(id);
+  }
+});
 function updateAccountGate() {
   const id = account.ready ? account.user?.id : null;
   const previous = activeAccount;
@@ -231,6 +269,7 @@ function updateAccountGate() {
     pendingOpen = null;
     waitForDialog.disconnect();
   }
+  if (id !== previous) welcomeOwner = null;
   const needsAccount = !id && !previewDemoProfile;
   if (root.hasAttribute('data-account-required') !== needsAccount) {
     root.toggleAttribute('data-account-required', needsAccount);
@@ -250,7 +289,7 @@ function updateAccountGate() {
   // also be signing in on a device previously used by a different account.
   const confirmed = Date.parse(account.user.email_confirmed_at || account.user.created_at);
   const age = Date.now() - confirmed;
-  const newAccount = !previewDemoProfile && !isOpen() && !state.settings.setupStep
+  const newAccount = !previewDemoProfile && !isOpen() && !state.settings.setupStep && !state.settings.quickSetupDone
     && age >= -60000 && age < 86400000
     && !Object.keys(state.workouts).length && !Object.keys(state.logs).length;
   if (firstLoginHere) go('today');
@@ -258,7 +297,7 @@ function updateAccountGate() {
   if (pendingOpen) {
     void openPendingNotification();
   } else if (newAccount) {
-    void welcomeNewAccount(id);
+    welcomeOwner = id;
   } else if (opened || hadAccountOnThisDevice) {
     maybeShowTutorial();
   }
@@ -272,7 +311,7 @@ listen('gym:account', () => {
   else emit('gym:startup-checking', account.status);
 });
 emit('gym:startup-checking');
-initAccount();
+initAccount({calendarVisible: () => currentPage() === 'today' || isStatsCalendar()});
 initNative();
 retireChat();
 initUpdatePush();

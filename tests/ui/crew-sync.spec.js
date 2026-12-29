@@ -24,7 +24,7 @@ async function signIn({page, baseURL}, overrides = {}, start = '/') {
     friends:[friend(robin,'robin'),friend(sam,'sam')],
     summaries:[summary(uid,'fixture',3),summary(robin,'robin',6),summary(sam,'sam',null),summary(stranger,'stranger',8)],
     activity:[], sets:17, projections:[], friendReads:0, progressReads:[], progress:[], split:[],
-    presenceWrites:[],shared:[],
+    presenceWrites:[],shared:[],summaryRequests:[],
     ...overrides,
   };
   await page.context().routeWebSocket(/.*/,socket=>socket.close());
@@ -48,7 +48,14 @@ async function signIn({page, baseURL}, overrides = {}, start = '/') {
       if (cloud.delayFriends) await cloud.delayFriends.promise;
       return send(cloud.friends);
     }
-    if (path.endsWith('/rpc/friend_summaries')) return send(cloud.summaries);
+    if (path.endsWith('/rpc/friend_summaries')) {
+      const ids = request.postDataJSON()?.member_ids;
+      const filter = url.searchParams.get('user_id');
+      cloud.summaryRequests.push({ids,filter});
+      if (cloud.legacy && ids) return route.fulfill({status:404,json:{code:'PGRST202',message:'Missing overload'}});
+      const requested = ids || filter?.replace(/^(in\.\(|eq\.)|\)$/g,'').split(',');
+      return send(cloud.summaries.filter(row=>!requested || requested.includes(row.user_id)).slice(0,1000));
+    }
     if (path.endsWith('/gym_dates')) return send(cloud.dates || []);
     if (path.endsWith('/profile_pictures')) {
       const requested = url.searchParams.get('user_id') || '';
@@ -191,6 +198,28 @@ test('social alerts show permitted sender pictures and names without handles', a
   await expect(page.locator('.gd-host')).toContainText('Robin Lee invited you');
   await expect(page.locator('.gd-host img')).toHaveAttribute('src',picture);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+for (const legacy of [false,true]) test('summary reads select only requested members before the row cap, legacy=' + legacy, async ({page,baseURL}) => {
+  // Signing in publishes scores and may refresh an open board. Finish that
+  // separate action before measuring the requests caused by opening a profile.
+  await page.addInitScript(() => {
+    window.firstSync = new Promise(resolve => window.addEventListener('gym:synced', () => resolve(true), {once:true}));
+  });
+  const unrelated = Array.from({length:1001},(_,i)=>summary('other-'+i,'other',5));
+  const cloud = await signIn({page,baseURL},{legacy,summaries:[...unrelated,summary(robin,'robin',6),summary(uid,'fixture',3)]});
+  await page.evaluate(() => window.firstSync);
+  await openCrew(page);
+  await expect(friendRow(page)).toBeVisible();
+  expect(cloud.summaryRequests[0].ids.sort()).toEqual([uid,robin,sam].sort());
+  if (legacy) expect(cloud.summaryRequests[1].filter).toContain(robin);
+  cloud.summaryRequests.length = 0;
+  const name = await page.evaluate(async id=>{
+    const {loadMemberProfile} = await import('/js/cloud/profile-banners.js');
+    return (await loadMemberProfile(id))?.username;
+  },robin);
+  expect(name).toBe('robin');
+  expect(cloud.summaryRequests).toEqual([legacy ? {filter:'eq.'+robin} : {ids:[robin],filter:null}]);
 });
 
 test('last seen updates next to the handle and clears for online or missing activity', async ({page,baseURL}) => {

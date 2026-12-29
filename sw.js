@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = 'ef8d473d7b11d716';
-const SHELL_HASH = '6ee776b95e309c59ca59f0b4dfa38e11ba234024a40d4e85f19054ff2e556d11';
+const BUILD = '3ecc9e2366af32ea';
+const SHELL_HASH = '7a114deb7b5237e0a9cf5493339af81a62e55feefdacf2eb11111d7d434c0746';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -120,6 +120,7 @@ const FILES = [
   'js/domain/locations.js',
   'js/domain/reminders.js',
   'js/ui/preferences.js',
+  'js/ui/quick-setup.js',
   'js/domain/settings.js',
   'js/domain/rotation.js',
   'js/domain/week-plan.js',
@@ -356,15 +357,23 @@ self.addEventListener('message', event => {
   })());
 });
 
+// A failed cache read is a miss while serving requests. Keep installation
+// verification strict, and never retry a failed network fetch here.
+async function readCache(name, request, options) {
+  try {
+    const cache = await caches.open(name);
+    return { cache, hit: await cache.match(request, options) };
+  } catch { return {}; }
+}
+
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   // Only pinned exercise images enter this bounded, optional media cache.
   if (event.request.method === 'GET' && url.href.startsWith('https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/') && url.pathname.endsWith('.jpg')) {
-    event.respondWith(caches.open('preview-exercise-media-v1' + CACHE_SCOPE).then(async cache => {
-      const hit = await cache.match(event.request);
+    event.respondWith(readCache('preview-exercise-media-v1' + CACHE_SCOPE, event.request).then(async ({ cache, hit }) => {
       if (hit) return hit;
       const response = await fetch(event.request);
-      if (response.ok) {
+      if (cache && response.ok) {
         // Media quota errors must never prevent display or break the shell cache.
         try {
           await cache.put(event.request, response.clone());
@@ -381,13 +390,12 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname === SCOPE.pathname + 'Version' || url.pathname === VERIFIED_SHELL.pathname ||
       url.pathname === SCOPE.pathname + 'refresh-preview.html') return;
   if (url.href.startsWith(new URL('assets/guide/', self.registration.scope).href) && url.pathname.endsWith('.webp')) {
-    event.respondWith(caches.open(CACHE).then(async cache => {
-      const match = await cache.match(event.request);
-      if (match) return match;
+    event.respondWith(readCache(CACHE, event.request).then(async ({ cache, hit }) => {
+      if (hit) return hit;
       // Revalidate the unchanged position URL once on a new Preview build.
       const position = url.pathname.startsWith(SCOPE.pathname + 'assets/guide/positions/');
       const response = await fetch(event.request, position ? { cache: 'no-cache' } : undefined);
-      if (response.ok) {
+      if (cache && response.ok) {
         try { await cache.put(event.request, response.clone()); } catch { /* Optional illustration cache. */ }
       }
       return response;
@@ -398,6 +406,6 @@ self.addEventListener('fetch', (event) => {
   const cacheKey = event.request.mode === 'navigate' && (url.pathname === SCOPE.pathname || phoneApp)
     ? new URL('index.html', SCOPE) : event.request;
   event.respondWith(
-    caches.open(CACHE).then(cache => cache.match(cacheKey, { ignoreSearch: true })).then(hit => hit || fetch(phoneApp ? cacheKey : event.request)),
+    readCache(CACHE, cacheKey, { ignoreSearch: true }).then(({ hit }) => hit || fetch(phoneApp ? cacheKey : event.request)),
   );
 });

@@ -1,35 +1,95 @@
-/* First sign-in. Use the same surfaces, switches and ink as Training. */
-.welcome-setup .sheet-head h2 {
-  display:flex;
-  align-items:center;
-  gap:10px;
+/* First sign-in. Keep the existing visual viewport bounds, safe insets,
+   wallpaper and stars. Only the controls are capped on wide screens. */
+#sheetRoot:has(> .sheet-fullscreen)::before {
+  background:var(--page-bg,var(--bg));
+  transition:none;
 }
-.welcome-setup :is(h2,.toggle) .icon {
+/* Keyboard focus uses the resized bounds in the same frame. Even the
+   short reduced-motion transition would give it the previous height. */
+#sheetRoot > .sheet-fullscreen {
+  transition:none;
+  padding:0;
+  background:var(--page-bg,var(--bg));
+}
+#sheetRoot .sheet-fullscreen > .sheet {
+  --setup-gutter: max(clamp(16px,5.4vw,28px),calc(var(--ios-side-inset,0px) + 10px));
+  --setup-top: max(12px,calc(var(--safe-t) + 6px - var(--view-top,0px)));
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  padding:var(--setup-top) var(--setup-gutter) max(20px,calc(var(--safe-b) + 8px));
+  background:var(--page-bg,var(--bg));
+  border:0;
+  border-radius:0;
+  outline:0;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  transform:none;
+  transition:none;
+  opacity:1;
+}
+#sheetRoot .sheet-fullscreen .sheet > :is(.sheet-head,.sheet-actions,.sheet-body) {
+  width:100%;
+  max-width:528px;
+  padding-inline:4px;
+  transition:none;
+  min-height:0;
+  margin-inline:0;
+  align-self:center;
+}
+.sheet-fullscreen .gym-picker-sheet .gym-results { flex:1; min-height:0; height:auto; }
+.keyboard-open #sheetRoot .sheet-fullscreen > .sheet {
+  --setup-top:max(6px,calc(var(--safe-t) + 4px - var(--view-top,0px)));
+  padding-block-end:6px;
+}
+.welcome-setup .sheet-head { padding-block:0; }
+.welcome-setup .sheet-head > div { flex:1; }
+.welcome-setup .welcome-progress { display:flex; align-items:center; gap:5px; }
+.welcome-progress .icon {
   flex:none;
-  color:var(--accent);
-}
-.welcome-setup .welcome-progress {
-  display:flex;
-  gap:5px;
-  margin:2px 0 22px;
+  width:24px;
+  height:24px;
+  margin-inline-end:8px;
+  color:var(--accent-text);
 }
 .welcome-progress span {
   flex:1;
-  height:3px;
+  height:4px;
   border-radius:4px;
-  background:color-mix(in srgb,var(--accent) 15%,transparent);
+  background:color-mix(in srgb,var(--accent) 18%,transparent);
 }
 .welcome-progress .on { background:var(--accent); }
-.welcome-setup [data-address] { margin:-5px 0 0; }
-.welcome-setup [data-address]:empty { display:none; }
+.welcome-progress small { margin-inline-start:8px; color:var(--muted); font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
+.welcome-setup .sheet-body { display:flex; flex-direction:column; }
+.welcome-setup .sheet-body::before,
+.welcome-setup .sheet-body::after { content:""; flex:1 0 16px; }
+.welcome-setup .sheet-body::before { flex-grow:.58; }
+.welcome-content { flex:none; }
+.welcome-content h2 {
+  margin:0 0 clamp(22px,4vh,40px);
+  font-size:clamp(28px,8vw,38px);
+  line-height:1.09;
+  letter-spacing:-.035em;
+  font-weight:800;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.welcome-picture-step h2 { text-align:center; }
+.welcome-setup .sheet-actions button { min-height:54px; padding-inline:8px; font-size:16px; }
+.welcome-setup .toggle .icon { flex:none; color:var(--accent-text); }
+@media (prefers-reduced-motion:no-preference) {
+  .sheet-fullscreen.open .welcome-content { animation:welcome-arrive .2s var(--ease); }
+  @keyframes welcome-arrive { from { opacity:0; transform:translateY(8px); } }
+}
 .welcome-choice {
   min-width:0;
   padding:0;
   margin:0 0 10px;
   border:0;
 }
-.welcome-choice + .welcome-choice,
-.welcome-setup [data-address] + .welcome-choice { margin-top:20px; }
+.welcome-choice + .welcome-choice { margin-top:20px; }
 .welcome-choice legend, .welcome-setup .field > span {
   padding:0;
   color:var(--muted);
@@ -58,7 +118,7 @@
 .welcome-choice span {
   display:grid;
   place-items:center;
-  min-height:46px;
+  min-height:52px;
   height:100%;
   padding:6px 3px;
   border-radius:13px;
@@ -82,11 +142,116 @@
 .welcome-setup .toggle span { flex:1; }
 .welcome-setup .sheet-actions:has(.btn-ghost) {
   display:grid;
-  grid-template-columns:1fr 2fr;
-}
-@media (max-width:350px) {
-  .welcome-setup .sheet-head h2 { gap:7px; font-size:17px; }
+  grid-template-columns:minmax(76px,1fr) minmax(0,2fr);
 }
 @media (prefers-reduced-motion: reduce) {
   .welcome-choice span { transition:none; }
+}
+.welcome-setup .form-status:empty { margin:0; min-height:0; }
+.welcome-setup .form-status:not(:empty) { margin-top:10px; }
+.welcome-places { display:grid; gap:12px; margin-bottom:30px; }
+.welcome-places button {
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr) 18px;
+  align-items:center;
+  gap:10px;
+  min-height:64px;
+  padding:16px;
+  border:0;
+  border-radius:var(--r-md);
+  text-align:start;
+  font:inherit;
+  font-size:15px;
+  color:var(--control-ink,var(--text));
+  background:var(--control-bg,var(--surface-2));
+  cursor:pointer;
+}
+.welcome-places button[aria-pressed=true] {
+  background:var(--selected-bg,var(--accent));
+  color:var(--selected-ink,var(--accent-ink));
+}
+.welcome-places b { overflow-wrap:anywhere; }
+.welcome-places button .icon:last-child { width:17px; }
+.welcome-places button[aria-pressed=false] .icon:last-child { visibility:hidden; }
+.welcome-setup .welcome-places [data-address] { display:block; font-size:12px; margin-top:4px; line-height:1.4; }
+.welcome-site { display:flex; align-items:center; justify-content:flex-start; gap:6px; color:var(--muted); margin:0 0 14px; font-size:14px; font-weight:620; }
+.welcome-site .icon { width:16px; height:16px; flex:none; }
+.welcome-plates-step .welcome-choice { position:relative; margin-bottom:12px; }
+.welcome-plates-step .welcome-choice legend {
+  position:absolute;
+  inset-inline-start:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:calc(100% - 126px);
+  margin:0;
+}
+.welcome-plates-step .welcome-choice > div { width:120px; margin-inline-start:auto; }
+.welcome-plates-step .plate-options { gap:7px; margin:0 0 12px; }
+.welcome-plates-step .plate-option {
+  grid-template-columns:auto auto;
+  place-content:center;
+  align-items:center;
+  gap:6px;
+  min-height:clamp(52px,7.8vh,76px);
+  font-size:16px;
+  font-variant-numeric:tabular-nums;
+  background:var(--control-bg,var(--surface-2));
+  color:var(--control-ink,var(--text));
+  border:0;
+}
+.welcome-plates-step .plate-option input { width:100%; height:100%; margin:0; }
+.welcome-plates-step .plate-option .icon { width:18px; height:18px; }
+.welcome-plates-step .plate-option:has(input:checked) { background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink)); }
+.welcome-plates-step .plate-option input:checked + .icon { stroke:var(--selected-ink,var(--accent-ink)); }
+.welcome-plates-step .plate-option:not(:has(:focus-visible)) { outline:0; }
+.welcome-custom { padding-bottom:4px; display:flex; align-items:center; gap:10px; color:var(--muted); font-size:13px; font-weight:650; }
+.welcome-custom input { min-width:0; flex:1; text-align:center; }
+.welcome-setup .welcome-custom .input:focus-visible { outline:2px solid var(--accent-text); outline-offset:-2px; }
+.welcome-picture { display:grid; justify-items:center; text-align:center; gap:8px; }
+.welcome-picture [data-choose-picture] { display:grid; justify-items:center; gap:14px; padding:6px 12px; background:none; border:0; border-radius:var(--r-md); color:var(--accent-text); font-size:16px; font-weight:680; cursor:pointer; }
+.welcome-avatar { position:relative; display:grid; }
+.welcome-avatar [data-preview] { display:grid; }
+.welcome-avatar .avatar { width:clamp(132px,40vw,184px); height:auto; aspect-ratio:1; font-size:56px; }
+:root .welcome-picture .welcome-avatar .avatar:not(:has(img)) {
+  background:color-mix(in srgb,var(--accent) 18%,var(--surface));
+  border:0;
+  color:var(--text);
+  box-shadow:none;
+  text-shadow:none;
+}
+.welcome-camera {
+  position:absolute;
+  right:0;
+  bottom:0;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--selected-bg,var(--accent));
+  color:var(--selected-ink,var(--accent-ink));
+}
+.welcome-camera .icon { width:19px; height:19px; }
+.welcome-picture .muted { max-width:32ch; margin:0; line-height:1.45; }
+@media (max-height:660px) {
+  .welcome-content h2 { font-size:26px; margin-bottom:18px; }
+  .welcome-choice span, .welcome-setup .sheet-actions button { min-height:46px; }
+  .welcome-places { gap:8px; margin-bottom:18px; }
+  .welcome-places button { min-height:52px; padding:12px; }
+  .welcome-site { margin-bottom:8px; }
+  .welcome-plates-step .plate-option { min-height:44px; }
+  .welcome-plates-step .plate-options { gap:5px; }
+  .welcome-avatar .avatar { width:114px; }
+}
+
+.keyboard-open .welcome-setup .sheet-actions { padding-top:6px; }
+.keyboard-open .welcome-setup .sheet-actions button { min-height:44px; }
+@media (orientation:landscape) and (max-height:500px) {
+  /* Keep Back in the same centered column as the search box. */
+  html[data-ios-web] .keyboard-open #sheetRoot .sheet-fullscreen .gym-picker-sheet .sheet-head {
+    top:calc(var(--setup-top) + 2px);
+    inset-inline:var(--setup-gutter);
+    width:auto;
+    margin-inline:auto;
+  }
 }

@@ -1,6 +1,6 @@
 // Friends, shared routines and the leaderboard. Functions return { data, error }
 // where error is a readable message.
-import { supabase, errorText, isMissingSchema, requestRoutineSharing } from './client.js';
+import { supabase, errorText, isMissingSchema, requestRoutineSharing, requestProfileSummary } from './client.js';
 import { account } from './sync.js';
 import { sanitizeWorkout, plain, deepPlain } from '../domain/plan.js';
 import { cut } from '../core/text.js';
@@ -83,29 +83,47 @@ export async function removeFriendship(id) {
 const memberBatch = 40;
 const accountChanged = () => fail(new Error('The account changed.'));
 
+// An older server may only support the no-argument RPC. Filter its response
+// before PostgREST applies the row limit. Probe for the overload once per launch.
+let legacySummaries = false;
+export async function memberSummaries(ids, session = null) {
+  const owner = account.user?.id;
+  if (!legacySummaries) {
+    const result = session ? await requestProfileSummary(session,ids[0],true)
+      : await supabase.rpc('friend_summaries', {member_ids:ids});
+    if (result.error?.code !== 'PGRST202' || account.user?.id !== owner) return result;
+    legacySummaries = true;
+  }
+  return session ? requestProfileSummary(session,ids[0],false)
+    : supabase.rpc('friend_summaries').in('user_id',ids);
+}
+
 /** Friends' published summaries plus your own row, for the leaderboard. */
 export async function loadLeaderboard(friends) {
   const owner = account.user?.id;
   if (!owner) return fail(new Error('Sign in to see the leaderboard.'));
   const members = new Set([owner, ...friends.map(friend => friend.userId)]);
-  const r = await supabase.rpc('friend_summaries');
-  if (account.user?.id !== owner) return accountChanged();
-  let summaries = r.data || [];
-  if (r.error) {
-    if (!isMissingSchema(r.error)) return fail(r.error);
-    const names = new Map([[owner, account.profile?.username || 'you'], ...friends.map(friend => [friend.userId, friend.username])]);
-    const ids = [...members];
-    summaries = [];
-    for (let i = 0; i < ids.length; i += memberBatch) {
-      const stats = await supabase.from('leaderboard_stats').select('user_id,workouts_count,volume_kg_reps')
-        .in('user_id', ids.slice(i, i + memberBatch));
+  const requested = [...members], summaries = new Map();
+  let names;
+  for (let i = 0; i < requested.length; i += memberBatch) {
+    const batch = requested.slice(i, i + memberBatch);
+    let response = await memberSummaries(batch);
+    if (account.user?.id !== owner) return accountChanged();
+    const fallback = !!response.error;
+    if (fallback) {
+      if (!isMissingSchema(response.error)) return fail(response.error);
+      names ??= new Map([[owner, account.profile?.username || 'you'], ...friends.map(friend => [friend.userId, friend.username])]);
+      response = await supabase.from('leaderboard_stats').select('user_id,workouts_count,volume_kg_reps').in('user_id',batch);
       if (account.user?.id !== owner) return accountChanged();
-      if (stats.error) return fail(stats.error);
-      for (const row of stats.data || []) summaries.push({...row, username:names.get(row.user_id)});
+      if (response.error) return fail(response.error);
+    }
+    for (const row of response.data || []) {
+      if (batch.includes(row.user_id) && row.workouts_count != null) {
+        summaries.set(row.user_id, fallback ? {...row,username:names.get(row.user_id)} : row);
+      }
     }
   }
-  const rows = summaries.filter(row => members.has(row.user_id) && row.workouts_count != null);
-  const ids = [...new Set(rows.map(row => row.user_id))];
+  const rows = [...summaries.values()], ids = [...summaries.keys()];
   const counts = new Map();
   // Only request the aggregate for people already on this board. Table RLS
   // checks sharing again. Old snapshots and unavailable counts stay unranked.

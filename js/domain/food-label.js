@@ -3,6 +3,37 @@ const patterns = {
   fat:/^\s*(?:total\s+)?(?:fett|fat|grassi|grasas)(?=[/\s\d])/i,
 };
 
+// Require a specific label before a value. In particular, "of which sugars"
+// is total sugar, and "unsaturated fat" is not a saturated fat measurement.
+const qualityPatterns = {
+  fiber:/^(?:(?:dietary\s+)?fib(?:er|re)|ballaststoffe?)\b/i,
+  saturatedFat:/^(?:(?:of\s+which\s+)?(?:saturates|saturated\s+fat(?:ty\s+acids|s)?)|(?:davon\s+)?(?:ges(?:ä|ae)ttigte|ges\.)\s+(?:fetts(?:ä|ae)uren|fette))\b/i,
+  saltGrams:/^(?:salt|(?:koch)?salz)\b/i,
+  sodiumGrams:/^(?:sodium|natrium)\b/i,
+  addedSugar:/^(?:(?:of\s+which\s+)?added\s+sugars?|(?:davon\s+)?zugesetzte[rn]?\s+zucker)\b/i,
+};
+
+function qualityValues(line, column, count, result) {
+  // US labels put the quantity first in "Includes 5g Added Sugars".
+  const text=line.replace(/^[-–•]\s*/, '')
+    .replace(/^includes\s+([\d.,]+\s*m?g)\s+added\s+sugars?\b/i,'Added sugars $1');
+  for (const [field,pattern] of Object.entries(qualityPatterns)) {
+    const name=text.match(pattern);
+    if (!name) continue;
+    const cells=text.slice(name[0].length);
+    const values=[...cells.matchAll(/(\d+(?:[.,]\d+)?|[.,]\d+)\s*(mg|g)\b/gi)];
+    const value=values[column];
+    // Avoid shifting sparse columns, and never turn a limit or a claim into an exact value.
+    if (!value || values.length!==count || !/^[\s:=._|…]*[<>≤≥]?\s*$/.test(cells.slice(0,values[0].index)) ||
+        /[<>≤≥+–−-]\s*$/.test(cells.slice(0,value.index))) continue;
+    const mg=value[2].toLowerCase()==='mg';
+    // A separator in "1,200 mg" may be a decimal or a thousands separator.
+    if (mg && /^[1-9]\d*[.,]\d{3}$/.test(value[1])) continue;
+    const grams=Number(value[1].replace(',','.'))/(mg?1000:1);
+    if (Number.isFinite(grams)) result[field]=grams;
+  }
+}
+
 export function labelColumns(text) {
   const header = text.replace(/(per|pro|je)\s+100\s+m[iI]\b/g,'$1 100 ml');
   if (/\bper\s+1\s+(?:cup|container|piece|package)\b/i.test(header) && !/\b(?:per|pro|je)\s+100\s*(?:g|ml)\b/i.test(header))return ['portion'];
@@ -31,14 +62,16 @@ function columnText(blocks,column){
     }).map(w=>w.text).join(' ')).join('\n');
   }
 }
-export function parseLabel(text, column, blocks) {
-  const perHundredGrams=labelColumns(text)[column]==='100g';
+export function parseLabel(text, column=0, blocks) {
+  const bases=labelColumns(text);
+  const perHundredGrams=bases[column]==='100g';
   const positioned=columnText(blocks,column);
   if(positioned){text=positioned;column=0;}
-  const multiple=!positioned && labelColumns(text).length>1;
+  const count=positioned ? 1 : Math.max(1,bases.length);
   const result = {};
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.replace(/^[\s|¦]+/, '').replace(/^(\s*(?:fat|fett|protein|eiweiß|carbohydrate|kohlenhydrate))\s*([OlI])\s*(mg|g)\b/i,(_,name,letter,unit)=>name+' '+(letter.toUpperCase()==='O'?'0':'1')+' '+unit);
+    qualityValues(line,column,count,result);
     for (const [field,pattern] of Object.entries(patterns)) {
       if (!pattern.test(line)) continue;
       if(field==='kcal' && (/reference intake|daily diet|referenzmenge|8400\s*kj.*2[ ,.\s]?000\s*kcal/i.test(line)
@@ -46,7 +79,7 @@ export function parseLabel(text, column, blocks) {
       const caloriesHeading=field==='kcal' && /^\s*calories\s+\d/i.test(line) && !/kcal/i.test(line);
       const regex = caloriesHeading ? /calories\s+(\d+(?:[.,]\d+)?)/gi : field==='kcal' ? /(\d+(?:[.,]\d+)?)\s*kcal/gi : /(\d+(?:[.,]\d+)?)\s*(mg|g)\b/gi;
       const matches=[...line.matchAll(regex)];
-      if(multiple && matches.length<labelColumns(text).length)continue;
+      if(matches.length<count)continue;
       const match = matches[column];
       if(match && /[<>]\s*$/.test(line.slice(0,match.index)))continue;
       if (field==='kcal' && match) {
@@ -57,6 +90,15 @@ export function parseLabel(text, column, blocks) {
       if (match) result[field]=Number(match[1].replace(',','.'))/(match[2]?.toLowerCase()==='mg'?1000:1);
     }
   }
-  if(perHundredGrams)for(const key of ['fat','protein','carbs'])if(result[key]>100)delete result[key];
+  if(perHundredGrams)for(const key of ['fat','protein','carbs',...Object.keys(qualityPatterns)])if(result[key]>100)delete result[key];
   return result;
+}
+
+// Optional nutrients should neither replace a missing macro nor force another OCR pass.
+export function labelCompleteness({text,blocks}) {
+  const count=Math.max(1,labelColumns(text).length);
+  return Math.min(...Array.from({length:count},(_,i)=>{
+    const values=parseLabel(text,i,blocks);
+    return ['kcal','protein','carbs','fat'].filter(key=>Number.isFinite(values[key])).length;
+  }));
 }

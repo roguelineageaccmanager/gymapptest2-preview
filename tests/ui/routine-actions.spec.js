@@ -218,6 +218,33 @@ test('Rename, duplicate and delete keep the right workout and require explicit d
   await expect(page.locator('[data-routine]')).toHaveCount(7);
 });
 
+test('closing an exercise restores its own routine position with browser and on-screen Back', async ({page}) => {
+  await demo(page,320);
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await menu(page,'Bodyweight').click();
+  await action(page,'edit').click();
+  await expect(title(page)).toHaveText('Bodyweight');
+  const exercise = page.locator('[data-open-exercise]').last();
+  for (const browserBack of [true,false]) {
+    // Capture the offset at the actual click, after the entry animation and
+    // browser's automatic scrolling of the target have settled.
+    await exercise.evaluate(el => {
+      el.scrollIntoView({block:'center'});
+      el.addEventListener('click', () => { window.routineOffset = scrollY; }, {once:true, capture:true});
+    });
+    await exercise.click();
+    const offset = await page.evaluate(() => window.routineOffset);
+    expect(offset).toBeGreaterThan(0);
+    const back = page.locator('[data-close-exercise]');
+    await expect(back).toBeVisible();
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    if (browserBack) await page.goBack();
+    else await back.click();
+    await expect(exercise).toBeFocused();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(offset);
+  }
+});
+
 test('Edit plan from a running workout above another exercise restores the correct header and timer', async ({page}) => {
   await demo(page, 320);
   const name = 'Logging sampler';

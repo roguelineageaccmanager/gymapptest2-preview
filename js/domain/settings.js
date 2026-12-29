@@ -11,7 +11,7 @@ import { cleanWeekPlan } from './week-plan.js';
 
 const COLORS = ['wallpaperMiddle', 'wallpaperEnd', 'updateColor', 'backgroundColor', 'surfaceColor', 'textColor', 'borderColor', 'buttonTextColor', 'buttonColor', 'selectedColor', 'selectedTextColor', 'inputColor', 'badgeColor', 'streakColor', 'navColor', 'navTextColor', 'bodyColor'];
 export const SETTING_KEYS = [
-  'language', 'locationId', 'plateInventories', 'weightUnit', 'loadEquipment', 'passLocations', 'setupStep', 'experience', 'dietExperience',
+  'language', 'locationId', 'plateInventories', 'weightUnit', 'loadEquipment', 'passLocations', 'setupStep', 'quickSetupDone', 'experience', 'dietExperience',
   'splitStatus', 'ageGroup', 'quietStart', 'quietEnd', 'trainingReminder', 'dateAlerts', 'updateAlerts',
   'gymPlates', 'machineLoads', 'autoWarmup', 'warmupEveryLift', 'progressSuggestions', 'progressIncreaseKg', 'weightPicker', 'suggestNextWeight', 'weighInReminder', 'mealReminders', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, ...APPEARANCE_OPTIONS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
 export const PROGRESSION_INCREMENTS = [0, 1, 1.25, 2.5, 5];
@@ -39,7 +39,7 @@ export function cleanSettings(input) {
   };
   for (const [key, values] of Object.entries(choices)) if (values.includes(input[key])) out[key] = input[key];
   if (Number.isInteger(input.setupStep) && input.setupStep >= 0 && input.setupStep <= 9) out.setupStep = input.setupStep;
-  for (const key of ['dateAlerts','updateAlerts']) if (typeof input[key] === 'boolean') out[key] = input[key];
+  for (const key of ['quickSetupDone','dateAlerts','updateAlerts']) if (typeof input[key] === 'boolean') out[key] = input[key];
   for (const key of ['quietStart','quietEnd','trainingReminder']) if (input[key] === '' || validTime(input[key])) out[key] = input[key];
   if (input.locationId === '' || locationById(input.locationId)) out.locationId = input.locationId;
   if (Array.isArray(input.passLocations)) out.passLocations = [...new Set(input.passLocations.filter(locationById))];

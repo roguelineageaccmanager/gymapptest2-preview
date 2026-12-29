@@ -82,16 +82,21 @@ function analyticsPanel() {
 }
 
 
-function statsPanel(tab) {
+function statsPanel(tab, expandedRanks) {
   if (tab === 'progress') return progressPanel();
   if (tab === 'calendar') return calendarPanel();
   if (tab === 'analytics') return analyticsPanel();
   const stats = statsData();
-  return yourRankPanel(stats, { workouts: totals(state.logs, '').workouts, allRankUps: showAllRankUps });
+  return yourRankPanel(stats, { workouts: totals(state.logs, '').workouts, allRankUps: showAllRankUps, expandedRanks });
 }
 
 export function renderStats() {
   clearTimeout(searchTimer);
+  // Match open cards by identity before patching. Restoring them afterwards
+  // would briefly hide the focused lift on every background sync.
+  const expandedRanks = statsTab === 'rank' && statsOwner === account.user?.id
+    ? new Set([...$('page-stats').querySelectorAll('.muscle-rankings details[open]')].map(card => card.dataset.key))
+    : undefined;
   // An ownership question in another window must not remove a focused field.
   // Reset account-specific views only once that sign-in is confirmed (or on logout).
   if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; findingLift = false; showAllRankUps = false; showEntries = false; }
@@ -99,7 +104,7 @@ export function renderStats() {
   const tabs = [['rank', 'Your rank'], ['calendar', 'Calendar'], ['analytics', 'Analytics'], ['progress', 'Progress']];
   render($('page-stats'), html`<header class="top"><h1>${navIcons.stats}<span>Stats</span></h1><div class="top-actions">${statsTab === 'analytics' ? html`<button type="button" class="icon-btn" data-find-lift aria-label="${findingLift ? 'Close search' : 'Search logged exercises'}" aria-expanded="${String(findingLift)}">${findingLift ? icons.x : icons.search}</button>` : ''}${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
     <div class="section-tabs app-section-tabs stats-tabs" role="tablist" data-section-tabs="stats" aria-label="Stats sections">${tabs.map(([id, label]) => html`<button type="button" role="tab" data-stats-tab="${id}" id="stats-tab-${id}" aria-controls="stats-panel" aria-selected="${statsTab === id ? 'true' : 'false'}" tabindex="${statsTab === id ? '0' : '-1'}">${tabIcons[id]}<span>${label}</span></button>`)}</div>
-    <div id="stats-panel" data-key="stats-${statsTab}" data-stats-panel="${statsTab}" role="tabpanel" aria-labelledby="stats-tab-${statsTab}">${statsPanel(statsTab)}</div>`);
+    <div id="stats-panel" data-key="stats-${statsTab}" data-stats-panel="${statsTab}" role="tabpanel" aria-labelledby="stats-tab-${statsTab}">${statsPanel(statsTab, expandedRanks)}</div>`);
   if (statsTab === 'calendar') paintCalendar($('page-stats'));
   else if (statsTab === 'rank' || statsTab === 'analytics') paintStrength($('stats-panel'));
 }
@@ -130,7 +135,11 @@ export function initStats() {
   }, { passive: true });
   initProgress(page);
   on(page, 'click', '[data-open-calculator]', openRankCalculator);
-  on(page, 'click', '[data-rank-info]', () => showRankInfo(statsData().overall));
+  // Safari doesn't focus tapped buttons. Give the sheet the right Back target.
+  on(page, 'click', '[data-rank-info]', (event, button) => {
+    button.focus({preventScroll:true});
+    showRankInfo(statsData().overall);
+  });
   on(page, 'click', '[data-muscle]', (event, button) => revealMuscleCard(page, button.dataset.muscle));
   on(page, 'keydown', '[data-muscle]', (event, button) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); button.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
   on(page,'click','[data-hidden-stats]',showHiddenStatsExercises);
@@ -139,6 +148,7 @@ export function initStats() {
     const lift = statsData().exercises.find(entry => rankSetupKey(entry) === button.dataset.strengthKey);
     if (!lift) return;
     const owner=account.user?.id, top=window.scrollY;
+    button.focus({preventScroll:true});
     const date=await openStrengthLift(lift);
     if (!date || owner!==account.user?.id || currentPage()!=='stats') return;
     await openDay(date);
@@ -166,9 +176,6 @@ export function initStats() {
   });
   on(page, 'click', '[data-stats-tab]', (event, button) => {
     if (switchSectionTab(button, () => { statsTab = button.dataset.statsTab; findingLift = false; liftQuery = ''; renderStats(); })) onStatsShown();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && isStatsCalendar()) refreshCalendarData();
   });
   listen('gym:account', () => { if (currentPage() === 'stats') renderStats(); });
   const selectPoint = (point) => {

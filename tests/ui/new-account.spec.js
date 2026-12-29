@@ -1,25 +1,44 @@
-import { test, expect } from '@playwright/test';
+import { devices, test, expect } from '@playwright/test';
+import { mockWebKitPresence } from './mock-presence.js';
 
 // Exercise the real confirmation and sign-in views with a loopback-only SDK.
-async function enter(page, baseURL, signup = true) {
+async function enter(page, baseURL, signup = true, options = {}) {
   const origin = new URL(baseURL).origin;
   expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
   const old = new Date(Date.now() - 3 * 86400000).toISOString();
   const user = {id:'00000000-0000-4000-8000-000000000033',email:'fixture@example.invalid',
     user_metadata:{username:'fixture'},app_metadata:{},created_at:old,
     email_confirmed_at:signup ? new Date().toISOString() : old};
+  const photos = [];
+  if (options.preferences) user.user_metadata.tracker_preferences = {values:options.preferences};
   await page.context().route('**/*',route=>{
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
     if (url.pathname === '/cloud-config.js') return route.fulfill({contentType:'text/javascript',body:'window.GYM_CLOUD_CONFIG={url:location.origin,anonKey:"mock"};'});
+    if (url.pathname === '/auth/v1/user' && route.request().method() === 'PUT') {
+      user.user_metadata.tracker_preferences = route.request().postDataJSON().data.tracker_preferences;
+    }
+    if (url.pathname === '/rest/v1/profile_pictures') {
+      if (route.request().method() === 'GET') return route.fulfill({json:photos.slice(-1)});
+      if (options.failUpload) return route.fulfill({status:503,json:{}});
+      photos.push(route.request().postDataJSON());
+      return route.fulfill({status:204});
+    }
     if (url.pathname.startsWith('/auth/')) return route.fulfill({json:url.pathname.endsWith('/token') ?
       {user,access_token:'synthetic',refresh_token:'synthetic',token_type:'bearer',expires_in:3600} : user});
     if (url.pathname.startsWith('/rest/')) return route.fulfill({json:url.pathname.endsWith('/profiles')?[{id:user.id,username:'fixture',public_profile:true}]:[]});
     return route.continue();
   });
   await page.context().routeWebSocket(/.*/,socket=>socket.close());
+  await mockWebKitPresence(page);
   page.on('pageerror',error=>{throw error;});
   await page.goto('/');
+  if (options.theme) await page.getByRole('button',{name:options.theme,exact:true}).click();
+  if (options.theme) {
+    await page.locator('[data-entry-glass]').setChecked(!!options.glass);
+    const appearance = await page.evaluate(async ()=>(await import('/js/ui/theme.js')).previewEntryPalette().appearance);
+    user.user_metadata.tracker_preferences = {values:{...appearance,...options.preferences}};
+  }
   const form = page.locator('#authForm');
   if (signup) await page.locator('[data-auth-mode=signup]').click();
   await form.locator('[name=email]').fill(user.email);
@@ -35,26 +54,53 @@ async function enter(page, baseURL, signup = true) {
   }
   await password.press('Enter');
   await expect(page.locator('#page-today')).toBeVisible();
+  return {photos,user};
+}
+
+async function expectFullScreen(dialog,{width,height},y=0) {
+  await expect(dialog.locator('.sheet-handle')).toHaveCount(0);
+  await expect(dialog).toHaveCSS('border-radius','0px');
+  expect(await dialog.boundingBox()).toEqual({x:0,y,width,height});
+  const overflow = await dialog.evaluate(el=>[el,el.querySelector('.sheet-body')].map(node=>node.scrollWidth-node.clientWidth));
+  expect(overflow).toEqual([0,0]);
 }
 
 for (const width of [320,390,430]) {
   test('new account quick setup at ' + width,async({page,baseURL},info)=>{
     await page.setViewportSize({width,height:width === 320 ? 568 : 820});
-    await enter(page,baseURL);
+    const {photos,user} = await enter(page,baseURL,true,{theme:width===320 ? 'Purple' : width===430 ? 'White' : null,glass:width===430});
     const dialog = page.locator('.sheet-backdrop.open:not(.closing) .welcome-setup');
     const capture = async step=>{
       await expect(dialog.locator('.welcome-progress .on')).toHaveCount(step);
       await expect(dialog.locator('button[type=submit]')).toBeInViewport();
-      expect(await dialog.evaluate(el=>el.scrollWidth <= el.clientWidth && el.querySelector('.sheet-body').scrollWidth <= el.clientWidth)).toBe(true);
       await page.screenshot({path:info.outputPath('setup-' + step + '.png'),scale:'css',animations:'disabled'});
+      await expectFullScreen(dialog, page.viewportSize());
+      const action = await dialog.locator('button[type=submit]').boundingBox();
+      expect(page.viewportSize().height - action.y - action.height).toBeLessThan(42);
     };
     const next = () => dialog.locator('[type=submit]').click();
-    await dialog.locator('[name=locationId]').selectOption('injoy-nord');
+    await dialog.locator('[data-choose-gym]').click();
+    await page.locator('.gym-picker-sheet input[type=search]').fill('injoy');
+    await expectFullScreen(page.locator('.gym-picker-sheet'), page.viewportSize());
+    await page.locator('[data-gym-id="injoy-nord"]').click();
+    await expect(dialog.locator('[data-choose-gym]')).toBeFocused();
     await expect(dialog.locator('[data-address]')).toHaveText('Wiener Straße 343');
     await dialog.locator('[value=lb]').check();
     await capture(1);
     await next();
-    await expect(dialog.locator('[name=experience]')).toHaveCount(3);
+    await expect(dialog.locator('[name=plateUnit][value=lb]')).toBeChecked();
+    await dialog.locator('[name=plateUnit][value=kg]').check();
+    await dialog.locator('[name=plate][value="20"]').check();
+    await dialog.locator('[name=plate][value="5"]').check();
+    await dialog.locator('[name=custom]').fill('3.75');
+    const legend = await dialog.locator('.welcome-choice legend').boundingBox();
+    const controls = await dialog.locator('.welcome-choice > div').boundingBox();
+    expect(legend.x + legend.width).toBeLessThanOrEqual(controls.x);
+    expect(Math.abs(legend.y + legend.height / 2 - controls.y - controls.height / 2)).toBeLessThan(2);
+    await capture(2);
+    await next();
+    await expect(dialog.locator('[data-choose-picture]')).toBeVisible();
+    await capture(3);
     await dialog.locator('[data-sheet-close]').click();
     await expect(dialog).toHaveCount(0);
     await page.reload();
@@ -62,27 +108,36 @@ for (const width of [320,390,430]) {
     await expect(dialog).toHaveCount(0);
     await page.locator('[data-pref=welcome]').click();
     await dialog.getByRole('button',{name:'Back',exact:true}).click();
+    await expect(dialog.locator('[name=plate][value="20"]')).toBeChecked();
+    await expect(dialog.locator('[name=custom]')).toHaveValue('3.75');
+    await dialog.getByRole('button',{name:'Back',exact:true}).click();
     await expect(dialog.locator('[name=locationId]')).toHaveValue('injoy-nord');
     await expect(dialog.locator('[value=lb]')).toBeChecked();
     await next();
+    await expect(dialog.locator('[name=plateUnit][value=kg]')).toBeChecked();
+    await next();
+    await dialog.getByRole('button',{name:'Skip for now'}).click();
+    expect(photos).toHaveLength(0);
+    await expect(dialog.locator('[name=experience]')).toHaveCount(3);
     await dialog.locator('[value=regular]').check();
     await dialog.locator('[value=existing]').check();
-    await capture(2);
+    await capture(4);
     await next();
     await dialog.locator('[value=scroll]').check();
     const warmup = await page.evaluate(async()=> (await import('/js/state.js')).state.settings.autoWarmup);
     await expect(dialog.locator('[name=autoWarmup]')).toHaveCount(0);
     await dialog.locator('[name=restTimers]').uncheck();
-    await capture(3);
+    await capture(5);
     await next();
     await expect(dialog).toHaveCount(0);
     await expect(page.locator('[data-pref=welcome]')).toHaveCount(0);
     const settings = await page.evaluate(async()=> (await import('/js/state.js')).state.settings);
     expect(settings).toMatchObject({locationId:'injoy-nord',weightUnit:'lb',experience:'regular',splitStatus:'existing',
-      weightPicker:true,restTimers:false});
+      weightPicker:true,restTimers:false,quickSetupDone:true,gymPlates:[3.75,5,20]});
     expect(settings.autoWarmup).toBe(warmup);
     expect(settings.passLocations || []).toEqual([]);
     expect(settings.setupStep || 0).toBe(0);
+    await expect.poll(()=>user.user_metadata.tracker_preferences?.values?.quickSetupDone).toBe(true);
     await page.reload();
     await expect(page.locator('#app')).toBeVisible();
     await expect(dialog).toHaveCount(0);
@@ -95,4 +150,190 @@ test('existing account skips quick setup on a new device',async({page,baseURL})=
   await expect(page.locator('[data-pref=setup]')).toBeVisible();
   await expect(page.locator('[data-pref=welcome]')).toHaveCount(0);
   await expect(page.locator('.welcome-setup')).toHaveCount(0);
+});
+
+// The file is generated in the test browser. No real account or image is used.
+const welcome = page => page.locator('.sheet-backdrop.open:not(.closing) .welcome-setup');
+const advance = page => welcome(page).locator('button[type=submit]').click();
+async function choosePicture(page) {
+  const data = await page.evaluate(()=>{
+    const canvas = document.createElement('canvas');
+    canvas.width = 380;
+    canvas.height = 220;
+    const c = canvas.getContext('2d');
+    c.fillStyle = '#5b58bd';
+    c.fillRect(0,0,380,220);
+    return canvas.toDataURL('image/png').split(',')[1];
+  });
+  const picker = page.waitForEvent('filechooser');
+  await welcome(page).locator('[data-choose-picture]').click();
+  await (await picker).setFiles({name:'portrait.png',mimeType:'image/png',buffer:Buffer.from(data,'base64')});
+  await expect(welcome(page).locator('[data-preview] img')).toBeVisible();
+}
+
+test('home plates use native pounds and a picture is uploaded only after confirmation',async ({page,baseURL})=>{
+  const {photos,user} = await enter(page,baseURL);
+  await welcome(page).locator('[data-other-gym]').click();
+  await advance(page);
+  await welcome(page).locator('[name=plateUnit][value=lb]').check();
+  await welcome(page).locator('[name=plate][value="45"]').check();
+  const custom = welcome(page).locator('[name=custom]');
+  await custom.fill('0');
+  await advance(page);
+  await expect(welcome(page).locator('.form-status')).toContainText('0.1');
+  await custom.fill('12.5');
+  await welcome(page).locator('[name=plateUnit][value=kg]').check();
+  await expect(custom).toHaveValue('');
+  await welcome(page).locator('[name=plateUnit][value=lb]').check();
+  await expect(custom).toHaveValue('12.5');
+  await advance(page);
+  await choosePicture(page);
+  expect(photos).toHaveLength(0);
+  await welcome(page).getByRole('button',{name:'Save photo'}).click();
+  await expect(welcome(page).locator('[name=experience]')).toHaveCount(3);
+  expect(photos).toHaveLength(1);
+  expect(photos[0].user_id).toBe(user.id);
+  expect(photos[0].image_data).toMatch(/^data:image\/jpeg;base64,/);
+  const settings = await page.evaluate(async()=>(await import('/js/state.js')).state.settings);
+  expect(settings).toMatchObject({weightUnit:'kg',locationId:'',loadEquipment:{other:{unit:'lb',plates:[12.5,45]}}});
+  expect(JSON.stringify(settings)).not.toContain('base64');
+  await welcome(page).getByRole('button',{name:'Back',exact:true}).click();
+  await expect(welcome(page).locator('[data-preview] img')).toHaveAttribute('src',photos[0].image_data);
+  await advance(page);
+  await expect(welcome(page).locator('[name=experience]')).toHaveCount(3);
+  expect(photos).toHaveLength(1);
+});
+
+test('plate skip keeps the inventory unset and a failed photo can be discarded',async ({page,baseURL})=>{
+  const {photos} = await enter(page,baseURL,true,{failUpload:true});
+  await advance(page);
+  await welcome(page).getByRole('button',{name:'Skip for now'}).click();
+  await welcome(page).locator('[data-profile-picture-file]').setInputFiles({
+    name:'broken.png',mimeType:'image/png',buffer:Buffer.from('bad file'),
+  });
+  await expect(welcome(page).locator('.form-status')).toContainText('JPEG');
+  await choosePicture(page);
+  await advance(page);
+  await expect(welcome(page).locator('.form-status')).toContainText('Photo not saved');
+  await welcome(page).locator('[data-discard-picture]').click();
+  await welcome(page).getByRole('button',{name:'Skip for now'}).click();
+  await expect(welcome(page).locator('[name=experience]')).toHaveCount(3);
+  expect(photos).toHaveLength(0);
+  const settings = await page.evaluate(async()=>(await import('/js/state.js')).state.settings);
+  expect(settings.gymPlates).toBeUndefined();
+  expect(settings.loadEquipment).toBeUndefined();
+});
+
+test('new device respects an account that already finished before first sync',async ({page,baseURL})=>{
+  await enter(page,baseURL,true,{preferences:{quickSetupDone:true}});
+  await expect.poll(()=>page.evaluate(async()=>(await import('/js/state.js')).state.settings.quickSetupDone)).toBe(true);
+  await page.locator('#page-today [data-open-settings]').click();
+  await expect(page.locator('[data-pref=setup]')).toBeVisible();
+  await expect(page.locator('[data-pref=welcome]')).toHaveCount(0);
+  await expect(welcome(page)).toHaveCount(0);
+});
+
+test('German setup keeps counted plates, equipment and display units separate',async ({page,baseURL})=>{
+  const stock = {unit:'lb',plates:[25,45],counts:{25:2,45:4},bar:45};
+  await page.setViewportSize({width:320,height:568});
+  await enter(page,baseURL,true,{preferences:{language:'de',locationId:'injoy-nord',loadEquipment:{'injoy-nord':stock}}});
+  await expect(welcome(page).locator('h2')).toHaveText('Wo trainierst du?');
+  await advance(page);
+  await expect(welcome(page).locator('.saved-plates')).toContainText('45 lb');
+  await advance(page);
+  await expect(welcome(page).locator('[data-choose-picture]')).toContainText('Foto auswählen');
+  const settings = await page.evaluate(async()=>(await import('/js/state.js')).state.settings);
+  expect(settings.loadEquipment['injoy-nord']).toEqual(stock);
+  expect(settings.weightUnit).toBe('kg');
+});
+
+test('changing a kg plate list leaves the gym’s pound bar and rack alone',async ({page,baseURL})=>{
+  const profile = {unit:'lb',bar:45,dumbbellRack:[15,20]};
+  await enter(page,baseURL,true,{preferences:{weightUnit:'lb',locationId:'injoy-nord',gymPlates:[5,10],loadEquipment:{'injoy-nord':profile}}});
+  await advance(page);
+  await expect(welcome(page).locator('[name=plate][value="5"]')).toBeChecked();
+  await welcome(page).locator('[name=plate][value="20"]').check();
+  await advance(page);
+  await expect(welcome(page).locator('[data-choose-picture]')).toBeVisible();
+  const settings = await page.evaluate(async()=>(await import('/js/state.js')).state.settings);
+  expect(settings.gymPlates).toEqual([5,10,20]);
+  expect(settings.loadEquipment['injoy-nord']).toEqual(profile);
+});
+
+test('older setup checkpoints still resume at training and workout tools',async ({page,baseURL})=>{
+  const {user} = await enter(page,baseURL,false);
+  await page.evaluate(async id=>{
+    const {writeText} = await import('/js/core/store.js');
+    writeText('welcome:' + id,'step-1');
+  },user.id);
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.locator('[data-pref=welcome]').click();
+  await expect(welcome(page).locator('[name=experience]')).toHaveCount(3);
+  await advance(page);
+  await expect(welcome(page).locator('[name=restTimers]')).toBeVisible();
+});
+
+test.describe('full-screen setup with a phone keyboard',()=>{
+  test.use({userAgent:devices['iPhone 13'].userAgent,reducedMotion:'reduce'});
+  for (const [width,height,top,bottom,side,visible] of [[390,844,47,34,0,340],[844,390,0,21,47,185]]) {
+    test('search and plate entry stay above the keyboard at '+width,async ({page,baseURL},info)=>{
+      await page.setViewportSize({width,height});
+      await enter(page,baseURL);
+      const dialog = welcome(page);
+      await expect(dialog).toBeVisible();
+      await page.evaluate(({top,bottom,side})=>{
+        const style = document.documentElement.style;
+        style.setProperty('--safe-t',top+'px');
+        style.setProperty('--safe-b',bottom+'px');
+        style.setProperty('--ios-side-inset',side+'px');
+      },{top,bottom,side});
+      const keyboard = async (open)=>{
+        const h = open ? visible : height;
+        await page.evaluate(({h,offset})=>{
+          const viewport = window.visualViewport;
+          Object.defineProperty(viewport,'height',{configurable:true,value:h});
+          Object.defineProperty(viewport,'offsetTop',{configurable:true,value:offset});
+          viewport.dispatchEvent(new Event('resize'));
+        },{h,offset:open ? 12 : 0});
+        await expect(page.locator('html')).toHaveCSS('--view-height',h+'px');
+      };
+      const header = await dialog.locator('.sheet-head').boundingBox();
+      const footer = await dialog.locator('.sheet-actions').boundingBox();
+      expect(header.y).toBeGreaterThanOrEqual(top);
+      expect(footer.y + footer.height).toBeLessThanOrEqual(height-bottom);
+      await dialog.locator('[data-choose-gym]').tap();
+      const search = page.locator('.gym-picker-sheet');
+      const field = search.locator('[type=search]');
+      await field.fill('injoy');
+      await keyboard(true);
+      await expectFullScreen(search,{width,height:visible},12);
+      const back = await search.locator('[data-sheet-close]').boundingBox();
+      const input = await field.boundingBox();
+      const result = search.locator('[data-gym-id]').first();
+      const first = await result.boundingBox();
+      await page.screenshot({path:info.outputPath('search.png'),scale:'css'});
+      expect(back.x).toBeGreaterThanOrEqual(side);
+      expect(back.y).toBeGreaterThanOrEqual(top);
+      expect(back.x + back.width <= input.x || back.y + back.height <= input.y).toBe(true);
+      expect(first.y + first.height).toBeLessThanOrEqual(visible+12);
+      await result.tap();
+      await keyboard(false);
+      await expect(dialog.locator('[data-choose-gym]')).toBeFocused();
+      await advance(page);
+      const custom = dialog.locator('[name=custom]');
+      await custom.fill('3.75');
+      await keyboard(true);
+      await expectFullScreen(dialog,{width,height:visible},12);
+      await expect(custom).toBeInViewport({ratio:1});
+      const size = await custom.boundingBox();
+      const submit = await dialog.locator('button[type=submit]').boundingBox();
+      await page.screenshot({path:info.outputPath('custom.png'),scale:'css'});
+      expect(size.y).toBeGreaterThanOrEqual(top);
+      expect(size.y + size.height).toBeLessThanOrEqual(submit.y);
+      expect(submit.y + submit.height).toBeLessThanOrEqual(visible+12);
+      await keyboard(false);
+      await advance(page);
+      await expect(dialog.locator('[data-choose-picture]')).toBeVisible();
+    });
+  }
 });

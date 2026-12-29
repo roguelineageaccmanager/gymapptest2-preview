@@ -29,7 +29,7 @@ test('only asks for aggregates for opted-in members, preserves real zeros and ma
   supabase.rpc.mockResolvedValue({data:[summary('me',0),summary('a'),summary('opted-out',null),summary('public')]});
   read.mockResolvedValue({data:[count('public',999),count('a',12),count('me',0)]});
   const result = await loadLeaderboard([friend('a'),friend('opted-out'),friend('removed')]);
-  expect(supabase.rpc).toHaveBeenCalledWith('friend_summaries');
+  expect(supabase.rpc).toHaveBeenCalledWith('friend_summaries',{member_ids:['me','a','opted-out','removed']});
   expect(read.mock.calls).toEqual([['leaderboard_stats',aggregate,'user_id',['me','a']]]);
   expect(result).toEqual({error:'',data:[{...summary('me',0),sets_count:0},{...summary('a'),sets_count:12}]});
 });
@@ -62,7 +62,7 @@ test('old schema and transient failures preserve the other leaderboard metrics',
 });
 
 test('legacy summaries still require a published row', async () => {
-  supabase.rpc.mockResolvedValue({error:{code:'PGRST202'}});
+  supabase.rpc.mockResolvedValue({error:{code:'42703'}});
   read.mockResolvedValueOnce({data:[summary('a'),summary('stranger')]})
     .mockResolvedValueOnce({data:[count('a',15)]});
   const board = await loadLeaderboard([friend('a'),friend('b')]);
@@ -80,6 +80,8 @@ test('a large list reads bounded batches and matches each count to its member', 
     data:batch.map(id => count(id,Number(id))).reverse(),
   }));
   const result = await loadLeaderboard(ids.map(friend));
+  expect(supabase.rpc.mock.calls.map(([,args]) => args.member_ids.length)).toEqual([40,40,16]);
+  expect(supabase.rpc.mock.calls.flatMap(([,args]) => args.member_ids)).toEqual(['me',...ids]);
   expect(read.mock.calls.map(call => call[3].length)).toEqual([40,40,15]);
   expect(result.data.map(row => row.sets_count)).toEqual(ids.map(Number));
 });
@@ -100,4 +102,20 @@ test('a switched account discards results and prevents follow-up queries', async
   });
   expect(await loadLeaderboard(ids.map(friend))).toMatchObject({data:null,error:'The account changed.'});
   expect(read).toHaveBeenCalledTimes(1);
+});
+
+test('if both summary functions are missing, the table fallback stays scoped to the board', async () => {
+  const missing = {error:{code:'PGRST202'}};
+  const legacyRead = vi.fn().mockResolvedValue(missing);
+  supabase.rpc.mockResolvedValueOnce(missing).mockReturnValueOnce({in:legacyRead});
+  read.mockResolvedValueOnce({data:[summary('a'),summary('stranger')]})
+    .mockResolvedValueOnce({data:[count('a',12)]});
+  const board = await loadLeaderboard([friend('a')]);
+  expect(supabase.rpc.mock.calls).toEqual([
+    ['friend_summaries',{member_ids:['me','a']}],
+    ['friend_summaries'],
+  ]);
+  expect(legacyRead).toHaveBeenCalledWith('user_id',['me','a']);
+  expect(read.mock.calls[0][3]).toEqual(['me','a']);
+  expect(board.data).toEqual([{...summary('a'),username:'friend-a',sets_count:12}]);
 });

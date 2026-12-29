@@ -95,3 +95,43 @@ test('iOS landscape leaves a full gym result and separate Back target above the 
   await visualViewportSize(page, 390);
   await expect(page.locator('[data-choose-gym]')).toContainText(/INJOY/i);
 });
+
+async function bottomGap(page) {
+  return page.locator('#bottomNav').evaluate(nav =>
+    Math.round(document.documentElement.clientHeight - nav.getBoundingClientRect().bottom));
+}
+
+for (const source of ['visualViewport','innerHeight']) {
+  test('iOS first paint settles a stale '+source+' without tapping a tab', async ({page}) => {
+    await page.addInitScript(source => {
+      if (!new URL(location.href).searchParams.has('demo-account')) return;
+      const object = source === 'innerHeight' ? window : window.visualViewport;
+      const property = source === 'innerHeight' ? 'innerHeight' : 'height';
+      const original = Object.getOwnPropertyDescriptor(object,property);
+      Object.defineProperty(object,property,{configurable:true, get:() => document.documentElement.clientHeight - 108});
+      // Safari can settle its launch size silently after the first frame.
+      window.addEventListener('gym:startup-ready', () => requestAnimationFrame(() => {
+        if (original) Object.defineProperty(object,property,original);
+        else delete object[property];
+      }),{once:true});
+    },source);
+    await openDemo(page,390,844,47,34,0);
+    await expect.poll(() => bottomGap(page)).toBe(48);
+    const first = await page.locator('#bottomNav').boundingBox();
+    await page.locator('.nav-btn[data-page=plan]').tap();
+    await expect(page.locator('#page-plan')).toBeVisible();
+    await expect.poll(() => page.locator('#bottomNav').boundingBox()).toEqual(first);
+  });
+}
+
+test('iOS navigation respects persistent browser chrome, page pan and restored pages', async ({page}) => {
+  await openDemo(page,390,844,47,34,0);
+  await visualViewportSize(page,738,10);
+  await expect.poll(() => bottomGap(page)).toBe(110);
+  await page.evaluate(() => {
+    Object.defineProperty(visualViewport,'height',{configurable:true,value:844});
+    Object.defineProperty(visualViewport,'offsetTop',{configurable:true,value:0});
+    window.dispatchEvent(new Event('pageshow'));
+  });
+  await expect.poll(() => bottomGap(page)).toBe(48);
+});

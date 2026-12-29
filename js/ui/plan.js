@@ -1014,10 +1014,13 @@ function closeEditor() {
 
 function openExerciseEditor(name) {
   if (exerciseEditor || !list()?.some(item => item.name === name)) return;
-  exerciseEditor = { name, index: list().findIndex(item => item.name === name), routine: editing, owner: account.user?.id, scroll: window.scrollY,
+  // Save the offset for this routine only. History must not replay it over
+  // a different routine opened from the running workout.
+  const scroll = window.scrollY;
+  window.scrollTo(0, 0);
+  exerciseEditor = { name, index: list().findIndex(item => item.name === name), routine: editing, owner: account.user?.id, scroll,
     closeLayer: pushLayer(() => closeExerciseEditor({fromBack:true})) };
   renderPlan();
-  window.scrollTo(0, 0);
   const page = $('page-plan');
   page.querySelector('h1')?.focus({preventScroll:true});
   animateViewArrival(page);
@@ -1030,7 +1033,9 @@ async function closeExerciseEditor({fromBack = false, restore = true} = {}) {
     document.activeElement.blur();
   }
   exerciseEditor = null;
-  if (!fromBack) await editor.closeLayer();
+  // Native Back restores its history position after dispatching popstate.
+  if (fromBack) await new Promise(resolve => requestAnimationFrame(resolve));
+  else await editor.closeLayer();
   if (!restore || exerciseEditor || editor.routine !== editing || editor.owner !== account.user?.id || !$('page-plan').classList.contains('active')) return;
   renderPlan();
   window.scrollTo(0, editor.scroll);

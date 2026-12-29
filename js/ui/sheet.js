@@ -50,19 +50,20 @@ export function discardAccountSheets() {
  * - onMount(sheet, close): wire up custom controls
  * - dismissible: false for a question that must be answered (no close button;
  *   Escape, the backdrop, dragging and Back do not close it)
+ * - fullScreen: cover the viewport without a drag handle or swipe dismissal
  * - navigation: use a consistent 'back' or 'close' button across a multi-step flow
  * - settleHistory: wait for native Back scroll restoration before returning a
  *   picker result that changes layout; ordinary save/auth results stay immediate
  */
-export function openSheet({ title, subtitle = '', body = '', actions = [], onMount, className = '', dismissible = true, settleHistory = false, navigation = 'auto' }) {
+export function openSheet({ title, subtitle = '', body = '', actions = [], onMount, className = '', dismissible = true, settleHistory = false, fullScreen = false, navigation = 'auto' }) {
   return new Promise((resolve) => {
     const id = 'sheet-title-' + ++counter;
     const root = document.getElementById('sheetRoot');
     const backdrop = document.createElement('div');
-    backdrop.className = 'sheet-backdrop';
+    backdrop.className = fullScreen ? 'sheet-backdrop sheet-fullscreen' : 'sheet-backdrop';
     replaceContent(backdrop, html`
       <form class="sheet ${className}" role="${dismissible ? 'dialog' : 'alertdialog'}" aria-modal="true" aria-labelledby="${id}" tabindex="-1" novalidate>
-        <div class="sheet-handle" aria-hidden="true"></div>
+        ${fullScreen ? '' : html`<div class="sheet-handle" aria-hidden="true"></div>`}
         <header class="sheet-head">
           ${dismissible && navigation === 'back' ? html`<button type="button" class="icon-btn sheet-close" data-sheet-close aria-label="Back">${icons.back}</button>` : ''}
           <div>
@@ -114,7 +115,7 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
         if (waitForHistory) await historyClosed;
         backdrop.remove();
         if (!root.querySelector('.sheet-backdrop')) document.documentElement.classList.remove('sheet-open');
-      }, reducedMotion() ? 0 : 140);
+      }, fullScreen || reducedMotion() ? 0 : 140);
       const above = open[at];
       if (above) {
         // A sheet above this one is still open: it keeps the page inert and
@@ -161,7 +162,7 @@ export function openSheet({ title, subtitle = '', body = '', actions = [], onMou
       if (!a || sheet.dataset.busy) return;
       if (a.onClick) a.onClick(finish, sheet, sheet.querySelector(`[data-sheet-action="${i}"]`)); else finish(a.value);
     });
-    if (dismissible) enableDragToClose(sheet, () => { if (closable()) finish(null); });
+    if (dismissible && !fullScreen) enableDragToClose(sheet, () => { if (closable()) finish(null); });
     onMount?.(sheet, finish);
     if (done) return;
     const nav = sheet.querySelector('[data-sheet-close]');

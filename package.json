@@ -18,6 +18,7 @@
     "sw-hash": "node tools/sw-hash.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "@eslint/js": "^10.0.1",
     "@firebase/app": "0.16.4",
     "@firebase/messaging": "0.13.3",
