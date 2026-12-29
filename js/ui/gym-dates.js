@@ -16,6 +16,7 @@ import { demoDates, demoViewer } from '../cloud/demo-social.js';
 import { DURATIONS, phase, canCheckIn, startOf, endOf, quickStartTime, validateDraft, groupDates, unanswered } from '../domain/gym-dates.js';
 import { openSheet, confirmDialog } from './sheet.js';
 import { profileAvatar, senderName, senderAvatar } from './profile-banner.js';
+import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { icons } from './icons.js';
 
 let data = null, error = '', loading = null, owner = null, friendsOf = () => [], missing = false;
@@ -253,6 +254,7 @@ async function openDateSheet(quick, inviteId = '') {
 }
 
 function notifyDate(date,user) {
+  void loadProfilePictures([date.host_id]);
   const host = hostName(date), when = startOf(date), day = relativeDay(when);
   const isCurrent = () => user === me() && account.ready && data &&
     unanswered(data.dates,data.rsvps,user).some(other=>other.id===date.id);

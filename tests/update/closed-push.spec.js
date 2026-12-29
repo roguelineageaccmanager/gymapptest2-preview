@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { build, server, workerReady } from './fixture.js';
 
-test('closed Preview receives social alerts, replaces retries and clears on logout', async ({ context, page }) => {
+// Exercise replacement and independent delivery in fresh browser contexts.
+for (const retry of [false, true]) test(retry
+  ? 'closed Preview replaces a retried request and clears on logout'
+  : 'closed Preview receives both kinds of social alert and clears on logout', async ({ context, page }) => {
   const site = await server(build('closed-push'));
   try {
     await context.grantPermissions(['notifications'], { origin: site.origin });
@@ -31,12 +34,14 @@ test('closed Preview receives social alerts, replaces retries and clears on logo
     await send(request);
     await expect.poll(read).toEqual([{ title: 'Sam', tag: 'gym-preview-requests-' + requestId, icon: site.url + 'icon-192.png',
       data: { target: 'requests', requestId, recipientId } }]);
-    await send({ ...request, title: 'Sam Lee' });
-    // CDP returns after enqueueing. Wait until Chrome has replaced the first
-    // notification before delivering a separate event through the simulator.
-    await expect.poll(async () => (await read()).map(n => n.title)).toEqual(['Sam Lee']);
-    await send({ target: 'dates', dateId, title: 'Taylor', body: 'Invited you to the gym' });
-    await expect.poll(async () => (await read()).map(n => n.title).sort()).toEqual(['Sam Lee', 'Taylor']);
+    if (retry) {
+      await send({ ...request, title: 'Sam Lee' });
+      await expect.poll(async () => (await read()).map(n => n.title)).toEqual(['Sam Lee']);
+    } else {
+      await send({ target: 'dates', dateId, title: 'Taylor', body: 'Invited you to the gym' });
+      await expect.poll(async () => (await read()).map(n => n.title).sort()).toEqual(['Sam', 'Taylor']);
+      expect((await read()).find(n => n.title === 'Taylor').data).toEqual({ target:'dates', dateId, recipientId });
+    }
     expect(context.pages()).toHaveLength(1);
     const primary = await context.newPage();
     await primary.goto(site.url);

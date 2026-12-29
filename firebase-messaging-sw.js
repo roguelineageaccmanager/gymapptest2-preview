@@ -5,6 +5,28 @@
   const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
   const fields = new Map([['dates', 'dateId'], ['requests', 'requestId'], ['updates', 'announcementId']]);
   const prefix = 'gym-preview-';
+  const sender = 'https://okllgncansrwqabmxhlc.supabase.co/functions/v1/preview-push';
+
+  async function notificationIcon(push) {
+    if (typeof push.icon === 'string' && push.icon.startsWith(sender + '?avatar=')) return push.icon;
+    if (push.target !== 'dates' || !push.friendPhoto) return fallback;
+    try {
+      const subscription = await self.registration.pushManager.getSubscription();
+      if (!subscription) return fallback;
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(new URL(subscription.endpoint).href));
+      const phone = btoa(String.fromCharCode(...new Uint8Array(digest)));
+      // Private grants stay out of URLs, notification metadata and the app cache.
+      const response = await fetch(sender + '?friend-photo=1', {
+        method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error',
+        body: JSON.stringify({ ...push.friendPhoto, phone, recipient: push.recipientId, date: push.dateId }),
+        signal: AbortSignal.timeout(4500),
+      });
+      if (!response.ok) return fallback;
+      const image = await response.text();
+      if (image.length <= 100000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(image)) return image;
+    } catch { /* A missing picture must never suppress the invitation. */ }
+    return fallback;
+  }
 
   function primary(client) {
     const url = new URL(client.url);
@@ -17,13 +39,11 @@
     try { push = event.data?.json(); } catch { return; }
     const field = fields.get(push?.target);
     if (!field || !uuid.test(push[field]) || !uuid.test(push.recipientId)) return;
-    const icon = typeof push.icon === 'string' && push.icon.startsWith('https://okllgncansrwqabmxhlc.supabase.co/functions/v1/preview-push?avatar=')
-      ? push.icon : fallback;
     const tag = prefix + push.target + '-' + push[field];
     const data = { target: push.target, [field]: push[field], recipientId: push.recipientId };
-    event.waitUntil(self.registration.showNotification(String(push.title || 'Gym Tracker').slice(0, 80), {
+    event.waitUntil(notificationIcon(push).then(icon => self.registration.showNotification(String(push.title || 'Gym Tracker').slice(0, 80), {
       body: String(push.body || '').slice(0, 200), icon, tag, data, renotify: false,
-    }));
+    })));
   });
 
   async function openTarget(data) {

@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Preview private friend pictures · 5.5.2 build e49b92380a8d5807
+
+- Gym date notifications can show a private host’s picture to accepted friends. The encrypted push carries a 15-minute photo grant bound to the invitation, owner, installation and browser subscription. Only the worker redeems it by POST. The existing public avatar route stays public-profile-only. Missing, expired or inaccessible pictures fall back to the app icon. A pending request does not confer access.
+- Deployed `20261229093000_preview_friend_photo` and the updated `preview-push` function to Preview. The service-only photo lookup checks active device consent, both directions of friendship and blocking, date validity and invite membership at fetch time. In-app gym notices refresh the host through the signed-in picture cache.
+- Tested the migration in a rollback transaction for pending, accepted in either direction, removed, blocked, wrong device, wrong date and opted-out cases. The database access audit passed. Worker tests cover photo delivery, fallback, notification replacement, taps and sign-out.
+
 ## Preview background notifications · 5.5.2 build 868757a70ae603e3
 
 - On the signed-in primary phone, Settings → Privacy & notifications offers separate switches for Friend requests, Friends’ gym dates and App updates. New installations require explicit opt-in. The browser permission for reminders alone does not subscribe a device. Demo accounts and phone B keep in-app alerts. On iOS, launch the Home Screen web app before enabling notifications. Meal and workout reminders still run only while open.

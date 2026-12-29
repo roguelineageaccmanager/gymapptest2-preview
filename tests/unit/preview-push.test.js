@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { friendPhotoGrant, readFriendPhoto } from '../../supabase/functions/preview-push/friend-photo.mjs';
+import { avatarIdentity, avatarLink } from '../../supabase/functions/chat-push/avatar.mjs';
 import { deliver, payloadFor, subscriptionFor } from '../../supabase/functions/preview-push/delivery.mjs';
 
 const id = 'a30161cf-2302-409f-958c-4a1ac22d8017';
@@ -13,6 +15,29 @@ const device = { recipient_id: owner, token: token(endpoint), preview: true };
 const request = { request_id: id, username: '@robin', display_name: '@Robin Lee' };
 
 describe('Preview web push sender', () => {
+  it('only lets the receiving phone resolve its signed private gym photo and rechecks access', async () => {
+    const secret = 'fixture'.repeat(8), now = Date.now();
+    const sender = crypto.randomUUID(), installation = crypto.randomUUID();
+    const job = { date_id: id, sender_id: sender, public_profile: false };
+    const phone = Buffer.from(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint))).toString('base64');
+    const grant = await friendPhotoGrant(job, { ...device, id: installation }, endpoint, secret, now);
+    const image = 'data:image/jpeg;base64,/9j/2Q==';
+    const db = vi.fn().mockResolvedValueOnce(image).mockResolvedValue(null);
+    const input = { ...grant, recipient: owner, date: id, phone };
+    expect(await readFriendPhoto(input, secret, db, now)).toBe(image);
+    expect(db).toHaveBeenCalledWith('rpc/preview_friend_push_photo','POST',{ sender, recipient: owner, gym_date: id, installation });
+    expect(await readFriendPhoto(input, secret, db, now)).toBeNull();
+    for (const change of [{recipient:id}, {date:owner}, {installation:owner}, {phone:'a'.repeat(43)+'='}, {signature:null}]) {
+      expect(await readFriendPhoto({ ...input, ...change }, secret, db, now)).toBeNull();
+    }
+    expect(await readFriendPhoto(input, secret, db, now + 901000)).toBeNull();
+    expect(db).toHaveBeenCalledTimes(2);
+    expect(await friendPhotoGrant({ ...request, sender_id:sender, public_profile:false },device,endpoint,secret)).toBeNull();
+    const url = new URL(await avatarLink('https://example.org/',sender,secret,now));
+    expect(await avatarIdentity(url,secret,now)).toBe(sender);
+    url.search = new URLSearchParams(grant);
+    expect(await avatarIdentity(url,secret,now)).toBeNull();
+  });
   it('only accepts browser push service endpoints and well-formed credentials', () => {
     for (const host of ['https://web.push.apple.com/x', 'https://updates.push.services.mozilla.com/wpush/v2/x',
       'https://wns2-bl2p.notify.windows.com/w/?token=standard', endpoint]) {
@@ -51,6 +76,33 @@ describe('Preview web push sender', () => {
 
 describe('Preview service worker tap routing', () => {
   const scope = 'https://example.org/gymapptest2-preview/';
+  it('resolves a private invitation photo without storing the grant and falls back when access ends', async () => {
+    const secret = 'fixture'.repeat(8), sender = crypto.randomUUID();
+    const grant = await friendPhotoGrant({ sender_id:sender, date_id:id, public_profile:false },
+      { ...device, id:crypto.randomUUID() },endpoint,secret);
+    const push = { target:'dates', dateId:id, recipientId:owner, title:'Robin', friendPhoto:grant };
+    const image = 'data:image/jpeg;base64,/9j/2Q==';
+    const db = vi.fn().mockResolvedValueOnce(image).mockResolvedValue(null);
+    const fetch = vi.fn(async (_url, init) => {
+      const photo = await readFriendPhoto(JSON.parse(init.body), secret, db);
+      return new Response(photo, {status:photo ? 200 : 404});
+    });
+    const events = {}, showNotification = vi.fn();
+    const self = { registration:{scope, showNotification, pushManager:{getSubscription:async()=>({endpoint})}},
+      addEventListener(type, cb) { events[type] = cb; } };
+    runInNewContext(readFileSync('firebase-messaging-sw.js','utf8'), {self, URL, crypto, btoa, TextEncoder, AbortSignal, fetch});
+    for (const icon of [image, scope + 'icon-192.png']) {
+      let work;
+      events.push({ data:{json:()=>push}, waitUntil(p) { work=p; } });
+      await work;
+      const [title, options] = showNotification.mock.lastCall;
+      expect(title).toBe('Robin');
+      expect(options.icon).toBe(icon);
+      expect(options.data).toEqual({target:'dates', dateId:id, recipientId:owner});
+    }
+    expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/preview-push\?friend-photo=1$/),
+      expect.objectContaining({method:'POST', cache:'no-store', redirect:'error'}));
+  });
   const click = async windows => {
     const clients = { matchAll: async () => windows, openWindow: vi.fn() };
     const events = {};

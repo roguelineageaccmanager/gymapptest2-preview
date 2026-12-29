@@ -1,6 +1,7 @@
 import { buildPushPayload } from 'npm:@block65/webcrypto-web-push@2.0.0';
 import { avatarIdentity, avatarLink } from '../chat-push/avatar.mjs';
 import { deliver } from './delivery.mjs';
+import { friendPhotoGrant, readFriendPhoto } from './friend-photo.mjs';
 
 const project = 'https://okllgncansrwqabmxhlc.supabase.co';
 const env = (key: string) => Deno.env.get(key) || '';
@@ -76,7 +77,11 @@ async function processBatch() {
     const devices = job.devices.filter(d => d.preview);
     for (let i = 0; i < devices.length; i += 8) {
       await Promise.all(devices.slice(i, i + 8).map(async device => {
-        const result = await deliver(device, job, icon, (message, sub) => buildPushPayload(message, sub, vapid), fetch);
+        const result = await deliver(device, job, icon, async (message, sub) => {
+          const grant = await friendPhotoGrant(job, device, sub.endpoint, webhook);
+          if (grant) message.data.friendPhoto = grant;
+          return buildPushPayload(message, sub, vapid);
+        }, fetch);
         counts[result]++;
         if (result === 'retry') retry = true;
         if (result === 'expired') await database('chat_push_devices?id=eq.' + device.id + '&token=eq.' + encodeURIComponent(device.token), 'DELETE');
@@ -110,6 +115,14 @@ Deno.serve(async request => {
   const url = new URL(request.url);
   try {
     if (request.method === 'GET' && url.searchParams.has('avatar')) return await photo(url);
+    if (request.method === 'POST' && url.searchParams.has('friend-photo')) {
+      const input = await request.json().catch(() => null);
+      const image = await readFriendPhoto(input, webhook, database);
+      return new Response(image, { status: image ? 200 : 404, headers: {
+        'Access-Control-Allow-Origin': 'https://roguelineageaccmanager.github.io',
+        'Cache-Control': 'private, no-store', 'Content-Type': 'text/plain', 'X-Content-Type-Options': 'nosniff',
+      } });
+    }
     if (request.method !== 'POST' || !await authorized(request.headers.get('x-gym-push-key'))) return new Response(null, { status: 401 });
     return Response.json(url.searchParams.get('health') === '1' ? await health() : await processBatch());
   } catch {
