@@ -1,5 +1,18 @@
 # Gym app project memory
 
+## Preview workout setup, rank details and social alerts · 5.5.2 build 4e15c63c133c76b7
+
+- Integrated the Stats contrast and Plan editor updates from e79d4f85. My workouts follows Keep outlines for individual frames and has no divider lines. Active workout setup icons open Change setup and reflect the selected attachment, grip or foot position. Cancel restores the original artwork. Apply keeps the selection and earlier completed sets retain their logged setup.
+- Removed the repeated tier legend under both Stats and profile muscle maps. Kept the original interactive figures and rank calculations. Fixed the CSS specificity that kept visible emblems paused. The detail sheet groups rank progress with the badge, prioritizes logged performance and keeps the estimated max in the calculation disclosure. Reduce Motion disables the animations.
+- In-app friend request and gym date notifications show a plain name and a permitted profile picture or initials. The app detects newly visible invitations after refreshing the authorized date list. Sender notifications clear on account changes. The Preview repo also contains updated gym-date push payload code. Publishing Pages does not deploy the shared Supabase function. Friend requests currently use in-app alerts only.
+- Lint, worker verification, 205 unit tests and 15 Chrome integration checks passed after merging, including signed-in notification fixtures, setup changes, row alignment and rank motion at 320, 390 and 430 CSS px. Also checked the profile and Stats maps, theme settings and timed exercises.
+
+## Preview Stats contrast and exercise editor · 5.5.2 build 3d9fb00121835894
+
+- Preserve the original flat, stylized front and back figures in Stats. Keep future refinements small. The figure geometry, positions, tap regions, scoring and fixed tier colors are unchanged. Stats uses clearer neutral outlines, a subtler Glass reflection and the selected body color for the Unranked key.
+- Removed the Warm-up toggle and count stepper from the exercise editor. Automatic warm-ups remain in Training. Existing programmed counts still apply and survive exercise edits. Supersets, notes, live warm-ups and saved workouts keep their behavior.
+- Based on 36c15ff4. Passed lint, worker verification, 203 unit tests and 10 targeted Chrome checks. Checked the original map on White, Gray and Lime, phone widths 320, 390 and 430 px, reduced motion, muscle navigation and retention of saved warm-up counts.
+
 ## Preview upcoming workout icons · 5.5.2 build 2e5b42fcbcc26a30
 
 - Based on c2afeae4. Upcoming days on Today reuse the My workouts illustration and badge logic, including saved exercise setup and the dumbbell fallback. Rest days use the Schedule moon. Tapping the illustration opens the same read-only workout preview as the row. The dates, summaries and Show more days behavior stay intact.

@@ -285,14 +285,6 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
 }
 #page-plan .target-switch { padding-block: 6px; }
 #page-plan .target-switch > span { flex: 1; min-width: 0; }
-html:root body #page-plan .plan-exercise-detail .warmup-count {
-  margin: 0 0 2px;
-  padding: 0 0 0 28px;
-  font-size: .82rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-#page-plan .warmup-count .stepper { width: calc(50% + 14px - var(--editor-gap) / 2); flex-shrink: 0; }
 #page-plan .plan-exercise-detail .plan-exercise-note { margin: 0; }
 #page-plan .plan-exercise-detail .input-note { font-weight: 400; }
 #page-plan .plan-exercise-detail .plan-exercise-note > span { min-height: 36px; letter-spacing: normal; }

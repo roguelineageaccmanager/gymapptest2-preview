@@ -1418,10 +1418,8 @@ body:has(#activeBar:not([hidden])) #app:has(#page-crew.chat-view.active) { paddi
 .rank-emblem[data-rank-mark="9"] .emblem-wing, .rank-emblem[data-rank-mark="9"] .emblem-edge { fill: #ffd34f; }
 .rank-guide b, .rank-ladder b, .muscle-rank-name strong, .rank-exercise-result > b { color: var(--rank-color); }
 
-.warmup-toggle { margin-left: 0; }
 .ex-edit-head { flex-wrap: wrap; }
 .ex-edit-head > .row-main { min-width: 110px; }
-.warmup-count { margin: 0 0 12px; max-width: 180px; }
 .session-warmups { margin: 8px 0 14px; }
 .session-warmups h4, .work-set-heading { margin: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 600; }
 .warmup-sets .set-label { color: var(--muted); font-size: 10px; }
@@ -1439,7 +1437,6 @@ html[data-theme="light"] :is(.rank-guide b, .rank-ladder b, .muscle-rank-name st
 
 .exercise-options { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin: 0 0 12px; }
 .exercise-options .side-toggle { margin: 0; }
-.warmup-count .stepper { width: 104px; }
 
 /* Metallic rank surfaces keep the fixed tier palette and themed base colors. */
 .strength-hero { background-image: radial-gradient(ellipse at 12% 50%, color-mix(in srgb, var(--rank-color) 16%, transparent), transparent 62%); }
@@ -1537,11 +1534,10 @@ html[data-theme="light"] :is(.rank-guide b, .rank-ladder b, .muscle-rank-name st
 .auth-welcome h2 { margin: 0 0 20px; font-size: 24px; letter-spacing: -.6px; }
 .auth .app-section-tabs { margin-bottom: 22px; }
 
-/* Compact schedule, warm-ups before working sets and separate full-width actions. */
+/* Compact schedule and separate full-width actions. */
 .card.list.plan-week { padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
 .plan-week .week-slot { min-height: 52px; padding: 13px 14px; margin: 0; border-radius: 0; }
 .plan-week .row-day { flex: 0 0 42px; font-size: 11px; }
-.warmup-count { max-width: none; margin: 0 0 14px; padding-top: 2px; }
 .body-muscle path { stroke: color-mix(in srgb,var(--text) 76%,var(--surface)); stroke-width: 3; }
 .body-muscle.body-neutral path { fill: color-mix(in srgb,var(--text) 88%,var(--surface)); }
 /* A composited sheen avoids repainting every card's full gradient each frame. */
@@ -1676,15 +1672,13 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); 
 .exercise-setup:not(.fixed-execution):has([data-choice=grip]):has([data-choice=attachment]) > .field:has([data-choice=exercise-equipment]),
 .exercise-setup > .field:only-child { grid-column: 1 / -1; }
 .exercise-setup .choice-trigger { width: 100%; min-height: 44px; }
-.exercise-options > .warmup-toggle { align-self: flex-end; min-height: 44px; }
 
 .profile-overall-rank { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
 .profile-rank-graph { margin: 16px 0; }
 .profile-shared-ranks { min-width: 0; }
 .member-profile-sheet .bodygraph-figures { margin-inline: 0; }
 .shared-rank-calculation .profile-stats dd { overflow-wrap: anywhere; }
-.exercise-options > .field .choice-trigger,
-.exercise-options > .warmup-toggle { box-sizing: border-box; height: 46px; min-height: 46px; }
+.exercise-options > .field .choice-trigger { box-sizing: border-box; height: 46px; min-height: 46px; }
 
 .leaderboard-score { display: grid; gap: 2px; }
 .leaderboard-score small { color: var(--muted); font-size: 12px; }
@@ -1718,11 +1712,9 @@ body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); 
   #session:not([hidden]) .session-scroll { animation: workout-content-arrive 220ms var(--ease); }
 
 }
-/* Fixed-side exercises use the space beside Equipment for Warm-up. */
 .exercise-setup.fixed-execution { align-items: end; }
 .exercise-setup > .setup-attachment { grid-column: 1 / -1; min-width: 0; }
 .setup-attachment > .field { margin: 0; }
-.exercise-setup > .warmup-toggle { margin: 0; min-height: 44px; height: 46px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--field-bg,var(--surface-2)); }
 .confirmation-sheet { max-width: 440px; }
 .confirmation-sheet .sheet-head { padding-block: 12px 18px; }
 .confirmation-sheet .sheet-body { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 14px; align-items: start; }
@@ -1961,7 +1953,6 @@ html body, html[data-glass-surfaces] body, .page.swipe-preview {
 .session { background-image: var(--wallpaper, none); }
 .wallpaper-palette { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .customize-trigger { margin-block: 12px; }
-:root #page-plan .warmup-toggle { background: transparent; box-shadow: none; border: 0; }
 .tiles, :is(#page-crew, [data-slide-page="page-crew"]) :is(.add-friend, .leaderboard-controls) { border-block: 0; }
 html[data-wallpaper], html[data-wallpaper] :is(#loadingScreen,.session), html[data-ios-web][data-wallpaper]::before {
   background-size: 100vw 100vh; background-size: 100vw 100lvh; background-repeat: no-repeat; background-position: left top;
@@ -2330,7 +2321,7 @@ html:root .confirmation-sheet .sheet-actions .btn-primary { background: var(--se
 .plan-exercise-detail .field > span { font-size: 11px; letter-spacing: .04em; }
 .plan-exercise-detail .input,
 .plan-exercise-detail :is(.exercise-setup, .ex-edit-fields, .exercise-options) .choice-trigger,
-.plan-exercise-detail :is(.stepper, .warmup-toggle) { min-height: 44px; height: auto; }
+.plan-exercise-detail .stepper { min-height: 44px; height: auto; }
 .plan-exercise-detail .input { padding: 8px 10px; }
 .plan-exercise-detail .stepper { height: 44px; border: 0; }
 .plan-exercise-detail .stepper button { min-height: 44px; }
@@ -2714,20 +2705,19 @@ input[type=range] { --track: color-mix(in srgb, var(--fill-color) 22%, transpare
 .nav-btn.needs-attention { position: relative; }
 @media (prefers-reduced-motion: reduce) { .attn-pop { animation: none; } }
 
-/* Exercise editor: the sets stepper is one even control (no darker middle block),
-   and "Track left/right" and "Warm-up" are matching full-size switches. */
+/* Keep the exercise editor's sets stepper on one even background. */
 .plan-exercise-detail .stepper { background: var(--field-bg, var(--surface-2)); }
 .plan-exercise-detail .stepper button { background: transparent; color: var(--text); }
 .plan-exercise-detail .stepper button:active { background: color-mix(in srgb, var(--text) 8%, transparent); }
 .plan-exercise-detail .stepper output { flex: 1; align-self: stretch; display: grid; place-items: center; font-size: 17px;
   border-inline: 1px solid color-mix(in srgb, var(--text) 10%, transparent); background: transparent; }
 .plan-exercise-detail .exercise-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
-.plan-exercise-detail .exercise-options > :is(.side-toggle, .warmup-toggle) { box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 46px; min-height: 46px; margin: 0;
+.plan-exercise-detail .exercise-options > .side-toggle { box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 46px; min-height: 46px; margin: 0;
   padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--field-bg, var(--surface-2)); box-shadow: none; }
-.plan-exercise-detail .exercise-options > :is(.side-toggle, .warmup-toggle) span { font-size: 14px !important; font-weight: 650; color: var(--text); }
-.plan-exercise-detail .exercise-options > :is(.side-toggle, .warmup-toggle) input { width: 38px; height: 22px; flex: none; }
-.plan-exercise-detail .exercise-options > :is(.side-toggle, .warmup-toggle) input::after { width: 16px; height: 16px; }
-.plan-exercise-detail .exercise-options > :is(.side-toggle, .warmup-toggle) input:checked::after { transform: translateX(16px); }
+.plan-exercise-detail .exercise-options > .side-toggle span { font-size: 14px !important; font-weight: 650; color: var(--text); }
+.plan-exercise-detail .exercise-options > .side-toggle input { width: 38px; height: 22px; flex: none; }
+.plan-exercise-detail .exercise-options > .side-toggle input::after { width: 16px; height: 16px; }
+.plan-exercise-detail .exercise-options > .side-toggle input:checked::after { transform: translateX(16px); }
 .plan-exercise-detail .exercise-options > .exercise-execution { align-self: center; }
 
 /* All toasts share one design: the same rounded pill, height, icon and padding.
@@ -2843,9 +2833,9 @@ html:root .plan-exercise-detail .stepper output { border-inline: 0; }
 :root:is([data-glass-surfaces],[data-no-backgrounds]) .toggle input:not(:checked) {
   background: color-mix(in srgb, var(--text) 22%, transparent); border-color: color-mix(in srgb, var(--text) 28%, transparent); }
 :root:is([data-glass-surfaces],[data-no-backgrounds]) .toggle input:not(:checked)::after { background: #fff; box-shadow: 0 1px 3px #0004; }
-.plan-exercise-detail :is(.side-toggle, .warmup-toggle) input { width: 40px; height: 24px; }
-.plan-exercise-detail :is(.side-toggle, .warmup-toggle) input::after { width: 18px; height: 18px; top: 2px; left: 2px; }
-.plan-exercise-detail :is(.side-toggle, .warmup-toggle) input:checked::after { transform: translateX(16px); }
+.plan-exercise-detail .side-toggle input { width: 40px; height: 24px; }
+.plan-exercise-detail .side-toggle input::after { width: 18px; height: 18px; top: 2px; left: 2px; }
+.plan-exercise-detail .side-toggle input:checked::after { transform: translateX(16px); }
 
 /* Today's workout: three exercises show, the rest scroll inside the list. */
 .ready-list.scrolls { max-height: calc(3 * 37px + 8px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
@@ -5459,11 +5449,6 @@ html:root:is([data-no-backgrounds],[data-clear-fill]) body :is(.machine-grid but
 html:root body .weight-steps [aria-pressed=true] {background:var(--selected-bg,var(--accent));color:var(--selected-ink,var(--accent-ink))}
 html:root body :is(.machine-grid button,.setup-variant)[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--accent-text,var(--text));background:color-mix(in srgb,var(--accent) 15%,transparent)}
 html:root body #page-plan .plan-exercise-detail .exercise-options {display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
-#page-plan .exercise-options .warmup-toggle {min-height:44px;display:flex;align-items:center;gap:10px;width:100%}
-
-
-html:root body #page-plan .plan-exercise-detail .warmup-count {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-direction:row;margin:0 0 8px}
-#page-plan .warmup-count .stepper {width:132px}
 html:root body #page-today .fuel-value b {color:var(--text)}
 
 

@@ -115,9 +115,11 @@ Scores share automatically by default. Use **Settings →
 Leaderboard scores** to refresh scores or disable sharing; opt-out also blocks
 uploads from older app versions.
 
-In **Plan**, each exercise has a **Warm-up** switch next to **Left/right**. Warm-up
-rows save separately from working sets and are excluded from strength ranks,
-records and working-set volume. Older clients cannot silently discard this data.
+In **Plan → Training → Defaults**, choose whether automatic warm-ups apply to
+the first lift or every lift. Workouts keep previously programmed warm-up counts
+even when automatic warm-ups are off. Warm-up rows save separately from working
+sets and are excluded from strength ranks, records and working-set volume.
+Older clients cannot silently discard this data.
 
 
 | Path | What it is |

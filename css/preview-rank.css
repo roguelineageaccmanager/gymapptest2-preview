@@ -107,6 +107,13 @@ html:root body #page-stats .bodygraph-figures {
   max-width:410px; margin:auto; padding:4px 10px 0; gap:clamp(12px,5vw,28px);
 }
 #page-stats .rank-body { height:clamp(210px,70vw,296px); }
+/* Keep the flat map legible through Glass, especially Silver on a light theme. */
+@media not (prefers-reduced-transparency: reduce) {
+  :root[data-glass-surfaces] #page-stats .body-outline { opacity:.67; }
+  :root[data-glass-surfaces] #page-stats .body-glass-reflection { opacity:.6; }
+}
+#page-stats .body-muscle.unranked:not(:focus-visible) path { stroke-opacity:.43; }
+#page-stats .body-muscle:not(.unranked) path { fill:var(--muscle-color); }
 #page-stats .strength-section-head { margin:0 0 14px; align-items:baseline; }
 #page-stats .strength-section-head small { font-size:.82rem; }
 #page-stats .muscle-rankings { gap:12px; }
