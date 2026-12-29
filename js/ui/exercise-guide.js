@@ -119,7 +119,7 @@ export function setupArtwork(kind, key, attachment, { detail = false, closeup = 
     ? html`<img data-setup-art${localGuideSource(src)}${detail ? thumbnailFallback(art,src) : ''} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
 }
 
-// Today and My workouts show the same badge or saved first exercise.
+// Today, My workouts and Schedule share the saved badge or first exercise.
 export function routineCover(name, first, settings) {
   const art = settings.workoutBadges?.[name]
     ? html`<span class="routine-mark">${workoutBadge(name,settings)}</span>`

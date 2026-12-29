@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = 'c0dcac5359d1906a';
-const SHELL_HASH = '491d0302adf2893d10a56a500d608897b040c817082956542eaa08996d0442ab';
+const BUILD = '30e1aed1aa6e7d8e';
+const SHELL_HASH = '3822868507e6abc78dc2ebaed417634f50aa24933494c751b5dd6e049cdc2821';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.
@@ -33,6 +33,7 @@ const FILES = [
   'css/preview-onboarding.css',
   'css/preview-rank.css',
   'css/meals.css',
+  'css/workout-recap.css',
   'css/ios-mobile.css',
   'css/exercise-guide.css',
   'css/equipment-guide.css',
@@ -96,6 +97,7 @@ const FILES = [
   'js/domain/load-values.js',
   'js/domain/weight-picker.js',
   'js/domain/logs.js',
+  'js/domain/workout-recap.js',
   'js/domain/workout-launch.js',
   'js/core/section-tabs.js',
   'js/domain/calendar.js',
@@ -166,6 +168,8 @@ const FILES = [
   'js/ui/exercise-picker.js',
   'js/ui/choice.js',
   'js/ui/session.js',
+  'js/ui/workout-recap.js',
+  'js/ui/recap-card.js',
   'js/ui/settings.js',
   'js/ui/patch-notes.js',
   'js/ui/keyboard.js',

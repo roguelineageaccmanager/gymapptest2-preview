@@ -87,6 +87,7 @@ test('phone wrapper upgrades both documents and preserves the preview account an
     await app.locator('#sessionMain').click();
     await app.getByRole('button', {name:'Save workout', exact:true}).click();
     await expect(app.locator('#session')).toBeHidden();
+    await app.locator('.workout-recap').getByRole('button',{name:'Done',exact:true}).click();
     await expect(app.getByRole('button',{name:'Update Preview',exact:true})).toHaveCount(0);
     await manualCheck(app);
     await openOffer(app);
@@ -102,7 +103,8 @@ test('phone wrapper upgrades both documents and preserves the preview account an
         exercise.sets.some(set => +set.r === 13 && set.done)));
     })).toBe(true);
     await expect(app.locator('#updateBanner')).toBeHidden();
-    await app.locator('[data-start="UpdateTest"][data-session-key]').first().click();
+    await app.locator('[data-saved-options]').click();
+    await app.locator('.workout-options [data-option=edit]').click();
     const saved = app.locator('.work-sets .set-row').first();
     await expect(saved.locator('.d')).toBeChecked();
     await expect(saved.locator('.r')).toHaveValue('13');

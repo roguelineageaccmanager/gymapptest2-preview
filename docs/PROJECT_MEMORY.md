@@ -1,16 +1,44 @@
 # Gym app project memory
 
-## Preview friend and gym invite acceptances · 5.5.2 build c0dcac5359d1906a
+## Preview friend and gym invite acceptances · 5.5.2 build 30e1aed1aa6e7d8e
 
 - The original requester gets an alert when their outgoing request becomes an accepted friendship. The host of an explicit gym invitation gets one alert per person on the first Going or Later response. No alerts for public drop-ins, Maybe, declines, check-ins, repeat answers or older acceptances. Taps open the new friend’s row or the hosted date.
 - Existing Friend requests and Friends’ gym dates switches control background delivery. The sender’s plain name and permitted photo appear in the app and on supported browsers. Private acceptance photos have a separate signed grant bound to the receiving installation and acceptance. The service rechecks the relationship and consent at delivery. Each guest gets a distinct notification tag, so one reply does not replace another.
-- Applied `20261229100000_acceptance_push` and redeployed the `preview-push` Edge Function on Preview only. SQL fixtures cover eligibility, replays, revocations and photo access after delivery acknowledgement. Access audit, schema and worker checks, lint, 217 unit tests and targeted Chrome tests for in-app alerts, settings, taps and closed-tab delivery passed.
+- Applied `20261229100000_acceptance_push` and redeployed the `preview-push` Edge Function on Preview only. SQL fixtures cover eligibility, replays, revocations and photo access after delivery acknowledgement. Access audit, schema and worker checks, lint, 229 unit tests and targeted Chrome tests for in-app alerts, settings, taps and closed-tab delivery passed.
+
+## Preview workout recap release · 5.5.2 build ef8d473d7b11d716
+
+- Merged codex/workout-recap at fa08291b onto Preview main a8053b32. This brings the recap, both portrait card exports, Today, Schedule and Stats refinements together with the existing background notifications and private friend pictures. The notification and backend files match a8053b32. No database or function deployment is part of this release.
+- Verified the combined worker fingerprint, lint, 224 unit tests, six Chrome UI checks at 320, 390 and 430 CSS px, phone upgrade with a checked set and offline reopening with both PNG exports. Both closed-app push simulations passed across runs, with intermittent Chrome timeouts waiting for the initial simulated request.
 
 ## Preview private friend pictures · 5.5.2 build e49b92380a8d5807
 
 - Gym date notifications can show a private host’s picture to accepted friends. The encrypted push carries a 15-minute photo grant bound to the invitation, owner, installation and browser subscription. Only the worker redeems it by POST. The existing public avatar route stays public-profile-only. Missing, expired or inaccessible pictures fall back to the app icon. A pending request does not confer access.
 - Deployed `20261229093000_preview_friend_photo` and the updated `preview-push` function to Preview. The service-only photo lookup checks active device consent, both directions of friendship and blocking, date validity and invite membership at fetch time. In-app gym notices refresh the host through the signed-in picture cache.
 - Tested the migration in a rollback transaction for pending, accepted in either direction, removed, blocked, wrong device, wrong date and opted-out cases. The database access audit passed. Worker tests cover photo delivery, fallback, notification replacement, taps and sign-out.
+
+## Preview Schedule and Stats refinements · codex/workout-recap · 5.5.2 build a355554191e7a21c
+
+- Merged Preview main 9dcaeeb3 into the integration branch. Keep the notification worker import and target module alongside the offline recap modules. This branch requires no additional backend changes.
+- Weekly Schedule and the Calendar workout picker reuse the personalized workout cover. Planned and saved exercises use setup artwork. Calendar opens on the current month. Tap a month heading to jump back through workouts, bypass days and diary history. The Meals key explains the calendar dots.
+- Saved days group adjacent identical completed sets for display. Keep warm-ups, left and right sides, changes of setup, notes and unfinished sets distinct. Recap opens directly. Edit and Delete live in each session’s three-dot menu, with confirmation and Undo for deletion. The meal list uses diary icons, portions and per-meal totals.
+- Analytics keeps exercise history behind Search and shows up to five recent exercises on opening. Body weight compares the selected point with the earliest recorded weight in its preceding 30-day window and names that date. Progress keeps the privacy note visible and separates loading errors from an empty feed. The Stats figures, saved logs and ranking rules are unchanged.
+- Reviewed 320, 390 and 430 CSS px in Gray, White and Lime. Passed 19 distinct focused Chrome checks across the UI work, including same-day edit, delete and undo and cross-year weight comparisons. After merging main, lint, worker verification, 222 unit tests, 10 focused Chrome checks and all three targeted worker tests passed. The closed-app push simulation timed out once before passing alone and with the offline install and recap export tests.
+
+## Preview Today and share card refinements · codex/workout-recap · 5.5.2 build da59cb95a9aa39e0
+
+- The saved workout uses the same unfilled three-dot control as the planned workout. For a single log it offers View workout and Edit workout. For several it opens the day with per-session controls. Recap remains a direct action.
+- Today uses compact calorie and water rings with flame and drop icons. They keep the saved theme, outline and clear background behavior. Totals can exceed the target while rings stop at 100%. Partial totals retain their lower bound, unknown calories remain unknown and missing targets show No goal. The buttons still open the Meals overview and water section.
+- Both portrait exports use whitespace in place of horizontal dividers and show per-muscle set totals as text. No change to log storage or ranking rules.
+- Passed focused lint, worker verification, ten Chrome checks and two offline/update checks. Reviewed the three-dot menu, ring states and both PNG styles at 320, 390 and 430 CSS px.
+
+## Preview workout recap · integration branch codex/workout-recap · 5.5.2 build 27ea14e21b90bbcd
+
+- Based on Preview 5cede8b6. A new workout opens its recap after the log is saved and the running session closes. Edits keep a short confirmation. Today and Calendar reopen individual recaps, including multiple sessions on the same day. Saved panels follow the usual Today colors and clear backgrounds. Completed exercises retain their in-session highlight.
+- Recaps use completed working rounds, primary muscle groups, and the existing strength model and current plan settings. History is replayed through the selected session in performance order. New records need a prior comparable setup. The previous workout must have the same routine name and completed exercise setups. Warm-ups and incomplete pairs stay in the log. No fields are added to saved workouts.
+- Summary and Performance export 1080 × 1920 PNGs locally. Use the existing Ouroboros still and regular Gym Tracker text. One featured record and up to three muscle groups fit the cards. The recap shows the full lists. The platform share sheet is optional and user-initiated. Stars, Glass, custom colors and reduced motion follow appearance settings.
+- Integration touches the finish path in session.js, Today and Calendar entry points, the shared figure export, saved-panel rules in app.css and the shell lists in index.html and sw.js. Preserve parallel notification and bug-fix work when merging. Regenerate sw.js and Version together after integration.
+- Passed lint, worker verification, 217 unit tests, 15 targeted Chrome UI checks and three offline/update checks. Checked Gray, White and Lime at 320, 390 and 430 CSS px, actual PNG downloads, WebKit rendering and switching styles. Native file sharing was tested with a mock. No main or Pages release from this branch.
 
 ## Preview background notifications · 5.5.2 build 868757a70ae603e3
 

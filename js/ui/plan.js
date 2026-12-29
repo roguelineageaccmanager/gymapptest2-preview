@@ -158,6 +158,8 @@ function scheduleWeek() {
         const today = ymd(date) === ymd(now);
         const label = name || (unset ? 'Nothing planned' : 'Rest day');
         const body = html`<span class="schedule-day-date"><span>${today ? 'Today' : day.slice(0, 3)}</span><b>${date.getDate()}</b></span>
+          ${name ? routineCover(name,state.workouts[name][0],state.settings)
+            : html`<span class="routine-cover" aria-hidden="true">${unset ? navIcons.calendar : icons.moon}</span>`}
           <span class="schedule-day-copy"><strong>${label}</strong>
             ${exception || name ? html`<small>${exception ? 'One-off' : workoutSummary(state.workouts[name])}</small>` : ''}</span>`;
         return html`<li data-key="wd-${i}" class="schedule-day${today ? ' is-today' : ''}${name ? '' : ' is-open'}">
