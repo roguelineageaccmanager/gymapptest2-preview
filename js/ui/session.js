@@ -368,27 +368,58 @@ function applyDraftSetup(draft, previous, next, plannedRows) {
   if (draft.warmups) draft.warmups[previous.name] = loggedWorkingSets(warmups,previous.unilateral);
 }
 
+// Ignore automatic prefills. A typed set, even before its checkmark, and
+// a paused or running hold belong to the workout already in progress.
+const enteredSet = row => row.done || row.note || row.clock?.since || row.clock?.elapsed ||
+  (row.touched && (row.w || row.r));
+const fixedWarmup = row => row && (row.done || row.note || row.manualWeight ||
+  (!row.auto && (row.w !== '' || row.r !== '')));
+const enteredWarmup = row => fixedWarmup(row) || (row.touched && row.r);
+
 // Apply the current routine to a running draft without reassigning completed sets.
 function applyRunningPlan(previous, routine, draft) {
-  const completed = e => [...(draft.ex[e.name] || []), ...(draft.warmups?.[e.name] || [])].some(row => row.done);
-  const merged = routine.map(next => {
-    // Swapped in this workout only: the routine still has the old one.
-    const swapped = draft.sessionSwaps?.[next.name] && previous.find(e => e.name === draft.sessionSwaps[next.name]);
-    if (swapped) return swapped;
+  const started = e => draft.ex[e.name]?.some(enteredSet) || draft.warmups?.[e.name]?.some(enteredWarmup);
+  // A later plan may add the machine already chosen in this workout. Use
+  // its active card once so two cards never share the same draft rows.
+  const swaps = new Map();
+  for (const {name} of routine) {
+    const target = draft.sessionSwaps?.[name];
+    const replacement = target && previous.find(e => e.name === target);
+    if (replacement && target !== name) swaps.set(name, replacement);
+  }
+  const replacements = new Set([...swaps.values()].map(e => e.name));
+  const merged = routine.filter(e => !replacements.has(e.name)).map(next => {
+    if (swaps.has(next.name)) return swaps.get(next.name);
     const old = previous.find(e => e.name === next.name);
     if (!old) return withPlannedPlacement(next);
     // Replaying the same legacy plan must not clear a fresh placement on sync.
     if (old.grip) next = withPlannedPlacement(next);
-    if (draft.sessionSetupChanges?.includes(old.name)) return old;
+    if (draft.sessionSetupChanges?.includes(old.name)) {
+      // Apply the planned counts while keeping the workout-only equipment.
+      // Keep the number of rounds when the arm mode differs from the routine.
+      const count = n => Math.ceil(n / (next.unilateral ? 2 : 1)) * (old.unilateral ? 2 : 1);
+      next = {...next, sets:count(next.sets),
+        ...(next.warmupSets ? {warmupSets:Math.min(12,count(next.warmupSets))} : {}),
+        attachment:old.attachment, grip:old.grip, unilateral:old.unilateral, sides:old.sides};
+    }
     if (needsLoggingSides(old.name) && !!old.unilateral !== !!next.unilateral && draft.ex[old.name]?.length) return old;
-    if (completed(old) && isSecondsTarget(old.target) !== isSecondsTarget(next.target)) return old;
+    if (started(old) && isSecondsTarget(old.target) !== isSecondsTarget(next.target)) return old;
     const differentSetup = setupKey({...recordedSetup(old),unilateral:!!old.unilateral}) !== setupKey(recordedSetup(next));
+    if (differentSetup && (draft.ex[next.name]?.some(row => !row.done && enteredSet(row)) ||
+        draft.warmups?.[next.name]?.some(row => !row.done && enteredWarmup(row)))) return old;
     if (differentSetup && draft.ex[next.name]?.length) applyDraftSetup(draft,old,next,rowCount(next));
     for (const [field, count] of [['ex','sets'], ['warmups','warmupSets']]) {
       const rows = draft[field]?.[next.name];
       if (!rows || differentSetup || next[count] === old[count]) continue;
-      const lastDone = rows.findLastIndex(row => row.done) + 1;
-      const length = Math.max(next[count] || 0, lastDone);
+      if (field === 'warmups' && draft.skippedWarmups?.includes(next.name)) continue;
+      const lastEntry = rows.findLastIndex(field === 'ex' ? enteredSet : enteredWarmup);
+      // Cutting the plan mid-round must leave the other side available.
+      // An earlier change of setup can put a left side at an odd index.
+      const setup = rows[lastEntry]?.setup;
+      const left = lastEntry >= 0 && (setup?.unilateral ?? old.unilateral) &&
+        (setup?.side ? setup.side === 'L' : lastEntry % 2 === 0);
+      const keep = lastEntry + 1 + (left && rows[lastEntry+1] ? 1 : 0);
+      const length = Math.max(next[count] || 0, keep);
       draft[field][next.name] = Array.from({length}, (_, i) => rows[i] || {w:'',r:'',done:false});
     }
     if (draft.targets) draft.targets[next.name] = next.target;
@@ -396,9 +427,8 @@ function applyRunningPlan(previous, routine, draft) {
     if (draft.sideModes) draft.sideModes[next.name] = !!next.unilateral;
     return next;
   });
-  // A removed exercise stays only if a working set of it was logged; ticked warm-ups alone don't keep it.
-  const worked = e => (draft.ex[e.name] || []).some(row => row.done);
-  return [...merged, ...previous.filter(old => worked(old) && !merged.some(next => next.name === old.name))];
+  // Removal affects future workouts. Keep work already entered in this one.
+  return [...merged, ...previous.filter(old => started(old) && !merged.some(next => next.name === old.name))];
 }
 
 function rowsFor(e, resume) {
@@ -424,9 +454,6 @@ function warmupPreferenceKey(exercise,side) {
   if (state.settings.locationId) key.push(state.settings.locationId);
   return 'gymWarmup:'+JSON.stringify(key);
 }
-const fixedWarmup = row => row && (row.done || row.note || row.manualWeight ||
-  (!row.auto && (row.w !== '' || row.r !== '')));
-
 function warmupSuggestions(exercise,profile,count,workingRows,source=[]) {
   const sides = exercise.unilateral ? ['L','R'] : [''];
   const rounds = count/sides.length;
@@ -603,16 +630,33 @@ function swapSessionExercise(index, name, draft, routine, selection) {
     delete draft.ex[old.name]; delete draft.warmups[old.name];
   }
   delete draft.ex[next.name]; delete draft.warmups[next.name];
-  s.sessionSwaps = { ...s.sessionSwaps, [old.name]: next.name };
+  // Keep the mapping from the original routine entry across repeated swaps.
+  s.sessionSwaps ||= {};
+  const source = Object.keys(s.sessionSwaps).find(name => s.sessionSwaps[name] === old.name) || old.name;
+  if (source === next.name) delete s.sessionSwaps[source];
+  else s.sessionSwaps[source] = next.name;
   const list = state.workouts[s.day];
+  let planChanged = false;
   if (routine && list?.includes(routine)) {
     const saved = changeMovement(routine, name, list);
-    if (!saved.error) { list[list.indexOf(routine)] = useSelection(saved.exercise); savePlan(); delete s.sessionSwaps[old.name]; }
+    if (!saved.error) { list[list.indexOf(routine)] = useSelection(saved.exercise); planChanged = true; delete s.sessionSwaps[source]; }
   }
-  if (s.selected === old.name) s.selected = next.name;
+  s.selected = next.name;
   renderSession(draft); saveDraft();
+  // savePlan synchronously updates open workouts. Publish only once the
+  // replacement and any completed sets are attached to the right cards.
+  if (planChanged) savePlan();
+  const replacement = cards().find(card => card.dataset.exerciseName === next.name);
+  if (replacement) {
+    const finished = cards().find(card => card.dataset.exerciseName === old.name);
+    if (finished) foldCard(finished,true,false);
+    foldCard(replacement,false,false);
+    select(replacement);
+    replacement.scrollIntoView({block:'nearest'});
+  }
   toast('Swapped to ' + exerciseDisplayName(next.name) + '.');
   void askAboutPlates();
+  return replacement;
 }
 
 // Keep the live setup beside the lift, independent of earlier logged sets.
@@ -645,7 +689,15 @@ function nextLoad(e) {
 }
 
 function renderSession(resume) {
-  const expanded = new Set(cards().filter(c=>!c.classList.contains('folded')).map(c=>c.dataset.index));
+  // Replacing a focused number input fires change synchronously while the
+  // previous cards still have the old indices. Its latest input was drafted.
+  const current = s;
+  current.rendering = true;
+  try { paintSession(resume); } finally { current.rendering = false; }
+}
+
+function paintSession(resume) {
+  const expanded = new Set(cards().filter(c=>!c.classList.contains('folded')).map(c=>c.dataset.exerciseName));
   $('session').classList.toggle('session-preview', !!s.preview);
   $('sessionMain').closest('footer').hidden = !!s.preview;
   $('sessionTitle').textContent = s.day;
@@ -696,6 +748,7 @@ function renderSession(resume) {
     .map(lift => [rankSetupKey(lift), lift.rank.color]));
   for (const card of cards()) {
     const exercise = s.exercises[+card.dataset.index];
+    card.dataset.exerciseName = exercise.name;
     const color = colors.get(rankSetupKey(exercise));
     if (color) card.style.setProperty('--set-rank',color);
     // Earlier rounds may have used another handle. Never borrow the final
@@ -712,7 +765,8 @@ function renderSession(resume) {
   updateProgress();
   if (!s.preview && !s.retro && s.exercises.length > 1) {
     const first = s.started && cards().find(c=>!c.classList.contains('complete'));
-    for (const card of cards()) foldCard(card, resume && expanded.size ? !expanded.has(card.dataset.index) : card !== first, false);
+    const keepExpanded = resume && cards().some(card=>expanded.has(card.dataset.exerciseName));
+    for (const card of cards()) foldCard(card, keepExpanded ? !expanded.has(card.dataset.exerciseName) : card !== first, false);
   }
 }
 
@@ -1791,7 +1845,8 @@ export function initSession() {
     if (changed) { saveDraft(); saveLastUsed(); }
     if (s.started && !s.existing && !s.quick && state.workouts[s.day]) {
       // Match the workout entry path so a sync of identical rows preserves focus.
-      const plan = sanitizeWorkout(state.workouts[s.day]).map(exercise =>
+      const saved = sanitizeWorkout(state.workouts[s.day]);
+      const plan = (state.settings.deloadWeek ? deloadWorkout(saved) : saved).map(exercise =>
         withLoggingSides({ ...exercise, unilateral: usesSideRows(exercise) }));
       const draft = saveDraft();
       const merged = applyRunningPlan(s.exercises, plan, draft);
@@ -1972,9 +2027,9 @@ export function initSession() {
   on(list,'click','[data-session-setup]',async (_,button) => {
     if (!s || s.preview || s.existing) return;
     const current = s, index = +button.closest('.ex-card').dataset.index;
-    await changeSetup(button);
+    const replacement = await changeSetup(button);
     if (s === current && !button.isConnected) {
-      const card = cards()[index];
+      const card = replacement || cards()[index];
       (card?.querySelector('[data-session-setup]') || card?.querySelector('[data-exercise-options]'))?.focus({preventScroll:true});
     }
   });
@@ -1992,12 +2047,12 @@ export function initSession() {
     ]);
     if (!action || current !== s || s.exercises[index] !== exercise || !card.isConnected) return;
     if (action === 'guide') await openExerciseGuide({exerciseId:exercise.name, setup:exercise, trigger:button});
-    if (action === 'setup') await changeSetup(button);
+    const replacement = action === 'setup' ? await changeSetup(button) : null;
     if (action === 'attachment') await editAttachment(button);
     if (action === 'warmup') offerWarmup(button);
     if (action === 'remove-set') await removeSet(button);
     if (s === current && !card.isConnected) {
-      list.querySelectorAll('.ex-card')[index]?.querySelector('[data-exercise-options]')?.focus({preventScroll:true});
+      (replacement || cards()[index])?.querySelector('[data-exercise-options]')?.focus({preventScroll:true});
     }
   });
   function offerWarmup(button) {
@@ -2141,8 +2196,7 @@ export function initSession() {
     const name = exercise.name === 'Cable Curl' &&
       (!result.version || result.version === here) ? exercise.name : result.name;
     if (name !== exercise.name) {
-      swapSessionExercise(index,name,draft,routine,result);
-      return;
+      return swapSessionExercise(index,name,draft,routine,result);
     }
     const remember = () => { if (!s.sessionSetupChanges.includes(exercise.name)) s.sessionSetupChanges.push(exercise.name); };
     const modeChanged = attachments.length > 0 && result.unilateral !== !!exercise.unilateral;
@@ -2159,7 +2213,6 @@ export function initSession() {
         const scale=(next.unilateral?2:1)/(routine.unilateral?2:1);
         Object.assign(routine,next,{sides:next.unilateral?'both':undefined,sets:Math.ceil(routine.sets*scale)});
         if(routine.warmupSets) routine.warmupSets=Math.ceil(routine.warmupSets*scale);
-        savePlan();
       }
       remember();
       Object.assign(exercise,next,{sides:next.unilateral?'both':undefined});
@@ -2177,6 +2230,7 @@ export function initSession() {
       }
     }
     renderSession(draft);saveDraft();
+    if (routine && (modeChanged || attachmentChanged || gripChanged)) savePlan();
   }
   async function editAttachment(button) {
     const current = s;
@@ -2306,10 +2360,11 @@ export function initSession() {
     });
   }
   list.addEventListener('input', (e) => {
-    if (!s) return;
+    if (!s || s.rendering) return;
     const card = e.target.closest('.ex-card');
     if (!card) return;
     const exercise = s.exercises[+card.dataset.index];
+    if (e.target.matches('.warmup-sets .w,.warmup-sets .r')) e.target.closest('tr').dataset.touched = '1';
     if (e.target.matches('.work-sets .w,.work-sets .r')) {
       mirrorInput(e.target, exercise);
       if (e.target.matches('.w') && e.target.valueAsNumber > 0) refreshWarmup(card,exercise,false);
@@ -2336,7 +2391,7 @@ export function initSession() {
     saveDraft(card);
   });
   list.addEventListener('change', (e) => {
-    if (!s) return;
+    if (!s || s.rendering) return;
     const card = e.target.closest('.ex-card');
     if (!card) return;
     const ex = s.exercises[+card.dataset.index];

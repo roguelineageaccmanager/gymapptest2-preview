@@ -279,6 +279,63 @@ test('Edit plan from a running workout above another exercise restores the corre
   expect(await active()).toMatchObject({key:running.key, startedAt:running.startedAt});
 });
 
+test('editing a running routine offline keeps checked sets and drops only unused rows and exercises',async ({page})=>{
+  await demo(page,390);
+  await page.evaluate(async () => {
+    const {state,savePlan,saveSettings}=await import('/js/state.js');
+    state.workouts['Edit mid-session']=[
+      {name:'Leg Press',grip:'feetStandard',sets:3,target:'8',rest:60},
+      {name:'Plank',sets:1,target:'30 s',rest:60},
+    ];
+    state.schedule[(new Date().getDay()+6)%7]='Edit mid-session';
+    Object.assign(state.settings,{weightPicker:false,autoWarmup:false});
+    saveSettings();savePlan();
+  });
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await menu(page,'Edit mid-session').click();
+  await action(page,'start').click();
+  await expect(page.locator('#sessionClockLabel')).toHaveText('In gym');
+  const active=()=>page.evaluate(async ()=>(await import('/js/ui/session.js')).getActive());
+  const {key,startedAt}=await active();
+  await expect(page.locator('#session [data-quick-exercise]')).toHaveCount(0);
+  const leg=page.locator('#session .ex-card').filter({hasText:'Leg Press'});
+  const sets=leg.locator('.work-sets tbody tr');
+  for (const [i,w] of ['120','140'].entries()) {
+    await sets.nth(i).locator('.w').fill(w);
+    await sets.nth(i).locator('.r').fill('8');
+    await sets.nth(i).locator('.d').check();
+  }
+  await page.context().setOffline(true);
+  await page.locator('#sessionOptions').click();
+  await action(page,'plan').click();
+  await expect(title(page)).toHaveText('Edit mid-session');
+  await page.locator('[data-ex="Leg Press"] [data-open-exercise]').click();
+  const minus=page.locator('.plan-exercise-detail [data-sets="-1"]');
+  await minus.click();
+  await minus.click();
+  await page.locator('[data-close-exercise]').click();
+  await page.locator('[data-ex="Plank"] [data-open-exercise]').click();
+  await page.locator('.plan-exercise-detail [data-remove]').click();
+  await page.getByRole('button',{name:'Remove',exact:true}).click();
+  await expect(page.locator('[data-ex="Plank"] [data-open-exercise]')).toHaveCount(0);
+  await page.locator('#activeBar button').click();
+  await expect(page.locator('#session .ex-card')).toHaveCount(1);
+  await expect(sets).toHaveCount(2);
+  await expect(sets.locator('.d:checked')).toHaveCount(2);
+  await expect(sets.last().locator('.w')).toHaveValue('140');
+  expect(await active()).toMatchObject({key,startedAt});
+  await page.context().setOffline(false);
+  await page.locator('#sessionMain').click();
+  await page.getByRole('button',{name:'Save workout',exact:true}).click();
+  await expect(page.locator('#session')).toBeHidden();
+  const result=await page.evaluate(async()=>{
+    const {state}=await import('/js/state.js');
+    return {next:state.workouts['Edit mid-session'],logs:Object.values(state.logs).flat().filter(s=>s.day==='Edit mid-session')};
+  });
+  expect(result.next).toMatchObject([{name:'Leg Press',sets:1}]);
+  expect(result.logs).toMatchObject([{exercises:[{name:'Leg Press',sets:[{w:'120',done:true},{w:'140',done:true}]}]}]);
+});
+
 test('Today and unscheduled workout menus point to the right plan without changing the current workout', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await demo(page, 430);

@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Preview active workouts and reconnects · 5.5.2 build ceeaf890d05aaf2e
+
+- Scheduled sessions follow Plan edits while protecting completed warm-ups, typed set values, notes, hold timers and the second side of a started round. Plan changes drop unused rows and exercises. Deload counts and skipped warm-ups survive a refresh. Unscheduled one-off workouts still keep their own copy.
+- Changing an attachment for the current workout still allows planned count changes. Repeated machine swaps remember the last choice without duplicating an exercise added to the plan later. The new card opens and previously checked work stays under its original machine. A focused field can no longer write through an outdated card index during a plan change.
+- A reconnect during an unfinished sync rechecks failed plan and workout uploads. Transient errors with a connection retry after 5, 15, 45 and 120 seconds. Retries read the cloud before writing and stop on account retirement. Preview demo reloads reopen a session that was open in that tab. Active drafts remain local to the device.
+- Verified with lint, worker and schema checks, 290 unit tests, 9 local PostgreSQL tests, focused Chrome checks and an offline restart using the installed service worker. Signed-in reconnect checks use a synthetic account and simulated server. No database migration or backend deployment required.
+
 ## Preview Gemini chat and Meals · 5.5.2 build 46f47d98b50a5ddc
 
 - Built on Preview main `3cf86591`, including the workout history and weigh-in fixes. Meals opens a full-screen conversation with a fixed message bar, inline photo tools, timestamped replies, typing feedback and an editable estimate. Failed sends keep the draft and attachment. Only Log meal writes to the diary.

@@ -114,6 +114,124 @@ test('a saved warm-up keeps the original grip after changing attachments mid-wor
   });
 });
 
+test('changing a routine count after a workout-only attachment change keeps checks and applies the new count',async ({page})=>{
+  const pull = {name:'Lat Pulldown',attachment:'latbar',grip:'wide',sets:3,warmupSets:1};
+  await start(page,pull,[],mixed,{autoWarmup:false,restTimers:false});
+  await page.locator('[data-skip-warmup]').click();
+  const rows=page.locator('.work-sets tbody tr');
+  await rows.first().locator('.w').fill('40');
+  await rows.first().locator('.r').fill('8');
+  await rows.first().locator('.d').check();
+  await page.locator('#session [data-session-setup]').click();
+  const sheet = page.locator('.setup-sheet');
+  await sheet.locator('[name=attachment][value=vbar]').check();
+  await sheet.getByRole('button',{name:'Apply',exact:true}).click();
+  const edit = count => page.evaluate(async count=>{
+    const {state,savePlan}=await import('/js/state.js');
+    Object.assign(state.workouts.Push[0],{sets:count,warmupSets:2});
+    savePlan();
+  },count);
+  await edit(4);
+  expect(await rows.count()).toBe(4);
+  await expect(rows.locator('.d:checked')).toHaveCount(1);
+  await expect(page.locator('.warmup-sets')).toHaveCount(0);
+  await rows.nth(1).locator('.w').fill('45');
+  await rows.nth(1).locator('.r').fill('7');
+  await rows.nth(1).locator('.d').check();
+  await edit(1);
+  await page.locator('#sessionBack').click();
+  await page.locator('#activeBar button').click();
+  await expect(rows).toHaveCount(2);
+  await expect(rows.locator('.d:checked')).toHaveCount(2);
+  await expect(page.locator('.warmup-sets')).toHaveCount(0);
+  await expect(page.locator('[data-session-attachment] img')).toHaveAttribute('src',/vbar-t\.webp$/);
+  const setups = await rows.evaluateAll(items=>items.map(row=>JSON.parse(row.dataset.setup).attachment));
+  expect(setups).toEqual(['latbar','vbar']);
+  await rows.last().locator('.d').uncheck();
+  await edit(3);
+  await expect(rows).toHaveCount(3);
+  await expect(rows.locator('.d:checked')).toHaveCount(1);
+  await expect(rows.nth(1).locator('.w')).toHaveValue('45');
+  await expect(rows.last().locator('.d')).not.toBeChecked();
+});
+
+test('switching machines and saving the routine default never transfers a completed set to the new machine',async ({page})=>{
+  const press={name:'Machine Shoulder Press',grip:'neutral',sets:2,warmupSets:0};
+  await start(page,press,[],mixed,{autoWarmup:false,restTimers:false});
+  const original=page.locator('.ex-card[data-exercise-name="Machine Shoulder Press"]');
+  const replacement=page.locator('.ex-card[data-exercise-name="Plate-Loaded Shoulder Press"]');
+  await original.locator('.work-sets .w').first().fill('35');
+  await original.locator('.work-sets .r').first().fill('8');
+  await original.locator('.work-sets .d').first().check();
+  await original.locator('[data-session-setup]').click();
+  const sheet=page.locator('.setup-sheet');
+  await sheet.locator('[name=version][value="Plate-Loaded Shoulder Press"]').check();
+  await sheet.locator('[name=grip][value=overhand]').check();
+  await sheet.locator('[name=routine]').check();
+  await sheet.getByRole('button',{name:'Apply',exact:true}).click();
+  await expect(replacement).toHaveCount(1);
+  await expect(replacement.locator('.work-sets .w').first()).toBeVisible();
+  await expect(replacement.locator('.d:checked')).toHaveCount(0);
+  await expect(original.locator('.d:checked')).toHaveCount(1);
+  await page.locator('#sessionBack').click();
+  await page.locator('#activeBar button').click();
+  await expect(page.locator('.ex-card')).toHaveCount(2);
+  await expect(original.locator('.work-sets .w').first()).toHaveValue('35');
+  await expect(original.locator('.d:checked')).toHaveCount(1);
+  await expect(replacement.locator('.d:checked')).toHaveCount(0);
+  await expect(replacement.locator('[data-session-setup]')).toContainText('Overhand');
+  expect(await page.evaluate(async ()=>(await import('/js/state.js')).state.workouts.Push))
+    .toMatchObject([{name:'Plate-Loaded Shoulder Press',grip:'overhand'}]);
+});
+
+test('two workout-only machine changes resume on the last choice without duplicating a newly planned lift',async ({page})=>{
+  const press={name:'Machine Shoulder Press',grip:'neutral',sets:2,warmupSets:0};
+  await start(page,press,[],mixed,{autoWarmup:false,restTimers:false});
+  const cards=page.locator('#session .ex-card');
+  for (const name of ['Plate-Loaded Shoulder Press','Smith Machine Shoulder Press']) {
+    await cards.locator('[data-exercise-options]').click();
+    await page.getByRole('button',{name:'Change setup',exact:true}).click();
+    const sheet=page.locator('.setup-sheet');
+    await sheet.locator('[name=version][value="'+name+'"]').check();
+    await sheet.getByRole('button',{name:'Apply',exact:true}).click();
+    await expect(cards).toHaveAttribute('data-exercise-name',name);
+  }
+  await page.locator('#sessionBack').click();
+  await page.locator('#activeBar button').click();
+  expect(await cards.getAttribute('data-exercise-name')).toBe('Smith Machine Shoulder Press');
+  await page.evaluate(async () => {
+    const {state,savePlan}=await import('/js/state.js');
+    state.workouts.Push.push({name:'Smith Machine Shoulder Press',sets:2,target:'8'});
+    savePlan();
+  });
+  expect(await cards.count()).toBe(1);
+  await expect(cards).toHaveAttribute('data-exercise-name','Smith Machine Shoulder Press');
+});
+
+test('cutting the plan to one round still lets the lifter finish the right side they started',async ({page})=>{
+  const pull={name:'Single-Arm Lat Pulldown',attachment:'handle',unilateral:true,sets:6,warmupSets:0};
+  await start(page,pull,[],mixed,{autoWarmup:false,restTimers:false});
+  const rows=page.locator('.work-sets tbody tr');
+  for (const i of [0,1,2]) {
+    await rows.nth(i).locator('.w').fill('25');
+    await rows.nth(i).locator('.r').fill('8');
+    await rows.nth(i).locator('.d').check();
+  }
+  await page.evaluate(async () => {
+    const {state,savePlan}=await import('/js/state.js');
+    state.workouts.Push[0].sets=2;
+    savePlan();
+  });
+  expect(await rows.count()).toBe(4);
+  await expect(rows.locator('.d:checked')).toHaveCount(3);
+  await expect(rows.last().locator('.d')).not.toBeChecked();
+  await expect(rows.last().locator('.d')).toHaveAccessibleName(/R2 done/);
+  await rows.last().locator('.w').fill('25');
+  await rows.last().locator('.r').fill('8');
+  await rows.last().locator('.d').check();
+  await expect(page.locator('#sessionDate')).toHaveText('2/2 sets');
+});
+
 test('the first typed load uses the counted plates even with a different legacy selection',async ({page})=>{
   // Only one 20 is available. The two sides can use eight 10s each.
   await start(page,legPress,[],{plates:[10,20],counts:{10:16,20:1}},{gymPlates:[20,25]});

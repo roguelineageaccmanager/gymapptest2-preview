@@ -423,6 +423,121 @@ test('a first working weight can suggest a warm-up without history and releases 
   await expect(done).toBeEnabled();
 });
 
+test('a workout finished offline uploads once on reconnect and survives a signed-in reload',async ({page})=>{
+  let cloud = null;
+  const uploads = [];
+  await page.context().route('**/rest/v1/workout_data*',async route=>{
+    const request=route.request();
+    if (request.method()==='GET') return route.fulfill({json:cloud ? [cloud] : []});
+    const body=request.postDataJSON();
+    if (request.method()==='PATCH' && new URL(request.url()).searchParams.get('updated_at')!=='eq.'+cloud.updated_at)
+      return route.fulfill({json:[]});
+    cloud={...cloud,...body};
+    if (Object.keys(body.logs || {}).length) uploads.push(body.logs);
+    return route.fulfill({json:[{user_id:uid}]});
+  });
+  const rows=await scheduled(page,false,'Leg Press');
+  await page.context().setOffline(true);
+  const first=rows.first();
+  await first.locator('.w').fill('160');
+  await first.locator('.r').fill('8');
+  await first.locator('.d').check();
+  await page.locator('#sessionMain').click();
+  await page.getByRole('button',{name:'Save workout',exact:true}).click();
+  await expect(page.locator('#session')).toBeHidden();
+  const status=()=>page.evaluate(async()=>{
+    const {state}=await import('/js/state.js');
+    const {todayWorkoutSaveStatus}=await import('/js/cloud/sync.js');
+    const [day,workouts]=Object.entries(state.logs)[0];
+    return [workouts.length,todayWorkoutSaveStatus(day,workouts[0])];
+  });
+  await page.evaluate(async()=>{ await (await import('/js/cloud/sync.js')).syncAll(); });
+  expect(await status()).toEqual([1,'Waiting to sync']);
+  expect(uploads).toHaveLength(0);
+  await page.context().setOffline(false);
+  await expect.poll(status).toEqual([1,'Synced']);
+  await page.reload();
+  await expect(page.locator('#page-today')).toBeVisible();
+  await expect.poll(status).toEqual([1,'Synced']);
+  expect(uploads).toHaveLength(1);
+  expect(Object.values(cloud.logs).flat()).toMatchObject([{day:'Push',exercises:[
+    {name:'Leg Press',sets:[{w:'160',r:'8',done:true}]},
+  ]}]);
+});
+
+test('a plan arriving at reconnect keeps completed warm-ups, typed sets and a running hold',async ({page})=>{
+  await enter(page);
+  await page.evaluate(async () => {
+    const {state,savePlan,saveSettings}=await import('/js/state.js');
+    state.workouts.Push=[
+      {name:'Leg Press',sets:2,warmupSets:1,target:'8',rest:60},
+      {name:'Plank',sets:1,target:'30 s'},
+      {name:'Barbell Bench Press',sets:3,target:'10'},
+      {name:'Pull-Up',sets:1,target:'8'},
+    ];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    Object.assign(state.settings,{weightPicker:false,autoWarmup:false});
+    saveSettings();savePlan();
+  });
+  await page.locator('[data-start-now=Push]').click();
+  await page.context().setOffline(true);
+  const warm=page.locator('.warmup-sets');
+  await warm.locator('.w').fill('40');
+  await warm.locator('.r').fill('5');
+  await warm.locator('.d').check();
+  const plank=page.locator('.ex-card').filter({hasText:'Plank'});
+  const bench=page.locator('.ex-card').filter({hasText:'Bench Press'});
+  await plank.locator('.exercise-title-link').click();
+  await plank.locator('[data-clock-toggle]').click();
+  await bench.locator('.exercise-title-link').click();
+  await bench.locator('.work-sets .w').last().fill('67.5');
+  await bench.locator('.work-sets .r').last().fill('9');
+  await page.context().setOffline(false);
+  await page.evaluate(async () => {
+    await (await import('/js/cloud/sync.js')).syncAll();
+    const {state,savePlan}=await import('/js/state.js');
+    state.workouts.Push=[{name:'Barbell Bench Press',sets:1,target:'10'}];
+    savePlan({silent:true});
+  });
+  const read = () => page.evaluate(async () => {
+    const {read,KEYS}=await import('/js/core/store.js');
+    const draft=Object.values(read(KEYS.drafts,{})).find(d=>d.day==='Push');
+    return {
+      warmup:draft.warmups['Leg Press']?.[0]?.done,
+      hold:!!draft.ex.Plank?.[0]?.clock?.since,
+      typed:draft.ex['Barbell Bench Press']?.[2]?.w,
+      untouched:draft.ex['Pull-Up']!==undefined,
+    };
+  });
+  const expected={warmup:true,hold:true,typed:'67.5',untouched:false};
+  expect(await read()).toEqual(expected);
+  await page.reload();
+  await expect(page.locator('#session')).toBeVisible();
+  expect(await read()).toEqual(expected);
+  await expect(warm.locator('.d')).toBeChecked();
+  await expect(plank.locator('[data-clock-toggle]')).toHaveText('Pause');
+  await expect(bench.locator('.work-sets .r').last()).toHaveValue('9');
+});
+
+test('a plan refresh keeps deload counts and the active input',async ({page})=>{
+  await enter(page);
+  await page.evaluate(async () => {
+    const {state,savePlan,saveSettings}=await import('/js/state.js');
+    state.workouts.Push=[{name:'Plank',sets:5,target:'30 s'}];
+    state.schedule[(new Date().getDay()+6)%7]='Push';
+    Object.assign(state.settings,{deloadWeek:true,weightPicker:false,autoWarmup:false});
+    saveSettings();savePlan();
+  });
+  await page.locator('[data-start-now=Push]').click();
+  const reps=page.locator('.work-sets .r');
+  await expect(reps).toHaveCount(3);
+  await reps.first().fill('35');
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('gym:plan-updated')));
+  expect(await reps.count()).toBe(3);
+  await expect(reps.first()).toBeFocused();
+  await expect(reps.first()).toHaveValue('35');
+});
+
 test('failed finish retains draft, timer and checked set through reload and allows one retry',async ({page})=>{
   const rows=await scheduled(page,false,'Leg Press');
   await rows.first().locator('.w').fill('40');

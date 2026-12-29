@@ -208,7 +208,8 @@ const unfinished = getActive();
 const openSessionKey = previewSession.getItem('gymOpenSession');
 if (unfinished && (openSessionKey === unfinished.key || (openSessionKey === null && isNativeApp()))) {
   const restore = () => {
-    if (!account.ready || state.sync.accountId !== account.user?.id) return;
+    // Demo profiles have their own storage and never start cloud auth.
+    if (!previewDemoProfile && (!account.ready || state.sync.accountId !== account.user?.id)) return;
     stopListening();
     if (!pendingOpen && !isOpen() && getActive()?.key === unfinished.key) openSession(unfinished.day, unfinished.date, {key:unfinished.key});
   };

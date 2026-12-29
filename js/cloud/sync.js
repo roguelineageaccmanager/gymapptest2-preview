@@ -86,11 +86,18 @@ export function initAccount({calendarVisible = () => false} = {}) {
   // A second phone can stay online throughout a remote edit. Only fetch the
   // revision while visible, then use the normal guarded merge for changes.
   setInterval(checkPlanRevision, 10000);
-  window.addEventListener('online', () => { if (account.user && account.ready) syncAll(); });
+  window.addEventListener('online', () => {
+    if (!account.user || !account.ready) return;
+    if (!fullSync) { void syncAll(); return; }
+    // Joining an old offline sync is insufficient if it already tried to
+    // upload this workout. Coalesce reconnects and re-read only on failure.
+    resumeWorkoutSync();
+  });
   document.addEventListener('visibilitychange', () => {
     // One wake-up has one owner. A full sync already reads the plan and calendar.
     if (document.hidden || !navigator.onLine || !account.user || !account.ready || fullSync) return;
     if (Date.now() - lastSyncAttempt > 5 * 60 * 1000) syncAll();
+    else if (workoutFailures.plan || workoutFailures.data) resumeWorkoutSync();
     else if (calendarVisible()) refreshCalendarData();
     else checkPlanRevision();
   });
@@ -118,6 +125,7 @@ async function checkPlanRevision() {
 }
 function retire() {
   generation++;
+  workoutFailures.plan = workoutFailures.data = 0;
   planRevision = undefined;
   fullSync = null;
   lastSyncAttempt = 0;
@@ -354,6 +362,30 @@ async function loadProfile(user) {
 // ---------- per-area sync with read-merge-write ----------
 const running = {}, again = {}, timers = {};
 
+// Wi-Fi can stay connected while a request times out, so the browser may
+// never fire online. Use the same read/merge/write path for every attempt.
+const workoutFailures = {plan:0, data:0};
+const retryDelays = [5000, 15000, 45000, 120000];
+function resumeWorkoutSync() {
+  const owner = generation;
+  for (const area of Object.keys(workoutFailures)) {
+    const resume = () => {
+      if (owner === generation && workoutFailures[area] && navigator.onLine !== false) queue(area, 0);
+    };
+    if (running[area]) void running[area].then(resume);
+    else resume();
+  }
+}
+
+function retryWorkoutSync(area, error) {
+  const offline = navigator.onLine === false;
+  const transient = [408, 429, 500, 502, 503, 504].includes(error?.status) ||
+    /failed to fetch|fetch failed|networkerror|network request failed|load failed|offline|timed? ?out|timeouterror/i.test(error?.message);
+  if (!transient) { workoutFailures[area] = 0; return; }
+  const delay = retryDelays[workoutFailures[area]++];
+  if (!offline && delay !== undefined) queue(area, delay);
+}
+
 function run(area) {
   if (!account.user || !account.ready) return Promise.resolve(false);
   if (running[area]) { again[area] = true; return running[area]; }
@@ -372,15 +404,22 @@ function run(area) {
           ok = await SYNC[area](stale);
         } catch (error) {
           // A newer save may have used up its debounce during this request.
-          // Run that queued pass, but never retry a failure on its own.
+          // Give a queued edit priority over any network retry.
           if (!again[area] || stale()) throw error;
           ok = false;
+        }
+        if (ok && !stale() && Object.hasOwn(workoutFailures, area)) {
+          workoutFailures[area] = 0;
+          if (account.statusArea === area) setStatus(area === 'plan' ? 'Plan synced.' : 'Workouts synced.', 'ok');
         }
         if (ok && !stale() && ['plan','weights'].includes(area)) queue('scores');
       } while (again[area] && account.user && account.ready && !stale());
     } catch (error) {
       ok = false;
-      if (!stale()) setStatus('Saved on this phone. Cloud sync failed: ' + errorText(error), 'error', area);
+      if (!stale()) {
+        if (Object.hasOwn(workoutFailures, area)) retryWorkoutSync(area, error);
+        setStatus('Saved on this phone. Cloud sync failed: ' + errorText(error), 'error', area);
+      }
     } finally {
       if (running[area] === job) running[area] = null;
     }
