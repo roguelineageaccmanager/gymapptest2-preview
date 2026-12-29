@@ -41,18 +41,18 @@ const MIN_AGE = 14;
 const sectionDE = {
   language:['Sprache','Deutsch (Österreich)'],
   appearance:['Darstellung','Design, Hintergrund, Farben und Kalender'],
-  training:['Training und Ranglisten','Pausen, Wiegen und Ranglisten'],
+  training:['Training und Ranglisten','Pausen, Wiegen und Geräte'],
   privacy:['Datenschutz und Mitteilungen','Profilsichtbarkeit und Erinnerungen'],
   backup:['Synchronisierung und Sicherungen','Training und Ernährung sichern'],
   app:['App und Updates','Version, Änderungen und Einführung']
 };
 const SETTINGS_SECTIONS = [
-  ['appearance', 'Customize', 'Theme, background, colors and calendar', icons.settings],
+  ['appearance', 'Customize', 'Theme, background, colors and calendar', icons.palette],
   ['language', 'Language', 'English', icons.globe],
-  ['training', 'Training & rankings', 'Rest timers, weigh-in reminders and leaderboards', icons.dumbbell],
-  ['privacy', 'Privacy & notifications', 'Profile visibility and app alerts', icons.announcement],
-  ['backup', 'Sync & backups', 'Workout and food diary backups', icons.download],
-  ['app', 'App & updates', 'Version, patch notes and tours', icons.sparkle],
+  ['training', 'Training & rankings', 'Timers, weigh-ins and equipment', icons.dumbbell],
+  ['privacy', 'Privacy & notifications', 'Sharing, reminders and alerts', icons.shield],
+  ['backup', 'Sync & backups', 'Workouts and food diary', icons.cloud],
+  ['app', 'App & updates', 'Version, patch notes and tours', icons.update],
 ];
 
 let authMode = 'signin';
@@ -60,20 +60,25 @@ const openColorGroups = new Set();
 let accentOpen = false;
 let settingsSection = '';
 const settingsLinks = [
-  ['Rest timers','[data-rest-timers]','Pausentimer'],
-  ['Rest alert sound','#plan-pane-training [data-edit-rest-sound]'],
-  ['Weight and rep picker','#plan-pane-training [data-plan-weight-picker]'],
-  ['Suggest the same weight','#plan-pane-training [data-suggest-next-weight]','Gleiches Gewicht vorschlagen','copy side next set arm'],
-  ['Backup files','[data-backup-file]','Sicherungen'],
-  ['Themes and colors','[data-settings-section="appearance"]','Designs und Farben','customize appearance wallpaper background glass themes hintergrund glas'],
-  ['Calendar','[data-settings-section="calendar"]','Kalender'],
-  ['Weights','#plan-pane-training .gym-weights [data-workout-unit][aria-pressed=true]','Gewichte','gym weight plates gewichte platten'],
-  ['Gym equipment','[data-advanced-equipment]','Studiogeräte','dumbbells rack machine stack add-ons equipment kurzhanteln bar plate counts'],
-  ['Gym membership','[data-pref="gym"]','Studio und Mitgliedschaft','graz gym membership fitnessstudio'],
-  ['Language','[data-settings-section="language"]','Sprache','english deutsch german englisch'],
-  ['Personal setup','[data-pref="setup"]','Persönliche Einrichtung','onboarding resume fortsetzen'],
-  ['Privacy and notifications','[data-settings-section="privacy"]','Datenschutz und Mitteilungen','quiet hours alerts reminders meals friend requests invites gym dates push ruhezeiten erinnerungen freundschaftsanfragen studioeinladungen'],
-  ['App and updates','[data-settings-section="app"]','App und Updates','version'],
+  ['Rest timers','[data-rest-timers]',icons.clock,'Pausentimer'],
+  ['Rest alert sound','#plan-pane-training [data-edit-rest-sound]',icons.volume,'Pausenton'],
+  ['Weight and rep picker','#plan-pane-training [data-plan-weight-picker]',icons.sliders,'Gewicht und Wiederholungen'],
+  ['Suggest the same weight','#plan-pane-training [data-suggest-next-weight]',icons.copy,'Gleiches Gewicht vorschlagen','copy side next set arm'],
+  ['Backup files','[data-backup-file]',icons.download,'Sicherungen','sync restore export wiederherstellen'],
+  ['Themes and colors','[data-settings-section="appearance"]',icons.palette,'Designs und Farben','customize appearance wallpaper background glass themes hintergrund glas clear stars sterne'],
+  ['Calendar','[data-settings-section="calendar"]',navIcons.calendar,'Kalender'],
+  ['Weights','#plan-pane-training .gym-weights [data-workout-unit][aria-pressed=true]',icons.plate,'Gewichte','gym weight plates gewichte platten'],
+  ['Gym equipment','[data-advanced-equipment]',icons.dumbbell,'Studiogeräte','dumbbells rack machine stack add-ons equipment kurzhanteln bar plate counts'],
+  ['Gym membership','[data-pref="gym"]',icons.pin,'Studio und Mitgliedschaft','graz gym membership fitnessstudio'],
+  ['Language','[data-settings-section="language"]',icons.globe,'Sprache','english deutsch german englisch'],
+  ['Personal setup','[data-pref="setup"]',icons.sliders,'Persönliche Einrichtung','onboarding resume fortsetzen'],
+  ['Privacy and notifications','[data-settings-section="privacy"]',icons.shield,'Datenschutz und Mitteilungen','quiet hours alerts reminders meals friend requests invites gym dates push ruhezeiten erinnerungen freundschaftsanfragen studioeinladungen sharing public'],
+  ['App and updates','[data-settings-section="app"]',icons.update,'App und Updates','version patch notes tour'],
+  ['View my profile','[data-view-my-profile]',icons.person,'Mein Profil ansehen','profile stats ranks'],
+  ['Account settings','[data-account-settings]',icons.padlock,'Kontoeinstellungen','password email username passwort benutzername'],
+  ['Weigh-in reminder','[data-training-pref="weighInReminder"]',icons.scale,'Wiegeerinnerung','weigh in weighin wiegen training'],
+  ['Exercise leaderboards','#exerciseBoardName',icons.trophy,'Übungsranglisten','rankings'],
+  ['Exercise Guide','[data-guide-library]',icons.list,'Übungsanleitung','training'],
 ];
 let closeSectionLayer = null;
 let closeSettingsLayer = null;
@@ -151,14 +156,23 @@ function openAccountSettings() {
 function renderAccountSettings() {
   const p=account.profile;
   render($('page-settings'),html`<div class="account-full-page" data-account-page>
-    <header class="top editor-top" data-view="account-settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${navIcons.crew}<span>Account settings</span></h1></header>
-    <div class="account-page-identity"><div><strong>${p?.display_name||p?.username||'…'}</strong><small class="muted">@${p?.username||'…'}</small></div><button type="button" class="icon-btn account-name-edit" data-edit-names aria-label="Edit names">${icons.edit}</button></div>
+    <header class="top editor-top" data-view="account-settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${icons.person}<span>${tr('Account settings','Kontoeinstellungen')}</span></h1></header>
+    <div class="account-page-identity">${profileAvatar(p?.username,'lg',account.user.id)}<div><strong>${p?.display_name||p?.username||'…'}</strong><small class="muted">@${p?.username||'…'}</small></div><button type="button" class="icon-btn account-name-edit" data-edit-names aria-label="Edit names">${icons.edit}</button></div>
     <div class="card account-security-fields">
-      <section class="account-security-field"><h2>Email</h2><p class="account-value" data-account-email>${account.user.email}</p>${account.user.new_email && account.user.new_email!==account.user.email?html`<p class="muted small">Pending confirmation: ${account.user.new_email}</p>`:''}<button type="button" class="link-btn" data-change-email aria-label="Change email">Change</button></section>
-      <section class="account-security-field"><h2>Password</h2><p class="account-value password-mask" aria-label="Password hidden">••••••••</p><button type="button" class="link-btn" data-change-password aria-label="Change password">Change</button></section>
+      <section class="account-security-field">
+        <h2>${icons.envelope}${tr('Email','E-Mail')}</h2>
+        <p class="account-value" data-account-email>${account.user.email}</p>
+        ${account.user.new_email && account.user.new_email!==account.user.email ? html`<p class="muted small">${tr('Pending confirmation','Bestätigung ausstehend')} · ${account.user.new_email}</p>` : ''}
+        <button type="button" class="link-btn" data-change-email aria-label="${tr('Change email','E-Mail ändern')}">${tr('Change','Ändern')}</button>
+      </section>
+      <section class="account-security-field">
+        <h2>${icons.padlock}${tr('Password','Passwort')}</h2><p class="account-value password-mask" aria-label="${tr('Password hidden','Passwort verborgen')}">••••••••</p>
+        <button type="button" class="link-btn" data-change-password aria-label="${tr('Change password','Passwort ändern')}">${tr('Change','Ändern')}</button>
+      </section>
     </div>
-    <div class="account-session-actions"><button type="button" class="btn btn-soft btn-block" data-signout${busyAttr(signingOut)}>Sign out</button>${dangerCard()}</div>
+    <div class="account-session-actions"><button type="button" class="btn btn-soft btn-block" data-signout${busyAttr(signingOut)}>${icons.signOut}${tr('Sign out','Abmelden')}</button>${dangerCard()}</div>
   </div>`);
+  paintProfileBanners($('page-settings'));
 }
 async function ownedPrompt(options) {
   const owner=account.user?.id;if(!owner)return null;let off;
@@ -213,17 +227,18 @@ export function renderAccountGate() {
 function accountCard() {
   if (!account.user) {
     const id = demoViewer();
-    return id ? html`<section class="settings-destinations">
+    return id ? html`<section class="settings-destinations settings-menu settings-profile">
       <button type="button" class="row row-btn" data-view-my-profile>
-        <span>${profileAvatar('You', 'sm', id)} ${tr('View my profile','Mein Profil ansehen')}</span>${icons.chevron}
+        <span>${profileAvatar('You', 'sm', id)}<span class="settings-menu-text"><b>${tr('View my profile','Mein Profil ansehen')}</b>
+          <small>${tr('Ranks, workouts and meals','Ränge, Trainings und Mahlzeiten')}</small></span></span>${icons.chevron}
       </button></section>` : '';
   }
   const p = account.profile;
-  return html`<section class="card">
+  return html`<section class="card settings-account">
     ${bannerMarkup(account.user.id, 'account-banner-preview')}
     <header class="card-head"><div class="account-identity">${profileAvatar(p?.username, 'lg', account.user.id)}<div class="account-name-copy"><div class="account-name-line"><h2><button type="button" class="account-profile-link" data-view-my-profile>${p?.display_name || p?.username || '…'}</button></h2><button type="button" class="icon-btn account-name-edit" data-edit-names aria-label="Edit names">${icons.edit}</button></div><small class="muted">@${p?.username || '…'}</small></div></div></header>
-    <div class="btn-row profile-edit-actions"><button type="button" class="btn btn-soft" data-edit-picture>Edit picture</button><button type="button" class="btn btn-soft" data-edit-banner>Edit banner</button></div>
-    <button type="button" class="btn btn-soft btn-block" data-account-settings>Account settings ${icons.chevron}</button>
+    <div class="btn-row profile-edit-actions"><button type="button" class="btn btn-soft" data-edit-picture>${icons.camera}${tr('Edit picture','Bild ändern')}</button><button type="button" class="btn btn-soft" data-edit-banner>${icons.image}${tr('Edit banner','Banner ändern')}</button></div>
+    <button type="button" class="row row-btn" data-account-settings>${icons.padlock}${tr('Account settings','Kontoeinstellungen')}${icons.chevron}</button>
   </section>`;
 }
 
@@ -242,7 +257,7 @@ function exerciseLeaderboardsCard() {
     ...Object.values(state.workouts).flatMap((workout) => workout.map((e) => e.name)),
   ])].sort((a, b) => a.localeCompare(b));
   return html`<section class="card" data-key="exercise-leaderboards">
-    <div class="card-head"><h2>Exercise leaderboards</h2><span class="muted small">${selected.length}/8</span></div>
+    <div class="card-head"><h2>${icons.trophy}${tr('Exercise leaderboards','Übungsranglisten')}</h2><span class="muted small">${selected.length}/8</span></div>
     <form id="exerciseBoardForm" class="exercise-board-form">
       <label class="field"><span>Add an exercise</span>
         <input class="input" id="exerciseBoardName" value="${exerciseBoardDraft}" maxlength="80" placeholder="Search or type an exercise" autocomplete="off" enterkeyhint="done">
@@ -488,18 +503,18 @@ function savedThemes() {
 function trainingCard() {
   return html`<section class="card" data-key="training">
     <h2 tabindex="-1">Training</h2>
-    <button type="button" class="row row-btn" data-guide-library><span>${icons.list} Exercise Guide</span>${icons.chevron}</button>
-    <label class="toggle"><input type="checkbox" role="switch" data-training-pref="weighInReminder"${state.settings.weighInReminder !== false ? ' checked' : ''}><span>Weigh-in reminder after training</span></label>
-    <label class="toggle"><input type="checkbox" role="switch" data-rest-timers${state.settings.restTimers !== false ? ' checked' : ''}><span>Rest timers</span></label>
-
+    <button type="button" class="row row-btn" data-guide-library>${icons.list}<span>${tr('Exercise Guide','Übungsanleitung')}</span>${icons.chevron}</button>
+    <label class="toggle"><input type="checkbox" role="switch" data-training-pref="weighInReminder"${state.settings.weighInReminder !== false ? ' checked' : ''}><span>${icons.scale}${tr('Weigh-in reminder after training','Nach dem Training ans Wiegen erinnern')}</span></label>
+    <label class="toggle"><input type="checkbox" role="switch" data-rest-timers${state.settings.restTimers !== false ? ' checked' : ''}><span>${icons.clock}${tr('Rest timers','Pausentimer')}</span></label>
   </section>`;
 }
 
 function backupCard() {
   const switched = !!readText(KEYS.switchBackup);
   return html`<section class="card" data-key="backup">
-    <h2>Workout backup</h2>
-    ${account.user && account.ready ? html`<button type="button" class="row row-btn" data-sync-schedule><span>${icons.calendar} Sync schedule &amp; calendar</span> ${icons.chevron}</button>` : ''}
+    <h2>${icons.dumbbell}${tr('Workout backup','Trainingssicherung')}</h2>
+    <p class="muted small">${tr('Keep a copy of your plan and workout history.','Speichere eine Kopie deines Plans und deiner Trainingsverläufe.')}</p>
+    ${account.user && account.ready ? html`<button type="button" class="row row-btn" data-sync-schedule><span>${navIcons.calendar} Sync schedule &amp; calendar</span> ${icons.chevron}</button>` : ''}
     <div class="btn-row">
       <button type="button" class="btn btn-soft" data-backup-file>${icons.download} Save file</button>
       <button type="button" class="btn btn-soft" data-backup-copy>${icons.copy} Copy</button>
@@ -511,7 +526,7 @@ function backupCard() {
 }
 
 function dangerCard() {
-  return account.user ? html`<button type="button" class="btn btn-danger" data-delete-account${busyAttr(deleting)}>${deleting ? 'Deleting…' : 'Delete account'}</button>` : '';
+  return account.user ? html`<button type="button" class="btn btn-danger" data-delete-account${busyAttr(deleting)}>${icons.trash}${deleting ? tr('Deleting…','Wird gelöscht…') : tr('Delete account','Konto löschen')}</button>` : '';
 }
 
 function setAuthError(message) {
@@ -530,29 +545,56 @@ function settingsSectionBody(section) {
   </div>`;
   if (section === 'training') return html`${trainingCard()}${equipmentSettings()}${account.user ? exerciseLeaderboardsCard() : ''}`;
   if (section === 'backup') return html`${backupCard()}${foodBackupControls()}`;
-  if (section === 'privacy') return html`<section class="card settings-privacy" data-key="privacy-options">
-    <div><label class="toggle"><input type="checkbox" data-public-profile${account.profile?.public_profile !== false ? raw(' checked') : ''}><span>${tr('Public profile','Öffentliches Profil')}</span></label>
-      <p class="muted small">${account.profile?.public_profile !== false ? tr('Signed-in members can find your profile.','Angemeldete Mitglieder können dein Profil finden.') : tr('Only accepted friends can find and open your profile. You can still invite others.','Nur Freunde können dein Profil finden und öffnen. Du kannst weiterhin andere einladen.')}</p></div>
-    <div><label class="toggle"><input type="checkbox" data-score-sharing${account.profile?.share_scores === true ? raw(' checked') : ''}><span>${tr('Join friends leaderboard','An der Rangliste teilnehmen')}</span></label>
-      <p class="muted small">${tr('Accepted friends can see your rank, workouts and completed set totals.','Freunde sehen deinen Rang, deine Trainings und die Zahl abgeschlossener Sätze.')}</p></div>
-    <div><label class="toggle"><input type="checkbox" data-share-weight${account.profile?.share_latest_weight === true ? raw(' checked') : ''}><span>${tr('Share latest weigh-in','Letztes Gewicht teilen')}</span></label>
-      <p class="muted small">${tr('Shares one weigh-in with accepted friends.','Teilt nur das letzte Gewicht mit Freunden.')}</p></div>
-    <div><label class="field"><span>${tr('Workout reminder','Trainingserinnerung')}</span>
-      <input class="input" type="time" data-alert-time="trainingReminder" value="${state.settings.trainingReminder || ''}"></label>
-      <button class="link-btn" data-clear-training>${tr('Turn off workout reminders','Trainingserinnerungen ausschalten')}</button>
-      <p class="muted small">${tr('For scheduled days while the app is open.','An Trainingstagen bei geöffneter App.')}</p>
-      ${[['quietStart',tr('Quiet from','Ruhe ab')],['quietEnd',tr('Until','Bis')]].map(([key,title])=>html`<label class="field"><span>${title}</span><input class="input" type="time" data-alert-time="${key}" value="${state.settings[key] || ''}"></label>`)}
-      <p class="muted small">${previewWeb() ? tr('Quiet hours silence workout and meal reminders, gym invites and friend requests.','Ruhezeiten gelten für Trainings- und Mahlzeitenerinnerungen, Studioeinladungen und Freundschaftsanfragen.') : tr('Quiet hours apply to workout and meal reminders only.','Ruhezeiten gelten für Training und Mahlzeiten.')}</p>
-    </div>
-    <div><label class="toggle"><input type="checkbox" data-meal-reminders${state.settings.mealReminders === true ? raw(' checked') : ''}><span>${tr('Meal reminders','Mahlzeitenerinnerungen')}</span></label>
-      <p class="muted small">${tr('Remind me about unlogged meals while the app is open.','Bei geöffneter App an fehlende Mahlzeiten erinnern.')}</p></div>
-    ${previewWeb() ? html`<div><label class="toggle"><input type="checkbox" data-request-alerts${requestAlertsOn() ? raw(' checked') : ''}><span>${tr('Friend requests','Freundschaftsanfragen')}</span></label>
-      <p class="muted small">${updateAlertsSupport().supported ? tr('Get new requests and know when someone accepts yours, even with the app closed.','Neue Anfragen und Zusagen auch bei geschlossener App erhalten.') : updateAlertsSupport().hint}</p></div>` : ''}
-    <div><label class="toggle"><input type="checkbox" data-date-alerts${dateAlertsOn() ? raw(' checked') : ''}><span>${tr('Friends’ gym dates','Studiotreffen mit Freunden')}</span></label>
-      ${previewWeb() ? html`<p class="muted small">${tr('Get gym invites and see who accepts yours.','Erhalte Einladungen und sieh, wer deine annimmt.')}</p>` : ''}</div>
-    <div><label class="toggle"><input type="checkbox" data-update-alerts${updateAlertsOn() ? raw(' checked') : ''}><span>${tr('App updates','App-Updates')}</span></label>
-      <p class="muted small">${previewWeb() || updateAlertsSupport().supported ? tr('New versions of the app.','Neue App-Versionen.') : updateAlertsSupport().hint}</p></div>
-  </section>`;
+  if (section === 'privacy') {
+    const web = previewWeb(), support = updateAlertsSupport();
+    const visible = account.profile?.public_profile !== false;
+    const toggle = (key, checked, title, hint) => html`
+      <label class="toggle" data-key="privacy-${key}">
+        <span><b id="privacy-${key}">${title}</b>${hint ? html`<small id="hint-${key}">${hint}</small>` : ''}</span>
+        <input type="checkbox" data-${key} aria-labelledby="privacy-${key}"${hint ? html` aria-describedby="hint-${key}"` : ''}${checked ? raw(' checked') : ''}>
+      </label>`;
+    return html`<div class="settings-privacy" data-key="privacy-options">
+      <section class="card" aria-labelledby="sharing-title">
+        <h2 id="sharing-title">${icons.users}${tr('Profile sharing','Profilfreigabe')}</h2>
+        ${toggle('public-profile', visible, tr('Public profile','Öffentliches Profil'), visible
+          ? tr('Anyone signed in can find and view your profile.','Alle angemeldeten Mitglieder können dein Profil finden und ansehen.')
+          : tr('Only friends can see your profile. You can still invite others.','Nur Freunde sehen dein Profil. Du kannst weiterhin andere einladen.'))}
+        ${toggle('score-sharing', account.profile?.share_scores === true, tr('Join friends leaderboard','An der Rangliste teilnehmen'),
+          tr('Accepted friends see your rank, workouts and completed set totals.','Freunde sehen deinen Rang, deine Trainings und die Zahl abgeschlossener Sätze.'))}
+        ${toggle('share-weight', account.profile?.share_latest_weight === true, tr('Share latest weigh-in','Letztes Gewicht teilen'),
+          tr('Share your most recent weight with accepted friends.','Teile nur dein letztes Gewicht mit Freunden.'))}
+      </section>
+      <section class="card" aria-labelledby="reminders-title">
+        <h2 id="reminders-title">${icons.clock}${tr('Reminders','Erinnerungen')}</h2>
+        <div class="privacy-workout">
+          <label for="workout-reminder">${tr('Workout reminder','Trainingserinnerung')}</label>
+          <input class="input" type="time" id="workout-reminder" data-alert-time="trainingReminder" aria-describedby="hint-training" value="${state.settings.trainingReminder || ''}">
+          <button type="button" class="link-btn" data-clear-training aria-label="${tr('Turn off workout reminders','Trainingserinnerungen ausschalten')}">${tr('Turn off','Ausschalten')}</button>
+        </div>
+        <small id="hint-training">${tr('On scheduled workout days while the app is open.','An Trainingstagen bei geöffneter App.')}</small>
+        ${toggle('meal-reminders', state.settings.mealReminders === true, tr('Meal reminders','Mahlzeitenerinnerungen'),
+          tr('For unlogged meals while the app is open.','Bei geöffneter App an fehlende Mahlzeiten erinnern.'))}
+        <div class="privacy-hours">
+          ${[['quietStart',tr('Quiet from','Ruhe ab')],['quietEnd',tr('Until','Bis')]].map(([key,title])=>html`
+            <label class="field"><span>${title}</span>
+              <input class="input" type="time" data-alert-time="${key}" aria-describedby="hint-quiet" value="${state.settings[key] || ''}">
+            </label>`)}
+        </div>
+        <small id="hint-quiet">${web
+          ? tr('Quiet hours mute reminders, gym invites and friend requests.','Ruhezeiten gelten für Erinnerungen, Studioeinladungen und Freundschaftsanfragen.')
+          : tr('Quiet hours apply to workout and meal reminders only.','Ruhezeiten gelten nur für Trainings- und Mahlzeitenerinnerungen.')}</small>
+      </section>
+      <section class="card" aria-labelledby="notifications-title">
+        <h2 id="notifications-title">${icons.announcement}${tr('Notifications','Mitteilungen')}</h2>
+        ${web ? toggle('request-alerts', requestAlertsOn(), tr('Friend requests','Freundschaftsanfragen'),
+          support.supported ? tr('New requests and acceptances, even with the app closed.','Neue Anfragen und Zusagen auch bei geschlossener App.') : support.hint) : ''}
+        ${toggle('date-alerts', dateAlertsOn(), tr('Friends’ gym dates','Studiotreffen mit Freunden'),
+          web ? tr('Get gym invites and see who accepts yours.','Erhalte Einladungen und sieh, wer deine annimmt.') : '')}
+        ${toggle('update-alerts', updateAlertsOn(), tr('App updates','App-Updates'),
+          web || support.supported ? tr('Know when a new version is available.','Erfahre, wenn eine neue Version verfügbar ist.') : support.hint)}
+      </section>
+    </div>`;
+  }
   return html`
     <div class="notice update-notice" data-key="update"><div class="update-row"><span class="update-version" aria-label="Current version ${APP_VERSION}">v${APP_VERSION}</span>${storeUpdateLink() ? html`<a class="btn btn-primary btn-sm" data-apply-android-update href="${storeUpdateLink().url}" target="_blank" rel="noopener">${storeUpdateLink().title}</a>` : html`<button type="button" class="btn btn-primary btn-sm" data-apply-update${busyAttr(applyingUpdate)}>${applyingUpdate ? 'Working…' : updateOffer()?.action || 'Install latest update'}</button>`}</div>
       ${previewBuilds() ? html`<small data-preview-builds>${previewBuilds()}</small>` : ''}</div>
@@ -564,15 +606,27 @@ function settingsSectionBody(section) {
     </section>`;
 }
 
+function sectionHint(id, fallback) {
+  if (id === 'app') return `v${APP_VERSION} · ${tr('Patch notes and tours','Änderungen und Einführung')}`;
+  if (id !== 'appearance') return fallback;
+  return [currentPreset()?.name || tr('Custom theme','Eigenes Design'),
+    usesGlassSurfaces(state.settings) && tr('Glass','Glas'),
+    usesClearBackgrounds(state.settings) && tr('Clear backgrounds','Transparente Flächen'),
+  ].filter(Boolean).join(' · ');
+}
+
 function settingsMatches(value) {
   const query = value.trim().toLowerCase();
   if (!query) return '';
-  const matches = settingsLinks.flatMap(([label,selector,de,keywords],index) =>
-    (account.user || !selector.includes('"privacy"')) && [label,de,keywords].join(' ').toLowerCase().includes(query)
-      ? [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${tr(label,de || label)} ${icons.chevron}</button>`] : []);
+  const matches = settingsLinks.flatMap(([label,selector,icon,de,keywords],index) => {
+    if (!account.user && ['[data-settings-section="privacy"]','[data-account-settings]','#exerciseBoardName'].includes(selector)) return [];
+    if (selector === '[data-view-my-profile]' && !account.user && !demoViewer()) return [];
+    if (![label,de,keywords].join(' ').toLowerCase().includes(query)) return [];
+    return [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${icon}<span>${tr(label,de)}</span>${icons.chevron}</button>`];
+  });
   if (query.length >= 2) {
     for (const preset of PALETTES.filter(item => item.name.toLowerCase().includes(query) || item.id.replaceAll('-', ' ').includes(query))) {
-      matches.push(html`<button type="button" class="row row-btn" data-find-theme="${preset.id}">${tr('Theme','Design')} · ${preset.name} ${icons.chevron}</button>`);
+      matches.push(html`<button type="button" class="row row-btn" data-find-theme="${preset.id}"><span class="theme-palette" data-theme-swatch="${preset.id}" aria-hidden="true"></span><span>${tr('Theme','Design')} · ${preset.name}</span>${icons.chevron}</button>`);
     }
   }
   return matches.length ? matches : tr('No matching settings','Keine passenden Einstellungen');
@@ -604,13 +658,13 @@ export function renderSettings() {
       <div data-search-results aria-live="polite">${settingsMatches(search)}</div>
     </div>
     <div data-key="account-${account.user ? 'in' : 'out'}">${accountCard()}</div>
-    ${previewDemoProfile ? html`<p class="muted small" data-key="demo-alerts">${tr('Demo alerts appear in the app. Sign in on the main Preview phone to get alerts while the app is closed.','In der Demo erscheinen Hinweise nur in der App. Melde dich auf dem ersten Preview-Gerät an, um auch bei geschlossener App Benachrichtigungen zu erhalten.')}</p>` : ''}
+    ${previewDemoProfile ? html`<p class="muted small" data-key="demo-alerts">${icons.announcement}${tr('Demo alerts appear in the app. Sign in on the main Preview phone for push alerts.','Demo-Hinweise erscheinen in der App. Für Push-Mitteilungen melde dich auf dem ersten Preview-Gerät an.')}</p>` : ''}
     ${account.user && isAppOwner() ? html`<section class="settings-destinations" aria-labelledby="owner-title" data-key="owner-tools"><h2 id="owner-title">Owner</h2>
       <button type="button" class="row row-btn" data-owner-tools><span>${icons.users} Manage members</span> ${icons.chevron}</button></section>` : ''}
     ${preferenceCard()}
     <section class="settings-destinations settings-menu" aria-label="Settings sections" data-key="settings-menu">
       ${SETTINGS_SECTIONS.filter(([id]) => id !== 'privacy' || account.user).map(([id,title,help,icon]) => html`
-        <button type="button" class="row row-btn" data-settings-section="${id}" data-key="settings-${id}"><span>${icon}<span class="settings-menu-text"><b>${tr(title,sectionDE[id][0])}</b><small>${tr(help,sectionDE[id][1])}</small></span></span></button>`)}
+        <button type="button" class="row row-btn" data-settings-section="${id}" data-key="settings-${id}"><span>${icon}<span class="settings-menu-text"><b>${tr(title,sectionDE[id][0])}</b><small>${sectionHint(id,tr(help,sectionDE[id][1]))}</small></span></span>${icons.chevron}</button>`)}
     </section>`);
   // Color dots as they are shown in this theme (set through the CSS object model; inline styles are blocked).
   const shown = currentTheme().shown;
@@ -798,7 +852,9 @@ export function initSettings() {
     renderSettings();
   });
   on(page,'input','[data-search-settings]',(_,input)=>{
-    render(page.querySelector('[data-search-results]'),html`${settingsMatches(input.value)}`);
+    const results = page.querySelector('[data-search-results]');
+    render(results,html`${settingsMatches(input.value)}`);
+    paintPaletteSwatches(results);
   });
   on(page,'click','[data-find-theme]',(_,button)=>{
     const id=button.dataset.findTheme;
@@ -811,7 +867,7 @@ export function initSettings() {
   on(page,'click','[data-settings-jump]',async (_,button)=>{
     const [,selector]=settingsLinks[Number(button.dataset.settingsJump)];
     const owner=account.user?.id;
-    if(selector.startsWith('[data-pref=')) {
+    if(selector.startsWith('[data-pref=') || selector==='[data-account-settings]' || selector==='[data-view-my-profile]') {
       page.querySelector(selector)?.click();
       return;
     }
@@ -834,7 +890,7 @@ export function initSettings() {
       openEquipment(false);
       return;
     }
-    if(selector==='[data-rest-timers]')openSettingsSection('training');
+    if(['[data-rest-timers]','[data-training-pref="weighInReminder"]','#exerciseBoardName','[data-guide-library]'].includes(selector))openSettingsSection('training');
     if(selector==='[data-backup-file]')openSettingsSection('backup');
     const target=document.querySelector(selector);
     target?.focus({preventScroll:true});

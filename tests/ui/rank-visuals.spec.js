@@ -28,7 +28,10 @@ for(const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]){
       await page.screenshot({path:info.outputPath(name+'.png'),scale:'css'});
     };
     await expect(hero).toHaveClass(/rank-in-view/);
-    await expect(hero.locator('.division-goal')).toHaveText(/LP to /);
+    await expect(hero.getByRole('progressbar')).toBeVisible();
+    await expect(hero.locator('.rank-hero-lp')).toContainText('LP');
+    await expect(hero).not.toContainText('LP to');
+    expect(await hero.evaluate(el=>el.offsetHeight)).toBeLessThan(84);
     await expect(body).toHaveCSS('outline-style','none');
     await expect(body.locator('.bodygraph-legend')).toHaveCount(0);
     expect(await hero.evaluate(el=>getComputedStyle(el,'::after').backgroundImage)).toContain('radial-gradient');
@@ -41,6 +44,11 @@ for(const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]){
     await page.locator('[data-rank-info]').click();
     const ladder=page.locator('.rank-info-sheet');
     await expect(ladder.locator('[aria-current=true] .current-step')).toHaveCount(1);
+    const crests = ladder.locator('.rank-emblem');
+    await expect(crests).toHaveCount(10);
+    await expect(crests.locator('.emblem-division')).toHaveCount(0);
+    const marks = await crests.locator('.emblem-mark').evaluateAll(paths=>paths.map(p=>p.getAttribute('d')));
+    expect(new Set(marks).size).toBe(10);
     await expect(ladder).toHaveCSS('opacity','1');
     await check(ladder.locator('.sheet-body'),'ladder');
     await ladder.locator('[data-sheet-close]').click();
@@ -50,7 +58,7 @@ for(const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]){
     await chest.locator('[data-strength-lift="Barbell Bench Press"]').click();
     const lift=page.locator('.strength-detail');
     await expect(lift.getByRole('region',{name:'Muscles worked'}).locator('dd')).toHaveText(['Chest','Shoulders, Triceps']);
-    await expect(lift.locator('.lift-goal')).toContainText('LP to');
+    await expect(lift).not.toContainText('LP to');
     await expect(lift.locator('.lift-goal b')).toContainText('Target ≈');
     await expect(lift.locator('.rank-workout .scoring-set')).toBeVisible();
     await expect(lift.locator('.strength-metrics')).toContainText('Working sets');

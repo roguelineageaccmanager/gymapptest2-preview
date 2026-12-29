@@ -5,6 +5,7 @@ import { html, avatar, render } from '../core/dom.js';
 import { profileBanner } from '../cloud/profile-banners.js';
 import { profilePicture } from '../cloud/profile-pictures.js';
 import { inkFor } from '../domain/theme.js';
+import { icons, navIcons } from './icons.js';
 
 export function profileAvatar(name, size, id) {
   return html`<span class="profile-avatar" data-profile-avatar="${id}">${avatar(name, size, profilePicture(id))}</span>`;
@@ -56,8 +57,8 @@ export function memberStatus(id, status, next) {
   const date = next?.workout_date;
   const days = isYmd(date) ? Math.round((Date.parse(date) - Date.parse(ymd())) / 86400000) : null;
   const when = days === null ? '' : days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days > 1 ? 'In ' + days + ' days' : relativeDay(parseYmd(date));
-  return html`<small class="member-presence" data-member-status="${id}" id="member-status-${id}">${status || 'Offline'}</small>
-    ${next && when ? html`<small class="member-next-workout" id="member-next-${id}"><time datetime="${date}">${when}</time>: ${next.workout_name}</small>` : ''}`;
+  return html`<small class="member-presence" id="member-status-${id}">${icons.dumbbell}<span data-member-status="${id}">${status || 'Offline'}</span></small>
+    ${next && when ? html`<small class="member-next-workout" id="member-next-${id}">${navIcons.calendar}<time datetime="${date}">${when}</time>: ${next.workout_name}</small>` : ''}`;
 }
 
 listen('gym:presence', () => {

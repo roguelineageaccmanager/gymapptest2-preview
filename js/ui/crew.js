@@ -257,7 +257,7 @@ function byRank(friends) {
 }
 /** Small green check after the name when the person saved a workout today. */
 const trainedMark = row => row?.last_workout_on === ymd() ? html`<span class="trained-today" title="Trained today"><span class="sr-only">, trained today</span></span>` : '';
-const CREW_TAB_ICONS = {ranking:icons.star, friends:navIcons.crew, dates:navIcons.calendar};
+const CREW_TAB_ICONS = {ranking:icons.trophy, friends:navIcons.crew, dates:navIcons.calendar};
 const SECTIONS = [['ranking', 'Leaderboard'], ['friends', 'Friends'], ['dates', 'Gym dates'], ['announcements', 'Announcements']];
 
 function crewPanel(tab) {
@@ -323,10 +323,11 @@ function loadingCard(text) {
 function requestList(requests, incoming) {
   if (!requests.length) return '';
   const key = incoming ? 'req' : 'sent';
-  return html`<h2 class="section-title" data-key="${key}-title">${incoming ? 'Requests' : 'Sent requests'} <span class="muted">${requests.length}</span></h2>
+  return html`<h2 class="section-title" data-key="${key}-title">${incoming ? icons.userPlus : icons.envelope}${incoming ? 'Requests' : 'Sent requests'} <span class="muted">${requests.length}</span></h2>
     <div class="friend-cards" data-key="${key}-list">${requests.map(x => html`
       <div class="row row-request friend-card" data-key="${key}-${x.id}" tabindex="-1">
-        <div class="request-person">${profileAvatar(senderName(x), 'md', x.userId)}<b>${senderName(x)}</b></div>
+        <div class="request-person">${profileAvatar(senderName(x), 'md', x.userId)}<div><b>${senderName(x)}</b>
+          ${x.username && senderName(x) !== x.username ? html`<small>@${x.username}</small>` : !incoming ? html`<small>Awaiting reply</small>` : ''}</div></div>
         <div class="request-actions">${incoming ? html`
           <button type="button" class="btn btn-primary btn-sm" data-accept="${x.id}"${busyAttr(pending.has(x.id))} aria-label="Accept request from ${x.username}">Accept</button>
           <button type="button" class="btn btn-ghost btn-sm" data-decline="${x.id}" data-user="${x.userId}" data-name="${x.username}"${busyAttr(pending.has(x.id))} aria-label="Decline request from ${x.username}">Decline</button>` : html`
@@ -343,11 +344,11 @@ function friendsPanel() {
     <form class="input-row friend-form" id="addFriendForm" data-key="add-friend">
       <label class="sr-only" for="friendName">Add a friend by username</label>
       <input class="input" id="friendName" data-section-draft autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21" placeholder="@username" enterkeyhint="send">
-      <button class="btn btn-primary" type="submit"${busyAttr(pending.has('add'))}>${icons.plus}Add friend</button>
+      <button class="btn btn-primary" type="submit"${busyAttr(pending.has('add'))}>${icons.userPlus}Add friend</button>
     </form>
     ${requestList(f.incoming, true)}
     <div class="friends-heading" data-key="friends-title">
-      <h2 class="section-title">Friends ${f.friends.length ? html`<span class="muted">${f.friends.length}</span>` : ''}</h2>
+      <h2 class="section-title">${icons.users}Friends ${f.friends.length ? html`<span class="muted">${f.friends.length}</span>` : ''}</h2>
       ${live ? html`<button class="link-btn" type="button" data-training-now aria-haspopup="dialog" aria-label="Training now, ${live} ${live === 1 ? 'friend' : 'friends'}">${icons.dumbbell}${live} training now${icons.chevron}</button>` : ''}
     </div>
     ${f.friends.length ? html`<div class="friend-cards" data-key="friends-list">${byRank(f.friends).map((x) => {
@@ -401,8 +402,8 @@ function scoreText(value, board) {
 }
 
 const boardDescriptions = {
-  rank:[icons.star, 'Highest strength rank first'],
-  sets:[icons.list, 'All completed working sets'],
+  rank:[icons.medal, 'Compare strength ranks and LP'],
+  sets:[icons.list, 'Completed sets excluding warm-ups'],
   workouts:[navIcons.calendar, 'Saved training sessions'],
   'gym-time':[icons.clock, 'Time spent training'],
   streak:[icons.flame, 'Longest training streak'],
@@ -450,10 +451,11 @@ function rankingPanel() {
     entry.position = position;
   });
   const mine = ranked.find(x => x.row.user_id === me());
+  const [boardIcon,description] = boardDescriptions[crew.leaderboardBoard] || [icons.dumbbell, 'Best weight lifted'];
   return html`
     <section class="card leaderboard-controls" data-key="leaderboard-controls">
-      <h2><span class="section-symbol">${icons.trophy}Leaderboard</span>${mine ? html`<small class="leaderboard-you">You're #${mine.position} of ${ranked.length}</small>` : ''}</h2>
-      <button type="button" class="board-picker" data-leaderboard-picker aria-label="Choose leaderboard" aria-haspopup="dialog"><span><b>${boards.find(([id]) => id === crew.leaderboardBoard)[1]}</b></span>${icons.chevron}</button>
+      <h2>${mine ? html`<span class="section-symbol">${icons.trophy}Your position</span><small class="leaderboard-you">#${mine.position} of ${ranked.length}</small>` : html`<span class="section-symbol">${icons.trophy}Leaderboard</span>`}</h2>
+      <button type="button" class="board-picker" data-leaderboard-picker aria-label="Choose leaderboard" aria-description="${description}" aria-haspopup="dialog">${boardIcon}<b>${boards.find(([id]) => id === crew.leaderboardBoard)[1]}</b>${icons.down}</button>
 
     </section>
     <div class="ranking" data-key="ranking-list">
@@ -615,10 +617,9 @@ export function initCrew() {
       body: html`<div class="board-options" role="listbox" aria-label="Leaderboard category">${boards.map(([id,label]) => {
         const [icon, description] = boardDescriptions[id] || [icons.dumbbell, 'Best weight lifted'];
         const selected = id === crew.leaderboardBoard;
-        return html`<button type="button" class="board-option${selected ? ' selected' : ''}" role="option" aria-selected="${String(selected)}" data-board="${id}">
+        return html`<button type="button" class="board-option${selected ? ' selected' : ''}" role="option" aria-selected="${String(selected)}" data-board="${id}" tabindex="${selected ? '0' : '-1'}">
           <span class="board-symbol" aria-hidden="true">${icon}</span>
           <span class="row-main"><b>${label}</b><small>${description}</small></span>
-          ${selected ? html`<span class="tick">${icons.check}</span>` : ''}
         </button>`;
       })}</div>`,
       onMount: (sheet, close) => sheet.querySelectorAll('[data-board]').forEach((button) => { button.onclick = () => close(button.dataset.board); }),

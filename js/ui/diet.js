@@ -434,7 +434,7 @@ async function takeFoodPhoto(mode) {
 }
 
 export function foodBackupControls() {
-  return html`<details class="card" data-key="food-backup"><summary>Food backup</summary>
+  return html`<details class="card" data-key="food-backup"><summary>${navIcons.diet}Food backup${icons.down}</summary>
     <p class="muted small" data-diary-backup role="status">${dietBackupText()}</p>
     <div class="btn-row">${button('json','Export JSON')} ${button('csv','Export CSV')} ${button('import','Import diary')}</div>
     <input type="file" accept=".json,.csv,application/json,text/csv" data-diet-import hidden></details>`;

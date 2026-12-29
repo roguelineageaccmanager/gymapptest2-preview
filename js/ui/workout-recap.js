@@ -76,7 +76,7 @@ function progression({ overall, lifts }) {
     <div><p class="eyebrow">${heading}</p>
       <div class="recap-rank-line"><b>${after.name}</b><span>${after.lp} LP</span>${delta ? html`<strong>${signed(delta)} LP</strong>` : ''}</div>
       ${rankMeter(after)}
-      <small>${after.next ? after.lpToNext + ' LP to ' + after.next.name : 'Highest tier reached'}</small>
+      ${after.next ? '' : html`<small>Highest tier reached</small>`}
     </div>
   </section>` : ''}
   ${lifts.length ? html`<details class="recap-lifts"><summary>${icons.bolt} Lift ranks <span>${lifts.length}</span>${icons.chevron}</summary>

@@ -1,11 +1,25 @@
 # Gym app project memory
 
+## Preview Friends, Settings and original rank emblems · 5.5.2 build c918c9ee562c2658
+
+- Integrated the Friends and Settings branch with the Meals chat and icon updates from `d0c51e3a` and active-workout and reconnect fixes from `58faa3bf`. The latter's session, sync and main files are unchanged. Kept the shared trophy and medal icons, plus the section icons in Today, Plan and Stats. No backend changes.
+- The chosen design keeps the original ten tier symbols and shield shape, strengthens Silver on White and removes the small diamonds under the emblem. Stats uses a narrower card with the current rank, LP, progress and ladder control. Removed remaining-LP sentences from rank views, profiles and recaps. Exercise load targets, LP calculations, the body map and rank divisions remain available.
+- Verified the final combination with lint, worker fingerprint verification, 290 unit tests and 18 focused Chrome checks covering rank visuals, Silver contrast, Friends, Settings, Meals chat and workout recap exports. Checked 320, 390 and 430 px with normal and reduced motion. Header, Today notice and Progress picture layout ideas are for a later review.
+
 ## Preview active workouts and reconnects · 5.5.2 build ceeaf890d05aaf2e
 
 - Scheduled sessions follow Plan edits while protecting completed warm-ups, typed set values, notes, hold timers and the second side of a started round. Plan changes drop unused rows and exercises. Deload counts and skipped warm-ups survive a refresh. Unscheduled one-off workouts still keep their own copy.
 - Changing an attachment for the current workout still allows planned count changes. Repeated machine swaps remember the last choice without duplicating an exercise added to the plan later. The new card opens and previously checked work stays under its original machine. A focused field can no longer write through an outdated card index during a plan change.
 - A reconnect during an unfinished sync rechecks failed plan and workout uploads. Transient errors with a connection retry after 5, 15, 45 and 120 seconds. Retries read the cloud before writing and stop on account retirement. Preview demo reloads reopen a session that was open in that tab. Active drafts remain local to the device.
 - Verified with lint, worker and schema checks, 290 unit tests, 9 local PostgreSQL tests, focused Chrome checks and an offline restart using the installed service worker. Signed-in reconnect checks use a synthetic account and simulated server. No database migration or backend deployment required.
+
+## Preview Friends, profiles and Settings · 5.5.2 build 9119a62a76b02921
+
+- Local branch `codex/friends-and-settings` includes Preview main through `3cf86591`. No backend changes or deployment in this branch.
+- Friends shows leaderboard position, category explanations, clearer request and activity icons, workout illustrations and compact gym date replies. Ultra White uses stronger Silver emblem, progress and muscle shading with the existing rank formulas and artwork.
+- Profiles keep custom banners and skip blank ones. The shared rank, LP to the next tier and training totals appear first. More stats shows available details, including streaks and weight. Invite stays visible while Remove friend is in Friend options and still requires confirmation. Shared workout and meal previews reuse the app's artwork and nutrition formatting.
+- Settings has compact navigation, active appearance details, search shortcuts and theme swatches. Profile, account, training and backup controls use consistent icons. Privacy groups sharing, reminders and notifications while keeping the existing permission and support checks. Account email stays on the account page.
+- Verified at 320, 390 and 430 px using the local demo and mocked accounts. Lint, worker fingerprint verification, 281 unit tests and 43 distinct focused Chrome checks passed across the work. New regression tests cover Ultra White Silver 2 contrast, menu dismissal, account details and Settings search. Privacy layout also checked in WebKit.
 
 ## Preview Gemini chat and Meals · 5.5.2 build 46f47d98b50a5ddc
 

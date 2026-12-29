@@ -77,28 +77,30 @@ const RANK_MARKS = [
 ];
 
 export function rankBadge(rank, size = '') {
-  const stage = rank?.division ? 5 - rank.division : 0;
-  const evolution = ['', '', 'M12 48l8 6v5l-8-6Zm40 0-8 6v5l8-6Z', 'M7 43l12 9v6L7 49Zm50 0-12 9v6l12-9ZM17 57l9 5v4l-9-5Zm30 0-9 5v4l9-5Z', 'M2 38l16 12v7L2 45Zm60 0L46 50v7l16-12ZM12 55l13 8v5l-13-8Zm40 0-13 8v5l13-8ZM24 4l8-4 8 4-8 7Z'][stage];
-  return html`<span class="rank-emblem ${size}" data-rank-division="${rank?.division || 'none'}" data-rank-color="${color(rank)}" data-rank-mark="${rank?.index ?? 'unranked'}" aria-hidden="true"><svg viewBox="0 0 64 72"><path class="emblem-wing" d="M2 19 17 23 17 45 6 38ZM62 19 47 23 47 45 58 38Z"/><path class="emblem-edge" d="m32 2 24 14v32L32 68 8 48V16Z"/><path class="emblem-face" d="m32 10 17 10v24L32 59 15 44V20Z"/><path class="emblem-shine" d="m32 10 17 10-17 39Z"/><path class="emblem-mark" fill-rule="evenodd" d="${RANK_MARKS[rank?.index] || 'M25 23q7-8 14 0 5 7-4 12v5h-6v-8q9-5 4-8-4-2-5 3ZM29 45h6v6h-6Z'}"/>${evolution ? html`<path class="emblem-evolution" d="${evolution}"/>` : ''}${stage ? html`<g class="emblem-division">${Array.from({length:stage},(_,i)=>html`<path d="M${32 - (stage-1)*4 + i*8} 59l3 3-3 3-3-3Z"/>`)}</g>` : ''}</svg></span>`;
+  const mark = RANK_MARKS[rank?.index] || 'M25 23q7-8 14 0 5 7-4 12v5h-6v-8q9-5 4-8-4-2-5 3ZM29 45h6v6h-6Z';
+  return html`<span class="rank-emblem ${size}" data-rank-division="${rank?.division || 'none'}" data-rank-color="${color(rank)}" data-rank-mark="${rank?.index ?? 'unranked'}" aria-hidden="true">
+    <svg viewBox="0 0 64 72">
+      <path class="emblem-wing" d="M2 19 17 23 17 45 6 38ZM62 19 47 23 47 45 58 38Z"/>
+      <path class="emblem-edge" d="m32 2 24 14v32L32 68 8 48V16Z"/>
+      <path class="emblem-face" d="m32 10 17 10v24L32 59 15 44V20Z"/>
+      <path class="emblem-shine" d="m32 10 17 10-17 39Z"/>
+      <path class="emblem-mark" fill-rule="evenodd" d="${mark}"/>
+    </svg>
+  </span>`;
 }
 export function rankMeter(rank) {
   return html`<div class="rank-progress" role="progressbar" aria-label="Progress to ${rank.next?.name || 'maximum rank'}" aria-valuenow="${rank.progress}" aria-valuemin="0" aria-valuemax="100"><span data-rank-width="${rank.progress}" data-rank-color="${color(rank)}"></span></div>`;
 }
-function nextRankLabel(rank) {
-  return rank.next ? rank.lpToNext+' LP to '+rank.next.name : 'Highest tier reached';
-}
 
 function rankHero(stats) {
   const rank = stats.overall;
-  return html`<section class="strength-hero" data-rank-color="${color(rank)}">
+  return html`<section class="strength-hero" aria-label="Strength rank" data-rank-color="${color(rank)}">
     ${rankBadge(rank, 'large')}<div class="strength-hero-main">
-      <p class="eyebrow">Strength rank</p>
       <div class="rank-hero-heading">
         <h2>${rank?.name || 'Unranked'}</h2>
         ${rank ? html`<span class="rank-hero-lp"><strong>${rank.lp}</strong> <small>LP</small></span>` : ''}
       </div>
-      ${rank ? html`${rankMeter(rank)}
-        <p class="division-goal">${nextRankLabel(rank)}</p>` : html`<p>Complete a working set to get a strength rank.</p>`}
+      ${rank ? rankMeter(rank) : html`<p>Complete a working set to get a strength rank.</p>`}
     </div>
     <button type="button" class="rank-help" data-rank-info aria-label="Rank ladder" aria-haspopup="dialog">${icons.list}</button>
     </section>`;
@@ -108,7 +110,7 @@ function bodyFigure(side, stats, scope = 'original-body') {
   return html`<figure><svg class="rank-body" viewBox="-65 -15 1130 2090" role="group" aria-label="${side === 'front' ? 'Front' : 'Back'} muscle ranks"><defs><clipPath id="${scope}-${side}"><path d="${halfBody}"/><path d="${halfBody}" transform="translate(1000 0) scale(-1 1)"/></clipPath><linearGradient id="${glassId}" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset=".23" stop-color="currentColor" stop-opacity=".06"/><stop offset=".36" stop-color="currentColor" stop-opacity=".22"/><stop offset=".58" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><g class="body-outline"><path d="${halfBody}"/><path d="${halfBody}" transform="translate(1000 0) scale(-1 1)"/></g><g clip-path="url(#${scope}-${side})"><rect class="body-glass-reflection" x="-65" width="1130" height="2060" fill="url(#${glassId})" aria-hidden="true"/>${BODY_GEOMETRY[side].filter(part => part.muscle !== 'head').map(part => {
     const id = bodyGroups[part.muscle], muscle = stats.muscles.find(muscle => muscle.id === id);
     const label = ({'back-deltoids':'Rear delt',brachialis:'Brachialis (Biceps)',adductor:'Adductors',brachioradialis:'Brachioradialis (Forearms)'})[part.muscle] || muscle?.name || part.muscle;
-    return html`<g class="body-muscle ${id ? 'interactive' : 'body-neutral'} ${muscle?.rank ? '' : 'unranked'}" data-region="${part.muscle}" data-muscle-color="${color(muscle?.rank)}"${id ? html` data-muscle="${id}" role="button" tabindex="0" aria-label="${label}: ${muscle.rank?.name || 'Unranked'}"` : ''}><title>${label}${muscle ? ': ' + (muscle.rank?.name || 'Unranked') : ''}</title>${musclePaths(side, part)}</g>`;
+    return html`<g class="body-muscle ${id ? 'interactive' : 'body-neutral'} ${muscle?.rank ? '' : 'unranked'}" data-muscle-tier="${muscle?.rank?.index ?? ''}" data-region="${part.muscle}" data-muscle-color="${color(muscle?.rank)}"${id ? html` data-muscle="${id}" role="button" tabindex="0" aria-label="${label}: ${muscle.rank?.name || 'Unranked'}"` : ''}><title>${label}${muscle ? ': ' + (muscle.rank?.name || 'Unranked') : ''}</title>${musclePaths(side, part)}</g>`;
   })}</g></svg></figure>`;
 }
 // strengthStats retains a local estimate alongside a confirmed score only when it is higher.
@@ -143,7 +145,7 @@ function exerciseRow(lift) {
 export function bodygraphPanel(stats, {groupSetups=true, regions=bodyRegions(stats), expandedRanks} = {}) {
   stats = { ...stats, muscles: regions };
   const rankedMuscles = [...stats.muscles].sort((a, b) => (b.rank?.score ?? -1) - (a.rank?.score ?? -1));
-  const body = muscle => html`<div class="muscle-rank-body">${muscle.rank ? html`${rankMeter(muscle.rank)}<div class="rank-next">${nextRankLabel(muscle.rank)}</div>` : ''}${muscle.exercises.length ? (groupSetups ? strongestSetups(muscle.exercises) : muscle.exercises).map(exerciseRow) : html`<p class="muted small">No completed ${muscle.name.toLowerCase()} sets yet.</p>`}</div>`;
+  const body = muscle => html`<div class="muscle-rank-body">${muscle.rank ? rankMeter(muscle.rank) : ''}${muscle.exercises.length ? (groupSetups ? strongestSetups(muscle.exercises) : muscle.exercises).map(exerciseRow) : html`<p class="muted small">No completed ${muscle.name.toLowerCase()} sets yet.</p>`}</div>`;
   const ranked = rankedMuscles.filter(muscle => muscle.rank), unranked = rankedMuscles.filter(muscle => !muscle.rank);
   const expanded = key => expandedRanks?.has(key) ? html` open` : '';
   // Unranked muscles fold into one line; each stays a card the bodygraph can open.
@@ -294,8 +296,8 @@ export function liftRankHeading(lift, nextLoad = null) {
           ${rank ? html`<b>${lpLabel(rank, liftRankType(lift))}</b>` : ''}
         </div>
         ${rank ? rankMeter(rank) : ''}
-        ${lift.rank && !estimate ? html`<div class="lift-goal"><span>${nextRankLabel(rank)}</span>
-          ${nextLoad !== null ? html`<b>Target ≈ ${nextLoad} ${rank.unit} × ${lift.bestSet.r}</b>` : ''}</div>` : ''}
+        ${lift.rank && !estimate && nextLoad !== null ? html`<div class="lift-goal">
+          <b>Target ≈ ${nextLoad} ${rank.unit} × ${lift.bestSet.r}</b></div>` : ''}
       </div>
     </div>
     ${setupLabel(lift) ? html`<p class="muted small">${setupLabel(lift)}</p>` : ''}
@@ -395,11 +397,12 @@ export async function openStrengthLift(lift, {shared=false,onOpen} = {}) {
 export function showRankInfo(overall) {
   return openSheet({
     title:'Rank ladder', className:'rank-info-sheet', onMount:paintStrength,
-    body:html`<div class="rank-ladder">${RANKS.map(rank => {
+    body:html`<div class="ladder-head"><span>Tier</span><span>Division or LP</span></div>
+    <div class="rank-ladder">${RANKS.map(rank => {
       const current = overall?.id === rank.id ? overall : null;
       return html`<div data-rank-color="${color(rank)}"${current ? html` class="current" aria-current="true"` : ''}>
         ${rankBadge(current || rank)}
-        <b>${rank.name}${current ? html`<small>You · ${current.lp} LP</small>` : ''}</b>
+        <b>${current?.name || rank.name}${current ? html`<small>You · ${current.lp} LP</small>` : ''}</b>
         ${ladderSteps(rank,current)}
       </div>`;
     })}</div><details class="rank-formula"><summary>How ranks work</summary>
