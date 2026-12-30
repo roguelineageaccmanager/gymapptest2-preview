@@ -82,9 +82,10 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
     const stop = chosen[month] ? ds === chosen[month] : ds === today || (d === 1 && !today.startsWith(month));
-    const summary = html`${badges ? html`<span class="cal-workout-badge">${badges}</span>` : tag ? html`<span class="cal-tag">${tag}</span>` : ''}
+    const workout = badges ? html`<span class="cal-workout-badge">${badges}</span>` : tag ? html`<span class="cal-tag">${tag}</span>` : '';
+    const summary = html`${food ? html`<span class="cal-food">${workout}${navIcons.diet}</span>` : workout}
       ${logged && secs ? html`<span class="cal-time">${shortTime(secs)}</span>` : ''}`;
-    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${dayContent(d, rank, summary)}${food ? html`<span class="cal-food" aria-hidden="true"></span>` : ''}</button>`);
+    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${dayContent(d, rank, summary)}</button>`);
   }
   return html`<section class="cal-month" data-month="${y}-${m}" data-key="month-${y}-${m}">
     <header class="cal-month-head"><h2><button type="button" class="link-btn" data-pick-month="${y*12+m}" aria-haspopup="dialog"
@@ -107,8 +108,7 @@ function monthlyCalendar(now, today) {
   for (let month = firstMonth ?? current; month <= end; month++) {
     months.push(monthGrid(Math.floor(month / 12), month % 12, today, chosenDay, ranks, ate));
   }
-  return html`<div class="legend" aria-hidden="true"><span><i class="lg logged"></i>Trained</span><span><i class="lg planned"></i>Planned</span><span><i class="lg bypass"></i>Bypass</span>
-    ${ate.size ? html`<span><i class="lg ate"></i>${tr('Meals','Mahlzeiten')}</span>` : ''}</div>${months}`;
+  return html`${months}`;
 }
 
 function compactYear(year, today) {

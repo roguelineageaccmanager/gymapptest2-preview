@@ -249,6 +249,39 @@ html:root body #page-stats .tiles.rank-coverage { margin:22px 0; gap:12px; }
 :root .rank-hero-heading h2 { letter-spacing:-.03em; }
 :root .rank-ladder .rank-steps span { font-size:12px; }
 :root .rank-emblem:not(.large):not(.cal) { filter:drop-shadow(0 1px 2px color-mix(in srgb,var(--rank-color) 18%,transparent)); }
+
+/* Personal calendar only. Retain the original badge, tier, day, workout and duration. */
+#page-stats [data-calendar-panel] .cal-grid:has(.ranked) {
+  grid-auto-rows:minmax(48px,auto);
+  row-gap:13px;
+  padding-top:11px;
+}
+#page-stats [data-calendar-panel] .cal-cell.ranked {
+  --tier-ink:color-mix(in srgb,var(--rank-color) 68%,var(--text));
+  --tier-fill:14%;
+  padding:clamp(11px,3.05vw,13px) 1px 5px;
+  background:color-mix(in srgb,var(--tier-ink) var(--tier-fill),var(--panel-fill));
+  border-color:transparent;
+}
+#page-stats [data-calendar-panel] .ranked[data-rank-step="3"] { --tier-fill:17%; }
+#page-stats [data-calendar-panel] .ranked[data-rank-step="2"] { --tier-fill:20%; }
+#page-stats [data-calendar-panel] .ranked:is([data-rank-step="1"],[data-rank-step="0"]) { --tier-fill:24%; }
+:root[data-keep-outlines] #page-stats [data-calendar-panel] .cal-cell.ranked {
+  border-color:color-mix(in srgb,var(--tier-ink) 24%,var(--keep-outline));
+}
+#page-stats [data-calendar-panel] .cal-day-rank .rank-emblem.cal {
+  width:clamp(18px,5.1vw,21px); height:auto; aspect-ratio:8/9;
+  filter:drop-shadow(0 1px 3px color-mix(in srgb,var(--tier-ink) 42%,transparent));
+}
+#page-stats [data-calendar-panel] .cal-rank {
+  font-size:clamp(8px,2.52vw,10px); line-height:1.2; text-transform:none;
+  font-weight:700; letter-spacing:-.02em; color:color-mix(in srgb,var(--rank-color) 44%,var(--text));
+}
+:root[data-theme=light] #page-stats [data-calendar-panel] .cal-rank {
+  color:color-mix(in srgb,var(--rank-color) 23%,var(--text));
+}
+#page-stats [data-calendar-panel] .ranked .cal-num { font-size:15px; margin-block:1px; }
+#page-stats [data-calendar-panel] .cal-time { font-size:clamp(9px,2.45vw,10px); line-height:1.1; font-weight:600; opacity:.9; }
 :root[data-theme=light] :is(.profile-overall-rank b,.leaderboard-score .rank-label,.lift-rank-heading h3,.rank-up-list b) {
   color:var(--text);
 }

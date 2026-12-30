@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Preview Stats and streaks · 5.5.2 build 5faaa5e5c4232701
+
+- Merged `codex/stats-and-streaks` with Preview `8a0a4caa`. The original ranked calendar keeps the day number, workout initials, duration and day sheet. Tier labels are clearer and emblems slightly larger. The monthly legend is gone. Days with logged food use the Meals icon beside the workout initials and still announce food to screen readers. The shared profile calendar is unchanged.
+- Analytics offers 30 days, 90 days and all time. Charts use comparable completed working sets from visible history, including same-load reps, timed holds at a fixed load and assisted work with a recorded body weight. Long series sample real points for display. Weigh-ins use the selected unit and retain kg storage. Existing rank and weight calculations are unchanged.
+- The header, Analytics and streak sheet use original streak artwork for each of the 12 picker themes. A custom or older palette falls back to a theme-colored flame. Milestones follow the current run up to 365 days. The streak sheet keeps advancing annual goals and shows seven local dates with the existing rest, bypass and pending-day rules.
+- The base Stats branch passed 296 unit and 10 Chrome tests. After the final icon and calendar changes, lint, worker verification, six focused unit and seven Chrome checks passed. Checked 320, 390 and 430 px across dark, colored and light themes, Glass and Clear with and without outlines. An installed Chrome demo reloaded offline and opened the ranked day sheet, Analytics, setup picker and streak calendar link.
+
 ## Preview headers, Today and Progress pictures · 5.5.2 build f80b5415fe90648e
 
 - Built on Preview `f4a7a8f8`, including the Add food, Gemini scanning and Privacy changes. Main headers have less space below the title. The old Test action moved to Settings → Preview tools and is searchable by “test”. The launcher keeps its existing shortcut.
