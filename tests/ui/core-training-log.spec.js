@@ -72,7 +72,7 @@ test('workout progress counts checked working sets across warm-ups, edits, resum
   await row.locator('.work-sets .d').check();
   await progress(3);
   await page.locator('#sessionMain').click();
-  await expect(page.locator('.workout-save-sheet')).toContainText('3 of 3 sets complete');
+  await expect(page.locator('.workout-save-sheet')).toContainText('3 of 3 working sets complete');
   await page.getByRole('button',{name:'Save workout',exact:true}).click();
   await page.locator('.workout-recap').getByRole('button',{name:'Done'}).click();
 

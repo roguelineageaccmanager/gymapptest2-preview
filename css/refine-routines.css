@@ -161,3 +161,54 @@ html:root body #page-plan .compact-routines .routine-item.dragging { background:
     transition: opacity 105ms ease-in, transform 130ms ease-in;
   }
 }
+
+/* Weekly totals share the same columns even for two-digit counts. */
+#page-plan .plan-muscles h3 { font-size: .99rem; color: var(--text); }
+#page-plan .week-set-key {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+#page-plan .week-set-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+}
+#page-plan .week-set-table :is(th,td) { padding: 4px 0; line-height: 1.3; }
+#page-plan .week-set-table th {
+  width: 1%;
+  padding-inline-end: 10px;
+  text-align: start;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#page-plan .week-set-table .week-set-value {
+  width: 1%;
+  padding-inline-start: 10px;
+  text-align: end;
+  white-space: nowrap;
+  color: var(--muted);
+}
+#page-plan .week-set-value b { color: var(--text); }
+#page-plan .week-set-track {
+  height: 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb,var(--text) 16%,transparent);
+}
+#page-plan .week-set-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-text,var(--text));
+}
+#page-plan .week-set-empty {
+  margin: 8px 0 0;
+  font-size: .8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}

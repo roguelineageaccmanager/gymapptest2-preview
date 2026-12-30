@@ -21,7 +21,8 @@ import { state, savePlan, saveSettings, createWorkout, deleteWorkout, planTombst
 import { editRestSound } from './rest-sound-editor.js';
 import { restSound } from '../domain/rest-sounds.js';
 import { editRestDay } from './rest-day-editor.js';
-import { capitalizedWorkoutName, sanitizeWorkout, workoutBadge, displaySets, workoutSummary, renameInSchedule, MAX_SETS, DEFAULT_TARGET, copyName, moveWorkout, progressionHint, supersetLinks, weeklyMuscleSets } from '../domain/plan.js';
+import { capitalizedWorkoutName, sanitizeWorkout, workoutBadge, displaySets, workoutSummary, renameInSchedule, MAX_SETS, DEFAULT_TARGET, copyName, moveWorkout, progressionHint, supersetLinks, weeklyMuscleSets, deloadWorkout } from '../domain/plan.js';
+import { workingSetProgress } from '../domain/logs.js';
 import { baseLift } from '../domain/set-setup.js';
 import { loadHistoryRows, weightPickerOptions } from '../domain/weight-picker.js';
 import { CATALOG } from '../domain/catalog.js';
@@ -56,15 +57,50 @@ let equipment = 'All equipment';
 const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
 
 
-// Working sets per muscle group for one week of the schedule; groups at 0 are named.
+// Count completed rounds once, using the same muscle assignments as the plan.
+function loggedMuscleSets(monday, today) {
+  const completed = [];
+  for (let i = 0; i <= mondayIndex(today.getDay()); i++) {
+    for (const log of state.logs[ymd(addDays(monday,i))] || []) {
+      for (const exercise of log.exercises || []) {
+        const {done} = workingSetProgress(exercise);
+        if (!done) continue;
+        const routine = state.workouts[log.day];
+        const cat = exercise.cat || (Array.isArray(routine) ? routine.find(e => sameExercise(e.name,exercise.name))?.cat : undefined);
+        // workingSetProgress has already combined left/right rows.
+        completed.push({name:exercise.name, cat, sets:done});
+      }
+    }
+  }
+  return new Map(weeklyMuscleSets({completed}, ['completed']).map(row => [row.muscle,row.sets]));
+}
+
 function muscleSetsCard() {
-  if (!DOW.some((_, i) => state.schedule[i] && state.workouts[state.schedule[i]]?.length)) return '';
-  const counts = weeklyMuscleSets(state.workouts, state.schedule);
-  const trained = counts.filter(c => c.sets > 0), missing = counts.filter(c => !c.sets);
+  const today = new Date(), monday = parseYmd(weekKey(today));
+  // A rotation projects the NEXT seven days. It isn't a Mon–Sun target.
+  const schedule = rotationOn() ? [] : weekPlanOn() ? weekSchedule(state.settings.weekPlan,state.workouts,today) : state.schedule;
+  const workouts = state.settings.deloadWeek
+    ? Object.fromEntries(Object.entries(state.workouts).map(([name,list]) => [name,deloadWorkout(list)]))
+    : state.workouts;
+  const logged = loggedMuscleSets(monday,today);
+  const counts = weeklyMuscleSets(workouts,schedule).map(({muscle,sets}) => ({muscle,planned:sets,done:logged.get(muscle)}));
+  const rows = counts.filter(c => c.planned || c.done);
+  if (!rows.length) return '';
+  const planned = rows.some(c => c.planned);
+  const missing = counts.filter(c => !c.planned && !c.done);
   return html`<section class="card plan-muscles" data-key="muscle-sets" aria-labelledby="muscleSetsTitle">
     <h3 class="section-symbol" id="muscleSetsTitle">${icons.layers}Weekly sets per muscle</h3>
-    <ul class="muscle-sets">${trained.map(c => html`<li><span>${c.muscle}</span><b>${c.sets}</b></li>`)}</ul>
-    ${missing.length ? html`<p class="muscle-sets-warn"><span class="attn-pop" aria-hidden="true">!</span><span>No sets: ${missing.map(c => c.muscle).join(', ')}</span></p>` : ''}
+    <div class="week-set-key"><span>${shortDate(monday)} – ${shortDate(addDays(monday,6))}</span><span>${planned ? 'Logged / planned' : 'Logged'}</span></div>
+    <table class="week-set-table" aria-labelledby="muscleSetsTitle"><tbody>
+      ${rows.map(({muscle,planned:goal,done}) => html`<tr data-key="${muscle}">
+        <th scope="row">${muscle}</th>
+        <td>${goal ? html`<div class="week-set-track" role="progressbar" aria-label="${muscle}" aria-valuemin="0"
+          aria-valuemax="${goal}" aria-valuenow="${Math.min(done,goal)}" aria-valuetext="${done} logged, ${goal} planned">
+          <span style="width:${Math.min(100,done / goal * 100)}%"></span></div>` : ''}</td>
+        <td class="week-set-value"><b>${done}</b>${planned ? html` / ${goal || '—'}` : ''}</td>
+      </tr>`)}
+    </tbody></table>
+    ${planned && missing.length ? html`<p class="week-set-empty">No sets · ${missing.map(c => c.muscle).join(', ')}</p>` : ''}
   </section>`;
 }
 
