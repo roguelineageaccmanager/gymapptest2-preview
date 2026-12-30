@@ -41,6 +41,19 @@ export function goalStats(item, range, today = ymd()) {
 
 export const validWaterAmount = value => Number.isInteger(value) && value > 0 && value <= 10000;
 
+/** Count through the selected day. Only today can still be in progress. */
+export function goalStreak(item, date, today = ymd()) {
+  if (!validDay(date) || date > today) return 0;
+  const completed = new Set(checkedDays(item));
+  let cursor = parseYmd(date), count = 0;
+  if (date === today && !completed.has(date)) cursor = addDays(cursor, -1);
+  while (completed.has(ymd(cursor))) {
+    count++;
+    cursor = addDays(cursor, -1);
+  }
+  return count;
+}
+
 /** Rebuild the water goal from the drink log, including corrections and undo. */
 export function waterHabit(entries, currentTarget, today = ymd()) {
   const totals = new Map();

@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Daily Goals · Preview 5.5.2 build fb6f43bb9ac08178
+
+- Based on `fcda9ead`, which already includes the Meals selectors, offline sample Gemini chat, authenticated real chat and Preview-only demo access. The changes here are scoped to Daily Goals and its tests.
+- Tap the drink count to correct individual amounts or remove a drink. The total updates before Save. Closing discards the draft. Saves stay on the selected day, preserve drink IDs and historical targets, and reject a stale log. Quick Undo checks the last drink's day, ID and amount.
+- Unfinished goals stay open today. The flame counts consecutive completions through the selected date. An open today keeps yesterday’s streak. The weekly view highlights the selected date. Return to it from an earlier period with the header shortcut.
+- Goal suggestions fill the name field for review. Existing Gym Tracker icons identify common English and German goal names in the editor and progress list. Other names use the target icon. No icon field or schema change is needed.
+- Verified lint, worker metadata, 318 unit tests, 15 focused Chrome tests and installed offline Meals. Inspected 320, 390 and 430 px with Graphite, light Glass, Volt and Clear with and without outlines. Used demo data. WebKit passed the drink, streak and reduced-motion checks. The animated Meals click tests timed out at 390 and 430 px on Windows. Separate touchscreen runs at both widths verified final highlight alignment, chat and back navigation. Physical iPhones remain unverified. Regenerate worker metadata after integrating with other branches.
+
 ## Preview sync recovery · 5.5.2 build da48fe89615efd00
 
 - Started from `d827680b` and preserved the training, Calendar, sharing, Meals and chart updates. This release changes client code only. Hosted functions, tables, permissions and notification settings are unchanged.

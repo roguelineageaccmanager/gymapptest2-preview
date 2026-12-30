@@ -20,14 +20,20 @@
 .daily-ring { width:32px; height:32px; fill:none; stroke:var(--accent); stroke-width:3.5; flex:none; }
 .daily-ring circle:first-child { stroke:color-mix(in srgb,var(--accent) 18%,transparent); }
 .daily-ring path { stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
-#diet-panel .goal-list [data-new-goal] { min-height:40px; padding:0 13px; gap:5px; font-size:14px; white-space:nowrap; }
+#diet-panel .goal-list [data-new-goal] { min-height:44px; padding:0 13px; gap:5px; font-size:14px; white-space:nowrap; }
 .goal-list [data-new-goal] .icon { width:16px; height:16px; }
-.goal-list .goal-line { display:flex; align-items:center; gap:6px; min-height:46px; }
+.goal-list .goal-line { display:flex; align-items:center; gap:6px; min-height:50px; }
 .goal-line h3,.personal-goal label { margin:0; font-size:15px; font-weight:650; line-height:1.28; }
-.goal-line .goal-edit { width:44px; height:44px; margin-right:-9px; color:var(--muted); flex:none; }
+#diet-panel .goal-line .goal-edit { width:44px; height:44px; margin-right:-9px; color:var(--muted); flex:none; background:transparent; box-shadow:none; }
 .goal-edit .icon { width:17px; height:17px; }
 .goal-line .water-total { font-size:13px; margin-left:auto; text-align:right; color:var(--muted); }
 .goal-line .water-total b { font-size:15px; color:var(--text); }
+.goal-water-name { display:grid; gap:2px; min-width:0; }
+.goal-water-name small { color:var(--muted); font-size:12px; }
+.goal-water[data-reached=true] .goal-water-name small { color:var(--accent-text,var(--text)); }
+#diet-panel .goal-water progress { margin-top:6px; height:8px; }
+.goal-streak { display:inline-flex; align-items:center; gap:3px; flex:none; color:var(--accent-text,var(--text)); font-size:13px; font-weight:700; }
+.goal-streak .icon { width:16px; height:16px; }
 .goal-drop,.personal-goal .check {
   flex:none; width:44px; height:44px; display:grid; place-items:center; margin-left:-10px;
 }
@@ -50,15 +56,36 @@
 .goal-meter::-webkit-progress-value { border-radius:12px; background:var(--accent); }
 .goal-meter::-moz-progress-bar { border-radius:12px; background:var(--accent); }
 .goal-drinks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin:11px 0 4px; }
-#diet-panel .goal-drinks button { min-height:42px; padding:0; font-size:13px; gap:3px; white-space:nowrap; }
+#diet-panel .goal-drinks button { min-height:44px; padding:0; font-size:13px; gap:3px; white-space:nowrap; }
 .goal-drinks button small { font-size:11px; font-weight:550; }
-#diet-panel .goal-undo { display:flex; min-height:36px; margin:0 0 0 auto; padding:0; font-size:13px; }
+.drink-actions { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.drink-actions .link-btn,.goal-progress [data-goal-reset] { display:inline-flex; align-items:center; gap:6px; padding:0; font-size:13px; }
+.drink-actions .icon,.goal-progress [data-goal-reset] .icon { flex:none; width:16px; height:16px; }
+.drink-actions [data-remove-water] { color:var(--muted); }
+.goal-water { margin-bottom:6px; }
+.goal-title { display:inline-flex; align-items:center; gap:8px; }
+.goal-title .icon { width:22px; height:22px; color:var(--accent-text,var(--text)); }
+.goal-suggestions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-block:12px; }
+.goal-suggestions:empty { display:none; }
+.goal-suggestions .btn { flex-direction:column; gap:6px; min-height:68px; padding:8px 3px; white-space:normal; font-size:13px; line-height:1.2; }
+.goal-suggestions .icon { width:20px; height:20px; }
+.drink-log-sheet .sheet-body { font-variant-numeric:tabular-nums; }
+.drink-sum,.drink-entry,.drink-entry label { display:flex; align-items:center; gap:8px; }
+.drink-sum { justify-content:space-between; margin-block:2px 12px; }
+.drink-sum output { font:750 19px var(--display); color:var(--accent-text,var(--text)); }
+.drink-entry { padding-block:5px; }
+.drink-entry label { flex:1; min-width:0; font-size:14px; }
+.drink-entry label span { flex:1; overflow-wrap:anywhere; }
+.drink-entry label input { width: min(45%,110px); min-width:0; text-align:end; }
+.drink-entry label:has(:disabled) { opacity:.55; text-decoration:line-through; }
+.drink-entry [aria-pressed=false] .icon:last-child,.drink-entry [aria-pressed=true] .icon:first-child { display:none; }
 .goal-empty { margin:14px 0 5px; font-size:14px; line-height:1.45; color:var(--muted); }
 .personal-goal-sheet [data-delete-goal] { display:flex; align-items:center; gap:7px; min-height:44px; margin-top:10px; }
 .personal-goal-sheet [data-delete-goal] .icon { width:17px; height:17px; }
 
 .goal-progress h2 .icon { color:var(--accent-text,var(--text)); width:20px; height:20px; }
-#diet-panel .goal-period { margin:12px 0 0; }
+#diet-panel .goal-progress .card-head { min-height:44px; margin:-5px 0 4px; }
+#diet-panel .goal-period { margin:0; }
 #diet-panel .goal-period button { min-height:44px; font-size:13px; font-weight:650; }
 #diet-panel .goal-period button[aria-pressed=true] {
   background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink));
@@ -70,25 +97,31 @@
 .goal-range button:disabled,.diet-date button:disabled { opacity:.32; }
 .goal-bars { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; padding:0 0 5px; }
 .goal-stat { min-width:0; display:grid; gap:6px; }
-.goal-stat-head { display:flex; gap:12px; justify-content:space-between; font-size:14px; }
+.goal-stat-head { display:flex; align-items:center; gap:7px; font-size:14px; }
+.goal-stat-head b { flex:1; }
+.goal-stat-head .icon { flex:none; width:17px; height:17px; color:var(--accent-text,var(--text)); }
 .goal-stat-head strong { color:var(--accent-text,var(--text)); }
 .goal-stat small { color:var(--muted); font-size:12px; font-weight:550; }
 .goal-week,.goal-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
 .goal-days { text-align:center; font-size:11px; font-weight:650; margin:0 0 12px; color:var(--muted); }
-.goal-days [data-current=true] { color:var(--accent-text,var(--text)); font-weight:850; }
-.goal-week span { height:7px; border-radius:8px; background:color-mix(in srgb,var(--text) 9%,transparent); }
+.goal-days span { display:grid; justify-items:center; gap:2px; }
+.goal-days b { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; font-size:13px; color:var(--text); }
+.goal-days [data-current=true] b { background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink)); }
+.goal-week span { height:8px; border-radius:8px; background:color-mix(in srgb,var(--text) 9%,transparent); }
 .goal-week [data-result=done] { background:var(--accent); }
 .goal-week [data-result=missed] { background:color-mix(in srgb,var(--muted) 34%,transparent); }
 .goal-week [data-result=open] { box-shadow:inset 0 0 0 1.5px var(--accent); }
 @container (max-width:330px) {
   #diet-panel :is(.goal-list,.goal-progress) { padding:10px 12px; }
-  #diet-panel .goal-list h2 { font-size:16px; gap:5px; }
+  #diet-panel .goal-list h2 { min-width:0; flex-wrap:nowrap; font-size:15px; gap:5px; }
   .daily-ring { width:26px; height:26px; }
   #diet-panel .goal-list [data-new-goal] { font-size:13px; padding:0 9px; }
   #diet-panel .goal-drinks button { font-size:12px; gap:2px; }
   .goal-drinks button small { font-size:10px; }
   .goal-line .water-total { font-size:12px; }
   .goal-line .water-total b { font-size:14px; }
+  .drink-actions .link-btn,.goal-progress [data-goal-reset] { gap:4px; font-size:12px; }
+  .goal-water-name small { font-size:11px; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .goal-bars,.personal-goal { animation:goal-arrive .18s var(--ease); }
