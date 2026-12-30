@@ -61,6 +61,7 @@ test('streak history follows local midnight, rest credit and the current run', a
   await expect(thirdDay.locator('.flame-core')).toHaveCSS('animation-name','none');
   await expect(preview.locator('[aria-current=step] .flame-core')).toHaveCSS('animation-name', /^streak-/);
   await expect(preview.locator('[data-flame="365"]')).toHaveCSS('filter', /grayscale/);
+  await expect(preview.locator('[data-flame="365"] .streak-crown')).toHaveCSS('animation-name','none');
   await expect(preview.locator('[data-flame="1"]')).not.toHaveCSS('filter', /grayscale/);
   await expect(preview.locator('li').last().locator('small')).toHaveText('363 days left');
 
@@ -99,6 +100,12 @@ test('streak history follows local midnight, rest credit and the current run', a
   });
   await expect(current).toHaveText('365');
   await expect(preview.locator('[aria-current=step] svg')).toHaveAttribute('data-flame','365');
+  await expect(flame.locator('.streak-crown')).toHaveCSS('animation-name','none');
+  await page.evaluate(async () => (await import('/js/ui/theme.js')).setVisualEffects(true));
+  await expect(flame.locator('.streak-crown')).toHaveCSS('animation-name','streak-crown');
+  await expect(flame.locator('.streak-wing').first()).toHaveCSS('animation-name','streak-wings');
+  await expect(preview.locator('[data-flame="180"] .streak-wing').first()).toHaveCSS('animation-name','none');
+  expect(await current.evaluate(node=>node.parentElement.offsetHeight)).toBeLessThan(45);
   await expect(next).toHaveCount(0);
   await expect(preview.locator('h3 small')).toHaveText('All icons unlocked');
   expect(await preview.locator('svg').evaluateAll(icons=>icons.every(icon=>!getComputedStyle(icon).filter.includes('grayscale')))).toBe(true);
@@ -122,16 +129,21 @@ test('each palette has its own streak art with the same milestone boundaries', a
     const preview = document.createElement('div');
     return PALETTES.map(({id, appearance}) => {
       applyAppearance(state.settings, withGlass(appearance, true));
-      const stages = [0,1,3,7,14,29,30,60,90,180,364,365,900].map(days => {
+      const stages = [0,1,3,7,14,29,30,60,89,90,179,180,364,365,900].map(days => {
         render(preview, streakFlame(days));
+        if (Boolean(preview.querySelector('.streak-orbit')) !== (days >= 90 && days < 180) ||
+            preview.querySelectorAll('.streak-wing').length !== (days >= 180 ? 2 : 0) ||
+            Boolean(preview.querySelector('.streak-crown')) !== (days >= 365)) {
+          throw new Error(`Unexpected milestone art at ${days} days in ${id}`);
+        }
         return Number(preview.firstElementChild.dataset.flame || 0);
       });
-      return {id, art:preview.firstElementChild.dataset.streakArt, stages, shape:preview.querySelector('path').getAttribute('d')};
+      return {id, art:preview.firstElementChild.dataset.streakArt, stages, shape:preview.querySelector('.flame-edge').getAttribute('d')};
     });
   });
   expect(new Set(samples.map(sample => sample.shape)).size).toBe(samples.length);
   for (const {id, art, stages} of samples) {
     expect(art).toBe(id);
-    expect(stages).toEqual([0,1,3,7,14,14,30,60,90,180,180,365,365]);
+    expect(stages).toEqual([0,1,3,7,14,14,30,60,60,90,90,180,180,365,365]);
   }
 });

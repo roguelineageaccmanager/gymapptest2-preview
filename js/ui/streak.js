@@ -84,18 +84,54 @@ function streakArt() {
   return Object.hasOwn(flames, palette) ? palette : 'custom';
 }
 
+// Each later milestone frames the same theme symbol. Draw one wing and mirror it.
+function streakWings(art) {
+  const swept = ['espresso','forest','lagoon','orchid'].includes(art);
+  const sharp = ['graphite','crimson','volt','ultra-white'].includes(art);
+  const wing = swept
+    ? html`<path d="M14 34C8 34 4 31 3 26l4 1C2 24 0 18 1 11c3 5 9 5 13 10Z"/>
+        <path class="plume-light" d="M1 11c3 5 9 5 13 10v6C9 19 3 21 1 11ZM3 26q6 4 11 3v3Q5 32 3 26Z"/>`
+    : sharp
+      ? html`<path d="M15 34 5 30 3 25 8 27 2 21 0 10 14 20Z"/>
+          <path class="plume-light" d="M0 10 14 20 14 26 4 19ZM3 25 14 29 14 32Z"/>`
+      : html`<path d="M14 34Q7 33 4 27l5 1Q3 25 2 20l5 2Q1 18 0 10l14 9Z"/>
+          <path class="plume-light" d="M0 10 14 19 14 24 3 17ZM2 20 14 25 14 28ZM4 27 14 30 14 32Z"/>`;
+  return html`<g class="streak-wings"><g class="streak-wing">${wing}</g><g transform="translate(40 0) scale(-1 1)"><g class="streak-wing">${wing}</g></g></g>`;
+}
+
+function streakCrown() {
+  return html`<g class="streak-crown">
+    <path d="M9 3 16 6 20 0 24 6 31 3 27 13 20 10 13 13Z"/>
+    <path class="plume-light" d="M9 3 16 6 20 0 24 6 31 3 26 10 20 7 14 10Z"/>
+    <path class="crown-glint" d="M20 0 23 6 20 7 17 6Z"/>
+  </g>`;
+}
+
 export function streakFlame(days, art = streakArt()) {
   const {edge, body, core} = flames[art] || flames.ember;
   const stage = flameGoals.filter(goal => days >= goal).at(-1);
   if (!stage) return html`<svg class="icon streak-outline" data-streak-art="${art}" viewBox="0 0 28 28" aria-hidden="true"><path d="${edge}"/></svg>`;
-  return html`<svg class="icon streak-flame" data-streak-art="${art}" data-flame="${stage}" viewBox="0 0 28 28" aria-hidden="true">
-    <path d="${edge}"/>
+  const emblem = html`<path class="flame-edge" d="${edge}"/>
     ${stage >= 3 ? html`<path class="flame-body" d="${body}"/>` : ''}
-    <path class="flame-core" d="${core}"/>
-    ${stage >= 14 ? html`<path class="flame-spark" d="M5 8Q1 6 5 1Q8 5 5 8Z"/>` : ''}
+    <path class="flame-core" d="${core}"/>`;
+  if (stage >= 90) {
+    const crown = stage === 365;
+    return html`<svg class="icon streak-flame streak-elite" data-streak-art="${art}" data-flame="${stage}" viewBox="0 0 40 40" aria-hidden="true">
+      ${stage === 90 ? html`<g class="streak-orbit">
+        <path d="M4 13Q3 28 18 36C5 35 0 24 4 13ZM36 13Q37 28 22 36C35 35 40 24 36 13Z"/>
+        <path class="flame-spark" d="M8 3Q9 9 14 9 9 10 8 15 7 10 2 9 7 9 8 3ZM32 3Q33 9 38 9 33 10 32 15 31 10 26 9 31 9 32 3Z"/>
+      </g>` : streakWings(art)}
+      <g transform="${crown ? 'translate(6 10)' : 'translate(4 4) scale(1.14)'}">${emblem}</g>
+      ${crown ? streakCrown() : ''}
+      ${stage >= 180 ? html`<path class="flame-spark" d="M5 0Q6 5 10 5 6 6 5 10 4 6 0 5 4 5 5 0Z"/>
+        <path class="flame-spark" d="M35 0Q36 5 40 5 36 6 35 10 34 6 30 5 34 5 35 0Z"/>` : ''}
+    </svg>`;
+  }
+  return html`<svg class="icon streak-flame" data-streak-art="${art}" data-flame="${stage}" viewBox="0 0 28 28" aria-hidden="true">
+    ${emblem}
+    ${stage >= 14 ? html`<path class="flame-spark" d="M5 8Q2 6 5 1Q8 5 5 8Z"/>` : ''}
     ${stage >= 30 ? html`<path class="flame-spark" d="M23 0Q24 3 27 4 24 5 23 8 22 5 19 4 22 3 23 0Z"/>` : ''}
     ${stage >= 60 ? html`<path class="flame-star" d="M4 13Q5 16 8 17 5 18 4 21 3 18 0 17 3 16 4 13Z"/>` : ''}
-    ${stage >= 180 ? html`<path class="flame-star" d="M24 13Q25 16 28 17 25 18 24 21 23 18 20 17 23 16 24 13Z"/>` : ''}
   </svg>`;
 }
 
@@ -160,9 +196,9 @@ function milestones(current) {
 function detail() {
   const s = streaks();
   return html`<div class="streak-summary">
-      <div><span class="streak-total">${streakFlame(s.current)}<strong>${s.current}</strong> ${dayUnit(s.current)}</span>
+      <div><span class="streak-total">${streakFlame(s.current)}<strong${s.current >= 1000 ? html` class="long-streak"` : ''}>${s.current}</strong> ${dayUnit(s.current)}</span>
         <span>${s.start ? 'Since ' + fmtShort(s.start) + ' ' + s.start.slice(0, 4) : 'Current streak'}</span></div>
-      <div><span class="streak-total">${icons.trophy}<b>${s.best}</b> ${dayUnit(s.best)}</span><span>Best streak</span></div>
+      <div><span class="streak-total">${icons.trophy}<b${s.best >= 1000 ? html` class="long-streak"` : ''}>${s.best}</b> ${dayUnit(s.best)}</span><span>Best streak</span></div>
     </div>
     ${s.current ? html`<div class="streak-breakdown" role="group" aria-label="Current streak breakdown">
       <span>${icons.dumbbell}<b>${s.trained}</b> gym<span class="sr-only"> ${dayUnit(s.trained)}</span></span>
