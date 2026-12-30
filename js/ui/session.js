@@ -813,7 +813,8 @@ function updateWarmupLock(card) {
   for (const control of card.querySelectorAll('.work-sets input, .work-sets button, [data-match-side]')) {
     const weight = adjustable && control.matches('.w,[data-pick-weight]') &&
       control.closest('tr').sectionRowIndex < (exercise.unilateral ? 2 : 1);
-    control.disabled = (pending && !weight) || (!s.started && control.matches('.d'));
+    const finishedHold = control.closest('.hold-clock') && control.closest('tr').querySelector('.d').checked;
+    control.disabled = (pending && !weight) || (!s.started && control.matches('.d')) || !!finishedHold;
   }
 }
 
@@ -1410,6 +1411,10 @@ function undoRest(row) {
   const id = row.dataset.round;
   if (!id || !s.rounds?.some(item => item.id === id)) return;
   s.rounds = s.rounds.filter(item => item.id !== id);
+  replayRest();
+}
+
+function replayRest() {
   const last = s.rounds.at(-1);
   s.doneAt = {...s.restBase?.doneAt};
   for (const item of s.rounds) s.doneAt[item.group] = item.at;
@@ -1450,7 +1455,7 @@ function paintClock(el) {
   const toggle = el.querySelector('[data-clock-toggle]'), reset = el.querySelector('[data-clock-reset]');
   const action = clock.since ? 'Pause' : clock.elapsed ? 'Resume' : 'Start';
   if (toggle.textContent !== action) toggle.textContent = action;
-  const done = el.closest('tr').querySelector('.d').checked;
+  const done = el.closest('tr').querySelector('.d').checked || !!el.closest('.warmup-pending .work-sets');
   if (toggle.disabled !== done) toggle.disabled = done;
   if (reset.disabled !== done) reset.disabled = done;
   const hideReset = !clock.since && !clock.elapsed;
@@ -1592,9 +1597,11 @@ function savedRow({w,r,done,note,setup}) {
 function showGap(preferred, focus = false) {
   const open = cards().filter(card => card.querySelector('.work-sets .d:not(:checked)'));
   const card = open.find(c => s.exercises[+c.dataset.index].name === preferred) || open[0];
-  const row = card?.querySelector('.sets .d:not(:checked):enabled')?.closest('tr');
+  const table = card?.classList.contains('warmup-pending') ? '.warmup-sets' : '.work-sets';
+  const row = card?.querySelector(table + ' .d:not(:checked):enabled')?.closest('tr');
   if (!row) return;
-  highlightSet(row,card);
+  foldCard(card,false,false);
+  select(card,row);
   if (focus) row.querySelector('[data-adjust-set]')?.focus({preventScroll:true});
   row.scrollIntoView({block:'nearest'});
 }
@@ -2016,9 +2023,11 @@ export function initSession() {
     const row = field.closest('.set-row');
     const fields = [...list.querySelectorAll(setField)];
     const next = fields.slice(fields.indexOf(field) + 1).find((input) =>
-      row.contains(input) || !input.closest('.set-row').classList.contains('done'));
-    if (next) next.focus({ preventScroll: true });
-    else field.blur();
+      (row.contains(input) || !input.closest('.set-row').classList.contains('done')) &&
+      !input.closest('.folded') && input.getClientRects().length);
+    if (!next) return field.blur();
+    next.focus({ preventScroll: true });
+    next.closest('.set-row').scrollIntoView({block:'nearest'});
   };
   list.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' || event.isComposing || !event.target.matches(setField)) return;
@@ -2303,7 +2312,10 @@ export function initSession() {
   });
   list.addEventListener('focusin', (e) => {
     if (!s || e.target.closest('[data-exercise-guide], .exercise-title-link')) return;
-    if (e.target.matches('input[type=number]')) setTimeout(() => { try { e.target.select(); } catch { /* ignore */ } }, 0);
+    if (e.target.matches('input[type=number]')) setTimeout(() => {
+      if (document.activeElement !== e.target) return;
+      try { e.target.select(); } catch { /* ignore */ }
+    }, 0);
     select(e.target.closest('.ex-card'),e.target);
   });
   list.addEventListener('click', (e) => {
@@ -2359,7 +2371,9 @@ export function initSession() {
         paintClock(clock);
       }
     }
+    const originalRounds = s.rounds;
     removed.forEach((tr) => { undoRest(tr); tr.remove(); });
+    const remaining = s.rounds, roundCount = remaining?.length, adjusted = remaining?.at(-1)?.adjusted;
     refreshRounds();
     if (btn.disabled) card.querySelector('[data-add]').focus({preventScroll:true});
     toast('Set removed.', {
@@ -2369,6 +2383,13 @@ export function initSession() {
           if (s !== current || !card.isConnected) return;
           const anchor = after?.parentElement === body ? after : before?.parentElement === body ? before.nextElementSibling : body.rows[index] || null;
           removed.forEach(row => body.insertBefore(row,anchor));
+          // Keep the original timestamps and any +/- adjustments. A later
+          // checkoff, Skip or timer reset takes precedence over Undo.
+          if (originalRounds !== remaining && s.rounds === remaining &&
+              remaining.length === roundCount && remaining.at(-1)?.adjusted === adjusted) {
+            s.rounds = originalRounds;
+            replayRest();
+          }
           animateAddedRows(removed);
           refreshRounds();
         },

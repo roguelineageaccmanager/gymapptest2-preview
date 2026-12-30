@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Local Preview · Year recap, rank ladder and workout recovery
+
+- Merged Preview main `c9528b74` into `codex/core-training-b` locally. Kept its calendar Meals icon and legend removal alongside the recap actions. The published stats, trend, streak and theme changes are intact.
+- Stats → Calendar → Recap and Share stats open on the selected year with 12 mini calendars. A selected month is still available. The strength ladder highlights the last earned rank through the period end. The PNG includes all ten tiers, with no assigned rank for unranked histories.
+- In an active workout, Review unfinished sets expands the exercise and focuses the pending row. Enter and Next field skip folded exercises. Delayed text selection respects the new focus. A checked hold keeps Resume and Reset disabled until unchecked.
+- Undo after removing a logged set restores its rest deadline and adjustments across reload. A newer checkoff, adjustment or Skip takes precedence. Coverage lives in `tests/ui/session-recovery.spec.js`.
+- Verified lint, worker metadata, 299 unit tests, 43 focused Chrome UI tests and two installed offline scenarios. Used local demo data and simulated accounts. Physical devices and live account sync remain unverified. Regenerate `Version` and `sw.js` after final integration. No publication from this branch.
+
 ## Local Preview · Calendar stories, transparent initials and Meals
 
 - On the core training branch, Stats → Calendar has Recap and Share stats under months and years with workouts. The calendar legend is gone. Dates with food now use the Meals icon beside the workout badge and keep an accessible food label.
