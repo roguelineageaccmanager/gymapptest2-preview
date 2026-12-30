@@ -1243,6 +1243,32 @@ test('shoulder press preselects grip in quick add and after a machine swap',asyn
   await expect(page.locator('#session .ex-meta').first()).toContainText('Overhand');
 });
 
+test('Plan hides the old pull-up grip and adds a new assisted pull-up without one',async ({page})=>{
+  await enter(page);
+  await page.evaluate(async () => {
+    const {state,savePlan}=await import('/js/state.js');
+    state.workouts.Pull=[{name:'Assisted Pull-Ups',grip:'overhand',sets:3,target:'8',rest:60}];
+    savePlan();
+  });
+  await page.locator('.nav-btn[data-page=plan]').click();
+  await page.locator('[data-edit=Pull]').click();
+  const saved = page.locator('[data-ex="Assisted Pull-Ups"]');
+  await expect(saved).not.toContainText('Overhand');
+  await saved.locator('[data-open-exercise]').click();
+  await expect(page.locator('.plan-exercise-detail')).toBeVisible();
+  await expect(page.locator('[data-choice=grip]')).toHaveCount(0);
+  await page.locator('[data-close-exercise]').click();
+  await page.locator('#exSearch').fill('Assisted Pull-Up');
+  await page.locator('[data-add="Assisted Pull-Up"]').first().click();
+  const sheet = page.locator('.exercise-setup-sheet');
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('[name=setup-grip]')).toHaveCount(0);
+  await expect(sheet).not.toContainText('Overhand');
+  await sheet.getByRole('button',{name:'Confirm exercise'}).click();
+  await expect.poll(()=>page.evaluate(async()=>(await import('/js/state.js')).state.workouts.Pull.map(e=>[e.name,e.grip || ''])))
+    .toEqual([['Assisted Pull-Ups','overhand'],['Assisted Pull-Up','']]);
+});
+
 test('Plan keeps a chest press out of the routine until the suggested or edited grip is confirmed',async ({page})=>{
   await enter(page);
   await page.evaluate(async () => {
@@ -1391,7 +1417,8 @@ test('catalog grip and foot placement check at 320px',async({page})=>{
       return (hardware.length ? hardware : [undefined]).map(a=>[e.name,setupPositions(e.name,a,e.unilateral),a]);
     }).filter(x=>x[1].length);
   });
-  expect(items.length).toBeGreaterThanOrEqual(35);
+  expect(items.filter(([name])=>/pull-up/i.test(name))).toEqual([]);
+  expect(items.length).toBeGreaterThanOrEqual(33);
   const errors=[];
   for(const [name,ids,attachment] of items){
     await page.evaluate(async name=>{

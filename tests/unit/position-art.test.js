@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { CATALOG } from '../../js/domain/catalog.js';
 import { exerciseId } from '../../js/domain/exercises.js';
-import { setupAttachments, setupPositions } from '../../js/domain/attachments.js';
+import { setupAttachments, setupPositions, artworkPositions } from '../../js/domain/attachments.js';
 import { getGuideMedia } from '../../js/domain/guide-media.js';
 import { station } from '../../tools/position-art.mjs';
 
@@ -43,12 +43,12 @@ function verifyWebp(url, size) {
   expect(file.readUIntLE(27, 3) + 1, url).toBe(size);
 }
 
-test('every selectable position has a transparent button, thumbnail and two full frames', () => {
+test('selectable and retired positions have a transparent button, thumbnail and two full frames', () => {
   const records = new Set();
   for (const entry of CATALOG) {
     const name = exerciseId(entry.name);
     for (const a of [undefined, ...setupAttachments(name, entry.unilateral).slice(1)]) {
-      for (const grip of setupPositions(name, a, entry.unilateral)) {
+      for (const grip of artworkPositions(name, a, entry.unilateral)) {
         const media = getGuideMedia('exercise', name, a, grip);
         records.add(media.closeup);
         verifyWebp(media.closeup, media.closeup.includes('/positions/reviewed/') ? 288 : 192);
@@ -69,7 +69,7 @@ test('both hands wrap a physical rail throughout each grip variation', () => {
   for (const entry of CATALOG) {
     const name = exerciseId(entry.name);
     for (const a of [undefined, ...setupAttachments(name).slice(1)]) {
-      for (const grip of setupPositions(name, a, entry.unilateral)) {
+      for (const grip of artworkPositions(name, a, entry.unilateral)) {
         if (grip.startsWith('feet')) continue;
         for (const end of [false, true]) {
           const { h, handles } = model(name, grip, end);

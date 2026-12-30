@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { CATALOG } from '../js/domain/catalog.js';
 import { exerciseId } from '../js/domain/exercises.js';
-import { setupAttachments, setupPositions } from '../js/domain/attachments.js';
+import { setupAttachments, artworkPositions } from '../js/domain/attachments.js';
 import { getGuideMedia } from '../js/domain/guide-media.js';
 
 const arg = (key, defaultValue) =>
@@ -84,7 +84,7 @@ export function positions() {
     const name = exerciseId(entry.name);
     const fixed = { 'narrow stance leg press': 'feetNarrow', 'wide stance leg press': 'feetWide' }[name];
     for (const a of [undefined, ...setupAttachments(name, entry.unilateral).slice(1)]) {
-      const ids = fixed || name.endsWith('leg extension') ? [undefined] : setupPositions(name, a, entry.unilateral);
+      const ids = fixed || name.endsWith('leg extension') ? [undefined] : artworkPositions(name, a, entry.unilateral);
       for (const grip of ids) {
         const art = getGuideMedia('exercise', name, a, grip);
         const files = [...art.images, art.thumbnail, ...(art.closeup ? [art.closeup] : [])].map((url) => {

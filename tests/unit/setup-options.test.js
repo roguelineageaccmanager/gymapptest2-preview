@@ -1,4 +1,6 @@
 import { sanitizeExercise } from '../../js/domain/plan.js';
+import { exerciseLoad } from '../../js/domain/exercise-loads.js';
+import { rankSetupKey } from '../../js/domain/ranks.js';
 import { sanitizeLogs } from '../../js/domain/logs.js';
 import { comparableRows, recordedSetup } from '../../js/domain/set-setup.js';
 import { expect, test } from 'vitest';
@@ -47,6 +49,30 @@ test('every suggested setup has matching media, arm mode and a saved ID', () => 
     for (const id of setupAttachments(name,true)) expect(attachmentFor(name,id), name).toBe(id);
     expect(setupGrips(name,undefined,true), name).toEqual([]);
     if (unilateral) expect(setupGrips(name), name).toEqual([]);
+  }
+});
+
+test('pull-ups need no grip and saved assisted grips retain their own history and rank keys', () => {
+  for (const {name} of CATALOG.filter(e => /pull-up/i.test(e.name) && isSelectableGuideExercise(e))) {
+    expect(loggingPositions(name),name).toEqual([]);
+    expect(needsSetup({name}),name).toBe(false);
+    expect(exerciseLoad({name}).complete,name).toBe(true);
+    expect(sanitizeExercise({name,sets:3}).grip,name).toBeUndefined();
+  }
+  for (const name of ['Assisted Pull-Up','Assisted Pull-Ups']) {
+    const grips = ['neutral','overhand','underhand'];
+    const sets = grips.map(grip=>({w:'15',r:'8',done:true,setup:{grip,attachment:'',unilateral:false}}));
+    const logs = sanitizeLogs({'2026-01-01':[{day:'Pull',exercises:[{name,grip:'overhand',sets}]}]});
+    expect(logs['2026-01-01'][0].exercises[0]).toMatchObject({name,grip:'overhand'});
+    const keys = new Set([rankSetupKey({name})]);
+    for (const grip of grips) {
+      const saved = sanitizeExercise({name,grip,sets:3});
+      expect(saved).toMatchObject({name,grip});
+      expect(exerciseLoad(saved).complete).toBe(true);
+      expect(comparableRows(logs,saved).map(row=>row.setup.grip)).toEqual([grip]);
+      keys.add(rankSetupKey(saved));
+    }
+    expect(keys.size).toBe(4);
   }
 });
 

@@ -8,7 +8,7 @@ import { weightPickerOptions, entryKilograms, loadHistoryRows, warmupOptions, pr
 import { fromKg, toKg } from '../domain/load-values.js';
 import { baseLift, recordedSetup, setupKey, timerElapsed } from '../domain/set-setup.js';
 import { chooseOption } from "./choice.js";
-import { attachmentLabel, gripLabel, positionTitle, attachmentArms, setupAttachments, loggingPositions, withPlannedPlacement, needsSetup, attachmentFor, gripFor, setupExerciseId } from '../domain/attachments.js';
+import { attachmentLabel, gripLabel, setupGripLabel, positionTitle, attachmentArms, setupAttachments, loggingPositions, withPlannedPlacement, needsSetup, attachmentFor, gripFor, setupExerciseId } from '../domain/attachments.js';
 import { exerciseFamily } from '../domain/exercise-families.js';
 import { measurement, isSecondsTarget, isTimedCardioExercise, defaultTarget, withUnit } from '../domain/measurement.js';
 import { exerciseDisplayName, exerciseId, isTBarRow, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
@@ -722,8 +722,9 @@ function sessionSetupArt(e) {
 
 function exerciseMeta(e, setup, target, illustrated) {
   const recorded = recordedSetup(e);
+  const position = s.existing ? gripLabel : setupGripLabel;
   const kit = illustrated ? setup : [setup, recorded.attachment !== 'none' ? attachmentLabel(e,recorded.attachment) : '',
-    (s.existing || s.preview || !needsBodyLoad(e)) && gripLabel({name:e.name,grip:recorded.grip})].filter(Boolean).join(' · ');
+    (s.existing || s.preview || !needsBodyLoad(e)) && position({name:e.name,grip:recorded.grip})].filter(Boolean).join(' · ');
   const reps = target ? (isSecondsTarget(e.target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
   const muscle = !kit && !illustrated && !isSecondsTarget(e.target) && guideCatalogEntry(e.name)?.primaryMuscles.map(guideMuscleLabel).join(', ');
   return html`<p class="${illustrated ? 'ex-metrics' : 'ex-meta'}">${[kit || muscle, reps].filter(Boolean).join(' · ')}</p>`;

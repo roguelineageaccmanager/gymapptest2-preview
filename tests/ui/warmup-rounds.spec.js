@@ -199,10 +199,10 @@ test('changing a routine count after a workout-only attachment change keeps chec
   await expect(rows.last().locator('.d')).not.toBeChecked();
 });
 
-test('assisted pull-up setup keeps the original ID and lets a lifter opt out of saving a grip',async ({page})=>{
+test('assisted pull-up setup preserves the saved ID and grip but only offers version changes',async ({page})=>{
   await page.setViewportSize({width:320,height:568});
   const name='Assisted Pull-Ups';
-  await start(page,{name,grip:'neutral',warmupSets:0},[],mixed,{autoWarmup:false});
+  await start(page,{name,grip:'overhand',warmupSets:0},[],mixed,{autoWarmup:false});
   const open=async () => {
     await page.locator('#session [data-exercise-options]').click();
     await page.getByRole('button',{name:'Change setup',exact:true}).click();
@@ -214,8 +214,9 @@ test('assisted pull-up setup keeps the original ID and lets a lifter opt out of 
   await open();
   await expect(routine).toBeChecked();
   await expect(routine).toBeInViewport({ratio:1});
-  await expect(sheet.locator('.setup-grip b')).toHaveText(['Neutral','Overhand','Underhand']);
-  for (const label of await sheet.locator('.setup-grip b').all()) await expect(label).toBeInViewport({ratio:1});
+  await expect(sheet.locator('.setup-grip,[name=grip]')).toHaveCount(0);
+  await expect(sheet).not.toContainText('Overhand');
+  await expect(apply).toBeEnabled();
   const versions=sheet.locator('summary').filter({hasText:'Change version'});
   await expect(versions).toContainText(name);
   await expect(sheet.getByRole('button',{name:'Exercise guide for '+name})).toBeVisible();
@@ -224,20 +225,19 @@ test('assisted pull-up setup keeps the original ID and lets a lifter opt out of 
   await expect(sheet.locator('[name=version]:checked')).toHaveValue(name);
   await expect(sheet.locator('[name=version][value="Band Assisted Pull-Up"]')).toBeVisible();
   await versions.click();
-  await sheet.getByRole('radio',{name:'Overhand',exact:true}).check();
   await apply.click();
   await expect(sheet).toHaveCount(0);
   expect(await plan()).toMatchObject({name,grip:'overhand'});
   await open();
   await expect(routine).toBeChecked();
   await routine.uncheck();
-  await sheet.getByRole('radio',{name:'Underhand',exact:true}).check();
+  await versions.click();
+  await sheet.locator('[name=version][value="Weighted Pull-Up"]').check();
+  await expect(sheet.locator('[name=grip]')).toHaveCount(0);
   await apply.click();
   await expect(sheet).toHaveCount(0);
   expect(await plan()).toMatchObject({name,grip:'overhand'});
-  await open();
-  await expect(sheet.getByRole('radio',{name:'Underhand',exact:true})).toBeChecked();
-  await expect(routine).toBeChecked();
+  await expect(page.locator('#session .ex-card')).toHaveAttribute('data-exercise-name','Weighted Pull-Up');
 });
 
 test('switching machines and saving the routine default never transfers a completed set to the new machine',async ({page})=>{
