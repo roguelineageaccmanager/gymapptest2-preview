@@ -1886,7 +1886,7 @@ export function initSession() {
           <div class="session-clock"><span id="sessionClock">0:00</span><small id="sessionClockLabel">Not started</small></div>
         </div>
 
-        <svg class="workout-progress" viewBox="0 0 100 4" preserveAspectRatio="none" aria-label="Working sets" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><path id="sessionProgress" d="M0 2H100" pathLength="100" /></svg>
+        <svg class="workout-progress" aria-label="Working sets" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><path id="sessionProgress" pathLength="100" /></svg>
         <span class="sr-only" id="sessionSets">0/0 sets</span>
       </header>
       <div class="session-scroll" id="sessionList"></div>
@@ -1917,6 +1917,13 @@ export function initSession() {
   new ResizeObserver(() => {
     root.style.setProperty('--session-dock-height', dock.offsetHeight + 'px');
   }).observe(dock);
+  const header = root.querySelector('.session-top');
+  new ResizeObserver(() => {
+    const width = header.clientWidth;
+    const height = header.clientHeight;
+    if (width > 44 && height >= 22) $('sessionProgress').setAttribute('d',
+      `M 1.5 ${height - 22} a 20.5 20.5 0 0 0 20.5 20.5 H ${width - 22} a 20.5 20.5 0 0 0 20.5 -20.5`);
+  }).observe(header);
 
   $('sessionOptions').onclick = async () => {
     if (!s?.started || s.preview || s.existing) return;

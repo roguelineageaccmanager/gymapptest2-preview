@@ -309,14 +309,14 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
   font-variant-numeric: tabular-nums;
   color: var(--accent-text,var(--text));
 }
-#session .workout-progress {
-  inset: auto 6px 1px;
-  width: calc(100% - 12px);
-  height: 4px;
-  border-radius: 4px;
-  background: color-mix(in srgb,var(--text) 16%,transparent);
+#session #sessionProgress {
+  stroke: var(--accent-text,var(--text));
+  stroke-width: 2.5;
+  stroke-opacity: .85;
+  stroke-linecap: round;
 }
-#session #sessionProgress { stroke: var(--accent-text,var(--text)); stroke-width: 4; stroke-opacity: 1; }
+/* A zero-length dash with rounded ends would leave a dot beside Back. */
+#session .workout-progress[aria-valuenow="0"] #sessionProgress { stroke-opacity: 0; }
 #session .ex-card .ex-count {
   font-size: .94rem;
   font-variant-numeric: tabular-nums;
@@ -343,9 +343,6 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
 #session .warmup-head .link-btn { font-size: .86rem; }
 #session .warmup-sets .set-label { font-size: .82rem; }
 #session .sets .set-row[aria-current="step"] .set-label { color: var(--accent-text,var(--text)); }
-@media (max-height: 500px) {
-  #session .workout-progress { height: 3px; bottom: 0; }
-}
 #session .ex-actions [data-remove-set] {
   flex: 1;
   min-height: 44px;

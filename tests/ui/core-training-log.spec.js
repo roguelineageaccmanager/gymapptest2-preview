@@ -33,6 +33,8 @@ test('workout progress counts checked working sets across warm-ups, edits, resum
   const sets = bench.locator('.work-sets tbody tr');
   const first = sets.first();
   await progress(0);
+  const arc = page.locator('#sessionProgress');
+  await expect(arc).toHaveCSS('stroke-opacity','0');
   await expect(bench.locator('.warmup-count')).toHaveText('0/2');
   await warm.first().check();
   await expect(bench.locator('.warmup-count')).toHaveText('1/2');
@@ -45,6 +47,12 @@ test('workout progress counts checked working sets across warm-ups, edits, resum
   await first.locator('.r').fill('9');
   await first.locator('.d').check();
   await progress(1);
+  await expect(arc).toHaveCSS('stroke-linecap','round');
+  await expect(arc).not.toHaveCSS('stroke-opacity','0');
+  await expect.poll(() => arc.evaluate(path => {
+    const length = path.getTotalLength(), middle = path.getPointAtLength(length/2);
+    return [0,length].every(at => path.getPointAtLength(at).y < middle.y - 15);
+  })).toBe(true);
   await expect(bench.locator('.ex-count')).toContainText('1/2');
   await expect(page.locator('#session [role=progressbar]')).toHaveAttribute('aria-valuetext','1 of 3 working sets complete');
   await sets.last().locator('.w').fill('62.5');
