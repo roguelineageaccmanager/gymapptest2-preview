@@ -45,6 +45,30 @@ test('Calendar keeps ranks and workout details readable at phone width',async({p
   await expect(yesterday).toBeFocused();
 });
 
+test('Analytics taps and drags snap to real dates across the plot',async({page})=>{
+  await page.locator('[data-stats-tab=analytics]').click();
+  for (const selector of ['[data-exercise-trend]', '#weightCard']) {
+    const card = page.locator(selector), chart = card.locator('svg.chart');
+    await chart.scrollIntoViewIfNeeded();
+    const points = chart.locator('[data-chart-point]');
+    const first = points.first(), middle = points.nth(Math.floor((await points.count() - 1) / 2));
+    const box = await chart.boundingBox(), y = box.y + box.height * .16;
+    const mid = await middle.boundingBox();
+    await page.touchscreen.tap(mid.x + mid.width / 2 + 1, y);
+    await expect(middle).toHaveAttribute('aria-pressed','true');
+    await expect(card.locator('[data-chart-value]')).toHaveText(Number(await middle.getAttribute('data-value')).toLocaleString());
+    await page.mouse.move(box.x + box.width - 4, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 2, y, {steps:5});
+    await expect(first).toHaveAttribute('aria-pressed','true');
+    await page.mouse.up();
+    await expect(first).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(points.last()).toHaveAttribute('aria-pressed','true');
+    await expect(chart.locator('[tabindex="0"]')).toHaveCount(1);
+  }
+});
+
 test('Analytics ranges, same-load reps, units, setup switch, day log and long histories',async({page})=>{
   await page.evaluate(async()=>{
     const {state} = await import('/js/state.js');

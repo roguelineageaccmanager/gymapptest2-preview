@@ -1,5 +1,10 @@
 # Gym app project memory
 
+## Stats chart touch controls · local Preview build 9efe828fd0178a66
+
+- Tap or drag across either Analytics chart to select the closest plotted date. The dashed guide follows the selected point. Values and comparisons use the existing history and calculations. Vertical scrolling, pinch zoom and keyboard navigation remain available.
+- Verified taps, horizontal touch drags and vertical scrolling on both charts with demo data at 320, 390 and 430 px in Chrome emulation. Checked Purple, White Glass with Clear and outlines, and Graphite Glass with Clear without outlines. Lint, the service worker check, six Stats unit tests and five focused Chrome tests passed.
+
 ## Streak icon previews · 5.5.2 build 9186dcbb1f7b783c
 
 - The streak sheet shows all nine icons from the selected theme, marks the active icon and shows each upcoming day target and remaining days. Unlocks follow the current run. At 365 days the last icon remains active and the next annual milestone is shown separately. No saved data, credit rules or navigation changed.
