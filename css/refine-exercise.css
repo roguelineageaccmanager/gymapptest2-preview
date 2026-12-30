@@ -346,3 +346,17 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
 @media (max-height: 500px) {
   #session .workout-progress { height: 3px; bottom: 0; }
 }
+#session .ex-actions [data-remove-set] {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: .85rem;
+  color: var(--text);
+  background: color-mix(in srgb,var(--text) 5%,transparent);
+}
+#session .ex-actions [data-remove-set]:disabled { color: var(--muted); cursor: default; }
+:root:is([data-no-backgrounds],[data-clear-fill]) #session .ex-actions [data-remove-set] {
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}

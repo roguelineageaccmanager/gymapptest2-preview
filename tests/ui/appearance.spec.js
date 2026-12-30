@@ -291,19 +291,18 @@ test('timed exercises fit on a narrow phone and specific sets can be removed and
   expect(await plank.locator('.timed-sets').evaluate(el=>el.scrollWidth)).toBe(await plank.locator('.timed-sets').evaluate(el=>el.clientWidth));
   await rows.nth(0).locator('.r').fill('34');
   await rows.nth(1).locator('.r').fill('48');
-  await plank.locator('[data-exercise-options]').click();
-  await page.getByRole('button',{name:'Remove a set'}).click();
+  await plank.getByRole('button',{name:/Remove set from/}).click();
   const remove = page.getByRole('dialog',{name:'Remove a set'});
   await remove.getByRole('option',{name:/^Set 1/}).click();
   await expect(rows).toHaveCount(1);
   await expect(rows.first().locator('.r')).toHaveValue('48');
   await expect(plank).not.toHaveAttribute('data-removable-set');
+  await expect(plank.locator('[data-remove-set]')).toBeDisabled();
   await page.getByRole('button',{name:'Undo',exact:true}).click();
   await expect(rows.first().locator('.r')).toHaveValue('34');
   await expect(rows.nth(1).locator('.r')).toHaveValue('48');
   const sides = page.locator('.ex-card').nth(1);
-  await sides.locator('[data-exercise-options]').click();
-  await page.getByRole('button',{name:'Remove a set'}).click();
+  await sides.locator('[data-remove-set]').click();
   await remove.getByRole('option',{name:/^Set L1 \/ R1/}).click();
   await expect(sides.locator('.work-sets tbody tr')).toHaveCount(2);
   const addSet = () => plank.evaluate(card => {
@@ -683,7 +682,7 @@ test('clear Glass removes workout and equipment fills but keeps labels and selec
   await expect(workout.locator('.warmup-sets')).toBeVisible();
   await expect(workout.locator('#sessionTitle')).toHaveCSS('outline-style','none');
   await expect(workout).not.toContainText('Last time');
-  for (const selector of ['.session-top','.ex-card','.sets td','[data-add]','[data-exercise-options]','.ex-actions']) {
+  for (const selector of ['.session-top','.ex-card','.sets td','[data-add]','[data-remove-set]','[data-exercise-options]','.ex-actions']) {
     const fills = await workout.locator(selector).evaluateAll(els=>els.map(el=>{
       const c=getComputedStyle(el);
       return [c.backgroundColor,c.backgroundImage,c.borderTopWidth];
@@ -917,8 +916,7 @@ test('compact workout actions prefill sets without a previous column and jump to
   await bench.locator('[data-exercise-guide]').click();
   await expect(guide).toBeVisible();
   await guide.locator('[data-sheet-close]').click();
-  await bench.locator('[data-exercise-options]').click();
-  await page.locator('[data-option=remove-set]').click();
+  await bench.locator('[data-remove-set]').click();
   await page.getByRole('option',{name:/Set 1/}).click();
   await expect(rows).toHaveCount(2);
   await expect(rows.first().locator('.r')).toHaveValue('9');

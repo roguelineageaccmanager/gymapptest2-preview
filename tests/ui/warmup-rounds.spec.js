@@ -53,6 +53,49 @@ test('Logging sampler prefills both bench warm-ups and dims every working cell u
   await expect.poll(opacity).toEqual(['1']);
 });
 
+test('working sets can be removed and undone during warm-up without unlocking logging',async ({page})=>{
+  await page.setViewportSize({width:320,height:710});
+  await start(page,legPress,[160,120],mixed);
+  const card = page.locator('#session .ex-card').first();
+  const add = card.locator('[data-add]'), remove = card.locator('[data-remove-set]');
+  const rows = card.locator('.work-sets tbody tr');
+  const warm = card.locator('.warmup-sets .d');
+  const drop = async n => {
+    await remove.click();
+    await page.getByRole('dialog',{name:'Remove a set'}).getByRole('option',{name:new RegExp('^Set '+n)}).click();
+  };
+  await expectWarmups(page,[80,120]);
+  await expect(remove).toBeEnabled();
+  const [a,b] = await Promise.all([add.boundingBox(),remove.boundingBox()]);
+  expect(a.y).toBe(b.y);
+  expect(a.x+a.width).toBeLessThanOrEqual(b.x);
+  expect(b.x+b.width).toBeLessThanOrEqual(320);
+  await drop(1);
+  await expectWarmups(page,[40,80]);
+  await expect(remove).toBeDisabled();
+  await expect(rows.locator('.w')).toHaveValue('120');
+  await expect(rows.locator('.d')).toBeDisabled();
+  await expect(page.locator('#sessionSets')).toContainText('0/1');
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await expectWarmups(page,[80,120]);
+  await expect(rows.first().locator('.w')).toHaveValue('160');
+  await warm.first().check();
+  await card.locator('.warmup-sets .w').last().fill('100');
+  await drop(2);
+  await page.locator('#sessionBack').click();
+  await page.locator('#activeBar button').click();
+  await expect(rows).toHaveCount(1);
+  await expectWarmups(page,[80,100]);
+  await expect(warm.first()).toBeChecked();
+  await expect(rows.first().locator('.d')).toBeDisabled();
+  await add.click();
+  await expect(rows).toHaveCount(2);
+  await expect(remove).toBeEnabled();
+  await expect(rows.last().locator('.d')).toBeDisabled();
+  await warm.last().check();
+  await expect(rows.last().locator('.d')).toBeEnabled();
+});
+
 test('two leg press warm-ups build to the first working weight and keep recorded rounds on resume',async ({page})=>{
   await start(page,legPress,[160],mixed);
   const first = page.locator('.work-sets .w').first();

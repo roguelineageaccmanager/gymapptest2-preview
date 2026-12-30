@@ -739,6 +739,7 @@ function paintSession(resume) {
         ${e.unilateral && !s.preview ? html`<div class="matching-side-actions"></div>` : ''}
         <div class="ex-actions">
           <button type="button" class="btn btn-ghost btn-sm" data-add aria-label="Add a set to ${e.name}">${icons.plus} Add set</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-remove-set aria-label="Remove set from ${e.name}" aria-haspopup="dialog">${icons.minus} Remove set</button>
         </div>
       </article>`; })}
     ${s.quick && !s.existing ? html`<button type="button" class="btn btn-soft btn-block quick-exercise-add" data-quick-exercise>${icons.plus} Add exercise</button>` : ''}
@@ -809,7 +810,7 @@ function updateWarmupLock(card) {
   // The first working load on each side drives the automatic warm-up. Let
   // the lifter adjust it before the round without unlocking set completion.
   const adjustable = pending && !!card.querySelector('.warmup-sets tr[data-auto="1"]');
-  for (const control of card.querySelectorAll('.work-sets input, .work-sets button, [data-add], [data-match-side]')) {
+  for (const control of card.querySelectorAll('.work-sets input, .work-sets button, [data-match-side]')) {
     const weight = adjustable && control.matches('.w,[data-pick-weight]') &&
       control.closest('tr').sectionRowIndex < (exercise.unilateral ? 2 : 1);
     control.disabled = (pending && !weight) || (!s.started && control.matches('.d'));
@@ -1274,7 +1275,9 @@ function updateProgress(changedCard) {
     const sets = collectSets(card);
     const rows = card.querySelector('.work-sets tbody').rows;
     labelSetRounds(rows, exercise, sets);
-    card.toggleAttribute('data-removable-set', [...rows].filter(row => !row.classList.contains('second-side')).length > 1);
+    const removable = [...rows].filter(row => !row.classList.contains('second-side')).length > 1;
+    card.toggleAttribute('data-removable-set', removable);
+    card.querySelector('[data-remove-set]').disabled = s.preview || !removable;
     const warmups = card.querySelector('.warmup-sets tbody');
     if (warmups) labelSetRounds(warmups.rows, exercise, collectSets(card,true), true);
     const progress = workingSetProgress({...exercise, sets});
@@ -2043,15 +2046,12 @@ export function initSession() {
       !s.existing && canChangeSetup(exercise) && {key:'setup', label:'Change setup', icon:icons.settings},
       s.existing && setupAttachments(exercise.name,exercise.unilateral).length && {key:'attachment', label:'Change attachment', icon:icons.edit},
       button.dataset.warmupAvailable && {key:'warmup', label:'Add warm-up', icon:icons.flame},
-      !card.classList.contains('warmup-pending') && card.hasAttribute('data-removable-set') &&
-        {key:'remove-set', label:'Remove a set', icon:icons.minus, danger:true},
     ]);
     if (!action || current !== s || s.exercises[index] !== exercise || !card.isConnected) return;
     if (action === 'guide') await openExerciseGuide({exerciseId:exercise.name, setup:exercise, trigger:button});
     const replacement = action === 'setup' ? await changeSetup(button) : null;
     if (action === 'attachment') await editAttachment(button);
     if (action === 'warmup') offerWarmup(button);
-    if (action === 'remove-set') await removeSet(button);
     if (s === current && !card.isConnected) {
       (replacement || cards()[index])?.querySelector('[data-exercise-options]')?.focus({preventScroll:true});
     }
@@ -2318,8 +2318,8 @@ export function initSession() {
     animateAddedRows([...body.rows].slice(n));
     updateProgress(card); saveDraft(card);
   });
-  async function removeSet(btn) {
-    if (!s || s.preview || btn.closest('.warmup-pending')) return;
+  on(list, 'click', '[data-remove-set]', async (_, btn) => {
+    if (!s || s.preview) return;
     const current = s, card = btn.closest('.ex-card'), ex = s.exercises[+card.dataset.index];
     const body = card.querySelector('.work-sets tbody'), rows = [...body.rows], groups = [];
     for (const row of rows) {
@@ -2337,6 +2337,13 @@ export function initSession() {
     if (picked === null || s !== current || !card.isConnected || rows.length !== body.rows.length || rows.some((row,i)=>row !== body.rows[i])) return;
     const removed = groups[picked], index = rows.indexOf(removed[0]);
     const before = rows[index - 1], after = rows[index + removed.length];
+    const hadWarmup = !!card.querySelector('.warmup-sets');
+    const refreshRounds = () => {
+      // The first usable working weight on either side may have changed.
+      if (hadWarmup) refreshWarmup(card,ex,true);
+      updateProgress(card);
+      saveDraft(card);
+    };
     for (const row of removed) {
       const clock = row.querySelector('.hold-clock');
       if (Number(clock?.dataset.since)) {
@@ -2346,7 +2353,8 @@ export function initSession() {
       }
     }
     removed.forEach((tr) => { undoRest(tr); tr.remove(); });
-    updateProgress(card); saveDraft(card);
+    refreshRounds();
+    if (btn.disabled) card.querySelector('[data-add]').focus({preventScroll:true});
     toast('Set removed.', {
       action: {
         label: 'Undo',
@@ -2355,11 +2363,11 @@ export function initSession() {
           const anchor = after?.parentElement === body ? after : before?.parentElement === body ? before.nextElementSibling : body.rows[index] || null;
           removed.forEach(row => body.insertBefore(row,anchor));
           animateAddedRows(removed);
-          updateProgress(card); saveDraft(card);
+          refreshRounds();
         },
       },
     });
-  }
+  });
   list.addEventListener('input', (e) => {
     if (!s || s.rendering) return;
     const card = e.target.closest('.ex-card');
