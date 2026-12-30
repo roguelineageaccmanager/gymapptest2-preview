@@ -168,7 +168,7 @@ function insightDates(start, end) {
 }
 
 function setCount(n) {
-  return n.toLocaleString() + (n === 1 ? tr(' set',' Satz') : tr(' sets',' Sätze'));
+  return n.toLocaleString() + (Math.abs(n) === 1 ? tr(' set',' Satz') : tr(' sets',' Sätze'));
 }
 
 // Each miniature uses the same scale so rows can be compared vertically.
@@ -186,36 +186,44 @@ function muscleDetail(group, report) {
   const peak = Math.max(1,...group.weekly);
   const current = group.exercises.filter(e=>e.sets);
   const contributors = current.length ? current : group.exercises;
+  const rows = exercises => html`<ul>${exercises.map(e => html`<li>
+    <span class="exercise-guide-button" aria-hidden="true">${exerciseIcon(e.name)}</span>
+    <span>${exerciseDisplayName(e.name)}</span><b>${(e.sets || e.previous).toLocaleString()}</b>
+  </li>`)}</ul>`;
+  const dense = String(peak).length * buckets.length > 32;
   return html`<div class="insight-detail" id="insight-${group.id}" data-key="detail-${group.id}">
     <div class="insight-subhead">
       <strong>${tr('Sets by week','Sätze pro Woche')}</strong>
       ${report.previous ? html`<span>${tr('Previous','Zuvor')} · ${setCount(group.previous)}</span>` : ''}
     </div>
-    <ol data-insight-chart aria-label="${group.name} · ${tr('Weekly working sets','Arbeitssätze pro Woche')}">
+    <ol data-insight-chart class="${dense ? 'dense' : ''}" aria-label="${group.name} · ${tr('Weekly working sets','Arbeitssätze pro Woche')}">
       ${buckets.map(({start,end},i) => {
         const n = group.weekly[i], h = n ? Math.max(2, 100*n/peak) : 0;
         const date = insightDates(start,end);
+        const tick = i === buckets.length-1 ? tr('This week','Diese Woche')
+          : buckets.length === 4 || i === 0 || i === buckets.length/2 ? fmtShort(start) : '';
         return html`<li title="${date} · ${setCount(n)}">
           <span class="sr-only">${date} · ${setCount(n)}</span>
           <b aria-hidden="true">${n}</b>
           <svg width="100%" height="58" aria-hidden="true">
             <rect width="100%" y="${100-h}%" height="${h}%" rx="3"/>
           </svg>
+          ${tick ? html`<span class="insight-tick" aria-hidden="true">${tick}</span>` : ''}
         </li>`;
       })}
     </ol>
-    <div class="insight-axis" aria-hidden="true">
-      <span>${fmtShort(buckets[0].start)}</span><span>${fmtShort(buckets[buckets.length/2].start)}</span>
-      <span>${tr('This week','Diese Woche')}</span>
-    </div>
     <div class="insight-subhead">
       <strong>${current.length ? tr('Exercises','Übungen') : tr('Previous exercises','Frühere Übungen')}</strong>
       <span>${setCount(current.length ? group.sets : group.previous)}</span>
     </div>
-    <ul data-insight-exercises>${contributors.map(e => html`<li>
-      <span class="exercise-guide-button" aria-hidden="true">${exerciseIcon(e.name)}</span>
-      <span>${exerciseDisplayName(e.name)}</span><b>${(e.sets || e.previous).toLocaleString()}</b>
-    </li>`)}</ul>
+    <div data-insight-exercises>
+      ${rows(contributors.slice(0,3))}
+      ${contributors.length > 3 ? html`<details data-key="more-${group.id}-${buckets.length}">
+        <summary class="link-btn"><span>${tr('Show '+(contributors.length-3)+' more','Weitere '+(contributors.length-3)+' anzeigen')}</span>
+          <span>${tr('Show less','Weniger anzeigen')}</span>${icons.down}</summary>
+        ${rows(contributors.slice(3))}
+      </details>` : ''}
+    </div>
   </div>`;
 }
 
@@ -232,12 +240,13 @@ function insightContent() {
         aria-pressed="${String(n===insightWeeks)}">${n} ${tr('weeks','Wochen')}</button>`)}
     </div>
     <div class="insight-summary" role="status">
-      <strong>${tr('Working sets','Arbeitssätze')}</strong><b>${sets.toLocaleString()}</b>
+      <strong><b>${sets.toLocaleString()}</b> ${tr(sets===1 ? 'working set' : 'working sets',sets===1 ? 'Arbeitssatz' : 'Arbeitssätze')}</strong>
+      <div>${previous ? html`<span class="sr-only">${tr('Change','Änderung')} </span>${sets>previous ? '+' : ''}${setCount(sets-previous)}` : ''}</div>
       <span>${range}</span><span>${previous ? tr('vs ','ggü. ') + prior : tr('No prior sets','Keine früheren Sätze')}</span>
     </div>
     ${muscles.length ? html`<div class="insight-columns" aria-hidden="true">
       <span>${tr('Muscle','Muskel')}</span><span>${tr('Weekly','Woche')}</span>
-      <span>${tr('Sets','Sätze')}</span><span>${tr('Change','Änderung')}</span>
+      <span>${tr('Sets','Sätze')}</span><span>${tr('Change','+/−')}</span>
     </div>
     ${muscles.map(group => {
       const selected = group === active;
@@ -335,7 +344,7 @@ export function initStats() {
     render(panel,insightContent());
     const trigger = panel.querySelector(weeks ? '[data-insight-weeks][aria-pressed=true]' : `[data-insight-muscle="${muscle}"]`);
     trigger.focus({preventScroll:true});
-    if (muscle) trigger.scrollIntoView({block:'nearest'});
+    if (muscle) trigger.parentElement.scrollIntoView({block:'nearest'});
   });
   on(page,'click','[data-stats-period]',(_, button) => {
     period = Number(button.dataset.statsPeriod);

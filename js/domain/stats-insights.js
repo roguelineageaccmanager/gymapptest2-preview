@@ -5,10 +5,12 @@ import { addDays, isYmd, parseYmd, startOfWeek, ymd } from '../core/dates.js';
 import { isSecondsTarget } from './measurement.js';
 import { exerciseId, exerciseName } from './exercises.js';
 import { eachSession, sessionLoad, usesSideRows, workingSetProgress } from './logs.js';
-import { rankFromScore, rankSetupKey } from './ranks.js';
-import { bodyLoadMode, cleanBodyWeight, effectiveLoadKg, hasComparableWeight } from './exercise-logging.js';
+import { rankAttachment, rankFromScore, rankSetupKey } from './ranks.js';
+import { bodyLoadMode, cleanBodyWeight, effectiveLoadKg, hasComparableWeight, needsLoggingSides } from './exercise-logging.js';
 import { exerciseLoad } from './exercise-loads.js';
-import { setupRuns } from './set-setup.js';
+import { baseLift, setupRuns } from './set-setup.js';
+import { attachmentFor } from './attachments.js';
+import { SIDE_VARIANTS } from './side-variants.js';
 import { BODY_REGION_GROUPS } from './body-regions.js';
 import { catalogueRegionLabels } from './catalog.js';
 
@@ -27,6 +29,25 @@ const round1 = value => Math.round(value * 10) / 10;
 const regionIds = new Map(BODY_REGION_GROUPS.map(([id, label]) => [label, id]));
 const mostSets = (a, b) => b.sets - a.sets || b.previous - a.previous || a.name.localeCompare(b.name);
 
+// Stats can hide a one-arm variant even when an older log stored only the
+// base name and a side flag. Filter whole runs, never individual side rows.
+function visibleRounds(exercise, hidden, hiddenSides) {
+  const sideName = hiddenSides.get(exerciseId(exercise.name));
+  const hiddenCurl = hidden.has('cable curl') && baseLift(exercise.name) === 'Cable Curl';
+  if (!sideName && !hiddenCurl) return workingSetProgress(exercise).done;
+  let count = 0;
+  for (const run of setupRuns(exercise)) {
+    const side = run.unilateral ?? (run.sides === 'both' ? true : undefined);
+    if (hiddenCurl && side === false) continue;
+    if (side && sideName) {
+      const attachment = rankAttachment(run);
+      if (!attachment || attachmentFor(sideName,attachment) === attachment) continue;
+    }
+    count += workingSetProgress(run).done;
+  }
+  return count;
+}
+
 /** Monday buckets through today. Compare the same weekdays one window earlier.
  * The total counts rounds once even when Plan credits several regions. */
 export function trainingInsights({ logs, workouts = {}, settings = {} }, weeks = 8, today = ymd()) {
@@ -37,6 +58,10 @@ export function trainingInsights({ logs, workouts = {}, settings = {} }, weeks =
     start:ymd(addDays(first, i * 7)), end:i === weeks - 1 ? today : ymd(addDays(first, i * 7 + 6)),
   }));
   const hidden = new Set((settings.hiddenStatsExercises || []).map(exerciseId));
+  const hiddenSides = new Map();
+  if (hidden.size) for (const [both,one] of SIDE_VARIANTS) {
+    if (hidden.has(exerciseId(one)) && !needsLoggingSides(both)) hiddenSides.set(exerciseId(both),one);
+  }
   const groups = new Map();
   const total = {sets:0, previous:0};
   function collect(day, index, field) {
@@ -44,8 +69,7 @@ export function trainingInsights({ logs, workouts = {}, settings = {} }, weeks =
       for (const exercise of log.exercises || []) {
         const id = exerciseId(exercise.name);
         if (!id || hidden.has(id)) continue;
-        // Keep the original setup runs and blank side slots intact for pairing.
-        const {done} = workingSetProgress(exercise);
+        const done = visibleRounds(exercise,hidden,hiddenSides);
         if (!done) continue;
         total[field] += done;
         // As in Plan, only consult a matching routine for a missing category.

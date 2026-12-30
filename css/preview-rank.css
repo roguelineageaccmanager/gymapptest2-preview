@@ -296,18 +296,20 @@ html:root body #page-stats .tiles.rank-coverage { margin:22px 0; gap:12px; }
     color:var(--muted); font-size:12px; line-height:1.35;
   }
   & .insight-summary > :nth-child(even) { text-align:end; }
-  & .insight-summary strong { color:var(--text); font-size:15px; }
+  & .insight-summary strong { color:var(--text); font-size:13px; }
+  & .insight-summary div { font-size:14px; font-weight:650; color:var(--accent-text); }
   & .insight-summary b { color:var(--text); font:800 22px/1.1 var(--display); }
   & :is(.insight-columns,.insight-row) {
-    display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(2.5em,auto) minmax(3.7em,auto) 15px;
+    display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 2rem 3.2rem 15px;
     align-items:center; gap:5px; padding:0 7px; text-align:end; overflow-wrap:anywhere;
   }
   & :is(.insight-columns,.insight-row) > :first-child { text-align:start; }
   & .insight-columns { margin:15px 0 4px; font-size:12px; font-weight:550; color:var(--muted); }
   & .insight-columns span:nth-child(2) { text-align:center; }
+  & [data-key^="muscle-"] { scroll-margin-block:14px calc(88px + var(--safe-b)); }
   & .insight-row {
     width:100%; min-height:44px; margin:0; border:0; border-radius:var(--r-md); background:transparent;
-    color:var(--text); font-size:14px; font-weight:550; scroll-margin-block:14px 90px;
+    color:var(--text); font-size:14px; font-weight:550;
   }
   & .insight-row > .icon { width:15px; height:15px; }
   & .insight-row span { color:var(--muted); font-size:13px; }
@@ -322,19 +324,22 @@ html:root body #page-stats .tiles.rank-coverage { margin:22px 0; gap:12px; }
     display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px;
     margin:12px 0 5px; font-size:13px;
   }
-  & :is(.insight-subhead span,.insight-axis) { font-size:12px; color:var(--muted); }
+  & :is(.insight-subhead span,.insight-tick) { font-size:12px; color:var(--muted); }
   & :is(ol,ul) { list-style:none; padding:0; margin:0; }
-  & [data-insight-chart] { display:flex; gap:2px; margin:8px 0 4px; }
+  & [data-insight-chart] { display:flex; gap:2px; margin:8px 0 4px; padding-bottom:20px; }
   & [data-insight-chart] li {
-    display:flex; flex:1; min-width:0; gap:5px; align-items:center;
+    position:relative; display:flex; flex:1; min-width:0; gap:5px; align-items:center;
     flex-direction:column; justify-content:end; font-size:12px;
   }
+  & [data-insight-chart].dense b { writing-mode:vertical-rl; transform:rotate(180deg); }
   & [data-insight-chart] svg {
     display:block; width:72%; max-width:32px; fill:var(--accent-text); opacity:.72;
     border-bottom:1px solid color-mix(in srgb,var(--text) 25%,transparent);
   }
   & [data-insight-chart] li:last-child svg { opacity:1; }
-  & .insight-axis { display:flex; justify-content:space-between; }
+  & .insight-tick { position:absolute; top:calc(100% + 4px); white-space:nowrap; }
+  & li:first-child .insight-tick { inset-inline-start:0; }
+  & li:last-child .insight-tick { inset-inline-end:0; }
   & [data-insight-exercises] li {
     display:grid; grid-template-columns:34px minmax(0,1fr) auto; align-items:center;
     gap:7px; min-height:38px; font-size:14px; font-weight:550; overflow-wrap:anywhere;
@@ -342,8 +347,11 @@ html:root body #page-stats .tiles.rank-coverage { margin:22px 0; gap:12px; }
   & .exercise-guide-button { display:grid; place-items:center; min-width:0; min-height:34px; }
   & .exercise-guide-thumb { inset:1px; }
   & .exercise-guide-button .icon { width:17px; color:var(--muted); }
+  & summary { display:flex; align-items:center; gap:4px; min-height:44px; list-style:none; cursor:pointer; }
+  & summary::-webkit-details-marker, & details:not([open]) summary span + span, & details[open] summary span:first-child { display:none; }
+  & details[open] summary .icon { transform:rotate(180deg); }
 }
 @media (prefers-reduced-motion:no-preference) {
-  #page-stats [data-training-insights] .insight-detail { animation:insight-open .16s ease-out; }
+  :root[data-full-visual-effects] #page-stats [data-training-insights] .insight-detail { animation:insight-open .16s ease-out; }
 }
 @keyframes insight-open { from { opacity:0; transform:translateY(3px); } }

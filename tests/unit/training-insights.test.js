@@ -45,6 +45,17 @@ test('mixed setups keep pairs together and exclude warmups, single sides and inv
   expect(report.muscles).toMatchObject([{name:'Biceps',sets:2,exercises:[{sets:2}]},{name:'Abs',sets:1}]);
 });
 
+test('hiding a legacy single-arm variant removes only its runs from a mixed entry', () => {
+  const exercise = {name:'Cable Curl',sets:[
+    {...row,setup:{unilateral:true,side:'L'}},{...row,setup:{unilateral:true,side:'R'}},
+    {...row,setup:{unilateral:false}},
+  ]};
+  const logs = {[end]:[session(exercise)]};
+  expect(trainingInsights({logs},4,end).sets).toBe(2);
+  const settings = {hiddenStatsExercises:['Single-Arm Cable Curl']};
+  expect(trainingInsights({logs,settings},4,end).sets).toBe(1);
+});
+
 test('a multi-region lift credits the same muscles as Plan without inflating the total', () => {
   const report = trainingInsights({logs:{[end]:[session(lift('Barbell Row',3))]}},4,end);
   const planned = weeklyMuscleSets({Pull:[{name:'Barbell Row',sets:3}]},['Pull']).filter(m => m.sets);
