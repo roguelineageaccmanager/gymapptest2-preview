@@ -546,7 +546,7 @@ function warmupRows(e, resume) {
   }
   const canSkip = !s.preview && !s.retro && !skipped;
   return { offer:false, view:html`<section class="session-warmups" aria-label="Warm-up">
-    <div class="warmup-head"><h4>Warm-up</h4>
+    <div class="warmup-head"><h4>Warm-up <span class="warmup-count"></span></h4>
       ${canSkip ? html`<button class="link-btn" type="button" aria-label="Skip warm-up" data-skip-warmup>Skip</button>` : ''}
     </div>
     <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,source[i],true))}</tbody></table>
@@ -794,9 +794,15 @@ function foldCard(card, folded, animate = true) {
 
 // Gate each exercise independently. Never lock a history edit or erase a draft.
 function updateWarmupLock(card) {
-  if (s.preview || s.retro) return;
   const exercise = s.exercises[+card.dataset.index];
-  const pending = !!card.querySelector('.warmup-sets .d:not(:checked)') && !s.skippedWarmups?.includes(exercise.name);
+  const skipped = s.skippedWarmups?.includes(exercise.name);
+  const counter = card.querySelector('.warmup-count');
+  if (counter) {
+    const {done,total,partial} = workingSetProgress({...exercise, sets:collectSets(card,true)});
+    counter.textContent = skipped ? `${done} done${partialSetText(partial)} · remaining skipped` : `${done}/${total}${partialSetText(partial)}`;
+  }
+  if (s.preview || s.retro) return;
+  const pending = !!card.querySelector('.warmup-sets .d:not(:checked)') && !skipped;
   card.classList.toggle('warmup-pending', pending);
   const skip = card.querySelector('[data-skip-warmup]');
   if (skip) skip.hidden = !pending;
@@ -1275,7 +1281,8 @@ function updateProgress(changedCard) {
     s.progressByExercise[index] = {...progress, hasUnchecked: sets.some(set => !set.done)};
     const count = card.querySelector('.ex-count');
     count.firstElementChild.textContent = progress.done + '/' + progress.total;
-    count.lastElementChild.textContent = `${progress.done} of ${progress.total} sets complete${partialSetText(progress.partial)}`;
+    count.lastElementChild.textContent = `${progress.done} of ${progress.total} working sets complete${partialSetText(progress.partial)}`;
+    count.toggleAttribute('data-started', progress.done > 0);
     card.classList.toggle('complete', progress.total > 0 && progress.done === progress.total);
     const hint = card.querySelector('[data-pair-hint]');
     if (hint) hint.hidden = ![...card.querySelectorAll('.work-sets .first-side')].some(row => pairedRound(row,exercise));
@@ -1307,7 +1314,7 @@ function updateProgress(changedCard) {
   progress.style.strokeDasharray = percent + ' 100';
   progress.parentElement.setAttribute('aria-valuenow', String(Math.round(percent)));
   $('sessionSets').textContent = done + '/' + total + ' sets' + partialSetText(partial);
-  progress.parentElement.setAttribute('aria-valuetext', $('sessionSets').textContent);
+  progress.parentElement.setAttribute('aria-valuetext', `${done} of ${total} working sets complete${partialSetText(partial)}`);
   if (!s.retro && !s.preview && !s.test && total) $('sessionDate').textContent = done + '/' + total + ' sets' + (s.started && progressShared() ? ' · Sharing' : '');
   syncWorkoutStatus();
 }
@@ -1606,7 +1613,8 @@ async function finish() {
   const duration = s.started ? Math.round((Date.now() - s.startedAt) / 1000) : s.existing?.duration;
   const remindDate = !s.existing && s.date === ymd() && state.settings.weighInReminder !== false &&
     !state.weights.some(item=>item.date===s.date) ? s.date : null;
-  const summary = `${done} of ${total} sets complete${partialSetText(partial)}${duration ? ' · ' + fmtClock(duration) : ''}.`;
+  const unchecked = total - done - partial;
+  const summary = `${done} of ${total} working sets complete${partialSetText(partial)}${unchecked ? ' · ' + unchecked + ' unchecked' : ''}${duration ? ' · ' + fmtClock(duration) : ''}.`;
   const answer = await openSheet({
     title:s.existing ? 'Save your changes?' : 'Finish and save this workout?',
     className:'workout-save-sheet',
@@ -1875,7 +1883,7 @@ export function initSession() {
           <div class="session-clock"><span id="sessionClock">0:00</span><small id="sessionClockLabel">Not started</small></div>
         </div>
 
-        <svg class="workout-progress" aria-label="Sets done" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><path id="sessionProgress" pathLength="100" /></svg>
+        <svg class="workout-progress" viewBox="0 0 100 4" preserveAspectRatio="none" aria-label="Working sets" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><path id="sessionProgress" d="M0 2H100" pathLength="100" /></svg>
         <span class="sr-only" id="sessionSets">0/0 sets</span>
       </header>
       <div class="session-scroll" id="sessionList"></div>
@@ -1906,13 +1914,6 @@ export function initSession() {
   new ResizeObserver(() => {
     root.style.setProperty('--session-dock-height', dock.offsetHeight + 'px');
   }).observe(dock);
-  const header = root.querySelector('.session-top');
-  new ResizeObserver(() => {
-    const width = header.clientWidth;
-    const height = header.clientHeight;
-    if (width > 44 && height >= 22) $('sessionProgress').setAttribute('d',
-      `M 1.5 ${height - 22} a 20.5 20.5 0 0 0 20.5 20.5 H ${width - 22} a 20.5 20.5 0 0 0 20.5 -20.5`);
-  }).observe(header);
 
   $('sessionOptions').onclick = async () => {
     if (!s?.started || s.preview || s.existing) return;

@@ -299,3 +299,50 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
   #page-plan .plan-exercise-detail .plan-exercise-top { gap: 4px; }
   #page-plan .plan-exercise-detail .choice-trigger { padding-inline: 7px; font-size: .83rem; }
 }
+
+/* Keep the workout meter inside the existing header, clear of the set list. */
+#session .session-top-row { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+#session .session-clock { grid-column: 2; }
+#session .session-heading #sessionDate {
+  font-size: .84rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text,var(--text));
+}
+#session .workout-progress {
+  inset: auto 6px 1px;
+  width: calc(100% - 12px);
+  height: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb,var(--text) 16%,transparent);
+}
+#session #sessionProgress { stroke: var(--accent-text,var(--text)); stroke-width: 4; stroke-opacity: 1; }
+#session .ex-card .ex-count {
+  font-size: .94rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  gap: 2px;
+}
+#session .ex-card .ex-count[data-started] { color: var(--accent-text,var(--text)); }
+#session .ex-count .icon { width: 15px; height: 15px; }
+#session .ex-head .exercise-title-link { color: var(--text); }
+#session .ex-head .ex-target-line { column-gap: 6px; }
+#session .sets thead th {
+  font-size: .78rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+#session .warmup-head h4, #session .working-caption h4 { font-size: .875rem; }
+#session .warmup-head .warmup-count {
+  margin-inline-start: 4px;
+  color: var(--muted);
+  font-size: .83rem;
+  font-variant-numeric: tabular-nums;
+}
+#session .warmup-head .link-btn { font-size: .86rem; }
+#session .warmup-sets .set-label { font-size: .82rem; }
+#session .sets .set-row[aria-current="step"] .set-label { color: var(--accent-text,var(--text)); }
+@media (max-height: 500px) {
+  #session .workout-progress { height: 3px; bottom: 0; }
+}
