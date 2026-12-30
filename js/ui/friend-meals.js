@@ -3,9 +3,10 @@ import { html, render } from '../core/dom.js';
 import { supabase } from '../cloud/client.js';
 import { account } from '../cloud/sync.js';
 import { myMealsOn } from '../cloud/shared-meals.js';
+import { demoViewer } from '../cloud/demo-social.js';
 import { addDays, ymd, parseYmd } from '../core/dates.js';
 import { icons, navIcons } from './icons.js';
-import { dateLabel, diaryHeading, diarySummary, foodPortion, mealCaption, mealIcons, mealName, rowKcal } from './diet.js';
+import { dateLabel, dayGoals, diaryHeading, diarySummary, foodPortion, mealCaption, mealIcons, mealName, rowKcal } from './diet.js';
 import { tr } from './preferences.js';
 
 /** "P 120 g · C 210 g · F 60 g" for a list of rows with per-serving macros and portions. */
@@ -30,10 +31,10 @@ function foodRow(row, showCalories) {
   </li>`;
 }
 
-function list(rows, totalsOnly) {
+function list(rows, totalsOnly, date, {goals, dayTarget}) {
   if (!rows.length) return html`<p class="muted small">${tr('Nothing logged for this day.','Für diesen Tag gibt es keine Einträge.')}</p>`;
   const meals = [...MEALS, ...new Set(rows.map(row => row.meal).filter(meal => !MEALS.includes(meal)))];
-  return html`<div class="day-meals">${diarySummary(rows)}
+  return html`<div class="day-meals">${diarySummary(rows, goals, true, date, dayTarget)}
     <section class="food-diary">${diaryHeading(rows, totalsOnly)}
     ${meals.map(meal => {
       const items = rows.filter(row => row.meal === meal);
@@ -53,13 +54,15 @@ async function paint(box) {
   const member = box.dataset.friendMeals, date = dayOf.get(member) || ymd(), key = member + date;
   // Your own profile reads this phone's diary, so it is always current.
   const local = localReaders.get(box);
-  const own = member === account.user?.id;
-  const rows = local ? local(date) : own ? myMealsOn(date) : cache.get(key);
+  const own = member === account.user?.id || (local && member === demoViewer());
+  const rows = local ? local.readMeals(date) : own ? myMealsOn(date) : cache.get(key);
+  // The shared meals endpoint returns foods only. Never apply the viewer's targets to a friend.
+  const targets = own ? dayGoals(date) : {goals:local?.mealGoals};
   render(box, html`<div class="friend-meals-nav">
       <button type="button" class="icon-btn" data-meals-day="-1" aria-label="${tr('Previous day','Vorheriger Tag')}">${icons.back}</button>
       <b class="diet-day-label">${navIcons.calendar}<time datetime="${date}" aria-live="polite">${dateLabel(date)}</time></b>
       <button type="button" class="icon-btn" data-meals-day="1" aria-label="${tr('Next day','Nächster Tag')}"${date >= ymd() ? html` disabled` : ''}>${icons.chevron}</button></div>
-    <div>${rows ? list(rows, box.hasAttribute('data-totals-only')) : html`<p class="muted small">${tr('Loading meals…','Mahlzeiten werden geladen…')}</p>`}</div>`);
+    <div>${rows ? list(rows, box.hasAttribute('data-totals-only'), date, targets) : html`<p class="muted small">${tr('Loading meals…','Mahlzeiten werden geladen…')}</p>`}</div>`);
   if (local || own || rows || !supabase) return;
   const { data, error } = await supabase.rpc('member_meals', { member, meal_date: date });
   if (error) {
@@ -73,7 +76,7 @@ async function paint(box) {
 }
 
 /** Fills the Meals panel after the profile renders. */
-export function connectFriendMeals(root, readMeals) {
+export function connectFriendMeals(root, readMeals, mealGoals) {
   if (!wired) {
     wired = true;
     document.addEventListener('click', event => {
@@ -92,6 +95,6 @@ export function connectFriendMeals(root, readMeals) {
   }
   const box = root?.querySelector('[data-friend-meals]');
   if (!box) return;
-  if (readMeals) localReaders.set(box, readMeals);
+  if (readMeals) localReaders.set(box, {readMeals, mealGoals});
   paint(box);
 }

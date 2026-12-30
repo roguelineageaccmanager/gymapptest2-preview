@@ -112,6 +112,10 @@ test('Demo profiles show local training and meals and let you copy only a friend
   const preview = page.locator('.shared-workout-preview');
   const planSize = () => page.evaluate(async () => Object.keys((await import('/js/state.js')).state.workouts).length);
   const before = await planSize();
+  await page.evaluate(async () => {
+    const {write} = await import('/js/core/store.js');
+    write('dietDiary:guest:goals',{kcal:2345,protein:123,carbs:215,fat:62});
+  });
   await page.getByRole('button',{name:/View You profile/}).click();
   await expect(profile.getByRole('tab',{name:'Stats'})).toHaveAttribute('aria-selected','true');
   await expect(profile.locator('[data-routine-preview]')).toHaveCount(before);
@@ -127,6 +131,9 @@ test('Demo profiles show local training and meals and let you copy only a friend
     return read('dietDiary:guest', []).find(meal=>meal.date === ymd()).name;
   });
   await expect(profile.locator('.day-meals')).toContainText(breakfast);
+  await expect(profile.locator('.diary-balance')).toContainText('/ 2,345 kcal eaten');
+  await expect(profile.locator('.diary-nutrients progress').first()).toHaveAttribute('max','123');
+  await expect(profile.locator('.meals-summary button')).toHaveCount(0);
   await page.keyboard.press('Escape');
 
   const mia = page.getByRole('button',{name:/View mia profile/});
@@ -147,7 +154,7 @@ test('Demo profiles show local training and meals and let you copy only a friend
   await expect(month).not.toHaveAttribute('aria-label',current);
   await expect(month.locator('.cal-cell.logged').first()).toBeVisible();
   await profile.getByRole('tab',{name:'Meals'}).click();
-  await expect(profile.locator('.day-meals')).toContainText('kcal');
+  await expect(profile.locator('.diary-balance')).toContainText('/ 1,700 kcal eaten');
   await profile.getByRole('button',{name:'Previous day'}).click();
   await expect(profile.getByRole('button',{name:'Next day'})).toBeEnabled();
   await profile.getByRole('tab',{name:'Stats'}).click();
@@ -171,8 +178,17 @@ test('Profile Meals shows read-only portions and partial totals, with a separate
   const meals = profile.locator('.friend-meals');
   await expect(meals.locator('.diary-meal')).toHaveCount(3);
   await expect(meals.locator('[data-macro] > b > .icon')).toHaveCount(3);
-  await expect(meals.getByRole('progressbar',{name:/share of calories/})).toHaveCount(3);
-  await expect(meals.locator('.meals-summary button, .energy-ring')).toHaveCount(0);
+  await expect(meals.getByRole('progressbar',{name:/goal/})).toHaveCount(3);
+  await expect(meals.locator('.meals-summary button')).toHaveCount(0);
+  await expect(meals.locator('.energy-ring .icon')).toBeVisible();
+  const oats = await meals.getByText('Porridge with banana').count();
+  await expect(meals.locator('.energy-ring b')).toHaveText(oats ? '93%' : '91%');
+  await expect(meals.locator('.energy-figure strong')).toHaveText(oats ? '115' : '158');
+  await expect(meals.locator('.energy-figure span')).toHaveText('kcal left');
+  await expect(meals.locator('.diary-balance')).toContainText(oats ? '1,585 / 1,700 kcal eaten' : '1,542 / 1,700 kcal eaten');
+  await expect(meals.locator('.calorie-status')).toHaveText('Near calorie goal');
+  await expect(meals.locator('[data-macro] > span small')).toHaveText(['/ 110 g','/ 207 g','/ 48 g']);
+  expect(await meals.locator('progress').evaluateAll(bars => bars.map(b => b.max))).toEqual([110,207,48]);
   await profile.evaluate(async root => {
     const {connectFriendMeals} = await import('/js/ui/friend-meals.js');
     const {ymd, addDays} = await import('/js/core/dates.js');
@@ -196,6 +212,8 @@ test('Profile Meals shows read-only portions and partial totals, with a separate
   await expect(meals.locator('.meal-row')).toHaveCount(0);
   await expect(meals.locator('.meal-caption small').last()).toHaveText('90 kcal · 7 g protein');
   await meals.getByRole('button',{name:'Previous day'}).click();
+  await expect(meals.locator('.energy-ring, .meals-summary button, .calorie-status')).toHaveCount(0);
+  await expect(meals.getByRole('progressbar',{name:/share of calories/})).toHaveCount(3);
   await expect(meals.locator('[data-macro] > span')).toHaveText(['0 g · 0%','45 g · 80%','5 g · 20%']);
   expect(await meals.locator('progress').evaluateAll(bars => bars.map(b => b.position))).toEqual([0,.8,.2]);
   await meals.getByRole('button',{name:'Previous day'}).click();

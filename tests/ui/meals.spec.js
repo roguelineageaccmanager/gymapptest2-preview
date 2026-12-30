@@ -13,42 +13,55 @@ test.beforeEach(async ({page,baseURL}) => {
   await expect(page.locator('#page-today')).toBeVisible();
 });
 
-test('Preview demo chats offline and only logs a reviewed sample, with no cloud calls',async({page})=>{
+async function openManualFood(page,meal) {
+  await page.locator(`[data-meal="${meal}"] [data-diet-action=add]`).click();
+  await page.locator('[data-food-method=manual]').click();
+  return page.locator('.food-editor');
+}
+
+test('Preview demo explains unavailable tools on tap and keeps Create food manual',async({page})=>{
   const calls=[];
-  await page.route(/\/(functions|auth|rest)\/v1\//,route=>{ calls.push(route.request().url()); return route.abort(); });
+  const origin=new URL(page.url()).origin;
+  page.on('request',request=>{
+    const url=new URL(request.url());
+    if (!/^https?:$/.test(url.protocol)) return;
+    if (url.origin!==origin || /^\/(functions|auth|rest)\/v1\//.test(url.pathname)) calls.push(url.href);
+  });
   const diary=()=>page.evaluate(async()=> (await import('/js/core/store.js')).read('dietDiary:guest',[]));
   await page.locator('.nav-btn[data-page=diet]').click();
   await page.locator('[data-meal=Breakfast] [data-diet-action=add]').click();
-  await expect(page.locator('[data-gemini-state=demo]')).not.toContainText('Sign in');
+  const picker=page.locator('.food-add-sheet');
+  const manual=picker.locator('[data-food-method=manual]');
+  const checkTools=async offline=>{
+    await expect(picker.locator('[data-gemini-state=demo]')).toBeVisible();
+    for (const method of ['chat','barcode','label','meal']) {
+      const tool=picker.locator(`[data-food-method="${method}"]`);
+      await expect(tool).toBeVisible();
+      await tool.click();
+      await expect(picker.locator('[data-food-toast]')).toHaveText(offline?'No internet connection':'This is unavailable right now');
+      await expect(picker.locator('[data-food-toast]')).toBeInViewport();
+      await expect(page.locator('.food-sheet')).toHaveCount(0);
+    }
+    await expect(manual).toBeEnabled();
+  };
+  await checkTools();
   await page.context().setOffline(true);
-  await page.locator('[data-food-method=chat]').click();
-  const chat=page.locator('.meal-chat-sheet'), box=chat.locator('#mealChatMessage');
-  await expect(chat).toContainText('Gemini · Demo');
-  await expect(chat.locator('[data-chat-status]')).toBeHidden();
-  await chat.locator('[data-chat-file]').setInputFiles({
-    name:'demo.png',mimeType:'image/png',buffer:Buffer.from(await page.evaluate(()=>{
-      const canvas=document.createElement('canvas');
-      return canvas.toDataURL().split(',')[1];
-    }),'base64'),
-  });
-  await chat.locator('[data-chat-send]').click();
-  await expect(chat.locator('.meal-chat-user img')).toBeVisible();
-  await expect(chat.locator('[data-chat-log]')).toContainText('Your photo stays on this device');
-  await expect(chat.locator('[data-food-total]')).toBeHidden();
-  await chat.locator('[data-chat-sample]').first().click();
-  await expect(chat.locator('[data-food-total]')).toContainText('380 kcal');
-  await box.fill('Actually 125 g');
-  await box.press('Enter');
-  await expect(chat.locator('[data-food-total]')).toContainText('190 kcal');
+  await checkTools(true);
+  await manual.click();
+  const editor=page.locator('.food-editor');
+  await expect(editor.locator('[data-sheet-close]')).toBeVisible();
+  await expect(editor.getByRole('button',{name:'Cancel'})).toHaveCount(0);
+  await editor.locator('[name=food]').fill('Oats with milk');
+  await editor.locator('[name=portions]').fill('1.25');
+  await editor.locator('[name=kcal]').fill('152');
   expect(await diary()).toHaveLength(0);
-  await chat.locator('[type=submit]').click();
-  await expect(chat).toBeHidden();
-  expect(await diary()).toMatchObject([{name:'Oats with milk',source:'Demo',meal:'Breakfast',portions:1.25}]);
+  await editor.locator('[type=submit]').click();
+  await expect(editor).toBeHidden();
+  expect(await diary()).toMatchObject([{name:'Oats with milk',meal:'Breakfast',portions:1.25,kcal:152}]);
+  await page.locator('[data-meal=Lunch] [data-diet-action=add]').click();
+  await expect(picker.locator('[data-review-food]')).toContainText('Oats with milk');
   await page.context().setOffline(false);
-  await page.locator('[data-add-food]').click();
-  await page.locator('[data-food-method=manual]').click();
-  await expect(page.locator('.food-sheet [data-sheet-close]')).toBeVisible();
-  await expect(page.locator('.food-sheet').getByRole('button',{name:'Cancel'})).toHaveCount(0);
+  await checkTools();
   expect(calls).toEqual([]);
 });
 
@@ -284,36 +297,34 @@ test('nutrition details change the live and saved score even when macros match',
     write('dietDiary:guest:goals',{protein:90,carbs:225,fat:60,kcal:1800});
   });
   await page.locator('.nav-btn[data-page=diet]').click();
-  await page.locator('[data-quick-entry]').click();
-  const quick=page.locator('.diary-quick-sheet');
-  await quick.locator('[name=meal]').selectOption('Breakfast');
-  await quick.locator('[name=food]').fill('Granola with yogurt');
-  await quick.locator('summary').click();
+  const food=await openManualFood(page,'Breakfast');
+  await food.locator('[name=food]').fill('Granola with yogurt');
+  await food.locator('.nutrition-details summary').click();
   const fill=async values=>{
-    for (const [k,v] of Object.entries(values)) await quick.locator(`[name=${k}]`).fill(String(v));
+    for (const [k,v] of Object.entries(values)) await food.locator(`[name=${k}]`).fill(String(v));
   };
   await fill({kcal:360,protein:18,carbs:45,fat:12});
-  const preview=quick.locator('[data-score-preview]');
+  const preview=food.locator('[data-score-preview]');
   await expect(preview).toContainText('100/100');
-  await fill({fiber:3,saturatedFat:4,saltGrams:'0,6',addedSugar:13});
+  await fill({fiber:3,saturatedFat:4,saltGrams:0.6,addedSugar:13});
   await expect(preview).toContainText('88/100');
-  await expect(quick.locator('.sheet-actions [data-score-preview]')).toBeVisible();
+  await expect(food.locator('.sheet-actions [data-score-preview]')).toBeVisible();
   // WebKit can retain the original IntersectionObserver root after resizing
   // the emulated phone. Check the actual scroll area and visual viewport.
-  await expect.poll(()=>quick.evaluate(sheet=>{
+  await expect.poll(()=>food.evaluate(sheet=>{
     const bounds=selector=>sheet.querySelector(selector).getBoundingClientRect();
     const field=bounds('[name=addedSugar]'), body=bounds('.sheet-body');
     const score=bounds('[data-score-preview]'), viewport=window.visualViewport;
     return field.top>=body.top && field.bottom<=body.bottom && body.bottom<=score.top &&
       score.bottom<=viewport.offsetTop+viewport.height && field.top>=viewport.offsetTop;
   })).toBe(true);
-  await page.screenshot({path:info.outputPath('quick-quality.png'),animations:'disabled',scale:'css'});
+  await page.screenshot({path:info.outputPath('manual-quality.png'),animations:'disabled',scale:'css'});
   await fill({saturatedFat:13});
   await expect(preview).toBeHidden();
-  await quick.locator('[type=submit]').click();
-  await expect(quick.locator('.form-error')).toContainText('total fat');
+  await food.locator('[type=submit]').click();
+  await expect(food.locator('.form-error')).toContainText('total fat');
   await fill({saturatedFat:4});
-  await quick.locator('[type=submit]').click();
+  await food.locator('[type=submit]').click();
   const score=scoreOf(page,'Breakfast');
   await expect(score).toContainText('88/100');
   await score.click();
@@ -325,7 +336,6 @@ test('nutrition details change the live and saved score even when macros match',
   await page.screenshot({path:info.outputPath('nutrition.png'),animations:'disabled',scale:'css'});
   await sheet.locator('[data-sheet-close]').click();
   await page.locator('[data-edit-food]').click();
-  const food=page.locator('.food-sheet');
   await food.locator('.nutrition-details summary').click();
   await food.locator('[name=addedSugar]').clear();
   await food.locator('[type=submit]').click();
@@ -460,7 +470,7 @@ test('missing food data and absent goals have direct fixes without invented scor
   await expect(score).toContainText('70/100');
 });
 
-test('Quick log previews the whole meal, follows carb cycling and clears incomplete inputs',async ({page},info)=>{
+test('Manual entry previews the whole meal, follows carb cycling and clears incomplete inputs',async ({page},info)=>{
   await page.setViewportSize({width:390,height:760});
   await page.evaluate(async ()=>{
     const {write}=await import('/js/core/store.js');
@@ -472,25 +482,26 @@ test('Quick log previews the whole meal, follows carb cycling and clears incompl
   });
   await page.locator('.nav-btn[data-page=diet]').click();
   await expect(scoreOf(page,'Lunch')).toContainText('20/100');
-  await page.locator('[data-quick-entry]').click();
-  const quick=page.locator('.diary-quick-sheet');
-  await quick.locator('[name=meal]').selectOption('Lunch');
-  await quick.locator('[name=kcal]').fill('72');
-  await quick.locator('summary').click();
-  const preview=quick.locator('[data-score-preview]');
-  await quick.locator('[name=protein]').fill('0');
-  await quick.locator('[name=carbs]').fill('9');
+  const food=await openManualFood(page,'Lunch');
+  const portions=food.locator('[name=portions]');
+  await expect(portions).toHaveValue('1');
+  await food.locator('[name=food]').fill('Granola');
+  await food.locator('[name=kcal]').fill('72');
+  const preview=food.locator('[data-score-preview]');
+  await food.locator('[name=protein]').fill('0');
+  await food.locator('[name=carbs]').fill('9');
   await expect(preview).toBeHidden();
-  await quick.locator('[name=fat]').fill('4,0');
+  await food.locator('[name=fat]').fill('4');
   await expect(preview).toContainText('70/100');
-  await quick.locator('[name=meal]').selectOption('Dinner');
-  await expect(preview).toContainText('80/100');
-  await quick.locator('[name=meal]').selectOption('Lunch');
-  await quick.locator('[name=carbs]').clear();
+  await portions.fill('2');
+  await expect(preview).toContainText('83/100');
+  await portions.fill('1');
+  await food.locator('[name=carbs]').clear();
   await expect(preview).toBeHidden();
-  await quick.locator('[name=carbs]').fill('9');
-  await page.screenshot({path:info.outputPath('quick.png'),animations:'disabled',scale:'css'});
-  await quick.locator('[type=submit]').click();
+  await food.locator('[name=carbs]').fill('9');
+  await expect(preview).toContainText('70/100');
+  await page.screenshot({path:info.outputPath('manual.png'),animations:'disabled',scale:'css'});
+  await food.locator('[type=submit]').click();
   await expect(scoreOf(page,'Lunch')).toContainText('70/100');
   await page.locator('#toast .toast-action').click();
   await expect(scoreOf(page,'Lunch')).toContainText('20/100');

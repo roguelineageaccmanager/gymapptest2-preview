@@ -1,5 +1,16 @@
 # Gym app project memory
 
+## Local Preview · Meal entry, Gemini and pull-up setup
+
+- Meals opens Add food from each meal’s plus button. The global Quick log and Add food buttons are gone. Create food supports manual portions and a live meal score. Carbs uses the bolt throughout the diary. Name, servings, weight and volume have distinct icons.
+- Gemini chat, Barcode, Meal scan and Scan label require an online account with Gemini available. Tapping an unavailable tool shows a toast in the active sheet. Demo photos and typed descriptions no longer generate sample estimates. The picker, selected meal and pending photo or message survive an offline tap.
+- Photo uploads wait for Scan or Send. Barcode photos use Gemini to read the code and any visible label, with saved entries or a second label photo for missing nutrition. The new flow does not call Open Food Facts. The per-account sharing switch still controls history for chat and meal photos only.
+- Chat and meal scans preview calories, protein, carbs, fat and the macro score before logging. Solid portions use g and drinks use ml, including label conversion from a known serving volume. The consumed portion takes precedence over package size. A 250 ml serving of a 1 L drink uses 2.5 times its per-100-ml values. Daily Goals water stays separate.
+- The read-only friend summary uses the diary layout. The signed-in owner and sample profiles have their own targets. The live member_meals response only shares foods, so other people’s bars show the macro calorie split when complete and omit the target ring. Never substitute viewer targets.
+- Assisted Pull-Up and Assisted Pull-Ups no longer ask for a grip in Plan, the picker or active workouts. Older grip-specific illustrations, keys, history and stats remain separate from new grip-free entries.
+- Local checks passed with lint, worker generation and verification, 330 unit tests, 28 focused Chrome cases, six pull-up checks and the installed manual entry scenario. Screenshots cover 320, 390 and 430 CSS pixels. Tests used sample accounts and simulated Gemini replies. Live photo recognition and physical cameras remain unverified.
+- This work is local on codex/core-training-b. Preview needs the matching food-vision function and client together. Regenerate Version and sw.js after integration. No database or production changes.
+
 ## Local Preview · Workout weigh-ins, setup and shared Meals
 
 - Based on Preview main `fcda9ead`. Pull-ups, dips and bodyweight rep exercises use the latest Stats weigh-in on or before the workout date. If missing, the first checkoff asks for a weigh-in. Logging it writes to Stats through `setWeight` and completes the requested set. Added weight and machine assistance stay separate. Historical workout edits keep their saved snapshot. Timed holds still work without a weigh-in.

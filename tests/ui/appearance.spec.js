@@ -315,34 +315,22 @@ test('timed exercises fit on a narrow phone and specific sets can be removed and
   expect(await addSet()).toBe(0);
 });
 
-test('food entry uses transparent inputs, defaults scanned amounts and scales manual drinks', async ({page}) => {
+test('food entry uses transparent inputs and scales manual drinks when scans are disabled', async ({page}) => {
   await page.setViewportSize({width:320,height:680});
   await selectWhiteGlass(page);
   await expect(page.getByLabel('Email',{exact:true})).toHaveCSS('background-color',clear);
   await page.getByRole('button', {name:'Try a demo account'}).click();
   await page.locator('[data-create-demo="lab"]').click();
   await page.locator('#bottomNav').getByRole('button',{name:'Meals'}).click();
-  await page.route('https://world.openfoodfacts.org/api/v3/product/**', route=>route.fulfill({
-    headers:{'access-control-allow-origin':'*'},
-    json:{product:{product_name:'Sample scanned drink',quantity:'250 ml',nutrition_data_per:'100g',nutriments:{'energy-kcal_100g':46}}},
-  }));
-  const add=page.getByRole('button',{name:'Add food to Breakfast'});
-  await add.click();
+  await page.getByRole('button',{name:'Add food to Breakfast'}).click();
   await page.getByRole('button',{name:'Barcode',exact:true}).click();
-  const scan=page.getByRole('dialog',{name:'Scan barcode'});
-  await expect(scan.getByLabel('Barcode number')).toHaveCSS('background-color',clear);
-  await scan.getByLabel('Barcode number').fill('3017620422003');
-  await scan.getByRole('button',{name:'Look up barcode'}).click();
-  await expect(scan.getByLabel('Amount (ml)')).toHaveValue('250');
-  await expect(scan.getByText('115 kcal for this amount')).toBeVisible();
-  await scan.getByLabel('Amount (ml)').fill('125');
-  await scan.getByRole('button',{name:'Log food'}).click();
-  await expect(page.getByRole('button',{name:/Sample scanned drink.*125 ml/})).toBeVisible();
-  await add.click();
+  await expect(page.locator('[data-food-toast]')).toBeVisible();
   await page.getByRole('button',{name:'Create food',exact:true}).click();
   const manual=page.getByRole('dialog',{name:'Create food'});
   await manual.getByLabel('Name',{exact:true}).fill('Manual drink');
   await manual.getByLabel('Nutrition values').selectOption('ml');
+  await manual.locator('[data-food-amount="1000"]').click();
+  await expect(manual.getByLabel('Amount (ml)')).toHaveValue('1000');
   await manual.getByLabel('Amount (ml)').fill('330');
   await expect(manual.locator('[name=kcal]')).toHaveCSS('background-color',clear);
   await manual.locator('[name=kcal]').fill('40');

@@ -405,8 +405,14 @@ test('disabling updates retains gym date alerts and quiet hours survive reload',
   expect(await settings(page)).toMatchObject({dateAlerts:true,updateAlerts:false,quietStart:'22:00',quietEnd:'07:30'});
 });
 
+async function openManualFood(page,meal,name) {
+  await page.locator(`[data-meal="${meal}"] [data-diet-action=add]`).click();
+  await page.locator('[data-food-method=manual]').click();
+  await page.locator('.food-editor [name=food]').fill(name);
+}
+
 for(const [width,theme,language] of [[320,'graphite','en'],[390,'ultra-white-glass','de'],[430,'midnight','en']]){
-  test('quick food, dated summary and goals at '+width,async({page})=>{
+  test('manual food entry, dated summary and goals at '+width,async({page})=>{
     await page.setViewportSize({width,height:760});
     await page.evaluate(async({theme,language})=>{
       const {state,saveSettings}=await import('/js/state.js');
@@ -421,17 +427,15 @@ for(const [width,theme,language] of [[320,'graphite','en'],[390,'ultra-white-gla
     const submit=()=>sheet.locator('[type=submit]').click();
     const fits=async locator=>expect(await locator.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
     await fits(page.locator('#page-diet'));
-    await page.locator('[data-quick-entry]').click();
+    await openManualFood(page,'Lunch','Oats');
     await submit();
-    await expect(sheet.locator('.form-error')).not.toBeEmpty();
-    await sheet.locator('[name=meal]').selectOption('Lunch');
+    await expect(sheet.locator('.form-error')).toHaveText(language==='de'?'Kalorien eingeben.':'Enter calories.');
     await sheet.locator('[name=kcal]').fill('325');
-    await sheet.locator('[name=food]').fill('Oats');
-    await sheet.locator('summary').click();
-    await sheet.locator('[name=protein]').fill('12,5');
+    await sheet.locator('[name=protein]').fill('12.5');
     await fits(sheet.locator('.sheet-body'));
     await submit();
     await expect(page.locator('[data-meal=Lunch]')).toContainText('Oats');
+    await expect(page.locator('[data-macro=protein]')).toContainText('13 g');
     await expect(page.locator('[data-macro=carbs]')).toContainText('–');
     await page.locator('[data-diet-goals]').click();
     await sheet.locator('[name=restCarbs]').fill('155');
@@ -445,7 +449,7 @@ for(const [width,theme,language] of [[320,'graphite','en'],[390,'ultra-white-gla
     await expect(page.getByRole('button',{name:/Last 7 days|Letzte 7 Tage/})).toHaveCount(0);
     await page.locator('[data-diet-action=prev]').click();
     await expect(page.locator('[data-diet-goals]')).toHaveCount(0);
-    await page.locator('[data-quick-entry]').click();
+    await openManualFood(page,'Dinner','Soup');
     await sheet.locator('[name=kcal]').fill('180');
     await submit();
     await expect(page.locator('.meal-row')).toHaveCount(1);
@@ -463,7 +467,7 @@ for(const [width,theme,language] of [[320,'graphite','en'],[390,'ultra-white-gla
 test('food JSON restores dated carb targets and preserves newer goals on reimport',async({page})=>{
   await page.locator('.nav-btn[data-page=diet]').click();
   const sheet=page.getByRole('dialog');
-  await page.locator('[data-quick-entry]').click();
+  await openManualFood(page,'Breakfast','Toast');
   await sheet.locator('[name=kcal]').fill('120');
   await sheet.locator('[type=submit]').click();
   await page.locator('[data-diet-goals]').click();
@@ -634,7 +638,7 @@ test('search locates presets without applying them, and glass works on a small p
 test('meal undo sits above navigation, and unranked names wrap at 320px',async({page})=>{
   await page.setViewportSize({width:320,height:680});
   await page.locator('.nav-btn[data-page=diet]').click();
-  await page.locator('[data-quick-entry]').click();
+  await openManualFood(page,'Lunch','Sandwich');
   const sheet=page.getByRole('dialog');
   await sheet.locator('[name=kcal]').fill('210');
   await sheet.locator('[type=submit]').click();

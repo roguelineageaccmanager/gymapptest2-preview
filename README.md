@@ -389,7 +389,7 @@ Plan’s exercise library uses paired Muscle/Equipment filters, searchable movem
 
 ### Meals
 
-Tap a meal's score to compare food quality with your protein, carbohydrate and fat goals for that day. In **Add food**, tap a recent food, favorite or recipe to review its portion, or use **+** to repeat the portion. Choose **Create food** to enter nutrition values manually. Tap **Carbs** to adjust carb cycling.
+Tap a meal's score to compare food quality with your protein, carbohydrate and fat goals for that day. Use **+** beside the meal you want to log. In **Add food**, tap a recent food, favorite or recipe to review its portion, or use **+** to repeat the portion. Choose **Create food** to enter nutrition values manually. Tap **Carbs** to adjust carb cycling.
 
 The app compares fiber, saturated fat, salt and added sugar with [FDA Daily Values](https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels) scaled to the meal's share of 2,000 kcal. The reference amounts are 28 g fiber, 20 g saturated fat, 2.3 g sodium (equivalent to 5.75 g salt) and 50 g added sugar. Fiber earns credit up to its reference. The other three earn full credit up to their references, then decrease linearly to zero at twice those amounts. This is the app's own estimate of nutrient balance. It cannot assess a whole diet or individual health needs.
 
@@ -399,9 +399,11 @@ With macro goals and complete macros, each nutrient known for every food contrib
 
 Food and recipe snapshots stay available locally under the active account or guest profile. Goals offers JSON backup/restore and CSV diary export/import. Previous BLS entries keep their original values per 100 g, including liquids reported by weight.
 
-**Scan meal**, **Barcode** and **Scan label** use Gemini for photo recognition. Sign in and go online to scan. Selecting, rotating and cropping stay on the device until you tap **Scan with Gemini**. Check the estimated foods and portions before logging. **Settings → Privacy & notifications → Share with Gemini** includes recent foods and portions with meal scans and Gemini chats by default. This preference is saved per account on this device. Barcode and label scans do not include recent foods.
+**Gemini**, **Barcode**, **Meal scan** and **Scan label** require an online account and a Gemini connection. Tapping an unavailable tool shows a message and keeps you in the picker. **Create food** is manual. A photo stays on this device until you tap **Scan** or send it in chat. Check the portions, macros and score before logging. **Settings → Privacy & notifications → Share with Gemini** includes recent foods and portions with meal scans and Gemini chats by default. This preference is saved per account on this device. Barcode and label scans do not include recent foods.
 
-You can also type a barcode. The app checks saved products and looks up the exact code on Open Food Facts API v3 when necessary. Only the code goes to Open Food Facts. If a product is missing, scan its label or enter the values manually.
+A barcode scan reads visible package details. If the photo has no nutrition table, the app checks your previously saved food for that code or asks for a label photo. Past entries keep their original nutrient values.
+
+For drinks, enter the amount consumed in ml. A 1 L carton gives ten portions of 100 ml. If you drank 250 ml, choose that amount to log 2.5 portions. The diary scales energy and nutrients to this volume. Water in Daily Goals is tracked separately.
 
 BLS data attribution and conversion details are in [the bundled notice](vendor/BLS-NOTICE.txt). Open Food Facts product data is offered under the [ODbL](https://world.openfoodfacts.org/terms-of-use).
 

@@ -4,8 +4,23 @@ import {icons} from './icons.js';
 import {tr} from './preferences.js';
 import {packageCanvas} from './package-scan.js';
 
+// The global toast waits behind a modal. Announce failed taps in the active sheet.
+export function foodUnavailable(sheet){
+  const message=navigator.onLine===false ? tr('No internet connection','Keine Internetverbindung')
+    : tr('This is unavailable right now','Derzeit nicht verfügbar');
+  const old=sheet.querySelector('[data-food-toast]');
+  old?.remove();
+  const notice=document.createElement('div');
+  notice.className='food-toast';
+  notice.dataset.foodToast='';
+  notice.setAttribute('role','status');
+  sheet.append(notice);
+  notice.textContent=message;
+  setTimeout(()=>notice.remove(),2400);
+}
+
 function prompt(kind){
-  if(kind==='meal')return tr('Show the whole plate and each side.','Zeige den ganzen Teller mit Beilagen.');
+  if(kind==='meal')return tr('Show your meal or drink, including the portion size.','Zeige dein Essen oder Getränk und die Portionsgröße.');
   if(kind==='label')return tr('Keep the full nutrition table in frame.','Zeige die gesamte Nährwerttabelle.');
   return tr('Include the numbers below the barcode.','Zeige auch die Ziffern unter dem Barcode.');
 }
@@ -29,16 +44,17 @@ export function scanFields(kind){
       <button type="button" class="btn btn-soft" data-package-choose>${icons.image} ${tr('Choose photo','Mediathek')}</button>
     </div>
     <div data-scan-send hidden>
-      ${kind==='meal'?html`<label class="field"><span>${tr('Meal notes','Notizen')}</span><input class="input" data-scan-note maxlength="300" placeholder="${tr('Portions or ingredients (optional)','Menge oder Zutaten (optional)')}"></label>`:''}
-      <button type="button" class="btn btn-primary btn-block" data-read-gemini>${icons.sparkle} ${tr('Scan with Gemini','Mit Gemini scannen')}</button>
+      ${kind==='meal'?html`<label class="field"><span>${tr('Meal notes','Notizen')}</span><input class="input" data-scan-note maxlength="300" placeholder="${tr('e.g. 250 ml from a 1 L carton','z. B. 250 ml aus einer 1-L-Packung')}"></label>`:''}
+      <small class="muted">${tr('Scanning sends this photo to Gemini.','Beim Scannen wird dieses Foto an Gemini gesendet.')}</small>
+      <button type="button" class="btn btn-primary btn-block" data-read-gemini>${icons.send} ${tr('Scan','Scannen')}</button>
     </div>
     <p class="muted small" role="status" data-package-status></p>
     <button type="button" class="link-btn" data-scan-retry hidden>${icons.rotate}${tr('Retry','Erneut versuchen')}</button>
   </section>`;
 }
 
-// Decoding and framing are local. Only Scan with Gemini can upload a photo.
-export function mountScanner(sheet,{mode,signal,valid,camera,context,onScan,cancelLookup,clearResult}){
+// Decoding and framing are local. Only the Scan button uploads the photo.
+export function mountScanner(sheet,{mode,signal,valid,camera,context,onScan,clearResult}){
   const find=name=>sheet.querySelector('['+name+']');
   const panel=find('data-package-preview'), canvas=panel.querySelector('canvas'), status=find('data-package-status');
   const hint=find('data-crop-hint'), retry=find('data-scan-retry'), send=find('data-read-gemini');
@@ -91,9 +107,7 @@ export function mountScanner(sheet,{mode,signal,valid,camera,context,onScan,canc
   }
   function select(photo){
     if(!photo || !active())return;
-    cancelLookup();
     clearResult(kind);
-    if(kind==='barcode')resetCode();
     file=photo;crop=null;turns=0;
     void draw();
   }
@@ -123,42 +137,25 @@ export function mountScanner(sheet,{mode,signal,valid,camera,context,onScan,canc
     void draw();
   };
   // Unknown barcode. Let the user photograph the table on the same product.
-  on(sheet,'click','[data-barcode-label]',(_,button)=>{
+  on(sheet,'click','[data-barcode-label]',()=>{
     invalidate();
     kind='label';file=null;
     panel.hidden=true;find('data-scan-send').hidden=true;
     find('data-scan-prompt').textContent=prompt(kind);
     render(section.querySelector('.food-scan-mark'),icons.label);
-    button.remove();
+    clearResult(kind);
     section.scrollIntoView({block:'start'});
     void connect(true);
   });
-  const digits=find('data-food-query');
-  function resetCode(){
-    digits.value='';
-    digits.dispatchEvent(new Event('input'));
-  }
-  digits?.addEventListener('input',()=>{
-    if(!active())return;
-    if(kind!=='barcode'){
-      kind='barcode';file=null;
-      panel.hidden=true;find('data-scan-send').hidden=true;
-      find('data-scan-prompt').textContent=prompt(kind);
-      render(section.querySelector('.food-scan-mark'),icons.barcode);
-    }
-    if(request){invalidate();send.disabled=panel.hidden;}
-    clearResult(kind);
-  });
   send.onclick=async()=>{
     if(!file || !active() || send.disabled || !hint.hidden)return;
-    cancelLookup();
+    if(!navigator.onLine){foodUnavailable(sheet);return;}
     clearResult(kind);
-    if(kind==='barcode')resetCode();
     retry.hidden=true;
     const id=++generation, controller=new AbortController();
     request=controller;send.disabled=true;
     const current=()=>active() && id===generation && !controller.signal.aborted;
-    status.textContent=tr('Gemini is reading your photo…','Gemini liest dein Foto…');
+    status.textContent=tr('Reading photo…','Foto wird gelesen…');
     try{
       if(await checkFoodVision()!=='ready')throw Error(tr('Gemini isn’t connected.','Gemini ist nicht verbunden.'));
       if(!current())return;
@@ -171,15 +168,11 @@ export function mountScanner(sheet,{mode,signal,valid,camera,context,onScan,canc
       status.textContent=onScan(kind,result)||'';
     }catch(error){
       if(current()){
+        if(!navigator.onLine)foodUnavailable(sheet);
         status.textContent=error.message || tr('Try a clearer photo.','Versuche ein schärferes Foto.');
       }
     }finally{
       if(current()){request=null;send.disabled=false;}
     }
-  };
-  return ()=>{
-    invalidate();
-    section.hidden=true;
-    sheet.querySelector('.food-barcode-lookup')?.setAttribute('hidden','');
   };
 }
