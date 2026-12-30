@@ -22,7 +22,7 @@ export async function editProfileAppearance(kind) {
           const image = picture ? profilePicture(id) : banner().image_data;
           render(body, html`<div class="profile-editor-preview">${picture ? profileAvatar(account.profile?.username, 'lg', id) : bannerMarkup(id, 'profile-hero-banner')}</div>
             <div class="btn-row"><button type="button" class="btn btn-soft" data-editor-choose${busyAttr(busy)}>${busy ? 'Saving…' : 'Choose image'}</button>${image ? html`<button type="button" class="btn btn-ghost" data-editor-remove${picture ? html` data-remove-profile-picture` : ''}${busyAttr(busy)}>Remove image</button>` : ''}</div>
-            <label class="banner-color-label profile-editor-color">Color<input type="color" data-editor-color value="${picture ? banner().avatar_color || '#343456' : banner().color}"${busy ? ' disabled' : ''}></label>
+            <label class="banner-color-label profile-editor-color">${picture ? 'Initial color' : 'Color'}<input type="color" data-editor-color value="${picture ? banner().avatar_color || '#343456' : banner().color}"${busy ? ' disabled' : ''}></label>
             <input type="file" data-editor-file${picture ? html` data-profile-picture-file` : html` data-banner-file`} accept="image/jpeg,image/png,image/webp" hidden>
             <p class="form-error" role="status">${error}</p>`);
           paintProfileBanners(body);
@@ -50,7 +50,6 @@ export async function editProfileAppearance(kind) {
             const color = event.target.value;
             act(async () => {
               await saveProfileBanner(picture ? { ...banner(), avatar_color: color } : { ...banner(), color, image_data: null }, id);
-              if (picture) await saveProfilePicture(null, id);
             });
           }
         });

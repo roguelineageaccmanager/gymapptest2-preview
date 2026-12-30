@@ -81,6 +81,9 @@ test('demo friends share real routines without overwriting existing workouts or 
   const original = await schedule();
   await page.locator('[data-demo-plan="demo-mia"]').click();
   const panel = page.locator('.demo-plan-sheet');
+  await expect(panel.locator('.sheet-head h2')).toHaveText('mia');
+  await expect(panel.locator('.sheet-head [data-copy-split]')).toBeVisible();
+  await expect(panel.locator('.shared-routines-heading,.sheet-sub')).toHaveCount(0);
   await expect(panel.locator('[data-routine-preview]')).toHaveCount(3);
   await panel.locator('[data-routine-preview]').first().click();
   const details = page.locator('.shared-workout-preview');

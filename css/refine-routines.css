@@ -127,10 +127,16 @@ html:root body #page-plan .compact-routines .routine-item.dragging { background:
 .demo-share-picker .row-main small { font-size: .8rem; }
 .demo-share-picker .check { flex: 0 0 44px; }
 .demo-share-picker .check span { width: 24px; height: 24px; }
-.demo-plan-sheet .routine { --art-size: 40px; }
-.demo-plan-sheet .profile-workouts { margin: 0; }
-.demo-plan-sheet .shared-routines-heading { margin: 0; gap: 6px; flex-wrap: wrap; }
-.demo-plan-sheet .shared-routines-heading h3 { display: flex; align-items: center; gap: 6px; margin: 0; }
+.shared-profile-sheet .routine { --art-size: 40px; }
+.shared-profile-sheet .profile-workouts { margin: 0; }
+.sheet.shared-profile-sheet .sheet-head { padding-block: 0 8px; gap: 6px; }
+.shared-profile-sheet .sheet-head > div { flex: 1; }
+.shared-profile-sheet .sheet-head [data-copy-split] { min-height: 44px; padding-inline: 10px; }
+.shared-profile-sheet .sheet-head:has([data-copy-split]) h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .demo-plan-sheet .sheet-actions:has(:nth-child(2)),
 .demo-share-picker .sheet-actions:has(:nth-child(2)) {
   display: grid;
@@ -138,6 +144,7 @@ html:root body #page-plan .compact-routines .routine-item.dragging { background:
 }
 .demo-plan-sheet .sheet-actions .btn, .demo-share-picker .sheet-actions .btn { padding-inline: 8px; }
 @media (max-width: 365px) {
+  .shared-profile-sheet .sheet-head [data-copy-split] .icon { display: none; }
   #page-plan .plan-routine-top h1 { font-size: 1.06rem; }
   #page-plan .plan-routine-top h1 > .icon { display: none; }
   #page-plan .compact-routines .routine .row-main .routine-title { font-size: .91rem; }

@@ -4,7 +4,7 @@ import { listen } from '../core/store.js';
 import { html, avatar, render } from '../core/dom.js';
 import { profileBanner } from '../cloud/profile-banners.js';
 import { profilePicture } from '../cloud/profile-pictures.js';
-import { inkFor } from '../domain/theme.js';
+import { readableOn } from '../domain/theme.js';
 import { icons, navIcons } from './icons.js';
 
 export function profileAvatar(name, size, id) {
@@ -97,8 +97,16 @@ export function paintProfileBanners(root) {
     const banner = profileBanner(el.dataset.profileBanner);
     el.style.backgroundColor = banner?.color || '';
   });
+  let surfaces;
   root.querySelectorAll('[data-profile-avatar]').forEach(el => {
-    const color = profileBanner(el.dataset.profileAvatar)?.avatar_color, image = el.querySelector('.avatar');
-    if (image) { image.style.backgroundColor = color || ''; image.style.color = color ? inkFor(color) : ''; }
+    const initial = el.querySelector('.avatar-initial');
+    if (!initial) return;
+    const color = profileBanner(el.dataset.profileAvatar)?.avatar_color;
+    if (color && !surfaces) {
+      const css = getComputedStyle(document.documentElement);
+      const token = key => css.getPropertyValue('--' + key).trim();
+      surfaces = [token('surface'), token('page-bg') || token('bg')];
+    }
+    initial.style.setProperty('--initial-ink', color ? readableOn(color, surfaces) : '');
   });
 }

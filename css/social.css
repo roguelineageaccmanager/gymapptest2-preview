@@ -1,24 +1,20 @@
 /* Compact social summaries use the saved surface, outline and rank palettes. */
-.avatar:has(> .avatar-jersey) {
-  overflow: hidden;
-}
-.avatar > .avatar-jersey {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  color: var(--text);
-  fill: color-mix(in srgb,hsl(var(--hue) 62% 56%) 34%,var(--surface));
-  background: linear-gradient(140deg, color-mix(in srgb,hsl(var(--hue) 72% 60%) 58%,var(--selected-bg,var(--accent))),var(--surface));
-  font: 850 31px var(--display);
+/* Keep the photo slot and presence dot. Older profiles can still supply inline colors. */
+html:root .avatar.avatar-initial {
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
+  color: var(--initial-ink, var(--text)) !important;
+  font-family: var(--display);
   text-shadow: none;
 }
-/* The profile editor paints saved colours and their contrasting ink on the parent. */
-html:root .avatar[style*="background-color"]:has(> .avatar-jersey) { background-image: none; }
-.avatar[style*="background-color"] > .avatar-jersey {
-  color: inherit;
-  fill: transparent;
-  background: none;
+html:root .profile-avatar:has(> .avatar-initial) { box-shadow: none; }
+.presence-avatar:has(.avatar-initial) .presence-dot {
+  width: 9px;
+  height: 9px;
+  right: 0;
+  bottom: 0;
+  border-width: 2px;
 }
 :is(#page-crew,[data-slide-page="page-crew"]) .app-section-tabs { margin-bottom:12px; }
 .crew-today { grid-template-columns: minmax(0,1fr); gap:8px; margin-bottom:12px; }
@@ -107,7 +103,7 @@ html:root :is(#page-crew,[data-slide-page="page-crew"]) .ranking .leaderboard-ro
 #crew-panel :is(.member-next-workout,.member-presence) { font-size:12px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #crew-panel :is(.leaderboard-row,.friend-profile-link):has([data-status="training"]) .member-next-workout,
 #crew-panel :is(.leaderboard-row,.friend-profile-link):not(:has([data-status="training"])) .member-presence:has(+.member-next-workout) { display:none; }
-#crew-panel .leaderboard-row[data-self=true] .avatar { outline:2px solid var(--text); outline-offset:2px; }
+#crew-panel .leaderboard-row[data-self=true] .avatar:has(img) { outline:2px solid var(--text); outline-offset:2px; }
 #crew-panel .leaderboard-row:not(:has(.rank-emblem)) .leaderboard-strength { display:block; font-variant-numeric:tabular-nums; }
 #crew-panel .board-hint { margin:4px 2px; }
 #crew-panel .leaderboard-score b { overflow-wrap:anywhere; }
@@ -154,6 +150,7 @@ html:root :is(#page-crew,[data-slide-page="page-crew"]) .friend-cards > .friend-
 .training-lifts small { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
 @media (max-width:380px) {
   #crew-panel .crew-today:has(.crew-live):has(.crew-requests) :is(.teaser-icon,.crew-live-avatars > * + *) { display:none; }
+  #crew-panel .crew-requests .avatar-initial { width: 22px; }
   #crew-panel .crew-today .teaser { gap:5px; padding-inline:8px; }
   #crew-panel .leaderboard-controls h2 { font-size:15px; }
   #crew-panel .leaderboard-controls .board-picker { padding:7px 9px; gap:5px; }

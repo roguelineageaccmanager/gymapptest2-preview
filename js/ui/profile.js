@@ -192,9 +192,12 @@ export function sharedRoutines(rows) {
   })).filter(r => r.name);
 }
 
-function splitPanel(split, canCopy, preview = false) {
-  return html`<section class="profile-workouts">${preview ? '' : html`<div class="shared-routines-heading"><h3>${icons.dumbbell}Workout split</h3>
-    ${canCopy ? html`<button type="button" class="btn btn-soft btn-sm" data-copy-split>${icons.copy} Copy split</button>` : ''}</div>`}
+const copySplitButton = () => html`<button type="button" class="btn btn-soft btn-sm" data-copy-split aria-haspopup="dialog">${icons.copy} Copy split</button>`;
+
+function splitPanel(split, canCopy, standalone = false) {
+  const preview = standalone && !canCopy;
+  return html`<section class="profile-workouts">${standalone ? '' : html`<div class="shared-routines-heading"><h3>${icons.dumbbell}Workout split</h3>
+    ${canCopy ? copySplitButton() : ''}</div>`}
     <div class="routine-list">${split.map((r, index) => html`<button type="button" class="routine" data-routine-preview="${index}" aria-haspopup="dialog">
       ${routineCover(r.name,r.exercises[0],canCopy ? {} : state.settings)}
       <span class="row-main"><b>${r.name}</b><small>${preview ? workoutSummary(r.exercises) : html`${r.days.map(i => weekdays[i]).join(', ') || 'Unscheduled'} · ${r.exercises.length} ${r.exercises.length === 1 ? 'exercise' : 'exercises'}`}</small></span>
@@ -272,11 +275,12 @@ export async function openDemoSharedPlan(member, label, selection = []) {
     }});
   }
   let stop;
-  await openSheet({ title:label, subtitle:own ? 'Notes and weights stay private.' : 'Shared workouts · Demo',
-    className:'shared-profile-sheet demo-plan-sheet', body:splitPanel(split,!own,own), actions,
+  await openSheet({ title:label, subtitle:own ? 'Notes and weights stay private.' : '',
+    className:'shared-profile-sheet demo-plan-sheet', body:splitPanel(split,!own,true), actions,
     onMount(sheet, close) {
       stop = listen('gym:account', () => { if (demoViewer() !== viewer) close(); });
-      connectSplit(sheet.querySelector('.sheet-body'), () => split, viewer, !own, sheet);
+      if (!own) sheet.querySelector('.sheet-head > div').after(fragment(copySplitButton()));
+      connectSplit(sheet, () => split, viewer, !own, sheet);
     },
   }).finally(() => stop?.());
 }
@@ -285,20 +289,21 @@ export async function openSharedWorkoutPlan(member, label) {
   const viewer = account.user?.id;
   if (!viewer || !account.ready) return;
   let stop;
-  await openSheet({ title:label, subtitle:'Shared workouts', className:'shared-profile-sheet',
+  await openSheet({ title:label, className:'shared-profile-sheet',
     body:html`<p class="muted" role="status">Loading workouts…</p>`,
     onMount(sheet, close) {
       const body = sheet.querySelector('.sheet-body');
       let split = [];
       stop = listen('gym:account', () => { if (account.user?.id !== viewer) close(); });
-      connectSplit(body, () => split, viewer, true, sheet);
+      connectSplit(sheet, () => split, viewer, true, sheet);
       void (async () => {
         try {
           const result = await supabase.rpc('shared_workout_plan', {member});
           if (!sheet.isConnected || account.user?.id !== viewer) return;
           if (result.error) throw result.error;
           split = sharedRoutines(result.data);
-          render(body, split.length ? splitPanel(split, true) : html`<p class="muted">This plan is no longer shared.</p>`);
+          render(body, split.length ? splitPanel(split, true, true) : html`<p class="muted">This plan is no longer shared.</p>`);
+          if (split.length) sheet.querySelector('.sheet-head > div').after(fragment(copySplitButton()));
         } catch {
           if (sheet.isConnected && account.user?.id === viewer) render(body, html`<p class="notice error">Could not load this plan. Reopen it to try again.</p>`);
         }
