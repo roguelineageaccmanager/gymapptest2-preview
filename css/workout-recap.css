@@ -120,13 +120,6 @@
 
 /* Month and year highlights use the user's existing sheet, control and calendar colors. */
 [data-calendar-panel]:has(> .cal-month) { margin-top:-8px; }
-[data-calendar-panel] .cal-day-indicators {
-  display:inline-flex; align-items:center; justify-content:center; gap:3px; min-width:0; max-width:100%;
-}
-[data-calendar-panel] .cal-food {
-  position:static; flex:none; display:grid; place-items:center; background:none; color:inherit; width:12px; height:12px;
-}
-[data-calendar-panel] .cal-food .icon { width:100%; height:100%; stroke-width:2.3; }
 .cal-recap-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px; }
 .cal-recap-actions .btn { min-height:44px; padding:6px; font-size:14px; }
 .cal-recap-actions .icon, .calendar-story .btn .icon { width:17px; height:17px; }

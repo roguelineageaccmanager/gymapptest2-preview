@@ -1,4 +1,4 @@
-import { streakBadge } from './streak.js';
+import { streakBadge, streakFlame } from './streak.js';
 import { progressPanel, initProgress, loadProgress } from './progress.js';
 import { account, refreshCalendarData } from '../cloud/sync.js';
 import { listen } from '../core/store.js';
@@ -6,6 +6,13 @@ import { currentPage, go, switchSectionTab } from '../core/router.js';
 // Stats: totals, body weight and per-exercise progress.
 import { $, html, render, on, toast } from '../core/dom.js';
 import { ymd, historyDate } from '../core/dates.js';
+import { exerciseSeries, inPeriod, chartSample } from '../domain/stats-insights.js';
+import { fromKg, toKg } from '../domain/load-values.js';
+import { recordLoadLabel } from '../domain/workout-recap.js';
+import { exerciseDisplayName } from '../domain/exercises.js';
+import { attachmentLabel, gripLabel } from '../domain/attachments.js';
+import { exerciseIcon } from './exercise-guide.js';
+import { chooseOption } from './choice.js';
 import { tr } from './preferences.js';
 import { state, setWeight, deleteWeight, streaks, currentStrengthStats as statsData } from '../state.js';
 import { totals } from '../domain/logs.js';
@@ -28,33 +35,117 @@ function tiles() {
   const t = totals(state.logs, ymd().slice(0, 7));
   const { current: st, best } = streaks();
   const tile = (value, label, icon) => html`<div class="tile">${icon}<b>${value}</b><span>${label}</span></div>`;
-  return html`<div class="tiles">${tile(t.workouts, 'Workouts', icons.dumbbell)}${tile(t.month, 'This month', navIcons.calendar)}${tile(t.seconds ? (t.seconds >= 3600 ? Math.round(t.seconds / 3600) + 'h' : Math.max(1, Math.round(t.seconds / 60)) + 'm') : '–', 'Total time', icons.clock)}${tile(st + (best > st ? ' / ' + best : ''), best > st ? 'Streak / best' : 'Streak', icons.flame)}</div>`;
+  return html`<div class="tiles">${tile(t.workouts, 'Workouts', icons.dumbbell)}${tile(t.month, 'This month', navIcons.calendar)}${tile(t.seconds ? (t.seconds >= 3600 ? Math.round(t.seconds / 3600) + 'h' : Math.max(1, Math.round(t.seconds / 60)) + 'm') : '–', 'Total time', icons.clock)}${tile(st + (best > st ? ' / ' + best : ''), best > st ? 'Streak / best' : 'Streak', streakFlame(st))}</div>`;
+}
+
+const periods = [30, 90, 0];
+let period = 90, progressKey;
+const seriesByStats = new WeakMap();
+const weightUnit = () => state.settings.weightUnit === 'lb' ? 'lb' : 'kg';
+const displayWeight = kg => +fromKg(kg, weightUnit()).toFixed(2);
+const signed = value => (value > 0 ? '+' : '') + value.toLocaleString();
+
+function chartRanges() {
+  return html`<div class="stats-ranges segmented" role="group" aria-label="Chart range">
+    ${periods.map(days => html`<button type="button" data-stats-period="${days}" class="${days === period ? 'on' : ''}"
+      aria-pressed="${String(days === period)}">${days ? days + ' days' : 'All time'}</button>`)}
+  </div>`;
+}
+
+function progressSeries() {
+  const stats = statsData();
+  if (!seriesByStats.has(stats)) seriesByStats.set(stats,exerciseSeries(state.logs,stats.exercises));
+  return seriesByStats.get(stats);
+}
+
+function selectedSeries(series) {
+  // Keep the choice stable when the range changes, even for an empty period.
+  return series.find(group => group.key === progressKey) || series.find(group => group.points.length > 1) || series[0];
+}
+
+function seriesLabel({ rule, straps, metric, atKg }) {
+  const load = recordLoadLabel(rule);
+  return [rule.attachment && attachmentLabel(rule), gripLabel(rule), straps && 'Lifting straps',
+    rule.unilateral && 'L/R',
+    metric === 'seconds' ? (atKg ? `Time at ${displayWeight(atKg)} ${weightUnit()}` : 'Duration')
+      : metric === 'reps' ? 'Bodyweight reps' : metric === 'effective' ? 'Effective load'
+        : load ? 'Top set · ' + load : 'Top working set'].filter(Boolean).join(' · ');
+}
+
+function seriesUnit(metric) {
+  return metric === 'seconds' ? 's' : metric === 'reps' ? 'reps' : weightUnit();
+}
+
+function exerciseChange(current, first, unit) {
+  if (current.date === first.date) return 'First in range';
+  const date = historyDate(first.date);
+  if (current.w === first.w) {
+    const reps = current.reps - first.reps;
+    return reps ? `${signed(reps)} ${Math.abs(reps) === 1 ? 'rep' : 'reps'} vs ${date}` : `Same as ${date}`;
+  }
+  return `${signed(+(current.w - first.w).toFixed(2))} ${unit} vs ${date}`;
+}
+
+function chartBody(points, unit, label, empty) {
+  if (!points.length) return html`<p class="muted small stats-hint">${empty}</p>`;
+  if (points.length === 1) return html`<p class="muted small stats-hint">One entry in this range. A second date adds a trend.</p>`;
+  return lineChart(chartSample(points), { unit, label, summaryInHeader:true, analytics:true });
+}
+
+function exerciseProgress() {
+  const active = selectedSeries(progressSeries());
+  if (!active) return html`<section class="card" data-exercise-trend>
+    <h2>${icons.trend}Exercise progress</h2>
+    <p class="muted small">Complete a working set with a recorded setup to start a trend.</p>
+  </section>`;
+  const { rule, metric } = active, unit = seriesUnit(metric);
+  const title = exerciseDisplayName(rule.name);
+  const points = inPeriod(active.points,period).map(point => ({
+    ...point, w:metric === 'weight' || metric === 'effective' ? displayWeight(point.w) : point.w,
+  }));
+  const last = points.at(-1);
+  return html`<section class="card" data-exercise-trend aria-label="Exercise progress">
+    <header class="analytics-head">
+      <button type="button" data-choose-series aria-haspopup="dialog" aria-expanded="false" class="link-btn">
+        <span class="exercise-guide-button" aria-hidden="true">${exerciseIcon(rule)}</span><span>${title}</span>${icons.down}
+      </button>
+      <button type="button" class="icon-btn" data-strength-lift="${rule.name}" data-strength-key="${active.liftKey}"
+        aria-label="View exercise log for ${title}" aria-haspopup="dialog">${icons.list}</button>
+    </header>
+    <div class="series-summary">
+      <span class="series-metric">${seriesLabel(active)}</span>
+      ${last ? html`<span class="big-num"><span data-chart-value>${last.w.toLocaleString()}</span><small> ${unit}<span data-chart-reps>${last.reps ? ' × ' + last.reps : ''}</span></small></span>
+        <span class="delta" data-exercise-change>${points.length > 1 ? exerciseChange(last,points[0],unit) : ''}</span>
+        <span class="chart-current-date" data-chart-date>${historyDate(last.date)}</span>` : ''}
+    </div>
+    ${chartBody(points,unit,title + ' · ' + seriesLabel(active),'No sets in this range. Choose All time to see earlier sets.')}
+  </section>`;
 }
 
 function weightChange({ latest, change, since }) {
   if (since === latest.date) return '';
-  return `${change > 0 ? '+' : ''}${change.toLocaleString()} kg ${tr('since','seit')} ${historyDate(since)}`;
+  const shown = +fromKg(change,weightUnit()).toFixed(1);
+  return `${signed(shown)} ${weightUnit()} ${tr('since','seit')} ${historyDate(since)}`;
 }
 
 function weightCard() {
-  const list = state.weights;
-  const trend = weightTrend(list);
-  const points = list.slice(-60).map((x) => ({ date: x.date, w: x.weight }));
+  const list = state.weights, unit = weightUnit();
+  const trend = weightTrend(inPeriod(list,0));
+  const points = inPeriod(list,period).map(x => ({ date:x.date, w:displayWeight(x.weight) }));
   return html`<section class="card" id="weightCard">
     <header class="card-head"><h2>${icons.scale}Body weight</h2>
-      ${trend ? html`<div class="big-num"><span data-chart-value>${trend.latest.weight.toLocaleString()}</span><small> kg</small></div>
+      ${trend && points.length ? html`<div class="big-num"><span data-chart-value>${displayWeight(trend.latest.weight).toLocaleString()}</span><small> ${unit}</small></div>
         <span class="delta" data-weight-change>${weightChange(trend)}</span>
         <span class="chart-current-date" data-chart-date>${historyDate(trend.latest.date)}</span>` : ''}</header>
-    ${points.length > 1 ? lineChart(points, { label: 'Body weight over time', summaryInHeader: true }) : ''}
+    ${chartBody(points,unit,'Body weight over time',list.length ? 'No weigh-ins in this range. Choose All time to see earlier entries.' : 'Log a weigh-in to start tracking your body weight.')}
     <form class="input-row" id="weightForm">
-      <label class="sr-only" for="weightInput">Body weight in kg</label>
-      <input class="input" id="weightInput" data-section-draft type="number" inputmode="decimal" step="0.1" min="${MIN_KG}" max="${MAX_KG}" placeholder="Today’s weight in kg">
+      <label class="sr-only" for="weightInput">Body weight in ${unit}</label>
+      <input class="input" id="weightInput" data-section-draft type="number" inputmode="decimal" step="0.1" min="${fromKg(MIN_KG,unit).toFixed(1)}" max="${fromKg(MAX_KG,unit).toFixed(1)}" placeholder="Today’s weight in ${unit}">
       <button class="btn btn-primary" type="submit">Log</button>
     </form>
     ${list.length ? html`
       <button type="button" class="link-btn" data-toggle-entries aria-expanded="${String(showEntries)}">${icons.list}${showEntries ? 'Hide entries' : list.length === 1 ? 'Show entry' : 'Show all ' + list.length + ' entries'}${showEntries ? icons.up : icons.down}</button>
-      ${showEntries ? html`<ol class="entries">${[...list].reverse().map((x) => html`<li data-key="w-${x.date}"><span>${historyDate(x.date)}</span><b>${x.weight.toLocaleString()} kg</b><button type="button" class="icon-btn" data-del-weight="${x.date}" aria-label="Delete weigh-in from ${historyDate(x.date)}">${icons.trash}</button></li>`)}</ol>` : ''}`
-      : html`<p class="muted small">Log your weight now and then to see the trend.</p>`}
+      ${showEntries ? html`<ol class="entries">${[...list].reverse().map((x) => html`<li data-key="w-${x.date}"><span>${historyDate(x.date)}</span><b>${displayWeight(x.weight).toLocaleString()} ${unit}</b><button type="button" class="icon-btn" data-del-weight="${x.date}" aria-label="Delete weigh-in from ${historyDate(x.date)}">${icons.trash}</button></li>`)} </ol>` : ''}` : ''}
   </section>`;
 }
 
@@ -71,7 +162,7 @@ function liftResults() {
 }
 
 function analyticsPanel() {
-  if (!findingLift) return html`${tiles()}${weightCard()}`;
+  if (!findingLift) return html`${tiles()}${chartRanges()}${exerciseProgress()}${weightCard()}`;
   const count = state.settings.hiddenStatsExercises?.length;
   return html`<section class="strength-exercises">
     <label class="sr-only" for="strengthSearch">Search your exercises</label>
@@ -99,7 +190,10 @@ export function renderStats() {
     : undefined;
   // An ownership question in another window must not remove a focused field.
   // Reset account-specific views only once that sign-in is confirmed (or on logout).
-  if (statsOwner !== account.user?.id && !(account.user && !account.ready)) { statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; findingLift = false; showAllRankUps = false; showEntries = false; }
+  if (statsOwner !== account.user?.id && !(account.user && !account.ready)) {
+    statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; findingLift = false;
+    showAllRankUps = false; showEntries = false; period = 90; progressKey = undefined;
+  }
   const tabIcons = {rank:icons.star, calendar:navIcons.calendar, analytics:navIcons.stats, progress:icons.camera};
   const tabs = [['rank', 'Your rank'], ['calendar', 'Calendar'], ['analytics', 'Analytics'], ['progress', 'Progress']];
   render($('page-stats'), html`<header class="top"><h1>${navIcons.stats}<span>Stats</span></h1><div class="top-actions">${statsTab === 'analytics' ? html`<button type="button" class="icon-btn" data-find-lift aria-label="${findingLift ? 'Close search' : 'Search logged exercises'}" aria-expanded="${String(findingLift)}">${findingLift ? icons.x : icons.search}</button>` : ''}${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="Settings">${icons.settings}</button></div></header>
@@ -134,6 +228,25 @@ export function initStats() {
     }, 150);
   }, { passive: true });
   initProgress(page);
+  on(page,'click','[data-stats-period]',(_, button) => {
+    period = Number(button.dataset.statsPeriod);
+    renderStats();
+    page.querySelector('[data-stats-period][aria-pressed=true]')?.focus({preventScroll:true});
+  });
+  on(page,'click','[data-choose-series]',async (_, button) => {
+    const owner = account.user?.id, series = progressSeries();
+    const selected = selectedSeries(series);
+    if (!selected) return;
+    const choice = await chooseOption({trigger:button, title:'Exercise progress', layout:'schedule',
+      selected:selected.key, options:series.map(group => ({
+        value:group.key, label:exerciseDisplayName(group.rule.name), badge:html`<span class="exercise-guide-button">${exerciseIcon(group.rule)}</span>`,
+        description:seriesLabel(group) + ' · ' + historyDate(group.points.at(-1).date),
+      }))});
+    if (!choice || owner !== account.user?.id || !button.isConnected || statsTab !== 'analytics') return;
+    progressKey = choice;
+    renderStats();
+    page.querySelector('[data-choose-series]')?.focus({preventScroll:true});
+  });
   on(page, 'click', '[data-open-calculator]', openRankCalculator);
   // Safari doesn't focus tapped buttons. Give the sheet the right Back target.
   on(page, 'click', '[data-rank-info]', (event, button) => {
@@ -185,33 +298,56 @@ export function initStats() {
     if (!svg || !circle || point.getAttribute('aria-pressed') === 'true') return;
     const cx = Number(point.getAttribute('cx')), cy = Number(point.getAttribute('cy'));
     circle.setAttribute('cx', String(cx)); circle.setAttribute('cy', String(cy));
-    svg.querySelector('[data-chart-point][aria-pressed=true]')?.setAttribute('aria-pressed', 'false');
+    const previous = svg.querySelector('[data-chart-point][aria-pressed=true]');
+    previous?.setAttribute('aria-pressed', 'false');
+    if (svg.closest('[data-stats-panel=analytics]')) {
+      previous?.setAttribute('tabindex','-1');
+      point.setAttribute('tabindex','0');
+    }
     point.setAttribute('aria-pressed', 'true');
     const card = svg.closest('.card');
     const value = card?.querySelector('[data-chart-value]');
     const date = card?.querySelector('[data-chart-date]');
     if (value) value.textContent = Number(point.dataset.value).toLocaleString();
     if (date) date.textContent = historyDate(point.dataset.date);
+    const exerciseDelta = card?.querySelector('[data-exercise-change]');
+    if (exerciseDelta) {
+      const first = svg.querySelector('[data-chart-point]').dataset;
+      const {date, value, unit, reps} = point.dataset;
+      card.querySelector('[data-chart-reps]').textContent = reps ? ' × ' + reps : '';
+      exerciseDelta.textContent = exerciseChange({date,w:Number(value),reps:Number(reps)},
+        {date:first.date,w:Number(first.value),reps:Number(first.reps)}, unit);
+    }
     const change = card?.querySelector('[data-weight-change]');
     if (change) {
       const end = state.weights.findIndex(entry => entry.date === point.dataset.date);
       change.textContent = end < 0 ? '' : weightChange(weightTrend(state.weights.slice(0,end + 1)));
     }
     const output = svg.closest('.chart-wrap')?.querySelector('[data-chart-selection-output]');
-    if (output) output.textContent = `${historyDate(point.dataset.date)} · ${Number(point.dataset.value).toLocaleString()} ${point.dataset.unit}`;
+    if (output) output.textContent = point.closest('[data-stats-panel=analytics]') ? point.getAttribute('aria-label')
+      : `${historyDate(point.dataset.date)} · ${Number(point.dataset.value).toLocaleString()} ${point.dataset.unit}`;
   };
   on(document, 'click', '[data-chart-point]', (e, point) => selectPoint(point));
   on(document, 'focusin', '[data-chart-point]', (e, point) => selectPoint(point));
   on(document, 'keydown', '[data-chart-point]', (e, point) => {
+    if (point.closest('[data-stats-panel=analytics]') && ['ArrowRight','ArrowLeft','Home','End'].includes(e.key)) {
+      const points = [...point.closest('svg').querySelectorAll('[data-chart-point]')];
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? points.length - 1
+        : points.indexOf(point) + (e.key === 'ArrowLeft' ? -1 : 1);
+      e.preventDefault();
+      points[next]?.focus({preventScroll:true});
+      return;
+    }
     if (e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
     selectPoint(point);
   });
   on(page, 'submit', '#weightForm', (e) => {
     e.preventDefault();
-    const v = parseFloat($('weightInput').value);
-    if (!(v >= MIN_KG && v <= MAX_KG)) { toast(`Enter a weight between ${MIN_KG} and ${MAX_KG} kg.`, { tone: 'error' }); return; }
-    setWeight(ymd(), Math.round(v * 10) / 10);
+    const input = $('weightInput'), unit = weightUnit();
+    const kg = Math.round(toKg(input.valueAsNumber, unit) * 10) / 10;
+    if (!(kg >= MIN_KG && kg <= MAX_KG)) { toast(`Enter a weight between ${input.min} and ${input.max} ${unit}.`, { tone: 'error' }); return; }
+    setWeight(ymd(), kg);
     $('weightInput').value = '';
     toast('Weight logged.');
   });

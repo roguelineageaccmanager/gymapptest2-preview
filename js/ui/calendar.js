@@ -90,8 +90,8 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
     const stop = chosen[month] ? ds === chosen[month] : ds === today || (d === 1 && !today.startsWith(month));
-    const mark = badges ? html`<span class="cal-workout-badge">${badges}</span>` : tag ? html`<span class="cal-tag">${tag}</span>` : '';
-    const summary = html`${food ? html`<span class="cal-day-indicators">${mark}<span class="cal-food" aria-hidden="true">${navIcons.diet}</span></span>` : mark}
+    const workout = badges ? html`<span class="cal-workout-badge">${badges}</span>` : tag ? html`<span class="cal-tag">${tag}</span>` : '';
+    const summary = html`${food ? html`<span class="cal-food">${workout}${navIcons.diet}</span>` : workout}
       ${logged && secs ? html`<span class="cal-time">${shortTime(secs)}</span>` : ''}`;
     cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${dayContent(d, rank, summary)}</button>`);
   }

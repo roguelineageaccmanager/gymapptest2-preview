@@ -15,6 +15,20 @@
 - Accounts without an uploaded picture use an initial on a colored jersey. Saved avatar colors and valid uploaded photos take priority.
 - Local Preview build `2933a2e0446cbcb0` passed lint, worker verification, 290 unit tests and eight focused Chrome tests. Inspected 320 and 390 px in Graphite, light Glass, Lagoon and Volt, including clear surfaces with and without outlines. Browser tests intercepted the share and clipboard calls. Native delivery and live accounts were not exercised. The integrator should regenerate Version and sw.js after combining branches.
 
+## Streak icon previews · 5.5.2 build 9186dcbb1f7b783c
+
+- The streak sheet shows all nine icons from the selected theme, marks the active icon and shows each upcoming day target and remaining days. Unlocks follow the current run. At 365 days the last icon remains active and the next annual milestone is shown separately. No saved data, credit rules or navigation changed.
+- Locked icons are gray and still. Earned icons retain their theme colors. Subtle movement on the current icon follows the existing visual effects and motion preferences. The animation stays inside the icon so the streak count and tap area remain steady. Verified all 12 themes at phone widths, the locked-to-current transition, Reduce Motion and disabling effects. Lint, worker verification and both streak browser tests passed.
+- Late milestones keep the theme symbol at the center. Day 90 adds gold arcs, day 180 adds theme-colored wings, and day 365 adds gold wings and a crown. The earlier designs and streak calculations are unchanged. Checked the unlock thresholds across all 12 themes, including gray locked states and the 365-day cap. The phone layouts keep 365- and 1,000-day counts on one line at 320, 390 and 430 px.
+- Checked the popup at 320, 390 and 430 px across six appearance combinations. Verified the countdown with a higher lifetime best, local midnight rollover, rest days, bypass credit, the last unlock and the annual goal. Lint, the service worker check, six focused unit tests, five Chrome tests and a local offline reload passed.
+
+## Preview Stats and streaks · 5.5.2 build 5faaa5e5c4232701
+
+- Merged `codex/stats-and-streaks` with Preview `8a0a4caa`. The original ranked calendar keeps the day number, workout initials, duration and day sheet. Tier labels are clearer and emblems slightly larger. The monthly legend is gone. Days with logged food use the Meals icon beside the workout initials and still announce food to screen readers. The shared profile calendar is unchanged.
+- Analytics offers 30 days, 90 days and all time. Charts use comparable completed working sets from visible history, including same-load reps, timed holds at a fixed load and assisted work with a recorded body weight. Long series sample real points for display. Weigh-ins use the selected unit and retain kg storage. Existing rank and weight calculations are unchanged.
+- The header, Analytics and streak sheet use original streak artwork for each of the 12 picker themes. A custom or older palette falls back to a theme-colored flame. Milestones follow the current run up to 365 days. The streak sheet keeps advancing annual goals and shows seven local dates with the existing rest, bypass and pending-day rules.
+- The base Stats branch passed 296 unit and 10 Chrome tests. After the final icon and calendar changes, lint, worker verification, six focused unit and seven Chrome checks passed. Checked 320, 390 and 430 px across dark, colored and light themes, Glass and Clear with and without outlines. An installed Chrome demo reloaded offline and opened the ranked day sheet, Analytics, setup picker and streak calendar link.
+
 ## Preview headers, Today and Progress pictures · 5.5.2 build f80b5415fe90648e
 
 - Built on Preview `f4a7a8f8`, including the Add food, Gemini scanning and Privacy changes. Main headers have less space below the title. The old Test action moved to Settings → Preview tools and is searchable by “test”. The launcher keeps its existing shortcut.
