@@ -1,5 +1,14 @@
 import { plannedOn } from './workout-launch.js';
-import { ymd } from '../core/dates.js';
+import { ymd, isYmd, parseYmd } from '../core/dates.js';
+
+// Use the last completed local month, including December at the year boundary.
+export function recapDue({logs,settings}, shown, now = new Date()) {
+  const month = ymd(new Date(now.getFullYear(),now.getMonth(),0)).slice(0,7);
+  if (shown >= month || isQuiet(settings,now)) return null;
+  const prefix = month.endsWith('-12') ? month.slice(0,4) : month;
+  return Object.keys(logs).some(date=>date.startsWith(prefix+'-')
+    && isYmd(date) && ymd(parseYmd(date)) === date && logs[date]?.length) ? month : null;
+}
 
 export const validTime = time => typeof time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
 export function isQuiet(settings, date = new Date()) {

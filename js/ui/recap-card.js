@@ -3,13 +3,14 @@
 import { fmtClock, fmtShort, DOW_LETTER } from '../core/dates.js';
 import { fragment } from '../core/dom.js';
 import { recordLoadLabel } from '../domain/workout-recap.js';
-import { RANKS } from '../domain/ranks.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import { fromKg } from '../domain/load-values.js';
 import { readableOn, inkFor } from '../domain/theme.js';
 import { state } from '../state.js';
 import { exerciseIcon, wireGuideArt } from './exercise-guide.js';
 import { rankBadge } from './strength.js';
+import { streakFlame } from './streak.js';
+import { icons, navIcons } from './icons.js';
 
 const width = 1080, height = 1920, left = 72, right = width - left, span = right - left;
 const number = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -92,25 +93,47 @@ async function ouroboros(color) {
 function emblem(ctx, rank, x, y, size, opacity = 1) {
   const badge = fragment(rankBadge(rank)).firstElementChild;
   badge.style.setProperty('--rank-color', rank.color);
+  drawBadge(ctx,badge,x,y,size,opacity);
+}
+
+function drawBadge(ctx, badge, x, y, size, opacity = 1) {
+  const svg = badge.querySelector('svg') || badge;
+  const box = svg.viewBox.baseVal;
   badge.style.visibility = 'hidden';
   badge.style.position = 'fixed';
   document.body.append(badge);
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(size / 72, size / 72);
-  ctx.translate(-32, -36);
+  ctx.scale(size / box.height, size / box.height);
+  ctx.translate(-box.width / 2, -box.height / 2);
   try {
-    for (const path of badge.querySelectorAll('path')) {
+    // Keep the SVG's internal transforms, including the mirrored streak wings.
+    const inverse = svg.getCTM().inverse();
+    for (const path of badge.querySelectorAll('path,circle,rect')) {
       const style = getComputedStyle(path);
-      const shape = new Path2D(path.getAttribute('d'));
+      const shape = new Path2D(path.getAttribute('d') || '');
+      // The app's clock and calendar use SVG primitives as well as paths.
+      if (path.localName === 'circle') {
+        shape.arc(path.cx.baseVal.value,path.cy.baseVal.value,path.r.baseVal.value,0,Math.PI*2);
+      } else if (path.localName === 'rect') {
+        shape.roundRect(path.x.baseVal.value,path.y.baseVal.value,path.width.baseVal.value,path.height.baseVal.value,path.rx.baseVal.value);
+      }
+      const m = inverse.multiply(path.getCTM());
+      ctx.save();
+      ctx.transform(m.a,m.b,m.c,m.d,m.e,m.f);
       ctx.globalAlpha = Number(style.opacity) * opacity;
-      ctx.fillStyle = style.fill;
-      ctx.fill(shape, style.fillRule);
+      if (style.fill !== 'none') {
+        ctx.fillStyle = style.fill;
+        ctx.fill(shape, style.fillRule);
+      }
       if (style.stroke !== 'none') {
         ctx.strokeStyle = style.stroke;
         ctx.lineWidth = parseFloat(style.strokeWidth);
+        ctx.lineCap = style.strokeLinecap;
+        ctx.lineJoin = style.strokeLinejoin;
         ctx.stroke(shape);
       }
+      ctx.restore();
     }
   } finally { badge.remove(); ctx.restore(); }
 }
@@ -316,82 +339,99 @@ export async function renderRecapCard(canvas, recap, style = 'summary') {
 }
 
 // A standalone calendar poster. No screen capture, account or session names.
-export async function renderStatsCard(canvas, report, {label:period,change,time,points}) {
+export async function renderStatsCard(canvas, report, {label:period,change,time}) {
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
-  const {text, label, orbit, ink, muted, accent} = poster(ctx);
+  const {text, label, ink, muted, accent} = poster(ctx);
   const [mark] = await Promise.all([ouroboros(accent),
     document.fonts.load('800 90px "Inter Display"').catch(()=>{}),
     document.fonts.load('400 50px Inter').catch(()=>{})]);
-  const dot = (x,y,r,fill) => {
-    ctx.beginPath();
-    ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.fillStyle = fill;
-    ctx.fill();
-  };
-  if (mark) ctx.drawImage(mark,left-6,44,92,92);
-  text('Gym Tracker',mark ? left+106 : left,92,46,360,ink,800);
-  label(period,right,92,438,muted,'right');
-  orbit(838,282,119);
-  text(number(report.streak),838,254,96,197,accent,800,'center');
-  label(report.ongoing ? 'day streak' : 'closing streak',838,336,198,ink,'center');
-  text(number(report.current.workouts),left-6,240,182,535,ink,800,'left',-.055);
+  if (mark) ctx.drawImage(mark,left-8,24,120,120);
+  text('Gym Tracker',mark ? left+130 : left,86,48,360,ink,800);
+  label(report.yearReview ? period+' in review' : period,right,86,438,muted,'right');
+  const days = number(report.streak);
+  const countWidth = Math.min(days.length * 82,220);
+  const flame = fragment(streakFlame(report.streak)).firstElementChild;
+  flame.style.color = ink;
+  drawBadge(ctx,flame,822-countWidth/2,251,152);
+  text(days,910,258,128,countWidth,ink,800,'center',-.03);
+  label(report.yearReview ? 'best streak' : report.ongoing ? 'day streak' : 'closing streak',834,371,350,ink,'center');
+  text(number(report.current.workouts),left-6,258,182,535,ink,800,'left',-.03);
   text(report.current.workouts === 1 ? 'workout' : 'workouts',left,371,68,538,accent,800);
 
+  const promotions = report.progress?.promotions || [];
+  const rank = report.rank;
+  const stats = [['Gym days',number(report.days.length),navIcons.calendar],['Time',time,icons.clock],
+    ['Working sets',number(report.current.sets),icons.layers]];
+  function symbol(icon,x,y,size) {
+    const svg = fragment(icon).firstElementChild;
+    svg.style.color = accent;
+    drawBadge(ctx,svg,x,y,size);
+  }
+  function metrics(rows,y) {
+    rows.forEach(([key,value,icon],i) => {
+      const x = left+span*(i+.5)/3;
+      if (icon) symbol(icon,x,y-80,report.annual ? 56 : 64);
+      else emblem(ctx,rank,x,y-80,64);
+      text(value,x,y,76,286,ink,800,'center');
+      label(key,x,y+65,292,muted,'center');
+    });
+  }
+
   if (report.annual) {
+    // Twelve aligned calendars, Monday first. Each date occupies one square,
+    // even if the user logged more than one session that day.
     report.months.forEach((month,i) => {
-      const x = left + i%4*240, y = 474+Math.floor(i/4)*234;
-      text(month.name,x,y,40,208,muted);
+      const x = left+18+i%3*333, y = 466+Math.floor(i/3)*253;
+      text(month.name,x,y,42,232,ink,700);
       for (const d of month.days) {
-        ctx.fillStyle = d.trained ? accent : ink + (d.future ? '18' : '3b');
+        ctx.fillStyle = d.trained ? accent : ink + (d.future ? '12' : '29');
         ctx.beginPath();
-        ctx.roundRect(x+32*(d.pos%7),y+35+28*Math.floor(d.pos/7),22,22,4);
+        ctx.roundRect(x+34*(d.pos%7),y+36+31*Math.floor(d.pos/7),25,25,5);
         ctx.fill();
       }
     });
+    metrics(stats,1574);
+    const unit = state.settings.weightUnit === 'lb' ? 'lb' : 'kg';
+    const volume = report.current.volume ? number(Math.round(fromKg(report.current.volume,unit))) : '—';
+    const standing = rank ? rank.name : 'Unranked';
+    metrics([['Volume · '+unit,volume,icons.dumbbell],['Rank-ups',number(promotions.length),icons.trend],
+      ['Rank',standing,rank ? null : icons.star]],1796);
   } else {
-    const days = report.months[0].days;
-    const rows = Math.ceil((days.at(-1).pos+1)/7), cell = span/7;
-    DOW_LETTER.forEach((day,i) => label(day,left+cell*(i+.5),475,cell,muted,'center'));
-    for (const d of days) {
-      const x = left+cell*(d.pos%7+.5), y = 509+(Math.floor(d.pos/7)+.5)*609/rows;
-      if (d.trained) dot(x,y,45,accent);
-      text(d.day,x,y+1,47,82,d.trained ? inkFor(accent) : d.future ? ink+'55' : muted,d.trained ? 800 : 400,'center');
+    const dates = report.months[0].days;
+    const rows = Math.ceil((dates.at(-1).pos+1)/7), cell = span/7;
+    const pitch = Math.min(148,768/rows);
+    DOW_LETTER.forEach((day,i) => text(day,left+cell*(i+.5),478,38,cell,muted,600,'center'));
+    for (const d of dates) {
+      const x = left+cell*(d.pos%7+.5), y = 524+(Math.floor(d.pos/7)+.5)*pitch;
+      if (d.trained) {
+        ctx.fillStyle = d.rank ? d.rank.color+'35' : accent;
+        ctx.beginPath();
+        ctx.roundRect(x-55,y-55,110,110,20);
+        ctx.fill();
+      }
+      if (d.rank) emblem(ctx,d.rank,x,y-25,54);
+      text(d.day,x,y+(d.rank ? 28 : 0),45,90,d.trained ? (d.rank ? ink : inkFor(accent)) : d.future ? ink+'55' : muted,
+        d.trained ? 800 : 400,'center');
     }
+    const mid = (524 + rows*pitch + 1610)/2;
+    if (promotions.length) {
+      symbol(icons.trend,left+26,mid-78,54);
+      text(promotions.length + (promotions.length === 1 ? ' rank-up' : ' rank-ups'),left+68,mid-78,48,span-68,ink,800);
+      const recent = promotions.slice(0,3).reverse();
+      recent.forEach(({date,rank},i)=>{
+        const x = left + i*span/recent.length;
+        emblem(ctx,rank,x+43,mid+35,88);
+        text(rank.name,x+106,mid+9,43,span/recent.length-116,ink,800);
+        text(fmtShort(date),x+106,mid+64,36,span/recent.length-116,muted,500);
+      });
+    } else {
+      if (rank) emblem(ctx,rank,left+60,mid,114);
+      text(rank ? rank.name+' · '+rank.lp+' LP' : 'Unranked',rank ? left+140 : left,mid,56,span-140,ink,800);
+    }
+    metrics(stats,change ? 1680 : 1748);
+    if (change) text(change,540,1840,44,span,accent,700,'center');
   }
-  const rank = report.rank;
-  const standing = rank ? rank.name + ' · ' + rank.lp + ' LP' : 'Unranked';
-  const target = rank?.next ? rank.lpToNext + ' LP to ' + rank.next.name : rank ? 'Top tier' : 'Rank ladder';
-  text(standing,left,1194,54,528,ink,800);
-  label(target,right,1194,391,muted,'right');
-  for (const tier of RANKS) {
-    const active = rank?.id === tier.id;
-    const x = left + (tier.index+.5)*span/RANKS.length;
-    if (active) dot(x,1290,48,accent+'32');
-    emblem(ctx,active ? rank : tier,x,1290,active ? 84 : 63,
-      !rank || tier.index > rank.index ? .43 : 1);
-    if (active) dot(x,1345,6,accent);
-  }
-  const metrics = [['Gym days',report.days.length],['Time',time],['Working sets',number(report.current.sets)]];
-  metrics.forEach(([key,value],i) => {
-    const x = left+span*(i+.5)/3;
-    text(value,x,1420,85,292,ink,800,'center');
-    label(key,x,1501,292,muted,'center');
-  });
-  // The graph uses the same cumulative series as the final slide.
-  text('Cumulative sets',left,1584,32,450,muted,600);
-  text(fmtShort(report.start)+' – '+fmtShort(report.end),right,1584,32,450,muted,600,'right');
-  ctx.save();
-  ctx.translate(left,1620);
-  ctx.beginPath();
-  for (const [x,y] of points) ctx.lineTo(x,y);
-  ctx.lineWidth = 9;
-  ctx.lineCap = ctx.lineJoin = 'round';
-  ctx.strokeStyle = accent;
-  ctx.stroke();
-  dot(span,points.at(-1)[1],15,accent);
-  ctx.restore();
-  text(change,540,1830,49,span,accent,800,'center');
   return canvas;
 }

@@ -1,5 +1,29 @@
 # Gym app project memory
 
+## Calendar recap integration · Preview 5.5.2 build f4015b293ecf324d
+
+- Merged `592d7d2f` with Preview main `fcda9ead`. Retained the Meals updates, offline sample chat and Preview-only demo access checks. Settings includes both the Preview tools checks and the monthly reminder preference. The offline shell includes `js/ui/recap-alerts.js`.
+- Verified the combined files with lint, cache verification, 44 focused unit tests, 17 Chrome UI tests and the offline recap export test. Checked the full-screen layout at 320, 390 and 430 px with demo logs. Reminders were exercised with a simulated account.
+
+## Full-screen Share stats · local Preview build 49b683b9d5ae5cd4
+
+- Calendar’s month and year sharing views now use the full screen. The 9:16 preview fits between the period picker and the bottom actions. Post-workout sharing keeps its existing sheet.
+- The 1080 × 1920 PNGs use a larger Ouroboros, the app’s metric icons and the current rank emblem when available. Removed the sets-per-workout fallback from the recap and export. Comparisons still appear when the previous period has data.
+- Checked at 320, 390 and 430 px with demo logs, including a full leap year. Lint, cache verification, eight unit tests, seven Chrome UI checks and offline PNG export passed. Regenerate the build after integrating with Preview main.
+
+## Calendar export follow-up · local Preview build 5b9b17d597180774
+
+- The January shortcut and reminder now open the **completed calendar year**. Skip the reminder if there were no workouts that year. The year card uses 12 month grids with one square per local date, filled once per trained day. Totals, milestones and the best streak use January 1 through December 31. Promotions still compare with the last known rank before the period. All time remains a separate in-app view, with a clearly year-labeled export.
+- Monthly PNGs pair the date and emblem in larger cells and show rank names in the promotions row. The cumulative sets graph is still on the progress slide. Both posters use the same themed milestone artwork as the app, including the mirrored wings and crown. No change to rank formulas, stored logs or the workout recap design.
+- Verified at 320, 390 and 430 px, including 367 synthetic workouts on 366 dates and yearly versus all-time boundaries. Lint, cache verification, 32 focused unit tests, eight Chrome UI tests and the offline export test passed. The isolated Calendar branch still needs integration with the later Meals changes on Preview main.
+
+## Calendar recaps and New Year · local Preview build 7b30ad3d01c721eb
+
+- Branch `codex/monthly-recap` starts at `9d79d4e8`. Recap and Share stats open on the selected month. The monthly grid uses Calendar’s rank emblems, labels and end-of-day scores. Rank-ups lists only real promotions by date, including divisions crossed on the first day of a month. The first placement, drops and LP-only changes are excluded. Year view retains its 12 calendars and full rank ladder.
+- In January, Calendar offers Your New Year recap. Journey is also available on completed December and year recaps. It covers the first logged workout through the selected December 31 using local dates. It shows workout totals by active year (by month for one year), achieved milestones, best streak, rank-ups, most trained exercises and cumulative working sets. The 1080 × 1920 image is generated locally.
+- Privacy & notifications has a per-account, per-device Monthly recap switch. An active primary signed-in app checks the previous month, defers during quiet hours and shows one local reminder with a direct link. In January it opens Journey. Existing notification permission enables the system notification, otherwise an in-app message appears. Closed apps catch up on opening. No new server jobs, push payloads, database changes or demo alerts.
+- Verified with synthetic histories at 320, 390 and 430 px, including Glass, Clear with and without outlines and reduced motion. Lint, cache verification, 31 focused unit tests, six Chrome UI checks including a simulated signed-in reminder and one offline Calendar export check passed. Physical device delivery was not tested. Retain the new `js/ui/recap-alerts.js` shell entry and regenerate `Version` and `sw.js` after integrating other agents’ changes.
+
 ## Preview sync recovery · 5.5.2 build da48fe89615efd00
 
 - Started from `d827680b` and preserved the training, Calendar, sharing, Meals and chart updates. This release changes client code only. Hosted functions, tables, permissions and notification settings are unchanged.

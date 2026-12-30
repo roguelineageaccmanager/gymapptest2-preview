@@ -20,7 +20,8 @@ import { freestyleOn } from '../domain/week-plan.js';
 import { plannedOn } from '../domain/workout-launch.js';
 import { openSession } from './session.js';
 import { openWorkoutRecap } from './workout-recap.js';
-import { openCalendarRecap } from './calendar-recap.js';
+import { openCalendarRecap, calendarDayContent as dayContent } from './calendar-recap.js';
+import { initRecapAlerts } from './recap-alerts.js';
 import { actionSheet, openSheet, confirmDialog, promptDialog } from './sheet.js';
 import { routineCover, setupArtwork } from './exercise-guide.js';
 import { tr } from './preferences.js';
@@ -54,15 +55,6 @@ function dayRanks() {
     }
     return rankCache.ranks;
   } catch { return new Map(); }
-}
-
-const SHORT_RANKS = { platinum: 'Plat', emerald: 'Emrld', diamond: 'Dia', grandmaster: 'GM', challenger: 'Chall' };
-function dayContent(day, rank, summary) {
-  const tier = rank && (SHORT_RANKS[rank.id] || rank.tierName);
-  return html`<span class="cal-day-content" aria-hidden="true">
-    ${rank ? html`<span class="cal-day-rank">${rankBadge(rank, 'cal')}<span class="cal-rank">${tier}${rank.division ? ' ' + rank.division : ''}</span></span>` : ''}
-    <span class="cal-num">${day}</span>${summary}
-  </span>`;
 }
 
 function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
@@ -143,7 +135,11 @@ export function calendarPanel() {
     for (const key of Object.keys(chosenYearDay)) delete chosenYearDay[key];
   }
   const years = compact ? activityYears(state.logs, state.bypass, today) : [];
+  const newYear = now.getMonth() === 0 && Object.keys(state.logs).some(date =>
+    isYmd(date) && date.startsWith((now.getFullYear()-1)+'-') && state.logs[date]?.length && canonicalLogDate(date) === date);
   return html`<div data-calendar-panel>
+    ${newYear ? html`<button type="button" class="btn btn-soft btn-block cal-journey" data-open-journey="${now.getFullYear()-1}" aria-haspopup="dialog">
+      ${icons.sparkle} ${tr('Your New Year recap','Dein Neujahrsrückblick')} ${icons.chevron}</button>` : ''}
     ${compact ? html`<p class="activity-intro">Gym activity</p><div class="activity-legend"><span><i class="activity-key trained" aria-hidden="true"></i> Gym day</span><span><i class="activity-key" aria-hidden="true"></i> No workout</span></div>${years.slice(0, shownYears).map(year => compactYear(year, today))}${years.length > shownYears ? html`<button type="button" class="btn btn-soft btn-block" data-older-years data-key="older-years">Show older years</button>` : ''}` : monthlyCalendar(now, today)}</div>`;
 }
 
@@ -331,7 +327,9 @@ export async function openDay(ds) {
 }
 
 export function initCalendar() {
+  initRecapAlerts(openCalendarRecap);
   const page = $('page-stats');
+  on(page,'click','[data-open-journey]',(_,button)=>openCalendarRecap(button.dataset.openJourney));
   on(page, 'click', '.cal-recap-actions button', (_,button) =>
     openCalendarRecap(button.parentElement.dataset.period, button.hasAttribute('data-share-stats')));
   on(page, 'click', '[data-calendar-panel] [data-day]', (e, b) => openDay(b.dataset.day));

@@ -183,11 +183,11 @@ function openCards(recap) {
   });
 }
 
-export function openRecapImages({title, initial, styles, paint, headerAction, className = '', groupLabel = 'Card style'}) {
+export function openRecapImages({title, initial, styles, paint, headerAction, className = '', groupLabel = 'Card style', fullScreen = false}) {
   const owner = account.user?.id;
   let stop;
   return openSheet({
-    title, navigation:'back', className:'recap-share ' + className,
+    title, navigation:'back', className:'recap-share ' + className, fullScreen,
     body:html`${styles.length > 1 ? html`<div class="recap-styles" role="group" aria-label="${groupLabel}">
       ${styles.map(([key,label]) => html`<button type="button" data-card-style="${key}">${label}</button>`)}
     </div>` : ''}
@@ -200,8 +200,9 @@ export function openRecapImages({title, initial, styles, paint, headerAction, cl
       const preview = sheet.querySelector('.recap-preview');
       const status = sheet.querySelector('.form-status');
       const choices = sheet.querySelectorAll('[data-card-style]');
+      let action;
       if (headerAction) {
-        const action = fragment(html`<button type="button" class="link-btn" aria-haspopup="dialog">${headerAction.label}</button>`).firstElementChild;
+        action = fragment(html`<button type="button" class="link-btn" aria-haspopup="dialog"></button>`).firstElementChild;
         sheet.querySelector('.sheet-head').append(action);
         action.onclick = () => {
           if (account.user?.id === owner) headerAction.open(sheet.querySelector('[data-card-style][aria-pressed=true]')?.dataset.cardStyle || initial);
@@ -212,6 +213,7 @@ export function openRecapImages({title, initial, styles, paint, headerAction, cl
       // Prepare the file ahead of the tap so native Share keeps user activation.
       async function select(style) {
         const request = ++version;
+        if (action) action.textContent = headerAction.label(style);
         download.disabled = share.disabled = true;
         share.hidden = !navigator.canShare || !navigator.share;
         file = null;
