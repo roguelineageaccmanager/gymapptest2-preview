@@ -1,5 +1,10 @@
 # Gym app project memory
 
+## Streak icon previews · 5.5.2 build 4d467bb3bac9043d
+
+- The streak sheet shows all nine icons from the selected theme, marks the active icon and shows each upcoming day target and remaining days. Unlocks follow the current run. At 365 days the last icon remains active and the next annual milestone is shown separately. No saved data, credit rules or navigation changed.
+- Checked the popup at 320, 390 and 430 px across six appearance combinations. Verified the countdown with a higher lifetime best, local midnight rollover, rest days, bypass credit, the last unlock and the annual goal. Lint, the service worker check, six focused unit tests, five Chrome tests and a local offline reload passed.
+
 ## Preview Stats and streaks · 5.5.2 build 5faaa5e5c4232701
 
 - Merged `codex/stats-and-streaks` with Preview `8a0a4caa`. The original ranked calendar keeps the day number, workout initials, duration and day sheet. Tier labels are clearer and emblems slightly larger. The monthly legend is gone. Days with logged food use the Meals icon beside the workout initials and still announce food to screen readers. The shared profile calendar is unchanged.

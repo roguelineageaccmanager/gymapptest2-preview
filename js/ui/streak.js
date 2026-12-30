@@ -79,9 +79,12 @@ const flames = {
   },
 };
 
-export function streakFlame(days) {
+function streakArt() {
   const palette = activePalette(state.settings)?.id;
-  const art = Object.hasOwn(flames, palette) ? palette : 'custom';
+  return Object.hasOwn(flames, palette) ? palette : 'custom';
+}
+
+export function streakFlame(days, art = streakArt()) {
   const {edge, body, core} = flames[art] || flames.ember;
   const stage = flameGoals.filter(goal => days >= goal).at(-1);
   if (!stage) return html`<svg class="icon streak-outline" data-streak-art="${art}" viewBox="0 0 28 28" aria-hidden="true"><path d="${edge}"/></svg>`;
@@ -132,17 +135,25 @@ function recentDays(s, today) {
 }
 
 function milestones(current) {
-  // Show five goals around the current run. Long streaks keep advancing in
-  // 365-day steps. A saved lifetime best never fills the current markers.
-  const first = Math.max(2, Math.floor(current / 365) - 2);
-  const goals = [...flameGoals, ...Array.from({ length: 6 }, (_, i) => (first + i) * 365)];
-  const next = goals.findIndex(n => n > current), start = Math.max(0, next - 3);
+  const art = streakArt();
+  const count = flameGoals.filter(goal => goal <= current).length;
+  const active = flameGoals[count - 1], next = flameGoals[count];
+  // Annual goals continue after the final icon, without promising another design.
+  const annual = (Math.floor(current / 365) + 1) * 365;
   return html`<section class="streak-milestones">
-    <h3>Milestones <small>Next at ${goals[next]} ${dayUnit(goals[next])}</small></h3>
-    <ol role="list">${goals.slice(start, start + 5).map(goal => {
-      const status = goal <= current ? 'Reached' : goal === goals[next] ? 'Next' : 'Upcoming';
-      return html`<li data-milestone="${status}">${goal}<span class="sr-only"> ${dayUnit(goal)}, ${status}</span></li>`;
+    <h3>Streak icons <small>${next ? count + ' of ' + flameGoals.length + ' unlocked' : 'All icons unlocked'}</small></h3>
+    <ol role="list">${flameGoals.map(goal => {
+      const remaining = goal - current;
+      const status = remaining <= 0 ? 'Reached' : goal === next ? 'Next' : 'Upcoming';
+      return html`<li data-milestone="${status}"${goal === active ? html` aria-current="step"` : ''}>
+        ${streakFlame(goal, art)}
+        <span><b>${goal} ${dayUnit(goal)}</b>
+          ${remaining > 0 ? html`<small>${remaining}<span class="sr-only"> ${dayUnit(remaining)}</span> left</small>`
+            : goal === active ? html`<small>Current</small>` : html`<span class="sr-only">Unlocked</span>`}
+        </span>
+      </li>`;
     })}</ol>
+    ${next ? '' : html`<p>Next milestone at ${annual} days · ${annual - current} ${dayUnit(annual - current)} left</p>`}
   </section>`;
 }
 

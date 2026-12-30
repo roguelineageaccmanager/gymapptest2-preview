@@ -41,13 +41,24 @@ test('streak history follows local midnight, rest credit and the current run', a
   await expect(week.nth(2)).toContainText('Planned rest');
   await expect(week.last()).toContainText('Monday, 30 Mar 2026, Pending');
   await expect(sheet.locator('time.counted')).toHaveCount(2);
-  await expect(sheet.locator('[data-milestone=Next]')).toHaveText('3 days, Next');
+  const preview = sheet.locator('.streak-milestones');
+  const next = preview.locator('[data-milestone=Next]');
+  await expect(preview.locator('h3 small')).toHaveText('1 of 9 unlocked');
+  await expect(preview.locator('[aria-current=step] b')).toHaveText('1 day');
+  await expect(preview.locator('[data-flame]')).toHaveCount(9);
+  expect(await preview.locator('[data-flame]').evaluateAll(nodes=>nodes.map(node=>Number(node.dataset.flame))))
+    .toEqual([1,3,7,14,30,60,90,180,365]);
+  await expect(next.locator('b')).toHaveText('3 days');
+  await expect(next.locator('small')).toHaveText('1 day left');
+  await expect(preview.locator('li').last().locator('small')).toHaveText('363 days left');
 
   // A missed Monday ends the run. Tuesday is rest, but cannot start another.
   await page.clock.setFixedTime(new Date('2026-03-31T00:05:00+02:00'));
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('gym:day-changed')));
   await expect(current).toHaveText('0');
   await expect(flame).toHaveCount(0);
+  await expect(preview.locator('[aria-current]')).toHaveCount(0);
+  await expect(next.locator('b')).toHaveText('1 day');
   await expect(week.last()).toContainText('Tuesday, 31 Mar 2026, Planned rest');
   await expect(sheet.locator('time.counted,[data-milestone=Reached]')).toHaveCount(0);
 
@@ -59,6 +70,21 @@ test('streak history follows local midnight, rest credit and the current run', a
   await expect(flame).toHaveAttribute('data-flame','3');
   await expect(sheet.locator('.streak-breakdown b')).toHaveText(['1','2','1']);
   await expect(sheet.locator('[data-milestone=Reached]')).toHaveCount(2);
+  await expect(next.locator('small')).toHaveText('3 days left');
+  await expect(preview.locator('[aria-current=step] svg')).toHaveAttribute('data-flame','3');
+
+  // The final icon is capped. Further years still have a real duration goal.
+  await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    const {ymd,addDays} = await import('/js/core/dates.js');
+    state.logs = Object.fromEntries(Array.from({length:365},(_,i)=>[ymd(addDays(new Date(),-i)),[{day:'Push',exercises:[]}]]));
+    window.dispatchEvent(new CustomEvent('gym:logs-updated'));
+  });
+  await expect(current).toHaveText('365');
+  await expect(preview.locator('[aria-current=step] svg')).toHaveAttribute('data-flame','365');
+  await expect(next).toHaveCount(0);
+  await expect(preview.locator('h3 small')).toHaveText('All icons unlocked');
+  await expect(preview.locator('p')).toContainText('730 days');
   await sheet.getByRole('button',{name:'Done'}).click();
   await expect(trigger).toBeFocused();
 });
