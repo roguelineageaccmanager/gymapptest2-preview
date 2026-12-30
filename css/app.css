@@ -3789,6 +3789,41 @@ html:root body :is(#page-stats,[data-slide-page="page-stats"]) .tiles .tile {
 }
 #page-stats #weightCard h2 { display:flex; align-items:center; gap:7px; }
 #weightCard h2 .icon { width:20px; height:20px; flex:none; }
+
+/* Analytics only. Use existing grouped surfaces and selection colors. */
+#page-stats [data-stats-panel=analytics] {
+  & .tiles { padding: 4px 0; margin-bottom: 10px; }
+  & .tiles .tile { min-width: 0; padding: 6px 2px; overflow-wrap: anywhere; }
+  & .tiles .tile b { font-size: clamp(17px,5vw,20px); }
+  & .tiles .tile span { margin-top: 3px; font-size: 11px; }
+  & .tiles .tile .icon { margin-bottom: 3px; width: 16px; height: 16px; }
+  & .stats-ranges { margin: 0 0 10px; border: 0; }
+  & .stats-ranges button { font-size: 13px; font-weight: 650; color: var(--text); background: transparent; padding-inline: 3px; }
+  & .stats-ranges [aria-pressed=true] { color: var(--selected-ink,var(--accent-ink)); background: var(--selected-bg,var(--accent)); }
+  & :is([data-exercise-trend],#weightCard) { padding: 12px 14px; margin-bottom: 10px; }
+  & .analytics-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: -4px -4px 6px; }
+  & [data-choose-series] {
+    display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; padding: 0;
+    font-size: 17px; font-weight: 750; line-height: 1.2; text-align: left; color: var(--text); overflow-wrap: anywhere;
+  }
+  & [data-choose-series] .exercise-guide-button { flex: 0 0 40px; }
+  & [data-choose-series] > .icon { flex: none; width: 16px; height: 16px; }
+  & .series-summary { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 6px; }
+  & .series-metric { font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+  & .series-summary .big-num { font-size: clamp(20px,6vw,24px); }
+  & .series-summary small { font-weight: 600; }
+  & .series-summary :is(.delta,.chart-current-date) { font-size: 12px; margin: 0; }
+  & .chart-current-date { text-align: end; }
+  & .stats-hint { margin: 8px 0; line-height: 1.4; }
+  & .chart { margin: 4px 0 0; }
+  & .g-tick { font-size: clamp(11px,calc(26px - 3.75vw),14px); font-weight: 550; }
+  & .g-line { stroke: var(--accent-text); stroke-width: 2.4; }
+  & .g-dot { fill: var(--accent-text); }
+  & .g-selected { fill: var(--text); stroke: var(--page-bg); stroke-width: 2; pointer-events: none; }
+  & .g-hit:focus-visible { stroke: var(--text); stroke-width: 1.5; }
+  & #weightCard .input-row { margin-top: 10px; }
+  & #weightCard [data-toggle-entries] { margin-bottom: -6px; }
+}
 #page-stats #strengthSearch { width:100%; margin-bottom:10px; }
 /* Friends cards and date comments (Dec 2026) */
 /* Requests, Friends and Sent: every person on a card of their own, the same card

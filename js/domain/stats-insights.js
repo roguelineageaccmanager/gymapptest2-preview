@@ -1,12 +1,13 @@
 // Analytics summaries for the Stats tab: weekly volume, records, e1RM history,
 // month comparison, body-weight trend and rank-ups. Pure functions, no DOM.
-// Only completed working sets count (warm-ups live in exercise.warmups); timed sets are skipped.
-import { addDays, parseYmd, startOfWeek, ymd } from '../core/dates.js';
+// Only completed working sets count. Timed sets have separate duration series.
+import { addDays, isYmd, parseYmd, startOfWeek, ymd } from '../core/dates.js';
 import { isSecondsTarget } from './measurement.js';
 import { exerciseId, exerciseName } from './exercises.js';
 import { eachSession, sessionLoad, usesSideRows, workingSetProgress } from './logs.js';
-import { rankFromScore } from './ranks.js';
-import { hasComparableWeight } from './exercise-logging.js';
+import { rankFromScore, rankSetupKey } from './ranks.js';
+import { bodyLoadMode, cleanBodyWeight, effectiveLoadKg, hasComparableWeight } from './exercise-logging.js';
+import { exerciseLoad } from './exercise-loads.js';
 import { setupRuns } from './set-setup.js';
 
 const num = value => parseFloat(value) || 0;
@@ -114,4 +115,91 @@ export function rankUps(history) {
     previous = rank;
   }
   return out.reverse();
+}
+
+// Display-only series. Do not feed a chart sample or a unit conversion back into ranks.
+export function inPeriod(points, days, end = ymd()) {
+  const start = days ? ymd(addDays(parseYmd(end), 1 - days)) : '';
+  return points.filter(point => point.date >= start && point.date <= end);
+}
+
+// Preserve peaks, troughs and actual observation dates on a phone-sized plot.
+// The full list is retained for summaries, entries and exercise logs.
+export function chartSample(points, buckets = 32) {
+  if (points.length <= 2 * buckets + 2) return points;
+  const sampled = [points[0]];
+  const step = (points.length - 2) / buckets;
+  for (let b = 0; b < buckets; b++) {
+    const start = 1 + Math.floor(b * step), end = 1 + Math.floor((b + 1) * step);
+    let low = start, high = start;
+    for (let i = start + 1; i < end; i++) {
+      if (points[i].w < points[low].w) low = i;
+      if (points[i].w > points[high].w) high = i;
+    }
+    sampled.push(points[Math.min(low, high)]);
+    if (low !== high) sampled.push(points[Math.max(low, high)]);
+  }
+  return [...sampled, points.at(-1)];
+}
+
+function roundValue(run, rule, rows) {
+  if (!workingSetProgress({ ...run, sets:rows }).done) return null;
+  const reps = Math.min(...rows.map(row => Number(row.r)));
+  const weights = rows.map(row => Number(row.w || 0));
+  if (weights.some(w => !Number.isFinite(w) || w < 0 || w !== weights[0])) return null;
+  const kg = weights[0];
+  const body = bodyLoadMode(run.name);
+  if (body === 'band' || rule.kind === 'band' || rule.kind === 'distance') return null;
+  if (rule.measurement === 'seconds') return { metric:'seconds', w:reps, atKg:kg };
+  if (body === 'assisted' || rule.kind === 'assistance') {
+    // Only the recorded body weight on that exercise can establish effective load.
+    if (body !== 'assisted' || cleanBodyWeight(run.bodyWeightKg) == null ||
+        rows.some(row => row.w === '' || row.w == null)) return null;
+    return { metric:'effective', w:effectiveLoadKg(run, kg), reps };
+  }
+  if (!kg && (body || rule.kind === 'bodyweight' || rule.kind === 'none')) return { metric:'reps', w:reps };
+  return kg && rule.canEnterWeight ? { metric:'weight', w:kg, reps } : null;
+}
+
+// Keep the Stats visibility filter. A personal trend can be narrower than a
+// rank group, e.g. straps, duration at a fixed load or historical total loads.
+export function exerciseSeries(logs, visibleLifts, today = ymd()) {
+  const visible = new Set(visibleLifts.map(rankSetupKey));
+  const groups = new Map(), rules = new Map();
+  for (const date of Object.keys(logs).sort()) {
+    if (date > today || !isYmd(date) || ymd(parseYmd(date)) !== date) continue;
+    for (const log of logs[date]) for (const exercise of log.exercises || []) {
+      for (const run of setupRuns(exercise)) {
+        const size = usesSideRows(run) ? 2 : 1;
+        const signature = JSON.stringify([run.name,run.attachment,run.grip,run.target,size]);
+        if (!rules.has(signature)) {
+          const rule = exerciseLoad({ ...run, unilateral:size === 2 }, { historical:true });
+          const liftKey = rankSetupKey({ ...run, unilateral:size === 2 });
+          rules.set(signature, rule.complete && visible.has(liftKey) ? {rule,liftKey} : null);
+        }
+        const match = rules.get(signature);
+        if (!match) continue;
+        const {rule,liftKey} = match;
+        const sets = run.sets || [];
+        for (let i = 0; i + size <= sets.length; i += size) {
+          const rows = sets.slice(i, i + size);
+          const straps = rows[0].setup?.straps ?? run.straps;
+          if (rows.some(row => (row.setup?.straps ?? run.straps) !== straps)) continue;
+          const point = roundValue(run,rule,rows);
+          if (!point) continue;
+          const {metric,atKg} = point;
+          const key = JSON.stringify([rule.key,rule.convention,metric,atKg,!!straps]);
+          if (!groups.has(key)) groups.set(key, {key,liftKey,rule,metric,atKg,straps,points:[]});
+          const {points} = groups.get(key);
+          const last = points.at(-1);
+          if (last?.date !== date) points.push({date,...point});
+          else if (point.w > last.w || (point.w === last.w && point.reps > last.reps)) {
+            points[points.length - 1] = {date,...point};
+          }
+        }
+      }
+    }
+  }
+  return [...groups.values()].sort((a,b) => b.points.at(-1).date.localeCompare(a.points.at(-1).date)
+    || b.points.length - a.points.length);
 }
