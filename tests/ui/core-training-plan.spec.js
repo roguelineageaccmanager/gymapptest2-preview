@@ -51,6 +51,11 @@ test('weekly rows align logged rounds with this week’s plan and keep unplanned
   await expect(count('Mid-back')).toHaveText('1 / 2');
   await expect(count('Traps')).toHaveText('1 / 2');
   await expect(count('Hamstrings')).toHaveText('0 / 3');
+  const fill = name => row(name).locator('.week-set-track').evaluate(track =>
+    track.querySelector('rect').getBoundingClientRect().width / track.getBoundingClientRect().width);
+  expect(await fill('Hamstrings')).toBe(0);
+  expect(await fill('Lats')).toBeCloseTo(1/3);
+  expect(await fill('Chest')).toBeCloseTo(1);
   await expect(count('Biceps')).toHaveText('1 / —');
   await expect(row('Biceps').getByRole('progressbar')).toHaveCount(0);
   expect(await panel.evaluate(el=>{
@@ -70,4 +75,34 @@ test('weekly rows align logged rounds with this week’s plan and keep unplanned
   });
   await expect(count('Chest')).toHaveText('3');
   await expect(panel.getByRole('progressbar')).toHaveCount(0);
+});
+
+test('Training keeps picker and partner choices separate and links to this gym’s inventory',async ({page})=>{
+  await page.locator('#plan-tab-training').click();
+  const panel = page.locator('#plan-pane-training');
+  const picker = panel.locator('[data-plan-weight-picker]');
+  const partner = panel.locator('[data-suggest-next-weight]');
+  await expect(panel.getByRole('switch')).toHaveCount(6);
+  await expect(picker).toBeInViewport({ratio:1});
+  await expect(partner).toBeInViewport({ratio:1});
+  await picker.uncheck();
+  await partner.check();
+  await panel.locator('[data-warmup-enabled]').uncheck();
+  await expect(panel.locator('[data-plan-warmup]')).toHaveCount(0);
+  await panel.locator('[data-warmup-enabled]').check();
+  await panel.locator('[data-key=warmups] .choice-trigger').click();
+  await page.getByRole('option',{name:'Every lift'}).click();
+  await panel.getByRole('tab',{name:/Weights/}).click();
+  await expect(panel.locator('[data-workout-unit=kg]')).toHaveAttribute('aria-pressed','true');
+  await panel.getByRole('button',{name:/Gym equipment/}).click();
+  const settings = page.locator('#page-settings');
+  await expect(settings.locator('[data-load-equipment] [name=plates]')).toBeFocused();
+  await expect(settings.locator('[data-key=dumbbells] summary')).toBeVisible();
+  await expect(settings.locator('[data-open-machine-load]')).toBeVisible();
+  await settings.locator('[data-settings-back]').click();
+  await panel.getByRole('tab',{name:'Defaults'}).click();
+  await expect(picker).not.toBeChecked();
+  await expect(partner).toBeChecked();
+  await expect(panel.locator('[data-plan-warmup]')).toHaveValue('all');
+  await expect(panel.locator('[data-key=warmups] .choice-trigger')).toContainText('Every lift');
 });

@@ -1333,7 +1333,7 @@ function refreshPersonalRecord(exercise, card) {
 }
 
 function partialSetText(n) {
-  return n ? ` · ${n} one-sided` : '';
+  return n ? ` · ${n} incomplete ${n === 1 ? 'pair' : 'pairs'}` : '';
 }
 
 const draftRows = new WeakMap();

@@ -94,10 +94,10 @@ function muscleSetsCard() {
     <table class="week-set-table" aria-labelledby="muscleSetsTitle"><tbody>
       ${rows.map(({muscle,planned:goal,done}) => html`<tr data-key="${muscle}">
         <th scope="row">${muscle}</th>
-        <td>${goal ? html`<div class="week-set-track" role="progressbar" aria-label="${muscle}" aria-valuemin="0"
+        <td>${goal ? html`<svg class="week-set-track" width="100%" height="6" role="progressbar" aria-label="${muscle}" aria-valuemin="0"
           aria-valuemax="${goal}" aria-valuenow="${Math.min(done,goal)}" aria-valuetext="${done} logged, ${goal} planned">
-          <span style="width:${Math.min(100,done / goal * 100)}%"></span></div>` : ''}</td>
-        <td class="week-set-value"><b>${done}</b>${planned ? html` / ${goal || '—'}` : ''}</td>
+          <rect width="${Math.min(100,done / goal * 100)}%" height="6" rx="3"/></svg>` : ''}</td>
+        <td class="week-set-value"><b>${done}</b>${planned ? html` / <span>${goal || '—'}</span>` : ''}</td>
       </tr>`)}
     </tbody></table>
     ${planned && missing.length ? html`<p class="week-set-empty">No sets · ${missing.map(c => c.muscle).join(', ')}</p>` : ''}
@@ -613,11 +613,14 @@ function weightsTab() {
       <div class="weights-top">
         <h2 class="weights-location">${icons.pin} ${gym}</h2>
         <div class="weight-units" role="group" aria-label="Workout display">
-          <span>Workout unit</span>
+          <span>Display</span>
           ${['kg','lb'].map(u=>html`<button type="button" data-workout-unit="${u}" aria-pressed="${String((state.settings.weightUnit || 'kg')===u)}">${u}</button>`)}
         </div>
       </div>
       <section class="card training-plates" data-key="gym-plates">${plateEditor(inventory)}</section>
+      <button type="button" class="row row-btn training-equipment" data-edit-equipment>
+        ${icons.sliders}<span class="row-main"><b>Gym equipment</b><small>Plate counts, bars, dumbbells and machines</small></span>${icons.chevron}
+      </button>
     </section>`};
 }
 
@@ -932,7 +935,7 @@ function trainingSettings() {
         increaseOn ? formChoice('Increase after hitting your rep target','increase',[['saved','Per exercise'],...PROGRESSION_INCREMENTS.filter(Boolean).map(value=>[value,'+' + value + ' kg'])],increase,html` data-plan-increase`)
           : html`<small>No increases suggested</small>`)}
       ${row('deload',icons.dumbbell,'Deload week',raw('data-deload'),state.settings.deloadWeek,
-        html`<small>60% of your usual sets</small>`)}
+        html`<small>About 60% of your sets</small>`)}
     </div>
   </section>
   <section class="training-group" aria-labelledby="training-live">
@@ -940,10 +943,10 @@ function trainingSettings() {
     <div class="card training-settings">
       ${row('rest-timers',icons.clock,'Rest timers',raw('data-plan-rest-timers'),state.settings.restTimers!==false,
         html`<button type="button" class="training-sound" data-edit-rest-sound>Rest alert · ${restSound(state.settings.restSound).name} ${icons.edit}</button>`)}
-      ${row('weight-picker',icons.sliders,'Tap to pick weight and reps',raw('data-plan-weight-picker'),state.settings.weightPicker,
-        html`<small>Use the wheel instead of typing</small>`)}
-      ${row('suggest-next',icons.copy,'Suggest the same weight',raw('data-suggest-next-weight'),state.settings.suggestNextWeight,
-        html`<small>Offer it for the other side or next set</small>`)}
+      ${row('weight-picker',icons.sliders,'Weight & rep picker',raw('data-plan-weight-picker'),state.settings.weightPicker,
+        html`<small>Use a wheel to enter sets</small>`)}
+      ${row('suggest-next',icons.copy,'Suggest same weight',raw('data-suggest-next-weight'),state.settings.suggestNextWeight,
+        html`<small>For the next set or other side</small>`)}
     </div>
   </section>`;
 }

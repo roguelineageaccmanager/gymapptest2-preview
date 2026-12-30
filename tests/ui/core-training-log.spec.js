@@ -1,14 +1,18 @@
 import {test, expect} from '@playwright/test';
 
-test('workout progress counts checked working sets across warm-ups, edits, resume and save', async ({page,baseURL}) => {
+async function openDemo(page,baseURL,width,height) {
   const origin = new URL(baseURL).origin;
   expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
   await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
-  await page.setViewportSize({width:320,height:640});
+  await page.setViewportSize({width,height});
   await page.goto('/');
   await page.locator('#previewEntryDemo').click();
   await page.locator('[data-create-demo=lab]').click();
   await expect(page.locator('#page-today')).toBeVisible();
+}
+
+test('workout progress counts checked working sets across warm-ups, edits, resume and save', async ({page,baseURL}) => {
+  await openDemo(page,baseURL,320,640);
   await page.evaluate(async () => {
     const {state,savePlan,saveSettings} = await import('/js/state.js');
     Object.assign(state.settings,{weightPicker:false,restTimers:true,autoWarmup:true});
@@ -85,4 +89,39 @@ test('workout progress counts checked working sets across warm-ups, edits, resum
   await expect(history).toContainText('8 reps · 62.5 kg');
   await expect(history).toContainText('10 reps · 45 kg');
   await expect(history).not.toContainText('Unfinished');
+});
+
+test('a superset counts finished rounds after skipping a warm-up and leaves partial sides unfinished',async ({page,baseURL})=>{
+  await openDemo(page,baseURL,390,815);
+  await page.evaluate(async () => {
+    const {state} = await import('/js/state.js');
+    Object.assign(state.settings,{weightPicker:false,restTimers:false,autoWarmup:false});
+    state.workouts.Pair = [
+      {name:'Barbell Bench Press',sets:2,warmupSets:2,target:'8',supersetNext:true},
+      {name:'Single-Arm Lat Pulldown',attachment:'handle',unilateral:true,sets:2,target:'10'},
+    ];
+    (await import('/js/ui/session.js')).openSession('Pair',undefined,{autoStart:true,fresh:true});
+  });
+  const cards = page.locator('#session .ex-card');
+  const bench = cards.first(), pull = cards.last();
+  const meter = page.locator('#session [role=progressbar]');
+  const log = async (row,weight) => {
+    await row.locator('.w').fill(weight);
+    await row.locator('.r').fill('8');
+    await row.locator('.d').check();
+  };
+  await log(bench.locator('.warmup-sets tbody tr').first(),'30');
+  await bench.locator('[data-skip-warmup]').click();
+  await expect(bench.locator('.warmup-count')).toContainText('1 done');
+  await expect(bench.locator('.ex-load-hint').filter({hasText:'Superset'})).toBeVisible();
+  await expect(meter).toHaveAttribute('aria-valuenow','0');
+  await log(bench.locator('.work-sets tbody tr').first(),'60');
+  if (await pull.locator('.ex-count').getAttribute('aria-expanded') === 'false') await pull.locator('.ex-count').click();
+  await log(pull.locator('.work-sets tbody tr').first(),'25');
+  await expect(meter).toHaveAttribute('aria-valuenow','33');
+  await expect(meter).toHaveAttribute('aria-valuetext','1 of 3 working sets complete · 1 incomplete pair');
+  await expect(pull.locator('.ex-count')).toContainText('0/1');
+  await page.locator('#sessionMain').click();
+  await expect(page.locator('.workout-save-sheet')).toContainText('1 of 3 working sets complete · 1 incomplete pair · 1 unchecked');
+  await expect(page.locator('[data-show-gap]')).toBeVisible();
 });
