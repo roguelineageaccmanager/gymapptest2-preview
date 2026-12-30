@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Stats chart touch controls · 5.5.2 build 4781b0a5dd53d371
+
+- Tap or drag across either Analytics chart to select the closest plotted date. The dashed guide follows the selected point. Values and comparisons use the existing history and calculations. Vertical scrolling, pinch zoom and keyboard navigation remain available.
+- Integrated with Preview `1ab55c60` and retained its Calendar recaps, rank ladder, single meal marker, training, Meals and sharing changes. Regenerated the offline shell for the combined files.
+- Verified taps, horizontal touch drags and vertical scrolling with demo data at 320, 390 and 430 px in Chrome emulation. Checked Purple, White Glass with Clear and outlines, and Graphite Glass with Clear without outlines. Focused lint, the service worker check, nine unit tests, eight Chrome UI tests and the offline Calendar recap and PNG test passed.
+
 ## Local Preview · Year recap, rank ladder and workout recovery
 
 - Merged Preview main `c9528b74` into `codex/core-training-b` locally. Kept its calendar Meals icon and legend removal alongside the recap actions. The published stats, trend, streak and theme changes are intact.

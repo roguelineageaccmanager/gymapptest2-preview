@@ -298,6 +298,7 @@ export function initStats() {
     if (!svg || !circle || point.getAttribute('aria-pressed') === 'true') return;
     const cx = Number(point.getAttribute('cx')), cy = Number(point.getAttribute('cy'));
     circle.setAttribute('cx', String(cx)); circle.setAttribute('cy', String(cy));
+    selection.querySelector('.g-guide')?.setAttribute('transform', `translate(${cx} 0)`);
     const previous = svg.querySelector('[data-chart-point][aria-pressed=true]');
     previous?.setAttribute('aria-pressed', 'false');
     if (svg.closest('[data-stats-panel=analytics]')) {
@@ -327,6 +328,34 @@ export function initStats() {
     if (output) output.textContent = point.closest('[data-stats-panel=analytics]') ? point.getAttribute('aria-label')
       : `${historyDate(point.dataset.date)} · ${Number(point.dataset.value).toLocaleString()} ${point.dataset.unit}`;
   };
+  // Sampled dates can be unevenly spaced. Snap to a plotted date, never an interpolated value.
+  on(page, 'pointerdown', '[data-stats-panel=analytics] svg.chart', (start, svg) => {
+    if (!start.isPrimary || start.button !== 0) return;
+    const matrix = svg.getScreenCTM();
+    const points = [...svg.querySelectorAll('[data-chart-point]')];
+    if (!matrix?.a || !points.length) return;
+    start.preventDefault();
+    svg.setPointerCapture(start.pointerId);
+    let dragging = false;
+    const track = event => {
+      if (event.pointerId !== start.pointerId) return;
+      const dx = Math.abs(event.clientX - start.clientX), dy = Math.abs(event.clientY - start.clientY);
+      if (!dragging && dy > 6 && dy > dx) return;
+      if (event.type === 'pointermove' && !dragging && dx < 6) return;
+      dragging = true;
+      const x = (event.clientX - matrix.e) / matrix.a;
+      const distance = point => Math.abs(point.cx.baseVal.value - x);
+      const nearest = points.reduce((a,b) => distance(a) <= distance(b) ? a : b);
+      selectPoint(nearest);
+      if (event.type === 'pointerup') nearest.focus({preventScroll:true});
+    };
+    svg.addEventListener('pointermove', track);
+    svg.addEventListener('pointerup', track);
+    svg.addEventListener('lostpointercapture', () => {
+      svg.removeEventListener('pointermove', track);
+      svg.removeEventListener('pointerup', track);
+    }, {once:true});
+  });
   on(document, 'click', '[data-chart-point]', (e, point) => selectPoint(point));
   on(document, 'focusin', '[data-chart-point]', (e, point) => selectPoint(point));
   on(document, 'keydown', '[data-chart-point]', (e, point) => {

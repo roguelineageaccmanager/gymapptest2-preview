@@ -3895,7 +3895,8 @@ html:root body :is(#page-stats,[data-slide-page="page-stats"]) .tiles .tile {
   & .series-summary :is(.delta,.chart-current-date) { font-size: 12px; margin: 0; }
   & .chart-current-date { text-align: end; }
   & .stats-hint { margin: 8px 0; line-height: 1.4; }
-  & .chart { margin: 4px 0 0; }
+  & .chart { margin: 4px 0 0; touch-action: pan-y pinch-zoom; user-select: none; cursor: crosshair; }
+  & .g-guide { fill: none; stroke: var(--text); stroke-opacity: .42; stroke-dasharray: 3 3; }
   & .g-tick { font-size: clamp(11px,calc(26px - 3.75vw),14px); font-weight: 550; }
   & .g-line { stroke: var(--accent-text); stroke-width: 2.4; }
   & .g-dot { fill: var(--accent-text); }
