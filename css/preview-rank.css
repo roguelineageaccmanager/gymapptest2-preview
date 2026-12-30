@@ -285,3 +285,65 @@ html:root body #page-stats .tiles.rank-coverage { margin:22px 0; gap:12px; }
 :root[data-theme=light] :is(.profile-overall-rank b,.leaderboard-score .rank-label,.lift-rank-heading h3,.rank-up-list b) {
   color:var(--text);
 }
+
+/* Stats → Analytics. The enclosing card and period picker use the shared
+   Glass and Clear treatments. Only the active muscle gets a selection fill. */
+#page-stats [data-training-insights] {
+  padding:12px 14px; font-variant-numeric:tabular-nums;
+  & h2 { margin:0 0 10px; }
+  & .insight-summary {
+    display:grid; grid-template-columns:1fr 1fr; align-items:baseline; gap:3px 6px;
+    color:var(--muted); font-size:12px; line-height:1.35;
+  }
+  & .insight-summary > :nth-child(even) { text-align:end; }
+  & .insight-summary strong { color:var(--text); font-size:15px; }
+  & .insight-summary b { color:var(--text); font:800 22px/1.1 var(--display); }
+  & :is(.insight-columns,.insight-row) {
+    display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(2.5em,auto) minmax(3.7em,auto) 15px;
+    align-items:center; gap:5px; padding:0 7px; text-align:end; overflow-wrap:anywhere;
+  }
+  & :is(.insight-columns,.insight-row) > :first-child { text-align:start; }
+  & .insight-columns { margin:15px 0 4px; font-size:12px; font-weight:550; color:var(--muted); }
+  & .insight-columns span:nth-child(2) { text-align:center; }
+  & .insight-row {
+    width:100%; min-height:44px; margin:0; border:0; border-radius:var(--r-md); background:transparent;
+    color:var(--text); font-size:14px; font-weight:550; scroll-margin-block:14px 90px;
+  }
+  & .insight-row > .icon { width:15px; height:15px; }
+  & .insight-row span { color:var(--muted); font-size:13px; }
+  & .insight-spark { width:100%; height:23px; fill:var(--accent-text); }
+  & .insight-row[aria-pressed=true] {
+    background:var(--selected-bg); color:var(--selected-ink);
+    & span { color:inherit; }
+    & .insight-spark { fill:currentColor; }
+  }
+  & .insight-detail { padding:0 6px 6px; }
+  & .insight-subhead {
+    display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px;
+    margin:12px 0 5px; font-size:13px;
+  }
+  & :is(.insight-subhead span,.insight-axis) { font-size:12px; color:var(--muted); }
+  & :is(ol,ul) { list-style:none; padding:0; margin:0; }
+  & [data-insight-chart] { display:flex; gap:2px; margin:8px 0 4px; }
+  & [data-insight-chart] li {
+    display:flex; flex:1; min-width:0; gap:5px; align-items:center;
+    flex-direction:column; justify-content:end; font-size:12px;
+  }
+  & [data-insight-chart] svg {
+    display:block; width:72%; max-width:32px; fill:var(--accent-text); opacity:.72;
+    border-bottom:1px solid color-mix(in srgb,var(--text) 25%,transparent);
+  }
+  & [data-insight-chart] li:last-child svg { opacity:1; }
+  & .insight-axis { display:flex; justify-content:space-between; }
+  & [data-insight-exercises] li {
+    display:grid; grid-template-columns:34px minmax(0,1fr) auto; align-items:center;
+    gap:7px; min-height:38px; font-size:14px; font-weight:550; overflow-wrap:anywhere;
+  }
+  & .exercise-guide-button { display:grid; place-items:center; min-width:0; min-height:34px; }
+  & .exercise-guide-thumb { inset:1px; }
+  & .exercise-guide-button .icon { width:17px; color:var(--muted); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #page-stats [data-training-insights] .insight-detail { animation:insight-open .16s ease-out; }
+}
+@keyframes insight-open { from { opacity:0; transform:translateY(3px); } }
