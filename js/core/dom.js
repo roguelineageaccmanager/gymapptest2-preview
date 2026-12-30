@@ -637,9 +637,15 @@ function avatarHue(name) {
 }
 
 export function avatar(name, size = 'md', picture = '') {
-  const label = (Array.from(String(name || '?'))[0] || '?').toUpperCase();
+  const label = Array.from(String(name || '').trim().toUpperCase())[0] || '?';
+  const hue = avatarHue(name);
   const safe = typeof picture === 'string' && picture.length <= 100000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(picture);
-  return html`<span class="avatar avatar-${size} hue-${avatarHue(name)}" aria-hidden="true">${safe ? html`<img src="${picture}" alt="">` : label}</span>`;
+  return html`<span class="avatar avatar-${size} hue-${hue}" aria-hidden="true">${safe ? html`<img src="${picture}" alt="">` : html`
+    <svg class="avatar-jersey hue-${hue}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path d="M22 8c0 12 20 12 20 0l11 5c-1 12 1 17 6 20l-5 32H10L5 33c5-3 7-8 6-20Z"/>
+      <path d="M17 11c0 8 9 12 15 13 6-1 15-5 15-13M15 20q0 12-9 17m43-17q0 12 9 17" fill="none" stroke="currentColor" stroke-width="2.3" opacity=".55"/>
+      <text x="32" y="52" text-anchor="middle" fill="currentColor">${label}</text>
+    </svg>`}</span>`;
 }
 
 /** Default effects follow the OS. An explicit device choice takes priority. */

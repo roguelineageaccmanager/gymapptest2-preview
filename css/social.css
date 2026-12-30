@@ -1,4 +1,25 @@
 /* Compact social summaries use the saved surface, outline and rank palettes. */
+.avatar:has(> .avatar-jersey) {
+  overflow: hidden;
+}
+.avatar > .avatar-jersey {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  color: var(--text);
+  fill: color-mix(in srgb,hsl(var(--hue) 62% 56%) 34%,var(--surface));
+  background: linear-gradient(140deg, color-mix(in srgb,hsl(var(--hue) 72% 60%) 58%,var(--selected-bg,var(--accent))),var(--surface));
+  font: 850 31px var(--display);
+  text-shadow: none;
+}
+/* The profile editor paints saved colours and their contrasting ink on the parent. */
+html:root .avatar[style*="background-color"]:has(> .avatar-jersey) { background-image: none; }
+.avatar[style*="background-color"] > .avatar-jersey {
+  color: inherit;
+  fill: transparent;
+  background: none;
+}
 :is(#page-crew,[data-slide-page="page-crew"]) .app-section-tabs { margin-bottom:12px; }
 .crew-today { grid-template-columns: minmax(0,1fr); gap:8px; margin-bottom:12px; }
 .crew-today:has(.crew-live):has(.crew-requests) { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
