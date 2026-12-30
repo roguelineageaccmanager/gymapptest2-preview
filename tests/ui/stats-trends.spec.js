@@ -12,6 +12,33 @@ test.beforeEach(async({page, baseURL})=>{
 });
 
 
+test('Calendar keeps ranks and workout details readable at phone width',async({page})=>{
+  await page.evaluate(async()=>{
+    const {currentStrengthStats} = await import('/js/state.js');
+    const stats = currentStrengthStats();
+    // Cover the tier names using only the ephemeral demo snapshot.
+    stats.history = stats.history.map((point,i)=>({...point,w:(i%10)*100}));
+  });
+  await page.locator('[data-stats-tab=calendar]').click();
+  const cells = page.locator('[data-calendar-panel] .cal-cell.logged.ranked');
+  await expect(cells.locator('.cal-rank')).toContainText(['Iron 4','Bronze 4','Silver 4','Gold 4','Plat 4','Emrld 4','Dia 4','Master','GM','Chall']);
+  const fits = await cells.evaluateAll(days=>days.every(day=>{
+    const rank = day.querySelector('.cal-rank'), icon = day.querySelector('.rank-emblem.cal');
+    return rank.offsetWidth > 0 && rank.scrollWidth <= rank.clientWidth &&
+      icon.getBoundingClientRect().bottom <= rank.getBoundingClientRect().top &&
+      day.querySelector('.cal-workout-badge')?.textContent && day.querySelector('.cal-time')?.textContent;
+  }));
+  expect(fits).toBe(true);
+  const today = page.locator('[data-calendar-panel] .cal-cell.today');
+  await today.press('ArrowLeft');
+  const yesterday = page.locator('[data-calendar-panel] [data-day="2026-12-27"]');
+  await expect(yesterday).toBeFocused();
+  await yesterday.press('Enter');
+  await expect(page.locator('.day-sheet .day-rank b')).toHaveText(await yesterday.locator('.cal-rank').innerText());
+  await page.keyboard.press('Escape');
+  await expect(yesterday).toBeFocused();
+});
+
 test('Analytics ranges, same-load reps, units, setup switch, day log and long histories',async({page})=>{
   await page.evaluate(async()=>{
     const {state} = await import('/js/state.js');

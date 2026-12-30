@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Stats and streaks · Preview integration branch
+
+- Local `codex/stats-and-streaks` starts at `8a0a4caa`. Keep the original ranked calendar. The personal Stats view uses clearer tier labels, slightly larger emblems and a little more room between weeks. Day numbers, workout initials, duration, meal dots and the day sheet remain in place. The calendar module, shared profile calendar and rank formulas are unchanged.
+- Analytics offers 30 days, 90 days and all time. Charts use comparable completed working sets from visible history, including same-load reps, timed holds at a fixed load and assisted work with a recorded body weight. Long series sample real points for display. Weigh-ins use the selected unit and retain kg storage. Existing rank and weight calculations are unchanged.
+- The streak sheet uses the existing flame, seven local dates and milestones for the current run. It keeps existing rest, bypass and pending-day rules.
+- Lint, the local worker check, 296 unit tests and 10 focused Chrome checks passed. Checked 320, 390 and 430 px across dark, colored and light themes, Glass and Clear with and without outlines. An installed Chrome demo reloaded offline and opened the ranked day sheet, Analytics, setup picker and streak calendar link.
+- Integration should regenerate `Version` and `sw.js` together with `npm run sw-hash` after combining branches, then run `npm run sw-hash -- --check`. The branch excludes these generated edits. No deployment.
+
 ## Preview headers, Today and Progress pictures · 5.5.2 build f80b5415fe90648e
 
 - Built on Preview `f4a7a8f8`, including the Add food, Gemini scanning and Privacy changes. Main headers have less space below the title. The old Test action moved to Settings → Preview tools and is searchable by “test”. The launcher keeps its existing shortcut.
