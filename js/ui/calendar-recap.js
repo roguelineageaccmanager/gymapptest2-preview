@@ -30,10 +30,7 @@ function duration(seconds) {
 
 function comparison(report) {
   const {current,prior,previousStart,previousEnd,annual} = report;
-  if (!prior.workouts || report.yearReview) {
-    const average = (current.sets/current.workouts).toLocaleString('en-US',{maximumFractionDigits:1});
-    return average + (average === '1' ? ' set' : ' sets') + ' per workout';
-  }
+  if (!prior.workouts || report.yearReview) return '';
   const diff = current.sets - prior.sets;
   const previous = annual ? previousStart.slice(0,4) : monthName(previousStart);
   const reference = report.end < report.last ? fmtShort(previousStart) + ' – ' + fmtShort(previousEnd) + (annual ? ' ' + previous : '') : previous;
@@ -164,8 +161,9 @@ function progress(report) {
   const {current,prior} = report;
   const unit = state.settings.weightUnit === 'lb' ? 'lb' : 'kg';
   const points = curve(report,300,90);
-  return html`<div class="story-hero${current.sets >= 1000 ? ' long-total' : ''}"><strong>${format(current.sets)}</strong><div><h3>Working sets</h3>
-      <p>${comparison(report)}</p></div></div>
+  const change = comparison(report);
+  return html`<div class="story-hero${current.sets >= 1000 ? ' long-total' : ''}"><strong>${format(current.sets)}</strong><div><h3>${icons.layers} Working sets</h3>
+      ${change ? html`<p>${change}</p>` : ''}</div></div>
     <div class="story-trend">
       <svg viewBox="0 0 300 94" preserveAspectRatio="none" role="img" aria-label="Cumulative working sets">
         <polygon points="${points.join(' ')} 300,90" fill="currentColor" opacity=".09"/>
@@ -223,7 +221,7 @@ export function openCalendarRecap(period, shareOnly) {
   function share() {
     if (owner !== account.user?.id) return;
     return openRecapImages({
-      title:tr('Share stats','Statistik teilen'), className:'stats-share', groupLabel:'Period',
+      title:tr('Share stats','Statistik teilen'), className:'stats-share', groupLabel:'Period', fullScreen:true,
       styles:periods.filter(([key])=>!key.endsWith('-journey')), initial:report.journey ? year : report.period,
       headerAction:{label:key=>key===year && !get(key).yearReview ? tr('Rank ladder','Rangliste') : tr('Rank-ups','Aufstiege'), open:key => showProgress(get(key))},
       async paint(canvas,key) {

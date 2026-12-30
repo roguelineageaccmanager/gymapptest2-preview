@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Full-screen Share stats · local Preview build 49b683b9d5ae5cd4
+
+- Calendar’s month and year sharing views now use the full screen. The 9:16 preview fits between the period picker and the bottom actions. Post-workout sharing keeps its existing sheet.
+- The 1080 × 1920 PNGs use a larger Ouroboros, the app’s metric icons and the current rank emblem when available. Removed the sets-per-workout fallback from the recap and export. Comparisons still appear when the previous period has data.
+- Checked at 320, 390 and 430 px with demo logs, including a full leap year. Lint, cache verification, eight unit tests, seven Chrome UI checks and offline PNG export passed. Regenerate the build after integrating with Preview main.
+
 ## Calendar export follow-up · local Preview build 5b9b17d597180774
 
 - The January shortcut and reminder now open the **completed calendar year**. Skip the reminder if there were no workouts that year. The year card uses 12 month grids with one square per local date, filled once per trained day. Totals, milestones and the best streak use January 1 through December 31. Promotions still compare with the last known rank before the period. All time remains a separate in-app view, with a clearly year-labeled export.

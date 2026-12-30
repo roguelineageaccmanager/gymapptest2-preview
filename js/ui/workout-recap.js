@@ -183,11 +183,11 @@ function openCards(recap) {
   });
 }
 
-export function openRecapImages({title, initial, styles, paint, headerAction, className = '', groupLabel = 'Card style'}) {
+export function openRecapImages({title, initial, styles, paint, headerAction, className = '', groupLabel = 'Card style', fullScreen = false}) {
   const owner = account.user?.id;
   let stop;
   return openSheet({
-    title, navigation:'back', className:'recap-share ' + className,
+    title, navigation:'back', className:'recap-share ' + className, fullScreen,
     body:html`${styles.length > 1 ? html`<div class="recap-styles" role="group" aria-label="${groupLabel}">
       ${styles.map(([key,label]) => html`<button type="button" data-card-style="${key}">${label}</button>`)}
     </div>` : ''}

@@ -10,6 +10,7 @@ import { state } from '../state.js';
 import { exerciseIcon, wireGuideArt } from './exercise-guide.js';
 import { rankBadge } from './strength.js';
 import { streakFlame } from './streak.js';
+import { icons, navIcons } from './icons.js';
 
 const width = 1080, height = 1920, left = 72, right = width - left, span = right - left;
 const number = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -108,9 +109,15 @@ function drawBadge(ctx, badge, x, y, size, opacity = 1) {
   try {
     // Keep the SVG's internal transforms, including the mirrored streak wings.
     const inverse = svg.getCTM().inverse();
-    for (const path of badge.querySelectorAll('path')) {
+    for (const path of badge.querySelectorAll('path,circle,rect')) {
       const style = getComputedStyle(path);
-      const shape = new Path2D(path.getAttribute('d'));
+      const shape = new Path2D(path.getAttribute('d') || '');
+      // The app's clock and calendar use SVG primitives as well as paths.
+      if (path.localName === 'circle') {
+        shape.arc(path.cx.baseVal.value,path.cy.baseVal.value,path.r.baseVal.value,0,Math.PI*2);
+      } else if (path.localName === 'rect') {
+        shape.roundRect(path.x.baseVal.value,path.y.baseVal.value,path.width.baseVal.value,path.height.baseVal.value,path.rx.baseVal.value);
+      }
       const m = inverse.multiply(path.getCTM());
       ctx.save();
       ctx.transform(m.a,m.b,m.c,m.d,m.e,m.f);
@@ -340,27 +347,35 @@ export async function renderStatsCard(canvas, report, {label:period,change,time}
   const [mark] = await Promise.all([ouroboros(accent),
     document.fonts.load('800 90px "Inter Display"').catch(()=>{}),
     document.fonts.load('400 50px Inter').catch(()=>{})]);
-  if (mark) ctx.drawImage(mark,left-6,44,92,92);
-  text('Gym Tracker',mark ? left+106 : left,92,46,360,ink,800);
-  label(report.yearReview ? period+' in review' : period,right,92,438,muted,'right');
+  if (mark) ctx.drawImage(mark,left-8,24,120,120);
+  text('Gym Tracker',mark ? left+130 : left,86,48,360,ink,800);
+  label(report.yearReview ? period+' in review' : period,right,86,438,muted,'right');
   const days = number(report.streak);
   const countWidth = Math.min(days.length * 82,220);
   const flame = fragment(streakFlame(report.streak)).firstElementChild;
   flame.style.color = ink;
-  drawBadge(ctx,flame,822-countWidth/2,243,152);
-  text(days,910,243,128,countWidth,ink,800,'center',-.05);
+  drawBadge(ctx,flame,822-countWidth/2,251,152);
+  text(days,910,258,128,countWidth,ink,800,'center',-.03);
   label(report.yearReview ? 'best streak' : report.ongoing ? 'day streak' : 'closing streak',834,371,350,ink,'center');
-  text(number(report.current.workouts),left-6,240,182,535,ink,800,'left',-.055);
+  text(number(report.current.workouts),left-6,258,182,535,ink,800,'left',-.03);
   text(report.current.workouts === 1 ? 'workout' : 'workouts',left,371,68,538,accent,800);
 
   const promotions = report.progress?.promotions || [];
   const rank = report.rank;
-  const stats = [['Gym days',number(report.days.length)],['Time',time],['Working sets',number(report.current.sets)]];
+  const stats = [['Gym days',number(report.days.length),navIcons.calendar],['Time',time,icons.clock],
+    ['Working sets',number(report.current.sets),icons.layers]];
+  function symbol(icon,x,y,size) {
+    const svg = fragment(icon).firstElementChild;
+    svg.style.color = accent;
+    drawBadge(ctx,svg,x,y,size);
+  }
   function metrics(rows,y) {
-    rows.forEach(([key,value],i) => {
+    rows.forEach(([key,value,icon],i) => {
       const x = left+span*(i+.5)/3;
+      if (icon) symbol(icon,x,y-80,report.annual ? 56 : 64);
+      else emblem(ctx,rank,x,y-80,64);
       text(value,x,y,76,286,ink,800,'center');
-      label(key,x,y+76,292,muted,'center');
+      label(key,x,y+65,292,muted,'center');
     });
   }
 
@@ -377,11 +392,12 @@ export async function renderStatsCard(canvas, report, {label:period,change,time}
         ctx.fill();
       }
     });
-    metrics(stats,1530);
+    metrics(stats,1574);
     const unit = state.settings.weightUnit === 'lb' ? 'lb' : 'kg';
     const volume = report.current.volume ? number(Math.round(fromKg(report.current.volume,unit))) : '—';
     const standing = rank ? rank.name : 'Unranked';
-    metrics([['Volume · '+unit,volume],['Rank-ups',number(promotions.length)],['Rank',standing]],1748);
+    metrics([['Volume · '+unit,volume,icons.dumbbell],['Rank-ups',number(promotions.length),icons.trend],
+      ['Rank',standing,rank ? null : icons.star]],1796);
   } else {
     const dates = report.months[0].days;
     const rows = Math.ceil((dates.at(-1).pos+1)/7), cell = span/7;
@@ -401,7 +417,8 @@ export async function renderStatsCard(canvas, report, {label:period,change,time}
     }
     const mid = (524 + rows*pitch + 1610)/2;
     if (promotions.length) {
-      text(promotions.length + (promotions.length === 1 ? ' rank-up' : ' rank-ups'),left,mid-78,48,span,ink,800);
+      symbol(icons.trend,left+26,mid-78,54);
+      text(promotions.length + (promotions.length === 1 ? ' rank-up' : ' rank-ups'),left+68,mid-78,48,span-68,ink,800);
       const recent = promotions.slice(0,3).reverse();
       recent.forEach(({date,rank},i)=>{
         const x = left + i*span/recent.length;
@@ -413,8 +430,8 @@ export async function renderStatsCard(canvas, report, {label:period,change,time}
       if (rank) emblem(ctx,rank,left+60,mid,114);
       text(rank ? rank.name+' · '+rank.lp+' LP' : 'Unranked',rank ? left+140 : left,mid,56,span-140,ink,800);
     }
-    metrics(stats,1632);
-    text(change,540,1830,44,span,accent,700,'center');
+    metrics(stats,change ? 1680 : 1748);
+    if (change) text(change,540,1840,44,span,accent,700,'center');
   }
   return canvas;
 }
