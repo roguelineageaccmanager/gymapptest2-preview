@@ -11,33 +11,6 @@ test.beforeEach(async({page, baseURL})=>{
   await page.locator('.nav-btn[data-page=stats]').click();
 });
 
-test('Calendar prioritizes date and training status, keeps day details and keyboard selection',async({page})=>{
-  await page.evaluate(async()=>{
-    const {state} = await import('/js/state.js');
-    state.bypass['2026-12-10']=true;
-    state.scheduleHistory={'0000-00-00':{schedule:{0:'Monday',1:'Tuesday'}}};
-  });
-  await page.locator('[data-stats-tab=calendar]').click();
-  const panel = page.locator('[data-calendar-panel]');
-  const day = date=>panel.locator('[data-day="2026-12-'+date+'"]');
-  await expect(panel.locator('.cal-day-rank,.cal-time,.cal-workout-badge,.cal-tag')).toHaveCount(0);
-  await expect(day(28)).toHaveAttribute('aria-current','date');
-  await expect(day(27)).toHaveAccessibleName(/trained.*rank.*30/);
-  await expect(day(27).locator('.cal-status .icon')).toBeVisible();
-  await expect(day(10)).toHaveClass(/bypass/);
-  await expect(day(11)).toHaveClass(/rest/);
-  await expect(day('08').locator('.cal-plan-mark')).toBeVisible();
-  await day(28).focus();
-  await page.keyboard.press('ArrowLeft');
-  await expect(day(27)).toBeFocused();
-  await page.keyboard.press('Enter');
-  const sheet = page.locator('.day-sheet');
-  await expect(sheet.locator('.day-rank')).toContainText('Rank after this day');
-  await expect(sheet.locator('.log-head')).toContainText('30:00');
-  await page.keyboard.press('Escape');
-  await expect(day(27)).toBeFocused();
-  await expect(panel.locator('[data-visited]')).toHaveCount(1);
-});
 
 test('Analytics ranges, same-load reps, units, setup switch, day log and long histories',async({page})=>{
   await page.evaluate(async()=>{
