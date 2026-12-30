@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Historical Training insights · Preview branch build 15dcf7fa9859f8ae
+
+- `codex/training-insights` starts at Preview `bfcfc398`. Stats → Analytics adds an independent 4, 8 or 12-week panel after Body weight. Weeks start on Monday. The comparison shifts both endpoints by the selected number of weeks, matching the current partial week through the same local weekday. A dash means no working sets were logged in the comparison window.
+- The total counts visible completed working rounds once. The breakdown credits the same muscle regions as Plan, including shared movements. The existing set counter handles mixed setups and paired sides. Unassigned history stays in Other. No historical targets, new stored fields or changes to ranking. Select a row to see weekly values and exercise contributions, or close the row to compare all muscles.
+- Checkpoints `0fdff038`, `feec15da`, `285c9574`. Passed lint, worker verification, 333 unit tests, four new Chrome UI tests, 17 Chrome regressions and two installed offline tests covering Insights and Calendar export. Verified demo and synthetic histories at 320, 390 and 430 px with light, dark and colored Glass, Clear with and without outlines, keyboard and reduced motion. No physical phone testing.
+- Integration handoff: keep other agents’ changes, including backups. The branch adds no new runtime files. Regenerate `Version` and `sw.js` from the combined files and run the worker check after merging. No main push or deployment from this branch.
+
 ## Daily Goals integration · Preview 5.5.2 build 054b96b63064f91d
 
 - Integrated Daily Goals `704de07c` with Preview main `3bf17d76`. Kept the Calendar recap and monthly reminders, including the offline shell entry for recap alerts. Regenerated the update files for the combined app.
