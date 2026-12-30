@@ -35,7 +35,7 @@ const dayLabel = date => fmtLong(date) + (date.slice(0,4) === ymd().slice(0,4) ?
 
 const chosenDay = {}; // month (YYYY-MM) -> the day last visited there
 const chosenYearDay = {};
-let shownYears = 10, calendarOwner, rankCache, firstMonth;
+let shownYears = 10, calendarOwner, rankCache, firstMonth, lastVisited;
 
 /** Overall rank on each day that was trained: the strength rank as it stood after that day. */
 function dayRanks() {
@@ -70,21 +70,21 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     logs.forEach((s) => { count++; seconds += s.duration || 0; });
     const logged = logs.length > 0, bypass = !logged && !!state.bypass[ds];
     const names = [...new Set(logs.map(session => session.day))];
-    const marks = [...new Set(names.map(name => workoutBadge(name,state.settings)))];
-    const badges = marks.length > 1 ? marks[0] + '+' + (marks.length - 1) : marks[0] || '';
-    // Keep the day number readable. Details remain available by opening the date.
-    const tag = logged ? '' : bypass ? tr('Bypass','Pause') : planned ? workoutBadge(planned,state.settings) : '';
     const secs = logs.reduce((n, s) => n + (s.duration || 0), 0);
     const rank = logged ? ranks.get(ds) : null, food = ate.has(ds);
-    const cls = ['cal-cell', planned ? 'planned' : 'rest', logged ? 'logged' : '', rank ? 'ranked' : '', food ? 'ate' : '', bypass ? 'bypass' : '', ds === today ? 'today' : '', ds > today ? 'future' : ''].filter(Boolean).join(' ');
+    const cls = ['cal-cell', planned ? 'planned' : 'rest', logged ? 'logged' : '', food ? 'ate' : '', bypass ? 'bypass' : '', ds === today ? 'today' : '', ds > today ? 'future' : ''].filter(Boolean).join(' ');
     const label = fmtLong(ds) + ': ' + (logged ? 'trained ' + names.join(', ') + (rank ? ', rank ' + rank.name : '') : bypass ? 'bypass day' : planned || (freestyle && ds >= today ? 'no workout scheduled' : 'rest day')) + (secs ? ', ' + fmtDuration(secs) : '') + (food ? ', food logged' : '');
     // One tab stop per month (today, else the 1st); arrow keys move between days.
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
     const stop = chosen[month] ? ds === chosen[month] : ds === today || (d === 1 && !today.startsWith(month));
-    const summary = html`${badges ? html`<span class="cal-workout-badge">${badges}</span>` : tag ? html`<span class="cal-tag">${tag}</span>` : ''}
-      ${logged && secs ? html`<span class="cal-time">${shortTime(secs)}</span>` : ''}`;
-    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${dayContent(d, rank, summary)}${food ? html`<span class="cal-food" aria-hidden="true"></span>` : ''}</button>`);
+    const mark = logged ? icons.check : bypass ? icons.proceed : planned ? html`<i class="cal-plan-mark"></i>` : '';
+    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}" tabindex="${stop ? '0' : '-1'}"
+        ${ds === today ? html`aria-current="date"` : ''}${lastVisited === ds ? html` data-visited` : ''} aria-haspopup="dialog">
+      <span class="sr-only">${label}</span>
+      <span class="cal-day-content" aria-hidden="true"><span class="cal-num">${d}</span><span class="cal-status">${mark}</span></span>
+      ${food ? html`<span class="cal-food" aria-hidden="true"></span>` : ''}
+    </button>`);
   }
   return html`<section class="cal-month" data-month="${y}-${m}" data-key="month-${y}-${m}">
     <header class="cal-month-head"><h2><button type="button" class="link-btn" data-pick-month="${y*12+m}" aria-haspopup="dialog"
@@ -94,10 +94,6 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     <div class="cal-grid" data-grid role="group" aria-label="${MONTHS[m]} ${y}, use the arrow keys to move between days">${cells}</div></section>`;
 }
 
-function shortTime(sec) {
-  const m = Math.round(sec / 60);
-  return m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : '') : m + 'm';
-}
 
 const monthIndex = date => date.getFullYear()*12 + date.getMonth();
 
@@ -107,7 +103,8 @@ function monthlyCalendar(now, today) {
   for (let month = firstMonth ?? current; month <= end; month++) {
     months.push(monthGrid(Math.floor(month / 12), month % 12, today, chosenDay, ranks, ate));
   }
-  return html`<div class="legend" aria-hidden="true"><span><i class="lg logged"></i>Trained</span><span><i class="lg planned"></i>Planned</span><span><i class="lg bypass"></i>Bypass</span>
+  return html`<div class="legend" aria-hidden="true">
+    <span>${icons.check}Trained</span><span><i class="cal-plan-mark"></i>Planned</span><span>${icons.proceed}Bypass</span>
     ${ate.size ? html`<span><i class="lg ate"></i>${tr('Meals','Mahlzeiten')}</span>` : ''}</div>${months}`;
 }
 
@@ -128,7 +125,7 @@ export function calendarPanel() {
   const now = new Date(), today = ymd(now), compact = state.settings.calendarView === 'years';
   const owner = account.user?.id || null;
   if (calendarOwner !== owner && !(account.user && !account.ready)) {
-    calendarOwner = owner; shownYears = 10; firstMonth = undefined;
+    calendarOwner = owner; shownYears = 10; firstMonth = lastVisited = undefined;
     for (const key of Object.keys(chosenDay)) delete chosenDay[key];
     for (const key of Object.keys(chosenYearDay)) delete chosenYearDay[key];
   }
@@ -322,7 +319,10 @@ export async function openDay(ds) {
 
 export function initCalendar() {
   const page = $('page-stats');
-  on(page, 'click', '[data-calendar-panel] [data-day]', (e, b) => openDay(b.dataset.day));
+  on(page, 'click', '[data-calendar-panel] [data-day]', (e, b) => {
+    b.focus({preventScroll:true});
+    openDay(b.dataset.day);
+  });
   on(page, 'click', '[data-pick-month]', async (_, button) => {
     const owner = account.user?.id, current = monthIndex(new Date());
     const dates = [...Object.keys(state.logs),...Object.keys(state.bypass),...foodDays()];
@@ -357,7 +357,18 @@ export function initCalendar() {
   });
   // The last day the user was on keeps its month's tab stop, also while a
   // sheet is open or focus is elsewhere when a refresh lands.
-  page.addEventListener('focusin', (e) => { const d = e.target.closest?.('[data-calendar-panel] [data-day]'); if (d) { chosenDay[d.dataset.day.slice(0, 7)] = d.dataset.day; chosenYearDay[d.dataset.day.slice(0, 4)] = d.dataset.day; } });
+  page.addEventListener('focusin', e => {
+    const d = e.target.closest?.('[data-calendar-panel] [data-day]');
+    if (!d) return;
+    chosenDay[d.dataset.day.slice(0, 7)] = d.dataset.day;
+    chosenYearDay[d.dataset.day.slice(0, 4)] = d.dataset.day;
+    const grid = d.closest('.cal-grid');
+    if (grid) {
+      lastVisited = d.dataset.day;
+      page.querySelector('[data-calendar-panel] [data-visited]')?.removeAttribute('data-visited');
+      d.setAttribute('data-visited', '');
+    }
+  });
   on(page, 'click', '[data-calendar-date]', async (event, button) => {
     const year = button.dataset.calendarDate, min = year + '-01-01', max = year === ymd().slice(0, 4) ? ymd() : year + '-12-31';
     const owner = account.user?.id || null;
