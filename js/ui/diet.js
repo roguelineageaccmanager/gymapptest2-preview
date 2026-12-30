@@ -94,14 +94,15 @@ function rowAmount(row) {
   return numberText(amount(portions))+(portions===1?tr(' serving',' Portion'):tr(' servings',' Portionen'));
 }
 
-const dateLabel = date => date === ymd() ? tr('Today','Heute') :
+export const dateLabel = date => date === ymd() ? tr('Today','Heute') :
   parseYmd(date).toLocaleDateString(tr('en-GB','de-AT'),{weekday:'short',day:'numeric',month:'short'});
 
-function macroStat({id,label,goal,text,value},past,dayTarget) {
-  const cycle = !past && id==='carbs';
+function macroStat({id,label,goal,text,value,share},readOnly,dayTarget) {
+  const cycle = !readOnly && id==='carbs';
+  const barLabel = goal ? tr('goal','Ziel') : tr('share of calories','Kalorienanteil');
   const content = html`<b>${nutrientIcons[id]}${macroLabel(label)}${cycle ? icons.swap : ''}</b>
-    ${goal ? html`<progress aria-label="${nutrientName(label)} ${tr('goal','Ziel')}" max="${goal}" value="${Math.min(value,goal)}"></progress>` : ''}
-    <span>${text}${goal ? html`<small> / ${numberText(goal)} g</small>` : ''}</span>`;
+    ${goal || share != null ? html`<progress aria-label="${nutrientName(label)} ${barLabel}" max="${goal || 1}" value="${goal ? Math.min(value,goal) : share}"></progress>` : ''}
+    <span>${text}${goal ? html`<small> / ${numberText(goal)} g</small>` : share != null ? html`<small> · ${Math.round(share*100)}%</small>` : ''}</span>`;
   if (!cycle) return html`<div data-macro="${id}">${content}</div>`;
   const name = tr('Carb cycling','Carb Cycling');
   return html`<button type="button" class="diary-cycle" data-macro="${id}" data-carb-cycle aria-haspopup="dialog"
@@ -222,19 +223,23 @@ async function showMealScore(button,meal,date) {
   if (row) return editFood(meal,row,'manual',action.quality);
 }
 
-function overview(entries,goals,past,date,dayTarget) {
+// Profiles pass only the shared entries. No goals or editing controls are shown there.
+export function diarySummary(entries,goals,past,date,dayTarget) {
   const energy = nutrientTotal(entries, 'kcal'), calories = Math.round(energy.value);
-  const goal = goals.kcal, showBalance = goal && !energy.missing;
+  const goal = goals?.kcal, showBalance = goal && !energy.missing;
   const status = showBalance ? calorieStatus(calories,goal,date) : '';
-  const macros = nutrients.slice(1).map(([id,label])=>({id,label,goal:goals[id],...nutrientTotal(entries,id)}));
+  // Only a complete, nonzero macro mix can describe a shared day's calorie split.
+  const shares = goals ? null : mealScore(entries).actual;
+  const macros = nutrients.slice(1).map(([id,label])=>({id,label,goal:goals?.[id],share:shares?.[id],...nutrientTotal(entries,id)}));
   const partial = energy.missing || macros.some(m=>m.missing && m.text!=='–');
-  const edit = goalKeys.some(id=>goals[id]) ? tr('Edit goal','Ziel ändern') : tr('Set goals','Ziele setzen');
+  const readOnly = past || !goals;
+  const edit = goalKeys.some(id=>goals?.[id]) ? tr('Edit goal','Ziel ändern') : tr('Set goals','Ziele setzen');
   return html`<section class="card meals-summary diet-energy" data-calorie-status="${status}">
     <div class="energy-overview">
       ${showBalance ? energyRing(calories/goal*100) : ''}
       <div class="diary-balance" data-key="diary-balance">
         <header><h2>${tr('Daily energy','Tagesenergie')}</h2>
-          ${past ? '' : html`<button type="button" class="link-btn" data-diet-goals>${edit}</button>`}</header>
+          ${readOnly ? '' : html`<button type="button" class="link-btn" data-diet-goals>${edit}</button>`}</header>
         <div class="energy-figure"><strong>${showBalance ? kcalText(Math.abs(goal-calories)) : energy.text}</strong>
           <span>kcal ${showBalance ? (calories>goal ? tr('over','darüber') : tr('left','übrig')) : tr('eaten','gegessen')}</span></div>
         ${showBalance ? html`<small>${energy.text} / ${numberText(goal)} kcal ${tr('eaten','gegessen')}</small>` :
@@ -243,10 +248,15 @@ function overview(entries,goals,past,date,dayTarget) {
         ${status ? html`<small class="calorie-status">${tr(CALORIE_STATUS_TEXT[status],{over:'Über dem Zielbereich',near:'Nahe am Kalorienziel',behind:'Unter dem Tagesverlauf'}[status])}</small>` : ''}
       </div>
     </div>
-    <div class="diary-nutrients">${macros.map(m=>macroStat(m,past,dayTarget))}</div>
+    <div class="diary-nutrients">${macros.map(m=>macroStat(m,readOnly,dayTarget))}</div>
+    ${shares ? html`<small class="diary-target-note">${tr('Bars show the calorie split by macro.','Die Balken zeigen die Kalorienanteile.')}</small>` : ''}
     ${partial ? html`<small class="diary-target-note">${tr('Some values are missing. ≥ shows the known amount.','Einige Werte fehlen. ≥ zeigt die bekannte Menge.')}</small>` : ''}
     ${dayTarget ? html`<small class="diary-target-note">${tr('Carb cycling','Carb Cycling')} · ${dayTarget}</small>` : ''}
-  </section>
+  </section>`;
+}
+
+function overview(entries,goals,past,date,dayTarget) {
+  return html`${diarySummary(entries,goals,past,date,dayTarget)}
   <div class="diary-entry-actions">
     <button class="btn btn-soft" type="button" data-quick-entry aria-haspopup="dialog">${icons.bolt}${tr('Quick log','Schnelleintrag')}</button>
     <button class="btn btn-primary" type="button" data-add-food aria-haspopup="dialog">${icons.plus}${tr('Add food','Essen hinzufügen')}</button>
@@ -258,29 +268,41 @@ export const rowKcal = row => row.kcal == null ? '–' : kcalText(row.kcal * (ro
 const earlierMeal = (meal,date) => diary().some(row=>row.meal===meal && row.date<date);
 const repeatLabel = () => tr('Repeat meal','Mahlzeit wiederholen');
 
+export function diaryHeading(entries, collapsed) {
+  return html`<header class="diary-heading"><h2 class="section-symbol">${icons.book}${tr('Food diary','Tagebuch')}</h2>
+    ${entries.length ? html`<button class="link-btn" type="button" data-show-foods aria-expanded="${String(!collapsed)}">
+      ${collapsed ? tr('Show foods','Einträge zeigen') : tr('Totals only','Nur Summen')}${collapsed ? icons.down : icons.up}
+    </button>` : ''}
+  </header>`;
+}
+
+export function mealCaption(rows, name, collapsed) {
+  const protein = nutrientTotal(rows,'protein').text;
+  return html`<div class="meal-caption"><h3>${name}</h3>
+    ${rows.length ? html`<small>${foodKcalText(rows)} kcal${(collapsed || rows.length>1) && protein!=='–' ? html` · ${protein} ${tr('protein','Eiweiß')}` : ''}</small>` : ''}
+  </div>`;
+}
+
+export function foodPortion(row, serving) {
+  return html`${serving || rowAmount(row)}${row.protein!=null ? html` · ${gramText(row.protein*(row.portions ?? 1))} g ${tr('protein','Eiweiß')}` : ''}`;
+}
+
 function mealDiary(entries,date,goals) {
   return html`<section class="food-diary">
-    <header class="diary-heading"><h2 class="section-symbol">${icons.book}${tr('Food diary','Tagebuch')}</h2>
-      ${entries.length ? html`<button class="link-btn" type="button" data-show-foods aria-expanded="${String(!totalsOnly)}">
-        ${totalsOnly ? tr('Show foods','Einträge zeigen') : tr('Totals only','Nur Summen')}${totalsOnly ? icons.down : icons.up}
-      </button>` : ''}
-    </header>
+    ${diaryHeading(entries,totalsOnly)}
     ${meals.map(meal=>{
       const rows = entries.filter(row=>row.meal===meal);
-      const energy = nutrientTotal(rows,'kcal'), protein = nutrientTotal(rows,'protein');
       const name = mealName(meal);
       return html`<section class="diary-meal${rows.length ? ' card' : ''}" data-key="meal-${meal}" data-meal="${meal}">
         <header>${mealIcons[meal]}
-          <div class="meal-caption"><h3>${name}</h3>
-            ${rows.length ? html`<small>${energy.text} kcal${(totalsOnly || rows.length>1) && protein.text!=='–' ? html` · ${protein.text} ${tr('protein','Eiweiß')}` : ''}</small>` : ''}
-          </div>
+          ${mealCaption(rows,name,totalsOnly)}
           ${rows.length ? scoreButton(rows,goals,name) : ''}
           ${rows.length ? html`<button class="link-btn meal-more" type="button" data-diet-action="options" aria-haspopup="dialog" aria-expanded="false" aria-label="${tr(name+' options',name+' Optionen')}">${icons.more}</button>`
            : earlierMeal(meal,date) ? html`<button class="link-btn meal-more" type="button" data-diet-action="repeat" aria-label="${repeatLabel()} · ${name}">${icons.copy}</button>` : ''}
           <button class="link-btn meal-add" type="button" data-diet-action="add" aria-label="${tr('Add food to '+meal,name+' hinzufügen')}">${icons.plus}</button>
         </header>
         ${totalsOnly ? '' : rows.map(row=>html`<button type="button" class="row row-btn meal-row" data-key="food-${row.id}" data-edit-food="${row.id}">
-          <span class="row-main"><b>${row.name}</b><small>${rowAmount(row)}${row.protein!=null ? html` · ${gramText(row.protein*(row.portions ?? 1))} g ${tr('protein','Eiweiß')}` : ''}${row.source==='AI estimate' ? tr(' · AI estimate',' · KI-Schätzung') : ''}</small></span>
+          <span class="row-main"><b>${row.name}</b><small>${foodPortion(row)}${row.source==='AI estimate' ? tr(' · AI estimate',' · KI-Schätzung') : ''}</small></span>
           ${rows.length>1 ? html`<span class="meal-row-kcal">${rowKcal(row)}<small>kcal</small></span>` : icons.edit}
         </button>`)}
       </section>`;

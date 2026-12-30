@@ -163,6 +163,50 @@ test('Demo profiles show local training and meals and let you copy only a friend
   expectLocal();
 });
 
+test('Profile Meals shows read-only portions and partial totals, with a separate totals toggle', async ({page,baseURL}) => {
+  const expectLocal = await openDemoFriends(page, baseURL, 320);
+  await page.getByRole('button',{name:/View mia profile/}).click();
+  const profile = page.locator('.member-profile-sheet');
+  await profile.getByRole('tab',{name:'Meals'}).click();
+  const meals = profile.locator('.friend-meals');
+  await expect(meals.locator('.diary-meal')).toHaveCount(3);
+  await expect(meals.locator('[data-macro] > b > .icon')).toHaveCount(3);
+  await expect(meals.getByRole('progressbar',{name:/share of calories/})).toHaveCount(3);
+  await expect(meals.locator('.meals-summary button, .energy-ring')).toHaveCount(0);
+  await profile.evaluate(async root => {
+    const {connectFriendMeals} = await import('/js/ui/friend-meals.js');
+    const {ymd, addDays} = await import('/js/core/dates.js');
+    connectFriendMeals(root, date => date === ymd() ? [
+      {meal:'Breakfast',name:'Oats',kcal:100,protein:4.5,portions:2,serving:'100 g',fat:0},
+      {meal:'Breakfast',name:'Long'.repeat(20),kcal:60,protein:null,portions:.5,fat:0},
+      {meal:'After training',name:'Milk',kcal:90,protein:7,serving:'200 ml',fat:0},
+    ] : date === ymd(addDays(new Date(), -1)) ? [
+      {meal:'Lunch',name:'Rice',kcal:90,protein:0,carbs:22.5,fat:0,portions:2},
+      {meal:'Lunch',name:'Olive oil',kcal:45,protein:0,carbs:0,fat:5},
+    ] : []);
+  });
+  await expect(meals.locator('.energy-figure strong')).toHaveText('320');
+  await expect(meals.locator('[data-macro] > span')).toHaveText(['≥ 16 g','–','0 g']);
+  await expect(meals.locator('.meal-caption small')).toHaveText(['230 kcal · ≥ 9 g protein','90 kcal']);
+  await expect(meals.locator('.meal-row .row-main small')).toHaveText(['100 g · 9 g protein','0.5 servings','200 ml · 7 g protein']);
+  await expect(meals.locator('.meal-row-kcal')).toHaveText(['200kcal','30kcal']);
+  await expect(meals.locator('.meals-summary button, .diary-meal button, progress')).toHaveCount(0);
+  expect(await meals.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  await meals.getByRole('button',{name:'Totals only'}).click();
+  await expect(meals.locator('.meal-row')).toHaveCount(0);
+  await expect(meals.locator('.meal-caption small').last()).toHaveText('90 kcal · 7 g protein');
+  await meals.getByRole('button',{name:'Previous day'}).click();
+  await expect(meals.locator('[data-macro] > span')).toHaveText(['0 g · 0%','45 g · 80%','5 g · 20%']);
+  expect(await meals.locator('progress').evaluateAll(bars => bars.map(b => b.position))).toEqual([0,.8,.2]);
+  await meals.getByRole('button',{name:'Previous day'}).click();
+  await expect(meals).toContainText('Nothing logged');
+  await meals.getByRole('button',{name:'Next day'}).click();
+  await meals.getByRole('button',{name:'Next day'}).click();
+  await meals.getByRole('button',{name:'Show foods'}).click();
+  await expect(meals.locator('.meal-row')).toHaveCount(3);
+  expectLocal();
+});
+
 test('a failed or overlapping reply preserves the confirmed answer and invite badge', async ({page,baseURL}) => {
   const expectLocal = await openDemoFriends(page, baseURL, 320);
   await page.locator('#crew-tab-dates').click();
