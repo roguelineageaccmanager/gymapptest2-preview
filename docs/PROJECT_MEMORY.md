@@ -1,8 +1,9 @@
 # Gym app project memory
 
-## Streak icon previews · 5.5.2 build 4d467bb3bac9043d
+## Streak icon previews · 5.5.2 build bebb4e32591e4be4
 
 - The streak sheet shows all nine icons from the selected theme, marks the active icon and shows each upcoming day target and remaining days. Unlocks follow the current run. At 365 days the last icon remains active and the next annual milestone is shown separately. No saved data, credit rules or navigation changed.
+- Locked icons are gray and still. Earned icons retain their theme colors. Subtle movement on the current icon follows the existing visual effects and motion preferences. The animation stays inside the icon so the streak count and tap area remain steady. Verified all 12 themes at phone widths, the locked-to-current transition, Reduce Motion and disabling effects. Lint, worker verification and both streak browser tests passed.
 - Checked the popup at 320, 390 and 430 px across six appearance combinations. Verified the countdown with a higher lifetime best, local midnight rollover, rest days, bypass credit, the last unlock and the annual goal. Lint, the service worker check, six focused unit tests, five Chrome tests and a local offline reload passed.
 
 ## Preview Stats and streaks · 5.5.2 build 5faaa5e5c4232701

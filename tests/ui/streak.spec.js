@@ -14,6 +14,12 @@ test('streak history follows local midnight, rest credit and the current run', a
   const trigger = page.locator('#page-today [data-open-streak]');
   await expect(trigger).toBeVisible();
   await expect(trigger.locator('[data-flame]')).toHaveAttribute('data-flame','14');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const activeCore = trigger.locator('.flame-core');
+  await expect(activeCore).toHaveCSS('animation-name', /^streak-/);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(activeCore).toHaveCSS('animation-name','none');
+  await page.emulateMedia({reducedMotion:'no-preference'});
   await page.evaluate(async () => {
     const {state} = await import('/js/state.js');
     const entry = {day:'Push',exercises:[]};
@@ -50,6 +56,12 @@ test('streak history follows local midnight, rest credit and the current run', a
     .toEqual([1,3,7,14,30,60,90,180,365]);
   await expect(next.locator('b')).toHaveText('3 days');
   await expect(next.locator('small')).toHaveText('1 day left');
+  const thirdDay = preview.locator('[data-flame="3"]');
+  await expect(thirdDay).toHaveCSS('filter', /grayscale/);
+  await expect(thirdDay.locator('.flame-core')).toHaveCSS('animation-name','none');
+  await expect(preview.locator('[aria-current=step] .flame-core')).toHaveCSS('animation-name', /^streak-/);
+  await expect(preview.locator('[data-flame="365"]')).toHaveCSS('filter', /grayscale/);
+  await expect(preview.locator('[data-flame="1"]')).not.toHaveCSS('filter', /grayscale/);
   await expect(preview.locator('li').last().locator('small')).toHaveText('363 days left');
 
   // A missed Monday ends the run. Tuesday is rest, but cannot start another.
@@ -58,6 +70,7 @@ test('streak history follows local midnight, rest credit and the current run', a
   await expect(current).toHaveText('0');
   await expect(flame).toHaveCount(0);
   await expect(preview.locator('[aria-current]')).toHaveCount(0);
+  await expect(preview.locator('[data-flame="1"]')).toHaveCSS('filter', /grayscale/);
   await expect(next.locator('b')).toHaveText('1 day');
   await expect(week.last()).toContainText('Tuesday, 31 Mar 2026, Planned rest');
   await expect(sheet.locator('time.counted,[data-milestone=Reached]')).toHaveCount(0);
@@ -72,6 +85,10 @@ test('streak history follows local midnight, rest credit and the current run', a
   await expect(sheet.locator('[data-milestone=Reached]')).toHaveCount(2);
   await expect(next.locator('small')).toHaveText('3 days left');
   await expect(preview.locator('[aria-current=step] svg')).toHaveAttribute('data-flame','3');
+  await expect(thirdDay).not.toHaveCSS('filter', /grayscale/);
+  await expect(thirdDay.locator('.flame-core')).toHaveCSS('animation-name', /^streak-/);
+  await page.evaluate(async () => (await import('/js/ui/theme.js')).setVisualEffects(false));
+  await expect(thirdDay.locator('.flame-core')).toHaveCSS('animation-name','none');
 
   // The final icon is capped. Further years still have a real duration goal.
   await page.evaluate(async () => {
@@ -84,6 +101,7 @@ test('streak history follows local midnight, rest credit and the current run', a
   await expect(preview.locator('[aria-current=step] svg')).toHaveAttribute('data-flame','365');
   await expect(next).toHaveCount(0);
   await expect(preview.locator('h3 small')).toHaveText('All icons unlocked');
+  expect(await preview.locator('svg').evaluateAll(icons=>icons.every(icon=>!getComputedStyle(icon).filter.includes('grayscale')))).toBe(true);
   await expect(preview.locator('p')).toContainText('730 days');
   await sheet.getByRole('button',{name:'Done'}).click();
   await expect(trigger).toBeFocused();

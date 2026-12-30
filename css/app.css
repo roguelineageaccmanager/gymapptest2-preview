@@ -444,8 +444,32 @@ textarea.input { resize: vertical; min-height: 64px; }
   filter: drop-shadow(0 0 2px color-mix(in srgb, var(--ember) 36%, transparent));
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-full-visual-effects] .streak-sheet :is(.streak-total,[data-milestone=Next]) .flame-spark { animation: streak-spark .55s ease-out; }
-  @keyframes streak-spark { from { opacity: 0; transform: translateY(3px); } }
+  /* Animate the SVG layers, keeping the count and tap target still. */
+  .streak-flame:is([data-streak-art=ultra-white],[data-streak-art=graphite]) { --streak-motion:streak-glint; }
+  .streak-flame:is([data-streak-art=espresso],[data-streak-art=skyline]) { --streak-motion:streak-lift; }
+  .streak-flame:is([data-streak-art=ultra-dark],[data-streak-art=forest]) { --streak-motion:streak-sway; }
+  .streak-flame:is([data-streak-art=crimson],[data-streak-art=volt]) { --streak-motion:streak-charge; }
+  .streak-flame:is([data-streak-art=lagoon],[data-streak-art=midnight]) { --streak-motion:streak-turn; }
+  .streak-flame[data-streak-art=orchid] { --streak-motion:streak-beat; }
+  :root[data-full-visual-effects] :is(.streak,.streak-total,.tile,[aria-current=step]) .streak-flame .flame-core {
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:var(--streak-motion,streak-flicker) 3.2s ease-in-out infinite;
+  }
+  :root[data-full-visual-effects] :is(.streak,.streak-total,.tile,[aria-current=step]) .streak-flame :is(.flame-spark,.flame-star) {
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:streak-spark 3.2s ease-in-out var(--spark-delay,0s) infinite;
+  }
+  .streak-flame .flame-spark + .flame-spark, .streak-flame .flame-star + .flame-star { --spark-delay:-1.6s; }
+  @keyframes streak-spark { 14% { transform:translateY(-1px) scale(1.12); } 36%,55% { opacity:.32; transform:scale(.6); } 72% { opacity:1; transform:none; } }
+  @keyframes streak-glint { 15% { opacity:.65; transform:scale(.88); } 28% { transform:scale(1.1); } 52% { opacity:1; transform:none; } }
+  @keyframes streak-lift { 22% { transform:translateY(-1.6px) scaleX(1.12); } 44% { transform:translateY(.6px) scaleX(.95); } 63% { transform:none; } }
+  @keyframes streak-sway { 25% { transform:rotate(-14deg); } 72% { transform:rotate(12deg) translateY(-.7px); } }
+  @keyframes streak-charge { 10%,27% { transform:scale(1.12); } 19% { opacity:.58; transform:scale(.9); } 43% { opacity:1; transform:none; } }
+  @keyframes streak-turn { 30% { transform:rotate(-22deg) scale(.9); } 70% { transform:rotate(17deg) scale(1.08); } }
+  @keyframes streak-beat { 10% { transform:scale(1.18); } 19% { transform:scale(.97); } 29% { transform:scale(1.12); } 46% { transform:none; } }
+  @keyframes streak-flicker { 23%,73% { transform:translateY(-.8px) scale(.94,1.12) rotate(5deg); } 52% { transform:scale(1.04,.92) rotate(-5deg); } }
 }
 .streak-summary { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; padding: 8px 0 18px; }
 .streak-summary > div { display: flex; flex-direction: column; justify-content: end; gap: 5px; }
@@ -494,6 +518,10 @@ textarea.input { resize: vertical; min-height: 64px; }
   line-height:1.25;
 }
 .streak-sheet .streak-milestones .icon { width:clamp(24px,7.6vw,32px); height:auto; }
+.streak-sheet .streak-milestones [data-milestone]:not([data-milestone=Reached]) .streak-flame {
+  filter:grayscale(1);
+  opacity:.72;
+}
 .streak-sheet .streak-milestones b { display:block; font-weight:700; }
 .streak-sheet .streak-milestones small { color:var(--muted); font-size:12px; }
 .streak-sheet .streak-milestones [aria-current] small { font-weight:700; color:var(--accent-text); }
