@@ -1,5 +1,6 @@
 import { equipmentSettings, bindEquipmentSettings } from './gym-equipment.js';
 import { showExerciseGuide } from './guide-library.js';
+import { recapAlertsOn, setRecapAlerts } from './recap-alerts.js';
 import { formChoice } from './choice.js';
 import { applyLanguage, editPreferences, preferenceCard, tr } from './preferences.js';
 import { dateAlertsOn, setDateAlerts, requestAlertsOn, setRequestAlerts, updateAlertsOn, setUpdateAlerts, updateAlertsSupport, syncPushQuietHours, previewWeb } from '../update-push.js';
@@ -591,6 +592,8 @@ function settingsSectionBody(section) {
       </section>
       <section class="card" aria-labelledby="notifications-title">
         <h2 id="notifications-title">${icons.announcement}${tr('Notifications','Mitteilungen')}</h2>
+        ${toggle('recap-alerts',recapAlertsOn(),tr('Monthly recap','Monatsrückblick'),
+          tr('When you open the app after a month of training.','Beim Öffnen der App nach einem Trainingsmonat.'))}
         ${web ? toggle('request-alerts', requestAlertsOn(), tr('Friend requests','Freundschaftsanfragen'),
           support.supported ? tr('New requests and acceptances, even with the app closed.','Neue Anfragen und Zusagen auch bei geschlossener App.') : support.hint) : ''}
         ${toggle('date-alerts', dateAlertsOn(), tr('Friends’ gym dates','Studiotreffen mit Freunden'),
@@ -951,6 +954,9 @@ export function initSettings() {
   on(page, 'click', '[data-plan-update-tour]', () => launchFromSettings(openWhatsNew));
   on(page, 'click', '[data-guide-library]', (_, button) => void showExerciseGuide(button));
   on(page, 'click', '[data-show-tutorial]', () => launchFromSettings(openTutorial));
+  on(page,'change','[data-recap-alerts]',(_,input)=>{
+    if (!setRecapAlerts(input.checked)) input.checked = recapAlertsOn();
+  });
   const alertSwitches = '[data-update-alerts],[data-date-alerts],[data-request-alerts]';
   on(page, 'change', alertSwitches, async (event, input) => {
     const on = input.checked;

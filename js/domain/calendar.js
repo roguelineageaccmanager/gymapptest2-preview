@@ -1,8 +1,29 @@
 // Compact yearly activity uses real calendar dates, independent of DST.
-import { mondayIndex, ymd, parseYmd } from '../core/dates.js';
+import { mondayIndex, ymd, parseYmd, isYmd } from '../core/dates.js';
 import { workingSetProgress, workoutVolume, streakSummary } from './logs.js';
+import { rankFromScore } from './ranks.js';
+import { rankUps } from './stats-insights.js';
 
-const validDay = date => /^\d{4}-\d{2}-\d{2}$/.test(date) && ymd(parseYmd(date)) === date;
+const validDay = date => isYmd(date) && ymd(parseYmd(date)) === date;
+
+const shortRanks = { platinum: 'Plat', emerald: 'Emrld', diamond: 'Dia', grandmaster: 'GM', challenger: 'Chall' };
+export function calendarRankLabel(rank) {
+  return (shortRanks[rank.id] || rank.tierName) + (rank.division ? ' ' + rank.division : '');
+}
+
+// Include the last score before the month to count a promotion on day one.
+// The first-ever rank is a placement, not a promotion.
+export function periodRanks(history, {start,end,days}) {
+  const prior = history.findLast(point => point.date < start);
+  const trained = new Set(days.map(day => day.date));
+  const points = history.filter(point => point.date >= start && point.date <= end && trained.has(point.date));
+  const last = points.at(-1) || prior;
+  return {
+    ranks:new Map(points.map(point => [point.date,rankFromScore(point.w)])),
+    promotions:rankUps(prior ? [prior,...points] : points).filter(up => !up.first),
+    rank:last ? rankFromScore(last.w) : null,
+  };
+}
 
 export function activityYears(logs, bypass, today = ymd()) {
   const dates = [...Object.keys(logs).filter(date => logs[date]?.length), ...Object.keys(bypass).filter(date => bypass[date])];
@@ -33,11 +54,15 @@ export function yearActivity(year, logs, bypass, today = ymd()) {
 // Use local dates throughout. A month/year in progress compares with the
 // corresponding dates last period, clamping the 29th–31st to a real day.
 export function calendarRecap({logs, bypass = {}, schedule = {}, scheduleHistory = {}}, period, today = ymd()) {
+  const journey = /^\d{4}-journey$/.test(period);
   const annual = period.length === 4;
-  const start = period + (annual ? '-01-01' : '-01');
+  const dates = Object.keys(logs).sort();
+  const start = journey ? dates.find(date=>logs[date]?.length && validDay(date))
+    : period + (annual ? '-01-01' : '-01');
   if (!validDay(start) || start > today) return null;
   const first = parseYmd(start), y = first.getFullYear(), m = first.getMonth();
-  const last = ymd(new Date(y, m + (annual ? 12 : 1), 0));
+  const last = journey ? period.slice(0,4)+'-12-31' : ymd(new Date(y, m + (annual ? 12 : 1), 0));
+  if (journey && (last >= today || start > last)) return null;
   const end = last < today ? last : today;
   const previous = new Date(y, m - (annual ? 12 : 1), 1);
   const previousStart = ymd(previous);
@@ -48,13 +73,17 @@ export function calendarRecap({logs, bypass = {}, schedule = {}, scheduleHistory
   const days = [], lifts = new Map();
   const totals = () => ({workouts:0, sets:0, seconds:0, volume:0});
   const current = totals(), prior = totals();
-  for (const date of Object.keys(logs).sort()) {
+  const timeline = new Map(), milestones = [];
+  for (const date of dates) {
     if (date < previousStart || date > end || !logs[date]?.length || !validDay(date)) continue;
     const active = date >= start;
     if (!active && date > previousEnd) continue;
     const total = active ? current : prior;
     for (const session of logs[date]) {
       total.workouts++;
+      if (journey && active && ([1,10,25,50,100,250,500].includes(total.workouts) || total.workouts % 1000 === 0)) {
+        milestones.push({date,workouts:total.workouts});
+      }
       for (const exercise of session.exercises || []) {
         const sets = workingSetProgress(exercise).done;
         total.sets += sets;
@@ -70,6 +99,10 @@ export function calendarRecap({logs, bypass = {}, schedule = {}, scheduleHistory
     if (active) {
       days.push({date, sets:current.sets});
       weekdays[mondayIndex(parseYmd(date).getDay())]++;
+      if (journey) {
+        const key = date.slice(0,start.slice(0,4) === last.slice(0,4) ? 7 : 4);
+        timeline.set(key,(timeline.get(key) || 0) + logs[date].length);
+      }
     }
   }
   if (!days.length) return null;
@@ -78,6 +111,7 @@ export function calendarRecap({logs, bypass = {}, schedule = {}, scheduleHistory
   // end of a past period has already broken its streak.
   const closingStreak = end < today && streak.pendingToday ? 0 : streak.current;
   return {period, annual, start, end, last, previousStart, previousEnd, days, weekdays, current, prior,
+    ...(journey ? {journey:true,milestones,timeline:[...timeline].map(([key,workouts])=>({key,workouts}))} : {}),
     topLifts:[...lifts.values()].sort((a,b)=>b.sets-a.sets).slice(0,3),
-    streak:closingStreak, ongoing:end === today};
+    streak:journey ? streak.best : closingStreak, ongoing:end === today};
 }

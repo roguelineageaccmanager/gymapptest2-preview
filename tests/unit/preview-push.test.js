@@ -132,17 +132,24 @@ describe('Preview service worker tap routing', () => {
     expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/preview-push\?friend-photo=1$/),
       expect.objectContaining({method:'POST', cache:'no-store', redirect:'error'}));
   });
-  const click = async (windows, target = {target:'requests', requestId:id}) => {
+  const click = async (windows, target = {target:'requests', requestId:id}, tag = 'gym-preview-requests-' + id) => {
     const clients = { matchAll: async () => windows, openWindow: vi.fn() };
     const events = {};
     const self = { registration: { scope: scope + 'phone' }, clients, addEventListener(type, cb) { events[type] = cb; } };
     runInNewContext(readFileSync('firebase-messaging-sw.js', 'utf8'), { self, URL });
     const data = { ...target, recipientId: owner, url: 'https://example.net' };
     let work;
-    events.notificationclick({ notification: { tag: 'gym-preview-requests-' + id, data, close() {} }, waitUntil(p) { work = p; } });
+    events.notificationclick({ notification: { tag, data, close() {} }, waitUntil(p) { work = p; } });
     await work;
     return clients.openWindow;
   };
+  it('routes a local recap to the intended account and rejects mismatched or invalid months',async()=>{
+    const target={target:'recap',period:'2026-12'};
+    const open=await click([],target,'gym-preview-recap-2026-12');
+    expect(open).toHaveBeenCalledWith(scope+'phone.html?open=recap&recipientId='+owner+'&period=2026-12');
+    expect(await click([],target,'gym-preview-recap-2026-11')).not.toHaveBeenCalled();
+    expect(await click([],{...target,period:'2026-13'},'gym-preview-recap-2026-13')).not.toHaveBeenCalled();
+  });
   it('opens the new friend rather than the pending requests after an acceptance', async () => {
     const open = await click([], {target:'friends', friendId:id});
     expect(open).toHaveBeenCalledWith(scope+'phone.html?open=friends&recipientId='+owner+'&friendId='+id);

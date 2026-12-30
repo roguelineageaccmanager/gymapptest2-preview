@@ -1,5 +1,7 @@
 import {describe,expect,it} from 'vitest';
-import {calendarRecap} from '../../js/domain/calendar.js';
+import {calendarRecap,periodRanks} from '../../js/domain/calendar.js';
+import {recapDue} from '../../js/domain/reminders.js';
+import {notificationTarget} from '../../js/notification-target.js';
 
 const row = {done:true, w:'20', r:'8'};
 const session = {duration:60,day:'Private name',exercises:[
@@ -8,6 +10,49 @@ const session = {duration:60,day:'Private name',exercises:[
 ]};
 
 describe('calendar training recap',()=>{
+  it('only counts upward steps from an established rank, including day one across gaps',()=>{
+    const history=['2024-01-02','2026-02-01','2026-02-02','2026-02-04','2026-02-09','2026-02-10','2026-03-01']
+      .map((date,i)=>({date,w:[699,700,780,780,650,675,900][i]}));
+    const report={start:'2026-02-01',end:'2026-02-28',days:history};
+    const {rank,ranks,promotions}=periodRanks(history,report);
+    expect(ranks.size).toBe(5);
+    expect(rank.name).toBe('Diamond 1');
+    expect(promotions.map(up=>up.rank.name)).toEqual(['Diamond 1','Master']);
+    expect(periodRanks(history.slice(1),report).promotions).toHaveLength(1);
+    expect(periodRanks([],report).rank).toBeNull();
+  });
+
+  it('wraps all logged years through December 31 and keeps the best streak',()=>{
+    const logs={'2024-02-29':[session],'2024-03-01':[session],'2026-12-29':Array(9).fill(session),'2027-01-01':[session]};
+    expect(calendarRecap({logs},'2026-journey','2026-12-31')).toBeNull();
+    const report=calendarRecap({logs},'2026-journey','2027-01-01');
+    expect(report).toMatchObject({start:'2024-02-29',end:'2026-12-31',streak:2,current:{workouts:11,sets:22},
+      timeline:[{key:'2024',workouts:2},{key:'2026',workouts:9}],
+      milestones:[{date:'2024-02-29',workouts:1},{date:'2026-12-29',workouts:10}]});
+    expect(calendarRecap({logs:{}},'2026-journey','2027-01-01')).toBeNull();
+    expect(calendarRecap({logs},'2024-journey','2027-01-01').timeline.map(row=>row.key)).toEqual(['2024-02','2024-03']);
+  });
+
+  it('alerts only for a completed local month with activity, respecting quiet hours and prior delivery',()=>{
+    const state={logs:{'2026-02-28':[session],'2026-02-30':[session]},settings:{quietStart:'22:00',quietEnd:'07:00'}};
+    expect(recapDue(state,'',new Date(2026,1,28,12))).toBeNull();
+    expect(recapDue(state,'',new Date(2026,2,1,0))).toBeNull();
+    expect(recapDue(state,'',new Date(2026,2,1,7))).toBe('2026-02');
+    expect(recapDue(state,'2026-02',new Date(2026,2,1,8))).toBeNull();
+    expect(recapDue(state,'',new Date(2026,3,1,9))).toBeNull();
+    expect(recapDue(state,'2026-02',new Date(2027,0,1,9))).toBe('2026-12');
+    expect(recapDue({...state,logs:{}},'',new Date(2027,0,1,9))).toBeNull();
+  });
+
+  it('limits recap notification routes to a month and an account',()=>{
+    const recipientId='ae61c1ce-33aa-4ca7-adab-fefa85c0f66c';
+    const route={type:'gym:open-recap',recipientId,period:'2026-12'};
+    expect(notificationTarget(route)).toEqual({open:'recap',recipientId,period:route.period});
+    expect(notificationTarget({...route,recipientId:null})).toBeNull();
+    expect(notificationTarget({...route,period:'2026-13'})).toBeNull();
+    expect(notificationTarget({...route,period:'2026-12?open=dates'})).toBeNull();
+  });
+
   it('counts all sessions, distinct days and paired working sets, excluding warm-ups and future logs',()=>{
     const logs = {'2026-03-01':[session,session],'2026-03-02':[session],'2026-03-03':[session],'2026-02-01':[session],'2026-02-03':[session]};
     const before = JSON.stringify(logs);

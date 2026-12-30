@@ -200,8 +200,9 @@ export function openRecapImages({title, initial, styles, paint, headerAction, cl
       const preview = sheet.querySelector('.recap-preview');
       const status = sheet.querySelector('.form-status');
       const choices = sheet.querySelectorAll('[data-card-style]');
+      let action;
       if (headerAction) {
-        const action = fragment(html`<button type="button" class="link-btn" aria-haspopup="dialog">${headerAction.label}</button>`).firstElementChild;
+        action = fragment(html`<button type="button" class="link-btn" aria-haspopup="dialog"></button>`).firstElementChild;
         sheet.querySelector('.sheet-head').append(action);
         action.onclick = () => {
           if (account.user?.id === owner) headerAction.open(sheet.querySelector('[data-card-style][aria-pressed=true]')?.dataset.cardStyle || initial);
@@ -212,6 +213,7 @@ export function openRecapImages({title, initial, styles, paint, headerAction, cl
       // Prepare the file ahead of the tap so native Share keeps user activation.
       async function select(style) {
         const request = ++version;
+        if (action) action.textContent = headerAction.label(style);
         download.disabled = share.disabled = true;
         share.hidden = !navigator.canShare || !navigator.share;
         file = null;

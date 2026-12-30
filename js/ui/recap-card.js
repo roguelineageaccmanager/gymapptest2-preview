@@ -1,8 +1,9 @@
 // A self-contained, portrait export. Only workout data and local artwork go
 // into the pixels, never a screenshot of the account or the surrounding UI.
-import { fmtClock, fmtShort, DOW_LETTER } from '../core/dates.js';
+import { fmtClock, fmtShort, DOW_LETTER, MONTHS } from '../core/dates.js';
 import { fragment } from '../core/dom.js';
 import { recordLoadLabel } from '../domain/workout-recap.js';
+import { calendarRankLabel } from '../domain/calendar.js';
 import { RANKS } from '../domain/ranks.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import { fromKg } from '../domain/load-values.js';
@@ -335,11 +336,31 @@ export async function renderStatsCard(canvas, report, {label:period,change,time,
   label(period,right,92,438,muted,'right');
   orbit(838,282,119);
   text(number(report.streak),838,254,96,197,accent,800,'center');
-  label(report.ongoing ? 'day streak' : 'closing streak',838,336,198,ink,'center');
+  label(report.journey ? 'best streak' : report.ongoing ? 'day streak' : 'closing streak',838,336,198,ink,'center');
   text(number(report.current.workouts),left-6,240,182,535,ink,800,'left',-.055);
   text(report.current.workouts === 1 ? 'workout' : 'workouts',left,371,68,538,accent,800);
 
-  if (report.annual) {
+  if (report.journey) {
+    text('Your journey',left,480,60,span,ink,800);
+    // Fit long histories by grouping adjacent years, retaining every workout.
+    const rows = [], size = Math.ceil(report.timeline.length/8);
+    for (let i=0;i<report.timeline.length;i+=size) {
+      const group = report.timeline.slice(i,i+size);
+      const key = item => item.key.length === 4 ? item.key : MONTHS[Number(item.key.slice(5))-1].slice(0,3);
+      rows.push({label:key(group[0]) + (group.length > 1 ? ' – ' + key(group.at(-1)) : ''),
+        total:group.reduce((sum,item)=>sum+item.workouts,0)});
+    }
+    const max = Math.max(...rows.map(row=>row.total));
+    rows.forEach((row,i)=>{
+      const y = 530 + (i+.5)*610/rows.length;
+      text(row.label,left,y,42,215,ink,700);
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.roundRect(left+240,y-15,Math.max(6,560*row.total/max),30,15);
+      ctx.fill();
+      text(number(row.total),right,y,46,124,ink,800,'right');
+    });
+  } else if (report.annual) {
     report.months.forEach((month,i) => {
       const x = left + i%4*240, y = 474+Math.floor(i/4)*234;
       text(month.name,x,y,40,208,muted);
@@ -356,22 +377,49 @@ export async function renderStatsCard(canvas, report, {label:period,change,time,
     DOW_LETTER.forEach((day,i) => label(day,left+cell*(i+.5),475,cell,muted,'center'));
     for (const d of days) {
       const x = left+cell*(d.pos%7+.5), y = 509+(Math.floor(d.pos/7)+.5)*609/rows;
-      if (d.trained) dot(x,y,45,accent);
-      text(d.day,x,y+1,47,82,d.trained ? inkFor(accent) : d.future ? ink+'55' : muted,d.trained ? 800 : 400,'center');
+      if (d.rank) {
+        ctx.fillStyle = d.rank.color + '25';
+        ctx.beginPath();
+        ctx.roundRect(x-61,y-39,122,91,16);
+        ctx.fill();
+        emblem(ctx,d.rank,x,y-37,43);
+        text(calendarRankLabel(d.rank),x,y,25,114,ink,700,'center');
+        text(d.day,x,y+32,36,82,ink,800,'center');
+      } else {
+        if (d.trained) dot(x,y,42,accent);
+        text(d.day,x,y+1,42,82,d.trained ? inkFor(accent) : d.future ? ink+'55' : muted,d.trained ? 800 : 400,'center');
+      }
     }
   }
   const rank = report.rank;
   const standing = rank ? rank.name + ' · ' + rank.lp + ' LP' : 'Unranked';
-  const target = rank?.next ? rank.lpToNext + ' LP to ' + rank.next.name : rank ? 'Top tier' : 'Rank ladder';
-  text(standing,left,1194,54,528,ink,800);
-  label(target,right,1194,391,muted,'right');
-  for (const tier of RANKS) {
-    const active = rank?.id === tier.id;
-    const x = left + (tier.index+.5)*span/RANKS.length;
-    if (active) dot(x,1290,48,accent+'32');
-    emblem(ctx,active ? rank : tier,x,1290,active ? 84 : 63,
-      !rank || tier.index > rank.index ? .43 : 1);
-    if (active) dot(x,1345,6,accent);
+  if (report.annual) {
+    const target = rank?.next ? rank.lpToNext + ' LP to ' + rank.next.name : rank ? 'Top tier' : 'Rank ladder';
+    text(standing,left,1194,54,528,ink,800);
+    label(target,right,1194,391,muted,'right');
+    for (const tier of RANKS) {
+      const active = rank?.id === tier.id;
+      const x = left + (tier.index+.5)*span/RANKS.length;
+      if (active) dot(x,1290,48,accent+'32');
+      emblem(ctx,active ? rank : tier,x,1290,active ? 84 : 63,
+        !rank || tier.index > rank.index ? .43 : 1);
+      if (active) dot(x,1345,6,accent);
+    }
+  } else {
+    const {promotions} = report.progress;
+    if (promotions.length) {
+      text(promotions.length + (promotions.length === 1 ? ' rank-up' : ' rank-ups'),left,1185,46,span,ink,800);
+      const recent = promotions.slice(0,3).reverse();
+      recent.forEach(({date,rank},i)=>{
+        const x = left + i*span/recent.length;
+        emblem(ctx,rank,x+43,1280,84);
+        text(rank.name,x+100,1258,39,span/recent.length-112,ink,800);
+        text(fmtShort(date)+(report.journey ? ' '+date.slice(0,4) : ''),x+100,1307,33,span/recent.length-112,muted,500);
+      });
+    } else {
+      if (rank) emblem(ctx,rank,left+60,1248,114);
+      text(standing,rank ? left+140 : left,1248,56,span-140,ink,800);
+    }
   }
   const metrics = [['Gym days',report.days.length],['Time',time],['Working sets',number(report.current.sets)]];
   metrics.forEach(([key,value],i) => {
@@ -381,7 +429,7 @@ export async function renderStatsCard(canvas, report, {label:period,change,time,
   });
   // The graph uses the same cumulative series as the final slide.
   text('Cumulative sets',left,1584,32,450,muted,600);
-  text(fmtShort(report.start)+' – '+fmtShort(report.end),right,1584,32,450,muted,600,'right');
+  text(report.journey ? period : fmtShort(report.start)+' – '+fmtShort(report.end),right,1584,32,450,muted,600,'right');
   ctx.save();
   ctx.translate(left,1620);
   ctx.beginPath();

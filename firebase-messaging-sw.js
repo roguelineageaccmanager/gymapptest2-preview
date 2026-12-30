@@ -51,7 +51,7 @@
   async function openTarget(data) {
     const { target, recipientId } = data;
     const message = { type: 'gym:open-' + target, recipientId };
-    const field = fields.get(target);
+    const field = target === 'recap' ? 'period' : fields.get(target);
     if (target !== 'updates') message[field] = data[field];
     const windows = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).filter(primary);
     const client = windows.find(c => new URL(c.url).pathname !== base.pathname + 'phone.html') || windows[0];
@@ -72,7 +72,10 @@
   self.addEventListener('notificationclick', event => {
     const { tag, data } = event.notification;
     const field = fields.get(data?.target);
-    if (!tag?.startsWith(prefix) || !field || !uuid.test(data[field]) || !uuid.test(data.recipientId)) return;
+    // Local reminders only. Remote pushes still use the UUID allowlist above.
+    const recap = data?.target === 'recap' && typeof data.period === 'string' &&
+      /^\d{4}-(0[1-9]|1[0-2])$/.test(data.period) && tag === prefix + 'recap-' + data.period;
+    if (!tag?.startsWith(prefix) || (!recap && (!field || !uuid.test(data[field]))) || !uuid.test(data.recipientId)) return;
     event.notification.close();
     event.waitUntil(openTarget(data));
   });

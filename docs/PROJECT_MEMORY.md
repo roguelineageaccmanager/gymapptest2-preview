@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Calendar recaps and New Year · local Preview build 7b30ad3d01c721eb
+
+- Branch `codex/monthly-recap` starts at `9d79d4e8`. Recap and Share stats open on the selected month. The monthly grid uses Calendar’s rank emblems, labels and end-of-day scores. Rank-ups lists only real promotions by date, including divisions crossed on the first day of a month. The first placement, drops and LP-only changes are excluded. Year view retains its 12 calendars and full rank ladder.
+- In January, Calendar offers Your New Year recap. Journey is also available on completed December and year recaps. It covers the first logged workout through the selected December 31 using local dates. It shows workout totals by active year (by month for one year), achieved milestones, best streak, rank-ups, most trained exercises and cumulative working sets. The 1080 × 1920 image is generated locally.
+- Privacy & notifications has a per-account, per-device Monthly recap switch. An active primary signed-in app checks the previous month, defers during quiet hours and shows one local reminder with a direct link. In January it opens Journey. Existing notification permission enables the system notification, otherwise an in-app message appears. Closed apps catch up on opening. No new server jobs, push payloads, database changes or demo alerts.
+- Verified with synthetic histories at 320, 390 and 430 px, including Glass, Clear with and without outlines and reduced motion. Lint, cache verification, 31 focused unit tests, six Chrome UI checks including a simulated signed-in reminder and one offline Calendar export check passed. Physical device delivery was not tested. Retain the new `js/ui/recap-alerts.js` shell entry and regenerate `Version` and `sw.js` after integrating other agents’ changes.
+
 ## Preview sync recovery · 5.5.2 build da48fe89615efd00
 
 - Started from `d827680b` and preserved the training, Calendar, sharing, Meals and chart updates. This release changes client code only. Hosted functions, tables, permissions and notification settings are unchanged.
