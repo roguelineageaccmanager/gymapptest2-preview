@@ -405,7 +405,14 @@ test('adding lb to a pull-up keeps old kg intact and distinguishes assistance, b
   await pull.locator('[data-pick-reps]').click();
   await page.getByRole('option',{name:'8',exact:true}).click();
   await page.getByRole('button',{name:'Apply',exact:true}).click();
-  await pull.locator('.d').check();
+  await pull.locator('.d').click();
+  const weigh = page.locator('.session-weight-sheet');
+  await expect(weigh).toBeVisible();
+  await expect(weigh.locator('[name=weighIn]')).toHaveAttribute('data-unit','lb');
+  await weigh.locator('[name=weighIn]').fill('176.4');
+  await weigh.locator('[type=submit]').click();
+  await expect(pull.locator('.d')).toBeChecked();
+  expect(await page.evaluate(async ()=>(await import('/js/state.js')).state.weights.at(-1)?.weight)).toBe(80);
   await page.locator('#sessionMain').click();
   await page.getByRole('button',{name:'Save workout',exact:true}).click();
   await expect(page.locator('#session')).toBeHidden();

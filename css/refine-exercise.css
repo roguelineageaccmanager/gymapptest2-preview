@@ -357,3 +357,81 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
   box-shadow: none;
   backdrop-filter: none;
 }
+
+/* The number belongs to both sides, even when only one side is checked. */
+#session .sets .set-row:is(.first-side,.second-side) > td:first-child {
+  padding-inline: 0;
+  border-inline-start: 20px solid transparent;
+  border-start-start-radius: 30px 10px;
+  border-end-start-radius: 30px 10px;
+  background-clip: padding-box;
+}
+#session .sets .set-row:is(.first-side,.second-side) .set-label { margin-inline-start: 0; }
+#session .sets .set-row.first-side .set-round-number {
+  inset-inline-start: -20px;
+  width: 20px;
+  text-align: center;
+  top: calc(100% + var(--set-row-gap) / 2);
+  z-index: 1;
+}
+#session .sets .set-row.first-side:has(.weight-offer) .set-round-number {
+  top: calc(100% + var(--set-row-gap) / 2 - 23px);
+}
+#session .sets .first-side .weight-offer { inset-inline-start: 30px; }
+#session:has(.set-row[aria-current="step"]) .sets .set-row:not(.done,[aria-current="step"],.first-side:has(+ .second-side[aria-current="step"]),[aria-current="step"] + .second-side,:focus-within)
+  :is(.weight-pick,input[type=number],.set-label,.set-round-number) {
+  color: color-mix(in srgb,var(--text) 62%,transparent);
+}
+#session .session-body-load {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 6px;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 10px;
+  font-size: .86rem;
+  font-weight: 650;
+}
+#session .session-body-load strong { margin-inline-start: auto; color: var(--accent-text,var(--text)); }
+#session .session-body-load .icon { width: 17px; height: 17px; }
+
+.workout-finish-totals { display: flex; justify-content: space-between; gap: 8px; padding-block: 4px; }
+.workout-finish-totals > div { display: grid; gap: 5px; }
+.workout-finish-totals span, .finish-weigh summary,.session-weight-sheet h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.workout-finish-totals span, .workout-finish-totals small, .finish-weigh summary small {
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 650;
+}
+.workout-finish-totals span .icon { width: 16px; height: 16px; }
+.workout-finish-totals strong { font: 800 1.3rem var(--display); font-variant-numeric: tabular-nums; }
+.workout-finish-totals strong small { font-size: 1rem; }
+.workout-save-sheet [data-show-gap] { padding-inline: 0; width: 100%; text-align: start; }
+.finish-weigh summary { min-height: 44px; cursor: pointer; font-weight: 750; }
+.finish-weigh summary::-webkit-details-marker { display:none; }
+.finish-weigh summary small { margin-inline-start:auto; }
+.finish-weigh summary .icon:last-child { width: 16px; }
+.finish-weigh[open] summary .icon:last-child { transform: rotate(180deg); }
+.workout-weigh-field { position: relative; display: flex; align-items: center; }
+.session-weight-sheet .workout-weigh-field { margin: 4px 0 12px; }
+.session-weight-sheet .workout-weigh-field .input:focus-visible { outline-offset: -3px; }
+.session-weight-sheet .sheet-body { padding-top: 4px; }
+.workout-weigh-field .input { padding-inline-end: 46px; width: 100%; min-height: 46px; font-size: 1rem; }
+.workout-weigh-field b { position: absolute; inset-inline-end: 14px; color: var(--muted); pointer-events: none; }
+html:root body :is(.workout-save-sheet,.session-weight-sheet) .sheet-actions {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  gap: 8px;
+}
+@media (max-width: 350px) {
+  .workout-finish-totals span { font-size: .78rem; gap: 4px; }
+  .workout-finish-totals strong { font-size: 1.15rem; }
+}

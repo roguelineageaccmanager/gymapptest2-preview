@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Local Preview · Workout weigh-ins, setup and shared Meals
+
+- Based on Preview main `fcda9ead`. Pull-ups, dips and bodyweight rep exercises use the latest Stats weigh-in on or before the workout date. If missing, the first checkoff asks for a weigh-in. Logging it writes to Stats through `setWeight` and completes the requested set. Added weight and machine assistance stay separate. Historical workout edits keep their saved snapshot. Timed holds still work without a weigh-in.
+- Finish shows checked working sets, exercises, duration and a link to unfinished work. The weigh-in field uses the Stats units and range. It opens automatically when the reminder is enabled and no entry exists today. Editing an existing weigh-in here only writes after saving the workout.
+- A paired set has one centered number. Upcoming rounds stay editable and use muted ink. Bodyweight grips are in Change setup. Version choices expand on demand and eligible routine edits default to saving to the plan. Uncheck Save as routine default for a workout-only change. The two Assisted Pull-Up spellings keep their original history IDs.
+- Shared Meals uses the diary's icons, bars, meal cards and Totals only switch. The bars reflect the calorie split across shared macros. Missing or zero macro data hides the split. No personal targets are copied to the friend view.
+- Lint, worker hash verification, 317 unit tests, targeted Chrome workout and Meals checks and two installed offline scenarios passed. The weigh-in tests passed twice after correcting animation-sensitive selectors and measurements. Verified screenshots at 320, 390 and 430 CSS pixels with demo data. Physical phones and live account sync were not exercised.
+
 ## Preview sync recovery · 5.5.2 build da48fe89615efd00
 
 - Started from `d827680b` and preserved the training, Calendar, sharing, Meals and chart updates. This release changes client code only. Hosted functions, tables, permissions and notification settings are unchanged.

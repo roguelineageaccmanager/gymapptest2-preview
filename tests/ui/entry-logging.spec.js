@@ -1232,6 +1232,8 @@ test('shoulder press preselects grip in quick add and after a machine swap',asyn
   await page.locator('[data-exercise-options]').first().click();
   await page.getByRole('button',{name:'Change setup',exact:true}).click();
   const change = page.locator('.setup-sheet');
+  await expect(change.getByRole('checkbox',{name:'Save as routine default'})).toHaveCount(0);
+  await change.locator('summary').filter({hasText:'Change version'}).click();
   await change.locator('[name=version][value="Plate-Loaded Shoulder Press"]').check();
   const apply = change.getByRole('button',{name:'Apply'});
   await expect(apply).toBeEnabled();
