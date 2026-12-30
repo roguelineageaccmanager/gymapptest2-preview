@@ -1,9 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { goalPeriod, goalStart, goalStats, waterHabit } from '../../js/domain/daily-goals.js';
+import { goalPeriod, goalStart, goalStats, goalStreak, waterHabit } from '../../js/domain/daily-goals.js';
 
 describe('daily goals', () => {
   const today = '2024-03-08';
   const week = goalPeriod(today, 'week');
+
+  it('counts consecutive local days through the selection, leaving only today open',()=>{
+    const goal={days:['2024-02-28','2024-02-29','2024-03-01','2024-03-01','2024-03-03']};
+    expect(goalStreak(goal,'2024-03-02','2024-03-02')).toBe(3);
+    expect(goalStreak(goal,'2024-03-02',today)).toBe(0);
+    expect(goalStreak(goal,'2024-03-03',today)).toBe(1);
+    expect(goalStreak(goal,'2024-03-01',today)).toBe(3);
+    expect(goalStreak(goal,'2024-03-03','2024-03-02')).toBe(0);
+  });
 
   it('uses Monday through Sunday across years, and calendar months and years', () => {
     expect(goalPeriod('2023-01-01', 'week')).toEqual({ start: '2022-12-26', end: '2023-01-01' });

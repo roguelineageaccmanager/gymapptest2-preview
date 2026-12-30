@@ -54,6 +54,7 @@ test('Daily Goals saves a long goal, keeps its history after editing and support
   await expect(box).toHaveAccessibleName(label);
   await expect(box).not.toBeChecked();
   const stat=page.locator('.goal-stat').filter({hasText:'Walk'});
+  await expect(stat.locator('.goal-stat-head .icon')).toBeVisible();
   await totals(stat,0,0);
   await fits(page);
   await box.check();
@@ -140,6 +141,78 @@ test('Daily Goals uses existing checklist history for calendar weeks, months and
   await totals(stat,1,3);
   await page.locator('[data-diet-action=prev]').click();
   await expect(box).not.toBeChecked();
+});
+
+test('Drink corrections keep the selected day, goal and IDs, with a discardable draft',async({page,baseURL})=>{
+  await page.clock.setFixedTime(new Date('2026-03-19T12:00:00'));
+  await demo({page,baseURL},320);
+  const load=()=>page.evaluate(async()=>(await import('/js/core/store.js')).read('dietDiary:guest:water',[]));
+  const today={id:'today',date:'2026-03-19',ml:500,target:2000};
+  const yesterday={id:'old',date:'2026-03-18',ml:1000,target:2000};
+  const initial=[yesterday,today,{id:'last',date:'2026-03-18',ml:100,target:1500}];
+  await page.evaluate(async rows=>(await import('/js/core/store.js')).write('dietDiary:guest:water',rows),initial);
+  await page.locator('[data-diet-action=prev]').click();
+  await expect(page.locator('.goal-water-name')).toContainText('400 ml short');
+  await page.locator('[data-drink-log]').click();
+  const amount=page.locator('[data-drink-ml]').first(), remove=page.locator('[data-remove-drink]').last();
+  await expect(page.locator('.drink-log-sheet .goal-title .icon')).toBeVisible();
+  await fits(page);
+  await amount.fill('1500');
+  await remove.click();
+  await expect(page.locator('[data-drink-total]')).toHaveText('1,500 ml');
+  await remove.click();
+  await expect(page.locator('[data-drink-total]')).toHaveText('1,600 ml');
+  await page.locator('.drink-log-sheet [data-sheet-close]').click();
+  expect(await load()).toEqual(initial);
+  await page.locator('[data-drink-log]').click();
+  await amount.fill('0');
+  await page.locator('.drink-log-sheet [type=submit]').click();
+  await expect(page.locator('.drink-log-sheet .form-error')).toContainText('10000');
+  await amount.fill('1500');
+  await remove.click();
+  await page.locator('.drink-log-sheet [type=submit]').click();
+  await expect(page.locator('.goal-water-name')).toContainText('Goal reached');
+  expect(await load()).toEqual([{...yesterday,ml:1500,target:1500},today]);
+  await page.locator('[data-diet-action=next]').click();
+  await expect(page.locator('.goal-water-name')).toContainText('1,500 ml left');
+});
+
+test('A concurrent drink correction cannot be replaced by an older draft or Undo',async({page,baseURL})=>{
+  await demo({page,baseURL},390);
+  await page.locator('[data-water-add="250"]').click();
+  await page.locator('[data-drink-log]').click();
+  await page.locator('[data-drink-ml]').fill('750');
+  await page.evaluate(async()=>{
+    const {read,write}=await import('/js/core/store.js');
+    const key='dietDiary:guest:water', rows=read(key,[]);
+    rows[0].ml=500;
+    write(key,rows);
+  });
+  await page.locator('.drink-log-sheet [type=submit]').click();
+  await expect(page.locator('.drink-log-sheet .form-error')).toContainText('Drinks changed');
+  await page.locator('.drink-log-sheet [data-sheet-close]').click();
+  await page.locator('[data-remove-water]').click();
+  await expect(page.locator('.water-total')).toContainText('500 /');
+});
+
+test('Goal streaks include yesterday while today is open and suggestions only fill a draft',async({page,baseURL})=>{
+  await page.clock.setFixedTime(new Date('2026-03-19T12:00:00'));
+  await demo({page,baseURL},430,[{id:'walk',label:'Walk outside',startedOn:'2026-03-01',days:['2026-03-17','2026-03-18']}]);
+  await expect(page.locator('.goal-streak')).toContainText('2 consecutive days');
+  await page.locator('[data-meal-check]').check();
+  await expect(page.locator('.goal-streak')).toContainText('3 consecutive days');
+  await page.locator('[data-new-goal]').click();
+  await expect(page.locator('.goal-suggestions')).not.toContainText('Walk outside');
+  await expect(page.locator('.goal-suggestions .icon')).toHaveCount(3);
+  await fits(page);
+  await page.locator('[data-goal-suggestion]').first().click();
+  await expect(page.locator('.personal-goal-sheet [name=label]')).toHaveValue('Stretch');
+  await page.locator('.personal-goal-sheet [data-sheet-close]').click();
+  await expect(page.locator('[data-meal-check]')).toHaveCount(1);
+  await page.locator('[data-goal-move="-1"]').click();
+  await page.locator('[data-goal-reset]').click();
+  await expect(page.locator('.goal-days [data-current=true] b')).toHaveText('19');
+  await expect(page.locator('[data-goal-reset]')).toHaveCount(0);
 });
 
 test('Daily Goals follows midnight and keeps previous drink targets when today changes',async({page,baseURL})=>{
