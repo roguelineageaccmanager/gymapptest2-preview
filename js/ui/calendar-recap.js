@@ -4,7 +4,6 @@ import { listen } from '../core/store.js';
 import { playMotion } from '../core/router.js';
 import { DOW_LETTER, MONTHS, fmtShort, mondayIndex, parseYmd, ymd } from '../core/dates.js';
 import { calendarRecap, calendarRankLabel, periodRanks } from '../domain/calendar.js';
-import { rankFromScore } from '../domain/ranks.js';
 import { fromKg } from '../domain/load-values.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import { account } from '../cloud/sync.js';
@@ -31,7 +30,7 @@ function duration(seconds) {
 
 function comparison(report) {
   const {current,prior,previousStart,previousEnd,annual} = report;
-  if (!prior.workouts) {
+  if (!prior.workouts || report.yearReview) {
     const average = (current.sets/current.workouts).toLocaleString('en-US',{maximumFractionDigits:1});
     return average + (average === '1' ? ' set' : ' sets') + ' per workout';
   }
@@ -81,7 +80,7 @@ function rankSummary({progress:{promotions}}) {
 }
 
 function showProgress(report) {
-  if (report.annual) return showRankInfo(report.rank);
+  if (report.annual && !report.yearReview) return showRankInfo(report.rank);
   const {promotions} = report.progress;
   const owner = account.user?.id;
   let stop;
@@ -125,7 +124,7 @@ function activity(report) {
           ${month.days.map(day => annual ? html`<span class="${day.trained ? 'trained' : day.future ? 'future' : ''}"></span>` : monthDay(day))}
         </div></div>`)}</div>
     <span class="sr-only">${report.days.map(d=>[fmtShort(d.date),report.progress?.ranks.get(d.date)?.name].filter(Boolean).join(' ')).join(', ')}</span>
-    ${annual ? html`<button class="story-rank" type="button" data-story-ladder aria-haspopup="dialog">
+    ${annual && !report.yearReview ? html`<button class="story-rank" type="button" data-story-ladder aria-haspopup="dialog">
       ${rankBadge(rank,'mini')}
       <b>${rank?.name || 'Unranked'}${rank ? html` <small>${rank.lp} LP</small>` : ''}</b>
       <span>${tr('Rank ladder','Rangliste')} ${icons.chevron}</span>
@@ -142,8 +141,9 @@ function milestones({milestones}) {
 
 function rhythm(report) {
   const highest = Math.max(...report.weekdays);
-  return html`<div class="story-hero"><strong>${format(report.streak)}</strong><div><h3>${streakFlame(report.streak)}${report.journey ? tr('Best streak','Beste Serie') : report.ongoing ? 'Day streak' : 'Closing streak'}</h3>
-    <p>${report.journey ? tr('Days in a row','Tage in Folge') : (report.ongoing ? 'As of ' : 'Days as of ') + fmtShort(report.end)}</p></div></div>
+  const best = report.journey || report.yearReview;
+  return html`<div class="story-hero"><strong>${format(report.streak)}</strong><div><h3>${streakFlame(report.streak)}${best ? tr('Best streak','Beste Serie') : report.ongoing ? 'Day streak' : 'Closing streak'}</h3>
+    <p>${best ? tr('Days in a row','Tage in Folge') : (report.ongoing ? 'As of ' : 'Days as of ') + fmtShort(report.end)}</p></div></div>
     <div class="story-week">${report.weekdays.map((days,i)=>html`
       <div class="${highest === days ? 'peak' : ''}"><b>${days}</b><span data-height="${100*days/highest}"></span><small>${DOW_LETTER[i]}</small></div>`)}</div>
     <p class="story-caption">Training days by weekday</p>`;
@@ -175,7 +175,7 @@ function progress(report) {
     <dl class="story-totals">
       <div><dt>Training time</dt><dd>${duration(current.seconds)}</dd></div>
       ${current.volume ? html`<div><dt>Volume</dt><dd>${format(fromKg(current.volume,unit))} ${unit}</dd></div>` : ''}
-      ${prior.workouts ? html`<div><dt>Previous period</dt><dd>${count(prior.sets,'set')}</dd></div>` : ''}
+      ${prior.workouts && !report.yearReview ? html`<div><dt>Previous period</dt><dd>${count(prior.sets,'set')}</dd></div>` : ''}
     </dl>`;
 }
 
@@ -203,13 +203,8 @@ export function openCalendarRecap(period, shareOnly) {
       if (!report) return null;
       // Reuse the calendar's overall strength history, including hidden-lift
       // settings. A later workout cannot change a past period's closing tier.
-      if (report.annual) {
-        const score = history.findLast(point => point.date <= report.end);
-        report.rank = score ? rankFromScore(score.w) : null;
-      } else {
-        report.progress = periodRanks(history,report);
-        report.rank = report.progress.rank;
-      }
+      report.progress = periodRanks(history,report);
+      report.rank = report.progress.rank;
       if (!report.journey) report.months = calendarDays(report);
       reports.set(key,report);
     }
@@ -219,25 +214,25 @@ export function openCalendarRecap(period, shareOnly) {
   let report = get(period);
   if (!report) return toast('No workouts logged in this period.');
   const periods = [];
-  const month = report.journey ? year+'-12' : period;
+  const month = report.journey || report.yearReview ? year+'-12' : period;
   if (get(year)) periods.push([year,year]);
   if (month !== year && get(month)) periods.push([month,monthName(get(month).start)]);
   if ((month === year || month === year+'-12') && year < today.slice(0,4)) {
-    periods.push([year+'-journey',tr('Journey','Dein Weg')]);
+    periods.push([year+'-journey',tr('All time','Gesamt')]);
   }
   function share() {
     if (owner !== account.user?.id) return;
     return openRecapImages({
       title:tr('Share stats','Statistik teilen'), className:'stats-share', groupLabel:'Period',
-      styles:periods, initial:report.period,
-      headerAction:{label:key=>key===year ? tr('Rank ladder','Rangliste') : tr('Rank-ups','Aufstiege'), open:key => showProgress(get(key))},
+      styles:periods.filter(([key])=>!key.endsWith('-journey')), initial:report.journey ? year : report.period,
+      headerAction:{label:key=>key===year && !get(key).yearReview ? tr('Rank ladder','Rangliste') : tr('Rank-ups','Aufstiege'), open:key => showProgress(get(key))},
       async paint(canvas,key) {
         const card = get(key);
         const {renderStatsCard} = await import('./recap-card.js');
         const label = title(card), change = comparison(card);
-        await renderStatsCard(canvas,card,{label,change,time:duration(card.current.seconds),points:curve(card,936,120)});
+        await renderStatsCard(canvas,card,{label,change,time:duration(card.current.seconds)});
         return {filename:'gym-stats-' + key + '.png', label:[label,count(card.current.workouts,'workout'),
-          count(card.streak,'day') + (card.journey ? ' best streak' : ' streak'),count(card.current.sets,'set'),
+          count(card.streak,'day') + (card.yearReview ? ' best streak' : ' streak'),count(card.current.sets,'set'),
           card.rank ? card.rank.name + ' · ' + card.rank.lp + ' LP' : 'Unranked',card.progress ? promotionLabel(card.progress.promotions.length) : '',change].filter(Boolean).join(' · ')};
       },
     });
@@ -251,7 +246,7 @@ export function openCalendarRecap(period, shareOnly) {
     </div>` : html`<b>${year}</b>`}
     <div class="story-rail" aria-hidden="true"></div>
     <div class="story-stage" aria-live="polite" aria-atomic="true"></div>`,
-    actions:[{label:icons.back,tone:'soft'}, {label:html`${icons.share} ${tr('Share stats','Teilen')}`,tone:'soft'},
+    actions:[{label:icons.back,tone:'soft'}, {label:html`${icons.share}<span data-share-label>${tr('Share stats','Teilen')}</span>`,tone:'soft'},
       {label:tr('Next','Weiter'),tone:'primary'}],
     onMount(sheet,close) {
       stop = listen('gym:account',()=>{ if (owner !== account.user?.id) close(); });
@@ -281,6 +276,7 @@ export function openCalendarRecap(period, shareOnly) {
         sheet.querySelectorAll('[data-story-period]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period === report.period)));
         sheet.querySelectorAll('.story-rail span').forEach((el,i)=>el.classList.toggle('filled',i<=step));
         prev.disabled = step === 0;
+        send.querySelector('[data-share-label]').textContent = report.journey ? tr('Share ','Teilen ') + year : tr('Share stats','Teilen');
         next.textContent = step === slides.length-1 ? tr('Done','Fertig') : tr('Next','Weiter');
         if (!reducedMotion()) {
           playMotion(stage,[{opacity:.35,transform:'translateX('+direction*14+'px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'});

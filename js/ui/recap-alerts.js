@@ -17,7 +17,7 @@ export function initRecapAlerts(open) {
   const owner = () => account.ready && account.user?.id === state.sync.accountId && account.user?.id;
   const view = (id,period) => {
     if (!id || id !== owner() || typeof period !== 'string' || period >= ymd().slice(0,7)) return;
-    open(period.endsWith('-12') ? period.slice(0,4)+'-journey' : period);
+    open(period.endsWith('-12') ? period.slice(0,4) : period);
   };
   listen('gym:open-recap', ({detail})=>view(detail?.recipientId,detail?.period));
 
@@ -46,7 +46,7 @@ export function initRecapAlerts(open) {
       if ((!registration && document.hidden) || due() !== period || !write(storage,period)) return;
       const name = MONTHS[Number(period.slice(5))-1];
       const body = period.endsWith('-12')
-        ? tr('Your New Year recap is ready. See your journey from day one.', 'Dein Neujahrsrückblick ist da. Sieh deinen Weg seit Tag eins.')
+        ? tr('Your ' + period.slice(0,4) + ' training recap is ready.', 'Dein Trainingsrückblick für ' + period.slice(0,4) + ' ist da.')
         : tr('Your ' + name + ' recap is ready.', 'Dein Rückblick für ' + name + ' ist da.');
       if (registration) {
         try {

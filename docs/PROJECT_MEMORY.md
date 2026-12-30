@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Calendar export follow-up · local Preview build 5b9b17d597180774
+
+- The January shortcut and reminder now open the **completed calendar year**. Skip the reminder if there were no workouts that year. The year card uses 12 month grids with one square per local date, filled once per trained day. Totals, milestones and the best streak use January 1 through December 31. Promotions still compare with the last known rank before the period. All time remains a separate in-app view, with a clearly year-labeled export.
+- Monthly PNGs pair the date and emblem in larger cells and show rank names in the promotions row. The cumulative sets graph is still on the progress slide. Both posters use the same themed milestone artwork as the app, including the mirrored wings and crown. No change to rank formulas, stored logs or the workout recap design.
+- Verified at 320, 390 and 430 px, including 367 synthetic workouts on 366 dates and yearly versus all-time boundaries. Lint, cache verification, 32 focused unit tests, eight Chrome UI tests and the offline export test passed. The isolated Calendar branch still needs integration with the later Meals changes on Preview main.
+
 ## Calendar recaps and New Year · local Preview build 7b30ad3d01c721eb
 
 - Branch `codex/monthly-recap` starts at `9d79d4e8`. Recap and Share stats open on the selected month. The monthly grid uses Calendar’s rank emblems, labels and end-of-day scores. Rank-ups lists only real promotions by date, including divisions crossed on the first day of a month. The first placement, drops and LP-only changes are excluded. Year view retains its 12 calendars and full rank ladder.

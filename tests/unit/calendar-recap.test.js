@@ -33,6 +33,15 @@ describe('calendar training recap',()=>{
     expect(calendarRecap({logs},'2024-journey','2027-01-01').timeline.map(row=>row.key)).toEqual(['2024-02','2024-03']);
   });
 
+  it('keeps the annual best streak and milestones within the calendar year',()=>{
+    const logs={'2023-12-30':[session],'2023-12-31':[session],'2024-01-01':[session],
+      '2024-02-29':[session,session],'2024-12-30':[session],'2024-12-31':[session],'2025-01-01':[session]};
+    const annual=calendarRecap({logs},'2024','2025-01-01');
+    expect(annual).toMatchObject({yearReview:true,start:'2024-01-01',end:'2024-12-31',
+      current:{workouts:5,seconds:300,sets:10},streak:2,milestones:[{date:'2024-01-01',workouts:1}]});
+    expect(annual.days).toHaveLength(4);
+    expect(calendarRecap({logs},'2024','2024-12-31').yearReview).toBeUndefined();
+  });
   it('alerts only for a completed local month with activity, respecting quiet hours and prior delivery',()=>{
     const state={logs:{'2026-02-28':[session],'2026-02-30':[session]},settings:{quietStart:'22:00',quietEnd:'07:00'}};
     expect(recapDue(state,'',new Date(2026,1,28,12))).toBeNull();
@@ -41,6 +50,7 @@ describe('calendar training recap',()=>{
     expect(recapDue(state,'2026-02',new Date(2026,2,1,8))).toBeNull();
     expect(recapDue(state,'',new Date(2026,3,1,9))).toBeNull();
     expect(recapDue(state,'2026-02',new Date(2027,0,1,9))).toBe('2026-12');
+    expect(recapDue(state,'2026-12',new Date(2028,0,1,9))).toBeNull();
     expect(recapDue({...state,logs:{}},'',new Date(2027,0,1,9))).toBeNull();
   });
 

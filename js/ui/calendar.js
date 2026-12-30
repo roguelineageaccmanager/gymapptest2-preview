@@ -136,9 +136,9 @@ export function calendarPanel() {
   }
   const years = compact ? activityYears(state.logs, state.bypass, today) : [];
   const newYear = now.getMonth() === 0 && Object.keys(state.logs).some(date =>
-    isYmd(date) && date < today.slice(0,4)+'-01-01' && state.logs[date]?.length && canonicalLogDate(date) === date);
+    isYmd(date) && date.startsWith((now.getFullYear()-1)+'-') && state.logs[date]?.length && canonicalLogDate(date) === date);
   return html`<div data-calendar-panel>
-    ${newYear ? html`<button type="button" class="btn btn-soft btn-block cal-journey" data-open-journey="${now.getFullYear()-1}-journey" aria-haspopup="dialog">
+    ${newYear ? html`<button type="button" class="btn btn-soft btn-block cal-journey" data-open-journey="${now.getFullYear()-1}" aria-haspopup="dialog">
       ${icons.sparkle} ${tr('Your New Year recap','Dein Neujahrsrückblick')} ${icons.chevron}</button>` : ''}
     ${compact ? html`<p class="activity-intro">Gym activity</p><div class="activity-legend"><span><i class="activity-key trained" aria-hidden="true"></i> Gym day</span><span><i class="activity-key" aria-hidden="true"></i> No workout</span></div>${years.slice(0, shownYears).map(year => compactYear(year, today))}${years.length > shownYears ? html`<button type="button" class="btn btn-soft btn-block" data-older-years data-key="older-years">Show older years</button>` : ''}` : monthlyCalendar(now, today)}</div>`;
 }

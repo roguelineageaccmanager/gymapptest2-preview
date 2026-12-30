@@ -121,7 +121,7 @@ test('direct sharing from a month keeps that month selected and never invents a 
   await verify();
 });
 
-test('New Year opens the whole journey, includes only promotions and lets you revisit December',async ({page,baseURL})=>{
+test('New Year exports just the previous year, keeping All time and December separate',async ({page,baseURL})=>{
   await page.clock.setFixedTime(new Date(2027,0,1,11));
   await start(page,baseURL,390);
   await page.evaluate(async()=>{
@@ -136,7 +136,17 @@ test('New Year opens the whole journey, includes only promotions and lets you re
   await page.locator('[data-stats-tab=calendar]').click();
   await page.locator('[data-open-journey]').click();
   const sheet=page.locator('.calendar-story');
-  await expect(sheet.locator('[data-story-period=journey]')).toHaveAttribute('aria-pressed','true');
+  await expect(sheet.locator('[data-story-period=year]')).toHaveAttribute('aria-pressed','true');
+  await expect(sheet.locator('.story-hero strong')).toHaveText('9');
+  await expect(sheet.locator('.story-year .story-grid > span')).toHaveCount(365);
+  await expect(sheet.locator('.story-year .trained')).toHaveCount(5);
+  await sheet.locator('[data-story-share]').click();
+  const card=page.locator('.stats-share');
+  await expect(card.locator('canvas')).toHaveAttribute('aria-label',/2026 · 9 workouts · 1 day best streak/);
+  await expect(card.locator('[data-card-style$="-journey"]')).toHaveCount(0);
+  await expect(card.locator('[data-recap-download]')).toBeEnabled();
+  await page.keyboard.press('Escape');
+  await sheet.locator('[data-story-period=journey]').click();
   await expect(sheet.locator('.story-hero strong')).toHaveText('11');
   await expect(sheet.locator('.story-journey li b')).toHaveText(['1','1','9']);
   await expect(sheet.locator('.story-journey')).toContainText('29 Feb 2024');
@@ -144,8 +154,8 @@ test('New Year opens the whole journey, includes only promotions and lets you re
   await expect(sheet.locator('.story-milestone')).toHaveCount(2);
   await expect(sheet.locator('.story-milestone').last()).toContainText('31 Dec 2026');
   await sheet.locator('[data-story-share]').click();
-  const card=page.locator('.stats-share');
-  await expect(card.locator('canvas')).toHaveAttribute('aria-label',/29 Feb 2024.*31 Dec 2026.*11 workouts/);
+  await expect(card.locator('canvas')).toHaveAttribute('aria-label',/2026 · 9 workouts/);
+  await expect(card.locator('canvas')).not.toHaveAttribute('aria-label',/2024|2025|2027/);
   await expect(card.locator('[data-recap-download]')).toBeEnabled();
   await page.keyboard.press('Escape');
   await sheet.locator('[data-story-period=month]').click();

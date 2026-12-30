@@ -2,8 +2,8 @@
 const VERSION = '5.5.2';
 const ENVIRONMENT = 'preview';
 // Generated together with Version by tools/sw-hash.mjs.
-const BUILD = '7b30ad3d01c721eb';
-const SHELL_HASH = '9e4d404e67f5463be72a354167b4031eb3ef33f53a0ff0b7d8f28d58f9aed313';
+const BUILD = '5b9b17d597180774';
+const SHELL_HASH = '87bdcdfae96b162249f86183a12bb9df92b062ab64b5edef7d754280449d7b2f';
 // A blocked legacy tab may own the directory worker indefinitely. Recovery
 // can install a separate worker for phone.html and phone-app.html only.
 // Both load the same verified release files, with independent cache lifetimes.

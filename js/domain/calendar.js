@@ -64,6 +64,7 @@ export function calendarRecap({logs, bypass = {}, schedule = {}, scheduleHistory
   const last = journey ? period.slice(0,4)+'-12-31' : ymd(new Date(y, m + (annual ? 12 : 1), 0));
   if (journey && (last >= today || start > last)) return null;
   const end = last < today ? last : today;
+  const yearReview = annual && last < today;
   const previous = new Date(y, m - (annual ? 12 : 1), 1);
   const previousStart = ymd(previous);
   const month = annual ? parseYmd(end).getMonth() : previous.getMonth();
@@ -81,7 +82,7 @@ export function calendarRecap({logs, bypass = {}, schedule = {}, scheduleHistory
     const total = active ? current : prior;
     for (const session of logs[date]) {
       total.workouts++;
-      if (journey && active && ([1,10,25,50,100,250,500].includes(total.workouts) || total.workouts % 1000 === 0)) {
+      if ((journey || yearReview) && active && ([1,10,25,50,100,250,500].includes(total.workouts) || total.workouts % 1000 === 0)) {
         milestones.push({date,workouts:total.workouts});
       }
       for (const exercise of session.exercises || []) {
@@ -106,12 +107,16 @@ export function calendarRecap({logs, bypass = {}, schedule = {}, scheduleHistory
     }
   }
   if (!days.length) return null;
-  const streak = streakSummary(logs,bypass,schedule,parseYmd(end),scheduleHistory);
+  // The annual best begins in January. Keep schedule changes, rest days and
+  // bypass credit, without importing days from a run that began last year.
+  const inYear = values => Object.fromEntries(Object.entries(values).filter(([date])=>date >= start && date <= end));
+  const streak = streakSummary(yearReview ? inYear(logs) : logs,yearReview ? inYear(bypass) : bypass,schedule,parseYmd(end),scheduleHistory);
   // Only today can still be completed. An unlogged scheduled day at the
   // end of a past period has already broken its streak.
   const closingStreak = end < today && streak.pendingToday ? 0 : streak.current;
   return {period, annual, start, end, last, previousStart, previousEnd, days, weekdays, current, prior,
     ...(journey ? {journey:true,milestones,timeline:[...timeline].map(([key,workouts])=>({key,workouts}))} : {}),
+    ...(yearReview ? {yearReview:true,milestones} : {}),
     topLifts:[...lifts.values()].sort((a,b)=>b.sets-a.sets).slice(0,3),
-    streak:journey ? streak.best : closingStreak, ongoing:end === today};
+    streak:journey || yearReview ? streak.best : closingStreak, ongoing:end === today};
 }

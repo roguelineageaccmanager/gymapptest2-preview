@@ -58,10 +58,11 @@ test('a signed-in phone gets one recap per month and opens the correct story',as
   const alerts=await page.evaluate(()=>window.delivered);
   expect(alerts).toHaveLength(1);
   expect(alerts[0].data).toEqual({target:'recap',period:'2026-12',recipientId:user.id});
-  expect(alerts[0].body).toContain('New Year');
+  expect(alerts[0].body).toContain('2026 training recap');
   expect(JSON.stringify(alerts)).not.toContain('Private program');
   await page.evaluate(data=>navigator.serviceWorker.dispatchEvent(new MessageEvent('message',{
     data:{...data,type:'gym:open-recap'},
   })),alerts[0].data);
-  await expect(page.locator('.story-journey')).toContainText('30 Nov 2026');
+  await expect(page.locator('.calendar-story [data-story-period=year][aria-pressed=true]')).toHaveText('2026');
+  await expect(page.locator('.story-year .trained')).toHaveCount(1);
 });

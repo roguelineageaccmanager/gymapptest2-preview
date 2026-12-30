@@ -5,8 +5,8 @@ import { ymd, isYmd, parseYmd } from '../core/dates.js';
 export function recapDue({logs,settings}, shown, now = new Date()) {
   const month = ymd(new Date(now.getFullYear(),now.getMonth(),0)).slice(0,7);
   if (shown >= month || isQuiet(settings,now)) return null;
-  const yearEnd = month.endsWith('-12');
-  return Object.keys(logs).some(date=> (yearEnd ? date <= month+'-31' : date.startsWith(month+'-'))
+  const prefix = month.endsWith('-12') ? month.slice(0,4) : month;
+  return Object.keys(logs).some(date=>date.startsWith(prefix+'-')
     && isYmd(date) && ymd(parseYmd(date)) === date && logs[date]?.length) ? month : null;
 }
 
