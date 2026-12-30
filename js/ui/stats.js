@@ -5,8 +5,8 @@ import { listen } from '../core/store.js';
 import { currentPage, go, switchSectionTab } from '../core/router.js';
 // Stats: totals, body weight and per-exercise progress.
 import { $, html, render, on, toast } from '../core/dom.js';
-import { ymd, historyDate } from '../core/dates.js';
-import { exerciseSeries, inPeriod, chartSample } from '../domain/stats-insights.js';
+import { ymd, historyDate, fmtShort } from '../core/dates.js';
+import { exerciseSeries, inPeriod, chartSample, trainingInsights } from '../domain/stats-insights.js';
 import { fromKg, toKg } from '../domain/load-values.js';
 import { recordLoadLabel } from '../domain/workout-recap.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
@@ -40,6 +40,7 @@ function tiles() {
 
 const periods = [30, 90, 0];
 let period = 90, progressKey;
+let insightWeeks = 8, insightMuscle;
 const seriesByStats = new WeakMap();
 const weightUnit = () => state.settings.weightUnit === 'lb' ? 'lb' : 'kg';
 const displayWeight = kg => +fromKg(kg, weightUnit()).toFixed(2);
@@ -161,8 +162,113 @@ function liftResults() {
     ${exerciseRankingList({exercises:recent.map(item => item.lift)})}`;
 }
 
+function insightDates(start, end) {
+  if (start === end) return historyDate(end);
+  return (start.slice(0,4) === end.slice(0,4) ? fmtShort(start) : historyDate(start)) + ' – ' + historyDate(end);
+}
+
+function setCount(n) {
+  return n.toLocaleString() + (Math.abs(n) === 1 ? tr(' set',' Satz') : tr(' sets',' Sätze'));
+}
+
+// Each miniature uses the same scale so rows can be compared vertically.
+function weeklyBars(weekly, peak) {
+  return html`<svg class="insight-spark" viewBox="0 0 ${weekly.length * 10} 30" preserveAspectRatio="none" aria-hidden="true">
+    ${weekly.map((n,i) => {
+      const height = n ? Math.max(2, n / peak * 30) : 1;
+      return html`<rect x="${i*10+1}" y="${30-height}" width="8" height="${height}" rx="1.5" opacity="${n ? 1 : .35}"/>`;
+    })}
+  </svg>`;
+}
+
+function muscleDetail(group, report) {
+  const {buckets} = report;
+  const peak = Math.max(1,...group.weekly);
+  const current = group.exercises.filter(e=>e.sets);
+  const contributors = current.length ? current : group.exercises;
+  const rows = exercises => html`<ul>${exercises.map(e => html`<li>
+    <span class="exercise-guide-button" aria-hidden="true">${exerciseIcon(e.name)}</span>
+    <span>${exerciseDisplayName(e.name)}</span><b>${(e.sets || e.previous).toLocaleString()}</b>
+  </li>`)}</ul>`;
+  const dense = String(peak).length * buckets.length > 32;
+  return html`<div class="insight-detail" id="insight-${group.id}" data-key="detail-${group.id}">
+    <div class="insight-subhead">
+      <strong>${tr('Sets by week','Sätze pro Woche')}</strong>
+      ${report.previous ? html`<span>${tr('Previous','Zuvor')} · ${setCount(group.previous)}</span>` : ''}
+    </div>
+    <ol data-insight-chart class="${dense ? 'dense' : ''}" aria-label="${group.name} · ${tr('Weekly working sets','Arbeitssätze pro Woche')}">
+      ${buckets.map(({start,end},i) => {
+        const n = group.weekly[i], h = n ? Math.max(2, 100*n/peak) : 0;
+        const date = insightDates(start,end);
+        const tick = i === buckets.length-1 ? tr('This week','Diese Woche')
+          : buckets.length === 4 || i === 0 || i === buckets.length/2 ? fmtShort(start) : '';
+        return html`<li title="${date} · ${setCount(n)}">
+          <span class="sr-only">${date} · ${setCount(n)}</span>
+          <b aria-hidden="true">${n}</b>
+          <svg width="100%" height="58" aria-hidden="true">
+            <rect width="100%" y="${100-h}%" height="${h}%" rx="3"/>
+          </svg>
+          ${tick ? html`<span class="insight-tick" aria-hidden="true">${tick}</span>` : ''}
+        </li>`;
+      })}
+    </ol>
+    <div class="insight-subhead">
+      <strong>${current.length ? tr('Exercises','Übungen') : tr('Previous exercises','Frühere Übungen')}</strong>
+      <span>${setCount(current.length ? group.sets : group.previous)}</span>
+    </div>
+    <div data-insight-exercises>
+      ${rows(contributors.slice(0,3))}
+      ${contributors.length > 3 ? html`<details data-key="more-${group.id}-${buckets.length}">
+        <summary class="link-btn"><span>${tr('Show '+(contributors.length-3)+' more','Weitere '+(contributors.length-3)+' anzeigen')}</span>
+          <span>${tr('Show less','Weniger anzeigen')}</span>${icons.down}</summary>
+        ${rows(contributors.slice(3))}
+      </details>` : ''}
+    </div>
+  </div>`;
+}
+
+function insightContent() {
+  const report = trainingInsights(state,insightWeeks);
+  const {buckets,muscles,sets,previous} = report;
+  const active = insightMuscle === null ? null : muscles.find(m=>m.id===insightMuscle) || muscles[0];
+  const peak = Math.max(1,...muscles.flatMap(m=>m.weekly));
+  const range = insightDates(buckets[0].start,buckets.at(-1).end);
+  const prior = insightDates(report.previousStart,report.previousEnd);
+  return html`<h2 id="insight-title" class="section-symbol">${icons.layers}${tr('Training insights','Trainingsanalyse')}</h2>
+    <div class="stats-ranges segmented" role="group" aria-label="${tr('Training weeks','Trainingswochen')}">
+      ${[4,8,12].map(n=>html`<button type="button" data-insight-weeks="${n}" class="${n===insightWeeks ? 'on' : ''}"
+        aria-pressed="${String(n===insightWeeks)}">${n} ${tr('weeks','Wochen')}</button>`)}
+    </div>
+    <div class="insight-summary" role="status">
+      <strong><b>${sets.toLocaleString()}</b> ${tr(sets===1 ? 'working set' : 'working sets',sets===1 ? 'Arbeitssatz' : 'Arbeitssätze')}</strong>
+      <div>${previous ? html`<span class="sr-only">${tr('Change','Änderung')} </span>${sets>previous ? '+' : ''}${setCount(sets-previous)}` : ''}</div>
+      <span>${range}</span><span>${previous ? tr('vs ','ggü. ') + prior : tr('No prior sets','Keine früheren Sätze')}</span>
+    </div>
+    ${muscles.length ? html`<div class="insight-columns" aria-hidden="true">
+      <span>${tr('Muscle','Muskel')}</span><span>${tr('Weekly','Woche')}</span>
+      <span>${tr('Sets','Sätze')}</span><span>${tr('Change','+/−')}</span>
+    </div>
+    ${muscles.map(group => {
+      const selected = group === active;
+      const delta = previous ? signed(group.sets-group.previous) : '—';
+      const name = group.id==='other' ? tr('Other','Sonstige') : group.name;
+      return html`<div data-key="muscle-${group.id}">
+        <button type="button" class="insight-row" data-insight-muscle="${group.id}" aria-pressed="${String(selected)}"
+          aria-expanded="${String(selected)}" ${selected ? html`aria-controls="insight-${group.id}"` : ''}
+          aria-label="${name} · ${setCount(group.sets)}${previous ? ' · ' + tr('Change ','Änderung ') + delta : ''}">
+          <b>${name}</b>${weeklyBars(group.weekly,peak)}
+          <strong>${group.sets.toLocaleString()}</strong><span>${delta}</span>${selected ? icons.up : icons.down}
+        </button>
+        ${selected ? muscleDetail(group,report) : ''}
+      </div>`;
+    })}
+    ${muscles.reduce((sum,m)=>sum+m.sets,0)>sets ? html`<p class="muted small stats-hint">${tr('Some sets train more than one muscle. The total counts each set once.','Ein Satz kann mehrere Muskeln trainieren. Die Summe zählt ihn nur einmal.')}</p>` : ''}`
+      : html`<p class="muted small stats-hint">${tr('No working sets logged in this range.','Keine Arbeitssätze in diesem Zeitraum.')}</p>`}`;
+}
+
 function analyticsPanel() {
-  if (!findingLift) return html`${tiles()}${chartRanges()}${exerciseProgress()}${weightCard()}`;
+  if (!findingLift) return html`${tiles()}${chartRanges()}${exerciseProgress()}${weightCard()}
+    <section class="card" data-training-insights aria-labelledby="insight-title">${insightContent()}</section>`;
   const count = state.settings.hiddenStatsExercises?.length;
   return html`<section class="strength-exercises">
     <label class="sr-only" for="strengthSearch">Search your exercises</label>
@@ -193,6 +299,7 @@ export function renderStats() {
   if (statsOwner !== account.user?.id && !(account.user && !account.ready)) {
     statsOwner = account.user?.id; statsTab = 'rank'; liftQuery = ''; findingLift = false;
     showAllRankUps = false; showEntries = false; period = 90; progressKey = undefined;
+    insightWeeks = 8; insightMuscle = undefined;
   }
   const tabIcons = {rank:icons.star, calendar:navIcons.calendar, analytics:navIcons.stats, progress:icons.camera};
   const tabs = [['rank', 'Your rank'], ['calendar', 'Calendar'], ['analytics', 'Analytics'], ['progress', 'Progress']];
@@ -228,6 +335,17 @@ export function initStats() {
     }, 150);
   }, { passive: true });
   initProgress(page);
+  on(page,'click','[data-insight-weeks],[data-insight-muscle]',(_,button)=>{
+    const panel = button.closest('[data-training-insights]');
+    const {insightWeeks:weeks,insightMuscle:muscle} = button.dataset;
+    if (weeks) insightWeeks = Number(weeks);
+    else insightMuscle = button.getAttribute('aria-expanded') === 'true' ? null : muscle;
+    // Patch just this panel so chart cursors and a draft weigh-in stay intact.
+    render(panel,insightContent());
+    const trigger = panel.querySelector(weeks ? '[data-insight-weeks][aria-pressed=true]' : `[data-insight-muscle="${muscle}"]`);
+    trigger.focus({preventScroll:true});
+    if (muscle) trigger.parentElement.scrollIntoView({block:'nearest'});
+  });
   on(page,'click','[data-stats-period]',(_, button) => {
     period = Number(button.dataset.statsPeriod);
     renderStats();
