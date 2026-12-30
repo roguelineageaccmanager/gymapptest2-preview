@@ -1,5 +1,5 @@
 // A read-only view over one saved session. Nothing in this sheet is persisted.
-import { html, reducedMotion, toast } from '../core/dom.js';
+import { html, reducedMotion, toast, fragment } from '../core/dom.js';
 import { fmtClock, fmtShort } from '../core/dates.js';
 import { playMotion } from '../core/router.js';
 import { listen } from '../core/store.js';
@@ -183,7 +183,7 @@ function openCards(recap) {
   });
 }
 
-export function openRecapImages({title, initial, styles, paint, className = '', groupLabel = 'Card style'}) {
+export function openRecapImages({title, initial, styles, paint, headerAction, className = '', groupLabel = 'Card style'}) {
   const owner = account.user?.id;
   let stop;
   return openSheet({
@@ -200,6 +200,13 @@ export function openRecapImages({title, initial, styles, paint, className = '', 
       const preview = sheet.querySelector('.recap-preview');
       const status = sheet.querySelector('.form-status');
       const choices = sheet.querySelectorAll('[data-card-style]');
+      if (headerAction) {
+        const action = fragment(html`<button type="button" class="link-btn" aria-haspopup="dialog">${headerAction.label}</button>`).firstElementChild;
+        sheet.querySelector('.sheet-head').append(action);
+        action.onclick = () => {
+          if (account.user?.id === owner) headerAction.open(sheet.querySelector('[data-card-style][aria-pressed=true]')?.dataset.cardStyle || initial);
+        };
+      }
       download.setAttribute('data-recap-download','');
       let version = 0, file;
       // Prepare the file ahead of the tap so native Share keeps user activation.

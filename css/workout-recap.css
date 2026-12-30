@@ -159,7 +159,26 @@
 .story-year { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px 12px; }
 .story-year b { display:block; }
 .story-year .story-grid { gap:2px; }
-.story-year span { background:color-mix(in srgb,var(--text) 20%,transparent); max-width:9px; }
+.story-year span { background:color-mix(in srgb,var(--text) 20%,transparent); max-width:min(9px,1.05dvh); border-radius:1.5px; }
+.story-stage [data-slide="0"] .story-hero { padding-block:14px; }
+.story-rank {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
+  gap:8px; width:100%; min-height:44px; margin-top:6px; padding:0;
+  background:none; color:var(--text); border:0; text-align:left; font-size:15px;
+}
+.story-rank b { overflow-wrap:anywhere; }
+.story-rank small { color:var(--muted); font-size:13px; font-weight:550; white-space:nowrap; margin-left:3px; }
+.story-rank > span:last-child, .stats-share .sheet-head .link-btn {
+  display:inline-flex; align-items:center; gap:3px; color:var(--accent-text); font-size:13px; font-weight:650;
+}
+.story-rank .icon { width:15px; height:15px; }
+.stats-share .sheet-head .link-btn { margin-left:auto; min-height:44px; padding-inline:0; flex:none; }
+@media (max-height:620px) {
+  .story-year { row-gap:5px; }
+  .story-year .story-grid { row-gap:1px; }
+  .story-stage [data-slide="0"] .story-hero { padding-block:8px; }
+  .story-stage [data-slide="0"] .story-hero strong { font-size:48px; }
+}
 .story-grid .trained { background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink)); }
 .story-year .trained { background:var(--accent-text); }
 .story-week { display:flex; gap:5%; height:clamp(132px,25dvh,225px); margin-inline:5%; }

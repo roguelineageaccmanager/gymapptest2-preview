@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 
-async function start(page,baseURL,width,years=false) {
+async function start(page,baseURL,width,{years=false,unranked=false}={}) {
   const local = new URL(baseURL).origin, errors = [], remote = [];
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
@@ -16,15 +16,16 @@ async function start(page,baseURL,width,years=false) {
   await page.locator('#previewEntryDemo').click();
   await page.locator('[data-create-demo=lab]').click();
   await page.locator('#page-today').waitFor();
-  const baseline = await page.evaluate(async years=>{
-    const {state} = await import('/js/state.js'), {ymd,addDays} = await import('/js/core/dates.js');
+  const baseline = await page.evaluate(async ({years,unranked})=>{
+    const {state,currentStrengthStats} = await import('/js/state.js'), {ymd,addDays} = await import('/js/core/dates.js');
     const date=ymd(), yesterday=ymd(addDays(new Date(),-1));
     const data={day:'Hidden name', duration:150, exercises:[{name:'Barbell Bench Press', note:'Never export',
       warmups:[{done:true,w:'30',r:'10'}],sets:[{done:true,w:'50',r:'8'},{done:false,w:'60',r:'8'}]}]};
+    if(unranked) data.exercises=[{name:'Plank',target:'30 seconds',sets:[{done:true,w:'',r:'30'}]}];
     state.settings.calendarView=years?'years':'months';
     state.logs={[date]:[data,data],[yesterday]:[data]};
-    return {date,yesterday,logs:JSON.stringify(state.logs)};
-  },years);
+    return {date,yesterday,rank:currentStrengthStats().overall,logs:JSON.stringify(state.logs)};
+  },{years,unranked});
   await page.locator('.nav-btn[data-page=stats]').click();
   await page.locator('[data-stats-tab=calendar]').click();
   return {baseline,verify:async ()=>{
@@ -41,10 +42,34 @@ test('calendar uses meal icons, shows a four-slide recap and saves an anonymous 
   const today=scope.locator('.cal-cell.today');
   await expect(today.locator('.cal-food .icon')).toHaveCount(1);
   await expect(today).toHaveAccessibleName(/food logged/);
-  const month=baseline.date.slice(0,7);
+  const month=baseline.date.slice(0,7), year=baseline.date.slice(0,4);
   const sameMonth=baseline.yesterday.startsWith(month);
   await scope.locator('[data-calendar-recap]').first().click();
   const sheet=page.locator('.calendar-story');
+  await expect(sheet.locator('[data-story-period=year]')).toHaveAttribute('aria-pressed','true');
+  await expect(sheet.locator('.story-year .story-grid')).toHaveCount(12);
+  const squares=sheet.locator('.story-year .story-grid span');
+  await expect(squares).toHaveCount(new Date(Number(year),1,29).getMonth()===1?366:365);
+  await expect(sheet.locator('.story-year .trained')).toHaveCount(baseline.yesterday.startsWith(year)?2:1);
+  expect(await squares.evaluateAll(cells=>cells.every(cell=>{
+    const {offsetWidth:w,offsetHeight:h}=cell;
+    const radius=getComputedStyle(cell).borderTopLeftRadius;
+    return w>0 && Math.abs(w-h)<=1 && parseFloat(radius)<(radius.endsWith('%')?50:w/2);
+  }))).toBe(true);
+  const rankButton=sheet.locator('[data-story-ladder]');
+  await expect(rankButton).toBeInViewport({ratio:.95});
+  expect(baseline.rank).not.toBeNull();
+  await expect(rankButton).toContainText(baseline.rank.name);
+  await expect(rankButton).toContainText(baseline.rank.lp+' LP');
+  await rankButton.click();
+  const ladder=page.locator('.rank-info-sheet .rank-ladder');
+  await expect(ladder.locator('.rank-emblem')).toHaveCount(10);
+  await expect(ladder.locator('[aria-current=true]')).toContainText(baseline.rank.name);
+  await expect(ladder.locator('[aria-current=true]')).toContainText(baseline.rank.lp+' LP');
+  await page.keyboard.press('Escape');
+  await expect(ladder).toHaveCount(0);
+  await sheet.locator('[data-story-period=month]').click();
+  await expect(sheet.locator('.story-grid')).toHaveCount(1);
   await expect(sheet.locator('.story-hero strong')).toHaveText(sameMonth?'3':'2');
   await expect(sheet.locator('.story-grid .trained')).toHaveCount(sameMonth?2:1);
   await sheet.locator('[data-story-next]').click();
@@ -59,6 +84,9 @@ test('calendar uses meal icons, shows a four-slide recap and saves an anonymous 
   const canvas=card.locator('canvas');
   await expect(canvas).toHaveAttribute('width','1080');
   await expect(canvas).toHaveAttribute('height','1920');
+  const description=await canvas.getAttribute('aria-label');
+  expect(description).toContain(baseline.rank.name);
+  expect(description).toContain(baseline.rank.lp+' LP');
   await expect(canvas).not.toHaveAttribute('aria-label',/Hidden name|Never export/);
   const download=page.waitForEvent('download');
   await card.locator('[data-recap-download]').click();
@@ -74,8 +102,22 @@ test('calendar uses meal icons, shows a four-slide recap and saves an anonymous 
   await verify();
 });
 
+test('direct sharing from a month starts with the whole year and never invents a rank',async ({page,baseURL})=>{
+  const {baseline,verify}=await start(page,baseURL,390,{unranked:true});
+  const year=baseline.date.slice(0,4);
+  expect(baseline.rank).toBeNull();
+  await page.locator('.cal-month [data-share-stats]').first().click();
+  const share=page.locator('.stats-share');
+  await expect(share.locator('[data-card-style="'+year+'"]')).toHaveAttribute('aria-pressed','true');
+  await expect(share.locator('canvas')).toHaveAttribute('aria-label',/Unranked/);
+  const [file]=await Promise.all([page.waitForEvent('download'),share.locator('[data-recap-download]').click()]);
+  expect(file.suggestedFilename()).toBe('gym-stats-'+year+'.png');
+  expect(await file.failure()).toBeNull();
+  await verify();
+});
+
 test('direct year sharing uses a prepared file, supports cancellation and closes on account change',async ({page,baseURL})=>{
-  const {baseline,verify}=await start(page,baseURL,390,true);
+  const {baseline,verify}=await start(page,baseURL,390,{years:true});
   await page.evaluate(()=>{
     Object.defineProperties(navigator,{
       canShare:{value:({files})=>files.length===1 && files[0].type==='image/png'},
@@ -91,6 +133,9 @@ test('direct year sharing uses a prepared file, supports cancellation and closes
   expect(name).toBe('gym-stats-'+baseline.date.slice(0,4)+'.png');
   expect(size).toBeGreaterThan(10000);
   await expect(share.locator('.form-status')).toBeEmpty();
+  await share.getByRole('button',{name:'Rank ladder'}).click();
+  const ladder = page.locator('.rank-info-sheet');
+  await expect(ladder.locator('.current')).toContainText(baseline.rank.name);
   await verify();
   await page.evaluate(async()=>{
     const {account}=await import('/js/cloud/sync.js');
@@ -99,4 +144,5 @@ test('direct year sharing uses a prepared file, supports cancellation and closes
     account.user=null;
   });
   await expect(share).toHaveCount(0);
+  await expect(ladder).toHaveCount(0);
 });

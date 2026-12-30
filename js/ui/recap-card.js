@@ -3,6 +3,7 @@
 import { fmtClock, fmtShort, DOW_LETTER } from '../core/dates.js';
 import { fragment } from '../core/dom.js';
 import { recordLoadLabel } from '../domain/workout-recap.js';
+import { RANKS } from '../domain/ranks.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import { fromKg } from '../domain/load-values.js';
 import { readableOn, inkFor } from '../domain/theme.js';
@@ -88,7 +89,7 @@ async function ouroboros(color) {
 
 // Paint the app's own vector paths and computed tier colors directly. No
 // external SVG fetch, serialized HTML, or temporary object URL is needed.
-function emblem(ctx, rank, x, y, size) {
+function emblem(ctx, rank, x, y, size, opacity = 1) {
   const badge = fragment(rankBadge(rank)).firstElementChild;
   badge.style.setProperty('--rank-color', rank.color);
   badge.style.visibility = 'hidden';
@@ -102,7 +103,7 @@ function emblem(ctx, rank, x, y, size) {
     for (const path of badge.querySelectorAll('path')) {
       const style = getComputedStyle(path);
       const shape = new Path2D(path.getAttribute('d'));
-      ctx.globalAlpha = Number(style.opacity);
+      ctx.globalAlpha = Number(style.opacity) * opacity;
       ctx.fillStyle = style.fill;
       ctx.fill(shape, style.fillRule);
       if (style.stroke !== 'none') {
@@ -329,31 +330,48 @@ export async function renderStatsCard(canvas, report, {label:period,change,time,
     ctx.fillStyle = fill;
     ctx.fill();
   };
-  if (mark) ctx.drawImage(mark,left-6,50,106,106);
-  text('Gym Tracker',mark ? left+122 : left,106,46,360,ink,800);
-  label(period,right,106,438,muted,'right');
-  orbit(815,361,148);
-  text(number(report.streak),815,330,116,245,accent,800,'center');
-  label(report.ongoing ? 'day streak' : 'closing streak',815,427,242,ink,'center');
-  text(number(report.current.workouts),left-6,310,238,535,ink,800,'left',-.055);
-  text(report.current.workouts === 1 ? 'workout' : 'workouts',left,474,75,538,accent,800);
+  if (mark) ctx.drawImage(mark,left-6,44,92,92);
+  text('Gym Tracker',mark ? left+106 : left,92,46,360,ink,800);
+  label(period,right,92,438,muted,'right');
+  orbit(838,282,119);
+  text(number(report.streak),838,254,96,197,accent,800,'center');
+  label(report.ongoing ? 'day streak' : 'closing streak',838,336,198,ink,'center');
+  text(number(report.current.workouts),left-6,240,182,535,ink,800,'left',-.055);
+  text(report.current.workouts === 1 ? 'workout' : 'workouts',left,371,68,538,accent,800);
 
   if (report.annual) {
     report.months.forEach((month,i) => {
-      const x = left + i%4*240, y = 606+Math.floor(i/4)*244;
+      const x = left + i%4*240, y = 474+Math.floor(i/4)*234;
       text(month.name,x,y,40,208,muted);
-      month.days.forEach(d => dot(x+10+32*(d.pos%7),y+52+28*Math.floor(d.pos/7),10,
-        d.trained ? accent : ink + (d.future ? '14' : '3b')));
+      for (const d of month.days) {
+        ctx.fillStyle = d.trained ? accent : ink + (d.future ? '18' : '3b');
+        ctx.beginPath();
+        ctx.roundRect(x+32*(d.pos%7),y+35+28*Math.floor(d.pos/7),22,22,4);
+        ctx.fill();
+      }
     });
   } else {
     const days = report.months[0].days;
     const rows = Math.ceil((days.at(-1).pos+1)/7), cell = span/7;
-    DOW_LETTER.forEach((day,i) => label(day,left+cell*(i+.5),609,cell,muted,'center'));
+    DOW_LETTER.forEach((day,i) => label(day,left+cell*(i+.5),475,cell,muted,'center'));
     for (const d of days) {
-      const x = left+cell*(d.pos%7+.5), y = 650+(Math.floor(d.pos/7)+.5)*655/rows;
-      if (d.trained) dot(x,y,48,accent);
+      const x = left+cell*(d.pos%7+.5), y = 509+(Math.floor(d.pos/7)+.5)*609/rows;
+      if (d.trained) dot(x,y,45,accent);
       text(d.day,x,y+1,47,82,d.trained ? inkFor(accent) : d.future ? ink+'55' : muted,d.trained ? 800 : 400,'center');
     }
+  }
+  const rank = report.rank;
+  const standing = rank ? rank.name + ' · ' + rank.lp + ' LP' : 'Unranked';
+  const target = rank?.next ? rank.lpToNext + ' LP to ' + rank.next.name : rank ? 'Top tier' : 'Rank ladder';
+  text(standing,left,1194,54,528,ink,800);
+  label(target,right,1194,391,muted,'right');
+  for (const tier of RANKS) {
+    const active = rank?.id === tier.id;
+    const x = left + (tier.index+.5)*span/RANKS.length;
+    if (active) dot(x,1290,48,accent+'32');
+    emblem(ctx,active ? rank : tier,x,1290,active ? 84 : 63,
+      !rank || tier.index > rank.index ? .43 : 1);
+    if (active) dot(x,1345,6,accent);
   }
   const metrics = [['Gym days',report.days.length],['Time',time],['Working sets',number(report.current.sets)]];
   metrics.forEach(([key,value],i) => {

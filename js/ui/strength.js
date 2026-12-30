@@ -397,8 +397,14 @@ export async function openStrengthLift(lift, {shared=false,onOpen} = {}) {
   if(result==='hide' && owner===account.user?.id&&setStatsExerciseHidden(lift.name,true)){toast('Removed from Stats.',{placement:'top',action:{label:'Undo',onClick:()=>{if(owner===account.user?.id)setStatsExerciseHidden(lift.name,false);}}});}
 }
 export function showRankInfo(overall) {
+  const owner = account.user?.id;
+  let stop;
   return openSheet({
-    title:'Rank ladder', className:'rank-info-sheet', onMount:paintStrength,
+    title:'Rank ladder', className:'rank-info-sheet',
+    onMount(sheet,close) {
+      paintStrength(sheet);
+      stop = listen('gym:account',()=>{ if (owner !== account.user?.id) close(); });
+    },
     body:html`<div class="ladder-head"><span>Tier</span><span>Division or LP</span></div>
     <div class="rank-ladder">${RANKS.map(rank => {
       const current = overall?.id === rank.id ? overall : null;
@@ -411,7 +417,7 @@ export function showRankInfo(overall) {
       <p>Each division takes 100 LP. Your exercise rank comes from the best working set in your latest scored session. For pairs, the weaker side counts.</p>
       <p>Overall rank averages the best confirmed score in each ranked muscle group. The map shows separate regions for the back, glutes and adductors.</p>
     </details>`,
-  });
+  }).finally(()=>stop?.());
 }
 function calculatorPositions(name, unilateral, attachment, selected) {
   const positions = loggingPositions(name, attachment, unilateral);

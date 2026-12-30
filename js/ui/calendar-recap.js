@@ -4,10 +4,12 @@ import { listen } from '../core/store.js';
 import { playMotion } from '../core/router.js';
 import { DOW_LETTER, MONTHS, fmtShort, mondayIndex, parseYmd, ymd } from '../core/dates.js';
 import { calendarRecap } from '../domain/calendar.js';
+import { rankFromScore } from '../domain/ranks.js';
 import { fromKg } from '../domain/load-values.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import { account } from '../cloud/sync.js';
-import { state } from '../state.js';
+import { state, currentStrengthStats } from '../state.js';
+import { paintStrength, rankBadge, showRankInfo } from './strength.js';
 import { openSheet } from './sheet.js';
 import { openRecapImages } from './workout-recap.js';
 import { tr } from './preferences.js';
@@ -51,7 +53,7 @@ function calendarDays(report) {
 }
 
 function activity(report) {
-  const {current,annual} = report;
+  const {current,annual,rank} = report;
   return html`<div class="story-hero"><strong>${format(current.workouts)}</strong><div><h3>${current.workouts === 1 ? 'Workout' : 'Workouts'}</h3>
     <p>${count(report.days.length,'gym day')}${current.seconds ? ' · ' + duration(current.seconds) : ''}</p></div></div>
     <div class="story-months${annual ? ' story-year' : ''}" aria-hidden="true">${report.months.map(month => html`
@@ -61,7 +63,12 @@ function activity(report) {
           ${Array.from({length:month.first},() => html`<i></i>`)}
           ${month.days.map(day => html`<span class="${day.trained ? 'trained' : day.future ? 'future' : ''}">${annual ? '' : day.day}</span>`)}
         </div></div>`)}</div>
-    <span class="sr-only">${report.days.map(d=>fmtShort(d.date)).join(', ')}</span>`;
+    <span class="sr-only">${report.days.map(d=>fmtShort(d.date)).join(', ')}</span>
+    <button class="story-rank" type="button" data-story-ladder aria-haspopup="dialog">
+      ${rankBadge(rank,'mini')}
+      <b>${rank?.name || 'Unranked'}${rank ? html` <small>${rank.lp} LP</small>` : ''}</b>
+      <span>${tr('Rank ladder','Rangliste')} ${icons.chevron}</span>
+    </button>`;
 }
 
 function rhythm(report) {
@@ -119,32 +126,40 @@ function curve(report,w,h) {
 
 export function openCalendarRecap(period, shareOnly) {
   const owner = account.user?.id, today = ymd();
+  const history = currentStrengthStats().history;
   const reports = new Map();
   function get(key) {
     if (!reports.has(key)) {
       const report = calendarRecap(state,key,today);
       if (!report) return null;
+      // Reuse the calendar's overall strength history, including hidden-lift
+      // settings. A later workout cannot change a past period's closing tier.
+      const score = history.findLast(point => point.date <= report.end);
+      report.rank = score ? rankFromScore(score.w) : null;
       report.months = calendarDays(report);
       reports.set(key,report);
     }
     return reports.get(key);
   }
-  let report = get(period);
-  if (!report) return toast('No workouts logged in this period.');
   const year = period.slice(0,4);
-  const periods = report.annual ? [[year,year]] : [[period,monthName(report.start)],[year,year]];
+  let report = get(year);
+  if (!report) return toast('No workouts logged in this period.');
+  const periods = [[year,year]];
+  if (period !== year && get(period)) periods.push([period,monthName(get(period).start)]);
   function share() {
     if (owner !== account.user?.id) return;
     return openRecapImages({
       title:tr('Share stats','Statistik teilen'), className:'stats-share', groupLabel:'Period',
       styles:periods, initial:report.period,
+      headerAction:{label:tr('Rank ladder','Rangliste'), open:key => showRankInfo(get(key).rank)},
       async paint(canvas,key) {
         const card = get(key);
         const {renderStatsCard} = await import('./recap-card.js');
         const label = title(card), change = comparison(card);
         await renderStatsCard(canvas,card,{label,change,time:duration(card.current.seconds),points:curve(card,936,120)});
         return {filename:'gym-stats-' + key + '.png', label:[label,count(card.current.workouts,'workout'),
-          count(card.streak,'day') + ' streak',count(card.current.sets,'set'),change].join(' · ')};
+          count(card.streak,'day') + ' streak',count(card.current.sets,'set'),
+          card.rank ? card.rank.name + ' · ' + card.rank.lp + ' LP' : 'Unranked',change].join(' · ')};
       },
     });
   }
@@ -175,6 +190,7 @@ export function openCalendarRecap(period, shareOnly) {
         step = index;
         sheet.querySelector('.sheet-body').scrollTop = 0;
         render(stage,html`<div data-slide="${step}"><span class="sr-only">${step+1} of ${slides.length}</span>${slides[step](report)}</div>`);
+        if (step === 0) paintStrength(stage,{animate:false});
         stage.querySelectorAll('[data-height]').forEach(bar => bar.style.height = bar.dataset.height * .68 + '%');
         if (step === 0) render(sheet.querySelector('.story-rail'),html`${slides.map(()=>html`<span></span>`)}`);
         sheet.querySelectorAll('[data-story-period]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period === report.period)));
@@ -189,6 +205,9 @@ export function openCalendarRecap(period, shareOnly) {
         }
       };
       sheet.querySelectorAll('[data-story-period]').forEach(b=>b.onclick=()=>{report=get(b.dataset.period);show(0);});
+      stage.addEventListener('click',event=>{
+        if (event.target.closest('[data-story-ladder]') && owner === account.user?.id) showRankInfo(report.rank);
+      });
       prev.onclick = () => show(step-1);
       next.onclick = () => step === steps().length-1 ? close() : show(step+1);
       send.onclick = share;
