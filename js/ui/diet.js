@@ -496,6 +496,7 @@ export function showDietSection(name) {
 }
 
 function dietBackupText() {
+  if (!account.user) return tr('On this device only','Nur auf diesem Gerät');
   const status = foodBackupStatus(account.user?.id);
   if (status === 'synced') return 'Diary synced';
   if (status === 'unavailable') return 'This diary is saved on this device. Cloud backup is unavailable.';

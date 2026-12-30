@@ -100,7 +100,7 @@ function heartbeat() {
 }
 let lastWorkoutSent = false;
 
-export function initPresence() {
+export function initPresence(showingFriendStatus) {
   listen('gym:account', () => {
     if (!progressShared()) shared = null;
     if (owner !== account.user?.id) { owner = undefined; lastSeen.clear(); }
@@ -113,7 +113,7 @@ export function initPresence() {
   // "Active now" labels tick every second, but the server is asked only every 5 s.
   let tick = 0;
   setInterval(() => {
-    if (!readyUser() || !document.querySelector('#page-crew.active #crew-panel, .member-profile-sheet [data-member-avatar], .training-roster-sheet')) { tick = 0; return; }
+    if (!readyUser() || (!showingFriendStatus() && !document.querySelector('.member-profile-sheet [data-member-avatar], .training-roster-sheet'))) { tick = 0; return; }
     emit('gym:presence');
     if (tick++ % 5 === 0) refreshPresence();
   }, 1000);

@@ -545,7 +545,9 @@ function settingsSectionBody(section) {
       </label>`)}
   </div>`;
   if (section === 'training') return html`${trainingCard()}${equipmentSettings()}${account.user ? exerciseLeaderboardsCard() : ''}`;
-  if (section === 'backup') return html`${backupCard()}${foodBackupControls()}`;
+  if (section === 'backup') return html`
+    ${account.user && account.ready && account.status ? html`<p class="muted small" role="status" data-account-sync>${account.status}</p>` : ''}
+    ${backupCard()}${foodBackupControls()}`;
   if (section === 'privacy') {
     const web = previewWeb(), support = updateAlertsSupport();
     const visible = account.profile?.public_profile !== false;

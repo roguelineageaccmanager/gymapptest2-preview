@@ -147,18 +147,69 @@ export function cloudConfigured() {
   return !previewDemoProfile && !!(window.supabase && cfg.url && cfg.anonKey && !/YOUR_|PASTE_/i.test(cfg.url + cfg.anonKey));
 }
 
-// Fail fast when offline and give up on a stuck request after 15 s, so a sync
-// never keeps the user waiting.
-export function boundedFetch(input, init = {}) {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.reject(new TypeError('Failed to fetch (offline)'));
-  // AbortSignal.timeout/any are missing in older Android WebViews; build it by hand.
+// The same deadline covers the headers and body. Older WebViews don't have
+// AbortSignal.timeout/any, and can discard the reason passed to abort().
+export async function boundedFetch(input, init = {}) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new TypeError('Failed to fetch (offline)');
+  const caller = init.signal === undefined ? input?.signal : init.signal;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(new DOMException('The request timed out', 'TimeoutError')), 15000);
-  if (init.signal) {
-    if (init.signal.aborted) controller.abort(init.signal.reason);
-    else init.signal.addEventListener('abort', () => controller.abort(init.signal.reason), { once: true });
+  let aborted, stopReading;
+  const cleanup = () => {
+    clearTimeout(timer);
+    caller?.removeEventListener('abort', forwardAbort);
+  };
+  const abort = reason => {
+    aborted = reason;
+    cleanup();
+    controller.abort(reason);
+    stopReading?.(reason);
+  };
+  const forwardAbort = () => abort(caller.reason ?? new DOMException('The request was aborted', 'AbortError'));
+  const timer = setTimeout(() => abort(new DOMException('The request timed out', 'TimeoutError')), 15000);
+
+  try {
+    if (caller?.aborted) { forwardAbort(); throw aborted; }
+    caller?.addEventListener('abort', forwardAbort, { once: true });
+    const response = await fetch(input, { ...init, signal: controller.signal });
+    if (controller.signal.aborted) throw aborted;
+    // Chrome can expose an empty stream for a 204. Reconstructing that
+    // response with a stream would turn a successful write into an error.
+    const method = init.method ?? input?.method;
+    if (!response.body || [204, 205, 304].includes(response.status) || method?.toUpperCase() === 'HEAD') {
+      cleanup();
+      return response;
+    }
+
+    // Relay only what the consumer pulls. Cloning and draining a second
+    // branch would buffer entire progress-photo downloads on the phone.
+    const reader = response.body.getReader();
+    reader.closed.then(cleanup, cleanup);
+    const body = new ReadableStream({
+      start(output) {
+        stopReading = reason => {
+          output.error(reason);
+          reader.cancel(reason).catch(() => {}); // Fetch may already have errored.
+        };
+      },
+      async pull(output) {
+        const { done, value } = await reader.read();
+        if (controller.signal.aborted) return;
+        if (done) output.close();
+        else output.enqueue(value);
+      },
+      cancel(reason) {
+        cleanup();
+        return reader.cancel(reason);
+      },
+    });
+    const result = new Response(body, response);
+    // ResponseInit carries status, statusText and headers but omits these.
+    for (const key of ['url', 'redirected', 'type']) Object.defineProperty(result, key, { value: response[key] });
+    return result;
+  } catch (error) {
+    cleanup();
+    throw controller.signal.aborted ? aborted : error;
   }
-  return fetch(input, { ...init, signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
 export const supabase = cloudConfigured()

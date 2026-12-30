@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Preview sync recovery · 5.5.2 build da48fe89615efd00
+
+- Started from `d827680b` and preserved the training, Calendar, sharing, Meals and chart updates. This release changes client code only. Hosted functions, tables, permissions and notification settings are unchanged.
+- The 15-second cloud request deadline now covers reading the response. Forward empty responses unchanged because Chrome can expose an empty stream for a successful 204. This matters for photo uploads and notification settings.
+- Diary and weigh-in sync retry temporary failures with the existing bounded delays and reconnect handling. Error messages clear per area and account. A successful diary retry cannot hide a failed workout backup. Guest diaries show device-only storage.
+- Gym dates keeps the confirmed reply and invitation count until a save succeeds. Friends avoids fetching hidden leaderboards and presence on screens without status labels. Workout heartbeats, visible profiles, rosters and manual refresh still work.
+- Lint and the service-worker hash check passed, along with 317 unit, 86 Chrome UI, five iPhone-sized WebKit and 17 offline/update tests. The persistent offline restart test passed separately after timing out during a parallel run. Verified photo uploads, notification preferences, interrupted backup recovery and overlapping replies with synthetic accounts and local fixtures. Real accounts and physical phones were not exercised.
+
 ## Stats chart touch controls · 5.5.2 build 4781b0a5dd53d371
 
 - Tap or drag across either Analytics chart to select the closest plotted date. The dashed guide follows the selected point. Values and comparisons use the existing history and calculations. Vertical scrolling, pinch zoom and keyboard navigation remain available.

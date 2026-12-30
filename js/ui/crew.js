@@ -54,6 +54,8 @@ let openingNotice = null;
 let queued = null; // { promise, resolve } of the load that runs after the current one
 let leaderboardRequest = null;
 let leaderboardOwner = null;
+let leaderboardReadAt = 0;
+const showingScores = () => currentPage() === 'crew' && ['ranking','friends'].includes(crew.tab);
 let trainingKey = '';
 const friendsKey = () => (crew.friendships?.friends || []).map(x=>x.userId).sort().join('|');
 let retrying = false; // a "Try again" the user pressed is running
@@ -126,6 +128,9 @@ function loadLeaderboard(invalidate = false) {
     if (invalidate) leaderboardRequest.stale = true;
     return leaderboardRequest.promise;
   }
+  // Keep the request badge up to date everywhere, but only fetch workout
+  // summaries for visible lists. Re-entering either list refreshes its data.
+  if (!showingScores() || document.hidden) return;
   if (!crew.friendships) {
     if (crew.error) return;
     return (loading || refreshCrew()).then(()=>{ if (me() === owner && crew.friendships) return loadLeaderboard(); });
@@ -141,8 +146,9 @@ function loadLeaderboard(invalidate = false) {
       return loadLeaderboard();
     }
     leaderboardOwner = owner;
+    leaderboardReadAt = Date.now();
     crew.leaderboard = r.error ? { error: r.error } : r.data;
-    if (currentPage() === 'crew' && ['ranking','friends'].includes(crew.tab)) renderCrew();
+    if (showingScores()) renderCrew();
     if (!r.error) {
       const ids = r.data.map(row => row.user_id);
       loadProfilePictures(ids);
@@ -154,11 +160,15 @@ function loadLeaderboard(invalidate = false) {
   return request.promise;
 }
 
-async function loadTabData() {
+async function loadTabData(previousTab) {
   if (!account.user) return;
-  if (crew.tab === 'ranking' || crew.tab === 'friends') await loadLeaderboard();
-  if (crew.tab === 'announcements') await refreshAnnouncements();
-  if (crew.tab === 'dates') await refreshGymDates();
+  // Friend cards use the board's ranks and trained-today marks. Keep their
+  // normal poll and manual refresh, but reuse the board just shown to them.
+  if (previousTab === 'ranking' && crew.tab === 'friends' && leaderboardOwner === me() && Array.isArray(crew.leaderboard)
+      && Date.now() - leaderboardReadAt < REFRESH_MS) return;
+  if (showingScores()) return loadLeaderboard();
+  if (crew.tab === 'announcements') return refreshAnnouncements();
+  if (crew.tab === 'dates') return refreshGymDates();
 }
 
 function clearCrew() {
@@ -167,6 +177,7 @@ function clearCrew() {
   closeCrewAnnouncements(false,true);
   leaderboardRequest = null;
   leaderboardOwner = null;
+  leaderboardReadAt = 0;
   Object.assign(crew, { tab: 'ranking', friendships: null, nextWorkouts: [], leaderboard: null, shared: null, sharedThemes: null, error: '', loadedFor: null });
   if (demoViewer()) crew.friendships = demoCrew().friendships;
   updateBadge();
@@ -580,18 +591,26 @@ export function initCrew() {
     if (currentPage()==='crew' && ['ranking','friends'].includes(crew.tab) && trainingKey !== trainingSignature()) renderCrew();
   });
   on(page, 'click', '[data-gd-open]', () => emit('gym:open-dates'));
-  on(page, 'click', '[data-crew-jump]', (e, b) => { crew.tab = b.dataset.crewJump; renderCrew(); loadTabData(); $('crew-tab-' + crew.tab)?.focus({ preventScroll: true }); });
+  on(page, 'click', '[data-crew-jump]', (e, b) => {
+    const previous = crew.tab;
+    crew.tab = b.dataset.crewJump;
+    renderCrew();
+    loadTabData(previous);
+    $('crew-tab-' + crew.tab)?.focus({ preventScroll: true });
+  });
   on(page, 'click', '[data-add-friend-open]', () => {
-    if (crew.tab !== 'friends') { crew.tab = 'friends'; renderCrew(); loadTabData(); }
+    const previous = crew.tab;
+    if (previous !== 'friends') { crew.tab = 'friends'; renderCrew(); loadTabData(previous); }
     const input = $('friendName'); input?.scrollIntoView({ block: 'center', behavior: 'smooth' }); input?.focus({ preventScroll: true });
   });
   on(page, 'click', '[data-back-announcements]', () => closeCrewAnnouncements());
   on(page, 'click', '[data-crew-tab]', (e, b) => {
     if(!SECTIONS.some(([id])=>id===b.dataset.crewTab))return;
     if (b.dataset.crewTab === 'announcements') { showCrewAnnouncements(); return; }
+    const previous = crew.tab;
     if (!switchSectionTab(b, () => { crew.tab = b.dataset.crewTab; renderCrew(); })) return;
     $('crew-tab-' + crew.tab)?.focus({ preventScroll: true });
-    loadTabData();
+    loadTabData(previous);
     if (crew.tab !== 'ranking') refreshCrew(); // pick up friend requests sent since the last poll
   });
   // A retry the user asked for keeps its button (busy) and says how it went.
@@ -666,7 +685,7 @@ export function initCrew() {
   on(page, 'click', '[data-decline]', (e, b) => removeOrBlock(b.dataset.decline, b.dataset.user, b.dataset.name, 'request'));
   on(page, 'click', '[data-cancel-request]', async (e, b) => { if (await act(b.dataset.cancelRequest, () => socialActions().removeFriendship(b.dataset.cancelRequest), 'Request cancelled.')) refreshCrew(); });
   listen('gym:scores-updated', () => {
-    if (currentPage() === 'crew' && ['ranking','friends'].includes(crew.tab)) {
+    if (showingScores()) {
       if (demoViewer()) renderCrew();
       else loadLeaderboard(true);
     } else if (leaderboardRequest) leaderboardRequest.stale = true;
@@ -685,8 +704,13 @@ export function initCrew() {
     }
     refresh('crew');
   });
-  initPresence();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && account.user) { refreshCrew(); if (currentPage() === 'crew') { refreshPresence(); loadTabData(); } } });
+  initPresence(showingScores);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !account.user) return;
+    refreshCrew();
+    if (showingScores()) refreshPresence();
+    if (currentPage() === 'crew') loadTabData();
+  });
   // Keep friend requests current across visible app pages.
   setInterval(() => {
     if (document.hidden || !account.user || loading) return;
@@ -698,7 +722,7 @@ export function initCrew() {
 export function onCrewShown() {
   if (!account.user) return;
   if (!loading) refreshCrew();
-  refreshPresence();
+  if (showingScores()) refreshPresence();
   loadTabData();
 }
 
@@ -724,10 +748,14 @@ async function openSocialNotice(kind, id) {
   closeCrewAnnouncements(false, true);
   const dates = kind === 'dates', friend = kind === 'friends';
   const tab = dates ? 'dates' : 'friends';
+  const previous = crew.tab;
   crew.tab = tab;
   const initialLoad = loadingFor === me() && crew.loadedFor !== me() && loading;
   const ready = dates ? refreshGymDates(id) : initialLoad || refreshCrew();
-  if (currentPage() === 'crew') renderCrew(); else go('crew');
+  if (currentPage() === 'crew') {
+    renderCrew();
+    if (!dates) loadTabData(previous);
+  } else go('crew');
   await ready;
   if (openingNotice !== notice) return;
   openingNotice = null;

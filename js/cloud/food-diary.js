@@ -141,6 +141,16 @@ function status(uid, value) {
 
 export function markFoodBackupPending(uid) { status(uid, 'pending'); }
 
+// PostgREST reports HTTP status alongside the error. Keep it for the
+// scheduler without retaining the response or any diary contents.
+function checkDiaryRequest({error, status}) {
+  if (!error) return;
+  const failure = new Error(error.message || 'Diary request failed');
+  failure.status = status || error.status;
+  failure.code = error.code;
+  throw failure;
+}
+
 export async function syncFoodDiary(uid, stale) {
   const key = prefix(uid), baseKey = key + ':cloud-base';
   status(uid, 'pending');
@@ -149,7 +159,7 @@ export async function syncFoodDiary(uid, stale) {
     for (let attempt = 0; attempt < 4; attempt++) {
       const loaded = await supabase.from('private_food_diaries').select('revision,diary').eq('user_id', uid).maybeSingle();
       if (stale()) return false;
-      if (loaded.error) throw loaded.error;
+      checkDiaryRequest(loaded);
       const base = read(baseKey, {}), local = snapshot(uid), remote = loaded.data?.diary || {};
       let revision = loaded.data?.revision ?? 0;
       if (base.revision > revision) continue; // An open tab already synced a newer read.
@@ -159,7 +169,7 @@ export async function syncFoodDiary(uid, stale) {
           expected_user: uid, expected_revision: loaded.data?.revision ?? null, next_diary: next,
         });
         if (stale()) return false;
-        if (saved.error) throw saved.error;
+        checkDiaryRequest(saved);
         if (!saved.data) continue; // Another device saved first; read its changes before retrying.
         revision++;
       }
@@ -176,7 +186,10 @@ export async function syncFoodDiary(uid, stale) {
   } catch (error) {
     if (stale()) return false;
     status(uid, isMissingSchema(error) ? 'unavailable' : 'error');
-    return !hasData(snapshot(uid)) && !hasData(read(baseKey, {}).diary || {}) && readText(guestTargetKey) !== uid;
+    // An empty diary has nothing to back up. Otherwise the scheduler needs
+    // the transport error to distinguish a transient failure from a rejection.
+    if (!hasData(snapshot(uid)) && !hasData(read(baseKey, {}).diary || {}) && readText(guestTargetKey) !== uid) return true;
+    throw error;
   }
   if (!stale()) status(uid, 'error');
   return false;

@@ -15,7 +15,7 @@ import { mergeLogs, mergeProgress, mergeBypass, dailySummaries, sessionKey, sani
 import { isWeightDate, mergeWeights } from '../domain/weights.js';
 import { emit, listen, writeText, readText, read, write, remove, KEYS, previewStorage, previewStorageEventKey } from '../core/store.js';
 import { makeBackup } from '../domain/backup.js';
-import { wantsGuestFoodDecision, setGuestFoodDecision, migrateGuestFood, removeFoodCopy, syncFoodDiary, markFoodBackupPending } from './food-diary.js';
+import { wantsGuestFoodDecision, setGuestFoodDecision, migrateGuestFood, removeFoodCopy, syncFoodDiary, markFoodBackupPending, foodBackupStatus } from './food-diary.js';
 import { ymd, addDays } from '../core/dates.js';
 
 export const account = {
@@ -89,17 +89,21 @@ export function initAccount({calendarVisible = () => false} = {}) {
   window.addEventListener('online', () => {
     if (!account.user || !account.ready) return;
     if (!fullSync) { void syncAll(); return; }
-    // Joining an old offline sync is insufficient if it already tried to
-    // upload this workout. Coalesce reconnects and re-read only on failure.
-    resumeWorkoutSync();
+    // The full sync may already have passed the failed area, or its
+    // offline request may still be settling. Re-read only on failure.
+    resumeFailedSync();
   });
   document.addEventListener('visibilitychange', () => {
     // One wake-up has one owner. A full sync already reads the plan and calendar.
     if (document.hidden || !navigator.onLine || !account.user || !account.ready || fullSync) return;
     if (Date.now() - lastSyncAttempt > 5 * 60 * 1000) syncAll();
-    else if (workoutFailures.plan || workoutFailures.data) resumeWorkoutSync();
-    else if (calendarVisible()) refreshCalendarData();
-    else checkPlanRevision();
+    else {
+      const workoutRetry = retryCounts.plan || retryCounts.data;
+      resumeFailedSync();
+      if (workoutRetry) return;
+      if (calendarVisible()) refreshCalendarData();
+      else checkPlanRevision();
+    }
   });
 }
 
@@ -125,7 +129,8 @@ async function checkPlanRevision() {
 }
 function retire() {
   generation++;
-  workoutFailures.plan = workoutFailures.data = 0;
+  for (const area of Object.keys(retryCounts)) retryCounts[area] = 0;
+  syncIssues.clear();
   planRevision = undefined;
   fullSync = null;
   lastSyncAttempt = 0;
@@ -364,33 +369,66 @@ const running = {}, again = {}, timers = {};
 
 // Wi-Fi can stay connected while a request times out, so the browser may
 // never fire online. Use the same read/merge/write path for every attempt.
-const workoutFailures = {plan:0, data:0};
+const retryCounts = {plan:0, data:0, food:0, weights:0};
 const retryDelays = [5000, 15000, 45000, 120000];
-function resumeWorkoutSync() {
+function resumeFailedSync() {
   const owner = generation;
-  for (const area of Object.keys(workoutFailures)) {
+  for (const area of Object.keys(retryCounts)) {
     const resume = () => {
-      if (owner === generation && workoutFailures[area] && navigator.onLine !== false) queue(area, 0);
+      if (owner === generation && retryCounts[area] && navigator.onLine !== false) queue(area, 0);
     };
     if (running[area]) void running[area].then(resume);
     else resume();
   }
 }
 
-function retryWorkoutSync(area, error) {
+function retryTransientSync(area, error) {
   const offline = navigator.onLine === false;
-  const transient = [408, 429, 500, 502, 503, 504].includes(error?.status) ||
+  const transient = error?.status ? [408, 429, 500, 502, 503, 504].includes(error.status) :
     /failed to fetch|fetch failed|networkerror|network request failed|load failed|offline|timed? ?out|timeouterror/i.test(error?.message);
-  if (!transient) { workoutFailures[area] = 0; return; }
-  const delay = retryDelays[workoutFailures[area]++];
+  if (!transient) { retryCounts[area] = 0; return; }
+  const delay = retryDelays[retryCounts[area]++];
   if (!offline && delay !== undefined) queue(area, delay);
+}
+
+// A successful retry must only clear its own error. In particular a diary
+// retry says nothing about a workout that still needs to upload.
+const syncIssues = new Map();
+const areaNames = { plan:'Plan', data:'Workouts', weights:'Weigh-ins', food:'Diary', settings:'Settings', scores:'Scores' };
+function showSyncIssue() {
+  const entry = [...syncIssues].find(([, issue]) => issue.tone === 'error') || syncIssues.entries().next().value;
+  if (!entry) return;
+  const [area, {message, tone}] = entry;
+  if (account.statusArea !== area || account.status !== message) setStatus(message, tone, area);
+}
+
+function settleArea(area, ok, error) {
+  if (Object.hasOwn(retryCounts, area)) {
+    if (ok || !error) retryCounts[area] = 0;
+    else retryTransientSync(area, error);
+  }
+  if (ok) {
+    if (!syncIssues.delete(area)) return;
+    if (syncIssues.size) showSyncIssue();
+    else if (!fullSync) setStatus(areaNames[area] + ' synced.', 'ok');
+    return;
+  }
+  const diary = area === 'food' && foodBackupStatus(account.user.id);
+  const pending = diary === 'pending';
+  const message = pending ? 'Diary changes waiting to sync.' :
+    diary === 'unavailable' ? 'Diary saved on this device. Cloud backup unavailable.' :
+    area === 'food' ? 'Diary backup failed. Retry in Settings.' :
+    error ? 'Saved on this phone. Cloud sync failed: ' + errorText(error) :
+    areaNames[area] + ' did not finish syncing.';
+  syncIssues.set(area, {message, tone:pending ? 'default' : 'error'});
+  showSyncIssue();
 }
 
 function run(area) {
   if (!account.user || !account.ready) return Promise.resolve(false);
   if (running[area]) { again[area] = true; return running[area]; }
-  const started = generation;
-  const stale = () => started !== generation;
+  const started = generation, uid = account.user.id;
+  const stale = () => started !== generation || uid !== account.user?.id || !account.ready;
   const job = (async () => {
     let ok;
     try {
@@ -408,18 +446,12 @@ function run(area) {
           if (!again[area] || stale()) throw error;
           ok = false;
         }
-        if (ok && !stale() && Object.hasOwn(workoutFailures, area)) {
-          workoutFailures[area] = 0;
-          if (account.statusArea === area) setStatus(area === 'plan' ? 'Plan synced.' : 'Workouts synced.', 'ok');
-        }
         if (ok && !stale() && ['plan','weights'].includes(area)) queue('scores');
       } while (again[area] && account.user && account.ready && !stale());
+      if (!stale()) settleArea(area, ok);
     } catch (error) {
       ok = false;
-      if (!stale()) {
-        if (Object.hasOwn(workoutFailures, area)) retryWorkoutSync(area, error);
-        setStatus('Saved on this phone. Cloud sync failed: ' + errorText(error), 'error', area);
-      }
+      if (!stale()) settleArea(area, false, error);
     } finally {
       if (running[area] === job) running[area] = null;
     }
@@ -949,12 +981,14 @@ async function finishFullSync(generationAtStart, uid) {
   if (!current()) return false;
   results.push(await run('scores'));
   if (!current()) return false;
-  if (results.every(Boolean)) {
+  const complete = results.every(Boolean) && !syncIssues.size;
+  if (complete) {
     account.lastSync = Date.now();
     setStatus('Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), 'ok');
-  }
+  } else if (syncIssues.size) showSyncIssue();
+  else setStatus('Sync interrupted. Check again.', 'default');
   emit('gym:synced');
-  return results.every(Boolean);
+  return complete;
 }
 
 // ---------- account actions (return an error message, or '' on success) ----------

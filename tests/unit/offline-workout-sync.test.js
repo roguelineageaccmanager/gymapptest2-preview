@@ -8,6 +8,9 @@ const workout = {
 };
 const offline = {error:{message:'TypeError: Failed to fetch (offline)',code:''}};
 let sync, phone, remote, readData, saveData, readWeights, readPlan, savePlan;
+let readDiary, saveDiary;
+const diaryKey = 'gymTrackerPreview:dietDiary:' + user.id;
+const meal = [{id:'test-meal', portions:1}];
 
 beforeEach(async () => {
   vi.useFakeTimers();
@@ -23,15 +26,18 @@ beforeEach(async () => {
   readPlan = vi.fn(async () => ({data:null}));
   savePlan = vi.fn(async () => ({}));
   readWeights = vi.fn(async () => ({data:[]}));
+  readDiary = vi.fn(async () => ({data:null}));
+  saveDiary = vi.fn(async () => ({data:1}));
   saveData = vi.fn(async row => { remote=structuredClone(row); return {}; });
   const supabase = {
+    rpc:saveDiary,
     auth:{onAuthStateChange:vi.fn(), getSession:async()=>({data:{session:{user}}})},
     from(table) {
       return {
         select(){return this;}, eq(){return this;}, order(){return this;},
         single:async()=>({data:{share_scores:false}}),
         delete:()=>({eq:async()=>({})}),
-        maybeSingle:table==='workout_data' ? readData : readPlan,
+        maybeSingle:table==='private_food_diaries' ? readDiary : table==='workout_data' ? readData : readPlan,
         limit:readWeights,
         insert:table==='workout_data' ? saveData : savePlan,
       };
@@ -40,7 +46,6 @@ beforeEach(async () => {
   vi.doMock('../../js/cloud/client.js',()=>({
     supabase,isMissingSchema:()=>false,errorText:e=>e.message,requestAccountPreferences:async()=>({}),
   }));
-  vi.doMock('../../js/cloud/food-diary.js',()=>({syncFoodDiary:async()=>true}));
   sync = await import('../../js/cloud/sync.js');
   phone = await import('../../js/state.js');
   sync.initAccount();
@@ -54,7 +59,6 @@ afterEach(()=>{
   vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.doUnmock('../../js/cloud/client.js');
-  vi.doUnmock('../../js/cloud/food-diary.js');
   vi.resetModules();
 });
 
@@ -171,4 +175,101 @@ it('does not retry a rejected payload automatically',async()=>{
   expect(saveData).toHaveBeenCalledTimes(1);
   expect(status()).toBe('Waiting to sync');
   expect(sync.account.statusTone).toBe('error');
+});
+
+it('coalesces repeated reconnects after a failed diary read while weights are pending',async()=>{
+  localStorage.setItem(diaryKey,JSON.stringify(meal));
+  const weights=Promise.withResolvers();
+  readWeights.mockReturnValueOnce(weights.promise);
+  readDiary.mockResolvedValueOnce(offline);
+  navigator.onLine=false;
+  const first=sync.syncAll();
+  await vi.advanceTimersByTimeAsync(1);
+  expect(readDiary).toHaveBeenCalledOnce();
+  expect(sync.account.statusArea).toBe('food');
+  reconnect();
+  reconnect();
+  weights.resolve({data:[]});
+  await first;
+  await vi.advanceTimersByTimeAsync(10000);
+  expect(sync.account.statusTone).toBe('ok');
+  expect(sync.account.status).toBe('Diary synced.');
+  expect(readDiary).toHaveBeenCalledTimes(2);
+  expect(saveDiary).toHaveBeenCalledOnce();
+  expect(saveDiary).toHaveBeenCalledWith('save_private_food_diary',expect.objectContaining({
+    expected_user:user.id,next_diary:{'':meal},
+  }));
+  expect(JSON.parse(localStorage.getItem(diaryKey))).toEqual(meal);
+});
+
+it('settles a failed backup, keeps later edits and cancels the scheduled retry on manual success',async()=>{
+  localStorage.setItem(diaryKey,JSON.stringify(meal));
+  readDiary.mockResolvedValueOnce({status:503,error:{message:'Service unavailable'}});
+  expect(await sync.syncAll()).toBe(false);
+  expect(sync.account.statusTone).toBe('error');
+  expect(sync.account.statusArea).toBe('food');
+  const edited=[{...meal[0],portions:2}];
+  localStorage.setItem(diaryKey,JSON.stringify(edited));
+  expect(await sync.retryFoodBackup()).toBe(true);
+  expect(sync.account.statusTone).toBe('ok');
+  expect(sync.account.lastSync).toBe(0);
+  await vi.advanceTimersByTimeAsync(6000);
+  expect(readDiary).toHaveBeenCalledTimes(2);
+  expect(saveDiary.mock.calls[0][1].next_diary['']).toEqual(edited);
+});
+
+it('does not let a successful meal retry hide another failure or retry a permission error',async()=>{
+  localStorage.setItem(diaryKey,JSON.stringify(meal));
+  readDiary.mockResolvedValueOnce({status:403,error:{message:'Permission denied'}});
+  readData.mockResolvedValueOnce({error:{code:'23514',message:'Rejected workout'}});
+  expect(await sync.syncAll()).toBe(false);
+  await vi.advanceTimersByTimeAsync(60000);
+  expect(readDiary).toHaveBeenCalledOnce();
+  expect(await sync.retryFoodBackup()).toBe(true);
+  expect(sync.account.statusArea).toBe('data');
+  expect(sync.account.statusTone).toBe('error');
+  expect(sync.account.status).toContain('Rejected workout');
+});
+
+it('never retries a previous owner’s diary or weigh-ins',async()=>{
+  localStorage.setItem(diaryKey,JSON.stringify(meal));
+  readDiary.mockResolvedValueOnce(offline);
+  readWeights.mockResolvedValueOnce(offline);
+  expect(await sync.syncAll()).toBe(false);
+  sync.stopSyncs();
+  sync.account.user={id:'someone-else'};
+  await vi.advanceTimersByTimeAsync(60000);
+  expect(readDiary).toHaveBeenCalledOnce();
+  expect(readWeights).toHaveBeenCalledOnce();
+  expect(saveDiary).not.toHaveBeenCalled();
+});
+
+it('does not block an empty diary and retries an interrupted weight read once',async()=>{
+  readDiary.mockResolvedValueOnce(offline);
+  readWeights.mockResolvedValueOnce(offline);
+  expect(await sync.syncAll()).toBe(false);
+  expect(sync.account.statusArea).toBe('weights');
+  await vi.advanceTimersByTimeAsync(6000);
+  expect(readDiary).toHaveBeenCalledOnce();
+  expect(readWeights).toHaveBeenCalledTimes(2);
+  expect(sync.account.statusTone).toBe('ok');
+});
+
+it('finishes an incomplete diary status after the next local edit syncs',async()=>{
+  localStorage.setItem(diaryKey,JSON.stringify(meal));
+  const pending=Promise.withResolvers();
+  saveDiary.mockReturnValueOnce(pending.promise);
+  const first=sync.syncAll();
+  await vi.advanceTimersByTimeAsync(1);
+  const edited=[{...meal[0],portions:3}];
+  localStorage.setItem(diaryKey,JSON.stringify(edited));
+  window.dispatchEvent(new CustomEvent('gym:food-local-change',{detail:{key:'dietDiary:'+user.id}}));
+  pending.resolve({data:1});
+  expect(await first).toBe(false);
+  expect(sync.account.status).toBe('Diary changes waiting to sync.');
+  readDiary.mockResolvedValue({data:{revision:1,diary:{'':meal}}});
+  saveDiary.mockResolvedValue({data:2});
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(sync.account.statusTone).toBe('ok');
+  expect(saveDiary.mock.lastCall[1].next_diary['']).toEqual(edited);
 });

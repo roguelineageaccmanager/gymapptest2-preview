@@ -162,3 +162,45 @@ test('Demo profiles show local training and meals and let you copy only a friend
   await expect.poll(planSize).toBe(before+1+count);
   expectLocal();
 });
+
+test('a failed or overlapping reply preserves the confirmed answer and invite badge', async ({page,baseURL}) => {
+  const expectLocal = await openDemoFriends(page, baseURL, 320);
+  await page.locator('#crew-tab-dates').click();
+  const group=page.locator('.gd-card .gd-reply');
+  await expect(group).toBeVisible();
+  const invites=()=>page.evaluate(async()=>(await import('/js/ui/gym-dates.js')).openInvites());
+  const count=await invites();
+  expect(count).toBeGreaterThan(0);
+  await page.evaluate(async()=>{
+    const {demoDates}=await import('/js/cloud/demo-social.js');
+    const reply=demoDates.reply;
+    window.replyAttempts=0;
+    demoDates.reply=()=>new Promise(resolve=>{
+      window.replyAttempts++;
+      window.rejectAnswer=()=>{ demoDates.reply=reply; resolve({error:'Test connection interrupted'}); };
+    });
+  });
+  await group.locator('[data-gd-reply=going]').click();
+  await expect(group).toHaveAttribute('aria-busy','true');
+  await group.locator('[data-gd-reply=late]').dispatchEvent('click');
+  expect(await page.evaluate(()=>window.replyAttempts)).toBe(1);
+  expect(await invites()).toBe(count);
+  await page.evaluate(()=>window.rejectAnswer());
+  await expect(group).toHaveAttribute('aria-busy','false');
+  await expect(group.locator('[aria-pressed=true]')).toHaveCount(0);
+  expect(await invites()).toBe(count);
+  await page.evaluate(async()=>{
+    const {demoDates}=await import('/js/cloud/demo-social.js');
+    const {refreshGymDates}=await import('/js/ui/gym-dates.js');
+    const load=demoDates.loadDates, snapshot=load();
+    demoDates.loadDates=()=>new Promise(resolve=>{
+      window.finishRead=()=>{ demoDates.loadDates=load; resolve(snapshot); };
+    });
+    void refreshGymDates();
+  });
+  await group.locator('[data-gd-reply=going]').click();
+  await page.evaluate(()=>window.finishRead());
+  await expect(group.locator('[data-gd-reply=going]')).toHaveAttribute('aria-pressed','true');
+  expect(await invites()).toBe(count-1);
+  expectLocal();
+});

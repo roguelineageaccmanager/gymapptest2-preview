@@ -27,6 +27,7 @@ let openingDate = null;
 let acceptedInvites = new Set();
 let lastDateLoad = 0;
 const expanded = new Set(), sending = new Set(); // date ids: all comments shown / a comment on its way
+const replying = new Map(); // date id → current request, scoped to the viewer
 const me = () => account.user?.id || demoViewer();
 const datesApi = () => demoViewer() ? demoDates : api;
 const changed = () => emit('gym:dates');
@@ -138,7 +139,7 @@ function dateCard(d, group) {
     <div class="gd-answers">${answers(d, c)}${d.invite_only ? html`<small class="muted">${icons.padlock}Invite only</small>` : ''}</div>
     ${checkIn ? html`<button type="button" class="btn btn-primary btn-block gd-checkin" data-gd-checkin="${d.id}">${icons.check} I’m at the gym</button>` : ''}
     ${reply?.checked_in_at ? html`<p class="gd-here">${icons.check} You checked in at ${fmtTime(new Date(reply.checked_in_at))}</p>` : ''}
-    ${mine ? '' : html`<div class="gd-reply" role="group" aria-label="Your answer">${REPLIES.map(([v, l, full]) => html`<button type="button" data-gd-reply="${v}" data-gd-id="${d.id}" aria-label="${full}" aria-pressed="${reply?.status === v ? 'true' : 'false'}">${l}</button>`)}</div>`}
+    ${mine ? '' : html`<div class="gd-reply" role="group" aria-label="Your answer" aria-busy="${replying.has(d.id) ? 'true' : 'false'}">${REPLIES.map(([v, l, full]) => html`<button type="button" data-gd-reply="${v}" data-gd-id="${d.id}" aria-label="${full}" aria-pressed="${reply?.status === v ? 'true' : 'false'}"${busyAttr(replying.has(d.id))}>${l}</button>`)}</div>`}
     ${comments(d)}
   </article>`;
 }
@@ -323,16 +324,32 @@ export function initGymDates(root, { friends }) {
   friendsOf = friends;
   on(root, 'click', '[data-gd-new]', (e, b) => openDateSheet(b.dataset.gdNew === '0' ? 0 : 'plan'));
   on(root, 'click', '[data-gd-refresh]', refreshGymDates);
-  on(root, 'click', '[data-gd-reply]', (e, b) => {
-    const status = b.dataset.gdReply;
-    if (data) { const r = myReply({ id: b.dataset.gdId }); if (r) r.status = status; else data.rsvps.push({ date_id: b.dataset.gdId, user_id: me(), status, user: { username: account.profile?.username } }); changed(); }
-    run(b, async () => {
-      const r = await datesApi().reply(b.dataset.gdId, status);
-      // A server without the "late" answer stores Going instead (see cloud/gym-dates.js).
-      if (r.fallback) { const mine = myReply({ id: b.dataset.gdId }); if (mine) mine.status = r.fallback; changed(); toast('Saved as Going. Later isn’t available on the server yet.'); }
-      else if (!r.error && status === 'late' && !demoViewer()) toast('Friends will know you’re coming later.');
-      return r;
-    }, status === 'going' ? 'See you there.' : '');
+  on(root, 'click', '[data-gd-reply]', async (e, b) => {
+    const {gdId:id,gdReply:status} = b.dataset, user = me();
+    if (!user || owner !== user || replying.has(id)) return;
+    // Keep both the selected answer and the invitation count at their confirmed values.
+    const request = {user};
+    replying.set(id, request);
+    const current = () => me() === user && replying.get(id) === request;
+    changed();
+    try {
+      const r = await datesApi().reply(id, status);
+      if (!current()) return;
+      if (r.error) { toast(r.error, {tone:'error'}); return; }
+      if (r.fallback) toast('Saved as Going. Later isn’t available on the server yet.');
+      else if (status === 'late' && !demoViewer()) toast('Friends will know you’re coming later.');
+      else if (status === 'going') toast('See you there.');
+      // A list read started before the write can still contain the old answer.
+      if (loading?.user === user) await loading.promise;
+      if (current()) await refreshGymDates();
+    } catch {
+      if (current()) toast('Could not confirm your answer. Refresh and try again.', {tone:'error'});
+    } finally {
+      if (replying.get(id) === request) {
+        replying.delete(id);
+        if (me() === user) changed();
+      }
+    }
   });
   on(root, 'click', '[data-gd-comments-all]', (e, b) => {
     const id = b.dataset.gdCommentsAll;
@@ -375,7 +392,7 @@ export function initGymDates(root, { friends }) {
   });
   let readyFor = null;
   listen('gym:account', () => {
-    if (owner !== me()) { owner = me(); data = null; error = ''; }
+    if (owner !== me()) { owner = me(); data = null; error = ''; replying.clear(); }
     ensureRealtime();
     const next = account.ready ? me() : null;
     if (next && readyFor !== next) refreshGymDates();

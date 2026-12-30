@@ -24,7 +24,7 @@ async function signIn({page, baseURL}, overrides = {}, start = '/') {
     friends:[friend(robin,'robin'),friend(sam,'sam')],
     summaries:[summary(uid,'fixture',3),summary(robin,'robin',6),summary(sam,'sam',null),summary(stranger,'stranger',8)],
     activity:[], sets:17, projections:[], friendReads:0, progressReads:[], progress:[], split:[],
-    presenceWrites:[],shared:[],summaryRequests:[],
+    presenceWrites:[],presenceReads:0,shared:[],summaryRequests:[],
     ...overrides,
   };
   await page.context().routeWebSocket(/.*/,socket=>socket.close());
@@ -65,7 +65,7 @@ async function signIn({page, baseURL}, overrides = {}, start = '/') {
     }
     if (path.endsWith('/rpc/touch_workout_progress')) { cloud.shared.push(request.postDataJSON()); return send(true); }
     if (path.endsWith('/rpc/touch_activity')) { cloud.presenceWrites.push(request.postDataJSON()); return send(null); }
-    if (path.endsWith('/rpc/friend_activity')) return send(cloud.activity);
+    if (path.endsWith('/rpc/friend_activity')) { cloud.presenceReads++; return send(cloud.activity); }
     if (path.endsWith('/announcements')) return send(cloud.announcements || []);
     if (path.endsWith('/rpc/friend_workout_progress')) {
       cloud.progressReads.push(request.postDataJSON());
@@ -305,6 +305,37 @@ for (const legacy of [false,true]) test('summary reads select only requested mem
   expect(cloud.summaryRequests).toEqual([legacy ? {filter:'eq.'+robin} : {ids:[robin],filter:null}]);
 });
 
+test('only visible Friends lists request presence and a fresh board is reused', async ({page,baseURL}) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    window.firstSync = new Promise(resolve => window.addEventListener('gym:synced', () => resolve(true), {once:true}));
+  });
+  const cloud = await signIn({page,baseURL});
+  await page.evaluate(() => window.firstSync);
+  // Keep the 30-second periodic refresh outside the tab-change measurement,
+  // including when a slow WebKit login has already consumed most of that time.
+  await page.clock.pauseAt(new Date(Date.now()+2000));
+  await page.clock.fastForward(31000);
+  expect(cloud.summaryRequests).toHaveLength(0);
+  await openCrew(page);
+  await expect(friendRow(page)).toBeVisible();
+  const initial = cloud.summaryRequests.length;
+  expect(initial).toBeGreaterThan(0);
+  await page.locator('#crew-tab-friends').click();
+  await expect(page.locator('.friend-row').first()).toBeVisible();
+  await page.locator('#crew-tab-dates').click();
+  await expect(page.locator('#crew-tab-dates')).toHaveAttribute('aria-selected','true');
+  const reads = cloud.presenceReads, writes = cloud.presenceWrites.length;
+  await page.clock.fastForward(12000);
+  await expect.poll(() => cloud.presenceWrites.length).toBeGreaterThan(writes);
+  expect(cloud.presenceReads).toBe(reads);
+  expect(cloud.summaryRequests).toHaveLength(initial);
+  await page.locator('#crew-tab-ranking').click();
+  await page.clock.fastForward(1200);
+  await expect.poll(() => cloud.presenceReads).toBeGreaterThan(reads);
+  await expect.poll(() => cloud.summaryRequests.length).toBeGreaterThan(initial);
+});
+
 test('last seen updates next to the handle and clears for online or missing activity', async ({page,baseURL}) => {
   const cloud = await signIn({page,baseURL},{activity:[{user_id:robin,seen_at:new Date(Date.now()-3*3600000).toISOString()}]});
   await openCrew(page);
@@ -491,4 +522,42 @@ test('private scores link opens the sharing control without changing consent', a
   await expect(toggle).toBeVisible();
   await expect(toggle).not.toBeChecked();
   await expect(toggle).toBeFocused();
+});
+
+test('Settings clears a failed diary status after retrying the signed-in backup', async ({page,baseURL}) => {
+  await page.setViewportSize({width:320,height:720});
+  await page.addInitScript(() => {
+    window.firstSync = new Promise(resolve => window.addEventListener('gym:synced', () => resolve(true), {once:true}));
+  });
+  await signIn({page,baseURL},{sharing:false});
+  await page.evaluate(() => window.firstSync);
+  const uploaded = [];
+  let blocked = true;
+  const origin = new URL(baseURL).origin;
+  await page.route(origin+'/rest/v1/private_food_diaries**',route => blocked
+    ? route.fulfill({status:403,json:{message:'Synthetic rejection'}})
+    : route.fulfill({json:[]}));
+  await page.route(origin+'/rest/v1/rpc/save_private_food_diary', route => {
+    uploaded.push(route.request().postDataJSON());
+    return route.fulfill({json:1});
+  });
+  const result = await page.evaluate(async () => {
+    const {write}=await import('/js/core/store.js');
+    const {account,retryFoodBackup}=await import('/js/cloud/sync.js');
+    write('dietDiary:'+account.user.id,[{id:'one-meal',name:'Porridge',portions:1}],{silent:true});
+    return retryFoodBackup();
+  });
+  expect(result).toBe(false);
+  await page.locator('#page-today [data-open-settings]').click();
+  await page.locator('[data-settings-section=backup]').click();
+  const overall=page.locator('[data-account-sync]');
+  await expect(overall).toContainText('Diary backup failed');
+  await page.locator('[data-key=food-backup] summary').click();
+  blocked=false;
+  await page.locator('[data-retry-diary]').click();
+  await expect(page.locator('[data-diary-backup]')).toHaveText('Diary synced');
+  await expect(overall).toHaveText('Diary synced.');
+  expect(uploaded).toHaveLength(1);
+  expect(uploaded[0].expected_user).toBe(uid);
+  expect(uploaded[0].next_diary[''][0].id).toBe('one-meal');
 });
