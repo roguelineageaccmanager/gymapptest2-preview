@@ -12,7 +12,7 @@ import { measurement, targetValue, withUnit } from '../domain/measurement.js';
 import { exerciseFamily, sideLabel, changeExerciseVariant, variantAlreadyIn } from '../domain/exercise-families.js';
 import { exerciseDisplayName, exerciseId, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
 // Plan: weekly schedule, routine library and the routine editor.
-import { sharedRoutinesPanel, loadSharing } from './sharing.js';
+import { sharedRoutinesPanel, loadSharing, demoSharingEnabled, openDemoWorkoutSharing, updateDemoSelection } from './sharing.js';
 import { $, html, raw, render, replaceContent, on, toast } from '../core/dom.js';
 import { DOW, fmtClock, mondayIndex, addDays, parseYmd, MONTHS_SHORT, ymd } from '../core/dates.js';
 import { animateViewArrival, go, pushLayer, switchSectionTab } from '../core/router.js';
@@ -1452,6 +1452,7 @@ export function initPlan() {
       !view && {key:'edit', label:'Edit workout', icon:icons.edit,
         detail:missing ? (missing === 1 ? 'Choose an attachment to start' : 'Choose attachments to start') : routineSetupHint(name)},
       {key:'rename', label:'Rename workout', icon:icons.label},
+      demoSharingEnabled() && state.workouts[name]?.length > 0 && {key:'share', label:'Share workout', icon:icons.share},
       {key:'duplicate', label:'Duplicate workout', icon:icons.copy},
       {key:'delete', label:'Delete workout', icon:icons.trash, danger:true},
     ], workoutSummary(state.workouts[name]));
@@ -1459,6 +1460,7 @@ export function initPlan() {
     if (choice === 'edit') openEditor(name, 'data-routine-options');
     if (choice === 'start' && !getActive()) emit('gym:start-routine', name);
     if (choice === 'resume' && active && getActive()?.key === active.key) openSession(name, active.date, {key:active.key});
+    if (choice === 'share') await openDemoWorkoutSharing(name);
     if (choice === 'duplicate') await duplicateRoutine(name);
     if (choice === 'rename') await renameRoutine(name);
     if (choice === 'delete') await deleteRoutine(name);
@@ -1506,6 +1508,7 @@ export function initPlan() {
       saveSettings();
     }
     renameRunningWorkout(from, name);
+    updateDemoSelection(from, name);
     savePlan({ deliberateRemoval: true });
     if (!editing) page.querySelector(`[data-routine-options="${CSS.escape(name)}"]`)?.focus({preventScroll:true});
     toast('Renamed. Past logs keep the old name.');
@@ -1515,6 +1518,7 @@ export function initPlan() {
     if (!(await confirmDialog(`“${name}” will be removed from your plan. Your workout history stays.`, { title: 'Delete workout?', ok: 'Delete', danger: true }))) return;
     if (owner !== account.user?.id || state.workouts[name] !== routine) return;
     if (editing === name) closeEditor();
+    updateDemoSelection(name);
     deleteWorkout(name);
     toast('Workout deleted.');
   }

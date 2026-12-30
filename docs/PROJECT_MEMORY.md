@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Local Preview · Workout sharing demo and account avatars
+
+- On the core training branch, choose Try a demo account → Start demo or Resume demo → Plan → My workouts. A nonempty workout's menu opens Share workout. Shared workouts at the bottom also opens the picker and shows plans from the sample friends who are still connected.
+- Selected workout names stay in the demo account's local storage. Preview, copy text or use native sharing where supported. The export includes exercise setup, targets, sets and rest. Notes, weights, dates and history stay private. Copying a friend's routine or split uses the existing Plan flow, with schedule replacement opt-in. Signed-in plan sharing still uses the existing account service.
+- Accounts without an uploaded picture use an initial on a colored jersey. Saved avatar colors and valid uploaded photos take priority.
+- Local Preview build `2933a2e0446cbcb0` passed lint, worker verification, 290 unit tests and eight focused Chrome tests. Inspected 320 and 390 px in Graphite, light Glass, Lagoon and Volt, including clear surfaces with and without outlines. Browser tests intercepted the share and clipboard calls. Native delivery and live accounts were not exercised. The integrator should regenerate Version and sw.js after combining branches.
+
 ## Preview headers, Today and Progress pictures · 5.5.2 build f80b5415fe90648e
 
 - Built on Preview `f4a7a8f8`, including the Add food, Gemini scanning and Privacy changes. Main headers have less space below the title. The old Test action moved to Settings → Preview tools and is searchable by “test”. The launcher keeps its existing shortcut.

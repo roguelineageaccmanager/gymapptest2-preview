@@ -16,10 +16,10 @@ import {sharedRankSnapshot,sharedRankStats} from '../domain/shared-ranks.js';
 import {bodygraphPanel,openStrengthLift,liftRankHeading,rankBadge,rankMeter,paintStrength,revealMuscleCard} from './strength.js';
 import { rankText,rankFromScore } from '../domain/ranks.js';
 import { toast, html, render, fragment } from '../core/dom.js';
-import { listen } from '../core/store.js';
+import { listen, previewDemoProfile } from '../core/store.js';
 import { fmtClock, fmtShort, historyDate, isYmd } from '../core/dates.js';
 import { account } from '../cloud/sync.js';
-import { demoViewer, demoCrew, demoProfileData } from '../cloud/demo-social.js';
+import { demoViewer, demoCrew, demoProfileData, demoSharedWorkouts } from '../cloud/demo-social.js';
 import { loadMemberProfile, loadProfileBanners } from '../cloud/profile-banners.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { addPlanRoutines, state, streaks, currentStrengthStats } from '../state.js';
@@ -192,12 +192,12 @@ export function sharedRoutines(rows) {
   })).filter(r => r.name);
 }
 
-function splitPanel(split, canCopy) {
-  return html`<section class="profile-workouts"><div class="shared-routines-heading"><h3>${icons.dumbbell}Workout split</h3>
-    ${canCopy ? html`<button type="button" class="btn btn-soft btn-sm" data-copy-split>${icons.copy} Copy split</button>` : ''}</div>
+function splitPanel(split, canCopy, preview = false) {
+  return html`<section class="profile-workouts">${preview ? '' : html`<div class="shared-routines-heading"><h3>${icons.dumbbell}Workout split</h3>
+    ${canCopy ? html`<button type="button" class="btn btn-soft btn-sm" data-copy-split>${icons.copy} Copy split</button>` : ''}</div>`}
     <div class="routine-list">${split.map((r, index) => html`<button type="button" class="routine" data-routine-preview="${index}" aria-haspopup="dialog">
       ${routineCover(r.name,r.exercises[0],canCopy ? {} : state.settings)}
-      <span class="row-main"><b>${r.name}</b><small>${r.days.map(i => weekdays[i]).join(', ') || 'Unscheduled'} · ${r.exercises.length} ${r.exercises.length === 1 ? 'exercise' : 'exercises'}</small></span>
+      <span class="row-main"><b>${r.name}</b><small>${preview ? workoutSummary(r.exercises) : html`${r.days.map(i => weekdays[i]).join(', ') || 'Unscheduled'} · ${r.exercises.length} ${r.exercises.length === 1 ? 'exercise' : 'exercises'}`}</small></span>
       <span class="chev">${icons.chevron}</span></button>`)}</div></section>`;
 }
 
@@ -237,6 +237,48 @@ function connectSplit(root, getSplit, viewer, canCopy, sheet) {
     if (routine) void openRoutinePreview(routine, viewer, canCopy);
     if (canCopy && split.length && event.target.closest('[data-copy-split]')) void copySplit(split, viewer, sheet);
   });
+}
+
+// Export the routine only. Keep personal notes, history, dates and suggested loads private.
+function workoutText(split) {
+  return split.map(({name, exercises}) => [name, ...exercises.map(e => {
+    const setup = [e.attachment && e.attachment !== 'none' && attachmentLabel(e), gripLabel(e)].filter(Boolean);
+    const sets = displaySets(e);
+    return [workoutExerciseTitle(e.name, e.unilateral), ...setup,
+      sets + (sets === 1 ? ' set' : ' sets') + (e.unilateral ? ' per side' : ''), e.target,
+      e.rest && fmtClock(e.rest) + ' rest'].filter(Boolean).join(' · ');
+  })].join('\n')).join('\n\n');
+}
+
+export async function openDemoSharedPlan(member, label, selection = []) {
+  const viewer = demoViewer();
+  if (!previewDemoProfile || !viewer) return;
+  const own = viewer === member;
+  const split = demoSharedWorkouts(member, selection);
+  if (!split.length) return toast('This plan is no longer shared.');
+  const actions = [];
+  if (own) {
+    const text = workoutText(split);
+    const nativeShare = navigator.share && (!navigator.canShare || navigator.canShare({text}));
+    actions.push({label:html`${icons.copy}Copy text`, tone:nativeShare ? 'secondary' : 'primary', async onClick() {
+      if (demoViewer() !== viewer) return;
+      try { await navigator.clipboard.writeText(text); toast('Workout text copied.'); }
+      catch { toast('Clipboard access is blocked.', {tone:'error'}); }
+    }});
+    if (nativeShare) actions.push({label:html`${icons.share}Share…`, tone:'primary', async onClick() {
+      if (demoViewer() !== viewer) return;
+      try { await navigator.share({text}); }
+      catch (error) { if (error.name !== 'AbortError') toast('Sharing unavailable. Try copying the text.', {tone:'error'}); }
+    }});
+  }
+  let stop;
+  await openSheet({ title:label, subtitle:own ? 'Notes and weights stay private.' : 'Shared workouts · Demo',
+    className:'shared-profile-sheet demo-plan-sheet', body:splitPanel(split,!own,own), actions,
+    onMount(sheet, close) {
+      stop = listen('gym:account', () => { if (demoViewer() !== viewer) close(); });
+      connectSplit(sheet.querySelector('.sheet-body'), () => split, viewer, !own, sheet);
+    },
+  }).finally(() => stop?.());
 }
 
 export async function openSharedWorkoutPlan(member, label) {

@@ -97,16 +97,46 @@ const examples = {
   ],
 };
 
-function sampleTraining(person, index, today) {
+function sampleNames(person) {
   const names = Object.keys(examples);
   const first = names.indexOf(person.workout);
-  const split = names.map((_, i) => {
-    const name = names[(first + i) % names.length];
+  return names.slice(first).concat(names.slice(0, first));
+}
+
+export function demoSharedProfiles() {
+  if (!previewDemoProfile || !demoViewer()) return [];
+  const {friends} = local();
+  return people.filter(person => friends.some(friend => friend.userId === person.userId))
+    .map(person => ({id:person.userId, name:person.username, workouts:sampleNames(person)}));
+}
+
+function sampleSplit(person, today) {
+  return sampleNames(person).map((name, i) => {
     return {name, days:[mondayIndex(addDays(today, 1 + i * 3).getDay())],
       exercises:examples[name].map(([lift]) => sanitizeExercise({
         name:lift, cat:CATALOG.find(entry => entry.name === lift)?.cat, sets:3, target:'6–8 reps',
       }))};
   });
+}
+
+// Plan previews need routines only. Avoid loading profiles or calculating ranks.
+export function demoSharedWorkouts(member, selection) {
+  const viewer = demoViewer();
+  if (!previewDemoProfile || !viewer) return [];
+  if (viewer === member) {
+    return Object.entries(state.workouts)
+      .filter(([name, exercises]) => selection.includes(name) && exercises.length)
+      .map(([name, exercises]) => ({name, days:[], exercises:exercises.map(
+        ({name, cat, sets, unilateral, target, rest, grip, attachment}) =>
+          ({name, cat, sets, unilateral, target, rest, grip, attachment})
+      )}));
+  }
+  const person = people.find(p => p.userId === member);
+  return person && local().friends.some(f => f.userId === member) ? sampleSplit(person,new Date()) : [];
+}
+
+function sampleTraining(person, index, today) {
+  const split = sampleSplit(person, today);
   const logs = {}, dates = new Map();
   for (let i = 0; i < person.workouts_count; i++) {
     const back = Math.floor(i / 3) * 7 + (i % 3) * 3;
