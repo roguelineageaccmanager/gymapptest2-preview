@@ -136,6 +136,7 @@ const FILES = [
   'js/cloud/themes.js',
   'js/cloud/sync.js',
   'js/ui/calendar.js',
+  'js/ui/calendar-recap.js',
   'js/ui/streak.js',
   'js/ui/crew.js',
   'js/ui/training-now.js',

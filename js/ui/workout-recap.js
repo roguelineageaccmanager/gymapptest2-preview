@@ -2,6 +2,8 @@
 import { html, reducedMotion, toast } from '../core/dom.js';
 import { fmtClock, fmtShort } from '../core/dates.js';
 import { playMotion } from '../core/router.js';
+import { listen } from '../core/store.js';
+import { account } from '../cloud/sync.js';
 import { fromKg } from '../domain/load-values.js';
 import { sessionKey } from '../domain/logs.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
@@ -169,16 +171,31 @@ export async function openWorkoutRecap(date, key, { saved = false, saveRoutine }
 }
 
 function openCards(recap) {
+  return openRecapImages({
+    title:'Share workout', initial:'summary',
+    styles:[['summary',html`${icons.list} Summary`],['performance',html`${icons.bolt} Performance`]],
+    async paint(canvas,style) {
+      const {renderRecapCard} = await import('./recap-card.js');
+      await renderRecapCard(canvas,recap,style);
+      return {filename:'workout-' + recap.date + '-' + style + '.png',
+        label:recap.day + ' · ' + style + ' · ' + count(recap.sets,'set')};
+    },
+  });
+}
+
+export function openRecapImages({title, initial, styles, paint, className = '', groupLabel = 'Card style'}) {
+  const owner = account.user?.id;
+  let stop;
   return openSheet({
-    title:'Share workout', navigation:'back', className:'recap-share',
-    body:html`<div class="recap-styles" role="group" aria-label="Card style">
-      <button type="button" data-card-style="summary">${icons.list} Summary</button>
-      <button type="button" data-card-style="performance">${icons.bolt} Performance</button>
-    </div>
+    title, navigation:'back', className:'recap-share ' + className,
+    body:html`${styles.length > 1 ? html`<div class="recap-styles" role="group" aria-label="${groupLabel}">
+      ${styles.map(([key,label]) => html`<button type="button" data-card-style="${key}">${label}</button>`)}
+    </div>` : ''}
     <div class="recap-preview"><span role="status">Creating card…</span></div>`,
     actions:[{ label:html`${icons.download} Save PNG`, tone:'primary' },
       { label:html`${icons.share} Share`, tone:'soft' }],
-    onMount(sheet) {
+    onMount(sheet,close) {
+      stop = listen('gym:account', () => { if (account.user?.id !== owner) close(); });
       const [download,share] = sheet.querySelectorAll('[data-sheet-action]');
       const preview = sheet.querySelector('.recap-preview');
       const status = sheet.querySelector('.form-status');
@@ -195,17 +212,15 @@ function openCards(recap) {
         preview.setAttribute('aria-busy','true');
         choices.forEach(b => b.setAttribute('aria-pressed',String(style === b.dataset.cardStyle)));
         try {
-          const { renderRecapCard } = await import('./recap-card.js');
-          if (request !== version || !sheet.isConnected) return;
           const canvas = document.createElement('canvas');
-          await renderRecapCard(canvas,recap,style);
-          if (request !== version || !sheet.isConnected) return;
+          const {filename,label} = await paint(canvas,style);
+          if (request !== version || !sheet.isConnected || account.user?.id !== owner) return;
           const png = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
-          if (request !== version || !sheet.isConnected) return;
+          if (request !== version || !sheet.isConnected || account.user?.id !== owner) return;
           if (!png) throw new Error('Empty image');
-          file = new File([png], 'workout-' + recap.date + '-' + style + '.png', { type:'image/png' });
+          file = new File([png], filename, { type:'image/png' });
           canvas.setAttribute('role','img');
-          canvas.setAttribute('aria-label',recap.day + ' · ' + style + ' · ' + count(recap.sets,'set') + ' · 1080 × 1920 PNG');
+          canvas.setAttribute('aria-label',label + ' · 1080 × 1920 PNG');
           preview.replaceChildren(canvas);
           preview.removeAttribute('aria-busy');
           download.disabled = false;
@@ -218,12 +233,12 @@ function openCards(recap) {
           if (request !== version) return;
           preview.removeAttribute('aria-busy');
           preview.replaceChildren();
-          status.textContent = 'Couldn’t create the image. Tap a style to try again.';
+          status.textContent = 'Couldn’t create the image. Reopen this preview to try again.';
         }
       }
       choices.forEach(b => { b.onclick = () => select(b.dataset.cardStyle); });
       download.onclick = () => {
-        if (!file) return;
+        if (!file || account.user?.id !== owner) return;
         const link = document.createElement('a');
         link.href = URL.createObjectURL(file);
         link.download = file.name;
@@ -231,13 +246,13 @@ function openCards(recap) {
         setTimeout(() => URL.revokeObjectURL(link.href), 30000);
       };
       share.onclick = async () => {
-        if (!file) return;
+        if (!file || account.user?.id !== owner) return;
         try { await navigator.share({files:[file]}); }
         catch (error) {
           if (error.name !== 'AbortError') status.textContent = 'Sharing is unavailable. Use Save PNG to keep the image.';
         }
       };
-      select('summary');
+      select(initial);
     },
-  });
+  }).finally(() => stop?.());
 }

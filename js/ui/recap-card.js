@@ -1,11 +1,11 @@
 // A self-contained, portrait export. Only workout data and local artwork go
 // into the pixels, never a screenshot of the account or the surrounding UI.
-import { fmtClock, fmtShort } from '../core/dates.js';
+import { fmtClock, fmtShort, DOW_LETTER } from '../core/dates.js';
 import { fragment } from '../core/dom.js';
 import { recordLoadLabel } from '../domain/workout-recap.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import { fromKg } from '../domain/load-values.js';
-import { readableOn } from '../domain/theme.js';
+import { readableOn, inkFor } from '../domain/theme.js';
 import { state } from '../state.js';
 import { exerciseIcon, wireGuideArt } from './exercise-guide.js';
 import { rankBadge } from './strength.js';
@@ -311,5 +311,69 @@ export async function renderRecapCard(canvas, recap, style = 'summary') {
   });
   const spacing = 674 / Math.max(1, sections.length);
   sections.forEach((draw, i) => draw(1192 + spacing * (i + .5)));
+  return canvas;
+}
+
+// A standalone calendar poster. No screen capture, account or session names.
+export async function renderStatsCard(canvas, report, {label:period,change,time,points}) {
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const {text, label, orbit, ink, muted, accent} = poster(ctx);
+  const [mark] = await Promise.all([ouroboros(accent),
+    document.fonts.load('800 90px "Inter Display"').catch(()=>{}),
+    document.fonts.load('400 50px Inter').catch(()=>{})]);
+  const dot = (x,y,r,fill) => {
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  };
+  if (mark) ctx.drawImage(mark,left-6,50,106,106);
+  text('Gym Tracker',mark ? left+122 : left,106,46,360,ink,800);
+  label(period,right,106,438,muted,'right');
+  orbit(815,361,148);
+  text(number(report.streak),815,330,116,245,accent,800,'center');
+  label(report.ongoing ? 'day streak' : 'closing streak',815,427,242,ink,'center');
+  text(number(report.current.workouts),left-6,310,238,535,ink,800,'left',-.055);
+  text(report.current.workouts === 1 ? 'workout' : 'workouts',left,474,75,538,accent,800);
+
+  if (report.annual) {
+    report.months.forEach((month,i) => {
+      const x = left + i%4*240, y = 606+Math.floor(i/4)*244;
+      text(month.name,x,y,40,208,muted);
+      month.days.forEach(d => dot(x+10+32*(d.pos%7),y+52+28*Math.floor(d.pos/7),10,
+        d.trained ? accent : ink + (d.future ? '14' : '3b')));
+    });
+  } else {
+    const days = report.months[0].days;
+    const rows = Math.ceil((days.at(-1).pos+1)/7), cell = span/7;
+    DOW_LETTER.forEach((day,i) => label(day,left+cell*(i+.5),609,cell,muted,'center'));
+    for (const d of days) {
+      const x = left+cell*(d.pos%7+.5), y = 650+(Math.floor(d.pos/7)+.5)*655/rows;
+      if (d.trained) dot(x,y,48,accent);
+      text(d.day,x,y+1,47,82,d.trained ? inkFor(accent) : d.future ? ink+'55' : muted,d.trained ? 800 : 400,'center');
+    }
+  }
+  const metrics = [['Gym days',report.days.length],['Time',time],['Working sets',number(report.current.sets)]];
+  metrics.forEach(([key,value],i) => {
+    const x = left+span*(i+.5)/3;
+    text(value,x,1420,85,292,ink,800,'center');
+    label(key,x,1501,292,muted,'center');
+  });
+  // The graph uses the same cumulative series as the final slide.
+  text('Cumulative sets',left,1584,32,450,muted,600);
+  text(fmtShort(report.start)+' – '+fmtShort(report.end),right,1584,32,450,muted,600,'right');
+  ctx.save();
+  ctx.translate(left,1620);
+  ctx.beginPath();
+  for (const [x,y] of points) ctx.lineTo(x,y);
+  ctx.lineWidth = 9;
+  ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.strokeStyle = accent;
+  ctx.stroke();
+  dot(span,points.at(-1)[1],15,accent);
+  ctx.restore();
+  text(change,540,1830,49,span,accent,800,'center');
   return canvas;
 }

@@ -20,6 +20,7 @@ import { freestyleOn } from '../domain/week-plan.js';
 import { plannedOn } from '../domain/workout-launch.js';
 import { openSession } from './session.js';
 import { openWorkoutRecap } from './workout-recap.js';
+import { openCalendarRecap } from './calendar-recap.js';
 import { actionSheet, openSheet, confirmDialog, promptDialog } from './sheet.js';
 import { routineCover, setupArtwork } from './exercise-guide.js';
 import { tr } from './preferences.js';
@@ -32,6 +33,13 @@ import { sharedRankDays } from '../domain/shared-ranks.js';
 
 const MONTHS_AHEAD = 6;
 const dayLabel = date => fmtLong(date) + (date.slice(0,4) === ymd().slice(0,4) ? '' : ' ' + date.slice(0,4));
+
+function recapActions(period) {
+  return html`<div class="cal-recap-actions" data-period="${period}">
+    <button type="button" class="btn btn-soft" data-calendar-recap aria-haspopup="dialog">${icons.sparkle} ${tr('Recap','Rückblick')}</button>
+    <button type="button" class="btn btn-soft" data-share-stats aria-haspopup="dialog">${icons.share} ${tr('Share stats','Teilen')}</button>
+  </div>`;
+}
 
 const chosenDay = {}; // month (YYYY-MM) -> the day last visited there
 const chosenYearDay = {};
@@ -82,16 +90,18 @@ function monthGrid(y, m, today, chosen, ranks = new Map(), ate = new Set()) {
     // A day the user moved to keeps the month's tab stop across re-renders.
     const month = ds.slice(0, 7);
     const stop = chosen[month] ? ds === chosen[month] : ds === today || (d === 1 && !today.startsWith(month));
-    const summary = html`${badges ? html`<span class="cal-workout-badge">${badges}</span>` : tag ? html`<span class="cal-tag">${tag}</span>` : ''}
+    const mark = badges ? html`<span class="cal-workout-badge">${badges}</span>` : tag ? html`<span class="cal-tag">${tag}</span>` : '';
+    const summary = html`${food ? html`<span class="cal-day-indicators">${mark}<span class="cal-food" aria-hidden="true">${navIcons.diet}</span></span>` : mark}
       ${logged && secs ? html`<span class="cal-time">${shortTime(secs)}</span>` : ''}`;
-    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${dayContent(d, rank, summary)}${food ? html`<span class="cal-food" aria-hidden="true"></span>` : ''}</button>`);
+    cells.push(html`<button type="button" class="${cls}" data-day="${ds}" data-key="day-${ds}"${rank ? html` data-rank-color="${rank.color}" data-rank-step="${rank.division || 0}"` : ''} tabindex="${stop ? '0' : '-1'}"><span class="sr-only">${label}</span>${dayContent(d, rank, summary)}</button>`);
   }
   return html`<section class="cal-month" data-month="${y}-${m}" data-key="month-${y}-${m}">
     <header class="cal-month-head"><h2><button type="button" class="link-btn" data-pick-month="${y*12+m}" aria-haspopup="dialog"
       aria-label="${tr('Choose month','Monat wählen')}, ${MONTHS[m]} ${y}">${MONTHS[m]} ${y}${icons.down}</button></h2>
       ${count ? html`<small>${count} ${count === 1 ? 'workout' : 'workouts'}${seconds ? ' · '+fmtDuration(seconds) : ''}</small>` : ''}</header>
     <div class="cal-dow" aria-hidden="true">${DOW_LETTER.map((l) => html`<span>${l}</span>`)}</div>
-    <div class="cal-grid" data-grid role="group" aria-label="${MONTHS[m]} ${y}, use the arrow keys to move between days">${cells}</div></section>`;
+    <div class="cal-grid" data-grid role="group" aria-label="${MONTHS[m]} ${y}, use the arrow keys to move between days">${cells}</div>
+    ${count ? recapActions(ymd(new Date(y,m,1)).slice(0,7)) : ''}</section>`;
 }
 
 function shortTime(sec) {
@@ -107,8 +117,7 @@ function monthlyCalendar(now, today) {
   for (let month = firstMonth ?? current; month <= end; month++) {
     months.push(monthGrid(Math.floor(month / 12), month % 12, today, chosenDay, ranks, ate));
   }
-  return html`<div class="legend" aria-hidden="true"><span><i class="lg logged"></i>Trained</span><span><i class="lg planned"></i>Planned</span><span><i class="lg bypass"></i>Bypass</span>
-    ${ate.size ? html`<span><i class="lg ate"></i>${tr('Meals','Mahlzeiten')}</span>` : ''}</div>${months}`;
+  return html`${months}`;
 }
 
 function compactYear(year, today) {
@@ -121,6 +130,7 @@ function compactYear(year, today) {
       ${model.cells.map(cell => cell ? html`<button type="button" class="activity-day${cell.trained ? ' trained' : ''}${cell.bypass ? ' bypass' : ''}${cell.date === today ? ' today' : ''}${cell.future ? ' future' : ''}" data-day="${cell.date}" data-key="day-${cell.date}" aria-label="${fmtLong(cell.date)}, ${year}: ${cell.future ? 'future day' : cell.trained ? 'trained' : cell.bypass ? 'bypass day' : 'no workout'}" title="${cell.date}${cell.trained ? ' · trained' : ''}" tabindex="${chosen?.date === cell.date ? '0' : '-1'}"${cell.future ? html` disabled` : ''}></button>` : html`<span class="activity-empty" aria-hidden="true"></span>`)}
     </div>
     <div class="activity-months" aria-hidden="true">${model.months.map(month => html`<span data-month-column="${month.column}">${MONTHS[month.month].slice(0, 3)}</span>`)}</div>
+    ${model.trainedDays ? recapActions(String(year)) : ''}
   </section>`;
 }
 
@@ -322,6 +332,8 @@ export async function openDay(ds) {
 
 export function initCalendar() {
   const page = $('page-stats');
+  on(page, 'click', '.cal-recap-actions button', (_,button) =>
+    openCalendarRecap(button.parentElement.dataset.period, button.hasAttribute('data-share-stats')));
   on(page, 'click', '[data-calendar-panel] [data-day]', (e, b) => openDay(b.dataset.day));
   on(page, 'click', '[data-pick-month]', async (_, button) => {
     const owner = account.user?.id, current = monthIndex(new Date());

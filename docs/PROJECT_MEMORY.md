@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Local Preview · Calendar stories, transparent initials and Meals
+
+- On the core training branch, Stats → Calendar has Recap and Share stats under months and years with workouts. The calendar legend is gone. Dates with food now use the Meals icon beside the workout badge and keep an accessible food label.
+- Recap shows activity, streak and weekday counts, leading exercises when working sets exist, and cumulative working sets. Month and year comparisons use the same elapsed calendar dates where possible. One completed pair of sides counts once. Warm-ups are separate. The offline PNG uses only the chosen theme, calendar dates and summary metrics. Nothing posts automatically.
+- Default avatars now use a plain transparent initial. An account's saved color tints that initial. Choosing a color leaves the uploaded photo intact. Standalone shared workout sheets put Copy split in the header.
+- Meals pairs Quick log with Add food. The header allows a different meal, with the selected date and meal carried through review. Gemini, scan and manual entry retain their existing account and availability checks.
+- Build `7ee6f49c1b370acd` passed lint, worker verification, 293 unit checks, focused Chrome flows and an offline reload with PNG creation. Tested phone layouts at 320 and 390 px, including light, Graphite, colored Glass and Clear with and without outlines. Native handoff and Gemini responses were simulated. Keep the new `js/ui/calendar-recap.js` shell entry and regenerate Version and sw.js after integration.
+
 ## Local Preview · Workout sharing demo and account avatars
 
 - On the core training branch, choose Try a demo account → Start demo or Resume demo → Plan → My workouts. A nonempty workout's menu opens Share workout. Shared workouts at the bottom also opens the picker and shows plans from the sample friends who are still connected.
