@@ -1,15 +1,21 @@
 // Preview and production share a GitHub Pages origin. Keep their saved data separate.
+import { isPreviewSite } from '../version.js';
+
+// Neither URL parameters nor an existing demo index identify a Preview build.
+export const previewDemosEnabled = !!globalThis.document?.documentElement?.hasAttribute('data-preview-frame') && isPreviewSite();
 const params = new URLSearchParams(location.search);
-export const secondPreviewPhone = params.get('preview-phone') === 'b';
+export const secondPreviewPhone = previewDemosEnabled && params.get('preview-phone') === 'b';
 const phone = secondPreviewPhone ? 'B' : 'A';
 const demoIndexKey = 'gymTrackerDemoIndex:' + phone;
 export function previewDemoAccounts() {
+  if (!previewDemosEnabled) return [];
   try {
     const accounts = JSON.parse(localStorage.getItem(demoIndexKey) || '[]');
     return Array.isArray(accounts) ? accounts.filter(row => row && /^[0-9a-f-]{36}$/.test(row.id) && typeof row.name === 'string') : [];
   } catch { return []; }
 }
 export function savePreviewDemoAccount(account) {
+  if (!previewDemosEnabled) return;
   localStorage.setItem(demoIndexKey, JSON.stringify([...previewDemoAccounts(), account]));
 }
 export const previewDemoProfile = previewDemoAccounts().find(row => row.id === params.get('demo-account')) || null;

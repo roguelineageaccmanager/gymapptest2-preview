@@ -13,17 +13,43 @@ test.beforeEach(async ({page,baseURL}) => {
   await expect(page.locator('#page-today')).toBeVisible();
 });
 
-test('Demo keeps Gemini visible without requesting account services',async({page})=>{
-  let probes=0;
-  await page.route('**/functions/v1/food-vision',route=>{ probes++; return route.abort(); });
+test('Preview demo chats offline and only logs a reviewed sample, with no cloud calls',async({page})=>{
+  const calls=[];
+  await page.route(/\/(functions|auth|rest)\/v1\//,route=>{ calls.push(route.request().url()); return route.abort(); });
+  const diary=()=>page.evaluate(async()=> (await import('/js/core/store.js')).read('dietDiary:guest',[]));
   await page.locator('.nav-btn[data-page=diet]').click();
   await page.locator('[data-meal=Breakfast] [data-diet-action=add]').click();
-  await expect(page.locator('[data-gemini-state=signedOut]')).toContainText('Sign in to chat');
-  await expect(page.locator('[data-food-method=chat]')).toHaveCount(0);
+  await expect(page.locator('[data-gemini-state=demo]')).not.toContainText('Sign in');
+  await page.context().setOffline(true);
+  await page.locator('[data-food-method=chat]').click();
+  const chat=page.locator('.meal-chat-sheet'), box=chat.locator('#mealChatMessage');
+  await expect(chat).toContainText('Gemini · Demo');
+  await expect(chat.locator('[data-chat-status]')).toBeHidden();
+  await chat.locator('[data-chat-file]').setInputFiles({
+    name:'demo.png',mimeType:'image/png',buffer:Buffer.from(await page.evaluate(()=>{
+      const canvas=document.createElement('canvas');
+      return canvas.toDataURL().split(',')[1];
+    }),'base64'),
+  });
+  await chat.locator('[data-chat-send]').click();
+  await expect(chat.locator('.meal-chat-user img')).toBeVisible();
+  await expect(chat.locator('[data-chat-log]')).toContainText('Your photo stays on this device');
+  await expect(chat.locator('[data-food-total]')).toBeHidden();
+  await chat.locator('[data-chat-sample]').first().click();
+  await expect(chat.locator('[data-food-total]')).toContainText('380 kcal');
+  await box.fill('Actually 125 g');
+  await box.press('Enter');
+  await expect(chat.locator('[data-food-total]')).toContainText('190 kcal');
+  expect(await diary()).toHaveLength(0);
+  await chat.locator('[type=submit]').click();
+  await expect(chat).toBeHidden();
+  expect(await diary()).toMatchObject([{name:'Oats with milk',source:'Demo',meal:'Breakfast',portions:1.25}]);
+  await page.context().setOffline(false);
+  await page.locator('[data-add-food]').click();
   await page.locator('[data-food-method=manual]').click();
   await expect(page.locator('.food-sheet [data-sheet-close]')).toBeVisible();
   await expect(page.locator('.food-sheet').getByRole('button',{name:'Cancel'})).toHaveCount(0);
-  expect(probes).toBe(0);
+  expect(calls).toEqual([]);
 });
 
 test('Meals shows partial totals and fits long quick-add names at 320px', async ({page}) => {

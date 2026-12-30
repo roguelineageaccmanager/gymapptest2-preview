@@ -12,7 +12,7 @@ import { editProfileAppearance } from './profile-editors.js';
 import { bannerMarkup, paintProfileBanners, profileAvatar } from './profile-banner.js';
 import { openMemberProfile, openDemoProfile } from './profile.js';
 import { demoViewer } from '../cloud/demo-social.js';
-import { emit, listen, readText, write, KEYS, previewStorage, previewDemoProfile } from '../core/store.js';
+import { emit, listen, readText, write, KEYS, previewStorage, previewDemosEnabled, previewDemoProfile } from '../core/store.js';
 import { animateViewArrival, pushLayer, go, currentPage, switchSectionTab } from '../core/router.js';
 import { state, saveSettings, loadState, planTombstones, setPlanTombstones, localPlan, approvePlanLoss, preservePlanCopy } from '../state.js';
 import { makeBackup, parseBackup, BACKUP_KEYS } from '../domain/backup.js';
@@ -27,7 +27,7 @@ import { APPEARANCE_CHOICES, THEME_SETS, PALETTES, activePalette, paletteAppeara
 import { MIN_NAV_OPACITY, navOpacity } from '../domain/settings.js';
 import { openSheet, confirmDialog, promptDialog, markBusy } from './sheet.js';
 import { icons, navIcons } from './icons.js';
-import { APP_VERSION, isPreviewSite } from '../version.js';
+import { APP_VERSION } from '../version.js';
 import { PRESETS, sanitizeTheme, themeColors, inkFor, contrast, selectionInk } from '../domain/theme.js';
 import { applyTheme, buttonGlow, changeAppearance, currentTheme, fullVisualEffects, paintPaletteSwatches, setVisualEffects } from './theme.js';
 import { storeUpdateLink, previewBuilds, updateOffer, installLatestUpdate, isNativeApp, APK_URL } from '../native.js';
@@ -626,7 +626,7 @@ function settingsMatches(value) {
   const matches = settingsLinks.flatMap(([label,selector,icon,de,keywords],index) => {
     if (!account.user && ['[data-settings-section="privacy"]','[data-account-settings]','#exerciseBoardName'].includes(selector)) return [];
     if (selector === '[data-view-my-profile]' && !account.user && !demoViewer()) return [];
-    if (selector === '[data-preview-tools]' && !isPreviewSite()) return [];
+    if (selector === '[data-preview-tools]' && !previewDemosEnabled) return [];
     if (![label,de,keywords].join(' ').toLowerCase().includes(query)) return [];
     return [html`<button type="button" class="row row-btn" data-settings-jump="${index}">${icon}<span>${tr(label,de)}</span>${icons.chevron}</button>`];
   });
@@ -671,7 +671,7 @@ export function renderSettings() {
     <section class="settings-destinations settings-menu" aria-label="Settings sections" data-key="settings-menu">
       ${SETTINGS_SECTIONS.filter(([id]) => id !== 'privacy' || account.user).map(([id,title,help,icon]) => html`
         <button type="button" class="row row-btn" data-settings-section="${id}" data-key="settings-${id}"><span>${icon}<span class="settings-menu-text"><b>${tr(title,sectionDE[id][0])}</b><small>${sectionHint(id,tr(help,sectionDE[id][1]))}</small></span></span>${icons.chevron}</button>`)}
-      ${isPreviewSite() ? html`<button type="button" class="row row-btn" data-preview-tools data-key="preview-tools" aria-haspopup="dialog">
+      ${previewDemosEnabled ? html`<button type="button" class="row row-btn" data-preview-tools data-key="preview-tools" aria-haspopup="dialog">
         <span>${icons.sliders}<span class="settings-menu-text"><b>${tr('Preview tools','Vorschau-Tools')}</b><small>${tr('Test screens and scenarios','Ansichten und Szenarien testen')}</small></span></span>${icons.chevron}
       </button>` : ''}
     </section>`);

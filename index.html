@@ -13,6 +13,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+  <script type="module" src="dev-panel.js?v=5.5.2"></script>
   <script src="js/theme-boot.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/social.css">
@@ -28,7 +29,8 @@
   <link rel="stylesheet" href="css/workout-recap.css">
   <link rel="stylesheet" href="css/ios-mobile.css">
   <title>Gym Tracker</title>
-<link rel="stylesheet" href="dev-panel.css?v=5.5.2"><script type="module" src="dev-panel.js?v=5.5.2"></script></head>
+  <link rel="stylesheet" href="dev-panel.css?v=5.5.2">
+</head>
 <body data-page="today">
   <div id="loadingScreen">
     <svg class="loading-emblem" viewBox="0 0 140 140" role="img" aria-label="Sisyphus inside an ouroboros">
@@ -55,10 +57,12 @@
   <main id="accountGate" class="account-gate no-swipe" aria-labelledby="accountGateTitle">
     <div class="account-gate-content">
       <header class="account-gate-intro">
-        <div class="preview-entry-top">
-          <span class="entry-status" title="Separate from your live account">Preview</span>
-          <button type="button" class="preview-entry-test" id="previewEntryTest" aria-label="Preview tools" title="Preview tools"></button>
-        </div>
+        <template data-preview-entry>
+          <div class="preview-entry-top">
+            <span class="entry-status" title="Separate from your live account">Preview</span>
+            <button type="button" class="preview-entry-test" id="previewEntryTest" aria-label="Preview tools" title="Preview tools"></button>
+          </div>
+        </template>
         <span class="preview-entry-mark" aria-hidden="true">
           <svg viewBox="0 0 140 140" width="100" height="100" focusable="false">
             <defs><filter id="entry-tint" color-interpolation-filters="sRGB">
@@ -75,9 +79,11 @@
         <h1 id="accountGateTitle" tabindex="-1">Gym Tracker</h1>
       </header>
       <div id="accountGateForm"><p class="account-gate-status" role="status">Signing in…</p></div>
-      <button type="button" class="preview-entry-demo" id="previewEntryDemo">
-        <span id="previewEntryDemoArrow" aria-hidden="true"></span>Try a demo account
-      </button>
+      <template data-preview-entry>
+        <button type="button" class="preview-entry-demo" id="previewEntryDemo">
+          <span id="previewEntryDemoArrow" aria-hidden="true"></span>Try a demo account
+        </button>
+      </template>
       <section id="previewEntryThemes" class="preview-entry-themes" aria-labelledby="previewEntryThemesTitle" hidden>
         <h2 id="previewEntryThemesTitle" class="sr-only">Appearance</h2>
         <div id="previewEntryThemeList"></div>

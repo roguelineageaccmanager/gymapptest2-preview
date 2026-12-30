@@ -10,9 +10,12 @@
   }
   try {
     var params = new URLSearchParams(location.search);
-    var second = params.get('preview-phone') === 'b';
+    // Match the module gate before the first paint. The Preview module tag
+    // precedes this script but executes after the document is parsed.
+    var preview = root.hasAttribute('data-preview-frame') && document.querySelector('script[src*="dev-panel.js"]');
+    var second = preview && params.get('preview-phone') === 'b';
     var phone = second ? 'B' : 'A';
-    var demo = params.get('demo-account');
+    var demo = preview && params.get('demo-account');
     var devicePrefix = second ? 'gymTrackerPreviewB:' : 'gymTrackerPreview:';
     var prefix = devicePrefix;
     if (/^[0-9a-f-]{36}$/.test(demo || '')) {

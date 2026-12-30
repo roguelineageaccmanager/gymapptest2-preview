@@ -58,8 +58,8 @@
 .personal-goal-sheet [data-delete-goal] .icon { width:17px; height:17px; }
 
 .goal-progress h2 .icon { color:var(--accent-text,var(--text)); width:20px; height:20px; }
-#diet-panel .goal-period { margin:12px 0 0; display:flex; padding:3px; gap:3px; }
-#diet-panel .goal-period button { flex:1; min-height:40px; background:transparent; box-shadow:none; color:var(--muted); }
+#diet-panel .goal-period { margin:12px 0 0; }
+#diet-panel .goal-period button { min-height:44px; font-size:13px; font-weight:650; }
 #diet-panel .goal-period button[aria-pressed=true] {
   background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink));
 }
@@ -91,11 +91,11 @@
   .goal-line .water-total b { font-size:14px; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .goal-bars,.personal-goal { animation:goal-arrive .18s ease-out; }
+  .goal-bars,.personal-goal { animation:goal-arrive .18s var(--ease); }
   .goal-water[data-reached=true] .goal-drop .icon,.personal-goal input:checked+span { animation:goal-check .22s ease-out; }
   .goal-meter::-webkit-progress-value { transition:width .22s ease-out; }
   .daily-ring circle { transition:stroke-dasharray .22s ease-out; }
   .goal-week span { transition:background-color .18s ease; }
 }
-@keyframes goal-arrive { from { opacity:0; transform:translateY(4px); } }
+@keyframes goal-arrive { from { opacity:.55; transform:translateY(8px); } }
 @keyframes goal-check { 0% { transform:scale(.8); } 55% { transform:scale(1.09); } }

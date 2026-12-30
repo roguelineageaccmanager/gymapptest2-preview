@@ -176,8 +176,27 @@
   line-height: 1.25; font-size: 13px; font-weight: 680;
 }
 .food-tool .icon { width: 22px; height: 22px; }
-html:root body .food-add-sheet .pantry-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0 0 6px; }
-html:root body .food-add-sheet .pantry-tabs > button[role=tab] { min-height: 44px; font-size: 13px; padding: 4px; }
+/* The highlight starts in the first grid cell. Its width and padding always
+   match the buttons, including after a font, theme or viewport change. */
+html:root body :is(#page-diet,.food-add-sheet) .meal-switch {
+  display: grid; grid-template-columns: repeat(var(--meal-columns,3),minmax(0,1fr)); gap: 0; padding: 3px;
+  background: var(--panel-fill); border: 0; box-shadow: none;
+  outline: var(--panel-frame); outline-offset: -1px;
+}
+[data-section-tabs=meals] { --meal-columns: 2; }
+.food-add-sheet .pantry-tabs { margin: 0 0 6px; }
+html:root body .food-add-sheet .pantry-tabs > button[role=tab] { min-height: 52px; padding: 4px 2px; }
+@supports selector(:has(*)) {
+  .meal-switch::before {
+    content: ""; position: absolute; inset: 0; grid-area: 1 / 1 / 2 / 2; z-index: -1; pointer-events: none;
+    border-radius: inherit; background: var(--section-selection); transition-property: none;
+  }
+  .meal-switch:has(> button:nth-child(2):is([aria-selected=true],[aria-pressed=true]))::before { transform: translateX(100%); }
+  .meal-switch:has(> button:nth-child(3):is([aria-selected=true],[aria-pressed=true]))::before { transform: translateX(200%); }
+  html:root body :is(#page-diet,.food-add-sheet) .meal-switch > button:is([aria-selected=true],[aria-pressed=true]) {
+    position: relative; background: transparent; color: var(--selected-ink,var(--accent-ink));
+  }
+}
 .pantry-rows { display: grid; }
 .pantry-row { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .food-add-sheet .pantry-row .row-btn {
@@ -198,6 +217,8 @@ html:root body .food-add-sheet .pantry-tabs > button[role=tab] { min-height: 44p
 .pantry-empty .icon { color: var(--accent-text); width: 28px; height: 28px; margin-bottom: 6px; }
 .pantry-empty span { color: var(--muted); font-size: 13px; }
 @media (prefers-reduced-motion: no-preference) {
+  .meal-switch::before { transition: transform .21s var(--ease); }
+  .meal-switch > button { transition: color .16s ease; }
   :is(.pantry-add,.pantry-star) { transition: transform .16s ease; }
   :is(.pantry-add,.pantry-star):active { transform: scale(.96); }
 }
@@ -279,6 +300,8 @@ html:root:is([data-no-backgrounds],[data-clear-fill]) .food-editor .diet-food-fi
 .meal-chat-thread { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .editing-estimate .meal-chat-thread { flex: none; overflow: visible; }
 .meal-chat-messages { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 14px 0; list-style: none; }
+.meal-chat-samples:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding-block: 4px; }
+.meal-chat-samples .btn { min-height: 44px; padding: 8px 14px; border-radius: 99px; font-size: 14px; }
 .meal-chat-messages li { flex: none; min-width: 0; max-width: 85%; overflow-wrap: anywhere; padding: 12px 15px; }
 .meal-chat-messages p { margin: 0; white-space: pre-wrap; font-size: 16px; line-height: 1.45; }
 .meal-chat-messages time { display: block; margin-top: 5px; text-align: end; font-size: 11px; opacity: .76; }

@@ -3,7 +3,7 @@
 // (signed-out) data only, so a real account is never touched.
 import { state, savePlan, saveLogs, saveBypass, saveSettings, setWeight } from './js/state.js';
 import { $, html, render, toast } from './js/core/dom.js';
-import { read, write, emit, listen, previewStorage, previewSession, previewDemoAccounts, previewDemoProfile, savePreviewDemoAccount } from './js/core/store.js';
+import { read, write, emit, listen, previewStorage, previewSession, previewDemosEnabled, previewDemoAccounts, previewDemoProfile, savePreviewDemoAccount } from './js/core/store.js';
 import { ymd, addDays, mondayIndex } from './js/core/dates.js';
 import { openSheet, confirmDialog } from './js/ui/sheet.js';
 import { openSession, openExerciseTest } from './js/ui/session.js';
@@ -36,7 +36,7 @@ const WRITES = new Set(['workout','warmups','savedToday','planNone','layoutWorko
 const DEMO_KEY = 'previewDemoData';
 // Demo data on a guest phone would join the account at sign-in, so signing in
 // is refused until the phone is cleared.
-if (supabase?.auth) {
+if (previewDemosEnabled && supabase?.auth) {
   for (const name of ['signInWithPassword', 'signInWithOtp', 'signInWithOAuth', 'signInWithIdToken', 'signUp', 'verifyOtp']) {
     const real = supabase.auth[name]?.bind(supabase.auth);
     if (!real) continue;
@@ -467,6 +467,7 @@ function openPanel() {
 }
 
 function mountPreviewEntry() {
+  for (const entry of document.querySelectorAll('template[data-preview-entry]')) entry.replaceWith(entry.content);
   const themeList = $('previewEntryThemeList');
   render($('previewEntryTest'), icons.sliders);
   render($('gateDownloadIcon'), icons.download);
@@ -526,7 +527,9 @@ function mountPreviewEntry() {
   $('previewEntryThemes').hidden = false;
 }
 
-listen('gym:preview-tools', openPanel);
-mountPreviewEntry();
-// Earlier profiles retain their original plans even if they predate the seed flag.
-if (previewDemoProfile?.combined) seedDemoAccount();
+if (previewDemosEnabled) {
+  listen('gym:preview-tools', openPanel);
+  mountPreviewEntry();
+  // Earlier profiles retain their original plans even if they predate the seed flag.
+  if (previewDemoProfile?.combined) seedDemoAccount();
+}

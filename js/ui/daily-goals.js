@@ -83,7 +83,7 @@ function progressPanel(items,date,today) {
   const tracked = items.filter(item=>goalStart(item,today)<=range.end);
   return html`<section class="card goal-progress" data-key="goal-progress">
     <header class="card-head"><h2>${icons.trend}${tr('Progress','Fortschritt')}</h2></header>
-    <div class="goal-period segmented" role="group" aria-label="${tr('Progress period','Zeitraum')}">
+    <div class="goal-period app-section-tabs meal-switch" role="group" aria-label="${tr('Progress period','Zeitraum')}">
       ${[['week',tr('Week','Woche')],['month',tr('Month','Monat')],['year',tr('Year','Jahr')]].map(([id,title])=>
         html`<button type="button" data-goal-period="${id}" aria-pressed="${String(id===period)}">${title}</button>`)}
     </div>

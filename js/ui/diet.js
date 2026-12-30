@@ -10,8 +10,8 @@ import { validDay, validWaterAmount } from '../domain/daily-goals.js';
 import { isQuiet, trainingDue } from '../domain/reminders.js';
 import { plannedOn } from '../domain/workout-launch.js';
 import { state, saveSettings } from '../state.js';
-import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
-import { read, readText, write, writeText, remove, listen, previewStorageEventKey } from '../core/store.js';
+import { $, html, render, on, replaceContent, appendContent, toast, reducedMotion } from '../core/dom.js';
+import { read, readText, write, writeText, remove, listen, previewStorageEventKey, previewDemoProfile } from '../core/store.js';
 import { addDays, ymd, parseYmd } from '../core/dates.js';
 import { account, retryFoodBackup } from '../cloud/sync.js';
 import { foodBackupStatus, hasDeferredGuestFood, setGuestFoodDecision } from '../cloud/food-diary.js';
@@ -564,7 +564,7 @@ export function renderDiet() {
   const date = selected || ymd();
   render($('page-diet'),html`<header class="top"><h1 lang="${tr('en','de')}">${navIcons.diet}<span>${tr('Meals','Mahlzeiten')}</span></h1><div class="top-actions">${streakBadge()}<button type="button" class="icon-btn" data-open-settings aria-label="${tr('Settings','Einstellungen')}">${icons.settings}</button></div></header>
     ${hasDeferredGuestFood(account.user?.id) ? html`<button class="link-btn" type="button" data-import-device-meals>Bring over meals saved on this device</button>` : ''}
-    <div role="tablist" data-section-tabs="meals" aria-label="Meals sections" class="section-tabs app-section-tabs">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name === 'Overview' ? navIcons.diet : navIcons.plan}<span>${name==='Overview'?tr('Overview','Übersicht'):tr('Daily Goals','Tagesziele')}</span></button>`)}</div>
+    <div role="tablist" data-section-tabs="meals" aria-label="${tr('Meals sections','Mahlzeitenbereiche')}" class="section-tabs app-section-tabs meal-switch">${sections.map(name=>html`<button type="button" role="tab" id="diet-tab-${name}" data-diet-tab="${name}" aria-selected="${section===name ? 'true' : 'false'}" aria-controls="diet-panel" tabindex="${section===name?0:-1}">${name === 'Overview' ? navIcons.diet : navIcons.plan}<span>${name==='Overview'?tr('Overview','Übersicht'):tr('Daily Goals','Tagesziele')}</span></button>`)}</div>
     <div class="diary-toolbar"><div class="diet-date">
       <button type="button" class="icon-btn" data-diet-action="prev" aria-label="${tr('Previous day','Vorheriger Tag')}">${icons.back}</button>
       <button type="button" class="link-btn diet-day-label" data-key="diet-day-label" data-diet-action="date" aria-haspopup="dialog">
@@ -659,11 +659,37 @@ function updateFoodTotals(sheet){
   }
 }
 
-function chatStart(){
+// Match the Preview diary examples. No model, diary context or photo analysis
+// participates in a sample conversation.
+const demoChat = () => !!previewDemoProfile && !account.user;
+const sampleMeals = () => [
+  {name:tr('Oats with milk','Haferflocken mit Milch'), match:/\b(oats?|oatmeal|porridge|haferflocken)\b/i,
+    grams:250,kcal_100g:152,protein_100g:6.4,carbs_100g:23.2,fat_100g:3.6},
+  {name:tr('Chicken rice bowl','Hähnchen mit Reis'), match:/\b(chicken|rice|hähnchen|huhn|reis)\b/i,
+    grams:400,kcal_100g:160,protein_100g:12,carbs_100g:18,fat_100g:3.5},
+];
+async function sampleReply(text, image, previous) {
+  if (!reducedMotion()) await new Promise(resolve=>setTimeout(resolve,420));
+  if (image) return {reply:tr('Your photo stays on this device. This demo only estimates the sample meals.',
+    'Dein Foto bleibt auf diesem Gerät. Diese Demo schätzt nur die Beispielmahlzeiten.')};
+  const amount=Number(text.match(/\b(\d{1,4})\s*(?:g|grams?|gramm)\b/i)?.[1]);
+  const sample=sampleMeals().find(item=>item.match.test(text)) || (amount && previous);
+  if (!sample) return {reply:tr('Try “oats with milk” or “chicken rice bowl”. You can include a portion in grams.',
+    'Probiere „Haferflocken mit Milch“ oder „Hähnchen mit Reis“. Du kannst die Portion in Gramm angeben.')};
+  const grams=amount || sample.grams;
+  const label=sample.name+' · '+grams+'\u00a0g';
+  return {reply:label+tr('\nEdit the portion below or send a new weight.','\nÄndere die Portion unten oder schick ein neues Gewicht.'),
+    update_estimate:true,items:[{...sample,grams}]};
+}
+
+function chatStart(demo){
   return html`<div class="meal-chat-thread">
   <ol class="meal-chat-messages" data-chat-log role="log" aria-label="${tr('Meal conversation','Mahlzeiten-Chat')}" aria-live="polite">
-    <li class="meal-chat-gemini"><p>${tr('What did you eat? Send me a photo or describe your meal.','Was hast du gegessen? Schick mir ein Foto oder beschreibe dein Essen.')}</p></li>
+    <li class="meal-chat-gemini"><p>${demo
+      ? tr('Try a sample meal. Messages and photos stay on this device.','Teste eine Beispielmahlzeit. Nachrichten und Fotos bleiben auf diesem Gerät.')
+      : tr('What did you eat? Send me a photo or describe your meal.','Was hast du gegessen? Schick mir ein Foto oder beschreibe dein Essen.')}</p></li>
   </ol>
+  ${demo?html`<div class="meal-chat-samples">${sampleMeals().map(item=>html`<button class="btn btn-soft" type="button" data-chat-sample="${item.name}">${item.name}</button>`)}</div>`:''}
   <div class="meal-chat-result">
   <button type="button" class="meal-chat-estimate" data-food-total hidden aria-expanded="false">
     <span class="meal-estimate-body"><span>${tr('Estimate','Schätzung')} · <b></b></span><small></small></span>
@@ -697,12 +723,18 @@ const sharingKey=owner=>'foodVisionShare:'+owner;
 export const sharesFood=(owner=key())=>read(sharingKey(owner),true)!==false;
 export const setFoodSharing=enabled=>write(sharingKey(key()),enabled);
 function geminiEntry(status) {
+  if (status==='demo') return html`<section class="food-gemini" data-gemini-state="demo">
+    <button type="button" class="btn btn-primary btn-block food-feature" data-food-method="chat">
+      ${icons.geminiBubble}${tr('Gemini chat · Demo','Gemini-Chat · Demo')}
+    </button>
+  </section>`;
+  if (status==='signedOut') return html``;
   const available=status==='ready';
   const chat=available || status==='disconnected' || status==='unreachable';
   const message={
     checking:tr('Connecting…','Verbinden…'),connecting:tr('Signing in…','Anmeldung läuft…'),
     disconnected:tr('Not connected','Nicht verbunden'),unreachable:tr('Can’t reach Gemini','Gemini nicht erreichbar'),
-    offline:'Offline',disabled:tr('Unavailable','Nicht verfügbar'),signedOut:tr('Sign in to chat or scan','Zum Chatten und Scannen anmelden'),
+    offline:'Offline',disabled:tr('Unavailable','Nicht verfügbar'),
   }[status];
   return html`<section class="food-gemini" data-gemini-state="${status}">
     ${chat?html`<div class="food-feature-pair">
@@ -769,9 +801,9 @@ export async function chooseFoodMethod(meal = suggestedMeal()) {
 async function chooseFoodMethodOnce(view) {
   const owner=key();
   const methods=[['barcode','Barcode',icons.barcode],['label',tr('Scan label','Etikett'),icons.label],['manual',tr('Create food','Manuell'),icons.edit]];
-  const sections=[['recent',tr('Recent','Zuletzt')],['favorites',tr('Favorites','Favoriten')],['recipes',tr('Recipes','Rezepte')]];
+  const sections=[['recent',tr('Recent','Zuletzt'),icons.clock],['favorites',tr('Favorites','Favoriten'),icons.star],['recipes',tr('Recipes','Rezepte'),icons.book]];
   let rows=pantryRows(view.meal,view.section),stopStatus;
-  const ai=foodVisionStatus(), menu=new AbortController();
+  const ai=demoChat()?'demo':foodVisionStatus(), menu=new AbortController();
   const subtitle=html`<label class="pantry-meal">
       <span data-meal-label>${mealIcons[view.meal]}${mealName(view.meal)}</span>${icons.down}
       <select aria-label="${tr('Meal','Mahlzeit')}" data-pantry-meal>
@@ -781,8 +813,8 @@ async function chooseFoodMethodOnce(view) {
   const choice=await openSheet({title:tr('Add food','Essen hinzufügen'),subtitle,settleHistory:true,className:'food-add-sheet',navigation:'back',fullScreen:true,
     body:html`<div data-food-ai aria-live="polite">${geminiEntry(ai)}</div>
     <div class="food-tools">${methods.map(([id,label,icon])=>html`<button type="button" class="btn btn-soft food-tool" data-food-method="${id}">${icon}${label}</button>`)}</div>
-    <div class="app-section-tabs pantry-tabs" role="tablist" aria-label="${tr('Your foods','Deine Einträge')}">
-      ${sections.map(([id,label])=>html`<button type="button" id="pantry-${id}" data-pantry-tab="${id}" role="tab" aria-controls="pantry-rows" aria-selected="${String(view.section===id)}" tabindex="${view.section===id?0:-1}">${label}</button>`)}
+    <div class="app-section-tabs pantry-tabs meal-switch" data-section-tabs="pantry" role="tablist" aria-label="${tr('Your foods','Deine Einträge')}">
+      ${sections.map(([id,label,icon])=>html`<button type="button" id="pantry-${id}" data-pantry-tab="${id}" role="tab" aria-controls="pantry-rows" aria-selected="${String(view.section===id)}" tabindex="${view.section===id?0:-1}">${icon}<span>${label}</span></button>`)}
     </div>
     <div class="pantry-undo" data-pantry-undo role="status" hidden><span></span><button type="button" class="link-btn" data-undo-favorite>${tr('Undo','Rückgängig')}</button></div>
     <div class="pantry-rows" role="tabpanel" id="pantry-rows" aria-labelledby="pantry-${view.section}">${pantryContent(rows,view.section)}</div>`,
@@ -803,7 +835,7 @@ async function chooseFoodMethodOnce(view) {
         refreshRows();
         body.scrollTop=view.scroll=0;
       });
-      const switchTo=btn=>{
+      on(sheet,'click','[data-pantry-tab]',(_,btn)=>switchSectionTab(btn,()=>{
         view.section=btn.dataset.pantryTab;
         notice.hidden=view.section!=='favorites'||!removed;
         for(const tab of tabs){
@@ -812,15 +844,7 @@ async function chooseFoodMethodOnce(view) {
         }
         panel.setAttribute('aria-labelledby',btn.id);
         refreshRows();
-      };
-      on(sheet,'click','[data-pantry-tab]',(_,btn)=>switchTo(btn));
-      on(sheet,'keydown','[data-pantry-tab]',(event,btn)=>{
-        const i=tabs.indexOf(btn);
-        const dest={Home:0,End:tabs.length-1,ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length}[event.key];
-        if(dest===undefined)return;
-        event.preventDefault();
-        tabs[dest].focus();switchTo(tabs[dest]);
-      });
+      }));
       on(sheet,'click','[data-review-food]',(_,btn)=>{
         view.scroll=body.scrollTop;
         close({review:rows[+btn.dataset.reviewFood]});
@@ -855,11 +879,13 @@ async function chooseFoodMethodOnce(view) {
         shown=status;
         if (retry) aiEntry.querySelector('button')?.focus({preventScroll:true});
       }
-      void updateGemini();
-      stopStatus=listen('gym:account',()=>updateGemini());
-      window.addEventListener('online',()=>updateGemini(true),{signal:menu.signal});
-      window.addEventListener('offline',()=>updateGemini(),{signal:menu.signal});
-      on(sheet,'click','[data-refresh-gemini]',()=>updateGemini(true));
+      if (ai!=='demo') {
+        void updateGemini();
+        stopStatus=listen('gym:account',()=>updateGemini());
+        window.addEventListener('online',()=>updateGemini(true),{signal:menu.signal});
+        window.addEventListener('offline',()=>updateGemini(),{signal:menu.signal});
+        on(sheet,'click','[data-refresh-gemini]',()=>updateGemini(true));
+      }
       on(sheet,'click','[data-food-method]',(_,button)=>close(button.dataset.foodMethod));
       on(sheet,'click','[data-quick-food]',(_,button)=>close({quick:rows[+button.dataset.quickFood]}));
     }});
@@ -900,18 +926,20 @@ function estimatedItems(result){
   return Array.isArray(result?.items)?result.items.slice(0,20).filter(item=>item && typeof item.name==='string' && item.name.trim() &&
     Number.isFinite(item.grams) && item.grams>0 && Number.isFinite(item.kcal_100g) && item.kcal_100g>=0):[];
 }
-function aiRow(list,item,pinned){
+function aiRow(list,item,pinned,demo=false){
   const range=item.grams_low&&item.grams_high&&item.grams_high>item.grams_low?'Estimate '+aiRound(item.grams_low)+'–'+aiRound(item.grams_high)+' g':'Estimate';
   appendContent(list,foodFields({name:String(item.name).slice(0,100),gramsPerServing:100,portions:Math.max(1,aiRound(item.grams))/100,
     kcal:aiRound(item.kcal_100g),protein:aiRound(item.protein_100g,.1),carbs:aiRound(item.carbs_100g,.1),fat:aiRound(item.fat_100g,.1),
     fiber:item.fiber_100g>=0 ? aiRound(item.fiber_100g,.1) : null},true,true));
   const group=list.lastElementChild;
-  group.foodSnapshot={source:'AI estimate'};group.dataset.ai='';
+  group.foodSnapshot={source:demo?'Demo':'AI estimate'};group.dataset.ai='';
   appendContent(group,favoriteCheckbox({name:item.name},pinned));
   const note=document.createElement('p');note.className='muted small diet-ai-note';note.textContent=range+(item.assumption?' · '+item.assumption:'');
   group.querySelector('[data-row-total]').after(note);
 }
 function mountMealChat(sheet, list, owner, signal) {
+  const demo = demoChat(), examples = sheet.querySelector('.meal-chat-samples');
+  let sample;
   const box = sheet.querySelector('#mealChatMessage'), log = sheet.querySelector('[data-chat-log]');
   const fileInput = sheet.querySelector('[data-chat-file]'), preview = sheet.querySelector('[data-chat-preview]');
   const attachment = sheet.querySelector('[data-chat-attachment]'), send = sheet.querySelector('[data-chat-send]');
@@ -958,7 +986,7 @@ function mountMealChat(sheet, list, owner, signal) {
     photoButton.setAttribute('aria-expanded',String(open));
   }
   const unavailable=tr('Gemini isn’t connected. Tap Send to retry.','Gemini ist nicht verbunden. Tippe auf Senden, um es erneut zu versuchen.');
-  if(!foodVisionReady()) showStatus(unavailable);
+  if(!demo && !foodVisionReady()) showStatus(unavailable);
   const choosePhoto = next => {
     if (url) URL.revokeObjectURL(url);
     file = next;
@@ -977,6 +1005,7 @@ function mountMealChat(sheet, list, owner, signal) {
     if(!hasFood && sheet.classList.contains('editing-estimate'))editEstimate(false);
     box.readOnly = pending;
     photoButton.disabled = pending;
+    if (examples) for (const button of examples.children) button.disabled=pending || !!file || !!box.value.trim();
     sheet.querySelector('[data-chat-remove-photo]').disabled = pending;
   };
   const rows = () => [...list.querySelectorAll('fieldset')];
@@ -994,7 +1023,7 @@ function mountMealChat(sheet, list, owner, signal) {
     showPhotoTools(false);
     pending = true;
     updateActions();
-    if(!foodVisionReady()){
+    if(!demo && !foodVisionReady()){
       showStatus(tr('Connecting…','Verbinden…'));
       const state=await checkFoodVision(true);
       if(signal.aborted || owner!==key() || !sheet.isConnected)return;
@@ -1016,8 +1045,8 @@ function mountMealChat(sheet, list, owner, signal) {
     const typing=log.lastElementChild;
     scrollChat();
     try {
-      const context=sharesFood(owner) ? aiContext(text) : '';
-      const result = await talkToGemini(currentTurns, currentPhoto, currentPhotoAt, currentDraft, signal, context);
+      const result = demo ? await sampleReply(text, image, sample) :
+        await talkToGemini(currentTurns, currentPhoto, currentPhotoAt, currentDraft, signal, sharesFood(owner) ? aiContext(text) : '');
       if (signal.aborted || owner !== key() || !sheet.isConnected) return;
       const reply = typeof result?.reply === 'string' ? result.reply.trim().slice(0,600) : '';
       if (!reply) throw Error('Gemini sent an empty reply. Try again.');
@@ -1033,7 +1062,11 @@ function mountMealChat(sheet, list, owner, signal) {
           const pinned = new Map(rows().map(group =>
             [favoriteKey({name:group.querySelector('[name=food]').value}), group.querySelector('[data-save-favorite]')?.checked]));
           replaceContent(list,html``);
-          for (const item of items) aiRow(list,item,pinned);
+          if (demo) {
+            sample=items[0];
+            examples.hidden=true;
+          }
+          for (const item of items) aiRow(list,item,pinned,demo);
         }
       }
       showStatus('');
@@ -1068,11 +1101,15 @@ function mountMealChat(sheet, list, owner, signal) {
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); void sendTurn(); }
   });
   on(sheet,'click','[data-chat-send]',sendTurn);
+  if (demo) on(sheet,'click','[data-chat-sample]',(_,button)=>{
+    box.value=button.dataset.chatSample;
+    void sendTurn();
+  });
   const addPhoto = next => {
     if (!next || signal.aborted || owner !== key() || pending) return;
     if (next.size > 12*1024*1024) { showStatus('Choose an image smaller than 12 MB.'); return; }
     choosePhoto(next);
-    showStatus(foodVisionReady()?'':unavailable);
+    showStatus(demo || foodVisionReady()?'':unavailable);
     updateActions();
   };
   photoButton.addEventListener('click',()=>showPhotoTools(photoTools.hidden));
@@ -1123,17 +1160,19 @@ function scannedLabel(raw,product){
 export async function editFood(meal, existing, mode='manual', showQuality=false, preset=null) {
   const accountKey=key(), date=selected || ymd();
   const chat=mode==='chat', mealScan=mode==='meal', multiple=chat || mealScan;
+  const demo=chat && demoChat();
+  if (chat && !demo && !account.user) return false;
   const scanning=mealScan || mode==='barcode' || mode==='label';
   const lifetime=new AbortController();
   const stopAccount=listen('gym:account',()=>{if(key()!==accountKey)lifetime.abort();});
   const title={chat:'Gemini',meal:tr('Scan meal','Essen scannen'),barcode:tr('Scan barcode','Barcode scannen'),
     label:tr('Scan nutrition label','Etikett scannen'),review:tr('Add portion','Portion hinzufügen'),
     manual:existing?tr('Edit food','Eintrag bearbeiten'):tr('Create food','Essen eintragen')}[mode];
-  const saved=await openSheet({title:chat?html`<span class="meal-chat-avatar">${icons.sparkle}</span>Gemini`:title,
+  const saved=await openSheet({title:chat?html`<span class="meal-chat-avatar">${icons.sparkle}</span>Gemini${demo?' · Demo':''}`:title,
     fullScreen:true,settleHistory:true,subtitle:mealName(meal)+' · '+dateLabel(date),navigation:'back',
     className:'food-sheet '+(chat?'meal-chat-sheet':'food-editor'), body:html`
     ${scanning ? scanFields(mode) : ''}
-    ${chat ? chatStart() : ''}
+    ${chat ? chatStart(demo) : ''}
     ${mode==='barcode' ? libraryFields(tr) : ''}
     ${scanning&&!mealScan?html`<button type="button" class="link-btn" data-enter-values>${icons.edit} ${tr('Enter values manually','Werte selbst eintragen')}</button>`:''}
     <div data-food-list>${chat||scanning ? '' : foodFields(existing||preset||{})}</div>

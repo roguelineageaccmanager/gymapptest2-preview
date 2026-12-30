@@ -1,5 +1,5 @@
 // Preview-only social data. Never create a session or send these records to Supabase.
-import { previewDemoProfile, read, write } from '../core/store.js';
+import { previewDemosEnabled, previewDemoProfile, read, write } from '../core/store.js';
 import { addDays, mondayIndex, ymd } from '../core/dates.js';
 import { CATALOG } from '../domain/catalog.js';
 import { bestWeight, leaderboardStats } from '../domain/logs.js';
@@ -11,7 +11,7 @@ import { account } from './sync.js';
 import { demoProgressFriends } from './demo-progress.js';
 
 export function demoViewer() {
-  if (account.user) return null;
+  if (!previewDemosEnabled || account.user) return null;
   return previewDemoProfile?.id || (!document.documentElement.hasAttribute('data-account-required') ? 'local-guest' : null);
 }
 
