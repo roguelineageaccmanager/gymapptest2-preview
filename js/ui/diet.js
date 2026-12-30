@@ -247,6 +247,10 @@ function overview(entries,goals,past,date,dayTarget) {
     ${partial ? html`<small class="diary-target-note">${tr('Some values are missing. ≥ shows the known amount.','Einige Werte fehlen. ≥ zeigt die bekannte Menge.')}</small>` : ''}
     ${dayTarget ? html`<small class="diary-target-note">${tr('Carb cycling','Carb Cycling')} · ${dayTarget}</small>` : ''}
   </section>
+  <div class="diary-entry-actions">
+    <button class="btn btn-soft" type="button" data-quick-entry aria-haspopup="dialog">${icons.bolt}${tr('Quick log','Schnelleintrag')}</button>
+    <button class="btn btn-primary" type="button" data-add-food aria-haspopup="dialog">${icons.plus}${tr('Add food','Essen hinzufügen')}</button>
+  </div>
   ${mealDiary(entries,date,goals)}`;
 }
 
@@ -567,9 +571,7 @@ export function renderDiet() {
           : parseYmd(date).toLocaleDateString(tr('en-GB','de-AT'),{day:'numeric',month:'short',year:date.slice(0,4)!==ymd().slice(0,4)?'numeric':undefined})}</time>
       </button>
       <button type="button" class="icon-btn" data-diet-action="next" ${section==='Checklist' && date===ymd() ? html`disabled` : ''} aria-label="${tr('Next day','Nächster Tag')}">${icons.chevron}</button>
-    </div>
-      ${section==='Overview' ? html`<button class="btn btn-primary" type="button" data-quick-entry>${icons.bolt}${tr('Quick log','Schnelleintrag')}</button>` : ''}
-    </div>
+    </div></div>
     <div role="tabpanel" id="diet-panel" data-key="diet-${section}" aria-labelledby="diet-tab-${section}">
     <div class="diet-day" data-key="diet-day">${dietSection(section)}</div></div>`);
   syncEveningReminder();
@@ -703,10 +705,10 @@ function geminiEntry(status) {
   }[status];
   return html`<section class="food-gemini" data-gemini-state="${status}">
     ${chat?html`<div class="food-feature-pair">
-      <button type="button" class="food-feature" data-food-method="meal">${icons.mealLens}<b>${tr('Scan meal','Essen scannen')}</b></button>
-      <button type="button" class="food-feature food-talk" data-food-method="chat" aria-label="${tr('Talk with Gemini','Mit Gemini sprechen')}">${icons.geminiBubble}<b>${tr('Gemini chat','Gemini-Chat')}</b></button>
+      <button type="button" class="btn btn-primary food-feature" data-food-method="meal">${icons.mealLens}${tr('Scan meal','Essen scannen')}</button>
+      <button type="button" class="btn btn-soft food-feature food-talk" data-food-method="chat" aria-label="${tr('Talk with Gemini','Mit Gemini sprechen')}">${icons.geminiBubble}${tr('Gemini chat','Gemini-Chat')}</button>
     </div>`:''}
-    ${available?'':html`<div class="food-ai-status">${icons.sparkle}<b>Gemini</b><span>${message}</span>
+    ${available?'':html`<div class="food-ai-status">${icons.sparkle}<span><b>Gemini</b> · ${message}</span>
       ${['unreachable','disconnected','offline','connecting'].includes(status) ?
         html`<button type="button" class="icon-btn" data-refresh-gemini aria-label="${tr('Check Gemini connection','Gemini-Verbindung prüfen')}">${icons.rotate}</button>` : ''}
     </div>`}
@@ -754,19 +756,30 @@ function pantryContent(rows,section){
   })}`;
 }
 
-export async function chooseFoodMethod(meal) {
-  const view={section:'recent',scroll:0};
-  while (await chooseFoodMethodOnce(meal,view)) { /* Return to the same section and row. */ }
+function suggestedMeal() {
+  const hour=new Date().getHours();
+  return hour < 11 ? 'Breakfast' : hour < 16 ? 'Lunch' : hour < 22 ? 'Dinner' : 'Snacks';
 }
-async function chooseFoodMethodOnce(meal,view) {
+
+export async function chooseFoodMethod(meal = suggestedMeal()) {
+  const view={meal,section:'recent',scroll:0};
+  while (await chooseFoodMethodOnce(view)) { /* Return to the same meal, section and row. */ }
+}
+async function chooseFoodMethodOnce(view) {
   const owner=key();
   const methods=[['barcode','Barcode',icons.barcode],['label',tr('Scan label','Etikett'),icons.label],['manual',tr('Create food','Manuell'),icons.edit]];
   const sections=[['recent',tr('Recent','Zuletzt')],['favorites',tr('Favorites','Favoriten')],['recipes',tr('Recipes','Rezepte')]];
-  let rows=pantryRows(meal,view.section),stopStatus;
+  let rows=pantryRows(view.meal,view.section),stopStatus;
   const ai=foodVisionStatus(), menu=new AbortController();
-  const choice=await openSheet({title:tr('Add food','Essen hinzufügen'),subtitle:html`${mealIcons[meal]} ${mealName(meal)} · ${dateLabel(selected||ymd())}`,settleHistory:true,className:'food-add-sheet',navigation:'back',fullScreen:true,
+  const subtitle=html`<label class="pantry-meal">
+      <span data-meal-label>${mealIcons[view.meal]}${mealName(view.meal)}</span>${icons.down}
+      <select aria-label="${tr('Meal','Mahlzeit')}" data-pantry-meal>
+        ${meals.map(item=>html`<option value="${item}"${view.meal===item ? html` selected` : ''}>${mealName(item)}</option>`)}
+      </select>
+    </label> · ${dateLabel(selected||ymd())}`;
+  const choice=await openSheet({title:tr('Add food','Essen hinzufügen'),subtitle,settleHistory:true,className:'food-add-sheet',navigation:'back',fullScreen:true,
     body:html`<div data-food-ai aria-live="polite">${geminiEntry(ai)}</div>
-    <div class="food-tools">${methods.map(([id,label,icon])=>html`<button type="button" class="food-tool" data-food-method="${id}"><span>${icon}</span>${label}</button>`)}</div>
+    <div class="food-tools">${methods.map(([id,label,icon])=>html`<button type="button" class="btn btn-soft food-tool" data-food-method="${id}">${icon}${label}</button>`)}</div>
     <div class="app-section-tabs pantry-tabs" role="tablist" aria-label="${tr('Your foods','Deine Einträge')}">
       ${sections.map(([id,label])=>html`<button type="button" id="pantry-${id}" data-pantry-tab="${id}" role="tab" aria-controls="pantry-rows" aria-selected="${String(view.section===id)}" tabindex="${view.section===id?0:-1}">${label}</button>`)}
     </div>
@@ -779,9 +792,16 @@ async function chooseFoodMethodOnce(meal,view) {
       body.scrollTop=view.scroll;
       const tabs=[...sheet.querySelectorAll('[data-pantry-tab]')];
       const refreshRows=()=>{
-        rows=pantryRows(meal,view.section);
+        rows=pantryRows(view.meal,view.section);
         render(panel,pantryContent(rows,view.section));
       };
+      on(sheet,'change','[data-pantry-meal]',(_,select)=>{
+        if(!meals.includes(select.value))return;
+        view.meal=select.value;
+        render(sheet.querySelector('[data-meal-label]'),html`${mealIcons[view.meal]}${mealName(view.meal)}`);
+        refreshRows();
+        body.scrollTop=view.scroll=0;
+      });
       const switchTo=btn=>{
         view.section=btn.dataset.pantryTab;
         notice.hidden=view.section!=='favorites'||!removed;
@@ -846,14 +866,14 @@ async function chooseFoodMethodOnce(meal,view) {
   stopStatus?.();
   if(!choice || owner!==key())return false;
   if(choice.quick){
-    const row={...choice.quick,schemaVersion:2,id:newSessionId(),date:selected||ymd(),meal};
+    const row={...choice.quick,schemaVersion:2,id:newSessionId(),date:selected||ymd(),meal:view.meal};
     if(write(owner,[...diary(),row])){
       renderDiet();
       toast(tr('Added '+row.name+'.',row.name+' hinzugefügt.'),{action:{label:tr('Undo','Rückgängig'),onClick:()=>{if(key()===owner&&write(owner,diary().filter(r=>r.id!==row.id)))renderDiet();}}});
     }
     return false;
   }
-  const saved=await editFood(meal,null,choice.review?'review':choice,false,choice.review);
+  const saved=await editFood(view.meal,null,choice.review?'review':choice,false,choice.review);
   return !saved && owner===key();
 }
 
@@ -1480,8 +1500,7 @@ function previewMealScore(sheet,date,accountKey) {
 }
 
 async function quickEntry(date) {
-  const accountKey = key(), hour = new Date().getHours();
-  const meal = hour < 11 ? 'Breakfast' : hour < 16 ? 'Lunch' : hour < 22 ? 'Dinner' : 'Snacks';
+  const accountKey = key(), meal = suggestedMeal();
   const fallback = tr('Quick entry','Schnelleintrag');
   const optional = html`inputmode="decimal" placeholder="–" maxlength="10"`;
   await openSheet({
@@ -1537,6 +1556,7 @@ export function initDiet() {
   listen('gym:account', checkMealReminder);
   const page=$('page-diet');
   on(page,'click','[data-quick-entry]',()=>quickEntry(selected || ymd()));
+  on(page,'click','[data-add-food]',()=>chooseFoodMethod());
   on(page,'click','[data-meal-score]',(_,btn)=>showMealScore(btn,btn.closest('[data-meal]').dataset.meal,selected || ymd()));
   on(page,'click','[data-show-foods]',()=>{ totalsOnly = !totalsOnly; renderDiet(); });
   on(page,'click','[data-diet-tab]',(_,tab)=>switchSectionTab(tab,()=>{

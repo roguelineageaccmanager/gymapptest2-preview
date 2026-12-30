@@ -1,0 +1,38 @@
+import {test, expect} from '@playwright/test';
+
+test('Meals entry shortcuts share a meal suggestion, support changes and respect the selected day',async ({page,baseURL}) => {
+  const local=new URL(baseURL).origin;
+  expect(local).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
+  await page.route('**/*',route=>new URL(route.request().url()).origin===local ? route.continue() : route.abort());
+  await page.routeWebSocket(/.*/,socket=>socket.close());
+  await page.setViewportSize({width:320,height:690});
+  await page.goto('/');
+  await page.locator('#previewEntryDemo').click();
+  await page.locator('[data-create-demo=lab]').click();
+  await page.locator('.nav-btn[data-page=diet]').click();
+  await page.locator('[data-diet-action=prev]').click();
+  const day=await page.locator('.diet-day-label time').getAttribute('datetime');
+  await page.locator('[data-quick-entry]').click();
+  const meal=await page.locator('.diary-quick-sheet [name=meal]').inputValue();
+  await page.keyboard.press('Escape');
+  await page.locator('[data-add-food]').click();
+  const picker=page.locator('.food-add-sheet');
+  const select=picker.locator('[data-pantry-meal]');
+  await expect(select).toHaveValue(meal);
+  const target=meal==='Dinner'?'Lunch':'Dinner';
+  await select.selectOption(target);
+  await expect(picker.locator('[data-meal-label]')).toHaveText(target);
+  await picker.locator('[data-pantry-tab=favorites]').click();
+  await picker.locator('[data-review-food]').first().click();
+  await page.locator('.food-sheet [data-sheet-close]').click();
+  await expect(select).toHaveValue(target);
+  await expect(picker.locator('[data-pantry-tab=favorites]')).toHaveAttribute('aria-selected','true');
+  await expect(picker.locator('[data-gemini-state=signedOut]')).toBeVisible();
+  expect(await picker.locator('.sheet-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  await picker.locator('[data-quick-food]').first().click();
+  await expect(picker).toBeHidden();
+  const saved=await page.evaluate(async ()=>(await import('/js/core/store.js')).read('dietDiary:guest',[]).at(-1));
+  expect(saved).toMatchObject({meal:target,date:day,name:'Protein shake'});
+  await page.locator('[data-diet-tab=Checklist]').click();
+  await expect(page.locator('.diary-entry-actions')).toHaveCount(0);
+});

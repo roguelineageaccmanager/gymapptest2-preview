@@ -1,15 +1,15 @@
 /* Meals uses the shared page gutter, tab switcher and button finishes. */
-#page-diet .diary-toolbar { display: flex; align-items: center; gap: 6px; margin: 8px 0 10px; }
-#page-diet .diet-date { display: flex; align-items: center; justify-content: space-between; flex: 1; min-width: 0; max-width: 246px; }
-#page-diet .diet-date:only-child { margin-inline: auto; }
+#page-diet .diary-toolbar { margin: 4px 0 6px; }
+#page-diet .diet-date { display: flex; align-items: center; justify-content: space-between; margin-inline: auto; max-width: 246px; }
 #page-diet .diet-date .icon-btn { background: transparent; box-shadow: none; border: 0; color: var(--text); }
 #page-diet .diet-day-label {
   display: inline-flex; gap: 8px; justify-content: center; align-items: center;
   min-height: 44px; min-width: 0; font-size: 14px; color: var(--text); font-weight: 720;
 }
 .diet-day-label .icon { width: 17px; height: 17px; color: var(--accent-text); }
-.diary-toolbar [data-quick-entry] { padding: 8px 14px; min-height: 44px; margin-inline-start: auto; gap: 5px; font-size: 14px; }
-.diary-toolbar [data-quick-entry] .icon { width: 16px; height: 16px; }
+.diary-entry-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.diary-entry-actions .btn { padding: 6px; gap: 6px; font-size: 14px; min-height: 44px; }
+.diary-entry-actions .icon { width: 17px; height: 17px; flex: none; }
 #diet-panel { container-type: inline-size; }
 #diet-panel .diet-day { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
 #diet-panel .card { min-width: 0; padding: 12px 14px; margin: 0; }
@@ -155,40 +155,34 @@
 :is(.food-add-sheet,.food-editor) .sheet-head { padding-block: 4px 20px; gap: 12px; }
 :is(.food-add-sheet,.food-editor) .sheet-head h2 { font-size: 23px; letter-spacing: -.035em; }
 :is(.food-add-sheet,.food-editor) .sheet-sub { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.food-add-sheet .sheet-head { padding-block: 4px 10px; }
+.food-add-sheet .sheet-sub { margin-top: 0; flex-wrap: wrap; row-gap: 2px; }
 .food-add-sheet .sheet-sub .icon { width: 16px; height: 16px; color: var(--accent-text); }
+.pantry-meal, .pantry-meal [data-meal-label] { display: inline-flex; gap: 6px; align-items: center; }
+.pantry-meal { position: relative; font-weight: 680; color: var(--accent-text); gap: 3px; min-height: 44px; margin-block: -8px; }
+.pantry-meal select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.pantry-meal:has(select:focus-visible) { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: var(--r-md); }
 .food-add-sheet .sheet-body { padding-block: 2px 12px; }
-.food-feature-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-.food-feature {
-  display: grid; justify-items: start; align-content: space-between; gap: 18px; min-height: 116px;
-  padding: 16px; border: 0; border-radius: 21px; text-align: start;
-  background: var(--selected-bg,var(--accent)); color: var(--selected-ink,var(--accent-ink));
+.food-feature-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.food-add-sheet .food-feature { gap: 7px; padding: 6px; min-height: 48px; font-size: 14px; line-height: 1.2; }
+.food-feature .icon { width: 22px; height: 22px; flex: none; }
+.food-ai-status { display: flex; align-items: center; gap: 7px; min-height: 28px; padding-inline: 3px; }
+.food-ai-status > .icon { color: var(--accent-text); width: 17px; height: 17px; flex: none; }
+.food-ai-status > span { flex: 1; color: var(--muted); font-size: 13px; }
+.food-ai-status b { color: var(--text); font-weight: 680; }
+.food-tools { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 8px 0 14px; }
+.food-add-sheet .food-tool {
+  flex-direction: column; gap: 6px; padding: 8px 2px; min-height: 64px;
+  line-height: 1.25; font-size: 13px; font-weight: 680;
 }
-.food-feature.food-talk {
-  color: var(--text); background: linear-gradient(125deg,color-mix(in srgb,var(--accent) 15%,var(--surface)),var(--surface));
-}
-.food-feature .icon { width: 36px; height: 36px; stroke-width: 1.65; }
-.food-feature.food-talk .icon { color: var(--accent-text); }
-.food-feature b { font-size: clamp(16px,4.6vw,19px); line-height: 1.15; letter-spacing: -.025em; }
-.food-ai-status { display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.food-ai-status > .icon { color: var(--accent-text); }
-.food-ai-status > span { flex: 1; text-align: end; color: var(--muted); font-size: 13px; }
-.food-tools { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 20px 0 24px; }
-.food-tool {
-  display: flex; flex-direction: column; align-items: center; gap: 9px; font-size: 13px; font-weight: 650;
-  padding: 2px 0; color: var(--text); border: 0; background: transparent;
-}
-.food-tool span {
-  width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%;
-  color: var(--accent-text); background: var(--surface);
-}
-.food-tool .icon { width: 23px; height: 23px; }
-html:root body .food-add-sheet .pantry-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0 0 10px; }
+.food-tool .icon { width: 22px; height: 22px; }
+html:root body .food-add-sheet .pantry-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0 0 6px; }
 html:root body .food-add-sheet .pantry-tabs > button[role=tab] { min-height: 44px; font-size: 13px; padding: 4px; }
 .pantry-rows { display: grid; }
 .pantry-row { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .food-add-sheet .pantry-row .row-btn {
   flex: 1; display: flex; align-items: center; min-width: 0; gap: 10px;
-  padding: 12px 4px 12px 2px; min-height: 67px; text-align: start; border: 0;
+  padding: 8px 4px 8px 2px; min-height: 60px; text-align: start; border: 0;
 }
 .pantry-row .row-btn > .icon { width: 21px; height: 21px; color: var(--accent-text); flex: none; }
 .pantry-row .row-main { min-width: 0; flex: 1; display: grid; gap: 4px; }
@@ -204,11 +198,11 @@ html:root body .food-add-sheet .pantry-tabs > button[role=tab] { min-height: 44p
 .pantry-empty .icon { color: var(--accent-text); width: 28px; height: 28px; margin-bottom: 6px; }
 .pantry-empty span { color: var(--muted); font-size: 13px; }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.food-feature,.food-tool,.pantry-add,.pantry-star) { transition: transform .16s ease; }
-  :is(.food-feature,.food-tool,.pantry-add,.pantry-star):active { transform: scale(.96); }
+  :is(.pantry-add,.pantry-star) { transition: transform .16s ease; }
+  :is(.pantry-add,.pantry-star):active { transform: scale(.96); }
 }
 @media (max-width:350px) {
-  .food-feature { padding: 14px; min-height: 105px; }
+  .food-add-sheet :is(.food-tool,.food-feature) { font-size: 12px; }
   .food-tools { gap: 5px; }
   .pantry-row .row-btn > .icon { display: none; }
 }
@@ -250,9 +244,8 @@ html:root .food-editor .input { min-height: 48px; font-size: 16px; border-radius
 .food-editor [data-package-status] { text-align: center; margin: 0; }
 .food-editor [data-enter-values] { display:flex; align-items:center; justify-content:center; min-height:44px; gap:7px; }
 .food-editor [data-food-hits] .btn { width: 100%; }
-:root:is([data-no-backgrounds],[data-clear-fill]) :is(.food-tool span,.pantry-add .icon,.food-feature.food-talk,.food-scan-intro) { background: transparent; }
+:root:is([data-no-backgrounds],[data-clear-fill]) :is(.pantry-add .icon,.food-scan-intro) { background: transparent; }
 html:root:is([data-no-backgrounds],[data-clear-fill]) .food-editor .diet-food-fields { background: transparent; padding: 6px 2px; }
-:root[data-keep-outlines] .food-add-sheet :is(.food-feature.food-talk,.food-tool span) { box-shadow: inset 0 0 0 1px var(--keep-outline); }
 @media (max-width: 350px) {
   html:root .food-editor .diet-food-fields { padding: 12px; gap: 12px 8px; }
   html:root .food-editor .diet-nutrients { gap: 12px 8px; }
@@ -398,11 +391,8 @@ html:root .meal-chat-input [data-chat-send]:disabled { opacity: .48; }
 .diary-goal-sheet .cycle-preview summary { min-height: 44px; padding-block: 12px; font-weight: 700; cursor: pointer; }
 .diary-goal-sheet .field:has([name=water]) { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: center; }
 .diary-goal-sheet .field:has([name=water]) span { margin: 0; }
-@media (max-width: 405px) {
-  .diary-toolbar .diet-date:not(:only-child) time span { display: none; }
-  .diary-toolbar [data-quick-entry] { padding-inline: 12px; font-size: 13px; }
-}
 @container (max-width: 330px) {
+  .diary-entry-actions .btn { font-size: 13px; gap: 4px; padding-inline: 3px; }
   #diet-panel .card { padding-inline: 12px; }
   .diary-nutrients { gap: 8px; }
   .diary-nutrients span, .diary-nutrients small, .diary-balance .link-btn { font-size: 12px; }
@@ -417,10 +407,6 @@ html:root .meal-chat-input [data-chat-send]:disabled { opacity: .48; }
 }
 @media (max-width: 350px) {
   #page-diet .top h1:lang(de) { font-size: 19px; gap: 4px; }
-  #page-diet .diet-date:not(:only-child) .diet-day-label { gap: 5px; font-size: 13px; }
-  #page-diet .diet-date:not(:only-child) .diet-day-label:not(:has(time span)) .icon { display: none; }
-  .diary-toolbar [data-quick-entry] { padding-inline: 10px; }
-  #page-diet:has(h1:lang(de)) .diary-toolbar [data-quick-entry] .icon { display: none; }
   .diary-quick-sheet .diary-quick-fields { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 8px; }
 }
 
