@@ -5427,6 +5427,13 @@ html:root body #page-settings .settings-menu .row { padding:8px 0; border:0; min
 .backup-diff .backup-dates { margin-top:-7px; padding-bottom:4px; }
 .backup-diff details[open] + .backup-dates { display:none; }
 .backup-changes { padding:8px 0; }
+.backup-source .field > span, .backup-review .sheet-sub, .backup-changes > b {
+  display:flex; align-items:center; gap:7px;
+}
+.backup-source .field > span .icon, .backup-review .sheet-sub .icon, .backup-changes > b .icon {
+  width:16px; height:16px; flex:none;
+}
+.backup-changes > b .icon { color:var(--accent); margin-inline-start:-23px; }
 .backup-changes [data-more-changes] { min-height:44px; }
 @media(max-height:720px) {
   .backup-diff { margin:10px 0; }

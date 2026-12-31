@@ -83,6 +83,9 @@ for (const width of [320,390,430]) test('read-only comparison, keyboard and focu
   const name = '<img src=x onerror=alert(1)> '+'A'.repeat(115);
   await restore(page).focus();
   await page.keyboard.press('Enter');
+  const preview = page.locator('[data-preview-backup]');
+  await expect(preview).toHaveAccessibleName(width===320?'Vorschau':'Preview');
+  await expect(preview.locator('svg[aria-hidden=true]')).toBeVisible();
   await page.locator('#restoreFile').setInputFiles({
     name:'workout.json',mimeType:'application/json',
     buffer:Buffer.from(current({...sample,gymCustomWorkouts:{...sample.gymCustomWorkouts,[name]:[]}})),
@@ -96,6 +99,7 @@ for (const width of [320,390,430]) test('read-only comparison, keyboard and focu
   await page.keyboard.press('Space');
   await expect(group).toHaveAttribute('open','');
   await expect(group).toContainText(name);
+  await expect(group.locator('.backup-changes > b > svg[aria-hidden=true]').first()).toBeVisible();
   await expect(group.locator('img')).toHaveCount(0);
   await assertFits(page);
   await group.locator('summary').click();
@@ -109,6 +113,8 @@ for (const width of [320,390,430]) test('read-only comparison, keyboard and focu
   await expect(cancel(page)).toBeFocused();
   await next(page).click();
   await expect(confirm(page)).toBeVisible();
+  await expect(confirm(page)).toHaveAccessibleName(width===320?'Ersetzen':'Restore');
+  await expect(confirm(page).locator('svg[aria-hidden=true]')).toBeVisible();
   await page.locator('.confirmation-sheet [data-sheet-action="0"]').click();
   await expect(next(page)).toBeFocused();
   await page.keyboard.press('Escape');

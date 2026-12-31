@@ -534,7 +534,7 @@ function backupCard() {
       <button type="button" class="btn btn-soft" data-backup-copy>${icons.copy}${tr('Copy','Kopieren')}</button>
     </div>
     <button type="button" class="row row-btn" data-restore aria-label="${tr('Restore','Wiederherstellen')}" aria-describedby="restore-note">
-      ${icons.upload}<span class="row-main"><b>${tr('Restore','Wiederherstellen')}</b><small id="restore-note">${tr('Review a file or pasted backup first.','Datei oder eingefügten Text zuerst prüfen.')}</small></span>${icons.chevron}
+      ${icons.rotate}<span class="row-main"><b>${tr('Restore','Wiederherstellen')}</b><small id="restore-note">${tr('Review a file or pasted backup first.','Datei oder eingefügten Text zuerst prüfen.')}</small></span>${icons.chevron}
     </button>
     ${account.user && account.ready ? html`<button type="button" class="row row-btn" data-sync-schedule><span>${navIcons.calendar} ${tr('Sync schedule & calendar','Plan und Kalender synchronisieren')}</span> ${icons.chevron}</button>` : ''}
     ${switched ? html`<p class="hint">${tr('A copy from before the account switch is available.','Eine Kopie vor dem Kontowechsel ist verfügbar.')} <button type="button" class="link-btn inline" data-switch-backup>${tr('Save it as a file','Als Datei speichern')}</button></p>` : ''}
@@ -722,7 +722,7 @@ function backupMetadata(file) {
   const date = file.createdAt ? new Date(file.createdAt).toLocaleString(tr('en-GB','de-AT'), {dateStyle:'medium',timeStyle:'short'})
     : tr('Date unknown','Datum unbekannt');
   const version = file.version === 'switch' ? tr('Account switch','Kontowechsel') :
-    file.version ? 'Version '+file.version : tr('Version unknown','Version unbekannt');
+    file.version ? 'v'+file.version.replace(/^v(?=\d)/i,'') : tr('Version unknown','Version unbekannt');
   return [file.legacy && tr('Older format','Älteres Format'),date,version].filter(Boolean).join(' · ');
 }
 
@@ -760,8 +760,8 @@ function comparisonItems(key, rows, offset = 0) {
 
 function backupChanges(key, group, title, icon) {
   const kinds = [
-    ['added',tr('New','Neu')],['missing',tr('Missing','Fehlend')],
-    ['changed',tr('Changed','Geändert')],['same',tr('Unchanged','Unverändert')],
+    ['added',tr('New','Neu'),icons.plus],['missing',tr('Missing','Fehlend'),icons.minus],
+    ['changed',tr('Changed','Geändert'),icons.edit],['same',tr('Unchanged','Unverändert'),icons.check],
   ];
   const changed = kinds.slice(0,3).filter(([id]) => group[id].length);
   const summary = changed.map(([id,label]) => group[id].length+' '+label.toLowerCase()).join(' · ');
@@ -777,10 +777,10 @@ function backupChanges(key, group, title, icon) {
     <summary>${icon}<span><b>${title}</b><small>${summary || tr('No changes','Keine Änderungen')}</small></span>
       <strong>${group.local} → ${group.backup}</strong>${icons.down}</summary>
     ${notes.map(note => html`<p>${note}</p>`)}
-    ${kinds.map(([id,label]) => {
+    ${kinds.map(([id,label,mark]) => {
       const rows = group[id];
       if (!rows.length) return '';
-      return html`<div class="backup-changes"><b>${label} · ${rows.length}</b>
+      return html`<div class="backup-changes"><b>${mark}${label} · ${rows.length}</b>
         <ul>${comparisonItems(key,rows)}</ul>
         ${rows.length > comparisonBatch ? html`<button type="button" class="link-btn" data-more-changes="${id}">${tr('Show more','Mehr anzeigen')}</button>` : ''}
       </div>`;
@@ -845,11 +845,11 @@ async function chooseWorkoutBackup(snapshot) {
     title:tr('Restore workouts','Training wiederherstellen'), className:'backup-source', navigation:'close',
     body:html`<button type="button" class="btn btn-soft" data-choose-backup>${icons.upload}${tr('Choose file','Datei auswählen')}</button>
       <input type="file" id="restoreFile" accept="application/json,.json,.txt" hidden>
-      <label class="field"><span>${tr('Or paste backup text','Oder Sicherungstext einfügen')}</span>
+      <label class="field"><span>${icons.copy}${tr('Or paste backup text','Oder Sicherungstext einfügen')}</span>
         <textarea class="input" name="paste" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="{&quot;app&quot;:&quot;tracker&quot;…"></textarea>
       </label>
       <button type="button" class="link-btn" data-open-food-backup>${navIcons.diet}${tr('Go to Food backup','Zur Ernährungssicherung')}</button>`,
-    actions:[{label:tr('Preview','Vorschau'),tone:'primary'}],
+    actions:[{label:html`${icons.reveal}${tr('Preview','Vorschau')}`,tone:'primary'}],
     onMount(sheet,finish) {
       const field = sheet.querySelector('textarea');
       const picker = sheet.querySelector('#restoreFile');
@@ -886,16 +886,16 @@ async function chooseWorkoutBackup(snapshot) {
 async function reviewWorkoutBackup(snapshot, file) {
   const signedIn = !!account.user;
   return openSheet({
-    title:tr('Review backup','Sicherung prüfen'), subtitle:backupMetadata(file),
+    title:tr('Review backup','Sicherung prüfen'), subtitle:html`${icons.clock}<span>${backupMetadata(file)}</span>`,
     fullScreen:true, navigation:'close', className:'backup-review',
     body:backupReview(file,signedIn),
-    actions:[{label:tr('Continue','Weiter'),tone:'primary',async onClick(finish,sheet,button) {
+    actions:[{label:html`${tr('Continue','Weiter')}${icons.proceed}`,tone:'primary',async onClick(finish,sheet,button) {
       try {
         if (runningWorkout()) throw new Error(finishWorkoutFirst());
         assertCurrentBackup(snapshot);
         const ok = await confirmDialog(tr('Replace this device’s workouts, plan, weigh-ins and settings?','Trainings, Plan, Wiegedaten und Einstellungen dieses Geräts ersetzen?')+
           (signedIn ? ' '+restoreWarning(true) : ' '+tr('Missing items will be removed.','Fehlende Einträge werden entfernt.')),
-          {title:tr('Restore this backup?','Sicherung wiederherstellen?'), ok:tr('Restore','Ersetzen'), cancel:tr('Cancel','Abbrechen'), danger:true});
+          {title:tr('Restore this backup?','Sicherung wiederherstellen?'), ok:html`${icons.rotate}${tr('Restore','Ersetzen')}`, cancel:tr('Cancel','Abbrechen'), danger:true});
         if (ok && sheet.isConnected && !sheet.closest('[inert]')) finish(true);
       } catch (error) { button.disabled = true; recoveryError(sheet,error.message); }
     }}],
