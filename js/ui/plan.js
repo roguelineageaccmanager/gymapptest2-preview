@@ -24,7 +24,7 @@ import { editRestDay } from './rest-day-editor.js';
 import { capitalizedWorkoutName, sanitizeWorkout, workoutBadge, displaySets, workoutSummary, renameInSchedule, MAX_SETS, DEFAULT_TARGET, copyName, moveWorkout, progressionHint, supersetLinks, weeklyMuscleSets, deloadWorkout } from '../domain/plan.js';
 import { workingSetProgress } from '../domain/logs.js';
 import { baseLift } from '../domain/set-setup.js';
-import { loadHistoryRows, weightPickerOptions } from '../domain/weight-picker.js';
+import { loadHistoryRows, progressionLoad } from '../domain/weight-picker.js';
 import { CATALOG } from '../domain/catalog.js';
 import { account } from '../cloud/sync.js';
 import { PROGRESSION_INCREMENTS, trainingIncrease } from '../domain/settings.js';
@@ -687,8 +687,8 @@ function executionControl(e) {
 }
 
 function planProgression(e) {
-  const step = trainingIncrease(state.settings, e);
   const exercise = withLoggingSides(e);
+  const step = trainingIncrease(state.settings, exercise);
   if (!(step > 0) || measurement(exercise) === 'seconds' || state.settings.deloadWeek) return null;
   const rows = loadHistoryRows(exercise, state.settings, {logs:state.logs,date:ymd()});
   const hint = progressionHint(exercise, rows, step);
@@ -696,7 +696,7 @@ function planProgression(e) {
   const unit = state.settings.weightUnit || 'kg';
   const display = kg => +fromKg(kg,unit).toFixed(2);
   const next = hint.ready
-    ? weightPickerOptions(exercise,state.settings,{workingKg:hint.next}).values.find(item=>item.kg >= hint.next-1e-7)?.value
+    ? progressionLoad(exercise,state.settings,hint)
     : hint.last != null ? display(hint.last) : null;
   return {...hint,unit,step:display(step),last:hint.last == null ? null : display(hint.last),
     next:next != null && exerciseLoad(exercise).canWarmup ? next : null};

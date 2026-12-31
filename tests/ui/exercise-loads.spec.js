@@ -330,9 +330,9 @@ test('a saved wide row pin list only applies to that grip at this gym',async ({p
     const plan = grip=>weightPickerOptions({name:'Machine Low Row',grip},state.settings,{workingKg:28});
     const saved = [plan('close').values,plan('wide').values,plan('wide').warmups];
     switchLocation(state.settings,'mcfit-center-west');
-    return [...saved,plan('wide').values].map(rows=>rows.map(v=>v.value));
+    return [...saved,plan('wide').values.slice(0,5)].map(rows=>rows.map(v=>v.value));
   });
-  expect(result).toEqual([[10,20,40,60],[7,14,21,28],[21],[]]);
+  expect(result).toEqual([[10,20,40,60],[7,14,21,28],[21],[5,10,15,20,25]]);
 });
 
 test('Equipment settings keep a custom dumbbell rack separate from optional machine add-ons after reload',async ({page},testInfo)=>{

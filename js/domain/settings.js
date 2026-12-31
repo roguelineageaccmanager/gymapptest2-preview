@@ -2,7 +2,9 @@ import { locationById } from './locations.js';
 import { validTime } from './reminders.js';
 import { exerciseId, exerciseName } from './exercises.js';
 import { restSound } from './rest-sounds.js';
-import { cleanPlates, cleanMachineLoads, cleanLoadEquipment } from './load-equipment.js';
+import { cleanPlates, cleanMachineLoads, cleanLoadEquipment, equipmentSpec } from './load-equipment.js';
+import { exerciseLoad } from './exercise-loads.js';
+import { toKg } from './load-values.js';
 // Account preferences, with per-setting edit times so devices merge independently.
 import { sanitizeTheme, isHex } from './theme.js';
 import { APPEARANCE_OPTIONS, cleanThemePresets, cleanAppearance } from './appearance.js';
@@ -15,8 +17,14 @@ export const SETTING_KEYS = [
   'splitStatus', 'ageGroup', 'quietStart', 'quietEnd', 'trainingReminder', 'dateAlerts', 'updateAlerts',
   'gymPlates', 'machineLoads', 'autoWarmup', 'warmupEveryLift', 'progressSuggestions', 'progressIncreaseKg', 'weightPicker', 'suggestNextWeight', 'weighInReminder', 'mealReminders', 'favoriteExercises', 'weightStep', 'shareScores', 'chatNotifications', 'restSound', 'restVibration', 'restTimers', 'deloadWeek', 'theme', ...COLORS, ...APPEARANCE_OPTIONS, 'navGlass', 'glassSurfaces', 'wallpaperGlass', 'thirdWallpaperColor', 'clearBackgrounds', 'surfaceAlpha', 'outlineAlpha', 'navOpacity', 'workoutBadges', 'leaderboardExercises', 'weekStyle', 'calendarView', 'calendarOutline', 'clearBadgeBackgrounds', 'keepOutlines', 'starBackground', 'themePresets', 'hiddenStatsExercises', 'rotation', 'weekPlan'];
 export const PROGRESSION_INCREMENTS = [0, 1, 1.25, 2.5, 5];
-export const trainingIncrease = (settings, exercise) => settings.progressSuggestions === false
-  ? 0 : settings.progressIncreaseKg ?? exercise.progressKg ?? 0;
+export function trainingIncrease(settings, exercise) {
+  const step = settings.progressIncreaseKg ?? exercise.progressKg ?? 0;
+  if (settings.progressSuggestions === false || !(step > 0)) return 0;
+  const rule = exerciseLoad(exercise);
+  if (!rule.canWarmup) return step;
+  const spec = equipmentSpec(rule,settings);
+  return spec.type === 'stack' && spec.increment ? toKg(spec.increment,spec.unit) : step;
+}
 export const DEFAULT_NAV_OPACITY = 91;
 export const MIN_NAV_OPACITY = 75;
 const validNavOpacity = value => Number.isInteger(value) && value >= MIN_NAV_OPACITY && value <= 100;

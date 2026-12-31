@@ -43,7 +43,9 @@ describe('optional machine stack add-ons', () => {
     expect(plan.warmups).toEqual([{kg:11,value:11,detail:'10 + 1'}]);
     expect(values(weightPickerOptions({...raise,attachment:'cuff'},merged.values))).toEqual([5,6,10,11,15,16,20]);
     expect(values(weightPickerOptions(raise,{...settings,locationId:'injoy-nord'}))).toEqual([5,10,15]);
-    expect(values(weightPickerOptions(raise,{loadEquipment:{other:{dumbbellRack:[1,2]}}}))).toEqual([]);
+    const defaults = weightPickerOptions(raise,{loadEquipment:{other:{dumbbellRack:[1,2]}}});
+    expect(values(defaults).slice(0,5)).toEqual([2.5,5,7.5,10,12.5]);
+    expect(defaults.values.every(row=>!row.detail)).toBe(true);
   });
 
   it('shows the last adjusted pin and converts native lb totals once', () => {
