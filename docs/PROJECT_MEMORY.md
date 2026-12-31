@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Active workout controls · Preview 5.5.2 build 5d14545936a2ab61
+
+- Branch `codex/workout-controls-polish` starts at Preview `f15adc2d`. Adjust set uses the same wheel, machine steps and inventory options as Pick weight, with a second column for reps or seconds. Manual entry retains the original kg for unchanged converted loads, accepts decimal commas and keeps between-step drafts local to the sheet. Close discards the edits.
+- The active workout shows warm-up progress, skip and completion states, optional compact kg plate selection, the next side to edit and matching values for an untouched partner. Separate sides takes effect on Apply for that pair. The existing logging, load and automatic warm-up calculations remain in place. No Plan or Calendar screen changes.
+- Lint, service-worker regeneration and verification, all 358 unit tests, 47 focused Chrome UI tests and the installed offline workout restart passed. Rechecked nine of those UI cases after the short-screen polish. Inspected synthetic sessions at 320, 390 and 430 px with Graphite, light Glass, Volt and Clear with and without outlines. Also checked manual entry with 340 px of height. Physical device keyboards remain unverified. Regenerate worker metadata when integrating with another build.
+
 ## Pick weight · Preview 5.5.2 build e69c698f1a20fef7
 
 - Merged `ac50bc3a` into Preview main `21189ce6`. Regenerated the service worker and confirmed that the release files match the tested branch.

@@ -22,6 +22,7 @@ import { ymd, parseYmd, fmtLong, fmtClock, fmtShort, relativeDay } from '../core
 import { animateAddedRows, playMotion, pushLayer } from '../core/router.js';
 import { state, saveLogs, saveLastUsed, markSessionsDeleted, createWorkout, setWeight, savePlan, saveSettings, currentStrengthStats } from '../state.js';
 import { plateFields, readPlateFields } from './plate-picker.js';
+import { locationById } from '../domain/locations.js';
 import { sanitizeExercise, sanitizeWorkout, capitalizedWorkoutName, rowCount, REST_DEFAULTS, DEFAULT_REST, defang, deloadWorkout, progressionHint } from '../domain/plan.js';
 import { trainingIncrease } from '../domain/settings.js';
 import { bestCompletedWeight, trimSets, loggedWorkingSets, usesSideRows, workingSetProgress, sessionKey, newSessionId } from '../domain/logs.js';
@@ -547,19 +548,53 @@ async function askAboutPlates() {
   plateQuestionOpen = true;
   current.platePromptSeen = true;
   try {
+    const gym = state.settings.locationId;
+    const place = locationById(gym);
     const plates = await openSheet({
       title:'Which plates does your gym have?',
-      body:plateFields(),
+      subtitle:place ? html`${icons.pin}<span>${place.name}</span>` : '',
+      className:'session-plates', navigation:'close',
+      body:html`<div class="training-plates">
+        <div class="session-plate-tools">
+          <div><b>Sizes · kg</b><output data-plate-summary>0 selected</output></div>
+          <button type="button" class="link-btn" data-plate-select>Select all</button>
+        </div>
+        ${plateFields([],true)}
+      </div>`,
       actions:[
-        {label:'Skip for now',onClick:close=>close([])},
-        {label:'Save plates',tone:'primary',onClick:(close,sheet)=>{
+        {label:'Skip for now',tone:'ghost',onClick:close=>close([])},
+        {label:html`${icons.check} Save plates`,tone:'primary',submit:true,onClick:(close,sheet)=>{
           const values = readPlateFields(sheet);
           if (values?.length) close(values);
-          else sheet.querySelector('.form-status').textContent = 'Select a plate size or skip for now.';
+          else {
+            sheet.querySelector('.form-status').textContent = values
+              ? 'Select a plate size or skip for now.'
+              : 'Enter up to 23 sizes from 0.1 to 100 kg, with up to two decimal places.';
+            if (!values) sheet.elements.custom.focus();
+          }
         }},
       ],
+      onMount(sheet) {
+        const select = sheet.querySelector('[data-plate-select]');
+        const summary = sheet.querySelector('[data-plate-summary]');
+        const update = () => {
+          const sizes = readPlateFields(sheet);
+          summary.textContent = sizes ? sizes.length+' selected' : 'Check sizes';
+          select.textContent = sizes?.length === 0 ? 'Select all' : 'Clear';
+          sheet.elements.custom.setAttribute('aria-invalid', String(!sizes));
+          sheet.querySelector('.form-status').textContent = '';
+        };
+        sheet.addEventListener('input',update);
+        select.onclick = () => {
+          const all = readPlateFields(sheet)?.length === 0;
+          for (const box of sheet.querySelectorAll('[name=plate]')) box.checked = all;
+          sheet.elements.custom.value = '';
+          update();
+        };
+      },
     });
-    if (s !== current || !plates) return;
+    if (s !== current || !plates || gym !== state.settings.locationId || gymPlateInventory(state.settings).plates ||
+        state.settings.loadEquipment?.[gym || 'other']?.unit === 'lb') return;
     state.settings.gymPlates = plates;
     saveSettings();
     // Before the first plate save there may be no automatic rows to update.
@@ -595,13 +630,15 @@ function warmupRows(e, resume) {
   }
   const canSkip = !s.preview && !s.retro && !skipped;
   return { offer:false, view:html`<section class="session-warmups" aria-label="Warm-up">
-    <div class="warmup-head"><h4>Warm-up <span class="warmup-count"></span></h4>
-      ${canSkip ? html`<button class="link-btn" type="button" aria-label="Skip warm-up" data-skip-warmup>Skip</button>` : ''}
+    <div class="warmup-head">
+      <h4>${icons.flame}<span>Warm-up</span><span class="warmup-count" role="status"></span></h4>
+      ${canSkip ? html`<button class="link-btn" type="button" aria-label="Skip warm-up" aria-description="Keeps completed warm-up sets." data-skip-warmup>Skip ${icons.proceed}</button>
+        <span class="warmup-complete" hidden>${icons.check} Complete</span>` : ''}
     </div>
-    <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,source[i],true))}</tbody></table>
+    <table class="sets warmup-sets"><thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col">Done</th></tr></thead><tbody>${Array.from({length:count},(_,i)=>setRow(e,i,source[i]?.w ?? '',source[i]?.r || '',!!source[i]?.done,source[i],true))}</tbody></table>
   </section>
-  <div class="working-caption"><h4>Working sets</h4>
-    <span class="muted warmup-lock-hint">Finish or skip warm-up</span>
+  <div class="working-caption"><h4>${icons.dumbbell}Working sets</h4>
+    <span class="muted warmup-lock-hint">${icons.padlock}<span></span></span>
   </div>` };
 }
 
@@ -784,9 +821,9 @@ function paintSession(resume) {
         </div>
         ${loadHint(e)}
         ${partner ? html`<p class="ex-load-hint">Superset · ${exerciseDisplayName(partner.name)}</p>` : ''}
-        ${simultaneousSides(e) && !s.existing && !s.preview ? html`<small class="sr-only" data-pair-hint hidden>Check once per working pair.</small>` : ''}
         ${!s.preview && !s.test && !s.existing && needsBodyLoad(e) ? html`<button type="button" class="session-body-load" data-log-body aria-haspopup="dialog">${bodyLoadLabel(s.date)}</button>` : ''}
         ${warmup.view}
+        ${e.unilateral && !s.existing && !s.preview ? html`<button type="button" class="link-btn" data-pair-hint aria-haspopup="dialog" hidden></button>` : ''}
         <table class="sets work-sets${isSecondsTarget(e.target) ? ' timed-sets' : ''}">
           <thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
           <tbody>${rowsFor(e, resume)}</tbody>
@@ -855,13 +892,20 @@ function updateWarmupLock(card) {
   const counter = card.querySelector('.warmup-count');
   if (counter) {
     const {done,total,partial} = workingSetProgress({...exercise, sets:collectSets(card,true)});
-    counter.textContent = skipped ? `${done} done${partialSetText(partial)} · remaining skipped` : `${done}/${total}${partialSetText(partial)}`;
+    const progress = skipped ? `${done} done${partialSetText(partial)} · remaining skipped` : `${done}/${total}${partialSetText(partial)}`;
+    if (counter.textContent !== progress) counter.textContent = progress;
   }
   if (s.preview || s.retro) return;
   const pending = !!card.querySelector('.warmup-sets .d:not(:checked)') && !skipped;
   card.classList.toggle('warmup-pending', pending);
   const skip = card.querySelector('[data-skip-warmup]');
-  if (skip) skip.hidden = !pending;
+  if (skip) {
+    skip.hidden = !pending;
+    card.querySelector('.warmup-complete').hidden = pending;
+    const hint = card.querySelector('.warmup-lock-hint span');
+    const instruction = s.started ? 'Check each set or skip' : 'Start to log sets';
+    if (hint.textContent !== instruction) hint.textContent = instruction;
+  }
   // The first working load on each side drives the automatic warm-up. Let
   // the lifter adjust it before the round without unlocking set completion.
   const adjustable = pending && !!card.querySelector('.warmup-sets tr[data-auto="1"]');
@@ -1002,53 +1046,277 @@ function lastRound(card, exercise) {
   return [];
 }
 
+// The same snapping and keyboard behavior is used by Pick weight, Pick reps
+// and each column in Adjust set. No workout value changes until Apply.
+function wheelRows(options, empty = 'No weight entered') {
+  const id = 'set-value-' + newSessionId();
+  return html`${options.map(({value,detail}, i) => html`<div id="${id}-${i}" role="option" aria-selected="false" data-weight-option="${i}"
+    class="${detail === 'Bodyweight only' || String(value).length > 6 ? 'long-value' : ''}">${detail === 'Bodyweight only' ? detail
+      : value === '' ? html`<span aria-hidden="true">—</span><span class="sr-only">${empty}</span>` : value}</div>`)}`;
+}
+
+function bindSetWheel(wheel, onSelect) {
+  let active;
+  const choose = index => {
+    const option = wheel.children[Math.min(wheel.children.length-1,Math.max(0,index))];
+    if (!option || option === active) return;
+    active?.setAttribute('aria-selected','false');
+    active = option;
+    option.setAttribute('aria-selected','true');
+    wheel.setAttribute('aria-activedescendant',option.id);
+    onSelect(Number(option.dataset.weightOption));
+  };
+  const center = index => {
+    choose(index);
+    if (active) wheel.scrollTop = Number(active.dataset.weightOption) * active.offsetHeight;
+  };
+  const current = () => Number(active?.dataset.weightOption || 0);
+  wheel.addEventListener('scroll', () => {
+    const height = wheel.firstElementChild?.offsetHeight;
+    if (height) choose(Math.round(wheel.scrollTop / height));
+  }, {passive:true});
+  // Advance one row per coarse mouse tick. Leave trackpads and zoom native.
+  wheel.addEventListener('wheel',event => {
+    if (!event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
+        Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
+        (!event.deltaMode && Math.abs(event.deltaY) < wheel.firstElementChild.offsetHeight/2)) return;
+    event.preventDefault();
+    center(current()+Math.sign(event.deltaY));
+  },{passive:false});
+  wheel.addEventListener('click',event => {
+    const option = event.target.closest('[data-weight-option]');
+    if (option) center(Number(option.dataset.weightOption));
+  });
+  wheel.addEventListener('keydown',event => {
+    const index = current();
+    const moves = {ArrowUp:index-1,ArrowDown:index+1,PageUp:index-5,PageDown:index+5,Home:0,End:wheel.children.length-1};
+    if (!Object.hasOwn(moves,event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    center(moves[event.key]);
+  });
+  return center;
+}
+
+function manualSetField(kind, unit, value, hidden = false) {
+  const weight = kind === 'weight';
+  const label = weight ? 'Exact weight ('+unit+')' : 'Exact '+kind;
+  return html`<label class="manual-set-field" data-weight-manual${hidden ? ' hidden' : ''}>
+    <span class="manual-set-label">${weight ? icons.dumbbell : kind === 'seconds' ? icons.clock : icons.layers}${weight ? 'Weight' : kind === 'seconds' ? 'Time' : 'Reps'}</span>
+    <span class="manual-set-number">
+      <input class="input" type="text" inputmode="${weight ? 'decimal' : 'numeric'}" autocomplete="off" spellcheck="false"
+        aria-label="${label}" enterkeyhint="done" value="${value}" placeholder="—">
+      <b aria-hidden="true">${unit}</b>
+    </span>
+  </label>`;
+}
+
+function manualSetValue(field, kind, unit, initial, sheet, reference = initial) {
+  const text = field.value.trim().replace(',','.');
+  if (text === '' && initial !== '') return '';
+  if (kind === 'weight') {
+    // Don't convert an unchanged, rounded display value back to kg.
+    if (reference !== '' && text === String(showLoad(reference))) return reference;
+    const kg = entryKilograms(text,unit);
+    if (kg != null) return String(kg);
+  } else if (/^\d+$/.test(text) && Number.isSafeInteger(Number(text)) && Number(text)>0) {
+    return String(Number(text));
+  }
+  sheet.querySelector('.form-status').textContent = kind === 'weight' ? 'Enter a valid weight.' : 'Enter a whole number of '+kind+'.';
+  field.setAttribute('aria-invalid','true');
+  field.focus();
+  return null;
+}
+
+function bindManualSetFields(sheet) {
+  const inputs = [...sheet.querySelectorAll('[data-weight-manual] input')];
+  inputs.forEach((field,i) => {
+    const next = inputs[i+1];
+    if (next) field.enterKeyHint = 'next';
+    field.addEventListener('input', () => {
+      field.removeAttribute('aria-invalid');
+      sheet.querySelector('.form-status').textContent = '';
+    });
+    field.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      event.preventDefault();
+      if (next) { next.focus(); next.select(); }
+      else sheet.querySelector('[data-sheet-action="0"]').click();
+    });
+  });
+  return inputs;
+}
+
+function selectedSetValue(option, picker) {
+  if (option.value === '') return '';
+  if (!picker.numeric) return String(+option.kg.toFixed(6));
+  const kg = entryKilograms(option.value,picker.unit);
+  return kg == null ? null : String(kg);
+}
+
+// The labels on the wheel can be rounded conversions of the actual pins.
+function wheelValue(kind, options, selected, index, input, picker) {
+  if (selected === index && (input.value !== '' || !options[selected] || options[selected].value === '')) return input.value;
+  const option = options[selected];
+  return kind === 'weight' ? selectedSetValue(option,picker) : String(option.value);
+}
+
+// Keep an exact draft when switching back to the wheels. Insert it only into
+// this sheet's local options, without changing any gym or exercise settings.
+function centerDraft(field, value) {
+  const {kind,picker,wheel,center} = field;
+  const options = picker.options;
+  const weight = kind === 'weight';
+  const display = weight && value !== '' ? showLoad(value) : value;
+  let index = value === field.input.value && value !== '' ? picker.index : -1;
+  if (index < 0) index = options.findIndex(item => value === '' ? item.value === ''
+    : item.value !== '' && (weight ? Number(selectedSetValue(item,picker)) === Number(value) : String(item.value) === value));
+  if (index < 0) {
+    index = value === '' ? 0 : options.findIndex(item => Number(item.value) > Number(display));
+    if (index < 0) index = options.length;
+    if (index <= picker.index) picker.index++;
+    options.splice(index,0,{value:display,kg:Number(value),exact:weight && value !== ''});
+    replaceContent(wheel,wheelRows(options,'No '+kind+' entered'));
+  }
+  center(index);
+}
+
+function hasWeightDetail(options) {
+  return options.some(item => item.exact || (item.detail && item.detail !== 'Bodyweight only'));
+}
+
+function weightDetail(option, stockUnit) {
+  return option?.exact ? 'Entered manually'
+    : option?.detail && option.detail !== 'Bodyweight only' ? option.detail+' · '+stockUnit : '';
+}
+
 async function adjustSet(button) {
   const session = s, row = button.closest('tr');
   if (!session || session.preview || !row) return;
   const exercise = session.exercises[Number(row.closest('.ex-card').dataset.index)];
-  const paired = pairedRound(row, exercise);
+  const partner = !row.hasAttribute('data-warmup') && sidePartner(row);
+  const linked = partner && linkedPartner(row,exercise);
+  const canSplit = linked && sideMode(row,exercise) !== 'Independent';
+  const side = row.classList.contains('first-side') ? 'Left' : 'Right';
+  let separate = false;
   const seconds = isSecondsTarget(exercise.target);
   const load = row.querySelector('.w'), reps = row.querySelector('.r');
-  const count = Number(reps.value) || 0;
-  const picker = load.readOnly ? null : rowWeights(exercise,row);
+  const picker = load.readOnly ? null : rowWeights(exercise,row,true);
+  const count = repOptions(reps,exercise,seconds);
   const fields = [
-    ...(picker ? [{input:load,label:picker.label,min:0,max:picker.options.length-1,step:1,picker}] : []),
-    {input:reps, label:seconds ? 'Seconds' : 'Reps', min:0, max:Math.max(seconds ? 120 : 30, count + 10), step:1},
+    ...(picker ? [{kind:'weight',input:load,picker,heading:setWeightHeading(exercise),icon:icons.dumbbell}] : []),
+    {kind:seconds?'seconds':'reps',input:reps,picker:count,heading:seconds?'Seconds':'Reps',icon:seconds?icons.clock:icons.layers},
   ];
+  const canScroll = fields.every(field => field.picker.options.length) && (!reps.value || validSetCount(reps));
+  for (const field of fields) {
+    const {input, picker} = field;
+    // A suggested load or target is not an entry. Leave a blank column
+    // blank when the user adjusts just the other half of the set.
+    if (!input.value && canScroll) {
+      if (picker.options[0]?.value !== '') picker.options.unshift({value:''});
+      picker.index = 0;
+    }
+    field.selected = picker.index;
+  }
+  const readFields = sheet => {
+    const next = [];
+    for (const {kind,input,exact,picker,selected} of fields) {
+      let value = wheelValue(kind,picker.options,selected,picker.index,input,picker);
+      if (!sheet.querySelector('[data-adjust-manual]').hidden) {
+        value = exact.value || input.value ? manualSetValue(exact,kind,picker.unit,input.value,sheet,value) : '';
+      }
+      if (value == null) return null;
+      next.push(value);
+    }
+    return next;
+  };
+  const exactToggle = manual => manual ? html`${icons.sliders} Use wheels` : html`${icons.edit} Enter manually`;
   const values = await openSheet({
-    title:button.getAttribute('aria-label'), subtitle:exerciseDisplayName(exercise.name), className:'adjust-set-sheet',
-    body:html`${fields.map(({input,label,min,max,step,picker}, i)=>picker && (max < 1 || picker.index < 0)
-      ? html`<label class="field">${label}<input class="input" type="number" step="any" min="0" inputmode="decimal" value="${input.value ? showLoad(input.value) : ''}" data-set-slider="${i}"></label>`
-      : html`<label class="set-slider">
-      <span>${label}<output>${picker ? picker.options[picker.index].value : input.value || '—'}</output></span>
-      <input type="range" min="${min}" max="${max}" step="${step}" value="${picker ? picker.index : input.value || min}" data-set-slider="${i}" aria-label="${label}">
-    </label>`)}`,
-    actions:[{label:'Apply',tone:'primary',onClick:(close,sheet)=>{
-      const inputs = [...sheet.querySelectorAll('[data-set-slider]')];
-      if (inputs.some(input=>!input.reportValidity())) return;
-      close(inputs.map((slider,i)=>{
-        if (!slider.dataset.changed) return null;
-        if (!fields[i].picker) return slider.value;
-        if (slider.type === 'number') return slider.value === '' ? '' : entryKilograms(slider.value,picker.unit);
-        return String(+picker.options[slider.valueAsNumber].kg.toFixed(6));
-      }));
-    }},...(paired ? [{label:'Edit sides separately', value:'split'}] : []),{label:'Cancel'}],
+    title:button.getAttribute('aria-label'), subtitle:exerciseDisplayName(exercise.name),
+    className:'adjust-set-sheet weight-picker-sheet', navigation:'close',
+    body:html`${partner ? html`<div class="set-side-mode">
+      <span role="status" data-side-status>${pairedRound(row,exercise) ? icons.layers : icons.swap}${sideMode(row,exercise)}</span>
+      ${canSplit ? html`<button type="button" class="link-btn" data-split-round>${icons.swap} Separate sides</button>`
+        : html`<span>${side} side</span>`}
+    </div>` : ''}
+    ${canScroll ? html`<div class="adjust-set-grid" data-adjust-wheels>
+      ${fields.map(({heading,icon,kind,picker}) => html`<div>
+        <div class="adjust-set-label">${icon}${heading}</div>
+        <div class="weight-wheel" role="listbox" aria-label="${picker.label}" data-adjust-wheel="${kind}" tabindex="0">
+          ${wheelRows(picker.options,'No '+kind+' entered')}
+        </div>
+      </div>`)}
+    </div>` : ''}
+    <div class="adjust-set-grid" data-adjust-manual${canScroll ? ' hidden' : ''}>
+      ${fields.map(({kind,picker,input}) => manualSetField(kind,picker.unit,kind === 'weight' && input.value ? showLoad(input.value) : input.value))}
+    </div>
+    <p class="muted small" data-weight-detail hidden></p>
+    <div class="adjust-set-tools">
+      ${canScroll ? html`<button type="button" class="link-btn" data-adjust-exact>${exactToggle(false)}</button>` : ''}
+    </div>`,
+    actions:[{label:'Apply',tone:'primary',onClick(close,sheet) {
+      const next = readFields(sheet);
+      if (next) close(next);
+    }}],
     onMount(sheet) {
-      sheet.addEventListener('input', ({target:slider}) => {
-        if (!slider.matches('[data-set-slider]')) return;
-        slider.dataset.changed = 'true';
-        const output = slider.closest('label').querySelector('output');
-        if (output) output.value = fields[slider.dataset.setSlider].picker
-          ? picker.options[slider.valueAsNumber].value : slider.value;
+      const wheels = sheet.querySelector('[data-adjust-wheels]');
+      const manual = sheet.querySelector('[data-adjust-manual]');
+      const detail = sheet.querySelector('[data-weight-detail]');
+      const inputs = bindManualSetFields(sheet);
+      let hints = picker && hasWeightDetail(picker.options);
+      const split = sheet.querySelector('[data-split-round]');
+      if (split) split.onclick = () => {
+        separate = !separate;
+        replaceContent(split,separate ? html`${icons.undo} Undo` : html`${icons.swap} Separate sides`);
+        replaceContent(sheet.querySelector('[data-side-status]'),separate ? html`${icons.swap} ${side} only`
+          : html`${pairedRound(row,exercise) ? icons.layers : icons.swap}${sideMode(row,exercise)}`);
+      };
+      fields.forEach((field,i) => {
+        field.exact = inputs[i];
+        if (!canScroll) return;
+        const wheel = wheels.querySelector('[data-adjust-wheel="'+field.kind+'"]');
+        field.wheel = wheel;
+        field.center = bindSetWheel(wheel,index => {
+          field.selected = index;
+          if (field.kind === 'weight') {
+            detail.textContent = weightDetail(picker.options[index], picker.stockUnit);
+            detail.hidden = !hints;
+          }
+        });
+        field.center(field.selected);
       });
+      if (!canScroll) { inputs[0].focus(); inputs[0].select(); return; }
+      wheels.querySelector('.weight-wheel').focus({preventScroll:true});
+      const toggle = sheet.querySelector('[data-adjust-exact]');
+      toggle.onclick = () => {
+        const draft = readFields(sheet);
+        if (!draft) return;
+        manual.hidden = !manual.hidden;
+        wheels.hidden = !manual.hidden;
+        replaceContent(toggle,exactToggle(!manual.hidden));
+        sheet.querySelector('.form-status').textContent = '';
+        detail.hidden = true;
+        if (manual.hidden) {
+          fields.forEach((field,i) => centerDraft(field,draft[i]));
+          hints = picker && hasWeightDetail(picker.options);
+          detail.hidden = !hints;
+          wheels.querySelector('.weight-wheel').focus({preventScroll:true});
+        } else {
+          fields.forEach((field,i) => {
+            field.exact.value = field.kind === 'weight' && draft[i] ? showLoad(draft[i]) : draft[i];
+            field.exact.removeAttribute('aria-invalid');
+          });
+          inputs[0].focus();
+          inputs[0].select();
+        }
+      };
     },
   });
   if (!values || s !== session || s.owner !== (account.user?.id ?? null) || !row.isConnected) return;
-  if (values === 'split') {
-    row.dataset.links = paired.dataset.links = '';
+  if (separate) {
+    row.dataset.links = linked.dataset.links = '';
     updateProgress(row.closest('.ex-card'));
     saveDraft();
-    return;
   }
   fields.forEach(({input},index)=>{
     if (values[index] === null || input.value === values[index]) return;
@@ -1111,11 +1379,12 @@ function refreshWarmup(card, exercise, final) {
   }
 }
 
-function repOptions(input,exercise) {
-  const count = Number(input.value) || parseInt(exercise.target,10) || 1;
-  const low = Math.max(1,count-40);
-  const options = Array.from({length:Math.max(100,count+40)-low+1},(_,i)=>({value:low+i}));
-  return {options,index:count-low,unit:'reps',label:'reps'};
+function repOptions(input,exercise,seconds = false) {
+  const target = parseInt(exercise.target,10);
+  const count = validSetCount(input) ? input.valueAsNumber : Number.isSafeInteger(target) && target > 0 ? target : 1;
+  const low = Math.max(1,count-(seconds ? 180 : 40));
+  const options = Array.from({length:Math.max(seconds ? 120 : 100,count+40)-low+1},(_,i)=>({value:low+i}));
+  return {options,index:count-low,unit:seconds ? 'sec' : 'reps',label:seconds ? 'Seconds' : 'Reps'};
 }
 
 // A numeric input method, never a list of equipment or a source for warm-ups.
@@ -1224,17 +1493,19 @@ async function pickSetValue(button) {
   const initial = input.value;
   const exactFirst = !options.length || !state.settings.weightPicker || (initial !== '' && index < 0);
   let selected = index;
-  const optionId = 'weight-' + newSessionId();
-  const optionRows = () => html`${options.map((option,i)=>html`<div id="${optionId}-${i}" role="option" aria-selected="${i===selected?'true':'false'}" data-weight-option="${i}">${option.detail==='Bodyweight only' ? option.detail : option.value === '' ? html`<span aria-hidden="true">—</span><span class="sr-only">No weight entered</span>` : option.value}</div>`)}`;
+  const optionRows = () => wheelRows(options);
   const stepLabel = () => html`${icons.sliders} Step · ${step} ${stockUnit}`;
-  const toggleLabel = manual => manual ? (reps ? 'Pick reps' : numeric ? 'Number wheel' : 'Available weights') : 'Enter manually';
+  const toggleLabel = manual => manual
+    ? html`${icons.list} ${reps ? 'Pick reps' : numeric ? 'Number wheel' : 'Available weights'}`
+    : html`${icons.edit} Enter manually`;
+  let manualInitial = initial;
   const value = await openSheet({
     title:reps ? 'Pick reps' : 'Pick weight', subtitle:reps ? '' : label, className:'weight-picker-sheet', navigation:'close',
     body:html`<div class="weight-wheel" role="listbox" aria-label="${label}" tabindex="0"${exactFirst ? ' hidden' : ''}>
       ${optionRows()}
     </div>
     <p class="muted small" data-weight-detail hidden></p>
-    <label class="field" data-weight-manual${exactFirst ? '' : ' hidden'}><span>${reps ? 'Exact reps' : 'Exact weight ('+unit+')'}</span><input class="input" type="number" min="${reps ? 1 : 0}" step="${reps ? 1 : 'any'}" inputmode="${reps ? 'numeric' : 'decimal'}" value="${initial === '' ? '' : reps ? initial : showLoad(initial)}"></label>
+    ${manualSetField(reps ? 'reps' : 'weight',unit,initial === '' || reps ? initial : showLoad(initial),!exactFirst)}
     ${options.length ? html`<div class="weight-picker-tools">
       ${step ? html`<button class="link-btn" type="button" data-machine-step aria-haspopup="dialog">${stepLabel()}</button>` : ''}
       <button class="link-btn weight-picker-exact" type="button" data-weight-exact>${toggleLabel(exactFirst)}</button>
@@ -1246,47 +1517,28 @@ async function pickSetValue(button) {
         if (reps) { close(String(options[selected].value)); return; }
         const option = options[selected];
         if (selected === index && initial !== '') { close(initial); return; }
-        if (option.value === '') { close(''); return; }
-        const kg = numeric ? entryKilograms(option.value,unit) : +option.kg.toFixed(6);
-        if (kg == null) { sheet.querySelector('.form-status').textContent = 'Enter a valid weight.'; return; }
-        close(String(kg));
+        const value = selectedSetValue(option,picker);
+        if (value == null) { sheet.querySelector('.form-status').textContent = 'Enter a valid weight.'; return; }
+        close(value);
         return;
       }
-      const exact = manual.querySelector('input');
-      if (exact.value === '' && initial !== '' && !exact.validity.badInput) { close(''); return; }
-      if (reps) {
-        if (exact.validity.valid && validSetCount(exact)) close(exact.value);
-        else { sheet.querySelector('.form-status').textContent = 'Enter a whole number of reps.'; exact.focus(); }
-        return;
-      }
-      const kg = entryKilograms(exact.value,unit);
-      if (kg != null && exact.validity.valid) {
-        close(initial !== '' && Number(exact.value) === Number(showLoad(initial)) ? initial : String(kg));
-      } else { sheet.querySelector('.form-status').textContent = 'Enter a valid weight.'; exact.focus(); }
+      const value = manualSetValue(manual.querySelector('input'),reps ? 'reps' : 'weight',unit,initial,sheet,manualInitial);
+      if (value != null) close(value);
     }}],
     onMount(sheet) {
       const wheel = sheet.querySelector('.weight-wheel');
       const manual = sheet.querySelector('[data-weight-manual]');
       const detail = sheet.querySelector('[data-weight-detail]');
-      const exact = manual.querySelector('input');
-      if (!options.length) { exact.focus(); return; }
-      const hasHints = () => options.some(item=>item.exact || (item.detail && item.detail !== 'Bodyweight only'));
-      let hints = hasHints();
-      const choose = next => {
-        const target = Math.min(options.length-1,Math.max(0,next));
-        if (target === selected && wheel.hasAttribute('aria-activedescendant')) return;
-        if (selected >= 0) wheel.children[selected].setAttribute('aria-selected','false');
-        selected = target;
-        const option = wheel.children[selected];
-        option.setAttribute('aria-selected','true');
-        wheel.setAttribute('aria-activedescendant',option.id);
-        const item = options[selected];
+      const [exact] = bindManualSetFields(sheet);
+      if (exactFirst) { exact.focus(); exact.select(); }
+      if (!options.length) return;
+      let hints = hasWeightDetail(options);
+      const center = bindSetWheel(wheel, next => {
+        selected = next;
         detail.hidden = !hints;
-        detail.textContent = item.exact ? 'Entered manually'
-          : item.detail && item.detail !== 'Bodyweight only' ? item.detail + ' · ' + stockUnit : '';
+        detail.textContent = weightDetail(options[selected],stockUnit);
         sheet.querySelector('.form-status').textContent = '';
-      };
-      const center = i => { choose(i); wheel.scrollTop = selected * wheel.firstElementChild.offsetHeight; };
+      });
       const changeStep = sheet.querySelector('[data-machine-step]');
       if (changeStep) changeStep.onclick = async () => {
         const next = await pickMachineStep(rule,step,stockUnit);
@@ -1303,7 +1555,7 @@ async function pickSetValue(button) {
         ({options,index,step} = updated);
         selected = options.findIndex(item=>item.kg === current);
         if (selected < 0) selected = index;
-        hints = hasHints();
+        hints = hasWeightDetail(options);
         replaceContent(changeStep,stepLabel());
         replaceContent(wheel,optionRows());
         wheel.removeAttribute('aria-activedescendant');
@@ -1313,42 +1565,32 @@ async function pickSetValue(button) {
         center(selected);
         wheel.focus({preventScroll:true});
       }
-      wheel.addEventListener('scroll',()=>{
-        if (!wheel.hidden && wheel.firstElementChild.offsetHeight)
-          choose(Math.round(wheel.scrollTop / wheel.firstElementChild.offsetHeight));
-      },{passive:true});
-      // One coarse desktop wheel event can otherwise jump several plate sizes.
-      // Leave fine trackpad deltas, touch scrolling and browser zoom native.
-      if (!reps) wheel.addEventListener('wheel',event=>{
-        if (!event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
-            Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
-            (!event.deltaMode && Math.abs(event.deltaY) < wheel.firstElementChild.offsetHeight / 2)) return;
-        event.preventDefault();
-        center(selected + Math.sign(event.deltaY));
-      },{passive:false});
-      wheel.addEventListener('click',event=>{
-        const option = event.target.closest('[data-weight-option]');
-        if (option) center(Number(option.dataset.weightOption));
-      });
-      wheel.addEventListener('keydown',event=>{
-        const movement = { ArrowUp:-1, ArrowDown:1, PageUp:-5, PageDown:5, Home:-selected, End:options.length - 1 - selected };
-        if (!Object.hasOwn(movement,event.key)) return;
-        event.preventDefault();
-        event.stopPropagation();
-        center(selected + movement[event.key]);
-      });
       sheet.querySelector('[data-weight-exact]').onclick = event => {
+        const kind = reps ? 'reps' : 'weight';
+        const draft = wheel.hidden && exact.value ? manualSetValue(exact,kind,unit,initial,sheet,manualInitial) : '';
+        if (draft == null) return;
         wheel.hidden = !wheel.hidden;
         manual.hidden = !wheel.hidden;
-        event.currentTarget.textContent = toggleLabel(wheel.hidden);
+        replaceContent(event.currentTarget,toggleLabel(wheel.hidden));
+        sheet.querySelector('.form-status').textContent = '';
+        exact.removeAttribute('aria-invalid');
         if (manual.hidden) {
-          wheel.removeAttribute('aria-activedescendant');
-          center(selected);
+          if (draft !== '') {
+            const local = {...picker,options,index};
+            centerDraft({kind,picker:local,wheel,center,input},draft);
+            index = local.index;
+            hints = hasWeightDetail(options);
+          } else center(selected);
+          detail.hidden = !hints;
           wheel.focus();
         } else {
           detail.hidden = true;
-          if (selected >= 0) exact.value = options[selected].value;
+          if (selected >= 0) {
+            manualInitial = wheelValue(kind,options,selected,index,input,picker);
+            exact.value = !reps && manualInitial ? showLoad(manualInitial) : manualInitial;
+          }
           exact.focus();
+          exact.select();
         }
       };
     },
@@ -1405,12 +1647,14 @@ function labelSetRounds(rows, exercise, sets, warmup = false) {
       const name = exerciseDisplayName(exercise.name);
       row.querySelector('[data-adjust-set]').setAttribute('aria-label', 'Adjust ' + (warmup ? 'warm-up ' : '') + 'set ' + label);
       row.querySelector('.w').setAttribute('aria-label', `${name}, ${warmup ? 'warm-up ' : ''}set ${label}, ${kgLabel(exercise)}`);
-      row.querySelector('.r').setAttribute('aria-label', `${name}, set ${label}, ${isSecondsTarget(exercise.target) ? 'seconds' : 'reps'}`);
-      row.querySelector('.d').setAttribute('aria-label', `${name}, set ${label} done`);
+      const setName = `${name}, ${warmup ? 'warm-up ' : ''}set ${label}`;
+      row.querySelector('.r').setAttribute('aria-label', `${setName}, ${isSecondsTarget(exercise.target) ? 'seconds' : 'reps'}`);
+      row.querySelector('.d').setAttribute('aria-label', `${setName} done`);
       const repPicker = row.querySelector('[data-pick-reps] .sr-only');
-      if (repPicker) repPicker.textContent = 'Pick reps for ' + label + ', ';
+      const target = warmup ? 'warm-up ' + label : label;
+      if (repPicker) repPicker.textContent = 'Pick reps for ' + target + ', ';
       const pick = row.querySelector('[data-pick-weight] .sr-only');
-      if (pick) pick.textContent = 'Pick weight for ' + label + ', ';
+      if (pick) pick.textContent = 'Pick weight for ' + target + ', ';
       row.querySelector('.hold-clock')?.setAttribute('aria-label', 'Set ' + label + ' timer');
     }
     if (paired && !warmup) {
@@ -1463,6 +1707,46 @@ function revealNextSet(list, card, check) {
   if (clipped > 0) list.scrollTop += clipped;
 }
 
+function sideMode(row, exercise) {
+  if (pairedRound(row,exercise)) return 'Paired';
+  const links = linkedPartner(row,exercise) && JSON.parse(row.dataset.links);
+  if (links?.w && !links.r) return 'Weight linked';
+  if (links?.r && !links.w) return isSecondsTarget(exercise.target) ? 'Time linked' : 'Reps linked';
+  return 'Independent';
+}
+
+function updateSideActions(card, exercise, sets) {
+  const actions = card.querySelector('.matching-side-actions');
+  if (!actions) return;
+  const rows = card.querySelector('.work-sets tbody').rows;
+  const hint = card.querySelector('[data-pair-hint]');
+  if (hint) {
+    const row = [...rows].find(tr => sidePartner(tr) && !tr.querySelector('.d').checked);
+    hint.hidden = !row;
+    if (row) {
+      const mode = sideMode(row,exercise);
+      const label = row.querySelector('.set-label').textContent;
+      hint.dataset.pairHint = row.sectionRowIndex;
+      render(hint,html`<span>${mode === 'Paired' ? icons.layers : icons.swap}Set ${label.slice(1)} · ${mode}</span>
+        <span>${icons.edit} Edit ${label.startsWith('R') ? 'right' : 'left'}</span>`);
+    }
+  }
+  render(actions, sets.map((set,i) => {
+    const row = rows[i];
+    const partner = sidePartner(row)?.sectionRowIndex;
+    const target = sets[partner];
+    if (!set.done || !target || target.done || target.touched || target.clock?.since || target.clock?.elapsed ||
+        (target.w && target.w !== set.w) || (target.r && target.r !== set.r)) return '';
+    const from = row.querySelector('.set-label').textContent, to = rows[partner].querySelector('.set-label').textContent;
+    const timed = isSecondsTarget(exercise.target);
+    return html`<button type="button" class="btn btn-soft btn-sm" data-match-side="${i}" data-match-target="${partner}" data-key="match-${i}"
+      aria-label="Log ${to} with the same weight and ${timed ? 'seconds' : 'reps'} as ${from}">
+      ${icons.copy}Log ${to} like ${from}
+      <span>${set.w ? showLoad(set.w)+' '+displayUnit()+' × ' : ''}${set.r}${timed ? ' sec' : set.w ? '' : ' reps'}</span>
+    </button>`;
+  }));
+}
+
 function updateProgress(changedCard) {
   if (!changedCard) s.progressByExercise = [];
   for (const card of changedCard ? [changedCard] : cards()) {
@@ -1483,19 +1767,7 @@ function updateProgress(changedCard) {
     count.lastElementChild.textContent = `${progress.done} of ${progress.total} working sets complete${partialSetText(progress.partial)}`;
     count.toggleAttribute('data-started', progress.done > 0);
     card.classList.toggle('complete', progress.total > 0 && progress.done === progress.total);
-    const hint = card.querySelector('[data-pair-hint]');
-    if (hint) hint.hidden = ![...card.querySelectorAll('.work-sets .first-side')].some(row => pairedRound(row,exercise));
-    const actions = card.querySelector('.matching-side-actions');
-    if (actions) render(actions, sets.map((set, i) => {
-      const tableRows = card.querySelector('.work-sets tbody').rows;
-      const row = tableRows[i];
-      const partner = row.classList.contains('first-side') ? i + 1 : row.classList.contains('second-side') ? i - 1 : -1;
-      const target = sets[partner];
-      if (!set.done || !target || target.done || target.touched || target.clock?.since || target.clock?.elapsed ||
-          (target.w && target.w !== set.w) || (target.r && target.r !== set.r)) return '';
-      const from = row.querySelector('.set-label').textContent, to = tableRows[partner].querySelector('.set-label').textContent;
-      return html`<button type="button" class="btn btn-soft btn-sm" data-match-side="${i}" data-match-target="${partner}" data-key="match-${i}" aria-label="Log ${to} with the same weight and ${isSecondsTarget(exercise.target) ? 'seconds' : 'reps'} as ${from}">Match ${to} to ${from}</button>`;
-    }));
+    updateSideActions(card,exercise,sets);
     updateWarmupLock(card);
   }
   let done = 0, total = 0, partial = 0;
@@ -2226,6 +2498,11 @@ export function initSession() {
     foldCard(card,!card.classList.contains('folded'));
   });
   on(list,'click','[data-adjust-set]',(_,button)=>void adjustSet(button));
+  on(list,'click','[data-pair-hint]',(_,button)=>{
+    const row = button.closest('.ex-card').querySelector('.work-sets tbody').rows[Number(button.dataset.pairHint)];
+    const adjust = row?.querySelector('[data-adjust-set]');
+    if (adjust && !adjust.disabled) void adjustSet(adjust);
+  });
   holdClocks = list.getElementsByClassName('hold-clock');
   on(list,'click','[data-pick-weight],[data-pick-reps]',(_,button)=>void pickSetValue(button));
   const setField = '.set-row :is(.w,.r):not([readonly],:disabled,[hidden])';
@@ -2776,6 +3053,7 @@ export function initSession() {
         else $('restAnnounce').textContent = workoutExerciseTitle(ex.name,ex.unilateral) + ', ' + row.querySelector('.set-label').textContent + ' logged.';
       }
     } else if (e.target.matches('.work-sets .w, .work-sets .r')) {
+      if (ex.unilateral) updateSideActions(card,ex,collectSets(card));
       const row = e.target.closest('tr');
       if (row.querySelector('.d').checked) {
         const record = refreshPersonalRecord(ex, card);
