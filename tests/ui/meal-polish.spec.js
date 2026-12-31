@@ -85,7 +85,26 @@ for (const [width,preset,clear,outlines,motion] of [
     await page.locator('[data-goal-period=month]').click();
     await rail('.goal-period');
     await page.locator('#diet-tab-Overview').click();
-    await page.locator('[data-meal=Breakfast] [data-diet-action=add]').click();
+    const groups=page.locator('#diet-panel :is(.meals-summary,.diary-meal)');
+    await expect(groups).toHaveCount(5);
+    for (const group of await groups.all()) {
+      await expect(group).toHaveCSS('outline-style',outlines?'solid':'none');
+      if (clear) await expect(group).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    }
+    if (outlines) expect(new Set(await groups.evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).outlineColor))).size).toBe(1);
+    // Sample on the opening tick, before the short arrival can finish.
+    const arrivals=await page.locator('[data-meal=Breakfast] [data-diet-action=add]').evaluate(button=>{
+      button.click();
+      return [...document.querySelectorAll('#pantry-rows [data-pantry-row]')].map(row=>
+        row.getAnimations().find(a=>a.effect.getKeyframes().some(k=>k.transform))?.effect.getTiming().delay ?? null);
+    });
+    expect(arrivals.length).toBeGreaterThan(1);
+    if (motion==='reduce') expect(arrivals.every(delay=>delay===null)).toBe(true);
+    else {
+      expect(arrivals[0]).toBe(0);
+      expect(arrivals[1]).toBeGreaterThan(0);
+      expect(arrivals.at(-1)).toBeLessThan(150);
+    }
     await page.locator('#pantry-favorites').click();
     await rail('.pantry-tabs');
     await page.locator('#pantry-favorites').press('ArrowRight');

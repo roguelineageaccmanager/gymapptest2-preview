@@ -2,14 +2,15 @@ import {scanFields,mountScanner,foodUnavailable} from './food-scan.js';
 import { normalizeGTIN, mealScore, qualityKeys, qualityAmount, macroKeys, validateGoalBackup, goalKeys, validateDiary, diaryCSV, readDiaryCSV, recipeFood, goalsOn, recordGoalChange, favoriteKey, calorieStatus, CALORIE_STATUS_TEXT, dueMealReminder } from '../domain/food-diary.js';
 import { streakBadge } from './streak.js';
 import { icons, navIcons } from './icons.js';
-import { switchSectionTab, animateViewArrival, refresh, go } from '../core/router.js';
+import { switchSectionTab, animateViewArrival, playMotion, refresh, go } from '../core/router.js';
+import { panelArrival, panelTiming } from '../core/section-tabs.js';
 import { tr } from './preferences.js';
 import { diaryOwnerKey as key, checklistKey, checklist, waterKey, waterEntries, waterGoal, dailyGoalsPanel, initDailyGoals, resetGoalRange } from './daily-goals.js';
 import { validDay, validWaterAmount } from '../domain/daily-goals.js';
 import { isQuiet, trainingDue } from '../domain/reminders.js';
 import { plannedOn } from '../domain/workout-launch.js';
 import { state, saveSettings } from '../state.js';
-import { $, html, render, on, replaceContent, appendContent, toast } from '../core/dom.js';
+import { $, html, render, on, replaceContent, appendContent, toast, reducedMotion } from '../core/dom.js';
 import { read, readText, write, writeText, remove, listen, previewStorageEventKey, previewDemoProfile } from '../core/store.js';
 import { addDays, ymd, parseYmd } from '../core/dates.js';
 import { account, retryFoodBackup } from '../cloud/sync.js';
@@ -819,7 +820,7 @@ function suggestedMeal() {
 
 export async function chooseFoodMethod(meal = suggestedMeal()) {
   const view={meal,section:'recent',scroll:0};
-  while (await chooseFoodMethodOnce(view)) { /* Return to the same meal, section and row. */ }
+  while (await chooseFoodMethodOnce(view)) view.returning=true;
 }
 async function chooseFoodMethodOnce(view) {
   const owner=key();
@@ -844,8 +845,15 @@ async function chooseFoodMethodOnce(view) {
       const notice=sheet.querySelector('[data-pantry-undo]');
       let removed;
       body.scrollTop=view.scroll;
+      // The first list mounts before any tab switch. Preserve the resting
+      // position when returning from review, even if it was the first row.
+      const entrance = !view.returning && !reducedMotion() && panel.animate
+        ? Array.from(panel.children,(row,i)=>playMotion(row,panelArrival,{
+          ...panelTiming,delay:Math.min(i*18,108),fill:'backwards',
+        })) : [];
       const tabs=[...sheet.querySelectorAll('[data-pantry-tab]')];
       const refreshRows=()=>{
+        for(const animation of entrance.splice(0)) animation.cancel();
         rows=pantryRows(view.meal,view.section);
         render(panel,pantryContent(rows,view.section));
       };

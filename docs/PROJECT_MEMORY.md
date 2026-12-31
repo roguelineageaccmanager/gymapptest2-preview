@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Food diary outlines and saved food motion · local Preview build e90d9d0769e39730
+
+- Based on Preview `709fa4f7`. The Daily energy summary and all four meal slots use the same themed outline when Keep outlines is enabled. Empty meals stay compact and transparent. Clear backgrounds, hidden outlines and the three-dot actions keep their existing behavior.
+- Opening Add food from a meal’s plus now animates the saved rows with a short stagger. A tab or meal change cancels the entrance. Returning from the food editor preserves the list position without replaying it. Reduce Motion skips the animation.
+- Passed lint, worker verification, 19 focused unit tests, seven Chrome UI checks and one installed offline Meals test. Inspected phone layouts at 320, 390 and 430 px using demo data with light, dark and colored Glass, including Clear with outlines on and off.
+
 ## Meals and workouts · Preview 5.5.2 build 0f72eecfae22159f
 
 - The combined release passed lint, worker verification, all 355 unit tests and 26 Chrome tests covering Meals, friend profiles, Daily Goals water and workout weigh-ins. Deployed Preview food-vision v5. It returned ready and rejected an unsigned request with 401. Recognition was tested with simulated Gemini responses only.

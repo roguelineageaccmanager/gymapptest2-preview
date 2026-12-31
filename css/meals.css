@@ -76,6 +76,14 @@
 .food-diary [data-show-foods] { display: inline-flex; gap: 6px; align-items: center; margin-block: -4px; font-size: 13px; }
 #diet-panel .diary-meal { min-width: 0; padding: 0 10px 0 14px; }
 #diet-panel .diary-meal.card { padding-block: 9px; margin-block: 2px; }
+/* Empty slots keep the same frame as logged meals without adding a fill. */
+:root[data-keep-outlines] #diet-panel .diary-meal:not(.card) {
+  margin-block: 2px; padding-block: 2px; border-radius: var(--r-lg);
+}
+:root[data-keep-outlines] #diet-panel :is(.meals-summary,.diary-meal) {
+  outline: var(--panel-frame); outline-offset: -1px;
+  outline-color: color-mix(in srgb,var(--keep-outline) 72%,color-mix(in srgb,var(--text) 32%,transparent));
+}
 #diet-panel .diary-meal header { min-height: 46px; gap: 0; }
 .diary-meal header > .icon { color: var(--accent-text); width: 22px; height: 22px; margin-inline-end: 10px; stroke-width: 1.8; }
 .meal-caption { flex: 1; min-width: 0; overflow-wrap: anywhere; }
