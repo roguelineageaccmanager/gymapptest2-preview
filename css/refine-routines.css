@@ -259,6 +259,17 @@ html:root body #page-plan .compact-routines .routine-item.dragging { background:
 }
 
 /* Preserve the native switch and the full tap area on each choice. */
+html:root body #page-plan [data-seg="training"] > .segmented {
+  outline: var(--panel-frame);
+  outline-offset: -1px;
+  border-radius: calc(var(--r-md) + 4px);
+  padding: 4px;
+  margin-block: -4px 8px;
+}
+html:root body #page-plan [data-seg="training"] > .segmented button[aria-selected=true] {
+  background: var(--selected-bg,var(--accent));
+  color: var(--selected-ink,var(--accent-ink));
+}
 #plan-pane-training .training-group { margin: 12px 0; }
 #plan-pane-training .training-group h2 { margin: 0 2px 6px; }
 html:root body #plan-pane-training .training-settings { padding: 4px 12px; }
@@ -301,7 +312,9 @@ html:root body #plan-pane-training .training-setting .training-sound {
   background: color-mix(in srgb,var(--text) 6%,transparent);
 }
 :root:is([data-no-backgrounds],[data-clear-fill]) .rest-sound-sheet .rest-sound-card { background: transparent; }
-:root[data-keep-outlines] .rest-sound-sheet .rest-sound-card:not(:has(:focus-visible)) {
+:root[data-keep-outlines] .rest-sound-sheet :is(.rest-sound-card,.rest-vibration-row):not(:has(:focus-visible)),
+:root[data-keep-outlines] #plan-pane-training .training-equipment:not(:focus-visible),
+:root[data-keep-outlines] #plan-pane-training .weight-units button[aria-pressed=false]:not(:focus-visible) {
   outline: 1px solid var(--keep-outline);
   outline-offset: -1px;
 }
@@ -328,8 +341,11 @@ html:root body #sheetRoot .rest-sound-sheet .rest-sound-card [data-preview-rest]
   background: transparent;
 }
 .rest-sound-sheet [data-preview-rest] .icon { width: 18px; height: 18px; }
-.rest-sound-sheet [data-previewing] { outline: 2px solid currentColor; outline-offset: -3px; }
-.rest-sound-sheet .rest-vibration-row { min-height: 52px; border: 0; padding: 4px 8px 0 14px; margin: 6px 0 0; }
+.rest-sound-sheet [data-preview-rest]:is(:focus-visible,[data-previewing]) {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.rest-sound-sheet .rest-vibration-row { min-height: 52px; border: 0; border-radius: var(--r-md); padding: 4px 8px 4px 14px; margin: 8px 0 0; }
 .rest-sound-sheet .rest-vibration-row > span { display: flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 650; }
 .rest-sound-sheet .rest-vibration-row .icon { width: 22px; height: 20px; }
 @media (prefers-reduced-motion:no-preference) {
@@ -341,13 +357,19 @@ html:root body #sheetRoot .rest-sound-sheet .rest-sound-card [data-preview-rest]
   color: var(--text);
 }
 #plan-pane-training .weights-top .weight-units span { font-size: .82rem; }
-#plan-pane-training .gym-weights .training-plates { margin-bottom: 4px; }
+:root[data-keep-outlines] #plan-pane-training .training-plates .plate-option:not(:has(:checked,:focus-visible)) {
+  border-color: transparent;
+  outline: 1px solid var(--keep-outline);
+  outline-offset: -1px;
+}
+#plan-pane-training .gym-weights .training-plates { margin-bottom: 8px; }
 #plan-pane-training .gym-weights form[data-gym-plates] { row-gap: 9px; }
 #plan-pane-training .gym-weights [data-gym-plates] h2 { font-size: 1rem; }
 #plan-pane-training .gym-weights .training-equipment {
   width: 100%;
   min-height: 48px;
-  padding: 8px 4px;
+  padding: 10px 12px;
+  border-radius: var(--r-lg);
   gap: 10px;
   text-align: start;
 }

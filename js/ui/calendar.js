@@ -269,7 +269,8 @@ export async function openDay(ds) {
       body: dayTabs(ds,food, html`${logs.map(s => html`
         <section class="log-session">
           <header class="log-head"><div><h3>${s.day}</h3>
-            <small>${s.duration ? html`${icons.clock}${fmtClock(s.duration)} · ` : ''}${s.exercises.length} ${s.exercises.length===1?'exercise':'exercises'}</small></div>
+            <small>${s.duration ? html`<span class="day-duration">${icons.clock}${fmtClock(s.duration)}</span>` : ''}
+              <span>${s.exercises.length} ${s.exercises.length===1?'exercise':'exercises'}</span></small></div>
             <button type="button" class="btn btn-soft btn-sm" data-recap="${sessionKey(ds,s)}" aria-label="Recap for ${s.day}">${icons.sparkle} Recap</button>
             <button type="button" class="more-trigger" data-log-options="${sessionKey(ds,s)}" aria-haspopup="dialog" aria-label="${tr('More options for','Mehr Optionen für')} ${s.day}">${icons.more}</button>
           </header>

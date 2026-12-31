@@ -570,7 +570,11 @@ test('failed finish retains draft, timer and checked set through reload and allo
 
 test('settings results point to real controls without changing preferences',async ({page})=>{
   await enter(page);
-  for(const [query,target] of [['timer','[data-rest-timers]'],['backup','[data-backup-file]'],['picker','[data-plan-weight-picker]'],['sound','#plan-pane-training [data-edit-rest-sound]']]){
+  for(const [query,target] of [
+    ['timer','[data-rest-timers]'],['backup','[data-backup-file]'],['picker','[data-plan-weight-picker]'],
+    ['sound','#plan-pane-training [data-edit-rest-sound]'],['warm up','[data-warmup-enabled]'],
+    ['weight increase','[data-increase-enabled]'],['fewer sets','[data-deload]'],
+  ]){
     if(!await page.locator('#page-settings').isVisible())await page.locator('.page.active [data-open-settings]').click();
     await page.locator('[data-search-settings]').fill(query);
     await page.locator('[data-settings-jump]').first().click();
@@ -1318,10 +1322,13 @@ test('starter workout waits for both machine grips and supports cancel', async (
   await page.reload();
   await page.locator('[data-start-now="Full body"]').first().click();
   const first = page.locator('#session .ex-card').first();
-  const skip = first.locator('[data-skip-warmup]');
-  if (await skip.isVisible()) await skip.click();
   const work = first.locator('.work-sets tbody tr').first();
   await work.locator('.w').fill('40');
+  // The starter has no history. Its first working load creates the warm-up.
+  await expect(first.locator('.warmup-sets .w')).toHaveValue('30');
+  await expect(work.locator('.r')).toBeDisabled();
+  await first.getByRole('button',{name:'Skip warm-up'}).click();
+  await expect(work.locator('.r')).toBeEnabled();
   await work.locator('.r').fill('8');
   await work.locator('.d').check();
   await page.locator('#sessionMain').click();

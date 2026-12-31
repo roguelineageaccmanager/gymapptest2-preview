@@ -153,7 +153,8 @@ html:root body #sheetRoot .quick-schedule-sheet .sheet-actions {
 }
 .quick-schedule-sheet .sheet-actions .btn { padding-inline: 8px; }
 :root:is([data-no-backgrounds],[data-clear-fill]) .quick-schedule-sheet :is(.quick-workout,.quick-starter,.quick-days) { background: transparent; }
-:root[data-keep-outlines] .quick-schedule-sheet :is(.quick-workout,.quick-starter,.quick-days):not(:focus-visible) {
+:root[data-keep-outlines] .quick-schedule-sheet :is(.quick-workout,.quick-starter,.quick-days):not(:focus-visible),
+:root[data-keep-outlines] .sheet.schedule-choices .choice-option[aria-selected=false]:not(:focus-visible) {
   outline: 1px solid var(--keep-outline);
   outline-offset: -1px;
 }

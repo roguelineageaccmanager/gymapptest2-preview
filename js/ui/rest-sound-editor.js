@@ -75,10 +75,12 @@ export async function editRestSound() {
           resetPreview();
           const sound = restSound(button.dataset.previewRest);
           playRestSound(sound.id);
+          const status = sheet.querySelector('.form-status');
           if (!audio || audio.state === 'closed') {
-            sheet.querySelector('.form-status').textContent = 'Sound preview unavailable.';
+            status.textContent = 'Sound preview unavailable.';
             return;
           }
+          status.textContent = '';
           button.dataset.previewing = '';
           replaceContent(button,icons.volume);
           const duration = Math.max(...sound.notes.map(([,delay,length])=>(delay + length)*1000));

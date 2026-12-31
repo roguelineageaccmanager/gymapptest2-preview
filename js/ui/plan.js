@@ -323,7 +323,7 @@ async function editScheduledDay(trigger, i) {
     },
   });
   if (!result || !stillCurrent()) return;
-  if (result === 'create') { $('page-plan').querySelector('[data-new]')?.click(); return; }
+  if (result === 'create') return promptNewWorkout();
   if (result === 'restore') {
     scheduleUpdate({[i]:before.plan.fixed[i]},when,true);
     offerScheduleUndo(before,owner,'Weekly plan restored.');
@@ -499,7 +499,7 @@ async function quickScheduleSetup(event, trigger) {
   });
   if (!result || owner !== account.user?.id) return;
   if (result === 'later') { deferScheduleSetup(); return; }
-  if (result === 'create') { $('page-plan').querySelector('[data-new]')?.click(); return; }
+  if (result === 'create') return promptNewWorkout();
   if (!stillCurrent()) { toast('Schedule changed. Try again.'); return; }
   if (!Number.isInteger(result.day) || result.day < 0 || result.day > 6) return;
   let name = result.name;
@@ -514,7 +514,10 @@ async function quickScheduleSetup(event, trigger) {
     name = Object.hasOwn(state.workouts,'Full body') ? copyName('Full body',state.workouts) : 'Full body';
     createWorkout(name,exercises);
   } else if (!Object.hasOwn(state.workouts,name)) return;
+  const keyboard = trigger.matches(':focus-visible');
   scheduleUpdate({[result.day]:name}, when, repeating);
+  // The Quick setup button disappears once the first day is scheduled.
+  $('plan-pane-schedule').querySelector(`[data-day="${result.day}"]`)?.focus({preventScroll:!keyboard});
   toast('First workout scheduled.');
 }
 
@@ -1153,6 +1156,19 @@ function nameError(v, current) {
   return '';
 }
 
+// Schedule mounts without the My workouts pane, so the New button may not exist.
+async function promptNewWorkout() {
+  const owner = account.user?.id;
+  const name = await promptDialog({title:'New workout', label:'Name', transform:capitalizedWorkoutName,
+    input:{autocapitalize:'sentences'}, placeholder:'e.g. Push day', maxLength:40, ok:'Create', validate:v=>nameError(v)});
+  if (!name || owner !== account.user?.id) return;
+  const title = capitalizedWorkoutName(name);
+  if (Object.hasOwn(state.workouts,title)) { toast('You already have a workout with that name.'); return; }
+  planPane = 'workouts';
+  createWorkout(title);
+  openEditor(title,'data-edit');
+}
+
 function movedExercise(routine, name, originalIndex, originalNext, message) {
   const owner=account.user?.id || null;
   toast(message,{action:{label:'Undo',onClick:()=>{
@@ -1526,14 +1542,7 @@ export function initPlan() {
     toast(`Copied ${from} to ${title}.`);
   }
   on(page, 'click', '[data-edit-rest-day]', () => editRestDay());
-  on(page, 'click', '[data-new]', async () => {
-    const name = await promptDialog({ title: 'New workout', label: 'Name', transform: capitalizedWorkoutName, input: {autocapitalize:'sentences'}, placeholder: 'e.g. Push day', maxLength: 40, ok: 'Create', validate: (v) => nameError(v) });
-    if (!name) return;
-    const title = capitalizedWorkoutName(name);
-    planPane = 'workouts';
-    createWorkout(title);
-    openEditor(title);
-  });
+  on(page, 'click', '[data-new]', promptNewWorkout);
   async function renameRoutine(from) {
     const owner = account.user?.id;
     const to = await promptDialog({ title: 'Rename workout', label: 'Name', transform: capitalizedWorkoutName, input: {autocapitalize:'sentences'}, value: from, maxLength: 40, validate: (v) => nameError(v, from) });

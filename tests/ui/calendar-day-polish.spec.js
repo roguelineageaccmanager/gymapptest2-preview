@@ -38,6 +38,9 @@ for (const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]) {
     await expect(workout.locator('.icon')).toBeVisible();
     await expect(meals.locator('.icon')).toBeVisible();
     await expect(sheet.locator('.log-plan .log-head')).toContainText('Logging sampler');
+    const outline = width===430 ? 'solid' : 'none';
+    await expect(sheet.locator('.log-plan')).toHaveCSS('outline-style',outline);
+    await expect(sheet.locator('.log-plan .log-ex').first()).toHaveCSS('outline-style','none');
     await expect(controls.locator('.btn .icon')).toHaveCount(2);
     await fits();
     await shot('workout');
@@ -46,6 +49,7 @@ for (const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]) {
     await expect(meals).toHaveAttribute('aria-selected','true');
     await expect(controls).toBeHidden();
     await expect(sheet.locator('.day-meals .diary-nutrients [data-macro]')).toHaveCount(3);
+    await expect(sheet.locator('.day-meal').first()).toHaveCSS('outline-style',outline);
     await expect(sheet.locator('.day-meals [data-diet-goals],.day-meals button')).toHaveCount(0);
     const total = await page.evaluate(async() => {
       const {foodOn,foodKcalText} = await import('/js/ui/diet.js');
@@ -72,5 +76,9 @@ for (const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]) {
     await expect(sheet.getByRole('button',{name:'Bypass day'})).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(future).toBeFocused();
+    await page.locator('[data-calendar-panel] [data-day="2026-12-27"]').click();
+    await expect(sheet.locator('.log-session').first()).toHaveCSS('outline-style',outline);
+    await expect(sheet.locator('[data-log-options]').first()).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    await fits();
   });
 }

@@ -1,9 +1,12 @@
 # Gym app project memory
 
-## Plan and Calendar polish · branch handoff
+## Plan, Training and Calendar · Preview branch build 034356ec8a037f23
 
-- Continue `codex/plan-calendar-polish` from Preview base `f15adc2d`. Quick setup uses workout artwork, a weekday picker and a weekly or one-off summary. Training copy and search labels now match. The rest timer sound sheet separates preview from selection. Playback for active workouts and `session.js` are unchanged.
-- Calendar day details group the workout and read-only diary, with Bypass and Undo beside logging. The new Calendar tests passed at 320, 390 and 430 px. Reviewed Plan and sound screenshots at 390 px. Before integration, finish testing Quick setup with and without saved routines, keyboard and Back, sound previews, light and Clear themes, then run project checks and regenerate worker metadata after any further changes. This is a branch checkpoint only.
+- Continued `codex/plan-calendar-polish` from `37a64f9a` on Preview base `f15adc2d`. Quick setup shows workout artwork, weekday choices and weekly or one-off dates. Both schedule dialogs now open the same New workout prompt as My workouts even when that pane is unmounted. Saving Quick setup moves focus to the scheduled day.
+- Training searches open the corresponding controls. Sound previews leave the selected sound alone and clear stale errors after a successful retry. Sound and vibration choices save immediately. Active workout controls and `session.js` are unchanged.
+- Calendar keeps logging, Bypass and Undo on the Workout tab and shows a read-only diary on Meals. Keep outlines now frames workout choices, the Training tabs, equipment controls, vibration and each workout or meal in day details. Clear fills, keyboard focus, selected states and backgroundless overflow buttons remain independent.
+- The starter workout regression now enters the first 40 kg leg press load before checking for the automatic 30 kg warm-up. It verifies the reps lock and unlock after skipping, plus grip cancellation and saved history.
+- Verified with lint, worker generation and verification, all 358 unit tests, 30 Chrome UI cases and an installed offline Calendar recap and PNG export test. Reviewed 320, 390 and 430 px in Graphite, White and Purple with Glass and Clear, with and without outlines. Headless Chrome verified Web Audio events and saved vibration settings. Physical speakers and vibration were not tested. Branch only. Regenerate worker metadata when integrating other runtime changes.
 
 ## Pick weight · Preview 5.5.2 build e69c698f1a20fef7
 

@@ -37,8 +37,10 @@ html:root body .day-sheet [data-seg="day"] > .segmented > button[role=tab] {
   padding:2px 2px 4px; margin-inline:-2px;
 }
 .day-sheet .log-head { align-items:center; gap:8px; margin-bottom:6px; }
-.day-sheet .log-head h3 { margin:0; font-size:18px; letter-spacing:-.015em; }
-.day-sheet .log-head small { flex-wrap:wrap; gap:3px 5px; font-size:13px; }
+.day-sheet .log-head > div { min-width:0; }
+.day-sheet .log-head h3 { margin:0; font-size:18px; letter-spacing:-.015em; overflow-wrap:anywhere; }
+.day-sheet .log-head small { flex-wrap:wrap; gap:3px 8px; font-size:13px; }
+.day-sheet .day-duration { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; }
 .day-sheet .log-head [data-recap] { min-height:44px; flex:none; }
 .day-sheet .log-ex { padding:7px 0; gap:11px; }
 .day-sheet .log-ex b { font-size:15px; }
@@ -67,6 +69,15 @@ html:root body .day-sheet [data-seg="day"] > .segmented > button[role=tab] {
 .day-sheet .day-meal .day-meal-head .icon { color:var(--accent-text); flex:none; }
 .day-sheet .day-meal-head small { font-size:13px; }
 .day-sheet .day-meal li { line-height:1.4; font-size:14px; }
+/* One optional edge per workout or meal, including days with a single entry. */
+:root[data-keep-outlines] .day-sheet :is(.log-plan,.log-session,.day-meal) {
+  outline:1px solid var(--keep-outline);
+  outline-offset:-1px;
+  border-radius:var(--r-lg);
+  padding:10px clamp(8px,3vw,12px) 6px;
+  margin-block:0 8px;
+}
+:root[data-keep-outlines] .day-sheet :is(.log-plan,.log-session,.day-meal):last-child { margin-bottom:0; }
 .day-sheet .sheet-actions { padding-top:10px; }
 .day-sheet .sheet-actions:has(.btn-primary + .btn-secondary) {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
@@ -78,7 +89,11 @@ html:root body .day-sheet [data-seg="day"] > .segmented > button[role=tab] {
   .day-sheet .day-overview { column-gap:9px; }
   .day-sheet .day-overview > span, .day-sheet .log-head small { font-size:12px; }
   .day-sheet .sheet-actions .btn { font-size:13px; gap:4px; }
-  .day-sheet .log-head [data-recap] { padding-inline:8px; }
+  .day-sheet .log-head { gap:4px; }
+  .day-sheet .log-head h3 { font-size:16px; }
+  .day-sheet .log-head [data-recap] { padding-inline:6px; gap:4px; font-size:13px; }
+  .day-sheet .log-ex { gap:8px; }
+  .day-sheet .log-target { font-size:12px; max-width:36%; }
   .day-sheet .log-ex b { font-size:14px; }
   .day-sheet .diary-nutrients :is(small,span,b) { font-size:12px; }
   .day-sheet .meals-summary { padding-inline:9px; }
