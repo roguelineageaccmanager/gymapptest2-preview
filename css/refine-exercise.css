@@ -424,6 +424,14 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
 .session-weight-sheet .workout-weigh-field { margin: 4px 0 12px; }
 .session-weight-sheet .workout-weigh-field .input:focus-visible { outline-offset: -3px; }
 .session-weight-sheet .sheet-body { padding-top: 4px; }
+.weight-picker-sheet [data-weight-detail] {
+  min-height: 1.45em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.weight-picker-sheet .weight-wheel [role=option] { user-select: none; }
+.weight-picker-sheet .weight-wheel [aria-selected=true] { font-size: clamp(1.35rem, 7vw, 1.75rem); }
 .workout-weigh-field .input { padding-inline-end: 46px; width: 100%; min-height: 46px; font-size: 1rem; }
 .workout-weigh-field b { position: absolute; inset-inline-end: 14px; color: var(--muted); pointer-events: none; }
 html:root body :is(.workout-save-sheet,.session-weight-sheet) .sheet-actions {

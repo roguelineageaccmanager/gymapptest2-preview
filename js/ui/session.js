@@ -1114,7 +1114,23 @@ function repOptions(input,exercise) {
   return {options,index:count-low,unit:'reps',label:'reps'};
 }
 
-function rowWeights(exercise, row) {
+// A numeric input method, never a list of equipment or a source for warm-ups.
+// Keep the window in display units and convert only a chosen number on Apply.
+function numberWheel(plan, warmup) {
+  const step = plan.unit === 'lb' ? 1 : 0.5;
+  const kg = plan.currentKg ?? (warmup ? null : plan.workingKg);
+  const value = kg == null ? null : Number(showLoad(kg));
+  const start = Math.max(0,Math.floor(value / step)-200);
+  const options = Array.from({length:401},(_,i)=>({value:(start+i)*step}));
+  if (!start && plan.rule.convention === 'added-only') options[0].detail = 'Bodyweight only';
+  // Keep blanks blank and retain exact entries between steps, including converted lb.
+  if (value == null) options.unshift({value:''});
+  const index = value == null ? 0 : options.findIndex(item=>item.value >= value);
+  if (value != null && options[index].value !== value) options.splice(index,0,{value});
+  return {options,index,unit:plan.unit,label:plan.label,numeric:true};
+}
+
+function rowWeights(exercise, row, wheel = false) {
   const saved = row.dataset.setup && JSON.parse(row.dataset.setup);
   const target = saved ? {...exercise,...recordedSetup(exercise,{setup:saved})} : exercise;
   const side = saved?.side || (target.unilateral ? row.sectionRowIndex%2 ? 'R' : 'L' : '');
@@ -1123,6 +1139,7 @@ function rowWeights(exercise, row) {
     workingRows:collectSets(row.closest('.ex-card')), logs:s.test ? null : state.logs, date:s.date,
   });
   const warmup = row.hasAttribute('data-warmup');
+  if (wheel && plan.exactAllowed && !plan.values.some(item=>item.kg > 0)) return numberWheel(plan,warmup);
   const used = warmup ? collectSets(row.closest('.ex-card'),true).filter((other,i) =>
     i !== row.sectionRowIndex && (!side || (other.setup?.side || (i%2 ? 'R':'L')) === side) && other.w !== '')
     .map(other=>Number(other.w)) : [];
@@ -1132,7 +1149,17 @@ function rowWeights(exercise, row) {
   const center = eligible.findIndex(option => option.kg >= current-1e-6);
   const start = center < 0 ? Math.max(0,eligible.length-401) : Math.max(0,center-200);
   const options = eligible.slice(start,start+401);
-  const index = plan.currentKg == null ? -1 : options.findIndex(item => Math.abs(item.kg-plan.currentKg)<1e-6);
+  let index = plan.currentKg == null ? -1 : options.findIndex(item => Math.abs(item.kg-plan.currentKg)<1e-6);
+  if (wheel && index < 0 && plan.currentKg != null) {
+    // A previous exact entry can fall between pins or outside this gym's rack.
+    // Keep that one value selectable without adding it to the saved inventory.
+    index = center < 0 ? options.length : center-start;
+    options.splice(index,0,{kg:plan.currentKg,value:showLoad(plan.currentKg),exact:true});
+  }
+  if (wheel && index < 0 && options.length) {
+    index = !warmup && plan.workingKg != null
+      ? Math.max(0,options.findIndex(item=>Math.abs(item.kg-plan.workingKg)<1e-6)) : 0;
+  }
   return {options,index,unit:plan.unit,label:plan.label,stockUnit:plan.stockUnit};
 }
 
@@ -1141,17 +1168,17 @@ async function pickSetValue(button) {
   const session = s, row = button.closest('tr'), input = row.querySelector(reps ? '.r' : '.w');
   if (!session || session.preview || input.readOnly) return;
   const exercise = session.exercises[Number(row.closest('.ex-card').dataset.index)];
-  const {options,index,unit,label,stockUnit} = reps
-    ? repOptions(input,exercise) : rowWeights(exercise,row);
+  const {options,index,unit,label,stockUnit,numeric} = reps
+    ? repOptions(input,exercise) : rowWeights(exercise,row,state.settings.weightPicker);
   const initial = input.value;
   const exactFirst = !options.length || !state.settings.weightPicker || (initial !== '' && index < 0);
   let selected = index;
   const optionId = 'weight-' + newSessionId();
-  const toggleLabel = manual => manual ? (reps ? 'Pick reps' : 'Available weights') : 'Enter manually';
+  const toggleLabel = manual => manual ? (reps ? 'Pick reps' : numeric ? 'Number wheel' : 'Available weights') : 'Enter manually';
   const value = await openSheet({
     title:reps ? 'Pick reps' : 'Pick weight', subtitle:reps ? '' : label, className:'weight-picker-sheet', navigation:'close',
     body:html`<div class="weight-wheel" role="listbox" aria-label="${label}" tabindex="0"${exactFirst ? ' hidden' : ''}>
-      ${options.map((option,i)=>html`<div id="${optionId}-${i}" role="option" aria-selected="${i===selected?'true':'false'}" data-weight-option="${i}">${option.detail==='Bodyweight only' ? option.detail : option.value}</div>`)}
+      ${options.map((option,i)=>html`<div id="${optionId}-${i}" role="option" aria-selected="${i===selected?'true':'false'}" data-weight-option="${i}">${option.detail==='Bodyweight only' ? option.detail : option.value === '' ? html`<span aria-hidden="true">—</span><span class="sr-only">No weight entered</span>` : option.value}</div>`)}
     </div>
     <p class="muted small" data-weight-detail hidden></p>
     <label class="field" data-weight-manual${exactFirst ? '' : ' hidden'}><span>${reps ? 'Exact reps' : 'Exact weight ('+unit+')'}</span><input class="input" type="number" min="${reps ? 1 : 0}" step="${reps ? 1 : 'any'}" inputmode="${reps ? 'numeric' : 'decimal'}" value="${initial === '' ? '' : reps ? initial : showLoad(initial)}"></label>
@@ -1161,7 +1188,12 @@ async function pickSetValue(button) {
       if (manual.hidden) {
         if (selected < 0) { sheet.querySelector('.form-status').textContent = reps ? 'Choose reps first.' : 'Choose a weight first.'; return; }
         if (reps) { close(String(options[selected].value)); return; }
-        close(selected === index && initial !== '' ? initial : String(+options[selected].kg.toFixed(6)));
+        const option = options[selected];
+        if (selected === index && initial !== '') { close(initial); return; }
+        if (option.value === '') { close(''); return; }
+        const kg = numeric ? entryKilograms(option.value,unit) : +option.kg.toFixed(6);
+        if (kg == null) { sheet.querySelector('.form-status').textContent = 'Enter a valid weight.'; return; }
+        close(String(kg));
         return;
       }
       const exact = manual.querySelector('input');
@@ -1182,23 +1214,39 @@ async function pickSetValue(button) {
       const detail = sheet.querySelector('[data-weight-detail]');
       const exact = manual.querySelector('input');
       if (!options.length) { exact.focus(); return; }
+      const hints = options.some(item=>item.exact || (item.detail && item.detail !== 'Bodyweight only'));
       const choose = next => {
+        const target = Math.min(options.length-1,Math.max(0,next));
+        if (target === selected && wheel.hasAttribute('aria-activedescendant')) return;
         if (selected >= 0) wheel.children[selected].setAttribute('aria-selected','false');
-        selected = Math.min(options.length-1,Math.max(0,next));
+        selected = target;
         const option = wheel.children[selected];
         option.setAttribute('aria-selected','true');
         wheel.setAttribute('aria-activedescendant',option.id);
-        const load = options[selected].detail;
-        detail.hidden = !load || load === 'Bodyweight only';
-        detail.textContent = load ? load + ' · ' + stockUnit : '';
+        const item = options[selected];
+        detail.hidden = !hints;
+        detail.textContent = item.exact ? 'Entered manually'
+          : item.detail && item.detail !== 'Bodyweight only' ? item.detail + ' · ' + stockUnit : '';
         sheet.querySelector('.form-status').textContent = '';
       };
       const center = i => { choose(i); wheel.scrollTop = selected * wheel.firstElementChild.offsetHeight; };
-      if (!exactFirst && selected >= 0) center(selected);
+      if (!exactFirst && selected >= 0) {
+        center(selected);
+        wheel.focus({preventScroll:true});
+      }
       wheel.addEventListener('scroll',()=>{
         if (!wheel.hidden && wheel.firstElementChild.offsetHeight)
           choose(Math.round(wheel.scrollTop / wheel.firstElementChild.offsetHeight));
       },{passive:true});
+      // One coarse desktop wheel event can otherwise jump several plate sizes.
+      // Leave fine trackpad deltas, touch scrolling and browser zoom native.
+      if (!reps) wheel.addEventListener('wheel',event=>{
+        if (!event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
+            Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
+            (!event.deltaMode && Math.abs(event.deltaY) < wheel.firstElementChild.offsetHeight / 2)) return;
+        event.preventDefault();
+        center(selected + Math.sign(event.deltaY));
+      },{passive:false});
       wheel.addEventListener('click',event=>{
         const option = event.target.closest('[data-weight-option]');
         if (option) center(Number(option.dataset.weightOption));
@@ -1215,7 +1263,8 @@ async function pickSetValue(button) {
         manual.hidden = !wheel.hidden;
         event.currentTarget.textContent = toggleLabel(wheel.hidden);
         if (manual.hidden) {
-          if (selected >= 0) center(selected);
+          wheel.removeAttribute('aria-activedescendant');
+          center(selected);
           wheel.focus();
         } else {
           detail.hidden = true;

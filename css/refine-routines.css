@@ -59,6 +59,11 @@ html:root body #page-plan .compact-routines .routine-item.dragging { background:
   color: var(--accent-text);
 }
 .routine-cover .setup-art { width: 100%; }
+.workout-launch .routine-cover { --art-size: 36px; flex: none; }
+#page-today .workout-ready .ready-start .icon { display: block; }
+#page-today .hero-card :is([data-start-now],[data-resume]) .icon { width: 16px; height: 16px; fill: currentColor; }
+#page-today .hero-card.done .launch-actions .btn { gap: 5px; }
+#page-today .hero-card.done .launch-actions .icon { width: 16px; height: 16px; }
 .routine-cover .routine-mark {
   display: block;
   width: 100%;

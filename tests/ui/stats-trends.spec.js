@@ -38,6 +38,7 @@ test('Calendar keeps ranks and workout details readable at phone width',async({p
   await expect(yesterday).toHaveAccessibleName(/food logged/);
   await expect(yesterday.locator('.cal-food svg')).toBeVisible();
   await yesterday.press('Enter');
+  await expect(page.getByRole('button',{name:'Log another workout'}).locator('.icon')).toBeVisible();
   await expect(page.locator('.day-sheet .day-rank b')).toHaveText(await yesterday.locator('.cal-rank').innerText());
   await page.locator('.day-sheet [data-seg=day] [data-seg-tab="1"]').click();
   await expect(page.locator('.day-sheet .day-meals')).toBeVisible();

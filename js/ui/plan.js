@@ -164,7 +164,7 @@ function scheduleWeek() {
   if (mode === 'freestyle') return html`<section class="schedule-week" data-key="week" aria-label="Schedule">
     ${typeControl}
     <div class="card freestyle-schedule"><p>Choose your workout when you’re ready to train.</p>
-      <button type="button" class="btn btn-soft" data-freestyle-today>Go to Today</button></div>
+      <button type="button" class="btn btn-soft" data-freestyle-today>${navIcons.today} Go to Today</button></div>
   </section>`;
   const dateLabel = html`<div class="schedule-week-date" aria-live="polite">
     <h2 id="scheduleWeekTitle">${rotating ? 'Next 7 days' : weekTitle()}</h2>
@@ -282,7 +282,7 @@ async function editScheduledDay(trigger, i) {
       <div class="schedule-extra">
         ${Object.hasOwn(overrides,i) ? html`<button type="button" class="link-btn" data-use-weekly>Use weekly plan (${scheduleDayName(before.plan.fixed[i])})</button>` : ''}
         <button type="button" class="link-btn" data-schedule-swap>${icons.swap}Swap with another day</button>
-        ${names.length ? '' : html`<button type="button" class="link-btn" data-schedule-new>Create a workout</button>`}
+        ${names.length ? '' : html`<button type="button" class="link-btn" data-schedule-new>${icons.plus} Create a workout</button>`}
       </div>`,
     actions:[{label:'Save schedule',tone:'primary',submit:true,onClick:(close,sheet)=>{
       const form = new FormData(sheet);
@@ -446,7 +446,7 @@ async function quickScheduleSetup(event, trigger) {
       ${formChoice('First training day','day',DOW.map((label,i)=>[i,label]),mondayIndex(when.getDay()))}`,
     actions:[
       {label:'Later',value:'later',tone:'ghost'},
-      ...(!names.length ? [{label:'Create a workout',value:'create'}] : []),
+      ...(!names.length ? [{label:html`${icons.plus} Create a workout`,value:'create'}] : []),
       {label:'Save schedule',tone:'primary',submit:true,onClick:(close,sheet)=>{
         const form = new FormData(sheet);
         close({name:form.get('workout'),day:Number(form.get('day'))});

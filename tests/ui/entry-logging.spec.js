@@ -205,8 +205,9 @@ test('shared reps and weight wheel and independent edit survive resume',async ({
   }
   await a.locator('[data-pick-weight]').click();
   await expect(page.locator('.weight-wheel [role=option]')).toHaveText(['5','10','15']);
-  await page.locator('.weight-wheel').press('ArrowDown');
   await expect(page.locator('.weight-wheel [aria-selected=true]')).toHaveText('5');
+  await page.locator('.weight-wheel').press('ArrowDown');
+  await expect(page.locator('.weight-wheel [aria-selected=true]')).toHaveText('10');
   await page.locator('.weight-picker-sheet [data-sheet-close]').click();
   await expect(a.locator('.w')).toHaveValue('');
   await a.locator('[data-pick-weight]').click();

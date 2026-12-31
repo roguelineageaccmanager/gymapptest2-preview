@@ -149,8 +149,8 @@ function doneHero(today, logs, session, name) {
       </button>`)}</div>` : ''}
     <div class="launch-actions">
       ${more ? '' : html`<button type="button" class="btn btn-primary" data-recap="${sessionKey(today,session)}">${icons.sparkle} Recap</button>`}
-      <button type="button" class="btn ${more ? 'btn-primary' : 'btn-soft'}" data-log-any>Start another</button>
-      ${name && !loggedOn(today,name) && usable(name) ? html`<button type="button" class="btn btn-soft" data-start-now="${name}">Start ${name}</button>` : ''}
+      <button type="button" class="btn ${more ? 'btn-primary' : 'btn-soft'}" data-log-any>${icons.swap} Start another</button>
+      ${name && !loggedOn(today,name) && usable(name) ? html`<button type="button" class="btn btn-soft" data-start-now="${name}">${icons.play} Start ${name}</button>` : ''}
     </div></section>`;
 }
 
@@ -160,10 +160,10 @@ const savedNames = () => Object.keys(state.workouts).filter(usable);
 function alternatives(repair = '', { freestyle = false } = {}) {
   const saved = savedNames().length, repeat = !saved && lastPerformance(state);
   return html`<div class="launch-actions">
-    ${saved ? html`<button type="button" class="btn btn-primary" data-log-any>Choose workout</button>` :
-      repeat ? html`<button type="button" class="btn btn-primary" data-repeat>Repeat last · ${repeat.name}</button>` : ''}
-    <button type="button" class="btn ${saved || repeat ? 'btn-soft' : 'btn-primary'}" data-empty>Start empty workout</button>
-    ${repair || (!freestyle && !saved && !repeat) ? html`<button type="button" class="btn btn-soft" data-repair="${repair}">${repair ? 'Fix ' + repair + ' in Plan' : 'Set up my plan'}</button>` : ''}
+    ${saved ? html`<button type="button" class="btn btn-primary" data-log-any aria-haspopup="dialog">${icons.swap} Choose workout</button>` :
+      repeat ? html`<button type="button" class="btn btn-primary" data-repeat>${icons.rotate} Repeat last · ${repeat.name}</button>` : ''}
+    <button type="button" class="btn ${saved || repeat ? 'btn-soft' : 'btn-primary'}" data-empty>${icons.plus} Start empty workout</button>
+    ${repair || (!freestyle && !saved && !repeat) ? html`<button type="button" class="btn btn-soft" data-repair="${repair}">${repair ? icons.edit : navIcons.plan} ${repair ? 'Fix ' + repair + ' in Plan' : 'Set up my plan'}</button>` : ''}
   </div>`;
 }
 
@@ -220,9 +220,11 @@ async function chooseWorkout(trigger) {
     const choice = await openSheet({
       title:trigger.hasAttribute('data-today-options') ? 'Choose workout' : trigger.textContent.trim(), className:'workout-launch', settleHistory:true,
       body:html`${options.map((item,i) => html`<button type="button" class="row row-btn" data-launch="${i}"${i ? '' : html` autofocus`}>
+        ${item.repeat || item.repair ? html`<span class="routine-cover" aria-hidden="true">${item.repeat ? icons.rotate : icons.edit}</span>`
+          : routineCover(item.name,state.workouts[item.name]?.[0],state.settings)}
         <span class="row-main"><b>${item.title}</b><small>${item.detail}</small></span>${icons.chevron}</button>`)}`,
       onMount(sheet,close) { on(sheet,'click','[data-launch]',(_,b) => close(options[+b.dataset.launch])); },
-      actions:[{label:'Cancel'}, {label:'Start empty workout',tone:'primary',value:'empty'}],
+      actions:[{label:'Cancel'}, {label:html`${icons.plus} Start empty workout`,tone:'primary',value:'empty'}],
     });
     if (!choice || date !== ymd() || owner !== account.user?.id || getActive() || isOpen() ||
         before !== fingerprint(lastPerformance(state))) return;
@@ -246,7 +248,7 @@ function hero() {
   if (running) {
     return html`<section class="card hero-card" data-key="hero">
       <p class="eyebrow">Workout running · <span id="activeMinutes">${Math.floor((Date.now() - active.startedAt) / 60000)}</span> min</p><h2 class="hero-title">${active.day}</h2>
-      <button type="button" class="btn btn-primary" id="startToday" data-resume data-start="${active.day}" data-session-key="${active.key || ''}" data-key="hero-action">Resume workout</button></section>`;
+      <button type="button" class="btn btn-primary" id="startToday" data-resume data-start="${active.day}" data-session-key="${active.key || ''}" data-key="hero-action">${icons.play} Resume workout</button></section>`;
   }
   const session = logs.filter(workout => workout.day === name).at(-1) || logs.at(-1);
   if (session) return doneHero(today, logs, session, name);
@@ -375,7 +377,7 @@ function upcoming() {
         <ol class="up-list">${items.map(row)}</ol>
       </section>`;
     })}</div>
-    ${!rotationOn() && upcomingDays < UPCOMING_MAX ? html`<button type="button" class="btn btn-soft btn-block" data-more data-key="more">Show more days</button>` : ''}`;
+    ${!rotationOn() && upcomingDays < UPCOMING_MAX ? html`<button type="button" class="btn btn-soft btn-block" data-more data-key="more">Show more days ${icons.down}</button>` : ''}`;
 }
 
 // Keep the opt-out across Preview builds. Closing with × lasts until the next launch.

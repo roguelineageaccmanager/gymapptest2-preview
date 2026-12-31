@@ -104,6 +104,9 @@ for (const [theme,width] of [['Gray',320],['Purple',390],['White',430]]) {
     await expect(working.locator('.w')).toHaveValue('11.793402');
     await expect(working.locator('[data-pick-weight] [data-weight-value]')).toHaveText('26');
     await working.locator('[data-pick-weight]').click();
+    await expect(sheet.getByRole('option',{selected:true})).toHaveText('26');
+    await expect(sheet.locator('[data-weight-detail]')).toHaveText('Entered manually');
+    await sheet.locator('[data-weight-exact]').click();
     await expect(sheet.locator('[data-weight-manual] input')).toHaveValue('26');
     await sheet.getByRole('button',{name:'Close',exact:true}).click();
   });
@@ -259,7 +262,7 @@ for (const [name,picker] of [['Leg Press',false],['Linear Leg Press',true]]) {
   });
 }
 
-test('unknown gear starts in exact entry and never assigns a working or warm-up weight', async ({page}) => {
+test('unknown gear has a blank number wheel, exact entry and no invented working or warm-up weight', async ({page}) => {
   await demo(page);
   await page.evaluate(async () => {
     const {state} = await import('/js/state.js');
@@ -275,13 +278,30 @@ test('unknown gear starts in exact entry and never assigns a working or warm-up 
   await expect(first).toBeEnabled();
   await first.click();
   const sheet = page.locator('.weight-picker-sheet');
-  await expect(sheet.getByRole('option')).toHaveCount(0);
+  const wheel = sheet.getByRole('listbox');
+  const selected = wheel.getByRole('option',{selected:true});
+  await expect(wheel).toBeFocused();
+  await expect(selected).toHaveAccessibleName('No weight entered');
+  await expect(sheet.locator('[data-weight-detail]')).toBeHidden();
+  await sheet.getByRole('button',{name:'Close',exact:true}).click();
+  await expect(page.locator('.work-sets .w').first()).toHaveValue('');
+  await first.click();
+  await sheet.locator('[data-weight-exact]').click();
   const field = sheet.locator('[data-weight-manual] input');
   await expect(field).toBeVisible();
   await expect(field).toHaveValue('');
   await field.fill('12.7');
   await sheet.getByRole('button',{name:'Apply'}).click();
   await expect(page.locator('.work-sets .w').first()).toHaveValue('12.7');
+  await first.click();
+  await expect(selected).toHaveText('12.7');
+  await wheel.hover();
+  await page.mouse.wheel(0,100);
+  await expect(selected).toHaveText('13');
+  await sheet.getByRole('button',{name:'Apply'}).click();
+  await expect(page.locator('.work-sets .w').first()).toHaveValue('13');
+  await expect(page.locator('.warmup-sets')).toHaveCount(0);
+  expect(await page.evaluate(async ()=>(await import('/js/state.js')).state.settings.loadEquipment)).toEqual({});
 });
 
 test('a saved wide row pin list only applies to that grip at this gym',async ({page})=>{

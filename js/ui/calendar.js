@@ -263,7 +263,7 @@ export async function openDay(ds) {
           </header>
           ${s.exercises.map(e => dayExercise(e,true))}
         </section>`)}`),
-      actions: ds <= today ? [{ label: 'Log another workout', tone: 'secondary', value: { add: true } }] : [],
+      actions: ds <= today ? [{ label: html`${icons.plus} Log another workout`, tone: 'secondary', value: { add: true } }] : [],
       onMount: (sheet, close) => {
         paintDayRank(sheet);
         sheet.querySelectorAll('[data-recap]').forEach(b => { b.onclick = () => openWorkoutRecap(ds, b.dataset.recap); });
@@ -297,7 +297,7 @@ export async function openDay(ds) {
     if (food.length) {
       const action = await openSheet({ title: dayLabel(ds), subtitle: label + ' · ' + foodKcalText(food) + ' kcal eaten', className: 'day-sheet',
         body: dayTabs(food, html`<p class="muted small">No exercises done.</p>`),
-        actions: [{ label: 'Log workout', tone: 'secondary', value: 'log' }] });
+        actions: [{ label: html`${icons.plus} Log workout`, tone: 'secondary', value: 'log' }] });
       if (action !== 'log') return;
     }
     const n = await pickWorkout(ds);
@@ -312,7 +312,7 @@ export async function openDay(ds) {
     className: 'day-sheet',
     body: dayTabs(food, html`<div class="log-plan">${list.map(e => dayExercise(e,false))}</div>`),
     actions: [
-      ...(ds <= today ? [{ label: list.length ? 'Log ' + planned : 'Log workout', tone: 'primary', value: 'start' }] : []),
+      ...(ds <= today ? [{ label: html`${icons.plus} Log ${list.length ? planned : 'workout'}`, tone: 'primary', value: 'start' }] : []),
       { label: isBypass ? 'Remove bypass' : 'Mark as bypass day', tone: 'ghost', value: 'bypass' },
     ],
   });

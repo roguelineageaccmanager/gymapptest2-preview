@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Workout picker and launch icons · Preview build c57fb67ddd21a6a5
+
+- Includes the diary outline and saved food motion changes below. Today’s Choose workout, start, resume, repeat and setup actions use the existing icons. The chooser reuses saved workout covers. Calendar’s log actions and Plan’s create and Today shortcuts match.
+- With Scroll wheel enabled, unconfigured loads use a number wheel in 0.5 kg or 1 lb steps. It keeps empty sets blank and preserves exact entries between steps. This is an input control only. Equipment lists, plate calculations, warm-up suggestions and logged weights retain their existing rules. Enter manually remains available.
+- The equipment wheel highlights a valid selection on open and retains the current load even when it is off the rack. Coarse mouse scrolling moves one row at a time. Plate and add-on hints reserve a line to keep the sheet steady.
+- Passed lint, worker verification, 55 focused unit tests, 27 distinct Chrome UI cases and an installed offline workout restart and save test. Checked 320, 390 and 430 px and the desktop phone preview. Fixed and retested a high-density mouse-wheel skip.
+
 ## Food diary outlines and saved food motion · local Preview build e90d9d0769e39730
 
 - Based on Preview `709fa4f7`. The Daily energy summary and all four meal slots use the same themed outline when Keep outlines is enabled. Empty meals stay compact and transparent. Clear backgrounds, hidden outlines and the three-dot actions keep their existing behavior.
