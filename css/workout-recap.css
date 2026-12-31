@@ -17,9 +17,87 @@
 .recap-sessions button > span:last-child {
   display:flex; align-items:center; gap:4px; flex:none; margin-left:auto; font-size:13px; color:var(--accent-text);
 }
-.day-sheet .log-head { align-items:center; gap:8px; }
-.day-sheet .log-head h3 { margin:0; }
+/* Calendar day details use the same tab behavior and food summary as the diary. */
+.day-sheet .sheet-head { align-items:center; padding-bottom:8px; }
+.day-sheet .sheet-head h2 { font-size:clamp(20px,5.6vw,23px); letter-spacing:-.02em; }
+.day-sheet .day-overview, .day-sheet .day-overview > span {
+  display:flex; align-items:center; gap:5px; font-size:13px;
+}
+.day-sheet .day-overview { flex-wrap:wrap; column-gap:14px; margin-top:4px; }
+.day-sheet .day-overview .icon { width:15px; height:15px; flex:none; }
+.day-sheet .sheet-body:has([data-seg="day"]), .day-sheet [data-seg="day"] {
+  display:flex; flex-direction:column; min-height:0;
+}
+.day-sheet [data-seg="day"] > .segmented { flex:none; margin:4px 0 10px; }
+html:root body .day-sheet [data-seg="day"] > .segmented > button[role=tab] {
+  flex-direction:row; min-height:44px; gap:7px; font-size:14px;
+}
+.day-sheet [data-seg="day"] > .seg-panel {
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  padding:2px 2px 4px; margin-inline:-2px;
+}
+.day-sheet .log-head { align-items:center; gap:8px; margin-bottom:6px; }
+.day-sheet .log-head > div { min-width:0; }
+.day-sheet .log-head h3 { margin:0; font-size:18px; letter-spacing:-.015em; overflow-wrap:anywhere; }
+.day-sheet .log-head small { flex-wrap:wrap; gap:3px 8px; font-size:13px; }
+.day-sheet .day-duration { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; }
 .day-sheet .log-head [data-recap] { min-height:44px; flex:none; }
+.day-sheet .log-ex { padding:7px 0; gap:11px; }
+.day-sheet .log-ex b { font-size:15px; }
+.day-sheet .log-sets { line-height:1.42; }
+.day-sheet .log-target { font-size:13px; color:var(--text); font-variant-numeric:tabular-nums; }
+.day-sheet .day-rank { margin:10px 0 0; font-size:13px; }
+.day-sheet .day-empty {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:24px 0; color:var(--muted); font-size:14px;
+}
+.day-sheet .day-meals { container-type:inline-size; }
+.day-sheet .meals-summary { margin:0 0 8px; padding:12px; }
+.day-sheet .diary-balance h2 { margin:0; font-size:15px; }
+.day-sheet .diary-nutrients { gap:8px; }
+.day-sheet .diary-nutrients progress {
+  display:block; width:100%; height:6px; border:0; border-radius:99px; appearance:none;
+  overflow:hidden; background:color-mix(in srgb,var(--accent) 18%,transparent); accent-color:var(--accent);
+}
+.day-sheet .diary-nutrients progress::-webkit-progress-bar { background:transparent; }
+.day-sheet .diary-nutrients progress::-webkit-progress-value { background:var(--accent); border-radius:inherit; }
+.day-sheet .diary-nutrients progress::-moz-progress-bar { background:var(--accent); border-radius:inherit; }
+.day-sheet .day-meal-head { gap:6px; }
+.day-sheet .day-meal-head h3 {
+  display:flex; align-items:center; gap:8px; font-size:15px; margin:0; overflow-wrap:anywhere;
+}
+.day-sheet .day-meal .day-meal-head .icon { color:var(--accent-text); flex:none; }
+.day-sheet .day-meal-head small { font-size:13px; }
+.day-sheet .day-meal li { line-height:1.4; font-size:14px; }
+/* One optional edge per workout or meal, including days with a single entry. */
+:root[data-keep-outlines] .day-sheet :is(.log-plan,.log-session,.day-meal) {
+  outline:1px solid var(--keep-outline);
+  outline-offset:-1px;
+  border-radius:var(--r-lg);
+  padding:10px clamp(8px,3vw,12px) 6px;
+  margin-block:0 8px;
+}
+:root[data-keep-outlines] .day-sheet :is(.log-plan,.log-session,.day-meal):last-child { margin-bottom:0; }
+.day-sheet .sheet-actions { padding-top:10px; }
+.day-sheet .sheet-actions:has(.btn-primary + .btn-secondary) {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+}
+.day-sheet .sheet-actions .btn { padding-inline:6px; min-height:44px; gap:6px; font-size:14px; }
+.day-sheet .sheet-actions .icon { width:18px; height:18px; flex:none; }
+.day-sheet:has([data-seg-tab="1"][aria-selected="true"]) .sheet-actions { display:none; }
+@media (max-width:350px) {
+  .day-sheet .day-overview { column-gap:9px; }
+  .day-sheet .day-overview > span, .day-sheet .log-head small { font-size:12px; }
+  .day-sheet .sheet-actions .btn { font-size:13px; gap:4px; }
+  .day-sheet .log-head { gap:4px; }
+  .day-sheet .log-head h3 { font-size:16px; }
+  .day-sheet .log-head [data-recap] { padding-inline:6px; gap:4px; font-size:13px; }
+  .day-sheet .log-ex { gap:8px; }
+  .day-sheet .log-target { font-size:12px; max-width:36%; }
+  .day-sheet .log-ex b { font-size:14px; }
+  .day-sheet .diary-nutrients :is(small,span,b) { font-size:12px; }
+  .day-sheet .meals-summary { padding-inline:9px; }
+}
 
 /* Shared sheet chrome supplies the Glass layer, moving stars and close motion. */
 .sheet:is(.workout-recap,.recap-share) { max-width:470px; max-height:min(93dvh,100%); }

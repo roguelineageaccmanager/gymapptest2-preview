@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Plan, Training and Calendar · Preview branch build 034356ec8a037f23
+
+- Continued `codex/plan-calendar-polish` from `37a64f9a` on Preview base `f15adc2d`. Quick setup shows workout artwork, weekday choices and weekly or one-off dates. Both schedule dialogs now open the same New workout prompt as My workouts even when that pane is unmounted. Saving Quick setup moves focus to the scheduled day.
+- Training searches open the corresponding controls. Sound previews leave the selected sound alone and clear stale errors after a successful retry. Sound and vibration choices save immediately. Active workout controls and `session.js` are unchanged.
+- Calendar keeps logging, Bypass and Undo on the Workout tab and shows a read-only diary on Meals. Keep outlines now frames workout choices, the Training tabs, equipment controls, vibration and each workout or meal in day details. Clear fills, keyboard focus, selected states and backgroundless overflow buttons remain independent.
+- The starter workout regression now enters the first 40 kg leg press load before checking for the automatic 30 kg warm-up. It verifies the reps lock and unlock after skipping, plus grip cancellation and saved history.
+- Verified with lint, worker generation and verification, all 358 unit tests, 30 Chrome UI cases and an installed offline Calendar recap and PNG export test. Reviewed 320, 390 and 430 px in Graphite, White and Purple with Glass and Clear, with and without outlines. Headless Chrome verified Web Audio events and saved vibration settings. Physical speakers and vibration were not tested. Branch only. Regenerate worker metadata when integrating other runtime changes.
+
 ## Pick weight · Preview 5.5.2 build e69c698f1a20fef7
 
 - Merged `ac50bc3a` into Preview main `21189ce6`. Regenerated the service worker and confirmed that the release files match the tested branch.

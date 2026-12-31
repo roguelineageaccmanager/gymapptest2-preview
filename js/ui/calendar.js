@@ -1,6 +1,5 @@
 import { bodyLoadMode, effectiveLoadKg, loggingWeightLabel } from '../domain/exercise-logging.js';
 import { rankModel } from '../domain/rank-models.js';
-import { macroLine } from './friend-meals.js';
 import { segTabs, resetSegTabs } from './seg-tabs.js';
 import {setupText} from '../domain/set-setup.js';
 import { supabase } from '../cloud/client.js';
@@ -28,7 +27,7 @@ import { tr } from './preferences.js';
 import { icons, navIcons } from './icons.js';
 import { chooseOption } from './choice.js';
 import { rankBadge } from './strength.js';
-import { foodOn, foodDays, foodKcalText, rowKcal, mealIcons, mealName } from './diet.js';
+import { dayGoals, diarySummary, foodOn, foodDays, foodKcalText, foodPortion, rowKcal, mealIcons, mealName } from './diet.js';
 import { rankFromScore } from '../domain/ranks.js';
 import { sharedRankDays } from '../domain/shared-ranks.js';
 
@@ -218,21 +217,34 @@ function dayExercise(e, logged) {
 }
 
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
-const portionText = row => row.gramsPerServing ? Math.round(row.portions * row.gramsPerServing) + ' g' : row.mlPerServing ? Math.round(row.portions * row.mlPerServing) + ' ml' : row.portions + (row.portions === 1 ? ' serving' : ' servings');
 
-/** "Meals eaten" for a day: each meal with its foods and calories. */
-// A day with food shows two buttons: the workout (done or planned) and the meals.
-function dayTabs(food, workout) {
-  if (!food.length) return workout;
-  resetSegTabs('day');
-  return segTabs('day', [{ label: 'Workout', body: workout }, { label: 'Meals', body: mealsEaten(food) }]);
+function daySubtitle(icon, status, food) {
+  return html`<span class="day-overview">
+    <span>${icon}${status}</span>
+    ${food.length ? html`<span>${icons.flame}${foodKcalText(food)} kcal</span>` : ''}
+  </span>`;
 }
 
-function mealsEaten(food) {
-  if (!food.length) return '';
-  return html`<section class="day-section day-meals"><header class="day-section-head"><h3>Meals eaten</h3><small>${foodKcalText(food)} kcal</small></header>${macroLine(food)}
-    ${MEALS.filter(meal => food.some(row => row.meal === meal)).map(meal => { const rows = food.filter(row => row.meal === meal); return html`<div class="day-meal"><div class="day-meal-head"><b>${mealIcons[meal]}${mealName(meal)}</b><small>${foodKcalText(rows)} kcal</small></div>
-      <ul>${rows.map(row => html`<li><span>${row.name}<small>${portionText(row)}</small></span>${rows.length > 1 ? html`<small>${rowKcal(row)} kcal</small>` : ''}</li>`)}</ul></div>`; })}</section>`;
+function dayTabs(date, food, workout) {
+  if (!food.length) return workout;
+  resetSegTabs('day');
+  return segTabs('day', [{ label: 'Workout', body: workout }, { label: 'Meals', body: mealsEaten(date,food) }]);
+}
+
+function mealsEaten(date,food) {
+  const {goals,dayTarget} = dayGoals(date);
+  return html`<section class="day-meals">
+    ${diarySummary(food,goals,true,date,dayTarget)}
+    ${MEALS.map(meal=>{
+      const rows = food.filter(row=>row.meal===meal);
+      if (!rows.length) return '';
+      return html`<section class="day-meal">
+        <header class="day-meal-head"><h3>${mealIcons[meal]}${mealName(meal)}</h3><small>${foodKcalText(rows)} kcal</small></header>
+        <ul>${rows.map(row=>html`<li><span>${row.name}<small>${foodPortion(row)}</small></span>
+          ${rows.length > 1 ? html`<small>${rowKcal(row)} kcal</small>` : ''}</li>`)}</ul>
+      </section>`;
+    })}
+  </section>`;
 }
 
 /** Overall rank after a trained day, or null. */
@@ -252,17 +264,18 @@ export async function openDay(ds) {
   if (logs.length) {
     const action = await openSheet({
       title: dayLabel(ds),
-      subtitle: (logs.length === 1 ? '1 workout logged' : logs.length + ' workouts logged') + (food.length ? ' · ' + foodKcalText(food) + ' kcal eaten' : ''),
+      subtitle: daySubtitle(icons.check,logs.length === 1 ? '1 workout logged' : logs.length + ' workouts logged',food),
       className: 'day-sheet',
-      body: dayTabs(food, html`${rankLine(ds)}${logs.map(s => html`
+      body: dayTabs(ds,food, html`${logs.map(s => html`
         <section class="log-session">
           <header class="log-head"><div><h3>${s.day}</h3>
-            ${s.duration ? html`<small>${icons.clock}${fmtClock(s.duration)}</small>` : ''}</div>
+            <small>${s.duration ? html`<span class="day-duration">${icons.clock}${fmtClock(s.duration)}</span>` : ''}
+              <span>${s.exercises.length} ${s.exercises.length===1?'exercise':'exercises'}</span></small></div>
             <button type="button" class="btn btn-soft btn-sm" data-recap="${sessionKey(ds,s)}" aria-label="Recap for ${s.day}">${icons.sparkle} Recap</button>
             <button type="button" class="more-trigger" data-log-options="${sessionKey(ds,s)}" aria-haspopup="dialog" aria-label="${tr('More options for','Mehr Optionen für')} ${s.day}">${icons.more}</button>
           </header>
           ${s.exercises.map(e => dayExercise(e,true))}
-        </section>`)}`),
+        </section>`)}${rankLine(ds)}`),
       actions: ds <= today ? [{ label: html`${icons.plus} Log another workout`, tone: 'secondary', value: { add: true } }] : [],
       onMount: (sheet, close) => {
         paintDayRank(sheet);
@@ -295,8 +308,8 @@ export async function openDay(ds) {
     const label = freestyleOn(state.settings.weekPlan) && ds >= today ? 'No workout scheduled' : 'Rest day';
     if (ds > today) { toast(label); return; }
     if (food.length) {
-      const action = await openSheet({ title: dayLabel(ds), subtitle: label + ' · ' + foodKcalText(food) + ' kcal eaten', className: 'day-sheet',
-        body: dayTabs(food, html`<p class="muted small">No exercises done.</p>`),
+      const action = await openSheet({ title: dayLabel(ds), subtitle: daySubtitle(icons.moon,label,food), className: 'day-sheet',
+        body: dayTabs(ds,food, html`<p class="day-empty">${icons.dumbbell} No workout logged</p>`),
         actions: [{ label: html`${icons.plus} Log workout`, tone: 'secondary', value: 'log' }] });
       if (action !== 'log') return;
     }
@@ -308,12 +321,16 @@ export async function openDay(ds) {
   const isBypass = !!state.bypass[ds];
   const action = await openSheet({
     title: dayLabel(ds),
-    subtitle: planned + (isBypass ? ' · bypass day' : '') + (food.length ? ' · ' + foodKcalText(food) + ' kcal eaten' : ''),
+    subtitle: daySubtitle(isBypass ? icons.shield : navIcons.calendar,isBypass ? 'Bypass day' : 'Planned workout',food),
     className: 'day-sheet',
-    body: dayTabs(food, html`<div class="log-plan">${list.map(e => dayExercise(e,false))}</div>`),
+    body: dayTabs(ds,food, html`<section class="log-plan">
+      <header class="log-head"><div><h3>${planned}</h3>
+        <small>${list.length ? workoutSummary(list) : 'No exercises planned'}</small></div></header>
+      ${list.map(e=>dayExercise(e,false))}
+    </section>`),
     actions: [
-      ...(ds <= today ? [{ label: html`${icons.plus} Log ${list.length ? planned : 'workout'}`, tone: 'primary', value: 'start' }] : []),
-      { label: isBypass ? 'Remove bypass' : 'Mark as bypass day', tone: 'ghost', value: 'bypass' },
+      ...(ds <= today ? [{ label: html`${icons.plus} Log workout`, tone: 'primary', value: 'start' }] : []),
+      { label: isBypass ? html`${icons.undo} Undo bypass` : html`${icons.shield} Bypass day`, tone: 'secondary', value: 'bypass' },
     ],
   });
   if (action === 'start') {
