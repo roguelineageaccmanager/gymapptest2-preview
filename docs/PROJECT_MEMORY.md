@@ -1,5 +1,17 @@
 # Gym app project memory
 
+## Backup & Recovery Center · Preview 5.5.2 build bb17b61c3d49443f
+
+- Includes the workout backup review from `19cbc6b4` and the app’s existing SVGs for restore, paste, preview, timestamp, continue and the four change groups. All text labels remain, with the version compact enough for 320 px.
+- Confirmed lint, worker verification, 342 unit tests, 20 Chrome checks and six installed checks for backup, workout continuity and updates. Inspected 320, 390 and 430 px layouts with synthetic demo data. The release includes the Training insights work from `1e1f95cd`.
+
+## Backup & Recovery Center · branch build e71dcb1b26f79a2c
+
+- The branch `codex/preview-backup-recovery` starts at `1e1f95cd` with Training insights already included. Settings → Sync & backups → Restore previews a file or pasted text locally. Expand the five groups to compare the device with the backup. The optional safety download uses the same workout JSON as Save file and Copy. Food still uses the existing diary controls.
+- `readWorkoutBackup` validates the incoming document before tolerant startup readers can discard damaged entries. Review and Cancel perform no storage or network writes. Restore checks the account, storage snapshot and workout state again after confirmation. It preserves saved drafts, ignores deletion records and retains the existing plan safety, untrusted import and next-sync rules. A failed write attempts to put back the original values, shrinking expanded records first.
+- Integration handoff for Stats and workout/Meals maintainers. Retain the `js/domain/backup-inspection.js` entry in the offline shell and the scoped backup rules in `css/app.css`. Keep the existing Food backup hooks. Regenerate `Version` and `sw.js` from the final combined tree. This handoff preceded the Preview release.
+- Verified lint, worker metadata, 342 unit tests, 20 Chrome UI checks and 14 installed offline and update checks. Used synthetic demo data and simulated account changes only. Checked keyboard focus, a low-storage rollback and 320, 390 and 430 px layouts in light Glass with outlines, Graphite and Volt with Clear. Real account sync and physical devices were not tested.
+
 ## Historical Training insights · Preview 5.5.2 build 15dcf7fa9859f8ae
 
 - `codex/training-insights` starts at Preview `bfcfc398`. Stats → Analytics adds an independent 4, 8 or 12-week panel after Body weight. Weeks start on Monday. The comparison shifts both endpoints by the selected number of weeks, matching the current partial week through the same local weekday. A dash means no working sets were logged in the comparison window.

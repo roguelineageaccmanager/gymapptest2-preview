@@ -6,7 +6,7 @@ import { applyLanguage, editPreferences, preferenceCard, tr } from './preference
 import { dateAlertsOn, setDateAlerts, requestAlertsOn, setRequestAlerts, updateAlertsOn, setUpdateAlerts, updateAlertsSupport, syncPushQuietHours, previewWeb } from '../update-push.js';
 import { foodBackupControls, bindFoodBackup, setMealReminders, sharesFood, setFoodSharing } from './diet.js';
 // Settings: account, privacy, training options, rest-day image, backup, about.
-import { $, html, raw, render, replaceContent, on, toast, toastLater, busyAttr } from '../core/dom.js';
+import { $, html, raw, render, replaceContent, appendContent, on, toast, toastLater, busyAttr } from '../core/dom.js';
 import { loadProfilePictures } from '../cloud/profile-pictures.js';
 import { loadProfileBanners } from '../cloud/profile-banners.js';
 import { editProfileAppearance } from './profile-editors.js';
@@ -16,7 +16,8 @@ import { demoViewer } from '../cloud/demo-social.js';
 import { emit, listen, readText, write, KEYS, previewStorage, previewDemosEnabled, previewDemoProfile } from '../core/store.js';
 import { animateViewArrival, pushLayer, go, currentPage, switchSectionTab } from '../core/router.js';
 import { state, saveSettings, loadState, planTombstones, setPlanTombstones, localPlan, approvePlanLoss, preservePlanCopy } from '../state.js';
-import { makeBackup, parseBackup, BACKUP_KEYS } from '../domain/backup.js';
+import { makeBackup, BACKUP_KEYS } from '../domain/backup.js';
+import { inspectWorkoutBackup } from '../domain/backup-inspection.js';
 import { sessionKey, exerciseNames } from '../domain/logs.js';
 import { cloudConfigured } from '../cloud/client.js';
 import {
@@ -52,7 +53,7 @@ const SETTINGS_SECTIONS = [
   ['language', 'Language', 'English', icons.globe],
   ['training', 'Training & rankings', 'Timers, weigh-ins and equipment', icons.dumbbell],
   ['privacy', 'Privacy & notifications', 'Sharing, reminders and alerts', icons.shield],
-  ['backup', 'Sync & backups', 'Workouts and food diary', icons.cloud],
+  ['backup', 'Sync & backups', 'Backup & Recovery Center', icons.cloud],
   ['app', 'App & updates', 'Version, patch notes and tours', icons.update],
 ];
 
@@ -65,7 +66,7 @@ const settingsLinks = [
   ['Rest alert sound','#plan-pane-training [data-edit-rest-sound]',icons.volume,'Pausenton'],
   ['Weight and rep picker','#plan-pane-training [data-plan-weight-picker]',icons.sliders,'Gewicht und Wiederholungen'],
   ['Suggest the same weight','#plan-pane-training [data-suggest-next-weight]',icons.copy,'Gleiches Gewicht vorschlagen','copy side next set arm'],
-  ['Backup files','[data-backup-file]',icons.download,'Sicherungen','sync restore export wiederherstellen'],
+  ['Backup files','[data-backup-file]',icons.download,'Sicherungen','sync restore recovery center export wiederherstellen'],
   ['Themes and colors','[data-settings-section="appearance"]',icons.palette,'Designs und Farben','customize appearance wallpaper background glass themes hintergrund glas clear stars sterne'],
   ['Calendar','[data-settings-section="calendar"]',navIcons.calendar,'Kalender'],
   ['Weights','#plan-pane-training .gym-weights [data-workout-unit][aria-pressed=true]',icons.plate,'Gewichte','gym weight plates gewichte platten'],
@@ -511,19 +512,32 @@ function trainingCard() {
   </section>`;
 }
 
+function backupRange(range) {
+  const format = new Intl.DateTimeFormat(tr('en-GB','de-AT'), {dateStyle:'medium'});
+  return [...new Set(range)].map(day => format.format(new Date(day+'T12:00:00'))).join(' – ');
+}
+
 function backupCard() {
   const switched = !!readText(KEYS.switchBackup);
-  return html`<section class="card" data-key="backup">
+  const dates = Object.keys(state.logs).sort();
+  const metrics = [
+    [icons.list, tr('Routines','Pläne'), Object.keys(state.workouts).length],
+    [icons.dumbbell, tr('Workouts','Trainings'), dates.reduce((sum,d) => sum + state.logs[d].length, 0)],
+    [icons.scale, tr('Weigh-ins','Wiegedaten'), state.weights.length],
+  ];
+  return html`<section class="card workout-backup" data-key="backup">
     <h2>${icons.dumbbell}${tr('Workout backup','Trainingssicherung')}</h2>
-    <p class="muted small">${tr('Keep a copy of your plan and workout history.','Speichere eine Kopie deines Plans und deiner Trainingsverläufe.')}</p>
-    ${account.user && account.ready ? html`<button type="button" class="row row-btn" data-sync-schedule><span>${navIcons.calendar} Sync schedule &amp; calendar</span> ${icons.chevron}</button>` : ''}
+    <p class="muted small">${tr('On this device','Auf diesem Gerät')}${dates.length ? ' · '+backupRange([dates[0],dates.at(-1)]) : ''}</p>
+    <dl class="backup-metrics">${metrics.map(([icon,label,value]) => html`<div><dt>${icon}${label}</dt><dd>${value}</dd></div>`)}</dl>
     <div class="btn-row">
-      <button type="button" class="btn btn-soft" data-backup-file>${icons.download} Save file</button>
-      <button type="button" class="btn btn-soft" data-backup-copy>${icons.copy} Copy</button>
-      <button type="button" class="btn btn-soft" data-restore>${icons.upload} Restore</button>
+      <button type="button" class="btn btn-primary" data-backup-file>${icons.download}${tr('Save file','Speichern')}</button>
+      <button type="button" class="btn btn-soft" data-backup-copy>${icons.copy}${tr('Copy','Kopieren')}</button>
     </div>
-    ${switched ? html`<p class="hint">This phone kept a copy of the data from before another account signed in. <button type="button" class="link-btn inline" data-switch-backup>Save it as a file</button></p>` : ''}
-    <input type="file" id="restoreFile" accept="application/json,.json,.txt" hidden>
+    <button type="button" class="row row-btn" data-restore aria-label="${tr('Restore','Wiederherstellen')}" aria-describedby="restore-note">
+      ${icons.rotate}<span class="row-main"><b>${tr('Restore','Wiederherstellen')}</b><small id="restore-note">${tr('Review a file or pasted backup first.','Datei oder eingefügten Text zuerst prüfen.')}</small></span>${icons.chevron}
+    </button>
+    ${account.user && account.ready ? html`<button type="button" class="row row-btn" data-sync-schedule><span>${navIcons.calendar} ${tr('Sync schedule & calendar','Plan und Kalender synchronisieren')}</span> ${icons.chevron}</button>` : ''}
+    ${switched ? html`<p class="hint">${tr('A copy from before the account switch is available.','Eine Kopie vor dem Kontowechsel ist verfügbar.')} <button type="button" class="link-btn inline" data-switch-backup>${tr('Save it as a file','Als Datei speichern')}</button></p>` : ''}
   </section>`;
 }
 
@@ -657,7 +671,7 @@ export function renderSettings() {
   // A background refresh can arrive between typing a query and tapping its result.
   const search = $('page-settings').querySelector('[data-search-settings]')?.value || '';
   render($('page-settings'), section ? html`
-    <header class="top editor-top" data-view="${settingsSection === 'appearance' ? 'customize' : settingsSection}"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${section[3]}<span>${tr(section[1],sectionDE[section[0]][0])}</span></h1></header>
+    <header class="top editor-top" data-view="${settingsSection === 'appearance' ? 'customize' : settingsSection}"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button><h1 class="h1-sm" tabindex="-1">${section[3]}<span>${section[0] === 'backup' ? tr('Backup & recovery','Sicherung & Wiederherstellung') : tr(section[1],sectionDE[section[0]][0])}</span></h1></header>
     ${settingsSectionBody(settingsSection)}
   ` : html`
     <header class="top editor-top" data-view="settings"><button type="button" class="icon-btn" data-settings-back aria-label="Back">${icons.back}</button>
@@ -704,32 +718,283 @@ function download(text, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-async function restoreFrom(text) {
-  if (!String(text || '').trim()) { toast('Paste the backup text first.', { tone: 'error' }); return; }
-  let data;
-  try { data = parseBackup(text); } catch (e) { toast(e.message, { tone: 'error' }); return; }
-  const ok = await confirmDialog(account.user
-    ? 'Everything on this phone is replaced by the backup. At the next sync, your routines and week return to how they are in the backup (also if they were changed or deleted since), and workouts already in your account are merged back in.'
-    : 'Everything on this phone is replaced by the backup.', { title: 'Restore this backup?', ok: 'Restore', danger: true });
-  if (!ok) return;
+function backupMetadata(file) {
+  const date = file.createdAt ? new Date(file.createdAt).toLocaleString(tr('en-GB','de-AT'), {dateStyle:'medium',timeStyle:'short'})
+    : tr('Date unknown','Datum unbekannt');
+  const version = file.version === 'switch' ? tr('Account switch','Kontowechsel') :
+    file.version ? 'v'+file.version.replace(/^v(?=\d)/i,'') : tr('Version unknown','Version unbekannt');
+  return [file.legacy && tr('Older format','Älteres Format'),date,version].filter(Boolean).join(' · ');
+}
+
+function backupItem(group, {key,before,after}) {
+  const value = after ?? before;
+  const pair = format => [before,after].filter(v => v !== undefined).map(format).filter((v,i,a) => !i || v !== a[i-1]).join(' → ');
+  if (group === 'workouts') return pair(row => row.date+' · '+row.session.day);
+  if (group === 'weights') return key+' · '+pair(kg => kg+' kg');
+  if (group === 'routines') return key+' · '+pair(list => list.length+' '+
+    (list.length === 1 ? tr('exercise','Übung') : tr('exercises','Übungen')));
+  if (group === 'schedule') {
+    const days = tr(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], ['Mo','Di','Mi','Do','Fr','Sa','So']);
+    if (days[key]) return days[key]+' · '+pair(name => name);
+    if (key === 'rotation') return 'Rotation · '+pair(row => row.cycle.map(name => name || tr('Rest','Pause')).join(' / '));
+    if (key === 'weekPlan') return tr('Dated weeks','Geplante Wochen');
+    if (key === 'history') return tr('Schedule history','Planverlauf');
+    return tr('Rest day image','Bild für Ruhetage');
+  }
+  // No raw object dumps, private values or unknown setting contents.
+  const label = key.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./, c => c.toUpperCase());
+  if (['language','weightUnit','restSound','weightStep','navOpacity'].includes(key) &&
+      [before,after].every(v => v === undefined || typeof v === 'string' || typeof v === 'number')) {
+    return label+' · '+pair(v => String(v));
+  }
+  if (typeof value === 'boolean' && [before,after].every(v => v === undefined || typeof v === 'boolean')) {
+    return label+' · '+pair(v => v ? tr('On','An') : tr('Off','Aus'));
+  }
+  return label;
+}
+
+const comparisonBatch = 20;
+function comparisonItems(key, rows, offset = 0) {
+  return html`${rows.slice(offset,offset+comparisonBatch).map(row => html`<li><bdi>${backupItem(key,row)}</bdi></li>`)}`;
+}
+
+function backupChanges(key, group, title, icon) {
+  const kinds = [
+    ['added',tr('New','Neu'),icons.plus],['missing',tr('Missing','Fehlend'),icons.minus],
+    ['changed',tr('Changed','Geändert'),icons.edit],['same',tr('Unchanged','Unverändert'),icons.check],
+  ];
+  const changed = kinds.slice(0,3).filter(([id]) => group[id].length);
+  const summary = changed.map(([id,label]) => group[id].length+' '+label.toLowerCase()).join(' · ');
+  const mode = {weekly:tr('Weekly','Wöchentlich'),rotation:'Rotation',weekPlan:tr('By week','Nach Woche'),freestyle:tr('Freestyle','Frei')};
+  const notes = [];
+  if (group.ranges) {
+    const [local, backup] = group.ranges.map(backupRange);
+    if (local && local !== backup) notes.push(tr('Device','Gerät')+' · '+local);
+    if (backup) notes.push(tr('Backup','Sicherung')+' · '+backup);
+  }
+  if (group.modes) notes.push([...new Set(group.modes.map(id => mode[id]))].join(' → ')+' · '+tr('Days per week','Tage pro Woche'));
+  return html`<details data-backup-group="${key}">
+    <summary>${icon}<span><b>${title}</b><small>${summary || tr('No changes','Keine Änderungen')}</small></span>
+      <strong>${group.local} → ${group.backup}</strong>${icons.down}</summary>
+    ${notes.map(note => html`<p>${note}</p>`)}
+    ${kinds.map(([id,label,mark]) => {
+      const rows = group[id];
+      if (!rows.length) return '';
+      return html`<div class="backup-changes"><b>${mark}${label} · ${rows.length}</b>
+        <ul>${comparisonItems(key,rows)}</ul>
+        ${rows.length > comparisonBatch ? html`<button type="button" class="link-btn" data-more-changes="${id}">${tr('Show more','Mehr anzeigen')}</button>` : ''}
+      </div>`;
+    })}
+    ${!changed.length && !group.same.length ? html`<p>${tr('Empty on both sides.','Auf beiden Seiten leer.')}</p>` : ''}
+  </details>`;
+}
+
+function restoreWarning(signedIn) {
+  return signedIn
+    ? tr('At the next sync, these routines and this schedule replace your synced plan, including newer edits. Workouts already in your account merge back in.',
+      'Bei der nächsten Synchronisierung ersetzen die Pläne und Termine auch neuere Änderungen im Konto. Gespeicherte Trainings aus dem Konto werden wieder zusammengeführt.')
+    : tr('Your food diary stays separate. Save a copy before replacing your workout data.',
+      'Das Ernährungstagebuch bleibt erhalten.');
+}
+
+function backupReview(file, signedIn) {
+  const {routines, workouts, weights, schedule, settings} = file.groups;
+  return html`<div data-backup-review>
+    <p class="sheet-text">${tr('Device → Backup','Gerät → Sicherung')}</p>
+    <p class="muted small">${tr('Missing items will be removed from this device.','Fehlende Einträge werden lokal entfernt.')}</p>
+    <div class="backup-diff">
+      ${backupChanges('routines', routines, tr('Routines','Pläne'), icons.list)}
+      ${backupChanges('workouts', workouts, tr('Workouts','Trainings'), icons.dumbbell)}
+      ${workouts.ranges[1].length ? html`<p class="backup-dates">${backupRange(workouts.ranges[1])}</p>` : ''}
+      ${backupChanges('weights', weights, tr('Body weight','Körpergewicht'), icons.scale)}
+      ${backupChanges('schedule', schedule, tr('Scheduled days','Trainingstage'), navIcons.calendar)}
+      ${backupChanges('settings', settings, tr('Settings','Einstellungen'), icons.sliders)}
+    </div>
+    <button type="button" class="btn btn-soft" data-safety-backup>${icons.download}${tr('Save safety copy','Sicherheitskopie speichern')}</button>
+    <p class="backup-warning">${signedIn ? icons.cloud : icons.shield}<span>${restoreWarning(signedIn)}</span></p>
+  </div>`;
+}
+
+// Never call the session readers here. They can migrate drafts or expire a
+// running timer. Only an explicit workout action may clear those records.
+const replacedKeys = [...BACKUP_KEYS, KEYS.sync, KEYS.accountSettings, KEYS.planBase,
+  KEYS.planIntents, KEYS.planSafety, KEYS.trustedSnapshot];
+const recoveryKeys = [...replacedKeys, KEYS.drafts, KEYS.draft, KEYS.active, KEYS.signingOut];
+const recoveryOwner = () => JSON.stringify([previewDemoProfile?.id, account.user?.id, account.ready, state.sync.accountId]);
+const runningWorkout = () => document.body.classList.contains('session-open') || !!previewStorage.getItem(KEYS.active);
+const finishWorkoutFirst = () => tr('Finish or safely exit the active workout before restoring. Your draft is unchanged.',
+  'Beende zuerst das laufende Training. Dein Entwurf bleibt erhalten.');
+const staleBackup = () => tr('Your account or local data changed. Open Restore again to review the latest copy.',
+  'Konto oder lokale Daten wurden geändert. Öffne die Wiederherstellung erneut.');
+function assertCurrentBackup({owner, local}) {
+  const id = account.user?.id;
+  const owners = [state.sync.accountId, JSON.parse(local[KEYS.sync])?.accountId, JSON.parse(local[KEYS.accountSettings])?.owner];
+  if (owner !== recoveryOwner() || signOutFinishing() || (id && (!account.ready || owners.some(value => value && value !== id))) ||
+      recoveryKeys.some(key => previewStorage.getItem(key) !== local[key])) throw new Error(staleBackup());
+}
+
+function recoveryError(sheet, message) {
+  const status = sheet.querySelector('.form-status');
+  status.textContent = message;
+  status.tabIndex = -1;
+  status.focus();
+}
+
+async function chooseWorkoutBackup(snapshot) {
+  return openSheet({
+    title:tr('Restore workouts','Training wiederherstellen'), className:'backup-source', navigation:'close',
+    body:html`<button type="button" class="btn btn-soft" data-choose-backup>${icons.upload}${tr('Choose file','Datei auswählen')}</button>
+      <input type="file" id="restoreFile" accept="application/json,.json,.txt" hidden>
+      <label class="field"><span>${icons.copy}${tr('Or paste backup text','Oder Sicherungstext einfügen')}</span>
+        <textarea class="input" name="paste" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="{&quot;app&quot;:&quot;tracker&quot;…"></textarea>
+      </label>
+      <button type="button" class="link-btn" data-open-food-backup>${navIcons.diet}${tr('Go to Food backup','Zur Ernährungssicherung')}</button>`,
+    actions:[{label:html`${icons.reveal}${tr('Preview','Vorschau')}`,tone:'primary'}],
+    onMount(sheet,finish) {
+      const field = sheet.querySelector('textarea');
+      const picker = sheet.querySelector('#restoreFile');
+      const preview = sheet.querySelector('[data-sheet-action]');
+      preview.dataset.previewBackup = '';
+      const closed = () => !sheet.isConnected || !!sheet.closest('[inert]');
+      const inspect = text => {
+        if (closed()) return;
+        try {
+          assertCurrentBackup(snapshot);
+          if (!text.trim()) throw new Error(tr('Choose a file or paste a backup first.','Wähle eine Datei oder füge eine Sicherung ein.'));
+          finish(inspectWorkoutBackup(text,snapshot.local));
+        } catch (error) {
+          recoveryError(sheet,tr(error.message,'Diese Sicherung kann nicht gelesen werden. Prüfe die Datei und öffne die Wiederherstellung erneut.'));
+        }
+      };
+      preview.onclick = () => inspect(field.value);
+      sheet.querySelector('[data-open-food-backup]').onclick = () => finish('food');
+      sheet.querySelector('[data-choose-backup]').onclick = () => picker.click();
+      picker.onchange = async () => {
+        const file = picker.files[0];
+        if (!file) return;
+        picker.value = '';
+        // Leave Cancel available during a read. Never reopen a discarded sheet.
+        preview.disabled = field.disabled = sheet.querySelector('[data-choose-backup]').disabled = true;
+        try { inspect(await file.text()); }
+        catch { if (!closed()) recoveryError(sheet,tr('Could not read the file.','Datei konnte nicht gelesen werden.')); }
+        finally { preview.disabled = field.disabled = sheet.querySelector('[data-choose-backup]').disabled = false; }
+      };
+    },
+  });
+}
+
+async function reviewWorkoutBackup(snapshot, file) {
+  const signedIn = !!account.user;
+  return openSheet({
+    title:tr('Review backup','Sicherung prüfen'), subtitle:html`${icons.clock}<span>${backupMetadata(file)}</span>`,
+    fullScreen:true, navigation:'close', className:'backup-review',
+    body:backupReview(file,signedIn),
+    actions:[{label:html`${tr('Continue','Weiter')}${icons.proceed}`,tone:'primary',async onClick(finish,sheet,button) {
+      try {
+        if (runningWorkout()) throw new Error(finishWorkoutFirst());
+        assertCurrentBackup(snapshot);
+        const ok = await confirmDialog(tr('Replace this device’s workouts, plan, weigh-ins and settings?','Trainings, Plan, Wiegedaten und Einstellungen dieses Geräts ersetzen?')+
+          (signedIn ? ' '+restoreWarning(true) : ' '+tr('Missing items will be removed.','Fehlende Einträge werden entfernt.')),
+          {title:tr('Restore this backup?','Sicherung wiederherstellen?'), ok:html`${icons.rotate}${tr('Restore','Ersetzen')}`, cancel:tr('Cancel','Abbrechen'), danger:true});
+        if (ok && sheet.isConnected && !sheet.closest('[inert]')) finish(true);
+      } catch (error) { button.disabled = true; recoveryError(sheet,error.message); }
+    }}],
+    onMount(sheet) {
+      const close = sheet.querySelector('[data-sheet-close]');
+      close.dataset.backupCancel = '';
+      close.setAttribute('aria-label',tr('Cancel','Abbrechen'));
+      on(sheet,'click','[data-more-changes]',(_,button) => {
+        const key = button.closest('[data-backup-group]').dataset.backupGroup;
+        const rows = file.groups[key][button.dataset.moreChanges];
+        const list = button.previousElementSibling, offset = list.childElementCount;
+        appendContent(list,comparisonItems(key,rows,offset));
+        if (list.childElementCount === rows.length) button.remove();
+        const first = list.children[offset];
+        first.tabIndex = -1;
+        first.focus();
+      });
+      const next = sheet.querySelector('[data-sheet-action]');
+      next.dataset.backupContinue = '';
+      if (runningWorkout()) {
+        next.disabled = true;
+        sheet.querySelector('.backup-warning span').textContent = finishWorkoutFirst();
+      }
+      sheet.querySelector('[data-safety-backup]').onclick = () => {
+        try {
+          assertCurrentBackup(snapshot);
+          download(makeBackup(k => snapshot.local[k], APP_VERSION),'tracker-before-restore-'+new Date().toISOString().slice(0,10)+'.json');
+        } catch (error) { recoveryError(sheet,error.message); }
+      };
+    },
+  });
+}
+
+let restoring = false;
+async function restoreWorkoutBackup() {
+  if (restoring) return;
+  restoring = true;
+  try {
+    const snapshot = {owner:recoveryOwner(), local:Object.fromEntries(recoveryKeys.map(k => [k,previewStorage.getItem(k)]))};
+    const file = await chooseWorkoutBackup(snapshot);
+    if (!file) return;
+    if (file === 'food') {
+      const food = $('page-settings').querySelector('[data-key="food-backup"]');
+      if (food) { food.open = true; food.querySelector('summary').focus(); }
+      return;
+    }
+    assertCurrentBackup(snapshot);
+    if (!await reviewWorkoutBackup(snapshot,file)) return;
+    // The final confirmation is asynchronous. No await or writes between
+    // these checks and applying the exact payload the user reviewed.
+    if (runningWorkout()) throw new Error(finishWorkoutFirst());
+    assertCurrentBackup(snapshot);
+    applyWorkoutBackup(file.data, snapshot.local);
+  } catch (error) { toast(error.message, {tone:'error'}); }
+  finally { restoring = false; }
+}
+
+function applyWorkoutBackup(data, original) {
+  // stopSyncs and every mutating helper stay behind the last confirmation.
+  // Some existing writers signal quota failures via an event instead of throwing.
+  let failed = false;
+  const off = listen('gym:storage-error', () => { failed = true; });
+  try {
+    replaceWorkoutData(data);
+    if (failed) throw new Error('Storage error');
+    saveSettings(); // Restored preferences are new edits for the current account.
+    if (failed) throw new Error('Storage error');
+  } catch {
+    // Restore only the affected keys if the device runs out of space mid-write.
+    const changed = replacedKeys.filter(k => original[k] !== previewStorage.getItem(k));
+    // Free space before putting back large original records. Never touch drafts.
+    const delta = k => (original[k]?.length || 0) - (previewStorage.getItem(k)?.length || 0);
+    for (const k of changed.sort((a,b) => delta(a)-delta(b))) {
+      if (original[k] == null) previewStorage.removeItem(k);
+      else previewStorage.setItem(k,original[k]);
+    }
+    loadState();
+    throw new Error(tr('Could not restore. Check available storage.','Wiederherstellung fehlgeschlagen. Prüfe den freien Speicherplatz.'));
+  } finally { off(); }
+  toast(tr('Backup restored.','Sicherung wiederhergestellt.'));
+  setTimeout(() => location.reload(), 600);
+}
+
+function replaceWorkoutData(data) {
   // A sync on its way would mark the restored data as checked when it lands.
   stopSyncs();
   const previousPlan = structuredClone(localPlan());
   preservePlanCopy(previousPlan, 'Before backup restore');
   previewStorage.removeItem(KEYS.planIntents);
-  // Replace everything: keys the backup does not have are removed, not kept.
-  BACKUP_KEYS.forEach((k) => { if (!(k in data)) previewStorage.removeItem(k); });
-  Object.entries(data).forEach(([k, v]) => previewStorage.setItem(k, v));
-  // This phone's copy changed wholesale: forget what it last saw in the cloud.
-  // Deletion records are not taken from a backup file (anyone could have
-  // written it, and the account keeps its own).
-  [KEYS.planBase, KEYS.drafts, KEYS.draft, KEYS.active, KEYS.deletedSessions, KEYS.deletedDates].forEach((k) => previewStorage.removeItem(k));
+  // Do not install deletion records even transiently. Drafts are outside the backup.
+  const excluded = [KEYS.deletedWorkouts, KEYS.deletedSessions, KEYS.deletedDates];
+  for (const k of BACKUP_KEYS) if (!Object.hasOwn(data,k) || excluded.includes(k)) previewStorage.removeItem(k);
+  for (const [k,v] of Object.entries(data)) if (!excluded.includes(k)) previewStorage.setItem(k,v);
+  previewStorage.removeItem(KEYS.planBase);
   state.sync.syncedWeightDates = [];
   state.sync.pendingWeightDeletes = {};
   previewStorage.setItem(KEYS.sync, JSON.stringify(state.sync));
   loadState();
   approvePlanLoss(previousPlan, localPlan());
-  saveSettings(); // Restored preferences are new edits for the current account.
   // What the backup holds comes back, also if it was deleted in the account since.
   state.sync.restoredSessions = Object.entries(state.logs).flatMap(([d, list]) => list.map((x) => sessionKey(d, x)));
   state.sync.dirtyWeightDates = state.weights.map((x) => x.date);
@@ -745,8 +1010,6 @@ async function restoreFrom(text) {
   // Deletion records are not taken from a backup file either (the account keeps its own).
   const { restored } = planTombstones();
   setPlanTombstones([], [...new Set([...restored, ...names])]);
-  toast('Backup restored.');
-  setTimeout(() => location.reload(), 600);
 }
 
 async function requestConfirmation() {
@@ -1287,20 +1550,7 @@ export function initSettings() {
   on(page, 'click', '[data-backup-copy]', async () => {
     try { await navigator.clipboard.writeText(backupText()); toast('Backup copied. Paste it somewhere safe.'); } catch { toast('Copying is blocked here. Use “Save file” instead.', { tone: 'error' }); }
   });
-  on(page, 'click', '[data-restore]', async () => {
-    const choice = await openSheet({
-      title: 'Restore a backup',
-      body: html`<label class="field"><span>Paste backup text</span><textarea class="input" name="paste" rows="4" placeholder="{&quot;app&quot;:&quot;tracker&quot;…"></textarea></label>`,
-      actions: [{ label: 'Restore pasted text', tone: 'primary', onClick: (finish, sheet) => finish({ text: sheet.querySelector('textarea[name=paste]').value }) }, { label: 'Choose file', value: 'file', tone: 'ghost' }],
-    });
-    if (choice === 'file') $('restoreFile').click();
-    else if (choice && 'text' in choice) restoreFrom(choice.text);
-  });
-  on(page, 'change', '#restoreFile', async (e, input) => {
-    const file = input.files && input.files[0];
-    if (file) restoreFrom(await file.text());
-    input.value = '';
-  });
+  on(page, 'click', '[data-restore]', restoreWorkoutBackup);
   on(document, 'click', '[data-delete-account]', async () => {
     const result = await openSheet({
       title: 'Delete your account?',
