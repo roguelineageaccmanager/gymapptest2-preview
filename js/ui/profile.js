@@ -107,7 +107,7 @@ export async function openDemoProfile(userId, removeFriend) {
   const member = demoCrew().leaderboard.find(item => item.user_id === userId);
   const data = member && demoProfileData(member);
   if (!data) { toast('This profile is no longer available.'); return; }
-  const { row, split, readMonth, readMeals } = data;
+  const { row, split, readMonth, readMeals, mealGoals } = data;
   const own = userId === viewer;
   const ranks = sharedRankStats(row.rank_details);
   const isCurrent = () => viewer === demoViewer();
@@ -125,7 +125,7 @@ export async function openDemoProfile(userId, removeFriend) {
       if (removeFriend) friendOptions(sheet,viewer,()=>close('remove'));
       stop = listen('gym:account', () => { if (!isCurrent()) close(); });
       calendar.connect(body.querySelector('[data-profile-calendar]'));
-      connectFriendMeals(body, readMeals || (() => []));
+      connectFriendMeals(body, readMeals || (() => []), mealGoals);
       connectSplit(body, () => split, viewer, !own, sheet);
       connectProfileRanks(body, viewer, () => ranks);
       paintProfileBanners(body);

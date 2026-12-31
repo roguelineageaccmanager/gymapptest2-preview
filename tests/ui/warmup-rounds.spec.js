@@ -167,6 +167,7 @@ test('changing a routine count after a workout-only attachment change keeps chec
   await rows.first().locator('.d').check();
   await page.locator('#session [data-session-setup]').click();
   const sheet = page.locator('.setup-sheet');
+  await sheet.getByRole('checkbox',{name:'Save as routine default'}).uncheck();
   await sheet.locator('[name=attachment][value=vbar]').check();
   await sheet.getByRole('button',{name:'Apply',exact:true}).click();
   const edit = count => page.evaluate(async count=>{
@@ -198,6 +199,47 @@ test('changing a routine count after a workout-only attachment change keeps chec
   await expect(rows.last().locator('.d')).not.toBeChecked();
 });
 
+test('assisted pull-up setup preserves the saved ID and grip but only offers version changes',async ({page})=>{
+  await page.setViewportSize({width:320,height:568});
+  const name='Assisted Pull-Ups';
+  await start(page,{name,grip:'overhand',warmupSets:0},[],mixed,{autoWarmup:false});
+  const open=async () => {
+    await page.locator('#session [data-exercise-options]').click();
+    await page.getByRole('button',{name:'Change setup',exact:true}).click();
+  };
+  const sheet=page.locator('.setup-sheet');
+  const routine=sheet.getByRole('checkbox',{name:'Save as routine default'});
+  const apply=sheet.getByRole('button',{name:'Apply',exact:true});
+  const plan=()=>page.evaluate(async ()=>(await import('/js/state.js')).state.workouts.Push[0]);
+  await open();
+  await expect(routine).toBeChecked();
+  await expect(routine).toBeInViewport({ratio:1});
+  await expect(sheet.locator('.setup-grip,[name=grip]')).toHaveCount(0);
+  await expect(sheet).not.toContainText('Overhand');
+  await expect(apply).toBeEnabled();
+  const versions=sheet.locator('summary').filter({hasText:'Change version'});
+  await expect(versions).toContainText(name);
+  await expect(sheet.getByRole('button',{name:'Exercise guide for '+name})).toBeVisible();
+  await versions.click();
+  await expect(sheet.locator('[name=version][value^="Assisted Pull-Up"]')).toHaveCount(1);
+  await expect(sheet.locator('[name=version]:checked')).toHaveValue(name);
+  await expect(sheet.locator('[name=version][value="Band Assisted Pull-Up"]')).toBeVisible();
+  await versions.click();
+  await apply.click();
+  await expect(sheet).toHaveCount(0);
+  expect(await plan()).toMatchObject({name,grip:'overhand'});
+  await open();
+  await expect(routine).toBeChecked();
+  await routine.uncheck();
+  await versions.click();
+  await sheet.locator('[name=version][value="Weighted Pull-Up"]').check();
+  await expect(sheet.locator('[name=grip]')).toHaveCount(0);
+  await apply.click();
+  await expect(sheet).toHaveCount(0);
+  expect(await plan()).toMatchObject({name,grip:'overhand'});
+  await expect(page.locator('#session .ex-card')).toHaveAttribute('data-exercise-name','Weighted Pull-Up');
+});
+
 test('switching machines and saving the routine default never transfers a completed set to the new machine',async ({page})=>{
   const press={name:'Machine Shoulder Press',grip:'neutral',sets:2,warmupSets:0};
   await start(page,press,[],mixed,{autoWarmup:false,restTimers:false});
@@ -208,9 +250,10 @@ test('switching machines and saving the routine default never transfers a comple
   await original.locator('.work-sets .d').first().check();
   await original.locator('[data-session-setup]').click();
   const sheet=page.locator('.setup-sheet');
+  await sheet.locator('summary').filter({hasText:'Change version'}).click();
   await sheet.locator('[name=version][value="Plate-Loaded Shoulder Press"]').check();
   await sheet.locator('[name=grip][value=overhand]').check();
-  await sheet.locator('[name=routine]').check();
+  await expect(sheet.getByRole('checkbox',{name:'Save as routine default'})).toBeChecked();
   await sheet.getByRole('button',{name:'Apply',exact:true}).click();
   await expect(replacement).toHaveCount(1);
   await expect(replacement.locator('.work-sets .w').first()).toBeVisible();
@@ -235,6 +278,10 @@ test('two workout-only machine changes resume on the last choice without duplica
     await cards.locator('[data-exercise-options]').click();
     await page.getByRole('button',{name:'Change setup',exact:true}).click();
     const sheet=page.locator('.setup-sheet');
+    const routine=sheet.getByRole('checkbox',{name:'Save as routine default'});
+    if (name==='Plate-Loaded Shoulder Press') await routine.uncheck();
+    else await expect(routine).toHaveCount(0);
+    await sheet.locator('summary').filter({hasText:'Change version'}).click();
     await sheet.locator('[name=version][value="'+name+'"]').check();
     await sheet.getByRole('button',{name:'Apply',exact:true}).click();
     await expect(cards).toHaveAttribute('data-exercise-name',name);

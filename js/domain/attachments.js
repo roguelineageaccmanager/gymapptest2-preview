@@ -250,7 +250,6 @@ gripsFor('Viking Press', 'neutral overhand angled');
 gripsFor('Vertical Traction Machine', 'neutral angled');
 gripsFor('Machine Lat Pulldown', 'neutral overhand');
 gripsFor('Plate-Loaded Pulldown', 'neutral overhand underhand');
-gripsFor('Assisted Pull-Up|Assisted Pull-Ups', 'neutral overhand underhand');
 gripsFor('Seated Triceps Dip Machine|Plate-Loaded Triceps Dip|Assisted Dip|Assisted Triceps Dip', 'close wide');
 gripsFor('Lat Pulldown', 'overhand wide underhand');
 gripsFor('Seated Cable Row', 'overhand underhand');
@@ -260,9 +259,14 @@ gripsFor('Leg Press|Plate-Loaded Leg Press|Linear Leg Press', 'feetStandard feet
 export const positionTitle = name => gripMenus.get(exerciseId(name))?.includes('feetStandard') ? 'Foot placement' : 'Grip';
 
 const gripHardware = new Map([['lat pulldown','latbar'], ['seated cable row','bar']]);
+// Pull-up versions now describe the whole movement. Keep the former positions
+// and their illustrations for saved plans and history under both original IDs.
+const retiredGripMenus = new Map(['assisted pull up','assisted pull ups'].map(id =>
+  [id, Object.freeze(['neutral','overhand','underhand'])]));
 // Preserve recorded positions even when a narrower menu replaces them.
 // Never guess hand orientation from the width in an existing workout.
 const previousPositions = new Map([
+  ...retiredGripMenus,
   ['machine low row', ['neutral','overhand','underhand']],
   ['machine high row', ['close','wide']],
   ['plate loaded row', ['close','angled']],
@@ -291,6 +295,7 @@ export const gripLabel = exercise => {
   if (grip === 'wide' && exerciseId(exercise.name) === 'lat pulldown') return 'Wide overhand';
   return grip && grip !== 'default' ? GRIPS[grip] : '';
 };
+export const setupGripLabel = exercise => retiredGripMenus.has(exerciseId(exercise.name)) ? '' : gripLabel(exercise);
 
 // Menu policy is narrower than the saved-data and artwork vocabulary above.
 // Each group lists the most useful hardware first. New movements opt in explicitly.
@@ -348,6 +353,10 @@ export function setupPositions(name, attachment, unilateral) {
   const id = exerciseId(name);
   if (gripHardware.has(id) && gripHardware.get(id) !== attachment) return [];
   return gripMenus.get(id) || [];
+}
+
+export function artworkPositions(name, attachment, unilateral) {
+  return retiredGripMenus.get(exerciseId(name)) || setupPositions(name, attachment, unilateral);
 }
 
 // An independent lever keeps the station's handles when used one arm at a time.

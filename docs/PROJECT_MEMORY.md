@@ -1,5 +1,28 @@
 # Gym app project memory
 
+## Meals and workouts · Preview 5.5.2 build 0f72eecfae22159f
+
+- The combined release passed lint, worker verification, all 355 unit tests and 26 Chrome tests covering Meals, friend profiles, Daily Goals water and workout weigh-ins. Deployed Preview food-vision v5. It returned ready and rejected an unsigned request with 401. Recognition was tested with simulated Gemini responses only.
+
+- The meal review now groups the energy and macro summary separately from each food. Clear backgrounds keeps the same padding, and Keep outlines controls the card edges. Remove and Favorite share one row. In Meal scan, Add food and Log meal stay in the footer. Scroll only the inner body to the estimate after a scan. Scrolling the entire sheet previously moved the header above the viewport and left a gap under the footer.
+- The spacing update passed 19 Chrome checks, lint, all 330 unit tests and the local Preview hash check. The scan tests cover the header and footer positions, outline preferences, scrolling and preserving favorites while adding and removing foods at 320, 390 and 430 px.
+- Meals opens Add food from each meal’s plus button. The global Quick log and Add food buttons are gone. Create food supports manual portions and a live meal score. Carbs uses the bolt throughout the diary. Name, servings, weight and volume have distinct icons.
+- Gemini chat, Barcode, Meal scan and Scan label require an online account with Gemini available. Tapping an unavailable tool shows a toast in the active sheet. Demo photos and typed descriptions no longer generate sample estimates. The picker, selected meal and pending photo or message survive an offline tap.
+- Photo uploads wait for Scan or Send. Barcode photos use Gemini to read the code and any visible label, with saved entries or a second label photo for missing nutrition. The new flow does not call Open Food Facts. The per-account sharing switch still controls history for chat and meal photos only.
+- Chat and meal scans preview calories, protein, carbs, fat and the macro score before logging. Solid portions use g and drinks use ml, including label conversion from a known serving volume. The consumed portion takes precedence over package size. A 250 ml serving of a 1 L drink uses 2.5 times its per-100-ml values. Daily Goals water stays separate.
+- The read-only friend summary uses the diary layout. The signed-in owner and sample profiles have their own targets. The live member_meals response only shares foods, so other people’s bars show the macro calorie split when complete and omit the target ring. Never substitute viewer targets.
+- Assisted Pull-Up and Assisted Pull-Ups no longer ask for a grip in Plan, the picker or active workouts. Older grip-specific illustrations, keys, history and stats remain separate from new grip-free entries.
+- Local checks passed with lint, worker generation and verification, 330 unit tests, 28 focused Chrome cases, six pull-up checks and the installed manual entry scenario. Screenshots cover 320, 390 and 430 CSS pixels. Tests used sample accounts and simulated Gemini replies. Live photo recognition and physical cameras remain unverified.
+- Integrated codex/core-training-b at 84543485 with Preview main 4ecf9e9e, preserving Backup & Recovery, Training insights, Calendar and Daily Goals. The Preview client and matching food-vision function ship together. No database or production changes.
+
+## Preview · Workout weigh-ins, setup and shared Meals
+
+- Based on Preview main `fcda9ead`. Pull-ups, dips and bodyweight rep exercises use the latest Stats weigh-in on or before the workout date. If missing, the first checkoff asks for a weigh-in. Logging it writes to Stats through `setWeight` and completes the requested set. Added weight and machine assistance stay separate. Historical workout edits keep their saved snapshot. Timed holds still work without a weigh-in.
+- Finish shows checked working sets, exercises, duration and a link to unfinished work. The weigh-in field uses the Stats units and range. It opens automatically when the reminder is enabled and no entry exists today. Editing an existing weigh-in here only writes after saving the workout.
+- A paired set has one centered number. Upcoming rounds stay editable and use muted ink. Bodyweight grips are in Change setup. Version choices expand on demand and eligible routine edits default to saving to the plan. Uncheck Save as routine default for a workout-only change. The two Assisted Pull-Up spellings keep their original history IDs.
+- Shared Meals uses the diary's icons, bars, meal cards and Totals only switch. The bars reflect the calorie split across shared macros. Missing or zero macro data hides the split. No personal targets are copied to the friend view.
+- Lint, worker hash verification, 317 unit tests, targeted Chrome workout and Meals checks and two installed offline scenarios passed. The weigh-in tests passed twice after correcting animation-sensitive selectors and measurements. Verified screenshots at 320, 390 and 430 CSS pixels with demo data. Physical phones and live account sync were not exercised.
+
 ## Backup & Recovery Center · Preview 5.5.2 build bb17b61c3d49443f
 
 - Includes the workout backup review from `19cbc6b4` and the app’s existing SVGs for restore, paste, preview, timestamp, continue and the four change groups. All text labels remain, with the version compact enough for 320 px.

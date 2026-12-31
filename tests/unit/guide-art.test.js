@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { CATALOG } from '../../js/domain/catalog.js';
 import { exerciseId } from '../../js/domain/exercises.js';
-import { gripOptions, setupAttachments, setupPositions } from '../../js/domain/attachments.js';
+import { gripOptions, setupAttachments, setupPositions, artworkPositions } from '../../js/domain/attachments.js';
 import { getGuideMedia, guideAttachments, GUIDE_MEDIA_KEYS } from '../../js/domain/guide-media.js';
 import { reviewedArt } from '../../js/domain/reviewed-art.js';
 
@@ -41,11 +41,11 @@ it('matches only reviewed exercise, attachment and position tuples', () => {
 });
 
 describe('transparent exercise library', () => {
-  it('uses distinct hand or foot close-ups and both poses for every selectable position', () => {
+  it('uses distinct hand or foot close-ups and both poses for selectable and retired positions', () => {
     let count = 0;
     for (const {name,unilateral} of CATALOG) {
       for (const attachment of [undefined,...setupAttachments(name,unilateral).slice(1)]) {
-        const options = setupPositions(name,attachment,unilateral);
+        const options = artworkPositions(name,attachment,unilateral);
         const frames = options.map(option => {
           const art = getGuideMedia('exercise',exerciseId(name),attachment,option);
           expect(art.images).toHaveLength(2);

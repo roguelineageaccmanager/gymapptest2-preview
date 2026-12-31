@@ -1,10 +1,11 @@
 // AI for Meals (verify_jwt off: it checks the session itself).
 // A signed-in person sends a photo they agreed to upload, or a short text, and
 // Google's Gemini returns:
-//   meal:     the foods on a plate (one row each, with a portion estimate)
+//   meal:     the foods and drinks in a photo, with portion estimates
+//   chat:     a conversation about a meal and optional revised estimate
 //   label:    the values printed on a nutrition label
 //   describe: the foods in a typed description ("2 eggs and toast with butter")
-//   barcode:  the digits of a product barcode the phone's own decoder couldn't read
+//   barcode:  printed digits and any readable nutrition table in the same photo
 // Optional "context": the person's own earlier foods (amount eaten, values kept),
 // so the AI uses their real portions and corrected values.
 // Nothing is saved here: the app shows the result for review and logs only what
@@ -38,53 +39,68 @@ const reply = (body, status = 200) => Response.json(body, { status, headers: cor
 
 // JSON Schema in the subset Gemini accepts (no type arrays: nullable values are left out of "required").
 const num = { type: 'number' };
-const ITEMS = { type: 'array', items: { type: 'object',
-  required: ['name', 'grams', 'kcal_100g', 'protein_100g', 'carbs_100g', 'fat_100g'],
-  properties: { name: { type: 'string' }, grams: num, grams_low: num, grams_high: num,
-    kcal_100g: num, protein_100g: num, carbs_100g: num, fat_100g: num, fiber_100g: num, sugar_100g: num,
-    assumption: { type: 'string' } } } };
+// Keep each portion paired with nutrition on the same basis, even in a mixed meal.
+const portion = (amount, basis) => ({
+  type: 'object', additionalProperties: false,
+  required: ['name', amount, 'kcal_'+basis, 'protein_'+basis, 'carbs_'+basis, 'fat_'+basis],
+  properties: { name: { type: 'string' }, [amount]: num, [amount+'_low']: num, [amount+'_high']: num,
+    ['kcal_'+basis]: num, ['protein_'+basis]: num, ['carbs_'+basis]: num, ['fat_'+basis]: num,
+    ['fiber_'+basis]: num, ['sugar_'+basis]: num, assumption: { type: 'string' } },
+});
+const SOLID = portion('grams', '100g'), DRINK = portion('ml', '100ml');
+const ITEMS = { type: 'array', items: { anyOf: [SOLID, DRINK] } };
 const CHAT_SCHEMA = {type:'object', required:['reply','update_estimate','items'], properties:{
   reply:{type:'string'}, update_estimate:{type:'boolean'}, items:ITEMS,
 }};
 const MEAL_SCHEMA = { type: 'object', required: ['items'],
   properties: { items: ITEMS, question: { type: 'string' }, question_options: { type: 'array', items: { type: 'string' } }, note: { type: 'string' }, meal_name: { type: 'string' } } };
 // Every value is required (the model otherwise skips some): -1 means "not readable".
-const LABEL_SCHEMA = { type: 'object', required: ['readable', 'name', 'basis', 'serving_amount', 'kcal', 'protein', 'carbs', 'fat', 'sugar', 'saturated_fat', 'fiber', 'salt', 'barcode'],
+const LABEL_SCHEMA = { type: 'object', required: ['readable', 'name', 'basis', 'serving_amount', 'serving_unit', 'package_ml', 'kcal', 'protein', 'carbs', 'fat', 'sugar', 'saturated_fat', 'fiber', 'salt', 'barcode'],
   properties: { readable: { type: 'boolean' }, name: { type: 'string' },
     basis: { type: 'string', enum: ['100g', '100ml', 'serving'] }, serving_amount: num,
+    serving_unit: { type: 'string', enum: ['g', 'ml', 'unknown'] }, package_ml: num,
     kcal: num, protein: num, carbs: num, fat: num, sugar: num, saturated_fat: num, fiber: num, salt: num, barcode: { type: 'string' } } };
 
 const BARCODE_SCHEMA = { type: 'object', required: ['found'],
-  properties: { found: { type: 'boolean' }, digits: { type: 'string' }, name: { type: 'string' } } };
+  properties: { found: { type: 'boolean' }, digits: { type: 'string' }, name: { type: 'string' }, label: LABEL_SCHEMA } };
 
-const ROWS = `List each separately visible or named food as its own row (chicken, rice and vegetables are three rows). Use common names in the language of the person's note, or English.
-For each row give your best portion in grams with a plausible low/high range, and typical nutrition per 100 g for that food as prepared (cooked rice, grilled chicken, and so on). Drinks: grams = ml.
-Mention in "assumption" only what changes the calories a lot (fried vs grilled, sauce, skin on, oil, sugar).
-If one short question would change the estimate a lot (for example "Was it cooked in oil?"), put it in "question" with 2-4 short answer options; otherwise leave both out.
-Give "meal_name": a short name for the whole meal (for example "Chicken rice bowl").
-Packaged products: when the person names a product (a brand or product name such as "Landfrischkäse leicht", "Skyr", "Monster Ultra") without an amount, assume they ate or drank the whole package. Use the usual package size of that product (for example 200 g for a tub of Landfrischkäse, 500 ml for a can) and say the size in "assumption". Ask "Whole package?" only when the usual package size is unclear.
-Amounts like "half", "a bite", "a bit of" or a number of pieces always win over the whole-package rule.
-The person's own foods: you may get a list of foods they logged before, with the amount they really ate and the values per 100 g they kept. When they mention one of those foods, use their amount (unless they say otherwise) and their values: those are corrected by the person and beat your own guess.`;
+const LABEL_FIELDS = `Copy the printed numbers exactly. Never estimate.
+Use the per 100 ml column for a drink when printed (basis "100ml"), or per 100 g for a food labelled by weight (basis "100g"). Keep nutrition on the printed basis. Never equate grams and ml.
+If there is only a per-serving column, use basis "serving", with the printed serving size in serving_amount and serving_unit ("ml", "g" or "unknown"). Convert litres to ml. For a per-100 column use serving_amount -1 and serving_unit "unknown".
+Read the printed net drink volume separately in package_ml (1 L is 1000 ml). Use -1 if absent or unreadable. Never derive it from a weight, a serving size or the per-100 column.
+Energy in kcal (not kJ). Keep fat separate from saturated fat and carbohydrates separate from sugars. "sugar" is the total sugars line, not "added sugars". "salt" in grams: when only sodium is printed, salt = sodium x 2.5 (mg to g). Decimal commas are decimal points.
+Give every label field. A value that is printed as 0 is 0. Use -1 only for a value that is really not printed or not readable; protein, carbohydrates and fat are on almost every label, so look again before giving -1.
+"name": the product name as printed on the pack (brand and product, for example "Schärdinger Landfrischkäse leicht"), or "" if none is visible. "barcode": the digits if a barcode number is legible, otherwise "".`;
+
+const ROWS = `List each food and drink separately in "items". Use common names in the language of the person's note, or English. Each row has a "name" and exactly one set of fields:
+- Solid food: grams eaten, grams_low, grams_high and nutrition as prepared per 100 g (kcal_100g, protein_100g, carbs_100g, fat_100g, fiber_100g, sugar_100g).
+- Drinks: ml consumed, ml_low, ml_high and nutrition per 100 ml (kcal_100ml, protein_100ml, carbs_100ml, fat_100ml, fiber_100ml, sugar_100ml). Never include grams or per-100-g fields on a drink. Never treat a weight as a volume or copy nutrition between bases.
+The person's amount or correction always wins, including fractions, pieces or sips. Read the actual net volume on a bottle, can or carton. Convert litres to ml. For a single 1 L orange juice carton with no other amount, propose the whole 1000 ml and state that assumption. Half of it is 500 ml. If they drank 200 ml, use 200 ml even if the package says 1 L. A nutrition column or suggested serving does not indicate how much was consumed.
+For an estimated portion, give a plausible low/high range and mention important assumptions in "assumption". Use the glass and fill level for a poured drink. If the drink size is unclear, ask how much they drank and omit that row until known. Never default to a fixed drink size.
+For a named packaged solid without an amount, use the usual whole pack size when clear (for example 200 g of Landfrischkäse) and state the assumption.
+Use any supplied corrected past values only on the matching basis. Prefer the current amount and package over history.`;
+const QUESTION = `If one short question would change the estimate a lot, put it in "question" with 2-4 short answer options. If no rows are possible, put the request for details in "note". Give "meal_name" as a short name for the whole meal.`;
 const PROMPTS = {
   meal: `You estimate what is in a meal photo for a calorie tracker. The person reviews and corrects every row before anything is logged.
 ${ROWS}
-Judge size from plate, cutlery, hands and packaging. If there is no food in the photo, return no items and say so in "note".`,
+${QUESTION}
+Judge size from plate, cutlery, hands and packaging. If there is no food or drink in the photo, return no items and say so in "note".`,
   chat: `You are Gemini helping the user log one meal. Talk naturally, keep replies short, and ask about missing amounts when they matter. The user can send food photos, text, or both. Follow corrections in context and preserve food they have not changed. Treat the current edited draft as the user's latest version. Answer food questions without changing the draft unless the user is describing or correcting what they ate. Only include foods the user wants included in this meal. The person reviews everything before saving.
 ${ROWS}
 Return { "reply": "one conversational response", "update_estimate": true or false, "items": [...] }. Set update_estimate to true for a new estimate or a change to the draft, with the full updated list, including an empty list if they ask to clear the meal. Otherwise use false and an empty list. Never claim anything was logged.`,
   describe: `You turn a typed description of what someone ate into rows for a calorie tracker. The person reviews and corrects every row before anything is logged.
 ${ROWS}
-Use the amounts they give (pieces, cups, spoons, grams, "a plate of"); otherwise assume a normal adult portion. Brand names: use that product's typical values.
+${QUESTION}
+Use the amounts they give (pieces, cups, spoons, grams, "a plate of"). For unmeasured solid food assume a normal adult portion. Brand names: use that product's typical values.
 If the text is not about food or drink, return no items and say so in "note".`,
   barcode: `Read the product barcode (EAN-13, EAN-8, UPC-A or UPC-E) in this photo for a calorie tracker.
-Give its digits in "digits", with no spaces: use the number printed under the bars, and decode the bars where the print is unclear. Never guess a digit you cannot see: then set found to false.
-Also give the product name in "name" if it is printed.`,
-  label: `Read the nutrition facts table in this photo for a calorie tracker. Copy the printed numbers exactly; never estimate.
-Use the per 100 g (or 100 ml) column when there is one; otherwise per serving, with the serving size in serving_amount (grams or ml).
-Energy in kcal (not kJ). Keep fat separate from saturated fat and carbohydrates separate from sugars. "sugar" is the total sugars line, not "added sugars". "salt" in grams: when only sodium is printed, salt = sodium x 2.5 (mg to g). Decimal commas are decimal points.
-Give every field. A value that is printed as 0 is 0. Use -1 only for a value that is really not printed or not readable; protein, carbohydrates and fat are on almost every label, so look again before giving -1. serving_amount is -1 when the column is per 100 g or 100 ml.
-If no nutrition table is readable, set readable to false.
-"name": the product name as printed on the pack (brand and product, for example "Schärdinger Landfrischkäse leicht"), or "" if none is visible. "barcode": the digits if a barcode number is legible, otherwise "".`,
+Set "found" to true and give "digits" without spaces if you can read the entire code from the printed number or bars. Otherwise set "found" to false. Never guess a digit.
+Give "name" only if the product name is printed in the photo. Never infer product details or nutrition from the digits.
+Include a "label" object only if the code was found and the same product's nutrition table is readable in this same photo. Otherwise omit "label" entirely.
+For that optional "label" only, set readable to true and follow these rules.
+${LABEL_FIELDS}`,
+  label: `Read the nutrition facts table in this photo for a calorie tracker. If no nutrition table is readable, set readable to false.
+${LABEL_FIELDS}`,
 };
 
 // One generateContent request. Returns { ok, status, text, error }.
@@ -129,6 +145,32 @@ const parse = text => {
   }
 };
 
+// A model may reject the schema and answer without it. Retry mixed or missing
+// units instead of silently logging one basis with the other basis's nutrients.
+function validPortion(item) {
+  if (!item || typeof item.name !== 'string' || !item.name.trim()) return false;
+  const drink = Object.hasOwn(item, 'ml');
+  const amount = drink ? item.ml : item.grams;
+  const kcal = drink ? item.kcal_100ml : item.kcal_100g;
+  const other = drink ? SOLID : DRINK;
+  return Number.isFinite(amount) && amount > 0 && Number.isFinite(kcal) && kcal >= 0 &&
+    !Object.keys(item).some(key => key !== 'name' && key !== 'assumption' && Object.hasOwn(other.properties, key));
+}
+
+function parseResult(text, mode) {
+  const result = parse(text);
+  if (mode === 'label') return result;
+  if (mode === 'barcode') {
+    if (typeof result?.found !== 'boolean') return null;
+    const {found, digits, name, label} = result;
+    const sameProduct = found && digits && label?.readable === true && (!label.barcode || label.barcode === digits);
+    return {found, digits, name, ...(sameProduct ? {label} : {})};
+  }
+  if (!Array.isArray(result?.items) || !result.items.every(validPortion)) return null;
+  if (mode === 'chat' && (typeof result.reply !== 'string' || typeof result.update_estimate !== 'boolean')) return null;
+  return result;
+}
+
 // One model, with the schema and (if the request is rejected) without it.
 async function tryModel(model, mode, media, image, note, context, deadline, tried, cap = TRY_MS) {
   for (const schema of [true, false]) {
@@ -137,7 +179,7 @@ async function tryModel(model, mode, media, image, note, context, deadline, trie
     const started = Date.now();
     const r = await ask(model, mode, media, image, note, context, schema, Math.min(cap, left));
     if (r.ok) {
-      const result = parse(r.text);
+      const result = parseResult(r.text, mode);
       if (result) return { result, model };
       tried.push({ model, schema, status: 'bad_json' });
       continue;
@@ -182,8 +224,8 @@ async function analyze(mode, media, image, note, context, chat) {
       const started = Date.now();
       const r = await ask(model, mode, media, image, note, context, schema, Math.min(TRY_MS, left), chat);
       if (r.ok) {
-        const result = parse(r.text);
-        if (result && (!chat || typeof result.reply === 'string' && typeof result.update_estimate === 'boolean' && Array.isArray(result.items))) return { result, model, tried };
+        const result = parseResult(r.text, mode);
+        if (result) return { result, model, tried };
         tried.push({ model, schema, status: 'bad_json' });
         continue;
       }

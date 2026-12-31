@@ -1,5 +1,5 @@
 import { html, on, raw, render, reducedMotion } from '../core/dom.js';
-import { ATTACHMENTS, attachmentLabel, positionTitle, gripLabel, loggingPositions } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentLabel, positionTitle, setupGripLabel, loggingPositions } from '../domain/attachments.js';
 import { exerciseDisplayName } from '../domain/exercises.js';
 import { workoutBadge } from '../domain/plan.js';
 import {
@@ -369,12 +369,12 @@ function previewFields(setup, hardware) {
   return html`${field('attachment','Attachment',hardware,attachment,id=>setupArtwork('attachment',id),
     id=>attachmentLabel(setup,id) || ATTACHMENTS[id])}
     ${field('grip',positionTitle(name),positions,grip,id=>setupArtwork('exercise',name,attachment,{grip:id,closeup:true}),
-      id=>gripLabel({name,grip:id}))}`;
+      id=>setupGripLabel({name,grip:id}))}`;
 }
 
 function setupFacts(actual) {
   const attachment = actual && attachmentLabel(actual);
-  const grip = actual && gripLabel(actual);
+  const grip = actual && setupGripLabel(actual);
   return html`${attachment && attachment!==ATTACHMENTS.none ? html`<div><dt>Attachment</dt>
       <dd class="guide-current-grip">${setupArtwork('attachment',actual.attachment)}${attachment}</dd></div>` : ''}
     ${grip ? html`<div><dt>${positionTitle(actual.name)}</dt><dd class="guide-current-grip">
@@ -386,7 +386,7 @@ function equipmentPanel(guide, actual) {
   const entry = guideCatalogEntry(guide.id);
   const gear = equipmentLabel(entry.equipment,movementFor(entry.name));
   const attachment = actual && attachmentLabel(actual);
-  const grip = actual && gripLabel(actual);
+  const grip = actual && setupGripLabel(actual);
   const equipmentRow = (kind,id,label) => openEquipmentGuide
     ? html`<button type="button" class="row-btn exercise-guide-link" data-guide-gear="${id}" data-guide-gear-kind="${kind}">${linkArt(kind,id)}<span>${label}</span>${icons.chevron}</button>`
     : html`<li>${label}</li>`;

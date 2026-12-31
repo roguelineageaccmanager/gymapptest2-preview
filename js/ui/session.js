@@ -5,10 +5,10 @@ import { warmupProfile } from '../domain/auto-warmup.js';
 import { exerciseLoad } from '../domain/exercise-loads.js';
 import { equipmentSpec, gymPlateInventory } from '../domain/load-equipment.js';
 import { weightPickerOptions, entryKilograms, loadHistoryRows, warmupOptions, programmedWarmups } from '../domain/weight-picker.js';
-import { fromKg } from '../domain/load-values.js';
+import { fromKg, toKg } from '../domain/load-values.js';
 import { baseLift, recordedSetup, setupKey, timerElapsed } from '../domain/set-setup.js';
 import { chooseOption } from "./choice.js";
-import { attachmentLabel, gripLabel, positionTitle, attachmentArms, setupAttachments, loggingPositions, withPlannedPlacement, needsSetup, attachmentFor, gripFor, setupExerciseId } from '../domain/attachments.js';
+import { attachmentLabel, gripLabel, setupGripLabel, positionTitle, attachmentArms, setupAttachments, loggingPositions, withPlannedPlacement, needsSetup, attachmentFor, gripFor, setupExerciseId } from '../domain/attachments.js';
 import { exerciseFamily } from '../domain/exercise-families.js';
 import { measurement, isSecondsTarget, isTimedCardioExercise, defaultTarget, withUnit } from '../domain/measurement.js';
 import { exerciseDisplayName, exerciseId, isTBarRow, sameExercise, workoutExerciseTitle } from '../domain/exercises.js';
@@ -49,6 +49,55 @@ function kgLabel(e) {
   return rule.label.replace('kg',displayUnit()) || (rule.kind === 'band' ? 'Band' : 'Load');
 }
 const loggedBodyWeight = (e, date) => bodyLoadMode(e.name) ? bodyWeightOn(state.weights, date) : null;
+
+// Keep working loads and assistance separate from the weigh-in in Stats.
+function needsBodyLoad(e) {
+  const mode = bodyLoadMode(e.name);
+  return mode && (mode !== 'context' || (!isSecondsTarget(e.target) && exerciseLoad(e).kind === 'bodyweight'));
+}
+const weightText = kg => +fromKg(kg,displayUnit()).toFixed(1) + ' ' + displayUnit();
+const workoutDateLabel = date => date === ymd() ? 'Today' : fmtShort(date);
+
+function bodyLoadLabel(date) {
+  const kg = bodyWeightOn(state.weights,date);
+  return html`${icons.scale}<span>Body weight</span><strong>${kg ? weightText(kg) : 'Add weight'}</strong>${kg ? icons.edit : icons.plus}`;
+}
+
+function weighField(date, required = false) {
+  const unit = displayUnit(), latest = bodyWeightOn(state.weights,date);
+  return html`<label class="workout-weigh-field">
+    <span class="sr-only">Body weight in ${unit}</span>
+    <input class="input" type="number" inputmode="decimal" step="0.1" min="${fromKg(20,unit).toFixed(1)}" max="${fromKg(350,unit).toFixed(1)}"
+      name="weighIn" data-unit="${unit}" placeholder="${latest ? +fromKg(latest,unit).toFixed(1) : 'Enter weight'}"${required ? html` required autofocus` : ''}>
+    <b>${unit}</b></label>`;
+}
+
+function submitWeight(close,sheet) {
+  const input = sheet.querySelector('[name=weighIn]');
+  if (input && !input.validity.valid) {
+    const section = input.closest('details');
+    if (section) section.open = true;
+    input.reportValidity();
+    return;
+  }
+  const kg = input?.value ? Math.round(toKg(input.valueAsNumber,input.dataset.unit)*10)/10 : null;
+  close({kg});
+}
+
+async function logWorkoutWeight(card,check) {
+  const current = s, exercise = s.exercises[+card.dataset.index];
+  const answer = await openSheet({
+    title:html`${icons.scale} Body weight`, className:'session-weight-sheet',
+    subtitle:exerciseDisplayName(exercise.name) + ' · ' + workoutDateLabel(s.date),
+    body:html`${weighField(s.date,true)}
+      <p class="muted small">This weigh-in goes to Stats. ${bodyLoadMode(exercise.name) === 'assisted'
+        ? 'Log assistance separately.' : 'Log extra weight separately.'}</p>`,
+    actions:[{label:'Cancel',tone:'ghost'},{label:check ? 'Log and check set' : 'Log weight',tone:'primary',submit:true,onClick:submitWeight}],
+  });
+  if (!answer?.kg || s !== current || s.owner !== (account.user?.id ?? null) || !card.isConnected || s.date > ymd()) return;
+  setWeight(s.date,answer.kg);
+  if (check?.isConnected && !check.checked && !check.disabled) check.click();
+}
 
 const DRAFT_STALE_MS = 4 * 3600 * 1000;
 const DRAFT_MAX_AGE_MS = 7 * 86400 * 1000;
@@ -664,7 +713,7 @@ function sessionSetupArt(e) {
   const {name} = e;
   const {attachment,grip,unilateral} = recordedSetup(e);
   const kit = attachment && attachment !== 'none' && attachmentLabel(e,attachment);
-  const position = loggingPositions(name,attachment,unilateral).includes(grip) && gripLabel({name,grip});
+  const position = !needsBodyLoad(e) && loggingPositions(name,attachment,unilateral).includes(grip) && gripLabel({name,grip});
   if (!kit && !position) return '';
   return html`${kit ? html`<span data-session-attachment>${setupArtwork('attachment',attachment)}${kit}</span>` : ''}
     ${position ? html`<span data-session-position>${setupArtwork('exercise',name,attachment || undefined,{grip,closeup:true})}${position}</span>` : ''}
@@ -673,8 +722,9 @@ function sessionSetupArt(e) {
 
 function exerciseMeta(e, setup, target, illustrated) {
   const recorded = recordedSetup(e);
+  const position = s.existing ? gripLabel : setupGripLabel;
   const kit = illustrated ? setup : [setup, recorded.attachment !== 'none' ? attachmentLabel(e,recorded.attachment) : '',
-    gripLabel({name:e.name,grip:recorded.grip})].filter(Boolean).join(' · ');
+    (s.existing || s.preview || !needsBodyLoad(e)) && position({name:e.name,grip:recorded.grip})].filter(Boolean).join(' · ');
   const reps = target ? (isSecondsTarget(e.target) || /[a-z]/i.test(target) ? target : target + ' reps') : '';
   const muscle = !kit && !illustrated && !isSecondsTarget(e.target) && guideCatalogEntry(e.name)?.primaryMuscles.map(guideMuscleLabel).join(', ');
   return html`<p class="${illustrated ? 'ex-metrics' : 'ex-meta'}">${[kit || muscle, reps].filter(Boolean).join(' · ')}</p>`;
@@ -731,6 +781,7 @@ function paintSession(resume) {
         ${increase != null ? html`<p class="ex-load-hint">Suggested load · ${increase} ${kgLabel(e)}</p>` : ''}
         ${partner ? html`<p class="ex-load-hint">Superset · ${exerciseDisplayName(partner.name)}</p>` : ''}
         ${simultaneousSides(e) && !s.existing && !s.preview ? html`<small class="sr-only" data-pair-hint hidden>Check once per working pair.</small>` : ''}
+        ${!s.preview && !s.test && !s.existing && needsBodyLoad(e) ? html`<button type="button" class="session-body-load" data-log-body aria-haspopup="dialog">${bodyLoadLabel(s.date)}</button>` : ''}
         ${warmup.view}
         <table class="sets work-sets${isSecondsTarget(e.target) ? ' timed-sets' : ''}">
           <thead><tr><th scope="col">Set</th><th scope="col">${setWeightHeading(e)}</th><th scope="col">${isSecondsTarget(e.target) ? 'Seconds' : 'Reps'}</th><th scope="col"><span class="${isSecondsTarget(e.target) ? '' : 'sr-only'}">Done</span></th></tr></thead>
@@ -1621,25 +1672,40 @@ async function finish() {
   }
   const {done, total, partial} = s.progress;
   const duration = s.started ? Math.round((Date.now() - s.startedAt) / 1000) : s.existing?.duration;
-  const remindDate = !s.existing && s.date === ymd() && state.settings.weighInReminder !== false &&
-    !state.weights.some(item=>item.date===s.date) ? s.date : null;
+  const savedWeight = state.weights.find(item => item.date === s.date)?.weight;
+  const requireWeight = !s.existing && !s.test && !bodyWeightOn(state.weights,s.date) &&
+    entry.some(e => needsBodyLoad(e) && [...e.sets,...(e.warmups || [])].some(row => row.done));
+  const weighIn = !s.existing && !s.test && (s.date === ymd() || requireWeight);
+  const showField = requireWeight || (!savedWeight && state.settings.weighInReminder !== false);
+  const weighSummary = savedWeight ? weightText(savedWeight) : requireWeight ? 'Required' : 'Optional';
   const unchecked = total - done - partial;
-  const summary = `${done} of ${total} working sets complete${partialSetText(partial)}${unchecked ? ' · ' + unchecked + ' unchecked' : ''}${duration ? ' · ' + fmtClock(duration) : ''}.`;
+  const remaining = [partialSetText(partial).replace(/^ · /,''),unchecked ? unchecked+' unchecked' : ''].filter(Boolean).join(' · ');
+  const completed = entry.filter(e => e.sets.some(set => set.done)).length;
   const answer = await openSheet({
-    title:s.existing ? 'Save your changes?' : 'Finish and save this workout?',
+    title:s.existing ? 'Save your changes?' : 'Finish workout?',
+    subtitle:s.day + ' · ' + workoutDateLabel(s.date),
     className:'workout-save-sheet',
     onMount(sheet, close) {
       sheet.querySelector('[data-show-gap]')?.addEventListener('click', () => close('gap'));
+      sheet.querySelector('[name=weighIn]')?.addEventListener('input', ({target}) => {
+        sheet.querySelector('.finish-weigh summary small').textContent = target.value && target.validity.valid
+          ? target.value + ' ' + target.dataset.unit : weighSummary;
+      });
     },
-    body:html`<p>${summary}</p>${s.progress.incomplete.length ? html`<button type="button" class="row row-btn" data-show-gap>Review unfinished set ${icons.chevron}</button>` : ''}
+    body:html`<p class="sr-only">${done} of ${total} working sets complete${remaining ? ' · ' + remaining : ''}</p>
+      <div class="workout-finish-totals">
+        <div><span>${icons.check} Sets</span><strong>${done}<small> / ${total}</small></strong></div>
+        <div><span>${icons.dumbbell} Exercises</span><strong>${completed}</strong></div>
+        ${duration != null ? html`<div><span>${icons.clock} Time</span><strong>${fmtClock(duration)}</strong></div>` : ''}
+      </div>
+      ${s.progress.incomplete.length ? html`<button type="button" class="row row-btn" data-show-gap>
+        <span class="row-main"><b>Review unfinished sets</b><small>${remaining}</small></span>${icons.chevron}</button>` : ''}
       ${done === 0 && partial === 0 ? html`<p class="hint">No working sets are checked off. Close this sheet and check off your sets if you want them to count toward your strength rank.</p>` : ''}
-      ${remindDate ? html`<label class="field"><span>Today’s body weight (optional)</span>
-      <input class="input" type="number" inputmode="decimal" step="0.1" min="20" max="350" name="weighIn" placeholder="kg"></label>` : ''}`,
-    actions:[{label:'Cancel',tone:'ghost'},{label:'Save workout',tone:'primary',submit:true,onClick:(close,sheet)=>{
-      const input=sheet.querySelector('[name=weighIn]');
-      if(input && !input.reportValidity())return;
-      close({kg:input?.valueAsNumber});
-    }}],
+      ${weighIn ? html`<details class="finish-weigh"${showField ? html` open` : ''}>
+        <summary>${icons.scale} Weigh in<small>${weighSummary}</small>${icons.down}</summary>
+        ${weighField(s.date,requireWeight)}
+      </details>` : ''}`,
+    actions:[{label:'Cancel',tone:'ghost'},{label:'Save workout',tone:'primary',submit:true,onClick:submitWeight}],
   });
   if (!answer || s !== current || s.owner !== (account.user?.id ?? null)) return;
   if (answer === 'gap') { showGap(null, true); return; }
@@ -1694,7 +1760,7 @@ async function finish() {
   if (active && active.key === s.key && active.date === s.date) setActive(null);
   const quickRoutine = s.quick && !s.existing ? sanitizeWorkout(s.exercises.filter(exercise => entry.some(logged => logged.name === exercise.name))) : null;
   const { owner, date, existing } = s;
-  if(remindDate && Number.isFinite(answer.kg))setWeight(remindDate,answer.kg);
+  if (weighIn && Number.isFinite(answer.kg)) setWeight(s.date,answer.kg);
   const closed = closeSession(false);
   haptic(30);
   if (existing) { toast('Workout saved.'); return; }
@@ -2044,6 +2110,10 @@ export function initSession() {
     if (button.dataset.setKeyboard === 'next') nextSetField(field);
     else field.blur();
   });
+  on(list,'click','[data-log-body]',(_,button) => logWorkoutWeight(button.closest('.ex-card')));
+  listen('gym:weights-updated', () => {
+    if (s) for (const button of list.querySelectorAll('[data-log-body]')) render(button,bodyLoadLabel(s.date));
+  });
   on(list,'click','[data-session-setup]',async (_,button) => {
     if (!s || s.preview || s.existing) return;
     const current = s, index = +button.closest('.ex-card').dataset.index;
@@ -2128,9 +2198,17 @@ export function initSession() {
     const canChangeMode = !!family;
     const oneSideAtATime = needsLoggingSides(exercise.name)
       ? rankModelEntry(exercise.name)?.unilateral ?? false : exercise.unilateral;
-    const choices = (name, items, selected) => html`<div class="setup-choices setup-${name === 'attachment' ? 'hardware' : name}">${items.map(([value,label,note,wide]) => {
+    // Both catalogue spellings describe the same machine. Keep the active ID for its history.
+    const assisted = ['Assisted Pull-Up','Assisted Pull-Ups'];
+    const assistedId = assisted.includes(here) ? here : versions.find(v => assisted.includes(v.name))?.name;
+    const versionItems = versions.filter(v => !assisted.includes(v.name) || v.name === assistedId).map(v => [
+      v.name, html`<b>${exerciseFamily(v.name)?.name || exerciseDisplayName(v.name)}</b>${v.equipment && v.equipment !== 'other'
+        ? html`<small>${equipmentLabel(v.equipment, movement)}</small>` : ''}`,
+    ]);
+    const versionCopy = name => versionItems.find(([value]) => value === name)?.[1] || exerciseDisplayName(exercise.name);
+    const choices = (name, items, selected) => html`<div class="setup-choices setup-${name === 'attachment' ? 'hardware' : name}">${items.map(([value,label,wide]) => {
       const option = html`<label class="${wide ? 'setup-wide' : ''}"><input type="radio" name="${name}" value="${value}"${selected === value ? ' checked' : ''}>
-        <span>${name === 'grip' || name === 'attachment' ? label : html`<b>${label}</b>`}${note ? html`<small>${note}</small>` : ''}</span></label>`;
+        <span>${name === 'mode' ? html`<b>${label}</b>` : label}</span></label>`;
       return name === 'version' ? html`<div class="exercise-guide-version">${option}${exerciseGuideButton(value)}</div>` : option;
     })}</div>`;
     // The fields and the saved values must describe the same equipment and side mode.
@@ -2152,7 +2230,7 @@ export function initSession() {
       const positions = loggingPositions(name,attachment,unilateral);
       return html`<div class="setup-overview">${positions.length || hardware.length ? html`<div class="setup-preview" data-position-preview>${setupArtwork('exercise',name,attachment,{detail:true,grip})}</div>` : ''}
         <div data-live-focus>${focusPanel({name,unilateral,attachment,grip},hardware)}</div></div>
-        ${hardware.length ? html`<fieldset><legend>Attachment</legend>${choices('attachment', attachmentTiles({name,unilateral,attachment},hardware).map(tile => [tile.value,html`${tile.badge}<b>${tile.label}</b>`,undefined,tile.wide]), attachment)}</fieldset>` : ''}
+        ${hardware.length ? html`<fieldset><legend>Attachment</legend>${choices('attachment', attachmentTiles({name,unilateral,attachment},hardware).map(tile => [tile.value,html`${tile.badge}<b>${tile.label}</b>`,tile.wide]), attachment)}</fieldset>` : ''}
         ${positions.length ? html`<fieldset><legend>${positionTitle(name)}</legend>${choices('grip', positions.map(key => [key, html`${setupArtwork('exercise',name,attachment,{grip:key,closeup:true})}<b>${gripLabel({name,grip:key})}</b>`]), grip)}</fieldset>` : ''}`;
     };
     const selectedSetup = sheet => {
@@ -2163,11 +2241,25 @@ export function initSession() {
       return {...resolveSetup(version,single,selected('attachment'),selected('grip')), version};
     };
     const result = await openSheet({ title:'Change setup', className:'setup-sheet',
-      body:html`${versions.length > 1 ? html`<fieldset><legend>Version</legend>${choices('version', versions.map(v => [v.name, exerciseFamily(v.name)?.name || exerciseDisplayName(v.name), equipmentLabel(v.equipment, movement)]), here)}</fieldset>` : ''}
+      body:html`${versionItems.length > 1 ? html`<div class="setup-version-picker">
+          <details>
+            <summary><span data-version-copy>${versionCopy(here)}</span><span>Change version ${icons.down}</span></summary>
+            <fieldset><legend class="sr-only">Version</legend>${choices('version',versionItems,here)}</fieldset>
+          </details>
+          <div data-version-guide>${exerciseGuideButton(here || exercise.name)}</div>
+        </div>` : ''}
         <div data-this-version>${setupFields(resolveSetup(here,!!oneSideAtATime,currentSetup.attachment,currentSetup.grip))}</div>
         ${canChangeMode ? html`<fieldset><legend>${limb === 'leg' ? 'Leg mode' : 'Arm mode'}</legend>${choices('mode', [['both', limb === 'leg' ? 'Both legs' : 'Both arms'], ['single', limb === 'leg' ? 'Single leg' : 'Single arm']], oneSideAtATime ? 'single' : 'both')}</fieldset>` : ''}
-        ${initial ? html`<label class="toggle"><input type="checkbox" name="routine"><span>Save as routine default</span></label>` : ''}`,
+        ${initial ? html`<label class="toggle"><input type="checkbox" name="routine" checked><span>Save as routine default</span></label>` : ''}`,
       onMount(sheet) {
+        // Keep the scope of Apply visible even while scrolling through a long list.
+        if (initial) sheet.querySelector('.sheet-actions').prepend(sheet.querySelector('.toggle'));
+        const picker = sheet.querySelector('.setup-version-picker details');
+        on(sheet,'click','[name=version]',event => {
+          if (!event.detail) return; // Arrow keys should keep the radio group open.
+          picker.open = false;
+          picker.querySelector('summary').focus();
+        });
         on(sheet,'click','[data-exercise-guide]',(_,preview) => void openExerciseGuide({
           exerciseId:preview.dataset.exerciseGuide, trigger:preview,
         }));
@@ -2183,6 +2275,8 @@ export function initSession() {
           if (['version','mode','attachment'].includes(target.name)) {
             const next = selectedSetup(sheet);
             if (target.name === 'version') {
+              render(sheet.querySelector('[data-version-copy]'),versionCopy(next.version));
+              render(sheet.querySelector('[data-version-guide]'),exerciseGuideButton(next.version));
               next.attachment = next.version === here ? currentSetup.attachment : undefined;
               next.grip = next.version === here ? currentSetup.grip : undefined;
               const pair = exerciseFamily(next.version);
@@ -2489,6 +2583,13 @@ export function initSession() {
         toast(bodyLoadMode(ex.name) === 'assisted' ? 'Enter the assistance first.' : 'Enter the load first.');
         (row.querySelector('[data-pick-weight]') || weight).focus({ preventScroll: true });
         saveDraft();
+        return;
+      }
+      if (e.target.checked && !s.existing && !s.test && needsBodyLoad(ex) && !loggedBodyWeight(ex,s.date)) {
+        e.target.checked = false;
+        if (clock) paintClock(clock);
+        saveDraft(card);
+        void logWorkoutWeight(card,e.target);
         return;
       }
       delete row.dataset.correcting;

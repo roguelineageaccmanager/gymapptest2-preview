@@ -2,7 +2,7 @@
 import { CATALOG } from '../../js/domain/catalog.js';
 import { exerciseId, exerciseDisplayName } from '../../js/domain/exercises.js';
 import { isSelectableGuideExercise, getExerciseGuide } from '../../js/domain/exercise-guide-data.js';
-import { attachmentArms, attachmentLabel, setupAttachments, setupShortcut, setupPositions, gripLabel, positionTitle } from '../../js/domain/attachments.js';
+import { attachmentArms, attachmentLabel, setupAttachments, setupShortcut, artworkPositions, gripLabel, positionTitle } from '../../js/domain/attachments.js';
 import { exerciseFamily } from '../../js/domain/exercise-families.js';
 import { getGuideMedia, guideAttachments } from '../../js/domain/guide-media.js';
 import { isTimedCardioExercise } from '../../js/domain/measurement.js';
@@ -109,7 +109,7 @@ function optionsFor(entry) {
   });
   const result = [];
   for (const attachment of choices.length ? choices : [undefined]) {
-    const positions = setupPositions(setup,attachment,unilateral);
+    const positions = artworkPositions(setup,attachment,unilateral);
     for (const grip of positions.length ? positions : [undefined]) {
       if (!attachment && !grip) continue;
       const label = attachment && attachmentLabel({name:base,unilateral},attachment);

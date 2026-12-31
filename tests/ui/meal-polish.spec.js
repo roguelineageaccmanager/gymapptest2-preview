@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 
-test('Meals entry shortcuts share a meal suggestion, support changes and respect the selected day',async ({page,baseURL}) => {
+test('The food picker opens for the chosen meal and keeps meal changes on the selected day',async ({page,baseURL}) => {
   const local=new URL(baseURL).origin;
   expect(local).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
   await page.route('**/*',route=>new URL(route.request().url()).origin===local ? route.continue() : route.abort());
@@ -12,14 +12,12 @@ test('Meals entry shortcuts share a meal suggestion, support changes and respect
   await page.locator('.nav-btn[data-page=diet]').click();
   await page.locator('[data-diet-action=prev]').click();
   const day=await page.locator('.diet-day-label time').getAttribute('datetime');
-  await page.locator('[data-quick-entry]').click();
-  const meal=await page.locator('.diary-quick-sheet [name=meal]').inputValue();
-  await page.keyboard.press('Escape');
-  await page.locator('[data-add-food]').click();
+  await expect(page.getByRole('button',{name:/^(Quick log|Add food)$/})).toHaveCount(0);
+  await page.getByRole('button',{name:'Add food to Lunch'}).click();
   const picker=page.locator('.food-add-sheet');
   const select=picker.locator('[data-pantry-meal]');
-  await expect(select).toHaveValue(meal);
-  const target=meal==='Dinner'?'Lunch':'Dinner';
+  await expect(select).toHaveValue('Lunch');
+  const target='Dinner';
   await select.selectOption(target);
   await expect(picker.locator('[data-meal-label]')).toHaveText(target);
   await picker.locator('[data-pantry-tab=favorites]').click();
@@ -27,14 +25,16 @@ test('Meals entry shortcuts share a meal suggestion, support changes and respect
   await page.locator('.food-sheet [data-sheet-close]').click();
   await expect(select).toHaveValue(target);
   await expect(picker.locator('[data-pantry-tab=favorites]')).toHaveAttribute('aria-selected','true');
-  await expect(picker.locator('[data-gemini-state=demo] [data-food-method=chat]')).toBeVisible();
+  await picker.locator('[data-food-method=chat]').click();
+  await expect(picker.locator('[data-food-toast]')).toHaveText('This is unavailable right now');
+  await expect(select).toHaveValue(target);
   expect(await picker.locator('.sheet-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   await picker.locator('[data-quick-food]').first().click();
   await expect(picker).toBeHidden();
   const saved=await page.evaluate(async ()=>(await import('/js/core/store.js')).read('dietDiary:guest',[]).at(-1));
   expect(saved).toMatchObject({meal:target,date:day,name:'Protein shake'});
   await page.locator('[data-diet-tab=Checklist]').click();
-  await expect(page.locator('.diary-entry-actions')).toHaveCount(0);
+  await expect(page.locator('[data-meal] [data-diet-action=add]')).toHaveCount(0);
 });
 
 for (const [width,preset,clear,outlines,motion] of [
@@ -42,7 +42,7 @@ for (const [width,preset,clear,outlines,motion] of [
   [390,'graphite',false,false,'no-preference'],
   [430,'volt',true,false,'no-preference'],
 ]) {
-  test('Meals selectors and demo chat fit at '+width+' with '+motion+' motion',async({page,baseURL})=>{
+  test('Meals selectors and food tools fit at '+width+' with '+motion+' motion',async({page,baseURL})=>{
     const origin=new URL(baseURL).origin;
     expect(origin).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
     await page.route('**/*',route=>new URL(route.request().url()).origin===origin ? route.continue() : route.abort());
@@ -85,7 +85,7 @@ for (const [width,preset,clear,outlines,motion] of [
     await page.locator('[data-goal-period=month]').click();
     await rail('.goal-period');
     await page.locator('#diet-tab-Overview').click();
-    await page.locator('[data-add-food]').click();
+    await page.locator('[data-meal=Breakfast] [data-diet-action=add]').click();
     await page.locator('#pantry-favorites').click();
     await rail('.pantry-tabs');
     await page.locator('#pantry-favorites').press('ArrowRight');
@@ -97,12 +97,20 @@ for (const [width,preset,clear,outlines,motion] of [
       return document.getElementById('pantry-rows').getAnimations().length>0;
     });
     expect(animated).toBe(motion!=='reduce');
-    await page.locator('[data-food-method=chat]').click();
-    await page.locator('[data-chat-sample]').last().click();
-    await expect(page.locator('[data-food-total]')).toContainText('640 kcal');
-    await expect(page.locator('[data-chat-send]')).toBeInViewport();
-    expect(await page.locator('.meal-chat-sheet .sheet-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
-    await page.locator('.meal-chat-sheet [data-sheet-close]').click();
+    const picker=page.locator('.food-add-sheet');
+    const fits=async locator=>expect(await locator.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+    await fits(picker.locator('.sheet-body'));
+    for (const method of ['chat','barcode','label','meal','manual']) {
+      const tool=picker.locator(`[data-food-method="${method}"]`);
+      await expect(tool).toBeVisible();
+      await expect(tool).toBeEnabled();
+      await fits(tool);
+    }
+    await picker.locator('[data-food-method=manual]').click();
+    const editor=page.locator('.food-editor');
+    await expect(editor.locator('[type=submit]')).toBeInViewport();
+    await fits(editor.locator('.sheet-body'));
+    await page.goBack();
     await expect(page.locator('#pantry-recent')).toHaveAttribute('aria-selected','true');
   });
 }

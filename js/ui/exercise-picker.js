@@ -1,7 +1,7 @@
 import { focusPanel, suggestedSetup } from './setup-focus.js';
 import { state } from '../state.js';
 import { icons } from './icons.js';
-import { gripLabel, attachmentLabel, attachmentArms, attachmentFor, gripFor, setupAttachments, loggingPositions, positionTitle, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
+import { gripLabel, setupGripLabel, attachmentLabel, attachmentArms, attachmentFor, gripFor, setupAttachments, loggingPositions, positionTitle, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
 import { exerciseId, exerciseDisplayName, exerciseName } from '../domain/exercises.js';
 import { exerciseFamily, sideLabel, variantAlreadyIn } from '../domain/exercise-families.js';
 import { equipmentOptions, equipmentLabel, movementVersions, searchMovements, movementFor } from '../domain/movement-groups.js';
@@ -144,7 +144,7 @@ export function libraryRowDetail(item) {
     : item.movement.id === 'treadmill' ? versions.length + ' modes'
       : equipmentOptions(item.movement).length > 1 ? equipmentOptions(item.movement).length + ' equipment types'
       : equipmentLabel(item.equipment, item.movement) + ' · ' + versions.length + ' versions';
-  return [catalogueRegionLabels(item).join(' / '), gear, item.attachment && attachmentLabel(item), gripLabel(item)].filter(Boolean).join(' · ');
+  return [catalogueRegionLabels(item).join(' / '), gear, item.attachment && attachmentLabel(item), setupGripLabel(item)].filter(Boolean).join(' · ');
 }
 
 export function libraryNeedsChoice(item) {

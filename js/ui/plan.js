@@ -5,7 +5,7 @@ import { routineCover, setupArtwork, exerciseGuideButton, openExerciseGuide } fr
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
 import { movementFor, movementVersions, equipmentLabel, changeMovement } from '../domain/movement-groups.js';
-import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, withPlannedPlacement, loggingPositions, setupAttachments, gripFor, gripLabel } from '../domain/attachments.js';
+import { ATTACHMENTS, attachmentArms, needsNewAttachment, attachmentFor, attachmentLabel, positionTitle, needsGrip, needsSetup, withPlannedPlacement, loggingPositions, setupAttachments, gripFor, setupGripLabel } from '../domain/attachments.js';
 import { streakBadge } from './streak.js';
 import { dayUnset, setRestDay, missingAttachments, incompleteSetups, attentionCount, paintPlanDot, initPlanAttention } from './plan-attention.js';
 import { measurement, targetValue, withUnit } from '../domain/measurement.js';
@@ -708,7 +708,7 @@ function exerciseRow(e, index, link = {}) {
   const count = displaySets(e);
   const sets = count + (count === 1 ? ' set' : ' sets') + (e.unilateral ? '/side' : '');
   const target = targetValue(e) + (measurement(e) === 'seconds' ? ' s' : ' reps');
-  const summary = [sets, target, gripLabel(e), hint?.next ? 'next ' + hint.next + ' ' + hint.unit : ''].filter(Boolean).join(' · ');
+  const summary = [sets, target, setupGripLabel(e), hint?.next ? 'next ' + hint.next + ' ' + hint.unit : ''].filter(Boolean).join(' · ');
   return html`<li class="ex-edit plan-summary-row ${link.out ? 'ss-out' : ''} ${link.in ? 'ss-in' : ''}" data-ex="${e.name}" data-key="ex-${e.name}">
     <span data-ex-position aria-hidden="true">${index + 1}.</span>
     ${exerciseGuideButton(e, { thumbnail:true })}
@@ -793,7 +793,7 @@ function equipmentControls(e) {
       field:'attachment',context:e.name,attention:needsNewAttachment(e) ? 'Pick the one you use' : ''}) : '';
   const position = positionTitle(e.name);
   const grip = loggingPositions(e.name,e.attachment,e.unilateral).length
-    ? choiceField({label:position, value:gripLabel(e) || 'Choose…', field:'grip', context:exerciseDisplayName(e.name),
+    ? choiceField({label:position, value:setupGripLabel(e) || 'Choose…', field:'grip', context:exerciseDisplayName(e.name),
       artwork:!needsGrip(e) && e.grip ? setupArtwork('exercise',e.name,e.attachment,{grip:e.grip,closeup:true}) : '',
       attention:needsGrip(e) ? 'Pick a ' + position.toLowerCase() : ''}) : '';
 

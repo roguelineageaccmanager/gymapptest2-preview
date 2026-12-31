@@ -1,5 +1,6 @@
 import { devices, test, expect } from '@playwright/test';
 import { mockWebKitPresence } from './mock-presence.js';
+import { THEME_SETS } from '../../js/domain/appearance.js';
 
 // Exercise the real confirmation and sign-in views with a loopback-only SDK.
 async function enter(page, baseURL, signup = true, options = {}) {
@@ -81,12 +82,16 @@ test('Gemini reconnects without a reload and keeps food edits local until confir
   await expect(page.locator('[data-food-method=manual]')).toBeEnabled();
   await page.screenshot({path:info.outputPath('gemini-disconnected.png'),scale:'css',animations:'disabled'});
   await page.locator('[data-food-method=chat]').click();
-  await page.locator('#mealChatMessage').fill('oats');
-  await page.locator('[data-chat-send]').click();
-  await expect(page.locator('[data-chat-status]')).toContainText('connected');
-  await expect(page.locator('#mealChatMessage')).toHaveValue('oats');
+  await expect(page.locator('[data-food-toast]')).toHaveText('This is unavailable right now');
+  await page.context().setOffline(true);
+  for(const method of ['chat','barcode','meal','label']) {
+    await page.locator('[data-food-method='+method+']').click();
+    await expect(page.locator('[data-food-toast]')).toHaveText('No internet connection');
+    await expect(page.locator('.food-sheet')).toHaveCount(0);
+  }
+  await page.screenshot({path:info.outputPath('food-offline-toast.png'),scale:'css',animations:'disabled'});
+  await page.context().setOffline(false);
   expect(sent).toHaveLength(0);
-  await page.locator('.meal-chat-sheet [data-sheet-close]').click();
   await expect(page.locator('[data-refresh-gemini]')).toBeVisible();
   ready=true;
   await page.locator('[data-refresh-gemini]').click();
@@ -107,6 +112,11 @@ test('Gemini reconnects without a reload and keeps food edits local until confir
   await (await choose).setFiles([]);
   await expect(page.locator('[data-chat-tools]')).toBeHidden();
   await page.locator('#mealChatMessage').fill('50g rolled oats');
+  await page.context().setOffline(true);
+  await page.locator('[data-chat-send]').click();
+  await expect(page.locator('[data-food-toast]')).toHaveText('No internet connection');
+  await expect(page.locator('#mealChatMessage')).toHaveValue('50g rolled oats');
+  await page.context().setOffline(false);
   await expect(page.locator('[data-chat-send]')).toBeEnabled();
   await page.screenshot({path:info.outputPath('gemini-chat.png'),scale:'css'});
   expect(sent).toHaveLength(0);
@@ -246,18 +256,14 @@ test('Gemini scans meals and barcodes only on request, with retry and review',as
     const body=req.postDataJSON();
     sent.push(body);
     if(sent.length===1)return route.fulfill({status:503,json:{error:'unavailable'}});
-    return route.fulfill({json:{result:body.mode==='barcode'?{found:true,digits:'3017620422003'}:
+    return route.fulfill({json:{result:body.mode==='barcode'?(sent.length===4
+      ? {found:true,digits:'3017620422003',name:'Milk',label:{basis:'100ml',readable:true,kcal:46,package_ml:250}}
+      : {found:true,digits:'4006381333931'}):
       {items:[{name:'Oats',grams:50,kcal_100g:340,protein_100g:12,carbs_100g:55,fat_100g:7},
         {name:'Blueberries',grams:30,kcal_100g:55,protein_100g:.5,carbs_100g:12,fat_100g:0}]}}});
   });
-  await page.route('https://world.openfoodfacts.org/api/v3/product/4006381333931.json*',route=>
-    route.fulfill({status:404,headers:{'access-control-allow-origin':'*'},json:{}}));
   let lookups=0;
-  await page.route('https://world.openfoodfacts.org/api/v3/product/3017620422003.json*',route=>{
-    lookups++;
-    return route.fulfill({headers:{'access-control-allow-origin':'*'},json:{product:{
-      product_name:'Milk',quantity:'250 ml',nutrition_data_per:'100g',nutriments:{'energy-kcal_100g':46}}}});
-  });
+  await page.route('https://world.openfoodfacts.org/**',route=>{lookups++;return route.abort();});
   await enter(page,baseURL,false,{theme:'Purple',preferences:{clearBackgrounds:false}});
   const breakfast=page.locator('[data-meal=Breakfast]'),add=breakfast.locator('[data-diet-action=add]');
   const snap=name=>page.screenshot({path:info.outputPath(name+'.png'),scale:'css',animations:'disabled'});
@@ -275,6 +281,11 @@ test('Gemini scans meals and barcodes only on request, with retry and review',as
   await expect(page.locator('[data-package-camera]')).toBeVisible();
   await snap('meal-scanner');
   await attach();
+  await page.context().setOffline(true);
+  await scan.click();
+  await expect(editor.locator('[data-food-toast]')).toHaveText('No internet connection');
+  await expect(editor.locator('[data-package-preview]')).toBeVisible();
+  await page.context().setOffline(false);
   await editor.locator('[data-scan-note]').fill('No sugar');
   await expect(scan).toBeEnabled();
   await expect(editor.locator('[type=submit]')).toBeHidden();
@@ -307,12 +318,13 @@ test('Gemini scans meals and barcodes only on request, with retry and review',as
   expect(sent).toHaveLength(3);
   await scan.click();
   await expect(editor.locator('[name=food]')).toHaveValue('Milk');
-  expect(lookups).toBe(1);
+  expect(lookups).toBe(0);
   expect(sent[3]).toMatchObject({mode:'barcode',context:''});
   await expect(editor.locator('[name=portions]')).toHaveValue('250');
-  await editor.locator('[data-food-query]').fill('4006381333931');
+  await expect(editor.locator('[data-row-total]')).toContainText('115 kcal');
+  await attach();
   await expect(editor.locator('[type=submit]')).toBeHidden();
-  await editor.locator('[data-barcode]').click();
+  await scan.click();
   await expect(editor.locator('[data-barcode-label]')).toBeVisible();
   await expect(editor.locator('[name=food]')).toHaveValue('');
   await expect(editor.locator('[name=kcal]')).toHaveValue('');
@@ -333,7 +345,7 @@ test('Gemini scans meals and barcodes only on request, with retry and review',as
   await scan.click();
   await expect(editor.locator('[name=food]')).toHaveValue('Granola');
   await expect(editor.locator('[name=kcal]')).toHaveValue('340');
-  expect(sent[5]).toMatchObject({mode:'label',context:''});
+  expect(sent[6]).toMatchObject({mode:'label',context:''});
   await expect(editor.locator('[data-save-favorite]')).toBeChecked();
   await editor.locator('[type=submit]').click();
   await expect(breakfast).toContainText('Granola');
@@ -344,10 +356,151 @@ test('Gemini scans meals and barcodes only on request, with retry and review',as
   await expect(editor.locator('[name=food]')).toHaveValue('Cereal');
   await attach();
   await expect(editor.locator('[type=submit]')).toBeHidden();
-  await editor.locator('[data-enter-values]').click();
-  await expect(editor.locator('[name=food]')).toHaveValue('');
-  await expect(scan).toBeHidden();
+  await expect(editor.locator('[data-enter-values]')).toHaveCount(0);
+  await expect(editor.locator('[name=food]')).toHaveCount(0);
+  expect(lookups).toBe(0);
 });
+
+for (const [width,preset,clear,outlines] of [[320,'ultra-white-glass',true,true],[390,'graphite',true,true],[430,'volt',true,false]]) {
+  test('Gemini reviews drink volume, nutrition and macro score before logging at '+width,async({page,baseURL},info)=>{
+    await page.setViewportSize({width,height:width===320?680:844});
+    const requests=[];
+    const juice={name:'Orange juice',ml:1000,kcal_100ml:45,protein_100ml:.7,carbs_100ml:10.4,fat_100ml:.2};
+    const oats={name:'Oats with milk',grams:250,kcal_100g:152,protein_100g:6.4,carbs_100g:23.2,fat_100g:3.6};
+    await page.route('**/cloud-config.js',route=>route.fulfill({contentType:'text/javascript',
+      body:'window.GYM_CLOUD_CONFIG={url:location.origin,anonKey:"mock",foodVision:true};'}));
+    await page.route('**/functions/v1/food-vision',route=>{
+      if(route.request().method()==='GET') return route.fulfill({json:{ready:true}});
+      const req=route.request().postDataJSON();
+      requests.push(req);
+      const result=req.mode==='label' ? {name:'Orange juice',basis:'serving',serving_amount:250,serving_unit:'ml',package_ml:1000,
+        readable:true,kcal:112.5,protein:1.75,carbs:26,fat:.5,salt:0,fiber:-1} :
+        req.mode==='meal' ? {items:[oats,{...juice,ml:200}]} :
+          {reply:'Please review the portion.',update_estimate:true,items:[requests.length===1 ? oats : juice]};
+      return route.fulfill({json:{result}});
+    });
+    const preferences={...THEME_SETS.find(p=>p.id===preset).appearance,clearBackgrounds:clear,keepOutlines:outlines};
+    await enter(page,baseURL,false,{preferences});
+    await page.evaluate(async()=>{
+      const {write}=await import('/js/core/store.js');
+      const {diaryOwnerKey}=await import('/js/ui/daily-goals.js');
+      write(diaryOwnerKey()+':goals',{kcal:2600,protein:180,carbs:280,fat:80});
+    });
+    const snap=async name=>{
+      const sheet=page.locator('.sheet-backdrop.open:not(.closing) .sheet-body').last();
+      expect(await sheet.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+      await page.screenshot({path:info.outputPath(width+'-'+name+'.png'),scale:'css',animations:'disabled'});
+    };
+    const diary=()=>page.evaluate(async()=>{
+      const {read}=await import('/js/core/store.js');
+      const {diaryOwnerKey}=await import('/js/ui/daily-goals.js');
+      return read(diaryOwnerKey(),[]);
+    });
+    const add=page.locator('[data-meal=Breakfast] [data-diet-action=add]');
+    await page.locator('.nav-btn[data-page=diet]').click();
+    await add.click();
+    await expect(page.locator('[data-food-method]:enabled')).toHaveCount(5);
+    await snap('picker');
+    await page.locator('[data-food-method=chat]').click();
+    const box=page.locator('#mealChatMessage'), total=page.locator('[data-food-total]');
+    await box.fill('Oats with milk, 250 g');
+    await box.press('Enter');
+    await expect(total).toContainText('380 kcal');
+    await expect(total.locator('[data-estimate-macros] b')).toHaveText(['16 g','58 g','9 g']);
+    await expect(total.locator('[data-estimate-score]')).toContainText('82/100');
+    await expect(total.locator('.meal-estimate-edit')).toBeVisible();
+    await snap('estimate');
+    await total.click();
+    await page.locator('.diet-values summary').first().click();
+    await expect(page.locator('[name=carbs]')).toHaveValue('23.2');
+    await expect(page.locator('.diet-food-fields > .field > span .icon')).toHaveCount(2);
+    await expect(page.locator('[data-estimate-macro=carbs] .icon')).toHaveCount(1);
+    const expectGrouped=async selector=>{
+      const group=page.locator(selector).first();
+      await expect(group).toHaveCSS('outline-style',outlines?'solid':'none');
+      if(clear)await expect(group).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    };
+    await expectGrouped('.meal-chat-result');
+    await expectGrouped('.diet-food-fields');
+    await snap('edit');
+    await total.click();
+    await box.fill('Actually one litre of orange juice instead');
+    await box.press('Enter');
+    await expect(total).toContainText('450 kcal');
+    await expect(total).toContainText('1 L');
+    await total.click();
+    await expect(page.locator('[name=portions]')).toHaveValue('1000');
+    await page.locator('[data-food-amount="250"]').click();
+    await expect(page.locator('[data-food-amount="250"]')).toHaveAttribute('aria-pressed','true');
+    await expect(total).toContainText('113 kcal');
+    await expect(total.locator('[data-estimate-macros] b')).toHaveText(['1.8 g','26 g','0.5 g']);
+    await snap('drink');
+    await total.click();
+    expect(await diary()).toHaveLength(0);
+    await page.locator('.meal-chat-sheet [type=submit]').click();
+    await expect(add).toBeVisible();
+    const [logged]=await diary();
+    expect(logged).toMatchObject({name:'Orange juice',portions:2.5,mlPerServing:100,carbs:10.4});
+    expect(logged).not.toHaveProperty('gramsPerServing');
+    const png=await page.evaluate(()=>document.createElement('canvas').toDataURL().split(',')[1]);
+    const attach=()=>page.locator('[data-package-file]').setInputFiles({name:'carton.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+    await add.click();
+    await page.locator('[data-food-method=meal]').click();
+    await attach();
+    await page.locator('[data-scan-note]').fill('200 ml from a 1 L carton');
+    expect(requests).toHaveLength(2);
+    await page.locator('[data-read-gemini]').click();
+    await expect(total).toContainText('470 kcal');
+    expect(requests[2]).toMatchObject({mode:'meal',note:'200 ml from a 1 L carton'});
+    await expect(page.locator('fieldset[data-ml="100"] [name=portions]')).toHaveValue('200');
+    const editor=page.locator('.food-editor');
+    await expectGrouped('.scan-estimate');
+    await expectGrouped('.diet-food-fields');
+    await expect(editor.locator('.sheet-head')).toBeInViewport({ratio:.99});
+    await expect(total).toBeInViewport({ratio:.99});
+    const save=editor.locator('[type=submit]');
+    await expect(save).toBeInViewport({ratio:.99});
+    const button=await save.boundingBox();
+    expect(page.viewportSize().height-button.y-button.height).toBeLessThan(42);
+    const entries=editor.locator('.diet-food-fields');
+    for(const entry of await entries.all()){
+      const remove=await entry.locator('[data-remove-food]').boundingBox();
+      const favorite=await entry.locator('.food-favorite-toggle').boundingBox();
+      expect(Math.abs(remove.y-favorite.y)).toBeLessThan(2);
+      expect(favorite.x).toBeGreaterThan(remove.x+remove.width);
+    }
+    const another=editor.locator('[data-extra-food]');
+    await expect(another).toBeInViewport({ratio:.99});
+    expect((await another.boundingBox()).y).toBe(button.y);
+    await snap('scan');
+    await editor.locator('.sheet-body').evaluate(el=>{el.scrollTop=el.scrollHeight;});
+    await expect(entries.last().locator('[data-remove-food]')).toBeInViewport({ratio:.99});
+    expect((await save.boundingBox()).y).toBe(button.y);
+    await snap('scan-bottom');
+    await another.click();
+    await expect(entries).toHaveCount(3);
+    await expect(entries.last().locator('[name=food]')).toBeFocused();
+    await entries.last().locator('[data-remove-food]').click();
+    await expect(entries).toHaveCount(2);
+    await entries.last().locator('[data-save-favorite]').check();
+    await entries.first().locator('[data-remove-food]').click();
+    await expect(entries).toHaveCount(1);
+    await expect(entries.locator('[data-save-favorite]')).toBeChecked();
+    await expect(total).toContainText('90 kcal');
+    await page.locator('.food-editor [data-sheet-close]').click();
+    await page.locator('[data-food-method=label]').click();
+    await attach();
+    await page.locator('[data-read-gemini]').click();
+    await expect(page.locator('[name=portions]')).toHaveValue('250');
+    await expect(page.locator('[name=carbs]')).toHaveValue('10.4');
+    await expect(page.locator('[name=fiber]')).toHaveValue('');
+    await expect(page.locator('[name=saltGrams]')).toHaveValue('0');
+    await page.locator('[data-food-amount="1000"]').click();
+    await expect(page.locator('[data-row-total]')).toContainText('450 kcal');
+    expect(requests[3]).toMatchObject({mode:'label',context:''});
+    expect(await diary()).toHaveLength(1);
+  });
+}
 
 async function expectFullScreen(dialog,{width,height},y=0) {
   await expect(dialog.locator('.sheet-handle')).toHaveCount(0);

@@ -28,11 +28,13 @@ test('rejects unknown setups and separates grips and straps even within one sess
   const lifts = [{...base,grip:'overhand'},{...base,grip:'underhand'}];
   const runs = [{...base,sets:[{...row(20),setup:{grip:'overhand'}},{...row(15),setup:{grip:'underhand'}}]},
     {...bench,sets:[{...row(50),setup:{straps:true}},{...row(65),setup:{straps:false}}]}];
-  const series = latestSeries(runs,[...lifts,bench]);
-  expect(series.map(group => group.points[0].w).sort()).toEqual([50,60,65,65]);
-  expect(series.filter(group=>group.metric==='effective').map(group=>group.rule.grip)).toEqual(['overhand','underhand']);
+  const series = latestSeries([...runs,{...base,sets:[row(10)]}],[...lifts,bench,base]);
+  expect(series.map(group => group.points[0].w).sort()).toEqual([50,60,65,65,70]);
+  expect(series.filter(group=>group.metric==='effective').map(group=>[group.rule.grip,group.points[0].w]))
+    .toEqual([['overhand',60],['underhand',65],['',70]]);
   expect(latestSeries([{...lifts[0],bodyWeightKg:undefined}])).toEqual([]);
-  expect(latestSeries([base])).toEqual([]);
+  expect(latestSeries([{...base,grip:'invalid'}])).toEqual([]);
+  expect(latestSeries([base],lifts)).toEqual([]);
 });
 
 test('timed, loaded, and bodyweight series do not share measurements', () => {

@@ -156,6 +156,13 @@ function sampleTraining(person, index, today) {
   }};
 }
 
+// Sample profiles have their own fixed targets, independent of the viewer's diary.
+const sampleMealGoals = new Map([
+  [alex.userId, {kcal:2200, protein:145, carbs:270, fat:60}],
+  ['demo-mia', {kcal:1700, protein:110, carbs:207, fat:48}],
+  ['demo-jay', {kcal:2500, protein:160, carbs:285, fat:80}],
+]);
+
 function sampleMeals(date, today, index) {
   if (date > ymd(today) || date < ymd(addDays(today,-29))) return [];
   const oats = (Number(date.slice(-2)) + index) % 2;
@@ -185,7 +192,8 @@ export function demoProfileData(row) {
   if (index < 0) return {row, split:[], readMonth:() => ({counts:new Map(), names:new Map()}), readMeals:() => []};
   const today = new Date();
   const {split, rank_details, readMonth} = sampleTraining(people[index], index, today);
-  return {row:{...row, rank_details}, split, readMonth, readMeals:date => sampleMeals(date, today, index)};
+  return {row:{...row, rank_details}, split, readMonth, readMeals:date => sampleMeals(date, today, index),
+    mealGoals:sampleMealGoals.get(row.user_id)};
 }
 
 export const demoSocial = {
