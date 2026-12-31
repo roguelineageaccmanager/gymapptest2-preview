@@ -172,3 +172,42 @@ test('a custom gym step is reused in Adjust set and manual pounds survive switch
   await expect(sheet.locator('[data-machine-step]')).toContainText('7.5 lb');
   await expect(sheet.getByRole('option',{name:'26.5',exact:true})).toHaveCount(0);
 });
+
+test('changing machine steps keeps an exact draft without adding it to the rack',async ({page})=>{
+  const rows = await workout(page,{previous:'45'});
+  const first = rows.first(), sheet = page.locator('.weight-picker-sheet');
+  const toggle = sheet.locator('[data-weight-exact]');
+  await first.locator('[data-pick-weight]').click();
+  await toggle.click();
+  await sheet.getByRole('textbox',{name:'Exact weight (kg)'}).fill('46.75');
+  await toggle.click();
+  await expect(sheet.getByRole('option',{selected:true})).toHaveText('46.75');
+  await sheet.locator('[data-machine-step]').click();
+  await page.locator('[data-step-value="10"]').click();
+  await expect(sheet.locator('[data-machine-step]')).toContainText('10 kg');
+  await expect(sheet.getByRole('option',{selected:true})).toHaveText('46.75');
+  await expect(first.locator('.w')).toHaveValue('45');
+  await sheet.getByRole('button',{name:'Apply'}).click();
+  await expect(first.locator('.w')).toHaveValue('46.75');
+  await rows.last().locator('[data-pick-weight]').click();
+  await expect(sheet.locator('[data-machine-step]')).toContainText('10 kg');
+  await expect(sheet.getByRole('option',{name:'46.75',exact:true})).toHaveCount(0);
+});
+
+test('clearing an exact load survives the wheel and a step change until Apply',async ({page})=>{
+  const rows = await workout(page,{previous:'45'});
+  const first = rows.first(), sheet = page.locator('.weight-picker-sheet');
+  const toggle = sheet.locator('[data-weight-exact]');
+  await first.locator('[data-pick-weight]').click();
+  await toggle.click();
+  await sheet.getByRole('textbox',{name:'Exact weight (kg)'}).clear();
+  await toggle.click();
+  const selected = sheet.getByRole('option',{selected:true});
+  await expect(selected).toHaveAccessibleName('No weight entered');
+  await sheet.locator('[data-machine-step]').click();
+  await page.locator('[data-step-value="10"]').click();
+  await expect(selected).toHaveAccessibleName('No weight entered');
+  await expect(first.locator('.w')).toHaveValue('45');
+  await sheet.getByRole('button',{name:'Apply'}).click();
+  await expect(first.locator('.w')).toHaveValue('');
+});

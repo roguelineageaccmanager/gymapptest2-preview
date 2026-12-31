@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Plan, Calendar and workout controls integration · Preview 5.5.2 · 4e677f71f1ea145c
+
+- Merged Plan and Calendar `8e5ea3ae` and workout controls `44fea941` on top of `f15adc2d`. Kept per-gym machine steps, equipment inventories and automatic warm-up calculations.
+- In the single-value picker, switching back to the wheel and changing machine steps now preserve an exact or intentionally cleared load until Apply. The draft stays local to the sheet. Two regression tests cover this interaction in `tests/ui/workout-controls.spec.js`.
+- Lint and worker verification passed. Integration checks covered 358 unit tests, 67 Chrome cases followed by 20 focused cases after the draft fix (69 distinct), and 15 offline and recovery checks including historical upgrades. Inspected demo layouts at 320, 390 and 430 px.
+
 ## Plan, Training and Calendar · Preview branch build 034356ec8a037f23
 
 - Continued `codex/plan-calendar-polish` from `37a64f9a` on Preview base `f15adc2d`. Quick setup shows workout artwork, weekday choices and weekly or one-off dates. Both schedule dialogs now open the same New workout prompt as My workouts even when that pane is unmounted. Saving Quick setup moves focus to the scheduled day.

@@ -1539,6 +1539,16 @@ async function pickSetValue(button) {
         detail.textContent = weightDetail(options[selected],stockUnit);
         sheet.querySelector('.form-status').textContent = '';
       });
+      const kind = reps ? 'reps' : 'weight';
+      let manualOption;
+      const restoreDraft = draft => {
+        const local = {...picker,options,index};
+        centerDraft({kind,picker:local,wheel,center,input},draft);
+        index = local.index;
+        manualOption = options[selected];
+        hints = hasWeightDetail(options);
+        detail.hidden = !hints;
+      };
       const changeStep = sheet.querySelector('[data-machine-step]');
       if (changeStep) changeStep.onclick = async () => {
         const next = await pickMachineStep(rule,step,stockUnit);
@@ -1549,24 +1559,29 @@ async function pickSetValue(button) {
           sheet.querySelector('.form-status').textContent = 'Choose a smaller step for this machine.';
           return;
         }
-        // Keep the draft selection on the new wheel when possible. A cancelled
-        // picker must never update the gym, the workout, or its pending rounds.
-        const current = options[selected]?.kg;
+        // A manual value (including a cleared set) belongs to this sheet, even
+        // when it was on the old stack but falls between the new pins.
+        const current = options[selected];
+        const draft = !wheel.hidden && current && (current === manualOption || current.exact || current.value === '')
+          ? wheelValue(kind,options,selected,index,input,picker) : null;
         ({options,index,step} = updated);
-        selected = options.findIndex(item=>item.kg === current);
+        selected = options.findIndex(item=>item.kg === current?.kg);
         if (selected < 0) selected = index;
         hints = hasWeightDetail(options);
         replaceContent(changeStep,stepLabel());
         replaceContent(wheel,optionRows());
         wheel.removeAttribute('aria-activedescendant');
-        if (!wheel.hidden) { center(selected); wheel.focus({preventScroll:true}); }
+        if (!wheel.hidden) {
+          if (draft != null) restoreDraft(draft);
+          else center(selected);
+          wheel.focus({preventScroll:true});
+        }
       };
       if (!exactFirst && selected >= 0) {
         center(selected);
         wheel.focus({preventScroll:true});
       }
       sheet.querySelector('[data-weight-exact]').onclick = event => {
-        const kind = reps ? 'reps' : 'weight';
         const draft = wheel.hidden && exact.value ? manualSetValue(exact,kind,unit,initial,sheet,manualInitial) : '';
         if (draft == null) return;
         wheel.hidden = !wheel.hidden;
@@ -1575,13 +1590,7 @@ async function pickSetValue(button) {
         sheet.querySelector('.form-status').textContent = '';
         exact.removeAttribute('aria-invalid');
         if (manual.hidden) {
-          if (draft !== '') {
-            const local = {...picker,options,index};
-            centerDraft({kind,picker:local,wheel,center,input},draft);
-            index = local.index;
-            hints = hasWeightDetail(options);
-          } else center(selected);
-          detail.hidden = !hints;
+          restoreDraft(draft);
           wheel.focus();
         } else {
           detail.hidden = true;
