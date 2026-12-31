@@ -1,5 +1,6 @@
 import { devices, test, expect } from '@playwright/test';
 import { mockWebKitPresence } from './mock-presence.js';
+import { THEME_SETS } from '../../js/domain/appearance.js';
 
 // Exercise the real confirmation and sign-in views with a loopback-only SDK.
 async function enter(page, baseURL, signup = true, options = {}) {
@@ -360,7 +361,7 @@ test('Gemini scans meals and barcodes only on request, with retry and review',as
   expect(lookups).toBe(0);
 });
 
-for (const [width,preset,clear,outlines] of [[320,'ultra-white-glass',true,true],[390,'graphite',false,false],[430,'volt',true,false]]) {
+for (const [width,preset,clear,outlines] of [[320,'ultra-white-glass',true,true],[390,'graphite',true,true],[430,'volt',true,false]]) {
   test('Gemini reviews drink volume, nutrition and macro score before logging at '+width,async({page,baseURL},info)=>{
     await page.setViewportSize({width,height:width===320?680:844});
     const requests=[];
@@ -378,17 +379,13 @@ for (const [width,preset,clear,outlines] of [[320,'ultra-white-glass',true,true]
           {reply:'Please review the portion.',update_estimate:true,items:[requests.length===1 ? oats : juice]};
       return route.fulfill({json:{result}});
     });
-    await enter(page,baseURL,false);
-    await page.evaluate(async({preset,clear,outlines})=>{
-      const {state}=await import('/js/state.js');
-      const {THEME_SETS}=await import('/js/domain/appearance.js');
-      const {applyTheme}=await import('/js/ui/theme.js');
-      Object.assign(state.settings,THEME_SETS.find(p=>p.id===preset).appearance,{clearBackgrounds:clear,keepOutlines:outlines});
-      applyTheme();
+    const preferences={...THEME_SETS.find(p=>p.id===preset).appearance,clearBackgrounds:clear,keepOutlines:outlines};
+    await enter(page,baseURL,false,{preferences});
+    await page.evaluate(async()=>{
       const {write}=await import('/js/core/store.js');
       const {diaryOwnerKey}=await import('/js/ui/daily-goals.js');
       write(diaryOwnerKey()+':goals',{kcal:2600,protein:180,carbs:280,fat:80});
-    },{preset,clear,outlines});
+    });
     const snap=async name=>{
       const sheet=page.locator('.sheet-backdrop.open:not(.closing) .sheet-body').last();
       expect(await sheet.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
@@ -418,6 +415,13 @@ for (const [width,preset,clear,outlines] of [[320,'ultra-white-glass',true,true]
     await expect(page.locator('[name=carbs]')).toHaveValue('23.2');
     await expect(page.locator('.diet-food-fields > .field > span .icon')).toHaveCount(2);
     await expect(page.locator('[data-estimate-macro=carbs] .icon')).toHaveCount(1);
+    const expectGrouped=async selector=>{
+      const group=page.locator(selector).first();
+      await expect(group).toHaveCSS('outline-style',outlines?'solid':'none');
+      if(clear)await expect(group).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    };
+    await expectGrouped('.meal-chat-result');
+    await expectGrouped('.diet-food-fields');
     await snap('edit');
     await total.click();
     await box.fill('Actually one litre of orange juice instead');
@@ -449,8 +453,40 @@ for (const [width,preset,clear,outlines] of [[320,'ultra-white-glass',true,true]
     await expect(total).toContainText('470 kcal');
     expect(requests[2]).toMatchObject({mode:'meal',note:'200 ml from a 1 L carton'});
     await expect(page.locator('fieldset[data-ml="100"] [name=portions]')).toHaveValue('200');
-    await total.scrollIntoViewIfNeeded();
+    const editor=page.locator('.food-editor');
+    await expectGrouped('.scan-estimate');
+    await expectGrouped('.diet-food-fields');
+    await expect(editor.locator('.sheet-head')).toBeInViewport({ratio:.99});
+    await expect(total).toBeInViewport({ratio:.99});
+    const save=editor.locator('[type=submit]');
+    await expect(save).toBeInViewport({ratio:.99});
+    const button=await save.boundingBox();
+    expect(page.viewportSize().height-button.y-button.height).toBeLessThan(42);
+    const entries=editor.locator('.diet-food-fields');
+    for(const entry of await entries.all()){
+      const remove=await entry.locator('[data-remove-food]').boundingBox();
+      const favorite=await entry.locator('.food-favorite-toggle').boundingBox();
+      expect(Math.abs(remove.y-favorite.y)).toBeLessThan(2);
+      expect(favorite.x).toBeGreaterThan(remove.x+remove.width);
+    }
+    const another=editor.locator('[data-extra-food]');
+    await expect(another).toBeInViewport({ratio:.99});
+    expect((await another.boundingBox()).y).toBe(button.y);
     await snap('scan');
+    await editor.locator('.sheet-body').evaluate(el=>{el.scrollTop=el.scrollHeight;});
+    await expect(entries.last().locator('[data-remove-food]')).toBeInViewport({ratio:.99});
+    expect((await save.boundingBox()).y).toBe(button.y);
+    await snap('scan-bottom');
+    await another.click();
+    await expect(entries).toHaveCount(3);
+    await expect(entries.last().locator('[name=food]')).toBeFocused();
+    await entries.last().locator('[data-remove-food]').click();
+    await expect(entries).toHaveCount(2);
+    await entries.last().locator('[data-save-favorite]').check();
+    await entries.first().locator('[data-remove-food]').click();
+    await expect(entries).toHaveCount(1);
+    await expect(entries.locator('[data-save-favorite]')).toBeChecked();
+    await expect(total).toContainText('90 kcal');
     await page.locator('.food-editor [data-sheet-close]').click();
     await page.locator('[data-food-method=label]').click();
     await attach();

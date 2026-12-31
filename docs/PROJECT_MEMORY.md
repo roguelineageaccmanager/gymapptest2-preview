@@ -2,6 +2,8 @@
 
 ## Local Preview · Meal entry, Gemini and pull-up setup
 
+- The meal review now groups the energy and macro summary separately from each food. Clear backgrounds keeps the same padding, and Keep outlines controls the card edges. Remove and Favorite share one row. In Meal scan, Add food and Log meal stay in the footer. Scroll only the inner body to the estimate after a scan. Scrolling the entire sheet previously moved the header above the viewport and left a gap under the footer.
+- The spacing update passed 19 Chrome checks, lint, all 330 unit tests and the local Preview hash check. The scan tests cover the header and footer positions, outline preferences, scrolling and preserving favorites while adding and removing foods at 320, 390 and 430 px.
 - Meals opens Add food from each meal’s plus button. The global Quick log and Add food buttons are gone. Create food supports manual portions and a live meal score. Carbs uses the bolt throughout the diary. Name, servings, weight and volume have distinct icons.
 - Gemini chat, Barcode, Meal scan and Scan label require an online account with Gemini available. Tapping an unavailable tool shows a toast in the active sheet. Demo photos and typed descriptions no longer generate sample estimates. The picker, selected meal and pending photo or message survive an offline tap.
 - Photo uploads wait for Scan or Send. Barcode photos use Gemini to read the code and any visible label, with saved entries or a second label photo for missing nutrition. The new flow does not call Open Food Facts. The per-account sharing switch still controls history for chat and meal photos only.

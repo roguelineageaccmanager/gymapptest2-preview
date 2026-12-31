@@ -632,7 +632,7 @@ function portionLabel(unit){
   return html`${icon}${text}`;
 }
 
-function foodFields(row={}, removable=false, compact=false) {
+function foodFields(row={}, removable=false, compact=false, pinned) {
   const measured = row.gramsPerServing || row.mlPerServing;
   const measure = row.mlPerServing ? 'ml' : row.gramsPerServing ? 'g' : '';
   const basis = measure ? tr('per ','pro ')+measured+' '+measure : tr('per serving','pro Portion');
@@ -657,7 +657,10 @@ function foodFields(row={}, removable=false, compact=false) {
       ${qualityFields(row,basis)}
     </details>${compact ? html`</details>` : ''}
     <p class="diet-row-total" data-row-total aria-live="polite"></p>
-    ${removable ? html`<button type="button" class="link-btn" data-remove-food>${icons.trash}${tr('Remove food','Entfernen')}</button>` : ''}</fieldset>`;
+    ${removable ? html`<div class="food-item-actions">
+      <button type="button" class="link-btn" data-remove-food aria-label="${tr('Remove food','Essen entfernen')}">${icons.trash}${tr('Remove','Entfernen')}</button>
+      ${favoriteCheckbox(row,pinned,true)}
+    </div>` : ''}</fieldset>`;
 }
 
 // Use the same portion math for the reply, editor and saved meal.
@@ -680,8 +683,9 @@ function updateFoodTotals(sheet){
     }
     const line=group.querySelector('[data-row-total]');
     if(line) {
-      const label = row.kcal!=null && row.portions ? nutrientTotal([row],'kcal').text+tr(' kcal for this amount',' kcal für diese Menge')+
-        (row.protein!=null?' · '+nutrientTotal([row],'protein').text+' '+nutrientName('Protein'):'') : '';
+      const unit=total ? ' kcal' : tr(' kcal for this amount',' kcal für diese Menge');
+      const label = row.kcal!=null && row.portions ? nutrientTotal([row],'kcal').text+unit+
+        (row.protein!=null?' · '+nutrientTotal([row],'protein').text+tr(' protein',' Eiweiß'):'') : '';
       if (line.textContent !== label) line.textContent=label;
     }
   }
@@ -962,11 +966,10 @@ function aiRow(list,item,pinned){
   const row={name:item.name.slice(0,100),[drink?'mlPerServing':'gramsPerServing']:100,portions:item[key]/100,
     source:'AI estimate'};
   for(const id of [...macroKeys,'fiber','sugar'])row[id]=aiRound(item[id+suffix],id==='kcal'?1:10);
-  appendContent(list,foodFields(row,true,true));
+  appendContent(list,foodFields(row,true,true,pinned));
   const group=list.lastElementChild;
   group.foodSnapshot=row;
   group.dataset.ai='';
-  appendContent(group,favoriteCheckbox({name:item.name},pinned));
   if(range || item.assumption){
     const note=document.createElement('p');
     note.className='muted small diet-ai-note';
@@ -1157,7 +1160,6 @@ function mountMealChat(sheet, list, owner, signal) {
   });
   on(sheet,'click','[data-extra-food]',() => {
     appendContent(list,foodFields({},true));
-    appendContent(list.lastElementChild,favoriteCheckbox());
     list.lastElementChild.querySelector('[name=food]').focus();
     updateActions();
   });
@@ -1211,7 +1213,7 @@ export async function editFood(meal, existing, mode='manual', showQuality=false,
     ${chat ? chatStart() : ''}
     ${mealScan ? html`<div class="meal-chat-estimate scan-estimate" data-food-total hidden aria-live="polite">${estimateContent()}</div>` : ''}
     <div data-food-list>${chat||scanning ? '' : foodFields(existing||preset||{})}</div>
-    ${chat ? chatComposer() : mealScan ? html`<button type="button" class="link-btn" data-extra-food hidden>${icons.plus} ${tr('Add another food','Essen ergänzen')}</button>` : favoriteCheckbox(existing||preset)}
+    ${chat ? chatComposer() : mealScan ? html`<button type="button" class="btn btn-soft" data-extra-food hidden>${icons.plus}${tr('Add food','Ergänzen')}</button>` : favoriteCheckbox(existing||preset)}
     <p class="form-error" aria-live="polite"></p>`,
     onMount(sheet) {
       const list=sheet.querySelector('[data-food-list]'), submit=sheet.querySelector('button[type=submit]');
@@ -1268,6 +1270,7 @@ export async function editFood(meal, existing, mode='manual', showQuality=false,
       if(scanning){
         const valid=()=>key()===accountKey && !lifetime.signal.aborted;
         const more=sheet.querySelector('[data-extra-food]');
+        if(mealScan)submit.before(more);
         const syncMeal=()=>{
           submit.hidden=more.hidden=!list.querySelector('fieldset');
           updateFoodTotals(sheet);
@@ -1296,7 +1299,6 @@ export async function editFood(meal, existing, mode='manual', showQuality=false,
           on(sheet,'click','[data-remove-food]',(_,btn)=>{btn.closest('fieldset').remove();syncMeal();});
           on(sheet,'click','[data-extra-food]',()=>{
             appendContent(list,foodFields({},true));
-            appendContent(list.lastElementChild,favoriteCheckbox());
             syncMeal();
             list.lastElementChild.querySelector('[name=food]').focus();
           });
@@ -1335,7 +1337,11 @@ export async function editFood(meal, existing, mode='manual', showQuality=false,
             replaceContent(list,html``);
             for(const item of foods) aiRow(list,item);
             syncMeal();
-            sheet.querySelector('[data-food-total]').scrollIntoView({block:'start'});
+            // Scroll the review pane only. Moving the outer sheet hides its header and displaces Log meal.
+            const body=sheet.querySelector('.sheet-body'), total=sheet.querySelector('[data-food-total]');
+            requestAnimationFrame(()=>{
+              if(valid() && !total.hidden) body.scrollTop=total.offsetTop;
+            });
             return result.question||result.note||tr('Review your portions before logging.','Prüfe die Portionen vor dem Speichern.');
           }
         });
@@ -1410,9 +1416,9 @@ export async function editFood(meal, existing, mode='manual', showQuality=false,
 
 const favorites = () => [...new Map(read(key()+':favorites',[]).map(row=>[favoriteKey(row),row])).values()];
 
-function favoriteCheckbox(row,pinned) {
-  const checked = row && (pinned?.get(favoriteKey(row)) ?? favorites().some(item=>favoriteKey(item)===favoriteKey(row)));
-  return html`<label class="toggle compact food-favorite-toggle"><span>${icons.star} ${tr('Save as favorite','Als Favorit speichern')}</span><input type="checkbox" aria-label="${tr('Save as favorite','Als Favorit speichern')}" data-save-favorite${checked ? html` checked` : ''}></label>`;
+function favoriteCheckbox(row,pinned,compact=false) {
+  const checked = row?.name && (pinned?.get(favoriteKey(row)) ?? favorites().some(item=>favoriteKey(item)===favoriteKey(row)));
+  return html`<label class="toggle compact food-favorite-toggle"><span>${icons.star} ${compact?tr('Favorite','Favorit'):tr('Save as favorite','Als Favorit speichern')}</span><input type="checkbox" aria-label="${tr('Save as favorite','Als Favorit speichern')}" data-save-favorite${checked ? html` checked` : ''}></label>`;
 }
 
 const recipes = () => read(key()+':recipes',[]);

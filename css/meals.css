@@ -239,15 +239,50 @@ html:root body .food-add-sheet .pantry-tabs > button[role=tab] { min-height: 52p
 .food-editor :is(.form-status,.form-error,[data-food-list]):empty,
 .food-editor .sheet-actions:not(:has(> button:not([hidden]))) { display:none; }
 .package-preview .icon { width: 18px; height: 18px; flex: none; }
-html:root :is(.food-editor,.meal-chat-sheet) :is(.food-scan-panel,.food-barcode-lookup,.diet-food-fields) {
-  min-width: 0; display: grid; gap: 16px; padding: 0; background: transparent; border: 0; margin: 0;
+/* Keep the viewport, header and primary action still while long estimates scroll. */
+#sheetRoot .sheet-fullscreen > .food-sheet { overflow: clip; }
+.food-sheet .sheet-body { scroll-padding-block: 10px; }
+html:root .food-editor .sheet-head { padding-block: 2px 12px; }
+html:root .food-editor .food-scan-panel {
+  min-width: 0; display: grid; gap: 12px; padding: 0; background: transparent; border: 0; margin: 0;
 }
-html:root :is(.food-editor,.meal-chat-sheet) .diet-food-fields { grid-template-columns: minmax(0,1fr) minmax(88px,.54fr); padding: 16px; border-radius: 19px; background: var(--surface); }
-.food-editor [data-food-list] { display: grid; gap: 16px; }
-html:root .food-editor .sheet-body { display: flex; flex-direction: column; gap: 16px; padding-block-end: 8px; }
+html:root :is(.food-editor,.meal-chat-sheet) .diet-food-fields {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(104px,.57fr); min-width: 0;
+  gap: 10px 12px; padding: 14px; margin: 0; background: var(--panel-fill); border: 0;
+}
+html:root .food-sheet :is(.diet-food-fields,.meal-chat-result,.scan-estimate) {
+  border-radius: 18px; outline: var(--panel-frame); outline-offset: -1px;
+}
+.food-sheet [data-food-list] { display: grid; gap: 12px; }
+html:root .food-editor .sheet-body { position: relative; display: flex; flex-direction: column; gap: 12px; padding-block-end: 8px; }
 .food-editor .sheet-body > * { flex: none; }
+html:root .food-sheet .diet-food-fields:has(.food-item-actions) { row-gap: 8px; padding-block: 12px 6px; }
+html:root[data-keep-outlines] .food-sheet :is(.diet-food-fields,.meal-chat-result,.scan-estimate) {
+  outline-color: color-mix(in srgb, var(--keep-outline) 55%, color-mix(in srgb,var(--text) 32%,transparent));
+}
+.food-sheet .food-item-actions {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  column-gap: 8px; border-top: 1px solid color-mix(in srgb,var(--text) 12%,transparent); padding-top: 2px;
+}
+.food-sheet .food-item-actions [data-remove-food], .food-sheet .food-item-actions .food-favorite-toggle {
+  display: inline-flex; gap: 6px; align-items: center; min-height: 44px; margin: 0; padding: 0;
+  color: var(--muted); font-size: 13px; font-weight: 660;
+}
+.food-sheet .food-item-actions [data-remove-food] .icon { width: 16px; height: 16px; }
+.food-sheet .food-item-actions .food-favorite-toggle span { font-size: 13px; }
+.food-sheet .diet-food-fields .diet-row-total { margin: 0; font-size: 14px; font-weight: 650; }
+.food-sheet .diet-food-fields:only-child:has(.food-item-actions) .diet-row-total { display: none; }
+.food-sheet .diet-values { margin-block: -4px; }
+.food-sheet .diet-values > summary { min-height: 44px; font-size: 14px; }
+.food-sheet .diet-values > summary .icon { width: 16px; height: 16px; }
+.food-sheet .diet-values .diet-nutrients { margin: 0; }
+.food-sheet .diet-values .nutrition-details { margin-top: 6px; }
+.food-sheet [data-extra-food] {
+  display: flex; align-items: center; gap: 6px; justify-content: center;
+  min-height: 44px; font-size: 14px; padding: 0 10px; align-self: center;
+}
 html:root :is(.food-editor,.meal-chat-sheet) .diet-food-fields .field > span { font-size: 13px; color: var(--muted); }
-html:root :is(.food-editor,.meal-chat-sheet) .diet-nutrients { gap: 15px 12px; }
+html:root :is(.food-editor,.meal-chat-sheet) .diet-nutrients { gap: 10px 12px; }
 html:root .food-sheet .diet-food-fields .field > span { display: flex; align-items: center; gap: 4px; line-height: 1.3; }
 html:root .food-sheet .diet-food-fields > .field > span { white-space: nowrap; }
 .food-sheet .diet-food-fields > .field > span .icon { width:16px; height:16px; color:var(--accent-text); flex:none; }
@@ -260,16 +295,21 @@ html:root .food-sheet .diet-food-fields > .field > span { white-space: nowrap; }
   .food-sheet .diet-food-fields > .field > span .icon { width:14px; height:14px; }
 }
 :is(.food-editor,.meal-chat-sheet) .diet-nutrients .field .icon { color: var(--accent-text); width: 16px; height: 16px; flex: none; }
-html:root :is(.food-editor,.meal-chat-sheet) .input { min-height: 48px; font-size: 16px; border-radius: 13px; }
+html:root :is(.food-editor,.meal-chat-sheet) .input { min-height: 44px; font-size: 16px; border-radius: 12px; }
+html:root[data-keep-outlines] .food-sheet .diet-food-fields .input:not(:focus) {
+  border: 1px solid color-mix(in srgb,var(--keep-outline) 64%,var(--food-line)); outline: 0;
+}
 :is(.food-editor,.meal-chat-sheet) .food-favorite-toggle { border: 0; padding: 0 4px; }
 :is(.food-editor,.meal-chat-sheet) .food-favorite-toggle span { font-size: 14px; }
 :is(.food-editor,.meal-chat-sheet) .nutrition-details > summary { display: flex; list-style: none; align-items: center; gap: 7px; }
 :is(.food-editor,.meal-chat-sheet) .nutrition-details > summary::-webkit-details-marker { display:none; }
 :is(.food-editor,.meal-chat-sheet) .nutrition-details summary small { margin-inline-start: auto; }
 :is(.food-editor,.meal-chat-sheet) .nutrition-details[open] summary > .icon { transform: rotate(180deg); }
-.food-editor .diet-row-total { margin: 0; font-size: 15px; }
 .food-editor .sheet-actions .btn { min-height: 50px; }
 .food-editor .sheet-actions:has(button + button) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); gap:8px; }
+.food-editor .sheet-actions:has([data-extra-food]) { grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); }
+.food-editor .sheet-actions [data-extra-food] .icon { width: 17px; height: 17px; flex:none; }
+.food-editor .sheet-actions:has([data-extra-food]) .btn { padding-inline: 5px; font-size: 15px; }
 .food-editor .food-scan-intro { display: grid; justify-items:center; gap: 14px; padding: 28px 16px; background: var(--surface); border-radius: 20px; }
 .food-scan-mark .icon { width: 66px; height: 66px; stroke-width: 1.35; color: var(--accent-text); }
 .food-scan-intro p { margin: 0; color: var(--muted); text-align: center; font-size: 14px; }
@@ -281,10 +321,9 @@ html:root :is(.food-editor,.meal-chat-sheet) .input { min-height: 48px; font-siz
 .food-editor [data-scan-send] .btn { min-height:50px; }
 .food-editor .package-crop-photo { object-fit: contain; }
 .food-editor [data-package-status] { text-align: center; margin: 0; }
-html:root:is([data-no-backgrounds],[data-clear-fill]) :is(.food-editor,.meal-chat-sheet) .diet-food-fields { background: transparent; padding: 6px 2px; }
 @media (max-width: 350px) {
-  html:root :is(.food-editor,.meal-chat-sheet) .diet-food-fields { padding: 12px; gap: 12px 8px; }
-  html:root :is(.food-editor,.meal-chat-sheet) .diet-nutrients { gap: 12px 8px; }
+  html:root :is(.food-editor,.meal-chat-sheet) .diet-food-fields { padding: 12px; gap: 8px; }
+  html:root :is(.food-editor,.meal-chat-sheet) .diet-nutrients { gap: 8px; }
   html:root :is(.food-editor,.meal-chat-sheet) .diet-nutrients .field > span { font-size: 12px; }
   :is(.food-editor,.meal-chat-sheet) .diet-nutrients .field .icon { width: 14px; height: 14px; }
 }
@@ -293,7 +332,7 @@ html:root:is([data-no-backgrounds],[data-clear-fill]) :is(.food-editor,.meal-cha
 #sheetRoot .sheet-fullscreen > .meal-chat-sheet {
   padding-inline: max(10px,calc(var(--ios-side-inset,0px) + 8px));
 }
-.meal-chat-sheet .sheet-head { padding: 2px 0 16px; }
+.meal-chat-sheet .sheet-head { padding: 2px 0 12px; }
 .meal-chat-sheet .sheet-head > div { position: relative; padding-inline-start: 55px; }
 .meal-chat-sheet .sheet-head h2 { font-size: 19px; }
 .meal-chat-sheet .sheet-sub { font-size: 13px; font-weight: 520; }
@@ -310,8 +349,6 @@ html:root:is([data-no-backgrounds],[data-clear-fill]) :is(.food-editor,.meal-cha
 .meal-chat-sheet .meal-chat-result:has([data-food-total][hidden]),
 .meal-chat-sheet:not(.editing-estimate) :is([data-food-list],[data-extra-food]),
 .meal-chat-sheet.editing-estimate :is(.meal-chat-composer,.meal-chat-messages) { display: none; }
-.meal-chat-sheet [data-food-list] { display: grid; gap: 10px; }
-.meal-chat-sheet [data-extra-food] { align-self: flex-start; }
 .meal-chat-thread { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .editing-estimate .meal-chat-thread { flex: none; overflow: visible; }
 .meal-chat-messages { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 14px 0; list-style: none; }
@@ -339,15 +376,16 @@ html:root:is([data-no-backgrounds],[data-clear-fill]) :is(.food-editor,.meal-cha
 }
 @keyframes meal-message-in { from { opacity: .2; transform: translateY(5px); } }
 @keyframes meal-typing { from { opacity: .35; } to { opacity: 1; transform: translateY(-2px); } }
-.meal-chat-result {
-  display: grid; gap: 10px; padding: 12px 14px; margin: 4px 0 8px; border-radius: 18px;
+.meal-chat-result, .food-sheet .scan-estimate {
+  display: grid; gap: 10px; padding: 12px 14px; margin: 0;
   background: color-mix(in srgb,var(--accent) 10%,transparent);
 }
+.meal-chat-sheet:not(.editing-estimate) .meal-chat-result { margin-block: 4px 8px; }
 .meal-chat-result .sheet-actions { padding-top: 0; }
 .meal-chat-result .sheet-actions .btn { min-height: 44px; }
 .meal-chat-estimate {
   display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; text-align: start;
-  gap: 12px 8px; width: 100%; padding: 0; border: 0; color: var(--text); background: transparent;
+  gap: 10px 8px; width: 100%; padding: 0; border: 0; color: var(--text); background: transparent;
   font-variant-numeric: tabular-nums;
 }
 .meal-chat-estimate .icon { width: 16px; height: 16px; color: var(--accent-text); flex: none; }
@@ -355,7 +393,7 @@ html:root:is([data-no-backgrounds],[data-clear-fill]) :is(.food-editor,.meal-cha
 .meal-estimate-body > span, .meal-estimate-macros > span > span { display:flex; align-items:center; gap:5px; }
 .meal-estimate-body b { font: 800 24px/1.12 var(--display); letter-spacing: -.035em; }
 .meal-estimate-body .icon { width: 21px; height: 21px; }
-.meal-estimate-body small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.meal-estimate-body small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; text-wrap: balance; }
 .meal-estimate-edit, .meal-estimate-done {
   grid-area: 1 / 2; display: inline-flex; gap: 5px; align-items: center;
   min-height: 44px; color: var(--accent-text); font-size: 14px; font-weight: 720;
@@ -370,10 +408,6 @@ html:root:is([data-no-backgrounds],[data-clear-fill]) :is(.food-editor,.meal-cha
 .meal-estimate-score small { color: var(--muted); font-size: 12px; }
 .meal-chat-sheet .sheet-body .sheet-actions { padding: 2px 0 0; }
 .meal-chat-sheet.editing-estimate .sheet-actions { display: none; }
-.meal-chat-sheet .diet-food-fields:only-child .diet-row-total { display:none; }
-.meal-chat-sheet .diet-food-card [data-remove-food] { display:inline-flex; align-items:center; gap:6px; min-height:44px; }
-.meal-chat-sheet .diet-food-card [data-remove-food] .icon { width:16px; height:16px; }
-.meal-chat-sheet .diet-values > summary { min-height:44px; font-size:15px; }
 .food-sheet .drink-sizes:empty { display: none; }
 .food-sheet .drink-sizes .btn { flex: 1; font-size: 13px; padding-inline: 5px; min-height: 42px; }
 @media (prefers-reduced-motion:no-preference) {
@@ -414,7 +448,7 @@ html:root .meal-chat-input [data-chat-send]:disabled { opacity: .48; }
 .meal-photo-tools { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 6px; }
 .meal-photo-tools .btn { flex-direction: column; gap: 5px; font-size: 13px; min-height: 64px; padding: 6px; }
 .meal-chat-input [data-chat-pick-photo][aria-expanded=true] .icon { transform: rotate(45deg); }
-:root:is([data-no-backgrounds],[data-clear-fill]) .meal-chat-result { padding-inline: 3px; background: transparent; }
+:root:is([data-no-backgrounds],[data-clear-fill]) .food-sheet :is(.meal-chat-result,.scan-estimate) { background: transparent; }
 :root:is([data-no-backgrounds],[data-clear-fill]) .meal-chat-gemini { background: color-mix(in srgb,var(--text) 7%,transparent); }
 @media (max-height: 500px) {
   .meal-chat-sheet .sheet-head { padding-block: 0 5px; }
