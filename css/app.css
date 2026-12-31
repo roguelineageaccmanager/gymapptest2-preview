@@ -5398,6 +5398,50 @@ html:root body #page-settings .settings-menu .row { padding:8px 0; border:0; min
 #page-settings [data-search-results] .theme-palette { width:20px; flex:none; }
 #page-settings [data-key="training"] .toggle { min-height:48px; }
 #page-settings [data-key="backup"] .muted { margin:0 0 12px; }
+/* Workout backup and read-only review. All surfaces use the existing cards and sheets. */
+#page-settings .workout-backup .btn-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.workout-backup .btn-row .btn { min-width:0; padding-inline:6px; }
+#page-settings .workout-backup [data-restore] { gap:12px; margin-top:10px; padding-block:8px; }
+.workout-backup [data-restore] .row-main { display:grid; gap:3px; flex:1; text-align:start; }
+.workout-backup [data-restore] small { font-size:13px; font-weight:500; line-height:1.4; color:var(--muted); }
+.backup-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:18px 0; text-align:center; }
+.backup-metrics dt { display:grid; justify-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--muted); overflow-wrap:anywhere; }
+.backup-metrics dt .icon, .workout-backup [data-restore] > .icon:first-child, .backup-diff summary > .icon:first-child { color:var(--accent); width:20px; height:20px; }
+.backup-metrics dd { margin:4px 0 0; font-size:1.35rem; font-weight:800; font-variant-numeric:tabular-nums; }
+.backup-source [data-choose-backup], .backup-review [data-safety-backup] { width:100%; min-height:46px; }
+.backup-source .field { margin:20px 0 6px; }
+.backup-source [data-open-food-backup] { display:flex; gap:8px; align-items:center; min-height:44px; }
+.backup-source textarea { resize:vertical; max-height:30dvh; }
+.backup-review :is(.sheet-sub,.sheet-head > div,.backup-warning,.backup-changes,.form-status) { min-width:0; overflow-wrap:anywhere; }
+.backup-review .sheet-text { font-size:16px; font-weight:750; color:var(--text); margin:4px 0; }
+.backup-review .muted, .backup-warning { font-size:14px; line-height:1.45; margin:4px 0; }
+.backup-diff { margin:16px 0; }
+.backup-diff summary { list-style:none; display:grid; grid-template-columns:20px minmax(0,1fr) auto 15px; gap:10px; align-items:center; padding:10px 0; min-height:55px; cursor:pointer; }
+.backup-diff summary::-webkit-details-marker { display:none; }
+.backup-diff summary > span { display:grid; gap:3px; overflow-wrap:anywhere; }
+.backup-diff :is(b,strong) { font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+.backup-diff summary > .icon:last-child { width:15px; height:15px; color:var(--muted); }
+.backup-diff details[open] summary > .icon:last-child { transform:rotate(180deg); }
+.backup-diff :is(small,p) { color:var(--muted); font-size:13px; line-height:1.45; margin:0; }
+.backup-diff details > :is(p,div), .backup-diff .backup-dates { margin-inline-start:30px; }
+.backup-diff .backup-dates { margin-top:-7px; padding-bottom:4px; }
+.backup-diff details[open] + .backup-dates { display:none; }
+.backup-changes { padding:8px 0; }
+.backup-changes [data-more-changes] { min-height:44px; }
+@media(max-height:720px) {
+  .backup-diff { margin:10px 0; }
+  .backup-diff summary { padding-block:7px; min-height:48px; }
+  .backup-diff .backup-dates { margin-top:-4px; }
+}
+.backup-changes ul { margin:4px 0 0; padding:0; list-style:none; font-size:14px; line-height:1.55; }
+.backup-warning { display:flex; align-items:flex-start; gap:10px; margin:14px 0 6px; }
+.backup-warning .icon { flex:none; margin-top:1px; }
+.backup-review .form-status:empty, .backup-source .form-status:empty { display:none; }
+@media(max-width:350px) {
+  #page-settings [data-view="backup"] .h1-sm { font-size:20px; }
+  .backup-diff summary { gap:7px; }
+  .backup-metrics dt { font-size:12px; }
+}
 #page-settings [data-key="food-backup"] { padding-block:6px; }
 #page-settings [data-key="food-backup"] summary { list-style:none; cursor:pointer; min-height:44px; }
 #page-settings [data-key="food-backup"] summary::-webkit-details-marker { display:none; }
