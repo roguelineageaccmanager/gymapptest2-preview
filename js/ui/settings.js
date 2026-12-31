@@ -51,7 +51,7 @@ const sectionDE = {
 const SETTINGS_SECTIONS = [
   ['appearance', 'Customize', 'Theme, background, colors and calendar', icons.palette],
   ['language', 'Language', 'English', icons.globe],
-  ['training', 'Training & rankings', 'Timers, weigh-ins and equipment', icons.dumbbell],
+  ['training', 'Training & rankings', 'Rest timers, weigh-ins and gym equipment', icons.dumbbell],
   ['privacy', 'Privacy & notifications', 'Sharing, reminders and alerts', icons.shield],
   ['backup', 'Sync & backups', 'Backup & Recovery Center', icons.cloud],
   ['app', 'App & updates', 'Version, patch notes and tours', icons.update],
@@ -63,7 +63,10 @@ let accentOpen = false;
 let settingsSection = '';
 const settingsLinks = [
   ['Rest timers','[data-rest-timers]',icons.clock,'Pausentimer'],
-  ['Rest alert sound','#plan-pane-training [data-edit-rest-sound]',icons.volume,'Pausenton'],
+  ['Rest timer sound','#plan-pane-training [data-edit-rest-sound]',icons.volume,'Pausenton','rest alert beep bell chime vibrate'],
+  ['Automatic warm-ups','#plan-pane-training [data-warmup-enabled]',icons.flame,'Automatisches Aufwärmen','warmup warm up first lift'],
+  ['Weight progression','#plan-pane-training [data-increase-enabled]',icons.trend,'Gewichtssteigerung','weight increase rep target'],
+  ['Deload week','#plan-pane-training [data-deload]',icons.dumbbell,'Entlastungswoche','fewer sets'],
   ['Weight and rep picker','#plan-pane-training [data-plan-weight-picker]',icons.sliders,'Gewicht und Wiederholungen'],
   ['Suggest the same weight','#plan-pane-training [data-suggest-next-weight]',icons.copy,'Gleiches Gewicht vorschlagen','copy side next set arm'],
   ['Backup files','[data-backup-file]',icons.download,'Sicherungen','sync restore recovery center export wiederherstellen'],
@@ -80,7 +83,7 @@ const settingsLinks = [
   ['Account settings','[data-account-settings]',icons.padlock,'Kontoeinstellungen','password email username passwort benutzername'],
   ['Weigh-in reminder','[data-training-pref="weighInReminder"]',icons.scale,'Wiegeerinnerung','weigh in weighin wiegen training'],
   ['Exercise leaderboards','#exerciseBoardName',icons.trophy,'Übungsranglisten','rankings'],
-  ['Exercise Guide','[data-guide-library]',icons.list,'Übungsanleitung','training'],
+  ['Exercise guide','[data-guide-library]',icons.book,'Übungsanleitung','training'],
   ['Preview tools','[data-preview-tools]',icons.sliders,'Vorschau-Tools','test scenarios screens demo'],
 ];
 let closeSectionLayer = null;
@@ -506,8 +509,8 @@ function savedThemes() {
 function trainingCard() {
   return html`<section class="card" data-key="training">
     <h2 tabindex="-1">Training</h2>
-    <button type="button" class="row row-btn" data-guide-library>${icons.list}<span>${tr('Exercise Guide','Übungsanleitung')}</span>${icons.chevron}</button>
-    <label class="toggle"><input type="checkbox" role="switch" data-training-pref="weighInReminder"${state.settings.weighInReminder !== false ? ' checked' : ''}><span>${icons.scale}${tr('Weigh-in reminder after training','Nach dem Training ans Wiegen erinnern')}</span></label>
+    <button type="button" class="row row-btn" data-guide-library>${icons.book}<span>${tr('Exercise guide','Übungsanleitung')}</span>${icons.chevron}</button>
+    <label class="toggle"><input type="checkbox" role="switch" data-training-pref="weighInReminder"${state.settings.weighInReminder !== false ? ' checked' : ''}><span>${icons.scale}${tr('Weigh-in reminder after a workout','Nach dem Training ans Wiegen erinnern')}</span></label>
     <label class="toggle"><input type="checkbox" role="switch" data-rest-timers${state.settings.restTimers !== false ? ' checked' : ''}><span>${icons.clock}${tr('Rest timers','Pausentimer')}</span></label>
   </section>`;
 }

@@ -1,5 +1,10 @@
 # Gym app project memory
 
+## Plan and Calendar polish · branch handoff
+
+- Continue `codex/plan-calendar-polish` from Preview base `f15adc2d`. Quick setup uses workout artwork, a weekday picker and a weekly or one-off summary. Training copy and search labels now match. The rest timer sound sheet separates preview from selection. Playback for active workouts and `session.js` are unchanged.
+- Calendar day details group the workout and read-only diary, with Bypass and Undo beside logging. The new Calendar tests passed at 320, 390 and 430 px. Reviewed Plan and sound screenshots at 390 px. Before integration, finish testing Quick setup with and without saved routines, keyboard and Back, sound previews, light and Clear themes, then run project checks and regenerate worker metadata after any further changes. This is a branch checkpoint only.
+
 ## Pick weight · Preview 5.5.2 build e69c698f1a20fef7
 
 - Merged `ac50bc3a` into Preview main `21189ce6`. Regenerated the service worker and confirmed that the release files match the tested branch.

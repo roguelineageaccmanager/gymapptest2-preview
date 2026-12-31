@@ -145,7 +145,9 @@ function scheduleEmpty() {
 
 function scheduleSetupCard() {
   if (planMode() === 'freestyle' || !scheduleEmpty()) return '';
-  return html`<button type="button" class="link-btn" data-schedule-setup>${read(setupKey(),false) ? 'Set up schedule' : 'Quick setup'}</button>`;
+  return html`<button type="button" class="btn btn-soft schedule-quick" data-schedule-setup aria-haspopup="dialog">
+    ${icons.sparkle}<span>${read(setupKey(),false) ? 'Set up schedule' : 'Quick setup'}</span>${icons.chevron}
+  </button>`;
 }
 
 function scheduleWeek() {
@@ -439,24 +441,67 @@ async function quickScheduleSetup(event, trigger) {
   if (!scheduleEmpty()) return;
   const owner = account.user?.id, names = Object.keys(state.workouts);
   const when = viewDate();
+  const start = parseYmd(weekKey(when)), todayKey = ymd(new Date());
+  const mode = planMode(), repeating = mode === 'week' && !weekOffset;
+  const stillCurrent = () => mode === planMode() && weekKey(viewDate()) === weekKey(when) && scheduleEmpty();
+  const firstDay = mondayIndex(when.getDay());
+  const daySummary = i => repeating ? 'Every ' + DOW[i] : scheduleDayTitle(i,when) + ' only';
+  const choices = names.map(name=>({value:name,label:name,description:workoutSummary(state.workouts[name]),
+    badge:routineCover(name,state.workouts[name][0],state.settings)}));
+  let selected = choices[0];
+  const workout = () => html`${selected.badge}
+    <span class="quick-workout-copy"><b>${selected.label}</b><small>${selected.description}</small></span>
+    ${choices.length > 1 ? icons.down : ''}`;
   const result = await openSheet({
-    title:'Quick setup', className:'schedule-review-sheet', settleHistory:true,
-    body:html`${names.length ? formChoice('Workout','workout',names.map(name=>[name,name]),names[0])
-      : html`<div class="schedule-starter"><b>Full body starter</b><p>${starterNames.join(' · ')}</p></div>`}
-      ${formChoice('First training day','day',DOW.map((label,i)=>[i,label]),mondayIndex(when.getDay()))}`,
+    title:'Quick setup', className:'schedule-batch quick-schedule-sheet', settleHistory:true, navigation:'close',
+    body:html`${selected ? html`<h3>Workout</h3>
+      ${choices.length > 1 ? html`<button type="button" class="quick-workout" data-quick-workout
+        aria-haspopup="dialog" aria-expanded="false">${workout()}</button>`
+        : html`<div class="quick-workout">${workout()}</div>`}`
+      : html`<h3>Full body starter</h3>
+        <ul class="quick-starter">${starterNames.map(name=>html`<li>${setupArtwork('exercise',name)}${exerciseDisplayName(name)}</li>`)}</ul>
+        <button type="button" class="link-btn" data-quick-create>${icons.plus} Create a workout</button>`}
+      <fieldset class="quick-week">
+        <legend>First training day</legend>
+        <div class="quick-days">${DOW.map((day,i)=>{
+          const date = addDays(start,i);
+          const today = ymd(date) === todayKey;
+          return html`<label>
+            <input type="radio" name="day" value="${i}" aria-label="${scheduleDayTitle(i,when)}"
+              ${today ? html`aria-current="date"` : ''}${firstDay===i ? raw(' checked') : ''}>
+            <span aria-hidden="true">${day.slice(0,3)}<b>${date.getDate()}</b></span>
+          </label>`;
+        })}</div>
+        <p class="quick-repeat">${repeating ? repeatIcon : navIcons.calendar}<span aria-live="polite">${daySummary(firstDay)}</span></p>
+      </fieldset>`,
+    onMount(sheet,close) {
+      const pick = sheet.querySelector('[data-quick-workout]');
+      if (pick) pick.onclick = async () => {
+        const next = await chooseOption({trigger:pick,title:'Choose workout',options:choices,selected:selected.value,
+          layout:'schedule',navigation:'back',className:'schedule-choices quick-workout-choices'});
+        if (next == null || !pick.isConnected) return;
+        selected = choices.find(item=>item.value === next);
+        replaceContent(pick,workout());
+      };
+      const create = sheet.querySelector('[data-quick-create]');
+      if (create) create.onclick = () => close('create');
+      sheet.querySelector('.quick-week').onchange = e => {
+        sheet.querySelector('.quick-repeat span').textContent = daySummary(Number(e.target.value));
+      };
+    },
     actions:[
       {label:'Later',value:'later',tone:'ghost'},
-      ...(!names.length ? [{label:html`${icons.plus} Create a workout`,value:'create'}] : []),
-      {label:'Save schedule',tone:'primary',submit:true,onClick:(close,sheet)=>{
+      {label:html`${icons.check} Save schedule`,tone:'primary',submit:true,onClick:(close,sheet)=>{
         const form = new FormData(sheet);
-        close({name:form.get('workout'),day:Number(form.get('day'))});
+        close({name:selected?.value,day:Number(form.get('day'))});
       }},
     ],
   });
   if (!result || owner !== account.user?.id) return;
   if (result === 'later') { deferScheduleSetup(); return; }
   if (result === 'create') { $('page-plan').querySelector('[data-new]')?.click(); return; }
-  if (!scheduleEmpty() || !Number.isInteger(result.day) || result.day < 0 || result.day > 6) return;
+  if (!stillCurrent()) { toast('Schedule changed. Try again.'); return; }
+  if (!Number.isInteger(result.day) || result.day < 0 || result.day > 6) return;
   let name = result.name;
   if (!name) {
     const entries = starterNames.map(n=>CATALOG.find(entry=>entry.name === n));
@@ -464,12 +509,11 @@ async function quickScheduleSetup(event, trigger) {
     // Only a newly created starter gets this default. Never backfill saved sets.
     const exercises = entries.map(entry => defaultExerciseSetup(withPlannedPlacement(entry)));
     for (const exercise of exercises) {
-      if (!await completeGrip(trigger,exercise) || owner !== account.user?.id || !scheduleEmpty()) return;
+      if (!await completeGrip(trigger,exercise) || owner !== account.user?.id || !stillCurrent()) return;
     }
     name = Object.hasOwn(state.workouts,'Full body') ? copyName('Full body',state.workouts) : 'Full body';
     createWorkout(name,exercises);
   } else if (!Object.hasOwn(state.workouts,name)) return;
-  const repeating = planMode() === 'week' && !weekOffset;
   scheduleUpdate({[result.day]:name}, when, repeating);
   toast('First workout scheduled.');
 }
@@ -619,7 +663,7 @@ function weightsTab() {
       </div>
       <section class="card training-plates" data-key="gym-plates">${plateEditor(inventory)}</section>
       <button type="button" class="row row-btn training-equipment" data-edit-equipment>
-        ${icons.sliders}<span class="row-main"><b>Gym equipment</b><small>Plate counts, bars, dumbbells and machines</small></span>${icons.chevron}
+        ${icons.sliders}<span class="row-main"><b>Gym equipment</b><small>Plate counts, bar weights, dumbbells and machine steps</small></span>${icons.chevron}
       </button>
     </section>`};
 }
@@ -642,7 +686,10 @@ function planPaneBody(pane) {
     ${muscleSetsCard()}
     <section class="plan-rest" data-key="rest-controls" aria-label="Rest">
       <button type="button" class="routine rest-day-routine" data-edit-rest-day data-key="rest-day"><img src="${restImage()}" alt=""><span class="row-main"><b>Rest day</b></span><span class="chev">${icons.image}</span></button>
-      <button type="button" class="routine rest-alert-option" data-edit-rest-sound data-key="rest-sound"><span class="row-main"><b>Rest alert</b></span><small class="rest-alert-name">${restSound(state.settings.restSound).name}</small><span class="chev">${icons.chevron}</span></button>
+      <button type="button" class="routine rest-alert-option" data-edit-rest-sound data-key="rest-sound" aria-haspopup="dialog">
+        ${icons.volume}<span class="row-main"><b>Rest timer sound</b></span>
+        <small class="rest-alert-name">${restSound(state.settings.restSound).name}</small><span class="chev">${icons.chevron}</span>
+      </button>
     </section>
     <section class="shared-workouts-section" aria-label="Shared workouts" data-key="shared-workouts">
       <h2 class="section-title">Shared workouts</h2>
@@ -929,24 +976,26 @@ function trainingSettings() {
     <h2 id="training-planning">Workout defaults</h2>
     <div class="card training-settings">
       ${row('warmups',icons.flame,'Automatic warm-ups',raw('data-warmup-enabled'),warmupsOn,
-        warmupsOn ? formChoice('Apply to','warmup',[['first','First lift only'],['all','Every lift']],warmup,html` data-plan-warmup`)
-          : html`<small>Only use programmed warm-ups</small>`)}
-      ${row('progression',icons.trend,'Weight increase',raw('data-increase-enabled'),increaseOn,
-        increaseOn ? formChoice('Increase after hitting your rep target','increase',[['saved','Per exercise'],...PROGRESSION_INCREMENTS.filter(Boolean).map(value=>[value,'+' + value + ' kg'])],increase,html` data-plan-increase`)
-          : html`<small>No increases suggested</small>`)}
+        warmupsOn ? formChoice('Automatic warm-ups','warmup',[['first','First lift only'],['all','Every lift']],warmup,html` data-plan-warmup`)
+          : html`<small>Only planned warm-up sets</small>`)}
+      ${row('progression',icons.trend,'Weight progression',raw('data-increase-enabled'),increaseOn,
+        increaseOn ? formChoice('Increase after reaching your rep target','increase',[['saved','Per exercise'],...PROGRESSION_INCREMENTS.filter(Boolean).map(value=>[value,'+' + value + ' kg'])],increase,html` data-plan-increase`)
+          : html`<small>Weight increases are off</small>`)}
       ${row('deload',icons.dumbbell,'Deload week',raw('data-deload'),state.settings.deloadWeek,
-        html`<small>About 60% of your sets</small>`)}
+        html`<small>Do about 60% of your usual sets</small>`)}
     </div>
   </section>
   <section class="training-group" aria-labelledby="training-live">
     <h2 id="training-live">During a workout</h2>
     <div class="card training-settings">
       ${row('rest-timers',icons.clock,'Rest timers',raw('data-plan-rest-timers'),state.settings.restTimers!==false,
-        html`<button type="button" class="training-sound" data-edit-rest-sound>Rest alert · ${restSound(state.settings.restSound).name} ${icons.edit}</button>`)}
-      ${row('weight-picker',icons.sliders,'Weight & rep picker',raw('data-plan-weight-picker'),state.settings.weightPicker,
-        html`<small>Use a wheel to enter sets</small>`)}
-      ${row('suggest-next',icons.copy,'Suggest same weight',raw('data-suggest-next-weight'),state.settings.suggestNextWeight,
-        html`<small>For the next set or other side</small>`)}
+        html`<button type="button" class="training-sound" data-edit-rest-sound aria-haspopup="dialog">
+          ${icons.volume}<span>Sound · ${restSound(state.settings.restSound).name}</span>${icons.chevron}
+        </button>`)}
+      ${row('weight-picker',icons.sliders,'Weight and rep picker',raw('data-plan-weight-picker'),state.settings.weightPicker,
+        html`<small>Scroll to enter weights and reps</small>`)}
+      ${row('suggest-next',icons.copy,'Suggest the same weight',raw('data-suggest-next-weight'),state.settings.suggestNextWeight,
+        html`<small>Reuse it for the next set or side</small>`)}
     </div>
   </section>`;
 }
