@@ -118,6 +118,15 @@ export function gymPlateInventory(settings, locationId = settings.locationId) {
   return {plates:active ?? settings.plateInventories?.[gym], unit:'kg', fromEquipment:false};
 }
 
+// A step is a starting suggestion for an unconfigured stack. It never
+// describes a plate-loaded machine, even if the lift has a similar name.
+function defaultStackStep({kind,id}, unit) {
+  const kg = kind === 'stack' && /(?:^| )leg press$/.test(id) ? 10
+    : /lat pulldown$/.test(id) ? 5
+    : kind === 'cable' || /lateral raises?$/.test(id) ? 2.5 : 5;
+  return unit === 'lb' ? kg * 2 : kg;
+}
+
 export function equipmentSpec(rule, settings = {}) {
   const {kind,key,id} = rule;
   const gym = settings.locationId || 'other';
@@ -136,6 +145,11 @@ export function equipmentSpec(rule, settings = {}) {
   if (kind === 'bodyweight' && !profile.rack && !profile.plates)
     return {type:'rack',unit:native};
   if (stackKinds.has(kind) || kind === 'manual' && (profile.stack || profile.increment)) {
+    if (stackKinds.has(kind) && !profile.stack && !profile.increment && rule.complete) {
+      const markings = site.unit || (!settings.machineLoads && settings.weightUnit === 'lb' ? 'lb' : 'kg');
+      const step = defaultStackStep(rule,markings);
+      return {type:'stack',unit:markings,start:step,increment:step,suggested:true,max:profile.max};
+    }
     return {type:'stack',unit,stack:profile.stack,start:profile.start,increment:profile.increment,
       max:profile.max,addons:profile.addons};
   }
@@ -160,6 +174,22 @@ export function equipmentSpec(rule, settings = {}) {
   const bar = configured ?? legacy.bar ?? shared;
   const barUnit = configured == null && legacy.bar != null ? 'kg' : native;
   return {...spec,type:'bar',bar,barUnit};
+}
+
+// Reuse the gym's normal machine settings, including an existing setup-specific
+// start, maximum and add-ons. Explicit lists of pins always take precedence.
+export function withStackStep(settings, rule, step) {
+  const spec = equipmentSpec(rule,settings);
+  if (!positive(step) || !rule.complete || spec.type !== 'stack' || !spec.increment ||
+      spec.stack || step === spec.increment) return settings;
+  const gym = settings.locationId || 'other';
+  const site = settings.loadEquipment?.[gym] || {unit:spec.unit,overrides:settings.machineLoads};
+  const key = site.overrides?.[rule.key] ? rule.key : rule.id;
+  const start = spec.start === spec.increment ? step : spec.start;
+  if (spec.max && start > spec.max) return settings;
+  const profile = {...site.overrides?.[key],start,increment:step};
+  const overrides = {...site.overrides,[key]:profile};
+  return {...settings,loadEquipment:{...settings.loadEquipment,[gym]:{...site,overrides}}};
 }
 
 // Support a kg override on a bar loaded with lb plates without rounding the

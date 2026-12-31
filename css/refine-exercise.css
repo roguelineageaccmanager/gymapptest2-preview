@@ -432,6 +432,39 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
 }
 .weight-picker-sheet .weight-wheel [role=option] { user-select: none; }
 .weight-picker-sheet .weight-wheel [aria-selected=true] { font-size: clamp(1.35rem, 7vw, 1.75rem); }
+.weight-picker-sheet .weight-picker-tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+.weight-picker-tools [data-machine-step] {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+.weight-picker-tools [data-machine-step] .icon { width: 16px; height: 16px; }
+.weight-picker-tools [data-machine-step] + .weight-picker-exact { margin: 0; color: var(--muted); }
+.machine-step-sheet .machine-step-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.machine-step-sheet .machine-step-input:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  padding-block: 4px;
+}
+.machine-step-input .field { margin: 0; }
+.machine-step-input :is(.field,.input) { min-width: 0; width: 100%; }
+.machine-step-sheet [aria-expanded=true] .icon:last-child { transform: rotate(180deg); }
 .workout-weigh-field .input { padding-inline-end: 46px; width: 100%; min-height: 46px; font-size: 1rem; }
 .workout-weigh-field b { position: absolute; inset-inline-end: 14px; color: var(--muted); pointer-events: none; }
 html:root body :is(.workout-save-sheet,.session-weight-sheet) .sheet-actions {

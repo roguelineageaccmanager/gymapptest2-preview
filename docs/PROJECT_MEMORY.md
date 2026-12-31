@@ -1,5 +1,13 @@
 # Gym app project memory
 
+## Pick weight · Preview 5.5.2 build e69c698f1a20fef7
+
+- Merged `ac50bc3a` into Preview main `21189ce6`. Regenerated the service worker and confirmed that the release files match the tested branch.
+
+- Branch `codex/preview-machine-steps` starts at `21189ce6`. With the wheel on, choose Step inside Pick weight for machine stacks. Presets and custom steps stay in the picker until Apply. The app saves the increment in the current gym’s existing exercise override, retaining an existing setup-specific override when present. Exact lists of pins, manually entered loads, completed rounds and plate-loaded exercises keep their own rules.
+- Suggested metric steps are 10 kg on stack leg presses, 5 kg on lat pulldowns and most other machines, and 2.5 kg on other cables and lateral raises. Defaults leave manual history available. Native pound markings stay separate from the display unit. Plan and the running workout use the same physical increment when progression is enabled.
+- Lint, worker verification, all 358 unit tests and 16 distinct Chrome cases passed, including the rerun after fixing aria-pressed on the preset buttons. Checked 320, 390 and 430 px, Clear with and without outlines, changing steps without changing the working weight, cancel, resume, warm-ups and gym isolation. Simulated sessions only. Regenerate worker files if merging with another build.
+
 ## Workout picker and launch icons · Preview build c57fb67ddd21a6a5
 
 - Includes the diary outline and saved food motion changes below. Today’s Choose workout, start, resume, repeat and setup actions use the existing icons. The chooser reuses saved workout covers. Calendar’s log actions and Plan’s create and Today shortcuts match.

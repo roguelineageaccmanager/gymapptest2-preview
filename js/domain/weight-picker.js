@@ -69,7 +69,8 @@ export function loadHistoryRows(exercise, settings, context, rule = exerciseLoad
   // Display-only history preserves the original load even after a rack change.
   if (!rows.length || context.displayOnly) return rows;
   const spec = planningSpec(rule,settings,context);
-  if (spec.unknownPlates) return rows;
+  // A default wheel is not evidence that an earlier manual load was unavailable.
+  if (spec.unknownPlates || spec.suggested) return rows;
   const configured = spec.rack || spec.stack || spec.plates || spec.increment || spec.bar != null;
   const top = rows.reduce((max,row)=>positive(row.w) ? Math.max(max,Number(row.w)) : max,0);
   const values = rule.canEnterWeight && configured ? equipmentValues(spec,top+precision) : [];
@@ -175,6 +176,14 @@ function ceiling(spec, context, workingKg, unit) {
   }
   const first = spec.plates?.length ? toKg(Math.min(...spec.plates)*spec.sides,spec.unit) : 0;
   return Math.max(toKg(100,unit),high+toKg(40,unit),base+first);
+}
+
+// Compare the unrounded target to physical pins. Rounding a converted pound
+// load to hundredths of a kg before this lookup can skip a whole pin.
+export function progressionLoad(exercise, settings, hint) {
+  const target = hint.last + hint.step;
+  return weightPickerOptions(exercise,settings,{workingKg:target}).values
+    .find(item=>item.kg >= target-precision)?.value ?? null;
 }
 
 export function weightPickerOptions(exercise, settings={}, context={}) {

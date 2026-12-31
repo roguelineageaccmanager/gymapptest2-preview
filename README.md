@@ -415,6 +415,7 @@ For a warning, record the wording, stage, phone and Android version, installatio
 
 ## Logging exercise loads in the preview
 
+- **Machine steps.** With the scroll wheel enabled, tap a stack weight and choose **Step**. Pick a preset or enter the difference between adjacent markings in **Custom step**. Tap **Apply** in Pick weight to save it for this exercise at this gym. Pending automatic warm-ups and enabled progression suggestions follow the new steps. An exact list of pins takes priority. Use **Enter manually** for an unusual load.
 - **Dumbbells.** Enter the weight of one dumbbell. If you held two 12 kg dumbbells, enter 12 kg. If the exercise shows L and R, enter the reps or seconds each side performed and check both to complete one set. Use **Match** when the other side used the same weight and rep count. For a goblet squat or two-handed dumbbell pullover, enter the one shared dumbbell’s weight once.
 - **Barbells, cables and machines.** Enter the bar plus all plates, or the number shown on the stack. For plate-loaded machines, enter the total plates used on the working side or sides. For a unilateral exercise, record each side separately.
 - **Pull-ups, chin-ups and dips.** Enter reps and extra weight only. Bodyweight-only sets can leave added weight blank. On a machine-assisted version, enter the machine’s assistance. Volume uses the latest weigh-in on or before the workout date, plus added weight or minus assistance. Band-assisted versions let you record the band in a set note.

@@ -1,10 +1,11 @@
 import {describe, expect, it} from 'vitest';
 import {exerciseLoad} from '../../js/domain/exercise-loads.js';
-import {entryKilograms, loadHistoryRows, weightPickerOptions} from '../../js/domain/weight-picker.js';
+import {entryKilograms, loadHistoryRows, weightPickerOptions, programmedWarmups, progressionLoad} from '../../js/domain/weight-picker.js';
+import {withStackStep} from '../../js/domain/load-equipment.js';
 import {preferredWarmup, warmupPlan, warmupProfile} from '../../js/domain/auto-warmup.js';
 import {effectiveLoadKg, workingRowVolume} from '../../js/domain/exercise-logging.js';
 import {defaultTarget, measurement} from '../../js/domain/measurement.js';
-import {cleanSettings} from '../../js/domain/settings.js';
+import {cleanSettings, trainingIncrease} from '../../js/domain/settings.js';
 import {CATALOG} from '../../js/domain/catalog.js';
 import {exerciseId} from '../../js/domain/exercises.js';
 import {EXERCISE_LOAD_DATA} from '../../js/domain/exercise-load-data.js';
@@ -19,6 +20,54 @@ const row = w => ({w:String(w),r:'8',done:true});
 const session = (exercise,...loads) => ({exercises:[{...exercise,sets:loads.map(row)}]});
 const weights = plan => plan.values.map(v=>v.value);
 const warm = plan => plan.warmups.map(v=>v.value);
+
+describe('machine steps',()=>{
+  const leg = {name:'Leg Press',grip:'feetStandard'};
+  const first = (lift,settings={}) => weights(weightPickerOptions(lift,settings,{ceilingKg:120})).slice(0,3);
+  it('distinguishes marked stacks from plates, incomplete setups and assistance',()=>{
+    expect(first(leg)).toEqual([10,20,30]);
+    expect(first({name:'Linear Leg Press',grip:leg.grip})).toEqual([]);
+    expect(first({name:'Plate-Loaded Leg Press',grip:leg.grip},{gymPlates:[20]})).toEqual([40,80,120]);
+    expect(first({name:'Leg Press'})).toEqual([]);
+    for (const name of ['Leg Extension','Seated Leg Curl','Chest Press Machine','Wide-Grip Lat Pulldown']) {
+      const lift = name === 'Chest Press Machine' ? {name,grip:'neutral'} : {name};
+      expect(first(lift),name).toEqual([5,10,15]);
+    }
+    expect(first({name:'Machine Lateral Raise'})).toEqual([2.5,5,7.5]);
+    expect(first({name:'Cable Lateral Raise',attachment:'handle'})).toEqual([2.5,5,7.5]);
+    expect(weightPickerOptions({name:'Assisted Pull-Up'},{},{workingKg:60}).warmups).toEqual([]);
+    const plan = weightPickerOptions(leg,{},{workingKg:160});
+    expect(programmedWarmups(plan,[null,null]).map(row=>row.kg)).toEqual([80,120]);
+  });
+
+  it('keeps per-gym steps through settings cleanup, leaves other lifts and legacy overrides alone',()=>{
+    const settings = {machineLoads:{'barbell bench press':{bar:15}},gymPlates:[5],progressIncreaseKg:2.5};
+    const changed = cleanSettings(withStackStep(settings,exerciseLoad(leg),7.5));
+    expect(first(leg,changed)).toEqual([7.5,15,22.5]);
+    expect(first(leg,{...changed,locationId:'injoy-nord'})).toEqual([10,20,30]);
+    expect(first(bench,changed)).toEqual([15,25,35]);
+    expect(first(leg,settings)).toEqual([10,20,30]);
+    expect(trainingIncrease(changed,leg)).toBe(7.5);
+    expect(trainingIncrease({...changed,progressSuggestions:false},leg)).toBe(0);
+    expect(warm(weightPickerOptions(leg,changed,{workingKg:90}))).toEqual([67.5]);
+    for (const bad of [0,-5,1.234,NaN]) expect(withStackStep(settings,exerciseLoad(leg),bad)).toBe(settings);
+  });
+
+  it('keeps exact lists, maximums, add-ons, starts and native pounds when changing step',()=>{
+    const rule = exerciseLoad(leg);
+    const settings = gym({unit:'lb',overrides:{
+      [rule.key]:{start:15,increment:10,max:30,addons:[1]},[rule.id]:{stack:[12,19,30]},
+    }});
+    const changed = withStackStep({...settings,weightUnit:'lb',progressIncreaseKg:2.5},rule,5);
+    expect(weights(weightPickerOptions(leg,changed))).toEqual([15,16,20,21,25,26,30]);
+    const hint = {last:entryKilograms(15,'lb'),step:trainingIncrease(changed,leg)};
+    expect(progressionLoad(leg,changed,hint)).toBe(20);
+    const exact = gym({overrides:{[rule.id]:{stack:[12,19,30]}}});
+    expect(withStackStep(exact,rule,10)).toBe(exact);
+    const logs = {'2026-03-10':[session(leg,77.5)]};
+    expect(loadHistoryRows(leg,{}, {logs})[0].w).toBe('77.5');
+  });
+});
 
 describe('exercise load conventions',()=>{
   it('maps every canonical catalogue ID and leaves custom exercises on exact entry',()=>{

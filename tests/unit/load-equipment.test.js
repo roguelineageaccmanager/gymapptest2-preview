@@ -71,7 +71,9 @@ describe('saved equipment', () => {
     expect(choices(leg,settings)).toEqual([15,25,35].map(n=>toKg(n,'lb')));
     expect(choices(smith,settings)).toEqual([]);
     switchLocation(settings,'fitinn-liebenau');
-    expect(choices(leg,settings)).toEqual([]);
+    // The local default must not inherit the 7 kg pins or the other gym's pounds.
+    expect(choices(leg,settings)).toEqual([10,20,30,40,50,60,70,80,90,100]);
+    expect(settings.loadEquipment['fitinn-liebenau'].overrides).toEqual({});
     expect(choices(smith,settings)).toEqual([]);
     switchLocation(settings,'');
     expect(choices(leg,settings)).toEqual([7,14]);
