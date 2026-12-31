@@ -333,6 +333,33 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
   letter-spacing: normal;
   color: var(--muted);
 }
+#session [data-pair-hint]:not([hidden]), .adjust-set-sheet .set-side-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  width: 100%;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 600;
+  padding-inline: 3px;
+}
+#session .warmup-pending [data-pair-hint] { display: none; }
+.adjust-set-sheet .set-side-mode { margin: 0 0 10px; }
+#session [data-pair-hint] > span, .adjust-set-sheet .set-side-mode :is(span,button) {
+  display: inline-flex; gap: 5px; align-items: center;
+}
+#session [data-pair-hint] > span:last-child, .adjust-set-sheet [data-split-round] {
+  color: var(--accent-text,var(--text)); min-height: 44px; font-size: .85rem;
+}
+#session [data-pair-hint] .icon, #session .matching-side-actions .icon, .adjust-set-sheet .set-side-mode .icon {
+  width: 16px; height: 16px; flex: none;
+}
+#session .matching-side-actions:not(:empty) { margin: 6px 0 10px; }
+#session .matching-side-actions .btn { flex: 1 1 100%; gap: 6px; flex-wrap: wrap; font-size: .84rem; }
+#session .matching-side-actions .btn span { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
 #session .warmup-head h4, #session .working-caption h4 { font-size: .875rem; }
 #session .warmup-head .warmup-count {
   margin-inline-start: 4px;
@@ -424,6 +451,9 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
 .session-weight-sheet .workout-weigh-field { margin: 4px 0 12px; }
 .session-weight-sheet .workout-weigh-field .input:focus-visible { outline-offset: -3px; }
 .session-weight-sheet .sheet-body { padding-top: 4px; }
+/* Focus can scroll an overflow:hidden sheet and cut off the close button.
+   Keep the frame fixed while its body and wheels scroll independently. */
+.sheet.weight-picker-sheet { overflow: clip; }
 .weight-picker-sheet [data-weight-detail] {
   min-height: 1.45em;
   text-align: center;
@@ -432,6 +462,91 @@ html:root #page-plan .plan-exercise-detail .stepper button:not(:active) { backgr
 }
 .weight-picker-sheet .weight-wheel [role=option] { user-select: none; }
 .weight-picker-sheet .weight-wheel [aria-selected=true] { font-size: clamp(1.35rem, 7vw, 1.75rem); }
+.weight-picker-sheet .weight-wheel [role=option].long-value { font-size: 1rem; text-align: center; line-height: 1.15; }
+.weight-picker-sheet .adjust-set-grid:not([hidden]) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+.weight-picker-sheet :is(.adjust-set-label,.manual-set-label) {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 650;
+  text-align: center;
+}
+.weight-picker-sheet :is(.manual-set-label,.adjust-set-label,.link-btn) .icon { width: 16px; height: 16px; flex: none; }
+.weight-picker-sheet .manual-set-field:not([hidden]) { display: grid; min-width: 0; gap: 10px; padding-block: 8px; }
+.weight-picker-sheet .manual-set-number { position: relative; min-width: 0; }
+.weight-picker-sheet .manual-set-number .input {
+  min-height: 76px;
+  min-width: 0;
+  padding-inline: 44px;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--accent-text,var(--text));
+}
+.weight-picker-sheet .manual-set-number .input:focus-visible {
+  outline: 2px solid var(--accent-text,var(--text));
+  outline-offset: -2px;
+  box-shadow: none;
+}
+.weight-picker-sheet .manual-set-number .input::selection {
+  color: var(--selected-ink,var(--accent-ink));
+  background: var(--selected-bg,var(--accent));
+}
+.weight-picker-sheet .manual-set-number b {
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: .92rem;
+  pointer-events: none;
+}
+.adjust-set-grid:has(> :nth-child(2)) .manual-set-number .input {
+  padding: 5px 4px 22px;
+  font-size: clamp(1.13rem,5.4vw,1.55rem);
+}
+.adjust-set-grid:has(> :nth-child(2)) .manual-set-number b { inset-inline-end: 0; width: 100%; text-align: center; top: auto; bottom: 8px; transform: none; font-size: .8rem; }
+.weight-picker-sheet .adjust-set-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 12px;
+}
+.weight-picker-sheet :is(.adjust-set-tools,.weight-picker-tools) .link-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+:is(#session .sets,.machine-step-sheet) input[type=number] { appearance: textfield; -moz-appearance: textfield; }
+:is(#session .sets,.machine-step-sheet) input[type=number]::-webkit-inner-spin-button,
+:is(#session .sets,.machine-step-sheet) input[type=number]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+/* A short visual viewport still needs room for Apply and the mode switch. */
+.keyboard-open .weight-picker-sheet .sheet-body > .manual-set-field .manual-set-label { display: none; }
+@media (max-height: 480px) {
+  .sheet.weight-picker-sheet .sheet-handle { display: none; }
+  .sheet.weight-picker-sheet .sheet-head { padding-block: 6px; }
+  .sheet.weight-picker-sheet .sheet-actions { padding-top: 6px; }
+  .weight-picker-sheet .sheet-body > .manual-set-field .manual-set-label { display: none; }
+  .weight-picker-sheet .manual-set-field:not([hidden]) { gap: 4px; padding-block: 3px; }
+  .weight-picker-sheet .manual-set-number .input { min-height: 64px; }
+  .weight-picker-sheet .weight-wheel {
+    height: 126px; padding-block: 42px;
+    mask-image: linear-gradient(transparent, #000 19%, #000 81%, transparent);
+  }
+  .adjust-set-sheet .set-side-mode { margin: 0; }
+}
 .weight-picker-sheet .weight-picker-tools {
   display: flex;
   justify-content: center;

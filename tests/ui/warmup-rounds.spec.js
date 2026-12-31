@@ -49,8 +49,28 @@ test('Logging sampler prefills both bench warm-ups and dims every working cell u
   await expect(work.locator('.d').first()).toBeDisabled();
   const opacity=async()=>work.locator('tbody td').evaluateAll(cells=>[...new Set(cells.map(cell=>getComputedStyle(cell).opacity))]);
   expect(await opacity()).toEqual(['0.64']);
-  await bench.locator('[data-skip-warmup]').click();
+  await expect(bench.locator('.warmup-count')).toHaveText('0/2');
+  await expect(bench.locator('.warmup-lock-hint')).toContainText('Start to log sets');
+  await bench.getByRole('button',{name:'Skip warm-up',exact:true}).click();
   await expect.poll(opacity).toEqual(['1']);
+  await expect(warm).toBeHidden();
+});
+
+test('skipping the remaining warm-up keeps the completed set and unlocks working sets', async ({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await start(page,legPress,[160],mixed);
+  const card = page.locator('#session .ex-card').first();
+  const warm = card.locator('.warmup-sets');
+  await warm.locator('.d').first().check();
+  await expect(card.locator('.warmup-count')).toHaveText('1/2');
+  await expect(card.locator('.work-sets .d').first()).toBeDisabled();
+  await card.getByRole('button',{name:'Skip warm-up',exact:true}).click();
+  await expect(warm.locator('.d')).toHaveCount(1);
+  await expect(warm.locator('.d')).toBeChecked();
+  await expect(warm.locator('.w')).toHaveValue('80');
+  await expect(card.locator('.warmup-count')).toContainText('remaining skipped');
+  await expect(card.locator('.warmup-lock-hint')).toBeHidden();
+  await expect(card.locator('.work-sets .d').first()).toBeEnabled();
 });
 
 test('working sets can be removed and undone during warm-up without unlocking logging',async ({page})=>{
@@ -122,6 +142,8 @@ test('two leg press warm-ups build to the first working weight and keep recorded
   await expect(first).toHaveValue('120');
   await expect(page.locator('.work-sets .d').first()).toBeDisabled();
   await done.last().check();
+  await expect(page.locator('.warmup-complete')).toBeVisible();
+  await expect(page.locator('[data-skip-warmup]')).toBeHidden();
   await expect(page.locator('.work-sets .d').first()).toBeEnabled();
 });
 

@@ -4523,10 +4523,6 @@ html:root[data-no-backgrounds] body :is(
 .shared-plan-list > .shared-profile-row > .icon { flex: none; width: 16px; }
 .sets .set-adjust { min-width: 24px; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; text-decoration: underline dotted; text-underline-offset: 3px; }
 .sets .set-adjust:focus-visible { outline: 1px solid currentColor; }
-.set-slider { display: grid; gap: 7px; margin-block: 4px 14px; }
-.set-slider span { display: flex; justify-content: space-between; gap: 8px; }
-.set-slider output { font-weight: 750; font-variant-numeric: tabular-nums; }
-.set-slider input { width: 100%; min-height: 44px; accent-color: var(--selected-bg, var(--accent)); }
 #session .exercise-note { display: inline-flex; gap: 6px; align-items: center; max-width: 100%; min-height: 38px; padding: 0 4px; background: transparent; border: 0; color: var(--muted); text-align: start; }
 #session .exercise-note .icon { width: 14px; height: 14px; flex: none; }
 #session .exercise-note span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -4744,14 +4740,21 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
 #session .sets .set-row > td:first-child { border-radius: 10px 0 0 10px; }
 #session .sets .set-row > td:last-child { border-radius: 0 10px 10px 0; }
 #session .session-warmups { margin: 0; padding: 0; border: 0; outline: none; }
-#session .session-warmups .warmup-head { min-height: 28px; margin: 0; }
-#session .session-warmups .warmup-head:has(.link-btn:not([hidden])) { margin-bottom: -6px; }
-#session .warmup-head h4 { font-size: .81rem; color: var(--text); }
-#session .warmup-head .link-btn { min-height: 44px; min-width: 44px; }
-#session .warmup-head .link-btn[hidden] { display: none; }
-#session .working-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; justify-content: space-between; min-height: 26px; margin: 0; }
-#session .working-caption h4 { margin: 0; font-size: .81rem; }
-#session .warmup-lock-hint { font-size: .73rem; }
+#session .session-warmups .warmup-head { min-height: 42px; margin: 2px 0 0; }
+#session :is(.warmup-head,.working-caption) h4 {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0; color: var(--text);
+}
+#session :is(.warmup-head,.working-caption) .icon { width: 16px; height: 16px; flex: none; }
+#session :is(.warmup-head,.working-caption) h4 .icon { color: var(--accent-text,var(--text)); }
+#session .warmup-head :is(.link-btn,.warmup-complete):not([hidden]), #session .warmup-lock-hint {
+  display: inline-flex; gap: 5px; align-items: center;
+}
+#session .warmup-head .link-btn { min-height: 44px; min-width: 44px; padding-inline: 8px; }
+#session .warmup-head [hidden] { display: none; }
+#session .warmup-complete { color: var(--accent-text,var(--text)); font-size: .83rem; font-weight: 650; }
+#session .working-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; justify-content: space-between; margin: 14px 0 6px; }
+#session .warmup-lock-hint { font-size: .8rem; line-height: 1.35; }
+#session .warmup-lock-hint .icon { width: 14px; height: 14px; }
 #session .ex-card:not(.warmup-pending) .warmup-lock-hint { display: none; }
 #session .warmup-pending .work-sets td { opacity: .64; }
 #session .warmup-pending .work-sets :disabled { cursor: default; }
@@ -5871,24 +5874,34 @@ html:root body #page-plan .training-setting .choice-trigger:not(:focus-visible) 
 :is(#page-plan,#page-settings) .training-plates output { margin-left:auto; font-size:.78rem; font-weight:650; color:var(--accent-text); }
 :is(#page-plan,#page-settings) .training-plates p { width:100%; font-size:.8rem; line-height:1.35; margin:0; }
 :is(#page-plan,#page-settings) .training-plates form > label { display:grid; gap:6px; margin:0; font-size:.82rem; font-weight:600; }
-:is(#page-plan,#page-settings) .training-plates .plate-options { margin:0; gap:7px; grid-auto-rows:1fr; }
-:is(#page-plan,#page-settings) .training-plates .plate-option {
+:is(#page-plan,#page-settings,.session-plates) .training-plates .plate-options { margin:0; gap:7px; grid-auto-rows:1fr; }
+:is(#page-plan,#page-settings,.session-plates) .training-plates .plate-option {
   display:flex; align-items:center; justify-content:center; min-height:46px; gap:clamp(4px,1.6vw,8px);
   padding:6px 2px; border:0; border-radius:var(--r-md); font-size:clamp(.8rem,3.8vw,.9rem);
   font-variant-numeric:tabular-nums; font-weight:680; line-height:1.2;
   color:var(--text); background:color-mix(in srgb,var(--text) 7%,transparent);
 }
-:is(#page-plan,#page-settings) .training-plates .plate-option:has(:checked) {
+:is(#page-plan,#page-settings,.session-plates) .training-plates .plate-option:has(:checked) {
   background:var(--selected-bg,var(--accent)); color:var(--selected-ink,var(--accent-ink));
 }
-:root:is([data-no-backgrounds],[data-clear-fill]) :is(#page-plan,#page-settings) .training-plates .plate-option:not(:has(:checked)) {
+:root:is([data-no-backgrounds],[data-clear-fill]) :is(#page-plan,#page-settings,.session-plates) .training-plates .plate-option:not(:has(:checked)) {
   background:transparent;
   border:1px solid var(--form-edge);
 }
-:is(#page-plan,#page-settings) .training-plates .plate-option input { margin:0; z-index:1; }
-:is(#page-plan,#page-settings) .training-plates .plate-disc-slot { height:auto; flex:none; pointer-events:none; }
-:is(#page-plan,#page-settings) .training-plates .plate-disc { width:20px; border:0; box-shadow:none; background:none; opacity:.85; }
-:is(#page-plan,#page-settings) .training-plates .plate-disc .icon { width:100%; height:100%; display:block; }
+:is(#page-plan,#page-settings,.session-plates) .training-plates .plate-option input { margin:0; z-index:1; }
+:is(#page-plan,#page-settings,.session-plates) .training-plates .plate-disc-slot { height:auto; flex:none; pointer-events:none; }
+:is(#page-plan,#page-settings,.session-plates) .training-plates .plate-disc { width:20px; border:0; box-shadow:none; background:none; opacity:.85; }
+:is(#page-plan,#page-settings,.session-plates) .training-plates .plate-disc .icon { width:100%; height:100%; display:block; }
+.session-plates .sheet-sub { display:flex; align-items:center; gap:6px; overflow-wrap:anywhere; }
+.session-plates .sheet-sub .icon { width:16px; height:16px; flex:none; }
+.session-plates .training-plates { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+.session-plate-tools { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.session-plate-tools output { display:block; font-size:.8rem; font-weight:600; color:var(--muted); margin-top:3px; }
+.session-plate-tools button { min-height:44px; color:var(--accent-text); }
+.session-plates [name=custom] { width:100%; min-width:0; font-size:1rem; }
+.session-plates .sheet-actions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:8px; }
+.session-plates .sheet-actions .btn { min-width:0; padding-inline:5px; gap:6px; }
+.session-plates .sheet-actions .icon { width:18px; height:18px; flex:none; }
 #page-plan .gym-weights .training-plates { margin:0 0 10px; }
 #page-plan .gym-weights form[data-gym-plates] {
   grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
@@ -5927,13 +5940,13 @@ html:root body #page-plan .training-setting .choice-trigger:not(:focus-visible) 
 #page-settings .plate-count output { font-size:1rem; font-weight:700; margin:0; text-align:center; color:var(--text); overflow-wrap:anywhere; }
 #page-settings .plate-count .icon, :is(#page-plan .gym-weights,#page-settings .weight-tools) .link-btn .icon { width:18px; height:18px; flex:none; }
 @media (prefers-reduced-motion: no-preference) {
-  :is(#page-plan .gym-weights,#page-settings .weight-tools) :is(.plate-option,.weight-units button,.plate-count button) {
+  :is(#page-plan .gym-weights,#page-settings .weight-tools,.session-plates) :is(.plate-option,.weight-units button,.plate-count button) {
     transition:transform .15s var(--ease);
   }
-  :is(#page-plan .gym-weights,#page-settings .weight-tools) :is(.plate-option,.weight-units button,.plate-count button):active { transform:scale(.94); }
+  :is(#page-plan .gym-weights,#page-settings .weight-tools,.session-plates) :is(.plate-option,.weight-units button,.plate-count button):active { transform:scale(.94); }
   #page-settings .weight-tools summary .icon:last-child { transition:transform .18s var(--ease); }
 }
-:is(#page-plan,#page-settings) .training-plates .plate-option:focus-within:not(:has(:focus-visible)) { outline:none; }
+:is(#page-plan,#page-settings,.session-plates) .training-plates .plate-option:focus-within:not(:has(:focus-visible)) { outline:none; }
 :is(#page-plan,#page-settings) .training-plates form > label .input { min-width:0; min-height:44px; font-weight:450; }
 #page-plan .weights-location {
   display:flex; align-items:center; gap:6px; margin:0; color:var(--muted);

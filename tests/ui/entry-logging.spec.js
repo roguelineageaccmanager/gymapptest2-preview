@@ -1509,7 +1509,7 @@ test('treadmill modes open before setup and save a timed activity at phone width
   await expect(card.locator('input.r').first()).toHaveAttribute('placeholder','sec');
 });
 
-for (const width of [320,360,390,430]) test('plate prompt is optional and fits at '+width,async ({page})=>{
+for (const width of [320,360,390,430]) test('plate prompt is optional and fits at '+width,async ({page},testInfo)=>{
   await page.setViewportSize({width,height:800});
   await enter(page);
   await page.evaluate(async ()=>{
@@ -1523,10 +1523,22 @@ for (const width of [320,360,390,430]) test('plate prompt is optional and fits a
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText('Pick the sizes you can use for warm-up sets.')).toHaveCount(0);
   const diameters = await dialog.locator('.plate-disc').evaluateAll(discs=>discs.map(disc=>disc.offsetWidth));
-  expect(diameters).toEqual([16,20,23,28,34,39,44,49,54]);
+  expect(diameters).toEqual(Array(9).fill(20));
+  await dialog.getByRole('button',{name:'Select all',exact:true}).click();
+  await expect(dialog.locator('[data-plate-summary]')).toHaveText('9 selected');
+  await dialog.getByRole('button',{name:'Clear',exact:true}).click();
+  await expect(dialog.locator('[name=plate]:checked')).toHaveCount(0);
+  await expect(dialog.locator('[data-plate-summary]')).toHaveText('0 selected');
+  const custom = dialog.getByRole('textbox',{name:'Other sizes in kg'});
+  await custom.fill('0');
+  await dialog.getByRole('button',{name:'Save plates'}).click();
+  await expect(custom).toHaveAttribute('aria-invalid','true');
+  await custom.fill('');
+  await dialog.getByRole('checkbox',{name:'1.25 kg',exact:true}).check();
+  await expect(dialog.locator('[data-plate-summary]')).toHaveText('1 selected');
   expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  await page.screenshot({path:testInfo.outputPath('plates-'+width+'.png'),scale:'css',animations:'disabled'});
   if(width===320){
-    await dialog.getByRole('checkbox',{name:'1.25 kg',exact:true}).check();
     await dialog.getByRole('button',{name:'Save plates'}).click();
   } else await dialog.getByRole('button',{name:'Skip for now'}).click();
   await expect(dialog).toBeHidden();
