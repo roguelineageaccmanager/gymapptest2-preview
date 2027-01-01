@@ -52,6 +52,8 @@ export const EXERCISE_SEARCH_ALIASES = new Map([
   ['Reverse Cable Bicep Curls', ['reverse cable curl', 'overhand cable biceps curl', 'pronated cable biceps curl']],
   ['Rope Triceps Pushdown', ['rope pushdown', 'tricep rope pushdown', 'cable rope pushdown', 'triceps seil drücken', 'trizeps seil drücken', 'trizepsdrücken mit seil']],
   ['Triceps Pushdown', ['pushdown', 'pressdown', 'triceps pressdown', 'cable tricep pushdown', 'trizepsdrücken']],
+  ['Single-Arm Tricep Pushdowns', ['single arm triceps pressdown', 'one arm pressdown']],
+  ['Single-Arm Overhead Cable Extension', ['single arm overhead cable triceps extension', 'one arm overhead triceps extension', 'triceps extension overhead, one arm']],
   ['Cable Overhead Triceps Extension', ['overhead triceps', 'overhead cable tricep extension', 'overhead cable extension', 'cable overhead tricep extension']],
   ['Rope Overhead Cable Triceps Extension', ['rope overhead extension', 'rope overhead triceps']],
   ['Single-Arm Cross-Body Overhead Cable Extension', ['katana extension', 'katana extensions', 'katana triceps extension', 'katana tricep extension', 'single arm katana']],

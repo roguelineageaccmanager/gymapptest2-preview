@@ -1010,7 +1010,7 @@ html:root body #session .ex-card.complete {
 /* Keep scrolling labels out of the glass navigation and active workout bar. */
 html { scroll-padding-bottom: calc(var(--nav-h) + var(--nav-safe-b) + 38px); }
 /* Only the floating controls tint the page. Keep their surrounding space clear. */
-body:has(#activeBar:not([hidden])) { --active-space: 64px; }
+body.has-active { --active-space: 64px; }
 .bottom-nav { position: fixed; overflow: clip; isolation: isolate; inset-inline: var(--float-gutter); bottom: calc(var(--nav-float-gap) + var(--nav-safe-b)); z-index: 20; display: flex; gap: 2px; max-width: 460px; margin-inline: auto; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: 0 7px 24px #0004; }
 body[data-page="settings"] .bottom-nav { display: none; }
 .nav-btn { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; padding: 2px; border: 0; border-radius: inherit; background: none; color: var(--muted); font-size: 11px; font-weight: 600; }
@@ -1158,8 +1158,8 @@ html.sheet-open { overflow: hidden; }
     .session[hidden] .session-top { translate: 0 -6px; transition: translate 150ms var(--ease); }
   }
 }
-body:has(.sheet-backdrop:not(.closing)) #app .rank-in-view::before,
-body:has(.sheet-backdrop:not(.closing)) #app .rank-in-view::after { animation-play-state: paused !important; }
+html.sheet-open #app .rank-in-view::before,
+html.sheet-open #app .rank-in-view::after { animation-play-state: paused !important; }
 .sheet-handle { width: 40px; height: 5px; border-radius: 3px; background: var(--line-strong); margin: 10px auto 4px; flex: none; }
 .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 8px 0 12px; flex: none; }
 .sheet-head > div { min-width: 0; }
@@ -1177,8 +1177,8 @@ body:has(.sheet-backdrop:not(.closing)) #app .rank-in-view::after { animation-pl
 /* ---------- loading ---------- */
 #loadingScreen { position: fixed; inset: 0; z-index: 65; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--page-bg,var(--bg)); isolation: isolate; overflow: hidden; }
 html[data-android-shell] #loadingScreen :is(.loading-emblem, .loading-label),
-html[data-starting]:has(#sheetRoot > .sheet-backdrop.open:not(.closing)) #loadingScreen > *,
-body:has(> noscript > .noscript) #loadingScreen,
+html[data-starting].sheet-open #loadingScreen > *,
+#loadingScreen:has(~ noscript > .noscript),
 #startupRetry[hidden] { display: none; }
 #startupRetry { margin-top: 16px; }
 html[data-starting] body > :is(#app, #bottomNav, #activeBar, #accountGate, #session, #restBar) { visibility: hidden; }
@@ -1552,9 +1552,6 @@ html[data-theme="light"] .strength-hero .rank-help { color: color-mix(in srgb, v
 
 
 /* Compact room: only the message history scrolls. */
-body:has(#page-crew.chat-view.active) { height: var(--view-height, 100dvh); min-height: 0; overflow: hidden; overscroll-behavior: none; }
-#app:has(#page-crew.chat-view.active) { height: var(--view-height, 100dvh); min-height: 0; padding-bottom: calc(var(--nav-h) + var(--safe-b) + 12px); display: flex; flex-direction: column; }
-body:has(#activeBar:not([hidden])) #app:has(#page-crew.chat-view.active) { padding-bottom: calc(var(--nav-h) + var(--safe-b) + 76px); }
 #page-crew.chat-view.active { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; animation: none; }
 .chat-view > .top, .chat-view > .segmented, .chat-view > .notice { flex: none; }
 .chat-view #crew-panel, .chat-view #crew-panel > [data-key] { display: flex; flex: 1; min-height: 0; }
@@ -1596,7 +1593,6 @@ body:has(#activeBar:not([hidden])) #app:has(#page-crew.chat-view.active) { paddi
 
 html[data-theme="light"] :is(.rank-guide b, .rank-ladder b, .muscle-rank-name strong, .rank-exercise-result > b) { color: var(--text); }
 
-#app:has(#page-crew.chat-view.active) #installBanner { display: none; }
 
 .exercise-options { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin: 0 0 12px; }
 .exercise-options .side-toggle { margin: 0; }
@@ -1721,7 +1717,6 @@ html[data-theme="light"] :is(.rank-guide b, .rank-ladder b, .muscle-rank-name st
 .body-muscle.unranked:not(:focus-visible) path { stroke-opacity: .28; }
 
 /* Keep swipe gestures inside the message list, including when the keyboard opens. */
-body:has(#page-crew.chat-view.active), body:has(#page-crew.chat-view.active) #app { overflow-x:clip; overscroll-behavior-x:none; }
 .chat-messages { overflow-x:hidden; touch-action:pan-y; }
 .chat-quick-reactions, .chat-reactions { display:flex; flex-wrap:wrap; gap:6px; }
 .chat-quick-reactions { justify-content:center; }
@@ -1769,7 +1764,7 @@ body:has(#page-crew.chat-view.active), body:has(#page-crew.chat-view.active) #ap
 .account-session-actions .btn { width: 100%; }
 body.account-settings-open #bottomNav { display: none; }
 body.account-settings-open #app { min-height: 100dvh; padding-bottom: calc(32px + var(--safe-b)); }
-body.account-settings-open:has(#activeBar:not([hidden])) #app { padding-bottom: calc(100px + var(--safe-b)); }
+html body.account-settings-open.has-active #app { padding-bottom: calc(100px + var(--safe-b)); }
 body.account-settings-open #activeBar { bottom: calc(12px + var(--nav-safe-b)); }
 
 /* Catalogue details share the user's surface, text and border tokens. */
@@ -2202,7 +2197,7 @@ html[data-clear-fill] .preview-card { background: transparent; }
 }
 :root[data-clear-fill] :is(.board-picker,.board-option),
 :root[data-clear-badges] :is(#page-plan .routine-mark,.board-symbol),
-:root[data-clear-badges] body:has(#page-plan.active) .choice-badge {
+:root[data-clear-badges] body[data-page=plan] .choice-badge {
   background: transparent; border-color: transparent; box-shadow: none; color: var(--text);
 }
 :root { --calendar-edge: color-mix(in srgb, var(--control-bg,var(--surface-2)) 64%, var(--accent)); }
@@ -3024,11 +3019,15 @@ html:root .plan-exercise-detail .stepper output { border-inline: 0; }
   background: color-mix(in srgb, var(--text) 22%, transparent); border-color: color-mix(in srgb, var(--text) 28%, transparent); }
 :root:is([data-glass-surfaces],[data-no-backgrounds]) .toggle input:not(:checked)::after { background: #fff; box-shadow: 0 1px 3px #0004; }
 .plan-exercise-detail .side-toggle input { width: 40px; height: 24px; }
+.target-equipment .setup-copy, .exercise-setup-sheet .setup-copy {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px;
+}
+.setup-copy svg { width: 18px; height: 18px; flex-shrink: 0; }
 .plan-exercise-detail .side-toggle input::after { width: 18px; height: 18px; top: 2px; left: 2px; }
 .plan-exercise-detail .side-toggle input:checked::after { transform: translateX(16px); }
 
 /* Today's workout: three exercises show, the rest scroll inside the list. */
-.ready-list.scrolls { max-height: calc(3 * 37px + 8px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+.ready-list.scrolls { max-height: calc(3 * 37px + 8px); overflow-y: auto; overscroll-behavior-x: contain; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
 .ready-list.scrolls::-webkit-scrollbar { display: none; }
 .ready-list.scrolls li { min-height: 37px; box-sizing: border-box; align-items: center; padding: 0; }
@@ -4049,7 +4048,7 @@ html:root[data-no-backgrounds] #page-settings .customize-tabs { border: 1px soli
 .coach.no-target .coach-hole::after, .coach.moving .coach-hole::after { display: none; }
 @keyframes coach-glow { 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .coach-hole::after { animation: none; } }
-html:has(.coach) body::before, html:has(.coach) body::after { animation-play-state: paused !important; }
+body.coach-open::before, body.coach-open::after { animation-play-state: paused !important; }
 .coach::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, .6); }
 /* Clear backgrounds (Dec 2026 follow-up): a lighter bottom bar, a glass tour card, and a
    workout footer whose Start button stays readable. */
@@ -4077,8 +4076,8 @@ html:has(.coach) body::before, html:has(.coach) body::after { animation-play-sta
 :root:not([data-full-visual-effects]) #loadingScreen .loading-still { display:inline; }
 :root[data-force-motion] #loadingScreen .loading-motion { display:inline; }
 :root[data-force-motion] #loadingScreen .loading-still { display:none; }
-:root[data-star-background] body:has(#loadingScreen)::before,
-:root[data-star-background] body:has(#loadingScreen)::after { animation-play-state: paused; }
+:root[data-star-background][data-starting] body::before,
+:root[data-star-background][data-starting] body::after { animation-play-state: paused; }
 /* Smaller "!" on the Plan tab. */
 .nav-btn .nav-attn { width: 13px; height: 13px; font-size: 8px; top: 3px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
 /* Clear mode: the workout header is clear like the cards, outlined with Keep outlines. */
@@ -4853,7 +4852,7 @@ html:root #session .ex-head > .exercise-guide-button { width: 44px; height: 44px
 body.has-active:not(.keyboard-open) #app {
   padding-bottom: calc(var(--nav-h) + var(--nav-float-gap) + var(--nav-safe-b) + var(--active-space,64px) + 32px);
 }
-html:has(body.has-active:not(.keyboard-open)) {
+html:has(> body.has-active:not(.keyboard-open)) {
   scroll-padding-bottom: calc(var(--nav-h) + var(--nav-float-gap) + var(--nav-safe-b) + 84px);
 }
 #activeBar .active-btn > span { min-width: 0; margin-inline-end: 12px; }
@@ -5526,12 +5525,12 @@ html:root .sheet .gym-result[aria-pressed=true] { background:var(--selected-bg,v
 }
 
 /* Leave the diary header and date controls reachable during Undo. */
-body:has(#page-diet.active):not(.session-open, .keyboard-open) #toast.has-action {
+body[data-page=diet]:not(.session-open, .keyboard-open) #toast.has-action {
   top: auto;
   bottom: calc(var(--nav-h) + var(--nav-float-gap) + var(--nav-safe-b) + var(--active-space, 0px) + 12px);
 }
 
-body:has(#page-diet.active):has(#toast.has-action.show):not(.session-open, .keyboard-open) #toastStack {
+body[data-page=diet]:not(.session-open, .keyboard-open) > #toast.has-action.show ~ #toastStack {
   top: auto;
   bottom: calc(var(--nav-h) + var(--nav-float-gap) + var(--nav-safe-b) + var(--active-space, 0px) + 82px);
 }

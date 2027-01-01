@@ -1,5 +1,14 @@
 # Gym app project memory
 
+## Android navigation and exercise setup · Preview 5.5.2 · c04754d0107df151
+
+- Replaced broad page CSS queries with the existing router, sheet, loading and workout state plus a tour flag. Art source keys preserve processed setup images across renders. Theme and exercise changes still repaint. The Today list now lets a vertical swipe reach the page at either end.
+- In the initial 4× CPU slowdown comparison in desktop Chrome with Pixel 7 emulation, the median of five returns to Today fell from 1,284 to 240 ms and repeated artwork pixel reads went from seven to zero. Median frame spacing on a straight vertical scroll remained 31 ms in both samples. No physical device or APK benchmark.
+- Copy setup from another day is explicit in the exercise picker, Plan editor and workout menu. Only compatible saved routines with the same exercise ID and side mode supply an attachment and/or position. Targets and logs stay separate. Completed and typed rows keep their setup. A session-only copy can later become the default without resetting sets.
+- Exposed existing wrist cuff setups, guide images and load rules for single-arm pushdowns, cross-body pushdowns and overhead cable extensions. Refreshed the two setup reports, including the already retired assisted pull-up grips. The 47 flagged equipment records remain unresolved.
+- Today shows the beta notice in native builds as well as Preview and remembers the opt-out. The regular web page stays unchanged. Android release owners must include the updated web files and guide assets in the separately packaged app and verify on hardware. No Android package was built here.
+- Verified load audit, lint, worker hash, 361 unit tests, 73 Chrome phone tests and 29 service worker, offline and recovery checks (one production-only case skipped). An additional real-worker loopback upgrade from build 4e677f71f1ea145c to c04754d0107df151 preserved a demo routine and the notice opt-out through offline restart. Phone checks covered 320, 390 and 430 px.
+
 ## Plan, Calendar and workout controls integration · Preview 5.5.2 · 4e677f71f1ea145c
 
 - Merged Plan and Calendar `8e5ea3ae` and workout controls `44fea941` on top of `f15adc2d`. Kept per-gym machine steps, equipment inventories and automatic warm-up calculations.

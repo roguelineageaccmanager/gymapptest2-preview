@@ -317,7 +317,8 @@ offer('handles rope', 'Kneeling High Pulley Row');
 offer('handle softhandle', 'Single-Arm Lat Pulldown|Single-Arm Kneeling Lat Pulldown|Single-Arm Cable Row|Single-Arm Seated Cable Row|Kneeling Single-Arm High Pulley Row|Shotgun Row|Single-Arm Cable Curl|Single-Arm Bayesian Cable Curl|Single-Arm Reverse-Grip Pushdown|One-Arm High-Pulley Cable Side Bends|Single-Arm Cable Wood Chop');
 offer('handle softhandle cuff', 'Cable Fly|Single-Arm Cable Fly|Low-to-High Cable Fly|High-to-Low Cable Fly|Single-Arm Low-to-High Cable Fly|Single-Arm High-to-Low Cable Fly|Cable Rear Delt Fly|Single-Arm Cable Rear Delt Fly|Chest-Supported Single-Arm Cable Rear Delt Fly|Flat Bench Cable Flyes|Incline Cable Flye|Decline Bench Cable Fly|Seated Cable Fly|Cable Lateral Raise|Single-Arm Cable Lateral Raises|Cable Seated Lateral Raise|Lean-Away Cable Lateral Raise|Behind-the-Back Single-Arm Cable Lateral Raise|Seated Single-Arm Cable Lateral Raise|Cable Front Raise');
 offer('handle cuff', 'Cable External Rotation|Cable Internal Rotation|Bent Over Low-Pulley Side Lateral|Single-Arm Cross-Body Overhead Cable Extension|Single-Arm Cable Kickback');
-offer('handle softhandle singlerope', 'Single-Arm Straight-Arm Pulldown|Single-Arm Face Pull|Single-Arm Overhead Cable Extension|Single-Arm Tricep Pushdowns|Cross-Body Single-Arm Cable Triceps Pushdown');
+offer('handle softhandle singlerope', 'Single-Arm Straight-Arm Pulldown|Single-Arm Face Pull');
+offer('handle softhandle singlerope cuff', 'Single-Arm Overhead Cable Extension|Single-Arm Tricep Pushdowns|Cross-Body Single-Arm Cable Triceps Pushdown');
 offer('handles', 'Cable Crossover|Low Cable Crossover|Cable Iron Cross|Cable Y-Raise|Cable Chest Press|Standing Cable Chest Press|Incline Cable Chest Press|Cable Shoulder Press|Seated Cable Shoulder Press|High Cable Curls|Overhead Cable Curl');
 offer('handle', 'Alternating Cable Shoulder Press|Pallof Press|Pallof Press With Rotation|Cable Wood Chop|Standing Cable Wood Chop|Standing Cable Lift|Cable Russian Twists|Single-Leg Cable RDL');
 offer('rope longrope', 'Face Pull|Cable Face Pull|Cable Pull-Through|Cable Crunch|Cable Seated Crunch|Kneeling Cable Crunch With Alternating Oblique Twists');
@@ -333,12 +334,18 @@ offer('headharness', 'Seated Head Harness Neck Resistance');
 offer('handles', 'Bayesian Cable Curl');
 
 const menuIds = new Set([...equipmentMenus.values()].flat());
+// Older plans can keep the base name plus a side flag. These one-arm
+// versions have titles that cannot be found by prefixing the base name.
+const oneArmMenu = new Map([
+  ['cable lateral raise', 'single arm cable lateral raises'],
+  ['triceps pushdown', 'single arm tricep pushdowns'],
+  ['cable overhead triceps extension', 'single arm overhead cable extension'],
+]);
 export const isMenuAttachment = id => menuIds.has(id);
 export function setupAttachments(name, unilateral) {
   const id = exerciseId(name);
-  // Older workouts use a side flag on the base name, notably Cable Curl.
-  const key = unilateral && id === 'cable lateral raise' ? 'single arm cable lateral raises'
-    : unilateral && equipmentMenus.has('single arm ' + id) ? 'single arm ' + id : id;
+  const side = unilateral && (oneArmMenu.get(id) || 'single arm ' + id);
+  const key = side && equipmentMenus.has(side) ? side : id;
   const items = equipmentMenus.get(key);
   if (!items) return [];
   const choices = key === id ? items : items.filter(value => attachmentFor(name,value));

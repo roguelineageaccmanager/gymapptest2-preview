@@ -30,7 +30,7 @@ import { restState, muscleGroup } from '../domain/rest-timer.js';
 import { CATALOG } from '../domain/catalog.js';
 import { guideCatalogEntry, guideMuscleLabel } from '../domain/exercise-guide-data.js';
 import { actionSheet, confirmDialog, openSheet, promptDialog } from './sheet.js';
-import { attachmentTiles, chooseAttachment, canAddExercise, completeGrip, defaultExerciseSetup, libraryEntry, pickWorkoutExercise } from './exercise-picker.js';
+import { chooseDaySetup, setupSources, attachmentTiles, chooseAttachment, canAddExercise, completeGrip, defaultExerciseSetup, libraryEntry, pickWorkoutExercise } from './exercise-picker.js';
 import { exerciseGuideButton, openExerciseGuide, setupArtwork } from './exercise-guide.js';
 import { ITEMS, TIMES, NOTE_MAX, sanitizeEntry, sanitizeNutrition, entrySummary } from '../domain/nutrition.js';
 import { icons } from './icons.js';
@@ -405,7 +405,8 @@ function snapshotRowSetup(row, exercise, index) {
 
 function applyDraftSetup(draft, previous, next, plannedRows) {
   const rows = draft.ex[previous.name] || [];
-  const fixed = rows.findLastIndex(row=>row.done || row.note || row.clock?.since || row.clock?.elapsed)+1;
+  // Keep the original setup on typed rows, even before the Done tap.
+  const fixed = rows.findLastIndex(enteredSet)+1;
   const oldWidth = previous.unilateral ? 2 : 1, newWidth = next.unilateral ? 2 : 1;
   const remaining = plannedRows === undefined ? Math.ceil((rows.length-fixed)/oldWidth)
     : Math.max(0,Math.ceil(plannedRows/newWidth)-Math.ceil(fixed/oldWidth));
@@ -414,7 +415,7 @@ function applyDraftSetup(draft, previous, next, plannedRows) {
     snapshotRowSetup({w:reference[i]?.w ?? '',r:reference[i]?.r ?? '',done:false},next,i));
   draft.ex[previous.name] = [...rows.slice(0,fixed).map((row,i)=>snapshotRowSetup(row,previous,i)),...future];
   const warmups = (draft.warmups?.[previous.name] || []).map((row,i) =>
-    row.done || row.note || row.manualWeight ? snapshotRowSetup(row,previous,i) : {w:'',r:'',done:false});
+    enteredWarmup(row) ? snapshotRowSetup(row,previous,i) : {w:'',r:'',done:false});
   if (draft.warmups) draft.warmups[previous.name] = loggedWorkingSets(warmups,previous.unilateral);
 }
 
@@ -2560,12 +2561,15 @@ export function initSession() {
     const action = await actionSheet(button, exerciseDisplayName(exercise.name), [
       {key:'guide', label:'Exercise guide', icon:icons.image},
       !s.existing && canChangeSetup(exercise) && {key:'setup', label:'Change setup', icon:icons.settings},
+      !s.existing && setupSources(exercise,s.day).length > 0 && {key:'copy-setup', label:'Copy setup from another day', icon:icons.copy},
       s.existing && setupAttachments(exercise.name,exercise.unilateral).length && {key:'attachment', label:'Change attachment', icon:icons.edit},
       button.dataset.warmupAvailable && {key:'warmup', label:'Add warm-up', icon:icons.flame},
     ]);
     if (!action || current !== s || s.exercises[index] !== exercise || !card.isConnected) return;
     if (action === 'guide') await openExerciseGuide({exerciseId:exercise.name, setup:exercise, trigger:button});
-    const replacement = action === 'setup' ? await changeSetup(button) : null;
+    const preset = action === 'copy-setup' && await chooseDaySetup(button,exercise,s.day);
+    if (current !== s || s.exercises[index] !== exercise || !card.isConnected) return;
+    const replacement = action === 'setup' || preset ? await changeSetup(button,preset) : null;
     if (action === 'attachment') await editAttachment(button);
     if (action === 'warmup') offerWarmup(button);
     if (s === current && !card.isConnected) {
@@ -2614,7 +2618,7 @@ export function initSession() {
     if (btn.hidden) el.querySelector('[data-clock-toggle]').focus({preventScroll:true});
     saveDraft(row.closest('.ex-card'));
   });
-  async function changeSetup(button) {
+  async function changeSetup(button, preset) {
     const card = button.closest('.ex-card'), index = +card.dataset.index, exercise = s.exercises[index];
     const current = s;
     const routineEntry = () => !s.test && !s.quick && !s.existing && state.workouts[s.day]?.find(item => item.name === exercise.name);
@@ -2624,6 +2628,7 @@ export function initSession() {
     const here = versions.find(v => sameVersion(v, exercise))?.name;
     const limb = family?.limb === 'leg' ? 'leg' : 'arm';
     const currentSetup = recordedSetup(exercise);
+    const initialSetup = preset || currentSetup;
     const kit = card.querySelector('.session-kit');
     const canChangeMode = !!family;
     const oneSideAtATime = needsLoggingSides(exercise.name)
@@ -2678,7 +2683,7 @@ export function initSession() {
           </details>
           <div data-version-guide>${exerciseGuideButton(here || exercise.name)}</div>
         </div>` : ''}
-        <div data-this-version>${setupFields(resolveSetup(here,!!oneSideAtATime,currentSetup.attachment,currentSetup.grip))}</div>
+        <div data-this-version>${setupFields(resolveSetup(here,!!oneSideAtATime,initialSetup.attachment,initialSetup.grip))}</div>
         ${canChangeMode ? html`<fieldset><legend>${limb === 'leg' ? 'Leg mode' : 'Arm mode'}</legend>${choices('mode', [['both', limb === 'leg' ? 'Both legs' : 'Both arms'], ['single', limb === 'leg' ? 'Single leg' : 'Single arm']], oneSideAtATime ? 'single' : 'both')}</fieldset>` : ''}
         ${initial ? html`<label class="toggle"><input type="checkbox" name="routine" checked><span>Save as routine default</span></label>` : ''}`,
       onMount(sheet) {
@@ -2743,21 +2748,20 @@ export function initSession() {
     const modeChanged = attachments.length > 0 && result.unilateral !== !!exercise.unilateral;
     const attachmentChanged = result.attachment && result.attachment !== (currentSetup.attachment || 'none');
     const gripChanged = result.grip && result.grip !== currentSetup.grip;
-    if (modeChanged || attachmentChanged || gripChanged) {
-      const next = {
-        attachment: result.attachment ?? exercise.attachment,
-        grip: result.grip ?? (modeChanged || attachmentChanged ? undefined : exercise.grip),
-        unilateral: modeChanged ? result.unilateral : !!exercise.unilateral,
-      };
+    const changed = modeChanged || attachmentChanged || gripChanged;
+    const next = {
+      attachment: result.attachment ?? exercise.attachment,
+      grip: result.grip ?? (modeChanged || attachmentChanged ? undefined : exercise.grip),
+      unilateral: modeChanged ? result.unilateral : !!exercise.unilateral,
+    };
+    // A session-only copy can later become the default without resetting any sets.
+    const saveDefault = routine && (changed || (preset && (routine.attachment !== next.attachment ||
+      routine.grip !== next.grip || !!routine.unilateral !== next.unilateral)));
+    if (changed) {
       applyDraftSetup(draft,exercise,{...exercise,...next});
-      if (routine) {
-        const scale=(next.unilateral?2:1)/(routine.unilateral?2:1);
-        Object.assign(routine,next,{sides:next.unilateral?'both':undefined,sets:Math.ceil(routine.sets*scale)});
-        if(routine.warmupSets) routine.warmupSets=Math.ceil(routine.warmupSets*scale);
-      }
       remember();
       Object.assign(exercise,next,{sides:next.unilateral?'both':undefined});
-    } else {
+    } else if (!preset) {
       const currentKey = setupKey(currentSetup);
       const reference = previousUse(exercise)?.sets || [];
       let index = 0;
@@ -2770,8 +2774,17 @@ export function initSession() {
         }
       }
     }
+    if (saveDefault) {
+      const scale=(next.unilateral?2:1)/(routine.unilateral?2:1);
+      routine.attachment=next.attachment;
+      routine.grip=next.grip;
+      if (scale !== 1) {
+        Object.assign(routine,{unilateral:next.unilateral,sides:next.unilateral?'both':undefined,sets:Math.ceil(routine.sets*scale)});
+        if(routine.warmupSets) routine.warmupSets=Math.ceil(routine.warmupSets*scale);
+      }
+    }
     renderSession(draft);saveDraft();
-    if (routine && (modeChanged || attachmentChanged || gripChanged)) savePlan();
+    if (saveDefault) savePlan();
   }
   async function editAttachment(button) {
     const current = s;

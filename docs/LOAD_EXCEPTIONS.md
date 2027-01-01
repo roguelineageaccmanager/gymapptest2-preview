@@ -8,8 +8,8 @@ Run `node tools/load-audit.mjs` to rebuild [the coverage table](EXERCISE_LOADS.c
 | Canonical exercise IDs | 1135 |
 | Selectable IDs | 1127 |
 | Retired IDs | 8 |
-| Current setups | 1312 |
-| Historical variants | 1098 |
+| Current setups | 1311 |
+| Historical variants | 1101 |
 | IDs requiring review | 47 |
 
 ## Reading the table

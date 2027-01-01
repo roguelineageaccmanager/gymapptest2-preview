@@ -1184,13 +1184,20 @@ test('row handle buttons preserve completed sets when changing width', async ({p
   });
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   await expect(page.locator('#session .ex-card')).toHaveCount(1);
+  // The saved 45 kg close-grip set now provides a warm-up on the first lift.
+  await expect(page.locator('.warmup-sets')).toHaveCount(1);
+  await page.getByRole('button',{name:'Skip warm-up',exact:true}).click();
   await expect(page.locator('.warmup-sets')).toHaveCount(0);
   await expect(page.locator('[data-exercise-options]').first()).toHaveAttribute('data-warmup-available','1');
   const sets = page.locator('#session .work-sets tbody tr');
   const log = async (index,kg) => {
     const row = sets.nth(index);
-    await row.locator('.w').fill(kg);
-    await row.locator('.r').fill('8');
+    await row.locator('[data-adjust-set]').click();
+    const sheet=page.locator('.sheet-backdrop:not(.closing) .adjust-set-sheet');
+    await sheet.locator('[data-adjust-exact]').click();
+    await sheet.getByRole('textbox',{name:/Exact weight/}).fill(kg);
+    await sheet.getByRole('textbox',{name:'Exact reps'}).fill('8');
+    await sheet.getByRole('button',{name:'Apply'}).click();
     await row.locator('.d').check();
   };
   await expect(sets.first().locator('.w')).toHaveValue('45');

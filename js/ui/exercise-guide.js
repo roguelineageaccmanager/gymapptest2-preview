@@ -116,7 +116,7 @@ export function setupArtwork(kind, key, attachment, { detail = false, closeup = 
   const src = sourceUrl((closeup && art?.closeup) || (detail && !art?.representative && art?.images?.[0]) || art?.thumbnail);
   const hands = closeup && art?.closeup && positionTitle(key) === 'Grip';
   return html`<span class="setup-art${hands ? ' setup-hand-detail' : ''}" data-key="art-${kind}-${id}-${attachment || 'standard'}-${grip || 'default'}" aria-hidden="true">${icons.dumbbell}${src
-    ? html`<img data-setup-art${localGuideSource(src)}${detail ? thumbnailFallback(art,src) : ''} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
+    ? html`<img data-setup-art data-key="setup-${src}"${localGuideSource(src)}${detail ? thumbnailFallback(art,src) : ''} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
 }
 
 // Today, My workouts and Schedule share the saved badge or first exercise.

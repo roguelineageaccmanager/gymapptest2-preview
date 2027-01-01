@@ -30,7 +30,8 @@ async function workout(page,{width=390,name='Leg Extension',target='8',unit='kg'
 for (const width of [320,390,430]) test('Adjust set keeps exact drafts and applies only confirmed changes at '+width, async ({page})=>{
   const rows = await workout(page,{width,previous:'45'});
   const row = rows.first(), adjust = row.locator('[data-adjust-set]');
-  const sheet = page.locator('.adjust-set-sheet');
+  // A dismissed sheet remains inert during its exit animation.
+  const sheet = page.locator('.sheet-backdrop:not(.closing) .adjust-set-sheet');
   const weight = sheet.locator('[data-adjust-wheel=weight]');
   const reps = sheet.locator('[data-adjust-wheel=reps]');
   const toggle = sheet.locator('[data-adjust-exact]');
@@ -75,7 +76,7 @@ for (const width of [320,390,430]) test('Adjust set keeps exact drafts and appli
 
 test('native lb rack stays exact in kg when only reps change', async ({page})=>{
   const rows = await workout(page,{name:'Flat Dumbbell Bench Press',equipment:{unit:'lb',dumbbellRack:[25,45,65]}});
-  const row=rows.first(), sheet=page.locator('.weight-picker-sheet');
+  const row=rows.first(), sheet=page.locator('.sheet-backdrop:not(.closing) .weight-picker-sheet');
   await row.locator('[data-pick-weight]').click();
   await sheet.getByRole('listbox').press('ArrowDown');
   await sheet.locator('[data-weight-exact]').click();
@@ -139,7 +140,7 @@ test('Separate sides is reversible until Apply and matching logs only the untouc
 
 test('a custom gym step is reused in Adjust set and manual pounds survive switching back', async ({page})=>{
   const rows = await workout(page,{unit:'lb',equipment:{unit:'lb'},width:430});
-  const first = rows.first(), sheet = page.locator('.weight-picker-sheet');
+  const first = rows.first(), sheet = page.locator('.sheet-backdrop:not(.closing) .weight-picker-sheet');
   await first.locator('[data-pick-weight]').click();
   await sheet.locator('[data-machine-step]').click();
   await page.locator('[data-step-value="custom"]').click();
@@ -175,7 +176,7 @@ test('a custom gym step is reused in Adjust set and manual pounds survive switch
 
 test('changing machine steps keeps an exact draft without adding it to the rack',async ({page})=>{
   const rows = await workout(page,{previous:'45'});
-  const first = rows.first(), sheet = page.locator('.weight-picker-sheet');
+  const first = rows.first(), sheet = page.locator('.sheet-backdrop:not(.closing) .weight-picker-sheet');
   const toggle = sheet.locator('[data-weight-exact]');
   await first.locator('[data-pick-weight]').click();
   await toggle.click();
@@ -196,7 +197,7 @@ test('changing machine steps keeps an exact draft without adding it to the rack'
 
 test('clearing an exact load survives the wheel and a step change until Apply',async ({page})=>{
   const rows = await workout(page,{previous:'45'});
-  const first = rows.first(), sheet = page.locator('.weight-picker-sheet');
+  const first = rows.first(), sheet = page.locator('.sheet-backdrop:not(.closing) .weight-picker-sheet');
   const toggle = sheet.locator('[data-weight-exact]');
   await first.locator('[data-pick-weight]').click();
   await toggle.click();

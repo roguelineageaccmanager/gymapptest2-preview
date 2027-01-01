@@ -1,3 +1,4 @@
+import { isNativeApp } from '../native.js';
 import { streakBadge } from './streak.js';
 import { bodyLoadMode } from '../domain/exercise-logging.js';
 // Today: this week, today's workout and what is coming up.
@@ -380,12 +381,12 @@ function upcoming() {
     ${!rotationOn() && upcomingDays < UPCOMING_MAX ? html`<button type="button" class="btn btn-soft btn-block" data-more data-key="more">Show more days ${icons.down}</button>` : ''}`;
 }
 
-// Keep the opt-out across Preview builds. Closing with × lasts until the next launch.
+// Keep the opt-out across Preview and APK updates. Closing with × lasts until the next launch.
 const betaNoticeKey = 'betaNoticeHidden';
 let betaClosed = false;
 let betaExpanded;
 function betaNotice() {
-  if (betaClosed || !isPreviewSite() || read(betaNoticeKey, false)) return '';
+  if (betaClosed || (!isPreviewSite() && !isNativeApp()) || read(betaNoticeKey, false)) return '';
   if (betaExpanded === undefined && (previewDemoProfile || !document.documentElement.hasAttribute('data-account-required'))) {
     betaExpanded = !read('betaNoticeSeen', false);
     if (betaExpanded) write('betaNoticeSeen', true, { silent:true });

@@ -1,5 +1,6 @@
 import { focusPanel, suggestedSetup } from './setup-focus.js';
 import { state } from '../state.js';
+import { account } from '../cloud/sync.js';
 import { icons } from './icons.js';
 import { gripLabel, setupGripLabel, attachmentLabel, attachmentArms, attachmentFor, gripFor, setupAttachments, loggingPositions, positionTitle, needsGrip, needsSetup, setupShortcut } from '../domain/attachments.js';
 import { exerciseId, exerciseDisplayName, exerciseName } from '../domain/exercises.js';
@@ -9,7 +10,7 @@ import { defaultTarget, isTimedCardioExercise } from '../domain/measurement.js';
 import { DEFAULT_REST, DEFAULT_SETS } from '../domain/plan.js';
 import { CATALOG, catalogueRegionLabels, usesWeightStack, GROUP_FILTERS, EQUIPMENT_FILTERS } from '../domain/catalog.js';
 import { POPULAR_EXERCISES } from '../domain/exercise-aliases.js';
-import { html, on, render, busyAttr } from '../core/dom.js';
+import { html, on, render, busyAttr, toast } from '../core/dom.js';
 import { choiceField, chooseOption } from './choice.js';
 import { openSheet } from './sheet.js';
 import { exerciseIcon, openExerciseGuide, setupArtwork } from './exercise-guide.js';
@@ -30,6 +31,53 @@ export function attachmentTiles(exercise, ids) {
       badge:pair ? html`<span class="attachment-pair-art">${setupArtwork('attachment','handle')}${setupArtwork('attachment','softhandle')}</span>` : setupArtwork('attachment',id),
     };
   });
+}
+
+// A matching station and side mode matter: two rows in the same movement
+// family can have completely different handles. Never copy targets or logs.
+export function setupSources(exercise, currentDay) {
+  const {name, unilateral} = exercise;
+  const hardware = setupAttachments(name, unilateral).filter(id => id !== 'none' && id !== 'liftingstraps');
+  if (!hardware.length && !loggingPositions(name, undefined, unilateral).length) return [];
+  const id = exerciseId(name), sources = [];
+  for (const [day, list] of Object.entries(state.workouts)) {
+    if (day === currentDay) continue;
+    const source = list.find(e => exerciseId(e.name) === id && !!e.unilateral === !!unilateral);
+    if (!source || needsSetup(source)) continue;
+    const attachment = hardware.length ? source.attachment : undefined;
+    if (hardware.length && !hardware.includes(attachment)) continue;
+    const positions = loggingPositions(name, attachment, unilateral);
+    const grip = positions.includes(source.grip) ? source.grip : undefined;
+    if (!attachment && !grip) continue;
+    sources.push({day, attachment, grip});
+  }
+  return sources;
+}
+
+export function copySetupButton(exercise, day) {
+  return setupSources(exercise, day).length ? html`<button type="button" class="link-btn setup-copy"
+    data-choice="copy-setup" aria-haspopup="dialog">${icons.copy} Copy setup from another day</button>` : '';
+}
+
+export async function chooseDaySetup(trigger, exercise, currentDay) {
+  const owner = account.user?.id;
+  const sources = setupSources(exercise, currentDay);
+  if (!sources.length) return;
+  const day = await chooseOption({
+    trigger, title:'Copy setup from', subtitle:exerciseDisplayName(exercise.name),
+    options:sources.map(({day,attachment,grip}) => ({
+      value:day, label:day,
+      description:[attachment && attachmentLabel(exercise, attachment), grip && setupGripLabel({...exercise,attachment,grip})].filter(Boolean).join(' · '),
+      badge:setupArtwork('exercise',exercise.name,attachment,{grip}),
+    })),
+  });
+  if (!day || !trigger.isConnected || account.user?.id !== owner) return;
+  const {attachment, grip} = sources.find(item => item.day === day);
+  if (!setupSources(exercise, currentDay).some(item => item.day === day && item.attachment === attachment && item.grip === grip)) {
+    toast('Setup changed. Choose again.');
+    return;
+  }
+  return {attachment, grip};
 }
 
 function setupChoicePreview(exercise,hardware,attachmentOnly=false) {
@@ -174,7 +222,7 @@ export async function chooseLibraryExercise(trigger, item, allowed = canAddExerc
 
 // Keep the chosen hardware and grip with each version. Nothing is written
 // until the workout owner confirms a still-available catalogue entry.
-export function configureLibraryExercise(trigger, item, allowed = canAddExercise) {
+export function configureLibraryExercise(trigger, item, allowed = canAddExercise, day) {
   if (!trigger.isConnected || trigger.closest('[inert]')) return null;
   const base = item.exact ? [item] : movementVersions({...item.movement, variants:item.movement.variants.filter(allowed)});
   const versions = [...new Map(base.flatMap(version => {
@@ -195,6 +243,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
     const shortcut = setupShortcut(entry.name);
     return shortcut?.attachment ? shortcut.name : entry.name;
   };
+  const copyTarget = () => ({name:gripName(),unilateral:entry.unilateral});
   const grips = () => loggingPositions(gripName(), attachment, entry.unilateral);
   const drafts = new Map();
   let attachment, grip, expandedAttachments = false, settingUp = versions.length === 1;
@@ -232,6 +281,7 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
       visible.push(selected);
     }
     return html`<div class="setup-overview"><div class="setup-preview" data-setup-picture>${preview(entry, attachment, true)}</div><div data-live-focus>${focus()}</div></div>
+    ${copySetupButton(copyTarget(),day)}
     ${handles.length ? html`<fieldset class="setup-attachments"><legend>Attachment${tiles.reduce((sum,tile)=>sum+(tile.wide ? 2 : 1),0) > 4 ? html`<button type="button" class="link-btn setup-more" data-setup-more aria-label="${expandedAttachments ? 'Show fewer attachments' : 'More attachments'}" aria-expanded="${expandedAttachments}">${expandedAttachments ? 'Less' : 'More'}</button>` : ''}</legend><div class="setup-attachment-grid">
       ${visible.map(tile => html`<label class="setup-attachment${tile.wide ? ' setup-wide' : ''}"><input type="radio" name="setup-attachment" value="${tile.value}" ${tile.value === attachment ? 'checked' : ''}>
         ${tile.badge}<span>${tile.label}</span></label>`)}</div>
@@ -286,6 +336,15 @@ export function configureLibraryExercise(trigger, item, allowed = canAddExercise
         select(versions[Number(button.dataset.setupVersion)], item.attachment);
         settingUp = true;
         paint();
+      });
+      on(content, 'click', '[data-choice=copy-setup]', async (_, button) => {
+        const version = entry;
+        const setup = await chooseDaySetup(button,copyTarget(),day);
+        if (!setup || !settingUp || entry !== version) return;
+        ({attachment,grip} = setup);
+        render(content, setupBody());
+        actions();
+        content.querySelector('[data-choice=copy-setup]')?.focus({preventScroll:true});
       });
       on(content, 'click', '[data-setup-more]', () => {
         expandedAttachments = !expandedAttachments;

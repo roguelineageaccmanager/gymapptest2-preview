@@ -18,11 +18,14 @@ const starterQueries = new Map([
 export function normalizeGuideQuery(query) {
   return String(query ?? '').normalize('NFKD').toLowerCase().replace(/\p{M}+/gu,'')
     .replace(/[^\p{L}\p{N}]+/gu,' ').trim()
-    .replace(/\b(?:dumbbel|dumbel|dumbell|dumbbels|dumbels|dumbells)\b/g,'dumbbell');
+    .replace(/\b(?:dumbbel|dumbel|dumbell|dumbbels|dumbels|dumbells)\b/g,'dumbbell')
+    .replace(/\btricepts?\b/g,'triceps')
+    .replace(/\bextencion\b/g,'extension');
 }
 
 const attachmentTerms = [
   ['handle','single handle'], ['handle','single d handle'],
+  ['cuff','cuff'], ['cuff','cuffed'], ['cuff','cuffs'], ['cuff','wrist cuffs'],
   ...Object.entries(ATTACHMENTS).filter(([id]) => isMenuAttachment(id)).map(([id,label]) => [id,normalizeGuideQuery(label)]),
 ].sort((a,b) => b[1].length-a[1].length);
 
@@ -39,7 +42,8 @@ export function guideAttachmentQuery(query) {
   const [id, term] = found;
   const exact = exerciseTitles.get(normalized);
   if (exact && !acceptsGuideAttachment(exact,id)) return null;
-  return { id, rest:text.replace(' ' + term + ' ',' ').replace(/\b(?:with|using|attachment)\b/g,' ').trim() };
+  const rest = text.replace(' ' + term + ' ',' ').replace(/\b(?:with|using|attachment|a|an)\b/g,' ').trim().replace(/\s+/g,' ');
+  return {id, rest};
 }
 
 export function acceptsGuideAttachment(entry, id) {

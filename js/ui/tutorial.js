@@ -125,6 +125,7 @@ export async function openTutorial(tour = null) {
   actions.append(skip, back, next);
   card.append(count, title, text, example, tryIt, dots, actions);
   root.append(hole, card);
+  document.body.classList.add('coach-open');
   document.body.append(root);
   const returnFocus = document.activeElement;
   let at = 0, target = null, demoComplete = false;
@@ -202,7 +203,11 @@ export async function openTutorial(tour = null) {
     window.removeEventListener('resize', place); window.visualViewport?.removeEventListener('resize', place);
     document.removeEventListener('keydown', keys, true);
     root.classList.add('closing');
-    setTimeout(() => root.remove(), 200);
+    setTimeout(() => {
+      root.remove();
+      // A new tour can open before the previous one finishes fading.
+      if (!document.querySelector('.coach')) document.body.classList.remove('coach-open');
+    }, 200);
     running = null;
     tour?.onClose?.();
     go('today');

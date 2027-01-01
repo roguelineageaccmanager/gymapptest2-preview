@@ -9,7 +9,7 @@ html:root .avatar.avatar-initial {
   text-shadow: none;
 }
 html:root .profile-avatar:has(> .avatar-initial) { box-shadow: none; }
-.presence-avatar:has(.avatar-initial) .presence-dot {
+.presence-avatar:has(> .profile-avatar > .avatar-initial) .presence-dot {
   width: 9px;
   height: 9px;
   right: 0;

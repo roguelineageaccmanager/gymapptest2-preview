@@ -1,6 +1,6 @@
 import { exerciseTargets } from './setup-focus.js';
 import { loggingHint, withLoggingSides } from '../domain/exercise-logging.js';
-import { exactEntry, canAddExercise, configureLibraryExercise, chooseAttachment, chooseGrip, completeGrip, defaultExerciseSetup, libraryMatches, libraryResult, chooseLibraryFilter, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
+import { chooseDaySetup, copySetupButton, exactEntry, canAddExercise, configureLibraryExercise, chooseAttachment, chooseGrip, completeGrip, defaultExerciseSetup, libraryMatches, libraryResult, chooseLibraryFilter, popularExerciseEntries, recentExerciseEntries } from './exercise-picker.js';
 import { routineCover, setupArtwork, exerciseGuideButton, openExerciseGuide } from './exercise-guide.js';
 import { guideCatalogEntry } from '../domain/exercise-guide-data.js';
 import { acceptsGuideAttachment, searchExerciseGuide } from '../domain/exercise-guide-search.js';
@@ -854,6 +854,7 @@ function equipmentControls(e) {
         aria-label="Change equipment or version for ${exerciseDisplayName(e.name)}" aria-haspopup="dialog">${icons.swap} Change</button>` : ''}
     </div>` : ''}
     <div class="exercise-setup">${attachment}${grip}${canChooseSides ? executionControl(e) : ''}</div>
+    ${copySetupButton(e, editing)}
   </section>`;
 }
 
@@ -1627,13 +1628,17 @@ export function initPlan() {
     movedExercise(editing,name,i,originalNext,`Moved ${step < 0 ? 'up' : 'down'}: ${name}.`);
   });
   on(page, 'click', '[data-choice]:not([data-choice=form])', async (event, button) => {
-    if (['exercise-equipment','attachment','grip'].includes(button.dataset.choice)) {
+    if (['exercise-equipment','attachment','grip','copy-setup'].includes(button.dataset.choice)) {
       const {l,i}=exerciseOf(button);
       if(!l||i<0)return;
       const ex=l[i],snapshot=JSON.stringify(ex),routine=editing,owner=account.user?.id||null;
       const field=button.dataset.choice;
       let result;
-      if(field==='attachment'){
+      if(field==='copy-setup'){
+        const setup=await chooseDaySetup(button,ex,routine);
+        if(!setup)return;
+        result={exercise:{...ex,...setup}};
+      }else if(field==='attachment'){
         const value=await chooseAttachment(button,ex);
         if(!value)return;
         const family = exerciseFamily(ex.name);
@@ -1835,7 +1840,7 @@ export function initPlan() {
         if (editing !== routine || (account.user?.id || null) !== owner || !allowed(entry)) return;
         const requested = previewAttachment || (sameExercise(entry.name,item.name) ? item.attachment : null);
         const attachment = requested && acceptsGuideAttachment(entry,requested) ? requested : null;
-        const choice = await configureLibraryExercise(button, {...exactEntry(entry), attachment, grip:previewGrip}, allowed);
+        const choice = await configureLibraryExercise(button, {...exactEntry(entry), attachment, grip:previewGrip}, allowed, routine);
         if (choice && button.isConnected && editing === routine && (account.user?.id || null) === owner && allowed(choice)) add(choice);
       },
     });
@@ -1850,7 +1855,7 @@ export function initPlan() {
     const base = movementFor(result.name);
     const item = more ? {...result, exact: false, attachment: undefined, movement: {...base, variants: base.variants.filter(entry =>
       entry.name !== result.name && (equipment === 'All equipment' || entry.equipment === equipment))}} : result;
-    const selected = await configureLibraryExercise(button, item, allowed);
+    const selected = await configureLibraryExercise(button, item, allowed, routine);
     if (!selected || editing !== routine || (account.user?.id || null) !== owner || !button.isConnected) return;
     if (allowed(selected)) add(selected);
   });
