@@ -1,0 +1,110 @@
+{
+  "n": 28,
+  "id": "dragon flag",
+  "key": "dragon-flag",
+  "family": "floorwork",
+  "group": "dragon-flag",
+  "fit": [
+    28
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 435.6302209030614,
+    "cy": -825.199254734729,
+    "size": 2165.4186488409964
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      193,
+      -408,
+      453
+    ],
+    "size": 502,
+    "t": 0,
+    "label": "Bench grip"
+  },
+  "thumb": 1,
+  "notes": "No written steps. The hands brace around the end grips and the upper back stays supported on the bench.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 100.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 100.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 100.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 100.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 100.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      24,
+      156,
+      455,
+      464
+    ],
+    "finish": [
+      24,
+      15,
+      322,
+      464
+    ],
+    "contact": [
+      0,
+      0,
+      382,
+      382
+    ],
+    "thumb": [
+      8,
+      5,
+      107,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "f217edd72eeaa1a1547f5fd5e8b88fabc6c874b45a592a9004f2e0a028e5859a",
+    "finish.webp": "ad3b269cce14e4165af7e0cf14770cade21c8714b44118e6765b0b8c3a8c5eb9",
+    "contact.webp": "775fb9a241617a476ed514bdaeca25b09bb38d63b79fa7d0cfa4853d6a0c2e9a",
+    "thumb.webp": "b35f0e97b5a539db220ac4b23fab37635fccd9585b7e16dfdc5a85c59c8cd4a8",
+    "40.png": "d3772da17601a0d6c877b0d6537b64bfee3232b271bc64079a02801d0371dafe"
+  }
+}

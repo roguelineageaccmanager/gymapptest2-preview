@@ -1,0 +1,115 @@
+{
+  "n": 23,
+  "id": "circus bell",
+  "key": "circus-bell",
+  "family": "implements",
+  "group": "circus-bell",
+  "fit": [
+    23
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 42.59646599072255,
+    "cy": -795.918427791024,
+    "size": 2444.5743305715746
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      192,
+      149
+    ],
+    "size": 740,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Two-hand clean"
+  },
+  "thumb": 1,
+  "notes": "Two hands grasp the thick handle between the feet. The clean and change to one hand occur before the overhead finish.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -26,
+      "maxKnee": 113.3,
+      "maxElbow": 44.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -26,
+      "maxKnee": 22.6,
+      "maxElbow": 30.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -26,
+      "maxKnee": 22.6,
+      "maxElbow": 30.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -26,
+      "maxKnee": 22.6,
+      "maxElbow": 30.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -26,
+      "maxKnee": 22.6,
+      "maxElbow": 30.4,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      113,
+      205,
+      367,
+      464
+    ],
+    "finish": [
+      113,
+      15,
+      367,
+      464
+    ],
+    "contact": [
+      58,
+      0,
+      392,
+      392
+    ],
+    "thumb": [
+      37,
+      5,
+      122,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "3acaac0a4c9e53d5d347d040798bf4710ea171880e4106a72bdff724ce2294e7",
+    "finish.webp": "7a387551ab054e95fda88bb60feaf793e0ab2c793ba1a8de54584adeee80b962",
+    "contact.webp": "8b8b8bc0fa6938625f0cdee60be123e20b47e659d81beee1051cddd6c256213d",
+    "thumb.webp": "178c9c46eae3f39a13503b37466bfffb576584e07bab1ca182835bff48376b25",
+    "40.png": "ed7c591dbed2b983afb03a7cc021b51c74fe90e6128873afe4052ee807445b90"
+  }
+}

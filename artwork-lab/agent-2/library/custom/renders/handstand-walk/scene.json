@@ -1,0 +1,110 @@
+{
+  "n": 37,
+  "id": "handstand walk",
+  "key": "handstand-walk",
+  "family": "floorwork",
+  "group": "handstand-walk",
+  "fit": [
+    37
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -64.64285444763124,
+    "cy": -838.6152532166834,
+    "size": 2163.331277181415
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      238,
+      -288,
+      111.00000000000006
+    ],
+    "size": 524,
+    "t": 1,
+    "label": "Advancing hand"
+  },
+  "thumb": 1,
+  "notes": "From a balanced handstand, the near palm moves forward as the weight shifts to the far arm.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 26.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 42.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 53,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 59.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 64.5,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      193,
+      16,
+      299,
+      464
+    ],
+    "finish": [
+      181,
+      15,
+      284,
+      457
+    ],
+    "contact": [
+      148,
+      0,
+      356,
+      289
+    ],
+    "thumb": [
+      60,
+      4,
+      95,
+      152
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "ce00c069db1a68bd7139e3a9cc72076184ef9904a2d7e93714659d8c076889e0",
+    "finish.webp": "7fa27905d9a37071584e406a374083c789849041c5f38c88d841d0a65f4631ef",
+    "contact.webp": "5ba55dcd45f2ed3bf45f2557d5a7a8d76513324b2fdd43a917be75f4a03734dc",
+    "thumb.webp": "41c95f6073510aaef485ecd2669411300620e6da3f3999f09dacc44489ef2a83",
+    "40.png": "061a2425ecbfa83679ba1777a8679cd0c441b3f4abdb75b565af5a98a325f1b5"
+  }
+}

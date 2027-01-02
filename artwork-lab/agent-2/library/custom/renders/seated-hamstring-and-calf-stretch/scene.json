@@ -1,0 +1,110 @@
+{
+  "n": 93,
+  "id": "seated hamstring and calf stretch",
+  "key": "seated-hamstring-and-calf-stretch",
+  "family": "mobility",
+  "group": "seated-hamstring-and-calf-stretch",
+  "fit": [
+    93
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 401.19313536983,
+    "cy": -405.3181745446315,
+    "size": 1157.4574191601932
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      141.645075140475,
+      909.1221912524845,
+      188.68883016942107
+    ],
+    "size": 432,
+    "t": 1,
+    "label": "Forefoot and belt"
+  },
+  "thumb": 1,
+  "notes": "Both legs stay long. The belt draws the right toes back as the torso inclines.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -6.5,
+      "maxKnee": 0,
+      "maxElbow": 106.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -8.7,
+      "maxKnee": 0,
+      "maxElbow": 115.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -10.5,
+      "maxKnee": 0,
+      "maxElbow": 123.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -11.9,
+      "maxKnee": 0,
+      "maxElbow": 131,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -13.8,
+      "maxKnee": 0,
+      "maxElbow": 137,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      16,
+      47,
+      462,
+      432
+    ],
+    "finish": [
+      15,
+      57,
+      464,
+      432
+    ],
+    "contact": [
+      0,
+      166,
+      267,
+      419
+    ],
+    "thumb": [
+      4,
+      18,
+      155,
+      144
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "8d4d3dca961b2a81142e7bfe6a9f19b11b6cd7d95b373c544db4868f4664190d",
+    "finish.webp": "4700e6f3d9a84eb451f4f32ed09243cda103b8ef9f8746a8257fb3a4c295770a",
+    "contact.webp": "163b1c18619d16632365ac6a420f325a53009625008115b2d97a47a726f1b44b",
+    "thumb.webp": "cbd80468ac381f581a62438663d87fd72a6bc46c8b23fdd5e7cfa5862ffb84de",
+    "40.png": "f1ba93f3f41e1fe9d4fbc9805ef42e78aa49fcfeaebfe54eef966bbb49e4643a"
+  }
+}

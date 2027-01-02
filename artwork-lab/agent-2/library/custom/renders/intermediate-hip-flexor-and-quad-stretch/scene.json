@@ -1,0 +1,118 @@
+{
+  "n": 44,
+  "id": "intermediate hip flexor and quad stretch",
+  "key": "intermediate-hip-flexor-and-quad-stretch",
+  "family": "mobility",
+  "group": "intermediate-hip-flexor-and-quad-stretch",
+  "fit": [
+    44
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -67.87697877729664,
+    "cy": -256.3203916960297,
+    "size": 2081.5083938292405
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      119.33414367565074,
+      -74.85014802344197,
+      648.6990045149213
+    ],
+    "size": 495,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Belt and bent knee"
+  },
+  "thumb": 1,
+  "notes": "The prone athlete draws a belt over the shoulder and lifts the bent knee off the floor.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -7.1,
+      "maxKnee": 108.5,
+      "maxElbow": 140.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -7.1,
+      "maxKnee": 108.4,
+      "maxElbow": 138.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -7.1,
+      "maxKnee": 108.2,
+      "maxElbow": 135.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -7.1,
+      "maxKnee": 108,
+      "maxElbow": 131.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -7.1,
+      "maxKnee": 108,
+      "maxElbow": 126.3,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      149,
+      464,
+      331
+    ],
+    "finish": [
+      15,
+      155,
+      458,
+      326
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      5,
+      51,
+      152,
+      109
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "ed4e2897279dc4e0dd1b1979f4d516fb90ae071d6409fd5ec73188e4c871774a",
+    "finish.webp": "4e7cd76ea8e09f006abf99768b2cd5c2b6280c4eedfd96259365ee2f29c72119",
+    "contact.webp": "fe714874a45e2889994613435a4f6f75034417cb9970507f05fa33da6a7c82ec",
+    "thumb.webp": "b57c617d071d6ee0ec42467ff49a5ca7d05e711fcdc05880004a4f6a834dee7d",
+    "40.png": "7957a82a8a513e7a909ab46783077ffe746a41c06a31a44cb3a20ada8394aa4c"
+  }
+}

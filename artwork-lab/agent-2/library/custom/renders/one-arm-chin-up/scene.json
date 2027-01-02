@@ -1,0 +1,111 @@
+{
+  "n": 120,
+  "id": "one arm chin up",
+  "key": "one-arm-chin-up",
+  "family": "floorwork",
+  "group": "floor-pullup-station",
+  "fit": [
+    114,
+    120
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -23.12661310262058,
+    "cy": -1150.9805073227628,
+    "size": 2495.1800271487887
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -246,
+      -4,
+      2091
+    ],
+    "size": 591,
+    "t": 0,
+    "label": "Towel grip"
+  },
+  "thumb": 1,
+  "notes": "The near hand holds the bar underhand. The head masks the far grip in the high pose. The other hand grips the folded towel as specified in the guide.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 12,
+      "maxElbow": 94.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 12,
+      "maxElbow": 125.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 12,
+      "maxElbow": 147.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 12,
+      "maxElbow": 150.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 12,
+      "maxElbow": 151.5,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      162,
+      15,
+      289,
+      453
+    ],
+    "finish": [
+      153,
+      15,
+      289,
+      428
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      50,
+      4,
+      96,
+      142
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "bd7204dedc28c3b967079cb8075a98432e13957464a807343f3b329ffe77af3c",
+    "finish.webp": "806cfac0baebe325c3402726982d7b93dcb6cd0aa468ccc4e6e95e73841b80f8",
+    "contact.webp": "be0c40e12251d0797a98aaa6a4cae356818f635d212c5e89fe16c6d3447a0d72",
+    "thumb.webp": "1ab2fe8c10597a2363f985bcc8e1187447a02fcb5ecc525495d06814b5c250c5",
+    "40.png": "5ebb5b35b83322cb997fd94250d986ea561ad416b21fd513245acc8fa5b52cfa"
+  }
+}

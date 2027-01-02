@@ -1,0 +1,48 @@
+{
+  "id": "barbell row",
+  "slug": "barbell-row",
+  "family": "bars",
+  "fit": [
+    "barbell-row"
+  ],
+  "group": "barbell-row",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 79.33027078295885,
+    "cy": -518.0008742755267,
+    "size": 1532.0834460249587
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -282,
+      161.42914465097354,
+      389.5576974682642
+    ],
+    "size": 251,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 0
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "7899972328560de82cb8ab6ddc97eacce262b5ec20d2ee6e038d941ed3fb55c4",
+    "start-master.webp": "049f21740e44203cfa306925b0ed33dc073b33db0e783d7206f708efce7c09c1",
+    "finish.webp": "161460ec0759066eaba288bf78fe56071ee60ef13f0d189ef7febaa762d4384d",
+    "finish-master.webp": "560eac31a0ef04021e7ec76f7c089df2906c8d64fa8e60f429d3d450b6cd7d70",
+    "contact.webp": "9587d5b30658a43ba68bc68e7a9a4bf236b948f2cd17146eef1cacf07bf50d67",
+    "contact-master.webp": "c3661773a07b00023a69a6f8d52065feed6bff727abad83aeddc48506387cd9f",
+    "thumb.webp": "18c6233eda4e7a21bc177aa78839b2437c77ac2fe1ec3abf4e6f57a3298bd67d",
+    "40.png": "0f57978d41892bf9722ba955f50e13d210b4a9504e4756bbadb35b2071f62e23"
+  }
+}

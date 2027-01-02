@@ -1,0 +1,2219 @@
+{
+  "status": "Six representative custom studies in local Preview. No app changes.",
+  "head": "3f979edb7c27f686df04e986e62803755a24ee84",
+  "mode": "Fresh local lab demo, exact image-node request tags for six assigned empty setup tuples only. All 18 original files matched the pinned app and untagged requests in all three palettes. Emulated Chrome, Glass, Reduce Motion, no service workers or external requests.",
+  "chrome": "159.0.8154.113",
+  "screenshots": "CSS pixels, DPR 2",
+  "sources": {
+    "adductor": {
+      "exercise_id": "adductor",
+      "stored_label": "Adductor",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/adductor-t.webp",
+        "proofRequest": "/assets/guide/figures/adductor-t.webp?agent2=adductor-thumb",
+        "file": "renders/adductor/thumb.webp",
+        "consumers": [
+          "adductor"
+        ],
+        "sha256": "e6441360870b3d1b85524888b366fd2b70b49280e1edee4608c134113fd3619b",
+        "originalSHA256": "3664f4878a8560ef648994a9b10b550b1679aa295b5d4274be29defb7eceafdb"
+      },
+      "start": {
+        "request": "/assets/guide/figures/adductor-1.webp",
+        "proofRequest": "/assets/guide/figures/adductor-1.webp?agent2=adductor-start",
+        "file": "renders/adductor/start.webp",
+        "consumers": [
+          "adductor"
+        ],
+        "sha256": "7b59ea5a6b54bc462a58a811dc5fb3913a4f16f5f0c0f2b62e6bd2a15d9705ee",
+        "originalSHA256": "e89256d3ea7ea8959d709cc75748cdd378e463a4f2a12992ffd7b15e417e0b57"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/adductor-2.webp",
+        "proofRequest": "/assets/guide/figures/adductor-2.webp?agent2=adductor-finish",
+        "file": "renders/adductor/finish.webp",
+        "consumers": [
+          "adductor"
+        ],
+        "sha256": "480957650ae1eef5c803c1a593c4f1489c60f21ba0d41aade5bbd9cee3471f3d",
+        "originalSHA256": "635c6e3838f32beec463baee8bf8ff593f66a08d98975a66029a28ef1779b3ab"
+      }
+    },
+    "bicycle-crunch": {
+      "exercise_id": "bicycle crunch",
+      "stored_label": "Bicycle Crunch",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/bicycle-crunch-t.webp",
+        "proofRequest": "/assets/guide/figures/bicycle-crunch-t.webp?agent2=bicycle-crunch-thumb",
+        "file": "renders/bicycle-crunch/thumb.webp",
+        "consumers": [
+          "bicycle crunch"
+        ],
+        "sha256": "7ac8a423eec67645aa2cf5fa200de4faeb0af7b0ccfc8f352a19ae08f0165bfa",
+        "originalSHA256": "3be79af0e83a7239999afe474d333d7deedb322c4b3438bd0202f11f288e66c5"
+      },
+      "start": {
+        "request": "/assets/guide/figures/bicycle-crunch-1.webp",
+        "proofRequest": "/assets/guide/figures/bicycle-crunch-1.webp?agent2=bicycle-crunch-start",
+        "file": "renders/bicycle-crunch/start.webp",
+        "consumers": [
+          "bicycle crunch"
+        ],
+        "sha256": "c7ccd22250a74b0ecd7244a23ac16f5bd57046feac9432d540a7935213b268a4",
+        "originalSHA256": "f216a380d038d1ffdfc32637051be91aaad0842cdd95789d8ddae2d6fef9b02d"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/bicycle-crunch-2.webp",
+        "proofRequest": "/assets/guide/figures/bicycle-crunch-2.webp?agent2=bicycle-crunch-finish",
+        "file": "renders/bicycle-crunch/finish.webp",
+        "consumers": [
+          "bicycle crunch"
+        ],
+        "sha256": "4d426a0c17202186f89de1d0ee4ec9fc805cca50796aa8f5af7e53ef8717abbf",
+        "originalSHA256": "7a327d006758e3e5aed67b75022bf767bcc03ca5c60f6656be7eefaff82ebd72"
+      }
+    },
+    "hamstring-stretch": {
+      "exercise_id": "hamstring stretch",
+      "stored_label": "Hamstring Stretch",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/hamstring-stretch-t.webp",
+        "proofRequest": "/assets/guide/figures/hamstring-stretch-t.webp?agent2=hamstring-stretch-thumb",
+        "file": "renders/hamstring-stretch/thumb.webp",
+        "consumers": [
+          "hamstring stretch"
+        ],
+        "sha256": "468623bf862a103200c7d576b341eb6455685690cfb1f30f2d3a59ea9d0d4315",
+        "originalSHA256": "50e56e209fd679dde0e0273350e8d3e41a6c8c386dac9a1afd15539ea33ae131"
+      },
+      "start": {
+        "request": "/assets/guide/figures/hamstring-stretch-setup.webp",
+        "proofRequest": "/assets/guide/figures/hamstring-stretch-setup.webp?agent2=hamstring-stretch-start",
+        "file": "renders/hamstring-stretch/start.webp",
+        "consumers": [
+          "hamstring stretch"
+        ],
+        "sha256": "6b8f83385ac771f773152c7bea1d7ce339674da5a1a7898bde7d6ea77ab10464",
+        "originalSHA256": "cdeedd0af29558468a421dbb64ca409a721be0a6b224c03be41daa29ac4456b0"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/hamstring-stretch-1.webp",
+        "proofRequest": "/assets/guide/figures/hamstring-stretch-1.webp?agent2=hamstring-stretch-finish",
+        "file": "renders/hamstring-stretch/finish.webp",
+        "consumers": [
+          "hamstring stretch"
+        ],
+        "sha256": "d23f8e59e4315c2c6522057ace68cb01aca715eebb996a908153bf7d15c92984",
+        "originalSHA256": "75837a21ce340aa77a925798cb3d4621047df4ec68ff6d173fb52a84fc3728f4"
+      }
+    },
+    "medicine-ball-chest-pass": {
+      "exercise_id": "medicine ball chest pass",
+      "stored_label": "Medicine Ball Chest Pass",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/medicine-ball-chest-pass-t.webp",
+        "proofRequest": "/assets/guide/figures/medicine-ball-chest-pass-t.webp?agent2=medicine-ball-chest-pass-thumb",
+        "file": "renders/medicine-ball-chest-pass/thumb.webp",
+        "consumers": [
+          "medicine ball chest pass"
+        ],
+        "sha256": "14e5394ae44bb4c57b4c3b8c1060717ce9b4b59eec2ea3b9e2c53107e462a94e",
+        "originalSHA256": "0d6758fa68384aaf6d761f026ccdc9bdf302846bea6e5a53a96fd78478ef8a65"
+      },
+      "start": {
+        "request": "/assets/guide/figures/medicine-ball-chest-pass-1.webp",
+        "proofRequest": "/assets/guide/figures/medicine-ball-chest-pass-1.webp?agent2=medicine-ball-chest-pass-start",
+        "file": "renders/medicine-ball-chest-pass/start.webp",
+        "consumers": [
+          "medicine ball chest pass"
+        ],
+        "sha256": "c4e0e8bc01c6585753fd975540241c597cf38db304ff7eb026ffc6070da75035",
+        "originalSHA256": "dd17ff7b2530fb3d85054ed14b6096ead8407a80042f3fcdd4cf02ccb1d6e414"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/medicine-ball-chest-pass-2.webp",
+        "proofRequest": "/assets/guide/figures/medicine-ball-chest-pass-2.webp?agent2=medicine-ball-chest-pass-finish",
+        "file": "renders/medicine-ball-chest-pass/finish.webp",
+        "consumers": [
+          "medicine ball chest pass"
+        ],
+        "sha256": "f45c5a38d6827d3d4b986271714def074f5501376c409c28a1dde15debcb4412",
+        "originalSHA256": "2cab37ad0de842a3c16b0a20d5b452d6430d29881622279744a26eaea8eab0de"
+      }
+    },
+    "overhead-slam": {
+      "exercise_id": "overhead slam",
+      "stored_label": "Overhead Slam",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/overhead-slam-t.webp",
+        "proofRequest": "/assets/guide/figures/overhead-slam-t.webp?agent2=overhead-slam-thumb",
+        "file": "renders/overhead-slam/thumb.webp",
+        "consumers": [
+          "overhead slam"
+        ],
+        "sha256": "403029c44d327f9bf9746c9e1f170078627afcb116738237a675149ab955ba78",
+        "originalSHA256": "98ce52b386e7224dd558ea8c07f5f7e2dafc67ab073beafafb49f15c73cbe264"
+      },
+      "start": {
+        "request": "/assets/guide/figures/overhead-slam-1.webp",
+        "proofRequest": "/assets/guide/figures/overhead-slam-1.webp?agent2=overhead-slam-start",
+        "file": "renders/overhead-slam/start.webp",
+        "consumers": [
+          "overhead slam"
+        ],
+        "sha256": "afc407b9494a6cb97a5aee7960b152c8f9e8438b4707dd54ecd0d3191a94f62c",
+        "originalSHA256": "83202f6ee3af94da1131aa993112947739c6728ad72c4fa3b928f3bf68ce3597"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/overhead-slam-2.webp",
+        "proofRequest": "/assets/guide/figures/overhead-slam-2.webp?agent2=overhead-slam-finish",
+        "file": "renders/overhead-slam/finish.webp",
+        "consumers": [
+          "overhead slam"
+        ],
+        "sha256": "6b59ccfbfb03594aa8c35de095b5d03a25c981e7814b9be3f961245540c015dd",
+        "originalSHA256": "4fe962812a3d0d8a44c7edfe36ea010e6b0ee9576fd2b8307e8f4e1607c5fc21"
+      }
+    },
+    "weighted-bench-dip": {
+      "exercise_id": "weighted bench dip",
+      "stored_label": "Weighted Bench Dip",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/weighted-bench-dip-t.webp",
+        "proofRequest": "/assets/guide/figures/weighted-bench-dip-t.webp?agent2=weighted-bench-dip-thumb",
+        "file": "renders/weighted-bench-dip/thumb.webp",
+        "consumers": [
+          "weighted bench dip"
+        ],
+        "sha256": "c3285395b17eac1b625541382009cb28b78c72d492d7f0b2a4c67fa6dc8c2efe",
+        "originalSHA256": "f66fa5ef1161b6b6ae58b7c2c505fb3cfc9d780fc42f3b0939d42c3cc8a0c475"
+      },
+      "start": {
+        "request": "/assets/guide/figures/weighted-bench-dip-1.webp",
+        "proofRequest": "/assets/guide/figures/weighted-bench-dip-1.webp?agent2=weighted-bench-dip-start",
+        "file": "renders/weighted-bench-dip/start.webp",
+        "consumers": [
+          "weighted bench dip"
+        ],
+        "sha256": "2edec6514cb6e0e755d14ad6f406b2a39bebde82497f122acaef225017ffed07",
+        "originalSHA256": "869b4f9a0802300eee902419b6ca12b28ce120c91aa9f79d62b91b2f47453f1e"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/weighted-bench-dip-2.webp",
+        "proofRequest": "/assets/guide/figures/weighted-bench-dip-2.webp?agent2=weighted-bench-dip-finish",
+        "file": "renders/weighted-bench-dip/finish.webp",
+        "consumers": [
+          "weighted bench dip"
+        ],
+        "sha256": "31d77c33ad7fe68939b4db9efd89ac93dc7a7bd5ef102e48a5820879cce68368",
+        "originalSHA256": "bad37c71578c3a1a077fa10fa7c19ff647fba29f7e9474188798a9cb1da33b69"
+      }
+    }
+  },
+  "results": [
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": true,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "adductor",
+      "plan": {
+        "file": "320-ultra-white-clear-outlines-plan.png",
+        "sha256": "f1f470c1472d426ada4071fc5f13b7cc63f32c54201073a1345ccb637f2a3f5a",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 113771,
+        "padding": [
+          12,
+          101,
+          15,
+          102
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 113586,
+        "padding": [
+          12,
+          103,
+          11,
+          100
+        ]
+      },
+      "guide": {
+        "file": "320-ultra-white-clear-outlines-adductor-guide.png",
+        "sha256": "2be8becc4839e44b96e35bd259d8e0196d9d878180b34fb855b811377bfee33d",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": true,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "bicycle-crunch",
+      "plan": {
+        "file": "375-ultra-white-filled-outlines-plan.png",
+        "sha256": "da39f874c4df66bd44c5a12fe0f8e6f08be289466e40185f22a1e16eb365cb80",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 109913,
+        "padding": [
+          12,
+          120,
+          11,
+          116
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 110138,
+        "padding": [
+          33,
+          105,
+          25,
+          104
+        ]
+      },
+      "guide": {
+        "file": "375-ultra-white-filled-outlines-bicycle-crunch-guide.png",
+        "sha256": "2f2fcc02ca42e318cbf398f40bbb1ecca4722c290cb902b0189f15ce95095e31",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": true,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "hamstring-stretch",
+      "plan": {
+        "file": "390-ultra-white-clear-plain-plan.png",
+        "sha256": "faceb081a610e75fe4b2b0c5e9353320fe2ee3d093dd987f84140e6c39abe5f7",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 103763,
+        "padding": [
+          12,
+          67,
+          11,
+          67
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 104574,
+        "padding": [
+          12,
+          80,
+          11,
+          67
+        ]
+      },
+      "guide": {
+        "file": "390-ultra-white-clear-plain-hamstring-stretch-guide.png",
+        "sha256": "fb6c2173003dd88652fdffa87363c1b11ef9544243dc6d469808b6c13b79008e",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": true,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "medicine-ball-chest-pass",
+      "plan": {
+        "file": "430-ultra-white-filled-plain-plan.png",
+        "sha256": "7a14c0817d363af8cceea8d73d599262944f136d4f4f986ad19c88615a37738b",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 106443,
+        "padding": [
+          28,
+          20,
+          169,
+          11
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 100068,
+        "padding": [
+          28,
+          12,
+          28,
+          11
+        ]
+      },
+      "guide": {
+        "file": "430-ultra-white-filled-plain-medicine-ball-chest-pass-guide.png",
+        "sha256": "8c7b47d51419973fcbbaf21339cb6d253b64c997f00a75ccd1dec8072f58475f",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "graphite",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "overhead-slam",
+      "plan": {
+        "file": "320-graphite-filled-outlines-plan.png",
+        "sha256": "144717aef3666bdf3c7506bf7bbf5698b3b99960338c41ffd880044133cfc7c9",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 113878,
+        "padding": [
+          106,
+          12,
+          159,
+          11
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 113210,
+        "padding": [
+          101,
+          140,
+          100,
+          11
+        ]
+      },
+      "guide": {
+        "file": "320-graphite-filled-outlines-overhead-slam-guide.png",
+        "sha256": "6913b0194ffeb58f9a2423ec50fe0fd331929b58ca9ffa68589e464cc38c2fcd",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "graphite",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "weighted-bench-dip",
+      "plan": {
+        "file": "375-graphite-clear-plain-plan.png",
+        "sha256": "784da28860d3e2d4bf0877c64b1d68cccf4d59a4cfcad61a7d68bf00612270ef",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 90737,
+        "padding": [
+          12,
+          41,
+          11,
+          41
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 91409,
+        "padding": [
+          12,
+          71,
+          11,
+          41
+        ]
+      },
+      "guide": {
+        "file": "375-graphite-clear-plain-weighted-bench-dip-guide.png",
+        "sha256": "5b6042884ce0ff649e790e97a28fcb8c70fede903d0f2f75ad0f92110d046611",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "graphite",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "adductor",
+      "plan": {
+        "file": "390-graphite-filled-plain-plan.png",
+        "sha256": "0268662dbb2bffa8fe76ff7def43d882567fd1aa39cc76dd28c449d3b8419dcb",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 113771,
+        "padding": [
+          12,
+          101,
+          15,
+          102
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 113586,
+        "padding": [
+          12,
+          103,
+          11,
+          100
+        ]
+      },
+      "guide": {
+        "file": "390-graphite-filled-plain-adductor-guide.png",
+        "sha256": "24cd6b703e65bccef56db48f1db6e45aad39b8b0c787450edf8e3890bcd1cb22",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "graphite",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "bicycle-crunch",
+      "plan": {
+        "file": "430-graphite-clear-outlines-plan.png",
+        "sha256": "2a94fbff4108ad4e6c38a2080ed364f592549527fed7925223e1b8942dbc23ba",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 109913,
+        "padding": [
+          12,
+          120,
+          11,
+          116
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 110138,
+        "padding": [
+          33,
+          105,
+          25,
+          104
+        ]
+      },
+      "guide": {
+        "file": "430-graphite-clear-outlines-bicycle-crunch-guide.png",
+        "sha256": "e13522d23c8f4e10db02e96ce2819f4fe04cf005732af340bfc15b575f3e6416",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "midnight",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "hamstring-stretch",
+      "plan": {
+        "file": "320-midnight-clear-plain-plan.png",
+        "sha256": "24fe707b58558842d7d48d3d6ce49f33a9f3b5a1ecd68c7c6f79023a0c6cebc6",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 103763,
+        "padding": [
+          12,
+          67,
+          11,
+          67
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 104574,
+        "padding": [
+          12,
+          80,
+          11,
+          67
+        ]
+      },
+      "guide": {
+        "file": "320-midnight-clear-plain-hamstring-stretch-guide.png",
+        "sha256": "08b87ec8910141af91f67a60132342be210a6e6d555fb3bf3419e3d1f7e40c98",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "midnight",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "medicine-ball-chest-pass",
+      "plan": {
+        "file": "375-midnight-filled-plain-plan.png",
+        "sha256": "1ca802a73776786dce8f589faa3c3595ae534c07f55384ac9ea70fc759c0bac2",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 106443,
+        "padding": [
+          28,
+          20,
+          169,
+          11
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 100068,
+        "padding": [
+          28,
+          12,
+          28,
+          11
+        ]
+      },
+      "guide": {
+        "file": "375-midnight-filled-plain-medicine-ball-chest-pass-guide.png",
+        "sha256": "e4d81d2a50fb7d66ada4aa20d5abba7a73a601d00c1eed296c56ae49366caa6e",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "midnight",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "overhead-slam",
+      "plan": {
+        "file": "390-midnight-clear-outlines-plan.png",
+        "sha256": "0462418f60e65b62a238da4f0d8c5424084379918094edb7b27999647dc172c9",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 113878,
+        "padding": [
+          106,
+          12,
+          159,
+          11
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 113210,
+        "padding": [
+          101,
+          140,
+          100,
+          11
+        ]
+      },
+      "guide": {
+        "file": "390-midnight-clear-outlines-overhead-slam-guide.png",
+        "sha256": "b2d37edf21d6668ff99ed98fda6cf4f1dc61291fedfaac8e17c78416e3ea9da3",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "midnight",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "adductor": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7690,
+          "padding": [
+            3,
+            27,
+            3,
+            26
+          ]
+        },
+        "bicycle-crunch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7266,
+          "padding": [
+            4,
+            26,
+            4,
+            26
+          ]
+        },
+        "hamstring-stretch": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6961,
+          "padding": [
+            3,
+            21,
+            3,
+            18
+          ]
+        },
+        "medicine-ball-chest-pass": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6528,
+          "padding": [
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "overhead-slam": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5987,
+          "padding": [
+            16,
+            8,
+            16,
+            4
+          ]
+        },
+        "weighted-bench-dip": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5973,
+          "padding": [
+            3,
+            19,
+            3,
+            11
+          ]
+        }
+      },
+      "guideKey": "weighted-bench-dip",
+      "plan": {
+        "file": "430-midnight-filled-outlines-plan.png",
+        "sha256": "253e22253cb4d9164fa0ff352683363265000e48fc70988a459c9aa14b408839",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 90737,
+        "padding": [
+          12,
+          41,
+          11,
+          41
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 91409,
+        "padding": [
+          12,
+          71,
+          11,
+          41
+        ]
+      },
+      "guide": {
+        "file": "430-midnight-filled-outlines-weighted-bench-dip-guide.png",
+        "sha256": "d1892ba449d1eb7925c60e6ad6e2158943e75cc644b33a34b546a187fc04008e",
+        "overflow": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,914 @@
+{
+  "status": "Bench Press study for visual approval",
+  "head": "3f979edb7c27f686df04e986e62803755a24ee84",
+  "exercise_id": "barbell bench press",
+  "attachment": "",
+  "position": "",
+  "mode": "Fresh local lab demo, exact memory-only artwork substitution, emulated Chrome, Glass, Reduce Motion, no service worker or external requests.",
+  "chrome": "159.0.8154.113",
+  "screenshots": "CSS pixels, DPR 2",
+  "sources": {
+    "thumb": {
+      "request": "/assets/guide/figures/barbell-bench-press-t.webp",
+      "file": "renders/thumb.webp",
+      "consumers": [
+        "barbell bench press"
+      ],
+      "sha256": "7497383f264c9a2eb3a81ea1753bc84ef03ae6640f34da3d32c2db9dad2d6f8f"
+    },
+    "start": {
+      "request": "/assets/guide/figures/barbell-bench-press-1.webp",
+      "file": "renders/start.webp",
+      "consumers": [
+        "barbell bench press"
+      ],
+      "sha256": "7024376c5db53ab321263e0b57a7bb67afb30d0d96d4e9a33ab22f775b68a573"
+    },
+    "finish": {
+      "request": "/assets/guide/figures/barbell-bench-press-2.webp",
+      "file": "renders/finish.webp",
+      "consumers": [
+        "barbell bench press"
+      ],
+      "sha256": "22a5615a4520ea9382fdfd2c79cf1a7ecc45f30a27679ca8a551801442490983"
+    }
+  },
+  "results": [
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": true,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "320-ultra-white-clear-outlines-plan.png",
+        "sha256": "2da72dd1e841b5a31d92b52ffda8580c2ecd1c029b5e8f0ab2bb2e44dbbf263a",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "320-ultra-white-clear-outlines-guide.png",
+        "sha256": "fe2790c8d9d96829b87bf225a6b4c13855af08ade3783cbfdda9c57e662e4373",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": true,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "375-ultra-white-filled-outlines-plan.png",
+        "sha256": "d2ecee83f27e0ab512c0074a829504daba495f19b229e7328089f567f49da394",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "375-ultra-white-filled-outlines-guide.png",
+        "sha256": "2eb221e0e1a99ff06a5e8fb3c7115d77ae8719b9431cfc4758dd91e362ca573b",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": true,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "390-ultra-white-clear-plain-plan.png",
+        "sha256": "7999d02a295d93a8b8cde22bd08b45a32345933d1f3703b00b1ac9c00a09171d",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "390-ultra-white-clear-plain-guide.png",
+        "sha256": "9f467adf8f28ad0e33a90629fcd449c4cba1c0dd21d2a48763a081d11fe661c0",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": true,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "430-ultra-white-filled-plain-plan.png",
+        "sha256": "b6bc066d2c856ca7c64e45c11aa7f59001336d09e5860fc2d72f689c99de531d",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "430-ultra-white-filled-plain-guide.png",
+        "sha256": "c8d4c69a416b0d93f3e69e01e6f3f937e7c15cd0c174ae1265c0502bcac22838",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "graphite",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": false,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "320-graphite-filled-outlines-plan.png",
+        "sha256": "7cd29b7806a52fb8320326a3e59c78a9d1b5a1fd6499a6f7b268ff007a1b720c",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "320-graphite-filled-outlines-guide.png",
+        "sha256": "0964f1059c390d542362257abb781e78cab87c4a57608083f9227639238f7470",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "graphite",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": false,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "375-graphite-clear-plain-plan.png",
+        "sha256": "ca34655026cb74813674608c4ebde6feced8ed54754222cb1aa663932f66152b",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "375-graphite-clear-plain-guide.png",
+        "sha256": "7a8efb1c0e99fce7c2c2f2c7d8cbdd31dd3f83f7178af951c2b051dd20c0c945",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "graphite",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": false,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "390-graphite-filled-plain-plan.png",
+        "sha256": "d9c1dddcad68e5fa4c3257a7d1b4fc0d5894a9cd32eff2468a1b6312715c71ed",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "390-graphite-filled-plain-guide.png",
+        "sha256": "943491269ea951a9b0f82720c96536ac2dcb8d59cd941c500a706786ce0c85ef",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "graphite",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": false,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "430-graphite-clear-outlines-plan.png",
+        "sha256": "781071c26240e0a1d14b628a0fab5db6b977b7255352e7b310ef06ea9a91f358",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "430-graphite-clear-outlines-guide.png",
+        "sha256": "198bc18446f02b520eaff9146fa8af785f42d0768b7d9ed24b3ff01f415d9f68",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "midnight",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": false,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "320-midnight-clear-plain-plan.png",
+        "sha256": "ed48fa4923852a5bf43ea7162bdb2791a1d4f876809c3d45c4bb040efd6237e7",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "320-midnight-clear-plain-guide.png",
+        "sha256": "cc44a177a7796fdaff7b114ee81520eec2c120f636b81ad9e01e7fe142966fdd",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "midnight",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": false,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "375-midnight-filled-plain-plan.png",
+        "sha256": "0a7037505d66918474b578b87be526584f4037d6dca468cef59172a2d9e919dd",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "375-midnight-filled-plain-guide.png",
+        "sha256": "817621070cde83832e9b22e18bdcbd7bec91dc21ca0dedf68665edcd53b48934",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "midnight",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": false,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "390-midnight-clear-outlines-plan.png",
+        "sha256": "c7c0a2f58920abaabb068727da4ad917cbe3ff231caef3eb421f4933749945cb",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "390-midnight-clear-outlines-guide.png",
+        "sha256": "a2e8d79fbb8d40b82052ed33ce7215a4bc9f12a6bc67cb0aa343cb31915a713f",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "midnight",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": false,
+      "thumb": {
+        "image": [
+          160,
+          160
+        ],
+        "displayCSS": [
+          42,
+          42
+        ],
+        "visible": true,
+        "transparentPixels": 5413,
+        "padding": [
+          3,
+          2,
+          7,
+          2
+        ]
+      },
+      "plan": {
+        "file": "430-midnight-filled-outlines-plan.png",
+        "sha256": "1454f443651f5e5bc3771fa3ec0ea7adcc24135c011f577b6d27ddb0933e4c4d",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 86498,
+        "padding": [
+          13,
+          9,
+          28,
+          9
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 90753,
+        "padding": [
+          28,
+          9,
+          13,
+          9
+        ]
+      },
+      "guide": {
+        "file": "430-midnight-filled-outlines-guide.png",
+        "sha256": "9c3716ad6047cb5aa53167636457a9fea77eac278010979499542be83f3cb35b",
+        "overflow": 0
+      }
+    }
+  ]
+}

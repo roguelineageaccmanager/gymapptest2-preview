@@ -1,0 +1,65 @@
+{
+  "id": "bodyweight squat",
+  "slug": "bodyweight-squat",
+  "family": "squats",
+  "fit": [
+    "back-squat",
+    "cyclist-squat",
+    "frankenstein-squat",
+    "front-squat-clean-grip",
+    "jerk-dip-squat",
+    "narrow-stance-squats",
+    "olympic-squat",
+    "rocking-standing-calf-raise",
+    "sit-squats",
+    "speed-squats",
+    "squat-with-bands",
+    "squat-with-chains",
+    "wide-stance-barbell-squat",
+    "bodyweight-squat",
+    "dumbbell-squat",
+    "high-bar-back-squat",
+    "low-bar-back-squat",
+    "pause-squat",
+    "standing-barbell-calf-raise",
+    "standing-dumbbell-calf-raise"
+  ],
+  "group": "squats-stand",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 78.51403411936752,
+    "cy": -766.2954593967847,
+    "size": 2578.593230960533
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      166,
+      25,
+      246
+    ],
+    "size": 850,
+    "groups": [
+      "leg",
+      "shin",
+      "shorts",
+      "body"
+    ],
+    "label": "Knee and foot",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "46c7088bc8cd7cc22372ba2152c06b6e52b4e21359ae2f64d545ef7b2f543883",
+    "finish.webp": "51dcd74a4408fb715debc82893e0755cf2aea714a8343c7b460ed870787c8705",
+    "contact.webp": "07d34cb1f83cd95274b7ce5deded7ca8e4469e4e8e662110cdacedd2617c9027",
+    "thumb.webp": "51dc773f441de10e67949a483e8e3f5b0175a538de289d52f96ba6e10342bf46",
+    "40.png": "85f5dd394585ddac92004c5ebe8eb594e468953877e7122b457b0732a9ea97c5"
+  }
+}

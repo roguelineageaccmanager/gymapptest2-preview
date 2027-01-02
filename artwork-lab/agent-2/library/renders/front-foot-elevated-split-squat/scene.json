@@ -1,0 +1,47 @@
+{
+  "id": "front foot elevated split squat",
+  "slug": "front-foot-elevated-split-squat",
+  "family": "stride",
+  "fit": [
+    "front-foot-elevated-split-squat",
+    "elevated-back-lunge"
+  ],
+  "group": "stride-front",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -75.5382378718005,
+    "cy": -901.1329837850317,
+    "size": 2233.017128175906
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      143,
+      372,
+      140
+    ],
+    "size": 435,
+    "groups": [
+      "leg",
+      "shin",
+      "support",
+      "frame"
+    ],
+    "label": "Foot position",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "8961c81990bfa800034acde456051be9f7c439978bc09beca47559f88413c862",
+    "finish.webp": "f41368020e18d095aed8d5ed4cb1d5719427db8b79e045a2ea5cce913f8915d5",
+    "contact.webp": "1686379e78550a17bc54530cf2da2b75c4b8691a592716f61214d1a2045a4e05",
+    "thumb.webp": "1f97fcc635a0a26a88bb15aa5d96ae3682aefa4f38f0780a02a17a67cc8a77a8",
+    "40.png": "dca5e47562972227c8f2b01cbd10c24c7d6e547cf6a067a6b5c8d5d2e5a07ace"
+  }
+}

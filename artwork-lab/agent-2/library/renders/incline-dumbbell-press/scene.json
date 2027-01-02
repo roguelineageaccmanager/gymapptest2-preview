@@ -1,0 +1,49 @@
+{
+  "id": "incline dumbbell press",
+  "slug": "incline-dumbbell-press",
+  "family": "presses",
+  "fit": [
+    "incline-dumbbell-press",
+    "dumbbell-shoulder-press"
+  ],
+  "group": "adjustable-pg04",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -110.17910867939935,
+    "cy": -716.1486716018142,
+    "size": 2209.688359834962
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      428.4796777831159,
+      -359.91021507872745,
+      967.6262307251613
+    ],
+    "size": 368,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "1d099aad54d90a28ca2c7a7b0a914e7a17a343eba82ccce5a29a653c0a403d66",
+    "start-master.webp": "cdeae26053fcf408267c23991ee3ec5f0b521fdf87be098a6322a8646a179c6b",
+    "finish.webp": "adb6ea173633ab9450e2bc503b5bed9a79c8c5630ee3e826a5b079184a9d2b70",
+    "finish-master.webp": "061d6af1eab8d9dc947d3ac65403606a1b09bed03c6367cd35b306721944e6e3",
+    "contact.webp": "c9c8214ba04889534a19b0da65906c20ea34b35644d918200fb307101557f4e8",
+    "contact-master.webp": "aef17ef48e8747bc7d4ee9d93786c4c81adad09b96e45b7ea01ca328af16d070",
+    "thumb.webp": "384cc3e6b686ef809afda5058c1ba5b3e2b5b7c3f8c1d1f1ac65e0bcebf95eed",
+    "40.png": "01892e1914cab2a0195260a2a1bb5eded97e7e1775ab40d446b6b195d87fa8d1"
+  }
+}

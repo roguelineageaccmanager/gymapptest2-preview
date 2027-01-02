@@ -1,0 +1,55 @@
+{
+  "id": "standing front barbell raise over head",
+  "slug": "standing-front-barbell-raise-over-head",
+  "family": "shoulders",
+  "fit": [
+    "alternating-deltoid-raise",
+    "dumbbell-raise",
+    "dumbbell-scaption",
+    "power-partials",
+    "side-laterals-to-front-raise",
+    "standing-dumbbell-straight-arm-front-delt-raise-above-head",
+    "standing-front-barbell-raise-over-head",
+    "dumbbell-front-raise",
+    "front-two-dumbbell-raise",
+    "lean-away-lateral-raise",
+    "single-arm-dumbbell-lateral-raise"
+  ],
+  "group": "shoulders-standing-raise",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 236.18536364562397,
+    "cy": -1096.0021923106483,
+    "size": 2545.9456830011286
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      242.5,
+      169.15536291975636,
+      876.9081059735827
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "52d96260803df3da7aa92d76a1e4625c8d1e832449d4af009dea5c47d6edbf7f",
+    "finish.webp": "4e1d2ce595a9886f966065b24715d9bea4dd5352795b662e3fe544eb08c13d52",
+    "contact.webp": "515aa30ed07cf0005a381cef314959cfa8fb7e4b2fd7db929e2dd162e5a5078c",
+    "thumb.webp": "6b8af0a8ffa059a445b55bab6f4fcaa97a3b3ad0c0a84e43a0d159e7c465fd67",
+    "40.png": "27e4b8418b5418510df2f43988af6757341463284fbbbf35a07711f5bb16250e"
+  }
+}

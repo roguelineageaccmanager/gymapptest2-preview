@@ -1,0 +1,48 @@
+{
+  "id": "conventional deadlift",
+  "slug": "conventional-deadlift",
+  "family": "bars",
+  "fit": [
+    "conventional-deadlift"
+  ],
+  "group": "conventional-deadlift",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 96.93945003372363,
+    "cy": -614.2110824578568,
+    "size": 2039.953500438951
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      273,
+      87.14173765862624,
+      242.72369838618255
+    ],
+    "size": 251,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "d30331b18ecfffc958873f67d5c385e447e8ba8af861794081cd6a4b18e7cd46",
+    "start-master.webp": "df763ad16ec75bbe9b3a8990b9e4cf6afecb0781de6ac80172292ef933ecf5ef",
+    "finish.webp": "0099d282ca478f8b48fc35a054fbaa50eef39991316d7b08c55541afe47851cb",
+    "finish-master.webp": "54fdee7c5bfa4601cb19af4bb9c3ee3de7fe06dc129db453fafdfb117d8fe8d7",
+    "contact.webp": "475397810a2e4f1b837c5e7a5010bd07564a27b1f09b5fa7e26641bb9e0be799",
+    "contact-master.webp": "d01e274508aa4f2afab8bc97b7a5d9f8d9e76cb478edd2c5ece2f8833b1258fc",
+    "thumb.webp": "b30067a7ab02749b236c319a5e0e96195e3decf1bd25727d05f6ee517d7014d2",
+    "40.png": "f2318fb7fe1df55940eebf4610473e35a360502a383910251eeb419f652ea7a7"
+  }
+}

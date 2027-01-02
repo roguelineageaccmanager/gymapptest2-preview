@@ -1,0 +1,48 @@
+{
+  "id": "rear foot elevated split squat",
+  "slug": "rear-foot-elevated-split-squat",
+  "family": "stride",
+  "fit": [
+    "bulgarian-split-squat",
+    "rear-foot-elevated-split-squat",
+    "split-squat-with-dumbbells"
+  ],
+  "group": "stride-rear",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 33.78348224334627,
+    "cy": -633.8704105346259,
+    "size": 1845.9996043881629
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -124,
+      -308.79435165026194,
+      507.0726901861914
+    ],
+    "size": 435,
+    "groups": [
+      "leg",
+      "shin",
+      "support",
+      "frame"
+    ],
+    "label": "Rear support",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "49a2938eb71bdddc746292f4460e9ac062b7d49da9e0fd2b1a16757540d74289",
+    "finish.webp": "e2fc231fcf8fd3d292478a75c345e9d896f72b519da0fc2920aafe8e8d53ca8c",
+    "contact.webp": "52aaeae84d142eafd8e4d0a3da82f5af2ce2f2d9d1e65553edb4bd7ca4f42bc7",
+    "thumb.webp": "80e83565b908efb2e1b23fbf5dcd15dcd00d032ae8388a9d586c34c45acecde6",
+    "40.png": "cdc9c949b1418537550f8cd6f047a7896e7a5edf19917e56c9b69df372ea65d9"
+  }
+}

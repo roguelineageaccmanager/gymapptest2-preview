@@ -1,0 +1,114 @@
+{
+  "n": 111,
+  "id": "wall walk",
+  "key": "wall-walk",
+  "family": "floorwork",
+  "group": "wall-walk",
+  "fit": [
+    111
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 724.9997894746626,
+    "cy": -907.2544845417874,
+    "size": 2232.962674223498
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      94,
+      0,
+      2081.6078871960035
+    ],
+    "size": 524,
+    "groups": [
+      "shin",
+      "wallrim"
+    ],
+    "t": 1,
+    "label": "Wall contact"
+  },
+  "thumb": 1,
+  "notes": "The feet climb as the hands travel back. The wall masks the start contact. The detail retains a cross strip at the toes.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 18.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 19.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 20.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 21.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 22.8,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      49,
+      15,
+      430,
+      464
+    ],
+    "finish": [
+      49,
+      15,
+      205,
+      464
+    ],
+    "contact": [
+      0,
+      0,
+      348,
+      419
+    ],
+    "thumb": [
+      16,
+      4,
+      68,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "9cc8a5bd0ec4fcad8353502ab9e25e01562c253deb864b97569edb31ecca8e6d",
+    "finish.webp": "cab2db0c2b38f54a5ff2226065583f618be5fef1767c3ca44790975724020354",
+    "contact.webp": "883867de7a98491373fc0ff474162ba441afa28d855618db395aff7cdb24ad28",
+    "thumb.webp": "06720bdd8eb7f5f4f8bcb5a21a78de86af8ddcba868c8d69a77472762fc4e5db",
+    "40.png": "76ccd32bc6cc597081de5d76e7a7bdea79e29e889ccfec87a04268c44f8afbb5"
+  }
+}

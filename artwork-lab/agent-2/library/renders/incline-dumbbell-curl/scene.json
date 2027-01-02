@@ -1,0 +1,48 @@
+{
+  "id": "incline dumbbell curl",
+  "slug": "incline-dumbbell-curl",
+  "family": "curls",
+  "fit": [
+    "incline-dumbbell-curl",
+    "alternate-incline-dumbbell-curl",
+    "incline-hammer-curls",
+    "incline-inner-biceps-curl"
+  ],
+  "group": "curls-seated36",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -357.5326587627169,
+    "cy": -342.76720788828106,
+    "size": 1419.9803888533497
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      322,
+      -498.4353313286823,
+      955.262943445307
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "13d147d3f4d4ec8c8f4fcb0020f93b60fc8b216ee8efc6a0b9cc962d572692ed",
+    "finish.webp": "12d2f8ac67d9f8834cb922de04120a9bf41d1aa898343e33d1629855274334ad",
+    "contact.webp": "5e3d22689dfb7f46cbc2c1e44a69d1c4e4f11b8abb0f88a90a70a3becf721da5",
+    "thumb.webp": "358bf06db4d59094453a22aa6bef8fe4911f4aa72dce8346c8e7a2cfc9996d48",
+    "40.png": "a1cf8534bdb014076d99804f81ea45d1c32156fde58402d7efd23e140e4eb428"
+  }
+}

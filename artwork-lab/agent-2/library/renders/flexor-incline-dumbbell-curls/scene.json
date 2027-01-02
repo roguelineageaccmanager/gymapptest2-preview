@@ -1,0 +1,45 @@
+{
+  "id": "flexor incline dumbbell curls",
+  "slug": "flexor-incline-dumbbell-curls",
+  "family": "curls",
+  "fit": [
+    "flexor-incline-dumbbell-curls"
+  ],
+  "group": "curls-seated28",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -318.5551320756928,
+    "cy": -373.9784460001714,
+    "size": 1444.6230898696356
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      322,
+      -433.5994294790752,
+      995.7769114145278
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "7fc6613931633b8aa97955cc872dbaf27413c4fe097c5ad7ecb8d92a2ec8637a",
+    "finish.webp": "302b47d7a35cac351479ad4c731bd9a1b0360b6ed86b185e0ad9c7be7225995e",
+    "contact.webp": "5e3d22689dfb7f46cbc2c1e44a69d1c4e4f11b8abb0f88a90a70a3becf721da5",
+    "thumb.webp": "c2a40ce0966cd00644ad5d005515a816d6b9128eef636097cc06e3a50a6b3d29",
+    "40.png": "c2fb789f742e451b32e437abf877e1a9bf7d195b8588a9497e5670a6b2badcb7"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "floor press with chains",
+  "slug": "floor-press-with-chains",
+  "family": "press",
+  "fit": [
+    "dumbbell-floor-press",
+    "barbell-floor-press",
+    "floor-press-with-chains"
+  ],
+  "group": "press-floor",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -66.43907550664983,
+    "cy": -291.8718644759769,
+    "size": 1987.3858627636296
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      317.5,
+      -504.2133172921931,
+      736.6905637874651
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "e27076741c9a324c9036e6e1093727a37bcd8f78001d022475a7d1bd41e30a7d",
+    "finish.webp": "a92428c1a89af75c23b29fced593bcc17a31685080fc7eb30ae544a6cce6a99f",
+    "contact.webp": "f12329089a5758fadf12821a83f520522ffb947dc035eaf08e17a0650134cc92",
+    "thumb.webp": "88b826fc87ce8d8409ed96ae7d69b7bb58ad361200e98e1f211a2b80d05fe5c4",
+    "40.png": "cf6b2cf4a9e4eb58f33c96f397f173b249299c90b3b442df5a91003479dacaf6"
+  }
+}

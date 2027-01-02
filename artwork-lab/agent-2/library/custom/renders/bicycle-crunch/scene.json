@@ -1,0 +1,110 @@
+{
+  "n": 11,
+  "id": "bicycle crunch",
+  "key": "bicycle-crunch",
+  "family": "floorwork",
+  "group": "bicycle-crunch",
+  "fit": [
+    11
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 117.39185875700497,
+    "cy": -285.23310292610887,
+    "size": 1752.0902674008578
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -6.916934230689719,
+      -110.01602506852959,
+      538.6622659175378
+    ],
+    "size": 766,
+    "t": 0,
+    "label": "Shoulder rotation"
+  },
+  "thumb": 1,
+  "notes": "No written steps. The paired views alternate elbow and opposite knee while the long leg stays clear of the floor.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 144,
+      "maxElbow": 152,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 109.8,
+      "maxElbow": 152,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 75.5,
+      "maxElbow": 152,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 109.8,
+      "maxElbow": 152,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 144,
+      "maxElbow": 152,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      160,
+      464,
+      325
+    ],
+    "finish": [
+      44,
+      140,
+      446,
+      340
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      14,
+      46,
+      149,
+      113
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "c7ccd22250a74b0ecd7244a23ac16f5bd57046feac9432d540a7935213b268a4",
+    "finish.webp": "4d426a0c17202186f89de1d0ee4ec9fc805cca50796aa8f5af7e53ef8717abbf",
+    "contact.webp": "0241b4688817b694258cf00a439273285cf965e8308279d29735a991d9ff9ba9",
+    "thumb.webp": "7ac8a423eec67645aa2cf5fa200de4faeb0af7b0ccfc8f352a19ae08f0165bfa",
+    "40.png": "9abba05a4efe95d2ed330dec8f050ede94bf428597a02ede71dccb1089a5fb5e"
+  }
+}

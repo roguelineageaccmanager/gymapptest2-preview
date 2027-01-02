@@ -1,0 +1,118 @@
+{
+  "n": 89,
+  "id": "seated floor hamstring stretch",
+  "key": "seated-floor-hamstring-stretch",
+  "family": "mobility",
+  "group": "seated-floor-hamstring-stretch",
+  "fit": [
+    89
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 392.73029829065104,
+    "cy": -398.2419941842075,
+    "size": 1146.0727862831764
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      94,
+      868.2948807864757,
+      70
+    ],
+    "size": 495,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Reach to ankle"
+  },
+  "thumb": 1,
+  "notes": "The folded left foot rests against the right thigh as both hands reach toward the right ankle.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -13.8,
+      "maxKnee": 138.8,
+      "maxElbow": 49.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -17.7,
+      "maxKnee": 138.8,
+      "maxElbow": 59.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -20.5,
+      "maxKnee": 138.8,
+      "maxElbow": 68.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -22.1,
+      "maxKnee": 138.8,
+      "maxElbow": 76.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -23.4,
+      "maxKnee": 138.8,
+      "maxElbow": 82.3,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      16,
+      46,
+      460,
+      431
+    ],
+    "finish": [
+      15,
+      130,
+      464,
+      433
+    ],
+    "contact": [
+      0,
+      66,
+      300,
+      419
+    ],
+    "thumb": [
+      4,
+      43,
+      155,
+      144
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "98fd30f82eb4ca3614e559e2cf4b66b7c93d890a871b2e4133090ff85dc531a1",
+    "finish.webp": "4cbd0c1581a95f1243485d1a611c0950ff291cd520aab61f2680aee73c722102",
+    "contact.webp": "f2126bc57fdca6aa903743ec9d3e272d9ac4d4e222a77954e797aa56d79fdb63",
+    "thumb.webp": "3aa701f840a06051c3f4904de2c4f4306a259481d106d897facf41a70997a81b",
+    "40.png": "828fda02a7a0033064a8b94d9a94fcb03da068add48dba12d2d977199a01e4a9"
+  }
+}

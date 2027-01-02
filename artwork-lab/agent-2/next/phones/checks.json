@@ -1,0 +1,2225 @@
+{
+  "status": "Six studies for visual approval",
+  "head": "3f979edb7c27f686df04e986e62803755a24ee84",
+  "mode": "Fresh local lab demo, exact image-node request tags for the six assigned empty setup tuples only, original shared URL digests verified, emulated Chrome, Glass, Reduce Motion, no service worker or external requests.",
+  "chrome": "159.0.8154.113",
+  "screenshots": "CSS pixels, DPR 2",
+  "sources": {
+    "squat": {
+      "exercise_id": "barbell back squat",
+      "stored_label": "Barbell Back Squat",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/barbell-back-squat-t.webp",
+        "proofRequest": "/assets/guide/figures/barbell-back-squat-t.webp?agent2=squat-thumb",
+        "file": "renders/squat/thumb.webp",
+        "consumers": [
+          "back squat",
+          "barbell back squat"
+        ],
+        "sha256": "dbbe7d18202a4a81ca4761ae9543accbbf02a224046fe031027f0f36c11bb7b6",
+        "originalSHA256": "195252320ab7957163ca098a5b8407e8a6927cbd73e55aec8348d83b4262685a"
+      },
+      "start": {
+        "request": "/assets/guide/figures/barbell-back-squat-1.webp",
+        "proofRequest": "/assets/guide/figures/barbell-back-squat-1.webp?agent2=squat-start",
+        "file": "renders/squat/start.webp",
+        "consumers": [
+          "back squat",
+          "barbell back squat"
+        ],
+        "sha256": "44b775298afaf60faed0e566d66cf728abd2d9b79db36a2667828c65dee2deea",
+        "originalSHA256": "e82ea8687fa66353634f2acbaedda8568d7615df8413eb0bb10a7998377ea78c"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/barbell-back-squat-2.webp",
+        "proofRequest": "/assets/guide/figures/barbell-back-squat-2.webp?agent2=squat-finish",
+        "file": "renders/squat/finish.webp",
+        "consumers": [
+          "back squat",
+          "barbell back squat"
+        ],
+        "sha256": "b6831505dc5b96387769a1c0aab03f67083d9e4ec123914f464cf1c3eeb8e1d5",
+        "originalSHA256": "1b0633fd422666db19c3709959dc9f4eabc46f61dedf8c3500f9b35f83407d3e"
+      }
+    },
+    "rdl": {
+      "exercise_id": "romanian deadlift",
+      "stored_label": "Romanian Deadlift",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/romanian-deadlift-t.webp",
+        "proofRequest": "/assets/guide/figures/romanian-deadlift-t.webp?agent2=rdl-thumb",
+        "file": "renders/rdl/thumb.webp",
+        "consumers": [
+          "romanian deadlift"
+        ],
+        "sha256": "db50c76d92d94dbcffccd85d16147574fb049e0d9ab501c60f10e9d078f8a715",
+        "originalSHA256": "3b8e38ce125c01cea0a325d42e23fcae137f54e4a313d50563286cca6b0e47f4"
+      },
+      "start": {
+        "request": "/assets/guide/figures/romanian-deadlift-1.webp",
+        "proofRequest": "/assets/guide/figures/romanian-deadlift-1.webp?agent2=rdl-start",
+        "file": "renders/rdl/start.webp",
+        "consumers": [
+          "romanian deadlift"
+        ],
+        "sha256": "6af6e59248799eace0407bd8af3f300b7a532195b7f382e870c432cab201bead",
+        "originalSHA256": "a6183b0e6ceaa9d2edf212e6608cba14297fb34e6a59dd6daae34dacabe177f7"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/romanian-deadlift-2.webp",
+        "proofRequest": "/assets/guide/figures/romanian-deadlift-2.webp?agent2=rdl-finish",
+        "file": "renders/rdl/finish.webp",
+        "consumers": [
+          "romanian deadlift"
+        ],
+        "sha256": "050d5cd621a565926af4a1191d38ba3a41db16c51ea5fac858597f7953200049",
+        "originalSHA256": "e02c756436f2d3b766a4fa0923b0bd061a0d27032ba350c2c250a2504f7aac5e"
+      }
+    },
+    "lateral": {
+      "exercise_id": "dumbbell lateral raise",
+      "stored_label": "Dumbbell Lateral Raise",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/dumbbell-lateral-raise-t.webp",
+        "proofRequest": "/assets/guide/figures/dumbbell-lateral-raise-t.webp?agent2=lateral-thumb",
+        "file": "renders/lateral/thumb.webp",
+        "consumers": [
+          "dumbbell lateral raise"
+        ],
+        "sha256": "00d5b178a72f9711f9b5cdca6a05e9e6d33dcc8d30f6efbb7b3751ffe92c8d9c",
+        "originalSHA256": "030de7ac22004d55fbfc03542700a08e4e448e81573f4590cb7cc82f8ed44019"
+      },
+      "start": {
+        "request": "/assets/guide/figures/dumbbell-lateral-raise-1.webp",
+        "proofRequest": "/assets/guide/figures/dumbbell-lateral-raise-1.webp?agent2=lateral-start",
+        "file": "renders/lateral/start.webp",
+        "consumers": [
+          "dumbbell lateral raise"
+        ],
+        "sha256": "68f8d0c49198a7b1b3fa6e4c23d332d60b2903245f82b8d477c60ac2fda7615b",
+        "originalSHA256": "52df5438c7f339c0623b5ab999ca0d1b4fbbf467e2ac51a30d95624c2175e5af"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/dumbbell-lateral-raise-2.webp",
+        "proofRequest": "/assets/guide/figures/dumbbell-lateral-raise-2.webp?agent2=lateral-finish",
+        "file": "renders/lateral/finish.webp",
+        "consumers": [
+          "dumbbell lateral raise"
+        ],
+        "sha256": "34aaf6b53fcfba4ffdc5d3832fc10b93ecbe6e4d8748f845d19804323d41fac0",
+        "originalSHA256": "98e7de949206994002725d01e597e0087486606c91725c59c0f0a80f0d8dc306"
+      }
+    },
+    "curl": {
+      "exercise_id": "dumbbell curl",
+      "stored_label": "Dumbbell Curl",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/dumbbell-bicep-curl-t.webp",
+        "proofRequest": "/assets/guide/figures/dumbbell-bicep-curl-t.webp?agent2=curl-thumb",
+        "file": "renders/curl/thumb.webp",
+        "consumers": [
+          "dumbbell bicep curl",
+          "dumbbell curl"
+        ],
+        "sha256": "0051ef6c76a0a9c471ffdb2233c5c48574c11d34aecbf3bbb536ee9f4ad31899",
+        "originalSHA256": "25a8203d7a65abff6fbc84fd0cbbb8f1d08fa59b5d386eb1a11e05d5e8d2f4b8"
+      },
+      "start": {
+        "request": "/assets/guide/figures/dumbbell-bicep-curl-1.webp",
+        "proofRequest": "/assets/guide/figures/dumbbell-bicep-curl-1.webp?agent2=curl-start",
+        "file": "renders/curl/start.webp",
+        "consumers": [
+          "dumbbell bicep curl",
+          "dumbbell curl"
+        ],
+        "sha256": "948801fa7e43393f448290f0c2704dc51a9b9eb80ebdc4eb4bc4b2bc6c4c40cc",
+        "originalSHA256": "1e31ab7b2bb98f39cddfa38a5026c0edd5398dd2110f9b8a0d45f6209959f354"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/dumbbell-bicep-curl-2.webp",
+        "proofRequest": "/assets/guide/figures/dumbbell-bicep-curl-2.webp?agent2=curl-finish",
+        "file": "renders/curl/finish.webp",
+        "consumers": [
+          "dumbbell bicep curl",
+          "dumbbell curl"
+        ],
+        "sha256": "4ada7006afb72435b7cb4d075ec1e66aebbdd30bcb4712a7a112d932773c3c12",
+        "originalSHA256": "0b788e3ae8b7944ac16c3c146c40f12fa34b43fa0fd750cc79f7385731fe22fe"
+      }
+    },
+    "dbbench": {
+      "exercise_id": "flat dumbbell bench press",
+      "stored_label": "Flat Dumbbell Bench Press",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/flat-dumbbell-bench-press-t.webp",
+        "proofRequest": "/assets/guide/figures/flat-dumbbell-bench-press-t.webp?agent2=dbbench-thumb",
+        "file": "renders/dbbench/thumb.webp",
+        "consumers": [
+          "flat dumbbell bench press"
+        ],
+        "sha256": "6883fcaed80ffd11f7839c13a745e16bf218c08f911494f37daf6fe93878ef2f",
+        "originalSHA256": "cd9a29d3dd77c2ad190189dd497589df5f97a433399a9a702f0c13d9f950ba2c"
+      },
+      "start": {
+        "request": "/assets/guide/figures/flat-dumbbell-bench-press-1.webp",
+        "proofRequest": "/assets/guide/figures/flat-dumbbell-bench-press-1.webp?agent2=dbbench-start",
+        "file": "renders/dbbench/start.webp",
+        "consumers": [
+          "flat dumbbell bench press"
+        ],
+        "sha256": "d7548d4981de2705f4810944337b9e1879ecce9a76f8db676be1b55689cad8c1",
+        "originalSHA256": "add673dd141c0328afd556ffc140db6bcd98aa443245d54866152edccc6fb289"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/flat-dumbbell-bench-press-2.webp",
+        "proofRequest": "/assets/guide/figures/flat-dumbbell-bench-press-2.webp?agent2=dbbench-finish",
+        "file": "renders/dbbench/finish.webp",
+        "consumers": [
+          "flat dumbbell bench press"
+        ],
+        "sha256": "6982d393eb50fdcc8bb4022709ae456bac77f919839c10f5e21d493127837972",
+        "originalSHA256": "d260fc1788cff60b3f44ed0f630a941ab4e9544feea9181c3397fa12aa137b9d"
+      }
+    },
+    "hammer": {
+      "exercise_id": "hammer curl",
+      "stored_label": "Hammer Curl",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/hammer-curl-t.webp",
+        "proofRequest": "/assets/guide/figures/hammer-curl-t.webp?agent2=hammer-thumb",
+        "file": "renders/hammer/thumb.webp",
+        "consumers": [
+          "hammer curl"
+        ],
+        "sha256": "b1b19fd47e2dd0c688d14f1379236ac8648d2617d738b6748e3c17fb61115896",
+        "originalSHA256": "13cc20cb1e097f48203d727883ba6a9019514311d43c7a3b66f1f70a5a00d175"
+      },
+      "start": {
+        "request": "/assets/guide/figures/hammer-curl-1.webp",
+        "proofRequest": "/assets/guide/figures/hammer-curl-1.webp?agent2=hammer-start",
+        "file": "renders/hammer/start.webp",
+        "consumers": [
+          "hammer curl"
+        ],
+        "sha256": "b2a145e6a5a669354a3624b5a78f7f99c1b5016a6239011d97e2882d969bdde3",
+        "originalSHA256": "b8ab2f4a6cfd6d911bfa1a425c64d8bc48b2b51f649583341d134415043daa4d"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/hammer-curl-2.webp",
+        "proofRequest": "/assets/guide/figures/hammer-curl-2.webp?agent2=hammer-finish",
+        "file": "renders/hammer/finish.webp",
+        "consumers": [
+          "hammer curl"
+        ],
+        "sha256": "2eb28712a2d494bd9bced923f039de22ea13fc23b074cb3d2573646b368504f6",
+        "originalSHA256": "cff9249a9c23077d11c8da46eea26dade8fdaa5e236179b4b1c377d3b569cee3"
+      }
+    }
+  },
+  "results": [
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": true,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "squat",
+      "plan": {
+        "file": "320-ultra-white-clear-outlines-plan.png",
+        "sha256": "7f06b32c3dd2a3641508693fb5a3663e40686dd414c6ff494514682fe0dd9565",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 105417,
+        "padding": [
+          93,
+          10,
+          93,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 106475,
+        "padding": [
+          93,
+          94,
+          93,
+          10
+        ]
+      },
+      "guide": {
+        "file": "320-ultra-white-clear-outlines-squat-guide.png",
+        "sha256": "aa0ba3338a7be75cf54a2c5309851557fdc62d1956c5c6cb40c3e44a37ef8eb9",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": true,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "rdl",
+      "plan": {
+        "file": "375-ultra-white-filled-outlines-plan.png",
+        "sha256": "b69a0a26a91ebdaf80e793af7660caca1fd81ab05c7dac4b3ed433770c35bfff",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 101784,
+        "padding": [
+          87,
+          10,
+          79,
+          28
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 102799,
+        "padding": [
+          79,
+          89,
+          87,
+          10
+        ]
+      },
+      "guide": {
+        "file": "375-ultra-white-filled-outlines-rdl-guide.png",
+        "sha256": "32091921776c5221d50df18968dc2c63cb1246a28929db5b3f78ff99725d20aa",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": true,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "lateral",
+      "plan": {
+        "file": "390-ultra-white-clear-plain-plan.png",
+        "sha256": "1907c0e5d5336a0668eed8caa20b6b88a2f39e931fe1c360d94043ce31131ed1",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 112557,
+        "padding": [
+          127,
+          42,
+          133,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 110116,
+        "padding": [
+          90,
+          10,
+          90,
+          10
+        ]
+      },
+      "guide": {
+        "file": "390-ultra-white-clear-plain-lateral-guide.png",
+        "sha256": "f46fe66e31e2caa597f9c3fb37c211360fc841eb9ba58f0f17c2617011aa7a57",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": true,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "curl",
+      "plan": {
+        "file": "430-ultra-white-filled-plain-plan.png",
+        "sha256": "3ca3ba85f995b23eb2068a8f2fb92fbb7ad9db6c36dc23eafbae8cc7e72bb207",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 108749,
+        "padding": [
+          116,
+          10,
+          133,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 107908,
+        "padding": [
+          121,
+          10,
+          119,
+          10
+        ]
+      },
+      "guide": {
+        "file": "430-ultra-white-filled-plain-curl-guide.png",
+        "sha256": "afdf808d10459b5d1744e0f126cf0c894751b3b2c7b4847849259f1172ac2de0",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "graphite",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "dbbench",
+      "plan": {
+        "file": "320-graphite-filled-outlines-plan.png",
+        "sha256": "c0e84e575ef7f2caa83a3f7ffc75d7c327d304772c3f7fc33350802d9c7f6f1a",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 84578,
+        "padding": [
+          10,
+          22,
+          10,
+          22
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 89431,
+        "padding": [
+          10,
+          87,
+          10,
+          22
+        ]
+      },
+      "guide": {
+        "file": "320-graphite-filled-outlines-dbbench-guide.png",
+        "sha256": "865897202df63bf940634811fb2bc50044735c7c0852de591afc31595b91ed12",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "graphite",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "hammer",
+      "plan": {
+        "file": "375-graphite-clear-plain-plan.png",
+        "sha256": "72c1c626c5c5f44fb038b8804be5b4fac5a7829cc6d52111a6834c548556cc6d",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 108771,
+        "padding": [
+          109,
+          10,
+          132,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 107332,
+        "padding": [
+          122,
+          10,
+          109,
+          10
+        ]
+      },
+      "guide": {
+        "file": "375-graphite-clear-plain-hammer-guide.png",
+        "sha256": "900b861cb838e9d4c475ae7fa12071cb85c6eca8a0de0d3ecd986bdc69b58545",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "graphite",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "squat",
+      "plan": {
+        "file": "390-graphite-filled-plain-plan.png",
+        "sha256": "3463623f11fc0f004d8c842417a05977f51928bdddecc9923a2cee114a3f754b",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 105417,
+        "padding": [
+          93,
+          10,
+          93,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 106475,
+        "padding": [
+          93,
+          94,
+          93,
+          10
+        ]
+      },
+      "guide": {
+        "file": "390-graphite-filled-plain-squat-guide.png",
+        "sha256": "e7e34d25d7bc25508afbdde12f3edc5e89d7bbccd9fe6154e1ba907d9ab5d8b1",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "graphite",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "rdl",
+      "plan": {
+        "file": "430-graphite-clear-outlines-plan.png",
+        "sha256": "214d82231941d73ccb4e2734073e6724f66296a82c30845e9d688c4eae8e8e6a",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 101784,
+        "padding": [
+          87,
+          10,
+          79,
+          28
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 102799,
+        "padding": [
+          79,
+          89,
+          87,
+          10
+        ]
+      },
+      "guide": {
+        "file": "430-graphite-clear-outlines-rdl-guide.png",
+        "sha256": "be3e89c7b78a7762b4f48887256028ebecb4e487a89aeca1001307e95de244ca",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "midnight",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "lateral",
+      "plan": {
+        "file": "320-midnight-clear-plain-plan.png",
+        "sha256": "1db60d99512717b3c923f9369887f0c7857130b389cfa1e98c65743c77c7b51d",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 112557,
+        "padding": [
+          127,
+          42,
+          133,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 110116,
+        "padding": [
+          90,
+          10,
+          90,
+          10
+        ]
+      },
+      "guide": {
+        "file": "320-midnight-clear-plain-lateral-guide.png",
+        "sha256": "826b45ef3c53364a3192f554bb0b4029ca290194c15b991b441664828badd964",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "midnight",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "curl",
+      "plan": {
+        "file": "375-midnight-filled-plain-plan.png",
+        "sha256": "40858215a5e771ac14f0351592634084ca3d95dd5efe611fb68784020744f346",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 108749,
+        "padding": [
+          116,
+          10,
+          133,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 107908,
+        "padding": [
+          121,
+          10,
+          119,
+          10
+        ]
+      },
+      "guide": {
+        "file": "375-midnight-filled-plain-curl-guide.png",
+        "sha256": "d308a72b7b89d3c9a725ac007afe7766500ea641578254e548eff3515fdce323",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "midnight",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "dbbench",
+      "plan": {
+        "file": "390-midnight-clear-outlines-plan.png",
+        "sha256": "a2fa1cecd547bc5c6358fd878bc3e627a1b94a95c292d2008b927a8d02fe244e",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 84578,
+        "padding": [
+          10,
+          22,
+          10,
+          22
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 89431,
+        "padding": [
+          10,
+          87,
+          10,
+          22
+        ]
+      },
+      "guide": {
+        "file": "390-midnight-clear-outlines-dbbench-guide.png",
+        "sha256": "61fd6408db1b66e1d66c51662464b38e25507b8e680a09845eb41c49238de1cf",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "midnight",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "squat": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6213,
+          "padding": [
+            19,
+            7,
+            19,
+            3
+          ]
+        },
+        "rdl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5830,
+          "padding": [
+            16,
+            7,
+            16,
+            3
+          ]
+        },
+        "lateral": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7448,
+          "padding": [
+            24,
+            3,
+            24,
+            2
+          ]
+        },
+        "curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7425,
+          "padding": [
+            31,
+            2,
+            35,
+            2
+          ]
+        },
+        "dbbench": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5489,
+          "padding": [
+            3,
+            6,
+            2,
+            6
+          ]
+        },
+        "hammer": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7309,
+          "padding": [
+            32,
+            2,
+            29,
+            2
+          ]
+        }
+      },
+      "guideKey": "hammer",
+      "plan": {
+        "file": "430-midnight-filled-outlines-plan.png",
+        "sha256": "8442ce57eee98d2a7fc51e83acfc58412b82cf4d73b116146b7b13554e12cc1c",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 108771,
+        "padding": [
+          109,
+          10,
+          132,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 107332,
+        "padding": [
+          122,
+          10,
+          109,
+          10
+        ]
+      },
+      "guide": {
+        "file": "430-midnight-filled-outlines-hammer-guide.png",
+        "sha256": "6ae2656249cca847b33fbffacb4f1f6a364f83753e3372df1d893161acdd5e8c",
+        "overflow": 0
+      }
+    }
+  ]
+}

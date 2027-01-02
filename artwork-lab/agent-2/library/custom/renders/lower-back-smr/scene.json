@@ -1,0 +1,121 @@
+{
+  "n": 56,
+  "id": "lower back smr",
+  "key": "lower-back-smr",
+  "family": "supports",
+  "group": "lower-back-smr",
+  "fit": [
+    56
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -2.329823717664567,
+    "cy": -226.327461459049,
+    "size": 1587.6411174298614
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -3.132915861633367e-13,
+      -244.90345708878846,
+      161.68652690527637
+    ],
+    "size": 520,
+    "groups": [
+      "body",
+      "shorts",
+      "ball",
+      "roller"
+    ],
+    "t": 1,
+    "label": "Lumbar support"
+  },
+  "thumb": 1,
+  "notes": "The arms cross the chest. The roller contacts the lower part of the back.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 113.4,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 81
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 111.7,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 81
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 109.9,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 81
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 107.9,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 81
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 105.7,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 81
+    }
+  ],
+  "bounds": {
+    "start": [
+      24,
+      119,
+      451,
+      354
+    ],
+    "finish": [
+      15,
+      122,
+      464,
+      360
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      4,
+      40,
+      155,
+      120
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "a41d5b63674d532f6ae326b4ad5012b3f909e5ca0293c433f3d0d0311a855890",
+    "finish.webp": "413b8210948b9fe847474dd9228bc8ca1bb538ad67962c12c3d023e86f09c933",
+    "contact.webp": "7c31c1aa8f75465813824b65ebecebfef7ee3c9924f30fa8dd0f1aeef944112b",
+    "thumb.webp": "ed61ea381df715b31dfaab96d01d4ca28be9f4530de1efd9105c02a44a01351d",
+    "40.png": "7ae5d985d5970163973ca06f9e26328fb8f2c4bf3956f499e34010fee8e1feae"
+  }
+}

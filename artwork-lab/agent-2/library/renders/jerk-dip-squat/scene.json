@@ -1,0 +1,64 @@
+{
+  "id": "jerk dip squat",
+  "slug": "jerk-dip-squat",
+  "family": "squats",
+  "fit": [
+    "back-squat",
+    "cyclist-squat",
+    "frankenstein-squat",
+    "front-squat-clean-grip",
+    "jerk-dip-squat",
+    "narrow-stance-squats",
+    "olympic-squat",
+    "rocking-standing-calf-raise",
+    "sit-squats",
+    "speed-squats",
+    "squat-with-bands",
+    "squat-with-chains",
+    "wide-stance-barbell-squat",
+    "bodyweight-squat",
+    "dumbbell-squat",
+    "high-bar-back-squat",
+    "low-bar-back-squat",
+    "pause-squat",
+    "standing-barbell-calf-raise",
+    "standing-dumbbell-calf-raise"
+  ],
+  "group": "squats-stand",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 78.51403411936752,
+    "cy": -766.2954593967847,
+    "size": 2578.593230960533
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      365,
+      108.99668601803712,
+      1556.649386230537
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "9e563eaea22b9c351013af5d31d1bb1d12582dfb08b4e231d20ebb1b06165344",
+    "finish.webp": "a75ce1e6a973081f91ab0079d1b2af8fe95ec864fb465faf853e0aef0a70d467",
+    "contact.webp": "7bf1d37fae80ab35f2b8a8655082ac9361b42f75c8c86a404afe379e636bc22a",
+    "thumb.webp": "6e525e84443aa12101674f4d0b80ad9ea7f319606b7e306dc4ce08b66cb33019",
+    "40.png": "4fce9b932f63604d959c3fe452e6f9ebdee35e79e2035c048bef5ac075722588"
+  }
+}

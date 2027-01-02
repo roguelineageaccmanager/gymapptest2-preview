@@ -1,0 +1,110 @@
+{
+  "n": 63,
+  "id": "oblique crunches",
+  "key": "oblique-crunches",
+  "family": "floorwork",
+  "group": "oblique-crunches",
+  "fit": [
+    63
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -49.992724693884895,
+    "cy": -276.37472199644304,
+    "size": 1605.6255878841923
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -34.48395242649724,
+      30.552838329332133,
+      571.3773766585357
+    ],
+    "size": 766,
+    "t": 1,
+    "label": "Shoulder rotation"
+  },
+  "thumb": 1,
+  "notes": "Both heels rest on the pad. One shoulder rotates up towards the opposite knee while the free hand braces.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 109.7,
+      "maxElbow": 152,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 111.6,
+      "maxElbow": 152,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 114,
+      "maxElbow": 152,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 116.3,
+      "maxElbow": 152,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 118.1,
+      "maxElbow": 152,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      106,
+      464,
+      373
+    ],
+    "finish": [
+      101,
+      106,
+      464,
+      365
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      33,
+      35,
+      155,
+      122
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "cc5309fe017b4ccb098f7ae9bd4db1c5a0f814b2c743d807d2260eb090e20a30",
+    "finish.webp": "c92517d2fe513056f8869b43e2e963841889c8307ecf645638a3be24eaebe8d9",
+    "contact.webp": "7a21e483714c24fb0f52d1f94cc7442da429783121a90ff78474236e3989dc68",
+    "thumb.webp": "136d0863d50d21fa0b42c873096662b0182ab750209756ef7fa3f107a109ca06",
+    "40.png": "95fb6aaeea493587840f10fdc205bd00572040d0dbd01021221a038a07c01117"
+  }
+}

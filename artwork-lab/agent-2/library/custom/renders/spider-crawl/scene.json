@@ -1,0 +1,110 @@
+{
+  "n": 102,
+  "id": "spider crawl",
+  "key": "spider-crawl",
+  "family": "floorwork",
+  "group": "spider-crawl",
+  "fit": [
+    102
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -518.0056979341289,
+    "cy": -20.873430707809916,
+    "size": 1852.5071439357698
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      508.7160333154642,
+      -387.931469066456,
+      241.02026203210954
+    ],
+    "size": 715,
+    "t": 1,
+    "label": "Knee drive"
+  },
+  "thumb": 1,
+  "notes": "A low push-up holds steady while the near knee drives towards the outside of its elbow.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 100,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 19.4,
+      "maxElbow": 100,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 52.9,
+      "maxElbow": 100,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 86.1,
+      "maxElbow": 100,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 104.8,
+      "maxElbow": 100,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      131,
+      464,
+      346
+    ],
+    "finish": [
+      15,
+      131,
+      464,
+      349
+    ],
+    "contact": [
+      0,
+      0,
+      245,
+      419
+    ],
+    "thumb": [
+      4,
+      43,
+      155,
+      116
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "7919e4a4a7ff9d52b62499b8d49cb8946bc2d94592557ade48233898348b6dce",
+    "finish.webp": "096c9b8e370822e0ffa5e2d61b3c3cac23c4cd5c64782ef23d996a72b1a667d5",
+    "contact.webp": "856e8e12bdb4717ec9b0f22dc7a3cf9c6702b929ef29de448b0caaab4566a8c6",
+    "thumb.webp": "1119e1406ea999e094347f0efd44752d4279398da185955dd91b163e3d9b9ca1",
+    "40.png": "8a48cbff30a6512df302026f6173b8a83f06e10f7b7479c36b90b76daba9a743"
+  }
+}

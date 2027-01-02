@@ -1,0 +1,110 @@
+{
+  "n": 25,
+  "id": "copenhagen adduction",
+  "key": "copenhagen-adduction",
+  "family": "floorwork",
+  "group": "copenhagen-adduction",
+  "fit": [
+    25
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -663.0675838385318,
+    "cy": -91.20238868668105,
+    "size": 2123.9041171649847
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      -1414,
+      503
+    ],
+    "size": 515,
+    "t": 1,
+    "label": "Upper leg on pad"
+  },
+  "thumb": 1,
+  "notes": "The upper ankle bears on the pad and the lower forearm stays down as the bent lower leg rises clear of the pad.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 65.1,
+      "maxElbow": 85.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 70.4,
+      "maxElbow": 85.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 73.4,
+      "maxElbow": 85.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 74.3,
+      "maxElbow": 85.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 73.2,
+      "maxElbow": 85.6,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      113,
+      439,
+      384
+    ],
+    "finish": [
+      15,
+      95,
+      464,
+      384
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      4,
+      31,
+      155,
+      128
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "1d4b77c6879c61f7a2bb56bedb4c3026bff8b175387cbfd90015772e9352e734",
+    "finish.webp": "37f1be4ded5391a386a9e002d898d58610e55c4fedda21cd2f329ac7027e745e",
+    "contact.webp": "d531658c9487f353a3f33e78800a82fa6d761792f3508a1b217de298dea27eb6",
+    "thumb.webp": "7a1c7bb1e4f9adb0862930f592e11871d9c88bc0f64504433937f070840a4cab",
+    "40.png": "154fd0bfba8f4ddd66a981f38484ca8e7e009f66150a2cb20846d7b6f432c18c"
+  }
+}

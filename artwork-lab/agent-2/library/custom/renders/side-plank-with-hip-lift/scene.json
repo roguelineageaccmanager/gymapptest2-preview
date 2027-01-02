@@ -1,0 +1,119 @@
+{
+  "n": 98,
+  "id": "side plank with hip lift",
+  "key": "side-plank-with-hip-lift",
+  "family": "floorwork",
+  "group": "side-plank-with-hip-lift",
+  "fit": [
+    98
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -536.5660999089546,
+    "cy": -131.7239804554727,
+    "size": 1725.0923522028102
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      177.37258601731344,
+      7.714354010859961e-14,
+      28.40041072111899
+    ],
+    "size": 484,
+    "groups": [
+      "arm",
+      "hand",
+      "pad",
+      "frame",
+      "link",
+      "bar",
+      "support"
+    ],
+    "t": 1,
+    "label": "Supporting forearm"
+  },
+  "thumb": 1,
+  "notes": "No written steps. The lower forearm supports a hip lift with the feet stacked.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 56.9,
+      "maxElbow": 85.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 55.5,
+      "maxElbow": 85.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 52.3,
+      "maxElbow": 85.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 47.1,
+      "maxElbow": 85.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 39.3,
+      "maxElbow": 85.6,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      95,
+      450,
+      391
+    ],
+    "finish": [
+      15,
+      89,
+      464,
+      391
+    ],
+    "contact": [
+      0,
+      0,
+      415,
+      338
+    ],
+    "thumb": [
+      4,
+      29,
+      155,
+      130
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "2f7964c3fa096528a838574a03121a90c2f20354cc21879de081e6f4b0c42513",
+    "finish.webp": "17fb20b0f7dc2d4cbae7bd26c7b740e5d491eb33aa8dd7bede3217dd9175ed61",
+    "contact.webp": "e44fcbcaac2bd78bc711a3219823bfb1acc32846e829e8c10b85c57d81085869",
+    "thumb.webp": "833e3afb832fdd8a3921761b23d2046843879a874b49ab43c6109aeacc12b37d",
+    "40.png": "ba6f7203301d95f08aac72a0841051935f915121af3e171b1ee57ad00e87b07f"
+  }
+}

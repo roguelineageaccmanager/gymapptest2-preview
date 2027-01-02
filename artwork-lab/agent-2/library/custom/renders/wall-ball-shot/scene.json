@@ -1,0 +1,115 @@
+{
+  "n": 110,
+  "id": "wall ball shot",
+  "key": "wall-ball-shot",
+  "family": "implements",
+  "group": "wall-ball-shot",
+  "fit": [
+    110
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 226.1280610620557,
+    "cy": -1245.5967188629152,
+    "size": 2949.200600419748
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      181.8479010748452,
+      769.7223393193874
+    ],
+    "size": 574,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Two-hand grip"
+  },
+  "thumb": 1,
+  "notes": "The ball starts at chest height in the squat and leaves both hands on the way up to the circular wall target.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 120.8,
+      "maxElbow": 124,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 12.4,
+      "maxElbow": 22,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 12.4,
+      "maxElbow": 22,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 12.4,
+      "maxElbow": 22,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 12.4,
+      "maxElbow": 22,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      145,
+      15,
+      335,
+      464
+    ],
+    "finish": [
+      173,
+      15,
+      335,
+      464
+    ],
+    "contact": [
+      0,
+      103,
+      334,
+      419
+    ],
+    "thumb": [
+      57,
+      5,
+      112,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "c59b1a95c9398c8f571c51dffd0a23643a252cefe462211d19046c040327f0ec",
+    "finish.webp": "71b10ee12b82c42694d9c1db98cf571c81ad135dc00db13afa9ace32d531ce0f",
+    "contact.webp": "abd243f37e7867c2efdc154e606dc9df093ae2c06b6e753884ef007ea14716c2",
+    "thumb.webp": "8a3aedde3590d1d7047f0572e6977ae156a23533bbf420466b48b0e8f2da83b2",
+    "40.png": "8c3888147e08c461d985c8ec5de21832f6bf654586ae2268c3f1acb4ec48d3c6"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "n": 79,
+  "id": "quad stretch",
+  "key": "quad-stretch",
+  "family": "mobility",
+  "group": "quad-stretch",
+  "fit": [
+    79
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -92.62699684995516,
+    "cy": -160.60732520708166,
+    "size": 1903.958788235368
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -313.84558635289727,
+      -68.75281862906493,
+      309.9297156766054
+    ],
+    "size": 495,
+    "t": 1,
+    "label": "Belt on upper foot"
+  },
+  "thumb": 1,
+  "notes": "The athlete lies on one side and takes both ends of a belt over the shoulder to draw in the top foot.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 1.2,
+      "maxKnee": 124.8,
+      "maxElbow": 115.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.2,
+      "maxKnee": 126.2,
+      "maxElbow": 110,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.2,
+      "maxKnee": 127.6,
+      "maxElbow": 104.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.2,
+      "maxKnee": 129.1,
+      "maxElbow": 98,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.2,
+      "maxKnee": 130.6,
+      "maxElbow": 91.5,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      42,
+      140,
+      464,
+      340
+    ],
+    "finish": [
+      15,
+      150,
+      464,
+      328
+    ],
+    "contact": [
+      133,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      5,
+      49,
+      155,
+      109
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "a1f578cb4e173f0d78cecdb0c1fee452266550cda7cedef38e0e0fb31fa0a643",
+    "finish.webp": "85c91299e322b7e30c67bdb7496ab5a2b6e09175f150e5c003468d7115ce1409",
+    "contact.webp": "ef6a1985c4b0e53163610fc9215dc3484ef8ecc98272abec1320a4aacecf1477",
+    "thumb.webp": "09bb56cc7aadaaf71161798765c15c151a7bef3573566a7231b88059c13f3d62",
+    "40.png": "9cdacb611b88e70bf810d292d63a9dc237c3b897e9a766e06d64fee73531283d"
+  }
+}

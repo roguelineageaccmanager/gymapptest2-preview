@@ -1,0 +1,2811 @@
+{
+  "conventional-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "leg",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 370,
+    "flags": []
+  },
+  "overhead-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 159,
+    "flags": []
+  },
+  "barbell-row": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      },
+      {
+        "farHand": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 303,
+    "flags": []
+  },
+  "barbell-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 151,
+    "flags": []
+  },
+  "incline-dumbbell-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "base"
+      },
+      {
+        "farElbow": "body",
+        "farShoe": "base"
+      }
+    ],
+    "changedPixelsAt40": 118,
+    "flags": []
+  },
+  "dumbbell-shoulder-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "pad",
+        "farKnee": "arm"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 115,
+    "flags": []
+  },
+  "incline-barbell-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 205,
+    "flags": []
+  },
+  "bulgarian-split-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body"
+      },
+      {
+        "farHand": "body",
+        "farKnee": "support"
+      }
+    ],
+    "changedPixelsAt40": 209,
+    "flags": []
+  },
+  "decline-dumbbell-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "shin",
+        "nearShoe": "support"
+      },
+      {
+        "farElbow": "arm",
+        "farShoe": "shin",
+        "nearShoe": "support"
+      }
+    ],
+    "changedPixelsAt40": 161,
+    "flags": []
+  },
+  "incline-dumbbell-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "support"
+      },
+      {
+        "farElbow": "support"
+      }
+    ],
+    "changedPixelsAt40": 141,
+    "flags": []
+  },
+  "arnold-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "arm"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 133,
+    "flags": []
+  },
+  "split-squats": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {
+        "farHand": "arm",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 275,
+    "flags": [
+      "Verify launch and landing order against the written instructions."
+    ]
+  },
+  "skull-crusher": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 108,
+    "flags": [
+      "Check the grip on the angled EZ bar before using this draft."
+    ]
+  },
+  "decline-barbell-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "shin",
+        "nearElbow": "bar",
+        "nearShoe": "support"
+      },
+      {
+        "farElbow": "frame",
+        "farShoe": "shin",
+        "nearElbow": "bar",
+        "nearShoe": "support"
+      }
+    ],
+    "changedPixelsAt40": 228,
+    "flags": []
+  },
+  "bodyweight-split-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "arm"
+      },
+      {
+        "farElbow": "arm"
+      }
+    ],
+    "changedPixelsAt40": 205,
+    "flags": []
+  },
+  "bench-press-powerlifting": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "support",
+        "nearElbow": "bar"
+      },
+      {
+        "farHand": "frame",
+        "farElbow": "arm",
+        "farShoe": "bar",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 230,
+    "flags": []
+  },
+  "dumbbell-romanian-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farKnee": "shorts",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 213,
+    "flags": []
+  },
+  "ez-bar-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 113,
+    "flags": [
+      "Check the grip on the angled EZ bar before using this draft."
+    ]
+  },
+  "ez-bar-skull-crusher": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 110,
+    "flags": [
+      "Check the grip on the angled EZ bar before using this draft."
+    ]
+  },
+  "feet-off-barbell-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "frame",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 231,
+    "flags": []
+  },
+  "front-foot-elevated-split-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "arm"
+      },
+      {
+        "farElbow": "arm"
+      }
+    ],
+    "changedPixelsAt40": 177,
+    "flags": []
+  },
+  "hover-pause-barbell-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "frame",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 220,
+    "flags": []
+  },
+  "rear-foot-elevated-split-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body"
+      },
+      {
+        "farHand": "body",
+        "farKnee": "support"
+      }
+    ],
+    "changedPixelsAt40": 209,
+    "flags": []
+  },
+  "back-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "bar",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 267,
+    "flags": []
+  },
+  "dumbbell-bicep-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 79,
+    "flags": []
+  },
+  "seated-dumbbell-shoulder-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 138,
+    "flags": []
+  },
+  "rear-delt-fly": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body",
+        "farKnee": "shorts"
+      },
+      {
+        "farKnee": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 191,
+    "flags": []
+  },
+  "dumbbell-floor-press": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 140,
+    "flags": []
+  },
+  "sumo-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farShoe": "shorts",
+        "nearHand": "shin",
+        "nearShoe": "bar"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 336,
+    "flags": []
+  },
+  "walking-lunge": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body"
+      },
+      {
+        "farHand": "body"
+      }
+    ],
+    "changedPixelsAt40": 271,
+    "flags": []
+  },
+  "shrug": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 145,
+    "flags": []
+  },
+  "good-morning": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearHand": "bar",
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "shorts",
+        "nearHand": "bar"
+      }
+    ],
+    "changedPixelsAt40": 314,
+    "flags": []
+  },
+  "reverse-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 157,
+    "flags": []
+  },
+  "step-up": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "arm",
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 170,
+    "flags": []
+  },
+  "upright-row": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "arm"
+      }
+    ],
+    "changedPixelsAt40": 183,
+    "flags": []
+  },
+  "stiff-leg-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 336,
+    "flags": []
+  },
+  "triceps-kickback": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farKnee": "shorts"
+      },
+      {
+        "farKnee": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 103,
+    "flags": []
+  },
+  "alternating-deltoid-raise": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 101,
+    "flags": []
+  },
+  "barbell-guillotine-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "frame",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 236,
+    "flags": []
+  },
+  "barbell-incline-shoulder-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 89,
+    "flags": []
+  },
+  "barbell-rear-delt-row": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      },
+      {
+        "farHand": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 379,
+    "flags": []
+  },
+  "barbell-side-split-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "body",
+        "farShoe": "shorts",
+        "nearHand": "bar"
+      }
+    ],
+    "changedPixelsAt40": 350,
+    "flags": []
+  },
+  "board-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "frame",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 217,
+    "flags": []
+  },
+  "box-squat-with-bands": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "arm",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 271,
+    "flags": []
+  },
+  "box-squat-with-chains": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "arm",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 308,
+    "flags": []
+  },
+  "clean-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farKnee": "body",
+        "nearKnee": "arm"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 346,
+    "flags": []
+  },
+  "clean-shrug": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 147,
+    "flags": []
+  },
+  "close-grip-dumbbell-press": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {
+        "farElbow": "hand"
+      }
+    ],
+    "changedPixelsAt40": 141,
+    "flags": []
+  },
+  "close-grip-ez-bar-curl-with-band": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 132,
+    "flags": [
+      "Check the grip on the angled EZ bar before using this draft."
+    ]
+  },
+  "close-grip-ez-bar-press": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {
+        "farElbow": "hand",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 159,
+    "flags": [
+      "Check the grip on the angled EZ bar before using this draft."
+    ]
+  },
+  "cossack-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "arm",
+        "farKnee": "shorts"
+      },
+      {
+        "farElbow": "arm",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 194,
+    "flags": []
+  },
+  "crossover-reverse-lunge": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 197,
+    "flags": []
+  },
+  "cyclist-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "shin",
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "bar",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 277,
+    "flags": []
+  },
+  "deadlift-with-bands": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farKnee": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 350,
+    "flags": []
+  },
+  "deadlift-with-chains": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farKnee": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 357,
+    "flags": []
+  },
+  "decline-close-grip-bench-to-skull-crusher": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "hand",
+        "farShoe": "shin",
+        "nearElbow": "bar",
+        "nearShoe": "support"
+      },
+      {
+        "farShoe": "shin",
+        "nearShoe": "support"
+      }
+    ],
+    "changedPixelsAt40": 136,
+    "flags": []
+  },
+  "decline-dumbbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "shin",
+        "nearShoe": "support"
+      },
+      {
+        "farShoe": "shin",
+        "nearShoe": "support"
+      }
+    ],
+    "changedPixelsAt40": 98,
+    "flags": []
+  },
+  "decline-ez-bar-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "shin",
+        "nearShoe": "support"
+      },
+      {
+        "farShoe": "shin",
+        "nearShoe": "support"
+      }
+    ],
+    "changedPixelsAt40": 110,
+    "flags": [
+      "Check the grip on the angled EZ bar before using this draft."
+    ]
+  },
+  "drag-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body"
+      }
+    ],
+    "changedPixelsAt40": 161,
+    "flags": []
+  },
+  "dumbbell-incline-shoulder-raise": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 67,
+    "flags": []
+  },
+  "dumbbell-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 88,
+    "flags": []
+  },
+  "dumbbell-scaption": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 74,
+    "flags": []
+  },
+  "dumbbell-squat-to-a-bench": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "shorts",
+        "farElbow": "body",
+        "nearKnee": "arm"
+      }
+    ],
+    "changedPixelsAt40": 148,
+    "flags": []
+  },
+  "elevated-back-lunge": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 409,
+    "flags": []
+  },
+  "frankenstein-squat": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 312,
+    "flags": [
+      "Shoulders support the front rack. The hands stay outstretched."
+    ]
+  },
+  "front-box-squat": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 300,
+    "flags": []
+  },
+  "front-incline-dumbbell-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "support"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 169,
+    "flags": []
+  },
+  "front-raise-and-pullover": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "bar"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 173,
+    "flags": []
+  },
+  "front-squat-clean-grip": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 293,
+    "flags": []
+  },
+  "incline-barbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 167,
+    "flags": []
+  },
+  "incline-dumbbell-flyes-with-a-twist": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 151,
+    "flags": []
+  },
+  "jerk-dip-squat": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {
+        "farKnee": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 230,
+    "flags": []
+  },
+  "lying-close-grip-barbell-triceps-extension-behind-the-head": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "bar",
+        "nearElbow": "bar"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 123,
+    "flags": []
+  },
+  "lying-close-grip-barbell-triceps-press-to-chin": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 110,
+    "flags": [
+      "Check the grip on the angled EZ bar before using this draft."
+    ]
+  },
+  "narrow-stance-squats": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "bar",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 270,
+    "flags": []
+  },
+  "neck-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "frame",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 235,
+    "flags": []
+  },
+  "olympic-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "bar",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 270,
+    "flags": []
+  },
+  "one-arm-pronated-dumbbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 46,
+    "flags": []
+  },
+  "one-arm-supinated-dumbbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 46,
+    "flags": []
+  },
+  "power-partials": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "arm"
+      }
+    ],
+    "changedPixelsAt40": 74,
+    "flags": []
+  },
+  "pronated-grip-dumbbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 94,
+    "flags": []
+  },
+  "rack-pull-with-bands": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shin",
+        "farElbow": "body",
+        "nearShoe": "support"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "support",
+        "nearShoe": "support"
+      }
+    ],
+    "changedPixelsAt40": 167,
+    "flags": []
+  },
+  "reverse-band-box-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "arm",
+        "nearElbow": "support",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 181,
+    "flags": []
+  },
+  "reverse-band-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farKnee": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "support"
+      }
+    ],
+    "changedPixelsAt40": 236,
+    "flags": []
+  },
+  "reverse-band-power-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "support",
+        "farKnee": "support",
+        "farShoe": "support",
+        "nearHand": "bar",
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "support",
+        "farShoe": "support",
+        "nearHand": "bar",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 196,
+    "flags": []
+  },
+  "reverse-band-sumo-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farShoe": "shorts",
+        "nearHand": "shin",
+        "nearShoe": "bar"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "support",
+        "farKnee": "support"
+      }
+    ],
+    "changedPixelsAt40": 233,
+    "flags": []
+  },
+  "reverse-triceps-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "body",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 243,
+    "flags": []
+  },
+  "rocking-standing-calf-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 98,
+    "flags": []
+  },
+  "scissors-jump": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {
+        "farHand": "arm",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 233,
+    "flags": [
+      "Verify launch and landing order against the written instructions."
+    ]
+  },
+  "seated-dumbbell-inner-biceps-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farElbow": "body",
+        "farKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 119,
+    "flags": []
+  },
+  "see-saw-press-alternating-side-press": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {
+        "farHand": "arm",
+        "farElbow": "arm"
+      }
+    ],
+    "changedPixelsAt40": 106,
+    "flags": []
+  },
+  "side-laterals-to-front-raise": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 101,
+    "flags": []
+  },
+  "single-arm-dumbbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "support",
+        "farElbow": "support"
+      },
+      {
+        "farHand": "support",
+        "farElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 34,
+    "flags": [
+      "Subtle movement at 40 px. Inspect the full poses."
+    ]
+  },
+  "single-arm-dumbbell-zottman-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts"
+      },
+      {
+        "farHand": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 60,
+    "flags": []
+  },
+  "single-arm-reverse-fly": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body",
+        "farKnee": "shorts"
+      },
+      {
+        "farElbow": "body",
+        "farKnee": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 115,
+    "flags": []
+  },
+  "sit-squats": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "arm",
+        "farElbow": "arm"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 135,
+    "flags": []
+  },
+  "snatch-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body",
+        "farKnee": "body",
+        "nearHand": "bar"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body",
+        "nearHand": "bar"
+      }
+    ],
+    "changedPixelsAt40": 358,
+    "flags": []
+  },
+  "snatch-shrug": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body",
+        "nearHand": "bar"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body",
+        "nearHand": "bar"
+      }
+    ],
+    "changedPixelsAt40": 156,
+    "flags": []
+  },
+  "speed-box-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 256,
+    "flags": []
+  },
+  "speed-squats": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearHand": "bar",
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "bar",
+        "nearHand": "bar",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 254,
+    "flags": []
+  },
+  "split-jump": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "arm"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 219,
+    "flags": [
+      "Verify launch and landing order against the written instructions."
+    ]
+  },
+  "squat-with-bands": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "arm",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 268,
+    "flags": []
+  },
+  "squat-with-chains": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "arm",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 324,
+    "flags": []
+  },
+  "standing-alternating-dumbbell-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "arm"
+      },
+      {
+        "farElbow": "arm"
+      }
+    ],
+    "changedPixelsAt40": 82,
+    "flags": []
+  },
+  "standing-dumbbell-straight-arm-front-delt-raise-above-head": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 82,
+    "flags": []
+  },
+  "standing-front-barbell-raise-over-head": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 136,
+    "flags": []
+  },
+  "standing-palm-in-one-arm-dumbbell-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts"
+      },
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 76,
+    "flags": []
+  },
+  "stiff-leg-barbell-good-morning": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 335,
+    "flags": []
+  },
+  "sumo-deadlift-with-bands": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farShoe": "shorts",
+        "nearHand": "shin",
+        "nearShoe": "bar"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 335,
+    "flags": []
+  },
+  "sumo-deadlift-with-chains": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farShoe": "shorts",
+        "nearHand": "shin",
+        "nearShoe": "bar"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 345,
+    "flags": []
+  },
+  "wide-stance-barbell-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "body",
+        "farShoe": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 269,
+    "flags": []
+  },
+  "wide-grip-decline-barbell-pullover": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "shin",
+        "nearShoe": "support"
+      },
+      {
+        "farShoe": "shin",
+        "nearShoe": "support"
+      }
+    ],
+    "changedPixelsAt40": 173,
+    "flags": []
+  },
+  "zottman-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 79,
+    "flags": []
+  },
+  "alternate-hammer-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 69,
+    "flags": []
+  },
+  "alternate-incline-dumbbell-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "support"
+      },
+      {
+        "farElbow": "support"
+      }
+    ],
+    "changedPixelsAt40": 90,
+    "flags": []
+  },
+  "barbell-floor-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 264,
+    "flags": []
+  },
+  "barbell-good-morning": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 331,
+    "flags": []
+  },
+  "barbell-lunge": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 472,
+    "flags": []
+  },
+  "barbell-reverse-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 159,
+    "flags": []
+  },
+  "barbell-shrug-behind-the-back": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farKnee": "hand",
+        "nearKnee": "bar"
+      },
+      {
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 190,
+    "flags": []
+  },
+  "barbell-step-up": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearKnee": "bar"
+      },
+      {
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 336,
+    "flags": []
+  },
+  "barbell-walking-lunge": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 475,
+    "flags": []
+  },
+  "bench-press-with-bands": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "frame",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 259,
+    "flags": []
+  },
+  "bench-press-with-chains": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "frame",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 280,
+    "flags": []
+  },
+  "bent-over-two-dumbbell-row": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      },
+      {
+        "farHand": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 173,
+    "flags": []
+  },
+  "bent-over-two-dumbbell-row-with-palms-in": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      },
+      {
+        "farHand": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 171,
+    "flags": []
+  },
+  "bent-arm-barbell-pullover": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 162,
+    "flags": []
+  },
+  "bent-over-rear-delt-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body",
+        "farKnee": "shorts"
+      },
+      {
+        "farKnee": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 194,
+    "flags": []
+  },
+  "bodyweight-squat": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 128,
+    "flags": []
+  },
+  "box-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "arm",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 270,
+    "flags": []
+  },
+  "close-grip-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "bar",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 241,
+    "flags": []
+  },
+  "close-grip-ez-bar-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 119,
+    "flags": [
+      "Check the grip on the angled EZ bar before using this draft."
+    ]
+  },
+  "close-grip-standing-barbell-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 163,
+    "flags": []
+  },
+  "cross-body-hammer-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 63,
+    "flags": []
+  },
+  "curtsy-lunge": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 201,
+    "flags": []
+  },
+  "decline-dumbbell-fly": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "shin",
+        "nearShoe": "support"
+      },
+      {
+        "farShoe": "shin",
+        "nearShoe": "support"
+      }
+    ],
+    "changedPixelsAt40": 170,
+    "flags": []
+  },
+  "deficit-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body",
+        "farKnee": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 332,
+    "flags": []
+  },
+  "dumbbell-alternate-bicep-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 62,
+    "flags": []
+  },
+  "dumbbell-bench-press-with-neutral-grip": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {
+        "farElbow": "arm"
+      }
+    ],
+    "changedPixelsAt40": 160,
+    "flags": []
+  },
+  "dumbbell-fly": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 172,
+    "flags": []
+  },
+  "dumbbell-front-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 58,
+    "flags": []
+  },
+  "dumbbell-lunges": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 290,
+    "flags": []
+  },
+  "dumbbell-one-arm-shoulder-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts"
+      },
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 73,
+    "flags": []
+  },
+  "dumbbell-one-arm-upright-row": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts"
+      },
+      {
+        "farHand": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 80,
+    "flags": []
+  },
+  "dumbbell-reverse-lunge": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 221,
+    "flags": []
+  },
+  "dumbbell-shrug": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 86,
+    "flags": []
+  },
+  "dumbbell-skull-crusher": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 99,
+    "flags": []
+  },
+  "dumbbell-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body",
+        "farKnee": "arm"
+      }
+    ],
+    "changedPixelsAt40": 140,
+    "flags": []
+  },
+  "dumbbell-step-ups": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 194,
+    "flags": []
+  },
+  "dumbbell-stiff-leg-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 201,
+    "flags": []
+  },
+  "dumbbell-upright-row": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 99,
+    "flags": []
+  },
+  "flexor-incline-dumbbell-curls": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "support"
+      },
+      {
+        "farElbow": "support"
+      }
+    ],
+    "changedPixelsAt40": 136,
+    "flags": []
+  },
+  "floor-press-with-chains": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 288,
+    "flags": []
+  },
+  "front-two-dumbbell-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 83,
+    "flags": []
+  },
+  "high-bar-back-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "bar",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 268,
+    "flags": []
+  },
+  "incline-dumbbell-fly": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 151,
+    "flags": []
+  },
+  "incline-dumbbell-flyes": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 149,
+    "flags": []
+  },
+  "incline-dumbbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 132,
+    "flags": []
+  },
+  "incline-hammer-curls": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "support"
+      },
+      {
+        "farElbow": "support"
+      }
+    ],
+    "changedPixelsAt40": 145,
+    "flags": []
+  },
+  "incline-inner-biceps-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "support"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "support"
+      }
+    ],
+    "changedPixelsAt40": 127,
+    "flags": []
+  },
+  "lateral-lunge": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "arm"
+      },
+      {
+        "farElbow": "arm",
+        "farKnee": "body",
+        "farShoe": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 225,
+    "flags": []
+  },
+  "lean-away-lateral-raise": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 51,
+    "flags": [
+      "The support tilt moves both hand meshes. Recheck the post grip against transformed geometry."
+    ]
+  },
+  "low-bar-back-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearHand": "bar",
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "arm",
+        "nearHand": "bar",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 270,
+    "flags": []
+  },
+  "lying-triceps-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "arm",
+        "nearElbow": "bar"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 104,
+    "flags": [
+      "Check the grip on the angled EZ bar before using this draft."
+    ]
+  },
+  "neutral-grip-incline-dumbbell-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 157,
+    "flags": []
+  },
+  "one-arm-dumbbell-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "arm"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 98,
+    "flags": []
+  },
+  "one-arm-flat-bench-dumbbell-flye": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 91,
+    "flags": []
+  },
+  "overhead-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearHand": "bar",
+        "nearElbow": "bar"
+      },
+      {
+        "nearHand": "bar",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 297,
+    "flags": []
+  },
+  "pause-squat": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "bar",
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 271,
+    "flags": []
+  },
+  "pendlay-row": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      },
+      {
+        "farHand": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 341,
+    "flags": []
+  },
+  "rack-pull": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shin",
+        "farElbow": "body",
+        "nearShoe": "support"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "support",
+        "nearShoe": "support"
+      }
+    ],
+    "changedPixelsAt40": 165,
+    "flags": []
+  },
+  "reverse-band-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "frame",
+        "nearElbow": "bar"
+      },
+      {
+        "farElbow": "frame",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 216,
+    "flags": []
+  },
+  "reverse-grip-bent-over-rows": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      },
+      {
+        "farHand": "body",
+        "farKnee": "leg",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 359,
+    "flags": []
+  },
+  "reverse-lunge": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "arm"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 212,
+    "flags": []
+  },
+  "romanian-deadlift-from-deficit": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farKnee": "shorts",
+        "farShoe": "shin"
+      }
+    ],
+    "changedPixelsAt40": 335,
+    "flags": []
+  },
+  "seated-bent-over-one-arm-dumbbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farKnee": "body"
+      },
+      {
+        "farHand": "body",
+        "farKnee": "body"
+      }
+    ],
+    "changedPixelsAt40": 62,
+    "flags": []
+  },
+  "seated-bent-over-two-arm-dumbbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farKnee": "body"
+      },
+      {
+        "farKnee": "body"
+      }
+    ],
+    "changedPixelsAt40": 91,
+    "flags": []
+  },
+  "seated-dumbbell-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "support"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "support"
+      }
+    ],
+    "changedPixelsAt40": 98,
+    "flags": []
+  },
+  "seated-dumbbell-rear-delt-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body",
+        "farKnee": "body",
+        "nearShoe": "bar"
+      },
+      {
+        "farKnee": "body"
+      }
+    ],
+    "changedPixelsAt40": 173,
+    "flags": []
+  },
+  "seated-good-morning": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farKnee": "bar",
+        "nearElbow": "bar"
+      },
+      {
+        "farKnee": "body"
+      }
+    ],
+    "changedPixelsAt40": 310,
+    "flags": []
+  },
+  "seated-side-lateral-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 134,
+    "flags": []
+  },
+  "single-arm-dumbbell-lateral-raise": {
+    "samples": 9,
+    "blocked": [
+      {},
+      {}
+    ],
+    "changedPixelsAt40": 54,
+    "flags": [
+      "The support tilt moves both hand meshes. Recheck the post grip against transformed geometry."
+    ]
+  },
+  "single-arm-dumbbell-overhead-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts"
+      },
+      {
+        "farHand": "shorts",
+        "farElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 35,
+    "flags": [
+      "Subtle movement at 40 px. Inspect the full poses."
+    ]
+  },
+  "single-arm-shrug": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts"
+      },
+      {
+        "farHand": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 60,
+    "flags": []
+  },
+  "single-leg-box-step-up": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "arm",
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 175,
+    "flags": []
+  },
+  "snatch-grip-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body",
+        "farKnee": "body",
+        "nearHand": "bar"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body",
+        "nearHand": "bar"
+      }
+    ],
+    "changedPixelsAt40": 346,
+    "flags": []
+  },
+  "split-squat-with-dumbbells": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body",
+        "farKnee": "support"
+      }
+    ],
+    "changedPixelsAt40": 232,
+    "flags": []
+  },
+  "standing-barbell-calf-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 133,
+    "flags": []
+  },
+  "standing-bent-over-one-arm-dumbbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farKnee": "shorts"
+      },
+      {
+        "farHand": "shorts",
+        "farKnee": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 73,
+    "flags": []
+  },
+  "standing-bent-over-two-arm-dumbbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farKnee": "shorts"
+      },
+      {
+        "farKnee": "shorts"
+      }
+    ],
+    "changedPixelsAt40": 108,
+    "flags": []
+  },
+  "standing-dumbbell-calf-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "shorts",
+        "farElbow": "body",
+        "farKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 85,
+    "flags": []
+  },
+  "standing-dumbbell-reverse-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 79,
+    "flags": []
+  },
+  "standing-dumbbell-shoulder-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "arm"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 118,
+    "flags": []
+  },
+  "standing-inner-biceps-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 92,
+    "flags": []
+  },
+  "standing-overhead-barbell-triceps-extension": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 108,
+    "flags": []
+  },
+  "standing-palms-in-dumbbell-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 111,
+    "flags": []
+  },
+  "step-up-with-knee-raise": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "arm",
+        "farElbow": "body"
+      },
+      {}
+    ],
+    "changedPixelsAt40": 189,
+    "flags": []
+  },
+  "supinating-dumbbell-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 86,
+    "flags": []
+  },
+  "trap-bar-deadlift": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "shorts",
+        "farElbow": "body",
+        "nearKnee": "arm"
+      },
+      {
+        "nearKnee": "bar"
+      }
+    ],
+    "changedPixelsAt40": 386,
+    "flags": []
+  },
+  "wide-stance-stiff-legs": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "leg",
+        "farElbow": "body",
+        "farKnee": "shorts",
+        "nearShoe": "bar"
+      }
+    ],
+    "changedPixelsAt40": 343,
+    "flags": []
+  },
+  "wide-grip-barbell-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "nearElbow": "bar"
+      },
+      {
+        "farHand": "frame",
+        "farElbow": "arm",
+        "nearElbow": "bar"
+      }
+    ],
+    "changedPixelsAt40": 224,
+    "flags": []
+  },
+  "wide-grip-decline-barbell-bench-press": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farShoe": "shin",
+        "nearElbow": "bar",
+        "nearShoe": "support"
+      },
+      {
+        "farElbow": "frame",
+        "farShoe": "shin",
+        "nearElbow": "bar",
+        "nearShoe": "support"
+      }
+    ],
+    "changedPixelsAt40": 214,
+    "flags": []
+  },
+  "wide-grip-standing-barbell-curl": {
+    "samples": 9,
+    "blocked": [
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      },
+      {
+        "farHand": "body",
+        "farElbow": "body"
+      }
+    ],
+    "changedPixelsAt40": 156,
+    "flags": []
+  }
+}

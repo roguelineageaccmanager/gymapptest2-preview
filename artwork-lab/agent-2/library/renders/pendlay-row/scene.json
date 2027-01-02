@@ -1,0 +1,49 @@
+{
+  "id": "pendlay row",
+  "slug": "pendlay-row",
+  "family": "hinge",
+  "fit": [
+    "barbell-rear-delt-row",
+    "bent-over-two-dumbbell-row",
+    "bent-over-two-dumbbell-row-with-palms-in",
+    "pendlay-row",
+    "reverse-grip-bent-over-rows"
+  ],
+  "group": "hinge-row",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 90.88067149181416,
+    "cy": -492.9557357669079,
+    "size": 1797.947374865887
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      267,
+      178.40257143749344,
+      242.694655682876
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "dcc60feab891a66ef6f293d919e30de74faf2ed0bb0954fa297648e7a1d49cac",
+    "finish.webp": "32e49544e94cf9e37d1c78094ec66069d49f60e1d0322200e71aa0affe27c6ae",
+    "contact.webp": "142eae2d71e09e97b931ce083705ba5c5e942c05bd740976167ac55972674117",
+    "thumb.webp": "9e1dbfc3b1dc2655c5304dc2ce4594996bb1f52df6468d52133475aff760f08b",
+    "40.png": "89d30d99ac02f2e18a97e9f8788efad4e22d7fcbe97fa0b6d2c6623a8eb20958"
+  }
+}

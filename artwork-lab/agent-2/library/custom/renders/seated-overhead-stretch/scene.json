@@ -1,0 +1,110 @@
+{
+  "n": 95,
+  "id": "seated overhead stretch",
+  "key": "seated-overhead-stretch",
+  "family": "mobility",
+  "group": "seated-overhead-stretch",
+  "fit": [
+    95
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 179.92662400272118,
+    "cy": -288.80138497915704,
+    "size": 1371.4982553077855
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      407.8461140263795,
+      -105,
+      779.5875711211705
+    ],
+    "size": 560,
+    "t": 1,
+    "label": "Hand behind head"
+  },
+  "thumb": 1,
+  "notes": "The soles meet. One hand braces the floor while the opposite elbow rises above the head.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -6.4,
+      "maxKnee": 141.5,
+      "maxElbow": 131,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -11,
+      "maxKnee": 141.6,
+      "maxElbow": 132.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -14.8,
+      "maxKnee": 141.6,
+      "maxElbow": 133.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -18.9,
+      "maxKnee": 141.7,
+      "maxElbow": 134,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -22.4,
+      "maxKnee": 141.7,
+      "maxElbow": 134.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      124,
+      15,
+      356,
+      438
+    ],
+    "finish": [
+      123,
+      70,
+      356,
+      464
+    ],
+    "contact": [
+      0,
+      0,
+      394,
+      419
+    ],
+    "thumb": [
+      41,
+      23,
+      119,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "fc4513ec891a180024d99a4bbe625a9983fa95ab6f63dedaef1ddd68d62698d1",
+    "finish.webp": "b571d393f39b1c103a6b04e675e49cfa87ff701bac3e186014932fbc8d60cf21",
+    "contact.webp": "e030fa6ef107c9d36ebc2507227ab1d60a92854386526816f3076831c69240f4",
+    "thumb.webp": "4e0ac6f9fad4b5d6c7c2735d2428c86cda2417eabbc63f73a345c18c2c5d1c39",
+    "40.png": "2866f218d270f63da9225543125aace14baa97a56f291fe4389db4b01bdadffb"
+  }
+}

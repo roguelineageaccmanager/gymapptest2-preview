@@ -1,0 +1,118 @@
+{
+  "n": 91,
+  "id": "seated glute",
+  "key": "seated-glute",
+  "family": "mobility",
+  "group": "seated-glute",
+  "fit": [
+    91
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 20.476421448068095,
+    "cy": -465.4344747028638,
+    "size": 1430.8008392030706
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      197,
+      265.6756718949927,
+      584.2915995123889
+    ],
+    "size": 441,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Shoulder brace"
+  },
+  "thumb": 1,
+  "notes": "One ankle crosses the opposite knee. The standing assistant maintains both shoulder contacts.",
+  "motion": [
+    {
+      "figures": 2,
+      "floor": -6.5,
+      "maxKnee": 99.9,
+      "maxElbow": 119.9,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -9.4,
+      "maxKnee": 99.9,
+      "maxElbow": 128,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -11.5,
+      "maxKnee": 99.9,
+      "maxElbow": 135.7,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -13.9,
+      "maxKnee": 99.9,
+      "maxElbow": 142.9,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -16.6,
+      "maxKnee": 99.9,
+      "maxElbow": 149.5,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      36,
+      15,
+      444,
+      464
+    ],
+    "finish": [
+      36,
+      35,
+      444,
+      464
+    ],
+    "contact": [
+      0,
+      0,
+      399,
+      419
+    ],
+    "thumb": [
+      11,
+      11,
+      148,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "fb3e561d849eb29f8f6ec3381c0a05427c248d94da4df044ca974ab7051a7d79",
+    "finish.webp": "77d82e5c63d3721314976004348ce0e1a65baf1b5849ff4f869dfdf4142bb6a7",
+    "contact.webp": "3e7c2d6fe2b084550330378e07c0ec86d731c1dc2b1aa7d9ba1cd3f22a423799",
+    "thumb.webp": "97cd3d90f18abcb5a39dd3d42e7243435c685e079a508d1e5736cc9caec4e73f",
+    "40.png": "b0d25d28c9a3a1bcb51c9f5622cb5f59a91dfef34f40fe664b4fd2b3b73e8d3a"
+  }
+}

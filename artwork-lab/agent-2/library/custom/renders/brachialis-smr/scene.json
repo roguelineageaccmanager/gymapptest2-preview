@@ -1,0 +1,119 @@
+{
+  "n": 12,
+  "id": "brachialis smr",
+  "key": "brachialis-smr",
+  "family": "supports",
+  "group": "brachialis-smr",
+  "fit": [
+    12
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -75.16497997209001,
+    "cy": -100.19606555888276,
+    "size": 2186.3427620242837
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      21.701896433948114,
+      -774.4150804699298,
+      139.95923338963223
+    ],
+    "size": 520,
+    "groups": [
+      "arm",
+      "roller"
+    ],
+    "t": 1,
+    "label": "Arm support"
+  },
+  "thumb": 1,
+  "notes": "The outside of the upper arm contacts the roller while the pelvis rises.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -2.9,
+      "maxKnee": 91.9,
+      "maxElbow": 21.7,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": -3.1,
+      "maxKnee": 89.8,
+      "maxElbow": 28.8,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": -3,
+      "maxKnee": 86.7,
+      "maxElbow": 29.1,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": -3.2,
+      "maxKnee": 83.8,
+      "maxElbow": 32.1,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": -3.3,
+      "maxKnee": 81,
+      "maxElbow": 37.1,
+      "reach": [],
+      "radius": 72
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      160,
+      461,
+      316
+    ],
+    "finish": [
+      20,
+      157,
+      464,
+      322
+    ],
+    "contact": [
+      24,
+      0,
+      348,
+      419
+    ],
+    "thumb": [
+      6,
+      52,
+      155,
+      107
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "cd9a06fba6cbc85ecfba35019bf9daa4b90c6821619da7c153d2aad408a03b20",
+    "finish.webp": "ef8627fd15ac102e3acb125634e2d834b49eb26a633491e1f29b719ed35d3079",
+    "contact.webp": "7cf47981c3c5cc863940f09fe0abf7b2c9b6934fa3e910da224515d234953e22",
+    "thumb.webp": "4f142da3f52805448d3761a8e54e6c46b0ebc3eb597393a6c47bb96415b72e74",
+    "40.png": "703af9c97e8184b10751a5719e2c43844d6b63a526b5de2be598ae88058d8586"
+  }
+}

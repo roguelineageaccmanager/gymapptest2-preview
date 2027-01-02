@@ -1,0 +1,118 @@
+{
+  "n": 106,
+  "id": "the straddle",
+  "key": "the-straddle",
+  "family": "mobility",
+  "group": "the-straddle",
+  "fit": [
+    106
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 396.30160112149224,
+    "cy": -300.8572973547531,
+    "size": 1169.7521440854075
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      159,
+      785,
+      20
+    ],
+    "size": 554,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Palms between legs"
+  },
+  "thumb": 1,
+  "notes": "Wide seated V with both hands traveling forward along the floor between the legs.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -16.1,
+      "maxKnee": 0,
+      "maxElbow": 27.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -19.3,
+      "maxKnee": 0,
+      "maxElbow": 47.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -21.4,
+      "maxKnee": 0,
+      "maxElbow": 61.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -22.8,
+      "maxKnee": 0,
+      "maxElbow": 72.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -23.5,
+      "maxKnee": 0,
+      "maxElbow": 79.4,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      19,
+      15,
+      461,
+      464
+    ],
+    "finish": [
+      18,
+      52,
+      461,
+      464
+    ],
+    "contact": [
+      0,
+      48,
+      268,
+      419
+    ],
+    "thumb": [
+      6,
+      17,
+      154,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "56ff62db7cfd14b7c621c8096f18e67a674cd505bfff79fa8133c9064e7e3f88",
+    "finish.webp": "30397bebd2a7734294c8c0e286ffc7136f0b643f2e8a37b54851fb1cdbc53d53",
+    "contact.webp": "b51c2c5b74693576c5132ddd4daceec0401e899955e629ee81d8f1725e2dd6a9",
+    "thumb.webp": "e7191e2decd534f37fc3aa13b04d93971ebe8e41ed9ddf0f4e37728e3b60f5b5",
+    "40.png": "f13467c0f0340020c9eec8b68f486780069a2265eecfba791156c02b673e2101"
+  }
+}

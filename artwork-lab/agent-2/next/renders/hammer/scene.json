@@ -1,0 +1,41 @@
+{
+  "slug": "hammer",
+  "thumb": 1,
+  "sharedFit": [
+    "curl",
+    "hammer"
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 121.78943823011383,
+    "cy": -736.0386465520933,
+    "size": 1775.773687792089
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      318.165092039566,
+      66.53174106168296,
+      864.2706627041304
+    ],
+    "size": 340,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "cx": 312.15786259916825,
+    "cy": -339.74395140772435
+  },
+  "sources": {
+    "hammer.mjs": "97866504509d0ed431bea7a8654c14d6d811bc83a7e88cffcf9523518330f4c5",
+    "weights.mjs": "07864a7afd237cd0a6c388911449ec634dcfdbb87983a0289ddd495f4897838a",
+    "render.mjs": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+  }
+}

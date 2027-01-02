@@ -1,0 +1,55 @@
+{
+  "id": "bent arm barbell pullover",
+  "slug": "bent-arm-barbell-pullover",
+  "family": "extensions",
+  "fit": [
+    "skull-crusher",
+    "ez-bar-skull-crusher",
+    "front-raise-and-pullover",
+    "lying-close-grip-barbell-triceps-extension-behind-the-head",
+    "lying-close-grip-barbell-triceps-press-to-chin",
+    "one-arm-pronated-dumbbell-triceps-extension",
+    "one-arm-supinated-dumbbell-triceps-extension",
+    "pronated-grip-dumbbell-triceps-extension",
+    "bent-arm-barbell-pullover",
+    "dumbbell-skull-crusher",
+    "lying-triceps-press"
+  ],
+  "group": "extensions-bench0",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -454.84531689899694,
+    "cy": -451.89621059002974,
+    "size": 2289.0499400143913
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      228,
+      -684.5594307389982,
+      1101.8947481924795
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "a0725a5bae4391fdfc92505a2dccae5130e910c5d3fec60b39125792a46f090f",
+    "finish.webp": "24f7308e1a389432d74a5494b4330e33688ac48f8f3216e7b516c1483122536d",
+    "contact.webp": "d6b0e706db5527a15035535f20e4bb62aeb7a471a631482a694fd3be7539c483",
+    "thumb.webp": "ae148eb168be6ae2b2c2219bd3f1e89b7e72abbfbd387265dbe726d94bc6ea57",
+    "40.png": "946fcbd68da30ee25c8b6f55e0c8b3cff8e6d9ab18f734b463448e4abb054b7a"
+  }
+}

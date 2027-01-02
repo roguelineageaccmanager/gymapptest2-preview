@@ -1,0 +1,45 @@
+{
+  "id": "incline barbell triceps extension",
+  "slug": "incline-barbell-triceps-extension",
+  "family": "extensions",
+  "fit": [
+    "incline-barbell-triceps-extension"
+  ],
+  "group": "extensions-bench34",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -268.2245927196863,
+    "cy": -617.7526400562722,
+    "size": 1932.864415073428
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      182.5,
+      -697.5644740286681,
+      1447.6047661035952
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "930b09336dc6cc124fc3198f8131a53ea09607e34d9e41dc2c201d6b626594da",
+    "finish.webp": "fead6019dfad679230faa0370ca98161f70a5dd263470828f39531f5bf485af7",
+    "contact.webp": "b47c7504e614918b67b7f29c9aeabd670aecc1b29b438e59f504751a708ceefc",
+    "thumb.webp": "18e0fde81594a4a49b8c5e955d7ca1d3bdb5369f03dca999fbb1c08ad2b3205b",
+    "40.png": "8f4239a38271f4292325926ed9d749fce52e039c7d56a67b335996beb659fa9e"
+  }
+}

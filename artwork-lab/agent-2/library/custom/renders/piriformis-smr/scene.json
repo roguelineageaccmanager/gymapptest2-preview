@@ -1,0 +1,120 @@
+{
+  "n": 73,
+  "id": "piriformis smr",
+  "key": "piriformis-smr",
+  "family": "supports",
+  "group": "piriformis-smr",
+  "fit": [
+    73
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -43.858437169511774,
+    "cy": -257.857883360674,
+    "size": 1411.3418246863473
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      26.29211496309031,
+      9.149454155136894,
+      143.8805304539098
+    ],
+    "size": 520,
+    "groups": [
+      "shorts",
+      "leg",
+      "roller"
+    ],
+    "t": 1,
+    "label": "Hip support"
+  },
+  "thumb": 1,
+  "notes": "The ankle crosses the opposite thigh above the knee while the hips shift over the roller.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -4.1,
+      "maxKnee": 103.7,
+      "maxElbow": 46.3,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": -4.1,
+      "maxKnee": 102.4,
+      "maxElbow": 47,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": -4.1,
+      "maxKnee": 101,
+      "maxElbow": 47.7,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": -4.1,
+      "maxKnee": 99.6,
+      "maxElbow": 48.4,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": -4.1,
+      "maxKnee": 98,
+      "maxElbow": 49.1,
+      "reach": [],
+      "radius": 72
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      59,
+      464,
+      403
+    ],
+    "finish": [
+      33,
+      59,
+      464,
+      420
+    ],
+    "contact": [
+      6,
+      0,
+      419,
+      357
+    ],
+    "thumb": [
+      10,
+      19,
+      155,
+      140
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "c62c987a7d30fb13d047d02ae4079d09f1236b90f108501318630d7dd009f7ea",
+    "finish.webp": "c72285aa5881c7ee95bfb1dc8201fa1a3ed07fb624c9847460e814589ac1efd6",
+    "contact.webp": "bbbfa1272edec085a25abd621f3a7249e340c128c619f2eda5e70298f03fa332",
+    "thumb.webp": "29006ac93f8fafe9229421da22fd1d856bab3a39f100ea3eb8b10f482f77b1e9",
+    "40.png": "2a624d0af06b642389a143274295c618cd19d35d5390bba46dfb17f6c6a22188"
+  }
+}

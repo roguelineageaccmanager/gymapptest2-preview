@@ -1,0 +1,47 @@
+{
+  "id": "split squat with dumbbells",
+  "slug": "split-squat-with-dumbbells",
+  "family": "stride",
+  "fit": [
+    "bulgarian-split-squat",
+    "rear-foot-elevated-split-squat",
+    "split-squat-with-dumbbells"
+  ],
+  "group": "stride-rear",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 33.78348224334627,
+    "cy": -633.8704105346259,
+    "size": 1845.9996043881629
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      317.6217787376447,
+      74.92386010949117,
+      782.5646079448267
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "f9745e4eb30cb927f0a68115a61c2db736365d6814fbf9a9fe64dbfce948da46",
+    "finish.webp": "caebd9967002aafeed870acce6cb79467235e127653f5577a412835cf6db8eed",
+    "contact.webp": "809a49a29e8bd049eea92ff53801e819584e6b2bc25251d76a7041e69790fdec",
+    "thumb.webp": "9ca9ac134f19f0d890eedfdd08cdc553d11ffd29350f4b7d9aeccdacce048504",
+    "40.png": "ae2f0080a46915885f2b33908f6f016890ce9ade6f23cb69731dbc90e8c6cb7e"
+  }
+}

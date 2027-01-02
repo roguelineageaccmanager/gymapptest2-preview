@@ -1,0 +1,110 @@
+{
+  "n": 8,
+  "id": "balance board",
+  "key": "balance-board",
+  "family": "implements",
+  "group": "balance-board",
+  "fit": [
+    8
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 93.25030690632781,
+    "cy": -847.5585256173616,
+    "size": 1978.1931476289458
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      57,
+      104
+    ],
+    "size": 756,
+    "t": 1,
+    "label": "Feet and fulcrum"
+  },
+  "thumb": 1,
+  "notes": "Both shoes stay on the same level disc above a central rocker. Arms spread to hold balance. The disc hides its pivot from above.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 70.3,
+      "maxElbow": 15.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 55.6,
+      "maxElbow": 6.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 55.6,
+      "maxElbow": 6.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 55.6,
+      "maxElbow": 6.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 55.6,
+      "maxElbow": 6.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      153,
+      71,
+      308,
+      464
+    ],
+    "finish": [
+      133,
+      15,
+      346,
+      464
+    ],
+    "contact": [
+      35,
+      0,
+      387,
+      365
+    ],
+    "thumb": [
+      44,
+      5,
+      115,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "01c1c641d45d5139cef36a8dd38f5e36c096fe3b195fa01b726b3bc10909e6b0",
+    "finish.webp": "f180d73563383a9663021eaeb9e6d54d552b426b125b8a940cd46b0d5bbd9894",
+    "contact.webp": "17e43c0de06e3954c40c33664f9b098801e6035660807b6088c3ddf88379388a",
+    "thumb.webp": "16818625c0b4c7c65d46ddb2b1048a4f063e5a5ef7addafc0af0df87a7477e89",
+    "40.png": "901dd588a9e5f043e5479e6a514dace191d12394ca2d144fb8c1400a5921abb1"
+  }
+}

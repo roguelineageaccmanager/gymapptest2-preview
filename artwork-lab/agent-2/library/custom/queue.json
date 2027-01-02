@@ -1,0 +1,1779 @@
+[
+  {
+    "n": 1,
+    "key": "adductor",
+    "id": "adductor",
+    "name": "Adductor",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [
+      "The left edge cuts through the athlete and mat. Show the inside thigh against the roller and preserve the supporting forearms."
+    ],
+    "steps": [
+      "Lie face down with one leg on a foam roll.",
+      "Rotate the leg so that the foam roll contacts against your inner thigh. Shift as much weight onto the foam roll as can be tolerated.",
+      "While trying to relax the muscles if the inner thigh, roll over the foam between your hip and knee, holding points of tension for 10-30 seconds. Repeat with the other leg."
+    ]
+  },
+  {
+    "n": 2,
+    "key": "adductor-groin",
+    "id": "adductor/groin",
+    "name": "Adductor/Groin",
+    "equipment": "other",
+    "paired": true,
+    "notes": [
+      "The assisting figure obscures one leg. Confirm both ankle contacts in the resisted position."
+    ],
+    "steps": [
+      "Lie on your back with your feet raised towards the ceiling.",
+      "Have your partner hold your feet or ankles. Abduct your legs as far as you can. This will be your starting position.",
+      "Attempt to squeeze your legs together for 10 or more seconds, while your partner prevents you from doing so.",
+      "Now, relax the muscles in your legs as your partner pushes your feet apart, stretching as far as is comfortable for you. Be sure to let your partner know when the stretch is adequate to prevent overstretching or injury."
+    ]
+  },
+  {
+    "n": 3,
+    "key": "anterior-tibialis-smr",
+    "id": "anterior tibialis smr",
+    "name": "Anterior Tibialis-SMR",
+    "equipment": "other",
+    "paired": true,
+    "notes": [
+      "The art shows a seated figure crossing one ankle over a bench. The guide calls for floor sitting and a roller along the outer shin."
+    ],
+    "steps": [
+      "Begin seated on the ground with your legs bent and your feet on the floor.",
+      "Using a Muscle Roller or a rolling pin, apply pressure to the muscles on the outside of your shins. Work from just below the knee to above the ankle, pausing at points of tension for 10-30 seconds. Repeat on the other leg."
+    ]
+  },
+  {
+    "n": 4,
+    "key": "atlas-stones",
+    "id": "atlas stones",
+    "name": "Atlas Stones",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "The stone obscures the underside finger contact. Show the pickup and platform height and account for the change of grip at the lap."
+    ],
+    "steps": [
+      "Begin with the atlas stone between your feet. Bend at the hips to wrap your arms vertically around the Atlas Stone, attempting to get your fingers underneath the stone. Many stones will have a small flat portion on the bottom, which will make the stone easier to hold.",
+      "Pulling the stone into your torso, drive through the back half of your feet to pull the stone from the ground.",
+      "As the stone passes the knees, lap it by sitting backward, pulling the stone on top of your thighs.",
+      "Sit low, getting the stone high onto your chest as you change your grip to reach over the stone. Stand, driving through with your hips. Close distance to the loading platform, and lean back, extending the hips to get the stone as high as possible."
+    ]
+  },
+  {
+    "n": 5,
+    "key": "nordic-hamstring-curl",
+    "id": "nordic hamstring curl",
+    "name": "Nordic Hamstring Curl",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [
+      "The drawing anchors the ankles on a floor mat. The guide places the knees on a seat and the ankles under a padded restraint."
+    ],
+    "steps": [
+      "Using the leg pad of a lat pulldown machine or a preacher bench, position yourself so that your ankles are under the pads, knees on the seat, and you are facing away from the machine. You should be upright and maintaining good posture.",
+      "This will be your starting position. Lower yourself under control until your knees are almost completely straight.",
+      "Remaining in control, raise yourself back up to the starting position.",
+      "If you are unable to complete a rep, use a band, a partner, or push off of a box to aid in completing a repetition."
+    ]
+  },
+  {
+    "n": 6,
+    "key": "wood-chop",
+    "id": "wood chop",
+    "name": "Wood Chop",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "Existing art uses one dumbbell. Verify that implement before choosing an exercise variant."
+    ],
+    "steps": []
+  },
+  {
+    "n": 7,
+    "key": "backward-medicine-ball-throw",
+    "id": "backward medicine ball throw",
+    "name": "Backward Medicine Ball Throw",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "This exercise is best done with a partner. If you lack a partner, the ball can be thrown and retrieved or thrown against a wall.",
+      "Begin standing a few meters in front of your partner, both facing the same direction. Begin holding the ball between your legs.",
+      "Squat down and then forcefully reverse direction, coming to full extension and you toss the ball over your head to your partner.",
+      "Your partner can then roll the ball back to you. Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "n": 8,
+    "key": "balance-board",
+    "id": "balance board",
+    "name": "Balance Board",
+    "equipment": "other",
+    "paired": true,
+    "notes": [
+      "The setup and held position differ mainly in the arms. Preserve both foot contacts and the board pivot."
+    ],
+    "steps": [
+      "Place a balance board in front of you.",
+      "Stand up on it and try to balance yourself.",
+      "Hold the balance for as long as desired."
+    ]
+  },
+  {
+    "n": 9,
+    "key": "bear-crawl",
+    "id": "bear crawl",
+    "name": "Bear Crawl",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": []
+  },
+  {
+    "n": 10,
+    "key": "behind-head-chest-stretch",
+    "id": "behind head chest stretch",
+    "name": "Behind Head Chest Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Sit upright on the floor with your partner behind you.",
+      "Place your hands behind your hand, and push your elbows back as far as you can. Your partner should hold your elbows. This will be your starting position.",
+      "Gently attempt to pull your elbows forward with your hands still behind your head for 10 or more seconds. Your partner should prevent your elbows from moving.",
+      "Now, relax your muscles and have your partner gently pull the elbows back as far as it comfortable for you. Be sure to let your partner know when the stretch is adequate to prevent overstretching or injury."
+    ]
+  },
+  {
+    "n": 11,
+    "key": "bicycle-crunch",
+    "id": "bicycle crunch",
+    "name": "Bicycle Crunch",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": []
+  },
+  {
+    "n": 12,
+    "key": "brachialis-smr",
+    "id": "brachialis smr",
+    "name": "Brachialis-SMR",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Lie on your side, with your upper arm against the foam roller. The upper arm should be more or less aligned with your body, with the outside of the bicep pressed against the foam roller.",
+      "Raise your hips off of the floor, supporting your weight on your arm and on your feet. Hold for 10-30 seconds, and then switch sides."
+    ]
+  },
+  {
+    "n": 13,
+    "key": "burpee-box-jump-over",
+    "id": "burpee box jump over",
+    "name": "Burpee Box Jump-Over",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Perform a burpee facing the box.",
+      "Jump onto the box with both feet and descend on the opposite side."
+    ]
+  },
+  {
+    "n": 14,
+    "key": "burpee-broad-jump",
+    "id": "burpee broad jump",
+    "name": "Burpee Broad Jump",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": []
+  },
+  {
+    "n": 15,
+    "key": "calves-smr",
+    "id": "calves smr",
+    "name": "Calves-SMR",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Begin seated on the floor. Place a foam roller underneath your lower leg. Your other leg can either be crossed over the opposite or be placed on the floor, supporting some of your weight. This will be your starting position.",
+      "Place your hands to your side or just behind you, and press down to raise your hips off of the floor, placing much of your weight against your calf muscle. Roll from below the knee to above the ankle, pausing at points of tension for 10-30 seconds. Repeat for the other leg."
+    ]
+  },
+  {
+    "n": 16,
+    "key": "catch-and-overhead-throw",
+    "id": "catch and overhead throw",
+    "name": "Catch and Overhead Throw",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Begin standing while facing a wall or a partner.",
+      "Using both hands, position the ball behind your head, stretching as much as possible, and forcefully throw the ball forward.",
+      "Ensure that you follow your throw through, being prepared to receive your rebound from your throw. If you are throwing against the wall, make sure that you stand close enough to the wall to receive the rebound, and aim a little higher than you would with a partner."
+    ]
+  },
+  {
+    "n": 17,
+    "key": "chest-push-multiple-response",
+    "id": "chest push (multiple response)",
+    "name": "Chest Push (multiple response)",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Begin in a kneeling position facing a wall or utilize a partner. Hold the ball with both hands tight into the chest.",
+      "Execute the pass by exploding forward and outward with the hips while pushing the ball as hard as possible.",
+      "Follow through by falling forward, catching yourself with your hands.",
+      "Immediately return to an upright position. Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "n": 18,
+    "key": "chest-push-single-response",
+    "id": "chest push (single response)",
+    "name": "Chest Push (single response)",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Begin in a kneeling position holding the medicine ball with both hands tightly into the chest.",
+      "Execute the pass by exploding forward and outward with the hips while pushing the ball as far as possible.",
+      "Follow through by falling forward, catching yourself with your hands."
+    ]
+  },
+  {
+    "n": 19,
+    "key": "chest-push-from-3-point-stance",
+    "id": "chest push from 3 point stance",
+    "name": "Chest Push from 3 point stance",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Begin in a three point stance, squatted down with your back flat and one hand on the ground. Place the medicine ball directly in front of you.",
+      "To begin, take your first step as you pull the ball to your chest, positioning both hands to prepare for the throw.",
+      "As you execute the second step, explosively release the ball forward as hard as possible."
+    ]
+  },
+  {
+    "n": 20,
+    "key": "chest-push-with-run-release",
+    "id": "chest push with run release",
+    "name": "Chest Push with Run Release",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [
+      "The first frame already shows a raised knee and the ball at the chest. The guide starts crouched with the ball near the legs."
+    ],
+    "steps": [
+      "Begin in an athletic stance with the knees bent, hips back, and back flat. Hold the medicine ball near your legs. This will be your starting position.",
+      "While taking your first step draw the medicine ball into your chest.",
+      "As you take the second step, explosively push the ball forward, immediately sprinting for 10 yards after the release. If you are really fast, you can catch your own pass!"
+    ]
+  },
+  {
+    "n": 21,
+    "key": "chest-stretch-on-stability-ball",
+    "id": "chest stretch on stability ball",
+    "name": "Chest Stretch on Stability Ball",
+    "equipment": "exercise ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Get on your hands and knees next to an exercise ball.",
+      "Place your elbows on top of the ball, keeping your arm out to your side. This will be your starting position.",
+      "Lower your torso towards the floor, keeping your elbow on top of the ball. Hold the stretch for 20-30 seconds, and repeat with the other arm."
+    ]
+  },
+  {
+    "n": 22,
+    "key": "chin-to-chest-stretch",
+    "id": "chin to chest stretch",
+    "name": "Chin To Chest Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [
+      "The figure stands with arms down. The guide describes sitting on the floor with the hands behind the head."
+    ],
+    "steps": [
+      "Get into a seated position on the floor.",
+      "Place both hands at the rear of your head, fingers interlocked, thumbs pointing down and elbows pointing straight ahead. Slowly pull your head down to your chest. Hold for 20-30 seconds."
+    ]
+  },
+  {
+    "n": 23,
+    "key": "circus-bell",
+    "id": "circus bell",
+    "name": "Circus Bell",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "The pair starts at the shoulder and omits the two-handed pickup of the oversized dumbbell between the feet."
+    ],
+    "steps": [
+      "The circus bell is an oversized dumbbell with a thick handle. Begin with the dumbbell between your feet, and grip the handle with both hands.",
+      "Clean the dumbbell by extending through your hips and knees to deliver the implement to the desired shoulder, letting go with the extra hand.",
+      "Ensure that you get one of the dumbbell heads behind the shoulder to keep from being thrown off balance. To raise it overhead, dip by flexing the knees, and the drive upwards as you extend the dumbbell overhead, leaning slightly away from it as you do so.",
+      "Carefully guide the bell back to the floor, keeping it under control as much as possible. It is best to perform this event on a thick rubber mat to prevent damage to the floor."
+    ]
+  },
+  {
+    "n": 24,
+    "key": "close-grip-push-up-off-of-a-dumbbell",
+    "id": "close grip push up off of a dumbbell",
+    "name": "Close-Grip Push-Up off of a Dumbbell",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [
+      "The art lays the dumbbell horizontally. The guide specifies hands on an upright dumbbell."
+    ],
+    "steps": [
+      "Lie on the floor and place your hands on an upright dumbbell. Supporting your weight on your toes and hands, keep your torso rigid and your elbows in with your arms straight. This will be your starting position.",
+      "Lower your body, allowing the elbows to flex while you inhale. Keep your body straight, not allowing your hips to rise or sag.",
+      "Press yourself back up to the starting position by extending the elbows. Breathe out as you perform this step.",
+      "After a pause at the contracted position, repeat the movement for the prescribed amount of repetitions."
+    ]
+  },
+  {
+    "n": 25,
+    "key": "copenhagen-adduction",
+    "id": "copenhagen adduction",
+    "name": "Copenhagen Adduction",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Support the upper leg on the bench and rest on the lower forearm.",
+      "Lift the hips into a side plank and draw the lower leg up. Repeat on both sides."
+    ]
+  },
+  {
+    "n": 26,
+    "key": "dancer-s-stretch",
+    "id": "dancer's stretch",
+    "name": "Dancer's Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Sit up on the floor.",
+      "Cross your right leg over your left, keeping the knee bent. Your left leg is straight and down on the floor.",
+      "Place your left arm on your right leg and your right hand on the floor.",
+      "Rotate your upper body to the right, and hold for 10-20 seconds. Switch sides."
+    ]
+  },
+  {
+    "n": 27,
+    "key": "downward-facing-balance",
+    "id": "downward facing balance",
+    "name": "Downward Facing Balance",
+    "equipment": "exercise ball",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Lie facedown on top of an exercise ball.",
+      "While resting on your stomach on the ball, walk your hands forward along the floor and lift your legs, extending your elbows and knees."
+    ]
+  },
+  {
+    "n": 28,
+    "key": "dragon-flag",
+    "id": "dragon flag",
+    "name": "Dragon Flag",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "The old pair shows a bench with the hands behind the head. Verify the handhold and upper-back support before reusing this setup."
+    ],
+    "steps": []
+  },
+  {
+    "n": 29,
+    "key": "exercise-ball-pull-in",
+    "id": "exercise ball pull in",
+    "name": "Exercise Ball Pull-In",
+    "equipment": "exercise ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Place an exercise ball nearby and lay on the floor in front of it with your hands on the floor shoulder width apart in a push-up position.",
+      "Now place your lower shins on top of an exercise ball. Tip: At this point your legs should be fully extended with the shins on top of the ball and the upper body should be in a push-up type of position being supported by your two extended arms in front of you. This will be your starting position.",
+      "While keeping your back completely straight and the upper body stationary, pull your knees in towards your chest as you exhale, allowing the ball to roll forward under your ankles. Squeeze your abs and hold that position for a second.",
+      "Now slowly straighten your legs, rolling the ball back to the starting position as you inhale.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "n": 30,
+    "key": "flutter-kicks",
+    "id": "flutter kicks",
+    "name": "Flutter Kicks",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [
+      "The art shows a supine floor kick. The written version lies face down on a flat bench with the hips at its edge."
+    ],
+    "steps": [
+      "On a flat bench lie facedown with the hips on the edge of the bench, the legs straight with toes high off the floor and with the arms on top of the bench holding on to the front edge.",
+      "Squeeze your glutes and hamstrings and straighten the legs until they are level with the hips. This will be your starting position.",
+      "Start the movement by lifting the left leg higher than the right leg.",
+      "Then lower the left leg as you lift the right leg.",
+      "Continue alternating in this manner (as though you are doing a flutter kick in water) until you have done the recommended amount of repetitions for each leg. Make sure that you keep a controlled movement at all times. Tip: You will breathe normally as you perform this movement."
+    ]
+  },
+  {
+    "n": 31,
+    "key": "foot-smr",
+    "id": "foot smr",
+    "name": "Foot-SMR",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "The original crops the head to emphasize the foot roller. Keep the athlete intact in the full poses and reserve the close view for arch contact."
+    ],
+    "steps": [
+      "This exercise stretches the fascia of the muscles in the feet. Start off seated with your shoes removed. Using a foot roller or a similar object, such as a small section of pvc pipe, place your foot against the roller across the arch of your foot. This will be your starting position.",
+      "Press down firmly, rolling across the arch of your foot. Hold for 10-30 seconds, and then switch feet."
+    ]
+  },
+  {
+    "n": 32,
+    "key": "groin-and-back-stretch",
+    "id": "groin and back stretch",
+    "name": "Groin and Back Stretch",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Sit on the floor with your knees bent and feet together.",
+      "Interlock your fingers behind your head. This will be your starting position.",
+      "Curl downwards, bringing your elbows to the inside of your thighs. After a brief pause, return to the starting position with your head up and your back straight. Repeat for 10-20 repetitions."
+    ]
+  },
+  {
+    "n": 33,
+    "key": "groiners",
+    "id": "groiners",
+    "name": "Groiners",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Begin in a pushup position on the floor. This will be your starting position.",
+      "Using both legs, jump forward landing with your feet next to your hands. Keep your head up as you do so.",
+      "Return to the starting position and immediately repeat the movement, continuing for 10-20 repetitions."
+    ]
+  },
+  {
+    "n": 34,
+    "key": "hamstring-stretch",
+    "id": "hamstring stretch",
+    "name": "Hamstring Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Lie on your back with one leg extended above you, with the hip at ninety degrees. Keep the other leg flat on the floor.",
+      "Loop a belt, band, or rope over the ball of your foot. This will be your starting position.",
+      "Pull on the belt to create tension in the calves and hamstrings. Hold this stretch for 10-30 seconds, and repeat with the other leg."
+    ]
+  },
+  {
+    "n": 35,
+    "key": "hamstring-smr",
+    "id": "hamstring smr",
+    "name": "Hamstring-SMR",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "In a seated position, extend your legs over a foam roll so that it is position on the back of the upper legs. Place your hands to the side or behind you to help support your weight. This will be your starting position.",
+      "Using your hands, lift your hips off of the floor and shift your weight on the foam roll to one leg. Relax the hamstrings of the leg you are stretching.",
+      "Roll over the foam from below the hip to above the back of the knee, pausing at points of tension for 10-30 seconds. Repeat for the other leg."
+    ]
+  },
+  {
+    "n": 36,
+    "key": "handstand-push-ups",
+    "id": "handstand push ups",
+    "name": "Handstand Push-Ups",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "With your back to the wall bend at the waist and place both hands on the floor at shoulder width.",
+      "Kick yourself up against the wall with your arms straight. Your body should be upside down with the arms and legs fully extended. Keep your whole body as straight as possible. Tip: If doing this for the first time, have a spotter help you. Also, make sure that you keep facing the wall with your head, rather than looking down.",
+      "Slowly lower yourself to the ground as you inhale until your head almost touches the floor. Tip: It is of utmost importance that you come down slow in order to avoid head injury.",
+      "Push yourself back up slowly as you exhale until your elbows are nearly locked.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "n": 37,
+    "key": "handstand-walk",
+    "id": "handstand walk",
+    "name": "Handstand Walk",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Begin in a balanced handstand.",
+      "Transfer weight from one hand to the other as you step forward."
+    ]
+  },
+  {
+    "n": 38,
+    "key": "hug-a-ball",
+    "id": "hug a ball",
+    "name": "Hug A Ball",
+    "equipment": "exercise ball",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Seat yourself on the floor.",
+      "Straddle an exercise ball between both legs and lower your hips down toward the floor.",
+      "Hug your arms around the ball to support your body. Adjust your legs so that your feet are flat on the floor and your knees line up over your ankles. Keep a good grip on the ball so it doesn't roll away from you and send you back onto your buttocks."
+    ]
+  },
+  {
+    "n": 39,
+    "key": "hyperextensions-with-no-hyperextension-bench",
+    "id": "hyperextensions with no hyperextension bench",
+    "name": "Hyperextensions With No Hyperextension Bench",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [
+      "The flat bench shows an ankle restraint. The guide calls for a partner to support the legs."
+    ],
+    "steps": [
+      "With someone holding down your legs, slide yourself down to the edge a flat bench until your hips hang off the end of the bench. Tip: Your entire upper body should be hanging down towards the floor. Also, you will be in the same position as if you were on a hyperextension bench but the range of motion will be shorter due to the height of the flat bench vs. that of the hyperextension bench.",
+      "With your body straight, cross your arms in front of you (my preference) or behind your head. This will be your starting position. Tip: You can also hold a weight plate for extra resistance in front of you under your crossed arms.",
+      "Start bending forward slowly at the waist as far as you can while keeping your back flat. Inhale as you perform this movement. Keep moving forward until you almost touch the floor or you feel a nice stretch on the hamstrings (whichever comes first). Tip: Never round the back as you perform this exercise.",
+      "Slowly raise your torso back to the initial position as you exhale. Tip: Avoid the temptation to arch your back past a straight line. Also, do not swing the torso at any time in order to protect the back from injury.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "n": 40,
+    "key": "iliotibial-tract-smr",
+    "id": "iliotibial tract smr",
+    "name": "Iliotibial Tract-SMR",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Lay on your side, with the bottom leg placed onto a foam roller between the hip and the knee. The other leg can be crossed in front of you.",
+      "Place as much of your weight as is tolerable onto your bottom leg; there is no need to keep your bottom leg in contact with the ground. Be sure to relax the muscles of the leg you are stretching.",
+      "Roll your leg over the foam from you hip to your knee, pausing for 10-30 seconds at points of tension. Repeat with the opposite leg."
+    ]
+  },
+  {
+    "n": 41,
+    "key": "inchworm",
+    "id": "inchworm",
+    "name": "Inchworm",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Stand with your feet close together. Keeping your legs straight, stretch down and put your hands on the floor directly in front of you. This will be your starting position.",
+      "Begin by walking your hands forward slowly, alternating your left and your right. As you do so, bend only at the hip, keeping your legs straight.",
+      "Keep going until your body is parallel to the ground in a pushup position.",
+      "Now, keep your hands in place and slowly take short steps with your feet, moving only a few inches at a time.",
+      "Continue walking until your feet are by hour hands, keeping your legs straight as you do so."
+    ]
+  },
+  {
+    "n": 42,
+    "key": "incline-push-up-depth-jump",
+    "id": "incline push up depth jump",
+    "name": "Incline Push-Up Depth Jump",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "The drawing elevates the hands with toes on the floor. The guide places the feet on a box with separate landing supports by each shoulder."
+    ],
+    "steps": [
+      "For this drill you will need a box about 12 inches high, and two thick mats or aerobics steps.",
+      "Place the steps just outside of your shoulders, and place your feet on top of the box so that you are in an incline pushup position, your hands just inside the steps. This will be your starting position.",
+      "Begin by bending at the elbows to lower your body, quickly reversing position to push your body off of the ground. As you leave the ground, move your hands onto the steps, bending your elbows to absorb the impact.",
+      "Repeat the motion to return to the starting position."
+    ]
+  },
+  {
+    "n": 43,
+    "key": "intermediate-groin-stretch",
+    "id": "intermediate groin stretch",
+    "name": "Intermediate Groin Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Lie on your back with your legs extended. Loop a belt, rope, or band around one of your feet, and swing that leg as far to the side as you can. This will be your starting position.",
+      "Pull gently on the belt to create tension in your groin and hamstring muscles. Hold for 10-20 seconds, and repeat on the other side."
+    ]
+  },
+  {
+    "n": 44,
+    "key": "intermediate-hip-flexor-and-quad-stretch",
+    "id": "intermediate hip flexor and quad stretch",
+    "name": "Intermediate Hip Flexor and Quad Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Lie face down on the floor, with a rope, belt, or band looped around one foot.",
+      "Flex the knee and extend the hip of the leg to be stretched, using both hands to pull on the belt. Your knee and your hip should come off of the floor, creating tension in the hip flexors and quadriceps. Hold the stretch for 10-20 seconds, and repeat on the other leg."
+    ]
+  },
+  {
+    "n": 45,
+    "key": "it-band-and-glute-stretch",
+    "id": "it band and glute stretch",
+    "name": "IT Band and Glute Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Loop a belt, rope, or band around one of your feet, and swing that leg across your body to the opposite side, keeping the leg extended as you lay on the ground. This will be your starting position.",
+      "Keeping your foot off of the floor, pull on the belt, using the tension to pull the toes up. Hold for 10-20 seconds, and repeat on the other side."
+    ]
+  },
+  {
+    "n": 46,
+    "key": "keg-load",
+    "id": "keg load",
+    "name": "Keg Load",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "To load kegs, place the desired number a distance from the loading platform, typically 30-50 feet.",
+      "Begin by grabbing the close handle of the first keg, tilting it onto its side to grab the opposite edge of the bottom of the keg. Lift the keg up to your chest.",
+      "The higher you can place the keg, the faster you should be able to move to the platform. Shouldering is usually not allowed. Be sure to keep a firm hold on the keg. Move as quickly as possible to the platform, and load it, extending through your hips, knees, and ankles to get it as high as possible.",
+      "Return to the starting position to retrieve the next keg, and repeat until the event is completed."
+    ]
+  },
+  {
+    "n": 47,
+    "key": "kneeling-arm-drill",
+    "id": "kneeling arm drill",
+    "name": "Kneeling Arm Drill",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "This drill helps increase arm efficiency during the run. Begin kneeling, left foot in front, right knee down. Apply pressure through the front heel to keep your glutes and hamstrings activated.",
+      "Begin by blocking the arms in long, pendulum like swings. Close the arm angle, blocking with the arms as you would when jogging, progressing to a run and finally a sprint.",
+      "As soon as your hands pass the hip, accelerate them forward during the sprinting motion to move them as quickly as possible.",
+      "Switch knees and repeat."
+    ]
+  },
+  {
+    "n": 48,
+    "key": "kneeling-forearm-stretch",
+    "id": "kneeling forearm stretch",
+    "name": "Kneeling Forearm Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Start by kneeling on a mat with your palms flat and your fingers pointing back toward your knees.",
+      "Slowly lean back keeping your palms flat on the floor until you feel a stretch in your wrists and forearms. Hold for 20-30 seconds."
+    ]
+  },
+  {
+    "n": 49,
+    "key": "kneeling-hip-flexor",
+    "id": "kneeling hip flexor",
+    "name": "Kneeling Hip Flexor",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Kneel on a mat and bring your right knee up so the bottom of your foot is on the floor and extend your left leg out behind you so the top of your foot is on the floor.",
+      "Shift your weight forward until you feel a stretch in your hip. Hold for 15 seconds, then repeat for your other side."
+    ]
+  },
+  {
+    "n": 50,
+    "key": "latissimus-dorsi-smr",
+    "id": "latissimus dorsi smr",
+    "name": "Latissimus Dorsi-SMR",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "While lying on the floor, place a foam roll under your back and to one side, just behind your arm pit. This will be your starting position.",
+      "Keep the arm of the side being stretched behind and to the side of you as you shift your weight onto your lats, keeping your upper body off of the ground. Hold for 10-30 seconds, and switch sides."
+    ]
+  },
+  {
+    "n": 51,
+    "key": "leg-lift",
+    "id": "leg lift",
+    "name": "Leg Lift",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [
+      "The drawing raises both straight legs while supine. The guide describes a standing single-leg curl with a hand on a support."
+    ],
+    "steps": [
+      "While standing up straight with both feet next to each other at around shoulder width, grab a sturdy surface such as the sides of a squat rack or the top of a chair to brace yourself and keep balance.",
+      "With or without an ankle weight, lift one leg behind you as if performing a leg curl but standing up while keeping the other leg straight. Breathe out as you perform this movement.",
+      "Slowly bring the raised leg back to the floor as you breathe in.",
+      "Repeat for the recommended amount of repetitions.",
+      "Repeat the movement with the opposite leg."
+    ]
+  },
+  {
+    "n": 52,
+    "key": "leg-up-hamstring-stretch",
+    "id": "leg up hamstring stretch",
+    "name": "Leg-Up Hamstring Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Lie flat on your back, bend one knee, and put that foot flat on the floor to stabilize your spine.",
+      "Extend the other leg in the air. If you're tight, you wont be able to straighten it. That's okay. Extend the knee so that the sole of the lifted foot faces the ceiling (or as close as you can get it).",
+      "Slowly straighten the legs as much as possible and then pull the leg toward your nose. Switch sides."
+    ]
+  },
+  {
+    "n": 53,
+    "key": "log-lift",
+    "id": "log lift",
+    "name": "Log Lift",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Begin standing with the log in front of you. Grasp the handles, and begin to clean the log. As you are bent over to start the clean, attempt to get the log as high as possible, pulling it into your chest. Extend through the hips and knees to bring it up to complete the clean.",
+      "Push your head back and look up, creating a shelf on your chest to rest the log. Begin the press by dipping, flexing slightly through the knees and reversing the motion. This push press will generate momentum to start the log moving vertically. Continue by extending through the elbows to press the log above your head. There are no strict rules on form, so use whatever techniques you are most efficient with. As the log is pressed, ensure that you push your head through on each repetition, looking forward.",
+      "Repeat as many times as possible. Attempt to control the descent of the log as it is returned to the ground."
+    ]
+  },
+  {
+    "n": 54,
+    "key": "london-bridges",
+    "id": "london bridges",
+    "name": "London Bridges",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Attach a climbing rope to a high beam or cross member. Below it, ensure that the smith machine bar is locked in place with the safeties and cannot move. Alternatively, a secure box could also be utilized.",
+      "Stand on the bar, using the rope to balance yourself. This will be your starting position.",
+      "Keeping your body straight, lean back and lower your body by slowly going hand over hand with the rope. Continue until you are perpendicular to the ground.",
+      "Keeping your body straight, reverse the motion, going hand over hand back to the starting position."
+    ]
+  },
+  {
+    "n": 55,
+    "key": "looking-at-ceiling",
+    "id": "looking at ceiling",
+    "name": "Looking At Ceiling",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Kneel on the floor, holding your heels with both hands.",
+      "Lift your buttocks up and forward while bringing your head back to look up at the ceiling, to give an arch in your back."
+    ]
+  },
+  {
+    "n": 56,
+    "key": "lower-back-smr",
+    "id": "lower back smr",
+    "name": "Lower Back-SMR",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "In a seated position, place a foam roll under your lower back. Cross your arms in front of you and protract your shoulders. This will be your starting position.",
+      "Raise your hips off of the floor and lean back, keeping your weight on your lower back. Now shift your weight slightly to one side, keeping your weight off of the spine and on the muscles to the side of it. Roll over your lower back, holding points of tension for 10-30 seconds. Repeat on the other side."
+    ]
+  },
+  {
+    "n": 57,
+    "key": "lying-hamstring-stretch",
+    "id": "lying hamstring stretch",
+    "name": "Lying Hamstring Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [
+      "The art uses a strap without a partner. The guide places a kneeling partner at the ankle."
+    ],
+    "steps": [
+      "Lie on your back with your legs extended. Your partner should be kneeling beside you. Raise one leg up towards the ceiling and have your partner hold the ankle. Your partner can use their shoulder to brace your leg if necessary. This will be your starting position.",
+      "With your partner holding your leg in place, attempt to flex the knee, contracting the hamstrings for 10-20 seconds.",
+      "Then relax your leg, allowing your partner to gently push the leg towards your head. Be sure to inform your helper when the stretch is adequate to prevent injury or overstretching. Switch sides once complete."
+    ]
+  },
+  {
+    "n": 58,
+    "key": "medicine-ball-chest-pass",
+    "id": "medicine ball chest pass",
+    "name": "Medicine Ball Chest Pass",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "You will need a partner for this exercise. Lacking one, this movement can be performed against a wall.",
+      "Begin facing your partner holding the medicine ball at your torso with both hands.",
+      "Pull the ball to your chest, and reverse the motion by extending through the elbows. For sports applications, you can take a step as you throw.",
+      "Your partner should catch the ball, and throw it back to you.",
+      "Receive the throw with both hands at chest height."
+    ]
+  },
+  {
+    "n": 59,
+    "key": "medicine-ball-clean",
+    "id": "medicine ball clean",
+    "name": "Medicine Ball Clean",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Stand over the ball and take it with both hands.",
+      "Extend the hips, receive the ball at chest level in a squat and stand."
+    ]
+  },
+  {
+    "n": 60,
+    "key": "medicine-ball-full-twist",
+    "id": "medicine ball full twist",
+    "name": "Medicine Ball Full Twist",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "For this exercise you will need a medicine ball and a partner. Stand back to back with your partner, spaced 2-3 feet apart. This will be your starting position.",
+      "Hold the ball in front of the trunk. Open the hips and turn the shoulders at the same time as your partner.",
+      "For full rotation, you and your partner should twist in the same direction, i.e. counter-clockwise.",
+      "Pass the ball to your partner, and both of you can now twist in the opposite direction to repeat the procedure."
+    ]
+  },
+  {
+    "n": 61,
+    "key": "medicine-ball-scoop-throw",
+    "id": "medicine ball scoop throw",
+    "name": "Medicine Ball Scoop Throw",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Assume a semisquat stance with a medicine ball in your hands. Your arms should hang so the ball is near your feet.",
+      "Begin by thrusting the hips forward as you extend through the legs, jumping up.",
+      "As you do, swing your arms up and over your head, keeping them extended, releasing the ball at the peak of your movement. The goal is to throw the ball the greatest distance behind you."
+    ]
+  },
+  {
+    "n": 62,
+    "key": "neck-smr",
+    "id": "neck smr",
+    "name": "Neck-SMR",
+    "equipment": "other",
+    "paired": true,
+    "notes": [
+      "The written guide uses a roller at the neck. No roller contact is legible in either frame."
+    ],
+    "steps": [
+      "Using a muscle roller or a rolling pin, place the roller behind your head and against your neck. Make sure that you do not place the roller directly against the spine, but turned slightly so that the roller is pressed against the muscles to either side of the spine. This will be your starting position.",
+      "Starting at the top of your neck, slowly roll down the muscles of your neck, pausing at points of tension for 10-30 seconds."
+    ]
+  },
+  {
+    "n": 63,
+    "key": "oblique-crunches",
+    "id": "oblique crunches",
+    "name": "Oblique Crunches",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Lie flat on the floor with your lower back pressed to the ground. For this exercise, you will need to put one hand beside your head and the other to the side against the floor.",
+      "Make sure your feet are elevated and resting on a flat surface.",
+      "Now lift the shoulder in which your hand is touching your head.",
+      "Simply elevate your shoulder and body upward until you touch your knee. For example, if you have your right hand besides your head, then you want to elevate your body upwards until your right elbow touches your left knee. The same variation can be applied doing the inverse and using your left elbow to touch your right knee.",
+      "After your knee touches your elbow, lower your body until you have reached the starting position.",
+      "Remember to breathe in during the eccentric (lowering) part of the exercise and to breathe out during the concentric (upward) part of the exercise.",
+      "Continue alternating in this manner until all of the recommended repetitions for each side have been completed."
+    ]
+  },
+  {
+    "n": 64,
+    "key": "oblique-crunches-on-the-floor",
+    "id": "oblique crunches on the floor",
+    "name": "Oblique Crunches - On The Floor",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Start out by lying on your right side with your legs lying on top of each other. Make sure your knees are bent a little bit.",
+      "Place your left hand behind your head.",
+      "Once you are in this set position, begin by moving your left elbow up as you would perform a normal crunch except this time the main emphasis is on your obliques.",
+      "Crunch as high as you can, hold the contraction for a second and then slowly drop back down into the starting position.",
+      "Remember to breathe in during the eccentric (lowering) part of the exercise and to breathe out during the concentric (elevation) part of the exercise."
+    ]
+  },
+  {
+    "n": 65,
+    "key": "on-your-side-quad-stretch",
+    "id": "on your side quad stretch",
+    "name": "On Your Side Quad Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Start off by lying on your right side, with your right knee bent at a 90-degree angle resting on the floor in front of you (this stabilizes the torso).",
+      "Bend your left knee behind you and hold your left foot with your left hand. To stretch your hip flexor, press your left hip forward as you push your left foot back into your hand. Switch sides."
+    ]
+  },
+  {
+    "n": 66,
+    "key": "on-your-back-quad-stretch",
+    "id": "on your back quad stretch",
+    "name": "On-Your-Back Quad Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Lie on a flat bench or step, and hang one leg and arm over the side.",
+      "Bend the knee and hold the top of the foot. As you do this, be careful not to arch your lower back.",
+      "Pull the belly button to the spine to stay in neutral. Press your foot down and into your hand. To add the hip stretch, lift the hip of the leg you're holding up toward the ceiling.",
+      "Switch sides."
+    ]
+  },
+  {
+    "n": 67,
+    "key": "one-arm-medicine-ball-slam",
+    "id": "one arm medicine ball slam",
+    "name": "One-Arm Medicine Ball Slam",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Start in a standing position with a staggered, athletic stance. Hold a medicine ball in one hand, on the same side as your back leg. This will be your starting position.",
+      "Begin by winding the arm, raising the medicine ball above your head. As you do so, extend through the hips, knees, and ankles to load up for the slam.",
+      "At peak extension, flex the shoulders, spine, and hips to throw the ball hard into the ground directly in front of you.",
+      "Catch the ball on the bounce and continue for the desired number of repetitions."
+    ]
+  },
+  {
+    "n": 68,
+    "key": "overhead-lat",
+    "id": "overhead lat",
+    "name": "Overhead Lat",
+    "equipment": "other",
+    "paired": true,
+    "notes": [
+      "The pose resembles Overhead Triceps. The guide specifies partner contact on the triceps and wrist."
+    ],
+    "steps": [
+      "Sit upright on the floor with your partner behind you. Raise one arm straight up, and flex the elbow, attempting to touch your hand to your back. Your parner should hold your tricep and wrist. This will be your starting position.",
+      "Attempt to pull your upper arm to your side as your partner prevents you from doing actually doing so.",
+      "After 10-20 seconds, relax the arm and allow your partner to further stretch the lat by applying gentle pressure to the tricep. Hold for 10-20 seconds, and then switch sides."
+    ]
+  },
+  {
+    "n": 69,
+    "key": "overhead-slam",
+    "id": "overhead slam",
+    "name": "Overhead Slam",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Hold a medine ball with both hands and stand with your feet at shoulder width. This will be your starting position.",
+      "Initiate the countermovement by raising the ball above your head and fully extending your body.",
+      "Reverse the motion, slamming the ball into the ground directly in front of you as hard as you can.",
+      "Receive the ball with both hands on the bounce and repeat the movement."
+    ]
+  },
+  {
+    "n": 70,
+    "key": "overhead-triceps",
+    "id": "overhead triceps",
+    "name": "Overhead Triceps",
+    "equipment": "body only",
+    "paired": true,
+    "notes": [
+      "The pose resembles Overhead Lat. The guide specifies partner contact on the elbow and wrist."
+    ],
+    "steps": [
+      "Sit upright on the floor with your partner behind you. Raise one arm straight up, and flex the elbow, attempting to touch your hand to your back. Your parner should hold your elbow and wrist. This will be your starting position.",
+      "Attempt to extend the arm straight into the air as your partner prevents you from doing actually doing so.",
+      "After 10-20 seconds, relax the arm and allow your partner to further stretch the tricep by applying gentle pressure to the wrist. Hold for 10-20 seconds, and then switch sides."
+    ]
+  },
+  {
+    "n": 71,
+    "key": "peroneals-stretch",
+    "id": "peroneals stretch",
+    "name": "Peroneals Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "In a seated position, loop a belt, rope, or band around one foot. This will be your starting position.",
+      "With the leg extended and the heel off of the ground, pull on the belt so that the foot is inverted, with the inside of the foot being pulled towards you. Hold for 10-20 seconds, and then switch sides."
+    ]
+  },
+  {
+    "n": 72,
+    "key": "peroneals-smr",
+    "id": "peroneals smr",
+    "name": "Peroneals-SMR",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Lay on your side, supporting your weight on your forearm and on a foam roller placed on the outside of your lower leg. Your upper leg can either be on top of your lower leg, or you can cross it in front of you. This will be your starting position.",
+      "Raise your hips off of the ground and begin to roll from below the knee to above the ankle on the side of your leg, pausing at points of tension for 10-30 seconds. Repeat on the other leg."
+    ]
+  },
+  {
+    "n": 73,
+    "key": "piriformis-smr",
+    "id": "piriformis smr",
+    "name": "Piriformis-SMR",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Sit with your buttocks on top of a foam roll. Bend your knees, and then cross one leg so that the ankle is over the knee. This will be your starting position.",
+      "Shift your weight to the side of the crossed leg, rolling over the buttocks until you feel tension in your upper glute. You may assist the stretch by using one hand to pull the bent knee towards your chest. Hold this position for 10-30 seconds, and then switch sides."
+    ]
+  },
+  {
+    "n": 74,
+    "key": "posterior-tibialis-stretch",
+    "id": "posterior tibialis stretch",
+    "name": "Posterior Tibialis Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "In a seated position, loop a belt, rope, or band around one foot. This will be your starting position.",
+      "With the leg extended and the heel off of the ground, pull on the belt so that the foot is everted, with the outside of the foot being pulled towards you. Hold for 10-20 seconds, and then switch sides."
+    ]
+  },
+  {
+    "n": 75,
+    "key": "prone-manual-hamstring",
+    "id": "prone manual hamstring",
+    "name": "Prone Manual Hamstring",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "You will need a partner for this exercise. Lay face down with your legs straight. Your assistant will place their hand on your heel.",
+      "To begin, flex the knee to curl your leg up. Your partner should provide resistance, starting light and increasing the pressure as the movement is completed. Communicate with your partner to monitor appropriate resistance levels.",
+      "Pause at the top, returning the leg to the starting position as your partner provides resistance going the other direction."
+    ]
+  },
+  {
+    "n": 76,
+    "key": "push-up-to-side-plank",
+    "id": "push up to side plank",
+    "name": "Push Up to Side Plank",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Get into pushup position on the toes with your hands just outside of shoulder width.",
+      "Perform a pushup by allowing the elbows to flex. As you descend, keep your body straight.",
+      "Do one pushup and as you come up, shift your weight on the left side of the body, twist to the side while bringing the right arm up towards the ceiling in a side plank.",
+      "Lower the arm back to the floor for another pushup and then twist to the other side.",
+      "Repeat the series, alternating each side, for 10 or more reps."
+    ]
+  },
+  {
+    "n": 77,
+    "key": "push-ups-with-feet-on-an-exercise-ball",
+    "id": "push ups with feet on an exercise ball",
+    "name": "Push-Ups With Feet On An Exercise Ball",
+    "equipment": "exercise ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Lie on the floor face down and place your hands about 36 inches apart from each other holding your torso up at arms length.",
+      "Place your toes on top of an exercise ball. This will allow your body to be elevated.",
+      "Lower yourself until your chest almost touches the floor as you inhale.",
+      "Using your pectoral muscles, press your upper body back up to the starting position and squeeze your chest. Breathe out as you perform this step.",
+      "After a second pause at the contracted position, repeat the movement for the prescribed amount of repetitions."
+    ]
+  },
+  {
+    "n": 78,
+    "key": "pyramid",
+    "id": "pyramid",
+    "name": "Pyramid",
+    "equipment": "exercise ball",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Start off by rolling your torso forward onto the ball so your hips rest on top of the ball and become the highest point of your body.",
+      "Rest your hands and feet on the floor. Your arms and legs can be slightly bent or straight, depending on the size of the ball, your flexibility, and the length of your limbs. This also helps develop stabilizing strength in your torso and shoulders."
+    ]
+  },
+  {
+    "n": 79,
+    "key": "quad-stretch",
+    "id": "quad stretch",
+    "name": "Quad Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [
+      "The drawing shows a standing stretch at a post. The guide describes lying on the side with a belt around the top foot."
+    ],
+    "steps": [
+      "Lay on your side. Loop a belt, rope, or band around your top foot. Flex the knee and extend your hip, attempting to touch your glutes with your foot, and holding the belt with your hands. This will be your starting position.",
+      "With the belt being held over the shoulder or overhead, gently pull to increase the stretch in the quadriceps. Hold for 10-20 seconds, and then switch sides."
+    ]
+  },
+  {
+    "n": 80,
+    "key": "quadriceps-smr",
+    "id": "quadriceps smr",
+    "name": "Quadriceps-SMR",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Lay facedown on the floor with your weight supported by your hands or forearms. Place a foam roll underneath one leg on the quadriceps, and keep the foot off of the ground. Make sure to relax the leg as much as possible. This will be your starting position.",
+      "Shifting as much weight onto the leg to be stretched as is tolerable, roll over the foam from above the knee to below the hip, holding points of tension for 10-30 seconds. Switch sides."
+    ]
+  },
+  {
+    "n": 81,
+    "key": "return-push-from-stance",
+    "id": "return push from stance",
+    "name": "Return Push from Stance",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "You will need a partner for this drill.",
+      "Begin in an athletic 2 or 3 point stance.",
+      "At the signal, move into a position to receive the pass from your partner.",
+      "Catch the medicine ball with both hands and immediately throw it back to your partner.",
+      "You can modify this drill by running different routes."
+    ]
+  },
+  {
+    "n": 82,
+    "key": "reverse-nordic-curl",
+    "id": "reverse nordic curl",
+    "name": "Reverse Nordic Curl",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": []
+  },
+  {
+    "n": 83,
+    "key": "rhomboids-smr",
+    "id": "rhomboids smr",
+    "name": "Rhomboids-SMR",
+    "equipment": "foam roll",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Lay down with your back on the floor. Place a foam roll underneath your upper back, and cross your arms in front of you, protracting your shoulders. This will be your starting position.",
+      "Raise your hips off of the ground, placing your weight onto the foam roll. Shift your weight to one side at a time, rolling over your middle and upper back. Pause at points of tension for 10-30 seconds."
+    ]
+  },
+  {
+    "n": 84,
+    "key": "runner-s-stretch",
+    "id": "runner's stretch",
+    "name": "Runner's Stretch",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "It's easiest to get into this stretch if you start standing up, put one leg behind you, and slowly lower your torso down to the floor.",
+      "Keep the front heel on the floor (if it lifts up, scoot your other leg further back).",
+      "Place your hands on either side of your front leg. To get more out of this stretch, push your butt up toward the ceiling, and then gradually lower it back toward the floor. You'll Stretch the hip flexor of the back leg and the hamstring and buttocks of the front."
+    ]
+  },
+  {
+    "n": 85,
+    "key": "sandbag-load",
+    "id": "sandbag load",
+    "name": "Sandbag Load",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "To load sandbags or other objects, begin with the implements placed a distance from the loading platform, typically 50 feet.",
+      "Begin by lifting the sandbag. Sandbags are extremely awkward, and the manner of lifting them can vary depending on the particular sandbag used. Reach as far around it as possible, extending through the hips and knees to pull it up high. Shouldering is usually not allowed.",
+      "Move as quickly as possible to the platform, and load it, extending through your hips, knees, and ankles to get it as high as possible. Place it onto the platform, ensuring it doesn't fall off.",
+      "Return to the starting position to retrieve the next sandbag, and repeat until the event is completed."
+    ]
+  },
+  {
+    "n": 86,
+    "key": "sandbag-walking-lunge",
+    "id": "sandbag walking lunge",
+    "name": "Sandbag Walking Lunge",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Hug the sandbag against your chest.",
+      "Step into a lunge, stand and continue with the other leg."
+    ]
+  },
+  {
+    "n": 87,
+    "key": "seated-biceps",
+    "id": "seated biceps",
+    "name": "Seated Biceps",
+    "equipment": "body only",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Sit on the floor with your knees bent and your partner standing behind you. Extend your arms straight behind you with your palms facing each other. Your partner will hold your wrists for you. This will be the starting position.",
+      "Attempt to flex your elbows, while your partner prevents any actual movement.",
+      "After 10-20 seconds, relax your arms while your partner gently pulls your wrists up to stretch your biceps. Be sure to let your partner know when the stretch is appropriate to prevent injury or overstretching."
+    ]
+  },
+  {
+    "n": 88,
+    "key": "seated-calf-stretch",
+    "id": "seated calf stretch",
+    "name": "Seated Calf Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Sit up straight on an exercise mat.",
+      "Bend one knee and put that foot on the floor to stabilize the torso.",
+      "Straighten your other leg and flex your ankle.",
+      "Using a band, towel, or your hand if you can reach, pull the toes toward you. Hold for 10 to 20 seconds, then switch sides."
+    ]
+  },
+  {
+    "n": 89,
+    "key": "seated-floor-hamstring-stretch",
+    "id": "seated floor hamstring stretch",
+    "name": "Seated Floor Hamstring Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Sit on a mat with your right leg extended in front of you and your left leg bent with your foot against your right inner thigh.",
+      "Lean forward from your hips and reach for your ankle until you feel a stretch in your hamstring. Hold for 15 seconds, then repeat for your other side."
+    ]
+  },
+  {
+    "n": 90,
+    "key": "seated-front-deltoid",
+    "id": "seated front deltoid",
+    "name": "Seated Front Deltoid",
+    "equipment": "body only",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Sit upright on the floor with your legs bent, your partner standing behind you. Stick your arms straight out to your sides, with your palms facing the ground. Attempt to move them as far behind you as possible, as your assistant holds your wrists. This will be your starting position.",
+      "Keeping your elbows straight, attempt to move your arms to the front, with your partner gently restraining you to prevent any actual movement for 10-20 seconds.",
+      "Now, relax your muscles and allow your partner to gently increase the stretch on the shoulders and chest. Hold for 10 to 20 seconds."
+    ]
+  },
+  {
+    "n": 91,
+    "key": "seated-glute",
+    "id": "seated glute",
+    "name": "Seated Glute",
+    "equipment": "body only",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "In a seated position with your knees bent, cross one ankle over the opposite knee. Your partner will stand behind you. Now, lean forward as your partner braces your shoulders with their hands. This will be your starting position.",
+      "Attempt to push your torso back for 10-20 seconds, as your partner prevents any actual movement of your torso.",
+      "Now relax your muscles as your partner increases the stretch by gently pushing your torso forward for 10-20 seconds."
+    ]
+  },
+  {
+    "n": 92,
+    "key": "seated-hamstring",
+    "id": "seated hamstring",
+    "name": "Seated Hamstring",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "In a seated position with your legs extended, have your partner stand behind you. Now, lean forward as your partner braces your shoulders with their hands. This will be your starting position.",
+      "Attempt to push your torso back for 10-20 seconds, as your partner prevents any actual movement of your torso.",
+      "Now relax your muscles as your partner increases the stretch by gently pushing your torso forward for 10-20 seconds."
+    ]
+  },
+  {
+    "n": 93,
+    "key": "seated-hamstring-and-calf-stretch",
+    "id": "seated hamstring and calf stretch",
+    "name": "Seated Hamstring and Calf Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Loop a belt, rope, or band around one foot. Sit down with both legs extended . This will be your starting position.",
+      "Leaning forward slightly, pull on the belt to draw the toes of your foot back. Hold this position for 10-20 seconds and then repeat with the other leg."
+    ]
+  },
+  {
+    "n": 94,
+    "key": "seated-leg-tucks",
+    "id": "seated leg tucks",
+    "name": "Seated Leg Tucks",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [
+      "The art uses a mat and arms reaching forward. The written version uses a bench with both hands gripping its sides."
+    ],
+    "steps": [
+      "Sit on a bench with the legs stretched out in front of you slightly below parallel and your arms holding on to the sides of the bench. Your torso should be leaning backwards around a 45-degree angle from the bench. This will be your starting position.",
+      "Bring the knees in toward you as you move your torso closer to them at the same time. Breathe out as you perform this movement.",
+      "After a second pause, go back to the starting position as you inhale.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "n": 95,
+    "key": "seated-overhead-stretch",
+    "id": "seated overhead stretch",
+    "name": "Seated Overhead Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Sit up straight on an exercise mat.",
+      "Touch the soles of your feet together with your feet six to eight inches in front of your hips.",
+      "Place one hand on the floor beside you and your other hand behind your head.",
+      "Lift your elbow to the ceiling as you incline your torso to the other side. Hold for 10 to 20 seconds, then switch sides."
+    ]
+  },
+  {
+    "n": 96,
+    "key": "side-leg-raises",
+    "id": "side leg raises",
+    "name": "Side Leg Raises",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Stand next to a chair, which you may hold onto as a support. Stand on one leg. This will be your starting position.",
+      "Keeping your leg straight, raise it as far out to the side as possible, and swing it back down, allowing it to cross the opposite leg.",
+      "Repeat this swinging motion 5-10 times, increasing the range of motion as you do so."
+    ]
+  },
+  {
+    "n": 97,
+    "key": "side-lying-groin-stretch",
+    "id": "side lying groin stretch",
+    "name": "Side Lying Groin Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Start off by lying on your right side and bend your right knee in front of you to stabilize the torso.",
+      "Rest your head on your right hand or shoulder. Lift your left leg upward and hold it by the back of the knee (easier) or the foot (harder).",
+      "Pull your left knee in toward your left shoulder and simultaneously press your foot or knee down to the floor. To intensify this stretch, straighten your left leg. Switch sides."
+    ]
+  },
+  {
+    "n": 98,
+    "key": "side-plank-with-hip-lift",
+    "id": "side plank with hip lift",
+    "name": "Side Plank with Hip Lift",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": []
+  },
+  {
+    "n": 99,
+    "key": "side-lying-floor-stretch",
+    "id": "side lying floor stretch",
+    "name": "Side-Lying Floor Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "First lie on your left side, bending your left knee in front of you to stabilize your torso (use your abdominal muscles as well to hold you upright).",
+      "Straighten your right leg and rest the right foot on the floor behind your left. Straighten your right arm over your head and gently pull on your right wrist to stretch the entire right side of the body. Switch sides."
+    ]
+  },
+  {
+    "n": 100,
+    "key": "single-leg-high-box-squat",
+    "id": "single leg high box squat",
+    "name": "Single-Leg High Box Squat",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "The art shows a single-leg squat down onto a box. The guide steps onto the box with an overhead band or rope for balance."
+    ],
+    "steps": [
+      "Position a box in a rack. Secure a band or rope in place above the box.",
+      "Standing in front of it, step onto the box to a full standing position, letting your other leg remain unsupported. Hold onto the band for balance",
+      ". Continue stepping up and down on the same leg before switching to the opposite side."
+    ]
+  },
+  {
+    "n": 101,
+    "key": "sledgehammer-swings",
+    "id": "sledgehammer swings",
+    "name": "Sledgehammer Swings",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "You will need a tire and a sledgehammer for this exercise. Stand in front of the tire about two feet away from it with a staggered stance. Grip the sledgehammer.",
+      "If you are right handed, your left hand should be at the bottom of the handle, and your right hand should be choking up closer to the head.",
+      "As you bring the sledge up, your right hand slides toward the head; as you swing down, your right hand will slide down to join your left hand. Slam it down as hard as you can against the tire. Control the bounce of the hammer off of the tire.",
+      "Repeat on the other side."
+    ]
+  },
+  {
+    "n": 102,
+    "key": "spider-crawl",
+    "id": "spider crawl",
+    "name": "Spider Crawl",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Begin in a prone position on the floor. Support your weight on your hands and toes, with your feet together and your body straight. Your arms should be bent to 90 degrees. This will be your starting position.",
+      "Initiate the movement by raising one foot off of the ground. Externally rotate the leg and bring the knee toward your elbow, as far forward as possible.",
+      "Return this leg to the starting position and repeat on the opposite side."
+    ]
+  },
+  {
+    "n": 103,
+    "key": "stability-ball-rollout",
+    "id": "stability ball rollout",
+    "name": "Stability Ball Rollout",
+    "equipment": "exercise ball",
+    "paired": false,
+    "notes": [
+      "The existing art rolls from the knees with both arms on the ball. Verify the hand and forearm contact as the ball moves."
+    ],
+    "steps": []
+  },
+  {
+    "n": 104,
+    "key": "standing-hamstring-and-calf-stretch",
+    "id": "standing hamstring and calf stretch",
+    "name": "Standing Hamstring and Calf Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Being by looping a belt, band, or rope around one foot. While standing, place that foot forward.",
+      "Bend your back leg, while keeping the front one straight. Now raise the toes of your front foot off of the ground and lean forward.",
+      "Using the belt, pull on the top of the foot to increase the stretch in the calf. Hold for 10-20 seconds and repeat with the other foot."
+    ]
+  },
+  {
+    "n": 105,
+    "key": "standing-medicine-ball-overhead-throw",
+    "id": "standing medicine ball overhead throw",
+    "name": "Standing Medicine Ball Overhead Throw",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Stand with your feet shoulder width apart holding a medicine ball in both hands. To begin, reach the medicine ball deep behind your head as you bend the knees slightly and lean back.",
+      "Violently throw the ball forward, flexing at the hip and using your whole body to complete the movement.",
+      "The medicine ball can be thrown to a partner or to a wall, receiving it as it bounces back."
+    ]
+  },
+  {
+    "n": 106,
+    "key": "the-straddle",
+    "id": "the straddle",
+    "name": "The Straddle",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "Begin in a seated, upright position. Start by extending your legs in front of you in a V.",
+      "With your hands on the floor, lean forward as far as possible. Hold for 10 to 20 seconds."
+    ]
+  },
+  {
+    "n": 107,
+    "key": "tire-flip",
+    "id": "tire flip",
+    "name": "Tire Flip",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Begin by gripping the bottom of the tire on the tread, and position your feet back a bit. Your chest should be driving into the tire.",
+      "To lift the tire, extend through the hips, knees, and ankles, driving into the tire and up.",
+      "As the tire reaches a 45 degree angle, step forward and drive a knee into the tire. As you do so adjust your grip to the upper portion of the tire and push it forward as hard as possible to complete the turn. Repeat as necessary."
+    ]
+  },
+  {
+    "n": 108,
+    "key": "turkish-get-up",
+    "id": "turkish get up",
+    "name": "Turkish Get-Up",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "The pair stops in a half kneel with the load overhead. Verify whether the intended endpoint is standing."
+    ],
+    "steps": []
+  },
+  {
+    "n": 109,
+    "key": "upper-back-leg-grab",
+    "id": "upper back leg grab",
+    "name": "Upper Back-Leg Grab",
+    "equipment": "other",
+    "paired": true,
+    "notes": [],
+    "steps": [
+      "While seated, bend forward to hug your thighs from underneath with both arms.",
+      "Keep your knees together and your legs extended out as you bring your chest down to your knees. You can also stretch your middle back by pulling your back away from your knees as your hugging them."
+    ]
+  },
+  {
+    "n": 110,
+    "key": "wall-ball-shot",
+    "id": "wall ball shot",
+    "name": "Wall Ball Shot",
+    "equipment": "medicine ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Hold the ball at chest height in a squat facing the target.",
+      "Stand and send the ball up toward the target. Catch it at chest height."
+    ]
+  },
+  {
+    "n": 111,
+    "key": "wall-walk",
+    "id": "wall walk",
+    "name": "Wall Walk",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Start in a plank with feet at the wall.",
+      "Walk feet up and hands toward the wall, then reverse."
+    ]
+  },
+  {
+    "n": 112,
+    "key": "weighted-ball-side-bend",
+    "id": "weighted ball side bend",
+    "name": "Weighted Ball Side Bend",
+    "equipment": "exercise ball",
+    "paired": false,
+    "notes": [
+      "The art shows a standing overhead ball. The guide supports the torso sideways on an exercise ball while holding a plate near the head."
+    ],
+    "steps": [
+      "To begin, lie down on an exercise ball with your left side of the torso (waist, hips and shoulder) pressed against the ball.",
+      "Your feet should be on the floor while your legs are crossed and hanging from the ball. Hold a weighted plate with your right hand directly to the right side of your head. Tip: Make sure the smooth side of the plate is resting against your head.",
+      "Place your left arm across your torso so that your palm is on your obliques. There should be a right angle between your left forearm and upper arm. This is the starting position.",
+      "Raise the side of your torso up by laterally flexing at the waist while exhaling.",
+      "Hold the contraction for a second and slowly lower yourself back down to the starting position while inhaling.",
+      "Repeat for the recommended amount of repetitions.",
+      "Switch sides and repeat the exercise."
+    ]
+  },
+  {
+    "n": 113,
+    "key": "weighted-squat",
+    "id": "weighted squat",
+    "name": "Weighted Squat",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "The drawing places the feet on the floor and hands at the load. The guide specifies feet on two benches with a weight suspended from a belt."
+    ],
+    "steps": [
+      "Start by positioning two flat benches shoulder width apart from each other. Stand on top of them and wrap the weighted belt around your waist with the amount of weight you feel comfortable with. Make sure your toes are facing out.",
+      "Once you are standing straight up with the weight hanging in between your legs, position your arms so that they are fully extended to the side of your body. This is the starting position.",
+      "Begin by bending the knees as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees (which is the point in which the upper legs are below parallel to the floor). Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that are perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
+      "Begin to move the body back up by pushing the floor of the flat bench with the ball of your foot mainly as you straighten the legs again and go back to the starting position. Exhale as you perform this portion of the exercise.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "n": 114,
+    "key": "wind-sprints",
+    "id": "wind sprints",
+    "name": "Wind Sprints",
+    "equipment": "body only",
+    "paired": false,
+    "notes": [
+      "The drawing depicts running past cones. The guide describes alternating knee drives while hanging from a pull-up bar."
+    ],
+    "steps": [
+      "Hang from a pull-up bar using a pronated grip. Your arms and legs should be extended. This will be your starting position.",
+      "Begin by quickly raising one knee as high as you can. Do not swing your body or your legs. 3",
+      "Immediately reverse the motion, returning that leg to the starting position. Simultaneously raise the opposite knee as high as possible.",
+      "Continue alternating between legs until the set is complete."
+    ]
+  },
+  {
+    "n": 115,
+    "key": "windmills",
+    "id": "windmills",
+    "name": "Windmills",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Lie on your back with your arms extended out to the sides and your legs straight. This will be your starting position.",
+      "Lift one leg and quickly cross it over your body, attempting to touch the ground near the opposite hand.",
+      "Return to the starting position, and repeat with the opposite leg. Continue to alternate for 10-20 repetitions."
+    ]
+  },
+  {
+    "n": 116,
+    "key": "world-s-greatest-stretch",
+    "id": "world's greatest stretch",
+    "name": "World's Greatest Stretch",
+    "equipment": "other",
+    "paired": true,
+    "notes": [
+      "The illustration finishes with an arm raised in rotation. The three-part guide ends with the front leg straightened and toes lifted."
+    ],
+    "steps": [
+      "This is a three-part stretch. Begin by lunging forward, with your front foot flat on the ground and on the toes of your back foot. With your knees bent, squat down until your knee is almost touching the ground. Keep your torso erect, and hold this position for 10-20 seconds.",
+      "Now, place the arm on the same side as your front leg on the ground, with the elbow next to the foot. Your other hand should be placed on the ground, parallel to your lead leg, to help support you during this portion of the stretch.",
+      "After 10-20 seconds, place your hands on either side of your front foot. Raise the toes of the front foot off of the ground, and straighten your leg. You may need to reposition your rear leg to do so. Hold for 10-20 seconds, and then repeat the entire sequence for the other side."
+    ]
+  },
+  {
+    "n": 117,
+    "key": "band-hip-adductions",
+    "id": "band hip adductions",
+    "name": "Band Hip Adductions",
+    "equipment": "bands",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Anchor a band around a solid post or other object.",
+      "Stand with your left side to the post, and put your right foot through the band, getting it around the ankle.",
+      "Stand up straight and hold onto the post if needed. This will be your starting position.",
+      "Keeping the knee straight, raise your right legs out to the side as far as you can.",
+      "Return to the starting position and repeat for the desired rep count.",
+      "Switch sides."
+    ]
+  },
+  {
+    "n": 118,
+    "key": "clamshell",
+    "id": "clamshell",
+    "name": "Clamshell",
+    "equipment": "other",
+    "paired": false,
+    "notes": [],
+    "steps": []
+  },
+  {
+    "n": 119,
+    "key": "exercise-ball-crunch",
+    "id": "exercise ball crunch",
+    "name": "Exercise Ball Crunch",
+    "equipment": "exercise ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Lie on an exercise ball with your lower back curvature pressed against the spherical surface of the ball. Your feet should be bent at the knee and pressed firmly against the floor. The upper torso should be hanging off the top of the ball. The arms should either be kept alongside the body or crossed on top of your chest as these positions avoid neck strains (as opposed to the hands behind the back of the head position).",
+      "Lower your torso into a stretch position keeping the neck stationary at all times. This will be your starting position.",
+      "With the hips stationary, flex the waist by contracting the abdominals and curl the shoulders and trunk upward until you feel a nice contraction on your abdominals. The arms should simply slide up the side of your legs if you have them at the side or just stay on top of your chest if you have them crossed. The lower back should always stay in contact with the ball. Exhale as you perform this movement and hold the contraction for a second.",
+      "As you inhale, go back to the starting position.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  {
+    "n": 120,
+    "key": "one-arm-chin-up",
+    "id": "one arm chin up",
+    "name": "One Arm Chin-Up",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "The other hand reaches toward an upright, with no towel visible. The written version uses that hand to grip a towel looped over the bar."
+    ],
+    "steps": [
+      "For this exercise, start out by placing a towel around a chin up bar.",
+      "Grab the chin-up bar with your palm facing you. One hand will be grabbing the chin-up bar and the other will be grabbing the towel.",
+      "Bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.v",
+      "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+      "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+      "Repeat this motion for the prescribed amount of repetitions.",
+      "Switch arms and repeat the movement."
+    ]
+  },
+  {
+    "n": 121,
+    "key": "physioball-hip-bridge",
+    "id": "physioball hip bridge",
+    "name": "Physioball Hip Bridge",
+    "equipment": "exercise ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "Lay on a ball so that your upper back is on the ball with your hips unsupported. Both feet should be flat on the floor, hip width apart or wider. This will be your starting position.",
+      "Begin by extending the hips using your glutes and hamstrings, raising your hips upward as you bridge.",
+      "Pause at the top of the motion and return to the starting position."
+    ]
+  },
+  {
+    "n": 122,
+    "key": "weighted-ball-hyperextension",
+    "id": "weighted ball hyperextension",
+    "name": "Weighted Ball Hyperextension",
+    "equipment": "exercise ball",
+    "paired": false,
+    "notes": [],
+    "steps": [
+      "To begin, lie down on an exercise ball with your torso pressing against the ball and parallel to the floor. The ball of your feet should be pressed against the floor to help keep you balanced. Place a weighted plate under your chin or behind your neck. This is the starting position.",
+      "Slowly raise your torso up by bending at the waist and lower back. Remember to exhale during this movement.",
+      "Hold the contraction on your lower back for a second and lower your torso back down to the starting position while inhaling.",
+      "Repeat for the recommended amount of repetitions prescribed in your program."
+    ]
+  },
+  {
+    "n": 123,
+    "key": "weighted-bench-dip",
+    "id": "weighted bench dip",
+    "name": "Weighted Bench Dip",
+    "equipment": "other",
+    "paired": false,
+    "notes": [
+      "The plate hides the lap. Verify lap load, both hand contacts on the rear pad and heel contact on the front pad."
+    ],
+    "steps": [
+      "For this exercise you will need to place a bench behind your back and another one in front of you. With the benches perpendicular to your body, hold on to one bench on its edge with the hands close to your body, separated at shoulder width. Your arms should be fully extended.",
+      "The legs will be extended forward on top of the other bench. Your legs should be parallel to the floor while your torso is to be perpendicular to the floor. Have your partner place the dumbbell on your lap. Note: This exercise is best performed with a partner as placing the weight on your lap can be challenging and cause injury without assistance. This will be your starting position.",
+      "Slowly lower your body as you inhale by bending at the elbows until you lower yourself far enough to where there is an angle slightly smaller than 90 degrees between the upper arm and the forearm. Tip: Keep the elbows as close as possible throughout the movement. Forearms should always be pointing down.",
+      "Using your triceps to bring your torso up again, lift yourself back to the starting position while exhaling.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "n": 92,
+  "id": "seated hamstring",
+  "key": "seated-hamstring",
+  "family": "mobility",
+  "group": "seated-hamstring",
+  "fit": [
+    92
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 177.34249876548512,
+    "cy": -465.50165848938866,
+    "size": 1635.8519034937647
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      197,
+      380.6727870115305,
+      499.19821058558085
+    ],
+    "size": 441,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Shoulder brace"
+  },
+  "thumb": 1,
+  "notes": "Both legs stay extended as the standing assistant guides the shoulders forward.",
+  "motion": [
+    {
+      "figures": 2,
+      "floor": -11.6,
+      "maxKnee": 43.1,
+      "maxElbow": 69.9,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -15,
+      "maxKnee": 43.1,
+      "maxElbow": 70.2,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -17.9,
+      "maxKnee": 43.1,
+      "maxElbow": 79.2,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -20.2,
+      "maxKnee": 43.1,
+      "maxElbow": 88.4,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -21.5,
+      "maxKnee": 43.1,
+      "maxElbow": 97.5,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      43,
+      464,
+      436
+    ],
+    "finish": [
+      15,
+      60,
+      464,
+      436
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      5,
+      19,
+      155,
+      145
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "f36f21d073ffeab6362bbce46471b474cd6133dd9f77bd6ae8ed72b6a2dfa884",
+    "finish.webp": "a465954fe5ddd30f9e5576332ba03f6a547ab5da071f8e0d57e2d75de177377e",
+    "contact.webp": "a92941cf57fe847696e46e6b7a3acdc12ddbd39d0314fbc0e1232e32e7739a8f",
+    "thumb.webp": "0c2471d30fc6bfa0297ca83872cafa1e4c4f4def4f448bd4628ae6cbd07dbebc",
+    "40.png": "b0dd32c2c9bad62abca02259192ae5d20828c21fd44c3a9ccb28e7167f58482a"
+  }
+}

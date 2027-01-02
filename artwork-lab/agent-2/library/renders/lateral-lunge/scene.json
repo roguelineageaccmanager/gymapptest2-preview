@@ -1,0 +1,48 @@
+{
+  "id": "lateral lunge",
+  "slug": "lateral-lunge",
+  "family": "stride",
+  "fit": [
+    "barbell-side-split-squat",
+    "cossack-squat",
+    "lateral-lunge"
+  ],
+  "group": "stride-side",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 9.391279627853862,
+    "cy": -760.2728074402535,
+    "size": 2294.6629622214655
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      534,
+      25,
+      246
+    ],
+    "size": 850,
+    "groups": [
+      "leg",
+      "shin",
+      "shorts",
+      "body"
+    ],
+    "label": "Knee and foot",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "fa0a585077a231a1c38aef6c6293b7576e33a8ac27c41bdf915bfe11ff977762",
+    "finish.webp": "ef0850b6efaab5f997c74b4ad6bbb785adc535a0298bb6f27a5d94c36edad4b9",
+    "contact.webp": "7968ba8e7887e46c1b8176a2ccb4d4b6c737c4514e876ebf933143d9f65c5150",
+    "thumb.webp": "f217b69c91b5a1d178059652033f9ab3bdc4e43384849dccb7ef2c1bcb1e61d2",
+    "40.png": "a4c797fe8f860bf4dc0006e77b5700f833932e0fee78df2f91dc20bb8053f7dd"
+  }
+}

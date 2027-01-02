@@ -1,0 +1,57 @@
+{
+  "id": "walking lunge",
+  "slug": "walking-lunge",
+  "family": "stride",
+  "fit": [
+    "split-squats",
+    "bodyweight-split-squat",
+    "walking-lunge",
+    "crossover-reverse-lunge",
+    "scissors-jump",
+    "split-jump",
+    "barbell-lunge",
+    "barbell-walking-lunge",
+    "curtsy-lunge",
+    "dumbbell-lunges",
+    "dumbbell-reverse-lunge",
+    "reverse-lunge"
+  ],
+  "group": "stride-stride",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 162.0126892895982,
+    "cy": -809.9759889437227,
+    "size": 2217.6025040836876
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      143,
+      946,
+      246
+    ],
+    "size": 850,
+    "groups": [
+      "leg",
+      "shin",
+      "shorts",
+      "body"
+    ],
+    "label": "Knee and foot",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "a0e695da6fa9957a5a18804dfe7c657e8800123e57f0d0a2f55e862e58932b03",
+    "finish.webp": "a1854f1a84fa58700a4870838a5c90115afc276af371a5fb82d51cb47c4cc203",
+    "contact.webp": "a5640d13d3c6fcd045225d26a89cb47cff08ebf591fce28654bbcddf91613614",
+    "thumb.webp": "def16a0e81b3b0fc20ccf714ba5f74c25e0e6f4a429389da9387d76db0e5e172",
+    "40.png": "e9e5e2b93a4bc23ed3a9400d5ca183247b30529f5170edd1afbebbbaa7a8b25d"
+  }
+}

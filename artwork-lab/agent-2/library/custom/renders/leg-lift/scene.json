@@ -1,0 +1,111 @@
+{
+  "n": 51,
+  "id": "leg lift",
+  "key": "leg-lift",
+  "family": "floorwork",
+  "group": "floor-support-post",
+  "fit": [
+    51,
+    96
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 47.04976970182932,
+    "cy": -733.6709222475855,
+    "size": 1798.8308078552059
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      112.61668628317612,
+      -23.812040594760152,
+      511.0538073679972
+    ],
+    "size": 647,
+    "t": 1,
+    "label": "Bent knee"
+  },
+  "thumb": 1,
+  "notes": "The written guide describes a supported standing leg curl. This study uses a fixed post and no ankle weight.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 4,
+      "maxElbow": 43.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 22,
+      "maxElbow": 43.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 46.9,
+      "maxElbow": 43.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 71.9,
+      "maxElbow": 43.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 96.8,
+      "maxElbow": 43.6,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      184,
+      15,
+      336,
+      460
+    ],
+    "finish": [
+      98,
+      15,
+      336,
+      428
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      32,
+      4,
+      112,
+      142
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "1191f6038b54fdb5041ffd4eb4cbca3ac7efa2eab1b9574ce306848da0205962",
+    "finish.webp": "e2364fdf66aa0f7428d743aa26c73edbb7825ae13f8d19d627afbca5419097af",
+    "contact.webp": "04f066398f42e017203165f00f6faaefe21f6499f9ab990a6a78db105f508cfb",
+    "thumb.webp": "58b92901ede9348a1229b37ee70704453107484c1b5e069352c72e335f33bcfe",
+    "40.png": "e8d705b9b2fbd002411e8ed0f2dbbadb56423278c65e7ec4eb27db533eb68121"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "bent over rear delt raise",
+  "slug": "bent-over-rear-delt-raise",
+  "family": "shoulders",
+  "fit": [
+    "rear-delt-fly",
+    "single-arm-reverse-fly",
+    "bent-over-rear-delt-raise"
+  ],
+  "group": "shoulders-standing-rear",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 312.0992890098439,
+    "cy": -655.0107971505992,
+    "size": 1603.988062939264
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      798.6951397865439,
+      458.23629087330573,
+      915.9437868060361
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "47ec5aef2cb1afae7acefc52553ff3bc52d43fc923b67ce21821b77fa8429d1f",
+    "finish.webp": "a57ee0974b44012d680360e4bb570499349082bf282aac2d2e822aaee57372f1",
+    "contact.webp": "b8f55d0cf2c045367810ac9526f473d3eab12cd4a8d237740934239adbc43ec0",
+    "thumb.webp": "e224966f11bda01813884dc1113d071dbf7b69c48867d4d1dbc60e4eab9f02cf",
+    "40.png": "360f2a4212892c8b577bd828b562f368fcca3dc6f8c5476a61f60ee0c2e07cc1"
+  }
+}

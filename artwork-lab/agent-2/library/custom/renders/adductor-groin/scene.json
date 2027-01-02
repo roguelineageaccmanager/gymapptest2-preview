@@ -1,0 +1,110 @@
+{
+  "n": 2,
+  "id": "adductor/groin",
+  "key": "adductor-groin",
+  "family": "mobility",
+  "group": "adductor-groin",
+  "fit": [
+    2
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 228.01816560301438,
+    "cy": -498.10263510782625,
+    "size": 2221.5611024123236
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      607.0381606705769,
+      211.50263276750405,
+      672.9831957765737
+    ],
+    "size": 495,
+    "t": 1,
+    "label": "Ankle support"
+  },
+  "thumb": 1,
+  "notes": "The assistant faces the raised legs, one hand at each ankle, as the feet move farther apart. The near shoe partially obscures that hand.",
+  "motion": [
+    {
+      "figures": 2,
+      "floor": -11.8,
+      "maxKnee": 90,
+      "maxElbow": 82.3,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -11.8,
+      "maxKnee": 90,
+      "maxElbow": 73.8,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -11.8,
+      "maxKnee": 90,
+      "maxElbow": 64.1,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -11.8,
+      "maxKnee": 90,
+      "maxElbow": 52.4,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -11.8,
+      "maxKnee": 90,
+      "maxElbow": 37.3,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      90,
+      464,
+      389
+    ],
+    "finish": [
+      15,
+      90,
+      464,
+      389
+    ],
+    "contact": [
+      0,
+      0,
+      346,
+      346
+    ],
+    "thumb": [
+      4,
+      30,
+      155,
+      130
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "3eedf2d3a1bf0e38a8b9cc1b0fcda342df6436de933bfff9d825e922b2b81660",
+    "finish.webp": "c752206cc603dfe40298b9a93785b80cf6b2ec68c987ccb86be47b433ee8acfd",
+    "contact.webp": "09a7089d86416789005043e15c2484eb47b368fba75ebddce6cb6605b5396fce",
+    "thumb.webp": "7930a670e56960b59b90e534d37d820c004660b0a67dd6cbdce18ff7304ad243",
+    "40.png": "fed893149579d5d5d76ddd1e8e2e45ecedb6483be8f599bd7f114af423db9537"
+  }
+}

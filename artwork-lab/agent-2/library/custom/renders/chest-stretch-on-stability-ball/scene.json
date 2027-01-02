@@ -1,0 +1,121 @@
+{
+  "n": 21,
+  "id": "chest stretch on stability ball",
+  "key": "chest-stretch-on-stability-ball",
+  "family": "supports",
+  "group": "chest-stretch-on-stability-ball",
+  "fit": [
+    21
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 178.7221741057682,
+    "cy": -410.9421374610254,
+    "size": 1737.1232179144886
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -113.2547689648858,
+      801.9217510667488,
+      487.6910371605897
+    ],
+    "size": 850,
+    "groups": [
+      "arm",
+      "hand",
+      "roller",
+      "ball"
+    ],
+    "t": 1,
+    "label": "Elbow support"
+  },
+  "thumb": 1,
+  "notes": "Both elbows rest on the ball as the chest lowers. The kneeling shins stay grounded.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -1.9,
+      "maxKnee": 105.1,
+      "maxElbow": 123.4,
+      "reach": [],
+      "radius": 257
+    },
+    {
+      "figures": 1,
+      "floor": -1.9,
+      "maxKnee": 103.3,
+      "maxElbow": 111,
+      "reach": [],
+      "radius": 257
+    },
+    {
+      "figures": 1,
+      "floor": -1.9,
+      "maxKnee": 101.6,
+      "maxElbow": 100.3,
+      "reach": [],
+      "radius": 257
+    },
+    {
+      "figures": 1,
+      "floor": -1.9,
+      "maxKnee": 99.8,
+      "maxElbow": 90.4,
+      "reach": [],
+      "radius": 257
+    },
+    {
+      "figures": 1,
+      "floor": -1.9,
+      "maxKnee": 98.1,
+      "maxElbow": 80.8,
+      "reach": [],
+      "radius": 257
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      70,
+      391,
+      410
+    ],
+    "finish": [
+      15,
+      71,
+      464,
+      410
+    ],
+    "contact": [
+      66,
+      55,
+      389,
+      416
+    ],
+    "thumb": [
+      4,
+      23,
+      155,
+      137
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "22ecfcec234f38e667508861c3cef8b6adb676e8d2afba8ad324dd0437464bff",
+    "finish.webp": "97c142384e94389a525c88acaf4cf77443300f95eb166357e47c23a56911e97b",
+    "contact.webp": "ba0bd02302a53c795c8de1185bf599a49812078c518cd6605c3450611e77b2a4",
+    "thumb.webp": "0beb1f473ee8ce9d379af80fd3ed4f0dc1d8129339cdfbb6333501ef67b856eb",
+    "40.png": "29475882bbcdae9e792eb72e1e555a66554a09f672f3a247b5c994dcba286064"
+  }
+}

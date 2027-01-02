@@ -1,0 +1,113 @@
+{
+  "squat": {
+    "samples": 101,
+    "sole": "Fixed heel and toe at zero for both feet",
+    "plateDiameterMm": 450,
+    "barLengthMm": 2200,
+    "contact": "Bar to upper back",
+    "barSurfaceOffsetMm": [
+      -0.1,
+      -0.1
+    ],
+    "digitSurfaceOffsetMm": [
+      -0.25,
+      -0.25
+    ],
+    "elbowFlexDeg": [
+      134.876,
+      134.876
+    ],
+    "kneeFlexDeg": [
+      10.585,
+      124.639
+    ],
+    "finishHipBelowKneeMm": 36.719
+  },
+  "rdl": {
+    "samples": 101,
+    "sole": "Fixed heel and toe at zero for both feet",
+    "plateDiameterMm": 450,
+    "barLengthMm": 2200,
+    "contact": "Bar to front of leg",
+    "barSurfaceOffsetMm": [
+      7.303,
+      22.602
+    ],
+    "digitSurfaceOffsetMm": [
+      -0.25,
+      -0.25
+    ],
+    "elbowFlexDeg": [
+      0,
+      0
+    ],
+    "kneeFlexDeg": [
+      9.017,
+      42.485
+    ]
+  },
+  "lateral": {
+    "samples": 101,
+    "sole": "Fixed heel and toe at zero for both feet",
+    "digitSurfaceOffsetMm": [
+      -0.763,
+      0.06
+    ],
+    "elbowFlexDeg": [
+      10.763,
+      10.763
+    ],
+    "kneeFlexDeg": [
+      10.999,
+      10.999
+    ]
+  },
+  "curl": {
+    "samples": 101,
+    "sole": "Fixed heel and toe at zero for both feet",
+    "digitSurfaceOffsetMm": [
+      -0.763,
+      0.06
+    ],
+    "elbowFlexDeg": [
+      15,
+      137
+    ],
+    "kneeFlexDeg": [
+      10.999,
+      10.999
+    ]
+  },
+  "dbbench": {
+    "samples": 101,
+    "sole": "Fixed heel and toe at zero for both feet",
+    "digitSurfaceOffsetMm": [
+      -0.1,
+      -0.1
+    ],
+    "elbowFlexDeg": [
+      8,
+      124
+    ],
+    "kneeFlexDeg": [
+      88.709,
+      88.709
+    ]
+  },
+  "hammer": {
+    "samples": 101,
+    "sole": "Fixed heel and toe at zero for both feet",
+    "digitSurfaceOffsetMm": [
+      -0.763,
+      0.06
+    ],
+    "elbowFlexDeg": [
+      12,
+      128
+    ],
+    "kneeFlexDeg": [
+      10.999,
+      10.999
+    ]
+  }
+}

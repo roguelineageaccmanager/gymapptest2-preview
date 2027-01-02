@@ -1,0 +1,46 @@
+{
+  "id": "decline barbell bench press",
+  "slug": "decline-barbell-bench-press",
+  "family": "press",
+  "fit": [
+    "decline-barbell-bench-press",
+    "wide-grip-decline-barbell-bench-press"
+  ],
+  "group": "press-rack-16",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -310.45763177730123,
+    "cy": -517.709394449339,
+    "size": 2266.302725600064
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      337.5,
+      -482.9976881836258,
+      1287.502666423191
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "19c86ded47fbcf1ff8d41208eda4d44a8af6d37b29014f8399598d53c46f6adf",
+    "finish.webp": "b568240410563e4bfeaf96eca80ca1912ee202052466344f57bcaf65020c9013",
+    "contact.webp": "22e2f776ee55e9ea8a6310e71f4077b51dfa76f556ab409856f4a19d26e52447",
+    "thumb.webp": "03a943bd8f054b1a8d76b9a5f3f268594c34c9f85bca71c3a3ec5d206179ccb6",
+    "40.png": "71c087cfad06a8587e8b0fb550e0b59f167c45a380ac1f92ad567202547450f4"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "n": 121,
+  "id": "physioball hip bridge",
+  "key": "physioball-hip-bridge",
+  "family": "supports",
+  "group": "physioball-hip-bridge",
+  "fit": [
+    121
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -62.61436649032919,
+    "cy": -329.00777284837767,
+    "size": 1572.3172439735883
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -4.650421982112029e-13,
+      -444.9509928027957,
+      517.7790067327988
+    ],
+    "size": 850,
+    "groups": [
+      "body",
+      "shorts",
+      "ball",
+      "roller"
+    ],
+    "t": 1,
+    "label": "Upper back"
+  },
+  "thumb": 1,
+  "notes": "The upper back is supported on the ball through the hip lift. Both feet are flat.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 98.4,
+      "maxElbow": 118.7,
+      "reach": [],
+      "radius": 259
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 93,
+      "maxElbow": 118.7,
+      "reach": [],
+      "radius": 259
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 86.6,
+      "maxElbow": 118.7,
+      "reach": [],
+      "radius": 259
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 79.1,
+      "maxElbow": 118.7,
+      "reach": [],
+      "radius": 259
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 69.9,
+      "maxElbow": 118.7,
+      "reach": [],
+      "radius": 259
+    }
+  ],
+  "bounds": {
+    "start": [
+      54,
+      96,
+      464,
+      384
+    ],
+    "finish": [
+      15,
+      116,
+      464,
+      384
+    ],
+    "contact": [
+      82,
+      0,
+      419,
+      398
+    ],
+    "thumb": [
+      4,
+      38,
+      155,
+      128
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "c93b6a0e4ca7991b9d05f9e3486976b35f833ab4de94cd90092c64b5fd762000",
+    "finish.webp": "88e1cfaaba4106a94f172a68be9bbbad6fcd516a98417c1a17cfa96572727563",
+    "contact.webp": "94b6dc5872951e5d4193b0d23693d36e63d173a0279488e50885fc33b4f610d3",
+    "thumb.webp": "403a9e6e4c3e6238aee274c809cc4f8df79ae46c9e5dcde2f5ae74a4386e695d",
+    "40.png": "a426585f72432c188dc730928339ae1a801ffba087595740f081c3ae1946ce85"
+  }
+}

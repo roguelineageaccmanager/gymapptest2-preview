@@ -1,0 +1,47 @@
+{
+  "id": "close grip ez bar curl",
+  "slug": "close-grip-ez-bar-curl",
+  "family": "curls",
+  "fit": [
+    "ez-bar-curl",
+    "close-grip-ez-bar-curl-with-band",
+    "close-grip-ez-bar-curl"
+  ],
+  "group": "curls-ez",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 183.54253720027577,
+    "cy": -748.3858490676942,
+    "size": 1796.2561774569217
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -140,
+      240.44127176523023,
+      1411.18970484148
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 0
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "31da0db5b9e8ccb5fa49d24f8b6f077771cc98ae6446899ec1f888e35e9eecd9",
+    "finish.webp": "c0956511f80a911013effb584be9410c3e81ee3d7fa5b16c282cfc3661828b35",
+    "contact.webp": "6bb8d82cb18e5e184e94cb17292e2c3337ca194472487582a0586d88ef4175a5",
+    "thumb.webp": "d193687c7a240b901212c143f70d00243571ad5343b708d99118b830c2af6e11",
+    "40.png": "5bc3f85f4ceeeefe1662e67fbeaeb6d3075d063c5e8fdc50395261744347a850"
+  }
+}

@@ -1,0 +1,1720 @@
+{
+  "status": "Six private review studies. No app or artwork binding changes.",
+  "base": "3f979edb7c27f686df04e986e62803755a24ee84",
+  "assign": "4f6288fedb779ab2cb9f4776ec422cba1616e0d2",
+  "art": "8af0de4587c4c40d8bf7eacecdf596fac1f793db",
+  "coverage": {
+    "samples": 606,
+    "profiles": 12,
+    "phoneWidths": [
+      320,
+      375,
+      390,
+      430
+    ],
+    "screenshots": 24,
+    "conditions": "Fresh local lab demo, exact image-node request tags for the six assigned empty setup tuples only, original shared URL digests verified, emulated Chrome, Glass, Reduce Motion, no service worker or external requests.",
+    "interactiveGallery": "approval/Free-weights.html"
+  },
+  "notes": [
+    "The two full poses share one orthographic framing per exercise. Thumbnails use the full-pose framing. The two standing curl variants share a joint fit. Close-ups intentionally crop forearms and long weights.",
+    "Standing barbell and dumbbell dimensions are modeling choices. The PG04 silhouette follows the official photo. Fitting to a specific athlete and physical device testing are outside this review.",
+    "The Romanian Deadlift keeps the standing-first illustration order even though introductory text mentions picking up the bar. No existing text was changed."
+  ],
+  "records": [
+    {
+      "name": "Barbell Back Squat",
+      "exercise_id": "barbell back squat",
+      "attachment": "",
+      "position": "",
+      "wave": "1",
+      "action": "START BASE",
+      "role": "base",
+      "model": "Generic 2.2 m Olympic bar with 450 mm discs",
+      "review": "Pending visual approval",
+      "obstruction": "The near plate partly covers the near hand and knee at depth. Both heels stay down and the hips finish below the knees.",
+      "proof": "approval/squat.png",
+      "assumptions": [
+        "Standing after unracking, bar on the upper back. Illustrated midfoot and grip spacing are for this figure only.",
+        "Bar centre stays over the same point on the base of support. Hip descends below knee level. No rack forms part of the repetition."
+      ],
+      "references": [
+        "https://www.strengthlog.com/squat/",
+        "https://www.technogym.com/en-INT/product/professional-bar-2200mm_BA10.html"
+      ],
+      "summary": {
+        "samples": 101,
+        "sole": "Fixed heel and toe at zero for both feet",
+        "plateDiameterMm": 450,
+        "barLengthMm": 2200,
+        "contact": "Bar to upper back",
+        "barSurfaceOffsetMm": [
+          -0.1,
+          -0.1
+        ],
+        "digitSurfaceOffsetMm": [
+          -0.25,
+          -0.25
+        ],
+        "elbowFlexDeg": [
+          134.876,
+          134.876
+        ],
+        "kneeFlexDeg": [
+          10.585,
+          124.639
+        ],
+        "finishHipBelowKneeMm": 36.719
+      },
+      "framing": {
+        "slug": "squat",
+        "thumb": 1,
+        "sharedFit": [
+          "squat"
+        ],
+        "full": {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.068,
+          "cx": 33.49790494115814,
+          "cy": -861.7344130790212,
+          "size": 2089.0901208960568
+        },
+        "detail": {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "groups": [
+            "arm",
+            "hand",
+            "bar"
+          ],
+          "center": [
+            -399,
+            37,
+            1486.575089958133
+          ],
+          "size": 246,
+          "t": 0,
+          "cx": -334.92564172763394,
+          "cy": -913.1119325593122
+        },
+        "sources": {
+          "squat.mjs": "11e94bafa6752ae888510580cc88f8ad79c25d5df3a1c1d060fbd80e5ded30a8",
+          "bar.mjs": "691ebb2b91a1a37c355a3efbf518b6a4c8557f555275e1c5d5ea9528211ac7df",
+          "render.mjs": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+        }
+      },
+      "files": [
+        "renders/squat/start.webp",
+        "renders/squat/finish.webp",
+        "renders/squat/contact.webp",
+        "renders/squat/thumb.webp",
+        "renders/squat/40.png",
+        "renders/squat/start-master.webp",
+        "renders/squat/finish-master.webp",
+        "renders/squat/contact-master.webp"
+      ],
+      "originalAndPreview": {
+        "exercise_id": "barbell back squat",
+        "stored_label": "Barbell Back Squat",
+        "attachment": "",
+        "position": "",
+        "thumb": {
+          "request": "/assets/guide/figures/barbell-back-squat-t.webp",
+          "proofRequest": "/assets/guide/figures/barbell-back-squat-t.webp?agent2=squat-thumb",
+          "file": "renders/squat/thumb.webp",
+          "consumers": [
+            "back squat",
+            "barbell back squat"
+          ],
+          "sha256": "dbbe7d18202a4a81ca4761ae9543accbbf02a224046fe031027f0f36c11bb7b6",
+          "originalSHA256": "195252320ab7957163ca098a5b8407e8a6927cbd73e55aec8348d83b4262685a"
+        },
+        "start": {
+          "request": "/assets/guide/figures/barbell-back-squat-1.webp",
+          "proofRequest": "/assets/guide/figures/barbell-back-squat-1.webp?agent2=squat-start",
+          "file": "renders/squat/start.webp",
+          "consumers": [
+            "back squat",
+            "barbell back squat"
+          ],
+          "sha256": "44b775298afaf60faed0e566d66cf728abd2d9b79db36a2667828c65dee2deea",
+          "originalSHA256": "e82ea8687fa66353634f2acbaedda8568d7615df8413eb0bb10a7998377ea78c"
+        },
+        "finish": {
+          "request": "/assets/guide/figures/barbell-back-squat-2.webp",
+          "proofRequest": "/assets/guide/figures/barbell-back-squat-2.webp?agent2=squat-finish",
+          "file": "renders/squat/finish.webp",
+          "consumers": [
+            "back squat",
+            "barbell back squat"
+          ],
+          "sha256": "b6831505dc5b96387769a1c0aab03f67083d9e4ec123914f464cf1c3eeb8e1d5",
+          "originalSHA256": "1b0633fd422666db19c3709959dc9f4eabc46f61dedf8c3500f9b35f83407d3e"
+        }
+      },
+      "guideShots": [
+        "320-ultra-white-clear-outlines-squat-guide.png",
+        "390-graphite-filled-plain-squat-guide.png"
+      ],
+      "sharedFile": "Dedicated artwork path required before binding. Preserve existing file."
+    },
+    {
+      "name": "Romanian Deadlift",
+      "exercise_id": "romanian deadlift",
+      "attachment": "",
+      "position": "",
+      "wave": "1",
+      "action": "START BASE",
+      "role": "base",
+      "model": "Generic 2.2 m Olympic bar with 450 mm discs",
+      "review": "Pending visual approval",
+      "obstruction": "The torso hides the far grip, and the near plate overlaps the toe at the lower endpoint. The bar clears the knees throughout the hinge.",
+      "proof": "approval/rdl.png",
+      "assumptions": [
+        "The placed frames follow the existing illustrated order, standing to lowered. The older guide text opens with a floor pickup.",
+        "The model softens the knees while keeping the shins near vertical. The bar stops above the floor, near mid-shin."
+      ],
+      "references": [
+        "https://www.strengthlog.com/romanian-deadlift/",
+        "https://www.technogym.com/en-INT/product/professional-bar-2200mm_BA10.html"
+      ],
+      "summary": {
+        "samples": 101,
+        "sole": "Fixed heel and toe at zero for both feet",
+        "plateDiameterMm": 450,
+        "barLengthMm": 2200,
+        "contact": "Bar to front of leg",
+        "barSurfaceOffsetMm": [
+          7.303,
+          22.602
+        ],
+        "digitSurfaceOffsetMm": [
+          -0.25,
+          -0.25
+        ],
+        "elbowFlexDeg": [
+          0,
+          0
+        ],
+        "kneeFlexDeg": [
+          9.017,
+          42.485
+        ]
+      },
+      "framing": {
+        "slug": "rdl",
+        "thumb": 1,
+        "sharedFit": [
+          "rdl"
+        ],
+        "full": {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.068,
+          "cx": 96.93945003372363,
+          "cy": -695.2701082484787,
+          "size": 1866.8114213501829
+        },
+        "detail": {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "groups": [
+            "hand",
+            "arm",
+            "bar"
+          ],
+          "center": [
+            273,
+            83.99999999999999,
+            443.1661052197447
+          ],
+          "size": 247,
+          "t": 1,
+          "cx": 280.4803041245019,
+          "cy": -167.6233547989711
+        },
+        "sources": {
+          "rdl.mjs": "99a4e5542ca651e89cf76ca67515ea6647d516741dd288af91609104a6a744f2",
+          "bar.mjs": "691ebb2b91a1a37c355a3efbf518b6a4c8557f555275e1c5d5ea9528211ac7df",
+          "render.mjs": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+        }
+      },
+      "files": [
+        "renders/rdl/start.webp",
+        "renders/rdl/finish.webp",
+        "renders/rdl/contact.webp",
+        "renders/rdl/thumb.webp",
+        "renders/rdl/40.png",
+        "renders/rdl/start-master.webp",
+        "renders/rdl/finish-master.webp",
+        "renders/rdl/contact-master.webp"
+      ],
+      "originalAndPreview": {
+        "exercise_id": "romanian deadlift",
+        "stored_label": "Romanian Deadlift",
+        "attachment": "",
+        "position": "",
+        "thumb": {
+          "request": "/assets/guide/figures/romanian-deadlift-t.webp",
+          "proofRequest": "/assets/guide/figures/romanian-deadlift-t.webp?agent2=rdl-thumb",
+          "file": "renders/rdl/thumb.webp",
+          "consumers": [
+            "romanian deadlift"
+          ],
+          "sha256": "db50c76d92d94dbcffccd85d16147574fb049e0d9ab501c60f10e9d078f8a715",
+          "originalSHA256": "3b8e38ce125c01cea0a325d42e23fcae137f54e4a313d50563286cca6b0e47f4"
+        },
+        "start": {
+          "request": "/assets/guide/figures/romanian-deadlift-1.webp",
+          "proofRequest": "/assets/guide/figures/romanian-deadlift-1.webp?agent2=rdl-start",
+          "file": "renders/rdl/start.webp",
+          "consumers": [
+            "romanian deadlift"
+          ],
+          "sha256": "6af6e59248799eace0407bd8af3f300b7a532195b7f382e870c432cab201bead",
+          "originalSHA256": "a6183b0e6ceaa9d2edf212e6608cba14297fb34e6a59dd6daae34dacabe177f7"
+        },
+        "finish": {
+          "request": "/assets/guide/figures/romanian-deadlift-2.webp",
+          "proofRequest": "/assets/guide/figures/romanian-deadlift-2.webp?agent2=rdl-finish",
+          "file": "renders/rdl/finish.webp",
+          "consumers": [
+            "romanian deadlift"
+          ],
+          "sha256": "050d5cd621a565926af4a1191d38ba3a41db16c51ea5fac858597f7953200049",
+          "originalSHA256": "e02c756436f2d3b766a4fa0923b0bd061a0d27032ba350c2c250a2504f7aac5e"
+        }
+      },
+      "guideShots": [
+        "375-ultra-white-filled-outlines-rdl-guide.png",
+        "430-graphite-clear-outlines-rdl-guide.png"
+      ],
+      "sharedFile": "Single consumer on checked base."
+    },
+    {
+      "name": "Dumbbell Lateral Raise",
+      "exercise_id": "dumbbell lateral raise",
+      "attachment": "",
+      "position": "",
+      "wave": "1",
+      "action": "START BASE",
+      "role": "base",
+      "model": "Pair of fixed dumbbells",
+      "review": "Pending visual approval",
+      "obstruction": "The far hand is behind the torso at the start. Perspective makes the two weights look uneven at the top. Both elbows reach shoulder height.",
+      "proof": "approval/lateral.png",
+      "assumptions": [
+        "A slight forward sweep keeps the elbow soft as both upper arms rise to shoulder height. The torso stays upright and both palms start facing in. No bodyweight shift or shrug is implied."
+      ],
+      "references": [
+        "https://www.strengthlog.com/dumbbell-lateral-raise/"
+      ],
+      "summary": {
+        "samples": 101,
+        "sole": "Fixed heel and toe at zero for both feet",
+        "digitSurfaceOffsetMm": [
+          -0.763,
+          0.06
+        ],
+        "elbowFlexDeg": [
+          10.763,
+          10.763
+        ],
+        "kneeFlexDeg": [
+          10.999,
+          10.999
+        ]
+      },
+      "framing": {
+        "slug": "lateral",
+        "thumb": 1,
+        "sharedFit": [
+          "lateral"
+        ],
+        "full": {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.068,
+          "cx": 71.81099039090364,
+          "cy": -819.4167087930649,
+          "size": 1958.236660083538
+        },
+        "detail": {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "center": [
+            823.237883713472,
+            76.0799642483301,
+            1473.8794299749602
+          ],
+          "size": 348,
+          "groups": [
+            "arm",
+            "hand",
+            "bar"
+          ],
+          "t": 1,
+          "cx": 762.5932874874457,
+          "cy": -435.2742236682643
+        },
+        "sources": {
+          "lateral.mjs": "e2bcdd02498004a08d4962d2acb80efcb946170e1715968dc041add4beb6f552",
+          "weights.mjs": "07864a7afd237cd0a6c388911449ec634dcfdbb87983a0289ddd495f4897838a",
+          "render.mjs": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+        }
+      },
+      "files": [
+        "renders/lateral/start.webp",
+        "renders/lateral/finish.webp",
+        "renders/lateral/contact.webp",
+        "renders/lateral/thumb.webp",
+        "renders/lateral/40.png",
+        "renders/lateral/start-master.webp",
+        "renders/lateral/finish-master.webp",
+        "renders/lateral/contact-master.webp"
+      ],
+      "originalAndPreview": {
+        "exercise_id": "dumbbell lateral raise",
+        "stored_label": "Dumbbell Lateral Raise",
+        "attachment": "",
+        "position": "",
+        "thumb": {
+          "request": "/assets/guide/figures/dumbbell-lateral-raise-t.webp",
+          "proofRequest": "/assets/guide/figures/dumbbell-lateral-raise-t.webp?agent2=lateral-thumb",
+          "file": "renders/lateral/thumb.webp",
+          "consumers": [
+            "dumbbell lateral raise"
+          ],
+          "sha256": "00d5b178a72f9711f9b5cdca6a05e9e6d33dcc8d30f6efbb7b3751ffe92c8d9c",
+          "originalSHA256": "030de7ac22004d55fbfc03542700a08e4e448e81573f4590cb7cc82f8ed44019"
+        },
+        "start": {
+          "request": "/assets/guide/figures/dumbbell-lateral-raise-1.webp",
+          "proofRequest": "/assets/guide/figures/dumbbell-lateral-raise-1.webp?agent2=lateral-start",
+          "file": "renders/lateral/start.webp",
+          "consumers": [
+            "dumbbell lateral raise"
+          ],
+          "sha256": "68f8d0c49198a7b1b3fa6e4c23d332d60b2903245f82b8d477c60ac2fda7615b",
+          "originalSHA256": "52df5438c7f339c0623b5ab999ca0d1b4fbbf467e2ac51a30d95624c2175e5af"
+        },
+        "finish": {
+          "request": "/assets/guide/figures/dumbbell-lateral-raise-2.webp",
+          "proofRequest": "/assets/guide/figures/dumbbell-lateral-raise-2.webp?agent2=lateral-finish",
+          "file": "renders/lateral/finish.webp",
+          "consumers": [
+            "dumbbell lateral raise"
+          ],
+          "sha256": "34aaf6b53fcfba4ffdc5d3832fc10b93ecbe6e4d8748f845d19804323d41fac0",
+          "originalSHA256": "98e7de949206994002725d01e597e0087486606c91725c59c0f0a80f0d8dc306"
+        }
+      },
+      "guideShots": [
+        "390-ultra-white-clear-plain-lateral-guide.png",
+        "320-midnight-clear-plain-lateral-guide.png"
+      ],
+      "sharedFile": "Single consumer on checked base."
+    },
+    {
+      "name": "Dumbbell Curl",
+      "exercise_id": "dumbbell curl",
+      "attachment": "",
+      "position": "",
+      "wave": "5",
+      "action": "REVIEW",
+      "role": "base",
+      "model": "Pair of fixed dumbbells",
+      "review": "Pending visual approval",
+      "obstruction": "The torso obscures the far forearm and part of the near palm. The close-up shows the underhand grip at the top of the curl.",
+      "proof": "approval/curl.png",
+      "assumptions": [
+        "The guide for Dumbbell Curl omits explicit instructions. Its shared Dumbbell Bicep Curl source shows a continuous underhand grip. Keep Supinating Dumbbell Curl distinct. Both forearms move in synchrony."
+      ],
+      "references": [
+        "https://www.strengthlog.com/dumbbell-curl/"
+      ],
+      "summary": {
+        "samples": 101,
+        "sole": "Fixed heel and toe at zero for both feet",
+        "digitSurfaceOffsetMm": [
+          -0.763,
+          0.06
+        ],
+        "elbowFlexDeg": [
+          15,
+          137
+        ],
+        "kneeFlexDeg": [
+          10.999,
+          10.999
+        ]
+      },
+      "framing": {
+        "slug": "curl",
+        "thumb": 0,
+        "sharedFit": [
+          "curl",
+          "hammer"
+        ],
+        "full": {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.068,
+          "cx": 121.78943823011383,
+          "cy": -736.0386465520933,
+          "size": 1775.773687792089
+        },
+        "detail": {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "center": [
+            -217.9830286490664,
+            218.23947521999958,
+            1402.183433542766
+          ],
+          "size": 388,
+          "groups": [
+            "arm",
+            "hand",
+            "bar"
+          ],
+          "t": 1,
+          "cx": -90.01036293668581,
+          "cy": -937.8318156835865
+        },
+        "sources": {
+          "curl.mjs": "93afe26c97597230fbed753398f169644d78a8f1c131b8fde6b5537b9e48d147",
+          "weights.mjs": "07864a7afd237cd0a6c388911449ec634dcfdbb87983a0289ddd495f4897838a",
+          "render.mjs": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+        }
+      },
+      "files": [
+        "renders/curl/start.webp",
+        "renders/curl/finish.webp",
+        "renders/curl/contact.webp",
+        "renders/curl/thumb.webp",
+        "renders/curl/40.png",
+        "renders/curl/start-master.webp",
+        "renders/curl/finish-master.webp",
+        "renders/curl/contact-master.webp"
+      ],
+      "originalAndPreview": {
+        "exercise_id": "dumbbell curl",
+        "stored_label": "Dumbbell Curl",
+        "attachment": "",
+        "position": "",
+        "thumb": {
+          "request": "/assets/guide/figures/dumbbell-bicep-curl-t.webp",
+          "proofRequest": "/assets/guide/figures/dumbbell-bicep-curl-t.webp?agent2=curl-thumb",
+          "file": "renders/curl/thumb.webp",
+          "consumers": [
+            "dumbbell bicep curl",
+            "dumbbell curl"
+          ],
+          "sha256": "0051ef6c76a0a9c471ffdb2233c5c48574c11d34aecbf3bbb536ee9f4ad31899",
+          "originalSHA256": "25a8203d7a65abff6fbc84fd0cbbb8f1d08fa59b5d386eb1a11e05d5e8d2f4b8"
+        },
+        "start": {
+          "request": "/assets/guide/figures/dumbbell-bicep-curl-1.webp",
+          "proofRequest": "/assets/guide/figures/dumbbell-bicep-curl-1.webp?agent2=curl-start",
+          "file": "renders/curl/start.webp",
+          "consumers": [
+            "dumbbell bicep curl",
+            "dumbbell curl"
+          ],
+          "sha256": "948801fa7e43393f448290f0c2704dc51a9b9eb80ebdc4eb4bc4b2bc6c4c40cc",
+          "originalSHA256": "1e31ab7b2bb98f39cddfa38a5026c0edd5398dd2110f9b8a0d45f6209959f354"
+        },
+        "finish": {
+          "request": "/assets/guide/figures/dumbbell-bicep-curl-2.webp",
+          "proofRequest": "/assets/guide/figures/dumbbell-bicep-curl-2.webp?agent2=curl-finish",
+          "file": "renders/curl/finish.webp",
+          "consumers": [
+            "dumbbell bicep curl",
+            "dumbbell curl"
+          ],
+          "sha256": "4ada7006afb72435b7cb4d075ec1e66aebbdd30bcb4712a7a112d932773c3c12",
+          "originalSHA256": "0b788e3ae8b7944ac16c3c146c40f12fa34b43fa0fd750cc79f7385731fe22fe"
+        }
+      },
+      "guideShots": [
+        "430-ultra-white-filled-plain-curl-guide.png",
+        "375-midnight-filled-plain-curl-guide.png"
+      ],
+      "sharedFile": "Dedicated artwork path required before binding. Preserve existing file."
+    },
+    {
+      "name": "Flat Dumbbell Bench Press",
+      "exercise_id": "flat dumbbell bench press",
+      "attachment": "",
+      "position": "",
+      "wave": "5",
+      "action": "REVIEW",
+      "role": "base",
+      "model": "Technogym PG04, flat position",
+      "review": "Pending visual approval",
+      "obstruction": "The bench hides the far foot and the far hand overlaps a dumbbell head. Both feet are on the floor in the model.",
+      "proof": "approval/dbbench.png",
+      "assumptions": [
+        "PG04 Pure bench with both cushions at 0 degrees. Published length 1328 mm, width 510 mm. The listed 1318 mm height covers the raised configuration.",
+        "Flat pad top 450 mm, 300 mm width, hinge, wheel and handle locations estimated from the manufacturer image. No external rack or foot platform.",
+        "Pronated hands on matching fixed dumbbells. No mass inferred. The exercise video informs the path only."
+      ],
+      "references": [
+        "https://www.technogym.com/en-US/product/adjustable-bench_PG04.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=A74BAA8B-1898-438E-B300-65D581389EB9#page=74",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw4fc53483/product/PG04-NBV000/PG04_purestrength_adjustablebench_related_01_6.jpg",
+        "https://www.strengthlog.com/dumbbell-chest-press/"
+      ],
+      "summary": {
+        "samples": 101,
+        "sole": "Fixed heel and toe at zero for both feet",
+        "digitSurfaceOffsetMm": [
+          -0.1,
+          -0.1
+        ],
+        "elbowFlexDeg": [
+          8,
+          124
+        ],
+        "kneeFlexDeg": [
+          88.709,
+          88.709
+        ]
+      },
+      "framing": {
+        "slug": "dbbench",
+        "thumb": 0,
+        "sharedFit": [
+          "dbbench"
+        ],
+        "full": {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.068,
+          "cx": -164.5501532958603,
+          "cy": -428.0074115520522,
+          "size": 1714.964187705148
+        },
+        "detail": {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "center": [
+            235.41287127225075,
+            -524.9192183887294,
+            1176.8663181347856
+          ],
+          "size": 236,
+          "groups": [
+            "arm",
+            "hand",
+            "bar"
+          ],
+          "t": 0,
+          "cx": -38.577417775462834,
+          "cy": -68.52806649818268
+        },
+        "sources": {
+          "dbbench.mjs": "86a0386507d6e941c68d49248cc22e5b989b36402e95577393a99a0098987945",
+          "weights.mjs": "07864a7afd237cd0a6c388911449ec634dcfdbb87983a0289ddd495f4897838a",
+          "render.mjs": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+        }
+      },
+      "files": [
+        "renders/dbbench/start.webp",
+        "renders/dbbench/finish.webp",
+        "renders/dbbench/contact.webp",
+        "renders/dbbench/thumb.webp",
+        "renders/dbbench/40.png",
+        "renders/dbbench/start-master.webp",
+        "renders/dbbench/finish-master.webp",
+        "renders/dbbench/contact-master.webp"
+      ],
+      "originalAndPreview": {
+        "exercise_id": "flat dumbbell bench press",
+        "stored_label": "Flat Dumbbell Bench Press",
+        "attachment": "",
+        "position": "",
+        "thumb": {
+          "request": "/assets/guide/figures/flat-dumbbell-bench-press-t.webp",
+          "proofRequest": "/assets/guide/figures/flat-dumbbell-bench-press-t.webp?agent2=dbbench-thumb",
+          "file": "renders/dbbench/thumb.webp",
+          "consumers": [
+            "flat dumbbell bench press"
+          ],
+          "sha256": "6883fcaed80ffd11f7839c13a745e16bf218c08f911494f37daf6fe93878ef2f",
+          "originalSHA256": "cd9a29d3dd77c2ad190189dd497589df5f97a433399a9a702f0c13d9f950ba2c"
+        },
+        "start": {
+          "request": "/assets/guide/figures/flat-dumbbell-bench-press-1.webp",
+          "proofRequest": "/assets/guide/figures/flat-dumbbell-bench-press-1.webp?agent2=dbbench-start",
+          "file": "renders/dbbench/start.webp",
+          "consumers": [
+            "flat dumbbell bench press"
+          ],
+          "sha256": "d7548d4981de2705f4810944337b9e1879ecce9a76f8db676be1b55689cad8c1",
+          "originalSHA256": "add673dd141c0328afd556ffc140db6bcd98aa443245d54866152edccc6fb289"
+        },
+        "finish": {
+          "request": "/assets/guide/figures/flat-dumbbell-bench-press-2.webp",
+          "proofRequest": "/assets/guide/figures/flat-dumbbell-bench-press-2.webp?agent2=dbbench-finish",
+          "file": "renders/dbbench/finish.webp",
+          "consumers": [
+            "flat dumbbell bench press"
+          ],
+          "sha256": "6982d393eb50fdcc8bb4022709ae456bac77f919839c10f5e21d493127837972",
+          "originalSHA256": "d260fc1788cff60b3f44ed0f630a941ab4e9544feea9181c3397fa12aa137b9d"
+        }
+      },
+      "guideShots": [
+        "320-graphite-filled-outlines-dbbench-guide.png",
+        "390-midnight-clear-outlines-dbbench-guide.png"
+      ],
+      "sharedFile": "Single consumer on checked base."
+    },
+    {
+      "name": "Hammer Curl",
+      "exercise_id": "hammer curl",
+      "attachment": "",
+      "position": "",
+      "wave": "5",
+      "action": "REVIEW",
+      "role": "base",
+      "model": "Pair of fixed dumbbells",
+      "review": "Pending visual approval",
+      "obstruction": "The upper dumbbell head hides the grip at the top from this angle. The starting pose gives a clearer view of the neutral grip.",
+      "proof": "approval/hammer.png",
+      "assumptions": [
+        "Neutral palms remain opposed and the elbows stay in place. Both forearms move in synchrony."
+      ],
+      "references": [
+        "https://www.strengthlog.com/hammer-curl/"
+      ],
+      "summary": {
+        "samples": 101,
+        "sole": "Fixed heel and toe at zero for both feet",
+        "digitSurfaceOffsetMm": [
+          -0.763,
+          0.06
+        ],
+        "elbowFlexDeg": [
+          12,
+          128
+        ],
+        "kneeFlexDeg": [
+          10.999,
+          10.999
+        ]
+      },
+      "framing": {
+        "slug": "hammer",
+        "thumb": 1,
+        "sharedFit": [
+          "curl",
+          "hammer"
+        ],
+        "full": {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.068,
+          "cx": 121.78943823011383,
+          "cy": -736.0386465520933,
+          "size": 1775.773687792089
+        },
+        "detail": {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "center": [
+            318.165092039566,
+            66.53174106168296,
+            864.2706627041304
+          ],
+          "size": 340,
+          "groups": [
+            "arm",
+            "hand",
+            "bar"
+          ],
+          "t": 0,
+          "cx": 312.15786259916825,
+          "cy": -339.74395140772435
+        },
+        "sources": {
+          "hammer.mjs": "97866504509d0ed431bea7a8654c14d6d811bc83a7e88cffcf9523518330f4c5",
+          "weights.mjs": "07864a7afd237cd0a6c388911449ec634dcfdbb87983a0289ddd495f4897838a",
+          "render.mjs": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+        }
+      },
+      "files": [
+        "renders/hammer/start.webp",
+        "renders/hammer/finish.webp",
+        "renders/hammer/contact.webp",
+        "renders/hammer/thumb.webp",
+        "renders/hammer/40.png",
+        "renders/hammer/start-master.webp",
+        "renders/hammer/finish-master.webp",
+        "renders/hammer/contact-master.webp"
+      ],
+      "originalAndPreview": {
+        "exercise_id": "hammer curl",
+        "stored_label": "Hammer Curl",
+        "attachment": "",
+        "position": "",
+        "thumb": {
+          "request": "/assets/guide/figures/hammer-curl-t.webp",
+          "proofRequest": "/assets/guide/figures/hammer-curl-t.webp?agent2=hammer-thumb",
+          "file": "renders/hammer/thumb.webp",
+          "consumers": [
+            "hammer curl"
+          ],
+          "sha256": "b1b19fd47e2dd0c688d14f1379236ac8648d2617d738b6748e3c17fb61115896",
+          "originalSHA256": "13cc20cb1e097f48203d727883ba6a9019514311d43c7a3b66f1f70a5a00d175"
+        },
+        "start": {
+          "request": "/assets/guide/figures/hammer-curl-1.webp",
+          "proofRequest": "/assets/guide/figures/hammer-curl-1.webp?agent2=hammer-start",
+          "file": "renders/hammer/start.webp",
+          "consumers": [
+            "hammer curl"
+          ],
+          "sha256": "b2a145e6a5a669354a3624b5a78f7f99c1b5016a6239011d97e2882d969bdde3",
+          "originalSHA256": "b8ab2f4a6cfd6d911bfa1a425c64d8bc48b2b51f649583341d134415043daa4d"
+        },
+        "finish": {
+          "request": "/assets/guide/figures/hammer-curl-2.webp",
+          "proofRequest": "/assets/guide/figures/hammer-curl-2.webp?agent2=hammer-finish",
+          "file": "renders/hammer/finish.webp",
+          "consumers": [
+            "hammer curl"
+          ],
+          "sha256": "2eb28712a2d494bd9bced923f039de22ea13fc23b074cb3d2573646b368504f6",
+          "originalSHA256": "cff9249a9c23077d11c8da46eea26dade8fdaa5e236179b4b1c377d3b569cee3"
+        }
+      },
+      "guideShots": [
+        "375-graphite-clear-plain-hammer-guide.png",
+        "430-midnight-filled-outlines-hammer-guide.png"
+      ],
+      "sharedFile": "Single consumer on checked base."
+    }
+  ],
+  "outputs": [
+    {
+      "file": "README.md",
+      "sha256": "d43893affe1348cabd431aa99c3329c9cb7bea1e450db52104b22ae40e0cbc66"
+    },
+    {
+      "file": "visibility.json",
+      "sha256": "85b8273cd0316917ec8d144edc5add82458472b1566455d8bdc8af48c3e3611e"
+    },
+    {
+      "file": "render.mjs",
+      "sha256": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+    },
+    {
+      "file": "review.mjs",
+      "sha256": "10ad3f7e88971378cf3c61f5dc552f259dd8b87c2c7f304f20526fb077d2d60b"
+    },
+    {
+      "file": "review-template.html",
+      "sha256": "59f59203fd3be4390520c0c9108a0fd19b1217fb1d57a555c8439fadcdda5b1c"
+    },
+    {
+      "file": "geometry.mjs",
+      "sha256": "ed47171ebb3e201e7a4cf5ef11cf7b88953d502d890a05a70afaf739d4b1ab2d"
+    },
+    {
+      "file": "clearance.mjs",
+      "sha256": "f4cbc54d9780ac0833dd567e17608e70121738f18c0bb59d7665f61d50aa8dad"
+    },
+    {
+      "file": "dev-arms/contacts.mjs",
+      "sha256": "e8453c5599a87d7ec4b694885313aab322f531f0d2df96d445cb29a731f5981a"
+    },
+    {
+      "file": "dev-dbbench/check.mjs",
+      "sha256": "b80a64012acffdeb77776c1b7139bf4e427624a2c92053be9dfc3d69d562fdab"
+    },
+    {
+      "file": "bar.mjs",
+      "sha256": "691ebb2b91a1a37c355a3efbf518b6a4c8557f555275e1c5d5ea9528211ac7df"
+    },
+    {
+      "file": "weights.mjs",
+      "sha256": "07864a7afd237cd0a6c388911449ec634dcfdbb87983a0289ddd495f4897838a"
+    },
+    {
+      "file": "geometry.json",
+      "sha256": "00b207d8f7b9e236a088d29ce1487b429d0559d5a2d6baa5ba217e2efe98116f"
+    },
+    {
+      "file": "phones.cjs",
+      "sha256": "c29fda75ad84c3343ed8c65c746f7dacf384239ec4d78919aab74fc590b80ea6"
+    },
+    {
+      "file": "phones/checks.json",
+      "sha256": "5032e4552ae19f106d218cb2e2d7241a93a7d898c93dc6644b5ffb16a0d2bd67"
+    },
+    {
+      "file": "verify.mjs",
+      "sha256": "090dd77a6f5a5946d7ccddcf3170d40e45d9687c568e565d3d3e2196826757b2"
+    },
+    {
+      "file": "approval/curl.png",
+      "sha256": "0acf1332760a098be5c15cfd29352eba807b590df4e2e90b5acb354b20928af5"
+    },
+    {
+      "file": "approval/dbbench.png",
+      "sha256": "ec2c6d871fe43e39bedebb4b5f26444ddb6af657140bcc301d0f00c7ae1136b0"
+    },
+    {
+      "file": "approval/Free-weights.html",
+      "sha256": "22d30796cf59dc55eadf2580c298f440e1faa08546844182f8892eb71b1d9d45"
+    },
+    {
+      "file": "approval/hammer.png",
+      "sha256": "269b6c9168d9a4fd7a96f107425cc812b9ffeffe93576aeb06210ff10160d3ec"
+    },
+    {
+      "file": "approval/lateral.png",
+      "sha256": "a37a730cbb553b88744d9458ba7bf213fe614054c86d611d3bcfb434570430f0"
+    },
+    {
+      "file": "approval/rdl.png",
+      "sha256": "e2d5604286ae7a898fbbbf31eec747abdd53ba12209a1e2fb7858daf5e9548ba"
+    },
+    {
+      "file": "approval/squat.png",
+      "sha256": "d2fc3222098cf5b44dba7107dcbb180ebb09d0ee6c6433a2f6dd06283ffe2ff9"
+    },
+    {
+      "file": "phones/320-ultra-white-clear-outlines-plan.png",
+      "sha256": "7f06b32c3dd2a3641508693fb5a3663e40686dd414c6ff494514682fe0dd9565"
+    },
+    {
+      "file": "phones/320-ultra-white-clear-outlines-squat-guide.png",
+      "sha256": "aa0ba3338a7be75cf54a2c5309851557fdc62d1956c5c6cb40c3e44a37ef8eb9"
+    },
+    {
+      "file": "phones/375-ultra-white-filled-outlines-plan.png",
+      "sha256": "b69a0a26a91ebdaf80e793af7660caca1fd81ab05c7dac4b3ed433770c35bfff"
+    },
+    {
+      "file": "phones/375-ultra-white-filled-outlines-rdl-guide.png",
+      "sha256": "32091921776c5221d50df18968dc2c63cb1246a28929db5b3f78ff99725d20aa"
+    },
+    {
+      "file": "phones/390-ultra-white-clear-plain-plan.png",
+      "sha256": "1907c0e5d5336a0668eed8caa20b6b88a2f39e931fe1c360d94043ce31131ed1"
+    },
+    {
+      "file": "phones/390-ultra-white-clear-plain-lateral-guide.png",
+      "sha256": "f46fe66e31e2caa597f9c3fb37c211360fc841eb9ba58f0f17c2617011aa7a57"
+    },
+    {
+      "file": "phones/430-ultra-white-filled-plain-plan.png",
+      "sha256": "3ca3ba85f995b23eb2068a8f2fb92fbb7ad9db6c36dc23eafbae8cc7e72bb207"
+    },
+    {
+      "file": "phones/430-ultra-white-filled-plain-curl-guide.png",
+      "sha256": "afdf808d10459b5d1744e0f126cf0c894751b3b2c7b4847849259f1172ac2de0"
+    },
+    {
+      "file": "phones/320-graphite-filled-outlines-plan.png",
+      "sha256": "c0e84e575ef7f2caa83a3f7ffc75d7c327d304772c3f7fc33350802d9c7f6f1a"
+    },
+    {
+      "file": "phones/320-graphite-filled-outlines-dbbench-guide.png",
+      "sha256": "865897202df63bf940634811fb2bc50044735c7c0852de591afc31595b91ed12"
+    },
+    {
+      "file": "phones/375-graphite-clear-plain-plan.png",
+      "sha256": "72c1c626c5c5f44fb038b8804be5b4fac5a7829cc6d52111a6834c548556cc6d"
+    },
+    {
+      "file": "phones/375-graphite-clear-plain-hammer-guide.png",
+      "sha256": "900b861cb838e9d4c475ae7fa12071cb85c6eca8a0de0d3ecd986bdc69b58545"
+    },
+    {
+      "file": "phones/390-graphite-filled-plain-plan.png",
+      "sha256": "3463623f11fc0f004d8c842417a05977f51928bdddecc9923a2cee114a3f754b"
+    },
+    {
+      "file": "phones/390-graphite-filled-plain-squat-guide.png",
+      "sha256": "e7e34d25d7bc25508afbdde12f3edc5e89d7bbccd9fe6154e1ba907d9ab5d8b1"
+    },
+    {
+      "file": "phones/430-graphite-clear-outlines-plan.png",
+      "sha256": "214d82231941d73ccb4e2734073e6724f66296a82c30845e9d688c4eae8e8e6a"
+    },
+    {
+      "file": "phones/430-graphite-clear-outlines-rdl-guide.png",
+      "sha256": "be3e89c7b78a7762b4f48887256028ebecb4e487a89aeca1001307e95de244ca"
+    },
+    {
+      "file": "phones/320-midnight-clear-plain-plan.png",
+      "sha256": "1db60d99512717b3c923f9369887f0c7857130b389cfa1e98c65743c77c7b51d"
+    },
+    {
+      "file": "phones/320-midnight-clear-plain-lateral-guide.png",
+      "sha256": "826b45ef3c53364a3192f554bb0b4029ca290194c15b991b441664828badd964"
+    },
+    {
+      "file": "phones/375-midnight-filled-plain-plan.png",
+      "sha256": "40858215a5e771ac14f0351592634084ca3d95dd5efe611fb68784020744f346"
+    },
+    {
+      "file": "phones/375-midnight-filled-plain-curl-guide.png",
+      "sha256": "d308a72b7b89d3c9a725ac007afe7766500ea641578254e548eff3515fdce323"
+    },
+    {
+      "file": "phones/390-midnight-clear-outlines-plan.png",
+      "sha256": "a2fa1cecd547bc5c6358fd878bc3e627a1b94a95c292d2008b927a8d02fe244e"
+    },
+    {
+      "file": "phones/390-midnight-clear-outlines-dbbench-guide.png",
+      "sha256": "61fd6408db1b66e1d66c51662464b38e25507b8e680a09845eb41c49238de1cf"
+    },
+    {
+      "file": "phones/430-midnight-filled-outlines-plan.png",
+      "sha256": "8442ce57eee98d2a7fc51e83acfc58412b82cf4d73b116146b7b13554e12cc1c"
+    },
+    {
+      "file": "phones/430-midnight-filled-outlines-hammer-guide.png",
+      "sha256": "6ae2656249cca847b33fbffacb4f1f6a364f83753e3372df1d893161acdd5e8c"
+    },
+    {
+      "file": "squat.mjs",
+      "sha256": "11e94bafa6752ae888510580cc88f8ad79c25d5df3a1c1d060fbd80e5ded30a8"
+    },
+    {
+      "file": "renders/squat/scene.json",
+      "sha256": "a8e2ec9f1ff1a2b98a1ea87d7917b123831cc9cf0085a68176d457176a76563e"
+    },
+    {
+      "file": "renders/squat/start.webp",
+      "sha256": "44b775298afaf60faed0e566d66cf728abd2d9b79db36a2667828c65dee2deea",
+      "alphaBounds": [
+        124,
+        14,
+        355,
+        465
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/squat/finish.webp",
+      "sha256": "b6831505dc5b96387769a1c0aab03f67083d9e4ec123914f464cf1c3eeb8e1d5",
+      "alphaBounds": [
+        124,
+        125,
+        355,
+        465
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/squat/contact.webp",
+      "sha256": "0177e95a4df2d1a7734fb07228239a5665686788d131828d857cb85880d3f810",
+      "alphaBounds": [
+        0,
+        73,
+        479,
+        479
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/squat/thumb.webp",
+      "sha256": "dbbe7d18202a4a81ca4761ae9543accbbf02a224046fe031027f0f36c11bb7b6",
+      "alphaBounds": [
+        41,
+        41,
+        118,
+        155
+      ],
+      "pixels": [
+        160,
+        160
+      ]
+    },
+    {
+      "file": "renders/squat/40.png",
+      "sha256": "68022bc64f3a79ca9dc8fc03200f02beb4842778df1aed3c47e7da90837efab0",
+      "alphaBounds": [
+        10,
+        10,
+        29,
+        38
+      ],
+      "pixels": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "renders/squat/start-master.webp",
+      "sha256": "b14e1fe77127cdb535569b2b97d72e08dbbfd07e390c6e42e9295d7156fc2e28",
+      "alphaBounds": [
+        373,
+        42,
+        1067,
+        1397
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/squat/finish-master.webp",
+      "sha256": "d9e9f702b39fa37dbe53aa00c8e3b6a6a0e67edcb68424b5d404918afba165fa",
+      "alphaBounds": [
+        373,
+        374,
+        1067,
+        1397
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/squat/contact-master.webp",
+      "sha256": "ff9db868a2021bc070b0c8b500012f9498951c26c84873c8853869529b142d63",
+      "alphaBounds": [
+        0,
+        220,
+        1439,
+        1439
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "rdl.mjs",
+      "sha256": "99a4e5542ca651e89cf76ca67515ea6647d516741dd288af91609104a6a744f2"
+    },
+    {
+      "file": "renders/rdl/scene.json",
+      "sha256": "03140150008d9eecfed7e7695438fd83d5bf9be1a2b8531490decccc418f480d"
+    },
+    {
+      "file": "renders/rdl/start.webp",
+      "sha256": "6af6e59248799eace0407bd8af3f300b7a532195b7f382e870c432cab201bead",
+      "alphaBounds": [
+        116,
+        14,
+        374,
+        442
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/rdl/finish.webp",
+      "sha256": "050d5cd621a565926af4a1191d38ba3a41db16c51ea5fac858597f7953200049",
+      "alphaBounds": [
+        105,
+        119,
+        364,
+        465
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/rdl/contact.webp",
+      "sha256": "376ba17195b532421fc311204c5860adb2abe7a3a77ab63e5b0c7e3ceaf25a03",
+      "alphaBounds": [
+        0,
+        0,
+        479,
+        409
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/rdl/thumb.webp",
+      "sha256": "db50c76d92d94dbcffccd85d16147574fb049e0d9ab501c60f10e9d078f8a715",
+      "alphaBounds": [
+        35,
+        39,
+        121,
+        155
+      ],
+      "pixels": [
+        160,
+        160
+      ]
+    },
+    {
+      "file": "renders/rdl/40.png",
+      "sha256": "9859b4fb5f0c83d7f3ccb5e57c1bf447261537f818a9d62eef70c514ba94afaa",
+      "alphaBounds": [
+        8,
+        9,
+        30,
+        38
+      ],
+      "pixels": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "renders/rdl/start-master.webp",
+      "sha256": "04e7f3d95f8880388809be283c8847b664749792ed8edaf45fe22c6c5b2a7d84",
+      "alphaBounds": [
+        348,
+        42,
+        1124,
+        1327
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/rdl/finish-master.webp",
+      "sha256": "34d41c9b777b3c0270420d3ca8c331ef788ee33d9dc84f8006e264009da1738a",
+      "alphaBounds": [
+        315,
+        357,
+        1092,
+        1397
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/rdl/contact-master.webp",
+      "sha256": "af96616646c500ee89f381278ba8347040ae752c694d38cf52131b8131d278d2",
+      "alphaBounds": [
+        0,
+        0,
+        1439,
+        1227
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "lateral.mjs",
+      "sha256": "e2bcdd02498004a08d4962d2acb80efcb946170e1715968dc041add4beb6f552"
+    },
+    {
+      "file": "renders/lateral/scene.json",
+      "sha256": "cb17bc2070aab841adbeea775b22d2865ff3ed2e620bb74f928283dcbbce9335"
+    },
+    {
+      "file": "renders/lateral/start.webp",
+      "sha256": "68f8d0c49198a7b1b3fa6e4c23d332d60b2903245f82b8d477c60ac2fda7615b",
+      "alphaBounds": [
+        170,
+        55,
+        302,
+        465
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/lateral/finish.webp",
+      "sha256": "34aaf6b53fcfba4ffdc5d3832fc10b93ecbe6e4d8748f845d19804323d41fac0",
+      "alphaBounds": [
+        120,
+        14,
+        360,
+        465
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/lateral/contact.webp",
+      "sha256": "947e88dcd40c929e0c65ea39cbf509c2d8001a08c9bc87424f1c56b8b8137800",
+      "alphaBounds": [
+        0,
+        74,
+        390,
+        421
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/lateral/thumb.webp",
+      "sha256": "00d5b178a72f9711f9b5cdca6a05e9e6d33dcc8d30f6efbb7b3751ffe92c8d9c",
+      "alphaBounds": [
+        40,
+        4,
+        120,
+        155
+      ],
+      "pixels": [
+        160,
+        160
+      ]
+    },
+    {
+      "file": "renders/lateral/40.png",
+      "sha256": "d1f903542fcfbb043f3ebaa448c5420812e932967df2ccc930abc8537fe64846",
+      "alphaBounds": [
+        10,
+        1,
+        29,
+        38
+      ],
+      "pixels": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "renders/lateral/start-master.webp",
+      "sha256": "ecd1a2d082e95640c1d832162207d18e8bfe38bd07925911b2ac9e5f3c21dc44",
+      "alphaBounds": [
+        510,
+        166,
+        907,
+        1397
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/lateral/finish-master.webp",
+      "sha256": "feacdaa750dd4abc3ac7973f1a3f6ae2e2c45dd14fc4a12246049d1a592a4459",
+      "alphaBounds": [
+        360,
+        42,
+        1080,
+        1397
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/lateral/contact-master.webp",
+      "sha256": "d22e5aa0b7f2e99a581ccf4631b5492d8baadd91493c8289b5f43daffae464e4",
+      "alphaBounds": [
+        0,
+        224,
+        1170,
+        1266
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "curl.mjs",
+      "sha256": "93afe26c97597230fbed753398f169644d78a8f1c131b8fde6b5537b9e48d147"
+    },
+    {
+      "file": "renders/curl/scene.json",
+      "sha256": "ef3c8709e57a9adceed34974bf007bdfbfa0840b4f5c666eec0d5d5df0a5d726"
+    },
+    {
+      "file": "renders/curl/start.webp",
+      "sha256": "948801fa7e43393f448290f0c2704dc51a9b9eb80ebdc4eb4bc4b2bc6c4c40cc",
+      "alphaBounds": [
+        154,
+        14,
+        301,
+        465
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/curl/finish.webp",
+      "sha256": "4ada7006afb72435b7cb4d075ec1e66aebbdd30bcb4712a7a112d932773c3c12",
+      "alphaBounds": [
+        162,
+        14,
+        321,
+        465
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/curl/contact.webp",
+      "sha256": "e6d4e3cfc17ceb0765f5b981ba0c93c9b2cc753c3b288fab87d430787dc07748",
+      "alphaBounds": [
+        22,
+        65,
+        437,
+        479
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/curl/thumb.webp",
+      "sha256": "0051ef6c76a0a9c471ffdb2233c5c48574c11d34aecbf3bbb536ee9f4ad31899",
+      "alphaBounds": [
+        51,
+        4,
+        100,
+        155
+      ],
+      "pixels": [
+        160,
+        160
+      ]
+    },
+    {
+      "file": "renders/curl/40.png",
+      "sha256": "e9c251df44d0df8664df128a6cad1eb6fa1e01a4325eddcb8ab9b0c0f25b40a2",
+      "alphaBounds": [
+        12,
+        1,
+        25,
+        38
+      ],
+      "pixels": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "renders/curl/start-master.webp",
+      "sha256": "515385314b0868f37927dd082a1cce8befecafbec961cd0950514206d63bcb02",
+      "alphaBounds": [
+        464,
+        42,
+        905,
+        1397
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/curl/finish-master.webp",
+      "sha256": "0eab327eb96941a358bd3710caa5660be74cf06e7acb73f6bbf42411869551da",
+      "alphaBounds": [
+        486,
+        42,
+        963,
+        1397
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/curl/contact-master.webp",
+      "sha256": "53c5a375327ad38da3e5dea7daf2cb82dc6b8e14b883a13e749100d650631dba",
+      "alphaBounds": [
+        66,
+        194,
+        1313,
+        1439
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "dbbench.mjs",
+      "sha256": "86a0386507d6e941c68d49248cc22e5b989b36402e95577393a99a0098987945"
+    },
+    {
+      "file": "renders/dbbench/scene.json",
+      "sha256": "485e805b6876bb17c4a3b40ed32738da56ca61855704359daeb799398bbb7ad8"
+    },
+    {
+      "file": "renders/dbbench/start.webp",
+      "sha256": "d7548d4981de2705f4810944337b9e1879ecce9a76f8db676be1b55689cad8c1",
+      "alphaBounds": [
+        14,
+        30,
+        465,
+        450
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/dbbench/finish.webp",
+      "sha256": "6982d393eb50fdcc8bb4022709ae456bac77f919839c10f5e21d493127837972",
+      "alphaBounds": [
+        14,
+        115,
+        465,
+        450
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/dbbench/contact.webp",
+      "sha256": "1a26351ef873125cfb1c387208851e6b5c4dac4bde96af3e2992b8409ea895f5",
+      "alphaBounds": [
+        0,
+        0,
+        479,
+        479
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/dbbench/thumb.webp",
+      "sha256": "6883fcaed80ffd11f7839c13a745e16bf218c08f911494f37daf6fe93878ef2f",
+      "alphaBounds": [
+        4,
+        9,
+        155,
+        150
+      ],
+      "pixels": [
+        160,
+        160
+      ]
+    },
+    {
+      "file": "renders/dbbench/40.png",
+      "sha256": "4507bdb7bb8d6b93a85e7580814219352c395a67d32448048ac25e4595807f67",
+      "alphaBounds": [
+        1,
+        2,
+        38,
+        37
+      ],
+      "pixels": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "renders/dbbench/start-master.webp",
+      "sha256": "650a604c7ed42747ed80202743b42413d223eac3e2137ded850123bd8faf4244",
+      "alphaBounds": [
+        42,
+        89,
+        1397,
+        1350
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/dbbench/finish-master.webp",
+      "sha256": "fa46b898c6fc36e8e431ee3c4602dfa27f857d32186723014755e0f92e45182c",
+      "alphaBounds": [
+        42,
+        346,
+        1397,
+        1350
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/dbbench/contact-master.webp",
+      "sha256": "bdf62588b5ecee192ec2d4d7ad713203fa9bda767d47cc31e601925abc3393de",
+      "alphaBounds": [
+        0,
+        0,
+        1439,
+        1439
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "hammer.mjs",
+      "sha256": "97866504509d0ed431bea7a8654c14d6d811bc83a7e88cffcf9523518330f4c5"
+    },
+    {
+      "file": "renders/hammer/scene.json",
+      "sha256": "42215610635fa61159d0a287aa4d5bdb007181fd98d677199ac9af49925a85fb"
+    },
+    {
+      "file": "renders/hammer/start.webp",
+      "sha256": "b2a145e6a5a669354a3624b5a78f7f99c1b5016a6239011d97e2882d969bdde3",
+      "alphaBounds": [
+        145,
+        14,
+        303,
+        465
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/hammer/finish.webp",
+      "sha256": "2eb28712a2d494bd9bced923f039de22ea13fc23b074cb3d2573646b368504f6",
+      "alphaBounds": [
+        162,
+        14,
+        334,
+        465
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/hammer/contact.webp",
+      "sha256": "fb52f5fb15eb2f940b467feeab8a385a5b577c91ac78e554b6d6052ff0624b0a",
+      "alphaBounds": [
+        13,
+        0,
+        417,
+        463
+      ],
+      "pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "renders/hammer/thumb.webp",
+      "sha256": "b1b19fd47e2dd0c688d14f1379236ac8648d2617d738b6748e3c17fb61115896",
+      "alphaBounds": [
+        54,
+        4,
+        111,
+        155
+      ],
+      "pixels": [
+        160,
+        160
+      ]
+    },
+    {
+      "file": "renders/hammer/40.png",
+      "sha256": "1ce93bdfa8fa5d31e436a40241096b621b3d77d7976381deced5dfbafc5ac5c0",
+      "alphaBounds": [
+        13,
+        1,
+        27,
+        38
+      ],
+      "pixels": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "renders/hammer/start-master.webp",
+      "sha256": "0e9ca9734f363c0fdd66a242d7039811b0b22965938bb87d239dabcd269d55c3",
+      "alphaBounds": [
+        435,
+        42,
+        909,
+        1397
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/hammer/finish-master.webp",
+      "sha256": "a409ddac5b104baab1871ca7b0c28d2ae1dcafb373a658b2e2f4af6ed83c1d20",
+      "alphaBounds": [
+        487,
+        42,
+        1005,
+        1397
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "file": "renders/hammer/contact-master.webp",
+      "sha256": "17bb6feb1b29386f19fac7a7a4c064c88a0095cb01b13e652ae7934e4b1745da",
+      "alphaBounds": [
+        41,
+        0,
+        1251,
+        1391
+      ],
+      "pixels": [
+        1440,
+        1440
+      ]
+    }
+  ]
+}

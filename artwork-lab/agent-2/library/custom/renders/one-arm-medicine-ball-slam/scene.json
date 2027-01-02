@@ -1,0 +1,110 @@
+{
+  "n": 67,
+  "id": "one arm medicine ball slam",
+  "key": "one-arm-medicine-ball-slam",
+  "family": "implements",
+  "group": "one-arm-medicine-ball-slam",
+  "fit": [
+    67
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 223.47634974355202,
+    "cy": -819.3045139250521,
+    "size": 2107.665504189704
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      182.55890515133706,
+      -44.302544328953445,
+      2080.1660992874417
+    ],
+    "size": 410,
+    "t": 0,
+    "label": "Single-hand windup"
+  },
+  "thumb": 1,
+  "notes": "The hand on the rear-leg side holds a smaller ball overhead. The second frame shows the ball descending ahead of the feet.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 19.3,
+      "maxElbow": 52.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 84.4,
+      "maxElbow": 54,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 84.4,
+      "maxElbow": 54,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 84.4,
+      "maxElbow": 54,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 84.4,
+      "maxElbow": 54,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      142,
+      15,
+      268,
+      464
+    ],
+    "finish": [
+      125,
+      149,
+      354,
+      464
+    ],
+    "contact": [
+      0,
+      73,
+      279,
+      419
+    ],
+    "thumb": [
+      41,
+      49,
+      118,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "34a69c83d4a9e8da95dd168ac550a3aead124a35551468bb8a1df8d842049151",
+    "finish.webp": "9431233f8f853193cb5fd9743b35c6dfabec61488a2b580d70f9277074530cd9",
+    "contact.webp": "40bea7dd42a7aa12f891f128a444e527e8c15c39416ac6d30d3681c65dad2a71",
+    "thumb.webp": "8eeca480239abcb5c337b0f6b05fda31bfb51f3f4e26f07fac5b3950521c3c66",
+    "40.png": "39ce9fa31d05ff68f173e69a6f7b3682994cfd001a4fa10aec88e9589637e5ad"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "n": 96,
+  "id": "side leg raises",
+  "key": "side-leg-raises",
+  "family": "floorwork",
+  "group": "floor-support-post",
+  "fit": [
+    51,
+    96
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 47.04976970182932,
+    "cy": -733.6709222475855,
+    "size": 1798.8308078552059
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      445.0037040347153,
+      10.846610963528132,
+      688.9808815313725
+    ],
+    "size": 647,
+    "t": 1,
+    "label": "Raised leg"
+  },
+  "thumb": 1,
+  "notes": "A light hand contact supports the standing leg. The other leg swings straight out to the side.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 2.3,
+      "maxElbow": 43.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 2.3,
+      "maxElbow": 43.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 2.3,
+      "maxElbow": 43.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 2.3,
+      "maxElbow": 43.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 2.3,
+      "maxElbow": 43.6,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      184,
+      15,
+      336,
+      456
+    ],
+    "finish": [
+      184,
+      15,
+      381,
+      464
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      61,
+      4,
+      127,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "0f5b31bcddacdeb3327ab18b141cb9d3d7ee695affeed4092978f479dd0f405b",
+    "finish.webp": "9d491e86cffbedf473bcd5f7e93026e5537ea02d3636950b7c767e2926b8e5d9",
+    "contact.webp": "19f7cb15c725300ad83bbd47de37e701e6129ee805251976e146053d27f6dbaa",
+    "thumb.webp": "8de109bdc01eefb103585803184689f32e548acea9c767f6053b30223cb6088c",
+    "40.png": "89174b109ad2be993e98ed4475305d41450ab9f25e25036510b1a26362342a90"
+  }
+}

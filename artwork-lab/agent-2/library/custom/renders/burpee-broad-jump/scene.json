@@ -1,0 +1,110 @@
+{
+  "n": 14,
+  "id": "burpee broad jump",
+  "key": "burpee-broad-jump",
+  "family": "floorwork",
+  "group": "burpee-broad-jump",
+  "fit": [
+    14
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -22.403106780148164,
+    "cy": -530.8557128568908,
+    "size": 2917.0615097345208
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      194,
+      525,
+      0
+    ],
+    "size": 580,
+    "t": 1,
+    "label": "Landing stance"
+  },
+  "thumb": 1,
+  "notes": "No written steps. A low burpee leads to a two-foot broad-jump landing.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 107.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 94,
+      "maxElbow": 25.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 126.1,
+      "maxElbow": 25.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 126.7,
+      "maxElbow": 25.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 95.3,
+      "maxElbow": 25.4,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      261,
+      302,
+      391
+    ],
+    "finish": [
+      261,
+      88,
+      464,
+      329
+    ],
+    "contact": [
+      0,
+      0,
+      315,
+      256
+    ],
+    "thumb": [
+      86,
+      29,
+      155,
+      110
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "b202db6dc231f3ec17257da01d7f90dc63b4e4b4f82cbf4665b88709f787d7a9",
+    "finish.webp": "da0da570df85accd44a00f018f876dc46fe00f18c95fe191220b744eeab608c3",
+    "contact.webp": "9ac173ee70e27d7918366d7288362e76921015606e24b7efba83c01b9a935468",
+    "thumb.webp": "85c9eb9f5c9cdb7000d2c508ab2d2e77b341f70186eb1d353398381fbdeb1e31",
+    "40.png": "87daadfba2d40fd83bd9148fbbe432357497be9b5118c1a3a4297f305d7779cf"
+  }
+}

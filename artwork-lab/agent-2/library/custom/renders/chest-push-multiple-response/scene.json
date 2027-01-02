@@ -1,0 +1,115 @@
+{
+  "n": 17,
+  "id": "chest push (multiple response)",
+  "key": "chest-push-multiple-response",
+  "family": "implements",
+  "group": "chest-push-multiple-response",
+  "fit": [
+    17
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 429.14918122421113,
+    "cy": -718.2589890350735,
+    "size": 2418.106056926715
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      292.2848724545635,
+      903.6090249667596
+    ],
+    "size": 574,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Two-hand grip"
+  },
+  "thumb": 1,
+  "notes": "A kneeling rebound pass uses a target panel and knee mat. The finish shows release before the hands catch the fall.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -20,
+      "maxKnee": 109.5,
+      "maxElbow": 124.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -20,
+      "maxKnee": 94.5,
+      "maxElbow": 16.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -20,
+      "maxKnee": 94.5,
+      "maxElbow": 16.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -20,
+      "maxKnee": 94.5,
+      "maxElbow": 16.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -20,
+      "maxKnee": 94.5,
+      "maxElbow": 16.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      31,
+      464,
+      449
+    ],
+    "finish": [
+      15,
+      31,
+      464,
+      449
+    ],
+    "contact": [
+      0,
+      115,
+      319,
+      419
+    ],
+    "thumb": [
+      4,
+      10,
+      155,
+      150
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "61ab4bfaf73761952f18fcc797beb67b1c9739ff3241df2a6fdc7786ad0ca828",
+    "finish.webp": "6c7bf63e5d20a220f227c4985263c5acd50fee3a0b7d64ad24a95494ac7a442b",
+    "contact.webp": "0a0b22314e30652c1c7c16c0047dda805ab64188db388792160c087a9b9ce0a2",
+    "thumb.webp": "993772a5550fc714c255d39a305205d904c761b5e218cd376a6bca59ef294196",
+    "40.png": "2142c90a698f0b5262d07b4bb5522f4997ce4a9b947c8f8a9a9a9c26775a9a62"
+  }
+}

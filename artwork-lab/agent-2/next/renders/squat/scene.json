@@ -1,0 +1,40 @@
+{
+  "slug": "squat",
+  "thumb": 1,
+  "sharedFit": [
+    "squat"
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 33.49790494115814,
+    "cy": -861.7344130790212,
+    "size": 2089.0901208960568
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "center": [
+      -399,
+      37,
+      1486.575089958133
+    ],
+    "size": 246,
+    "t": 0,
+    "cx": -334.92564172763394,
+    "cy": -913.1119325593122
+  },
+  "sources": {
+    "squat.mjs": "11e94bafa6752ae888510580cc88f8ad79c25d5df3a1c1d060fbd80e5ded30a8",
+    "bar.mjs": "691ebb2b91a1a37c355a3efbf518b6a4c8557f555275e1c5d5ea9528211ac7df",
+    "render.mjs": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+  }
+}

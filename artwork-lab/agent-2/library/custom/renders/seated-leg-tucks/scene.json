@@ -1,0 +1,119 @@
+{
+  "n": 94,
+  "id": "seated leg tucks",
+  "key": "seated-leg-tucks",
+  "family": "floorwork",
+  "group": "seated-leg-tucks",
+  "fit": [
+    94
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -22.104405920112526,
+    "cy": -410.0756724046764,
+    "size": 1895.246248353385
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      166,
+      -102.00000000000001,
+      468.00000000000006
+    ],
+    "size": 521,
+    "groups": [
+      "arm",
+      "hand",
+      "pad",
+      "frame",
+      "link",
+      "bar",
+      "support"
+    ],
+    "t": 0,
+    "label": "Bench edge"
+  },
+  "thumb": 1,
+  "notes": "Both hands brace at the bench edges while the torso and raised knees draw together, following the guide.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 4,
+      "maxElbow": 52.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 30.5,
+      "maxElbow": 45.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 57,
+      "maxElbow": 38,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 83.5,
+      "maxElbow": 28.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 110,
+      "maxElbow": 14.6,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      96,
+      464,
+      421
+    ],
+    "finish": [
+      15,
+      59,
+      382,
+      421
+    ],
+    "contact": [
+      0,
+      0,
+      323,
+      419
+    ],
+    "thumb": [
+      4,
+      19,
+      127,
+      140
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "4947e602e2d8c8f8170032ffeee3344926337c77a215d0aa1e9b0c4e9b2a5945",
+    "finish.webp": "b1602bcb756c0407b50a2fc1ee2b3a0f53b10a8fb69f1a4014bb2bf9d492d2a7",
+    "contact.webp": "33fd2d7a99fb240b8b1a57a91ffa69d302c8954d5c221cccca80217e425d8b4f",
+    "thumb.webp": "34bf1f61ef4f2fedeefa225879c96b0c6d3bc838023d5e6836c6e32d29409021",
+    "40.png": "eed47cbd62556cb8509640e8eac647b39c9d8d44732b78b519402d50764822b9"
+  }
+}

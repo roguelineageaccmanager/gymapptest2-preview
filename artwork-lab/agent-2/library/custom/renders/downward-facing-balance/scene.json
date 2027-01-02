@@ -1,0 +1,111 @@
+{
+  "n": 27,
+  "id": "downward facing balance",
+  "key": "downward-facing-balance",
+  "family": "mobility",
+  "group": "mobility-55cm-ball",
+  "fit": [
+    27,
+    78
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -18.8126083108707,
+    "cy": -254.97608164062956,
+    "size": 2140.8712272154876
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      0,
+      532
+    ],
+    "size": 737,
+    "t": 1,
+    "label": "Abdomen on ball"
+  },
+  "thumb": 1,
+  "notes": "The ball bears the abdomen as both hands walk forward and both legs lift.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -4.5,
+      "maxKnee": 9.2,
+      "maxElbow": 36,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -4.8,
+      "maxKnee": 7.5,
+      "maxElbow": 42.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5,
+      "maxKnee": 6.1,
+      "maxElbow": 42.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5.2,
+      "maxKnee": 5,
+      "maxElbow": 36.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -4.7,
+      "maxKnee": 4.6,
+      "maxElbow": 6.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      35,
+      127,
+      404,
+      355
+    ],
+    "finish": [
+      15,
+      127,
+      464,
+      307
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      5,
+      42,
+      155,
+      102
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "bdefcb5964a215ced5ef5b3c1e6d57577c6c17d99ef7f33efbf06b2b96b0e826",
+    "finish.webp": "bf28fdcafa6f25c80eb529096b03d9c8600fecb6ff67ee429fe7d6e1e156c032",
+    "contact.webp": "d4fa634ec97dcbba3d1353b9f22183ad579db5286d6dffdcee9ee623c4141b00",
+    "thumb.webp": "6718540b2bbf8716b73c115984f24bdec43731d72a77a9a04aa92bc5bb2bd32c",
+    "40.png": "da9a6b7fffbfe77f11e41cfd48a17b4980ac26cefdec0a6210ab423cf329f0e9"
+  }
+}

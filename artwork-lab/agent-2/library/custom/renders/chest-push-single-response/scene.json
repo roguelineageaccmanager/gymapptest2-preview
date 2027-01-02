@@ -1,0 +1,115 @@
+{
+  "n": 18,
+  "id": "chest push (single response)",
+  "key": "chest-push-single-response",
+  "family": "implements",
+  "group": "chest-push-single-response",
+  "fit": [
+    18
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 426.98119835742716,
+    "cy": -424.17902571368523,
+    "size": 2413.449229728863
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      221.8113250985707,
+      861.3558949254359
+    ],
+    "size": 574,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Two-hand grip"
+  },
+  "thumb": 1,
+  "notes": "The single pass shows forward hip drive from both knees, before the hands catch the fall.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -20,
+      "maxKnee": 118.5,
+      "maxElbow": 119.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -20,
+      "maxKnee": 73.5,
+      "maxElbow": 16.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -20,
+      "maxKnee": 73.5,
+      "maxElbow": 16.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -20,
+      "maxKnee": 73.5,
+      "maxElbow": 16.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -20,
+      "maxKnee": 73.5,
+      "maxElbow": 16.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      89,
+      340,
+      391
+    ],
+    "finish": [
+      15,
+      95,
+      464,
+      391
+    ],
+    "contact": [
+      0,
+      115,
+      319,
+      419
+    ],
+    "thumb": [
+      4,
+      31,
+      155,
+      130
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "0ca357a23c23dc3ab4851083d090d41c127a1e5b90b5cfb5ce4b0cd681dc643e",
+    "finish.webp": "4d370d61c6928ee0e42a34a81b6dafdaa57c2872e0875804aa66cc3a26951312",
+    "contact.webp": "a023f942f1655fdfd9858c956428d6150bbc6328fb7ed6ced13fdbac4ee113d1",
+    "thumb.webp": "632f2e310b0523cd7e9967aa42e10f75ea75d1b46b3bc6c08a023f7e813830ad",
+    "40.png": "499727e477c093018eb48c506201f9ef1b5fbf2bfc76c0c47ae43b09152db227"
+  }
+}

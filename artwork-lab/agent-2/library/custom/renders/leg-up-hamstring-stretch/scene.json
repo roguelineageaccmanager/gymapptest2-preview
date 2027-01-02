@@ -1,0 +1,118 @@
+{
+  "n": 52,
+  "id": "leg up hamstring stretch",
+  "key": "leg-up-hamstring-stretch",
+  "family": "mobility",
+  "group": "leg-up-hamstring-stretch",
+  "fit": [
+    52
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -82.10892173764864,
+    "cy": -354.2069047164261,
+    "size": 1555.4081188045793
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      94,
+      -126.88931984966771,
+      537.0362640879574
+    ],
+    "size": 569,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Thigh support"
+  },
+  "thumb": 1,
+  "notes": "Both hands support the raised thigh as the knee opens. The other foot stays flat.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 97.5,
+      "maxElbow": 46.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 97.5,
+      "maxElbow": 50.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 97.5,
+      "maxElbow": 54.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 97.5,
+      "maxElbow": 58.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 97.5,
+      "maxElbow": 62,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      71,
+      464,
+      408
+    ],
+    "finish": [
+      15,
+      99,
+      464,
+      408
+    ],
+    "contact": [
+      0,
+      0,
+      329,
+      419
+    ],
+    "thumb": [
+      4,
+      33,
+      155,
+      136
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "f10bfc32a9e9dea5ac9c68d981b3ef46f2b1a44803e89ab110226867c0fa2c72",
+    "finish.webp": "e63c18625008fd9995118eea62dff7f3526bbf42865108ebd7c9ce3d8d76927b",
+    "contact.webp": "cb79b5426f858764a0d19da77b46740b2c070748dc92c4b6e4cb4cafb288aa66",
+    "thumb.webp": "bd6a1157c77442da6a0bec304748bd0ea787f295857da0ceb851f031f0cecb60",
+    "40.png": "9faf3526f7b1cb96bc9128974fa2e875337deb3090172501c654d880aa09fadf"
+  }
+}

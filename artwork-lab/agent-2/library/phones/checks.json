@@ -1,0 +1,2222 @@
+{
+  "status": "Six representative library studies in local Preview. No app changes.",
+  "head": "3f979edb7c27f686df04e986e62803755a24ee84",
+  "mode": "Fresh local lab demo, exact image-node request tags for six assigned empty setup tuples only. All 18 original files matched the pinned app and untagged requests in all three palettes. Emulated Chrome, Glass, Reduce Motion, no service workers or external requests.",
+  "chrome": "159.0.8154.113",
+  "screenshots": "CSS pixels, DPR 2",
+  "sources": {
+    "conventional-deadlift": {
+      "exercise_id": "conventional deadlift",
+      "stored_label": "Conventional Deadlift",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/conventional-deadlift-t.webp",
+        "proofRequest": "/assets/guide/figures/conventional-deadlift-t.webp?agent2=conventional-deadlift-thumb",
+        "file": "renders/conventional-deadlift/thumb.webp",
+        "consumers": [
+          "conventional deadlift"
+        ],
+        "sha256": "b30067a7ab02749b236c319a5e0e96195e3decf1bd25727d05f6ee517d7014d2",
+        "originalSHA256": "989b101e312ce1377844b5fcaa005bea1d60516263545b91ad98ab91d11a92a9"
+      },
+      "start": {
+        "request": "/assets/guide/figures/conventional-deadlift-1.webp",
+        "proofRequest": "/assets/guide/figures/conventional-deadlift-1.webp?agent2=conventional-deadlift-start",
+        "file": "renders/conventional-deadlift/start.webp",
+        "consumers": [
+          "conventional deadlift"
+        ],
+        "sha256": "d30331b18ecfffc958873f67d5c385e447e8ba8af861794081cd6a4b18e7cd46",
+        "originalSHA256": "d1e5df0a26076c50ba4292c49735010eb77fb671828961377eaa7f2db1ab4824"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/conventional-deadlift-2.webp",
+        "proofRequest": "/assets/guide/figures/conventional-deadlift-2.webp?agent2=conventional-deadlift-finish",
+        "file": "renders/conventional-deadlift/finish.webp",
+        "consumers": [
+          "conventional deadlift"
+        ],
+        "sha256": "0099d282ca478f8b48fc35a054fbaa50eef39991316d7b08c55541afe47851cb",
+        "originalSHA256": "674fa916fd5fe3d43ba43c99e099a72404076668fc5ec83fbd18920d2f5b2cd5"
+      }
+    },
+    "overhead-press": {
+      "exercise_id": "overhead press",
+      "stored_label": "Overhead Press",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/overhead-press-t.webp",
+        "proofRequest": "/assets/guide/figures/overhead-press-t.webp?agent2=overhead-press-thumb",
+        "file": "renders/overhead-press/thumb.webp",
+        "consumers": [
+          "overhead press"
+        ],
+        "sha256": "545c58649339001d46d76e9ee2fac49d3cd2bf43a2c142e3c0e90a57ab093b78",
+        "originalSHA256": "be4811ec7a31da2b0e188a77f445b7dffdca4ea1e03fdd672b3c5543148ef7ab"
+      },
+      "start": {
+        "request": "/assets/guide/figures/overhead-press-1.webp",
+        "proofRequest": "/assets/guide/figures/overhead-press-1.webp?agent2=overhead-press-start",
+        "file": "renders/overhead-press/start.webp",
+        "consumers": [
+          "overhead press"
+        ],
+        "sha256": "5c77b8535dd3c4722df0219b745d479a4595da2b0eee971105ecafcd4007a325",
+        "originalSHA256": "cf1b1b3e6dca6b8170d20d958bfcdf829e0cd3c6c4f9649c29dde57aef40cde7"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/overhead-press-2.webp",
+        "proofRequest": "/assets/guide/figures/overhead-press-2.webp?agent2=overhead-press-finish",
+        "file": "renders/overhead-press/finish.webp",
+        "consumers": [
+          "overhead press"
+        ],
+        "sha256": "47a6e0180fdce8d70a19abb1b1248c8d629ab13e19d60566e7e4c4cd5a08daca",
+        "originalSHA256": "8458cd4ec4f9ada3d8f476bb0ed8ff4c26bc22dfb312cfa7e2cd66d9e8ae7d16"
+      }
+    },
+    "barbell-row": {
+      "exercise_id": "barbell row",
+      "stored_label": "Barbell Row",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/barbell-row-t.webp",
+        "proofRequest": "/assets/guide/figures/barbell-row-t.webp?agent2=barbell-row-thumb",
+        "file": "renders/barbell-row/thumb.webp",
+        "consumers": [
+          "barbell row"
+        ],
+        "sha256": "18c6233eda4e7a21bc177aa78839b2437c77ac2fe1ec3abf4e6f57a3298bd67d",
+        "originalSHA256": "341ee86b5d2e9058595187e93b9973f073b561312f78d8e982ba5c71acc9c916"
+      },
+      "start": {
+        "request": "/assets/guide/figures/barbell-row-1.webp",
+        "proofRequest": "/assets/guide/figures/barbell-row-1.webp?agent2=barbell-row-start",
+        "file": "renders/barbell-row/start.webp",
+        "consumers": [
+          "barbell row"
+        ],
+        "sha256": "7899972328560de82cb8ab6ddc97eacce262b5ec20d2ee6e038d941ed3fb55c4",
+        "originalSHA256": "6b90a6d2b68bdc6e6f81ccfd3649618f08af583fb63c5893658c004f7848a063"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/barbell-row-2.webp",
+        "proofRequest": "/assets/guide/figures/barbell-row-2.webp?agent2=barbell-row-finish",
+        "file": "renders/barbell-row/finish.webp",
+        "consumers": [
+          "barbell row"
+        ],
+        "sha256": "161460ec0759066eaba288bf78fe56071ee60ef13f0d189ef7febaa762d4384d",
+        "originalSHA256": "71b2ad05bca311bcf2d7f51f16e11b4aa8a09f83fefdf53f30107ff0b8f8df4a"
+      }
+    },
+    "barbell-curl": {
+      "exercise_id": "barbell curl",
+      "stored_label": "Barbell Curl",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/barbell-curl-t.webp",
+        "proofRequest": "/assets/guide/figures/barbell-curl-t.webp?agent2=barbell-curl-thumb",
+        "file": "renders/barbell-curl/thumb.webp",
+        "consumers": [
+          "barbell curl"
+        ],
+        "sha256": "de3c6a4db16a1eb042d6517acda22dd4b180ec0d80bd864fc185b4d4d545f3e9",
+        "originalSHA256": "916035891fa11b132ca7c0a2de7ff9367cad79ee08799578e05a52fe1a7c383f"
+      },
+      "start": {
+        "request": "/assets/guide/figures/barbell-curl-1.webp",
+        "proofRequest": "/assets/guide/figures/barbell-curl-1.webp?agent2=barbell-curl-start",
+        "file": "renders/barbell-curl/start.webp",
+        "consumers": [
+          "barbell curl"
+        ],
+        "sha256": "e849494a3849b78f6248fdef714c7608c9192822dee2fb932c4fd497cbad3b11",
+        "originalSHA256": "d4fb94522b201eb65f8b7859bb189645cdf7a1d59efc445e68b9d050634ea4a1"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/barbell-curl-2.webp",
+        "proofRequest": "/assets/guide/figures/barbell-curl-2.webp?agent2=barbell-curl-finish",
+        "file": "renders/barbell-curl/finish.webp",
+        "consumers": [
+          "barbell curl"
+        ],
+        "sha256": "6dbf3eb9212b2739bbf23352a1f1847f8c5b027fd522692de94a35d324602d30",
+        "originalSHA256": "9e8e12a2ac384b1a099012ea2361152a46f084472e9777c28974396b25e3687f"
+      }
+    },
+    "incline-dumbbell-press": {
+      "exercise_id": "incline dumbbell press",
+      "stored_label": "Incline Dumbbell Press",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/incline-dumbbell-press-t.webp",
+        "proofRequest": "/assets/guide/figures/incline-dumbbell-press-t.webp?agent2=incline-dumbbell-press-thumb",
+        "file": "renders/incline-dumbbell-press/thumb.webp",
+        "consumers": [
+          "incline dumbbell press"
+        ],
+        "sha256": "384cc3e6b686ef809afda5058c1ba5b3e2b5b7c3f8c1d1f1ac65e0bcebf95eed",
+        "originalSHA256": "24c3deaf0031a3faebe8fde1e9b5b994be7e952398bd17e815ed114b70b566a8"
+      },
+      "start": {
+        "request": "/assets/guide/figures/incline-dumbbell-press-1.webp",
+        "proofRequest": "/assets/guide/figures/incline-dumbbell-press-1.webp?agent2=incline-dumbbell-press-start",
+        "file": "renders/incline-dumbbell-press/start.webp",
+        "consumers": [
+          "incline dumbbell press"
+        ],
+        "sha256": "1d099aad54d90a28ca2c7a7b0a914e7a17a343eba82ccce5a29a653c0a403d66",
+        "originalSHA256": "3754a41a3ac9aca3198519fd4a4af39e086af4f24f3cff4d4e51984edba77697"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/incline-dumbbell-press-2.webp",
+        "proofRequest": "/assets/guide/figures/incline-dumbbell-press-2.webp?agent2=incline-dumbbell-press-finish",
+        "file": "renders/incline-dumbbell-press/finish.webp",
+        "consumers": [
+          "incline dumbbell press"
+        ],
+        "sha256": "adb6ea173633ab9450e2bc503b5bed9a79c8c5630ee3e826a5b079184a9d2b70",
+        "originalSHA256": "11739899079dcfb48a149df8a1797b37c2cacd4489fd593544aaca2a5d2a1dba"
+      }
+    },
+    "dumbbell-shoulder-press": {
+      "exercise_id": "dumbbell shoulder press",
+      "stored_label": "Dumbbell Shoulder Press",
+      "attachment": "",
+      "position": "",
+      "thumb": {
+        "request": "/assets/guide/figures/dumbbell-shoulder-press-t.webp",
+        "proofRequest": "/assets/guide/figures/dumbbell-shoulder-press-t.webp?agent2=dumbbell-shoulder-press-thumb",
+        "file": "renders/dumbbell-shoulder-press/thumb.webp",
+        "consumers": [
+          "dumbbell shoulder press",
+          "seated dumbbell shoulder press"
+        ],
+        "sha256": "23e0b5cea8b89f2d68e8fbf032cd5d22f95104b1ed9a0c611e9dbba1582b62c4",
+        "originalSHA256": "40baf1edb11c7d3483946e0a6e32d7240081c9a051823269d8afa2ee7eded24f"
+      },
+      "start": {
+        "request": "/assets/guide/figures/dumbbell-shoulder-press-1.webp",
+        "proofRequest": "/assets/guide/figures/dumbbell-shoulder-press-1.webp?agent2=dumbbell-shoulder-press-start",
+        "file": "renders/dumbbell-shoulder-press/start.webp",
+        "consumers": [
+          "dumbbell shoulder press",
+          "seated dumbbell shoulder press"
+        ],
+        "sha256": "a1e608d17c22355ed3e73b8c2c28f1aa70799200949df3429cb1b19007774059",
+        "originalSHA256": "3fac3233efdf8faf0a655eab70d467cffd2040a16a8586591e407e0d427c09b9"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/dumbbell-shoulder-press-2.webp",
+        "proofRequest": "/assets/guide/figures/dumbbell-shoulder-press-2.webp?agent2=dumbbell-shoulder-press-finish",
+        "file": "renders/dumbbell-shoulder-press/finish.webp",
+        "consumers": [
+          "dumbbell shoulder press",
+          "seated dumbbell shoulder press"
+        ],
+        "sha256": "195cdc245b059992c1d192783ba0d8bda1c63b171be017fb124710917ef666bf",
+        "originalSHA256": "4d80fd8af2fd59d9505f0d3de5842f69ad9be157f903d053e19f7aa58253bf3f"
+      }
+    }
+  },
+  "results": [
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": true,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "conventional-deadlift",
+      "plan": {
+        "file": "320-ultra-white-clear-outlines-plan.png",
+        "sha256": "f716854d980dc80a82b077685b22041bc6e7ea90b0c3f411ab1071eef7905e02",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 107837,
+        "padding": [
+          87,
+          108,
+          94,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 106037,
+        "padding": [
+          95,
+          10,
+          87,
+          55
+        ]
+      },
+      "guide": {
+        "file": "320-ultra-white-clear-outlines-conventional-deadlift-guide.png",
+        "sha256": "80a3a3e23720ee4d9dd6a2a367f10958cbab0d3eb48352a2cdd3d2ce91ac99d4",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": true,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "overhead-press",
+      "plan": {
+        "file": "375-ultra-white-filled-outlines-plan.png",
+        "sha256": "21d6ca4c1499e64fa732eff11d1646378bb32cf05033045fca11f8ed96008595",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 116724,
+        "padding": [
+          115,
+          84,
+          110,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 115050,
+        "padding": [
+          111,
+          10,
+          115,
+          10
+        ]
+      },
+      "guide": {
+        "file": "375-ultra-white-filled-outlines-overhead-press-guide.png",
+        "sha256": "d11986e4f69108a3ea4993db2a75b00a531f672d0a1883c1ea13c405fe61e985",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": true,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "barbell-row",
+      "plan": {
+        "file": "390-ultra-white-clear-plain-plan.png",
+        "sha256": "2809e0748dfda18c623e0a2adfa2b4c5c56d55822c5042268efca421bac706d1",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 93051,
+        "padding": [
+          57,
+          31,
+          49,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 90831,
+        "padding": [
+          49,
+          10,
+          80,
+          36
+        ]
+      },
+      "guide": {
+        "file": "390-ultra-white-clear-plain-barbell-row-guide.png",
+        "sha256": "5c77f26ae97a2e284493990999b3d0aa8955aac59c1a6b6784457baf4a9a5ec1",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "ultra-white",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": true,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "barbell-curl",
+      "plan": {
+        "file": "430-ultra-white-filled-plain-plan.png",
+        "sha256": "c83d08da78b933428dcfe8e5eb62aca4c7411e249eba8373b21bf5a11b49f3d7",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 110467,
+        "padding": [
+          84,
+          54,
+          101,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 109393,
+        "padding": [
+          101,
+          10,
+          84,
+          10
+        ]
+      },
+      "guide": {
+        "file": "430-ultra-white-filled-plain-barbell-curl-guide.png",
+        "sha256": "b52545578e4eb024c3f12398ee7d1731d747b6499c4147556dce506a2fa4f62c",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "graphite",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "incline-dumbbell-press",
+      "plan": {
+        "file": "320-graphite-filled-outlines-plan.png",
+        "sha256": "e42780875ab8fe989e33d0ed4fab55c916c466daa9704658b5e65408ddea7926",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 101145,
+        "padding": [
+          39,
+          66,
+          53,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 104103,
+        "padding": [
+          39,
+          114,
+          53,
+          10
+        ]
+      },
+      "guide": {
+        "file": "320-graphite-filled-outlines-incline-dumbbell-press-guide.png",
+        "sha256": "90cb5f5954b6e6f61341e6173b6fc47a4e4b0c4197bb4a181473d5919988dfcf",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "graphite",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "dumbbell-shoulder-press",
+      "plan": {
+        "file": "375-graphite-clear-plain-plan.png",
+        "sha256": "6333f549aa74e3068964a9b37add36166be1c48a60178ea84cbc492fc55a17cb",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 101489,
+        "padding": [
+          39,
+          50,
+          39,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 100686,
+        "padding": [
+          39,
+          10,
+          39,
+          10
+        ]
+      },
+      "guide": {
+        "file": "375-graphite-clear-plain-dumbbell-shoulder-press-guide.png",
+        "sha256": "e9a39d423e17db9e54a9602a54662d438c1fb142f574e5666e6416ba170159eb",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "graphite",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "conventional-deadlift",
+      "plan": {
+        "file": "390-graphite-filled-plain-plan.png",
+        "sha256": "cad66dcd2ee40de91e96a0bd32b4ac99490f88f63bc06e308d1427b1906a8b08",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 107837,
+        "padding": [
+          87,
+          108,
+          94,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 106037,
+        "padding": [
+          95,
+          10,
+          87,
+          55
+        ]
+      },
+      "guide": {
+        "file": "390-graphite-filled-plain-conventional-deadlift-guide.png",
+        "sha256": "92c0750e42caa836e8d7abc7a1b7277885eccce1f659ea5c1ee1afebe1c5b2f3",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "graphite",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "overhead-press",
+      "plan": {
+        "file": "430-graphite-clear-outlines-plan.png",
+        "sha256": "73714e87302a71ef5de3ea3bbf6078c395420b945eb3080d45b4974ed3f5be6f",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 116724,
+        "padding": [
+          115,
+          84,
+          110,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 115050,
+        "padding": [
+          111,
+          10,
+          115,
+          10
+        ]
+      },
+      "guide": {
+        "file": "430-graphite-clear-outlines-overhead-press-guide.png",
+        "sha256": "e53a54466a0997c43e60e7457968e836784c58a042cbdd241506700d0a519a53",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "palette": "midnight",
+      "glass": true,
+      "clear": true,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "barbell-row",
+      "plan": {
+        "file": "320-midnight-clear-plain-plan.png",
+        "sha256": "1bd2c49ad73f5d16891aae3c13213c356f5b7c9dcd4cc4ae54d78b5ab7122c42",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 93051,
+        "padding": [
+          57,
+          31,
+          49,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          128.203125,
+          128.203125
+        ],
+        "visible": true,
+        "transparentPixels": 90831,
+        "padding": [
+          49,
+          10,
+          80,
+          36
+        ]
+      },
+      "guide": {
+        "file": "320-midnight-clear-plain-barbell-row-guide.png",
+        "sha256": "f757d69db3e00cd24e48136c2f4b09404d31b5e2873f3089e963c4349fc8c7cf",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "palette": "midnight",
+      "glass": true,
+      "clear": false,
+      "outlines": false,
+      "light": false,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "barbell-curl",
+      "plan": {
+        "file": "375-midnight-filled-plain-plan.png",
+        "sha256": "def44ea1ab39e8e0669cc35a2574e9571746c2e54c7bb20a61019bf6c434eb9e",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 110467,
+        "padding": [
+          84,
+          54,
+          101,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          153.5,
+          153.5
+        ],
+        "visible": true,
+        "transparentPixels": 109393,
+        "padding": [
+          101,
+          10,
+          84,
+          10
+        ]
+      },
+      "guide": {
+        "file": "375-midnight-filled-plain-barbell-curl-guide.png",
+        "sha256": "358c6e3430d22c58cd6e11cc2417e85925acdc35e613d36e098576b197189385",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "palette": "midnight",
+      "glass": true,
+      "clear": true,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "incline-dumbbell-press",
+      "plan": {
+        "file": "390-midnight-clear-outlines-plan.png",
+        "sha256": "aaa7e9cb4f28a706028ceb782466b4e2afe690d85c4a7540427b4afd11879d62",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 101145,
+        "padding": [
+          39,
+          66,
+          53,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          160.40625,
+          160.40625
+        ],
+        "visible": true,
+        "transparentPixels": 104103,
+        "padding": [
+          39,
+          114,
+          53,
+          10
+        ]
+      },
+      "guide": {
+        "file": "390-midnight-clear-outlines-incline-dumbbell-press-guide.png",
+        "sha256": "7e3ab0d345f92456c4e12f1d098219ce1dea5b258cf29929d81e8ee23cf9a8c6",
+        "overflow": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "palette": "midnight",
+      "glass": true,
+      "clear": false,
+      "outlines": true,
+      "light": false,
+      "thumbs": {
+        "conventional-deadlift": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6111,
+          "padding": [
+            17,
+            8,
+            17,
+            3
+          ]
+        },
+        "overhead-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7841,
+          "padding": [
+            29,
+            3,
+            30,
+            2
+          ]
+        },
+        "barbell-row": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 5662,
+          "padding": [
+            13,
+            3,
+            18,
+            6
+          ]
+        },
+        "barbell-curl": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 7389,
+          "padding": [
+            27,
+            3,
+            22,
+            2
+          ]
+        },
+        "incline-dumbbell-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6047,
+          "padding": [
+            7,
+            7,
+            8,
+            3
+          ]
+        },
+        "dumbbell-shoulder-press": {
+          "image": [
+            160,
+            160
+          ],
+          "displayCSS": [
+            42,
+            42
+          ],
+          "visible": true,
+          "transparentPixels": 6721,
+          "padding": [
+            10,
+            3,
+            10,
+            2
+          ]
+        }
+      },
+      "guideKey": "dumbbell-shoulder-press",
+      "plan": {
+        "file": "430-midnight-filled-outlines-plan.png",
+        "sha256": "52a27094a8b9bbda3be8a5f99901c94a720fccac249626e9ac2e24916d00df67",
+        "overflow": 0
+      },
+      "start": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 101489,
+        "padding": [
+          39,
+          50,
+          39,
+          10
+        ]
+      },
+      "finish": {
+        "image": [
+          480,
+          480
+        ],
+        "displayCSS": [
+          178.8125,
+          178.8125
+        ],
+        "visible": true,
+        "transparentPixels": 100686,
+        "padding": [
+          39,
+          10,
+          39,
+          10
+        ]
+      },
+      "guide": {
+        "file": "430-midnight-filled-outlines-dumbbell-shoulder-press-guide.png",
+        "sha256": "c4707966e2fdd3df9ce6eddd21af8e764a6650e589b0e182544e2a5fe0f2b266",
+        "overflow": 0
+      }
+    }
+  ]
+}

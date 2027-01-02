@@ -1,0 +1,119 @@
+{
+  "n": 24,
+  "id": "close grip push up off of a dumbbell",
+  "key": "close-grip-push-up-off-of-a-dumbbell",
+  "family": "floorwork",
+  "group": "close-grip-push-up-off-of-a-dumbbell",
+  "fit": [
+    24
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -534.3212351091427,
+    "cy": -293.7359596439153,
+    "size": 1817.4613700838402
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      0,
+      334
+    ],
+    "size": 432,
+    "groups": [
+      "hand",
+      "pad",
+      "frame",
+      "link",
+      "bar",
+      "support",
+      "forearm"
+    ],
+    "t": 1,
+    "label": "Dumbbell end"
+  },
+  "thumb": 1,
+  "notes": "The hands share the upper end of a broad upright dumbbell. The chest covers the grip at the bottom, so the detail isolates the hands and forearms.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -0.4,
+      "maxKnee": 0,
+      "maxElbow": 32.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -0.4,
+      "maxKnee": 0,
+      "maxElbow": 73.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -0.4,
+      "maxKnee": 0,
+      "maxElbow": 98.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -0.4,
+      "maxKnee": 0,
+      "maxElbow": 118.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -0.4,
+      "maxKnee": 0,
+      "maxElbow": 133.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      60,
+      424,
+      420
+    ],
+    "finish": [
+      15,
+      150,
+      464,
+      420
+    ],
+    "contact": [
+      0,
+      117,
+      320,
+      419
+    ],
+    "thumb": [
+      4,
+      49,
+      155,
+      140
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "6de734c9b04f24270f95c584113d3c758289f72e8484fb51da957a98505c8aae",
+    "finish.webp": "ed81d8beedf053889c3bc3ce4d7a8206753af4e041dd49b54a23012bdb823e00",
+    "contact.webp": "6a2c4d73ed63244a90fce142ad47803f48287c7d87b99abd87b4d388f65a5574",
+    "thumb.webp": "6808d85ff0ddbe2fa4647788d5255870a1301816ca294202f474b250b431841b",
+    "40.png": "f4bbead39048a6fd46d735e26cb635e882f7ab83f2434932934dbcbaa9b8446e"
+  }
+}

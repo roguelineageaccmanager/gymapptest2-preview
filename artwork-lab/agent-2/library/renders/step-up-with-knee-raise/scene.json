@@ -1,0 +1,50 @@
+{
+  "id": "step up with knee raise",
+  "slug": "step-up-with-knee-raise",
+  "family": "stride",
+  "fit": [
+    "step-up",
+    "barbell-step-up",
+    "dumbbell-step-ups",
+    "single-leg-box-step-up",
+    "step-up-with-knee-raise"
+  ],
+  "group": "stride-step",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 122.56072942486702,
+    "cy": -1064.8175031859823,
+    "size": 2515.106845428835
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      135,
+      387,
+      434
+    ],
+    "size": 435,
+    "groups": [
+      "leg",
+      "shin",
+      "support",
+      "frame"
+    ],
+    "label": "Foot position",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "3737467695835e902181e0d826c886872c61ac3eb33e17d2b408e0b5a83f170b",
+    "finish.webp": "739de7727553efea6f94b023700914afa016c348d89c874fd99686b78bc4dab4",
+    "contact.webp": "f8c8f82ec7db41c16c6ead05f02739150cba2e84d50dcfd6ea8cfda2f4682c66",
+    "thumb.webp": "fa89c3c9440cfc3c945f68cb5fbe5826c26112f4b43168d6d950455ab205ebd1",
+    "40.png": "fc21af7758827ac4ceee8c52d2b81d09688c4a16e0ed5db6fb90c13d1232f16d"
+  }
+}

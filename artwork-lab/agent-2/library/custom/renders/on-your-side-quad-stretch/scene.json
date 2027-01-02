@@ -1,0 +1,118 @@
+{
+  "n": 65,
+  "id": "on your side quad stretch",
+  "key": "on-your-side-quad-stretch",
+  "family": "mobility",
+  "group": "on-your-side-quad-stretch",
+  "fit": [
+    65
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 5.683118116750052,
+    "cy": -137.04248292097157,
+    "size": 1692.7886612868854
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -279.7448313742449,
+      -1.3850553554035514,
+      309.9297156766054
+    ],
+    "size": 495,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Instep hold"
+  },
+  "thumb": 1,
+  "notes": "The bent lower leg stabilizes the side position as the upper hand holds the foot behind the hip.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 143.7,
+      "maxElbow": 155.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 139.4,
+      "maxElbow": 155.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 135.1,
+      "maxElbow": 155.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 130.8,
+      "maxElbow": 155.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 126.6,
+      "maxElbow": 155.6,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      145,
+      464,
+      352
+    ],
+    "finish": [
+      15,
+      127,
+      464,
+      352
+    ],
+    "contact": [
+      70,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      4,
+      42,
+      155,
+      117
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "987df0e1ce2eb82f9659e6d7bf5bb3e50789013dc11c52be878869ca44a1bafd",
+    "finish.webp": "11517ac1fe247dfe39a15ab983363d9aa8b348d1b17057fa6f60ab97e068a9c2",
+    "contact.webp": "7874262a12faae2780a3ed032c784036c42fae736d56526c25ba0ca0122cb0dd",
+    "thumb.webp": "1cbaf8adf38329ad4dd649787f026bfff8e73093028bd3a2676a27d068aeb48c",
+    "40.png": "262356d86b10cafe706192b4b2cd07aa5218b9e18a8b37780aae36338889be2e"
+  }
+}

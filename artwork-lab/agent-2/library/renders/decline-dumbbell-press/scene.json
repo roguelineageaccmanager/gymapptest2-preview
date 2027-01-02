@@ -1,0 +1,46 @@
+{
+  "id": "decline dumbbell press",
+  "slug": "decline-dumbbell-press",
+  "family": "press",
+  "fit": [
+    "decline-dumbbell-press",
+    "decline-dumbbell-fly"
+  ],
+  "group": "press-bench-16",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -185.95199442234218,
+    "cy": -459.59990077341524,
+    "size": 1851.5407004883168
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      176,
+      -482.9821044622564,
+      1302.671621656494
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "5aceef6376e72be15d1e88955e8b5670e70cd94cdb2327a4e599c0df3ea3a7be",
+    "finish.webp": "9c2c22f5ea79441af46b6f6cc493ad9903d60df1a06ac572ed59d126b12b747a",
+    "contact.webp": "17c937d9b26609056e97a6d7c2afffe24b98b65473c2bbac950fe7f33852bfe9",
+    "thumb.webp": "8f885fe85af02c2a9dd7c8fd38a50693e5a0df11d8ae62ee5ee1d5d6753d107b",
+    "40.png": "20c01aec3044f1f6ca6fa1f0a66a41d870366cee1e0a5e759555cd2e8e2c9585"
+  }
+}

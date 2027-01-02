@@ -1,0 +1,115 @@
+{
+  "n": 3,
+  "id": "anterior tibialis smr",
+  "key": "anterior-tibialis-smr",
+  "family": "supports",
+  "group": "anterior-tibialis-smr",
+  "fit": [
+    3
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 308.8354895687994,
+    "cy": -412.37250921272107,
+    "size": 972.1144371570044
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      224.60526268759824,
+      466.19351129871035,
+      186.47410601003781
+    ],
+    "size": 570,
+    "groups": [
+      "hand",
+      "roller",
+      "shin"
+    ],
+    "t": 1,
+    "label": "Shin roller"
+  },
+  "thumb": 1,
+  "notes": "The setup follows the floor-seated guide and uses a handheld roller alongside the shin. The previous image shows a bench.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 114.7,
+      "maxElbow": 112.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 114.7,
+      "maxElbow": 107.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 114.7,
+      "maxElbow": 102.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 114.7,
+      "maxElbow": 98.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 114.7,
+      "maxElbow": 95.2,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      18,
+      15,
+      463,
+      463
+    ],
+    "finish": [
+      17,
+      57,
+      463,
+      464
+    ],
+    "contact": [
+      0,
+      27,
+      305,
+      377
+    ],
+    "thumb": [
+      5,
+      19,
+      154,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "63ba4102630fead9069f17cfe9f7be7cd25adb411a77a49afdfae5f668f6d908",
+    "finish.webp": "dcfa5c8532ece7508b63040c9d3f268f1ae00df87fbfbd3a8ea417e85f386ce5",
+    "contact.webp": "d39cbe435ab141c5fbb6a20d3868e67fa035c54e0fd1ba943bc5479ec77f2375",
+    "thumb.webp": "e1757e846c1a8f04f8c1ed25fb4aaad06012a0afa419b2151ddb8e903c2c608d",
+    "40.png": "8f4c050f39ab9baac4a2bf208d1550e8d933763ff52814d52b45310e5e894539"
+  }
+}

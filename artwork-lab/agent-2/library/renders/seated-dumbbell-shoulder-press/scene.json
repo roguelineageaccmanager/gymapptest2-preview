@@ -1,0 +1,46 @@
+{
+  "id": "seated dumbbell shoulder press",
+  "slug": "seated-dumbbell-shoulder-press",
+  "family": "shoulders",
+  "fit": [
+    "arnold-press",
+    "seated-dumbbell-shoulder-press"
+  ],
+  "group": "shoulders-seated-press",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -253.98920855991233,
+    "cy": -699.5549695027028,
+    "size": 2089.780347020521
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      382,
+      -220.89946944551565,
+      1255.9507117732353
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "9790d2eb6226beefc39323c875230fbc70470220cc86a90448c96be51cf53ee3",
+    "finish.webp": "fed1ed9a3fdd1a61457bd72bf977daf0758ce85b153450cb0468f24f02562df2",
+    "contact.webp": "8018aeae140a46fb2f58e414f577283b439553001ee01fd4a82d3f00fe4f2e30",
+    "thumb.webp": "da41eca230e3bcd0a4135dd791ff331636e6040bc23fc4f70dcbb0fd17092d92",
+    "40.png": "18ed94ce7dae8c60d176600708bcd94011c666e5aa51164237f74b0b7435fc09"
+  }
+}

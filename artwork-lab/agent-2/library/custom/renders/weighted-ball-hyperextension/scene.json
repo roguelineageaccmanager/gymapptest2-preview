@@ -1,0 +1,121 @@
+{
+  "n": 122,
+  "id": "weighted ball hyperextension",
+  "key": "weighted-ball-hyperextension",
+  "family": "supports",
+  "group": "weighted-ball-hyperextension",
+  "fit": [
+    122
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 27.83637898401406,
+    "cy": -419.27843043339226,
+    "size": 1680.748342851377
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -86.41215510621055,
+      -28.142703951378536,
+      383.101141123455
+    ],
+    "size": 850,
+    "groups": [
+      "body",
+      "shorts",
+      "ball",
+      "roller"
+    ],
+    "t": 1,
+    "label": "Hip support"
+  },
+  "thumb": 1,
+  "notes": "The plate sits behind the neck and the feet brace on the floor. The old pair starts folded farther forward.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 58.8,
+      "maxElbow": 145.9,
+      "reach": [],
+      "radius": 218
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 58.8,
+      "maxElbow": 145.9,
+      "reach": [],
+      "radius": 218
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 58.8,
+      "maxElbow": 145.8,
+      "reach": [],
+      "radius": 218
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 58.8,
+      "maxElbow": 145.8,
+      "reach": [],
+      "radius": 218
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 58.8,
+      "maxElbow": 145.7,
+      "reach": [],
+      "radius": 218
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      81,
+      464,
+      435
+    ],
+    "finish": [
+      15,
+      44,
+      446,
+      435
+    ],
+    "contact": [
+      132,
+      0,
+      419,
+      333
+    ],
+    "thumb": [
+      4,
+      14,
+      149,
+      145
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "3697057a7e8959989806b75fe870b12cbb45f966b4d5fba1540eaf6412f474df",
+    "finish.webp": "fbf30c89fde3dd4e1dd070da3923f93bbebfba95f7d7635cba278fd1953f25d9",
+    "contact.webp": "693357d643fb2b057fea8e5e88797b889741d73c717bf87d4cf51b0e303da58b",
+    "thumb.webp": "cc9a72029177e14692401ff1314845832a7c95f5ec40e839210de88f155ccb91",
+    "40.png": "9930990dac58eaa373d5511e6024b2df7e94f71ea3d5647ea68bb66113babb7e"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "n": 58,
+  "id": "medicine ball chest pass",
+  "key": "medicine-ball-chest-pass",
+  "family": "implements",
+  "group": "medicine-ball-chest-pass",
+  "fit": [
+    58
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 398.128711679791,
+    "cy": -750.4756933726379,
+    "size": 1716.989957722281
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      190.01783041548762,
+      1300.2767291414393
+    ],
+    "size": 574,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Two-hand grip"
+  },
+  "thumb": 1,
+  "notes": "The athlete receives the ball near the chest and extends both arms toward an off-frame partner.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 33.2,
+      "maxElbow": 120.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 49,
+      "maxElbow": 17.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 49,
+      "maxElbow": 17.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 49,
+      "maxElbow": 17.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 49,
+      "maxElbow": 17.9,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      38,
+      27,
+      254,
+      464
+    ],
+    "finish": [
+      38,
+      15,
+      442,
+      464
+    ],
+    "contact": [
+      0,
+      115,
+      319,
+      419
+    ],
+    "thumb": [
+      12,
+      4,
+      147,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "c4e0e8bc01c6585753fd975540241c597cf38db304ff7eb026ffc6070da75035",
+    "finish.webp": "f45c5a38d6827d3d4b986271714def074f5501376c409c28a1dde15debcb4412",
+    "contact.webp": "bb695cc2e5c0062c86203e1cc5c1c6fa5c096be62e621222db48f6cb6c04f481",
+    "thumb.webp": "14e5394ae44bb4c57b4c3b8c1060717ce9b4b59eec2ea3b9e2c53107e462a94e",
+    "40.png": "c69d3eb04b0b936761367e872c511bd2b8e51defb4bb6faeefad4c2e35eaeefa"
+  }
+}

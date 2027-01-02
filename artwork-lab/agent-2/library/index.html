@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Tracker · Movement studies</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#fafbf9;--fg:#15292b;--muted:#51656a;--line:#d8e1de;--paper:#edf2f0;--accent:#176854;--tint:#dceee7}
+body{margin:0 auto;max-width:1130px;background:var(--bg);color:var(--fg);font:15px/1.45 "Segoe UI",sans-serif;padding:0 29px 32px}
+button,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:11px;min-height:44px;padding:8px 13px;min-width:0}
+a,button,select{cursor:pointer}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+button:hover,a:hover,select:hover{background:var(--tint)}:focus-visible{outline:3px solid #027d73;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+header,nav,.top,.legend,.info,.linkrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:21px 0 19px;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand svg{color:var(--accent)}
+.sep{font-size:14px;color:var(--muted);font-weight:400;border-left:1px solid var(--line);padding-left:12px}
+#pick{flex:1;max-width:302px}#filter{width:169px}
+#switch{display:grid;place-items:center;width:44px;padding:0}
+svg{display:block;width:20px;height:20px}
+.top{justify-content:space-between;margin:23px 0 21px;gap:18px}
+.heading{flex:1;min-width:180px}
+h1{font-size:clamp(25px,3.55vw,39px);line-height:1.13;letter-spacing:-.04em;margin:7px 0 0;text-wrap:balance}
+nav{gap:7px}nav button{padding:0 11px}nav span{font-variant-numeric:tabular-nums;text-align:center;padding:0 7px;min-width:78px;font-size:14px;color:var(--muted)}
+.legend{font-size:14px;gap:10px;color:var(--muted)}
+#kind{font-weight:650;color:var(--accent)}
+#stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#stage.old{grid-template-columns:repeat(2,minmax(0,1fr));max-width:778px;margin:auto}
+figure{margin:0;min-width:0}
+.frame{display:block;position:relative;background:var(--paper);border-radius:20px;padding:0;width:100%;border:0;overflow:hidden}
+.frame img{width:100%;display:block;aspect-ratio:1;object-fit:contain}
+.frame:hover{background:var(--paper);box-shadow:0 0 0 2px var(--accent)}
+.frame svg{position:absolute;right:13px;bottom:13px;width:17px;height:17px;color:var(--muted);opacity:.72}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:9px 2px 0;font-weight:650}
+small,summary,.meta,.muted{color:var(--muted);font-weight:400;font-size:14px}
+#lower{display:grid;grid-template-columns:auto auto 1fr;gap:25px;align-items:center;border-block:1px solid var(--line);margin:22px 0 14px;padding:17px 0}
+#lower.old{grid-template-columns:auto 1fr}
+.miniatures{display:flex;gap:8px}
+.miniatures .frame{width:96px;border-radius:12px}
+#thumb{display:flex;gap:8px;align-items:center;min-height:96px}
+.sample{width:52px;height:52px;border-radius:12px;background:#eef0ef;display:grid;place-items:center}
+.sample:nth-child(2){background:#24272c}
+.sectionLabel{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+.notes{align-self:center;line-height:1.48}
+.notes p,.notes h2{margin:0 0 5px}
+h2{font-size:16px;letter-spacing:-.015em}
+.linkrow{gap:10px;padding-top:5px}
+.phone{font-size:14px;min-height:38px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px}
+.phone svg{width:17px;height:17px}
+summary{cursor:pointer;padding:12px 0}
+#extra li{margin:6px 0}
+#extra ul{padding-left:20px}
+dialog{background:var(--bg);color:inherit;max-width:96vw;padding:15px;border:none;border-radius:18px}
+dialog::backdrop{background:#091112bb}
+dialog .info{justify-content:space-between;gap:12px;margin-bottom:12px;font-weight:600}
+dialog img{max-width:87vw;max-height:76vh;display:block;margin:auto;object-fit:contain}
+dialog button{padding:0 12px}
+body.dark{color-scheme:dark;--bg:#121619;--fg:#f1f5f4;--line:#303b40;--muted:#afbfbe;--paper:#21292d;--accent:#8be4c1;--tint:#263b38}
+[hidden]{display:none!important}
+@media(max-width:840px){
+body{padding:0 16px 25px}.sep{display:none}header{gap:7px}.brand{font-size:15px}#filter{width:145px}#lower{gap:16px}.miniatures .frame{width:72px}#thumb{min-height:72px}.sample{width:46px;height:46px}
+}
+@media(max-width:660px){
+body{padding:0 12px 24px;font-size:14px}
+header{display:grid;grid-template-columns:minmax(0,1fr) 44px;padding:9px 0 12px}
+header .brand{grid-column:1;grid-row:1}.sep{display:inline;font-size:12px}.brand{gap:7px}#switch{grid-row:1;grid-column:2}
+header select{font-size:14px;padding:6px 8px}#filter{width:100%;grid-column:1/-1}#pick{grid-column:1/-1;width:100%;max-width:none}
+.top{position:relative;display:block;margin:12px 0 14px}.legend{min-height:44px;max-width:calc(100% - 155px);gap:0;align-items:flex-start;justify-content:center;flex-direction:column;font-size:13px}
+nav{position:absolute;top:0;right:0;gap:1px}nav span{font-size:12px;min-width:59px;padding:0 3px}nav button{padding:0 10px}
+#stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 7px}
+.frame{border-radius:14px}.frame svg{bottom:8px;right:8px;width:14px;height:14px}
+figcaption{font-size:14px;display:block;margin-top:5px}figcaption small{display:none}
+#lower,#lower.old{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0;padding:12px 0}
+#proof:has(#lower:not(.old)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 8px}#stage:not(.old),#lower:not(.old){display:contents}#prior,.notes{grid-column:1/-1}.notes{border-bottom:1px solid var(--line);padding-bottom:12px}#phones{margin-top:7px}
+#proof{position:relative}#stage figure:nth-child(3){grid-column:1}
+#lower:not(.old) #tiny{grid-column:2;grid-row:2;display:grid;align-content:center;justify-items:center}
+#thumb{min-height:44px}.miniatures{display:grid;grid-template-columns:1fr 1fr}.miniatures .frame{width:100%;display:grid;place-items:center}.miniatures .frame img{max-width:110px}
+.sectionLabel{font-size:13px}.linkrow{gap:6px}.phone{font-size:13px}
+}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12h20M6 4v16M3 8v8M18 4v16M21 8v8"/></svg>Gym Tracker<span class="sep">Art lab</span></div>
+<select id="filter" aria-label="Review group"></select><select id="pick" aria-label="Exercise"></select>
+<button id="switch" aria-label="Dark background" aria-pressed="false" title="Toggle background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button></header>
+<main><div class="top"><div class="heading" aria-live="polite"><div class="legend"><span id="kind"></span><span id="gear"></span></div><h1></h1></div>
+<nav aria-label="Browse exercises"><button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button><span id="count"></span><button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button></nav></div>
+<div id="proof"><div id="stage"></div>
+<div id="lower"><div id="prior"><span class="sectionLabel">Previous artwork</span><div class="miniatures"></div></div>
+<div id="tiny"><span class="sectionLabel">40 px thumbnail</span><div id="thumb"></div></div>
+<div class="notes"><h2 id="subtitle"></h2><div id="notes"></div></div></div></div>
+<div class="linkrow" id="phones"></div>
+<details id="more"><summary>Setup, checks and sources</summary><div id="extra"></div></details>
+</main>
+<dialog><div class="info"><span></span><button aria-label="Close">Close</button></div><img alt=""></dialog>
+<script src="review-data.js"></script><script src="gallery.js"></script>
+</body></html>

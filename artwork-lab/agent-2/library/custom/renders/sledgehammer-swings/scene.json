@@ -1,0 +1,115 @@
+{
+  "n": 101,
+  "id": "sledgehammer swings",
+  "key": "sledgehammer-swings",
+  "family": "implements",
+  "group": "sledgehammer-swings",
+  "fit": [
+    101
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 773.879666257194,
+    "cy": -841.1522480021141,
+    "size": 2353.468782750032
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -2.192059866956697e-10,
+      558.9172555703883,
+      792.5962430741592
+    ],
+    "size": 491,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 1,
+    "label": "Hands together on impact"
+  },
+  "thumb": 0,
+  "notes": "The upper hand slides down to join the lower hand as the striking face reaches the tire sidewall.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 27.4,
+      "maxElbow": 115.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 90.8,
+      "maxElbow": 98.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 90.8,
+      "maxElbow": 98.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 90.8,
+      "maxElbow": 98.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 90.8,
+      "maxElbow": 98.9,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      36,
+      464,
+      443
+    ],
+    "finish": [
+      33,
+      151,
+      464,
+      443
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      5,
+      12,
+      155,
+      148
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "31aa8d81f160b28c2ca9c99d795a559f2dcd219363c9a071fbd7bb341f913047",
+    "finish.webp": "305c78a6ee7b4553ea669f38a560427490a6b469062bcdb33bc3656f2797bfe4",
+    "contact.webp": "c8b691e6b652c7382bb38500e076b1870ccadb4dc53a5e8bedd00df5358c72d0",
+    "thumb.webp": "4a94449266d00ba479b4e2994f6f42f9d91fe7a560fed882dac063b142bdf1be",
+    "40.png": "d6a260288c37a8f0577b687d0b8fac98122c2e171f0391f4946e7ba5cb86cf4f"
+  }
+}

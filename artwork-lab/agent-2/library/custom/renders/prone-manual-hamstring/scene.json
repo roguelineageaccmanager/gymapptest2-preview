@@ -1,0 +1,118 @@
+{
+  "n": 75,
+  "id": "prone manual hamstring",
+  "key": "prone-manual-hamstring",
+  "family": "mobility",
+  "group": "prone-manual-hamstring",
+  "fit": [
+    75
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -143.82485416615742,
+    "cy": -201.2189797504323,
+    "size": 2361.884141802527
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -119.75008948329011,
+      -563.5905506079373,
+      475.4843787768246
+    ],
+    "size": 471,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Heel resistance"
+  },
+  "thumb": 1,
+  "notes": "A kneeling assistant tracks the heel through the resisted knee curl.",
+  "motion": [
+    {
+      "figures": 2,
+      "floor": -7.1,
+      "maxKnee": 90,
+      "maxElbow": 125.2,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -7.1,
+      "maxKnee": 90,
+      "maxElbow": 125.2,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -7.1,
+      "maxKnee": 90,
+      "maxElbow": 125.2,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -7.1,
+      "maxKnee": 90,
+      "maxElbow": 125.2,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -7.1,
+      "maxKnee": 90,
+      "maxElbow": 125.2,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      154,
+      464,
+      331
+    ],
+    "finish": [
+      38,
+      149,
+      464,
+      331
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      12,
+      49,
+      155,
+      110
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "720d4cc763804a16dfe004f5283e60814ecb5cd30c088b5e7958c8503cccdd2f",
+    "finish.webp": "da97a8f12c6c9e8fbad4b4262952c85c1e1d1106f77b8f28d2dfa8274b4db1c8",
+    "contact.webp": "ac5e82401eb1297681011af22115824ed2a108641f7a05b880b90a81fb641bbb",
+    "thumb.webp": "a862daa183984eb6b214c1d68df5dfe551c2d0428d1451ace5afc2c29c43ea2f",
+    "40.png": "9f336b6daf36d66a221a7148d272335d3889ce228557fa94bd24636af98afc10"
+  }
+}

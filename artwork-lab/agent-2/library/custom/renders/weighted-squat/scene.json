@@ -1,0 +1,114 @@
+{
+  "n": 113,
+  "id": "weighted squat",
+  "key": "weighted-squat",
+  "family": "implements",
+  "group": "weighted-squat",
+  "fit": [
+    113
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 31.720772546282717,
+    "cy": -903.7052742920295,
+    "size": 2576.837037794982
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      -6,
+      1198
+    ],
+    "size": 988,
+    "groups": [
+      "bar",
+      "support"
+    ],
+    "t": 0,
+    "label": "Belt and suspended plate"
+  },
+  "thumb": 1,
+  "notes": "Each foot rests on its own bench and the belt suspends one vertical 20 kg plate between them. The detail isolates the belt, chain and supports.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 11.8,
+      "maxElbow": 6.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 119.2,
+      "maxElbow": 6.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 119.2,
+      "maxElbow": 6.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 119.2,
+      "maxElbow": 6.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 119.2,
+      "maxElbow": 6.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      114,
+      15,
+      366,
+      464
+    ],
+    "finish": [
+      114,
+      102,
+      366,
+      464
+    ],
+    "contact": [
+      0,
+      101,
+      419,
+      419
+    ],
+    "thumb": [
+      37,
+      34,
+      122,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "d6d8b1793d4cf6f5d824a0dde97d360218f282d136e7a4d3e5812d9468029052",
+    "finish.webp": "1fd3a99da6c7a39d403a43307ab31403e39a60c2b3c5cae60afd36c82f119265",
+    "contact.webp": "cbb39a40254888a3768a87627c14d46fd0926b318cfa3e129f028dc973a540ac",
+    "thumb.webp": "48fcf467f9731dd707c355ca0978e3d32ca95e51191b9eeaa6c311b546fbb77b",
+    "40.png": "d440d4612ab4227b4800c57759c48ac8759f11e8991e179e2a0903bebb0b666d"
+  }
+}

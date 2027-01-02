@@ -1,0 +1,48 @@
+{
+  "id": "barbell good morning",
+  "slug": "barbell-good-morning",
+  "family": "squats",
+  "fit": [
+    "good-morning",
+    "stiff-leg-barbell-good-morning",
+    "barbell-good-morning",
+    "seated-good-morning"
+  ],
+  "group": "squats-hinge",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -59.501646334180464,
+    "cy": -797.8944499874251,
+    "size": 2231.8499279085986
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      368,
+      -95.5139497581621,
+      1497.0562213131507
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "03e7fc725d201803602a4114858fc4f16e4db9e74f65700d5f2b10db167f1a35",
+    "finish.webp": "1193b055c8d4c631135d1de99e0c252f4e64b6f88ac4d61a8a26b98b18462945",
+    "contact.webp": "9dd0e346752e6cd2cc2865f45d36c78cd4d90ca4910fccad4ede06af489ff174",
+    "thumb.webp": "d5cc596c2046c9ea6bc86ab38ddd8d1575e995b22873dfa9c359a34606dad8d5",
+    "40.png": "b134790ff1fb3677077df7b3524eb321aca892ae370d079f5802bdad1c567650"
+  }
+}

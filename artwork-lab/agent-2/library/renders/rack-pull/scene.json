@@ -1,0 +1,46 @@
+{
+  "id": "rack pull",
+  "slug": "rack-pull",
+  "family": "hinge",
+  "fit": [
+    "rack-pull-with-bands",
+    "rack-pull"
+  ],
+  "group": "hinge-rack",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 70.69200738885871,
+    "cy": -835.1740902320452,
+    "size": 2633.3283027294697
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      267,
+      163.904917292444,
+      483.5279861255729
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "ec50390a580b4e0ca5a8af519f8a7b6ea41709f147730ee59d2d270f2cbecebc",
+    "finish.webp": "d1f6988bb47b39438c7e1f6e5bf71aeb97dc1c76bd0cc172d33dd873db1199be",
+    "contact.webp": "8dbb7f0b6549c371f3f603dd189f9ecdd895cd7aa6b6c329ed875e49a39279d1",
+    "thumb.webp": "cbfcfe15787d0aa041ea97e35f0e44c09dd306cc7c497081daa975872193528c",
+    "40.png": "127dac1f28a911e23956d72d28f24d7271df43b08750b0582eeaf1c440f7d517"
+  }
+}

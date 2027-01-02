@@ -1,0 +1,65 @@
+{
+  "id": "frankenstein squat",
+  "slug": "frankenstein-squat",
+  "family": "squats",
+  "fit": [
+    "back-squat",
+    "cyclist-squat",
+    "frankenstein-squat",
+    "front-squat-clean-grip",
+    "jerk-dip-squat",
+    "narrow-stance-squats",
+    "olympic-squat",
+    "rocking-standing-calf-raise",
+    "sit-squats",
+    "speed-squats",
+    "squat-with-bands",
+    "squat-with-chains",
+    "wide-stance-barbell-squat",
+    "bodyweight-squat",
+    "dumbbell-squat",
+    "high-bar-back-squat",
+    "low-bar-back-squat",
+    "pause-squat",
+    "standing-barbell-calf-raise",
+    "standing-dumbbell-calf-raise"
+  ],
+  "group": "squats-stand",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 78.51403411936752,
+    "cy": -766.2954593967847,
+    "size": 2578.593230960533
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      197,
+      113,
+      1525.9947735033006
+    ],
+    "size": 435,
+    "groups": [
+      "hand",
+      "arm",
+      "bar",
+      "body"
+    ],
+    "label": "Front rack",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "02a48275b90609e0c8298aa28e6f05c5bd2d1af6da5d3a083ca8347159bdbf9a",
+    "finish.webp": "fc15980db22cb5d538ff97309a9a336158b87f07399a78de3aeedc4905bad5fb",
+    "contact.webp": "f93c3e4cf1f0607b8f6dbc59b8b561b1606d71b9440ff4545a3444e2ee9cc355",
+    "thumb.webp": "4704ab19e67d81cf5769534552a5cc5acbf4fd59cbfdd5817561c1160d329ada",
+    "40.png": "1d8f0a74f2824b7db4400249e9b5a81539cbdc45182af7cfa6bfa187188d3058"
+  }
+}

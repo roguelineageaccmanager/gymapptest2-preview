@@ -1,0 +1,115 @@
+{
+  "n": 69,
+  "id": "overhead slam",
+  "key": "overhead-slam",
+  "family": "implements",
+  "group": "overhead-slam",
+  "fit": [
+    69
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 171.61652847045494,
+    "cy": -882.9596109167622,
+    "size": 2162.1237004124564
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      -63,
+      2101
+    ],
+    "size": 574,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Two-hand grip"
+  },
+  "thumb": 1,
+  "notes": "Both hands cup the ball in the overhead windup. The second frame shows the slam just before ground contact.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 17.2,
+      "maxElbow": 42.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 91.4,
+      "maxElbow": 35.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 91.4,
+      "maxElbow": 35.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 91.4,
+      "maxElbow": 35.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 91.4,
+      "maxElbow": 35.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      141,
+      15,
+      267,
+      464
+    ],
+    "finish": [
+      134,
+      186,
+      345,
+      464
+    ],
+    "contact": [
+      16,
+      119,
+      346,
+      419
+    ],
+    "thumb": [
+      44,
+      62,
+      115,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "afc407b9494a6cb97a5aee7960b152c8f9e8438b4707dd54ecd0d3191a94f62c",
+    "finish.webp": "6b59ccfbfb03594aa8c35de095b5d03a25c981e7814b9be3f961245540c015dd",
+    "contact.webp": "04e0174cbe4973275ef27a9899a44967744b921386d91a93bc37b85f55ea1e11",
+    "thumb.webp": "403029c44d327f9bf9746c9e1f170078627afcb116738237a675149ab955ba78",
+    "40.png": "6c93d0f4b00718c86f77ba56006281c7873d6b364153829febc03b3e5a40ac54"
+  }
+}

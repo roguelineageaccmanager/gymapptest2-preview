@@ -1,0 +1,110 @@
+{
+  "n": 68,
+  "id": "overhead lat",
+  "key": "overhead-lat",
+  "family": "mobility",
+  "group": "overhead-lat",
+  "fit": [
+    68
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -80.10840049015906,
+    "cy": -412.36133272133225,
+    "size": 2188.8564350948877
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      176.71080294566062,
+      -113.67512569129772,
+      787.4601335767011
+    ],
+    "size": 538,
+    "t": 1,
+    "label": "Triceps and wrist"
+  },
+  "thumb": 1,
+  "notes": "The assistant supports the wrist and the back of the upper arm, below the elbow.",
+  "motion": [
+    {
+      "figures": 2,
+      "floor": -3,
+      "maxKnee": 90,
+      "maxElbow": 148.2,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -3,
+      "maxKnee": 90,
+      "maxElbow": 146.1,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -3,
+      "maxKnee": 90,
+      "maxElbow": 144,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -3,
+      "maxKnee": 90,
+      "maxElbow": 142,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -3,
+      "maxKnee": 90,
+      "maxElbow": 140,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      94,
+      464,
+      386
+    ],
+    "finish": [
+      15,
+      94,
+      464,
+      386
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      5,
+      31,
+      155,
+      128
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "b2640d19220e469c66e742c7de87597f8b2cb8ad1382bb05b2d7dc1706910934",
+    "finish.webp": "ffaa54cadd21ab539b9f63949d3992cfff47b1f5208e498c32513bea52a2f598",
+    "contact.webp": "8608fb5525900302664c4724ca83fccb1f9ffb0efa21deb8ce53af22b0625f0f",
+    "thumb.webp": "79da93cc89909e270eeb86da6c2d68b6ff054ecb35d92e361cb5d67a591ead7d",
+    "40.png": "6c7c44f371c9a27b381fd397b099cc42397091cd59188b6fbd6722f8316c4c7b"
+  }
+}

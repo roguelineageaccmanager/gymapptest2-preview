@@ -1,0 +1,49 @@
+{
+  "id": "barbell reverse curl",
+  "slug": "barbell-reverse-curl",
+  "family": "curls",
+  "fit": [
+    "reverse-curl",
+    "drag-curl",
+    "barbell-reverse-curl",
+    "close-grip-standing-barbell-curl",
+    "wide-grip-standing-barbell-curl"
+  ],
+  "group": "curls-bar",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 182.02859998430506,
+    "cy": -832.6463878618874,
+    "size": 1976.2366883213185
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      240,
+      146.60097362641105,
+      875.5009695260097
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "78efe888810801fb2d92dcbd948f88cd645150a70a9994b4f4669bf846906b41",
+    "finish.webp": "3cee7af2394e78c8444bdf02325d093741b840ac7ed6e100e4573fd77ad5df12",
+    "contact.webp": "6598335f5d0c11147af3fbd585949422b5e2a90adf99b6cbeb2509f556b6b5d4",
+    "thumb.webp": "d5555dc5081864b331a852dc393e4b90a268e991891e0edbf85d2c5e2371387f",
+    "40.png": "a2b08d18cc83c11a79f6e3518174453c898dbf3a7d475d4e7bdb39ad794bdafd"
+  }
+}

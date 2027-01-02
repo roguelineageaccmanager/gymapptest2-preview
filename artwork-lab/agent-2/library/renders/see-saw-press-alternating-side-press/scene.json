@@ -1,0 +1,50 @@
+{
+  "id": "see saw press (alternating side press)",
+  "slug": "see-saw-press-alternating-side-press",
+  "family": "shoulders",
+  "fit": [
+    "see-saw-press-alternating-side-press",
+    "standing-alternating-dumbbell-press",
+    "standing-palm-in-one-arm-dumbbell-press",
+    "dumbbell-one-arm-shoulder-press",
+    "standing-dumbbell-shoulder-press",
+    "standing-palms-in-dumbbell-press"
+  ],
+  "group": "shoulders-standing-press",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 158.73493906815523,
+    "cy": -999.3681195992896,
+    "size": 2339.5353036896663
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      195,
+      301.2793386009434,
+      1516.7969382635245
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "2ab802410c2c558cd0c9984c867ff6d288fd13a7614562123101397787a591e7",
+    "finish.webp": "9e7a85550b311fcc28638b0770fccc6760c4898259f074e48b90bf1f91c31cc2",
+    "contact.webp": "2c2aae00893028008ef24db55b98eb4eba6313f3a04605ecb021d090e81ccb9f",
+    "thumb.webp": "68e9e01b1ab112f5c847551d44e8daa86dd42d1bb6eeb4d214c4b15f87d777fb",
+    "40.png": "b0180fee4ee4c44c021f2e4dd0ec47d54eb715046c3992c221f8ade3b9a7e5c1"
+  }
+}

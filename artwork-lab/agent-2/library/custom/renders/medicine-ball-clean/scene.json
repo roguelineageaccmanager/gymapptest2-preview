@@ -1,0 +1,115 @@
+{
+  "n": 59,
+  "id": "medicine ball clean",
+  "key": "medicine-ball-clean",
+  "family": "implements",
+  "group": "medicine-ball-clean",
+  "fit": [
+    59
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 84.29744518117593,
+    "cy": -697.8493678811561,
+    "size": 1835.7001458023278
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      302,
+      153
+    ],
+    "size": 574,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Floor pickup"
+  },
+  "thumb": 1,
+  "notes": "The athlete lifts a larger ball off the floor and stands after the squat catch. The near knee hides the low grip in the full view.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 106.9,
+      "maxElbow": 29.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 9.9,
+      "maxElbow": 125,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 9.9,
+      "maxElbow": 125,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 9.9,
+      "maxElbow": 125,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 9.9,
+      "maxElbow": 125,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      129,
+      166,
+      351,
+      464
+    ],
+    "finish": [
+      168,
+      15,
+      324,
+      464
+    ],
+    "contact": [
+      2,
+      0,
+      385,
+      322
+    ],
+    "thumb": [
+      56,
+      4,
+      108,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "99b2c9387005335f0bd942dd611992181019956167395274c82abc181e5d3c08",
+    "finish.webp": "e36b0fc1b78658dd800e6063fe1de5c1850e0c73ea64b75df45a60c6e05fcb44",
+    "contact.webp": "ad68f09731b17c0825ff241ceb1a4cb87428d80811fb469fa4a4ac8ee292b2f3",
+    "thumb.webp": "4795ca353320b086daa854996bd2b76f4a8ff937e30b75306b3b5f27a33e1c9b",
+    "40.png": "5ae0264ce36aa84a9cdf73206f0d6f89f972208809899b56773324ba80dc974d"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "seated side lateral raise",
+  "slug": "seated-side-lateral-raise",
+  "family": "shoulders",
+  "fit": [
+    "front-incline-dumbbell-raise",
+    "seated-side-lateral-raise"
+  ],
+  "group": "shoulders-seated-raise",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -384.0513834601449,
+    "cy": -518.8349412940679,
+    "size": 1829.5724538349561
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      805.5486931085975,
+      -232.23668765736818,
+      1107.310963201968
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "e04d4a1b63a16404bdd48b46bc045ce317e91f7179ad4695c85d649fabd2a5bb",
+    "finish.webp": "6c62bf1c771356c9cec680ea0ba26768648d13ed21fbe6bf0366806070ef0f97",
+    "contact.webp": "d320e325117bad2dc28e9f18a07f51ca23f3cd2f25739a110f9f15632ae53871",
+    "thumb.webp": "013e751711c7e77cb40c8ac1fdd066af257cfcc62e476999c96777e25709c9da",
+    "40.png": "c0771c812c5953f8a074ced16901fda5350a03cb69afea095dc07a38359617d5"
+  }
+}

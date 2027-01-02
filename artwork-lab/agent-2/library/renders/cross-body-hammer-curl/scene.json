@@ -1,0 +1,53 @@
+{
+  "id": "cross body hammer curl",
+  "slug": "cross-body-hammer-curl",
+  "family": "curls",
+  "fit": [
+    "dumbbell-bicep-curl",
+    "single-arm-dumbbell-zottman-curl",
+    "zottman-curl",
+    "alternate-hammer-curl",
+    "cross-body-hammer-curl",
+    "dumbbell-alternate-bicep-curl",
+    "standing-dumbbell-reverse-curl",
+    "standing-inner-biceps-curl",
+    "supinating-dumbbell-curl"
+  ],
+  "group": "curls-standing",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 130.39169858382155,
+    "cy": -739.2178327614347,
+    "size": 1776.6732946267514
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      165.47188976679067,
+      233.40949340772457,
+      1423.0696796149264
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "9876ce50300cc36e4ef94a1005e13ce1b312192c66b6895fb65382281da214b1",
+    "finish.webp": "3ac3b552d065dd560dafbf5e37611870cd4498c80dc442955c35e91b71edef0e",
+    "contact.webp": "0f6222c4e7a315f7b2ab20d2d8ef48bd1d58e5c5dab421438fdf96b37929eddf",
+    "thumb.webp": "48557786ca469cb9fb7223bb30bc28e6119c9926b917ad841f689578a60ba32b",
+    "40.png": "e6f0aa477019898496218e4f108b26346707407d9c6ef798b3e65f250f2febef"
+  }
+}

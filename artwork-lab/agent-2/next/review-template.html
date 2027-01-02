@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Free weights · Gym Tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142332;background:#eff3f6;font-family:"Segoe UI",Arial,sans-serif;line-height:1.4}main{max-width:1460px;margin:auto}h1,h2,h3,p,figure{margin:0}header,.line,.ruler,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}h1{font-size:clamp(28px,3.8vw,48px);line-height:1.09;letter-spacing:-.043em;font-weight:720}header{margin-bottom:20px}.label,.over{font-size:14px;text-transform:uppercase;letter-spacing:1.7px;color:#29766c;font-weight:700}.over{margin-bottom:6px}
+button{border:none;background:none;padding:0;cursor:pointer;text-align:inherit;font:inherit;color:inherit}button:focus-visible,select:focus-visible{outline:3px solid #228371;outline-offset:3px}button:hover,select:hover{color:#207168}button:active{opacity:.79}
+#study{padding:28px 30px 24px}.tile{border-radius:11px;width:62px;height:62px;display:grid;place-items:center;background:#edf2f5;flex-shrink:0}.tile img{display:block;width:40px;height:40px}figcaption{font-size:16px;font-weight:550;margin-top:3px;color:#4f606e}.angle{text-align:right;font-size:17px;font-weight:600;color:#486073}
+.panel{display:grid;grid-template-columns:1fr 1fr .75fr;gap:14px;margin:18px 0}.panel figure,.box{background:#fff;border-radius:17px;overflow:hidden;padding:15px 0 0}.panel img{width:100%;display:block}.panel button{width:100%;display:block}.panel figcaption,.box h3{margin:0 18px;font-size:22px;font-weight:620;letter-spacing:-.02em;color:#142332}.compare{display:grid;gap:14px;grid-template-columns:1fr 1.15fr}.compare .box{padding-bottom:18px}.previous{display:flex;align-items:center;justify-content:space-around;gap:9px;margin:9px 0}.previous img{width:32%;max-width:214px}.ruler{justify-content:center;gap:24px;padding-top:10px;font-weight:550}.box p{font-size:19px;margin:14px 18px;max-width:58ch;color:#425464}.contact{align-self:start}.contact p{margin:7px 17px 15px;color:#516674;font-size:16px}.contact img{border-radius:10px}
+.bar{margin:24px 30px 0}.bar button,.pill,select{background:#dce7ea;border-radius:25px;padding:11px 18px;min-height:44px;font-weight:620;font-size:16px;box-shadow:none;border:0;color:#213e4a}.shots{display:flex;justify-content:center;align-items:start;gap:24px;flex-wrap:wrap;margin:15px 12px 25px}.shots figure{max-width:100%}.shots img{max-width:100%;display:block;border-radius:17px}.shots figcaption{margin-bottom:10px}.details{margin:0 30px;font-weight:650;font-size:24px;letter-spacing:-.03em}.nav{display:flex;gap:10px}dialog{background:white;border:0;padding:16px;border-radius:21px;width:min(93vw,900px);max-width:94vw}dialog::backdrop{background:#0b1524ba}dialog img{width:100%;max-height:75vh;object-fit:contain;display:block}dialog .bar{margin:0 0 4px}body.static .bar{display:none}.screen{color:#576878;font-size:16px;margin:4px 30px}select{max-width:100%}
+@media(max-width:890px){.panel{grid-template-columns:1fr 1fr}.compare{grid-template-columns:1fr}.contact{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;align-items:center}.contact button{grid-column:2;grid-row:1/3}.contact p{align-self:start}.bar{flex-wrap:wrap}.bar button{padding:9px 13px}.angle{display:none}#study{padding:20px}.bar{margin:16px 20px 0}}
+@media(max-width:600px){#study{padding:16px 12px}.bar{margin:15px 12px 0;gap:9px;justify-content:space-between}.over{letter-spacing:1px;font-size:12px}.panel{gap:7px}.panel figcaption{font-size:16px;margin:0 10px}.panel figure{padding-top:8px}.box p{font-size:16px}.ruler{gap:9px;font-size:14px}.tile{height:48px;width:48px}.contact img{max-height:178px;object-fit:contain}.contact p{font-size:14px;margin:7px 10px}.bar button{font-size:14px}.nav{gap:7px}select{width:100%}.screen,.details{margin-left:12px;margin-right:12px}.box h3{font-size:19px}.shots{gap:8px}.shots figcaption{font-size:15px}}
+</style>
+<main><nav class="bar"><select aria-label="Exercise"></select><div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div></nav><article id="individual" aria-live="polite"></article></main>
+<dialog aria-labelledby="enlarged"><div class="bar"><strong id="enlarged"></strong><button onclick="this.closest('dialog').close()">Close</button></div><img alt=""></dialog>
+<script>
+const data=DATA_HERE, phone=PHONE_HERE;
+const $=q=>document.querySelector(q),el=k=>document.getElementById(k)
+const img=(src,alt)=>'<img src="'+src+'" alt="'+alt+'">'
+const tile=(src,alt)=>'<span class="tile">'+img(src,alt)+'</span>'
+const names={'ultra-white':'Ultra White','graphite':'Graphite','midnight':'Midnight'}
+const caption=p=>p.width+' px · '+names[p.palette]+' · '+(p.clear?'Clear':'Filled')+' · '+(p.outlines?'Outlines':'No outlines')
+const shot=p=>'<figure><figcaption>'+caption(p)+'</figcaption>'+img(p.guide,caption(p))+'</figure>'
+$('select').innerHTML=data.map(d=>'<option value="'+d.id+'">'+d.title+'</option>').join('')
+$('select').onchange=e=>location.hash=e.target.value
+let current=0
+function go(delta){location.hash=data[(current+delta+6)%6].id}
+el('prev').onclick=()=>go(-1)
+el('next').onclick=()=>go(1)
+function draw(){
+ current=Math.max(0,data.findIndex(d=>d.id===location.hash.slice(1)))
+ const d=data[current];$('select').value=d.id
+ const row=(field,label,alt)=>'<figure class="'+field+'"><figcaption>'+label+'</figcaption><button onclick="zoom(\''+field+'\',\''+label+'\')">'+img(d[field],alt)+'</button>'+(field==='contact'?'<p>From the '+(d.t?'finish':'start')+' pose</p>':'')+'</figure>'
+ el('individual').innerHTML='<div id="study"><header><div><div class="over">Gym Tracker &nbsp; / &nbsp; Study 0'+(current+1)+' of 06</div><h1>'+d.title+'</h1></div><div class="angle">Full pose &nbsp; +65° / +32°<br>Grip &nbsp; +28° / +61°</div></header><div class="panel">'+row('start','Start',d.title+' start')+row('finish','Finish',d.title+' finish')+row('contact','Grip',d.title+' grip')+'</div><div class="compare"><div class="box"><h3>Previous artwork</h3><div class="previous">'+img(d.oldStart,'Old start')+img(d.oldFinish,'Old finish')+'</div></div><div class="box"><h3>Visibility check</h3><p>'+d.notes+'</p><div class="ruler">Previous '+tile(d.oldThumb,'Previous')+tile(d.thumb,'Study at 40 px')+' Study · 40 px</div></div></div></div><h2 class="details">In the exercise guide</h2><p class="screen">Local Preview demo · Chrome emulation</p><div class="shots">'+phone.filter(p=>p.id===d.id).map(shot).join('')+'</div>'
+ window.scrollTo(0,0)
+}
+function zoom(k,label){let d=data[current];$('dialog img').src=d[k];el('enlarged').textContent=d.title+' · '+label;$('dialog').showModal()}
+window.addEventListener('hashchange',draw);draw()
+</script></html>

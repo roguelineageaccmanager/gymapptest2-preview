@@ -1,0 +1,40 @@
+{
+  "slug": "rdl",
+  "thumb": 1,
+  "sharedFit": [
+    "rdl"
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 96.93945003372363,
+    "cy": -695.2701082484787,
+    "size": 1866.8114213501829
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "center": [
+      273,
+      83.99999999999999,
+      443.1661052197447
+    ],
+    "size": 247,
+    "t": 1,
+    "cx": 280.4803041245019,
+    "cy": -167.6233547989711
+  },
+  "sources": {
+    "rdl.mjs": "99a4e5542ca651e89cf76ca67515ea6647d516741dd288af91609104a6a744f2",
+    "bar.mjs": "691ebb2b91a1a37c355a3efbf518b6a4c8557f555275e1c5d5ea9528211ac7df",
+    "render.mjs": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+  }
+}

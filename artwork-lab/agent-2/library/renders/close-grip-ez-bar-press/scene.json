@@ -1,0 +1,50 @@
+{
+  "id": "close grip ez bar press",
+  "slug": "close-grip-ez-bar-press",
+  "family": "press",
+  "fit": [
+    "close-grip-dumbbell-press",
+    "close-grip-ez-bar-press",
+    "dumbbell-bench-press-with-neutral-grip",
+    "dumbbell-fly",
+    "one-arm-dumbbell-bench-press",
+    "one-arm-flat-bench-dumbbell-flye"
+  ],
+  "group": "press-bench0",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -216.29497111415748,
+    "cy": -442.3472590772169,
+    "size": 1786.7281022745992
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      140,
+      -503.07768876157763,
+      1188.5585231607586
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "0242d989d52ac02acf0f8d32a0806809deba9cae4a3e6e4ce6523474c5b8c55d",
+    "finish.webp": "fd695d6251e7bd4c9b096088626213adbb51785cf29bfa0dd8a5bec2278826ca",
+    "contact.webp": "8c3e6a22bab1fa1c203e83bc671a4bc69887f42b97382ae9c75556f5ea8ecee0",
+    "thumb.webp": "a9ac00501eb2f2dce2b82f755c1cc2ca8c31cd9f21799593772c1a88a42d61aa",
+    "40.png": "0121775739b922167302ea7f0a1e6dd9b002d1dc3cfabfafe8b6c2f42a54716e"
+  }
+}

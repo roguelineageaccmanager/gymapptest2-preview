@@ -1,0 +1,118 @@
+{
+  "n": 66,
+  "id": "on your back quad stretch",
+  "key": "on-your-back-quad-stretch",
+  "family": "mobility",
+  "group": "on-your-back-quad-stretch",
+  "fit": [
+    66
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -34.16375504657077,
+    "cy": -286.1354963437803,
+    "size": 1871.0425778272945
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      266,
+      -201,
+      209
+    ],
+    "size": 541,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Instep hold"
+  },
+  "thumb": 1,
+  "notes": "The near leg hangs off the side of the padded bench. The hand holds the instep below the hip.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 124.9,
+      "maxElbow": 54.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 124.8,
+      "maxElbow": 61.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 124.6,
+      "maxElbow": 67.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 124.3,
+      "maxElbow": 73.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 123.9,
+      "maxElbow": 79.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      85,
+      464,
+      394
+    ],
+    "finish": [
+      15,
+      85,
+      464,
+      394
+    ],
+    "contact": [
+      0,
+      0,
+      418,
+      381
+    ],
+    "thumb": [
+      4,
+      28,
+      155,
+      131
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "a20609b3d189a4d6750de1c4a99e951856523cac433c1157f8e6cdf790745ed9",
+    "finish.webp": "c7868f53fe5e4cf0909c361991772d9c0a36e84c8e8ca42457b5d8a175cb2298",
+    "contact.webp": "142498e92ed76f5d9b1a49a1a8147782b1455115e0a8d7020613127f30427197",
+    "thumb.webp": "af55bf18970aa1ab1ad880543bc5e1fba43e15a9aa6d8d85ec2058857fe87f8a",
+    "40.png": "e9c7ef2f70c3de1f4d6b5862ceeb2bcebd73dcd1bcc08fd8401afb3ae9f4358b"
+  }
+}

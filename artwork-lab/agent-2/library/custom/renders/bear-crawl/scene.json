@@ -1,0 +1,115 @@
+{
+  "n": 9,
+  "id": "bear crawl",
+  "key": "bear-crawl",
+  "family": "floorwork",
+  "group": "bear-crawl",
+  "fit": [
+    9
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -290.9448232046208,
+    "cy": -148.70335016546818,
+    "size": 1427.9117810045059
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      180.05202602579317,
+      -211.3729580029427,
+      324.7119051356866
+    ],
+    "size": 726,
+    "groups": [
+      "shorts",
+      "leg",
+      "shin"
+    ],
+    "t": 0,
+    "label": "Knee clearance"
+  },
+  "thumb": 1,
+  "notes": "No written steps. Opposite hands and feet alternate with the knees hovering above the floor.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 120.3,
+      "maxElbow": 55.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 117.6,
+      "maxElbow": 60.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 113.9,
+      "maxElbow": 61,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 117.6,
+      "maxElbow": 60.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 120.3,
+      "maxElbow": 55.8,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      81,
+      447,
+      380
+    ],
+    "finish": [
+      72,
+      81,
+      464,
+      398
+    ],
+    "contact": [
+      0,
+      127,
+      241,
+      419
+    ],
+    "thumb": [
+      24,
+      27,
+      155,
+      133
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "98d6d6a54dd4cae48aa57b5e2ef406c927964e018c5b3b436e45e679728e992b",
+    "finish.webp": "6ec50d68e437ea9c46d073f050816c27a0c769e570adeb4c017693e40a1b4f6f",
+    "contact.webp": "279e0ac8eda178ee2861c9154fd9d62cc7d1ff5734b568e0a739a0ebcbac487f",
+    "thumb.webp": "3fe9ce0b94ee85bd8f61c3199355fa6d5a8a6f9b76d29fd98f9e8a3fcf47c420",
+    "40.png": "7c3e5dbe2bb3478cc58536c9ef286bca87aea8d405e20bdd01bcc4a9d5ad7a13"
+  }
+}

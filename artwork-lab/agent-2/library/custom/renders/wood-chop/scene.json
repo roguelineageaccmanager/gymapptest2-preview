@@ -1,0 +1,110 @@
+{
+  "n": 6,
+  "id": "wood chop",
+  "key": "wood-chop",
+  "family": "implements",
+  "group": "wood-chop",
+  "fit": [
+    6
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 173.0490963738608,
+    "cy": -887.3126157348763,
+    "size": 2194.169591787157
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -302.8985861602167,
+      337.98047824814506,
+      1874.6650995423838
+    ],
+    "size": 473,
+    "t": 0,
+    "label": "Shared dumbbell grip"
+  },
+  "thumb": 0,
+  "notes": "The original shows one dumbbell and supplies no written steps. Both hands share its handle through a high-to-low diagonal chop.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 19.9,
+      "maxElbow": 39.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 78.9,
+      "maxElbow": 35.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 78.9,
+      "maxElbow": 35.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 78.9,
+      "maxElbow": 35.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 78.9,
+      "maxElbow": 35.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      145,
+      15,
+      280,
+      464
+    ],
+    "finish": [
+      143,
+      170,
+      336,
+      464
+    ],
+    "contact": [
+      51,
+      127,
+      385,
+      419
+    ],
+    "thumb": [
+      48,
+      4,
+      93,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "a05246cd1a412b858a91d727e69383f36504c4d773396e914dc1e469e7a44f76",
+    "finish.webp": "e591c38622474a6d5ace8c638a0676355ee272a00cdb9e7c8785d594d70e5956",
+    "contact.webp": "cdbda098d34dd113bf19cbf5431161107a9a62cada77532c60b89d14e7d3d18a",
+    "thumb.webp": "5858bd8ac28393662203387a8b6955109e7356eca0a1a388e6813c6b9bdc451e",
+    "40.png": "1f3bd6f7daab7c74e6473d08caaff111ffcc7dfc5862cb712d8505d85b854da4"
+  }
+}

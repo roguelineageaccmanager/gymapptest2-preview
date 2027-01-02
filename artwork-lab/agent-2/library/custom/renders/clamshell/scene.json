@@ -1,0 +1,110 @@
+{
+  "n": 118,
+  "id": "clamshell",
+  "key": "clamshell",
+  "family": "floorwork",
+  "group": "clamshell",
+  "fit": [
+    118
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -226.69515964668426,
+    "cy": -87.27820814464951,
+    "size": 1847.3621288012175
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      203.53195595179392,
+      360.4253367397607,
+      442.46324202379617
+    ],
+    "size": 736,
+    "t": 1,
+    "label": "Knee opening"
+  },
+  "thumb": 1,
+  "notes": "No written steps. The upper knee opens while the feet remain together and the hips stay stacked.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 100.3,
+      "maxElbow": 143,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 100.3,
+      "maxElbow": 143,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 100.3,
+      "maxElbow": 143,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 100.3,
+      "maxElbow": 143,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 100.3,
+      "maxElbow": 143,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      150,
+      464,
+      330
+    ],
+    "finish": [
+      15,
+      150,
+      464,
+      330
+    ],
+    "contact": [
+      0,
+      80,
+      273,
+      419
+    ],
+    "thumb": [
+      5,
+      49,
+      155,
+      110
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "6b29319abd29b067d0f5c5e3e1d8fe89b79e53e640cff955fc824f497e847186",
+    "finish.webp": "007c54c72b60ab83775355e3fea3803d5980910172f817ad72d0d7a36039524b",
+    "contact.webp": "af3182668493ce0aed4352fa7dc36ada3dc1322f4cf32e7f30ae6466fb40ed30",
+    "thumb.webp": "490ae2e42b5c7ce1cce3fd033e1be971d96121611d8299f7f815718318a48142",
+    "40.png": "9c7207197b35f639e01188ebe37c7011e1944f8363e55fc7d9ab52d07d3b240f"
+  }
+}

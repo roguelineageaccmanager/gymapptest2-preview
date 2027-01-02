@@ -1,0 +1,121 @@
+{
+  "n": 38,
+  "id": "hug a ball",
+  "key": "hug-a-ball",
+  "family": "supports",
+  "group": "hug-a-ball",
+  "fit": [
+    38
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 312.1627837193379,
+    "cy": -380.52303693461977,
+    "size": 1071.2213945668877
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      6.624654993334542e-13,
+      282.89527001276156,
+      383.40877463162303
+    ],
+    "size": 850,
+    "groups": [
+      "arm",
+      "hand",
+      "roller",
+      "ball"
+    ],
+    "t": 1,
+    "label": "Ball hold"
+  },
+  "thumb": 1,
+  "notes": "Setup and hold show the seated athlete reaching around the ball, with both feet planted.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 108,
+      "maxElbow": 44.5,
+      "reach": [],
+      "radius": 255
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 108.4,
+      "maxElbow": 52.5,
+      "reach": [],
+      "radius": 255
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 108.6,
+      "maxElbow": 59.2,
+      "reach": [],
+      "radius": 255
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 108.9,
+      "maxElbow": 65.1,
+      "reach": [],
+      "radius": 255
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 109.1,
+      "maxElbow": 70.3,
+      "reach": [],
+      "radius": 255
+    }
+  ],
+  "bounds": {
+    "start": [
+      32,
+      15,
+      450,
+      464
+    ],
+    "finish": [
+      29,
+      38,
+      437,
+      464
+    ],
+    "contact": [
+      63,
+      0,
+      419,
+      285
+    ],
+    "thumb": [
+      9,
+      12,
+      146,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "c86cb81c8e08b49c4a27e848944e9eee8e74dd405076d5e4312add6dbbcba323",
+    "finish.webp": "d6c6f97882bc1a2e724710ebde75072e4018cede55e12a02c32f766d492a5e97",
+    "contact.webp": "3582fbc4ac8f6f8d4da97b9719fb51c5273301c36eab542b3ab873ab81742b55",
+    "thumb.webp": "ae15df9bc8d3659bfab24f2059203802693f1be454d0e9254498ddc5edbbd20e",
+    "40.png": "d9bcb734c13f4c1cf8d9c09869e2d88b94f7270fe7542379b07cd14891fcb3db"
+  }
+}

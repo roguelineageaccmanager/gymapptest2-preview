@@ -1,0 +1,117 @@
+{
+  "n": 85,
+  "id": "sandbag load",
+  "key": "sandbag-load",
+  "family": "implements",
+  "group": "loading-deck",
+  "fit": [
+    4,
+    46,
+    85
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 384.4023168247853,
+    "cy": -693.0628400112524,
+    "size": 1906.6678603510613
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      434.5445012127209,
+      1358.9525790265075
+    ],
+    "size": 890,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 1,
+    "label": "Bag cradle"
+  },
+  "thumb": 1,
+  "notes": "The athlete scoops the bag from the floor and cradles it at loading height. The far side of the wrap is hidden by the canvas.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 114.6,
+      "maxElbow": 29.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 11.7,
+      "maxElbow": 87.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 11.7,
+      "maxElbow": 87.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 11.7,
+      "maxElbow": 87.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 11.7,
+      "maxElbow": 87.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      65,
+      60,
+      463,
+      453
+    ],
+    "finish": [
+      135,
+      15,
+      463,
+      440
+    ],
+    "contact": [
+      0,
+      93,
+      376,
+      385
+    ],
+    "thumb": [
+      45,
+      4,
+      154,
+      147
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "8bb8b4620a64241c2bd940e870d2df6e18a4f348100de38fea9c719d26620c2d",
+    "finish.webp": "2fe33ff5707b66814b83fdd1b0c98227834a80f37d18642b3648634e1d36a806",
+    "contact.webp": "64fe6b65f39ada935d8e95861c70723ff76406c44f007c72d63438adcf3199cf",
+    "thumb.webp": "bcdf9305242d34d0e20e19ab09539108004823cd94ae319223a25889ed19dde2",
+    "40.png": "a09dacb3f4ae28c8994d97359f2de48443f86ff80972a0091dc00f1e50668450"
+  }
+}

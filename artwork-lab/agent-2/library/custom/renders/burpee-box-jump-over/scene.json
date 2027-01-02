@@ -1,0 +1,110 @@
+{
+  "n": 13,
+  "id": "burpee box jump over",
+  "key": "burpee-box-jump-over",
+  "family": "floorwork",
+  "group": "burpee-box-jump-over",
+  "fit": [
+    13
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 29.709590974459275,
+    "cy": -745.5684893451261,
+    "size": 3028.9995845114177
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      194,
+      640,
+      476
+    ],
+    "size": 580,
+    "t": 1,
+    "label": "Landing stance"
+  },
+  "thumb": 1,
+  "notes": "The floor burpee and two-foot landing on the box are shown. The descent beyond the box follows the second view.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 107.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 94,
+      "maxElbow": 25.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 126.1,
+      "maxElbow": 25.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 126.7,
+      "maxElbow": 25.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 95.3,
+      "maxElbow": 25.4,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      236,
+      395,
+      420
+    ],
+    "finish": [
+      268,
+      60,
+      464,
+      365
+    ],
+    "contact": [
+      0,
+      0,
+      401,
+      419
+    ],
+    "thumb": [
+      89,
+      19,
+      155,
+      122
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "5bc0fbaaf978198c84036bbcfd1cfd447cf014ecfb8655aec96e34b98da7ca4d",
+    "finish.webp": "0fc429e80c54b5ae93fda542559bf5a18ef23d6b5b71684a7449b7088862199e",
+    "contact.webp": "23b6cf21c708540364694fa99b15ad1c07f36160ae6688cb592243a34bca9b07",
+    "thumb.webp": "d0e328bb045847ca3a3365446258d5a3a9d5ee7f45420ab682be10909efaa44a",
+    "40.png": "d83269bcf9975bce9e86405f91c637169183454ef32c726de6058d1e25834089"
+  }
+}

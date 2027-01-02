@@ -1,0 +1,50 @@
+{
+  "id": "barbell shrug behind the back",
+  "slug": "barbell-shrug-behind-the-back",
+  "family": "shoulders",
+  "fit": [
+    "shrug",
+    "clean-shrug",
+    "snatch-shrug",
+    "barbell-shrug-behind-the-back",
+    "dumbbell-shrug",
+    "single-arm-shrug"
+  ],
+  "group": "shoulders-standing-shrug",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 64.15015223456413,
+    "cy": -742.0289358150108,
+    "size": 1789.8588071264471
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      308,
+      -160.22547391474646,
+      872.4519033610171
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "06c52f98cd1c0a0afa7394feaafdc168b647bd8dfaf6426b8b175e7782d4b41a",
+    "finish.webp": "c10af4647230531e4713b20d88a2ded816ad3b8a559717cc1d3fd91cf4abf2b5",
+    "contact.webp": "5a09a25d7743309e988475bd8f0238716e402fb9f9473ddc2ee2aafdb1eab789",
+    "thumb.webp": "9bd8e8ccb01c2606712c7a553e8bae1ce0d2063502c86ba267aa8f42609e841f",
+    "40.png": "b8c0fb976ffe016dd38b8aad23514df280bbf43589fdf17252e1179838de51b8"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "n": 62,
+  "id": "neck smr",
+  "key": "neck-smr",
+  "family": "supports",
+  "group": "neck-smr",
+  "fit": [
+    62
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 82.24810790864609,
+    "cy": -785.9338483506273,
+    "size": 1884.2927615192152
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      -102.77400038583303,
+      1542
+    ],
+    "size": 695,
+    "groups": [
+      "hand",
+      "roller",
+      "body"
+    ],
+    "t": 1,
+    "label": "Roller contact"
+  },
+  "thumb": 1,
+  "notes": "The old raised-arm floor drawing is replaced by the handheld roller described in the guide.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 13.6,
+      "maxElbow": 148.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 13.6,
+      "maxElbow": 151.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 13.6,
+      "maxElbow": 153,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 13.6,
+      "maxElbow": 154.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 13.6,
+      "maxElbow": 155.6,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      164,
+      35,
+      330,
+      464
+    ],
+    "finish": [
+      149,
+      15,
+      318,
+      464
+    ],
+    "contact": [
+      17,
+      9,
+      406,
+      390
+    ],
+    "thumb": [
+      49,
+      4,
+      106,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "5d421aeea3358dc11dbff40cef21d2c506f062910f2c43f3db9f1be9e2a81347",
+    "finish.webp": "318db75004bc5fcf7e6db32779a9e7c5182645782114ed6c47ec3e6e5c7418c2",
+    "contact.webp": "47e6de6f830c547959fccb8fcd4dbb3edb0728b8eda6429926488d783997b28b",
+    "thumb.webp": "d0fb06490e4e51eb2ba9f5c9b93d96eeaffe4a7c437c4a7cc5f795a6ccfcab15",
+    "40.png": "87eef33fb94afefe9ccbe11a2a08e7871000280a3945746565db2b88450b9ff6"
+  }
+}

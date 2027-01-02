@@ -1,0 +1,48 @@
+{
+  "id": "decline close grip bench to skull crusher",
+  "slug": "decline-close-grip-bench-to-skull-crusher",
+  "family": "extensions",
+  "fit": [
+    "decline-close-grip-bench-to-skull-crusher",
+    "decline-dumbbell-triceps-extension",
+    "decline-ez-bar-triceps-extension",
+    "wide-grip-decline-barbell-pullover"
+  ],
+  "group": "extensions-bench-16",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -378.1304634198269,
+    "cy": -557.4392342361178,
+    "size": 2262.0339102669445
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      162.5,
+      -398.74271420678036,
+      803.0033120702507
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "9e6b27c81d25bd9953062997c10326f9d53bda0fe1cd0687b9a864d09932583d",
+    "finish.webp": "8ed11de521e61474f1d0c2122e3ddb500009a41851f8285413819af7ad50258e",
+    "contact.webp": "d887245ed9ca5c67ec3b841ad5ec3ef89f2c96e1d56fd71100bfb6c1b3d6b6d5",
+    "thumb.webp": "a96cdba08402e75d6341d4eab5bcfec96e34703663ff390e0023fae6cb5ce3fa",
+    "40.png": "9e4c5378776eaf2317d12f7597a368cf636a74bebf750123535c202b2646899e"
+  }
+}

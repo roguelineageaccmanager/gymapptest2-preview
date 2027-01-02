@@ -1,0 +1,48 @@
+{
+  "id": "incline dumbbell fly",
+  "slug": "incline-dumbbell-fly",
+  "family": "press",
+  "fit": [
+    "dumbbell-incline-shoulder-raise",
+    "incline-dumbbell-flyes-with-a-twist",
+    "incline-dumbbell-fly",
+    "neutral-grip-incline-dumbbell-bench-press"
+  ],
+  "group": "press-bench30",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -137.00142589226624,
+    "cy": -573.9597333337817,
+    "size": 1851.3606204393811
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      149.14411416010716,
+      -427.6117422316176,
+      1450.702597220281
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "fbffcfe5ae2ace5d4523d70c60d5bbb37778907d3dc08731521e9d75c1d19ec2",
+    "finish.webp": "e2dbd49e5024944ed6747f1295d25f6bf945214103120e5a19a35ed89f013d71",
+    "contact.webp": "97b08669ebe87483ee62ae19bc95c6018a55d4992d15de6a39032eebf0fe9bab",
+    "thumb.webp": "0235eccfcb10524cc8994ef006828c6e9289762a1c2e5c76089ba17be7fd4bf3",
+    "40.png": "c165779135ef26fbf782f1b4c7e25f5123c3c0ec81b9f856ef6162ebfd9ac863"
+  }
+}

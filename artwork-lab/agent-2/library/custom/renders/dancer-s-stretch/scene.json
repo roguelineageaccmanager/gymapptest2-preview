@@ -1,0 +1,118 @@
+{
+  "n": 26,
+  "id": "dancer's stretch",
+  "key": "dancer-s-stretch",
+  "family": "mobility",
+  "group": "dancer-s-stretch",
+  "fit": [
+    26
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 348.3716764303318,
+    "cy": -296.5587852876547,
+    "size": 1120.5537197421204
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      38.60243981655043,
+      256.78507751016286,
+      396.8835021619001
+    ],
+    "size": 595,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Arm against raised knee"
+  },
+  "thumb": 1,
+  "notes": "The right foot crosses the straight left leg. The left arm braces the raised knee during the right turn.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -10.8,
+      "maxKnee": 108.6,
+      "maxElbow": 80.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -11.2,
+      "maxKnee": 107.6,
+      "maxElbow": 86.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -11.6,
+      "maxKnee": 106.8,
+      "maxElbow": 92.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -11.9,
+      "maxKnee": 106,
+      "maxElbow": 97.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -12.1,
+      "maxKnee": 105.4,
+      "maxElbow": 102.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      29,
+      449,
+      450
+    ],
+    "finish": [
+      22,
+      35,
+      464,
+      450
+    ],
+    "contact": [
+      0,
+      0,
+      311,
+      419
+    ],
+    "thumb": [
+      7,
+      11,
+      155,
+      150
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "756e6166cd89d7a8c5759eec8662e5e51575d99a01657e098c020d87cabf631b",
+    "finish.webp": "771b762819a41cff9e9a191508763b81bafd6382065aada56452abbf56541750",
+    "contact.webp": "edc9d357e4970df1980c6bb539be8c0d771a2f823a9396f9c50da6025aaaf694",
+    "thumb.webp": "0221705eec831d78456d7283ed4c1068169b50b0cdf5afe0a01a3db6f2c328b5",
+    "40.png": "7e3550b74b436bd9423ef53791e221c9154429d77ee7133894003f874efe3720"
+  }
+}

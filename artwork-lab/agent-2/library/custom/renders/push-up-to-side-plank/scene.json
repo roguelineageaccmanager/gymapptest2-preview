@@ -1,0 +1,119 @@
+{
+  "n": 76,
+  "id": "push up to side plank",
+  "key": "push-up-to-side-plank",
+  "family": "floorwork",
+  "group": "push-up-to-side-plank",
+  "fit": [
+    76
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -543.2351751763657,
+    "cy": -523.0928125376903,
+    "size": 1948.6287095655805
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -6,
+      24,
+      18
+    ],
+    "size": 505,
+    "groups": [
+      "arm",
+      "hand",
+      "pad",
+      "frame",
+      "link",
+      "bar",
+      "support"
+    ],
+    "t": 1,
+    "label": "Hand support"
+  },
+  "thumb": 1,
+  "notes": "The left palm bears the side plank as the right hand opens towards the ceiling.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 17.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 44.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 51.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 47.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 25,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      32,
+      196,
+      447,
+      464
+    ],
+    "finish": [
+      45,
+      15,
+      439,
+      464
+    ],
+    "contact": [
+      104,
+      0,
+      291,
+      275
+    ],
+    "thumb": [
+      15,
+      5,
+      146,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "5567fe7e59a0de6add8bba07e001aedbce3e3383e56b0b259a08faec38f12578",
+    "finish.webp": "124400ce7aaec970054256f1c6ea7815f8415eec1e1c0e581784a627669f3c3c",
+    "contact.webp": "5ddc928786daafe8b88511b2a9c5da21ca208a873a2ac1ce350139b436dc5831",
+    "thumb.webp": "1711e260ee708c51b65b5be49d6257b1f5eb9a0de953680f94481654628a6d5e",
+    "40.png": "e0313924aa2ba58a9c94c8a3796ea4467ff3fb1ab3f635758454df8eeb07b85e"
+  }
+}

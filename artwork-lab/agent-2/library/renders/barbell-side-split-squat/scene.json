@@ -1,0 +1,47 @@
+{
+  "id": "barbell side split squat",
+  "slug": "barbell-side-split-squat",
+  "family": "stride",
+  "fit": [
+    "barbell-side-split-squat",
+    "cossack-squat",
+    "lateral-lunge"
+  ],
+  "group": "stride-side",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 9.391279627853862,
+    "cy": -760.2728074402535,
+    "size": 2294.6629622214655
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      368,
+      -66.07169978362907,
+      1479.2927169554575
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "14d4369f5139cf9ae716b992165dfa58943547064d28122a05fdfd519e24b356",
+    "finish.webp": "38ff75725874d50ad8391e84c4d5ad6e8b9bdccf03c1c053d4aa3c647242e957",
+    "contact.webp": "25198383244c5e251b80bd2157afb7a58753d75c03140cdd12be68a589fcd622",
+    "thumb.webp": "ca55fb5dfe21d43ba2d8bee67c05bb7cb76c1dbca41ccde8a74043d7eda500f0",
+    "40.png": "3e167c7311384a0fba513e7cec05bedc0e8dabec352f0be47d7e2906b3274eee"
+  }
+}

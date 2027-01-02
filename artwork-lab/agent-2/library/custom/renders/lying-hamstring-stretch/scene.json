@@ -1,0 +1,118 @@
+{
+  "n": 57,
+  "id": "lying hamstring stretch",
+  "key": "lying-hamstring-stretch",
+  "family": "mobility",
+  "group": "lying-hamstring-stretch",
+  "fit": [
+    57
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 65.94431827471954,
+    "cy": -505.8149442816532,
+    "size": 1873.4264783511462
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -94,
+      -150.90026639256246,
+      977.7979373676089
+    ],
+    "size": 555,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Ankle and calf"
+  },
+  "thumb": 1,
+  "notes": "A kneeling assistant supports the ankle and lower calf as the straight leg rises toward the head. The sole partly covers the far hand at this angle.",
+  "motion": [
+    {
+      "figures": 2,
+      "floor": -11.8,
+      "maxKnee": 90,
+      "maxElbow": 128.3,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -11.8,
+      "maxKnee": 90,
+      "maxElbow": 133.7,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -11.8,
+      "maxKnee": 90,
+      "maxElbow": 135.8,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -11.8,
+      "maxKnee": 90,
+      "maxElbow": 134.5,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -11.8,
+      "maxKnee": 90,
+      "maxElbow": 130.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      61,
+      464,
+      419
+    ],
+    "finish": [
+      15,
+      74,
+      464,
+      419
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      4,
+      24,
+      155,
+      140
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "1f1aab9614df0715e5131287a882ea0f2780931f84fb41ac838d20dcdba70c39",
+    "finish.webp": "a69dd42e832477ceae76089adb3335aa6ed23092279a4163844f1da9449f7c05",
+    "contact.webp": "1a2904ec1ccbd8c0c1d656ee0d4578afeb85573a28b57d2355a85e0f83a8382d",
+    "thumb.webp": "37f37157a2b6d2ed09f0bd687ab0b551d1ab778fc7dd5850703767057294f128",
+    "40.png": "3238d6b2893727c38a2d2e6a919ea97357a438a3106dd58bc5608f6c7163040a"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "n": 50,
+  "id": "latissimus dorsi smr",
+  "key": "latissimus-dorsi-smr",
+  "family": "supports",
+  "group": "latissimus-dorsi-smr",
+  "fit": [
+    50
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -112.58002600463305,
+    "cy": -147.33558789393322,
+    "size": 1824.4585519422697
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      50.34182651001846,
+      -370.7783427998038,
+      144.2773879472976
+    ],
+    "size": 520,
+    "groups": [
+      "body",
+      "shorts",
+      "ball",
+      "roller"
+    ],
+    "t": 1,
+    "label": "Side support"
+  },
+  "thumb": 1,
+  "notes": "The raised arm exposes the rolling contact along the side of the upper back.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 112.8,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 73
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 110.6,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 73
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 108.4,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 73
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 106.4,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 73
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 104.3,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 73
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      109,
+      452,
+      367
+    ],
+    "finish": [
+      15,
+      110,
+      464,
+      371
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      5,
+      36,
+      155,
+      123
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "78cb016fbda7a6a231e0e8b7c6e0b3c8989795c206c820aa0c3dcb919434e274",
+    "finish.webp": "6cfd4fae62da5dae5c1cb1556d5bb35cc28d1196435ec132bd38ed755bbf0e3b",
+    "contact.webp": "c82d7c1573d99f49a8fffd7e5d0ed7d6a043e95b076d570e24c4af863113decd",
+    "thumb.webp": "58db3b48b5f31b0d566e0d93edecfc95fe1ef9fc8a8f4c221d4de3d3d31944fa",
+    "40.png": "232f74e37a871fa18c247407c8d1e7f04990d1be680f614b00ad3a9348ad68eb"
+  }
+}

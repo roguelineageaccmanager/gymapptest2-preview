@@ -1,0 +1,110 @@
+{
+  "n": 43,
+  "id": "intermediate groin stretch",
+  "key": "intermediate-groin-stretch",
+  "family": "mobility",
+  "group": "intermediate-groin-stretch",
+  "fit": [
+    43
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 1.871684519543976,
+    "cy": -140.95998250194424,
+    "size": 1735.7984610450292
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      963.8770865125559,
+      -139.53362094615497,
+      493.7327305821773
+    ],
+    "size": 495,
+    "t": 1,
+    "label": "Belt on forefoot"
+  },
+  "thumb": 1,
+  "notes": "The belted leg opens to the side. The same-side hand guides the belt.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -11.8,
+      "maxKnee": 0,
+      "maxElbow": 46.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -11.8,
+      "maxKnee": 0,
+      "maxElbow": 53.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -11.8,
+      "maxKnee": 0,
+      "maxElbow": 58.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -11.8,
+      "maxKnee": 0,
+      "maxElbow": 63.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -11.8,
+      "maxKnee": 0,
+      "maxElbow": 68.3,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      130,
+      464,
+      334
+    ],
+    "finish": [
+      15,
+      130,
+      464,
+      349
+    ],
+    "contact": [
+      0,
+      0,
+      302,
+      263
+    ],
+    "thumb": [
+      4,
+      43,
+      155,
+      116
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "6c8ca1c2c03c1b41b5fdf82de3b6ff3d9c24e7e9c9b59867574457b273af4efc",
+    "finish.webp": "218a1a12e808f9f356df1c6448ce6aa9bb696d7e40d95d1f2b65b22054f01b25",
+    "contact.webp": "8f7e9cc7a0220e714d23a7769719a004a02f521957b5a029c3b496814ee6217c",
+    "thumb.webp": "3747f3a9abcb4c5b835caa25417c4b962277445303d393aa3357ea70ca63fdad",
+    "40.png": "9920108887ce2cd803291398eedd18666e5c8f5f8193bc761cc36bee994768c1"
+  }
+}

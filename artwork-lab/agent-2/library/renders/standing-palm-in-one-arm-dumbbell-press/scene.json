@@ -1,0 +1,50 @@
+{
+  "id": "standing palm in one arm dumbbell press",
+  "slug": "standing-palm-in-one-arm-dumbbell-press",
+  "family": "shoulders",
+  "fit": [
+    "see-saw-press-alternating-side-press",
+    "standing-alternating-dumbbell-press",
+    "standing-palm-in-one-arm-dumbbell-press",
+    "dumbbell-one-arm-shoulder-press",
+    "standing-dumbbell-shoulder-press",
+    "standing-palms-in-dumbbell-press"
+  ],
+  "group": "shoulders-standing-press",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 158.73493906815523,
+    "cy": -999.3681195992896,
+    "size": 2339.5353036896663
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      382,
+      232.861877580201,
+      1627.5312401356812
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "048d7fffcfc2bb625037a8217b20c839276444ef4c6b71d24cb8a9f6a2bb354a",
+    "finish.webp": "b1698db461f9b26435c93603de44ca3743a81fa581ace1d245e3dc56dc95ba79",
+    "contact.webp": "8018aeae140a46fb2f58e414f577283b439553001ee01fd4a82d3f00fe4f2e30",
+    "thumb.webp": "39996190faba7c37e82227c70729fdbc01b09d3321d3b76d2f875f3a630d16aa",
+    "40.png": "6bf2be95f746409e6cc086745c30c76b8d73e665b1960e48d650f2f91fdac778"
+  }
+}

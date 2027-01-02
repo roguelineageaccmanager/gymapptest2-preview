@@ -1,0 +1,110 @@
+{
+  "n": 48,
+  "id": "kneeling forearm stretch",
+  "key": "kneeling-forearm-stretch",
+  "family": "mobility",
+  "group": "kneeling-forearm-stretch",
+  "fit": [
+    48
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 79.53989969534871,
+    "cy": -314.796920452918,
+    "size": 1525.311685464565
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      233,
+      435,
+      19.999999999999943
+    ],
+    "size": 336,
+    "t": 1,
+    "label": "Fingers toward knees"
+  },
+  "thumb": 1,
+  "notes": "Both palms stay flat with the fingers pointing toward the knees as the hips move back.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -4.5,
+      "maxKnee": 92.5,
+      "maxElbow": 52.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -4.8,
+      "maxKnee": 96.6,
+      "maxElbow": 57.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5.1,
+      "maxKnee": 100.8,
+      "maxElbow": 62.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5.3,
+      "maxKnee": 105,
+      "maxElbow": 67.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5.4,
+      "maxKnee": 109.2,
+      "maxElbow": 72.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      98,
+      464,
+      381
+    ],
+    "finish": [
+      15,
+      127,
+      430,
+      381
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      332
+    ],
+    "thumb": [
+      4,
+      42,
+      143,
+      127
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "ef7fbb45c9eadeba5b3c8b1a8cc09142051ebe86475cb825f7ff640d5be4b5c1",
+    "finish.webp": "d93d6930e26e65ee4407b51f84508654e0091be7902c0141882cae3d0a61a9a2",
+    "contact.webp": "85fe2da465cc49b754e84ed6f0d9455f9a5af5da6db63ac544c80d28d5d996d3",
+    "thumb.webp": "a769cf6fc50557b98fcdd0756fbb945d6cbddfe48ff5b9bc0476d974e569386a",
+    "40.png": "3444052f83644cb788fa81251f806e1b623793abbd1fa21a1360e0974238fd0c"
+  }
+}

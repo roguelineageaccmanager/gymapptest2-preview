@@ -1,0 +1,110 @@
+{
+  "n": 10,
+  "id": "behind head chest stretch",
+  "key": "behind-head-chest-stretch",
+  "family": "mobility",
+  "group": "behind-head-chest-stretch",
+  "fit": [
+    10
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -80.10840049015906,
+    "cy": -412.36133272133225,
+    "size": 2188.8564350948877
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      369.99097795858853,
+      -170.76452206270324,
+      864.1814375119832
+    ],
+    "size": 538,
+    "t": 1,
+    "label": "Elbow support"
+  },
+  "thumb": 1,
+  "notes": "The kneeling assistant holds both elbows while the athlete keeps both hands behind the head.",
+  "motion": [
+    {
+      "figures": 2,
+      "floor": -3,
+      "maxKnee": 90,
+      "maxElbow": 132.3,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -3,
+      "maxKnee": 90,
+      "maxElbow": 132.3,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -3,
+      "maxKnee": 90,
+      "maxElbow": 132.3,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -3,
+      "maxKnee": 90,
+      "maxElbow": 132.3,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": -3,
+      "maxKnee": 90,
+      "maxElbow": 132.3,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      94,
+      464,
+      386
+    ],
+    "finish": [
+      15,
+      94,
+      464,
+      386
+    ],
+    "contact": [
+      0,
+      0,
+      362,
+      419
+    ],
+    "thumb": [
+      5,
+      31,
+      155,
+      128
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "9bb16530e187d221376dce5cfc80b366de81f3ea704b506718094a5e6552fb51",
+    "finish.webp": "a05a93bdc9fe33bc791ef3aa0fd21c362eecd1a17b891123a4d8c7fb7e342fbe",
+    "contact.webp": "a96fd1ae2969e88b665978d3a09419efde362e8d011d1a848a36e0b0e21c346f",
+    "thumb.webp": "2b0a0d7e39c8853ceaad7fda16bffb11fe83443e3af65573ccefda068bfe6cff",
+    "40.png": "a5aa4f6e08de30d34dda79232bca963f9a955f007b0d6cde39f074be08ccb908"
+  }
+}

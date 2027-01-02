@@ -1,0 +1,57 @@
+{
+  "id": "split squats",
+  "slug": "split-squats",
+  "family": "stride",
+  "fit": [
+    "split-squats",
+    "bodyweight-split-squat",
+    "walking-lunge",
+    "crossover-reverse-lunge",
+    "scissors-jump",
+    "split-jump",
+    "barbell-lunge",
+    "barbell-walking-lunge",
+    "curtsy-lunge",
+    "dumbbell-lunges",
+    "dumbbell-reverse-lunge",
+    "reverse-lunge"
+  ],
+  "group": "stride-stride",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 162.0126892895982,
+    "cy": -809.9759889437227,
+    "size": 2217.6025040836876
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      143,
+      25,
+      246
+    ],
+    "size": 850,
+    "groups": [
+      "leg",
+      "shin",
+      "shorts",
+      "body"
+    ],
+    "label": "Knee and foot",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "46b829609e99bd26b29202dc70ab35861b8b0933feeaf1793e8737efb6614487",
+    "finish.webp": "104f9cbdeb97e9b6409793a039955c2277e65c22530b96dc593f03e575782807",
+    "contact.webp": "3b0f6e9fd6328a556dd25c15935bab4ca6ce5639aa584cc156e333810b8e18ed",
+    "thumb.webp": "24eeae9cfc6e859832dff67d2073b6fb3ce4039dac4facf0365a636a38c77003",
+    "40.png": "169bee6e5928c8e34d04be23dd3675eff525a6d35f7057d69a04b1d65068c5f1"
+  }
+}

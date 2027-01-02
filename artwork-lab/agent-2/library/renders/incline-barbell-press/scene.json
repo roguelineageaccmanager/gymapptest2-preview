@@ -1,0 +1,46 @@
+{
+  "id": "incline barbell press",
+  "slug": "incline-barbell-press",
+  "family": "press",
+  "fit": [
+    "incline-barbell-press",
+    "barbell-incline-shoulder-raise"
+  ],
+  "group": "press-rack30",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -275.1405585688932,
+    "cy": -624.4595315780928,
+    "size": 2469.355404440804
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      335,
+      -430.80637899870663,
+      1438.105524461005
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "82f55c71b345dd4e02d3b5946ea517a416436cf7da9ddb132020bfd121b9b0a7",
+    "finish.webp": "e61594af928233437cd4d0afe822cd91f019e2fd7c2014e7ea8bfa74035b7153",
+    "contact.webp": "f249b056e356b2a528084db5caa458967aebe7714e647cd26dc087c942414496",
+    "thumb.webp": "630ca8e71a0ced40ca72be8758ba5b710e5dd2dee92bb68bf9eea6a8d613994c",
+    "40.png": "e261fa929996307219c387fc3747dcd59c34cf07dac26264cc481de45b34ce8b"
+  }
+}

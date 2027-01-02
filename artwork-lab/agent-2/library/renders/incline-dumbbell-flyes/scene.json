@@ -1,0 +1,45 @@
+{
+  "id": "incline dumbbell flyes",
+  "slug": "incline-dumbbell-flyes",
+  "family": "press",
+  "fit": [
+    "incline-dumbbell-flyes"
+  ],
+  "group": "press-bench45",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -97.53742915688991,
+    "cy": -580.7562376537817,
+    "size": 1810.6336784032528
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      149.14411416010716,
+      -340.52433704797323,
+      1564.197113310509
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "5d78007895fd44e82ede3d1950b5243ee57ebb765c61727b09293e0ca0968939",
+    "finish.webp": "73f97e8e9d1154c14d6f3e04ad38cd667d022d7470ded1931136d5ccd84e0907",
+    "contact.webp": "97b08669ebe87483ee62ae19bc95c6018a55d4992d15de6a39032eebf0fe9bab",
+    "thumb.webp": "fdd0d940ff0da8302fbcbe6140bece7b17145c3ef69764e3a33a746c09b02377",
+    "40.png": "b0c62b7b3f0f20699a1d6025957ad64f2734c68a45ce372b93f7a66c7ee5557f"
+  }
+}

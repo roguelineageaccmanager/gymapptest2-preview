@@ -1,0 +1,523 @@
+{
+  "status": "One study awaiting visual approval. No assets installed or bound.",
+  "task": {
+    "exercise_id": "barbell bench press",
+    "stored_label": "Barbell Bench Press",
+    "attachment": "",
+    "position": "",
+    "role": "base",
+    "display_label": "Bench Press",
+    "wave": 1,
+    "action": "START BASE",
+    "model": "Technogym Olympic Flat Bench Pure PG07"
+  },
+  "source": {
+    "app": "3f979edb7c27f686df04e986e62803755a24ee84",
+    "assignments": "4f6288fedb779ab2cb9f4776ec422cba1616e0d2",
+    "artLab": "8af0de4587c4c40d8bf7eacecdf596fac1f793db",
+    "reviewTarget": "mg25/overhand",
+    "protectedTuples": 467,
+    "appPaths": {
+      "thumb": {
+        "request": "/assets/guide/figures/barbell-bench-press-t.webp",
+        "file": "renders/thumb.webp",
+        "consumers": [
+          "barbell bench press"
+        ],
+        "sha256": "7497383f264c9a2eb3a81ea1753bc84ef03ae6640f34da3d32c2db9dad2d6f8f"
+      },
+      "start": {
+        "request": "/assets/guide/figures/barbell-bench-press-1.webp",
+        "file": "renders/start.webp",
+        "consumers": [
+          "barbell bench press"
+        ],
+        "sha256": "7024376c5db53ab321263e0b57a7bb67afb30d0d96d4e9a33ab22f775b68a573"
+      },
+      "finish": {
+        "request": "/assets/guide/figures/barbell-bench-press-2.webp",
+        "file": "renders/finish.webp",
+        "consumers": [
+          "barbell bench press"
+        ],
+        "sha256": "22a5615a4520ea9382fdfd2c79cf1a7ecc45f30a27679ca8a551801442490983"
+      }
+    }
+  },
+  "references": {
+    "product": "https://www.technogym.com/en-GB/product/olympic-flat-bench_PG07.html",
+    "dimensions": "https://www.technogym.com/en-INT/product/olympic-flat-bench_PG07.html",
+    "photo": "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw91f11dd1/product/PG07-NBV000/PG07_purestrength_olympicflatbench_related_01_4.jpg",
+    "motion": "https://www.strengthlog.com/bench-press/",
+    "barReference": "https://media.eleiko.com/admin/download-product-sheet.aspx?articlecode=3061173&language=en-us",
+    "overview": "https://roguelineageaccmanager.github.io/gymapptest2-preview/machine-types.html",
+    "briefs": "https://roguelineageaccmanager.github.io/gymapptest2-preview/icon-briefs.html",
+    "preview": "https://roguelineageaccmanager.github.io/gymapptest2-preview/phone.html"
+  },
+  "geometry": {
+    "units": "mm",
+    "stationLWH": [
+      1645,
+      1254,
+      1358
+    ],
+    "barLength": 2200,
+    "shaftDiameter": 29,
+    "sleeveDiameter": 50,
+    "plateDiameter": 450,
+    "gripCenters": 720,
+    "padTop": 450,
+    "footplateTop": 76,
+    "fullOrthographic": {
+      "yaw": 151,
+      "elevation": 36,
+      "pad": 1.058,
+      "cx": -215.2353523313597,
+      "cy": -657.4736403783221,
+      "size": 2209.9228077306248
+    },
+    "contact": {
+      "yaw": 207,
+      "elevation": 27,
+      "center": [
+        360,
+        -539,
+        1160
+      ],
+      "groups": [
+        "arm",
+        "hand",
+        "bar"
+      ],
+      "size": 226,
+      "pose": "start",
+      "hand": "positive X",
+      "cropping": "Intentional shaft ends and lower forearm only"
+    },
+    "frames": [
+      {
+        "shaftCenterMm": [
+          0,
+          -539,
+          1186
+        ],
+        "gapAtChestMm": 503.003,
+        "padOffsetMm": [
+          -0.43,
+          -0.8,
+          -0.8
+        ],
+        "digits": 10,
+        "shoes": 2,
+        "elbowFlexionDeg": 9.138,
+        "wristDeflectionDeg": 11.134
+      },
+      {
+        "shaftCenterMm": [
+          0,
+          -348.917,
+          695.4
+        ],
+        "gapAtChestMm": -0.005,
+        "padOffsetMm": [
+          -0.43,
+          -0.8,
+          -0.8
+        ],
+        "digits": 10,
+        "shoes": 2,
+        "elbowFlexionDeg": 126.959,
+        "wristDeflectionDeg": 0
+      }
+    ],
+    "samples": 101,
+    "smallestConservativeHeadToDiscGapAt40px": 2.17,
+    "maxWristDeflectionDeg": 16,
+    "largestElbowStepMm": 21.271
+  },
+  "verification": {
+    "phoneCases": 12,
+    "widths": [
+      320,
+      375,
+      390,
+      430
+    ],
+    "screenshots": 24,
+    "conditions": "Fresh local lab demo, exact memory-only artwork substitution, emulated Chrome, Glass, Reduce Motion, no service worker or external requests.",
+    "checks": "phones/checks.json",
+    "approved": false
+  },
+  "unresolved": [
+    "Rack details, hook and pad heights, plate design, bar, grip width and footplate setting use modeled dimensions. Actual station fit and PG07-specific motion footage remain unverified.",
+    "The far wrist partly crosses a rack upright in projection. The thumbnail conveys the lift. Inspect finger placement at full size.",
+    "Phone screenshots use emulated Chrome on local demo data. No physical device or APK check.",
+    "The grip close-up is review evidence only. There is no detail binding on this base exercise."
+  ],
+  "outputs": [
+    {
+      "file": "scene.mjs",
+      "sha256": "090c971948b4514d2e1a8a6419c1f1408c8fd472a4b279885a5f771e5d8c2430"
+    },
+    {
+      "file": "build.mjs",
+      "sha256": "fdd338ab9cb8f81f84d5fc38f92cb9788caf435293cc2587b53ff76e1b47d21c"
+    },
+    {
+      "file": "phones.cjs",
+      "sha256": "851770ec6f1aa7abc6bc111eb85677ceee26b14748e1e9bffc170a4e763d38df"
+    },
+    {
+      "file": "verify.mjs",
+      "sha256": "76dd31b83cfa8e8ad9ac51dae89b6a1cf8c41345f1bcd553619cdc3a29a9d4be"
+    },
+    {
+      "file": "proof.mjs",
+      "sha256": "0d101820e120fd3e3ac09c1a997e2e46f66ab71470c4517721eb25075075312e"
+    },
+    {
+      "file": "README.md",
+      "sha256": "85dd67f656a3fcdbc7ef9b61d5913e3aea2e6a7fee56a6c80f9e19a7fa0b3503"
+    },
+    {
+      "file": "phones/checks.json",
+      "sha256": "3673274c39d847119468b1570e625ed8010c54d6a9e6f8b389deb6f56df97e0e"
+    },
+    {
+      "file": "renders/40.png",
+      "sha256": "5719a8d2b331703ff27047495bae2897f74e77c695df2492218336b6bd50baad",
+      "pixels": [
+        40,
+        40
+      ],
+      "alphaBounds": [
+        1,
+        1,
+        36,
+        38
+      ],
+      "transparentFraction": 0.588
+    },
+    {
+      "file": "renders/contact-master.webp",
+      "sha256": "22db9bac051222597bfdb1edf25fc479de466a6e0ad1afea66ef211a29bf4f71",
+      "pixels": [
+        1536,
+        1536
+      ],
+      "alphaBounds": [
+        0,
+        327,
+        1535,
+        1535
+      ],
+      "transparentFraction": 0.674
+    },
+    {
+      "file": "renders/contact.webp",
+      "sha256": "03b076d0ea7b7184c5d296d0dde1227ee587210c9dd5e29eac292b2299032a54",
+      "pixels": [
+        480,
+        480
+      ],
+      "alphaBounds": [
+        0,
+        102,
+        479,
+        479
+      ],
+      "transparentFraction": 0.667
+    },
+    {
+      "file": "renders/finish-master.webp",
+      "sha256": "efbca093d1150aa6f1848341810284029bb74ec5b5bf606e9a680aa7854c664e",
+      "pixels": [
+        1536,
+        1536
+      ],
+      "alphaBounds": [
+        119,
+        38,
+        1480,
+        1497
+      ],
+      "transparentFraction": 0.726
+    },
+    {
+      "file": "renders/finish.webp",
+      "sha256": "22a5615a4520ea9382fdfd2c79cf1a7ecc45f30a27679ca8a551801442490983",
+      "pixels": [
+        480,
+        480
+      ],
+      "alphaBounds": [
+        37,
+        12,
+        462,
+        468
+      ],
+      "transparentFraction": 0.712
+    },
+    {
+      "file": "renders/start-master.webp",
+      "sha256": "83d81197858f7bb2927656bfc20d9dd8b0f07cb6d681e68eb4f2e4c20267f091",
+      "pixels": [
+        1536,
+        1536
+      ],
+      "alphaBounds": [
+        55,
+        38,
+        1416,
+        1497
+      ],
+      "transparentFraction": 0.7
+    },
+    {
+      "file": "renders/start.webp",
+      "sha256": "7024376c5db53ab321263e0b57a7bb67afb30d0d96d4e9a33ab22f775b68a573",
+      "pixels": [
+        480,
+        480
+      ],
+      "alphaBounds": [
+        17,
+        12,
+        442,
+        468
+      ],
+      "transparentFraction": 0.682
+    },
+    {
+      "file": "renders/thumb.webp",
+      "sha256": "7497383f264c9a2eb3a81ea1753bc84ef03ae6640f34da3d32c2db9dad2d6f8f",
+      "pixels": [
+        160,
+        160
+      ],
+      "alphaBounds": [
+        5,
+        3,
+        147,
+        156
+      ],
+      "transparentFraction": 0.633
+    },
+    {
+      "file": "phones/320-graphite-filled-outlines-guide.png",
+      "sha256": "0964f1059c390d542362257abb781e78cab87c4a57608083f9227639238f7470",
+      "pixels": [
+        320,
+        680
+      ]
+    },
+    {
+      "file": "phones/320-graphite-filled-outlines-plan.png",
+      "sha256": "7cd29b7806a52fb8320326a3e59c78a9d1b5a1fd6499a6f7b268ff007a1b720c",
+      "pixels": [
+        320,
+        680
+      ]
+    },
+    {
+      "file": "phones/320-midnight-clear-plain-guide.png",
+      "sha256": "cc44a177a7796fdaff7b114ee81520eec2c120f636b81ad9e01e7fe142966fdd",
+      "pixels": [
+        320,
+        680
+      ]
+    },
+    {
+      "file": "phones/320-midnight-clear-plain-plan.png",
+      "sha256": "ed48fa4923852a5bf43ea7162bdb2791a1d4f876809c3d45c4bb040efd6237e7",
+      "pixels": [
+        320,
+        680
+      ]
+    },
+    {
+      "file": "phones/320-ultra-white-clear-outlines-guide.png",
+      "sha256": "fe2790c8d9d96829b87bf225a6b4c13855af08ade3783cbfdda9c57e662e4373",
+      "pixels": [
+        320,
+        680
+      ]
+    },
+    {
+      "file": "phones/320-ultra-white-clear-outlines-plan.png",
+      "sha256": "2da72dd1e841b5a31d92b52ffda8580c2ecd1c029b5e8f0ab2bb2e44dbbf263a",
+      "pixels": [
+        320,
+        680
+      ]
+    },
+    {
+      "file": "phones/375-graphite-clear-plain-guide.png",
+      "sha256": "7a8efb1c0e99fce7c2c2f2c7d8cbdd31dd3f83f7178af951c2b051dd20c0c945",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "phones/375-graphite-clear-plain-plan.png",
+      "sha256": "ca34655026cb74813674608c4ebde6feced8ed54754222cb1aa663932f66152b",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "phones/375-midnight-filled-plain-guide.png",
+      "sha256": "817621070cde83832e9b22e18bdcbd7bec91dc21ca0dedf68665edcd53b48934",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "phones/375-midnight-filled-plain-plan.png",
+      "sha256": "0a7037505d66918474b578b87be526584f4037d6dca468cef59172a2d9e919dd",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "phones/375-ultra-white-filled-outlines-guide.png",
+      "sha256": "2eb221e0e1a99ff06a5e8fb3c7115d77ae8719b9431cfc4758dd91e362ca573b",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "phones/375-ultra-white-filled-outlines-plan.png",
+      "sha256": "d2ecee83f27e0ab512c0074a829504daba495f19b229e7328089f567f49da394",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "phones/390-graphite-filled-plain-guide.png",
+      "sha256": "943491269ea951a9b0f82720c96536ac2dcb8d59cd941c500a706786ce0c85ef",
+      "pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "phones/390-graphite-filled-plain-plan.png",
+      "sha256": "d9c1dddcad68e5fa4c3257a7d1b4fc0d5894a9cd32eff2468a1b6312715c71ed",
+      "pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "phones/390-midnight-clear-outlines-guide.png",
+      "sha256": "a2e8d79fbb8d40b82052ed33ce7215a4bc9f12a6bc67cb0aa343cb31915a713f",
+      "pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "phones/390-midnight-clear-outlines-plan.png",
+      "sha256": "c7c0a2f58920abaabb068727da4ad917cbe3ff231caef3eb421f4933749945cb",
+      "pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "phones/390-ultra-white-clear-plain-guide.png",
+      "sha256": "9f467adf8f28ad0e33a90629fcd449c4cba1c0dd21d2a48763a081d11fe661c0",
+      "pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "phones/390-ultra-white-clear-plain-plan.png",
+      "sha256": "7999d02a295d93a8b8cde22bd08b45a32345933d1f3703b00b1ac9c00a09171d",
+      "pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "phones/430-graphite-clear-outlines-guide.png",
+      "sha256": "198bc18446f02b520eaff9146fa8af785f42d0768b7d9ed24b3ff01f415d9f68",
+      "pixels": [
+        430,
+        932
+      ]
+    },
+    {
+      "file": "phones/430-graphite-clear-outlines-plan.png",
+      "sha256": "781071c26240e0a1d14b628a0fab5db6b977b7255352e7b310ef06ea9a91f358",
+      "pixels": [
+        430,
+        932
+      ]
+    },
+    {
+      "file": "phones/430-midnight-filled-outlines-guide.png",
+      "sha256": "9c3716ad6047cb5aa53167636457a9fea77eac278010979499542be83f3cb35b",
+      "pixels": [
+        430,
+        932
+      ]
+    },
+    {
+      "file": "phones/430-midnight-filled-outlines-plan.png",
+      "sha256": "1454f443651f5e5bc3771fa3ec0ea7adcc24135c011f577b6d27ddb0933e4c4d",
+      "pixels": [
+        430,
+        932
+      ]
+    },
+    {
+      "file": "phones/430-ultra-white-filled-plain-guide.png",
+      "sha256": "c8d4c69a416b0d93f3e69e01e6f3f937e7c15cd0c174ae1265c0502bcac22838",
+      "pixels": [
+        430,
+        932
+      ]
+    },
+    {
+      "file": "phones/430-ultra-white-filled-plain-plan.png",
+      "sha256": "b6bc066d2c856ca7c64e45c11aa7f59001336d09e5860fc2d72f689c99de531d",
+      "pixels": [
+        430,
+        932
+      ]
+    },
+    {
+      "file": "proofs/Bench-Press.png",
+      "sha256": "0f246d11d2d3632ba60aa103ff074a0ab3ddd5afb2a324d01992135922e426ac",
+      "pixels": [
+        1640,
+        693
+      ]
+    },
+    {
+      "file": "proofs/Full-proof.png",
+      "sha256": "e7c21da0b6fa92ab76580afacbda1e0125f2e76cb34a4fa2a517e333ee353253",
+      "pixels": [
+        1640,
+        1727
+      ]
+    },
+    {
+      "file": "proofs/Phone-widths.png",
+      "sha256": "c389cd0988ecec94877cf24a7808144df1c544a3aaa8540cd4150cbe9e335056",
+      "pixels": [
+        1640,
+        1035
+      ]
+    }
+  ]
+}

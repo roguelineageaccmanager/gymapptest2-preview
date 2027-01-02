@@ -1,0 +1,110 @@
+{
+  "n": 42,
+  "id": "incline push up depth jump",
+  "key": "incline-push-up-depth-jump",
+  "family": "floorwork",
+  "group": "incline-push-up-depth-jump",
+  "fit": [
+    42
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -621.7647678222245,
+    "cy": -100.37985331357291,
+    "size": 2204.868817013504
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      410,
+      45.00000000000001,
+      141
+    ],
+    "size": 505,
+    "t": 1,
+    "label": "Landing step"
+  },
+  "thumb": 1,
+  "notes": "The written setup has a 305 mm foot box. The hands move from the floor onto two separate low steps.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 16.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 45.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 60.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 70.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 77.3,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      112,
+      464,
+      368
+    ],
+    "finish": [
+      15,
+      121,
+      464,
+      368
+    ],
+    "contact": [
+      0,
+      0,
+      345,
+      419
+    ],
+    "thumb": [
+      4,
+      40,
+      155,
+      123
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "bea2db1d8464ca82a0ebfeb820c9906420a648b22fce11e0b7629ab29f35b62e",
+    "finish.webp": "9503b8112c583de5690ec76c775c5074b4eac452edb8e55b4ae2967be089a5f6",
+    "contact.webp": "ea52cbdd7e0e6dc2aacd63b5ffb56bd2b01bb2259df642f4c21f513a30142c50",
+    "thumb.webp": "da9e40aef8d79e9d841a7e64423d16a3ddb8370669d7417d4ea1ff42d7162e72",
+    "40.png": "3db18ec515a3203b2803d6560d010483450a8d0d2c6621f0601d3eb24de6b280"
+  }
+}

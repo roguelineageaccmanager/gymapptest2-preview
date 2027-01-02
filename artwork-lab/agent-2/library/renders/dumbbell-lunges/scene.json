@@ -1,0 +1,56 @@
+{
+  "id": "dumbbell lunges",
+  "slug": "dumbbell-lunges",
+  "family": "stride",
+  "fit": [
+    "split-squats",
+    "bodyweight-split-squat",
+    "walking-lunge",
+    "crossover-reverse-lunge",
+    "scissors-jump",
+    "split-jump",
+    "barbell-lunge",
+    "barbell-walking-lunge",
+    "curtsy-lunge",
+    "dumbbell-lunges",
+    "dumbbell-reverse-lunge",
+    "reverse-lunge"
+  ],
+  "group": "stride-stride",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 162.0126892895982,
+    "cy": -809.9759889437227,
+    "size": 2217.6025040836876
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      317.6217787376447,
+      74.92386010949117,
+      864.5646079448267
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "933113968b9842bac762bfe177e72728a453d9d0c539da678e43332a4539e83b",
+    "finish.webp": "861926cf3fb7d068a0c5baaed864d12795efa9497b313bd868e7c56d70761cf5",
+    "contact.webp": "809a49a29e8bd049eea92ff53801e819584e6b2bc25251d76a7041e69790fdec",
+    "thumb.webp": "3afe1cbec5a99fd6801913f099b39fa46bb70a2e26028c377c165b4b3fbae3ee",
+    "40.png": "739212d399a0d12a2bdc5c42ab191217d2d30f9188581ea97277f784afea0502"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "n": 61,
+  "id": "medicine ball scoop throw",
+  "key": "medicine-ball-scoop-throw",
+  "family": "implements",
+  "group": "medicine-ball-scoop-throw",
+  "fit": [
+    61
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 10.894133629327854,
+    "cy": -1054.4039200276252,
+    "size": 2553.0931901677886
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      306,
+      295
+    ],
+    "size": 574,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Scoop position"
+  },
+  "thumb": 1,
+  "notes": "The scoop starts near the feet and ends with both feet off the floor. The low grip is isolated because the near knee blocks it.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 95.2,
+      "maxElbow": 37.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 95.1,
+      "maxKnee": 2.2,
+      "maxElbow": 13.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 95.1,
+      "maxKnee": 2.2,
+      "maxElbow": 13.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 95.1,
+      "maxKnee": 2.2,
+      "maxElbow": 13.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 95.1,
+      "maxKnee": 2.2,
+      "maxElbow": 13.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      164,
+      235,
+      317,
+      464
+    ],
+    "finish": [
+      162,
+      15,
+      288,
+      441
+    ],
+    "contact": [
+      0,
+      0,
+      357,
+      300
+    ],
+    "thumb": [
+      53,
+      4,
+      96,
+      147
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "c94ae85459e01c031e8bf316bc919eb32ae8cec2090c66baa07a46c8822436d3",
+    "finish.webp": "718e56c9c87d32b009fe3ab76993e64de9136a3612109b9b24b33b145b2d6652",
+    "contact.webp": "0f7de4f36c7a10872195b875ecc3e17623d52678ea43b06bf302e91af105525e",
+    "thumb.webp": "ac3f53f0f7268923f09ebb5ff93b227f6131aea921376817a47464a663bf1c05",
+    "40.png": "3ef3ce9276f94bed96faee2d0f6fdf588c6a79718c63efc92aef44c0e881c895"
+  }
+}

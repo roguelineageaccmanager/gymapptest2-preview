@@ -1,0 +1,118 @@
+{
+  "n": 116,
+  "id": "world's greatest stretch",
+  "key": "world-s-greatest-stretch",
+  "family": "mobility",
+  "group": "world-s-greatest-stretch",
+  "fit": [
+    116
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -32.617172361503265,
+    "cy": -564.0699507561887,
+    "size": 1595.467374137939
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      161,
+      436.70058203867245,
+      98.55595664718317
+    ],
+    "size": 684,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Straight lead leg and lifted toes"
+  },
+  "thumb": 1,
+  "notes": "The two views show the low lunge and the straight lead leg with toes lifted. The elbow-to-instep step is modeled at the midpoint.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 100,
+      "maxElbow": 43.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 100.6,
+      "maxElbow": 72.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -15.5,
+      "maxKnee": 100.1,
+      "maxElbow": 111.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5.9,
+      "maxKnee": 78,
+      "maxElbow": 85.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5.7,
+      "maxKnee": 47.6,
+      "maxElbow": 48.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      76,
+      41,
+      460,
+      423
+    ],
+    "finish": [
+      15,
+      176,
+      464,
+      438
+    ],
+    "contact": [
+      0,
+      0,
+      366,
+      305
+    ],
+    "thumb": [
+      5,
+      58,
+      155,
+      146
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "b5161e54a603f6c3b35f6c762e9774c6ea0ec0f96b9859d75737de5de4e99e57",
+    "finish.webp": "9a7daec849b2ed3a7de8d07e710086152c3d839cb0b2a2a1f5310a697c094882",
+    "contact.webp": "a1342b3e67dbd57ad17feeef71d38b26e20bb8ac4fd2a9f4f85de553e496c9d8",
+    "thumb.webp": "8253d2343254a3c1ef49988ccd1e46c66bd4d916cb4d3e8f1c814d19e557c69d",
+    "40.png": "ea4972904ab9656f73cf26976117083964010724d454aa45edd70970a1933403"
+  }
+}

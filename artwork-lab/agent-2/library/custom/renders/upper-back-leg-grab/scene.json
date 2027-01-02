@@ -1,0 +1,118 @@
+{
+  "n": 109,
+  "id": "upper back leg grab",
+  "key": "upper-back-leg-grab",
+  "family": "mobility",
+  "group": "upper-back-leg-grab",
+  "fit": [
+    109
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 381.64467921200117,
+    "cy": -272.07228673763876,
+    "size": 1122.9781164780675
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      370,
+      125
+    ],
+    "size": 656,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Under-thigh hold"
+  },
+  "thumb": 1,
+  "notes": "The hands hook underneath as the chest folds forward. The thighs obscure most of the fingers at the approved angles.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -23.5,
+      "maxKnee": 0,
+      "maxElbow": 99.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -23.8,
+      "maxKnee": 0,
+      "maxElbow": 105.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -23.6,
+      "maxKnee": 0,
+      "maxElbow": 111.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -23,
+      "maxKnee": 0,
+      "maxElbow": 116.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -22.4,
+      "maxKnee": 0,
+      "maxElbow": 122,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      96,
+      464,
+      384
+    ],
+    "finish": [
+      16,
+      134,
+      464,
+      384
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      5,
+      44,
+      155,
+      128
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "6427875ed823d1b307e7535a19684c9dfae16e6e14d4f782ff98d12378941bdb",
+    "finish.webp": "b3aeed4bd1b9cb99a069ba2cb91c3af0b26867410cee16ac82b08f3168671dd0",
+    "contact.webp": "3299ce51a3f1ed23bf2865d1d2cc82e70615977e73e1a92a5101c336ac85dcfc",
+    "thumb.webp": "e68434e14a707c965f9e39a00f00add6dcd2a8e7befc660c1ea157b15b164f4d",
+    "40.png": "567c967cec0f71420924c365cacecebb6bbb8e24d4c12608761080b3842f33b2"
+  }
+}

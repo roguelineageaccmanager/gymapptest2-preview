@@ -1,0 +1,117 @@
+{
+  "n": 46,
+  "id": "keg load",
+  "key": "keg-load",
+  "family": "implements",
+  "group": "loading-deck",
+  "fit": [
+    4,
+    46,
+    85
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 384.4023168247853,
+    "cy": -693.0628400112524,
+    "size": 1906.6678603510613
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      312,
+      339
+    ],
+    "size": 955,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Opposite rim contacts"
+  },
+  "thumb": 1,
+  "notes": "The athlete takes opposing rim handles on a tilted keg and lifts it to the deck. Check the far hand, partially hidden behind the drum.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 116.3,
+      "maxElbow": 84.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 11.7,
+      "maxElbow": 129,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 11.7,
+      "maxElbow": 129,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 11.7,
+      "maxElbow": 129,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 11.7,
+      "maxElbow": 129,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      17,
+      60,
+      463,
+      464
+    ],
+    "finish": [
+      94,
+      15,
+      463,
+      440
+    ],
+    "contact": [
+      0,
+      72,
+      395,
+      304
+    ],
+    "thumb": [
+      31,
+      4,
+      154,
+      147
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "33c61909a5a55de2cb8f4f659ea0160834c60078e552663cfb12ef1637e51637",
+    "finish.webp": "e30d850589b2c78d35d5bed0ae5cd17401011ee951c144c938b626331bfb13fd",
+    "contact.webp": "06be269cb208dd8c05e238d00b31b418054d2ac77feb724a07f3cf4cd1c070ec",
+    "thumb.webp": "47d83d5bcfd092df47b78a4ccb721b6de6b95be13e889f7935073ddaabf2911b",
+    "40.png": "df17c6f5f59414b92cc35be924d5be09cb3333d6e43aaa067e6dcd3463c96b3d"
+  }
+}

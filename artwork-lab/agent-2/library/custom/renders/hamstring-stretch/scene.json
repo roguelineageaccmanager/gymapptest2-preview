@@ -1,0 +1,110 @@
+{
+  "n": 34,
+  "id": "hamstring stretch",
+  "key": "hamstring-stretch",
+  "family": "mobility",
+  "group": "hamstring-stretch",
+  "fit": [
+    34
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 1.871684519543976,
+    "cy": -351.4607868236242,
+    "size": 1735.7984610450292
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      94,
+      -354.83677581359683,
+      1009.936857287843
+    ],
+    "size": 495,
+    "t": 1,
+    "label": "Belt on forefoot"
+  },
+  "thumb": 1,
+  "notes": "The raised leg starts vertical. Two belt ends load the forefoot while the other heel stays down.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 1,
+      "maxKnee": 0,
+      "maxElbow": 79.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1,
+      "maxKnee": 0,
+      "maxElbow": 82.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1,
+      "maxKnee": 0,
+      "maxElbow": 85.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1,
+      "maxKnee": 0,
+      "maxElbow": 88.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1,
+      "maxKnee": 0,
+      "maxElbow": 91.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      90,
+      464,
+      389
+    ],
+    "finish": [
+      15,
+      106,
+      464,
+      389
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      4,
+      35,
+      155,
+      130
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "6b8f83385ac771f773152c7bea1d7ce339674da5a1a7898bde7d6ea77ab10464",
+    "finish.webp": "d23f8e59e4315c2c6522057ace68cb01aca715eebb996a908153bf7d15c92984",
+    "contact.webp": "d9e400a4087afd2ebb64eb7749a2b4f57149a6dc1415b4b7edaf8f97f327231f",
+    "thumb.webp": "468623bf862a103200c7d576b341eb6455685690cfb1f30f2d3a59ea9d0d4315",
+    "40.png": "6616316a5857e19744a24462bc7d3f8b8617b371c4e2ac945567d1882497156f"
+  }
+}

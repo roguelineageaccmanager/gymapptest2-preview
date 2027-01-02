@@ -1,0 +1,115 @@
+{
+  "n": 20,
+  "id": "chest push with run release",
+  "key": "chest-push-with-run-release",
+  "family": "implements",
+  "group": "chest-push-with-run-release",
+  "fit": [
+    20
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 499.93607788802626,
+    "cy": -767.3138550843686,
+    "size": 2048.212588445814
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      320,
+      472
+    ],
+    "size": 574,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Low carry"
+  },
+  "thumb": 1,
+  "notes": "Following the written start, the athlete holds the ball low near the legs before accelerating. The detail isolates that grip.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 86.4,
+      "maxElbow": 37.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 63.3,
+      "maxElbow": 21.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 63.3,
+      "maxElbow": 21.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 63.3,
+      "maxElbow": 21.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 63.3,
+      "maxElbow": 21.4,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      60,
+      125,
+      234,
+      449
+    ],
+    "finish": [
+      15,
+      31,
+      464,
+      416
+    ],
+    "contact": [
+      0,
+      0,
+      376,
+      300
+    ],
+    "thumb": [
+      5,
+      10,
+      155,
+      138
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "8d70c0da20a6a41c5e75316dc906f15be48ef194e042ba80f6e75d27dd70393f",
+    "finish.webp": "1e2b9ecca56a995b5dbab10549038a487534a06a2d1d20e38fda4589be3d2c54",
+    "contact.webp": "e47b98ae5df1477a569d244c708c34975f1f97bb9eeae91d116d3e5a5729ad14",
+    "thumb.webp": "fcecb9fbffd5000af55c9c716c270b73e0ae861cbff09c8a6f4655723ef2040d",
+    "40.png": "943a83341ed2a7ab81e997fa6df2d651f69426769dcbad6e2ba9b8fe23bfc194"
+  }
+}

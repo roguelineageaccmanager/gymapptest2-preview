@@ -1,0 +1,119 @@
+{
+  "n": 30,
+  "id": "flutter kicks",
+  "key": "flutter-kicks",
+  "family": "floorwork",
+  "group": "flutter-kicks",
+  "fit": [
+    30
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 90.27976407440218,
+    "cy": -338.30998158682144,
+    "size": 2164.3155126606307
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      134,
+      1054,
+      468
+    ],
+    "size": 448,
+    "groups": [
+      "arm",
+      "hand",
+      "pad",
+      "frame",
+      "link",
+      "bar",
+      "support"
+    ],
+    "t": 1,
+    "label": "Front edge"
+  },
+  "thumb": 1,
+  "notes": "The written guide specifies prone kicks off the edge of a bench. The earlier picture used a supine floor exercise.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 80.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 80.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 80.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 80.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 80.2,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      139,
+      464,
+      336
+    ],
+    "finish": [
+      25,
+      139,
+      464,
+      341
+    ],
+    "contact": [
+      0,
+      44,
+      309,
+      419
+    ],
+    "thumb": [
+      8,
+      46,
+      155,
+      113
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "4a5e10584dd389558dd7cbb3f9589c677dfd812d5015a2b3dfd6f581e19764b4",
+    "finish.webp": "8fb674661ec18c22848b2dcf2a3bb81b9d5a6d919d4ac0a7df06f3d527eb5b41",
+    "contact.webp": "a75d4b70898a1e89c53cbd42ceb695176c4bbb8c3263c1cb88831035c2978e52",
+    "thumb.webp": "e3899943ea7f6105a034b530cba22afb9c8fec2400299099dca0c162a916dc12",
+    "40.png": "00fc1292e50d561136204216e0cb3aa2942c20ce085df420f077b34bdfcc7206"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "n": 16,
+  "id": "catch and overhead throw",
+  "key": "catch-and-overhead-throw",
+  "family": "implements",
+  "group": "catch-and-overhead-throw",
+  "fit": [
+    16
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 378.731374452208,
+    "cy": -852.1418317009696,
+    "size": 1952.6922590134604
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      -415.1268924187292,
+      1654.7976047639643
+    ],
+    "size": 574,
+    "t": 0,
+    "label": "Behind-head grip"
+  },
+  "thumb": 1,
+  "notes": "The athlete starts behind the head in a split stance and follows through toward an off-frame receiver.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 30.7,
+      "maxElbow": 99.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 56.9,
+      "maxElbow": 23.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 56.9,
+      "maxElbow": 23.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 56.9,
+      "maxElbow": 23.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 56.9,
+      "maxElbow": 23.4,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      23,
+      49,
+      253,
+      464
+    ],
+    "finish": [
+      41,
+      15,
+      456,
+      463
+    ],
+    "contact": [
+      109,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      13,
+      4,
+      152,
+      154
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "871e3b230580e0d326c42664359b6f942fc3b116d20da61a1ff541afa5562529",
+    "finish.webp": "1bb6f80861d3a2203c463a691be67a7b5d2d3771d914cd10a807b16f61ee6eae",
+    "contact.webp": "4296ebc1bc005c0b98814bc4b008c1800b8601c3fc0f00f915ab23abf1bdb001",
+    "thumb.webp": "cb06a3feba093ca10092f9dc1c3d93c453fe16b4952416db503887e47d505dd8",
+    "40.png": "c989c393f561f0cda1d7b8adead71cc7feeca7bce12dc4abe03d5d606f51f2fe"
+  }
+}

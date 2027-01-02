@@ -1,0 +1,300 @@
+{
+  "conventional-deadlift": {
+    "samples": 101,
+    "spans": {
+      "soleMm": [
+        0,
+        0
+      ],
+      "elbowDeg": [
+        0,
+        0
+      ],
+      "wristDeg": [
+        7.414,
+        7.414
+      ],
+      "gripGapMm": [
+        -0.25,
+        -0.25
+      ],
+      "barHeightMm": [
+        225,
+        851.76
+      ],
+      "gripWidthMm": [
+        546,
+        546
+      ],
+      "barToLegMm": [
+        3.736,
+        22.917
+      ],
+      "barToBodyMm": [
+        77.543,
+        431.017
+      ],
+      "barLengthMm": [
+        2200,
+        2200
+      ],
+      "discRadiusMm": [
+        225,
+        225
+      ],
+      "startPlateFloorGapMm": [
+        0,
+        0
+      ],
+      "verticalTravelPerStepMm": [
+        1.362,
+        11.32
+      ]
+    }
+  },
+  "overhead-press": {
+    "samples": 101,
+    "spans": {
+      "soleMm": [
+        0,
+        0
+      ],
+      "elbowDeg": [
+        8.817,
+        149.293
+      ],
+      "wristDeg": [
+        0.524,
+        20.239
+      ],
+      "gripGapMm": [
+        -0.25,
+        -0.25
+      ],
+      "barHeightMm": [
+        1516.493,
+        2162.495
+      ],
+      "gripWidthMm": [
+        630,
+        630
+      ],
+      "barToLegMm": [
+        446.359,
+        1100.5
+      ],
+      "barToBodyMm": [
+        10.318,
+        328.6
+      ],
+      "barLengthMm": [
+        2200,
+        2200
+      ],
+      "discRadiusMm": [
+        158,
+        158
+      ],
+      "verticalTravelPerStepMm": [
+        6.43,
+        6.49
+      ]
+    }
+  },
+  "barbell-row": {
+    "samples": 101,
+    "spans": {
+      "soleMm": [
+        0,
+        0
+      ],
+      "elbowDeg": [
+        0,
+        129.064
+      ],
+      "wristDeg": [
+        0.101,
+        8.297
+      ],
+      "gripGapMm": [
+        -0.25,
+        -0.25
+      ],
+      "barHeightMm": [
+        371.561,
+        803.839
+      ],
+      "gripWidthMm": [
+        564,
+        564
+      ],
+      "barToLegMm": [
+        62.902,
+        144.72
+      ],
+      "barToBodyMm": [
+        4.399,
+        460.649
+      ],
+      "barLengthMm": [
+        2200,
+        2200
+      ],
+      "discRadiusMm": [
+        187,
+        187
+      ],
+      "verticalTravelPerStepMm": [
+        4.323,
+        4.323
+      ]
+    }
+  },
+  "barbell-curl": {
+    "samples": 101,
+    "spans": {
+      "soleMm": [
+        0,
+        0
+      ],
+      "elbowDeg": [
+        15.928,
+        132.523
+      ],
+      "wristDeg": [
+        0,
+        0
+      ],
+      "gripGapMm": [
+        -0.25,
+        -0.25
+      ],
+      "barHeightMm": [
+        856.655,
+        1422.585
+      ],
+      "gripWidthMm": [
+        480,
+        480
+      ],
+      "barToLegMm": [
+        26.27,
+        392.732
+      ],
+      "barToBodyMm": [
+        80.522,
+        244.126
+      ],
+      "barLengthMm": [
+        2200,
+        2200
+      ],
+      "discRadiusMm": [
+        128,
+        128
+      ],
+      "verticalTravelPerStepMm": [
+        2.44,
+        6.937
+      ]
+    }
+  },
+  "incline-dumbbell-press": {
+    "samples": 101,
+    "spans": {
+      "soleMm": [
+        0,
+        0
+      ],
+      "elbowDeg": [
+        5,
+        123
+      ],
+      "wristDeg": [
+        0,
+        0
+      ],
+      "collarClearanceMm": [
+        0.767,
+        57.992
+      ],
+      "gripGapMm": [
+        -0.1,
+        -0.1
+      ],
+      "backPadGapMm": [
+        -0.8,
+        -0.8
+      ],
+      "headPadGapMm": [
+        -0.43,
+        -0.43
+      ],
+      "pelvisGapMm": [
+        0,
+        0
+      ],
+      "endCapGapMm": [
+        95.754,
+        530.975
+      ],
+      "dumbbellToHeadAndChestMm": [
+        98.258,
+        403.264
+      ],
+      "verticalTravelPerStepMm": [
+        0.652,
+        6.461
+      ]
+    }
+  },
+  "dumbbell-shoulder-press": {
+    "samples": 101,
+    "spans": {
+      "soleMm": [
+        0,
+        0
+      ],
+      "elbowDeg": [
+        6.352,
+        115
+      ],
+      "wristDeg": [
+        0,
+        0
+      ],
+      "collarClearanceMm": [
+        0.767,
+        57.992
+      ],
+      "gripGapMm": [
+        -0.1,
+        -0.1
+      ],
+      "backPadGapMm": [
+        -0.8,
+        -0.8
+      ],
+      "headPadGapMm": [
+        -0.751,
+        -0.751
+      ],
+      "pelvisGapMm": [
+        0,
+        0
+      ],
+      "endCapGapMm": [
+        0,
+        615.203
+      ],
+      "dumbbellToHeadAndChestMm": [
+        159.17,
+        264.349
+      ],
+      "verticalTravelPerStepMm": [
+        0.113,
+        6.614
+      ]
+    }
+  }
+}

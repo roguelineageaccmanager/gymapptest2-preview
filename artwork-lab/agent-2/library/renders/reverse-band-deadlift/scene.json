@@ -1,0 +1,46 @@
+{
+  "id": "reverse band deadlift",
+  "slug": "reverse-band-deadlift",
+  "family": "hinge",
+  "fit": [
+    "reverse-band-deadlift",
+    "reverse-band-sumo-deadlift"
+  ],
+  "group": "hinge-overhead-band",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 70.69200738885871,
+    "cy": -835.1740902320452,
+    "size": 2633.3283027294697
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      267,
+      134.62392774780884,
+      242.84248527118257
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "1be25e8b1788d00c80bad4d90bdbd043ea80724356f57b016e19f646a13063d7",
+    "finish.webp": "0933a1522cefcca94538457e9c3e6240494e3f5e832e8826af775769b8576c07",
+    "contact.webp": "b002517fb0f828f9d52e4ac2fa3dfa2680d79abb6b8d99ef70c515be110fb8b0",
+    "thumb.webp": "d26aa2b9ab7795c028e19c9d8e988d00564d069ac056694c95ca1d409b750582",
+    "40.png": "d86e2bbbbc99031503fcc476ad430dbfb8f191f2bfe72c668d8a00d2c6e43dd5"
+  }
+}

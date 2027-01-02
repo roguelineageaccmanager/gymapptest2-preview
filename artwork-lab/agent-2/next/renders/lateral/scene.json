@@ -1,0 +1,40 @@
+{
+  "slug": "lateral",
+  "thumb": 1,
+  "sharedFit": [
+    "lateral"
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 71.81099039090364,
+    "cy": -819.4167087930649,
+    "size": 1958.236660083538
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      823.237883713472,
+      76.0799642483301,
+      1473.8794299749602
+    ],
+    "size": 348,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 1,
+    "cx": 762.5932874874457,
+    "cy": -435.2742236682643
+  },
+  "sources": {
+    "lateral.mjs": "e2bcdd02498004a08d4962d2acb80efcb946170e1715968dc041add4beb6f552",
+    "weights.mjs": "07864a7afd237cd0a6c388911449ec634dcfdbb87983a0289ddd495f4897838a",
+    "render.mjs": "5f6b91b1ecb21f538b648378b5c5e3be82c1853c601e87bb595ec472a050ac69"
+  }
+}

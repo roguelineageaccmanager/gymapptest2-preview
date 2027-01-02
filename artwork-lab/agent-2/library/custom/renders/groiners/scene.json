@@ -1,0 +1,115 @@
+{
+  "n": 33,
+  "id": "groiners",
+  "key": "groiners",
+  "family": "floorwork",
+  "group": "groiners",
+  "fit": [
+    33
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -519.3841979865247,
+    "cy": -155.33703532087358,
+    "size": 1849.5461258232247
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -304.62,
+      -13.800000000000018,
+      10.440000000000031
+    ],
+    "size": 545,
+    "groups": [
+      "arm",
+      "hand",
+      "shin"
+    ],
+    "t": 1,
+    "label": "Hand and foot"
+  },
+  "thumb": 1,
+  "notes": "The toes start together behind the shoulders. Both feet jump up outside the planted hands. The near shin partly overlaps the hand from the approved angle.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 19,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 98.6,
+      "maxElbow": 36.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 132.9,
+      "maxElbow": 47.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 129.9,
+      "maxElbow": 57,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 92.4,
+      "maxElbow": 64.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      99,
+      452,
+      381
+    ],
+    "finish": [
+      221,
+      116,
+      464,
+      342
+    ],
+    "contact": [
+      64,
+      0,
+      357,
+      265
+    ],
+    "thumb": [
+      73,
+      38,
+      155,
+      114
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "6ae83938912e3655ed6560ff16456d0c1501a53111286ca67160d9632a6de3d8",
+    "finish.webp": "ec19bbdcc95713694ff62ef70f31a2a43ac7b9b7c39b776fbb0345a3fd14fa00",
+    "contact.webp": "5eba15572503cb099c3d47e90858029cc8db48325db5c0cdecaaef83adf9ff60",
+    "thumb.webp": "d562f90857a0a4a1391665c5bd4c637ed64f674710d89af7bf007c1cd8de00a0",
+    "40.png": "b44815cd24ad7280995202debb30c453a93712de437fe92c8ffc8a1b11eb7d6d"
+  }
+}

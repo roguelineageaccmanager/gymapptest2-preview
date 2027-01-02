@@ -1,0 +1,47 @@
+{
+  "id": "single arm dumbbell triceps extension",
+  "slug": "single-arm-dumbbell-triceps-extension",
+  "family": "extensions",
+  "fit": [
+    "single-arm-dumbbell-triceps-extension",
+    "single-arm-dumbbell-overhead-triceps-extension",
+    "standing-overhead-barbell-triceps-extension"
+  ],
+  "group": "extensions-vertical",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -252.05689075030153,
+    "cy": -956.208776506397,
+    "size": 2637.514513979855
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      246,
+      -584.8711563279563,
+      1721.5803895002198
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "d84941f011c0adcba2e634fe05e281a80046f886d403e07318dad254d0769b4e",
+    "finish.webp": "8f2e1242829424cbb9bb11b97144826a9c31198dd88a5adae8ff8b2657f8b4a3",
+    "contact.webp": "11ed11ab731581179faa377cd329ef4ca393f839303297699c43396a17363008",
+    "thumb.webp": "0a7df13c139c5d41008fdc3a5ce279cb8d7ed3b2ed6ac4ff1a7acfa27c12ac01",
+    "40.png": "268221dd96edbaa321f1c9f5a29caff2bd2137862896177549b36ef7cdc94990"
+  }
+}

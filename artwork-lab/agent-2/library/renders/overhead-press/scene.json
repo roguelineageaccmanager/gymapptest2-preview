@@ -1,0 +1,48 @@
+{
+  "id": "overhead press",
+  "slug": "overhead-press",
+  "family": "bars",
+  "fit": [
+    "overhead-press"
+  ],
+  "group": "overhead-press",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 29.455003078691135,
+    "cy": -1145.7808055129728,
+    "size": 2652.2728008012937
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      315,
+      14.72111351210065,
+      2144.509673292019
+    ],
+    "size": 251,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "5c77b8535dd3c4722df0219b745d479a4595da2b0eee971105ecafcd4007a325",
+    "start-master.webp": "b5eb6800a49969763f55ecfdfbe337c50b1fd1bc3b9218ac4df85e40eebdb5da",
+    "finish.webp": "47a6e0180fdce8d70a19abb1b1248c8d629ab13e19d60566e7e4c4cd5a08daca",
+    "finish-master.webp": "40f69ed29a952dfca8c796557f8de4fe7145c6fd84abe80ad10db7deadb6119f",
+    "contact.webp": "7b84bd4a6807027d1213633f754359e65fb936c565332565fcd7c5337df66472",
+    "contact-master.webp": "e83bc78316ba4e3316c984936529b0fcd0d08ce347943328b99896771c0fcf28",
+    "thumb.webp": "545c58649339001d46d76e9ee2fac49d3cd2bf43a2c142e3c0e90a57ab093b78",
+    "40.png": "388540d3ddeeb5d6dc8d9d3db4453968344ecf2abdd2fc7926786e9b7ff1e48f"
+  }
+}

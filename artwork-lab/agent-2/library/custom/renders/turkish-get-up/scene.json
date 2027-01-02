@@ -1,0 +1,115 @@
+{
+  "n": 108,
+  "id": "turkish get up",
+  "key": "turkish-get-up",
+  "family": "implements",
+  "group": "turkish-get-up",
+  "fit": [
+    108
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 65.25416066663888,
+    "cy": -675.4072559730254,
+    "size": 2505.355324113523
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      265,
+      -548,
+      677
+    ],
+    "size": 498,
+    "groups": [
+      "bar",
+      "arm",
+      "hand"
+    ],
+    "t": 0,
+    "label": "Kettlebell and forearm"
+  },
+  "thumb": 0,
+  "notes": "No written guide was provided. The kettlebell starts above the supine shoulder. The standing finish extends beyond the original half-kneel.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -18,
+      "maxKnee": 130.2,
+      "maxElbow": 21.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -18,
+      "maxKnee": 17.1,
+      "maxElbow": 30,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -18,
+      "maxKnee": 17.1,
+      "maxElbow": 30,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -18,
+      "maxKnee": 17.1,
+      "maxElbow": 30,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -18,
+      "maxKnee": 17.1,
+      "maxElbow": 30,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      16,
+      256,
+      463,
+      464
+    ],
+    "finish": [
+      16,
+      15,
+      463,
+      464
+    ],
+    "contact": [
+      96,
+      86,
+      309,
+      419
+    ],
+    "thumb": [
+      5,
+      85,
+      154,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "97bb7317da32292fe85553713eb6a0b44d1fe74e1d0f9f3c352bb16ad3cce6a8",
+    "finish.webp": "11178b7f0b8fba3ab638c75346eb696668a43bd6132a613555abdbbf5a6f4173",
+    "contact.webp": "1c6eb7e693336e3a5054a851d3afd686b65851b47ce69382d65f72f39102e818",
+    "thumb.webp": "d9484816f85a2c7e656fe8cf42a55598b9ad3196a3fa85def7e462625918aef1",
+    "40.png": "53f3176a467e57d9b9b98366b779eff9fc66276750f4b9dceeb4fbc6a8373fba"
+  }
+}

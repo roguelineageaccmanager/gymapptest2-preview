@@ -1,0 +1,110 @@
+{
+  "n": 88,
+  "id": "seated calf stretch",
+  "key": "seated-calf-stretch",
+  "family": "mobility",
+  "group": "seated-calf-stretch",
+  "fit": [
+    88
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 400.0308700396021,
+    "cy": -402.90601219913606,
+    "size": 1159.953965089522
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      141.645075140475,
+      909.1221912524845,
+      188.68883016942107
+    ],
+    "size": 432,
+    "t": 1,
+    "label": "Forefoot and belt"
+  },
+  "thumb": 1,
+  "notes": "The bent leg stabilizes the seat. Both hands draw a band around the extended forefoot.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 117.5,
+      "maxElbow": 92.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 117.5,
+      "maxElbow": 96,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 117.5,
+      "maxElbow": 99.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 117.5,
+      "maxElbow": 103.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 117.5,
+      "maxElbow": 106.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      49,
+      462,
+      430
+    ],
+    "finish": [
+      15,
+      49,
+      464,
+      430
+    ],
+    "contact": [
+      0,
+      166,
+      267,
+      419
+    ],
+    "thumb": [
+      4,
+      16,
+      155,
+      143
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "35e16f96057cd97835743da2048692f38b6b24a824c7ed376dacd141c8b5ece3",
+    "finish.webp": "15ac56974761c0074c79479d7fdab6cfe525602d5129f696055270da36217cea",
+    "contact.webp": "163b1c18619d16632365ac6a420f325a53009625008115b2d97a47a726f1b44b",
+    "thumb.webp": "07812ddec108a772a820359538bcf2cbc27452d00b7c0007bff71c49efae42fe",
+    "40.png": "abdc063f3fbeeade2ad583d789bb62350a8ccf033e627ffddd81e4e64f7f8da3"
+  }
+}

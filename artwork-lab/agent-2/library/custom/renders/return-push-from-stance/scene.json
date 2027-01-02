@@ -1,0 +1,110 @@
+{
+  "n": 81,
+  "id": "return push from stance",
+  "key": "return-push-from-stance",
+  "family": "implements",
+  "group": "return-push-from-stance",
+  "fit": [
+    81
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 438.53479871650643,
+    "cy": -767.1547981975342,
+    "size": 1940.1970791761082
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      78.78,
+      818.1946326873225,
+      1074.0322595059165
+    ],
+    "size": 850,
+    "t": 0,
+    "label": "Ready hands"
+  },
+  "thumb": 1,
+  "notes": "An incoming ball meets the two-point ready stance. The athlete steps forward to return it to an off-frame partner.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 89,
+      "maxElbow": 86.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 65.6,
+      "maxElbow": 21.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 65.6,
+      "maxElbow": 21.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 65.6,
+      "maxElbow": 21.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 65.6,
+      "maxElbow": 21.4,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      49,
+      116,
+      376,
+      464
+    ],
+    "finish": [
+      23,
+      15,
+      457,
+      440
+    ],
+    "contact": [
+      0,
+      76,
+      267,
+      419
+    ],
+    "thumb": [
+      7,
+      4,
+      152,
+      146
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "569116c5892c2fa0ccc2326d52db274b69908fca36a7d7d32cdf7cb4bdafd09d",
+    "finish.webp": "72e71201a083c8d9217b867b56d3af99a9acfb358924b0cffed63b8d5b974de9",
+    "contact.webp": "5b5a0c2fa19fa6720cc3c16f9fc3d41cba7c37d0b799509853861939c76c1bc3",
+    "thumb.webp": "aab57d132172fd44f31caf5cfc0fd00b1eb23e675c8b07223889247922595b58",
+    "40.png": "5ec694e7aeaa243492ed9ff8499ef69f5d9a605e22b0fe144b8f349ccb2dba3a"
+  }
+}

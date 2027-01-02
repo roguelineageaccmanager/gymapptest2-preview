@@ -1,0 +1,49 @@
+{
+  "id": "dumbbell shoulder press",
+  "slug": "dumbbell-shoulder-press",
+  "family": "presses",
+  "fit": [
+    "incline-dumbbell-press",
+    "dumbbell-shoulder-press"
+  ],
+  "group": "adjustable-pg04",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -110.17910867939935,
+    "cy": -716.1486716018142,
+    "size": 2209.688359834962
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      476.0794759692533,
+      104.52114007708465,
+      1278.8316142737713
+    ],
+    "size": 368,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "a1e608d17c22355ed3e73b8c2c28f1aa70799200949df3429cb1b19007774059",
+    "start-master.webp": "99a29df94d9ad05b4843d11adbe4e0c53eee4b8367efdb93e0cd4e434b279b25",
+    "finish.webp": "195cdc245b059992c1d192783ba0d8bda1c63b171be017fb124710917ef666bf",
+    "finish-master.webp": "6aa28bf44888a669e668adb812b4324105f8091a1cdef775fc2924eebd482d5d",
+    "contact.webp": "aa630485ba469f90d4d01082ad7951d0466f552e7d18d32f2a67521c1637501d",
+    "contact-master.webp": "056cc184ae71d6507d7a90ed53be5249e8030a5d538a1409da486548dd0cc250",
+    "thumb.webp": "23e0b5cea8b89f2d68e8fbf032cd5d22f95104b1ed9a0c611e9dbba1582b62c4",
+    "40.png": "1f6c26acfca81fdd940073681b0e67715d0affe8d825e134303641a68583c659"
+  }
+}

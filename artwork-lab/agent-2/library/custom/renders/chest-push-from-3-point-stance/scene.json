@@ -1,0 +1,115 @@
+{
+  "n": 19,
+  "id": "chest push from 3 point stance",
+  "key": "chest-push-from-3-point-stance",
+  "family": "implements",
+  "group": "chest-push-from-3-point-stance",
+  "fit": [
+    19
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 424.67243892556354,
+    "cy": -800.3835617669207,
+    "size": 2079.274455483362
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      135.08,
+      591.8,
+      78
+    ],
+    "size": 850,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Three-point start"
+  },
+  "thumb": 1,
+  "notes": "The near hand bears on the floor with the ball ahead. The finish shows the second-step release.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -0.8,
+      "maxKnee": 125.9,
+      "maxElbow": 93.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 72.7,
+      "maxElbow": 21.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 72.7,
+      "maxElbow": 21.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 72.7,
+      "maxElbow": 21.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 72.7,
+      "maxElbow": 21.4,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      225,
+      313,
+      441
+    ],
+    "finish": [
+      40,
+      38,
+      464,
+      426
+    ],
+    "contact": [
+      0,
+      52,
+      297,
+      341
+    ],
+    "thumb": [
+      13,
+      12,
+      155,
+      142
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "f97adc05c95e7e09b961f60324348fca7186fe6d17aa03fadc54d87d5d10f897",
+    "finish.webp": "0c2e8cf784612747aa614e84328559bf6f94b4ef2561f0236169ca3d159b5e48",
+    "contact.webp": "b96b4945ce9733d025415fd58ec5930eea328f7b48de21b5a2c438dd3674218f",
+    "thumb.webp": "531805a3ac0c6f105dab682de34884ffad90d4f61afdb588902f6652fe3f80ae",
+    "40.png": "6283df7f2246b8aaf995ea551fb79d92438c674da5162465777c9b8bad28b624"
+  }
+}

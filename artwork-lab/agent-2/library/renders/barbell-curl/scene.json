@@ -1,0 +1,48 @@
+{
+  "id": "barbell curl",
+  "slug": "barbell-curl",
+  "family": "bars",
+  "fit": [
+    "barbell-curl"
+  ],
+  "group": "barbell-curl",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 181.29411501635963,
+    "cy": -860.4264543030271,
+    "size": 2035.5749102395928
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -240,
+      240.67135473109636,
+      1409.0006116495213
+    ],
+    "size": 251,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 0
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "e849494a3849b78f6248fdef714c7608c9192822dee2fb932c4fd497cbad3b11",
+    "start-master.webp": "ca73afeb35af33ef9cd0d56624ea7cc5204be339d4fe12fbd2df7158a9b0c80a",
+    "finish.webp": "6dbf3eb9212b2739bbf23352a1f1847f8c5b027fd522692de94a35d324602d30",
+    "finish-master.webp": "0a55d2fb64b9f9217bde49224454eb53bb5351795c4dc5f9af616a8c6c0788fc",
+    "contact.webp": "938d9392be10e581478271425300358935e6ca189ce6dcdd6ce90cf4ac0d7121",
+    "contact-master.webp": "535d1b9cbec45a038b9d8d7c4b771eba19fd1adc0a508a593471a4652fd6eae3",
+    "thumb.webp": "de3c6a4db16a1eb042d6517acda22dd4b180ec0d80bd864fc185b4d4d545f3e9",
+    "40.png": "c2b8ee11f77f2a0229e77e564652d8e9dfaa21a3359912c278e334bad469d7c1"
+  }
+}

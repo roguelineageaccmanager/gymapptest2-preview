@@ -1,0 +1,121 @@
+{
+  "n": 39,
+  "id": "hyperextensions with no hyperextension bench",
+  "key": "hyperextensions-with-no-hyperextension-bench",
+  "family": "floorwork",
+  "group": "hyperextensions-with-no-hyperextension-bench",
+  "fit": [
+    39
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -252.38188934137168,
+    "cy": -268.56568077721914,
+    "size": 2273.894381002315
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      -798,
+      552
+    ],
+    "size": 555,
+    "groups": [
+      "arm",
+      "hand",
+      "pad",
+      "frame",
+      "link",
+      "bar",
+      "support",
+      "leg",
+      "shin"
+    ],
+    "t": 1,
+    "label": "Partner support"
+  },
+  "thumb": 1,
+  "notes": "A partner holds the ankles against a flat bench, following the guide. The hip hinge stops before the head reaches the floor.",
+  "motion": [
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 59.2,
+      "maxElbow": 122.1,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 59.2,
+      "maxElbow": 122.1,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 59.2,
+      "maxElbow": 122.1,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 59.2,
+      "maxElbow": 122.1,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 59.2,
+      "maxElbow": 122.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      95,
+      464,
+      384
+    ],
+    "finish": [
+      15,
+      95,
+      442,
+      384
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      4,
+      31,
+      147,
+      128
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "f45acd77cdc09b931ec44deda32eac8fc292c54e1566e6369f42136e47a63b7c",
+    "finish.webp": "b63cb9e2d769e01ae07cf9aa45e071580f0de753ea4d29d04c1c358ce7693cdb",
+    "contact.webp": "90d6edef90f9dae216f6ec1267ca26d8bbc5be69ee3b68f3171adafbf45d864f",
+    "thumb.webp": "4489c79807b4593d7d66606b3ee01cff74415fd39766422897eec52480b7ab8d",
+    "40.png": "ac32e3ed61c0d84a5789e577d94d3b72ed885e8e427bcb1e71bae807826aa382"
+  }
+}

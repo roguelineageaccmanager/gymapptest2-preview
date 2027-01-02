@@ -1,0 +1,48 @@
+{
+  "id": "wide grip decline barbell pullover",
+  "slug": "wide-grip-decline-barbell-pullover",
+  "family": "extensions",
+  "fit": [
+    "decline-close-grip-bench-to-skull-crusher",
+    "decline-dumbbell-triceps-extension",
+    "decline-ez-bar-triceps-extension",
+    "wide-grip-decline-barbell-pullover"
+  ],
+  "group": "extensions-bench-16",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -378.1304634198269,
+    "cy": -557.4392342361178,
+    "size": 2262.0339102669445
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      411,
+      -513.9330317057546,
+      1221.4612758065991
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "b4f1a13172076df8b6a364dacb7634c8af821ed01f0754d45e7c186ae3f0b57b",
+    "finish.webp": "abc4f8784d0f9149485310d2f551f3eebcb5e2b9d570da0bfe7ef66d1b1bb080",
+    "contact.webp": "2db89e1cc2bc54de3472d8ccfff77f9e8e37ce3e3345b965c313cfe99de35d58",
+    "thumb.webp": "3cce131529fcf548856f354e6dcd67d3af03ee8b1b63a8f24acc6c90ae12919b",
+    "40.png": "6451ffa947e2f7cba35ac328bf9e2ef041d4b514d8ca42d27e8279358a354472"
+  }
+}

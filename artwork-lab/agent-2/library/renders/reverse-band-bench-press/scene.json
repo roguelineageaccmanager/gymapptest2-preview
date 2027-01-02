@@ -1,0 +1,45 @@
+{
+  "id": "reverse band bench press",
+  "slug": "reverse-band-bench-press",
+  "family": "press",
+  "fit": [
+    "reverse-band-bench-press"
+  ],
+  "group": "press-overhead-band",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -350.42042696510504,
+    "cy": -489.89532889560115,
+    "size": 2217.046892098095
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      338,
+      -504.22665021294125,
+      1175.4399681576915
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "2fa1ebb7cb91840d074727c2b055f111b0bcdbc64c00d2cb6fae36e432bab3fb",
+    "finish.webp": "8b1e01b93dd81ba222e428146a0e5e13cb7a5a40d7dd55b66ac5fbbe5dd2dd0c",
+    "contact.webp": "504527217af4c579daed559403908fbff619164f08f1aca765eb31c7a11c41c3",
+    "thumb.webp": "45637ec746ea7ccaacb98775b4290ac4b9e249e9e1769fadfd0801aaa5b0ef86",
+    "40.png": "bafbb536fec41e114b12358dfb3fb9adca227fdd2e0ab4047df950de6e5bc554"
+  }
+}

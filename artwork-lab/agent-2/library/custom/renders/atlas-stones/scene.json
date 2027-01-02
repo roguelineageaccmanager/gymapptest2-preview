@@ -1,0 +1,117 @@
+{
+  "n": 4,
+  "id": "atlas stones",
+  "key": "atlas-stones",
+  "family": "implements",
+  "group": "loading-deck",
+  "fit": [
+    4,
+    46,
+    85
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 384.4023168247853,
+    "cy": -693.0628400112524,
+    "size": 1906.6678603510613
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      261,
+      206
+    ],
+    "size": 710,
+    "groups": [
+      "bar",
+      "hand",
+      "arm"
+    ],
+    "t": 0,
+    "label": "Stone pickup"
+  },
+  "thumb": 1,
+  "notes": "The hands scoop under the stone, then wrap higher after the lap. The near thigh hides the pickup in the full view. The isolated detail retains the fixed angle.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 115,
+      "maxElbow": 63.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 13.5,
+      "maxElbow": 114.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 13.5,
+      "maxElbow": 114.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 13.5,
+      "maxElbow": 114.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 13.5,
+      "maxElbow": 114.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      65,
+      60,
+      463,
+      452
+    ],
+    "finish": [
+      136,
+      15,
+      463,
+      439
+    ],
+    "contact": [
+      13,
+      0,
+      377,
+      336
+    ],
+    "thumb": [
+      45,
+      4,
+      154,
+      146
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "23cdf1c19492efb52bdf3e05766a4a5e925e7840557bdf08b471cd5a082821f7",
+    "finish.webp": "b68fb5aa988f690a50522e2a8bcb3e18ff1fcf657fe596c910effcf4a9c731c0",
+    "contact.webp": "d8d8dd28a2087a0bb1265e3afa9f91e9811971035761315a7ec18c4549291948",
+    "thumb.webp": "6db91a44bc580a546e68f660e50fbca9d3a7d98ef5f21d60411d0755448f434b",
+    "40.png": "b3b47574dc8482da756eaec69ec4b12c913736837d36f69a178169789c487e7f"
+  }
+}

@@ -1,0 +1,2683 @@
+{
+  "count": 531,
+  "poses": 588,
+  "report": {
+    "adductor": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.003,
+        "implementRadiusMm": 74
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.053,
+        "implementRadiusMm": 74
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.011,
+        "implementRadiusMm": 74
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.013,
+        "implementRadiusMm": 74
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.018,
+        "implementRadiusMm": 74
+      }
+    ],
+    "anterior-tibialis-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "rollerGapMm": 0
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "rollerGapMm": 0
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "rollerGapMm": 0
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "rollerGapMm": 0
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "rollerGapMm": 0
+      }
+    ],
+    "brachialis-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.001,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.006,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.005,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.071,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.004,
+        "implementRadiusMm": 72
+      }
+    ],
+    "calves-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.002,
+        "implementRadiusMm": 76
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.005,
+        "implementRadiusMm": 76
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 76
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 76
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.011,
+        "implementRadiusMm": 76
+      }
+    ],
+    "chest-stretch-on-stability-ball": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 257
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 257
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 257
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 257
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 257
+      }
+    ],
+    "exercise-ball-pull-in": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.138,
+        "implementRadiusMm": 235
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.022,
+        "implementRadiusMm": 235
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.014,
+        "implementRadiusMm": 235
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.003,
+        "implementRadiusMm": 235
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.001,
+        "implementRadiusMm": 235
+      }
+    ],
+    "foot-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "archGapMm": 0
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "archGapMm": 0
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "archGapMm": 0
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "archGapMm": 0
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "archGapMm": 0
+      }
+    ],
+    "hamstring-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.141,
+        "implementRadiusMm": 78
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.001,
+        "implementRadiusMm": 78
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.067,
+        "implementRadiusMm": 78
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.002,
+        "implementRadiusMm": 78
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.007,
+        "implementRadiusMm": 78
+      }
+    ],
+    "hug-a-ball": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.126,
+        "implementRadiusMm": 255
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.004,
+        "implementRadiusMm": 255
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.016,
+        "implementRadiusMm": 255
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.024,
+        "implementRadiusMm": 255
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.055,
+        "implementRadiusMm": 255
+      }
+    ],
+    "iliotibial-tract-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.044,
+        "implementRadiusMm": 74
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.012,
+        "implementRadiusMm": 74
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.003,
+        "implementRadiusMm": 74
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.005,
+        "implementRadiusMm": 74
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.069,
+        "implementRadiusMm": 74
+      }
+    ],
+    "latissimus-dorsi-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.008,
+        "implementRadiusMm": 73
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.029,
+        "implementRadiusMm": 73
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.002,
+        "implementRadiusMm": 73
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 73
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.001,
+        "implementRadiusMm": 73
+      }
+    ],
+    "lower-back-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.121,
+        "implementRadiusMm": 81
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.078,
+        "implementRadiusMm": 81
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.021,
+        "implementRadiusMm": 81
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 81
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.001,
+        "implementRadiusMm": 81
+      }
+    ],
+    "neck-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "rollerGapMm": 0
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "rollerGapMm": 0
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "rollerGapMm": 0
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "rollerGapMm": 0
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "rollerGapMm": 0
+      }
+    ],
+    "peroneals-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.019,
+        "implementRadiusMm": 78
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 78
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.001,
+        "implementRadiusMm": 78
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 78
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.001,
+        "implementRadiusMm": 78
+      }
+    ],
+    "piriformis-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 72
+      }
+    ],
+    "push-ups-with-feet-on-an-exercise-ball": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.049,
+        "implementRadiusMm": 232
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.022,
+        "implementRadiusMm": 232
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.015,
+        "implementRadiusMm": 232
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.064,
+        "implementRadiusMm": 232
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.13,
+        "implementRadiusMm": 232
+      }
+    ],
+    "quadriceps-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.08,
+        "implementRadiusMm": 75
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.004,
+        "implementRadiusMm": 75
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.054,
+        "implementRadiusMm": 75
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.097,
+        "implementRadiusMm": 75
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.086,
+        "implementRadiusMm": 75
+      }
+    ],
+    "rhomboids-smr": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.002,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.001,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.013,
+        "implementRadiusMm": 72
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.001,
+        "implementRadiusMm": 72
+      }
+    ],
+    "stability-ball-rollout": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.026,
+        "implementRadiusMm": 252
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.004,
+        "implementRadiusMm": 252
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.064,
+        "implementRadiusMm": 252
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.023,
+        "implementRadiusMm": 252
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.005,
+        "implementRadiusMm": 252
+      }
+    ],
+    "weighted-ball-side-bend": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.001,
+        "implementRadiusMm": 229
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.075,
+        "implementRadiusMm": 229
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.057,
+        "implementRadiusMm": 229
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.002,
+        "implementRadiusMm": 229
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.066,
+        "implementRadiusMm": 229
+      }
+    ],
+    "exercise-ball-crunch": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 262
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.075,
+        "implementRadiusMm": 262
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.075,
+        "implementRadiusMm": 262
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.04,
+        "implementRadiusMm": 262
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.062,
+        "implementRadiusMm": 262
+      }
+    ],
+    "physioball-hip-bridge": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0,
+        "implementRadiusMm": 259
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": -0.039,
+        "implementRadiusMm": 259
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.013,
+        "implementRadiusMm": 259
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.001,
+        "implementRadiusMm": 259
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.005,
+        "implementRadiusMm": 259
+      }
+    ],
+    "weighted-ball-hyperextension": [
+      {
+        "t": 0,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.004,
+        "implementRadiusMm": 218
+      },
+      {
+        "t": 0.25,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.004,
+        "implementRadiusMm": 218
+      },
+      {
+        "t": 0.5,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.004,
+        "implementRadiusMm": 218
+      },
+      {
+        "t": 0.75,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.004,
+        "implementRadiusMm": 218
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "tangentRadiusErrorMm": 0.004,
+        "implementRadiusMm": 218
+      }
+    ],
+    "nordic-hamstring-curl": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "bear-crawl": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "bicycle-crunch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "burpee-box-jump-over": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "burpee-broad-jump": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "close-grip-push-up-off-of-a-dumbbell": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "copenhagen-adduction": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "dragon-flag": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "flutter-kicks": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "groiners": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "handstand-push-ups": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "handstand-walk": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "hyperextensions-with-no-hyperextension-bench": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "inchworm": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "incline-push-up-depth-jump": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "kneeling-arm-drill": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "leg-lift": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "london-bridges": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "oblique-crunches": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "oblique-crunches-on-the-floor": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "push-up-to-side-plank": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "reverse-nordic-curl": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "seated-leg-tucks": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "side-leg-raises": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "side-plank-with-hip-lift": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "single-leg-high-box-squat": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "spider-crawl": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "wall-walk": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "wind-sprints": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "band-hip-adductions": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "clamshell": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "one-arm-chin-up": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "weighted-bench-dip": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "atlas-stones": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "wood-chop": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "backward-medicine-ball-throw": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "balance-board": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "catch-and-overhead-throw": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "chest-push-multiple-response": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "chest-push-single-response": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "chest-push-from-3-point-stance": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "chest-push-with-run-release": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "circus-bell": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "keg-load": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "log-lift": [
+      {
+        "t": 0,
+        "figures": 1,
+        "plates": [
+          {
+            "kg": 20,
+            "center": [
+              -665,
+              357,
+              225
+            ],
+            "floorGapMm": 0,
+            "diameterMm": 450,
+            "boreMm": 50.5,
+            "widthMm": 50,
+            "shaftMm": 50,
+            "nearestObstacleVertexClearanceMm": 224.316
+          },
+          {
+            "kg": 20,
+            "center": [
+              665,
+              357,
+              225
+            ],
+            "floorGapMm": 0,
+            "diameterMm": 450,
+            "boreMm": 50.5,
+            "widthMm": 50,
+            "shaftMm": 50,
+            "nearestObstacleVertexClearanceMm": 224.316
+          }
+        ]
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "plates": [
+          {
+            "kg": 20,
+            "center": [
+              -665,
+              40,
+              2134
+            ],
+            "floorGapMm": 1909,
+            "diameterMm": 450,
+            "boreMm": 50.5,
+            "widthMm": 50,
+            "shaftMm": 50,
+            "nearestObstacleVertexClearanceMm": 357.992
+          },
+          {
+            "kg": 20,
+            "center": [
+              665,
+              40,
+              2134
+            ],
+            "floorGapMm": 1909,
+            "diameterMm": 450,
+            "boreMm": 50.5,
+            "widthMm": 50,
+            "shaftMm": 50,
+            "nearestObstacleVertexClearanceMm": 357.992
+          }
+        ]
+      }
+    ],
+    "medicine-ball-chest-pass": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "medicine-ball-clean": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "medicine-ball-full-twist": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "medicine-ball-scoop-throw": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "one-arm-medicine-ball-slam": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "overhead-slam": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "return-push-from-stance": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "sandbag-load": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "sandbag-walking-lunge": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "sledgehammer-swings": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "standing-medicine-ball-overhead-throw": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "tire-flip": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "turkish-get-up": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "wall-ball-shot": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "weighted-squat": [
+      {
+        "t": 0,
+        "figures": 1,
+        "plates": [
+          {
+            "kg": 20,
+            "center": [
+              0,
+              -47,
+              963
+            ],
+            "floorGapMm": 738,
+            "diameterMm": 450,
+            "boreMm": 50.5,
+            "widthMm": 50,
+            "shaftMm": 50,
+            "nearestObstacleVertexClearanceMm": 19.867
+          }
+        ]
+      },
+      {
+        "t": 1,
+        "figures": 1,
+        "plates": [
+          {
+            "kg": 20,
+            "center": [
+              0,
+              -227.436,
+              464.382
+            ],
+            "floorGapMm": 239.382,
+            "diameterMm": 450,
+            "boreMm": 50.5,
+            "widthMm": 50,
+            "shaftMm": 50,
+            "nearestObstacleVertexClearanceMm": 56.417
+          }
+        ]
+      }
+    ],
+    "windmills": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "adductor-groin": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "behind-head-chest-stretch": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "chin-to-chest-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "dancer-s-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "downward-facing-balance": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "groin-and-back-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "hamstring-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "intermediate-groin-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "intermediate-hip-flexor-and-quad-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "it-band-and-glute-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "kneeling-forearm-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "kneeling-hip-flexor": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "leg-up-hamstring-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "looking-at-ceiling": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "lying-hamstring-stretch": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "on-your-side-quad-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "on-your-back-quad-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "overhead-lat": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "overhead-triceps": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "peroneals-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "posterior-tibialis-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "prone-manual-hamstring": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "pyramid": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "quad-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "runner-s-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "seated-biceps": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "seated-calf-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "seated-floor-hamstring-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "seated-front-deltoid": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "seated-glute": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "seated-hamstring": [
+      {
+        "t": 0,
+        "figures": 2
+      },
+      {
+        "t": 0.25,
+        "figures": 2
+      },
+      {
+        "t": 0.5,
+        "figures": 2
+      },
+      {
+        "t": 0.75,
+        "figures": 2
+      },
+      {
+        "t": 1,
+        "figures": 2
+      }
+    ],
+    "seated-hamstring-and-calf-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "seated-overhead-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "side-lying-groin-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "side-lying-floor-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "standing-hamstring-and-calf-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "the-straddle": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "upper-back-leg-grab": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ],
+    "world-s-greatest-stretch": [
+      {
+        "t": 0,
+        "figures": 1
+      },
+      {
+        "t": 0.25,
+        "figures": 1
+      },
+      {
+        "t": 0.5,
+        "figures": 1
+      },
+      {
+        "t": 0.75,
+        "figures": 1
+      },
+      {
+        "t": 1,
+        "figures": 1
+      }
+    ]
+  }
+}

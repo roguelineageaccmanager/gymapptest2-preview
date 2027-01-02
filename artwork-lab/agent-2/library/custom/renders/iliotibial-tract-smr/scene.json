@@ -1,0 +1,121 @@
+{
+  "n": 40,
+  "id": "iliotibial tract smr",
+  "key": "iliotibial-tract-smr",
+  "family": "supports",
+  "group": "iliotibial-tract-smr",
+  "fit": [
+    40
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 71.744716225466,
+    "cy": 2.0163455296526536,
+    "size": 1849.4193648401458
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      324.7674272521525,
+      147.82786624632817
+    ],
+    "size": 520,
+    "groups": [
+      "shorts",
+      "leg",
+      "roller",
+      "shin"
+    ],
+    "t": 1,
+    "label": "Outer thigh"
+  },
+  "thumb": 1,
+  "notes": "The roller lies across the outside of the lower thigh, between knee and hip.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -4.1,
+      "maxKnee": 82.7,
+      "maxElbow": 58.4,
+      "reach": [],
+      "radius": 74
+    },
+    {
+      "figures": 1,
+      "floor": -4.3,
+      "maxKnee": 83.1,
+      "maxElbow": 58.3,
+      "reach": [],
+      "radius": 74
+    },
+    {
+      "figures": 1,
+      "floor": -4.6,
+      "maxKnee": 84.3,
+      "maxElbow": 58.1,
+      "reach": [],
+      "radius": 74
+    },
+    {
+      "figures": 1,
+      "floor": -4.8,
+      "maxKnee": 84.9,
+      "maxElbow": 58.3,
+      "reach": [],
+      "radius": 74
+    },
+    {
+      "figures": 1,
+      "floor": -4.9,
+      "maxKnee": 85.6,
+      "maxElbow": 61.1,
+      "reach": [],
+      "radius": 74
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      120,
+      464,
+      358
+    ],
+    "finish": [
+      15,
+      126,
+      464,
+      359
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      4,
+      42,
+      155,
+      120
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "3ea84fedc903107482c1e7897459fa7b10c4132b8742f1bc2a15498b2a6d9388",
+    "finish.webp": "c0976869a5b0a1fe92f32df55f1ce4a3b826c3d846dbaa0dbd90c95f6b1922f1",
+    "contact.webp": "ac22dc5e1a1842893c0f1595ba1a04410a0d7ea04eab79b66432185538f9bfa1",
+    "thumb.webp": "93da1cc1e997b1f16c0e89e20ccfbea6dd65d867fa639f0bbeaaea1dbdb7b3b0",
+    "40.png": "120a51e71b14f4c3915fa8c4934f96619564c0414c2e127407591f8f25cbed45"
+  }
+}

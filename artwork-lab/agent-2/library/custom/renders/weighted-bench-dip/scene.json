@@ -1,0 +1,118 @@
+{
+  "n": 123,
+  "id": "weighted bench dip",
+  "key": "weighted-bench-dip",
+  "family": "floorwork",
+  "group": "weighted-bench-dip",
+  "fit": [
+    123
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 420.75339013176466,
+    "cy": -468.8654960895088,
+    "size": 1874.7076043503625
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      13.949084496399882,
+      338.43939073909917,
+      528.5860013771147
+    ],
+    "size": 700,
+    "groups": [
+      "pad",
+      "hand",
+      "bar",
+      "shorts",
+      "leg",
+      "forearm"
+    ],
+    "t": 1,
+    "label": "Lap load and hands"
+  },
+  "thumb": 1,
+  "notes": "The guide specifies a dumbbell across the thighs, heels on a second pad and hands on the rear edge. The earlier picture used a plate.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 16.9,
+      "maxElbow": 29.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 19.9,
+      "maxElbow": 53.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 20.7,
+      "maxElbow": 69.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 19.4,
+      "maxElbow": 83.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 15.7,
+      "maxElbow": 94.4,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      55,
+      464,
+      424
+    ],
+    "finish": [
+      15,
+      94,
+      464,
+      424
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      4,
+      31,
+      155,
+      142
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "2edec6514cb6e0e755d14ad6f406b2a39bebde82497f122acaef225017ffed07",
+    "finish.webp": "31d77c33ad7fe68939b4db9efd89ac93dc7a7bd5ef102e48a5820879cce68368",
+    "contact.webp": "d3aefc165ece2d814039bd45a2a56469a91ec03bd5d67500a58d06c978188b97",
+    "thumb.webp": "c3285395b17eac1b625541382009cb28b78c72d492d7f0b2a4c67fa6dc8c2efe",
+    "40.png": "a83997bcac8b4341050cc371de0321d67309b332ffc1d7e4dbacbc782c3c310c"
+  }
+}

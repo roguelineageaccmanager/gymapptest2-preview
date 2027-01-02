@@ -1,0 +1,49 @@
+{
+  "id": "seated bent over two arm dumbbell triceps extension",
+  "slug": "seated-bent-over-two-arm-dumbbell-triceps-extension",
+  "family": "extensions",
+  "fit": [
+    "triceps-kickback",
+    "seated-bent-over-one-arm-dumbbell-triceps-extension",
+    "seated-bent-over-two-arm-dumbbell-triceps-extension",
+    "standing-bent-over-one-arm-dumbbell-triceps-extension",
+    "standing-bent-over-two-arm-dumbbell-triceps-extension"
+  ],
+  "group": "extensions-kick",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -77.58770248999298,
+    "cy": -514.2262081335032,
+    "size": 1693.4397479353538
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      276.7726710194004,
+      -449.62857246675617,
+      476.21311747446185
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "5765dcb1eb74fd751ce9cf2b078b0f562771d97162943dae8b637b5b9984d3fc",
+    "finish.webp": "72b9c063b2876243ab4f13177415e0f7e677bb8c992c12518cc14ab655611885",
+    "contact.webp": "0f7b37994e98dfb155aeb081bdb29da3ce8c23a8c8fb88571f7994d404034b32",
+    "thumb.webp": "8231ad609eff7cbdf5e28f0965b4e60158cea1fbd339c2cefee08e92dba7d19d",
+    "40.png": "3e807abfda7e988a4b88e0829d4a00778fe139a3b31bfa77c30e6f52a7f28c60"
+  }
+}

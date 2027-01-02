@@ -1,0 +1,47 @@
+{
+  "id": "ez bar curl",
+  "slug": "ez-bar-curl",
+  "family": "curls",
+  "fit": [
+    "ez-bar-curl",
+    "close-grip-ez-bar-curl-with-band",
+    "close-grip-ez-bar-curl"
+  ],
+  "group": "curls-ez",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 183.54253720027577,
+    "cy": -748.3858490676942,
+    "size": 1796.2561774569217
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -256,
+      240.4029892000826,
+      1411.553939118537
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 0
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "cd6c568df1d81568d2fe0d71d48356065a38fb6ec86ab8086f1c6964170700c1",
+    "finish.webp": "0b2e8e38f420eb6cc40bdd86a4fd6800efd0f1f79ce8667b9b82284aa0fed621",
+    "contact.webp": "40f7cfd23b8a945e54ed6a6b07d2163b26df0d60b915209317a46ff0be131b8f",
+    "thumb.webp": "047cbcb456951fb5c9039be5ab6dcb09a878407c3e3d7dec152c18686bdbe116",
+    "40.png": "0baa6a5fa5a7209abdb75eb8660c56630d0f1000bcefb925136e12b1f7e73d7b"
+  }
+}

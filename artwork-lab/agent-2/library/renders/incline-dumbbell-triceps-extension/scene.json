@@ -1,0 +1,45 @@
+{
+  "id": "incline dumbbell triceps extension",
+  "slug": "incline-dumbbell-triceps-extension",
+  "family": "extensions",
+  "fit": [
+    "incline-dumbbell-triceps-extension"
+  ],
+  "group": "extensions-bench36",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -183.5052347467451,
+    "cy": -534.3288863008293,
+    "size": 1747.8982383815016
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      246,
+      -685.4786284902115,
+      1460.036430727744
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "5c7e372f000056cf1d4dfdbadef54be1ea664f1f59c77bfdb3b6242d97a75ddc",
+    "finish.webp": "8486f2ff02675369970b686fae2cf59d74a40b64bae7f74f3e08f804b521355f",
+    "contact.webp": "a754ff54ba374754388f71e73dca4f5e50ac417ce2f3f6f1fe92597a50007a74",
+    "thumb.webp": "d8496c55e6e7f4d467b015e454b464395035881b7bbdb40474d4fb1c5bd63b5f",
+    "40.png": "9c43cce119041fd6af6156ae1fd5269e178e81db0293c60ed1013931382af292"
+  }
+}

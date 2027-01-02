@@ -1,0 +1,48 @@
+{
+  "id": "cossack squat",
+  "slug": "cossack-squat",
+  "family": "stride",
+  "fit": [
+    "barbell-side-split-squat",
+    "cossack-squat",
+    "lateral-lunge"
+  ],
+  "group": "stride-side",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 9.391279627853862,
+    "cy": -760.2728074402535,
+    "size": 2294.6629622214655
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      573,
+      25,
+      246
+    ],
+    "size": 850,
+    "groups": [
+      "leg",
+      "shin",
+      "shorts",
+      "body"
+    ],
+    "label": "Knee and foot",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "c9a1f922f8bffdce1ec44a2a11c62b2765f5fd17a047e62ea4b430c386a923f1",
+    "finish.webp": "7e4d79cadd532e2a67735a6ff642dfbfaed7bbd0c2c8cbb406500a4efad21dc1",
+    "contact.webp": "748d4fe4f1e40672cf34200ec381e5569520b601df54296207904f96dfe763ec",
+    "thumb.webp": "fe776275bd02acd7e6c6c95773deb3a8e6572aafb3117784b04f30585b381d56",
+    "40.png": "5b1c57b98fc1d6181bf1319aff04de93d14e7b44ca3a0fe694264a67903a3139"
+  }
+}

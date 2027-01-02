@@ -1,0 +1,110 @@
+{
+  "n": 97,
+  "id": "side lying groin stretch",
+  "key": "side-lying-groin-stretch",
+  "family": "mobility",
+  "group": "side-lying-groin-stretch",
+  "fit": [
+    97
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 5.683118116750052,
+    "cy": -98.97885525341266,
+    "size": 1692.7886612868854
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      251.24190887539072,
+      -227.9715319170192,
+      538.5344819996861
+    ],
+    "size": 495,
+    "t": 1,
+    "label": "Back of knee"
+  },
+  "thumb": 1,
+  "notes": "The upper hand cups the back of the bent knee and draws it toward the shoulder.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 90.5,
+      "maxElbow": 155.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 90.5,
+      "maxElbow": 155.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 90.5,
+      "maxElbow": 155.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 90.5,
+      "maxElbow": 155.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 90.5,
+      "maxElbow": 155.6,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      150,
+      464,
+      342
+    ],
+    "finish": [
+      15,
+      138,
+      464,
+      342
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      4,
+      45,
+      155,
+      114
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "5a119682a7c9851c22b34687cc0bbc90215753a71bdb1bb30600e3d94c1b9d00",
+    "finish.webp": "2c75ef70281e902bebc609b5da59a4673419cfb9f574941b090e669bc6b163fa",
+    "contact.webp": "98747172a2d15b45bb363b6a502b8d1fb2096be9fdadd2e4412803ebf7fb6357",
+    "thumb.webp": "7c0a930ba5874469807977363a06e6f356df64f17ba255e6b84858c1184e2f8d",
+    "40.png": "29241acc670d7703cb05b2ea29e6d9c26ecea942edf8bdfb9da66fc4b58cecfc"
+  }
+}

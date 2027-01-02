@@ -1,0 +1,110 @@
+{
+  "n": 115,
+  "id": "windmills",
+  "key": "windmills",
+  "family": "implements",
+  "group": "windmills",
+  "fit": [
+    115
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 65.25416066663877,
+    "cy": -8.492223333138838,
+    "size": 2791.5013043206927
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      786,
+      -423,
+      86
+    ],
+    "size": 549,
+    "t": 1,
+    "label": "Cross-body reach"
+  },
+  "thumb": 1,
+  "notes": "Both shoulders stay down while the pelvis rolls and the crossing foot reaches toward the opposite hand.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -18,
+      "maxKnee": 9.4,
+      "maxElbow": 12.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -18,
+      "maxKnee": 51.7,
+      "maxElbow": 12.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -18,
+      "maxKnee": 51.7,
+      "maxElbow": 12.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -18,
+      "maxKnee": 51.7,
+      "maxElbow": 12.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -18,
+      "maxKnee": 51.7,
+      "maxElbow": 12.8,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      123,
+      464,
+      357
+    ],
+    "finish": [
+      15,
+      123,
+      464,
+      357
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      4,
+      40,
+      155,
+      119
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "afc05f8eafff14b7103d2ce383b71d95c4e779c23c77cb7c0572867e031b8fa5",
+    "finish.webp": "24c8f77d4a0512304e52b294823442c3c739b2e5d821a2f710b080bd6a82520e",
+    "contact.webp": "b5082f86806274dbeeeb9e83f345b428556bcd97d7ed8b95020ee51ed129ce1c",
+    "thumb.webp": "4d5158e494a313496d9631a38b409ca239b40dc8126fc933eea55c1749abab82",
+    "40.png": "9bd11d9093f12799e2fbc788bf4f9e4d40e84dd194fc7f10a0a0c6990a8ffadc"
+  }
+}

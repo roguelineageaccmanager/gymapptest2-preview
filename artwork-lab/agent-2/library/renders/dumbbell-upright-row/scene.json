@@ -1,0 +1,47 @@
+{
+  "id": "dumbbell upright row",
+  "slug": "dumbbell-upright-row",
+  "family": "shoulders",
+  "fit": [
+    "upright-row",
+    "dumbbell-one-arm-upright-row",
+    "dumbbell-upright-row"
+  ],
+  "group": "shoulders-standing-row",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 212.9823299536127,
+    "cy": -757.8317304348691,
+    "size": 1823.6135764344644
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      216,
+      294.05818332197623,
+      1303.3901760596884
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "fa5bbec674cfba16d9fe8860239686f67c42bf0d7c07a5561f460540cfe025dc",
+    "finish.webp": "9e7143378e469fb11d331a2de869577fe9103413d566a0be4464244c80807d53",
+    "contact.webp": "d886f6fd9bcf88cc352cbf08706455e62aa85e8557bdf02539fe0104461da773",
+    "thumb.webp": "8f48892ad56b4112f10ee230dc3cc78c801abd4046a45b7fb086e864675d7282",
+    "40.png": "6f74d95731331fa90ec93bfa851165c61abae53666de2f90d0a72fa43e7c7cdf"
+  }
+}

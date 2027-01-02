@@ -1,0 +1,115 @@
+{
+  "n": 107,
+  "id": "tire flip",
+  "key": "tire-flip",
+  "family": "implements",
+  "group": "tire-flip",
+  "fit": [
+    107
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 692.2168658684993,
+    "cy": -696.1147128255582,
+    "size": 2115.898208475752
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      219,
+      1244,
+      1001
+    ],
+    "size": 515,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 1,
+    "label": "Push at the upper tread"
+  },
+  "thumb": 1,
+  "notes": "The hands start low on the tread and move up to push the tire upright. Fingertips underneath the tire remain partly concealed.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 121.3,
+      "maxElbow": 57.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 70.4,
+      "maxElbow": 57.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 70.4,
+      "maxElbow": 57.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 70.4,
+      "maxElbow": 57.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 70.4,
+      "maxElbow": 57.8,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      199,
+      392,
+      428
+    ],
+    "finish": [
+      29,
+      51,
+      464,
+      389
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      9,
+      16,
+      155,
+      129
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "30c496550c40eb7d3096a7caa2676a9b28ef2079aff2def3430ad9abc4f4a6b5",
+    "finish.webp": "8e2280113258b8ef91b364c7d4a547b5dcf690281ee42ecc520574ad1d6bd80d",
+    "contact.webp": "dfb8afac253b523416a27267522f87d870cf01eaad6ab881005a5a19c876a8e5",
+    "thumb.webp": "1af55db4715fc41e750f5e228ffd21a9e687aa4ee9883002a1823ed554bb7376",
+    "40.png": "06ff0ae0f38f4996c0ff2e4ee81a661ace39114798de8febc0cbae33e4386e9d"
+  }
+}

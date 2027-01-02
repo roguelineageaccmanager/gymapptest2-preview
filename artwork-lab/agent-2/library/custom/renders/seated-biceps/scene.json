@@ -1,0 +1,110 @@
+{
+  "n": 87,
+  "id": "seated biceps",
+  "key": "seated-biceps",
+  "family": "mobility",
+  "group": "seated-biceps",
+  "fit": [
+    87
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -158.97341704533926,
+    "cy": -310.15529847865525,
+    "size": 1995.8448909519307
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      272.9310706199717,
+      -582.6623565247979,
+      612.2562789687279
+    ],
+    "size": 441,
+    "t": 1,
+    "label": "Wrist support"
+  },
+  "thumb": 1,
+  "notes": "The standing assistant draws both wrists upward behind the seated athlete, palms facing inward.",
+  "motion": [
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 99.9,
+      "maxElbow": 26,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 99.9,
+      "maxElbow": 46.8,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 99.9,
+      "maxElbow": 62.3,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 99.9,
+      "maxElbow": 76,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 99.9,
+      "maxElbow": 88.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      105,
+      464,
+      394
+    ],
+    "finish": [
+      15,
+      86,
+      464,
+      394
+    ],
+    "contact": [
+      0,
+      0,
+      389,
+      419
+    ],
+    "thumb": [
+      4,
+      28,
+      155,
+      131
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "1a68c8665f5edb6a2780b808509d7904b8a09c74bed8b99f29621d8e2d8350db",
+    "finish.webp": "08b963ddc24af0456fea47594bb1a5698486ea711732b137cfb316dad8385d46",
+    "contact.webp": "0763c0c435b74fd694c8608d9632aade191b0b0357dd3b64207dfbd66471b8b3",
+    "thumb.webp": "ba781be1eff98982a3ef597960ae0b531434ee6a8c99a570f6c272d8f1728483",
+    "40.png": "93c57e215b9d14cf754019e5f1039df8e757088e9464b650eb8ed625c646ecd7"
+  }
+}

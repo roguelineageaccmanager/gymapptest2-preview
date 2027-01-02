@@ -1,0 +1,45 @@
+{
+  "id": "overhead squat",
+  "slug": "overhead-squat",
+  "family": "squats",
+  "fit": [
+    "overhead-squat"
+  ],
+  "group": "squats-overhead",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -55.333860455210186,
+    "cy": -1099.8729561652576,
+    "size": 2590.3644996481603
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -497,
+      -104.03720354572842,
+      1477.7424611765532
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 0
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "be7f589152e75594f40621896f34725f699bafed5edffca1994863f208bce0f4",
+    "finish.webp": "469a6fbbebf3d859e5df2446a904e06853ea60f8854ff9370dc3d895cf3fe482",
+    "contact.webp": "b3d1694f20562dab8b925456dd1c88b6417762bec8f6d68a871e72f59db9ddee",
+    "thumb.webp": "07e73c2d4534d90766cf4e8d67ca90654998ea10f6caae3d94c521c26160ecf0",
+    "40.png": "af91be1e4eb8ab2009a3c6b5ffd75af4814d63829040cb0161a7a9c8a1f7ab59"
+  }
+}

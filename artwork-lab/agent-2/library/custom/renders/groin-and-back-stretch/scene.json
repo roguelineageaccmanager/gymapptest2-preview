@@ -1,0 +1,110 @@
+{
+  "n": 32,
+  "id": "groin and back stretch",
+  "key": "groin-and-back-stretch",
+  "family": "mobility",
+  "group": "groin-and-back-stretch",
+  "fit": [
+    32
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 240.00232203015986,
+    "cy": -442.60307850968167,
+    "size": 1124.461985180055
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      740.732709233159,
+      368.17799469504143
+    ],
+    "size": 580,
+    "t": 1,
+    "label": "Hands behind head"
+  },
+  "thumb": 1,
+  "notes": "Butterfly seat. The elbows descend toward the inner thighs with the hands behind the head.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 2,
+      "maxKnee": 116.8,
+      "maxElbow": 129.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -10.2,
+      "maxKnee": 116.8,
+      "maxElbow": 129.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -18.3,
+      "maxKnee": 116.8,
+      "maxElbow": 129,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -22.5,
+      "maxKnee": 116.8,
+      "maxElbow": 129,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -23.5,
+      "maxKnee": 116.8,
+      "maxElbow": 129.2,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      17,
+      421,
+      463
+    ],
+    "finish": [
+      76,
+      189,
+      465,
+      463
+    ],
+    "contact": [
+      0,
+      156,
+      326,
+      419
+    ],
+    "thumb": [
+      25,
+      62,
+      155,
+      154
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "37a0bc8e4d96f838c00025db8de94316b9dcf77e3d6cac29713a59190ef7b3b5",
+    "finish.webp": "8e74c53d30cceafc8fa4b4cfba53dcbe601a625d3766df7bae15221f27befb78",
+    "contact.webp": "9fb7269eaedfc105f3e048727ff522f8d6ae5a176cb10c791b0357061e8e495e",
+    "thumb.webp": "4a57243812a128f81012fecef16a406744535859842a849a4c644fb54ec2693c",
+    "40.png": "f9ad5712c3215d2c7921c88d93f2863cba9f7e5a1f3e64ca2b37c1adae3e1dce"
+  }
+}

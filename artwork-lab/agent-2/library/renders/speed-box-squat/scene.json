@@ -1,0 +1,50 @@
+{
+  "id": "speed box squat",
+  "slug": "speed-box-squat",
+  "family": "squats",
+  "fit": [
+    "box-squat-with-bands",
+    "box-squat-with-chains",
+    "dumbbell-squat-to-a-bench",
+    "front-box-squat",
+    "speed-box-squat",
+    "box-squat"
+  ],
+  "group": "squats-box",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -59.646887315686286,
+    "cy": -739.7890956694328,
+    "size": 2521.975638038909
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      368,
+      -95.5139497581621,
+      1497.0562213131507
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "382fbf1632510c13764d39aab7e75b4ec1df6d91eabf982c7e0e6121a4479fda",
+    "finish.webp": "4d541f3178dd6a056ceff653939ae365e7b3a1778f278cb9fa0c73e7697a066f",
+    "contact.webp": "9dd0e346752e6cd2cc2865f45d36c78cd4d90ca4910fccad4ede06af489ff174",
+    "thumb.webp": "02cafbcc9ebf3f236ac586ec2f2de17e0c6952e4b91f279a48d50fce189002ed",
+    "40.png": "6604edb80ec9ce2321ed284b28deaef86eea7935f8caa4b4546f4345683bf1ef"
+  }
+}

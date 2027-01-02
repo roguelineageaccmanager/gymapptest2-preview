@@ -1,0 +1,110 @@
+{
+  "n": 99,
+  "id": "side lying floor stretch",
+  "key": "side-lying-floor-stretch",
+  "family": "mobility",
+  "group": "side-lying-floor-stretch",
+  "fit": [
+    99
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -118.375843192388,
+    "cy": -163.47614144836626,
+    "size": 2259.6813716480237
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -46.3097220924726,
+      -1093.1983466206973,
+      365.6869187782414
+    ],
+    "size": 495,
+    "t": 1,
+    "label": "Overhead wrist hold"
+  },
+  "thumb": 1,
+  "notes": "The lower knee braces in front. The top leg reaches behind as the lower hand draws the upper wrist overhead.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 1.2,
+      "maxKnee": 90.5,
+      "maxElbow": 76.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.2,
+      "maxKnee": 90.5,
+      "maxElbow": 72.2,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.2,
+      "maxKnee": 90.5,
+      "maxElbow": 67.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.2,
+      "maxKnee": 90.5,
+      "maxElbow": 63.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.2,
+      "maxKnee": 90.5,
+      "maxElbow": 58.3,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      20,
+      175,
+      464,
+      305
+    ],
+    "finish": [
+      15,
+      175,
+      464,
+      305
+    ],
+    "contact": [
+      112,
+      0,
+      419,
+      343
+    ],
+    "thumb": [
+      5,
+      58,
+      155,
+      102
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "5c953ac33f5b0bca8f53f4a48c87207604298fb91e8db4c0d696864c7eeb70f0",
+    "finish.webp": "3522f1076780d8a53bad3fbd9d13fea1149626057d376ff31f48f76164abfca4",
+    "contact.webp": "d3661f05eb30f8bd9ab3e18e817de4312e8cbdc358408f784fd88785a084cc0a",
+    "thumb.webp": "3d7ad2c233dcbc096cb8841863950dadfec09cec33fead89f675757449e9397e",
+    "40.png": "2077ca4494be5a92fb46126823475b03ab219ededc51e9f2950e78b51a5653cc"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "elevated back lunge",
+  "slug": "elevated-back-lunge",
+  "family": "stride",
+  "fit": [
+    "front-foot-elevated-split-squat",
+    "elevated-back-lunge"
+  ],
+  "group": "stride-front",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -75.5382378718005,
+    "cy": -901.1329837850317,
+    "size": 2233.017128175906
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      368,
+      -75.90990258963221,
+      1614.0536622828263
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "41e50519c1ea42e86a17702c1339f6eba55ceb56e43ea3da6f7a4ff289df3f60",
+    "finish.webp": "ee58c13cfb74c43468bb009610e454f93c81070125fd98c32944bfe744131036",
+    "contact.webp": "09d3f18e9f59e4bd487aa7fd2277d51516f366b4bbbf3b7877cc3cfc8de806e8",
+    "thumb.webp": "524eaec58b7ed23b9311a845185e44b1daa74bc071356bca22b07dfae271b7f1",
+    "40.png": "8bf0f7a3d846bb414a5b198285a6c89dbeb0af4a2e7fc58b82231d7aacd8a4ba"
+  }
+}

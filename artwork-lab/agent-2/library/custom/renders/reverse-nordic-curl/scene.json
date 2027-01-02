@@ -1,0 +1,110 @@
+{
+  "n": 82,
+  "id": "reverse nordic curl",
+  "key": "reverse-nordic-curl",
+  "family": "floorwork",
+  "group": "reverse-nordic-curl",
+  "fit": [
+    82
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -328.7329175837871,
+    "cy": -516.4866385993885,
+    "size": 1443.7977520761876
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      94,
+      1.1368683772161603e-13,
+      58.99999999999994
+    ],
+    "size": 577,
+    "t": 1,
+    "label": "Knee pivot"
+  },
+  "thumb": 1,
+  "notes": "No written steps. The thighs and trunk incline back together around the knees.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 85.8,
+      "maxElbow": 122.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 98.5,
+      "maxElbow": 122.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 111.3,
+      "maxElbow": 122.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 124,
+      "maxElbow": 122.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 136.8,
+      "maxElbow": 122.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      138,
+      15,
+      440,
+      464
+    ],
+    "finish": [
+      39,
+      201,
+      382,
+      464
+    ],
+    "contact": [
+      0,
+      113,
+      248,
+      419
+    ],
+    "thumb": [
+      13,
+      66,
+      127,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "708668cfdedaf0c75bf275d9d4751abc516e44c0d12e9babf8b1b3de8eb10653",
+    "finish.webp": "677dcf2e49cdbe68ab4e1c90ab502a1c23ad42516271998c13ac552150d0c114",
+    "contact.webp": "50723dcb06a528ac1cdbe15e8f3cf1ed4d69e5035b0f3e6e16e64e1633799491",
+    "thumb.webp": "9244f1a627f1409b2158057d40650e265df9516396da45f08708e7bbe1e6e720",
+    "40.png": "58ac5a5662e0b4af5392796ba5a2db46b5c6e2a13a8c01f5082f135c2d215242"
+  }
+}

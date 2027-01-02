@@ -1,0 +1,121 @@
+{
+  "n": 103,
+  "id": "stability ball rollout",
+  "key": "stability-ball-rollout",
+  "family": "supports",
+  "group": "stability-ball-rollout",
+  "fit": [
+    103
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 390.84024394856783,
+    "cy": -458.23398820451513,
+    "size": 2192.7528319368216
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -136.9064998831531,
+      1127.7675359914026,
+      463.28346764954165
+    ],
+    "size": 850,
+    "groups": [
+      "arm",
+      "hand",
+      "roller",
+      "ball"
+    ],
+    "t": 1,
+    "label": "Forearm support"
+  },
+  "thumb": 1,
+  "notes": "No written steps. The old pair and kneeling rollout reference support a kneeling forearm rollout.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -1.9,
+      "maxKnee": 76.1,
+      "maxElbow": 74.6,
+      "reach": [],
+      "radius": 252
+    },
+    {
+      "figures": 1,
+      "floor": -1.9,
+      "maxKnee": 67.1,
+      "maxElbow": 57.9,
+      "reach": [],
+      "radius": 252
+    },
+    {
+      "figures": 1,
+      "floor": -1.9,
+      "maxKnee": 58.1,
+      "maxElbow": 46.6,
+      "reach": [],
+      "radius": 252
+    },
+    {
+      "figures": 1,
+      "floor": -1.9,
+      "maxKnee": 49.1,
+      "maxElbow": 40.1,
+      "reach": [],
+      "radius": 252
+    },
+    {
+      "figures": 1,
+      "floor": -1.9,
+      "maxKnee": 40.1,
+      "maxElbow": 36.9,
+      "reach": [],
+      "radius": 252
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      94,
+      364,
+      385
+    ],
+    "finish": [
+      15,
+      119,
+      464,
+      385
+    ],
+    "contact": [
+      66,
+      51,
+      419,
+      411
+    ],
+    "thumb": [
+      5,
+      39,
+      155,
+      128
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "cbd4219bd702b4eb495a760924f66946a11b827af1bee48d621febdb7c13c715",
+    "finish.webp": "0a594d1e54a8cb5c5ea11bacb51bf55512ee46cb9da117dbb7fb60f35105370e",
+    "contact.webp": "91783a13e27e3564bef84623b38e28820105b879a4c8ec1ec48c2321b3d92dfe",
+    "thumb.webp": "44a498f2ffe641e69d9a93cd0fa9a18423b1e361139c8f5e7a718616b5685c34",
+    "40.png": "35b45941871d40b8d70fe24d20447b05251e7dd43dd4a6febd689a96441214cf"
+  }
+}

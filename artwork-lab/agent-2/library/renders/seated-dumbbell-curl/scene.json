@@ -1,0 +1,46 @@
+{
+  "id": "seated dumbbell curl",
+  "slug": "seated-dumbbell-curl",
+  "family": "curls",
+  "fit": [
+    "seated-dumbbell-inner-biceps-curl",
+    "seated-dumbbell-curl"
+  ],
+  "group": "curls-seated0",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -245.59303400550755,
+    "cy": -446.48032243139744,
+    "size": 1543.4725232695303
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      322,
+      -176.329013072407,
+      1059.921630527836
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "594fb51f6dd6a33bb5414453128254fd612d970bbdd3c6eeece56b2972f89361",
+    "finish.webp": "c659ed61581552d5e09fef2abc8f4cda6ba2960a230fba919add533c51ad352c",
+    "contact.webp": "5e3d22689dfb7f46cbc2c1e44a69d1c4e4f11b8abb0f88a90a70a3becf721da5",
+    "thumb.webp": "086aa9a1d570abef232d486e6027a0936433adcbcf49ead34680f3738ec5f503",
+    "40.png": "a59a67a26f3a5ae314a8f9f80d10919c477b94c844b542c35cc05fd4535fc73b"
+  }
+}

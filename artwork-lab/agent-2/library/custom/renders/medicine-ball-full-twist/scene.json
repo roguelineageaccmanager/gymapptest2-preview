@@ -1,0 +1,115 @@
+{
+  "n": 60,
+  "id": "medicine ball full twist",
+  "key": "medicine-ball-full-twist",
+  "family": "implements",
+  "group": "medicine-ball-full-twist",
+  "fit": [
+    60
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 18.85932781504539,
+    "cy": -684.2993215732962,
+    "size": 1985.4336897565172
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      340,
+      0,
+      1300
+    ],
+    "size": 664,
+    "groups": [
+      "bar",
+      "hand",
+      "arm"
+    ],
+    "t": 1,
+    "label": "Partner handoff"
+  },
+  "thumb": 1,
+  "notes": "Two back-to-back athletes rotate to meet at the side. Four hands share one ball during the handoff.",
+  "motion": [
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 37.5,
+      "maxElbow": 115.1,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 32,
+      "maxElbow": 99.7,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 32,
+      "maxElbow": 99.7,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 32,
+      "maxElbow": 99.7,
+      "reach": []
+    },
+    {
+      "figures": 2,
+      "floor": 0,
+      "maxKnee": 32,
+      "maxElbow": 99.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      55,
+      15,
+      424,
+      464
+    ],
+    "finish": [
+      90,
+      21,
+      381,
+      464
+    ],
+    "contact": [
+      0,
+      0,
+      307,
+      383
+    ],
+    "thumb": [
+      29,
+      7,
+      127,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "42b6a3cce6472fbef0d3e7db58360dccc289399197b2df00bc142ca05a2cca75",
+    "finish.webp": "1227cbd83d5324a7dd4053f12ebabf06d4f7aeca449e345f9ad51ae8ad6057df",
+    "contact.webp": "e648efdf6b965fc4f210a1d3fc1ca1d8a1190429692aa20d00353d9d5482f76f",
+    "thumb.webp": "70a3210db8211f75c6564df4f61015270a106433640a67c358e56b5fca6f80fd",
+    "40.png": "a4518a836461da25d0f2648a5a781ee5c74204565c5fdaa2bcbc6e8f77ab7af3"
+  }
+}

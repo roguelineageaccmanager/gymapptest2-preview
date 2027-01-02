@@ -1,0 +1,46 @@
+{
+  "id": "reverse band box squat",
+  "slug": "reverse-band-box-squat",
+  "family": "squats",
+  "fit": [
+    "reverse-band-box-squat",
+    "reverse-band-power-squat"
+  ],
+  "group": "squats-overhead-band",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 70.69200738885871,
+    "cy": -939.0599820112074,
+    "size": 2855.2285675697603
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      368,
+      -95.5139497581621,
+      1497.0562213131507
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "17fe33d8803479507195ec7e66fcc4bac8691a09a155f216bba911987f7954a0",
+    "finish.webp": "ed0cfb375fec5cd85ab4818d9d9b7db9671c3a16f8a50eed16d3d49c5ef09b08",
+    "contact.webp": "9dd0e346752e6cd2cc2865f45d36c78cd4d90ca4910fccad4ede06af489ff174",
+    "thumb.webp": "1e8c9643c340b1bd50c6e756c9c16bcdc89284dfd9099472e990d7b72bbd42cf",
+    "40.png": "d7d0665454af84b6a3b16ebbb229ab193b5f7efdb1b5a712e1fabd1d8c11bd09"
+  }
+}

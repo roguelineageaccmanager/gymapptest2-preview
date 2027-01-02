@@ -1,0 +1,59 @@
+{
+  "id": "clean deadlift",
+  "slug": "clean-deadlift",
+  "family": "hinge",
+  "fit": [
+    "dumbbell-romanian-deadlift",
+    "sumo-deadlift",
+    "stiff-leg-deadlift",
+    "clean-deadlift",
+    "deadlift-with-bands",
+    "deadlift-with-chains",
+    "snatch-deadlift",
+    "sumo-deadlift-with-bands",
+    "sumo-deadlift-with-chains",
+    "deficit-deadlift",
+    "dumbbell-stiff-leg-deadlift",
+    "romanian-deadlift-from-deficit",
+    "snatch-grip-deadlift",
+    "trap-bar-deadlift",
+    "wide-stance-stiff-legs"
+  ],
+  "group": "hinge-pull",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 181.9989449470823,
+    "cy": -620.1998722617325,
+    "size": 2165.5771853340184
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      280.5,
+      134.65523864889965,
+      242.8466269700014
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 0,
+  "files": {
+    "start.webp": "be0a2f2a044529b8cafe7435e71a0b7cc80aa08694022bc98b2fca50fbcd4623",
+    "finish.webp": "9e7a8be09a826c09ca67fe2d89019ed30703003aa06b469d949b6ebfc2679057",
+    "contact.webp": "9a4b327a026f3761a18ee34af2a4ff28d654bb40ef705e3023bec3dc80566f93",
+    "thumb.webp": "8146d5b71824923d13e98f439a8922cf9b77f62061258a1195137356e9488d1d",
+    "40.png": "26998bb1d36a66a6c26c39031ed64de935f2f4a4d100f37bba229dd0ef9ff546"
+  }
+}

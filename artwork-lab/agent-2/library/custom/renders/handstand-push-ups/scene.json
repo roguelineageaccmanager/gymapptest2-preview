@@ -1,0 +1,110 @@
+{
+  "n": 36,
+  "id": "handstand push ups",
+  "key": "handstand-push-ups",
+  "family": "floorwork",
+  "group": "handstand-push-ups",
+  "fit": [
+    36
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 53.12025833245559,
+    "cy": -902.8044616910123,
+    "size": 2301.69074922753
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      238,
+      -71,
+      18
+    ],
+    "size": 524,
+    "t": 1,
+    "label": "Palm support"
+  },
+  "thumb": 1,
+  "notes": "Wall-assisted inversion. The heels slide along the wall as the elbows flex and the head approaches the floor.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 15.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 58.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 82.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 101.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 0,
+      "maxElbow": 118.1,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      171,
+      15,
+      275,
+      464
+    ],
+    "finish": [
+      171,
+      15,
+      308,
+      464
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      289
+    ],
+    "thumb": [
+      57,
+      5,
+      103,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "floorwork.mjs": "717964dec0865b355c1456b09339e9eff65586fc08e9483cb1a31a49855879aa"
+  },
+  "files": {
+    "start.webp": "da9b4ba0c56d6e843de10c381a6c91419992bbff16b76806d0eb5db50e776199",
+    "finish.webp": "171926675bb224aa39ce3ded609e5c64b1c9d82b3d19b218534a218bf86466ea",
+    "contact.webp": "5266484360287b044a02386b45b83ce85ef485f02ee0feda0959472f52471411",
+    "thumb.webp": "d23d6a1bd606286a734dac0faf768bd0cc5994d07bfb83aeb8e87724603c0c51",
+    "40.png": "2eb15f2ac7c7a1cc00783c1f5aeeb3f80cc3d09859cca9a2ddf91cf55e99fa2b"
+  }
+}

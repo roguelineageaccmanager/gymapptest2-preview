@@ -1,0 +1,115 @@
+{
+  "n": 104,
+  "id": "standing hamstring and calf stretch",
+  "key": "standing-hamstring-and-calf-stretch",
+  "family": "mobility",
+  "group": "standing-hamstring-and-calf-stretch",
+  "fit": [
+    104
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 120.24362538396804,
+    "cy": -768.8963732429725,
+    "size": 1699.3012503268512
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      124,
+      366.38064371099495,
+      89.86544077747948
+    ],
+    "size": 495,
+    "groups": [
+      "shin",
+      "link",
+      "leg"
+    ],
+    "t": 1,
+    "label": "Raised toes and belt"
+  },
+  "thumb": 1,
+  "notes": "The forward heel anchors the straight leg as the other knee bends and the belt lifts the toes.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -9,
+      "maxKnee": 35,
+      "maxElbow": 60,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 37.2,
+      "maxElbow": 59,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 39.4,
+      "maxElbow": 56.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 41.8,
+      "maxElbow": 52.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 44.4,
+      "maxElbow": 49,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      125,
+      15,
+      353,
+      464
+    ],
+    "finish": [
+      125,
+      64,
+      354,
+      463
+    ],
+    "contact": [
+      0,
+      99,
+      279,
+      348
+    ],
+    "thumb": [
+      41,
+      21,
+      118,
+      154
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "a3fa058bf42675805d6d5fbb86ef5aa48aa66ee85b9d5cd198e627f919a5e357",
+    "finish.webp": "2b268a12c430784f3a73ef1f15483bc18dc50129e94f21eaf319264b9b61d0b0",
+    "contact.webp": "99a439f4c41fc5e207ae59f465144aad25d5a774a4c0f1acc852cfd253bfc4f9",
+    "thumb.webp": "50557727503dc22b30fbcca8bb6fa181c746e70709556d827b6acae56cae7c1f",
+    "40.png": "f8bb6f0aae9b0b79855d9fd04e242113c91e852be1c7f1464ff4d4f94f20e8af"
+  }
+}

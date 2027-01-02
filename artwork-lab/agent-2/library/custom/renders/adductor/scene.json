@@ -1,0 +1,121 @@
+{
+  "n": 1,
+  "id": "adductor",
+  "key": "adductor",
+  "family": "supports",
+  "group": "adductor",
+  "fit": [
+    1
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 47.07529190596415,
+    "cy": -100.2653997462341,
+    "size": 2351.9088602551788
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      387.0747018603757,
+      38.88011404771042,
+      147.51426720808715
+    ],
+    "size": 520,
+    "groups": [
+      "shorts",
+      "leg",
+      "roller",
+      "shin"
+    ],
+    "t": 1,
+    "label": "Thigh support"
+  },
+  "thumb": 1,
+  "notes": "Prone with the leg turned out over a lengthwise roller. The old picture cut off the supporting arm.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -0.6,
+      "maxKnee": 89.6,
+      "maxElbow": 60.3,
+      "reach": [],
+      "radius": 74
+    },
+    {
+      "figures": 1,
+      "floor": -0.6,
+      "maxKnee": 89.6,
+      "maxElbow": 57.6,
+      "reach": [],
+      "radius": 74
+    },
+    {
+      "figures": 1,
+      "floor": -0.6,
+      "maxKnee": 89.6,
+      "maxElbow": 56.7,
+      "reach": [],
+      "radius": 74
+    },
+    {
+      "figures": 1,
+      "floor": -0.6,
+      "maxKnee": 89.6,
+      "maxElbow": 56,
+      "reach": [],
+      "radius": 74
+    },
+    {
+      "figures": 1,
+      "floor": -0.6,
+      "maxKnee": 89.6,
+      "maxElbow": 55.1,
+      "reach": [],
+      "radius": 74
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      134,
+      459,
+      343
+    ],
+    "finish": [
+      15,
+      137,
+      464,
+      345
+    ],
+    "contact": [
+      0,
+      0,
+      360,
+      419
+    ],
+    "thumb": [
+      5,
+      45,
+      155,
+      115
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "7b59ea5a6b54bc462a58a811dc5fb3913a4f16f5f0c0f2b62e6bd2a15d9705ee",
+    "finish.webp": "480957650ae1eef5c803c1a593c4f1489c60f21ba0d41aade5bbd9cee3471f3d",
+    "contact.webp": "5f43e69ed0fc2b5a60541f59ec72646db156abaa3995e6984678a7cdb41c54a0",
+    "thumb.webp": "e6441360870b3d1b85524888b366fd2b70b49280e1edee4608c134113fd3619b",
+    "40.png": "db527500e7aa9557121877185aa7cf07ae762d20cfd08953ae310d59af5bc36b"
+  }
+}

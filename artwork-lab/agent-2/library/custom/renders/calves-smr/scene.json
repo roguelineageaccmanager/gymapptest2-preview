@@ -1,0 +1,121 @@
+{
+  "n": 15,
+  "id": "calves smr",
+  "key": "calves-smr",
+  "family": "supports",
+  "group": "calves-smr",
+  "fit": [
+    15
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 106.04646800846814,
+    "cy": -185.34703384801605,
+    "size": 1797.6753310107147
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      145.2561356759745,
+      723.0314371929528,
+      151.77402978638412
+    ],
+    "size": 520,
+    "groups": [
+      "leg",
+      "shin",
+      "roller",
+      "ball"
+    ],
+    "t": 1,
+    "label": "Calf contact"
+  },
+  "thumb": 1,
+  "notes": "The far foot stays planted as the support moves under the near calf.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -3.9,
+      "maxKnee": 102.4,
+      "maxElbow": 53,
+      "reach": [],
+      "radius": 76
+    },
+    {
+      "figures": 1,
+      "floor": -4.1,
+      "maxKnee": 102.1,
+      "maxElbow": 55.3,
+      "reach": [],
+      "radius": 76
+    },
+    {
+      "figures": 1,
+      "floor": -4.4,
+      "maxKnee": 102,
+      "maxElbow": 60.7,
+      "reach": [],
+      "radius": 76
+    },
+    {
+      "figures": 1,
+      "floor": -4.7,
+      "maxKnee": 102.1,
+      "maxElbow": 66.8,
+      "reach": [],
+      "radius": 76
+    },
+    {
+      "figures": 1,
+      "floor": -4.9,
+      "maxKnee": 102.1,
+      "maxElbow": 72.9,
+      "reach": [],
+      "radius": 76
+    }
+  ],
+  "bounds": {
+    "start": [
+      38,
+      125,
+      464,
+      353
+    ],
+    "finish": [
+      15,
+      124,
+      464,
+      356
+    ],
+    "contact": [
+      0,
+      0,
+      368,
+      419
+    ],
+    "thumb": [
+      4,
+      41,
+      155,
+      118
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "7c79f2a79eebded09160b1d469a38aceb4aa302831952f4529971d0ac2c87d08",
+    "finish.webp": "450fa25b65a22cbf3c33b721940b6c39076617043118dbe109077cda5f60cacf",
+    "contact.webp": "f714ca7c64d1bb6590ec5278faf2797c000d4f880e003de07670e1e7cc164fcb",
+    "thumb.webp": "3fdaa98e8afabdb3efd52f5bfb5d3414dbe544100cc34c0d040b197201667fee",
+    "40.png": "9613f21508cfbbcac971d5fbbfc48a886ab5b9689458fd262de79c61d97ad358"
+  }
+}

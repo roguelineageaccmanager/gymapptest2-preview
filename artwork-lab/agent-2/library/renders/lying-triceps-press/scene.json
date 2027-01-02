@@ -1,0 +1,55 @@
+{
+  "id": "lying triceps press",
+  "slug": "lying-triceps-press",
+  "family": "extensions",
+  "fit": [
+    "skull-crusher",
+    "ez-bar-skull-crusher",
+    "front-raise-and-pullover",
+    "lying-close-grip-barbell-triceps-extension-behind-the-head",
+    "lying-close-grip-barbell-triceps-press-to-chin",
+    "one-arm-pronated-dumbbell-triceps-extension",
+    "one-arm-supinated-dumbbell-triceps-extension",
+    "pronated-grip-dumbbell-triceps-extension",
+    "bent-arm-barbell-pullover",
+    "dumbbell-skull-crusher",
+    "lying-triceps-press"
+  ],
+  "group": "extensions-bench0",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -454.84531689899694,
+    "cy": -451.89621059002974,
+    "size": 2289.0499400143913
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      140,
+      -809.9251262913696,
+      1139.8769075437688
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "4c6c2c39df120d78f60e89adc67d05f1821492fe9c6194817a1104e6334ac82a",
+    "finish.webp": "1ff356b0e3047943947eeb750d803aacba19b26920af4ed3409a0c3e63af6bad",
+    "contact.webp": "b7c781d5e849009fbbba0ffaf8418d31453ea02b3cf4ab5be925138d32ac969e",
+    "thumb.webp": "2cb52a70700977b9b8f79b8bb5a348bd76f585b253dcba8a70b54df17d66bee4",
+    "40.png": "10954bf223790d5504f2c2ffc4c9f42bfcbc2e628452a2eee7332d8ef1b527ca"
+  }
+}

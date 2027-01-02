@@ -1,0 +1,121 @@
+{
+  "n": 112,
+  "id": "weighted ball side bend",
+  "key": "weighted-ball-side-bend",
+  "family": "supports",
+  "group": "weighted-ball-side-bend",
+  "fit": [
+    112
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 111.99841046697065,
+    "cy": -508.28253220534236,
+    "size": 1553.0175184106445
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -27.93619037616336,
+      52.11639434949055,
+      421.9574705828748
+    ],
+    "size": 850,
+    "groups": [
+      "body",
+      "shorts",
+      "ball",
+      "roller"
+    ],
+    "t": 1,
+    "label": "Side support"
+  },
+  "thumb": 1,
+  "notes": "The guide describes a plate at the head and lateral ball support. The previous overhead standing illustration depicts a different movement.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 74.9,
+      "maxElbow": 148.9,
+      "reach": [],
+      "radius": 229
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 80.8,
+      "maxElbow": 148.9,
+      "reach": [],
+      "radius": 229
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 77.6,
+      "maxElbow": 148.9,
+      "reach": [],
+      "radius": 229
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 74.3,
+      "maxElbow": 148.9,
+      "reach": [],
+      "radius": 229
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 71.1,
+      "maxElbow": 148.9,
+      "reach": [],
+      "radius": 229
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      86,
+      464,
+      448
+    ],
+    "finish": [
+      15,
+      32,
+      445,
+      448
+    ],
+    "contact": [
+      110,
+      0,
+      367,
+      331
+    ],
+    "thumb": [
+      5,
+      10,
+      148,
+      149
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "87a8b496e91b4b7e4fa47172ee75b03aa1496bfbce28cddc4bb2379717a4eae8",
+    "finish.webp": "234d877d39c6f08d8369a82cd83c7d47e1bcacfbff3f585dc8e9b0c0e6c6eb82",
+    "contact.webp": "b2ebff3a1bdb78db06b0e559bdc019398b42d8e7227cb619818031eaee877e78",
+    "thumb.webp": "491020c4d7271399ce84c3d0015e146802a159fe31f09c35d5c6fd474c14c6f3",
+    "40.png": "f03f5bccdab0b66ff50b55c92b70fba3f81e5328a6d49f74895ffc1c70056a1a"
+  }
+}

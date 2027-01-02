@@ -1,0 +1,49 @@
+{
+  "id": "barbell step up",
+  "slug": "barbell-step-up",
+  "family": "stride",
+  "fit": [
+    "step-up",
+    "barbell-step-up",
+    "dumbbell-step-ups",
+    "single-leg-box-step-up",
+    "step-up-with-knee-raise"
+  ],
+  "group": "stride-step",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 122.56072942486702,
+    "cy": -1064.8175031859823,
+    "size": 2515.106845428835
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      368,
+      9.22934095289335,
+      1482.1655231404031
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "3f8b3c1d05a666164e0011309e026860000ce9c822a7b25ae710f8264bc2de6a",
+    "finish.webp": "94fff3f467cb78c7148031529a934bf7961cc0352f146d3e3d457c605d4c7e08",
+    "contact.webp": "01816595759d5f2805968b4003379d698c9195fd63877f375149f10fe09d6d38",
+    "thumb.webp": "cfc6c69a8c9fcce0e577add62809ae9374bd1f0576b4d413b889455bcf5d9ebd",
+    "40.png": "f6dd2e6f90b4a12dc44a6f2574f3791f03494631a7ac9b95a8b8c79b56b1e1d1"
+  }
+}

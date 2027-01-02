@@ -1,0 +1,111 @@
+{
+  "n": 78,
+  "id": "pyramid",
+  "key": "pyramid",
+  "family": "mobility",
+  "group": "mobility-55cm-ball",
+  "fit": [
+    27,
+    78
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -18.8126083108707,
+    "cy": -254.97608164062956,
+    "size": 2140.8712272154876
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      0,
+      532
+    ],
+    "size": 737,
+    "t": 1,
+    "label": "Hip support"
+  },
+  "thumb": 1,
+  "notes": "The ball rolls under the pelvis until the hips are highest. Both hands and feet brace the floor.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -4.6,
+      "maxKnee": 65.8,
+      "maxElbow": 37.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5.3,
+      "maxKnee": 58.6,
+      "maxElbow": 55.6,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5.7,
+      "maxKnee": 50.1,
+      "maxElbow": 69.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5.6,
+      "maxKnee": 39.6,
+      "maxElbow": 81.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -5.2,
+      "maxKnee": 24.7,
+      "maxElbow": 92.8,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      76,
+      127,
+      408,
+      351
+    ],
+    "finish": [
+      76,
+      124,
+      430,
+      351
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      25,
+      41,
+      143,
+      117
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "7d954eeee765935b25ed2ad1031bfd3fc52bc92e88fb368eb8c103fad22ae0e2",
+    "finish.webp": "c0230f92abba89a66518698fa44532273568997bf89b47c0d217efffe90fcfef",
+    "contact.webp": "e30f3a7c75b9c4a537b26a9a82e37d77f217d83030e53ee8e282489875e7bc60",
+    "thumb.webp": "c96f8835baf4d2b220a7a9994a04576e6b75d2b8d822db4ea80cb924b3d93f7c",
+    "40.png": "22dd607b8091d5b7447a42cfa0887c810f06e89f781486d466acdc0883cc5554"
+  }
+}

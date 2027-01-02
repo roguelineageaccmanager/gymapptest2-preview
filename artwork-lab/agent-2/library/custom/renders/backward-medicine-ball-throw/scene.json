@@ -1,0 +1,115 @@
+{
+  "n": 7,
+  "id": "backward medicine ball throw",
+  "key": "backward-medicine-ball-throw",
+  "family": "implements",
+  "group": "backward-medicine-ball-throw",
+  "fit": [
+    7
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -140.86803687140397,
+    "cy": -919.7679722891969,
+    "size": 2282.464331991874
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      178,
+      220
+    ],
+    "size": 574,
+    "groups": [
+      "arm",
+      "hand",
+      "bar"
+    ],
+    "t": 0,
+    "label": "Grip between knees"
+  },
+  "thumb": 1,
+  "notes": "The ball starts between the knees and travels behind the extended athlete. The thigh obscures much of the low grip, isolated in the detail.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 113.2,
+      "maxElbow": 21.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 11.1,
+      "maxElbow": 13.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 11.1,
+      "maxElbow": 13.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 11.1,
+      "maxElbow": 13.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1.1,
+      "maxKnee": 11.1,
+      "maxElbow": 13.7,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      192,
+      215,
+      348,
+      464
+    ],
+    "finish": [
+      131,
+      15,
+      327,
+      455
+    ],
+    "contact": [
+      19,
+      0,
+      385,
+      300
+    ],
+    "thumb": [
+      43,
+      4,
+      109,
+      152
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "d9071f003930770aaa2be58083d1b644a56b5d49de43600d31686f80d920569f",
+    "finish.webp": "e7b490c478d73302a1c0484bd2a4169465430acff0b3a05a73135e6716af823d",
+    "contact.webp": "e039c275758dd74ee9880f17aec7c4f2dbb7922a21f19aff001d94c7c5217d2c",
+    "thumb.webp": "9ec74d7a6ff268cd01c316472d62660e8bd49703d5e8e2b01ae0ade59b5b6d03",
+    "40.png": "869a1ab98c6341308b4d442223fdd89afd7b8a39c72edd93b46a1e6a36bfa11f"
+  }
+}

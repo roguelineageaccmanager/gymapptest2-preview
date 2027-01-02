@@ -1,0 +1,47 @@
+{
+  "id": "single arm reverse fly",
+  "slug": "single-arm-reverse-fly",
+  "family": "shoulders",
+  "fit": [
+    "rear-delt-fly",
+    "single-arm-reverse-fly",
+    "bent-over-rear-delt-raise"
+  ],
+  "group": "shoulders-standing-rear",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 312.0992890098439,
+    "cy": -655.0107971505992,
+    "size": 1603.988062939264
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      798.6951397865439,
+      458.23629087330573,
+      915.9437868060361
+    ],
+    "size": 360,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 1,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "80da7e9a5155a162b273fa241c69c3b380d544c7d645baf74dd239bcbad733aa",
+    "finish.webp": "8382ff41c379fb4b496300e688f6d80eaa5d14993145f74101b37ef4ce85f399",
+    "contact.webp": "b8f55d0cf2c045367810ac9526f473d3eab12cd4a8d237740934239adbc43ec0",
+    "thumb.webp": "dfbcf2e46459abf96ab55f65da6debc32a434345153eff94e43e2ab5249678c5",
+    "40.png": "d1025e8b587bab4e9604401b81444d5a2da99911fa999817ea586e8c429034de"
+  }
+}

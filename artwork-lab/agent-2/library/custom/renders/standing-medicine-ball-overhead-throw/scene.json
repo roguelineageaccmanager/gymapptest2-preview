@@ -1,0 +1,110 @@
+{
+  "n": 105,
+  "id": "standing medicine ball overhead throw",
+  "key": "standing-medicine-ball-overhead-throw",
+  "family": "implements",
+  "group": "standing-medicine-ball-overhead-throw",
+  "fit": [
+    105
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 366.6814491986235,
+    "cy": -752.7058054241197,
+    "size": 2076.8954223252717
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      -527.7809424320247,
+      1512.6078190642334
+    ],
+    "size": 574,
+    "t": 0,
+    "label": "Behind-head grip"
+  },
+  "thumb": 1,
+  "notes": "A square stance distinguishes this throw. The ball moves from behind the head to a forward release with hip flexion.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 56.3,
+      "maxElbow": 102.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 45.5,
+      "maxElbow": 23.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 45.5,
+      "maxElbow": 23.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 45.5,
+      "maxElbow": 23.4,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 45.5,
+      "maxElbow": 23.4,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      63,
+      233,
+      440
+    ],
+    "finish": [
+      120,
+      39,
+      464,
+      440
+    ],
+    "contact": [
+      109,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      40,
+      13,
+      155,
+      147
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "implements.mjs": "a432ee7c54a07cd1e7166d64c743c06c35ec057339faa0c1cbd90710009fb5bb"
+  },
+  "files": {
+    "start.webp": "3133a31173e3167f175e92af123d585e39bae6d9fd04d8adba90a4a05be93a3f",
+    "finish.webp": "d133d9150777f4d7156ae767d51a7ac41d77914d902580c90736ee1f163d416f",
+    "contact.webp": "040b25badaf9e40d0c4203a3b996559a222d22837fa7f75f344a947e0a199bc8",
+    "thumb.webp": "5de8263e0b830b0bd9253aa21a80d47dfec6f39c505a0f82091cb3a863d0a9f7",
+    "40.png": "cdd435c78d427fc3d79e865193c4c01614b295be374fe38bbd6d5c03aadfe59b"
+  }
+}

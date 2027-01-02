@@ -1,0 +1,121 @@
+{
+  "n": 83,
+  "id": "rhomboids smr",
+  "key": "rhomboids-smr",
+  "family": "supports",
+  "group": "rhomboids-smr",
+  "fit": [
+    83
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": -19.785858566833042,
+    "cy": -207.05708932341167,
+    "size": 1625.1366802858756
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -4.687770400369927e-13,
+      -459.19562147818937,
+      143.99393831724694
+    ],
+    "size": 520,
+    "groups": [
+      "body",
+      "shorts",
+      "ball",
+      "roller"
+    ],
+    "t": 1,
+    "label": "Upper back"
+  },
+  "thumb": 1,
+  "notes": "A roller under the shoulder blades. The forearms stay crossed over the chest.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 112.8,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 110.5,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 108.2,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 105.8,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 72
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 103.4,
+      "maxElbow": 116.2,
+      "reach": [],
+      "radius": 72
+    }
+  ],
+  "bounds": {
+    "start": [
+      18,
+      114,
+      451,
+      356
+    ],
+    "finish": [
+      15,
+      114,
+      464,
+      366
+    ],
+    "contact": [
+      15,
+      0,
+      419,
+      373
+    ],
+    "thumb": [
+      4,
+      37,
+      155,
+      122
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "3bfa6f2928a40a26de73a5c7663742da2e008217be8a60436f20dbfd3d31119f",
+    "finish.webp": "9204120f890f77f9052bc65ed1dd2803f1b10272cf7cb0b78589b23720c61fc8",
+    "contact.webp": "6691f9b10974f4585fe96e490ba8458aad21aec3638f3c3d7f0a8117c4252962",
+    "thumb.webp": "98c153a5cc3688a3e60015ad685992c2fbf7a8dea957ae642985195b473aec61",
+    "40.png": "c80bb1735eb2e76cd63b915833e60930dfd7244aa12bdd5dbc5ad28a1623f63f"
+  }
+}

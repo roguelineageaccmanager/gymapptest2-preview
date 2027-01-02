@@ -1,0 +1,121 @@
+{
+  "n": 80,
+  "id": "quadriceps smr",
+  "key": "quadriceps-smr",
+  "family": "supports",
+  "group": "quadriceps-smr",
+  "fit": [
+    80
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 47.31812132959942,
+    "cy": -139.94191908134988,
+    "size": 2352.4304578571473
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      -49.93500652512646,
+      -173.0007557062092,
+      148.31344211179044
+    ],
+    "size": 520,
+    "groups": [
+      "shorts",
+      "leg",
+      "roller",
+      "shin"
+    ],
+    "t": 1,
+    "label": "Thigh support"
+  },
+  "thumb": 1,
+  "notes": "Prone forearm support with the roller moving from above the knee toward the hip.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -0.6,
+      "maxKnee": 12.6,
+      "maxElbow": 55,
+      "reach": [],
+      "radius": 75
+    },
+    {
+      "figures": 1,
+      "floor": -0.6,
+      "maxKnee": 12.6,
+      "maxElbow": 56.8,
+      "reach": [],
+      "radius": 75
+    },
+    {
+      "figures": 1,
+      "floor": -0.6,
+      "maxKnee": 12.6,
+      "maxElbow": 58.3,
+      "reach": [],
+      "radius": 75
+    },
+    {
+      "figures": 1,
+      "floor": -0.6,
+      "maxKnee": 12.6,
+      "maxElbow": 61,
+      "reach": [],
+      "radius": 75
+    },
+    {
+      "figures": 1,
+      "floor": -0.6,
+      "maxKnee": 12.6,
+      "maxElbow": 63.6,
+      "reach": [],
+      "radius": 75
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      145,
+      464,
+      339
+    ],
+    "finish": [
+      15,
+      141,
+      455,
+      334
+    ],
+    "contact": [
+      0,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      5,
+      46,
+      151,
+      111
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "64b90da94901981d05e9c329a54ca9cc5c05a4520091d2de67f4cc33b07e5ab7",
+    "finish.webp": "56001316bbe4aa791524302b6c474f50184a129a26654865a7d3657be3cc4347",
+    "contact.webp": "071bca8df216edd691b51dc189619834a24f48ead09fe0e89e39c4a0de27e48d",
+    "thumb.webp": "861b5330a7c36bf7fa76a0d18fe2b9bd72ec1de0fbfa8dad23c4cd6b684212b6",
+    "40.png": "bb145099e102ed3a97d76d8302e268418573d6674e4feb7f4f584c0733e52c32"
+  }
+}

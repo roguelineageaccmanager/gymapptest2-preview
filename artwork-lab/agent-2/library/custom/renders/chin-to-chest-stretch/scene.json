@@ -1,0 +1,110 @@
+{
+  "n": 22,
+  "id": "chin to chest stretch",
+  "key": "chin-to-chest-stretch",
+  "family": "mobility",
+  "group": "chin-to-chest-stretch",
+  "fit": [
+    22
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 386.3030182665273,
+    "cy": -410.10423541965423,
+    "size": 1187.0047076055255
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      0,
+      31.77190528186665,
+      895.2144550800444
+    ],
+    "size": 580,
+    "t": 1,
+    "label": "Hands behind head"
+  },
+  "thumb": 1,
+  "notes": "Floor seat with fingertips behind the skull. Elbows point forward as the chin drops.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 1,
+      "maxKnee": 0,
+      "maxElbow": 129.7,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1,
+      "maxKnee": 0,
+      "maxElbow": 129.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1,
+      "maxKnee": 0,
+      "maxElbow": 129,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1,
+      "maxKnee": 0,
+      "maxElbow": 129,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 1,
+      "maxKnee": 0,
+      "maxElbow": 129,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      15,
+      50,
+      464,
+      429
+    ],
+    "finish": [
+      20,
+      62,
+      464,
+      429
+    ],
+    "contact": [
+      19,
+      0,
+      419,
+      419
+    ],
+    "thumb": [
+      6,
+      20,
+      155,
+      143
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "3b42f26eff5b4b25daa67213aabc04a6a9af9c3c14079bd0c731a9e2a73f549e",
+    "finish.webp": "2ff6c1e092b0ffc89999aad1505521c96093b24bdcef5da4809942e1911deeeb",
+    "contact.webp": "c9dfbf9197ca80985603cd439bb9236df2fbdfeaee285773f01686b9325d4488",
+    "thumb.webp": "824ffdba80efe2222dae14c341d998dc0e262da905fb3af9d13309952fb9e96f",
+    "40.png": "ca33f0f084cb73f8f895b72fbd0b96381e54396d3b02494c69bdd9fec94483ee"
+  }
+}

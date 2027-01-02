@@ -1,0 +1,118 @@
+{
+  "n": 84,
+  "id": "runner's stretch",
+  "key": "runner-s-stretch",
+  "family": "mobility",
+  "group": "runner-s-stretch",
+  "fit": [
+    84
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 21.068778440906954,
+    "cy": -359.8127421549288,
+    "size": 1710.784796461516
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      161,
+      436.70058203867256,
+      98.55595664718305
+    ],
+    "size": 684,
+    "groups": [
+      "arm",
+      "hand",
+      "leg",
+      "shin",
+      "link",
+      "support"
+    ],
+    "t": 1,
+    "label": "Lead heel between hands"
+  },
+  "thumb": 1,
+  "notes": "The front heel stays down between the hands while the hips rise and the front knee opens.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": -4.6,
+      "maxKnee": 98.2,
+      "maxElbow": 36,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -4.5,
+      "maxKnee": 87,
+      "maxElbow": 32.9,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -4.6,
+      "maxKnee": 74.3,
+      "maxElbow": 31,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -4.7,
+      "maxKnee": 59.9,
+      "maxElbow": 29.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": -4.8,
+      "maxKnee": 42.4,
+      "maxElbow": 28.2,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      72,
+      112,
+      464,
+      355
+    ],
+    "finish": [
+      15,
+      115,
+      442,
+      368
+    ],
+    "contact": [
+      0,
+      0,
+      374,
+      286
+    ],
+    "thumb": [
+      5,
+      38,
+      147,
+      122
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "mobility.mjs": "d2df13a081273ee7fd19ac1424ff846be89e7f3c4afd604c41945dca6a2bf94e"
+  },
+  "files": {
+    "start.webp": "140a404caea11272bfcd4b4d297f7fb24e1a99cddd8ab15a641b16c92b4a4e48",
+    "finish.webp": "af5d8e69f9f5075c7e98aebef81257ac157e4cf2544487ddf7131b92d032d2a5",
+    "contact.webp": "71753da0f1d4eb04ab4e6fdb09ce05fe5081a911aba4faceec5f7fa476d2004b",
+    "thumb.webp": "e596ddc9d47d15b89f734d1088614561418542901ee0603fc89edcd9cde6e299",
+    "40.png": "0dc684a29ac2d90323ac3418ee029621ef7c984d5de76a0371335b65b9a47f86"
+  }
+}

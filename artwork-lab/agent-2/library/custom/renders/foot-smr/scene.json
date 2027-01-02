@@ -1,0 +1,115 @@
+{
+  "n": 31,
+  "id": "foot smr",
+  "key": "foot-smr",
+  "family": "supports",
+  "group": "foot-smr",
+  "fit": [
+    31
+  ],
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.074,
+    "cx": 221.8630340940891,
+    "cy": -553.6565057387501,
+    "size": 1481.4058933373408
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      183,
+      510,
+      44
+    ],
+    "size": 492,
+    "groups": [
+      "foot",
+      "roller",
+      "shin"
+    ],
+    "t": 1,
+    "label": "Arch support"
+  },
+  "thumb": 1,
+  "notes": "The foot moves across a short roller beneath the arch. Both feet are bare as specified in the guide.",
+  "motion": [
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 102.6,
+      "maxElbow": 71.1,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 99.7,
+      "maxElbow": 74.5,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 96.7,
+      "maxElbow": 77.3,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 93.7,
+      "maxElbow": 79.8,
+      "reach": []
+    },
+    {
+      "figures": 1,
+      "floor": 0,
+      "maxKnee": 93.7,
+      "maxElbow": 81.8,
+      "reach": []
+    }
+  ],
+  "bounds": {
+    "start": [
+      87,
+      17,
+      370,
+      464
+    ],
+    "finish": [
+      87,
+      15,
+      392,
+      464
+    ],
+    "contact": [
+      116,
+      0,
+      303,
+      278
+    ],
+    "thumb": [
+      29,
+      4,
+      131,
+      155
+    ]
+  },
+  "source": {
+    "pose.mjs": "12bf45cbf230491a64b9e51a694dfd09b8d545506c167f8b246d6b7e790e296d",
+    "draft.mjs": "9662b1f3185d9c7a96cb13bd037e851e55f975543c600847b7e82303a808555a",
+    "render.mjs": "c05f5051734d9739d96e60ac0d43a85ac6847558754903f0704da7bc6ebf02ff",
+    "supports.mjs": "4194f2c9e0c63297142205b1ce6e257fff558e839810c52bc2471a9be1be3a57"
+  },
+  "files": {
+    "start.webp": "3d59ef37c32b3bcf5264b94f4879288c7af7672d1a939dc8b702c32cfa8dad31",
+    "finish.webp": "f22f7623cac73af917adc0eec490260e9394349e5e0d1f8f59ec1141896b9ec6",
+    "contact.webp": "dcd7daf386c948e00dab2788338b59c3aefb3c3ab444f51716e37963cc0ab323",
+    "thumb.webp": "101383dcb02c2804f2b4c1dc515cd411418972ca3874d47f44551d53932ece42",
+    "40.png": "f5f4cb69785938cddf24f76e6971619ff93326295d18dcd46e97f2f0b2ce8e00"
+  }
+}

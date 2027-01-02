@@ -1,0 +1,55 @@
+{
+  "id": "board press",
+  "slug": "board-press",
+  "family": "press",
+  "fit": [
+    "bench-press-powerlifting",
+    "feet-off-barbell-bench-press",
+    "hover-pause-barbell-bench-press",
+    "barbell-guillotine-bench-press",
+    "board-press",
+    "neck-press",
+    "reverse-triceps-bench-press",
+    "bench-press-with-bands",
+    "bench-press-with-chains",
+    "close-grip-bench-press",
+    "wide-grip-barbell-bench-press"
+  ],
+  "group": "press-rack0",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": -338.4711058253023,
+    "cy": -472.0070265081825,
+    "size": 2178.837478198569
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      325,
+      -504.2177559222158,
+      1178.216019188314
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "98ce8db2815458ebaf18e3f55baac53e2fbdd5a25e41d8892a302eec67a3e449",
+    "finish.webp": "2e231cae4c82ff8b760ad6ddd43d2fde6ff652b2a2d2916833a265b267d51d6f",
+    "contact.webp": "fb89870fc8f50e1aa5494b54a74d829209c8e8192e174a38f1f33de1800d702e",
+    "thumb.webp": "d6e103a4308a96ae0f99769ab33848c5c71b1ff4ce94c1d299c3e8bd727aa0ed",
+    "40.png": "7fde6a1ef7cede3e2f0489d519445d5f5797de3be1e711fd11a30a8751e14706"
+  }
+}

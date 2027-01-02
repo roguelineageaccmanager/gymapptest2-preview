@@ -1,0 +1,64 @@
+{
+  "id": "pause squat",
+  "slug": "pause-squat",
+  "family": "squats",
+  "fit": [
+    "back-squat",
+    "cyclist-squat",
+    "frankenstein-squat",
+    "front-squat-clean-grip",
+    "jerk-dip-squat",
+    "narrow-stance-squats",
+    "olympic-squat",
+    "rocking-standing-calf-raise",
+    "sit-squats",
+    "speed-squats",
+    "squat-with-bands",
+    "squat-with-chains",
+    "wide-stance-barbell-squat",
+    "bodyweight-squat",
+    "dumbbell-squat",
+    "high-bar-back-squat",
+    "low-bar-back-squat",
+    "pause-squat",
+    "standing-barbell-calf-raise",
+    "standing-dumbbell-calf-raise"
+  ],
+  "group": "squats-stand",
+  "full": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "pad": 1.068,
+    "cx": 78.51403411936752,
+    "cy": -766.2954593967847,
+    "size": 2578.593230960533
+  },
+  "detail": {
+    "yaw": 28,
+    "elevation": 61,
+    "roll": 0,
+    "center": [
+      389,
+      -96.00433782141512,
+      1497.0223319099573
+    ],
+    "size": 260,
+    "groups": [
+      "hand",
+      "arm",
+      "bar"
+    ],
+    "label": "Grip",
+    "t": 0,
+    "side": 1
+  },
+  "thumb": 1,
+  "files": {
+    "start.webp": "e7a48a74ed153d194fa8eaa6ea66b2214354d0a66b504e1f523681b3e0b5f821",
+    "finish.webp": "83b8f312d90a5bdceeb5c825e20411a4c5ff952cec831148b5f274e348b1cd1f",
+    "contact.webp": "948daa84609525b6e5eceb8f5097a2ae4e247ef97fdacea88b394ce852c3b851",
+    "thumb.webp": "44449f59ca7613f35c20baca3b7c005c0d76df6ce6d7f0186bb9f1cd93eb54e9",
+    "40.png": "0f532a34d0f00864756a9d42c18da009003521bb9ac965178122cfa5d3273dee"
+  }
+}
