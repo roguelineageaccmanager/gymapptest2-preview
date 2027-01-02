@@ -148,5 +148,5 @@ test('equipment and grip show the saved setup in the editor and version gallery'
   await vBar.click();
   await expect(attachment.locator('img')).toHaveAttribute('src',/attachments\/vbar-t\.webp$/);
   await expect(grip).toHaveCount(0);
-  await expect(editor.locator('.exercise-guide-button img')).toHaveAttribute('src',/--vbar-1\.webp$/);
+  await expect(editor.locator('.exercise-guide-button img')).toHaveAttribute('src',/agent3-cable\/lat-pulldown--vbar-start\.webp$/);
 });

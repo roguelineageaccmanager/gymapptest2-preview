@@ -51,11 +51,11 @@ it('matches only reviewed exercise, attachment and position tuples', () => {
       expect(existsSync(new URL(url)),url).toBe(true);
     }
   }
-  expect(keys.size).toBe(663);
-  expect(paths.size).toBe(2033);
+  expect(keys.size).toBe(991);
+  expect(paths.size).toBe(3019);
   for (const setup of [
     ['overhead press'], ['t bar row',null,'close'], ['t bar row',null,'wide'],
-    ['lat pulldown'], ['lat pulldown','latbar'], ['lat pulldown','rope','wide'],
+    ['lat pulldown','latbar'], ['lat pulldown','rope','wide'],
     ['leg press',null,'wide'], ['pendulum squat'], ['plate loaded pendulum squat'],
   ]) {
     const art = getGuideMedia('exercise',...setup);
@@ -83,6 +83,37 @@ it('keeps new machine, one-arm grip and cardio illustrations on their exact entr
   expect(sprint.alt).toContain('Curved Treadmill Sprint');
   expect(sprint.thumbnail).toContain('/reviewed/agent1/curved-treadmill-sprint-thumb.webp');
   expect(sprint.representative).toBeUndefined();
+});
+
+it('keeps the standard cable illustrations separate from their exact handles', () => {
+  for (const [id,attachment,stem] of [
+    ['lat pulldown',undefined,'agent3-cable/lat-pulldown'],
+    ['lat pulldown','vbar','agent3-cable/lat-pulldown--vbar'],
+    ['seated cable row',undefined,'agent3-cable/seated-cable-row'],
+    ['seated cable row','neutralhandle','agent3/seated-cable-row--neutralhandle'],
+  ]) {
+    const art = getGuideMedia('exercise',id,attachment);
+    const frame = role => new URL('../../assets/guide/positions/reviewed/'+stem+'-'+role+'.webp',import.meta.url).href;
+    expect(art.thumbnail).toBe(frame('thumb'));
+    expect(art.images).toEqual([frame('start'),frame('finish')]);
+  }
+});
+
+it('retains the original media for cable setups awaiting grip or hardware confirmation', () => {
+  for (const [id,attachment,stem] of [
+    ['close grip front lat pulldown',undefined,'figures/close-grip-front-lat-pulldown'],
+    ['elevated cable rows',undefined,'figures/elevated-cable-rows'],
+    ['elevated cable rows','bar','held/elevated-cable-rows--bar'],
+    ['elevated cable rows','neutralhandle','held/elevated-cable-rows--neutralhandle'],
+    ['wide grip pulldown behind the neck','ergowideover','held/wide-grip-pulldown-behind-the-neck--ergowideover'],
+    ['cable rear delt row','bar','held/cable-rear-delt-row--bar'],
+    ['low pulley row to neck','bar','held/low-pulley-row-to-neck--bar'],
+  ]) {
+    const art = getGuideMedia('exercise',id,attachment);
+    const frame = suffix => new URL('../../assets/guide/'+stem+'-'+suffix+'.webp',import.meta.url).href;
+    expect(art.thumbnail).toBe(frame('t'));
+    expect(art.images).toEqual([frame(1),frame(2)]);
+  }
 });
 
 describe('transparent exercise library', () => {

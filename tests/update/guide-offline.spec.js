@@ -76,8 +76,8 @@ test('preview guide works offline from Training, search and read-only exercise d
     await library.locator('[data-guide-search=exercises]').fill('upright cable row');
     await library.locator('[data-guide-exercise="upright cable row"]').click();
     await detail.locator('[data-guide-attachment]').selectOption('rope');
-    await expect(picture).toHaveAttribute('src',/held\/upright-row--rope-1.webp/);
-    await expect(picture).toHaveJSProperty('naturalWidth',360);
+    await expect(picture).toHaveAttribute('src',/agent3-cable\/upright-cable-row--rope-start\.webp$/);
+    await expect(picture).toHaveJSProperty('naturalWidth',480);
     await expect(detail.locator('.exercise-guide-content').evaluate(el=>el.scrollWidth <= el.clientWidth)).resolves.toBeTruthy();
   } finally { await site.close(); }
 });

@@ -69,7 +69,7 @@ test('two-pulley pulldown needs two handles and legacy setups remain launchable'
   const name='Full Range-Of-Motion Lat Pulldown';
   expect(setupAttachments(name)).toEqual(['none','handles']);
   expect(getExerciseGuide(name).attachmentIds).toEqual(['handles']);
-  expect(getGuideMedia('exercise',exerciseId(name),'handles').thumbnail).toContain('full-range-of-motion-lat-pulldown-t.webp');
+  expect(getGuideMedia('exercise',exerciseId(name),'handles').thumbnail).toContain('/positions/reviewed/agent3-cable/full-range-of-motion-lat-pulldown--handles-thumb.webp');
   expect(needsSetup({name,attachment:'handles'})).toBe(false);
   for(const e of [{name,attachment:'latbar'},{name:'Seated Cable Row',attachment:'ballgrips'}]){
     expect(needsSetup(e)).toBe(true);

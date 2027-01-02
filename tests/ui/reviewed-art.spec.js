@@ -53,7 +53,7 @@ for (const width of [320,390,430]) test('reviewed artwork follows the saved setu
     fields.every(field => field.scrollWidth <= field.clientWidth + 1))).toBe(true);
   await attachment.selectOption('vbar');
   await expect(grip).toHaveCount(0);
-  await expect(guide.locator('[data-guide-pictures] img').first()).toHaveAttribute('src',/--vbar-1\.webp$/);
+  await expect(guide.locator('[data-guide-pictures] img').first()).toHaveAttribute('src',/agent3-cable\/lat-pulldown--vbar-start\.webp$/);
   await guide.getByRole('tab',{name:'Equipment'}).click();
   await expect(guide.locator('.exercise-guide-facts')).toContainText('Close-grip V-bar');
   await expect(guide.locator('.exercise-guide-facts')).not.toContainText('Underhand');

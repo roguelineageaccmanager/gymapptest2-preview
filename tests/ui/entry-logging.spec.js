@@ -1015,13 +1015,13 @@ test('single-arm pulldown preview follows its attachment without offering liftin
   const setup = page.locator('.exercise-setup-sheet');
   let releaseImage;
   const imageReady = new Promise(resolve => { releaseImage = resolve; });
-  await page.route('**/pulldown-one--handle-1.webp', async route => { await imageReady; await route.continue(); });
+  await page.route('**/agent3-cable/single-arm-lat-pulldown--handle-start.webp', async route => { await imageReady; await route.continue(); });
   await page.locator('[data-setup-version]').filter({hasText:'Single-Arm Lat Pulldown'}).click();
   const image = setup.locator('[data-setup-picture] img');
   const artwork = setup.locator('[data-setup-picture] canvas');
   try {
     await expect(setup.getByRole('radio',{name:'D-handle / Soft handle',exact:true})).toBeChecked();
-    await expect(image).toHaveAttribute('src', /pulldown-one--handle-1\.webp/);
+    await expect(image).toHaveAttribute('src', /agent3-cable\/single-arm-lat-pulldown--handle-start\.webp$/);
     await expect(image).toHaveCSS('opacity','0');
     await expect(artwork).toHaveCount(0);
   } finally { releaseImage(); }
@@ -1039,7 +1039,7 @@ test('single-arm pulldown preview follows its attachment without offering liftin
   await expect(setup.locator('[name=setup-straps]')).toHaveCount(0);
   await setup.getByRole('button',{name:'Confirm exercise'}).click();
   const guide = page.locator('#session [data-exercise-guide]').first();
-  await expect(guide.locator('img')).toHaveAttribute('src', /pulldown-one--handle-t\.webp/);
+  await expect(guide.locator('img')).toHaveAttribute('src', /agent3-cable\/single-arm-lat-pulldown--handle-thumb\.webp$/);
   await expect(page.locator('#session .ex-card')).toHaveCount(1);
   const skip = page.locator('[data-skip-warmup]');
   if (await skip.isVisible()) await skip.click();
@@ -1146,7 +1146,7 @@ test('two-arm pulldown keeps its selected bar and hides grip for fixed handles',
   await expect(change.getByRole('button',{name:'Apply'})).toBeEnabled();
   await expect(change.locator('[name=attachment][value=handle]')).toBeChecked();
   await change.getByRole('button',{name:'Apply'}).click();
-  await expect(page.locator('#session [data-exercise-guide] img').first()).toHaveAttribute('src', /pulldown-one--handle-t\.webp/);
+  await expect(page.locator('#session [data-exercise-guide] img').first()).toHaveAttribute('src', /agent3-cable\/single-arm-lat-pulldown--handle-thumb\.webp$/);
 });
 
 test('row handle buttons preserve completed sets when changing width', async ({page}) => {

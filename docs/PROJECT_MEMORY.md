@@ -1,5 +1,11 @@
 # Gym app project memory
 
+## Cable artwork · Preview 5.5.2 · aa7bf97841216f31
+
+- Published art is selected by the exact exercise, attachment and position tuple. The [Agent 3 handoff](https://github.com/roguelineageaccmanager/gymapptest2-preview/tree/codex/agent3-cable-handoff/artwork-lab/agent-3) records the source IDs and earlier reviews. The subsequent Preview decision covers 328 verified setups, including the close neutral seated row, and keeps seven on their original artwork. The 986 new WebP paths bring the reviewed library to 991 mappings and 3,019 paths, including all 184 additional machine and cardio setups from Agent 1. The 333 independent Agent 2 base icons remain in place.
+- Retain the unconfigured Close-Grip Front Lat Pulldown, all three Elevated Cable Rows setups, the ergonomic overhand behind-neck pulldown and the straight-bar Rear Delt Row and Low Pulley Row to Neck on the previous images until the grip, riser or shaft span is confirmed. No new WIP treatment is included here.
+- Verified all 986 image paths against the source hashes, checked transparency and framing, and checked the seven retained setups. Keep reviewed setup checks and the three phone-width guide tests in the release checks. Test the service worker with a cached prior Preview and reopen the new V-bar pair offline.
+
 ## Exercise icons · Preview 5.5.2 · a4b467f35ad79591
 
 - Imported 333 base exercise icons from the [Agent 2 handoff](https://github.com/roguelineageaccmanager/gymapptest2-preview/tree/09866a9046a6fa0ff12029aa6050a05bd0fe504f/artwork-lab/agent-2). Each ID has a 160 px thumbnail and the corresponding 480 px pose for larger buttons and exports. The small image remains available as a fallback. Four pairs share an identical small image. All mappings remain separate.

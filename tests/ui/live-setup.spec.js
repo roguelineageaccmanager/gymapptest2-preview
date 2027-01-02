@@ -50,6 +50,6 @@ for (const [width,theme] of [[320,'Gray'],[390,'White'],[430,'Purple']]) {
     await expect(setup).toBeFocused();
     await expect(kit).toHaveAttribute('src',/attachments\/vbar-t\.webp$/);
     await expect(grip).toHaveCount(0);
-    await expect(pull.locator('[data-exercise-guide] img')).toHaveAttribute('src',/--vbar-t\.webp$/);
+    await expect(pull.locator('[data-exercise-guide] img')).toHaveAttribute('src',/agent3-cable\/lat-pulldown--vbar-thumb\.webp$/);
   });
 }
