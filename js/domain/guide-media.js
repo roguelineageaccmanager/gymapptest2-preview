@@ -42,7 +42,8 @@ export function getGuideMedia(kind, key, attachment, grip) {
   const stem = kind === 'exercise' && reviewed.get(JSON.stringify([key, attachment, grip]));
   if (stem) {
     const frame = role => url('positions/reviewed/' + stem + '-' + role + '.webp');
-    const label = MEDIA.get(kind).get(key).label;
+    // Reviewed cardio IDs can be absent from the older figure table.
+    const label = MEDIA.get(kind).get(key)?.label ?? key.replace(/\b[a-z]/g, c => c.toUpperCase());
     const setup = [label, attachmentName.get(attachment), GRIPS[grip]].filter(Boolean).join(' · ');
     return {
       thumbnail:frame('thumb'), images:[frame('start'),frame('finish')], video:null,
