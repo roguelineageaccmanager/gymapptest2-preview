@@ -1,0 +1,2842 @@
+{
+  "main": "3f979edb7c27f686df04e986e62803755a24ee84",
+  "assignment": "4f6288fedb779ab2cb9f4776ec422cba1616e0d2",
+  "csvHash": "d2f36f1ee56de1836d8d466acd262be73c8d2e62caa2b8d8064233b8f2ce310a",
+  "summary": {
+    "drawings": 16,
+    "records": 22,
+    "newRenders": 11,
+    "heldSetups": 6,
+    "widthStudies": 3,
+    "checkedFiles": 102,
+    "installations": 0
+  },
+  "records": [
+    {
+      "id": "wide grip pulldown behind the neck",
+      "attachment": "ergowideover",
+      "position": "",
+      "model": "MNLC",
+      "code": "widegrip/behind-ergowideover",
+      "art": 0,
+      "title": "Wide-Grip Pulldown Behind The Neck",
+      "label": "Wide overhand · width study",
+      "status": "hold for review",
+      "notes": "Hardware trial only. This uses a 38-inch wide overhand grip. Confirm the available span before use.",
+      "hardwareTrial": true,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "cable rear delt row",
+      "attachment": "bar",
+      "position": "",
+      "model": "MNWP",
+      "code": "highrows/rear-bar",
+      "art": 1,
+      "title": "Cable Rear-Delt Row",
+      "label": "Straight bar · width study",
+      "status": "hold for review",
+      "notes": "Hardware trial only. This path requires the 120 cm straight lat bar. The saved straight-bar ID is separate.",
+      "hardwareTrial": true,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "low pulley row to neck",
+      "attachment": "bar",
+      "position": "",
+      "model": "MNWP",
+      "code": "highrows/neck-bar",
+      "art": 2,
+      "title": "Low Pulley Row To Neck",
+      "label": "Straight bar · width study",
+      "status": "hold for review",
+      "notes": "Hardware trial only. This path requires the 120 cm straight lat bar. The saved straight-bar ID is separate.",
+      "hardwareTrial": true,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "standing cable rope crunch",
+      "attachment": "rope",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-abs-stand/stand-rope",
+      "art": 3,
+      "title": "Standing Cable Rope Crunch",
+      "label": "Rope",
+      "status": "inspected, awaiting approval",
+      "notes": "The stops now sit at the collarbones. Both rope tails clear the head. Some fingers are behind the shoulders.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "standing cable rope crunch",
+      "attachment": "",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-abs-stand/stand-rope",
+      "art": 3,
+      "title": "Standing Cable Rope Crunch",
+      "label": "Standard",
+      "status": "inspected, awaiting approval",
+      "notes": "The stops now sit at the collarbones. Both rope tails clear the head. Some fingers are behind the shoulders.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "cable reverse crunch",
+      "attachment": "ankle",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-ankle-reverse/reverse-ankle",
+      "art": 4,
+      "title": "Cable Reverse Crunch",
+      "label": "Ankle strap",
+      "status": "inspected, awaiting approval",
+      "notes": "Two single-D cuffs share one snap. The line between the feet is clearest in the start contact view. Check the actual clip fit before use.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "cable reverse crunch",
+      "attachment": "",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-ankle-reverse/reverse-ankle",
+      "art": 4,
+      "title": "Cable Reverse Crunch",
+      "label": "Standard",
+      "status": "inspected, awaiting approval",
+      "notes": "Two single-D cuffs share one snap. The line between the feet is clearest in the start contact view. Check the actual clip fit before use.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "one arm high pulley cable side bends",
+      "attachment": "handle",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-flank-side/side-handle",
+      "art": 5,
+      "title": "One-Arm High-Pulley Cable Side Bends",
+      "label": "Single handle",
+      "status": "inspected, awaiting approval",
+      "notes": "The elbow stays close to the side. The frame is translucent so the grip remains visible. Select Finish for the end grip.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "one arm high pulley cable side bends",
+      "attachment": "",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-flank-side/side-handle",
+      "art": 5,
+      "title": "One-Arm High-Pulley Cable Side Bends",
+      "label": "Standard",
+      "status": "inspected, awaiting approval",
+      "notes": "The elbow stays close to the side. The frame is translucent so the grip remains visible. Select Finish for the end grip.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "one arm high pulley cable side bends",
+      "attachment": "softhandle",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-flank-side/side-softhandle",
+      "art": 6,
+      "title": "One-Arm High-Pulley Cable Side Bends",
+      "label": "Soft handle",
+      "status": "inspected, awaiting approval",
+      "notes": "The elbow stays close to the side. The frame is translucent so the grip remains visible. Select Finish for the end grip.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "cable incline pushdown",
+      "attachment": "bar",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-incline-inclinepush/inclinepush-bar",
+      "art": 7,
+      "title": "Cable Incline Pushdown",
+      "label": "Straight bar",
+      "status": "inspected, awaiting approval",
+      "notes": "The arc runs from the thighs to overhead with a small elbow bend. This follows the endpoints. The guide also says to hold the upper arms still, which conflicts with the arc.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "cable incline pushdown",
+      "attachment": "",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-incline-inclinepush/inclinepush-bar",
+      "art": 7,
+      "title": "Cable Incline Pushdown",
+      "label": "Standard",
+      "status": "inspected, awaiting approval",
+      "notes": "The arc runs from the thighs to overhead with a small elbow bend. This follows the endpoints. The guide also says to hold the upper arms still, which conflicts with the arc.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "cable incline pushdown",
+      "attachment": "rope",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-incline-inclinepush/inclinepush-rope",
+      "art": 8,
+      "title": "Cable Incline Pushdown",
+      "label": "Rope",
+      "status": "inspected, awaiting approval",
+      "notes": "The arc runs from the thighs to overhead with a small elbow bend. This follows the endpoints. The guide also says to hold the upper arms still, which conflicts with the arc.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "cable incline pushdown",
+      "attachment": "vbar",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-incline-inclinepush/inclinepush-vbar",
+      "art": 9,
+      "title": "Cable Incline Pushdown",
+      "label": "V-bar",
+      "status": "inspected, awaiting approval",
+      "notes": "The arc runs from the thighs to overhead with a small elbow bend. This follows the endpoints. The guide also says to hold the upper arms still, which conflicts with the arc.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "kneeling cable triceps extension",
+      "attachment": "ezbar",
+      "position": "",
+      "model": "MQ0B",
+      "code": "added-knee-kneel/kneel-ezbar",
+      "art": 10,
+      "title": "Kneeling Cable Triceps Extension",
+      "label": "EZ-bar",
+      "status": "inspected, awaiting approval",
+      "notes": "Hands centered on the angled sleeves at shoulder width. The straight-bar cue crosses the bends on the EZ bar.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "elevated cable rows",
+      "attachment": "bar",
+      "position": "",
+      "model": "MNWP",
+      "code": "added-row-raised/raised-bar",
+      "art": 11,
+      "title": "Elevated Cable Rows",
+      "label": "Straight bar",
+      "status": "hold for review",
+      "notes": "The grip and footplates are visible. Confirm the removable 108 mm seat riser.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "elevated cable rows",
+      "attachment": "neutralhandle",
+      "position": "",
+      "model": "MNWP",
+      "code": "added-row-raised/raised-neutralhandle",
+      "art": 12,
+      "title": "Elevated Cable Rows",
+      "label": "Close neutral handle",
+      "status": "hold for review",
+      "notes": "The grip and footplates are visible. Confirm the removable 108 mm seat riser.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "elevated cable rows",
+      "attachment": "",
+      "position": "",
+      "model": "MNWP",
+      "code": "added-row-raised/raised-neutralhandle",
+      "art": 12,
+      "title": "Elevated Cable Rows",
+      "label": "Standard",
+      "status": "hold for review",
+      "notes": "The grip and footplates are visible. Confirm the removable 108 mm seat riser.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "seated single arm cable lateral raise",
+      "attachment": "cuff",
+      "position": "",
+      "model": "MQ0B",
+      "code": "benchcable/seated-cuff",
+      "art": 13,
+      "title": "Seated Single-Arm Cable Lateral Raise",
+      "label": "Wrist cuff",
+      "status": "inspected, awaiting approval",
+      "notes": "The low cable clears the seated leg and working forearm. The two setups use the same bench and pulley positions.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "seated single arm cable lateral raise",
+      "attachment": "handle",
+      "position": "",
+      "model": "MQ0B",
+      "code": "benchcable/seated-handle",
+      "art": 14,
+      "title": "Seated Single-Arm Cable Lateral Raise",
+      "label": "Single handle",
+      "status": "inspected, awaiting approval",
+      "notes": "The low cable clears the seated leg and working forearm. The two setups use the same bench and pulley positions.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "seated single arm cable lateral raise",
+      "attachment": "",
+      "position": "",
+      "model": "MQ0B",
+      "code": "benchcable/seated-handle",
+      "art": 14,
+      "title": "Seated Single-Arm Cable Lateral Raise",
+      "label": "Standard",
+      "status": "inspected, awaiting approval",
+      "notes": "The low cable clears the seated leg and working forearm. The two setups use the same bench and pulley positions.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    },
+    {
+      "id": "single arm low to high cable fly",
+      "attachment": "cuff",
+      "position": "",
+      "model": "MQ0B",
+      "code": "new-up/up-cuff",
+      "art": 15,
+      "title": "Single-Arm Low-to-High Cable Fly",
+      "label": "Wrist cuff",
+      "status": "inspected, awaiting approval",
+      "notes": "The opening arm now clears the torso. The cuff and clip stay on the working wrist.",
+      "hardwareTrial": false,
+      "assignment": "REVIEW",
+      "install": false
+    }
+  ],
+  "drawings": [
+    {
+      "code": "widegrip/behind-ergowideover",
+      "model": "MNLC",
+      "refs": [
+        "https://www.cycfitness.co.uk/products/mag-grip-wide/1490",
+        "https://www.technogym.com/en-US/product/selection-700-lat-machine_MNLC.html",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw59a92b75/product/MNLC/selection_700_lat_machine_related_2.jpg"
+      ],
+      "roles": {
+        "40": {
+          "path": "recheck/widegrip/behind-ergowideover/40.png",
+          "sha256": "1bd8c4b56b910f450c1a1344e6653c7160307917d9b0bd418192666635a9b7a4",
+          "width": 40,
+          "margin": 0,
+          "t": 0
+        },
+        "start": {
+          "path": "recheck/widegrip/behind-ergowideover/start.webp",
+          "sha256": "54ca84c120c7209b6a596a9d248a2ecae2edb3bcac01dedcb04f25a267c20174",
+          "width": 480,
+          "margin": 14,
+          "t": 0
+        },
+        "finish": {
+          "path": "recheck/widegrip/behind-ergowideover/finish.webp",
+          "sha256": "af5b2e8663ca6cfb1b02fd045357d5b61c0a9433d08f6de9b7ce69f7000b1040",
+          "width": 480,
+          "margin": 14,
+          "t": 1
+        },
+        "detail": {
+          "path": "recheck/widegrip/behind-ergowideover/detail.webp",
+          "sha256": "9bbb7cc189940f1d9031fa725b6d6de024b02da85e19b0555ef4fa946fca37a4",
+          "width": 288,
+          "margin": 16,
+          "t": 0.68
+        },
+        "thumb": {
+          "path": "recheck/widegrip/behind-ergowideover/thumb.webp",
+          "sha256": "e3cde12261bed020b4215c49af6f16843b442d55abbf42c74817acc631b179e4",
+          "width": 160,
+          "margin": 3,
+          "t": 0
+        }
+      },
+      "source": "bd39ab28767e2ad7eb99fc65f03fad2c2f8c6ee48c81fb171dc98867356f40fc",
+      "renderScript": "recheck-render.mjs",
+      "hash": "b2694c9674f3cbca5329a8359d0ad8de7ad93d3b171a8913e6029d574be5a5ec",
+      "filesBasedOn": "widegrip/behind-ergowideover",
+      "registration": [
+        {
+          "cx": 187.68065861909247,
+          "cy": -1005.864024268365,
+          "size": 2424.9262060858864
+        },
+        {
+          "cx": 0.45396219152473805,
+          "cy": -564.3620785721021,
+          "size": 1187.9397940382983
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "bar",
+            "link",
+            "lead",
+            "support"
+          ]
+        }
+      ],
+      "options": {},
+      "notes": "Hardware trial only. This uses a 38-inch wide overhand grip. Confirm the available span before use.",
+      "status": "hold for review",
+      "reviewOnly": true,
+      "hardwareTrial": true,
+      "priorFlag": "The 338 mm half-span exceeds the 148-degree elbow limit on the tested path to the nape. Confirm the handle or stroke.",
+      "check": {
+        "id": "behind-ergowideover",
+        "samples": 101,
+        "travel": [
+          563.5098135376131
+        ],
+        "bend": 23.000000000000043,
+        "error": 9.24956111703068e-9,
+        "step": 10.859455611582224,
+        "barClearance": 0.2598083079915856,
+        "linkClearance": 32.251774841967574
+      },
+      "samples": 101,
+      "visibility": {
+        "hash": "b2694c9674f3cbca5329a8359d0ad8de7ad93d3b171a8913e6029d574be5a5ec",
+        "metrics": {
+          "start": {
+            "hand": 66,
+            "link": 86,
+            "bar": 79,
+            "body": 78,
+            "lead": 95,
+            "cable": 35,
+            "arm": 92
+          },
+          "finish": {
+            "hand": 66,
+            "link": 86,
+            "bar": 80,
+            "body": 74,
+            "lead": 98,
+            "cable": 62,
+            "arm": 70
+          },
+          "detail": {
+            "hand": 80,
+            "link": 87,
+            "bar": 80,
+            "body": 89,
+            "lead": 97,
+            "arm": 92
+          }
+        },
+        "warning": []
+      }
+    },
+    {
+      "code": "highrows/rear-bar",
+      "model": "MNWP",
+      "refs": [
+        "https://hng90.com/images/HNG90_Katalog_2025_26.pdf#page=45",
+        "https://www.technogym.com/en-INT/product/selection-900-pulley_MNWP.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=FED0A3EF-1AB0-40AC-860C-AEE74F6EA9B3#page=36",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb86095e2/product/MNWP/selection_900_pulley_related.jpg",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw58d79042/product/MNWP/packshot_1_1_white.jpg"
+      ],
+      "roles": {
+        "40": {
+          "path": "recheck/highrows/rear-bar/40.png",
+          "sha256": "666c92d9c699f0a2ca4fcf038bbb412f29bafc0157d0d9bf70cfaa64fa08d381",
+          "width": 40,
+          "margin": 1,
+          "t": 0
+        },
+        "start": {
+          "path": "recheck/highrows/rear-bar/start.webp",
+          "sha256": "b54217505000b831f9eff30a06df5f7226303b8a7ebd7a77514f7001d39e8319",
+          "width": 480,
+          "margin": 14,
+          "t": 0
+        },
+        "finish": {
+          "path": "recheck/highrows/rear-bar/finish.webp",
+          "sha256": "540cbaacbc95c0de8399d22d115cb875e6b7c82dc3885be0f7745ccc494a8980",
+          "width": 480,
+          "margin": 14,
+          "t": 1
+        },
+        "detail": {
+          "path": "recheck/highrows/rear-bar/detail.webp",
+          "sha256": "cc61a0304e71e94ebca58b70b8c1a1ddfbb0f65d116fa9e515e6ae38892cbce1",
+          "width": 288,
+          "margin": 29,
+          "t": 0.73
+        },
+        "thumb": {
+          "path": "recheck/highrows/rear-bar/thumb.webp",
+          "sha256": "1e9c558ca332d0cbcdde3801fd59c29be42714376a04f270c3168a9aae4559df",
+          "width": 160,
+          "margin": 3,
+          "t": 0
+        }
+      },
+      "source": "4e4481787afe588e2598da88eb7d2a38c23ba4d8b03b5fd95e590aa309847337",
+      "renderScript": "recheck-refine.mjs",
+      "hash": "1097e6baa66fe51c91769be5144389ae7b70652ec3fb65a434a1ae6b9211c60f",
+      "filesBasedOn": "highrows/rear-bar",
+      "registration": [
+        {
+          "cx": 33.95292519031591,
+          "cy": -373.21521106570475,
+          "size": 2414.201626391555
+        },
+        {
+          "cx": 103.13655145307797,
+          "cy": -418.2107196719421,
+          "size": 1575.9598391844117
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "arm",
+            "hand",
+            "body",
+            "bar",
+            "link",
+            "lead",
+            "shorts",
+            "leg",
+            "riser"
+          ]
+        }
+      ],
+      "options": {
+        "section": true
+      },
+      "notes": "Hardware trial only. This path requires the 120 cm straight lat bar. The saved straight-bar ID is separate.",
+      "status": "hold for review",
+      "reviewOnly": true,
+      "hardwareTrial": true,
+      "priorFlag": "The 570 mm bar puts the elbow 272 mm below shoulder height at the finish. Confirm the bar width.",
+      "check": {
+        "id": "rear-bar",
+        "samples": 101,
+        "start": [
+          0,
+          616.261532829086,
+          1040.3418348278155
+        ],
+        "lift": [
+          527.0816427842148,
+          888.9715906369113
+        ],
+        "flex": [
+          18.677695333245968,
+          118.3531148690495
+        ],
+        "wrist": 17.60837759285121,
+        "step": 4.791183335995774,
+        "tangent": 1.887379141862766e-15,
+        "minSlotMarginMm": 33.41414809409531,
+        "maxErrorMm": 8.903668913262663e-9,
+        "routeErrorMm": 0.0030920352228349657
+      },
+      "samples": 101,
+      "visibility": {
+        "hash": "1097e6baa66fe51c91769be5144389ae7b70652ec3fb65a434a1ae6b9211c60f",
+        "metrics": {
+          "start": {
+            "hand": 69,
+            "link": 54,
+            "bar": 82,
+            "body": 81,
+            "lead": 78,
+            "cable": 54,
+            "arm": 74
+          },
+          "finish": {
+            "hand": 59,
+            "link": 79,
+            "bar": 60,
+            "body": 72,
+            "lead": 90,
+            "cable": 55,
+            "arm": 90
+          },
+          "detail": {
+            "hand": 83,
+            "link": 77,
+            "bar": 85,
+            "body": 82,
+            "lead": 79,
+            "arm": 96
+          }
+        },
+        "warning": []
+      }
+    },
+    {
+      "code": "highrows/neck-bar",
+      "model": "MNWP",
+      "refs": [
+        "https://hng90.com/images/HNG90_Katalog_2025_26.pdf#page=45",
+        "https://www.technogym.com/en-INT/product/selection-900-pulley_MNWP.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=FED0A3EF-1AB0-40AC-860C-AEE74F6EA9B3#page=36",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb86095e2/product/MNWP/selection_900_pulley_related.jpg",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw58d79042/product/MNWP/packshot_1_1_white.jpg"
+      ],
+      "roles": {
+        "40": {
+          "path": "recheck/highrows/neck-bar/40.png",
+          "sha256": "666c92d9c699f0a2ca4fcf038bbb412f29bafc0157d0d9bf70cfaa64fa08d381",
+          "width": 40,
+          "margin": 1,
+          "t": 0
+        },
+        "start": {
+          "path": "recheck/highrows/neck-bar/start.webp",
+          "sha256": "b54217505000b831f9eff30a06df5f7226303b8a7ebd7a77514f7001d39e8319",
+          "width": 480,
+          "margin": 14,
+          "t": 0
+        },
+        "finish": {
+          "path": "recheck/highrows/neck-bar/finish.webp",
+          "sha256": "a30fd75e4fb945490fbb27548fe1915f41c32a1089ab27bd625f747dfa731f01",
+          "width": 480,
+          "margin": 14,
+          "t": 1
+        },
+        "detail": {
+          "path": "recheck/highrows/neck-bar/detail.webp",
+          "sha256": "b028d6df63d9be4ccfb392c7cc25d9eabd8e6947adec632d4e4d39db3a15b018",
+          "width": 288,
+          "margin": 16,
+          "t": 0.73
+        },
+        "thumb": {
+          "path": "recheck/highrows/neck-bar/thumb.webp",
+          "sha256": "1e9c558ca332d0cbcdde3801fd59c29be42714376a04f270c3168a9aae4559df",
+          "width": 160,
+          "margin": 3,
+          "t": 0
+        }
+      },
+      "source": "4e4481787afe588e2598da88eb7d2a38c23ba4d8b03b5fd95e590aa309847337",
+      "renderScript": "recheck-refine.mjs",
+      "hash": "1097e6baa66fe51c91769be5144389ae7b70652ec3fb65a434a1ae6b9211c60f",
+      "filesBasedOn": "highrows/neck-bar",
+      "registration": [
+        {
+          "cx": 33.95292519031591,
+          "cy": -373.21521106570475,
+          "size": 2414.201626391555
+        },
+        {
+          "cx": 103.13655145307797,
+          "cy": -418.2107196719421,
+          "size": 1575.9598391844117
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "arm",
+            "hand",
+            "body",
+            "bar",
+            "link",
+            "lead",
+            "shorts",
+            "leg",
+            "riser"
+          ]
+        }
+      ],
+      "options": {
+        "section": true
+      },
+      "notes": "Hardware trial only. This path requires the 120 cm straight lat bar. The saved straight-bar ID is separate.",
+      "status": "hold for review",
+      "reviewOnly": true,
+      "hardwareTrial": true,
+      "priorFlag": "The short bar puts the wrist at its limit and the elbow jumps 508 mm between 96% and 97% travel. Confirm the grip width.",
+      "check": {
+        "id": "neck-bar",
+        "samples": 101,
+        "start": [
+          0,
+          616.261532829086,
+          1040.3418348278155
+        ],
+        "lift": [
+          527.0816427842148,
+          880.7588619913649
+        ],
+        "flex": [
+          18.677695333245968,
+          108.52879010011851
+        ],
+        "wrist": 17.60837759285121,
+        "step": 4.008270401327574,
+        "tangent": 1.8318679906315083e-15,
+        "minSlotMarginMm": 33.41414809409531,
+        "maxErrorMm": 9.267353107134113e-9,
+        "routeErrorMm": 0.001683259343735699
+      },
+      "samples": 101,
+      "visibility": {
+        "hash": "1097e6baa66fe51c91769be5144389ae7b70652ec3fb65a434a1ae6b9211c60f",
+        "metrics": {
+          "start": {
+            "hand": 69,
+            "link": 54,
+            "bar": 82,
+            "body": 81,
+            "lead": 78,
+            "cable": 54,
+            "arm": 74
+          },
+          "finish": {
+            "hand": 71,
+            "link": 74,
+            "bar": 66,
+            "body": 75,
+            "lead": 89,
+            "cable": 59,
+            "arm": 91
+          },
+          "detail": {
+            "hand": 86,
+            "link": 74,
+            "bar": 85,
+            "body": 82,
+            "lead": 72,
+            "arm": 96
+          }
+        },
+        "warning": []
+      }
+    },
+    {
+      "code": "added-abs-stand/stand-rope",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer"
+      ],
+      "registration": [
+        {
+          "cx": -354.6603376325665,
+          "cy": -750.0408352529288,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": 140.8810946738136,
+          "cy": -695.2095228305536,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "link",
+            "lead",
+            "bar",
+            "shorts"
+          ]
+        }
+      ],
+      "check": {
+        "id": "stand-rope",
+        "samples": 101,
+        "travel": [
+          179.5404405729593
+        ],
+        "step": 3.1565790276151073,
+        "error": 2.2737367544323206e-13,
+        "margin": 61.996751921307734,
+        "flex": [
+          147.2557856623853,
+          147.25578566238542
+        ],
+        "bend": 23.000000000000057,
+        "ropeGap": 7.237011179922936,
+        "sweptClearanceMm": {
+          "stop": 5.872275353924529,
+          "grip": 20.01394747620352,
+          "tail": 8.511205700781609,
+          "hand": 6.123873973826058,
+          "forearm": 56.33166004203083,
+          "spool": 34.10004966656342,
+          "eye": 34.10004966656342,
+          "snap": 61.99675192130775,
+          "cable": 151.4109189909677
+        },
+        "tailLengthMm": 183,
+        "stopCentreRelativeToHipMm": [
+          117,
+          82.2584902791419,
+          562.3596117238047
+        ]
+      },
+      "visibility": [
+        {
+          "hand": 42,
+          "link": 88,
+          "bar": 70,
+          "body": 75,
+          "lead": 94,
+          "cable": 55,
+          "arm": 81
+        },
+        {
+          "hand": 40,
+          "link": 87,
+          "bar": 51,
+          "body": 80,
+          "lead": 96,
+          "cable": 56,
+          "arm": 77
+        },
+        {
+          "hand": 68,
+          "link": 87,
+          "bar": 77,
+          "body": 79,
+          "lead": 98,
+          "arm": 94
+        }
+      ],
+      "source": "13cc2876a280152a0695128ccae1197a2a6c7c4428bbc11863fea48cae62dcb7",
+      "file": "finalabs.mjs",
+      "renderScript": "final-build.mjs",
+      "section": false,
+      "roles": {
+        "40": {
+          "path": "final-review/added-abs-stand/stand-rope/40.png",
+          "sha256": "6db556a588c90af8127606dd1c08ee800c72a08a799032d577e69cfec32fe6e5",
+          "width": 40,
+          "t": 0,
+          "min": 6,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/added-abs-stand/stand-rope/start.webp",
+          "sha256": "e92683b2af66c13bbb9e06e71fff6400ed79d0610a0e7292577677eff77dcbdc",
+          "width": 480,
+          "t": 0,
+          "min": 74,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/added-abs-stand/stand-rope/finish.webp",
+          "sha256": "9ab30d24ed049e5ce3060913d3ef6195e411708e946625792463df558ac69738",
+          "width": 480,
+          "t": 1,
+          "min": 74,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/added-abs-stand/stand-rope/detail.webp",
+          "sha256": "7ad4f05d6a32d1711fafec9da9f96a72cc0ae291880ecb4cd5203f1fb4839532",
+          "width": 288,
+          "t": 0.24,
+          "min": 66,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/added-abs-stand/stand-rope/thumb.webp",
+          "sha256": "4be9841c01d968d5eb264349e021864de520c518ce2f6efe95befe11a04ba615",
+          "width": 160,
+          "t": 0,
+          "min": 24,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/added-abs-stand/stand-rope/contactStart.webp",
+          "sha256": "318eabcf1ce11af67e1b02330709cf7b06335f96c3c564a9398012b027e09deb",
+          "width": 288,
+          "t": 0,
+          "min": 66,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/added-abs-stand/stand-rope/contactFinish.webp",
+          "sha256": "a8d993b33c7bd13dde00064bfb057210ffc4b5467901af34aeeec42139bf7a79",
+          "width": 288,
+          "t": 1,
+          "min": 56,
+          "edge": 0
+        }
+      },
+      "notes": "The stops now sit at the collarbones. Both rope tails clear the head. Some fingers are behind the shoulders.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    },
+    {
+      "code": "added-ankle-reverse/reverse-ankle",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer",
+        "https://thrivept.net/exercises/seated-cable-leg-extension",
+        "https://joyfit.in/blogs/fitness-workout-tips/ankle-straps-exercises",
+        "https://gymparts.co.uk/product/carabina-clip-snap-hook-8mm/"
+      ],
+      "registration": [
+        {
+          "cx": 482.3795358191164,
+          "cy": -1032.0441995545857,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": 53.565601965988904,
+          "cy": -328.3752678860815,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "leg",
+            "shin",
+            "band",
+            "link",
+            "lead",
+            "shorts"
+          ]
+        }
+      ],
+      "check": {
+        "id": "reverse-ankle",
+        "samples": 101,
+        "step": 4.452703145818993,
+        "bend": 2.2017489142705493,
+        "error": 2.0969537217752077e-10,
+        "travel": [
+          189.36728852591864
+        ],
+        "clearance": 18.04327954890158,
+        "footGap": 38,
+        "clipFit": 4.263256414560601e-14,
+        "leadBalance": 3.4056894305085558e-15
+      },
+      "visibility": [
+        {
+          "hand": 40,
+          "link": 10,
+          "band": 83,
+          "body": 83,
+          "lead": 14,
+          "cable": 68,
+          "arm": 80
+        },
+        {
+          "hand": 40,
+          "link": 13,
+          "band": 98,
+          "body": 81,
+          "lead": 91,
+          "cable": 72,
+          "arm": 80
+        },
+        {
+          "link": 87,
+          "band": 90,
+          "lead": 21
+        }
+      ],
+      "source": "97fee1a9d61a2fc9d00002226d317d14d7608130f92abe419fcf035141bc3d41",
+      "file": "finalankle.mjs",
+      "renderScript": "final-build.mjs",
+      "section": false,
+      "roles": {
+        "40": {
+          "path": "final-review/added-ankle-reverse/reverse-ankle/40.png",
+          "sha256": "1a240b14ff5093d5a34f2a4f3badf67421511b93a63be713fec135f9130ef50a",
+          "width": 40,
+          "t": 0,
+          "min": 2,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/added-ankle-reverse/reverse-ankle/start.webp",
+          "sha256": "697c1950f5ee3f359aa9a31c82caec02f64bc50de37e1573d102c7abb58bda4c",
+          "width": 480,
+          "t": 0,
+          "min": 25,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/added-ankle-reverse/reverse-ankle/finish.webp",
+          "sha256": "de2d7cb8f2c84db225d427c4adfd0e299b1a495a72e5fefa0eb5c284a21b489a",
+          "width": 480,
+          "t": 1,
+          "min": 25,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/added-ankle-reverse/reverse-ankle/detail.webp",
+          "sha256": "55139fa59763e0fccd6f6e9c84cf803bc376be640f1fd5c2a1afe32b718ad88b",
+          "width": 288,
+          "t": 0.37,
+          "min": 70,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/added-ankle-reverse/reverse-ankle/thumb.webp",
+          "sha256": "8d0acff94f813c037dac99090e913b2b383ebd3ed016d3b0b158a78bad91cb95",
+          "width": 160,
+          "t": 0,
+          "min": 8,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/added-ankle-reverse/reverse-ankle/contactStart.webp",
+          "sha256": "899a23da4b3859736d7521ef9b07d026e75fa59f9af09859361cfc24219d6275",
+          "width": 288,
+          "t": 0,
+          "min": 61,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/added-ankle-reverse/reverse-ankle/contactFinish.webp",
+          "sha256": "288c5efa8b6666119dd6d78ede4319bd5efd0cb86ebc4898257957e62bd30eba",
+          "width": 288,
+          "t": 1,
+          "min": 74,
+          "edge": 0
+        }
+      },
+      "notes": "Two single-D cuffs share one snap. The line between the feet is clearest in the start contact view. Check the actual clip fit before use.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    },
+    {
+      "code": "added-flank-side/side-handle",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer"
+      ],
+      "registration": [
+        {
+          "cx": 374.4088868843471,
+          "cy": -555.8206092302205,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": 75.71498990890865,
+          "cy": -583.441249861226,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "link",
+            "lead",
+            "bar",
+            "shorts"
+          ]
+        }
+      ],
+      "check": {
+        "id": "side-handle",
+        "travel": [
+          92.45592797380363
+        ],
+        "samples": 101,
+        "step": 2.6062717804466864,
+        "bend": 24.000000000000036,
+        "error": 8.98779717317666e-9,
+        "margin": 149.31055698568474,
+        "armGap": 223.415386646843
+      },
+      "visibility": [
+        {
+          "hand": 26,
+          "link": 93,
+          "bar": 70,
+          "body": 69,
+          "lead": 90,
+          "cable": 9,
+          "arm": 85
+        },
+        {
+          "hand": 12,
+          "link": 96,
+          "bar": 52,
+          "body": 76,
+          "lead": 96,
+          "cable": 11,
+          "arm": 88
+        },
+        {
+          "hand": 82,
+          "link": 91,
+          "bar": 67,
+          "body": 82,
+          "lead": 98,
+          "arm": 93
+        }
+      ],
+      "source": "8af64bf01adaf5072f975b5da59650235e98c4331aa3ab78fc63c7246e398693",
+      "file": "finalside.mjs",
+      "renderScript": "final-build.mjs",
+      "section": true,
+      "roles": {
+        "40": {
+          "path": "final-review/added-flank-side/side-handle/40.png",
+          "sha256": "ae349372ed3bd7e8551f5da30ec8f44374e860e8cbed26ce835bc73758848ed7",
+          "width": 40,
+          "t": 0,
+          "min": 5,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/added-flank-side/side-handle/start.webp",
+          "sha256": "b90767f14648ff74e193e4252ced86592e3daf958ed377644d6a353ba6ade288",
+          "width": 480,
+          "t": 0,
+          "min": 67,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/added-flank-side/side-handle/finish.webp",
+          "sha256": "d76a7322ee70c3fae5e56b82b251fdfdc19d39cfa91bc7757b8cda83ba5ddce1",
+          "width": 480,
+          "t": 1,
+          "min": 67,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/added-flank-side/side-handle/detail.webp",
+          "sha256": "7809d11e6a60fe26a4c3a61aec94eb9e6a7b85145b61f62d2093c7766986f386",
+          "width": 288,
+          "t": 0.33,
+          "min": 65,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/added-flank-side/side-handle/thumb.webp",
+          "sha256": "88f53eff69e63e7c871bd4a691e15d5f416482935a93d049bef4cafb009eeaf1",
+          "width": 160,
+          "t": 0,
+          "min": 22,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/added-flank-side/side-handle/contactStart.webp",
+          "sha256": "38afce6d0521c5ab800bab824989e8785b62d70aa7ad6f47e4b0cda28c88ac89",
+          "width": 288,
+          "t": 0,
+          "min": 54,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/added-flank-side/side-handle/contactFinish.webp",
+          "sha256": "297d3234f3036ad8d1330f6ff36172c95acd8fac571c56ea7bc18b289bad63c4",
+          "width": 288,
+          "t": 1,
+          "min": 49,
+          "edge": 0
+        }
+      },
+      "notes": "The elbow stays close to the side. The frame is translucent so the grip remains visible. Select Finish for the end grip.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    },
+    {
+      "code": "added-flank-side/side-softhandle",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer"
+      ],
+      "registration": [
+        {
+          "cx": 374.4088868843471,
+          "cy": -555.8206092302205,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": 75.71498990890865,
+          "cy": -583.441249861226,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "link",
+            "lead",
+            "bar",
+            "shorts"
+          ]
+        }
+      ],
+      "check": {
+        "id": "side-softhandle",
+        "travel": [
+          93.73724651531842
+        ],
+        "samples": 101,
+        "step": 2.6062717804466864,
+        "bend": 24.000000000000036,
+        "error": 8.98779717317666e-9,
+        "margin": 158.3271585375941,
+        "armGap": 262.8208110117456
+      },
+      "visibility": [
+        {
+          "hand": 26,
+          "link": 96,
+          "bar": 76,
+          "body": 69,
+          "lead": 91,
+          "cable": 9,
+          "arm": 85
+        },
+        {
+          "hand": 12,
+          "link": 97,
+          "bar": 57,
+          "body": 76,
+          "lead": 94,
+          "cable": 11,
+          "arm": 88
+        },
+        {
+          "hand": 82,
+          "link": 94,
+          "bar": 62,
+          "body": 82,
+          "lead": 97,
+          "arm": 93
+        }
+      ],
+      "source": "8af64bf01adaf5072f975b5da59650235e98c4331aa3ab78fc63c7246e398693",
+      "file": "finalside.mjs",
+      "renderScript": "final-build.mjs",
+      "section": true,
+      "roles": {
+        "40": {
+          "path": "final-review/added-flank-side/side-softhandle/40.png",
+          "sha256": "7cc50d81c434fa72d35ebfb3efbf0e355d63cd306cbd5af67ba4c702f3d27052",
+          "width": 40,
+          "t": 0,
+          "min": 5,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/added-flank-side/side-softhandle/start.webp",
+          "sha256": "cc94993326fb529430af60456d16bebc484d2a89fa88c7bc4fec74d0fa229a1f",
+          "width": 480,
+          "t": 0,
+          "min": 67,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/added-flank-side/side-softhandle/finish.webp",
+          "sha256": "8f95e3cc21a3d6f7715aa5b8fa3ec938913931a8b7f078f05982e62b51db8e7c",
+          "width": 480,
+          "t": 1,
+          "min": 67,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/added-flank-side/side-softhandle/detail.webp",
+          "sha256": "e8fd2d91a882a53664cacab106abcf96cb8c008dd2ac18f95d1a7f4201e100d8",
+          "width": 288,
+          "t": 0.33,
+          "min": 66,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/added-flank-side/side-softhandle/thumb.webp",
+          "sha256": "adff72ab878d390b89bed4d23de9b594acb45100364cf422bb5e625e4d390b27",
+          "width": 160,
+          "t": 0,
+          "min": 22,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/added-flank-side/side-softhandle/contactStart.webp",
+          "sha256": "af064e0681e25d1c27b9ca74f665ac40cfd5be8d55e54b4ef3c7306ce6b352f8",
+          "width": 288,
+          "t": 0,
+          "min": 54,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/added-flank-side/side-softhandle/contactFinish.webp",
+          "sha256": "c045677a822799c3c8c62c412a2a39e57b39ecf853bbd3cb4e0895e6294e7e81",
+          "width": 288,
+          "t": 1,
+          "min": 47,
+          "edge": 0
+        }
+      },
+      "notes": "The elbow stays close to the side. The frame is translucent so the grip remains visible. Select Finish for the end grip.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    },
+    {
+      "code": "added-incline-inclinepush/inclinepush-bar",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer",
+        "https://goalora.app/en/exercises/ex-cable-incline-pushdown",
+        "https://barbelly.app/exercises/incline-cable-pullover"
+      ],
+      "registration": [
+        {
+          "cx": -503.2230741263083,
+          "cy": -649.2617340120124,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": -76.47032179763028,
+          "cy": -374.59384707862944,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "link",
+            "lead",
+            "bar",
+            "shorts",
+            "pad"
+          ]
+        }
+      ],
+      "check": {
+        "id": "inclinepush-bar",
+        "samples": 101,
+        "travel": [
+          538.3559640718477
+        ],
+        "step": 6.500176384685678,
+        "error": 4.468682845981675e-8,
+        "margin": 107.43243514250395,
+        "flex": [
+          14.150754598314734,
+          14.150754598314942
+        ],
+        "bend": 0.6437863500941766,
+        "backPadMm": -1.27358966883736,
+        "headClearance": 109.42933379669674,
+        "displayOrder": "Thigh to overhead. Shoulder arc with a soft, nearly fixed elbow. The stationary upper-arm cue conflicts with the described endpoints."
+      },
+      "visibility": [
+        {
+          "hand": 64,
+          "link": 92,
+          "bar": 53,
+          "body": 63,
+          "lead": 92,
+          "cable": 69,
+          "arm": 62
+        },
+        {
+          "hand": 78,
+          "link": 88,
+          "bar": 66,
+          "body": 70,
+          "lead": 94,
+          "cable": 57,
+          "arm": 74
+        },
+        {
+          "hand": 91,
+          "link": 89,
+          "bar": 69,
+          "body": 69,
+          "lead": 97,
+          "arm": 95
+        }
+      ],
+      "source": "893e380fbba8388ff4876e718380e9c31e076db64eb11575551f0b5893567d77",
+      "file": "finalincline.mjs",
+      "renderScript": "final-build.mjs",
+      "section": false,
+      "roles": {
+        "40": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-bar/40.png",
+          "sha256": "0fd4ebad11d8df1cd323b9a53b3425f69825223ede2e465ef37367de06a936e9",
+          "width": 40,
+          "t": 0,
+          "min": 5,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-bar/start.webp",
+          "sha256": "bebadea16a3dd39218b284915b352ff4d428463828f4475ce0cab26e74bd43e3",
+          "width": 480,
+          "t": 0,
+          "min": 65,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-bar/finish.webp",
+          "sha256": "204368926c82dff22ef79b422f4f64d781a9b945627bae32f393b08e0246b327",
+          "width": 480,
+          "t": 1,
+          "min": 65,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-bar/detail.webp",
+          "sha256": "ea56d50d154be86543f40c807b41c864176eb583f0e24197936ca08011ac4748",
+          "width": 288,
+          "t": 0.62,
+          "min": 60,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-bar/thumb.webp",
+          "sha256": "2ea9674073f5a68006c929c2f702f88225ce6155ec96c5aee73a0a1d3a451ac9",
+          "width": 160,
+          "t": 0,
+          "min": 21,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-bar/contactStart.webp",
+          "sha256": "a4b444d4a4d0e516e3bc348dab7be2f3f1f5e7b903ae7a2e8530e181a1d53c43",
+          "width": 288,
+          "t": 0,
+          "min": 60,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-bar/contactFinish.webp",
+          "sha256": "f8c9d8f35d7d8d01dddfc4ce7019f7ff2429b9a9f7ff57bb26ba9f25663e77dc",
+          "width": 288,
+          "t": 1,
+          "min": 60,
+          "edge": 0
+        }
+      },
+      "notes": "The arc runs from the thighs to overhead with a small elbow bend. This follows the endpoints. The guide also says to hold the upper arms still, which conflicts with the arc.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    },
+    {
+      "code": "added-incline-inclinepush/inclinepush-rope",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer",
+        "https://goalora.app/en/exercises/ex-cable-incline-pushdown",
+        "https://barbelly.app/exercises/incline-cable-pullover"
+      ],
+      "registration": [
+        {
+          "cx": -503.2230741263083,
+          "cy": -649.2617340120124,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": -76.47032179763028,
+          "cy": -374.59384707862944,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "link",
+            "lead",
+            "bar",
+            "shorts",
+            "pad"
+          ]
+        }
+      ],
+      "check": {
+        "id": "inclinepush-rope",
+        "samples": 101,
+        "travel": [
+          530.8228602591255
+        ],
+        "step": 5.919703329649999,
+        "error": 4.901886541119893e-8,
+        "margin": 212.9833430341465,
+        "flex": [
+          13.977708903267594,
+          15.32609836090884
+        ],
+        "bend": 0.0000017075472925031877,
+        "backPadMm": -1.27358966883736,
+        "headClearance": 178.6534488940823,
+        "displayOrder": "Thigh to overhead. Shoulder arc with a soft, nearly fixed elbow. The stationary upper-arm cue conflicts with the described endpoints."
+      },
+      "visibility": [
+        {
+          "hand": 66,
+          "link": 92,
+          "bar": 75,
+          "body": 64,
+          "lead": 92,
+          "cable": 67,
+          "arm": 70
+        },
+        {
+          "hand": 87,
+          "link": 90,
+          "bar": 73,
+          "body": 69,
+          "lead": 94,
+          "cable": 55,
+          "arm": 73
+        },
+        {
+          "hand": 79,
+          "link": 90,
+          "bar": 72,
+          "body": 66,
+          "lead": 98,
+          "arm": 94
+        }
+      ],
+      "source": "893e380fbba8388ff4876e718380e9c31e076db64eb11575551f0b5893567d77",
+      "file": "finalincline.mjs",
+      "renderScript": "final-build.mjs",
+      "section": false,
+      "roles": {
+        "40": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-rope/40.png",
+          "sha256": "29ec95f901cd0986333c80bcb4c378cd4ca8757ffb0db10afe04a6f8edcd45f7",
+          "width": 40,
+          "t": 0,
+          "min": 5,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-rope/start.webp",
+          "sha256": "825ead743702fc3e9dab411e5aeae5f5c3514c740dac763429447af513ce3d1f",
+          "width": 480,
+          "t": 0,
+          "min": 65,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-rope/finish.webp",
+          "sha256": "8a9e6888f1595d0cbca0fea857d8b4ae15d0ab380433565749e02f94bf735c3c",
+          "width": 480,
+          "t": 1,
+          "min": 65,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-rope/detail.webp",
+          "sha256": "f2b6e6f8cfc2ad92bd39d23fcda816b168435bcc73583e117a5ac2f1e8e7ceba",
+          "width": 288,
+          "t": 0.62,
+          "min": 60,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-rope/thumb.webp",
+          "sha256": "e8ade9bb72deb319c8a51e5cf8f4fa455bcb0452f36d768d3b123b58d42eef55",
+          "width": 160,
+          "t": 0,
+          "min": 21,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-rope/contactStart.webp",
+          "sha256": "f18f6288c0b540dbcc88fcd2aba72a00443d13d257c78841b665e90e164c8c8e",
+          "width": 288,
+          "t": 0,
+          "min": 60,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-rope/contactFinish.webp",
+          "sha256": "c9ab24d220e8d83be897639ea240e723425583e33ecba8f513756d35c64b43c8",
+          "width": 288,
+          "t": 1,
+          "min": 60,
+          "edge": 0
+        }
+      },
+      "notes": "The arc runs from the thighs to overhead with a small elbow bend. This follows the endpoints. The guide also says to hold the upper arms still, which conflicts with the arc.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    },
+    {
+      "code": "added-incline-inclinepush/inclinepush-vbar",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer",
+        "https://goalora.app/en/exercises/ex-cable-incline-pushdown",
+        "https://barbelly.app/exercises/incline-cable-pullover"
+      ],
+      "registration": [
+        {
+          "cx": -503.2230741263083,
+          "cy": -649.2617340120124,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": -76.47032179763028,
+          "cy": -374.59384707862944,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "link",
+            "lead",
+            "bar",
+            "shorts",
+            "pad"
+          ]
+        }
+      ],
+      "check": {
+        "id": "inclinepush-vbar",
+        "samples": 101,
+        "travel": [
+          501.36309853120224
+        ],
+        "step": 6.231286117548415,
+        "error": 4.716719104180811e-8,
+        "margin": 67.51566562767961,
+        "flex": [
+          22.961738811036877,
+          25.64237851705643
+        ],
+        "bend": 22.214710886058246,
+        "backPadMm": -1.27358966883736,
+        "headClearance": 72.27986835736606,
+        "displayOrder": "Thigh to overhead. Shoulder arc with a soft, nearly fixed elbow. The stationary upper-arm cue conflicts with the described endpoints."
+      },
+      "visibility": [
+        {
+          "hand": 72,
+          "link": 92,
+          "bar": 49,
+          "body": 63,
+          "lead": 94,
+          "cable": 68,
+          "arm": 66
+        },
+        {
+          "hand": 84,
+          "link": 90,
+          "bar": 58,
+          "body": 70,
+          "lead": 98,
+          "cable": 57,
+          "arm": 72
+        },
+        {
+          "hand": 91,
+          "link": 89,
+          "bar": 55,
+          "body": 69,
+          "lead": 98,
+          "arm": 95
+        }
+      ],
+      "source": "893e380fbba8388ff4876e718380e9c31e076db64eb11575551f0b5893567d77",
+      "file": "finalincline.mjs",
+      "renderScript": "final-build.mjs",
+      "section": false,
+      "roles": {
+        "40": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-vbar/40.png",
+          "sha256": "0805d81faf53944de516335bd0eb7ebdc085df01028ffa0bf94e59d83e3423b8",
+          "width": 40,
+          "t": 0,
+          "min": 5,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-vbar/start.webp",
+          "sha256": "26ac482aa40eebc431e436b8262825d6acd7d5fabc070369e9fc8ad6a8d9ebc4",
+          "width": 480,
+          "t": 0,
+          "min": 65,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-vbar/finish.webp",
+          "sha256": "e605df6b8aa1c6d02d23ec2905fa42ac19f0f21759305fb440dae0c1584051fe",
+          "width": 480,
+          "t": 1,
+          "min": 65,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-vbar/detail.webp",
+          "sha256": "c290eb6371d23e0964cbbc7588fc75ed2cf901774e9b2993cbf02fcd98774b76",
+          "width": 288,
+          "t": 0.62,
+          "min": 60,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-vbar/thumb.webp",
+          "sha256": "dc4cc39178c6f62414660c99363570dae63fb63483fa81b13e5c487b775968a1",
+          "width": 160,
+          "t": 0,
+          "min": 21,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-vbar/contactStart.webp",
+          "sha256": "35a55b5a3d8be5817607c857813ee6a4b410f3e99ac5902db2d84739db76a9e0",
+          "width": 288,
+          "t": 0,
+          "min": 60,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/added-incline-inclinepush/inclinepush-vbar/contactFinish.webp",
+          "sha256": "e3edacba569e734a1cc4fd216752cb24b7a34b5e42a7499c5bcb3d53cb64a5c1",
+          "width": 288,
+          "t": 1,
+          "min": 60,
+          "edge": 0
+        }
+      },
+      "notes": "The arc runs from the thighs to overhead with a small elbow bend. This follows the endpoints. The guide also says to hold the upper arms still, which conflicts with the arc.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    },
+    {
+      "code": "added-knee-kneel/kneel-ezbar",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer",
+        "https://www.criticalbench.com/exercises/overhead-tricep-extensions.htm",
+        "https://criticalbody.com/ez-bar-overhead-tricep-extension/"
+      ],
+      "registration": [
+        {
+          "cx": -137.1514833092109,
+          "cy": -690.6931422999447,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": 336.8622424475427,
+          "cy": -667.925670326694,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "link",
+            "lead",
+            "bar",
+            "shorts",
+            "pad"
+          ]
+        }
+      ],
+      "check": {
+        "id": "kneel-ezbar",
+        "samples": 101,
+        "travel": [
+          244.50009150934488
+        ],
+        "step": 0,
+        "error": 4.856343593928614e-8,
+        "margin": 107.07778527280317,
+        "flex": [
+          16.571320403418156,
+          112.64629478106336
+        ],
+        "bend": 17.188721217234686,
+        "head": -0.6012410385914109,
+        "elbows": -0.028042677672658556
+      },
+      "visibility": [
+        {
+          "hand": 79,
+          "link": 90,
+          "bar": 70,
+          "body": 76,
+          "lead": 95,
+          "cable": 71,
+          "arm": 71
+        },
+        {
+          "hand": 73,
+          "link": 90,
+          "bar": 71,
+          "body": 76,
+          "lead": 94,
+          "cable": 81,
+          "arm": 72
+        },
+        {
+          "hand": 90,
+          "link": 89,
+          "bar": 75,
+          "body": 79,
+          "lead": 96,
+          "arm": 85
+        }
+      ],
+      "source": "6a8c4f467cffe219509fc554009410cc8d6035c4c6624d949e7d2cfcf6831a90",
+      "file": "finalknee.mjs",
+      "renderScript": "final-build.mjs",
+      "section": false,
+      "roles": {
+        "40": {
+          "path": "final-review/added-knee-kneel/kneel-ezbar/40.png",
+          "sha256": "5c2be402bb9b02501a6878b131254a26fdca13d931332441847916cedd6015da",
+          "width": 40,
+          "t": 0,
+          "min": 3,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/added-knee-kneel/kneel-ezbar/start.webp",
+          "sha256": "5c8494efdca46ce6e4235611bd0f8edaf8fce16cf964e9de961eb37476f0fd64",
+          "width": 480,
+          "t": 0,
+          "min": 38,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/added-knee-kneel/kneel-ezbar/finish.webp",
+          "sha256": "1daf23a2a8a7c8ca0966ff028170d386b661aaaaed2c0135ecfa001eaa0e7f95",
+          "width": 480,
+          "t": 1,
+          "min": 37,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/added-knee-kneel/kneel-ezbar/detail.webp",
+          "sha256": "07c4ecb277819bc162a0c92548de07dc9778af0e00e98fb42476e9711490d5e0",
+          "width": 288,
+          "t": 0.27,
+          "min": 34,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/added-knee-kneel/kneel-ezbar/thumb.webp",
+          "sha256": "85e85bdcc0454dc462ef5c03c99b5147cfe1856cc34dee83c90da7aa1a60d7b6",
+          "width": 160,
+          "t": 0,
+          "min": 12,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/added-knee-kneel/kneel-ezbar/contactStart.webp",
+          "sha256": "008176f88cedb34a1115f3a767a5bdeeb52557190dfaab17a0aedd910a9f8c19",
+          "width": 288,
+          "t": 0,
+          "min": 34,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/added-knee-kneel/kneel-ezbar/contactFinish.webp",
+          "sha256": "66aaac88dfeeeb0b97ed4888201e98d640d5ee143132c9aa2f2cb7b2938d7a5a",
+          "width": 288,
+          "t": 1,
+          "min": 26,
+          "edge": 0
+        }
+      },
+      "notes": "Hands centered on the angled sleeves at shoulder width. The straight-bar cue crosses the bends on the EZ bar.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    },
+    {
+      "code": "added-row-raised/raised-bar",
+      "model": "MNWP",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/selection-900-pulley_MNWP.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=FED0A3EF-1AB0-40AC-860C-AEE74F6EA9B3#page=36",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb86095e2/product/MNWP/selection_900_pulley_related.jpg",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw58d79042/product/MNWP/packshot_1_1_white.jpg"
+      ],
+      "roles": {
+        "40": {
+          "path": "recheck/added-row-raised/raised-bar/40.png",
+          "sha256": "9446bce895e57c621e828b34bb573d0cf825153954ee623852a893181520bd40",
+          "width": 40,
+          "margin": 1,
+          "t": 0
+        },
+        "start": {
+          "path": "recheck/added-row-raised/raised-bar/start.webp",
+          "sha256": "9ca471ed5ebf5af82431b603e3472f3cc02181c9e130d3de09fb6ea22e1fc163",
+          "width": 480,
+          "margin": 14,
+          "t": 0
+        },
+        "finish": {
+          "path": "recheck/added-row-raised/raised-bar/finish.webp",
+          "sha256": "56976bb3b10acc4a1facead4687b9c2bd669732696341771b385e28a60103cf2",
+          "width": 480,
+          "margin": 14,
+          "t": 1
+        },
+        "detail": {
+          "path": "sets/added-row-raised/raised-bar/detail.webp",
+          "sha256": "212b9b7810c9087d7370ef5d3b08ce9a82bbeef95a9b67f7a80cd4723fdf8acb",
+          "width": 288,
+          "t": 0.35,
+          "reused": true
+        },
+        "thumb": {
+          "path": "recheck/added-row-raised/raised-bar/thumb.webp",
+          "sha256": "5456d92383205b4b25e2af47af40efb041fd5492fbc17a651fb3bd0fe502c7a6",
+          "width": 160,
+          "margin": 3,
+          "t": 0
+        }
+      },
+      "source": "ac61e3360496e31e878e72ed7478777951de0c8b307d22b51ae45643e831b5b6",
+      "renderScript": "recheck-refine.mjs",
+      "hash": "6d60520bed38e491697a2e93bcc9599d4e14d01258118e3378ad60bb8f68bece",
+      "filesBasedOn": "added-row-raised/raised-bar",
+      "registration": [
+        {
+          "cx": 33.95292519031591,
+          "cy": -373.21521106570475,
+          "size": 2414.201626391555
+        },
+        {
+          "cx": 103.13655145307797,
+          "cy": -418.2107196719421,
+          "size": 1575.9598391844117
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "arm",
+            "hand",
+            "body",
+            "bar",
+            "link",
+            "lead",
+            "shorts",
+            "leg",
+            "riser"
+          ]
+        }
+      ],
+      "options": {
+        "section": true
+      },
+      "notes": "The grip and footplates are visible. Confirm the removable 108 mm seat riser.",
+      "status": "hold for review",
+      "reviewOnly": true,
+      "hardwareTrial": false,
+      "priorFlag": "Check visibility of start hands, start attachment, start cable, finish cable. The tower obscures the starting grip and footplates. Check the removable 108 mm platform before use.",
+      "check": {
+        "id": "raised-bar",
+        "samples": 101,
+        "start": [
+          0,
+          652,
+          987
+        ],
+        "lift": [
+          464.2562781357327,
+          756.3771417103981
+        ],
+        "flex": [
+          43.0241912060655,
+          112.07449852493477
+        ],
+        "wrist": 19.056574976242075,
+        "step": 5.454049442746358,
+        "tangent": 1.8318679906315083e-15,
+        "minSlotMarginMm": 36.16186015698129,
+        "maxErrorMm": 9.66673496805015e-9,
+        "routeErrorMm": 0.005753223556894227
+      },
+      "samples": 101,
+      "visibility": {
+        "hash": "6d60520bed38e491697a2e93bcc9599d4e14d01258118e3378ad60bb8f68bece",
+        "metrics": {
+          "start": {
+            "hand": 72,
+            "link": 37,
+            "bar": 66,
+            "body": 81,
+            "lead": 61,
+            "cable": 60,
+            "arm": 79
+          },
+          "finish": {
+            "hand": 34,
+            "link": 82,
+            "bar": 50,
+            "body": 61,
+            "lead": 91,
+            "cable": 59,
+            "arm": 82
+          },
+          "detail": {
+            "hand": 85,
+            "link": 77,
+            "bar": 71,
+            "body": 82,
+            "lead": 77,
+            "arm": 90
+          }
+        },
+        "warning": [],
+        "previous": [
+          "start hands",
+          "start attachment",
+          "start cable",
+          "finish cable"
+        ]
+      }
+    },
+    {
+      "code": "added-row-raised/raised-neutralhandle",
+      "model": "MNWP",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/selection-900-pulley_MNWP.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=FED0A3EF-1AB0-40AC-860C-AEE74F6EA9B3#page=36",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwb86095e2/product/MNWP/selection_900_pulley_related.jpg",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw58d79042/product/MNWP/packshot_1_1_white.jpg"
+      ],
+      "roles": {
+        "40": {
+          "path": "recheck/added-row-raised/raised-neutralhandle/40.png",
+          "sha256": "7018630ea60f69cbbb66fe7852d01e6a9b1f51004dd1688a5fe0b23a285dc572",
+          "width": 40,
+          "margin": 1,
+          "t": 0
+        },
+        "start": {
+          "path": "recheck/added-row-raised/raised-neutralhandle/start.webp",
+          "sha256": "70676143105388daf5568799b047d27da504e6a6afd81173742031c3973562bc",
+          "width": 480,
+          "margin": 14,
+          "t": 0
+        },
+        "finish": {
+          "path": "recheck/added-row-raised/raised-neutralhandle/finish.webp",
+          "sha256": "64e50b34815f539a666f3e6699d435510a7b2534b8eb967834848871713bdd37",
+          "width": 480,
+          "margin": 14,
+          "t": 1
+        },
+        "detail": {
+          "path": "sets/added-row-raised/raised-neutralhandle/detail.webp",
+          "sha256": "c9d105452fdb0382af642f0819e31cfaabab339b2dbe8c43912ef965eee08779",
+          "width": 288,
+          "t": 0.35,
+          "reused": true
+        },
+        "thumb": {
+          "path": "recheck/added-row-raised/raised-neutralhandle/thumb.webp",
+          "sha256": "1b3e2e68859e4102abbd0efd636341d1beaa41347d9496f7c34f8b550e29cc6a",
+          "width": 160,
+          "margin": 3,
+          "t": 0
+        }
+      },
+      "source": "ac61e3360496e31e878e72ed7478777951de0c8b307d22b51ae45643e831b5b6",
+      "renderScript": "recheck-refine.mjs",
+      "hash": "6d60520bed38e491697a2e93bcc9599d4e14d01258118e3378ad60bb8f68bece",
+      "filesBasedOn": "added-row-raised/raised-neutralhandle",
+      "registration": [
+        {
+          "cx": 33.95292519031591,
+          "cy": -373.21521106570475,
+          "size": 2414.201626391555
+        },
+        {
+          "cx": 103.13655145307797,
+          "cy": -418.2107196719421,
+          "size": 1575.9598391844117
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "arm",
+            "hand",
+            "body",
+            "bar",
+            "link",
+            "lead",
+            "shorts",
+            "leg",
+            "riser"
+          ]
+        }
+      ],
+      "options": {
+        "section": true
+      },
+      "notes": "The grip and footplates are visible. Confirm the removable 108 mm seat riser.",
+      "status": "hold for review",
+      "reviewOnly": true,
+      "hardwareTrial": false,
+      "priorFlag": "Check visibility of start hands, start attachment, start cable, finish cable. The tower obscures the starting grip and footplates. Check the removable 108 mm platform before use.",
+      "check": {
+        "id": "raised-neutralhandle",
+        "samples": 101,
+        "start": [
+          0,
+          724.3180643546591,
+          912.2597995186298
+        ],
+        "lift": [
+          360.35208328332294,
+          652.3864241075448
+        ],
+        "flex": [
+          35.25127371428364,
+          111.89211378212002
+        ],
+        "wrist": 23.000000000000043,
+        "step": 7.502119688370106,
+        "tangent": 1.8318679906315083e-15,
+        "minSlotMarginMm": 37.214117110162576,
+        "maxErrorMm": 1.7053025658242404e-13,
+        "routeErrorMm": 0.005714323629035789
+      },
+      "samples": 101,
+      "visibility": {
+        "hash": "6d60520bed38e491697a2e93bcc9599d4e14d01258118e3378ad60bb8f68bece",
+        "metrics": {
+          "start": {
+            "hand": 78,
+            "link": 63,
+            "bar": 59,
+            "body": 81,
+            "lead": 88,
+            "cable": 60,
+            "arm": 80
+          },
+          "finish": {
+            "hand": 49,
+            "link": 83,
+            "bar": 60,
+            "body": 64,
+            "lead": 93,
+            "cable": 60,
+            "arm": 77
+          },
+          "detail": {
+            "hand": 71,
+            "link": 81,
+            "bar": 64,
+            "body": 82,
+            "lead": 78,
+            "arm": 91
+          }
+        },
+        "warning": [],
+        "previous": [
+          "start hands",
+          "start attachment",
+          "start cable",
+          "finish cable"
+        ]
+      }
+    },
+    {
+      "code": "benchcable/seated-cuff",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer"
+      ],
+      "registration": [
+        {
+          "cx": -674.7973935281656,
+          "cy": -647.4865465931382,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": 222.39713116514457,
+          "cy": -247.25078465070578,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "band",
+            "link",
+            "lead",
+            "bar",
+            "shorts",
+            "leg"
+          ]
+        }
+      ],
+      "check": {
+        "id": "seated-cuff",
+        "samples": 101,
+        "travel": [
+          314.20023182709974
+        ],
+        "step": 8.863154938490261,
+        "error": 1.7053025658242404e-13,
+        "clearance": 281.70970621906457,
+        "flex": [
+          18.71623556983639,
+          24.902885792245264
+        ],
+        "bend": 0.0000017075472925031877,
+        "marginMm": 43.2874092430073,
+        "maxOffAxisDeg": 3.459439824895728
+      },
+      "visibility": [
+        {
+          "hand": 63,
+          "link": 94,
+          "band": 76,
+          "body": 81,
+          "lead": 97,
+          "cable": 70,
+          "arm": 88
+        },
+        {
+          "hand": 53,
+          "link": 92,
+          "band": 80,
+          "body": 85,
+          "lead": 96,
+          "cable": 81,
+          "arm": 88
+        },
+        {
+          "hand": 80,
+          "link": 95,
+          "band": 82,
+          "body": 83,
+          "lead": 97,
+          "arm": 93
+        }
+      ],
+      "source": "e52c1df8ccf662df4df9acd982596a7358c2d436b1fb306455d810db283f418d",
+      "file": "finalbench.mjs",
+      "renderScript": "final-build.mjs",
+      "section": false,
+      "roles": {
+        "40": {
+          "path": "final-review/benchcable/seated-cuff/40.png",
+          "sha256": "5e85d86c5013eb7bfdff3afd443e1127d463ba90da0e3554aa80ba886d064360",
+          "width": 40,
+          "t": 0,
+          "min": 2,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/benchcable/seated-cuff/start.webp",
+          "sha256": "382fb7512a946c46f55c9a364a7c441b2c6334a7704ceec973c54ac7116018f6",
+          "width": 480,
+          "t": 0,
+          "min": 29,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/benchcable/seated-cuff/finish.webp",
+          "sha256": "67ef6a00a9b5b1810888dd505379ce6c21b8ce6192988951f5129f319fee0960",
+          "width": 480,
+          "t": 1,
+          "min": 29,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/benchcable/seated-cuff/detail.webp",
+          "sha256": "a92a0909045f534796be15f65d65cea32996fc9a53d7064d287ffc7ebb3a0af3",
+          "width": 288,
+          "t": 0.53,
+          "min": 52,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/benchcable/seated-cuff/thumb.webp",
+          "sha256": "ceba53c5a410256528b5990cafd169334516487d14b5d1e738851594e17b4db3",
+          "width": 160,
+          "t": 0,
+          "min": 9,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/benchcable/seated-cuff/contactStart.webp",
+          "sha256": "5fe3c7d852dc524ff6c178f09773018662dd5cdffecc41240f9931210d77ec59",
+          "width": 288,
+          "t": 0,
+          "min": 52,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/benchcable/seated-cuff/contactFinish.webp",
+          "sha256": "14192b2a0e9f08f8b4804729438df679f63cd45696040a320ee79a3df9224f94",
+          "width": 288,
+          "t": 1,
+          "min": 23,
+          "edge": 0
+        }
+      },
+      "notes": "The low cable clears the seated leg and working forearm. The two setups use the same bench and pulley positions.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    },
+    {
+      "code": "benchcable/seated-handle",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer"
+      ],
+      "registration": [
+        {
+          "cx": -674.7973935281656,
+          "cy": -647.4865465931382,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": 222.39713116514457,
+          "cy": -247.25078465070578,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "band",
+            "link",
+            "lead",
+            "bar",
+            "shorts",
+            "leg"
+          ]
+        }
+      ],
+      "check": {
+        "id": "seated-handle",
+        "samples": 101,
+        "travel": [
+          360.96558693169857
+        ],
+        "step": 5.13540613037241,
+        "error": 3.410605131648481e-13,
+        "margin": 311.198245716491,
+        "flex": [
+          18.71623556983641,
+          44.57838168916243
+        ],
+        "bend": 10.327852093701377,
+        "marginMm": 47.50557420977984,
+        "maxOffAxisDeg": 2.558340615470357
+      },
+      "visibility": [
+        {
+          "hand": 52,
+          "link": 94,
+          "bar": 75,
+          "body": 81,
+          "lead": 96,
+          "cable": 68,
+          "arm": 91
+        },
+        {
+          "hand": 47,
+          "link": 95,
+          "bar": 72,
+          "body": 85,
+          "lead": 96,
+          "cable": 73,
+          "arm": 90
+        },
+        {
+          "hand": 71,
+          "link": 95,
+          "bar": 79,
+          "body": 83,
+          "lead": 97,
+          "arm": 96
+        }
+      ],
+      "source": "e52c1df8ccf662df4df9acd982596a7358c2d436b1fb306455d810db283f418d",
+      "file": "finalbench.mjs",
+      "renderScript": "final-build.mjs",
+      "section": false,
+      "roles": {
+        "40": {
+          "path": "final-review/benchcable/seated-handle/40.png",
+          "sha256": "500fbf6488e636fbfb159888bdc3553239b71bc07a11d1e9189fb0235b691978",
+          "width": 40,
+          "t": 0,
+          "min": 2,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/benchcable/seated-handle/start.webp",
+          "sha256": "474b4ac645af4f2530a43cd6fa403e2f6e1b45a0168ec5e8015cc5467978754e",
+          "width": 480,
+          "t": 0,
+          "min": 29,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/benchcable/seated-handle/finish.webp",
+          "sha256": "30b8526ad9f559bfd15052456d6de4bf69a33fbc2743cebe1af643774658174a",
+          "width": 480,
+          "t": 1,
+          "min": 29,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/benchcable/seated-handle/detail.webp",
+          "sha256": "adee0ee4a250d7a2acfdbb12bd053de5ad5c73ac85d42ca8432c485778a1bbfb",
+          "width": 288,
+          "t": 0.53,
+          "min": 52,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/benchcable/seated-handle/thumb.webp",
+          "sha256": "b8ef96516ae3a63547ec80c7731ed3e6cdb073520f62fba7d40d8b1714c479fb",
+          "width": 160,
+          "t": 0,
+          "min": 9,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/benchcable/seated-handle/contactStart.webp",
+          "sha256": "2b8a8b3c34ccfc8f6c02c4827c6f986a4f6c8f2de4cb1013660336207c83a58a",
+          "width": 288,
+          "t": 0,
+          "min": 52,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/benchcable/seated-handle/contactFinish.webp",
+          "sha256": "dd4c55fa09106496f0c47fa2656b0f3d0e1f35e41fc2e1109f5faa5f3b5de7db",
+          "width": 288,
+          "t": 1,
+          "min": 34,
+          "edge": 0
+        }
+      },
+      "notes": "The low cable clears the seated leg and working forearm. The two setups use the same bench and pulley positions.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    },
+    {
+      "code": "new-up/up-cuff",
+      "model": "MQ0B",
+      "refs": [
+        "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+        "https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=F86AEAE5-E141-4282-8645-1EFED4C844F4#page=167",
+        "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dw169d2505/product/MQ0B/MQ0B_gallery01.jpg",
+        "https://www.roguefitness.com/rogue-ctm-1-functional-trainer"
+      ],
+      "registration": [
+        {
+          "cx": -470.6212352523164,
+          "cy": -1391.6533751930424,
+          "size": 3379.4893463619355
+        },
+        {
+          "cx": -207.59614676724243,
+          "cy": -799.8485595404352,
+          "size": 1684.1377869637124
+        }
+      ],
+      "camera": [
+        {
+          "yaw": 65,
+          "elevation": 32,
+          "roll": 0,
+          "pad": 1.08
+        },
+        {
+          "yaw": 28,
+          "elevation": 61,
+          "roll": 0,
+          "pad": 1.11,
+          "groups": [
+            "body",
+            "arm",
+            "hand",
+            "band",
+            "link",
+            "lead",
+            "bar",
+            "shorts"
+          ]
+        }
+      ],
+      "check": {
+        "id": "up-cuff",
+        "samples": 101,
+        "travel": [
+          459.07991217548204
+        ],
+        "step": 11.960148534577037,
+        "error": 2.5421149729252077e-13,
+        "clearance": 300.8622398469768,
+        "flex": [
+          15.738172764352843,
+          29.454349147426957
+        ],
+        "bend": 0.0000014787793334710982
+      },
+      "visibility": [
+        {
+          "hand": 69,
+          "link": 95,
+          "band": 49,
+          "body": 64,
+          "lead": 81,
+          "cable": 59,
+          "arm": 87
+        },
+        {
+          "hand": 90,
+          "link": 39,
+          "band": 81,
+          "body": 63,
+          "lead": 93,
+          "cable": 73,
+          "arm": 74
+        },
+        {
+          "hand": 69,
+          "link": 92,
+          "band": 67,
+          "body": 81,
+          "lead": 93,
+          "arm": 92
+        }
+      ],
+      "source": "43fc9ce274c84a19a2c13c5995fb011d6db7e8a17d5d3d7a09f414764dff03e0",
+      "file": "finalfly.mjs",
+      "renderScript": "final-build.mjs",
+      "section": false,
+      "roles": {
+        "40": {
+          "path": "final-review/new-up/up-cuff/40.png",
+          "sha256": "83f124714608148712c383c21809c98d82d46d5fdff4f92231d6d981a9ef7312",
+          "width": 40,
+          "t": 0,
+          "min": 2,
+          "edge": 0
+        },
+        "start": {
+          "path": "final-review/new-up/up-cuff/start.webp",
+          "sha256": "6b86742f9eebf3ad8242177ec8b0be5ec74cc4541ae5e05d4e4028631ea5e9a3",
+          "width": 480,
+          "t": 0,
+          "min": 25,
+          "edge": 0
+        },
+        "finish": {
+          "path": "final-review/new-up/up-cuff/finish.webp",
+          "sha256": "d53a493661311d2e87dab6371b5bdad9a15e2399db2de93a11d503bd8b0f788e",
+          "width": 480,
+          "t": 1,
+          "min": 25,
+          "edge": 0
+        },
+        "detail": {
+          "path": "final-review/new-up/up-cuff/detail.webp",
+          "sha256": "f66954764fae13fb4cb2a7a0aa27680091e9e09bc655d5034c4647c656f183b2",
+          "width": 288,
+          "t": 0.47,
+          "min": 48,
+          "edge": 0
+        },
+        "thumb": {
+          "path": "final-review/new-up/up-cuff/thumb.webp",
+          "sha256": "6cc473bcd53b1523576797983d724be16b64926f2a9918e0a509cfef7998fb86",
+          "width": 160,
+          "t": 0,
+          "min": 8,
+          "edge": 0
+        },
+        "contactStart": {
+          "path": "final-review/new-up/up-cuff/contactStart.webp",
+          "sha256": "e9e92ee8b0f3e335c156c54163d721874900019f893ba75007d20425836b6f18",
+          "width": 288,
+          "t": 0,
+          "min": 48,
+          "edge": 0
+        },
+        "contactFinish": {
+          "path": "final-review/new-up/up-cuff/contactFinish.webp",
+          "sha256": "502548f42e8730307cd709c39df5ba1056457ff418db337c53ed7179327854bf",
+          "width": 288,
+          "t": 1,
+          "min": 39,
+          "edge": 0
+        }
+      },
+      "notes": "The opening arm now clears the torso. The cuff and clip stay on the working wrist.",
+      "status": "inspected, awaiting approval",
+      "reviewOnly": true,
+      "hardwareTrial": false
+    }
+  ]
+}
