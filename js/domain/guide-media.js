@@ -5,6 +5,7 @@
 
 import { artworkPositions, GRIPS } from './attachments.js';
 import { reviewedArt } from './reviewed-art.js';
+import { exerciseIcons } from './exercise-icons.js';
 
 const ROOT = new URL('../../assets/guide/', import.meta.url);
 const url = path => new URL(path, ROOT).href;
@@ -49,7 +50,17 @@ export function getGuideMedia(kind, key, attachment, grip) {
       alt:setup + '. Start position, then finish position.',
     };
   }
-  return originalMedia(kind, key, attachment, grip);
+  const media = originalMedia(kind, key, attachment, grip);
+  // Empty saved setup fields and the picker defaults describe the same base icon.
+  // The guide still uses its own pair of instructional frames.
+  if (media && kind === 'exercise' && (!attachment || attachment === 'none') && (!grip || grip === 'default')) {
+    const icon = exerciseIcons.get(key);
+    if (icon) {
+      const path = 'positions/icons/' + icon;
+      return {...media, thumbnail:url(path + '-thumb.webp'), largeIcon:url(path + '-large.webp')};
+    }
+  }
+  return media;
 }
 
 function originalMedia(kind, key, attachment, grip) {

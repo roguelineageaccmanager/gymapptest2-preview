@@ -107,13 +107,17 @@ function thumbnailFallback(art,src) {
   return thumb && thumb !== src ? html` data-guide-fallback="${thumb}"` : '';
 }
 
+function iconSource(media, detail) {
+  return sourceUrl((detail && !media?.representative && (media?.largeIcon || media?.images?.[0])) || media?.thumbnail);
+}
+
 export function setupArtwork(kind, key, attachment, { detail = false, closeup = false, grip } = {}) {
   if (kind === 'exercise' && attachment === 'none') attachment = undefined;
   const guide = kind === 'exercise' && getExerciseGuide(key);
   const id = guide ? guide.mediaKey : key;
   const showAttachmentOnly = kind === 'exercise' && attachment && !attachmentsFor?.(id).includes(attachment);
   const art = showAttachmentOnly ? getGuideMedia?.('attachment', attachment) : getGuideMedia?.(kind, id, attachment, grip);
-  const src = sourceUrl((closeup && art?.closeup) || (detail && !art?.representative && art?.images?.[0]) || art?.thumbnail);
+  const src = closeup && art?.closeup ? sourceUrl(art.closeup) : iconSource(art,detail);
   const hands = closeup && art?.closeup && positionTitle(key) === 'Grip';
   return html`<span class="setup-art${hands ? ' setup-hand-detail' : ''}" data-key="art-${kind}-${id}-${attachment || 'standard'}-${grip || 'default'}" aria-hidden="true">${icons.dumbbell}${src
     ? html`<img data-setup-art data-key="setup-${src}"${localGuideSource(src)}${detail ? thumbnailFallback(art,src) : ''} src="${src}" alt="" loading="${detail ? 'eager' : 'lazy'}" decoding="async">` : ''}</span>`;
@@ -131,7 +135,7 @@ export function exerciseIcon(exercise, thumbnail = true, detail = false) {
   const name = typeof exercise === 'string' ? exercise : exercise.name;
   const guide = thumbnail && getGuideMedia ? getExerciseGuide(name) : null;
   const media = guide && readMedia(guide.mediaKey,attachmentsFor?.(guide.mediaKey).includes(exercise.attachment) ? exercise.attachment : undefined,exercise.grip);
-  const thumb = media && sourceUrl((detail && !media.representative && media.images?.[0]) || media.thumbnail);
+  const thumb = media && iconSource(media,detail);
   return html`${info}${thumb ? html`<img class="exercise-guide-thumb" data-key="thumb-${thumb}"${localGuideSource(thumb)}${detail ? thumbnailFallback(media,thumb) : ''} src="${thumb}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}`;
 }
 

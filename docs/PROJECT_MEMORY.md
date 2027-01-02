@@ -1,5 +1,12 @@
 # Gym app project memory
 
+## Exercise icons · Preview 5.5.2 · a4b467f35ad79591
+
+- Imported 333 base exercise icons from the [Agent 2 handoff](https://github.com/roguelineageaccmanager/gymapptest2-preview/tree/09866a9046a6fa0ff12029aa6050a05bd0fe504f/artwork-lab/agent-2). Each ID has a 160 px thumbnail and the corresponding 480 px pose for larger buttons and exports. The small image remains available as a fallback. Four pairs share an identical small image. All mappings remain separate.
+- The icon lookup follows the existing 479 reviewed setups and applies only to the base exercise. Original guide frames, specific grip and attachment artwork, stored exercise IDs and histories stay unchanged. The source labels 197 studies as pose drafts. Their use as Preview icons does not establish form review. Keep the notes and the galleries on the source branch.
+- Matched all 666 WebPs to the source checksums and verified Chrome decoding, transparency and image content. Lint, worker verification, 362 unit tests, 10 Chrome UI checks including 320/390/430 px and three offline guide checks passed. The installed Preview test visited both sizes before an offline restart. As with other guide art, images cache on demand.
+- This release contains only exercise icons. Plan guide, lifting strap removal and next-set scrolling are separate work. There are no WIP labels in this release.
+
 ## Android navigation and exercise setup · Preview 5.5.2 · c04754d0107df151
 
 - Replaced broad page CSS queries with the existing router, sheet, loading and workout state plus a tour flag. Art source keys preserve processed setup images across renders. Theme and exercise changes still repaint. The Today list now lets a vertical swipe reach the page at either end.

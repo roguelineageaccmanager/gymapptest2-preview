@@ -17,8 +17,11 @@ for (const [width,theme] of [[320,'Gray'],[390,'Purple'],[430,'White']]) {
     await page.locator('.nav-btn[data-page=plan]').click();
     await page.locator('[data-plan-pane=workouts]').click();
     await page.locator('[data-edit="Logging sampler"]').click();
+    const thumb = page.locator('[data-ex="Barbell Bench Press"] .exercise-guide-thumb');
+    await expect(thumb).toHaveAttribute('src', /\/positions\/icons\/agent2\/barbell-bench-press-thumb\.webp$/);
     await page.locator('[data-ex="Barbell Bench Press"] [data-open-exercise]').click();
     const editor = page.locator('.plan-exercise-detail');
+    await expect(editor.locator('.exercise-guide-thumb')).toHaveAttribute('src', /\/positions\/icons\/agent2\/barbell-bench-press-large\.webp$/);
     const guide = page.locator('.exercise-guide-sheet');
     for (const [surface,key] of [[editor,'plan'],[guide,'guide']]) {
       if (key==='guide') await editor.locator('[data-exercise-guide]').click();

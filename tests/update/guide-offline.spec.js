@@ -3,6 +3,37 @@ import { createHash } from 'node:crypto';
 import { updateArtifacts } from '../../tools/sw-hash.mjs';
 import { build, server, workerReady, manualCheck, openOffer, applyOffer } from './fixture.js';
 
+test('new workout icons survive an offline reload after viewing both sizes', async ({page,context}) => {
+  const site = await server(build('base-icons'));
+  try {
+    await page.goto(site.url);
+    await workerReady(page);
+    await page.locator('#previewEntryDemo').click();
+    await page.locator('[data-create-demo=lab]').click();
+    await expect(page.locator('#bottomNav')).toBeVisible();
+    for (const offline of [false,true]) {
+      if (offline) {
+        await context.setOffline(true);
+        expect((await page.reload()).fromServiceWorker()).toBe(true);
+      }
+      await page.locator('.nav-btn[data-page=plan]').click();
+      await page.locator('[data-edit="Logging sampler"]').click();
+      const row = page.locator('[data-ex="Barbell Bench Press"]');
+      const checkIcon = async (target,role) => {
+        const img = target.locator('.exercise-guide-thumb');
+        await expect(img).toHaveAttribute('src',new RegExp('/icons/agent2/barbell-bench-press-'+role+'\\.webp$'));
+        await expect(img).toHaveAttribute('data-cutout','ready');
+      };
+      await checkIcon(row,'thumb');
+      await row.locator('[data-open-exercise]').click();
+      await checkIcon(page.locator('.plan-target-summary'),'large');
+    }
+  } finally {
+    await context.setOffline(false);
+    await site.close();
+  }
+});
+
 test('preview guide works offline from Training, search and read-only exercise details', async ({page,context}) => {
   const site = await server(build('guide'));
   try {

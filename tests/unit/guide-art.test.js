@@ -5,6 +5,30 @@ import { exerciseId } from '../../js/domain/exercises.js';
 import { gripOptions, setupAttachments, setupPositions, artworkPositions } from '../../js/domain/attachments.js';
 import { getGuideMedia, guideAttachments, GUIDE_MEDIA_KEYS } from '../../js/domain/guide-media.js';
 import { reviewedArt } from '../../js/domain/reviewed-art.js';
+import { exerciseIcons } from '../../js/domain/exercise-icons.js';
+
+it('matches each base icon to its exact exercise, preserving guide frames and specific setups', () => {
+  const ids = new Set(CATALOG.map(entry => exerciseId(entry.name)));
+  expect(exerciseIcons.size).toBe(333);
+  expect(new Set(exerciseIcons.values()).size).toBe(exerciseIcons.size);
+  for (const [id,stem] of exerciseIcons) {
+    expect(ids.has(id),id).toBe(true);
+    const media = getGuideMedia('exercise',id);
+    expect(getGuideMedia('exercise',id,'none','default')).toEqual(media);
+    for (const [url,role,pixels] of [[media.thumbnail,'thumb',160],[media.largeIcon,'large',480]]) {
+      expect(url).toContain('/positions/icons/' + stem + '-' + role + '.webp');
+      const file = readFileSync(new URL(url));
+      expect(file.toString('ascii',8,16)).toBe('WEBPVP8L');
+      const bits = file.readUInt32LE(21);
+      expect([1+(bits & 16383),1+((bits >>> 14) & 16383),!!(bits & (1 << 28))]).toEqual([pixels,pixels,true]);
+    }
+    expect(media.images).toHaveLength(2);
+    expect(media.images.every(url => !url.includes('/positions/icons/'))).toBe(true);
+    for (const [attachment,grip] of [['liftingstraps'],[undefined,'wide']]) {
+      expect(getGuideMedia('exercise',id,attachment,grip)?.thumbnail).not.toBe(media.thumbnail);
+    }
+  }
+});
 
 it('matches only reviewed exercise, attachment and position tuples', () => {
   const keys = new Set(), paths = new Set();
