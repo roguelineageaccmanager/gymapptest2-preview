@@ -1,0 +1,10 @@
+[
+  {"id":"single arm cable lateral raises","variant":"standing-handle"},
+  {"id":"single arm cable lateral raises","attachment":"handle","variant":"standing-handle"},
+  {"id":"single arm cable lateral raises","attachment":"softhandle","variant":"standing-softhandle"},
+  {"id":"single arm cable lateral raises","attachment":"cuff","variant":"standing-cuff"},
+  {"id":"lean away cable lateral raise","variant":"lean-handle"},
+  {"id":"lean away cable lateral raise","attachment":"handle","variant":"lean-handle"},
+  {"id":"lean away cable lateral raise","attachment":"softhandle","variant":"lean-softhandle"},
+  {"id":"lean away cable lateral raise","attachment":"cuff","variant":"lean-cuff"}
+]

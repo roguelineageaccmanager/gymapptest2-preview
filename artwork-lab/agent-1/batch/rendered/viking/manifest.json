@@ -1,0 +1,355 @@
+{
+  "family": "viking",
+  "source": "../viking/scene.mjs",
+  "sha256": "31099030c693ab78a41e54ed617a6ea53574e1cad25ac717eaf2bb2845fb4f87",
+  "checks": {
+    "neutral": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxWrist": 21,
+      "maxStep": 13.884,
+      "elbowStart": 124.797,
+      "elbowEnd": 18.001,
+      "handRise": 547.183,
+      "loadRise": 392.337
+    },
+    "overhand": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxWrist": 19.447,
+      "maxStep": 11.081,
+      "elbowStart": 120.195,
+      "elbowEnd": 22.305,
+      "handRise": 521.539,
+      "loadRise": 345.923
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "neutral": {
+      "tuples": [
+        {
+          "id": "viking press",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        },
+        {
+          "id": "viking press",
+          "attachment": "",
+          "position": "neutral",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        879.6271794069628,
+        -1030.1936231786947,
+        2560.382037052668
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/viking/neutral-start.webp",
+          "px": 480,
+          "sha256": "97a2137048ba8633bccb50c4983b027b95737fa47b0c6c433cf4d1f864d63e15",
+          "bounds": [
+            37,
+            72,
+            463,
+            461
+          ]
+        },
+        "finish": {
+          "file": "rendered/viking/neutral-finish.webp",
+          "px": 480,
+          "sha256": "a410aec11cd8154978c21c0187a7661ee97c1f8fda2ca60ed07b67545412fada",
+          "bounds": [
+            44,
+            17,
+            463,
+            461
+          ]
+        },
+        "thumb": {
+          "file": "rendered/viking/neutral-thumb.webp",
+          "px": 160,
+          "sha256": "6f2c0dd9ad852531e0d2f19e375c0d63d4d659c3251e754f202829a2898c69e7",
+          "bounds": [
+            11,
+            22,
+            156,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/viking/neutral-detail.webp",
+          "px": 288,
+          "sha256": "c91cec8cc49417fc841793fb7a479def6e28fb1bd260b5831a60c1ed8a52e259",
+          "bounds": [
+            31,
+            9,
+            256,
+            254
+          ]
+        }
+      },
+      "audit": [
+        {
+          "degrees": 0,
+          "pivot": [
+            0,
+            1940,
+            1430
+          ],
+          "contacts": [
+            [
+              -253,
+              235,
+              1550
+            ],
+            [
+              253,
+              235,
+              1550
+            ]
+          ],
+          "movingHorns": [
+            [
+              -363,
+              716,
+              1525
+            ],
+            [
+              363,
+              716,
+              1525
+            ]
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            124.79652499979002,
+            124.79652499979002
+          ],
+          "wristBend": [
+            20.952089749003807,
+            20.952089749003807
+          ]
+        },
+        {
+          "degrees": 18.95,
+          "pivot": [
+            0,
+            1940,
+            1430
+          ],
+          "contacts": [
+            [
+              -253,
+              366.37618106892205,
+              2097.1829407986766
+            ],
+            [
+              253,
+              366.37618106892205,
+              2097.1829407986766
+            ]
+          ],
+          "movingHorns": [
+            [
+              -363,
+              813.1885277739104,
+              1917.3365429143118
+            ],
+            [
+              363,
+              813.1885277739104,
+              1917.3365429143118
+            ]
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            18.0005517897394,
+            18.0005517897394
+          ],
+          "wristBend": [
+            4.2360954328747145,
+            4.2360954328747145
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.44,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          61.75938757899513,
+          -817.0152131142872,
+          1187.9647671357188
+        ]
+      },
+      "stationYaw": 0
+    },
+    "overhand": {
+      "tuples": [
+        {
+          "id": "viking press",
+          "attachment": "",
+          "position": "overhand",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        879.6271794069628,
+        -1030.1936231786947,
+        2560.382037052668
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/viking/overhand-start.webp",
+          "px": 480,
+          "sha256": "d5ff5103916784c747a873ffdfb68291eb9b2b5b513f31ff3a92c752eef6903d",
+          "bounds": [
+            16,
+            72,
+            463,
+            462
+          ]
+        },
+        "finish": {
+          "file": "rendered/viking/overhand-finish.webp",
+          "px": 480,
+          "sha256": "8d9731438c438f383a5cda44354911032f0aafa9b6a894393d08fee17989079e",
+          "bounds": [
+            23,
+            25,
+            463,
+            462
+          ]
+        },
+        "thumb": {
+          "file": "rendered/viking/overhand-thumb.webp",
+          "px": 160,
+          "sha256": "a9bd5093d631aed21c7b18149fa109ee41c7fe055d8b0161cd05719611fcca25",
+          "bounds": [
+            4,
+            22,
+            156,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/viking/overhand-detail.webp",
+          "px": 288,
+          "sha256": "d6e2511e7c3c91a2c477d42fca177bc9da6272add39767d4b2ce1f27ac47a807",
+          "bounds": [
+            31,
+            14,
+            256,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "degrees": 0,
+          "pivot": [
+            0,
+            1940,
+            1430
+          ],
+          "contacts": [
+            [
+              -370,
+              98,
+              1550
+            ],
+            [
+              370,
+              98,
+              1550
+            ]
+          ],
+          "movingHorns": [
+            [
+              -363,
+              716,
+              1525
+            ],
+            [
+              363,
+              716,
+              1525
+            ]
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            120.19529210335013,
+            120.19529210335013
+          ],
+          "wristBend": [
+            19.446744778386954,
+            19.446744778386954
+          ]
+        },
+        {
+          "degrees": 16.61,
+          "pivot": [
+            0,
+            1940,
+            1430
+          ],
+          "contacts": [
+            [
+              -370,
+              209.16436520089383,
+              2071.538779271819
+            ],
+            [
+              370,
+              209.16436520089383,
+              2071.538779271819
+            ]
+          ],
+          "movingHorns": [
+            [
+              -363,
+              794.230501920393,
+              1870.9231874946083
+            ],
+            [
+              363,
+              794.230501920393,
+              1870.9231874946083
+            ]
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            22.30477729051444,
+            22.30477729051444
+          ],
+          "wristBend": [
+            11.410571896261775,
+            11.410571896261775
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.44,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          61.75938757899513,
+          -817.0152131142872,
+          1187.9647671357188
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

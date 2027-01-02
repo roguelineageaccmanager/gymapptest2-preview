@@ -1,0 +1,9 @@
+# Gym Tracker Preview · Agent 1 artwork
+
+Open [the standalone gallery](agent-1/batch/index.html) after downloading this branch. It works offline. View one exercise and setup at a time, including the 40 px thumbnail. The [review notes](agent-1/batch/README.md), [full coverage](agent-1/batch/coverage.csv), [open entries](agent-1/batch/remaining.csv) and [camera instructions](agent-1/batch/camera-prompt.txt) accompany the artwork.
+
+This snapshot covers 210 of 300 review entries across 172 exercise IDs, including 26 provisional entries. It contains 187 mapped studies and four unassigned rail examples. All 764 WebPs passed file checks. Offline Chrome verified 191 studies and 24 combinations of viewport and appearance. Nine protected entries and a historical alias remain intact. Watch for the notes on provisional equipment, obstructed grips and unassigned widths.
+
+The three folders ghd, upper and selector contain work in progress, outside the verified gallery. Resume from the [coverage manifest](agent-1/batch/coverage.json) and the [assignment](agent-1/batch/agent-1.csv). Model sources are under agent-1. Frozen supporting modules come from artwork-lab at 8af0de4587c4c40d8bf7eacecdf596fac1f793db. The review baseline is Preview 3f979edb7c27f686df04e986e62803755a24ee84.
+
+Run npm ci from artwork-lab, then node agent-1/batch/check.mjs with Chrome installed to repeat the offline viewer checks. The archive can be rebuilt with python agent-1/batch/package.py. Keep incomplete sources separate from the catalog until geometry passes and exports are verified. No changes were made to installed assets, saved workouts, bindings or the app.

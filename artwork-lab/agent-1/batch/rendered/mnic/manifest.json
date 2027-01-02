@@ -1,0 +1,372 @@
+{
+  "family": "mnic",
+  "source": "../../studies/mnic/scene.mjs",
+  "sha256": "735d36cfe244b5f1c1b6f1e89dc7801764ce23b5b70125cdbecd180403eeef05",
+  "checks": {
+    "samples": 202,
+    "meshSamples": 10,
+    "minShinGapMm": 0.01,
+    "maxShinGapMm": 0.01,
+    "minShoeGapMm": 41.484,
+    "variants": {
+      "bilateral": {
+        "kneeFlexionDeg": [
+          18,
+          91
+        ],
+        "rollerArmLengthMm": 355.923
+      },
+      "single": {
+        "kneeFlexionDeg": [
+          18,
+          91
+        ],
+        "rollerArmLengthMm": 355.923
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 180
+  },
+  "variants": {
+    "bilateral": {
+      "tuples": [
+        {
+          "id": "seated leg curl",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        132.8959656149081,
+        -840.7676108053666,
+        1790.0601996786168
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnic/bilateral-start.webp",
+          "px": 480,
+          "sha256": "6c5a7b06cbc7631cbee878e1b2d048b76de2aa57ad02e0956efd7e04d9e41dab",
+          "bounds": [
+            48,
+            16,
+            431,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnic/bilateral-finish.webp",
+          "px": 480,
+          "sha256": "a51eb44a71aecc931bd7dc524a442765640f742f2f68c681e011846d600b4f74",
+          "bounds": [
+            111,
+            16,
+            431,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnic/bilateral-thumb.webp",
+          "px": 160,
+          "sha256": "ae0d7ce42122de50fbefd1fc34eeac7dea1f52068e05c204f959d325d8fe0f0a",
+          "bounds": [
+            14,
+            4,
+            145,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "pivotMm": [
+            0,
+            0,
+            752
+          ],
+          "rollerMm": [
+            0,
+            305.904,
+            570.056
+          ],
+          "rollerRadiusMm": 77,
+          "knees": [
+            [
+              -94,
+              0,
+              752
+            ],
+            [
+              94,
+              0,
+              752
+            ]
+          ],
+          "kneeFlex": [
+            18,
+            18
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              427.008,
+              668.998
+            ],
+            [
+              94,
+              427.008,
+              668.998
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              623.109
+            ],
+            [
+              272,
+              -372.765,
+              623.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "selectorRiseMm": 0
+        },
+        {
+          "pivotMm": [
+            0,
+            0,
+            752
+          ],
+          "rollerMm": [
+            0,
+            -84.557,
+            406.267
+          ],
+          "rollerRadiusMm": 77,
+          "knees": [
+            [
+              -94,
+              0,
+              752
+            ],
+            [
+              94,
+              0,
+              752
+            ]
+          ],
+          "kneeFlex": [
+            91,
+            91
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              45.47,
+              319.383
+            ],
+            [
+              94,
+              45.47,
+              319.383
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              623.109
+            ],
+            [
+              272,
+              -372.765,
+              623.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "selectorRiseMm": 98
+        }
+      ]
+    },
+    "single": {
+      "tuples": [
+        {
+          "id": "single leg seated leg curl",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        132.8959656149081,
+        -840.7676108053666,
+        1790.0601996786168
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnic/single-start.webp",
+          "px": 480,
+          "sha256": "652b4ed58bf9217dd177016fb36401dffc9c9227c7fd863967c37d0c539fe10d",
+          "bounds": [
+            53,
+            16,
+            431,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnic/single-finish.webp",
+          "px": 480,
+          "sha256": "a69eb70d09ba47089093ce3cda5ab5caa370fcde53a18f114262a81045c65b73",
+          "bounds": [
+            53,
+            16,
+            431,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnic/single-thumb.webp",
+          "px": 160,
+          "sha256": "65c9356c99a5208b4747002c866264113a8873503e65e1302533267cba928525",
+          "bounds": [
+            16,
+            4,
+            145,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "pivotMm": [
+            0,
+            0,
+            752
+          ],
+          "rollerMm": [
+            0,
+            305.904,
+            570.056
+          ],
+          "rollerRadiusMm": 77,
+          "knees": [
+            [
+              -94,
+              0,
+              752
+            ],
+            [
+              94,
+              0,
+              752
+            ]
+          ],
+          "kneeFlex": [
+            18,
+            7
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              427.008,
+              668.998
+            ],
+            [
+              94,
+              435,
+              752
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              623.109
+            ],
+            [
+              272,
+              -372.765,
+              623.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "selectorRiseMm": 0
+        },
+        {
+          "pivotMm": [
+            0,
+            0,
+            752
+          ],
+          "rollerMm": [
+            0,
+            -84.557,
+            406.267
+          ],
+          "rollerRadiusMm": 77,
+          "knees": [
+            [
+              -94,
+              0,
+              752
+            ],
+            [
+              94,
+              0,
+              752
+            ]
+          ],
+          "kneeFlex": [
+            91,
+            7
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              45.47,
+              319.383
+            ],
+            [
+              94,
+              435,
+              752
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              623.109
+            ],
+            [
+              272,
+              -372.765,
+              623.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "selectorRiseMm": 98
+        }
+      ]
+    }
+  }
+}

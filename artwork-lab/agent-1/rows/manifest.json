@@ -1,0 +1,1374 @@
+{
+  "status": "Private review only. No changes to bindings or application.",
+  "preview": "4f6288fedb779ab2cb9f4776ec422cba1616e0d2",
+  "artworkSource": "8af0de4587c4c40d8bf7eacecdf596fac1f793db",
+  "planning": "https://www.technogym.com/marketing-support/download/AB506ADD-F3F7-4902-BC77-83BA3423AAAA",
+  "assumptions": [
+    "The seat height, stops and athlete reach are illustrative.",
+    "The MG30 reference supplies two physical grips. No inference to four grip combinations.",
+    "The MG25 studies do not assign a hand angle to a saved width.",
+    "The nearer plate partly obscures the far arm in the chosen full view."
+  ],
+  "cutoutSHA256": "f01417618e22aab84a78593b0587126e0198e23685153c6ef7ca60b3ce2b4aa9",
+  "files": {
+    "index.html": "479447579a0f66ab463b37df1a1bb260c537e4ce90e786d5098cc899fd2bf201",
+    "review.html": "5f460d930484462f8ba1dda58f22395dc2fecc82b1a9167831f5b4b2cab70c6d",
+    "review.mjs": "b765e4f0a8ef40dd885fac0f75bae3a128c218ba581f2137f054209b9e01e467",
+    "render.mjs": "9b767575a87bda367aef67a3847d89622af49c46f2ea71192b7b63ba2ad88987",
+    "camera.mjs": "3ebd5e75f5c351c6ddac5a4ce14ee9bd15cddacaa7d01e213a9996bf4d5c1165",
+    "wheel.mjs": "a3b1f6128204c844100075dff2f1f63dd0f8f2cc4b660f6cfb993c85e5a2bf17",
+    "../mg30/pose.mjs": "b16806b916a70b302aed1d016d9d83c5f4a85cc260bff0b32b71a2de03107404",
+    "../../character/articulated.mjs": "465f0578b01997691c3e8c1ed1b9fe61a0f00a98e9a38381e17b4779dd884771",
+    "../../renderer/ink.mjs": "edb428e138ee6714f213b8d328c4d7ce8243d7e66e6ed69d3826ff588b74354e",
+    "../../studies/build.mjs": "699dafdaaab2732fcb91c9fbb1dc429a72903ae431e6f4f82d7ac3f70dc5a770"
+  },
+  "bundles": [
+    {
+      "code": "mg25single",
+      "short": "Low Row",
+      "name": "Single-Arm Plate-Loaded Low Row",
+      "model": "Technogym Pure Strength MG25",
+      "link": "https://www.technogym.com/en-INT/product/pure-strength-low-row_MG25.html",
+      "names": {
+        "neutral": "Neutral",
+        "overhand": "Overhand"
+      },
+      "note": "The upper lever lifts the plate. The free hand stays on the centre brace. Close and Wide remain separate from palm direction.",
+      "exercise_id": "single arm plate loaded low row",
+      "status": "Machine study only. No app mapping or saved position assigned.",
+      "manifest": "../mg25single/manifest.json",
+      "sha256": "1f19733dcdb0fba3663d7c2ae45796c8cf1f3c83193564ade37016c22d6d2f20",
+      "checks": {
+        "neutral": {
+          "samples": 101,
+          "meshChecks": 6,
+          "minFlex": 20.479425934979695,
+          "maxFlex": 95.0374946360295,
+          "maxWrist": 22.559551712666224,
+          "maxSkew": 18,
+          "chestGap": -0.0055731430796228665,
+          "plateRise": 158.3542623839421,
+          "parkedDegrees": 0,
+          "bracedContact": [
+            0,
+            511.7840434353196,
+            955.3065665888357
+          ],
+          "startDegrees": 10.9,
+          "endDegrees": 27
+        },
+        "overhand": {
+          "samples": 101,
+          "meshChecks": 6,
+          "minFlex": 18.46558791305705,
+          "maxFlex": 103.83840022094543,
+          "maxWrist": 14.000000000000053,
+          "maxSkew": 0,
+          "chestGap": -0.0055731430796228665,
+          "plateRise": 234.52008163464393,
+          "parkedDegrees": 0,
+          "bracedContact": [
+            0,
+            511.7840434353196,
+            955.3065665888357
+          ],
+          "startDegrees": 10.9,
+          "endDegrees": 34.9
+        }
+      }
+    },
+    {
+      "code": "mg30",
+      "short": "Row",
+      "name": "Single-Arm Plate-Loaded Row",
+      "model": "Technogym Pure Strength MG30",
+      "link": "https://www.technogym.com/en-INT/product/pure-strength-row_MG30.html",
+      "names": {
+        "neutral": "Neutral",
+        "overhand": "Overhand"
+      },
+      "note": "The pivot sits below the grip. The inner rail and horizontal return give two hand positions. No extra handles have been added.",
+      "exercise_id": "single arm plate loaded row",
+      "status": "Machine study only. No app mapping or saved position assigned.",
+      "manifest": "../mg30/manifest.json",
+      "sha256": "a47d467f6c5f1dc557945f41b9940564839fd3fb923c0159c5de8a7b6a9e9eac",
+      "checks": {
+        "neutral": {
+          "samples": 101,
+          "meshChecks": 6,
+          "travel": 462.035,
+          "rise": 314.012,
+          "maxWrist": 19,
+          "maxFlex": 141.708,
+          "maxStep": 10.219,
+          "padGap": 0.056
+        },
+        "overhand": {
+          "samples": 101,
+          "meshChecks": 6,
+          "travel": 440.944,
+          "rise": 292.694,
+          "maxWrist": 17,
+          "maxFlex": 123.936,
+          "maxStep": 10.692,
+          "padGap": 0.056
+        }
+      }
+    }
+  ],
+  "collisions": [
+    {
+      "exercise_id": "single arm iso lateral row machine",
+      "attachment": "",
+      "position": "closeNeutral",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-iso-lateral-row-machine-t.webp",
+          "sha256": "269188e8e6911f962999c354b4f79a19b3da7e58a0cbf1cb05c29b25f2bb9072"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-iso-lateral-row-machine-1.webp",
+          "sha256": "4981beeb0a88c2a5ed5f482b678426c2c3ab0d11e83c8a86ade45eda4953abae"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-iso-lateral-row-machine-2.webp",
+          "sha256": "884382d806db4926df0ec9d031f5e0e0ac03aef2865d7d058a5f85c8e6dbb755"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm iso lateral row machine",
+      "attachment": "",
+      "position": "closeOverhand",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-iso-lateral-row-machine-t.webp",
+          "sha256": "269188e8e6911f962999c354b4f79a19b3da7e58a0cbf1cb05c29b25f2bb9072"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-iso-lateral-row-machine-1.webp",
+          "sha256": "4981beeb0a88c2a5ed5f482b678426c2c3ab0d11e83c8a86ade45eda4953abae"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-iso-lateral-row-machine-2.webp",
+          "sha256": "884382d806db4926df0ec9d031f5e0e0ac03aef2865d7d058a5f85c8e6dbb755"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm iso lateral row machine",
+      "attachment": "",
+      "position": "wideOverhand",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-iso-lateral-row-machine-t.webp",
+          "sha256": "269188e8e6911f962999c354b4f79a19b3da7e58a0cbf1cb05c29b25f2bb9072"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-iso-lateral-row-machine-1.webp",
+          "sha256": "4981beeb0a88c2a5ed5f482b678426c2c3ab0d11e83c8a86ade45eda4953abae"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-iso-lateral-row-machine-2.webp",
+          "sha256": "884382d806db4926df0ec9d031f5e0e0ac03aef2865d7d058a5f85c8e6dbb755"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm plate loaded row",
+      "attachment": "",
+      "position": "closeNeutral",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-row-t.webp",
+          "sha256": "70f599e0917ac0aa4381450b00fd6c6cc9524c2b55c6dacdb3c236781bef00e0"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-row-1.webp",
+          "sha256": "8078508ccdb46ad21e5bc85042d9c05e272a33530e333482f19f00de039321f1"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-row-2.webp",
+          "sha256": "73426640d170d373eb9d3a729e2f989fdef1f1f19b248f624e203b34188673a2"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm plate loaded row",
+      "attachment": "",
+      "position": "closeOverhand",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-row-t.webp",
+          "sha256": "70f599e0917ac0aa4381450b00fd6c6cc9524c2b55c6dacdb3c236781bef00e0"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-row-1.webp",
+          "sha256": "8078508ccdb46ad21e5bc85042d9c05e272a33530e333482f19f00de039321f1"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-row-2.webp",
+          "sha256": "73426640d170d373eb9d3a729e2f989fdef1f1f19b248f624e203b34188673a2"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm plate loaded row",
+      "attachment": "",
+      "position": "wideOverhand",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-row-t.webp",
+          "sha256": "70f599e0917ac0aa4381450b00fd6c6cc9524c2b55c6dacdb3c236781bef00e0"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-row-1.webp",
+          "sha256": "8078508ccdb46ad21e5bc85042d9c05e272a33530e333482f19f00de039321f1"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-row-2.webp",
+          "sha256": "73426640d170d373eb9d3a729e2f989fdef1f1f19b248f624e203b34188673a2"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm machine high row",
+      "attachment": "",
+      "position": "neutral",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-machine-high-row-t.webp",
+          "sha256": "95ee70c40476a66befc29612fd6ec8ee0775360aad4c341f390037f678ad707a"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-machine-high-row-1.webp",
+          "sha256": "da88a92fc83d69a2faeec7338856e391c580a788a74100964544102b582a83d8"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-machine-high-row-2.webp",
+          "sha256": "b4218b948eeb2c617058eecc279a9ce2cd95a53d78a36bb624ffc75318d89d27"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm machine high row",
+      "attachment": "",
+      "position": "overhand",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-machine-high-row-t.webp",
+          "sha256": "95ee70c40476a66befc29612fd6ec8ee0775360aad4c341f390037f678ad707a"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-machine-high-row-1.webp",
+          "sha256": "da88a92fc83d69a2faeec7338856e391c580a788a74100964544102b582a83d8"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-machine-high-row-2.webp",
+          "sha256": "b4218b948eeb2c617058eecc279a9ce2cd95a53d78a36bb624ffc75318d89d27"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm machine high row",
+      "attachment": "",
+      "position": "semiUnderhand",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-machine-high-row-t.webp",
+          "sha256": "95ee70c40476a66befc29612fd6ec8ee0775360aad4c341f390037f678ad707a"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-machine-high-row-1.webp",
+          "sha256": "da88a92fc83d69a2faeec7338856e391c580a788a74100964544102b582a83d8"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-machine-high-row-2.webp",
+          "sha256": "b4218b948eeb2c617058eecc279a9ce2cd95a53d78a36bb624ffc75318d89d27"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm plate loaded low row",
+      "attachment": "",
+      "position": "close",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-low-row-t.webp",
+          "sha256": "7d5e1676a7e63a8a187421d0f78a66e7bf11ed1b3602b253a3b38961c0585a9b"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-low-row-1.webp",
+          "sha256": "580451dce9a547e2beea06caf2276dc4a7e725d93891158188a9e1f603c97a35"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-low-row-2.webp",
+          "sha256": "a9f4f3ee87c40b540a528f2aeeaa33205345f5b3c630ee11535c4860c7bbfc6c"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm plate loaded low row",
+      "attachment": "",
+      "position": "wide",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-low-row-t.webp",
+          "sha256": "7d5e1676a7e63a8a187421d0f78a66e7bf11ed1b3602b253a3b38961c0585a9b"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-low-row-1.webp",
+          "sha256": "580451dce9a547e2beea06caf2276dc4a7e725d93891158188a9e1f603c97a35"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-plate-loaded-low-row-2.webp",
+          "sha256": "a9f4f3ee87c40b540a528f2aeeaa33205345f5b3c630ee11535c4860c7bbfc6c"
+        }
+      ],
+      "sameAsBase": true,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm machine low row",
+      "attachment": "",
+      "position": "close",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-machine-low-row-t.webp",
+          "sha256": "496f5239bdbded3b69dbe96e3d7807c40bf35f890eeb2ac423a62f847e4ef8d3"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-machine-low-row-1.webp",
+          "sha256": "7c2cd5d87d188f8281d581a623f3a359669432e81bfdb709ed6dbd2c3b4377af"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-machine-low-row-2.webp",
+          "sha256": "8aa0d090860ba0a2e73ac91b5fcfa415a77586009d91458fb6c94ba144eee5c8"
+        }
+      ],
+      "sameAsBase": false,
+      "status": "Unchanged. Exact setup art pending."
+    },
+    {
+      "exercise_id": "single arm machine low row",
+      "attachment": "",
+      "position": "wide",
+      "triplet": [
+        {
+          "file": "assets/guide/figures/single-arm-machine-low-row-t.webp",
+          "sha256": "496f5239bdbded3b69dbe96e3d7807c40bf35f890eeb2ac423a62f847e4ef8d3"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-machine-low-row-1.webp",
+          "sha256": "7c2cd5d87d188f8281d581a623f3a359669432e81bfdb709ed6dbd2c3b4377af"
+        },
+        {
+          "file": "assets/guide/figures/single-arm-machine-low-row-2.webp",
+          "sha256": "8aa0d090860ba0a2e73ac91b5fcfa415a77586009d91458fb6c94ba144eee5c8"
+        }
+      ],
+      "sameAsBase": false,
+      "status": "Unchanged. Exact setup art pending."
+    }
+  ],
+  "checks": [
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/320-light-mg25single-neutral.png",
+      "sha256": "5a3b7382eb03ea3370ed7482cf25e7ba0b033add3971d3edaeb27d884204544e"
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/320-light-mg25single-overhand.png",
+      "sha256": "8e4810a7afb35a9b794508303b815f3ac3f021546b674deeeaca92958adf7902"
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/320-light-mg30-neutral.png",
+      "sha256": "cd17e59e4ea4e216db5f08537d4d58616504df8605ca586efeda5e5c86f1e9ed"
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/320-light-mg30-overhand.png",
+      "sha256": "b56de858b9df5788c46d37f24edb4bcfa1eea6bac2c14df27db1d8abbe8788b6"
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg25single-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg25single-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg30-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg30-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg25single-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg25single-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg30-neutral",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg30-overhand",
+      "width": 320,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/375-graphite-mg25single-neutral.png",
+      "sha256": "52581e389931048e4322769eb950b4fb347b912f6f2db7ad7a23b805b4649d0f"
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/375-graphite-mg25single-overhand.png",
+      "sha256": "661e3005904b7fdd3cdfa4d2f70b394392a767a4aa97f32fe3dab5e78c64fce8"
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/375-graphite-mg30-neutral.png",
+      "sha256": "34945277df3a49557ad1254ed556d5bc969472e62f9d19c4915b22b7c4a0957f"
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/375-graphite-mg30-overhand.png",
+      "sha256": "7beebb65d7ba4633c282de440b8e2c95300e6122b5a2ed1228c2d465466b6ee6"
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg25single-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg25single-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg30-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg30-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg25single-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg25single-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg30-neutral",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg30-overhand",
+      "width": 375,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/390-glass-clear-mg25single-neutral.png",
+      "sha256": "78623e4c5f73a6c64ab59e89998fe5eed2eda0adbe94dd719b227a980b4afc2e"
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/390-glass-clear-mg25single-overhand.png",
+      "sha256": "dcbef80a8fc249ab111a1bc31e2efefe5334360de84d9c427161523867527abe"
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/390-glass-clear-mg30-neutral.png",
+      "sha256": "23b7e5b2994b44197a84117472315c1c2a2a73f35ce5d0a174a69cf1d059d64d"
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/390-glass-clear-mg30-overhand.png",
+      "sha256": "e3de3793c54f6677d6e3484b672182a2f6d60a88a97d4c6f972f440c7f302e5e"
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg25single-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg25single-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg30-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg30-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg25single-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg25single-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg30-neutral",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg30-overhand",
+      "width": 390,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg25single-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg25single-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg30-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "key": "mg30-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg25single-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/430-glass-clear-outline-mg25single-neutral.png",
+      "sha256": "4bfd42d9f20d8994ee9f9a9db775b5bb6fa891c54fb39404ee94e1dfb25e91e6"
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg25single-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/430-glass-clear-outline-mg25single-overhand.png",
+      "sha256": "1db0829331e28b96b906d055273a227516d0615dfda312250beff3e9d6253c76"
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg30-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/430-glass-clear-outline-mg30-neutral.png",
+      "sha256": "6d1cc4a2ffba26fdcfd7e41cb581b8c84e88dea7dcb4d8ca48cbc5e6fd47df14"
+    },
+    {
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "key": "mg30-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4,
+      "file": "phones/430-glass-clear-outline-mg30-overhand.png",
+      "sha256": "50a911d392798ee0d80bd4e37bab9d22829683eb2d64720d3c035caec51566b5"
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg25single-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg25single-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg30-neutral",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    },
+    {
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "key": "mg30-overhand",
+      "width": 430,
+      "problems": [],
+      "frames": 4
+    }
+  ],
+  "images": [
+    {
+      "file": "mg25single-neutral.png",
+      "sha256": "09f39e6c0fcbedfbe4cea47e859eab4ea762e706ce827f5c3e510b8fc1161a36"
+    },
+    {
+      "file": "mg25single-overhand.png",
+      "sha256": "34dc8e628b6c68d6f338bb013b23adcd750bb1fac351c52027884d2f7ed56117"
+    },
+    {
+      "file": "mg30-neutral.png",
+      "sha256": "be26ed0bfeca9cff775845a69097e2f59375c2f8397b8824230b7871da75bf4c"
+    },
+    {
+      "file": "mg30-overhand.png",
+      "sha256": "41ae7f9f51636143a9474491710f688220fd86750791ca61948c685edbe485c1"
+    },
+    {
+      "file": "phones/320-light-mg25single-neutral.png",
+      "sha256": "5a3b7382eb03ea3370ed7482cf25e7ba0b033add3971d3edaeb27d884204544e"
+    },
+    {
+      "file": "phones/320-light-mg25single-overhand.png",
+      "sha256": "8e4810a7afb35a9b794508303b815f3ac3f021546b674deeeaca92958adf7902"
+    },
+    {
+      "file": "phones/320-light-mg30-neutral.png",
+      "sha256": "cd17e59e4ea4e216db5f08537d4d58616504df8605ca586efeda5e5c86f1e9ed"
+    },
+    {
+      "file": "phones/320-light-mg30-overhand.png",
+      "sha256": "b56de858b9df5788c46d37f24edb4bcfa1eea6bac2c14df27db1d8abbe8788b6"
+    },
+    {
+      "file": "phones/375-graphite-mg25single-neutral.png",
+      "sha256": "52581e389931048e4322769eb950b4fb347b912f6f2db7ad7a23b805b4649d0f"
+    },
+    {
+      "file": "phones/375-graphite-mg25single-overhand.png",
+      "sha256": "661e3005904b7fdd3cdfa4d2f70b394392a767a4aa97f32fe3dab5e78c64fce8"
+    },
+    {
+      "file": "phones/375-graphite-mg30-neutral.png",
+      "sha256": "34945277df3a49557ad1254ed556d5bc969472e62f9d19c4915b22b7c4a0957f"
+    },
+    {
+      "file": "phones/375-graphite-mg30-overhand.png",
+      "sha256": "7beebb65d7ba4633c282de440b8e2c95300e6122b5a2ed1228c2d465466b6ee6"
+    },
+    {
+      "file": "phones/390-glass-clear-mg25single-neutral.png",
+      "sha256": "78623e4c5f73a6c64ab59e89998fe5eed2eda0adbe94dd719b227a980b4afc2e"
+    },
+    {
+      "file": "phones/390-glass-clear-mg25single-overhand.png",
+      "sha256": "dcbef80a8fc249ab111a1bc31e2efefe5334360de84d9c427161523867527abe"
+    },
+    {
+      "file": "phones/390-glass-clear-mg30-neutral.png",
+      "sha256": "23b7e5b2994b44197a84117472315c1c2a2a73f35ce5d0a174a69cf1d059d64d"
+    },
+    {
+      "file": "phones/390-glass-clear-mg30-overhand.png",
+      "sha256": "e3de3793c54f6677d6e3484b672182a2f6d60a88a97d4c6f972f440c7f302e5e"
+    },
+    {
+      "file": "phones/430-glass-clear-outline-mg25single-neutral.png",
+      "sha256": "4bfd42d9f20d8994ee9f9a9db775b5bb6fa891c54fb39404ee94e1dfb25e91e6"
+    },
+    {
+      "file": "phones/430-glass-clear-outline-mg25single-overhand.png",
+      "sha256": "1db0829331e28b96b906d055273a227516d0615dfda312250beff3e9d6253c76"
+    },
+    {
+      "file": "phones/430-glass-clear-outline-mg30-neutral.png",
+      "sha256": "6d1cc4a2ffba26fdcfd7e41cb581b8c84e88dea7dcb4d8ca48cbc5e6fd47df14"
+    },
+    {
+      "file": "phones/430-glass-clear-outline-mg30-overhand.png",
+      "sha256": "50a911d392798ee0d80bd4e37bab9d22829683eb2d64720d3c035caec51566b5"
+    }
+  ]
+}

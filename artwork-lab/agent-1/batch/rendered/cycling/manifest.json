@@ -1,0 +1,166 @@
+{
+  "family": "cycling",
+  "source": "../cycling/scene.mjs",
+  "sha256": "71c2628c2bfb78199169b5e25ed806f53f8669b89f80d43ada42ce16cbeddf0d",
+  "checks": {
+    "samples": 201,
+    "meshes": 11,
+    "angle": 116.68375159000495,
+    "clearance": 76.94275093908601,
+    "wheelbase": 1031,
+    "crank": 172.5
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "road": {
+      "tuples": [
+        {
+          "id": "outdoor cycling",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        91.66757177452524,
+        -721.470638717002,
+        1797.3799129480904
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cycling/road-start.webp",
+          "px": 480,
+          "sha256": "5d454134f2b524d48179bb20bed5b20522f65a3a5bcb53850a5c58ec89f4b161",
+          "bounds": [
+            28,
+            16,
+            451,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/cycling/road-finish.webp",
+          "px": 480,
+          "sha256": "d201b3e46bb59655919f339d10d030cfb70736209be81a69997df3786d7634cd",
+          "bounds": [
+            28,
+            16,
+            451,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cycling/road-thumb.webp",
+          "px": 160,
+          "sha256": "bfde2096a280543682afa9d99f463816136a127e39c905460ae4022695d1d949",
+          "bounds": [
+            8,
+            4,
+            151,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/cycling/road-detail.webp",
+          "px": 288,
+          "sha256": "c684b7881e5d18e8f364975c376b0fcaed9a84388cc388c0bb32e402ef30e525",
+          "bounds": [
+            22,
+            9,
+            265,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "road",
+          "wheelbase": 1031,
+          "radius": 343,
+          "drop": 80,
+          "hub": [
+            0,
+            0,
+            263
+          ],
+          "pedals": [
+            [
+              -161,
+              -139.55543152967843,
+              161.6070439795484
+            ],
+            [
+              161,
+              139.55543152967843,
+              364.3929560204516
+            ]
+          ],
+          "hands": [
+            [
+              -218,
+              482,
+              1026
+            ],
+            [
+              218,
+              482,
+              1026
+            ]
+          ]
+        },
+        {
+          "machine": "road",
+          "wheelbase": 1031,
+          "radius": 343,
+          "drop": 80,
+          "hub": [
+            0,
+            0,
+            263
+          ],
+          "pedals": [
+            [
+              -161,
+              139.55543152967843,
+              364.3929560204516
+            ],
+            [
+              161,
+              -139.55543152967843,
+              161.60704397954837
+            ]
+          ],
+          "hands": [
+            [
+              -218,
+              482,
+              1026
+            ],
+            [
+              218,
+              482,
+              1026
+            ]
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.32,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          143.14235307630804,
+          -654.4731990874052,
+          997.1394652077396
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

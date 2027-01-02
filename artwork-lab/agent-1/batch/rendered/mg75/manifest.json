@@ -1,0 +1,292 @@
+{
+  "family": "mg75",
+  "source": "../../studies/mg75/scene.mjs",
+  "sha256": "8a1d028a404ce2c54b9a4307d7dc30d5dfb36f713fef305b8f782dfd15c03174",
+  "checks": {
+    "samples": 505,
+    "meshSamples": 15,
+    "discDiameterMm": 450,
+    "panelMm": [
+      668,
+      484
+    ],
+    "trackDeg": 40,
+    "headGapMm": 0,
+    "backGapMm": 0.131,
+    "seatGapMm": -1.143,
+    "variants": {
+      "feetStandard": {
+        "travelMm": 244.301,
+        "edgeClearanceMm": 87.988,
+        "minStopClearanceMm": 185.473,
+        "kneeFlexionDeg": [
+          89,
+          18
+        ],
+        "ankleAngleDeg": [
+          74.467,
+          105.953
+        ],
+        "solePenetrationMm": 0
+      },
+      "feetNarrow": {
+        "travelMm": 243.135,
+        "edgeClearanceMm": 28.795,
+        "minStopClearanceMm": 189.517,
+        "kneeFlexionDeg": [
+          89,
+          18
+        ],
+        "ankleAngleDeg": [
+          73.624,
+          105.345
+        ],
+        "solePenetrationMm": 0
+      },
+      "feetWide": {
+        "travelMm": 246.874,
+        "edgeClearanceMm": 25.402,
+        "minStopClearanceMm": 176.668,
+        "kneeFlexionDeg": [
+          89,
+          18
+        ],
+        "ankleAngleDeg": [
+          75.601,
+          106.719
+        ],
+        "solePenetrationMm": 0
+      },
+      "feetHigh": {
+        "travelMm": 250.899,
+        "edgeClearanceMm": 27.481,
+        "minStopClearanceMm": 143.53,
+        "kneeFlexionDeg": [
+          89,
+          18
+        ],
+        "ankleAngleDeg": [
+          81.545,
+          110.927
+        ],
+        "solePenetrationMm": 0
+      },
+      "feetLow": {
+        "travelMm": 240.662,
+        "edgeClearanceMm": 27.782,
+        "minStopClearanceMm": 217.874,
+        "kneeFlexionDeg": [
+          89,
+          18
+        ],
+        "ankleAngleDeg": [
+          67.613,
+          101.056
+        ],
+        "solePenetrationMm": 0
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "feetStandard": {
+      "tuples": [
+        {
+          "id": "linear leg press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        519.1617866600558,
+        -752.0311166548605,
+        2909.270923980332
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg75/feetStandard-start.webp",
+          "px": 480,
+          "sha256": "b841d5929086afb2161a286ab98887bcfceb87646e4bafe6ca14ac32c9567036",
+          "bounds": [
+            16,
+            73,
+            463,
+            407
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg75/feetStandard-finish.webp",
+          "px": 480,
+          "sha256": "bb8135e05a4e96b62c54658066a5758a87462f8936984d913da5696093820f2e",
+          "bounds": [
+            16,
+            73,
+            463,
+            407
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg75/feetStandard-thumb.webp",
+          "px": 160,
+          "sha256": "483d5d4d72cf63734e59f827cd8a9c2dd5c1347f71d1a99bc143df63f2ea381d",
+          "bounds": [
+            4,
+            23,
+            156,
+            137
+          ]
+        },
+        "detail": {
+          "file": "rendered/mg75/feetStandard-detail.webp",
+          "px": 288,
+          "sha256": "f5b2a95d59b424d858dd08a3f25e1a943634255a708e76db1c4052b2328a8e1d",
+          "bounds": [
+            9,
+            29,
+            278,
+            258
+          ]
+        }
+      },
+      "audit": [
+        {
+          "headRecline": 18.294,
+          "feet": [
+            [
+              -164,
+              436.872,
+              881.933
+            ],
+            [
+              164,
+              436.872,
+              881.933
+            ]
+          ],
+          "kneeFlex": [
+            89,
+            89
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              190
+            ],
+            [
+              264,
+              15,
+              190
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            668,
+            484
+          ],
+          "plateCenter": [
+            0,
+            408.979,
+            941.749
+          ],
+          "trackDeg": 40,
+          "sledTravelMm": 0,
+          "strokeMm": 244.301,
+          "discDiameterMm": 450,
+          "discCenters": [
+            [
+              -418,
+              513.979,
+              826.749
+            ],
+            [
+              418,
+              513.979,
+              826.749
+            ]
+          ]
+        },
+        {
+          "headRecline": 18.294,
+          "feet": [
+            [
+              -164,
+              624.018,
+              1038.967
+            ],
+            [
+              164,
+              624.018,
+              1038.967
+            ]
+          ],
+          "kneeFlex": [
+            18,
+            18
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              190
+            ],
+            [
+              264,
+              15,
+              190
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            668,
+            484
+          ],
+          "plateCenter": [
+            0,
+            596.125,
+            1098.783
+          ],
+          "trackDeg": 40,
+          "sledTravelMm": 244.301,
+          "strokeMm": 244.301,
+          "discDiameterMm": 450,
+          "discCenters": [
+            [
+              -418,
+              701.125,
+              983.783
+            ],
+            [
+              418,
+              701.125,
+              983.783
+            ]
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.6611818732792637,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          326.5075525923832,
+          -66.96633093123233,
+          937.5380244292624
+        ]
+      }
+    }
+  }
+}

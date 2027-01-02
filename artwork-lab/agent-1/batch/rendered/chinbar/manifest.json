@@ -1,0 +1,319 @@
+{
+  "family": "chinbar",
+  "source": "../chinbar/scene.mjs",
+  "sha256": "e5120389b610de7baaff3a678f4173907d7c38b6de9830745d4c07e257762c18",
+  "checks": {
+    "strict": {
+      "samples": 101,
+      "meshChecks": 21,
+      "minSoleZ": 26.130892321077113,
+      "maxElbow": 129.9725317058766,
+      "maxWrist": 25.000000000000018,
+      "clearance": 34.34238510318476,
+      "maxStep": 31.258284444926804
+    },
+    "kip": {
+      "samples": 101,
+      "meshChecks": 21,
+      "minSoleZ": 826.155805602788,
+      "maxElbow": 125.26639589726614,
+      "maxWrist": 23.082141464008483,
+      "clearance": 35.515884830606055,
+      "maxStep": 20.505109080339484
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "strict": {
+      "tuples": [
+        {
+          "id": "muscle up",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        44.77782625998242,
+        -1106.768950894304,
+        3588.079979663814
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/chinbar/strict-start.webp",
+          "px": 480,
+          "sha256": "0ce4cd30ef4373171d8ffa550d3eecb90f68b507b3e22e1b577eaaf1e4fd6280",
+          "bounds": [
+            109,
+            62,
+            359,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/chinbar/strict-finish.webp",
+          "px": 480,
+          "sha256": "672c3610366f749dbbcdd3f3c3dc98ca29dfbb1836b6f79aa464343dae660258",
+          "bounds": [
+            109,
+            16,
+            359,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/chinbar/strict-thumb.webp",
+          "px": 160,
+          "sha256": "82fd61eee2ac3205dba9f8cb3118b693efaebfcbe95d442aa988ca7048b5b6b3",
+          "bounds": [
+            34,
+            19,
+            121,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/chinbar/strict-detail.webp",
+          "px": 288,
+          "sha256": "968b9b210362900bd074a5f04524d979627f5448960b763e28bf321da526bf50",
+          "bounds": [
+            48,
+            9,
+            253,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "hands": [
+            [
+              -282,
+              0,
+              2286
+            ],
+            [
+              282,
+              0,
+              2286
+            ]
+          ],
+          "railHeight": 2286,
+          "spacing": 564,
+          "knees": [
+            [
+              -94,
+              -1.1087049621659872,
+              661.2349701876662
+            ],
+            [
+              94,
+              -1.1087049621659872,
+              661.2349701876662
+            ]
+          ],
+          "hip": [
+            0,
+            -54,
+            1092
+          ],
+          "flexion": 9.573230732223974
+        },
+        {
+          "hands": [
+            [
+              -282,
+              0,
+              2286
+            ],
+            [
+              282,
+              0,
+              2286
+            ]
+          ],
+          "railHeight": 2286,
+          "spacing": 564,
+          "knees": [
+            [
+              -94,
+              -212.89129503783397,
+              1935.2349701876662
+            ],
+            [
+              94,
+              -212.89129503783397,
+              1935.2349701876662
+            ]
+          ],
+          "hip": [
+            0,
+            -160,
+            2366
+          ],
+          "flexion": 32.84119119437544
+        }
+      ],
+      "detail": {
+        "time": 0.15,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -25.462138216989274,
+          -804.5625441619433,
+          1065.567276521015
+        ]
+      },
+      "stationYaw": 0
+    },
+    "kip": {
+      "tuples": [
+        {
+          "id": "kipping muscle up",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        44.77782625998242,
+        -1106.768950894304,
+        3588.079979663814
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/chinbar/kip-start.webp",
+          "px": 480,
+          "sha256": "cf0d006a979dc5273fa63317b40099ec3abfb288d02aaaec6ed8a4968154a80f",
+          "bounds": [
+            109,
+            62,
+            371,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/chinbar/kip-finish.webp",
+          "px": 480,
+          "sha256": "5befc8e294e94d0c79f1149b9fcd2c07b5f80ce4b6b549c2104c6dd15e3fdf7c",
+          "bounds": [
+            109,
+            16,
+            359,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/chinbar/kip-thumb.webp",
+          "px": 160,
+          "sha256": "e318c28d97b722b816bba49e11a7d01e090536249bf668922901d430e7185925",
+          "bounds": [
+            34,
+            19,
+            125,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/chinbar/kip-detail.webp",
+          "px": 288,
+          "sha256": "7dd62f4306715fc32d639d3687f528be6e2ae90f995693df24e581d7dd438942",
+          "bounds": [
+            34,
+            9,
+            253,
+            250
+          ]
+        }
+      },
+      "audit": [
+        {
+          "hands": [
+            [
+              -282,
+              0,
+              2286
+            ],
+            [
+              282,
+              0,
+              2286
+            ]
+          ],
+          "railHeight": 2286,
+          "spacing": 564,
+          "knees": [
+            [
+              -94,
+              444.8265974210843,
+              1121.5632577966599
+            ],
+            [
+              94,
+              444.8265974210843,
+              1121.5632577966599
+            ]
+          ],
+          "hip": [
+            0,
+            37,
+            1270
+          ],
+          "flexion": 20.12690904167786
+        },
+        {
+          "hands": [
+            [
+              -282,
+              0,
+              2286
+            ],
+            [
+              282,
+              0,
+              2286
+            ]
+          ],
+          "railHeight": 2286,
+          "spacing": 564,
+          "knees": [
+            [
+              -94,
+              -269.99410269025583,
+              1941.8916547962176
+            ],
+            [
+              94,
+              -269.99410269025583,
+              1941.8916547962176
+            ]
+          ],
+          "hip": [
+            0,
+            -165,
+            2363
+          ],
+          "flexion": 35.90078692904129
+        }
+      ],
+      "detail": {
+        "time": 0.15,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -25.462138216989274,
+          -804.5625441619433,
+          1065.567276521015
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

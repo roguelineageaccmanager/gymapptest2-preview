@@ -1,0 +1,7 @@
+# DJR0NDT rowing machine
+
+Rebuild from the repository root with `node artwork-lab/studies/build.mjs skillrow` and `node artwork-lab/studies/cycles/review.mjs skillrow`.
+
+The [Technogym Skillrow user guide, pages 6–8](https://media.wpd.digital/qicraft/uploads/sites/12/2020/11/SkillRow-user-manual.pdf#page=8) provided the seat carriage, instep straps, phone bracket and sequence. [Skill Line, page 77](https://storage.googleapis.com/stateless-www-sadecor-co-za/2023/06/Technogym-Skill-Line-Catalogue.pdf#page=77) lists a 2435 × 629 × 1280 mm station. The [manufacturer reference](https://www.technogym.com/en-INT/product/skillrow_DJR0NDT.html) and the cached side view guided the housing. The illustration uses a sliding saddle, leg drive followed by opening the trunk and a late arm pull. Tether length grows from 454 to 1621 mm as the grip moves away from the fairlead. The handle contacts stay fixed at ±215 mm on the shaft.
+
+The [full pair](../../comparisons/skillrow/sheet.png) and [small reductions](../../comparisons/skillrow/sizes.png) use one front-side camera. The flywheel can occlude a far shoe. [Checks](../../comparisons/skillrow/views.json) cover 101 stroke samples, frame invariance, seat contact, fixed feet, elbow and knee limits and cable payout. Five unique transparent files passed [image verification](../../comparisons/skillrow/quality.json). The exact footrest settings, internal return and actual athlete stroke length remain illustrative.

@@ -1,0 +1,468 @@
+{
+  "family": "cardiofive",
+  "source": "../../studies/cardiofive/scene.mjs",
+  "sha256": "dc2dcf02741e760aeffe52556dbdbaf0a25b8919cc2ef1f0eb03764b217fddf3",
+  "checks": {
+    "samples": 505,
+    "maxError": 9.908092124533141e-9,
+    "stats": {
+      "arc": {
+        "kneeDegrees": [
+          44.482,
+          64.635
+        ],
+        "ankleDegrees": [
+          72.624,
+          87.902
+        ],
+        "elbowDegrees": [
+          52.154,
+          106.076
+        ],
+        "wristDegrees": [
+          0.114,
+          22
+        ],
+        "jointTravelMm": [
+          0.067,
+          12.108
+        ],
+        "fingerRadiiMm": [
+          14.237,
+          15.06
+        ]
+      },
+      "lateralx": {
+        "kneeDegrees": [
+          45.617,
+          92.808
+        ],
+        "ankleDegrees": [
+          72.759,
+          87.157
+        ],
+        "elbowDegrees": [
+          64.373,
+          124.136
+        ],
+        "wristDegrees": [
+          15.317,
+          22
+        ],
+        "jointTravelMm": [
+          0.036,
+          8.236
+        ],
+        "fingerRadiiMm": [
+          14.237,
+          15.06
+        ]
+      },
+      "rope": {
+        "kneeDegrees": [
+          23.014,
+          25.598
+        ],
+        "ankleDegrees": [
+          74.062,
+          85.141
+        ],
+        "elbowDegrees": [
+          74.111,
+          119.057
+        ],
+        "wristDegrees": [
+          9.249,
+          22
+        ],
+        "jointTravelMm": [
+          0,
+          18.27
+        ],
+        "fingerRadiiMm": [
+          14.237,
+          15.06
+        ]
+      },
+      "jlx": {
+        "kneeDegrees": [
+          68.957,
+          107.947
+        ],
+        "ankleDegrees": [
+          60.626,
+          83.143
+        ],
+        "elbowDegrees": [
+          45.984,
+          82.643
+        ],
+        "wristDegrees": [
+          10.947,
+          14.082
+        ],
+        "jointTravelMm": [
+          0.04,
+          5.02
+        ],
+        "fingerRadiiMm": [
+          23.437,
+          24.26
+        ]
+      },
+      "tsa": {
+        "kneeDegrees": [
+          50.14,
+          104.996
+        ],
+        "ankleDegrees": [
+          62.686,
+          75.339
+        ],
+        "elbowDegrees": [
+          51.47,
+          98.327
+        ],
+        "wristDegrees": [
+          13.664,
+          16.88
+        ],
+        "jointTravelMm": [
+          0.069,
+          4.804
+        ],
+        "fingerRadiiMm": [
+          14.237,
+          15.06
+        ]
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "arc": {
+      "tuples": [
+        {
+          "id": "arc trainer",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -79.75432601794813,
+        216.241845993011,
+        2352.1406914027707
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cardiofive/arc-start.webp",
+          "px": 480,
+          "sha256": "277955450cfc28e2ca993060626d505e1665de9ed62501a5fd0e4d463e7f2be6",
+          "bounds": [
+            21,
+            16,
+            459,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/cardiofive/arc-finish.webp",
+          "px": 480,
+          "sha256": "a9e97599bc8337e82259607e421d19c5cd452f375c064e89a44e28b4da5b33ac",
+          "bounds": [
+            21,
+            16,
+            459,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cardiofive/arc-thumb.webp",
+          "px": 160,
+          "sha256": "623749186cb7775de230ee2c7bfa3e51493142c20a710b86288ed65015f7a3f4",
+          "bounds": [
+            5,
+            4,
+            154,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "id": "arc trainer",
+          "yaw": 76,
+          "elevation": 16,
+          "scale": 1.019953773661565
+        },
+        {
+          "id": "arc trainer",
+          "yaw": 76,
+          "elevation": 16,
+          "scale": 1.019953773661565
+        }
+      ]
+    },
+    "lateralx": {
+      "tuples": [
+        {
+          "id": "lateral elliptical",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -9.280919472434732,
+        167.00298755976178,
+        2369.891986778487
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cardiofive/lateralx-start.webp",
+          "px": 480,
+          "sha256": "75f3f47aa8e2e12fd86092bedbba2057753e30c89efdb1d25463283d1870d05a",
+          "bounds": [
+            71,
+            16,
+            408,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/cardiofive/lateralx-finish.webp",
+          "px": 480,
+          "sha256": "98e71561844d5cfc42eb8ce16e4fe1998c232aabf04ae66e1bdc581eb17a6b2c",
+          "bounds": [
+            71,
+            23,
+            408,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cardiofive/lateralx-thumb.webp",
+          "px": 160,
+          "sha256": "8681dfcec10d578009e26a78479589b6d78db54f20bf5bb83b89e0125bffbb1f",
+          "bounds": [
+            22,
+            5,
+            137,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "id": "lateral elliptical",
+          "yaw": -10,
+          "elevation": 23,
+          "scale": 1.0115772782503412
+        },
+        {
+          "id": "lateral elliptical",
+          "yaw": -10,
+          "elevation": 23,
+          "scale": 1.0115772782503412
+        }
+      ]
+    },
+    "rope": {
+      "tuples": [
+        {
+          "id": "continuous rope pull",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        33.3331974775611,
+        201.54791404017197,
+        2178.8849109143384
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cardiofive/rope-start.webp",
+          "px": 480,
+          "sha256": "c2567d278b62eb1d7e31f87f14c975ed0c683aa102dd8c161e29d1adc7d0e27b",
+          "bounds": [
+            89,
+            16,
+            390,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/cardiofive/rope-finish.webp",
+          "px": 480,
+          "sha256": "014a575a839aca79cf8f06ea14c7fd9ea32cf0e85e1c1474a9ca0680def7fda7",
+          "bounds": [
+            89,
+            16,
+            390,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cardiofive/rope-thumb.webp",
+          "px": 160,
+          "sha256": "687fedffa1906bd54ceedc2d1da73b4f7a62b33b7446834f0021d5db535062b8",
+          "bounds": [
+            28,
+            4,
+            131,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "id": "continuous rope pull",
+          "yaw": 78,
+          "elevation": 14,
+          "scale": 0.8624506978464305
+        },
+        {
+          "id": "continuous rope pull",
+          "yaw": 78,
+          "elevation": 14,
+          "scale": 0.8624506978464305
+        }
+      ]
+    },
+    "jlx": {
+      "tuples": [
+        {
+          "id": "inclined ladder climber",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        225.580138206975,
+        -38.09833022036645,
+        1971.8706641298538
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cardiofive/jlx-start.webp",
+          "px": 480,
+          "sha256": "3a247f761a2215bb1fc3a14609b08c7ca86dd1d4e64619f50a11cbbd70ec09dc",
+          "bounds": [
+            16,
+            20,
+            463,
+            459
+          ]
+        },
+        "finish": {
+          "file": "rendered/cardiofive/jlx-finish.webp",
+          "px": 480,
+          "sha256": "bfecafc0db9f17d265d81e7fe4d11fa075b38a287bc84d9480d01ca810975a35",
+          "bounds": [
+            16,
+            20,
+            463,
+            459
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cardiofive/jlx-thumb.webp",
+          "px": 160,
+          "sha256": "8e6544d3ea36bebc3d46273d60cf8d891f4dc2561a4eb1db2de890851bbb0962",
+          "bounds": [
+            4,
+            5,
+            155,
+            154
+          ]
+        }
+      },
+      "audit": [
+        {
+          "id": "inclined ladder climber",
+          "yaw": 41,
+          "elevation": 20,
+          "scale": 0.9138530342432977
+        },
+        {
+          "id": "inclined ladder climber",
+          "yaw": 41,
+          "elevation": 20,
+          "scale": 0.9138530342432977
+        }
+      ]
+    },
+    "tsa": {
+      "tuples": [
+        {
+          "id": "vertical climber",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        27.367999758356518,
+        264.42522308592623,
+        2000.0437384873958
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cardiofive/tsa-start.webp",
+          "px": 480,
+          "sha256": "efd4b7264155b3c057a09dc2156f3e78d7e668299e3c3f73542e9f1da68f6cd8",
+          "bounds": [
+            64,
+            16,
+            415,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/cardiofive/tsa-finish.webp",
+          "px": 480,
+          "sha256": "5b0ccaefab8497f1ceee95d6880a93e8c0a0906b2a321ac2522bf65278fca08a",
+          "bounds": [
+            64,
+            16,
+            415,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cardiofive/tsa-thumb.webp",
+          "px": 160,
+          "sha256": "d995aedf1170e67b8117ba29de84f58b1096ff95580e61e0d2247aa04daaf5f5",
+          "bounds": [
+            20,
+            4,
+            139,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "id": "vertical climber",
+          "yaw": 69,
+          "elevation": 14,
+          "scale": 0.8523380761035564
+        },
+        {
+          "id": "vertical climber",
+          "yaw": 69,
+          "elevation": 14,
+          "scale": 0.8523380761035564
+        }
+      ]
+    }
+  }
+}

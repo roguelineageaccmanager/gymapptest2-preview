@@ -1,0 +1,117 @@
+{
+  "family": "skillrow",
+  "source": "../../studies/skillrow/scene.mjs",
+  "sha256": "e9245098264755231184840777800df6a34a161a6a172b014ddf70e4eea7f922",
+  "checks": {
+    "samples": 101,
+    "maxError": 8.781626092968509e-9,
+    "elbowDegrees": [
+      12.684,
+      122.445
+    ],
+    "kneeDegrees": [
+      19.664,
+      113.324
+    ],
+    "wristDegrees": [
+      0.366,
+      17
+    ],
+    "ankleDegrees": [
+      63.106,
+      119.386
+    ],
+    "tetherMm": [
+      453.546,
+      1621.4
+    ],
+    "maxJointStepMm": 24.85891146340207
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "row": {
+      "tuples": [
+        {
+          "id": "rowing machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        13.569846627694574,
+        -424.4463357363104,
+        2561.2074763644528
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/skillrow/row-start.webp",
+          "px": 480,
+          "sha256": "c7d4e08c0b9c2aac647d3ae5f29c59d25afb1e30a80c569788406fc0f904e86f",
+          "bounds": [
+            25,
+            85,
+            463,
+            394
+          ]
+        },
+        "finish": {
+          "file": "rendered/skillrow/row-finish.webp",
+          "px": 480,
+          "sha256": "57546efe078ffdb30e9b9c3c917286e4c9df8375ac5c91db9f1692dacb6178d7",
+          "bounds": [
+            16,
+            85,
+            463,
+            394
+          ]
+        },
+        "thumb": {
+          "file": "rendered/skillrow/row-thumb.webp",
+          "px": 160,
+          "sha256": "4b05bf8e36508bbdfb14c3dc01a280dfd1f590f6270c6164bf67d749f1e53e4d",
+          "bounds": [
+            7,
+            27,
+            156,
+            132
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJR0NDT",
+          "outlet": [
+            0,
+            811,
+            824
+          ],
+          "center": [
+            0,
+            358.8062826545393,
+            859
+          ],
+          "seatY": -435.3206997084548
+        },
+        {
+          "machine": "DJR0NDT",
+          "outlet": [
+            0,
+            811,
+            824
+          ],
+          "center": [
+            0,
+            -810,
+            860
+          ],
+          "seatY": -830
+        }
+      ]
+    }
+  }
+}

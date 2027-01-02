@@ -1,0 +1,10 @@
+[
+  {"id":"cable glute kickback","variant":"kickback-ankle"},
+  {"id":"cable glute kickback","attachment":"ankle","variant":"kickback-ankle"},
+  {"id":"single leg cable kickback","variant":"kickback-ankle"},
+  {"id":"single leg cable kickback","attachment":"ankle","variant":"kickback-ankle"},
+  {"id":"cable hip abduction","variant":"abduction-ankle"},
+  {"id":"cable hip abduction","attachment":"ankle","variant":"abduction-ankle"},
+  {"id":"cable hip adduction","variant":"adduction-ankle"},
+  {"id":"cable hip adduction","attachment":"ankle","variant":"adduction-ankle"}
+]

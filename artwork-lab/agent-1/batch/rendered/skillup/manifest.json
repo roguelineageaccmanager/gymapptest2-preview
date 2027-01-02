@@ -1,0 +1,260 @@
+{
+  "family": "skillup",
+  "source": "../../studies/skillup/scene.mjs",
+  "sha256": "85439310cac7874fc157d51eabd44d6d78cbfaef3f4988b390919d9b71c7917f",
+  "checks": {
+    "samples": 202,
+    "maxError": 2.2737367544323206e-13,
+    "kneeDegrees": [
+      15.716,
+      44.375
+    ],
+    "elbowDegrees": [
+      37.182,
+      92.981
+    ],
+    "ankleDegrees": [
+      81.221,
+      87.077
+    ],
+    "payoutMm": [
+      538.627,
+      1576.576
+    ]
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "double": {
+      "tuples": [
+        {
+          "id": "ski erg",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        232.0147934813824,
+        -960.7106841072673,
+        2514.1595893961417
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/skillup/double-start.webp",
+          "px": 480,
+          "sha256": "6a0c1ae9e019f28d2245cc0cbe52330b3eccaad96142b862f13848d91454df87",
+          "bounds": [
+            116,
+            16,
+            364,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/skillup/double-finish.webp",
+          "px": 480,
+          "sha256": "868917a9c76d6269c3745686e439081ccbc146af908943f38c666f2569f9ed19",
+          "bounds": [
+            116,
+            16,
+            364,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/skillup/double-thumb.webp",
+          "px": 160,
+          "sha256": "c6be7ccd53d8b7322ba39f414c524ba98a7cbc156f435ec1f78ed36e9ca4cdc0",
+          "bounds": [
+            37,
+            4,
+            122,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJAA",
+          "cables": [
+            {
+              "outlet": [
+                -201,
+                660,
+                2136
+              ],
+              "end": [
+                -296.74284216203,
+                294.96849025251186,
+                1728.905652722939
+              ],
+              "length": 555.1040465703077
+            },
+            {
+              "outlet": [
+                201,
+                660,
+                2136
+              ],
+              "end": [
+                296.74284216203,
+                294.96849025251186,
+                1728.905652722939
+              ],
+              "length": 555.1040465703077
+            }
+          ]
+        },
+        {
+          "machine": "DJAA",
+          "cables": [
+            {
+              "outlet": [
+                -201,
+                660,
+                2136
+              ],
+              "end": [
+                -296.74284216203,
+                39.137612891946056,
+                689.9861007938315
+              ],
+              "length": 1576.5763515441306
+            },
+            {
+              "outlet": [
+                201,
+                660,
+                2136
+              ],
+              "end": [
+                296.74284216203,
+                39.137612891946056,
+                689.9861007938315
+              ],
+              "length": 1576.5763515441306
+            }
+          ]
+        }
+      ]
+    },
+    "alternate": {
+      "tuples": [
+        {
+          "id": "alternating ski erg",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        232.0147934813824,
+        -960.7106841072673,
+        2514.1595893961417
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/skillup/alternate-start.webp",
+          "px": 480,
+          "sha256": "ea6f9e413e1c65bb9ab61b48cabf0c2995e87634708d922df6dd502ad46d3fcb",
+          "bounds": [
+            116,
+            16,
+            364,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/skillup/alternate-finish.webp",
+          "px": 480,
+          "sha256": "ee9cae4af9c72b920e468dc1ef4cc791ed2607e0e9aa89dfdc5580e5a38216d4",
+          "bounds": [
+            116,
+            16,
+            364,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/skillup/alternate-thumb.webp",
+          "px": 160,
+          "sha256": "b6b4162ad6a4853a872dfd6ce4c70b89066c9bae8bc1c40ae274464e3497591f",
+          "bounds": [
+            37,
+            4,
+            122,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJAA",
+          "cables": [
+            {
+              "outlet": [
+                -201,
+                660,
+                2136
+              ],
+              "end": [
+                -296.74284216203,
+                -28.8295192398774,
+                854.1660395624997
+              ],
+              "length": 1458.338472554431
+            },
+            {
+              "outlet": [
+                201,
+                660,
+                2136
+              ],
+              "end": [
+                296.74284216203,
+                392.2891351639006,
+                1678.524982348892
+              ],
+              "length": 538.627135179279
+            }
+          ]
+        },
+        {
+          "machine": "DJAA",
+          "cables": [
+            {
+              "outlet": [
+                -201,
+                660,
+                2136
+              ],
+              "end": [
+                -296.74284216203,
+                392.2891351639006,
+                1678.524982348892
+              ],
+              "length": 538.627135179279
+            },
+            {
+              "outlet": [
+                201,
+                660,
+                2136
+              ],
+              "end": [
+                296.74284216203,
+                -28.8295192398774,
+                854.1660395624997
+              ],
+              "length": 1458.338472554431
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {"id":"cycling","variant":"upright"},
+  {"id":"recumbent bike","variant":"recline"},
+  {"id":"indoor cycling","variant":"studio"},
+  {"id":"air bike","variant":"fan"},
+  {"id":"assault bike","variant":"fan"},
+  {"id":"upper body ergometer","variant":"arm"}
+]

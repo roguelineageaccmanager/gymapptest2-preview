@@ -1,0 +1,16 @@
+[
+  {"id":"high cable curls","variant":"high-handles"},
+  {"id":"high cable curls","attachment":"handles","variant":"high-handles"},
+  {"id":"overhead cable curl","variant":"high-handles"},
+  {"id":"overhead cable curl","attachment":"handles","variant":"high-handles"},
+  {"id":"cable iron cross","variant":"iron-handles"},
+  {"id":"cable iron cross","attachment":"handles","variant":"iron-handles"},
+  {"id":"cable y raise","variant":"y-handles"},
+  {"id":"cable y raise","attachment":"handles","variant":"y-handles"},
+  {"id":"cable rear delt fly","attachment":"handle","variant":"rear-handle"},
+  {"id":"cable rear delt fly","attachment":"softhandle","variant":"rear-softhandle"},
+  {"id":"cable rear delt fly","attachment":"cuff","variant":"rear-cuff"},
+  {"id":"cable lateral raise","attachment":"handle","variant":"lateral-handle"},
+  {"id":"cable lateral raise","attachment":"softhandle","variant":"lateral-softhandle"},
+  {"id":"cable lateral raise","attachment":"cuff","variant":"lateral-cuff"}
+]

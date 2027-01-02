@@ -1,0 +1,7 @@
+# DJAA ski ergometer
+
+Run `node artwork-lab/studies/build.mjs skillup`, then `node artwork-lab/studies/cycles/review.mjs skillup` at the repository root.
+
+[Technogym Skillup](https://www.technogym.com/en-US/product/skillup_DJAA.html) and the cached product view show two slim handle cords, a forked head, low air housing, handle rests, front adjustment dial and freestanding deck. [Skillup station dimensions](https://technogymstore.sk/skillup.html) give 2180 mm overall height and a 1180 × 600 mm platform. The [double-pole and alternating technique reference](https://www.concept2.com/training/skierg-technique) informs the human action only. Both drawings use the DJAA hardware.
+
+The [paired poses](../../comparisons/skillup/sheet.png) and [small reductions](../../comparisons/skillup/sizes.png) show either a bilateral hip hinge and pull alongside the thighs or opposing arm travel on a shallower hinge. [Motion checks](../../comparisons/skillup/views.json) sample 202 positions for foot contact, limb lengths, elbow and knee angles and monotone payout in the appropriate direction for each cord. Cable and finger contacts and limb clearance are checked at the start, middle and end. Ten unique transparent images passed [verification](../../comparisons/skillup/quality.json). The far grip is partly occluded in the double-pole finish. Cord payout and the interior take-up mechanism are illustrative. No individual station was measured.

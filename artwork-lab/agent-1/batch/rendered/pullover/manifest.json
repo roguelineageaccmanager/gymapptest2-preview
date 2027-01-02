@@ -1,0 +1,129 @@
+{
+  "family": "pullover",
+  "source": "../pullover/scene.mjs",
+  "sha256": "5dbc5cd561c10e0e76fa3e0ded369dad34fb635b71355b3c9aa18472920693fa",
+  "checks": {
+    "MG90": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxStep": 6.547729974166813,
+      "plateDiameter": 450,
+      "loadRiseMm": 640.7501626424853
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "MG90": {
+      "tuples": [
+        {
+          "id": "plate loaded pullover",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        -230.01494865240142,
+        -568.8127125383924,
+        2117.0348673652857
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/pullover/MG90-start.webp",
+          "px": 480,
+          "sha256": "f88c425cf6b012250cc17feb4e70ee4067b4b8251f75b036a3ea156269e9fcc7",
+          "bounds": [
+            44,
+            16,
+            452,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/pullover/MG90-finish.webp",
+          "px": 480,
+          "sha256": "f5c08340e61961f21a7ac0330a47d1823a5412712479024421000106100d4faf",
+          "bounds": [
+            28,
+            94,
+            452,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/pullover/MG90-thumb.webp",
+          "px": 160,
+          "sha256": "0c828ae6d87fce1ca6f406037ea5cd92f0a86045642a985fbccf46b6bfd31e19",
+          "bounds": [
+            13,
+            4,
+            152,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/pullover/MG90-detail.webp",
+          "px": 288,
+          "sha256": "9b5d1dbbdd6ee92458bc17200c0292a7a40112b445ffbad5b08a5de41ce5d3c9",
+          "bounds": [
+            9,
+            15,
+            278,
+            272
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MG90",
+          "contacts": [
+            [
+              -248,
+              -109.36765914971546,
+              1611.8380370463574
+            ],
+            [
+              248,
+              -109.36765914971546,
+              1611.8380370463574
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "machine": "MG90",
+          "contacts": [
+            [
+              -248,
+              352.60006669734474,
+              827.7899470811124
+            ],
+            [
+              248,
+              352.60006669734474,
+              827.7899470811124
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.61,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          63.3324645361798,
+          -620.262877580381,
+          1025.6059810107718
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Supported curls
+
+The review manifest associates Plate-Loaded Preacher Curl with the [MG60](https://www.technogym.com/en-INT/product/pure-strength-biceps_MG60.html). The [machine photo](https://usedtechnogym.com/products/pure-strength-biceps/) and [description](https://blazepath.sg/equipment/technogym-pure-strength-biceps/) show a linked load lever and slightly supinated grips. The model closes a four-bar loop from the handle rocker to the load at each sample. Each side carries a 450 mm disc for the visual 20 kg convention.
+
+Machine Preacher Curls uses the curl setting of [MN6P](https://www.technogym.com/en-GB/product/selection-700-dual-bicepstriceps_MN6P.html). The [catalogue](https://www.technogym.com/marketing-support/services/DirectFileDownload.php?token=FED0A3EF-1AB0-40AC-860C-AEE74F6EA9B3#page=81) and [machine photo](https://goldgym.ru/catalog/power/stack/bitseps-tritseps-technogym-selection-700-biceps-triceps/) informed the side stack, cam cover, pad and central handle mount. The generic Machine Biceps Curl does not have an explicit station match and is excluded.
+
+Both studies use the fixed cameras. A far wrist can briefly overlap the head in projection. The detail view shows both grips. Dimensions, shielded cams and linkage proportions are illustrative. Validation checks 101 kinematic samples, six mesh poses, finger and rail contacts, the upper-arm support, torso clearance against the cushion, seat, shoes, linkage lengths and loaded plate diameter.

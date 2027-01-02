@@ -1,0 +1,501 @@
+{
+  "family": "sled",
+  "source": "../../library/sled.mjs",
+  "sha256": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+  "checks": {
+    "samples": 81
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "sled-push": {
+      "tuples": [
+        {
+          "id": "sled push",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        612.9079820597399,
+        -584.000507236807,
+        2715.26032792949
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/sled/sled-push-start.webp",
+          "px": 480,
+          "sha256": "6b0df9912c50f6f0b0391d8c8627621eca8ce56ec44faa14b407a31f72ceec28",
+          "bounds": [
+            16,
+            103,
+            463,
+            356
+          ]
+        },
+        "finish": {
+          "file": "rendered/sled/sled-push-finish.webp",
+          "px": 480,
+          "sha256": "8e9a04c49478addf2bd6521f4a7ec6c3d775cf8929ddb2bfbe3142e4c572b762",
+          "bounds": [
+            34,
+            103,
+            463,
+            376
+          ]
+        },
+        "thumb": {
+          "file": "rendered/sled/sled-push-thumb.webp",
+          "px": 160,
+          "sha256": "e0125d8e54e4dd63c5502c35f78f71b5656c529fd0fcf7f151cd392a86eaead3",
+          "bounds": [
+            4,
+            33,
+            155,
+            120
+          ]
+        }
+      },
+      "audit": [
+        {},
+        {}
+      ]
+    },
+    "sled-sprint": {
+      "tuples": [
+        {
+          "id": "sled sprint",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        624.3205009149272,
+        -515.7905770556697,
+        2824.5312375328413
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/sled/sled-sprint-start.webp",
+          "px": 480,
+          "sha256": "f97f1addc582782f432da01757d9584c5789f4ea9a9c425185b98a3b748a143c",
+          "bounds": [
+            16,
+            116,
+            463,
+            344
+          ]
+        },
+        "finish": {
+          "file": "rendered/sled/sled-sprint-finish.webp",
+          "px": 480,
+          "sha256": "9b1190e4ab0800944fb27172ed13cb102647c565aa9b5bbe089b538122aab506",
+          "bounds": [
+            33,
+            116,
+            463,
+            363
+          ]
+        },
+        "thumb": {
+          "file": "rendered/sled/sled-sprint-thumb.webp",
+          "px": 160,
+          "sha256": "2b8f892cfb94d62048cf5f80a68db567aaf3c667fccedf6939acb858bcda06a2",
+          "bounds": [
+            4,
+            37,
+            155,
+            115
+          ]
+        }
+      },
+      "audit": [
+        {},
+        {}
+      ]
+    },
+    "sled-drag": {
+      "tuples": [
+        {
+          "id": "sled drag",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        1159.311034494494,
+        -667.775761390058,
+        3181.5575484198603
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/sled/sled-drag-start.webp",
+          "px": 480,
+          "sha256": "642a157ffb68157d136cdc6be7a32bcf5e2d52ae9bcb3a73eac4f91250523868",
+          "bounds": [
+            16,
+            124,
+            463,
+            344
+          ]
+        },
+        "finish": {
+          "file": "rendered/sled/sled-drag-finish.webp",
+          "px": 480,
+          "sha256": "a612b42f6b22696b644647088124e4fa1dd25c10ec316a0d40931e7e0d062ee7",
+          "bounds": [
+            21,
+            124,
+            463,
+            356
+          ]
+        },
+        "thumb": {
+          "file": "rendered/sled/sled-drag-thumb.webp",
+          "px": 160,
+          "sha256": "429d32138f3bc5bb090d826c0b7bd421040d17d5ac1440cec78b19c7d2c513d9",
+          "bounds": [
+            4,
+            40,
+            155,
+            116
+          ]
+        }
+      },
+      "audit": [
+        {},
+        {}
+      ]
+    },
+    "sled-drag-harness": {
+      "tuples": [
+        {
+          "id": "sled drag harness",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -800.2818538994725,
+        -403.0964131212084,
+        3421.3239416543356
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/sled/sled-drag-harness-start.webp",
+          "px": 480,
+          "sha256": "6c936fb4bade95b9f109af5112284dfbd1e8ff02d0f19a4f93657d2b492df8cf",
+          "bounds": [
+            16,
+            84,
+            440,
+            395
+          ]
+        },
+        "finish": {
+          "file": "rendered/sled/sled-drag-harness-finish.webp",
+          "px": 480,
+          "sha256": "3ae6190f62034f822da058c072afcf6b255bb39031367e152518ee11fceea02c",
+          "bounds": [
+            16,
+            84,
+            463,
+            395
+          ]
+        },
+        "thumb": {
+          "file": "rendered/sled/sled-drag-harness-thumb.webp",
+          "px": 160,
+          "sha256": "337d9dc2f5c3834abdc9e508702cded9b0797283cedbb24b770c0b526eb20bef",
+          "bounds": [
+            5,
+            27,
+            148,
+            133
+          ]
+        }
+      },
+      "audit": [
+        {},
+        {}
+      ]
+    },
+    "bear-crawl-sled-drags": {
+      "tuples": [
+        {
+          "id": "bear crawl sled drags",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -723.2644633519451,
+        -56.1126175349504,
+        3408.9865638832234
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/sled/bear-crawl-sled-drags-start.webp",
+          "px": 480,
+          "sha256": "da9a4ce5f78ef6490829f217770091fff0af693b7c442d9adeb517519eb6d3fa",
+          "bounds": [
+            16,
+            136,
+            463,
+            344
+          ]
+        },
+        "finish": {
+          "file": "rendered/sled/bear-crawl-sled-drags-finish.webp",
+          "px": 480,
+          "sha256": "b0ab92a052fdbcf3b1c8295da276b2745ae482ad774e24d1ebf28d4ad0e95247",
+          "bounds": [
+            16,
+            136,
+            459,
+            344
+          ]
+        },
+        "thumb": {
+          "file": "rendered/sled/bear-crawl-sled-drags-thumb.webp",
+          "px": 160,
+          "sha256": "b0978bb9c1726d43867500e0160b185140a52afb641b5094defc0d7b5c2c6d23",
+          "bounds": [
+            4,
+            44,
+            156,
+            115
+          ]
+        }
+      },
+      "audit": [
+        {},
+        {}
+      ]
+    },
+    "sled-overhead-backward-walk": {
+      "tuples": [
+        {
+          "id": "sled overhead backward walk",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        939.0092840451332,
+        -907.5412169129003,
+        2702.180939442051
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/sled/sled-overhead-backward-walk-start.webp",
+          "px": 480,
+          "sha256": "afe1cf531f244a5007e995183e6a96c88cfdcba6fa076110d4d7607ef280b230",
+          "bounds": [
+            16,
+            61,
+            463,
+            404
+          ]
+        },
+        "finish": {
+          "file": "rendered/sled/sled-overhead-backward-walk-finish.webp",
+          "px": 480,
+          "sha256": "a2da7dfcede587b715f9159110ac217b6b0f7f83fca07e159737f3c698476f04",
+          "bounds": [
+            33,
+            61,
+            463,
+            418
+          ]
+        },
+        "thumb": {
+          "file": "rendered/sled/sled-overhead-backward-walk-thumb.webp",
+          "px": 160,
+          "sha256": "f03e72234c39a7d037dc5d8b37f517880bef9d0df67aaa083b768128c7f6e202",
+          "bounds": [
+            4,
+            19,
+            155,
+            136
+          ]
+        }
+      },
+      "audit": [
+        {},
+        {}
+      ]
+    },
+    "sled-row": {
+      "tuples": [
+        {
+          "id": "sled row",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        1248.6585706264982,
+        -703.9297990633429,
+        3231.929446386005
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/sled/sled-row-start.webp",
+          "px": 480,
+          "sha256": "28ff139808dedce062742c210c14ac7f68dfe975add8d46c56bb08a86cda338b",
+          "bounds": [
+            17,
+            118,
+            463,
+            361
+          ]
+        },
+        "finish": {
+          "file": "rendered/sled/sled-row-finish.webp",
+          "px": 480,
+          "sha256": "83c728aa483bcdf0c047edcc57560df2e22ccb2f118a36d004759ab193a60dee",
+          "bounds": [
+            16,
+            118,
+            407,
+            361
+          ]
+        },
+        "thumb": {
+          "file": "rendered/sled/sled-row-thumb.webp",
+          "px": 160,
+          "sha256": "137ce982a5899d894f0ebacee3347de383b9f445ead42d37085795bc64bd926a",
+          "bounds": [
+            4,
+            38,
+            155,
+            122
+          ]
+        }
+      },
+      "audit": [
+        {},
+        {}
+      ]
+    },
+    "sled-reverse-flye": {
+      "tuples": [
+        {
+          "id": "sled reverse flye",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        1271.8373438485924,
+        -813.5843932501629,
+        3273.418968221604
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/sled/sled-reverse-flye-start.webp",
+          "px": 480,
+          "sha256": "3f54165d18dd7d206f04e3ca5866e6a38b8416984ac54d2e2d3f642698bf5309",
+          "bounds": [
+            16,
+            135,
+            463,
+            376
+          ]
+        },
+        "finish": {
+          "file": "rendered/sled/sled-reverse-flye-finish.webp",
+          "px": 480,
+          "sha256": "2ae0e874c4c9dfd7488736b8108e7a4823f067463e7ecf78620296b3dc97c857",
+          "bounds": [
+            16,
+            103,
+            322,
+            376
+          ]
+        },
+        "thumb": {
+          "file": "rendered/sled/sled-reverse-flye-thumb.webp",
+          "px": 160,
+          "sha256": "1492ae2fcb924076f13a70d033c14a64324842e4191e1a876e4ca6ea0d2e2e78",
+          "bounds": [
+            4,
+            43,
+            155,
+            126
+          ]
+        }
+      },
+      "audit": [
+        {},
+        {}
+      ]
+    },
+    "sled-overhead-triceps-extension": {
+      "tuples": [
+        {
+          "id": "sled overhead triceps extension",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1192.855794435173,
+        -532.1496947985174,
+        3369.3655447539923
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/sled/sled-overhead-triceps-extension-start.webp",
+          "px": 480,
+          "sha256": "c3089a086f8b9a6ced3c5a46a94bff380a2f834c7f411a5cc0d0c54f9baa235a",
+          "bounds": [
+            16,
+            89,
+            463,
+            428
+          ]
+        },
+        "finish": {
+          "file": "rendered/sled/sled-overhead-triceps-extension-finish.webp",
+          "px": 480,
+          "sha256": "e8e75c7f2adc8067dd170dee5ea3e5cb084b660bb4cdad41c999c42b0cedc6c8",
+          "bounds": [
+            119,
+            51,
+            463,
+            403
+          ]
+        },
+        "thumb": {
+          "file": "rendered/sled/sled-overhead-triceps-extension-thumb.webp",
+          "px": 160,
+          "sha256": "962cf6f11370649657e8e6397432d7a09048bde5caf01a0c7ee1010eaf28f748",
+          "bounds": [
+            5,
+            28,
+            156,
+            144
+          ]
+        }
+      },
+      "audit": [
+        {},
+        {}
+      ]
+    }
+  }
+}

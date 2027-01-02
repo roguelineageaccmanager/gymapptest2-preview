@@ -1,0 +1,328 @@
+{
+  "family": "mg85",
+  "source": "../../studies/mg85/scene.mjs",
+  "sha256": "c8d740524c4e2138887c165b68daa824863f5fe56d8e669c6216fc4f0a3f5f3b",
+  "checks": {
+    "samples": 202,
+    "meshSamples": 6,
+    "variants": {
+      "standard": {
+        "ankleAngleDeg": [
+          65.663,
+          101.467
+        ],
+        "travelMm": 265.144
+      },
+      "narrow": {
+        "ankleAngleDeg": [
+          64.481,
+          100.783
+        ],
+        "travelMm": 263.778
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "standard": {
+      "tuples": [
+        {
+          "id": "plate loaded hack squat",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -85.67209298729051,
+        -503.96319348628,
+        2750.0517974747677
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg85/standard-start.webp",
+          "px": 480,
+          "sha256": "2457487fa83ab4ad878a07a9e80aade149379f25ed5f3c340dc60a2dbee5c1ff",
+          "bounds": [
+            16,
+            57,
+            463,
+            422
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg85/standard-finish.webp",
+          "px": 480,
+          "sha256": "4697e87d6811f332b8f60a4a84886167dabf66eb5d39f10b7dfc79a29c2d35ac",
+          "bounds": [
+            16,
+            78,
+            463,
+            422
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg85/standard-thumb.webp",
+          "px": 160,
+          "sha256": "1c3ada34c2a4f05624396e265021b75a3ae3985e68face016f53cad737199cdb",
+          "bounds": [
+            4,
+            18,
+            155,
+            142
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -167,
+              702,
+              412
+            ],
+            [
+              167,
+              702,
+              412
+            ]
+          ],
+          "kneeFlex": [
+            16,
+            16
+          ],
+          "hands": [
+            [
+              -272,
+              -180.212,
+              1620.212
+            ],
+            [
+              272,
+              -180.212,
+              1620.212
+            ]
+          ],
+          "wristBend": [
+            2.891,
+            2.891
+          ],
+          "sledOffsetMm": -9.6,
+          "discCenters": [
+            [
+              -453,
+              -457.074,
+              1302.155
+            ],
+            [
+              453,
+              -457.074,
+              1302.155
+            ]
+          ],
+          "discDiameterMm": 450
+        },
+        {
+          "feet": [
+            [
+              -167,
+              702,
+              412
+            ],
+            [
+              167,
+              702,
+              412
+            ]
+          ],
+          "kneeFlex": [
+            93,
+            93
+          ],
+          "hands": [
+            [
+              -272,
+              7.273,
+              1432.727
+            ],
+            [
+              272,
+              7.273,
+              1432.727
+            ]
+          ],
+          "wristBend": [
+            2.891,
+            2.891
+          ],
+          "sledOffsetMm": -274.744,
+          "discCenters": [
+            [
+              -453,
+              -269.589,
+              1114.67
+            ],
+            [
+              453,
+              -269.589,
+              1114.67
+            ]
+          ],
+          "discDiameterMm": 450
+        }
+      ]
+    },
+    "narrow": {
+      "tuples": [
+        {
+          "id": "narrow stance hack squats",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        -85.67209298729051,
+        -503.96319348628,
+        2750.0517974747677
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg85/narrow-start.webp",
+          "px": 480,
+          "sha256": "ebc9ec036e3fc8716bcd5eb9dc3d92ad42db87b7af9bf54b213a5bd62b520785",
+          "bounds": [
+            16,
+            57,
+            463,
+            422
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg85/narrow-finish.webp",
+          "px": 480,
+          "sha256": "9c5b64721cb75bc9aca302140899be2d18e76434fcb7ff743388ef7bbcab2662",
+          "bounds": [
+            16,
+            77,
+            463,
+            422
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg85/narrow-thumb.webp",
+          "px": 160,
+          "sha256": "2873ef54f4eaeea4ecb54747cb6709db87b0c89d0cd64aa592ca722416a1033e",
+          "bounds": [
+            4,
+            17,
+            155,
+            142
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -84,
+              702,
+              412
+            ],
+            [
+              84,
+              702,
+              412
+            ]
+          ],
+          "kneeFlex": [
+            16,
+            16
+          ],
+          "hands": [
+            [
+              -272,
+              -182.372,
+              1622.372
+            ],
+            [
+              272,
+              -182.372,
+              1622.372
+            ]
+          ],
+          "wristBend": [
+            2.891,
+            2.891
+          ],
+          "sledOffsetMm": -6.545,
+          "discCenters": [
+            [
+              -453,
+              -459.234,
+              1304.316
+            ],
+            [
+              453,
+              -459.234,
+              1304.316
+            ]
+          ],
+          "discDiameterMm": 450
+        },
+        {
+          "feet": [
+            [
+              -84,
+              702,
+              412
+            ],
+            [
+              84,
+              702,
+              412
+            ]
+          ],
+          "kneeFlex": [
+            93,
+            93
+          ],
+          "hands": [
+            [
+              -272,
+              4.147,
+              1435.853
+            ],
+            [
+              272,
+              4.147,
+              1435.853
+            ]
+          ],
+          "wristBend": [
+            2.891,
+            2.891
+          ],
+          "sledOffsetMm": -270.323,
+          "discCenters": [
+            [
+              -453,
+              -272.715,
+              1117.796
+            ],
+            [
+              453,
+              -272.715,
+              1117.796
+            ]
+          ],
+          "discDiameterMm": 450
+        }
+      ]
+    }
+  }
+}

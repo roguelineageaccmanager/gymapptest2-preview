@@ -1,0 +1,1124 @@
+{
+  "family": "legstances",
+  "source": "../legstances/scene.mjs",
+  "sha256": "db17032c6cde228bad3b218001deef4ada10b59f8ec86e2441578f7bd4ba654f",
+  "checks": {
+    "samples": 606,
+    "meshSamples": 18,
+    "variants": {
+      "feetStandard": {
+        "ankleAngleDeg": [
+          71.207,
+          99.163
+        ],
+        "edgeClearanceMm": 66.902
+      },
+      "feetNarrow": {
+        "ankleAngleDeg": [
+          70.714,
+          98.777
+        ],
+        "edgeClearanceMm": 38.628
+      },
+      "feetWide": {
+        "ankleAngleDeg": [
+          71.879,
+          99.619
+        ],
+        "edgeClearanceMm": 25.1
+      },
+      "feetHigh": {
+        "ankleAngleDeg": [
+          81.093,
+          105.928
+        ],
+        "edgeClearanceMm": 66.902
+      },
+      "feetLow": {
+        "ankleAngleDeg": [
+          63.227,
+          93.504
+        ],
+        "edgeClearanceMm": 66.902
+      },
+      "single": {
+        "ankleAngleDeg": [
+          70.785,
+          98.843
+        ],
+        "edgeClearanceMm": 52.795,
+        "restingKneeFlexDeg": [
+          59.883,
+          101.945
+        ],
+        "heelGapMm": 0
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 180
+  },
+  "variants": {
+    "feetStandard": {
+      "tuples": [
+        {
+          "id": "leg press",
+          "attachment": "",
+          "position": "feetStandard",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        263.5279309107333,
+        -678.7720172706702,
+        2316.0624012770368
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/legstances/feetStandard-start.webp",
+          "px": 480,
+          "sha256": "c35ea121d06427cd8aa98653a581f3d1401d00955a8970d4526f783ed7b672ba",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "finish": {
+          "file": "rendered/legstances/feetStandard-finish.webp",
+          "px": 480,
+          "sha256": "21dacce5c858ffe29eee6df3a739c657d66713a3902ec9d903e019019326dba8",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "thumb": {
+          "file": "rendered/legstances/feetStandard-thumb.webp",
+          "px": 160,
+          "sha256": "8117838e2bef8e9f83cdf6eaf026c4720416905f73b75b07fbe763d186eee7bd",
+          "bounds": [
+            4,
+            10,
+            156,
+            149
+          ]
+        },
+        "detail": {
+          "file": "rendered/legstances/feetStandard-detail.webp",
+          "px": 288,
+          "sha256": "8fc9906e046abc22847255fb468d994e0c3d8cce065b76764f7b9a1e0b46a1e5",
+          "bounds": [
+            9,
+            22,
+            278,
+            265
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -144,
+              597.192,
+              795.033
+            ],
+            [
+              144,
+              597.192,
+              795.033
+            ]
+          ],
+          "kneeFlex": [
+            88,
+            88
+          ],
+          "hands": [
+            [
+              -266,
+              -53.138,
+              565.263
+            ],
+            [
+              266,
+              -53.138,
+              565.263
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -80.138,
+            649.263
+          ],
+          "headRecline": 18.199,
+          "travelMm": 0,
+          "strokeMm": 246.404,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 80.926
+        },
+        {
+          "feet": [
+            [
+              -144,
+              597.192,
+              795.033
+            ],
+            [
+              144,
+              597.192,
+              795.033
+            ]
+          ],
+          "kneeFlex": [
+            19,
+            19
+          ],
+          "hands": [
+            [
+              -266,
+              -297.144,
+              599.555
+            ],
+            [
+              266,
+              -297.144,
+              599.555
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -324.144,
+            683.555
+          ],
+          "headRecline": 18.199,
+          "travelMm": 246.404,
+          "strokeMm": 246.404,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 327.329
+        }
+      ],
+      "detail": {
+        "time": 0.76,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          436.35541353244,
+          -492.5662861941666,
+          834.5698113818472
+        ]
+      }
+    },
+    "feetNarrow": {
+      "tuples": [
+        {
+          "id": "leg press",
+          "attachment": "",
+          "position": "feetNarrow",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        263.5279309107333,
+        -678.7720172706702,
+        2316.0624012770368
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/legstances/feetNarrow-start.webp",
+          "px": 480,
+          "sha256": "0ebe0c7a2ddb6f3d086a1beada7489e6e85da567e6c2befe96a61d025aeb5f8f",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "finish": {
+          "file": "rendered/legstances/feetNarrow-finish.webp",
+          "px": 480,
+          "sha256": "d81b389b7f8f99a6e9443e10fe2db3d70b716e92de13c5e6630e8e587adfc287",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "thumb": {
+          "file": "rendered/legstances/feetNarrow-thumb.webp",
+          "px": 160,
+          "sha256": "6798ebe4070d86c6fe472034a041a0222918ab5004083f153011c805473e7fae",
+          "bounds": [
+            4,
+            10,
+            156,
+            149
+          ]
+        },
+        "detail": {
+          "file": "rendered/legstances/feetNarrow-detail.webp",
+          "px": 288,
+          "sha256": "d39b7f86ff3d1229a01ddba937186fe14c8a35f44008cc2e80e86e46cc767629",
+          "bounds": [
+            9,
+            22,
+            278,
+            265
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -89,
+              597.192,
+              795.033
+            ],
+            [
+              89,
+              597.192,
+              795.033
+            ]
+          ],
+          "kneeFlex": [
+            88,
+            88
+          ],
+          "hands": [
+            [
+              -266,
+              -55.267,
+              565.562
+            ],
+            [
+              266,
+              -55.267,
+              565.562
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -82.267,
+            649.562
+          ],
+          "headRecline": 18.199,
+          "travelMm": 0,
+          "strokeMm": 245.76,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 83.076
+        },
+        {
+          "feet": [
+            [
+              -89,
+              597.192,
+              795.033
+            ],
+            [
+              89,
+              597.192,
+              795.033
+            ]
+          ],
+          "kneeFlex": [
+            19,
+            19
+          ],
+          "hands": [
+            [
+              -266,
+              -298.635,
+              599.765
+            ],
+            [
+              266,
+              -298.635,
+              599.765
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -325.635,
+            683.765
+          ],
+          "headRecline": 18.199,
+          "travelMm": 245.76,
+          "strokeMm": 245.76,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 328.836
+        }
+      ],
+      "detail": {
+        "time": 0.76,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          436.35541353244,
+          -492.5662861941666,
+          834.5698113818472
+        ]
+      }
+    },
+    "feetWide": {
+      "tuples": [
+        {
+          "id": "leg press",
+          "attachment": "",
+          "position": "feetWide",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        263.5279309107333,
+        -678.7720172706702,
+        2316.0624012770368
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/legstances/feetWide-start.webp",
+          "px": 480,
+          "sha256": "8b77f9b198791c1fd63315264c97eb49523df49266179e9af2a7e9f2bb37a9cc",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "finish": {
+          "file": "rendered/legstances/feetWide-finish.webp",
+          "px": 480,
+          "sha256": "3213257f40f867e142b7f6affe83bac0531b975765bce37189895e02e9e0de06",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "thumb": {
+          "file": "rendered/legstances/feetWide-thumb.webp",
+          "px": 160,
+          "sha256": "ab1397055c7207977b82b0a3abab914bf750f345e3afd7f07b6300fc83ab8ffe",
+          "bounds": [
+            4,
+            10,
+            156,
+            149
+          ]
+        },
+        "detail": {
+          "file": "rendered/legstances/feetWide-detail.webp",
+          "px": 288,
+          "sha256": "2bb95e20c9e7fa97a6128e16faa33362cf9a446f2676630f5eb6b65b02029496",
+          "bounds": [
+            9,
+            22,
+            278,
+            265
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -180,
+              597.192,
+              795.033
+            ],
+            [
+              180,
+              597.192,
+              795.033
+            ]
+          ],
+          "kneeFlex": [
+            88,
+            88
+          ],
+          "hands": [
+            [
+              -266,
+              -48.903,
+              564.667
+            ],
+            [
+              266,
+              -48.903,
+              564.667
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -75.903,
+            648.667
+          ],
+          "headRecline": 18.199,
+          "travelMm": 0,
+          "strokeMm": 247.693,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 76.649
+        },
+        {
+          "feet": [
+            [
+              -180,
+              597.192,
+              795.033
+            ],
+            [
+              180,
+              597.192,
+              795.033
+            ]
+          ],
+          "kneeFlex": [
+            19,
+            19
+          ],
+          "hands": [
+            [
+              -266,
+              -294.185,
+              599.14
+            ],
+            [
+              266,
+              -294.185,
+              599.14
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -321.185,
+            683.14
+          ],
+          "headRecline": 18.199,
+          "travelMm": 247.693,
+          "strokeMm": 247.693,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 324.342
+        }
+      ],
+      "detail": {
+        "time": 0.76,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          436.35541353244,
+          -492.5662861941666,
+          834.5698113818472
+        ]
+      }
+    },
+    "feetHigh": {
+      "tuples": [
+        {
+          "id": "leg press",
+          "attachment": "",
+          "position": "feetHigh",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        263.5279309107333,
+        -678.7720172706702,
+        2316.0624012770368
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/legstances/feetHigh-start.webp",
+          "px": 480,
+          "sha256": "9c7156e5850a81d8c678a8e889a78592299f28f473db746e406bb9021c4445c8",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "finish": {
+          "file": "rendered/legstances/feetHigh-finish.webp",
+          "px": 480,
+          "sha256": "725c141676404e421177efca86df06b1c5bc59119a58f33dc9e475e514ebc433",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "thumb": {
+          "file": "rendered/legstances/feetHigh-thumb.webp",
+          "px": 160,
+          "sha256": "403d957aded290fcc28eeded1339703f00b09193ec729b9f016b408429f60d63",
+          "bounds": [
+            4,
+            10,
+            156,
+            149
+          ]
+        },
+        "detail": {
+          "file": "rendered/legstances/feetHigh-detail.webp",
+          "px": 288,
+          "sha256": "099e83ddd74ac43d93079708bc329ba441aebf041db2bd434946424634da6c3b",
+          "bounds": [
+            9,
+            22,
+            278,
+            265
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -144,
+              613.862,
+              889.575
+            ],
+            [
+              144,
+              613.862,
+              889.575
+            ]
+          ],
+          "kneeFlex": [
+            88,
+            88
+          ],
+          "hands": [
+            [
+              -266,
+              0.213,
+              557.765
+            ],
+            [
+              266,
+              0.213,
+              557.765
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -26.787,
+            641.765
+          ],
+          "headRecline": 18.199,
+          "travelMm": 0,
+          "strokeMm": 262.398,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 27.05
+        },
+        {
+          "feet": [
+            [
+              -144,
+              613.862,
+              889.575
+            ],
+            [
+              144,
+              613.862,
+              889.575
+            ]
+          ],
+          "kneeFlex": [
+            19,
+            19
+          ],
+          "hands": [
+            [
+              -266,
+              -259.631,
+              594.283
+            ],
+            [
+              266,
+              -259.631,
+              594.283
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -286.631,
+            678.283
+          ],
+          "headRecline": 18.199,
+          "travelMm": 262.398,
+          "strokeMm": 262.398,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 289.448
+        }
+      ],
+      "detail": {
+        "time": 0.76,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          436.35541353244,
+          -492.5662861941666,
+          834.5698113818472
+        ]
+      }
+    },
+    "feetLow": {
+      "tuples": [
+        {
+          "id": "leg press",
+          "attachment": "",
+          "position": "feetLow",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        263.5279309107333,
+        -678.7720172706702,
+        2316.0624012770368
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/legstances/feetLow-start.webp",
+          "px": 480,
+          "sha256": "bd862ab7709753e590a15ccddd17a4f4972dc7f6738ecbc36a848ef4550f3102",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "finish": {
+          "file": "rendered/legstances/feetLow-finish.webp",
+          "px": 480,
+          "sha256": "f92fc34add8ef1d2865ec93c48637e9bef4d0e48ad2b78587ffd9c5ca9cbb4b1",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "thumb": {
+          "file": "rendered/legstances/feetLow-thumb.webp",
+          "px": 160,
+          "sha256": "98734ef17fec0e263d5ebd05d3cd46470fc5f8eda4c61cbe8bc5cfbdb43acfb3",
+          "bounds": [
+            4,
+            10,
+            156,
+            149
+          ]
+        },
+        "detail": {
+          "file": "rendered/legstances/feetLow-detail.webp",
+          "px": 288,
+          "sha256": "ab9415481b7ca3d96e0055fff530234a323f73dc93e19a5fd2e65d7ce06d3291",
+          "bounds": [
+            9,
+            22,
+            278,
+            265
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -144,
+              582.779,
+              713.294
+            ],
+            [
+              144,
+              582.779,
+              713.294
+            ]
+          ],
+          "kneeFlex": [
+            88,
+            88
+          ],
+          "hands": [
+            [
+              -266,
+              -83.89,
+              569.585
+            ],
+            [
+              266,
+              -83.89,
+              569.585
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -110.89,
+            653.585
+          ],
+          "headRecline": 18.199,
+          "travelMm": 0,
+          "strokeMm": 238.193,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 111.98
+        },
+        {
+          "feet": [
+            [
+              -144,
+              582.779,
+              713.294
+            ],
+            [
+              144,
+              582.779,
+              713.294
+            ]
+          ],
+          "kneeFlex": [
+            19,
+            19
+          ],
+          "hands": [
+            [
+              -266,
+              -319.765,
+              602.735
+            ],
+            [
+              266,
+              -319.765,
+              602.735
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -346.765,
+            686.735
+          ],
+          "headRecline": 18.199,
+          "travelMm": 238.193,
+          "strokeMm": 238.193,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 350.172
+        }
+      ],
+      "detail": {
+        "time": 0.76,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          436.35541353244,
+          -492.5662861941666,
+          834.5698113818472
+        ]
+      }
+    },
+    "single": {
+      "tuples": [
+        {
+          "id": "single leg press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        263.5279309107333,
+        -678.7720172706702,
+        2316.0624012770368
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/legstances/single-start.webp",
+          "px": 480,
+          "sha256": "84c0020c1917e25b347aec8afedd42b5474ed64b98adef25c97f196ede7e8bfe",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "finish": {
+          "file": "rendered/legstances/single-finish.webp",
+          "px": 480,
+          "sha256": "ecf2253ae2c76c91b577c3c55d25f6073e268ed8bc8b22f5d6cb5fd22f010313",
+          "bounds": [
+            16,
+            35,
+            463,
+            444
+          ]
+        },
+        "thumb": {
+          "file": "rendered/legstances/single-thumb.webp",
+          "px": 160,
+          "sha256": "8fc19439e35384a6929f9c531767db7f581fda39b67cdf3691d7fad4be7c9de4",
+          "bounds": [
+            4,
+            10,
+            156,
+            149
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -115,
+              415,
+              346
+            ],
+            [
+              104,
+              597.192,
+              795.033
+            ]
+          ],
+          "kneeFlex": [
+            101.945,
+            88
+          ],
+          "hands": [
+            [
+              -266,
+              -55.203,
+              565.553
+            ],
+            [
+              266,
+              -55.203,
+              565.553
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -82.203,
+            649.553
+          ],
+          "headRecline": 18.199,
+          "travelMm": 0,
+          "strokeMm": 245.779,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 83.011
+        },
+        {
+          "feet": [
+            [
+              -115,
+              411.28,
+              368.35
+            ],
+            [
+              104,
+              597.192,
+              795.033
+            ]
+          ],
+          "kneeFlex": [
+            59.883,
+            19
+          ],
+          "hands": [
+            [
+              -266,
+              -298.59,
+              599.759
+            ],
+            [
+              266,
+              -298.59,
+              599.759
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            580,
+            610
+          ],
+          "plateCenter": [
+            0,
+            609,
+            862
+          ],
+          "hip": [
+            0,
+            -325.59,
+            683.759
+          ],
+          "headRecline": 18.199,
+          "travelMm": 245.779,
+          "strokeMm": 245.779,
+          "railInclinationDeg": 8,
+          "railOffsetMm": 328.79
+        }
+      ]
+    }
+  }
+}

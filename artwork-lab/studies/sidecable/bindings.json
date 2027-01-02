@@ -1,0 +1,13 @@
+[
+  {"id":"cable external rotation","variant":"external-handle"},
+  {"id":"cable external rotation","attachment":"handle","variant":"external-handle"},
+  {"id":"cable external rotation","attachment":"cuff","variant":"external-cuff"},
+  {"id":"single arm cable fly","variant":"fly-handle"},
+  {"id":"single arm cable fly","attachment":"handle","variant":"fly-handle"},
+  {"id":"single arm cable fly","attachment":"softhandle","variant":"fly-softhandle"},
+  {"id":"single arm cable fly","attachment":"cuff","variant":"fly-cuff"},
+  {"id":"behind the back single arm cable lateral raise","variant":"behind-handle"},
+  {"id":"behind the back single arm cable lateral raise","attachment":"handle","variant":"behind-handle"},
+  {"id":"behind the back single arm cable lateral raise","attachment":"softhandle","variant":"behind-softhandle"},
+  {"id":"behind the back single arm cable lateral raise","attachment":"cuff","variant":"behind-cuff"}
+]

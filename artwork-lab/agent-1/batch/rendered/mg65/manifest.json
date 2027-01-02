@@ -1,0 +1,392 @@
+{
+  "family": "mg65",
+  "source": "../../studies/mg65/scene.mjs",
+  "sha256": "441217e4b7fb039e3c55fea4c6714f5f5f38deab7a702075c8af932632198240",
+  "checks": {
+    "samples": 202,
+    "meshSamples": 10,
+    "minShinGapMm": 0.001,
+    "maxShinGapMm": 0.001,
+    "minShoeGapMm": 25.569,
+    "inactiveShinClearanceMm": 79.003,
+    "variants": {
+      "bilateral": {
+        "kneeFlexionDeg": [
+          90,
+          11
+        ],
+        "rollerArmLengthMm": 346.869
+      },
+      "single": {
+        "kneeFlexionDeg": [
+          90,
+          11
+        ],
+        "rollerArmLengthMm": 346.869
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "bilateral": {
+      "tuples": [
+        {
+          "id": "plate loaded leg extension",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -244.65321476232634,
+        -389.8059498011768,
+        1782.5491437644146
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg65/bilateral-start.webp",
+          "px": 480,
+          "sha256": "ca55cf85e1124b0a5afd5a65cd2c12c82d56c2b60795b089c527972dbc88b9aa",
+          "bounds": [
+            16,
+            22,
+            453,
+            457
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg65/bilateral-finish.webp",
+          "px": 480,
+          "sha256": "09da1b51e43aa376657ca4298725290de1a2ded1fa0d4a76c3d53b17520a6525",
+          "bounds": [
+            16,
+            22,
+            463,
+            457
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg65/bilateral-thumb.webp",
+          "px": 160,
+          "sha256": "c5a7996f0ec5ae3468a02693bc1e144f4b6153cd0332c2a353c4bcaa311fae72",
+          "bounds": [
+            4,
+            6,
+            152,
+            153
+          ]
+        }
+      },
+      "audit": [
+        {
+          "pivotMm": [
+            0,
+            0,
+            747
+          ],
+          "rollerMm": [
+            0,
+            146.277,
+            432.482
+          ],
+          "rollerRadiusMm": 85,
+          "knees": [
+            [
+              -94,
+              0,
+              747
+            ],
+            [
+              94,
+              0,
+              747
+            ]
+          ],
+          "kneeFlex": [
+            90,
+            90
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              53.013,
+              315.242
+            ],
+            [
+              94,
+              53.013,
+              315.242
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              618.109
+            ],
+            [
+              272,
+              -372.765,
+              618.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "discDiameterMm": 400,
+          "discCenterMm": [
+            436,
+            175.223,
+            558.953
+          ]
+        },
+        {
+          "pivotMm": [
+            0,
+            0,
+            747
+          ],
+          "rollerMm": [
+            0,
+            336.65,
+            830.577
+          ],
+          "rollerRadiusMm": 85,
+          "knees": [
+            [
+              -94,
+              0,
+              747
+            ],
+            [
+              94,
+              0,
+              747
+            ]
+          ],
+          "kneeFlex": [
+            11,
+            11
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              433.94,
+              716.656
+            ],
+            [
+              94,
+              433.94,
+              716.656
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              618.109
+            ],
+            [
+              272,
+              -372.765,
+              618.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "discDiameterMm": 400,
+          "discCenterMm": [
+            436,
+            218.027,
+            883.123
+          ]
+        }
+      ]
+    },
+    "single": {
+      "tuples": [
+        {
+          "id": "single leg plate loaded leg extension",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -244.65321476232634,
+        -389.8059498011768,
+        1782.5491437644146
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg65/single-start.webp",
+          "px": 480,
+          "sha256": "0309f8d3d9f1ff756d79c008258d747ff2be65afdd8ac529d6c3888fa519d202",
+          "bounds": [
+            16,
+            22,
+            453,
+            457
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg65/single-finish.webp",
+          "px": 480,
+          "sha256": "17e18cb401456ef2d92e693f4292c3097446245dac029178196627ff3715da8a",
+          "bounds": [
+            16,
+            22,
+            463,
+            457
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg65/single-thumb.webp",
+          "px": 160,
+          "sha256": "97351c374c28861902de970cfdf079c7cc6248f693c46337247f10dec6278da3",
+          "bounds": [
+            4,
+            6,
+            152,
+            153
+          ]
+        }
+      },
+      "audit": [
+        {
+          "pivotMm": [
+            0,
+            0,
+            747
+          ],
+          "rollerMm": [
+            0,
+            146.277,
+            432.482
+          ],
+          "rollerRadiusMm": 85,
+          "knees": [
+            [
+              -94,
+              0,
+              747
+            ],
+            [
+              94,
+              0,
+              747
+            ]
+          ],
+          "kneeFlex": [
+            105,
+            90
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              -60.54,
+              316.233
+            ],
+            [
+              94,
+              53.013,
+              315.242
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              618.109
+            ],
+            [
+              272,
+              -372.765,
+              618.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "discDiameterMm": 400,
+          "discCenterMm": [
+            436,
+            175.223,
+            558.953
+          ]
+        },
+        {
+          "pivotMm": [
+            0,
+            0,
+            747
+          ],
+          "rollerMm": [
+            0,
+            336.65,
+            830.577
+          ],
+          "rollerRadiusMm": 85,
+          "knees": [
+            [
+              -94,
+              0,
+              747
+            ],
+            [
+              94,
+              0,
+              747
+            ]
+          ],
+          "kneeFlex": [
+            105,
+            11
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              -60.54,
+              316.233
+            ],
+            [
+              94,
+              433.94,
+              716.656
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              618.109
+            ],
+            [
+              272,
+              -372.765,
+              618.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "discDiameterMm": 400,
+          "discCenterMm": [
+            436,
+            218.027,
+            883.123
+          ]
+        }
+      ]
+    }
+  }
+}

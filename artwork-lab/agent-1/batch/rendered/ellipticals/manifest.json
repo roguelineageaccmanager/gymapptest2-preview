@@ -1,0 +1,234 @@
+{
+  "family": "ellipticals",
+  "source": "../../studies/ellipticals/scene.mjs",
+  "sha256": "fc807c72a3d442f27987025a21e15ca2dff4098868557b72b8612f7dbceb16e1",
+  "checks": {
+    "samples": 402,
+    "maxError": 9.796565336728236e-9,
+    "stats": {
+      "synchro": {
+        "kneeDegrees": [
+          40.098,
+          69.279
+        ],
+        "ankleDegrees": [
+          63.919,
+          97.902
+        ],
+        "elbowDegrees": [
+          65.898,
+          88.372
+        ],
+        "wristDegrees": [
+          0.048,
+          23
+        ],
+        "jointTravelMm": [
+          0.013,
+          9.191
+        ],
+        "footSeparationMm": [
+          451.6095042421865,
+          451.6095042421865
+        ]
+      },
+      "vario": {
+        "kneeDegrees": [
+          33.967,
+          80.012
+        ],
+        "ankleDegrees": [
+          70.908,
+          106.213
+        ],
+        "elbowDegrees": [
+          45.561,
+          84.662
+        ],
+        "wristDegrees": [
+          0.017,
+          20
+        ],
+        "jointTravelMm": [
+          0.001,
+          10.719
+        ],
+        "footSeparationMm": [
+          220.4315321305155,
+          485.8954755042502
+        ]
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "synchro": {
+      "tuples": [
+        {
+          "id": "elliptical",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -50.66307417728319,
+        -700.6471252116318,
+        2426.0015459798756
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/ellipticals/synchro-start.webp",
+          "px": 480,
+          "sha256": "8bc56655bab103be5649880d52e171c9420811edbb7f5a74f11714fd31793c82",
+          "bounds": [
+            16,
+            19,
+            463,
+            461
+          ]
+        },
+        "finish": {
+          "file": "rendered/ellipticals/synchro-finish.webp",
+          "px": 480,
+          "sha256": "cc79e30dc39ed37a10e269c6fd1368ea6d72ff180cd72abd282a9325d158c286",
+          "bounds": [
+            16,
+            19,
+            439,
+            461
+          ]
+        },
+        "thumb": {
+          "file": "rendered/ellipticals/synchro-thumb.webp",
+          "px": 160,
+          "sha256": "b818d28101d136703caf0aaa3778355f816f40e03dba42c2dca6e9eead297cc1",
+          "bounds": [
+            4,
+            4,
+            156,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFH-DGE",
+          "pedals": [
+            [
+              -133,
+              -60.763112745575015,
+              321.5298036607136
+            ],
+            [
+              133,
+              390.8463914966115,
+              465.3828693017423
+            ]
+          ]
+        },
+        {
+          "machine": "DFH-DGE",
+          "pedals": [
+            [
+              -133,
+              390.8463914966115,
+              465.3828693017423
+            ],
+            [
+              133,
+              -60.763112745575015,
+              321.5298036607136
+            ]
+          ]
+        }
+      ]
+    },
+    "vario": {
+      "tuples": [
+        {
+          "id": "variable stride elliptical",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -50.66307417728319,
+        -700.6471252116318,
+        2426.0015459798756
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/ellipticals/vario-start.webp",
+          "px": 480,
+          "sha256": "bd449adf75535f6547d34d20e6e2e6603f77fde3ed27c3a9b5f8fbf98411a14c",
+          "bounds": [
+            63,
+            30,
+            451,
+            446
+          ]
+        },
+        "finish": {
+          "file": "rendered/ellipticals/vario-finish.webp",
+          "px": 480,
+          "sha256": "d8ea3eed5b186f5b73c804e933864210d82b0efb7af9a8764e76c062a4607421",
+          "bounds": [
+            63,
+            30,
+            451,
+            446
+          ]
+        },
+        "thumb": {
+          "file": "rendered/ellipticals/vario-thumb.webp",
+          "px": 160,
+          "sha256": "73a3c266df667ea752a07baf0a02ff0ea41513c077fe7c329637ae945760b563",
+          "bounds": [
+            19,
+            8,
+            151,
+            150
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFF-DGE",
+          "pedals": [
+            [
+              -125,
+              -125.05410844439317,
+              384.46994663131824
+            ],
+            [
+              125,
+              95.37742368612236,
+              380.1060269235664
+            ]
+          ]
+        },
+        {
+          "machine": "DFF-DGE",
+          "pedals": [
+            [
+              -125,
+              228.10939537298964,
+              411.63084314833344
+            ],
+            [
+              125,
+              -257.7860801312606,
+              415.9947628560853
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

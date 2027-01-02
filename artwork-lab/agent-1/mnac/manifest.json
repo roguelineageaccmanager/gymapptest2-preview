@@ -1,0 +1,2180 @@
+{
+  "status": "Draft for visual review. Unbound. Base only.",
+  "id": {
+    "exercise_id": "leg press",
+    "attachment": "",
+    "position": ""
+  },
+  "machine": "Technogym Selection 700 Leg Press MNAC",
+  "reference": [
+    "https://www.technogym.com/en-INT/product/selection-700-leg-press_MNAC.html",
+    "https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwe74ed273/product/MNAC/selection_700_leg_press_related_2.jpg",
+    "https://www.technogym.com/marketing-support/download/57F73A65-57DC-4C66-B20B-3F6F592D2263"
+  ],
+  "basis": "Local refinement of studies/mnac, 8af0de4587c4c40d8bf7eacecdf596fac1f793db. Original pose solver, MG25 ink, local frame and carriage, cable, tread, headrest, grip supports, leg contour and foot contact changes.",
+  "limitations": [
+    "8 degree incline follows planning geometry and photo. Confirm exact rail pitch on installed model.",
+    "Only the exposed part of the cable is modeled. Hidden routing and 2:1 lift ratio are assumed.",
+    "Far hand largely concealed in main camera. Both hand contacts tested separately.",
+    "No automatic substitution for feetStandard or any other position."
+  ],
+  "camera": {
+    "yaw": -61,
+    "elevation": 27,
+    "pad": 1.074,
+    "framing": [
+      254.95165226172213,
+      -597.6116091835454,
+      2252.0347917998383
+    ]
+  },
+  "detail": {
+    "yaw": 0,
+    "elevation": 10,
+    "pad": 1.094,
+    "t": 0.76
+  },
+  "report": {
+    "samples": 101,
+    "meshSamples": 3,
+    "variants": {
+      "base": {
+        "ankleAngleDeg": [
+          71.207,
+          99.163
+        ],
+        "edgeClearanceMm": 66.902
+      }
+    }
+  },
+  "sourceHashes": {
+    "scene.mjs": "22e09de071a8ed98032c6072845b5561bed1a21cdd00500fe7037682e2fb5341",
+    "tower.mjs": "50509e9bd80c6046486eff0ac77a993ebdd12481a31fe844c6ac59b7afd86ab2",
+    "render.mjs": "cfbe2c0fd9437cdd668d246b0de7c0f5c2aba9a2b1ab9bce30a3040505659f0b",
+    "../../renderer/ink.mjs": "edb428e138ee6714f213b8d328c4d7ce8243d7e66e6ed69d3826ff588b74354e",
+    "../../character/articulated.mjs": "465f0578b01997691c3e8c1ed1b9fe61a0f00a98e9a38381e17b4779dd884771",
+    "../../studies/build.mjs": "699dafdaaab2732fcb91c9fbb1dc429a72903ae431e6f4f82d7ac3f70dc5a770",
+    "../../studies/mg50/parts.mjs": "45f548b56af3a6dd511544bc2de14e19f8f5a15702aa1d1d9487962df5bb5ff2",
+    "../../studies/mg50/shoes.mjs": "9f7567f2ff5e60cb0a937cf7caa468ef9089e52bfd3d0e2eb2b0b9ec48d34c2f"
+  },
+  "assets": {
+    "start": {
+      "file": "study/start.webp",
+      "sha256": "a11bdeca4d26b5ad49692c7797b7a85f2377ab3f7c0ec8dfd49a4ad5c3cf6c8e",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        464,
+        455
+      ],
+      "inkPercent": 45.414
+    },
+    "finish": {
+      "file": "study/finish.webp",
+      "sha256": "12eb9f5fa235d8d99161a3e3efe3784a7da539962af79282a61f24850e40f1b9",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        464,
+        455
+      ],
+      "inkPercent": 44.598
+    },
+    "detail": {
+      "file": "study/detail.webp",
+      "sha256": "bebe24061e21ca6ce7314b3f0e6195a57edb06cd0f3a53220025ca58448c8c57",
+      "px": 288,
+      "bounds": [
+        16,
+        10,
+        271,
+        278
+      ],
+      "inkPercent": 81.101
+    },
+    "thumb": {
+      "file": "study/thumb.webp",
+      "sha256": "0361e3e663e290dd665b56886368f4f9ac658df24ec5197d2cdaf9caa2e83d08",
+      "px": 160,
+      "bounds": [
+        4,
+        7,
+        155,
+        152
+      ],
+      "inkPercent": 47.824
+    }
+  },
+  "masters": {
+    "start": {
+      "file": "masters/start.webp",
+      "sha256": "c35d49f832c70e810fa286d724dc04ed6f3d5f09262d4258dbfd69dad0b21318",
+      "px": 1536,
+      "bounds": [
+        48,
+        78,
+        1487,
+        1458
+      ],
+      "inkPercent": 44.807
+    },
+    "finish": {
+      "file": "masters/finish.webp",
+      "sha256": "16e7d9b669ea597483ad142efd7c28aa4a41485f9f9e521c97e2a5b8abd85351",
+      "px": 1536,
+      "bounds": [
+        48,
+        78,
+        1487,
+        1458
+      ],
+      "inkPercent": 43.934
+    },
+    "detail": {
+      "file": "masters/detail.webp",
+      "sha256": "853e85e0aff8348831435423d412db02a5a325b56f5ed8d8f3c46bc693129088",
+      "px": 1536,
+      "bounds": [
+        90,
+        60,
+        1445,
+        1475
+      ],
+      "inkPercent": 79.954
+    }
+  },
+  "motion": [
+    {
+      "t": 0,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          88,
+          88
+        ],
+        "hands": [
+          [
+            -266,
+            -53.138,
+            565.263
+          ],
+          [
+            266,
+            -53.138,
+            565.263
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -80.138,
+          649.263
+        ],
+        "headRecline": 18.199,
+        "travelMm": 0,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 80.926,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 27.963
+      },
+      "file": "study/start.webp",
+      "sha256": "a11bdeca4d26b5ad49692c7797b7a85f2377ab3f7c0ec8dfd49a4ad5c3cf6c8e",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        464,
+        455
+      ],
+      "inkPercent": 45.414
+    },
+    {
+      "t": 0.041666666666666664,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          86.192,
+          86.192
+        ],
+        "hands": [
+          [
+            -266,
+            -63.305,
+            566.692
+          ],
+          [
+            266,
+            -63.305,
+            566.692
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -90.305,
+          650.692
+        ],
+        "headRecline": 18.199,
+        "travelMm": 10.267,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 91.192,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 33.096
+      },
+      "file": "frames/01.webp",
+      "sha256": "c297607b8ad53f17d6c0f8fd72f3f0489c5bc9dd97cdbd0d36288ebb2b417393",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.573
+    },
+    {
+      "t": 0.08333333333333333,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          84.347,
+          84.347
+        ],
+        "hands": [
+          [
+            -266,
+            -73.472,
+            568.12
+          ],
+          [
+            266,
+            -73.472,
+            568.12
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -100.472,
+          652.12
+        ],
+        "headRecline": 18.199,
+        "travelMm": 20.534,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 101.459,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 38.23
+      },
+      "file": "frames/02.webp",
+      "sha256": "794da1853e17231663bf3d09c7dfb7cc3aac692800cb00aa62f556bcd89ec6d6",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.536
+    },
+    {
+      "t": 0.125,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          82.465,
+          82.465
+        ],
+        "hands": [
+          [
+            -266,
+            -83.639,
+            569.549
+          ],
+          [
+            266,
+            -83.639,
+            569.549
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -110.639,
+          653.549
+        ],
+        "headRecline": 18.199,
+        "travelMm": 30.8,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 111.726,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 43.363
+      },
+      "file": "frames/03.webp",
+      "sha256": "f67747d1c2c56f7c8e7fab918ccb5312a77482c610e7d2dd6f04fd2d955f1c53",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.499
+    },
+    {
+      "t": 0.16666666666666666,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          80.541,
+          80.541
+        ],
+        "hands": [
+          [
+            -266,
+            -93.806,
+            570.978
+          ],
+          [
+            266,
+            -93.806,
+            570.978
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -120.806,
+          654.978
+        ],
+        "headRecline": 18.199,
+        "travelMm": 41.067,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 121.993,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 48.496
+      },
+      "file": "frames/04.webp",
+      "sha256": "d475cb4b5cb50ace4e1b22a0da1f2517738efa9426571ae3c17d890c06b14db3",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.454
+    },
+    {
+      "t": 0.20833333333333334,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          78.575,
+          78.575
+        ],
+        "hands": [
+          [
+            -266,
+            -103.973,
+            572.407
+          ],
+          [
+            266,
+            -103.973,
+            572.407
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -130.973,
+          656.407
+        ],
+        "headRecline": 18.199,
+        "travelMm": 51.334,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 132.26,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 53.63
+      },
+      "file": "frames/05.webp",
+      "sha256": "abc72f05ad634c5aa37086888fb89ca5297305c5aacc5b9039bf183412c3d7c0",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.414
+    },
+    {
+      "t": 0.25,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          76.561,
+          76.561
+        ],
+        "hands": [
+          [
+            -266,
+            -114.139,
+            573.836
+          ],
+          [
+            266,
+            -114.139,
+            573.836
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -141.139,
+          657.836
+        ],
+        "headRecline": 18.199,
+        "travelMm": 61.601,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 142.527,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 58.763
+      },
+      "file": "frames/06.webp",
+      "sha256": "ef95326328a8be032a4d5b6ae1ee2fade05f11ea3058cbb086d330b2ede40183",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.365
+    },
+    {
+      "t": 0.2916666666666667,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          74.498,
+          74.498
+        ],
+        "hands": [
+          [
+            -266,
+            -124.306,
+            575.265
+          ],
+          [
+            266,
+            -124.306,
+            575.265
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -151.306,
+          659.265
+        ],
+        "headRecline": 18.199,
+        "travelMm": 71.868,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 152.793,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 63.897
+      },
+      "file": "frames/07.webp",
+      "sha256": "21445c9049a5bd57419c99159ec3ba776aa3cd357a4bd21d806eacdf464e3f73",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.322
+    },
+    {
+      "t": 0.3333333333333333,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          72.38,
+          72.38
+        ],
+        "hands": [
+          [
+            -266,
+            -134.473,
+            576.694
+          ],
+          [
+            266,
+            -134.473,
+            576.694
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -161.473,
+          660.694
+        ],
+        "headRecline": 18.199,
+        "travelMm": 82.135,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 163.06,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 69.03
+      },
+      "file": "frames/08.webp",
+      "sha256": "ceb6540f782900470ee1214f9f954f90d5a77a4dd3c5c1d42bec808b05fb9fa6",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.275
+    },
+    {
+      "t": 0.375,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          70.203,
+          70.203
+        ],
+        "hands": [
+          [
+            -266,
+            -144.64,
+            578.122
+          ],
+          [
+            266,
+            -144.64,
+            578.122
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -171.64,
+          662.122
+        ],
+        "headRecline": 18.199,
+        "travelMm": 92.401,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 173.327,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 74.164
+      },
+      "file": "frames/09.webp",
+      "sha256": "82287af518d7cd4969018307a06c28a44b038ceec305a6adbd874810735693b5",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.233
+    },
+    {
+      "t": 0.4166666666666667,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          67.961,
+          67.961
+        ],
+        "hands": [
+          [
+            -266,
+            -154.807,
+            579.551
+          ],
+          [
+            266,
+            -154.807,
+            579.551
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -181.807,
+          663.551
+        ],
+        "headRecline": 18.199,
+        "travelMm": 102.668,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 183.594,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 79.297
+      },
+      "file": "frames/10.webp",
+      "sha256": "dffb312f7458d2d43637ad0cc650d9fda47d54745d384d49c01d9fd22c3ee651",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.184
+    },
+    {
+      "t": 0.4583333333333333,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          65.648,
+          65.648
+        ],
+        "hands": [
+          [
+            -266,
+            -164.974,
+            580.98
+          ],
+          [
+            266,
+            -164.974,
+            580.98
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -191.974,
+          664.98
+        ],
+        "headRecline": 18.199,
+        "travelMm": 112.935,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 193.861,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 84.43
+      },
+      "file": "frames/11.webp",
+      "sha256": "a29fa771b42741b98ea523fb2080a33ae775055f2ce4653ab939556d3821ec85",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.136
+    },
+    {
+      "t": 0.5,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          63.256,
+          63.256
+        ],
+        "hands": [
+          [
+            -266,
+            -175.141,
+            582.409
+          ],
+          [
+            266,
+            -175.141,
+            582.409
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -202.141,
+          666.409
+        ],
+        "headRecline": 18.199,
+        "travelMm": 123.202,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 204.128,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 89.564
+      },
+      "file": "frames/12.webp",
+      "sha256": "0ec4e1ca552e03abba3206e4832ac7884b1b89841d259352cb12d7214a36e998",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.082
+    },
+    {
+      "t": 0.5416666666666666,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          60.776,
+          60.776
+        ],
+        "hands": [
+          [
+            -266,
+            -185.308,
+            583.838
+          ],
+          [
+            266,
+            -185.308,
+            583.838
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -212.308,
+          667.838
+        ],
+        "headRecline": 18.199,
+        "travelMm": 133.469,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 214.394,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 94.697
+      },
+      "file": "frames/13.webp",
+      "sha256": "0792f41542b095156d0990abebe5f3b2cc6a519a9e043045c1136e9ab8dd5bbe",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 45.026
+    },
+    {
+      "t": 0.5833333333333334,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          58.196,
+          58.196
+        ],
+        "hands": [
+          [
+            -266,
+            -195.475,
+            585.267
+          ],
+          [
+            266,
+            -195.475,
+            585.267
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -222.475,
+          669.267
+        ],
+        "headRecline": 18.199,
+        "travelMm": 143.736,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 224.661,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 99.831
+      },
+      "file": "frames/14.webp",
+      "sha256": "1763b2ad3d9686ea791f026147daabffd9d70b3120664ef3ba7e9496990b4b45",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 44.972
+    },
+    {
+      "t": 0.625,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          55.504,
+          55.504
+        ],
+        "hands": [
+          [
+            -266,
+            -205.642,
+            586.696
+          ],
+          [
+            266,
+            -205.642,
+            586.696
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -232.642,
+          670.696
+        ],
+        "headRecline": 18.199,
+        "travelMm": 154.002,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 234.928,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 104.964
+      },
+      "file": "frames/15.webp",
+      "sha256": "caeea4ca1d8d28141fb6c31abfad89a80add28c17c5f47000961590303890db8",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 44.93
+    },
+    {
+      "t": 0.6666666666666666,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          52.681,
+          52.681
+        ],
+        "hands": [
+          [
+            -266,
+            -215.809,
+            588.125
+          ],
+          [
+            266,
+            -215.809,
+            588.125
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -242.809,
+          672.125
+        ],
+        "headRecline": 18.199,
+        "travelMm": 164.269,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 245.195,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 110.097
+      },
+      "file": "frames/16.webp",
+      "sha256": "4bc51292727f1c1cbd7f1db86ec15eca8cc76ad062a9516ff1368d66068fca96",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 44.883
+    },
+    {
+      "t": 0.7083333333333334,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          49.707,
+          49.707
+        ],
+        "hands": [
+          [
+            -266,
+            -225.976,
+            589.553
+          ],
+          [
+            266,
+            -225.976,
+            589.553
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -252.976,
+          673.553
+        ],
+        "headRecline": 18.199,
+        "travelMm": 174.536,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 255.462,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 115.231
+      },
+      "file": "frames/17.webp",
+      "sha256": "f894078c90d8122c353fff5344348b061c7643ca48f12643f3a9dab72a6fd919",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 44.852
+    },
+    {
+      "t": 0.75,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          46.551,
+          46.551
+        ],
+        "hands": [
+          [
+            -266,
+            -236.142,
+            590.982
+          ],
+          [
+            266,
+            -236.142,
+            590.982
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -263.142,
+          674.982
+        ],
+        "headRecline": 18.199,
+        "travelMm": 184.803,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 265.728,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 120.364
+      },
+      "file": "frames/18.webp",
+      "sha256": "b5791ff2a8537fbd6572b935d4976ad24b6a1832fe45f5aea740b40b1d2c89c7",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 44.828
+    },
+    {
+      "t": 0.7916666666666666,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          43.173,
+          43.173
+        ],
+        "hands": [
+          [
+            -266,
+            -246.309,
+            592.411
+          ],
+          [
+            266,
+            -246.309,
+            592.411
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -273.309,
+          676.411
+        ],
+        "headRecline": 18.199,
+        "travelMm": 195.07,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 275.995,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 125.498
+      },
+      "file": "frames/19.webp",
+      "sha256": "25c95c248fafddbffd6d721ebee2fd1ab9dc7c353591aa10a6364a5a21274510",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 44.811
+    },
+    {
+      "t": 0.8333333333333334,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          39.519,
+          39.519
+        ],
+        "hands": [
+          [
+            -266,
+            -256.476,
+            593.84
+          ],
+          [
+            266,
+            -256.476,
+            593.84
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -283.476,
+          677.84
+        ],
+        "headRecline": 18.199,
+        "travelMm": 205.337,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 286.262,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 130.631
+      },
+      "file": "frames/20.webp",
+      "sha256": "e81a850b4e1f7cef545766a920f7f67814fdaa26ef0e21a02d225821dda64985",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 44.802
+    },
+    {
+      "t": 0.875,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          35.501,
+          35.501
+        ],
+        "hands": [
+          [
+            -266,
+            -266.643,
+            595.269
+          ],
+          [
+            266,
+            -266.643,
+            595.269
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -293.643,
+          679.269
+        ],
+        "headRecline": 18.199,
+        "travelMm": 215.603,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 296.529,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 135.764
+      },
+      "file": "frames/21.webp",
+      "sha256": "9410b72ee74845e10a204ad33bce0b2ea5f90bbb03d7044bd21be47ac20b0cbd",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 44.794
+    },
+    {
+      "t": 0.9166666666666666,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          30.98,
+          30.98
+        ],
+        "hands": [
+          [
+            -266,
+            -276.81,
+            596.698
+          ],
+          [
+            266,
+            -276.81,
+            596.698
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -303.81,
+          680.698
+        ],
+        "headRecline": 18.199,
+        "travelMm": 225.87,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 306.796,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 140.898
+      },
+      "file": "frames/22.webp",
+      "sha256": "f527b1774ac65f53de884d4754c93e3679b5b129e9ebddb2e51618c5493a87f0",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 44.791
+    },
+    {
+      "t": 0.9583333333333334,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          25.69,
+          25.69
+        ],
+        "hands": [
+          [
+            -266,
+            -286.977,
+            598.127
+          ],
+          [
+            266,
+            -286.977,
+            598.127
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -313.977,
+          682.127
+        ],
+        "headRecline": 18.199,
+        "travelMm": 236.137,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 317.063,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 146.031
+      },
+      "file": "frames/23.webp",
+      "sha256": "a2127ee18a7aada15b2c7487b78eba957e0d47c7d8c216311e0c1bfadf5fcee3",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        465,
+        456
+      ],
+      "inkPercent": 44.796
+    },
+    {
+      "t": 1,
+      "audit": {
+        "feet": [
+          [
+            -144,
+            597.192,
+            795.033
+          ],
+          [
+            144,
+            597.192,
+            795.033
+          ]
+        ],
+        "kneeFlex": [
+          19,
+          19
+        ],
+        "hands": [
+          [
+            -266,
+            -297.144,
+            599.555
+          ],
+          [
+            266,
+            -297.144,
+            599.555
+          ]
+        ],
+        "wristBend": [
+          17,
+          17
+        ],
+        "footplateMm": [
+          580,
+          610
+        ],
+        "plateCenter": [
+          0,
+          609,
+          862
+        ],
+        "hip": [
+          0,
+          -324.144,
+          683.555
+        ],
+        "headRecline": 18.199,
+        "travelMm": 246.404,
+        "strokeMm": 246.404,
+        "railInclinationDeg": 8,
+        "railOffsetMm": 327.329,
+        "headSupportMm": 801.814,
+        "seatGapMm": 0.106,
+        "loadRiseMm": 151.165
+      },
+      "file": "study/finish.webp",
+      "sha256": "12eb9f5fa235d8d99161a3e3efe3784a7da539962af79282a61f24850e40f1b9",
+      "px": 480,
+      "bounds": [
+        15,
+        24,
+        464,
+        455
+      ],
+      "inkPercent": 44.598
+    }
+  ],
+  "review": {
+    "previewRevision": "4f6288fedb779ab2cb9f4776ec422cba1616e0d2",
+    "cutoutSHA256": "f01417618e22aab84a78593b0587126e0198e23685153c6ef7ca60b3ce2b4aa9",
+    "originals": [
+      {
+        "id": {
+          "exercise_id": "leg press",
+          "attachment": "",
+          "position": ""
+        },
+        "status": "Reference only",
+        "files": {
+          "Thumb": {
+            "file": "assets/guide/figures/leg-press-t.webp",
+            "sha256": "bc307e0f8f8d8cacd7ca778dd09f18bfecaa6130a9757e3d45b11ff715af7507"
+          },
+          "Start": {
+            "file": "assets/guide/figures/leg-press-1.webp",
+            "sha256": "13a296a6c5445c670d5626128f03cf90b44f4d2b6cfe5ab90b54e4da1ae0436c"
+          },
+          "Finish": {
+            "file": "assets/guide/figures/leg-press-2.webp",
+            "sha256": "d89da7fdd0795a3cf6112e184b3d3b75a017a65e608a0a2889ae5ee6745f2497"
+          }
+        }
+      },
+      {
+        "id": {
+          "exercise_id": "leg press",
+          "attachment": "",
+          "position": "feetStandard"
+        },
+        "status": "Reference only",
+        "files": {
+          "Thumb": {
+            "file": "assets/guide/positions/grips/leg-press--feetStandard-p.webp",
+            "sha256": "431fcb89decb6721dafcf89bae99408b0769a80f28e19da1aec972ceef95694d"
+          },
+          "Start": {
+            "file": "assets/guide/positions/grips/leg-press--feetStandard-1.webp",
+            "sha256": "0cfeb256db3f73687465bd1b2dcc93aa681884188c5e8cc200e52ee75f6fe557"
+          },
+          "Finish": {
+            "file": "assets/guide/positions/grips/leg-press--feetStandard-2.webp",
+            "sha256": "e722e6de8d2883b7aca4919193513af4ab02a871de66ae718ab8fa9f8ffb6ab6"
+          },
+          "Detail": {
+            "file": "assets/guide/positions/grips/leg-press--feetStandard-t.webp",
+            "sha256": "f43442cba55cfa454e648255bec0784f0682b3dfc03be7557851e67d5b4935a4"
+          }
+        }
+      }
+    ],
+    "checks": [
+      {
+        "file": "phones/320-graphite.png",
+        "sha256": "0c0c1e910f63c4a5eee82ab57ae0adc1d3c0170066523f72479b36036c606c27",
+        "theme": "graphite",
+        "clear": false,
+        "outlines": false,
+        "width": 320,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/320-light.png",
+        "sha256": "b39ca95584aa80313097d1f927994e103df45ced7f7316b686e62f739fa5d17a",
+        "theme": "light",
+        "clear": false,
+        "outlines": false,
+        "width": 320,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/320-glass.png",
+        "sha256": "defce32a7f9104a221c4b724455dda11c394706ae6f757903e625953133250c4",
+        "theme": "glass",
+        "clear": false,
+        "outlines": false,
+        "width": 320,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/320-glass-clear.png",
+        "sha256": "eb9cddf72fc5a4a0597e208f66f205463fa4479ff237a5878789528669b605a6",
+        "theme": "glass",
+        "clear": true,
+        "outlines": false,
+        "width": 320,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/320-glass-clear-outline.png",
+        "sha256": "80a7ca6778c35060c8bdc0637541da026f6fea8907fde0acbf6f4f59829eb171",
+        "theme": "glass",
+        "clear": true,
+        "outlines": true,
+        "width": 320,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/320-glass-outline.png",
+        "sha256": "e99f0577c31ec4311230f6fce295eccdfd70244c7355cee14fba9542981e4355",
+        "theme": "glass",
+        "clear": false,
+        "outlines": true,
+        "width": 320,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/375-graphite.png",
+        "sha256": "f8647720e3162b02625db043be289f8ec0bc51eb7a074a9af091efee662344f0",
+        "theme": "graphite",
+        "clear": false,
+        "outlines": false,
+        "width": 375,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/375-light.png",
+        "sha256": "2f3ff568f4ea7a89ad7465b5e76dac28c6a1302f22bd67c98765f3405006d63c",
+        "theme": "light",
+        "clear": false,
+        "outlines": false,
+        "width": 375,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/375-glass.png",
+        "sha256": "28283a0ca592c879b9323d06bb0cb237e992793ffd357f3cde335165805d0e55",
+        "theme": "glass",
+        "clear": false,
+        "outlines": false,
+        "width": 375,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/375-glass-clear.png",
+        "sha256": "5456ebb0421203715372fe9c39f90d32f1d61e8d14865d8d1f809bdf9574480a",
+        "theme": "glass",
+        "clear": true,
+        "outlines": false,
+        "width": 375,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/375-glass-clear-outline.png",
+        "sha256": "17caaaa0ad8a7ab46e193bc473bb6848af8dde567192bba1d6e58769751a0ee8",
+        "theme": "glass",
+        "clear": true,
+        "outlines": true,
+        "width": 375,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/375-glass-outline.png",
+        "sha256": "cb1396e01535cda97082818e3eb53665057cf31c34b9f4249158302cb0181f59",
+        "theme": "glass",
+        "clear": false,
+        "outlines": true,
+        "width": 375,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/390-graphite.png",
+        "sha256": "852568ff374d4426e9009254bf86403286a8b926c5557b89528dd4be9572fbdc",
+        "theme": "graphite",
+        "clear": false,
+        "outlines": false,
+        "width": 390,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/390-light.png",
+        "sha256": "f3c9bba694c3d39f36aff5782e1f3e6410a8764967b38e1175728b2644ee069f",
+        "theme": "light",
+        "clear": false,
+        "outlines": false,
+        "width": 390,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/390-glass.png",
+        "sha256": "e56b538733b7852f13483d667ef147754ef8a730f8d5f4d9475da6446ad35fbb",
+        "theme": "glass",
+        "clear": false,
+        "outlines": false,
+        "width": 390,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/390-glass-clear.png",
+        "sha256": "58c27d105c3f28b5bfbcc331f39bd24ab9b28d6596037f062a7a3088f89f0736",
+        "theme": "glass",
+        "clear": true,
+        "outlines": false,
+        "width": 390,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/390-glass-clear-outline.png",
+        "sha256": "1b444bb4a0aa549bf744a796afcabf90e79cea45808cfcc79933b290cb7059a5",
+        "theme": "glass",
+        "clear": true,
+        "outlines": true,
+        "width": 390,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/390-glass-outline.png",
+        "sha256": "5300329fdc866c9af7a6200a5d8945cb293c8437919ec661b5855221052fd4ac",
+        "theme": "glass",
+        "clear": false,
+        "outlines": true,
+        "width": 390,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/430-graphite.png",
+        "sha256": "fc71db7540d9b466d59c44ca333762406a5eb68affdb7bc5788e1d65686ab232",
+        "theme": "graphite",
+        "clear": false,
+        "outlines": false,
+        "width": 430,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/430-light.png",
+        "sha256": "79c4796c31a026fb72c1229bc2b100353f6d883b93665bc51a199a011f5d0a26",
+        "theme": "light",
+        "clear": false,
+        "outlines": false,
+        "width": 430,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/430-glass.png",
+        "sha256": "684d544182a7ff3c4c366674c0b531a0cf6431dcbfbd5b9eb10f046cd3807888",
+        "theme": "glass",
+        "clear": false,
+        "outlines": false,
+        "width": 430,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/430-glass-clear.png",
+        "sha256": "f5094c3e42866400cb074a8ba815ef19f4207e2db5fafcb071651cfdd491d623",
+        "theme": "glass",
+        "clear": true,
+        "outlines": false,
+        "width": 430,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/430-glass-clear-outline.png",
+        "sha256": "e9603182892132f79f8c5e8f02b8f1730ecdc04b64907b2ea6d430963863ff41",
+        "theme": "glass",
+        "clear": true,
+        "outlines": true,
+        "width": 430,
+        "problems": [],
+        "frames": 9
+      },
+      {
+        "file": "phones/430-glass-outline.png",
+        "sha256": "842a018f2a3883d5afa1eb8bbd3c44a2c19c17509c9999fc67fbb9a031429091",
+        "theme": "glass",
+        "clear": false,
+        "outlines": true,
+        "width": 430,
+        "problems": [],
+        "frames": 9
+      }
+    ],
+    "scope": "Self-contained offline study using the Preview canvas cutout. Phone viewport checks in headless Chrome with simulated theme surfaces. No app installation.",
+    "motion": "25 separate renders. Scrub, Play, Pause, theme switch and full return passed.",
+    "proof": {
+      "index.html": "3f8ebd258fd33c4ee4b15b27c296be466bfe9792fd15e68bf4ea10bf1435eea0",
+      "leg-press.png": "1f621e1fb7327239fa417d6d565f3d68f1c78bf219a263b93e39b215c19e5f53",
+      "phones.png": "a49cec1ac6616e7f38c07363534370c3d72908bf15dc5f157d9c62c530d8501e",
+      "review.html": "8fbadeb97b6ba93f8d65dcbf06a9e32126c4fb9726953a0e09a9098dd5503c59",
+      "review.mjs": "460d044c6e56e0750dab3ff9125b8eb92d57a655350bdb146a10ebc1553345e4"
+    }
+  }
+}

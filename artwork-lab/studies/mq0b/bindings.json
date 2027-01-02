@@ -1,0 +1,12 @@
+[
+  {"id":"close grip front lat pulldown","variant":"neutralhandle"},
+  {"id":"close grip front lat pulldown","attachment":"neutralhandle","variant":"neutralhandle"},
+  {"id":"close grip front lat pulldown","attachment":"vbar","variant":"vbar"},
+  {"id":"close grip lat pulldown","variant":"neutralhandle"},
+  {"id":"close grip lat pulldown","attachment":"neutralhandle","variant":"neutralhandle"},
+  {"id":"close grip lat pulldown","attachment":"vbar","variant":"vbar"},
+  {"id":"neutral grip lat pulldown","variant":"neutralhandle"},
+  {"id":"neutral grip lat pulldown","attachment":"neutralhandle","variant":"neutralhandle"},
+  {"id":"neutral grip lat pulldown","attachment":"mediumhandle","variant":"mediumhandle"},
+  {"id":"neutral grip lat pulldown","attachment":"widehandle","variant":"widehandle"}
+]

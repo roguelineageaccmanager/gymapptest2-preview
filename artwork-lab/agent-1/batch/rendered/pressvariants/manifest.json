@@ -1,0 +1,401 @@
+{
+  "family": "pressvariants",
+  "source": "../../studies/pressvariants/scene.mjs",
+  "sha256": "852ed8543c357eacf631e56dd0ba7d2988fdf23a6f9c7fbe7623f3864d2b7c0b",
+  "checks": {
+    "samples": 202,
+    "meshSamples": 10,
+    "variants": {
+      "calves": {
+        "ankleAngleDeg": [
+          88.22,
+          120.505
+        ],
+        "travelMm": 47.147
+      },
+      "single": {
+        "ankleAngleDeg": [
+          88.187,
+          120.499
+        ],
+        "travelMm": 47.132
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "calves": {
+      "tuples": [
+        {
+          "id": "leg press calf raise",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        519.1617866600558,
+        -777.116931728389,
+        2909.270923980332
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/pressvariants/calves-start.webp",
+          "px": 480,
+          "sha256": "bb48aa80f97d53c833a2bfa2e334528997d817ef9a833ba9de5734449386ea42",
+          "bounds": [
+            16,
+            74,
+            463,
+            411
+          ]
+        },
+        "finish": {
+          "file": "rendered/pressvariants/calves-finish.webp",
+          "px": 480,
+          "sha256": "27ae839a53611e9e6ea6306585649e43f61417c351119007a89b8a7d4962db5d",
+          "bounds": [
+            16,
+            69,
+            463,
+            411
+          ]
+        },
+        "thumb": {
+          "file": "rendered/pressvariants/calves-thumb.webp",
+          "px": 160,
+          "sha256": "4bbffad239c308cf7be26966b142e834c40e9600a3f3b9d9020ee996c56e9bc7",
+          "bounds": [
+            4,
+            23,
+            156,
+            138
+          ]
+        }
+      },
+      "audit": [
+        {
+          "headRecline": 18.294,
+          "feet": [
+            [
+              -155,
+              798.852,
+              837.654
+            ],
+            [
+              155,
+              798.852,
+              837.654
+            ]
+          ],
+          "kneeFlex": [
+            17,
+            17
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              190
+            ],
+            [
+              264,
+              15,
+              190
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            668,
+            484
+          ],
+          "plateCenter": [
+            0,
+            654.316,
+            1147.611
+          ],
+          "trackDeg": 40,
+          "sledTravelMm": 0,
+          "strokeMm": 47.147,
+          "discDiameterMm": 450,
+          "discCenters": [
+            [
+              -418,
+              759.316,
+              1032.611
+            ],
+            [
+              418,
+              759.316,
+              1032.611
+            ]
+          ],
+          "heelLiftMm": [
+            0,
+            0
+          ],
+          "forefootHeightMm": -205,
+          "provisional": true
+        },
+        {
+          "headRecline": 18.294,
+          "feet": [
+            [
+              -155,
+              769.9,
+              855.312
+            ],
+            [
+              155,
+              769.9,
+              855.312
+            ]
+          ],
+          "kneeFlex": [
+            17,
+            17
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              190
+            ],
+            [
+              264,
+              15,
+              190
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            668,
+            484
+          ],
+          "plateCenter": [
+            0,
+            690.433,
+            1177.917
+          ],
+          "trackDeg": 40,
+          "sledTravelMm": 47.147,
+          "strokeMm": 47.147,
+          "discDiameterMm": 450,
+          "discCenters": [
+            [
+              -418,
+              795.433,
+              1062.917
+            ],
+            [
+              418,
+              795.433,
+              1062.917
+            ]
+          ],
+          "heelLiftMm": [
+            96.711,
+            96.711
+          ],
+          "forefootHeightMm": -205,
+          "provisional": true
+        }
+      ]
+    },
+    "single": {
+      "tuples": [
+        {
+          "id": "single leg leg press calf raise",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        519.1617866600558,
+        -777.116931728389,
+        2909.270923980332
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/pressvariants/single-start.webp",
+          "px": 480,
+          "sha256": "fda5962a0208df37d2d5be482744051974254007b2fad878bb74793ecaaf7b62",
+          "bounds": [
+            16,
+            74,
+            463,
+            411
+          ]
+        },
+        "finish": {
+          "file": "rendered/pressvariants/single-finish.webp",
+          "px": 480,
+          "sha256": "0af7c08172aefe603c9acdf7611ac7f688e08dc6a74a8921011bc8bc8e21dd31",
+          "bounds": [
+            16,
+            69,
+            463,
+            411
+          ]
+        },
+        "thumb": {
+          "file": "rendered/pressvariants/single-thumb.webp",
+          "px": 160,
+          "sha256": "3363031d33e600b53b7dfa0d56046fd2625d0ae63512482d542d2f66322fe717",
+          "bounds": [
+            4,
+            23,
+            156,
+            138
+          ]
+        }
+      },
+      "audit": [
+        {
+          "headRecline": 18.294,
+          "feet": [
+            [
+              -184,
+              378.932,
+              62.197
+            ],
+            [
+              120,
+              800.225,
+              838.807
+            ]
+          ],
+          "kneeFlex": [
+            112.984,
+            17
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              190
+            ],
+            [
+              264,
+              15,
+              190
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            668,
+            484
+          ],
+          "plateCenter": [
+            0,
+            655.69,
+            1148.764
+          ],
+          "trackDeg": 40,
+          "sledTravelMm": 0,
+          "strokeMm": 47.132,
+          "discDiameterMm": 450,
+          "discCenters": [
+            [
+              -418,
+              760.69,
+              1033.764
+            ],
+            [
+              418,
+              760.69,
+              1033.764
+            ]
+          ],
+          "heelLiftMm": [
+            0,
+            0
+          ],
+          "forefootHeightMm": -205,
+          "provisional": true
+        },
+        {
+          "headRecline": 18.294,
+          "feet": [
+            [
+              -184,
+              378.932,
+              62.197
+            ],
+            [
+              120,
+              771.262,
+              856.455
+            ]
+          ],
+          "kneeFlex": [
+            112.984,
+            17
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              190
+            ],
+            [
+              264,
+              15,
+              190
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "footplateMm": [
+            668,
+            484
+          ],
+          "plateCenter": [
+            0,
+            691.796,
+            1179.06
+          ],
+          "trackDeg": 40,
+          "sledTravelMm": 47.132,
+          "strokeMm": 47.132,
+          "discDiameterMm": 450,
+          "discCenters": [
+            [
+              -418,
+              796.795,
+              1064.06
+            ],
+            [
+              418,
+              796.795,
+              1064.06
+            ]
+          ],
+          "heelLiftMm": [
+            0,
+            96.711
+          ],
+          "forefootHeightMm": -205,
+          "provisional": true
+        }
+      ]
+    }
+  }
+}

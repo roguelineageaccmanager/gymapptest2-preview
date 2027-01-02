@@ -1,0 +1,98 @@
+{
+  "candidate": "M965",
+  "purpose": "Read-only comparison of old assets. No changes proposed by this file.",
+  "rows": [
+    {
+      "id": "machine incline chest press",
+      "attachment": "",
+      "position": "",
+      "previous": [
+        {
+          "file": "assets/guide/figures/machine-incline-chest-press-t.webp",
+          "sha256": "43a35b0f8488d880362a3a9eca1c096e2c52330d5459e67a3bce5ab12708c17b"
+        },
+        {
+          "file": "assets/guide/figures/machine-incline-chest-press-1.webp",
+          "sha256": "be3844ebd2231596510acf5d5e63fd6273203182b8bc90ea654d05dc501466f9"
+        },
+        {
+          "file": "assets/guide/figures/machine-incline-chest-press-2.webp",
+          "sha256": "839193959bbf2da2bf68f9624bc79619e2aa6b3d77ba48c42d6e2cdb14758e35"
+        }
+      ],
+      "maximumConsumers": 2
+    },
+    {
+      "id": "machine incline chest press",
+      "attachment": "",
+      "position": "neutral",
+      "previous": [
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--neutral-p.webp",
+          "sha256": "df4b72c87318c424639f7318de23323e4837fcf34dcb69583b168c74b3a74a30"
+        },
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--neutral-1.webp",
+          "sha256": "f088378253332a722c3e9a24eb39befdb4116862b2a148a9d378bc4ae9f1e394"
+        },
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--neutral-2.webp",
+          "sha256": "ac3dcc7de10ef66aeb849b8484ea87314d2cb80f995d107e0a52c3026ddfd9ca"
+        },
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--neutral-t.webp",
+          "sha256": "4638e2c28344d223691f6c6dd7b36566d5da957e7054374b9e09c15297f9d4e2"
+        }
+      ],
+      "maximumConsumers": 1
+    },
+    {
+      "id": "machine incline chest press",
+      "attachment": "",
+      "position": "overhand",
+      "previous": [
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--overhand-p.webp",
+          "sha256": "30c72b2d28b85ef25c76f7faa0c34ea076b0c4bde2b0eca6cd850b65ded111b4"
+        },
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--overhand-1.webp",
+          "sha256": "d2cd0a6b807c9f537ecf15368f24efaac3f684a8e31253c848300df3671fdd01"
+        },
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--overhand-2.webp",
+          "sha256": "0f7703e5cb6c0c6116d304b42c21713985b33b3978c2667f9eca5a71fa287743"
+        },
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--overhand-t.webp",
+          "sha256": "6522b7876c552a246745145b3d6f76994bedb19982b47df1cfe87aef72a50cae"
+        }
+      ],
+      "maximumConsumers": 1
+    },
+    {
+      "id": "machine incline chest press",
+      "attachment": "",
+      "position": "angled",
+      "previous": [
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--angled-p.webp",
+          "sha256": "2343d0b5f12230b96e59b7f3bdfb4ac90ca38af356ecbe78834ba0567ed3a19b"
+        },
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--angled-1.webp",
+          "sha256": "e3efd28dce7c78cf96de87548894b17a00a538575a5b2c1bf6aa2112ed2378bd"
+        },
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--angled-2.webp",
+          "sha256": "50042a56a00773ca1643defc38cd985d7c98b2b366e62d323d7e045e3a543f50"
+        },
+        {
+          "file": "assets/guide/positions/grips/machine-incline-chest-press--angled-t.webp",
+          "sha256": "1e24a83897713c625deff265769ca030412796be318518e1cf60e6176319f390"
+        }
+      ],
+      "maximumConsumers": 1
+    }
+  ]
+}

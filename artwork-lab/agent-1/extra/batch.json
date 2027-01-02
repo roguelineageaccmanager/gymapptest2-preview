@@ -1,0 +1,52 @@
+[
+  {
+    "id": "machine lat pulldown",
+    "position": "",
+    "variant": "mnvp"
+  },
+  {
+    "id": "machine lat pulldown",
+    "position": "overhand",
+    "variant": "mnvp"
+  },
+  {
+    "id": "single arm machine lat pulldown",
+    "position": "",
+    "variant": "mnvpSingle"
+  },
+  {
+    "id": "vertical traction machine",
+    "position": "",
+    "variant": "mngc"
+  },
+  {
+    "id": "vertical traction machine",
+    "position": "angled",
+    "variant": "mngc"
+  },
+  {
+    "id": "single arm vertical traction machine",
+    "position": "",
+    "variant": "mngcSingle"
+  },
+  {
+    "id": "plate loaded pulldown",
+    "position": "",
+    "variant": "mg20"
+  },
+  {
+    "id": "plate loaded pulldown",
+    "position": "overhand",
+    "variant": "mg20"
+  },
+  {
+    "id": "single arm plate loaded pulldown",
+    "position": "",
+    "variant": "mg20Single"
+  },
+  {
+    "id": "plate loaded pulldown",
+    "position": "underhand",
+    "variant": "mg20Under"
+  }
+]

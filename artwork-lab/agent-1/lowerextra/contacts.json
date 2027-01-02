@@ -1,0 +1,86 @@
+{
+  "stack": {
+    "samples": 101,
+    "meshSamples": 9,
+    "loadRise": 233.935,
+    "finishFlex": 104.2
+  },
+  "sleds": {
+    "horizontal": {
+      "samples": 101,
+      "meshSamples": 9,
+      "endFlex": 93
+    },
+    "v": {
+      "samples": 101,
+      "meshSamples": 9,
+      "endFlex": 113.484
+    }
+  },
+  "seated": {
+    "samples": 202,
+    "meshSamples": 10,
+    "minShinGapMm": 0.01,
+    "maxShinGapMm": 0.01,
+    "minShoeGapMm": 41.484,
+    "variants": {
+      "bilateral": {
+        "kneeFlexionDeg": [
+          18,
+          91
+        ],
+        "rollerArmLengthMm": 355.923
+      },
+      "single": {
+        "kneeFlexionDeg": [
+          18,
+          91
+        ],
+        "rollerArmLengthMm": 355.923
+      }
+    }
+  },
+  "prone": {
+    "samples": 202,
+    "meshSamples": 10,
+    "minShinGapMm": 0.01,
+    "maxShinGapMm": 0.01,
+    "minShoeGapMm": 37.895,
+    "variants": {
+      "bilateral": {
+        "kneeFlexionDeg": [
+          13,
+          103
+        ],
+        "rollerArmLengthMm": 356.4
+      },
+      "single": {
+        "kneeFlexionDeg": [
+          13,
+          103
+        ],
+        "rollerArmLengthMm": 356.4
+      }
+    }
+  },
+  "calves": {
+    "samples": 202,
+    "meshSamples": 10,
+    "variants": {
+      "bilateral": {
+        "ankleAngleDeg": [
+          85.145,
+          116.555
+        ],
+        "heelLiftMm": 96.711
+      },
+      "single": {
+        "ankleAngleDeg": [
+          85.145,
+          116.555
+        ],
+        "heelLiftMm": 96.711
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Standing T-Bar Row · two width studies
+
+The Preview guide specifies a secured landmine with the athlete astride the bar. Both existing setup illustrations use a standing frame. Their detail pictures show parallel inner handles and transverse outer handles. The drawings preserve those two existing gestures without adding hand orientation to a saved width. The approved, unpositioned Agent 2 base remains outside this batch.
+
+The illustration uses an example multi-grip yoke with a rotating sleeve on one Olympic shaft. The [Rogue cable and landmine attachment](https://www.roguefitness.com/rogue-cg-1-cable-landmine-attachment) is the original guide reference. [Rogue's parallel handle](https://www.roguefitness.com/rogue-parallel-landmine-handle) gives the inner reference spacing of 254 mm and 32 mm grip diameter. [Kensui's multi-grip handle](https://kensui.com/products/landmine-row-handle) illustrates other hand positions on a single landmine. The offset, steelwork and 700 mm outer spacing are illustrative. No particular product model is claimed.
+
+The weighted end follows a 12.6° circular arc about a fixed floor pivot. The athlete keeps both feet planted. Both setups use the same pose fit, sleeve, welded yoke and single 450 mm plate, with separate hand and elbow paths. Checks sample reach, elbow travel, wrist angle and knee-to-handle clearance through 101 points and verify fingers, rails, bones and plate size on 11 mesh poses. The near forearm or plate hides the inside grip in the full view. The isolated attachment view shows the contact.

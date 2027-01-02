@@ -1,0 +1,212 @@
+{
+  "family": "mg70",
+  "source": "../../studies/mg70/scene.mjs",
+  "sha256": "23f08cffd0b65f2a751b0d6b96532ff178db8de1a4c02067d8c462f7bfc5ec19",
+  "checks": {
+    "samples": 101,
+    "meshSamples": 5,
+    "minShinGapMm": 0.01,
+    "maxShinGapMm": 0.01,
+    "minShoeGapMm": 48.801,
+    "variants": {
+      "single": {
+        "kneeFlexionDeg": [
+          23,
+          101
+        ],
+        "rollerArmLengthMm": 352.067
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "single": {
+      "tuples": [
+        {
+          "id": "plate loaded standing leg curl",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "standing leg curl",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        29.519146838673464,
+        -702.3140529106925,
+        2130.912737149689
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg70/single-start.webp",
+          "px": 480,
+          "sha256": "c85d52a93e1e763c71ed0636a8202ecc48ddd2d8d94fbd4b379769929da4a505",
+          "bounds": [
+            92,
+            16,
+            387,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg70/single-finish.webp",
+          "px": 480,
+          "sha256": "9892fdeeb0e8c676ae8dd5fbbbef8981c84e2bf6ab39c82c10aeec47661fe0bd",
+          "bounds": [
+            92,
+            16,
+            387,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg70/single-thumb.webp",
+          "px": 160,
+          "sha256": "bd90938c1db14407f5c5b540107d578479a9268181b6628faee992ecd7e1d657",
+          "bounds": [
+            29,
+            4,
+            130,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "pivotMm": [
+            0,
+            -0.174,
+            696.652
+          ],
+          "rollerMm": [
+            0,
+            -218.828,
+            420.714
+          ],
+          "rollerRadiusMm": 78,
+          "knees": [
+            [
+              -94,
+              -0.174,
+              696.652
+            ],
+            [
+              104.53,
+              38.557,
+              701.936
+            ]
+          ],
+          "kneeFlex": [
+            23,
+            10.242
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              -134.597,
+              282.942
+            ],
+            [
+              112,
+              38,
+              267
+            ]
+          ],
+          "hands": [
+            [
+              -283,
+              524,
+              1415
+            ],
+            [
+              283,
+              524,
+              1415
+            ]
+          ],
+          "wristBend": [
+            0.47,
+            0.47
+          ],
+          "discDiameterMm": 400,
+          "discCenterMm": [
+            -326,
+            -213.388,
+            580.871
+          ]
+        },
+        {
+          "pivotMm": [
+            0,
+            -0.174,
+            696.652
+          ],
+          "rollerMm": [
+            0,
+            -315.543,
+            853.157
+          ],
+          "rollerRadiusMm": 78,
+          "knees": [
+            [
+              -94,
+              -0.174,
+              696.652
+            ],
+            [
+              104.53,
+              38.557,
+              701.936
+            ]
+          ],
+          "kneeFlex": [
+            101,
+            10.242
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              -432.791,
+              742.121
+            ],
+            [
+              112,
+              38,
+              267
+            ]
+          ],
+          "hands": [
+            [
+              -283,
+              524,
+              1415
+            ],
+            [
+              283,
+              524,
+              1415
+            ]
+          ],
+          "wristBend": [
+            0.47,
+            0.47
+          ],
+          "discDiameterMm": 400,
+          "discCenterMm": [
+            -326,
+            -157.754,
+            881.134
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Pendulum squat · two stored IDs
+
+[Study](../../comparisons/pendulum/sheet.png) · [Measured travel](../../comparisons/pendulum/views.json) · [Bindings](bindings.json)
+
+The user assigned both Pendulum Squat and Plate-Loaded Pendulum Squat to Agent 1. The source manifest lists no machine code for either entry. Both use the same three shipped paths. The two IDs remain separate. Their illustration is a provisional category example, with no station assignment in the app.
+
+The [Atlantis PW212 manufacturer gallery](https://atlantisstrength.com/gym-equipment/pw212) documents the pivot, counterbalance, plate-loading sleeves, separate storage pins, racking handle and 34–47° platform. Studied the [front](https://atlantisstrength.com/photos/pw212-pendulum-squat-pro/PW212.png), [rear](https://atlantisstrength.com/photos/pw212-pendulum-squat-pro/PW212_2.png), [side](https://atlantisstrength.com/photos/pw212-pendulum-squat-pro/PW212_3.png) and [counterweight](https://atlantisstrength.com/photos/pw212-pendulum-squat-pro/PW212_4.png) photographs. These support the external arrangement. The 34° platform, centreline offsets, pad heights and 13.4° arc are drawing settings, not measured travel limits or a claim that the user's gym has this model.
+
+The complete loaded carrier rotates as a rigid body about the upper spindle. The short counterweight arm rises while the two 450 mm discs behind the back support descend. The shoes stay fixed on the tread. The 101-sample test checks the radius of the hip, hands and both arms of the lever, constant limb lengths, ankle and knee range, and direction of load movement. Five meshes check wrapped hands, finger distances, actual sole contact, containment and slight back and shoulder pad compression. The side view can hide part of a far grip. Rebuild with `node artwork-lab/studies/build.mjs pendulum` from the checkout.

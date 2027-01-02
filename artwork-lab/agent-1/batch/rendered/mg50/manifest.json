@@ -1,0 +1,1226 @@
+{
+  "family": "mg50",
+  "source": "../../studies/mg50/scene.mjs",
+  "sha256": "c32b4244d6e1ada68eb44874fa916545d681d47333ad44f4ea13dc6528eb1443",
+  "checks": {
+    "samples": 606,
+    "meshSamples": 18,
+    "variants": {
+      "feetStandard": {
+        "ankleAngleDeg": [
+          70.608,
+          101.494
+        ],
+        "edgeClearanceMm": 98.382
+      },
+      "feetNarrow": {
+        "ankleAngleDeg": [
+          69.974,
+          100.942
+        ],
+        "edgeClearanceMm": 35.795
+      },
+      "feetWide": {
+        "ankleAngleDeg": [
+          71.567,
+          102.396
+        ],
+        "edgeClearanceMm": 35.402
+      },
+      "feetHigh": {
+        "ankleAngleDeg": [
+          76.762,
+          106.858
+        ],
+        "edgeClearanceMm": 38.481
+      },
+      "feetLow": {
+        "ankleAngleDeg": [
+          64.309,
+          96.222
+        ],
+        "edgeClearanceMm": 34.782
+      },
+      "single": {
+        "ankleAngleDeg": [
+          70.13,
+          101.069
+        ],
+        "edgeClearanceMm": 55.976,
+        "restingKneeFlexDeg": [
+          127.034,
+          127.034
+        ],
+        "heelGapMm": 0
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "feetStandard": {
+      "tuples": [
+        {
+          "id": "plate loaded leg press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "plate loaded leg press",
+          "attachment": "",
+          "position": "feetStandard",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        154.46059654717436,
+        -607.4959480408031,
+        2188.3950047761955
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg50/feetStandard-start.webp",
+          "px": 480,
+          "sha256": "220e063720616cd887f38289ba9ad4405302286dbc71c1d78f51c414488e60db",
+          "bounds": [
+            16,
+            91,
+            463,
+            427
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg50/feetStandard-finish.webp",
+          "px": 480,
+          "sha256": "07cc5e01b901240b9ba048f5933a18b9c848d6cc7e64149c2c7607bb694401c9",
+          "bounds": [
+            16,
+            55,
+            463,
+            427
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg50/feetStandard-thumb.webp",
+          "px": 160,
+          "sha256": "80de0a29455799bf172b168811ae4df55f716770580211c99abdadf99812a4ec",
+          "bounds": [
+            4,
+            29,
+            156,
+            143
+          ]
+        },
+        "detail": {
+          "file": "rendered/mg50/feetStandard-detail.webp",
+          "px": 288,
+          "sha256": "27f2408a9f52455abe6650397b6a90bc53086f1f4e7ddb95e2223db229a65195",
+          "bounds": [
+            9,
+            34,
+            278,
+            253
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -156,
+              476.916,
+              911.609
+            ],
+            [
+              156,
+              476.916,
+              911.609
+            ]
+          ],
+          "kneeFlex": [
+            88,
+            88
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            448.177,
+            973.238
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": -1.199,
+          "discCenterYZ": [
+            557.156,
+            319.271
+          ],
+          "discDiameterMm": 450
+        },
+        {
+          "feet": [
+            [
+              -156,
+              666.861,
+              1052.99
+            ],
+            [
+              156,
+              666.861,
+              1052.99
+            ]
+          ],
+          "kneeFlex": [
+            19,
+            19
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            638.123,
+            1114.619
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": 23.163,
+          "discCenterYZ": [
+            403.567,
+            489.214
+          ],
+          "discDiameterMm": 450
+        }
+      ],
+      "detail": {
+        "time": 0.45970719631344087,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          341.2699692106617,
+          -103.03214518673404,
+          898.3971756271789
+        ]
+      }
+    },
+    "feetNarrow": {
+      "tuples": [
+        {
+          "id": "plate loaded leg press",
+          "attachment": "",
+          "position": "feetNarrow",
+          "status": "study"
+        },
+        {
+          "id": "narrow stance leg press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        154.46059654717436,
+        -607.4959480408031,
+        2188.3950047761955
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg50/feetNarrow-start.webp",
+          "px": 480,
+          "sha256": "e6f99be66bd8c24f4e725ea86025e699eebff25f5b80164761b8f0e2e6efeeda",
+          "bounds": [
+            16,
+            90,
+            463,
+            427
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg50/feetNarrow-finish.webp",
+          "px": 480,
+          "sha256": "8bd0a5ce53ad8a9060f3b36f9fc723ca979619da6d0b42a748ffc990ebe1e9ba",
+          "bounds": [
+            16,
+            55,
+            463,
+            427
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg50/feetNarrow-thumb.webp",
+          "px": 160,
+          "sha256": "786692c20a62f7a77b97db2ba019791259c88089093c30f970e53987f7a33bb4",
+          "bounds": [
+            4,
+            28,
+            156,
+            143
+          ]
+        },
+        "detail": {
+          "file": "rendered/mg50/feetNarrow-detail.webp",
+          "px": 288,
+          "sha256": "fbbbbded93552f1b1461661fc125425d7f2510380aa3685e0ab7c9f8d8a9f915",
+          "bounds": [
+            9,
+            34,
+            278,
+            253
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -91,
+              478.946,
+              913.919
+            ],
+            [
+              91,
+              478.946,
+              913.919
+            ]
+          ],
+          "kneeFlex": [
+            88,
+            88
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            450.208,
+            975.548
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": -0.885,
+          "discCenterYZ": [
+            554.745,
+            321.014
+          ],
+          "discDiameterMm": 450
+        },
+        {
+          "feet": [
+            [
+              -91,
+              669.051,
+              1053.981
+            ],
+            [
+              91,
+              669.051,
+              1053.981
+            ]
+          ],
+          "kneeFlex": [
+            19,
+            19
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            640.313,
+            1115.61
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": 23.408,
+          "discCenterYZ": [
+            402.412,
+            491.231
+          ],
+          "discDiameterMm": 450
+        }
+      ],
+      "detail": {
+        "time": 0.4480798760453888,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          341.2699692106617,
+          -103.03214518673404,
+          898.3971756271789
+        ]
+      }
+    },
+    "feetWide": {
+      "tuples": [
+        {
+          "id": "plate loaded leg press",
+          "attachment": "",
+          "position": "feetWide",
+          "status": "study"
+        },
+        {
+          "id": "wide stance leg press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        154.46059654717436,
+        -607.4959480408031,
+        2188.3950047761955
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg50/feetWide-start.webp",
+          "px": 480,
+          "sha256": "2224e86b942a3b5282df8d117ceed21f8f1cfed062a8ff144794ec3de1788775",
+          "bounds": [
+            16,
+            92,
+            463,
+            427
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg50/feetWide-finish.webp",
+          "px": 480,
+          "sha256": "159e0a38e4ea96f7a260e8d07845be6c0ef9ce411ccb095ee46cf53c99e49ffc",
+          "bounds": [
+            16,
+            56,
+            463,
+            427
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg50/feetWide-thumb.webp",
+          "px": 160,
+          "sha256": "266695fca3ec55852d867ef9d8ba99d35de5e5711fad58bac5798835568d740f",
+          "bounds": [
+            4,
+            29,
+            156,
+            143
+          ]
+        },
+        "detail": {
+          "file": "rendered/mg50/feetWide-detail.webp",
+          "px": 288,
+          "sha256": "0d1d37c0bf437d5cb2f117e2096d2834c33ae5c00c45a0488eac87b77c602520",
+          "bounds": [
+            9,
+            34,
+            278,
+            253
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -214,
+              471.342,
+              905.134
+            ],
+            [
+              214,
+              471.342,
+              905.134
+            ]
+          ],
+          "kneeFlex": [
+            88,
+            88
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            442.604,
+            966.763
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": -2.072,
+          "discCenterYZ": [
+            563.904,
+            314.498
+          ],
+          "discDiameterMm": 450
+        },
+        {
+          "feet": [
+            [
+              -214,
+              660.842,
+              1050.206
+            ],
+            [
+              214,
+              660.842,
+              1050.206
+            ]
+          ],
+          "kneeFlex": [
+            19,
+            19
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            632.104,
+            1111.835
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": 22.485,
+          "discCenterYZ": [
+            406.801,
+            483.672
+          ],
+          "discDiameterMm": 450
+        }
+      ],
+      "detail": {
+        "time": 0.49157953096561285,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          341.2699692106617,
+          -103.03214518673404,
+          898.3971756271789
+        ]
+      }
+    },
+    "feetHigh": {
+      "tuples": [
+        {
+          "id": "plate loaded leg press",
+          "attachment": "",
+          "position": "feetHigh",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        154.46059654717436,
+        -607.4959480408031,
+        2188.3950047761955
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg50/feetHigh-start.webp",
+          "px": 480,
+          "sha256": "b63f0740eae98605cbc39a2b6c51897b034404309a67fa3d631ed61c3bcfd6cd",
+          "bounds": [
+            16,
+            97,
+            463,
+            427
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg50/feetHigh-finish.webp",
+          "px": 480,
+          "sha256": "49fe7d7f7a1f7a98b6310fcbd71675e8a4cdb1bf9ac66b9e13c85bd37b5a9ce3",
+          "bounds": [
+            16,
+            59,
+            463,
+            427
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg50/feetHigh-thumb.webp",
+          "px": 160,
+          "sha256": "4265bdfc346bfd0be4d5535a15c8b09b00bb14611677def1345511a55ce211b3",
+          "bounds": [
+            4,
+            31,
+            156,
+            143
+          ]
+        },
+        "detail": {
+          "file": "rendered/mg50/feetHigh-detail.webp",
+          "px": 288,
+          "sha256": "2e31863a8019d2462bd75458c22f239ce186fa58bd1828fc855aa1197d57807e",
+          "bounds": [
+            9,
+            34,
+            278,
+            253
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -156,
+              423.502,
+              953.154
+            ],
+            [
+              156,
+              423.502,
+              953.154
+            ]
+          ],
+          "kneeFlex": [
+            88,
+            88
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            426.461,
+            946.81
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": -4.693,
+          "discCenterYZ": [
+            584.6,
+            300.784
+          ],
+          "discDiameterMm": 450
+        },
+        {
+          "feet": [
+            [
+              -156,
+              606.364,
+              1106.842
+            ],
+            [
+              156,
+              606.364,
+              1106.842
+            ]
+          ],
+          "kneeFlex": [
+            19,
+            19
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            609.322,
+            1100.498
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": 19.887,
+          "discCenterYZ": [
+            419.81,
+            462.774
+          ],
+          "discDiameterMm": 450
+        }
+      ],
+      "detail": {
+        "time": 0.5977662364092123,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          341.2699692106617,
+          -103.03214518673404,
+          898.3971756271789
+        ]
+      }
+    },
+    "feetLow": {
+      "tuples": [
+        {
+          "id": "plate loaded leg press",
+          "attachment": "",
+          "position": "feetLow",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        154.46059654717436,
+        -607.4959480408031,
+        2188.3950047761955
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg50/feetLow-start.webp",
+          "px": 480,
+          "sha256": "7c5489f5e04f3d8e1a0b9515a30f4b4dbba3093884d5af9cc346c3ec78d4b64c",
+          "bounds": [
+            16,
+            86,
+            463,
+            427
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg50/feetLow-finish.webp",
+          "px": 480,
+          "sha256": "6f0962551a205a249797308dfb4198cdc2b9e2e7264269cdf10b44940b9fe8d5",
+          "bounds": [
+            16,
+            52,
+            463,
+            427
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg50/feetLow-thumb.webp",
+          "px": 160,
+          "sha256": "8b7ef5ef1df628e2c419087e5a3901b2a6519ffe0eaa9264759fba31e96df335",
+          "bounds": [
+            4,
+            27,
+            156,
+            143
+          ]
+        },
+        "detail": {
+          "file": "rendered/mg50/feetLow-detail.webp",
+          "px": 288,
+          "sha256": "3592e26700da571c88ce209abed02139fcf7bfc86780c1d518f727e9c91594c4",
+          "bounds": [
+            9,
+            34,
+            278,
+            253
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -156,
+              526.628,
+              863.284
+            ],
+            [
+              156,
+              526.628,
+              863.284
+            ]
+          ],
+          "kneeFlex": [
+            88,
+            88
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            466.194,
+            992.886
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": 1.523,
+          "discCenterYZ": [
+            536.581,
+            334.818
+          ],
+          "discDiameterMm": 450
+        },
+        {
+          "feet": [
+            [
+              -156,
+              721.11,
+              994.695
+            ],
+            [
+              156,
+              721.11,
+              994.695
+            ]
+          ],
+          "kneeFlex": [
+            19,
+            19
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            660.676,
+            1124.297
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": 25.669,
+          "discCenterYZ": [
+            392.177,
+            510.044
+          ],
+          "discDiameterMm": 450
+        }
+      ],
+      "detail": {
+        "time": 0.3510756101533965,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          341.2699692106617,
+          -103.03214518673404,
+          898.3971756271789
+        ]
+      }
+    },
+    "single": {
+      "tuples": [
+        {
+          "id": "single leg plate loaded leg press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        154.46059654717436,
+        -607.4959480408031,
+        2188.3950047761955
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg50/single-start.webp",
+          "px": 480,
+          "sha256": "ecb781f26eb19b84513f2e4bbf145730edffa8e572d040addd058f1f47ce0912",
+          "bounds": [
+            16,
+            90,
+            463,
+            427
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg50/single-finish.webp",
+          "px": 480,
+          "sha256": "c88a95fd6155293b6d1831558139571b3cbcc6652431f8fff751ccaf8b8c8775",
+          "bounds": [
+            16,
+            55,
+            463,
+            427
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg50/single-thumb.webp",
+          "px": 160,
+          "sha256": "775b414d0fae9df4149b1a0792e739c3599edc1fcd4848ef097d3272b7543d58",
+          "bounds": [
+            4,
+            28,
+            156,
+            143
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -129,
+              353,
+              178
+            ],
+            [
+              112,
+              478.779,
+              913.73
+            ]
+          ],
+          "kneeFlex": [
+            127.034,
+            88
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            450.041,
+            975.359
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": -0.911,
+          "discCenterYZ": [
+            554.943,
+            320.871
+          ],
+          "discDiameterMm": 450
+        },
+        {
+          "feet": [
+            [
+              -129,
+              353,
+              178
+            ],
+            [
+              112,
+              668.871,
+              1053.9
+            ]
+          ],
+          "kneeFlex": [
+            127.034,
+            19
+          ],
+          "hands": [
+            [
+              -264,
+              15,
+              246
+            ],
+            [
+              264,
+              15,
+              246
+            ]
+          ],
+          "wristBend": [
+            15.405,
+            15.405
+          ],
+          "footplateMm": [
+            680,
+            500
+          ],
+          "plateCenter": [
+            0,
+            640.133,
+            1115.529
+          ],
+          "hip": [
+            0,
+            0,
+            410
+          ],
+          "headRecline": 16.338,
+          "pivotMm": [
+            0,
+            874,
+            760
+          ],
+          "leverAngleDeg": 23.388,
+          "discCenterYZ": [
+            402.507,
+            491.065
+          ],
+          "discDiameterMm": 450
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "family": "mnoc",
+  "source": "../../studies/mnoc/scene.mjs",
+  "sha256": "54002be99905efeffbfd5aa7170e1a8352100e9caa84b357af8a544f81f38d8d",
+  "checks": {
+    "samples": 202,
+    "meshSamples": 10,
+    "variants": {
+      "abduction": {
+        "minimumPadGapMm": 0.083,
+        "maximumPadGapMm": 0.083
+      },
+      "adduction": {
+        "minimumPadGapMm": 0.083,
+        "maximumPadGapMm": 0.083
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "abduction": {
+      "tuples": [
+        {
+          "id": "hip abduction",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        282.6007925250902,
+        -704.7946955040954,
+        1833.1039707053785
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnoc/abduction-start.webp",
+          "px": 480,
+          "sha256": "fc03b3728a1e24bd12252dc999e6dbcce382621ba266d155666c438daa160094",
+          "bounds": [
+            29,
+            16,
+            450,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnoc/abduction-finish.webp",
+          "px": 480,
+          "sha256": "12f302e6ac2f815488846adcfa16a42cb5ddd1b675395ae646de41dfad4501dc",
+          "bounds": [
+            29,
+            16,
+            450,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnoc/abduction-thumb.webp",
+          "px": 160,
+          "sha256": "c25993405f132b96d6ab297b265db61336b671e6bf19d33e4ffe0c2b1b322f3b",
+          "bounds": [
+            8,
+            4,
+            151,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "spreadDeg": 4,
+          "padContact": "outer",
+          "hands": [
+            [
+              -282,
+              -36,
+              552
+            ],
+            [
+              282,
+              -36,
+              552
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "feet": [
+            [
+              -112.846,
+              539.671,
+              157.113
+            ],
+            [
+              112.846,
+              539.671,
+              157.113
+            ]
+          ],
+          "kneeFlex": [
+            75.896,
+            75.896
+          ],
+          "padCenters": [
+            [
+              -215.976,
+              363.965,
+              655
+            ],
+            [
+              215.976,
+              363.965,
+              655
+            ]
+          ]
+        },
+        {
+          "spreadDeg": 74,
+          "padContact": "outer",
+          "hands": [
+            [
+              -282,
+              -36,
+              552
+            ],
+            [
+              282,
+              -36,
+              552
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "feet": [
+            [
+              -418.98,
+              431.263,
+              157.113
+            ],
+            [
+              418.98,
+              431.263,
+              157.113
+            ]
+          ],
+          "kneeFlex": [
+            75.896,
+            75.896
+          ],
+          "padCenters": [
+            [
+              -402.679,
+              228.18,
+              655
+            ],
+            [
+              402.679,
+              228.18,
+              655
+            ]
+          ]
+        }
+      ]
+    },
+    "adduction": {
+      "tuples": [
+        {
+          "id": "hip adduction",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        282.6007925250902,
+        -704.7946955040954,
+        1833.1039707053785
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnoc/adduction-start.webp",
+          "px": 480,
+          "sha256": "dbc7580eb73bd30bcf615b070d8e59c721e0a0fe31937a0951b58934d6837c32",
+          "bounds": [
+            29,
+            16,
+            450,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnoc/adduction-finish.webp",
+          "px": 480,
+          "sha256": "b88323a8f621c38cf24c80dc1dcf14b532518eb0b3af515ef7394e55ef1b328b",
+          "bounds": [
+            29,
+            16,
+            450,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnoc/adduction-thumb.webp",
+          "px": 160,
+          "sha256": "477f2ce4bedd8504b9020cbd3f3ae061c72ef4aa41f3777a7d1496d3364856cd",
+          "bounds": [
+            8,
+            4,
+            151,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "spreadDeg": 74,
+          "padContact": "inner",
+          "hands": [
+            [
+              -282,
+              -36,
+              552
+            ],
+            [
+              282,
+              -36,
+              552
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "feet": [
+            [
+              -418.98,
+              431.263,
+              157.113
+            ],
+            [
+              418.98,
+              431.263,
+              157.113
+            ]
+          ],
+          "kneeFlex": [
+            75.896,
+            75.896
+          ],
+          "padCenters": [
+            [
+              -228.257,
+              359.616,
+              655
+            ],
+            [
+              228.257,
+              359.616,
+              655
+            ]
+          ]
+        },
+        {
+          "spreadDeg": 28,
+          "padContact": "inner",
+          "hands": [
+            [
+              -282,
+              -36,
+              552
+            ],
+            [
+              282,
+              -36,
+              552
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "feet": [
+            [
+              -224.638,
+              523.96,
+              157.113
+            ],
+            [
+              224.638,
+              523.96,
+              157.113
+            ]
+          ],
+          "kneeFlex": [
+            75.896,
+            75.896
+          ],
+          "padCenters": [
+            [
+              -77.071,
+              383.487,
+              655
+            ],
+            [
+              77.071,
+              383.487,
+              655
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

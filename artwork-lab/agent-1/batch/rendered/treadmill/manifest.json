@@ -1,0 +1,1424 @@
+{
+  "family": "treadmill",
+  "source": "../../studies/treadmill/scene.mjs",
+  "sha256": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+  "checks": {
+    "samples": 1919,
+    "maxArmError": 2.8421709430404007e-13,
+    "maxLegError": 3.410605131648481e-13,
+    "maxContactError": 1.1368683772161603e-13,
+    "maxBarError": 0,
+    "elbowDegrees": [
+      21.025,
+      118.398
+    ],
+    "kneeDegrees": [
+      18.133,
+      128.908
+    ],
+    "ankleDegrees": [
+      66.999,
+      100.159
+    ],
+    "wristDegrees": [
+      0,
+      19
+    ],
+    "strideCheck": {
+      "walk": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          1,
+          2
+        ],
+        "ankleStepMm": [
+          0.277,
+          14.887
+        ]
+      },
+      "jog": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          1.609,
+          14.784
+        ]
+      },
+      "run": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          2.991,
+          16.371
+        ]
+      },
+      "sprint": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          3.536,
+          18.311
+        ]
+      },
+      "intervals": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          1.949,
+          16.483
+        ]
+      },
+      "incline-walk": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          1,
+          2
+        ],
+        "ankleStepMm": [
+          0.279,
+          12.524
+        ]
+      },
+      "incline-jog": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          1.695,
+          15.073
+        ]
+      },
+      "incline-run": {
+        "machine": "DFK-DGE",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          2.998,
+          16.625
+        ]
+      },
+      "decline-walk": {
+        "machine": "DJJ-SKR",
+        "supportRange": [
+          1,
+          2
+        ],
+        "ankleStepMm": [
+          0.255,
+          12.641
+        ]
+      },
+      "decline-run": {
+        "machine": "DJJ-SKR",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          2.981,
+          16.468
+        ]
+      },
+      "sled": {
+        "machine": "DJJ-SKR",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          0.547,
+          12.099
+        ]
+      },
+      "parachute": {
+        "machine": "DJJ-SKR",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          3.471,
+          17.185
+        ]
+      },
+      "curved-walk": {
+        "machine": "DJK0",
+        "supportRange": [
+          1,
+          2
+        ],
+        "ankleStepMm": [
+          0.256,
+          14.815
+        ]
+      },
+      "curved-jog": {
+        "machine": "DJK0",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          1.74,
+          14.958
+        ]
+      },
+      "curved-run": {
+        "machine": "DJK0",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          2.862,
+          16.479
+        ]
+      },
+      "curved-sprint": {
+        "machine": "DJK0",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          3.723,
+          18.742
+        ]
+      },
+      "curved-sled": {
+        "machine": "DJK0",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          0.676,
+          12.469
+        ]
+      },
+      "manual-walk": {
+        "machine": "OTHER-MANUAL-TREADMILL",
+        "supportRange": [
+          1,
+          2
+        ],
+        "ankleStepMm": [
+          0.275,
+          12.547
+        ]
+      },
+      "manual-run": {
+        "machine": "OTHER-MANUAL-TREADMILL",
+        "supportRange": [
+          0,
+          1
+        ],
+        "ankleStepMm": [
+          1.374,
+          17.644
+        ]
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "walk": {
+      "tuples": [
+        {
+          "id": "walking, treadmill",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/walk-start.webp",
+          "px": 480,
+          "sha256": "183736d3af8055502eb5f335f4504065c39d5e36ff96360e14d4ac50f7632a12",
+          "bounds": [
+            42,
+            41,
+            439,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/walk-finish.webp",
+          "px": 480,
+          "sha256": "a018a3da5251191626da17bc59f087914f082a78340d51293af2967e36a62cf7",
+          "bounds": [
+            42,
+            41,
+            439,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/walk-thumb.webp",
+          "px": 160,
+          "sha256": "0c59c38bd2073448e9ff6861e39209d8325481702266d756c07efc2f5fe5a106",
+          "bounds": [
+            12,
+            12,
+            147,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFK-DGE",
+          "profile": "0%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DFK-DGE",
+          "profile": "0%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "jog": {
+      "tuples": [
+        {
+          "id": "treadmill jog",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/jog-start.webp",
+          "px": 480,
+          "sha256": "4546aa50065dcc64519745a0895ac7926559ebda9bab152865a858fd4fbabc28",
+          "bounds": [
+            42,
+            40,
+            439,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/jog-finish.webp",
+          "px": 480,
+          "sha256": "e2b26976cc7b356a15bc61339b614c5f7b473dc36767e8eaecc22ec2d6fc12bb",
+          "bounds": [
+            42,
+            40,
+            439,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/jog-thumb.webp",
+          "px": 160,
+          "sha256": "41acf01183dc736b8725dc41f605773674adca1baaab8ab0dac99835303cf01c",
+          "bounds": [
+            12,
+            12,
+            147,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFK-DGE",
+          "profile": "0%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DFK-DGE",
+          "profile": "0%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "run": {
+      "tuples": [
+        {
+          "id": "treadmill run",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/run-start.webp",
+          "px": 480,
+          "sha256": "f9223a96de07f36660cd12e041200273698775f6d6015917c7b93a24b564a23a",
+          "bounds": [
+            42,
+            36,
+            439,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/run-finish.webp",
+          "px": 480,
+          "sha256": "dbef9ba3c891d6fab114cf630aea1ffa960839ee15aea8cf6a34fc3f47fd4789",
+          "bounds": [
+            42,
+            36,
+            439,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/run-thumb.webp",
+          "px": 160,
+          "sha256": "fd96a94676795c240a5dc17a805267a5acb2ec2b6de5f441e722d20c219467ae",
+          "bounds": [
+            12,
+            11,
+            147,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFK-DGE",
+          "profile": "0%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DFK-DGE",
+          "profile": "0%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "sprint": {
+      "tuples": [
+        {
+          "id": "treadmill sprint",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/sprint-start.webp",
+          "px": 480,
+          "sha256": "c1e44350a80521c32a5454e2a0129e346bdc1712bddfca4634dd02a14cf2d1d3",
+          "bounds": [
+            42,
+            34,
+            439,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/sprint-finish.webp",
+          "px": 480,
+          "sha256": "f7bb00e61689ae57ce4a13138b2148b6901c37915e3e253cbd5495e75f409844",
+          "bounds": [
+            42,
+            34,
+            439,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/sprint-thumb.webp",
+          "px": 160,
+          "sha256": "76efab3a98948df32af51f9ca28cbb3192ebb45fc8faa6470527117cf8067382",
+          "bounds": [
+            12,
+            10,
+            147,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFK-DGE",
+          "profile": "0%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DFK-DGE",
+          "profile": "0%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "intervals": {
+      "tuples": [
+        {
+          "id": "treadmill intervals",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/intervals-start.webp",
+          "px": 480,
+          "sha256": "020d46b9faface3aea71319ce84191c0ddc83749af9de675dc0eb533be198fd2",
+          "bounds": [
+            42,
+            39,
+            439,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/intervals-finish.webp",
+          "px": 480,
+          "sha256": "e67e0dbdd3ce5678b0081f58143e69536f899ba41c4836df9c52ed9cfa6971b9",
+          "bounds": [
+            42,
+            34,
+            439,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/intervals-thumb.webp",
+          "px": 160,
+          "sha256": "8005a5e5ca954e81db77881615c05368a2d04c1e406c5440ae568bb71f556e45",
+          "bounds": [
+            12,
+            12,
+            147,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFK-DGE",
+          "profile": "0%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DFK-DGE",
+          "profile": "0%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "incline-walk": {
+      "tuples": [
+        {
+          "id": "incline treadmill walk",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/incline-walk-start.webp",
+          "px": 480,
+          "sha256": "5043cab2ec2b9bbb9e56816fab0b9e9ba60c4973413b310206049c1e9ac999c9",
+          "bounds": [
+            45,
+            33,
+            441,
+            462
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/incline-walk-finish.webp",
+          "px": 480,
+          "sha256": "f390c9d325fd3764e15479b41b192c955a2e222561b9a4554bf45a144227bb5d",
+          "bounds": [
+            45,
+            33,
+            441,
+            462
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/incline-walk-thumb.webp",
+          "px": 160,
+          "sha256": "b36d13575483bf90efe99d46c67afbbe1361e88892c843af00a997e33597ee79",
+          "bounds": [
+            13,
+            9,
+            148,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFK-DGE",
+          "profile": "13%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DFK-DGE",
+          "profile": "13%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "incline-jog": {
+      "tuples": [
+        {
+          "id": "incline treadmill jog",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/incline-jog-start.webp",
+          "px": 480,
+          "sha256": "0b2e8284718551cadea1682b5b9f5abd02b81a6500111b29b169e03790095681",
+          "bounds": [
+            45,
+            33,
+            441,
+            462
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/incline-jog-finish.webp",
+          "px": 480,
+          "sha256": "f0fa0ba4f02d22e92427be441db0a8ed59cfad7d523bb88d54709ad826d16b85",
+          "bounds": [
+            45,
+            33,
+            441,
+            462
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/incline-jog-thumb.webp",
+          "px": 160,
+          "sha256": "d49f849e4780d33c07713b80e4cae79261772ef2a1e0280395eb64ed33cb79ab",
+          "bounds": [
+            13,
+            9,
+            148,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFK-DGE",
+          "profile": "13%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DFK-DGE",
+          "profile": "13%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "incline-run": {
+      "tuples": [
+        {
+          "id": "incline treadmill run",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/incline-run-start.webp",
+          "px": 480,
+          "sha256": "a5c55801c58853f8470ef2b315c653d54c34d02cba2b61dba419c3fa8636f2cd",
+          "bounds": [
+            45,
+            30,
+            441,
+            462
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/incline-run-finish.webp",
+          "px": 480,
+          "sha256": "474416d982ab769f1d3512f06588231a1f6453450db48664573b39607666ec82",
+          "bounds": [
+            45,
+            30,
+            441,
+            462
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/incline-run-thumb.webp",
+          "px": 160,
+          "sha256": "974bf9b389b5f17045305d58d5a9fb597d7c38ea7642dfdd9253f554c664eeca",
+          "bounds": [
+            13,
+            8,
+            148,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFK-DGE",
+          "profile": "13%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DFK-DGE",
+          "profile": "13%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "decline-walk": {
+      "tuples": [
+        {
+          "id": "decline treadmill walk",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/decline-walk-start.webp",
+          "px": 480,
+          "sha256": "95f2994fcb83b2a075582dcc3d59f475e792952c47a267d374e75b1809473ba8",
+          "bounds": [
+            22,
+            28,
+            457,
+            456
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/decline-walk-finish.webp",
+          "px": 480,
+          "sha256": "cd85077e4495b81369595f9679075f3564ec332a8af90da54c8f07df9d72ef50",
+          "bounds": [
+            22,
+            28,
+            457,
+            456
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/decline-walk-thumb.webp",
+          "px": 160,
+          "sha256": "c4f8141661ce5215f7059ee5c23bf9d1a11bfa159b1ebe850c6a5827ec131462",
+          "bounds": [
+            6,
+            8,
+            153,
+            153
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJJ-SKR",
+          "profile": "-3%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DJJ-SKR",
+          "profile": "-3%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "decline-run": {
+      "tuples": [
+        {
+          "id": "decline treadmill run",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/decline-run-start.webp",
+          "px": 480,
+          "sha256": "0ae377b3019342d71cc2af2f9a83d1cbea11eebeec7ee2fb74b7892755f4e65e",
+          "bounds": [
+            22,
+            23,
+            457,
+            456
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/decline-run-finish.webp",
+          "px": 480,
+          "sha256": "bc83a39b941fed672da9421d4279d988f8ee087156260de6f2f6a3fb98d0b5ce",
+          "bounds": [
+            22,
+            23,
+            457,
+            456
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/decline-run-thumb.webp",
+          "px": 160,
+          "sha256": "72d56af4a78b5a999221168e2b652dd3388bbdd4d6b3ec96f9beb8d9c1d38cec",
+          "bounds": [
+            6,
+            6,
+            153,
+            153
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJJ-SKR",
+          "profile": "-3%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DJJ-SKR",
+          "profile": "-3%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "sled": {
+      "tuples": [
+        {
+          "id": "treadmill sled push",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/sled-start.webp",
+          "px": 480,
+          "sha256": "5c832c627d93117b3f02363922b10532d2166f197237a8588a75ea2e6ac787e2",
+          "bounds": [
+            22,
+            45,
+            458,
+            457
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/sled-finish.webp",
+          "px": 480,
+          "sha256": "2075978d12d2231c0355c78d0d4bbc1eef369861d7ee72e5329052f4f810395a",
+          "bounds": [
+            22,
+            45,
+            458,
+            457
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/sled-thumb.webp",
+          "px": 160,
+          "sha256": "2c2d9cb55ca1be761bc412704ff91eb139a244599c77b593d1d199144f6f9464",
+          "bounds": [
+            6,
+            13,
+            154,
+            153
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJJ-SKR",
+          "profile": "0%",
+          "contact": "both push bars"
+        },
+        {
+          "machine": "DJJ-SKR",
+          "profile": "0%",
+          "contact": "both push bars"
+        }
+      ]
+    },
+    "parachute": {
+      "tuples": [
+        {
+          "id": "treadmill parachute run",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -1.2962769388840343,
+        -758.084132430175,
+        2366.2803608666486
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/parachute-start.webp",
+          "px": 480,
+          "sha256": "2cefae9aed485cecbe60f21db4f687c86195ccd42a064fedc3312cea3cf0e77a",
+          "bounds": [
+            22,
+            16,
+            458,
+            457
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/parachute-finish.webp",
+          "px": 480,
+          "sha256": "103c1cff1b91123890fa405295e67e1090c6363008134a00401809735664488c",
+          "bounds": [
+            22,
+            16,
+            458,
+            457
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/parachute-thumb.webp",
+          "px": 160,
+          "sha256": "dc13f1b52da8970303659eef1bc949c1347f5168beef54b0b736154a927122be",
+          "bounds": [
+            6,
+            4,
+            154,
+            153
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJJ-SKR",
+          "profile": "0%",
+          "contact": "waist belt and two anchors"
+        },
+        {
+          "machine": "DJJ-SKR",
+          "profile": "0%",
+          "contact": "waist belt and two anchors"
+        }
+      ]
+    },
+    "curved-walk": {
+      "tuples": [
+        {
+          "id": "curved treadmill walk",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        0,
+        -770.7524081969185,
+        2312.3228893396445
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/curved-walk-start.webp",
+          "px": 480,
+          "sha256": "8f584ed713401fb0eebc198ab6c8615f40aa1de1e25791c2f7669cf794033629",
+          "bounds": [
+            23,
+            29,
+            456,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/curved-walk-finish.webp",
+          "px": 480,
+          "sha256": "f291caf3d66328f259deacf9b603ee0c7365f730555f90c725e07a74e285fbd2",
+          "bounds": [
+            23,
+            29,
+            456,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/curved-walk-thumb.webp",
+          "px": 160,
+          "sha256": "d2ccb8375dc4773a2b274ef47e3ae0d205c98cc9deb1bb3692469ea4b0d36f9a",
+          "bounds": [
+            6,
+            8,
+            153,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJK0",
+          "profile": "curved",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DJK0",
+          "profile": "curved",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "curved-jog": {
+      "tuples": [
+        {
+          "id": "curved treadmill jog",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        0,
+        -770.7524081969185,
+        2312.3228893396445
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/curved-jog-start.webp",
+          "px": 480,
+          "sha256": "344c3eb505786d581be533f933fd9b31392a4aae9b3b86bf47371adad2b2215d",
+          "bounds": [
+            23,
+            24,
+            456,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/curved-jog-finish.webp",
+          "px": 480,
+          "sha256": "3d3471f6f46d78b529bb8479dd93f3a5a347b688bbb71bea23c06e5eb9c13f22",
+          "bounds": [
+            23,
+            24,
+            456,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/curved-jog-thumb.webp",
+          "px": 160,
+          "sha256": "398ca555d5988f8a658875a928a51fe450c1c336815a71100e61533d8e771955",
+          "bounds": [
+            6,
+            6,
+            153,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJK0",
+          "profile": "curved",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DJK0",
+          "profile": "curved",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "curved-run": {
+      "tuples": [
+        {
+          "id": "curved treadmill run",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        0,
+        -770.7524081969185,
+        2312.3228893396445
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/curved-run-start.webp",
+          "px": 480,
+          "sha256": "73727b3cb4b05a82ddcb77ed0ad221e3873872efd6a399a2835a7a49a670280a",
+          "bounds": [
+            23,
+            19,
+            456,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/curved-run-finish.webp",
+          "px": 480,
+          "sha256": "b9602648790cf92e27355d2001ce5fcdd581e07acf6addcc7128eb39c0c29455",
+          "bounds": [
+            23,
+            19,
+            456,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/curved-run-thumb.webp",
+          "px": 160,
+          "sha256": "f5966203ad4b3af6c1e2b0620324eb8e312bbd12df90fef48698302954c4d874",
+          "bounds": [
+            6,
+            5,
+            153,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJK0",
+          "profile": "curved",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DJK0",
+          "profile": "curved",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "curved-sprint": {
+      "tuples": [
+        {
+          "id": "curved treadmill sprint",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        0,
+        -770.7524081969185,
+        2312.3228893396445
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/curved-sprint-start.webp",
+          "px": 480,
+          "sha256": "daf714dc6f5c27f982c19d411924bbc494a95ef88a2f5db0f3e183bb7515b3cb",
+          "bounds": [
+            23,
+            16,
+            456,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/curved-sprint-finish.webp",
+          "px": 480,
+          "sha256": "8aaf2f260185b0b8f2fb02f2d2c0d49ab5e237e57c8c246e0a4b5cfb04ba7f48",
+          "bounds": [
+            23,
+            16,
+            456,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/curved-sprint-thumb.webp",
+          "px": 160,
+          "sha256": "28ed203db89bf26481b5c550245512393867326147cda7a9723737dfb0a9c479",
+          "bounds": [
+            6,
+            4,
+            153,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJK0",
+          "profile": "curved",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "DJK0",
+          "profile": "curved",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "curved-sled": {
+      "tuples": [
+        {
+          "id": "curved treadmill sled push",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        0,
+        -770.7524081969185,
+        2312.3228893396445
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/curved-sled-start.webp",
+          "px": 480,
+          "sha256": "55b7177b68037b2c476d1f58199442c0157e6037bdddd842713855442e1642a2",
+          "bounds": [
+            23,
+            53,
+            456,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/curved-sled-finish.webp",
+          "px": 480,
+          "sha256": "aa49859e35121cc2746a99c00a533820e5157f063eda41bcadd81ddd186e168b",
+          "bounds": [
+            23,
+            53,
+            456,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/curved-sled-thumb.webp",
+          "px": 160,
+          "sha256": "ab3f741b13c617452b4a3c12fd448ab698dd81b6867887166f7f350339ed994d",
+          "bounds": [
+            6,
+            16,
+            153,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DJK0",
+          "profile": "curved",
+          "contact": "both push bars"
+        },
+        {
+          "machine": "DJK0",
+          "profile": "curved",
+          "contact": "both push bars"
+        }
+      ]
+    },
+    "manual-walk": {
+      "tuples": [
+        {
+          "id": "manual treadmill walk",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        43.86543691172193,
+        -722.3168531850422,
+        2143.0258041462894
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/manual-walk-start.webp",
+          "px": 480,
+          "sha256": "af12575ce22888436d0744b295c7d69bd2b9a15b1cf502919b06d178feabc543",
+          "bounds": [
+            61,
+            20,
+            419,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/manual-walk-finish.webp",
+          "px": 480,
+          "sha256": "f6dcadd7784763231d97af52b32c848922e1d19b9f060a6c1b6d23660f645f04",
+          "bounds": [
+            61,
+            20,
+            419,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/manual-walk-thumb.webp",
+          "px": 160,
+          "sha256": "39fb89c76de37128a1b8e6203b11eb266e2abbf27e7f4d610cc2e74633305353",
+          "bounds": [
+            19,
+            5,
+            141,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "OTHER-MANUAL-TREADMILL",
+          "profile": "10.5%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "OTHER-MANUAL-TREADMILL",
+          "profile": "10.5%",
+          "contact": "free arm swing"
+        }
+      ]
+    },
+    "manual-run": {
+      "tuples": [
+        {
+          "id": "manual treadmill run",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        43.86543691172193,
+        -722.3168531850422,
+        2143.0258041462894
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/treadmill/manual-run-start.webp",
+          "px": 480,
+          "sha256": "23487ef6d9f64b04c08231a746069e131901c986cfe3dbe24f8843955101edee",
+          "bounds": [
+            61,
+            16,
+            419,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/treadmill/manual-run-finish.webp",
+          "px": 480,
+          "sha256": "95d281e20da979896eb9e229e6fd10e52a2008310135127bfa3d2e83d81d159e",
+          "bounds": [
+            61,
+            16,
+            419,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/treadmill/manual-run-thumb.webp",
+          "px": 160,
+          "sha256": "c7e3de121cb6367275c9e2c0c618ab1acddf2332fea8b5f9283d39c3e1139518",
+          "bounds": [
+            19,
+            4,
+            141,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "OTHER-MANUAL-TREADMILL",
+          "profile": "10.5%",
+          "contact": "free arm swing"
+        },
+        {
+          "machine": "OTHER-MANUAL-TREADMILL",
+          "profile": "10.5%",
+          "contact": "free arm swing"
+        }
+      ]
+    }
+  }
+}

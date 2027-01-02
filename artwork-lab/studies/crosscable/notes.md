@@ -1,0 +1,9 @@
+# Paired adjustable cables
+
+[Motion studies](../../comparisons/crosscable/sheet.png) · [Measured poses](../../comparisons/crosscable/views.json) · [Agent 1 bindings](bindings.json) · [MQ0B references](../mq0b/notes.md) · [Attachment references](../accessories/notes.md)
+
+The high and overhead cable curl entries specify the same shoulder-height upper arms, supinated grips and two high sources. One study covers both. The iron cross lowers both arms against high pulleys. The Y raise rises diagonally from opposite low sources. The remaining six removable setups cover lateral raises and rear delt flys with moulded grips, webbing grips or wrist cuffs. Their integrated M5800 base entries remain separate.
+
+Each side has a full moving column, carriage, outlet, lead and stack. Opposite sources and arms have a small depth offset so the crossed lines travel past one another. The rear fly uses a rear view to show the crossing above the shoulders. The cuff fits around the distal forearm 32 mm above the wrist and the hand stays open. Its 57 mm wide band retains two loops with a swivelling clip. The station spacing, exact cuff fit and hidden transmission are illustrative. At thumbnail size the full-width composition makes grip and loop details small. Use the contact views for those details.
+
+Rebuild from the repository root with `node artwork-lab/studies/build.mjs crosscable`. Nine studies passed 909 motion samples and 27 mesh inspections. The checks include finger and rail fit or cuff position, joints, stack travel, loaded lines, shoe contact and a separate sampled clearance check between cables and opposite hands. All 36 exports and 27 masters passed alpha, size and edge checks. Visually inspected full-size crops and reductions at 480, 192, 96, 64 and 48 px. Lint passed. All four base IDs and ten configured setups matched Agent 1. These are local candidates.

@@ -1,0 +1,2134 @@
+{
+  "legstances/single": {
+    "source": "db17032c6cde228bad3b218001deef4ada10b59f8ec86e2441578f7bd4ba654f",
+    "asset": {
+      "file": "supplement/legstances-single.webp",
+      "px": 288,
+      "sha256": "021439bd7bcd9abdd03ccd0f349075a9b0cbe18a5f749189bd8a6adf1f1ba380",
+      "bounds": [
+        11,
+        23,
+        277,
+        264
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.74,
+      "label": "Working foot",
+      "fit": [
+        436.35541353244,
+        -492.5662861941666,
+        842.9459682479057
+      ]
+    }
+  },
+  "mnjc/bilateral": {
+    "source": "83a5d9580178ade1239e6189fd6d79c92691ed28802dd3c28fabcce819f32729",
+    "asset": {
+      "file": "supplement/mnjc-bilateral.webp",
+      "px": 288,
+      "sha256": "a8ddb67ed2c388c21f68f18b6b1d369c5557baf2c5aa9e8c7df099d0ecca7f55",
+      "bounds": [
+        34,
+        11,
+        253,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Roller contact",
+      "fit": [
+        -19.001564237330683,
+        -318.85551182907363,
+        1159.4758500279322
+      ]
+    }
+  },
+  "mnjc/single": {
+    "source": "83a5d9580178ade1239e6189fd6d79c92691ed28802dd3c28fabcce819f32729",
+    "asset": {
+      "file": "supplement/mnjc-single.webp",
+      "px": 288,
+      "sha256": "8923adf9ac5f1070062b2fd72e69a7080b784dcd4963d388b31c9ca9c262d1c2",
+      "bounds": [
+        34,
+        11,
+        253,
+        257
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Roller contact",
+      "fit": [
+        -19.001564237330683,
+        -318.85551182907363,
+        1159.4758500279322
+      ]
+    }
+  },
+  "mnup/bilateral": {
+    "source": "82f3be9ea5084d65a4068013142abc94a78b60fa7c9db6b681aa0d73d38079f9",
+    "asset": {
+      "file": "supplement/mnup-bilateral.webp",
+      "px": 288,
+      "sha256": "5fdbc7068a562c8ceac9847f07072a235c539f13717754889fa6d06454f06db5",
+      "bounds": [
+        42,
+        11,
+        245,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Roller contact",
+      "fit": [
+        196.66928426197248,
+        -755.2305196182825,
+        1115.7083020733717
+      ]
+    }
+  },
+  "mnup/single": {
+    "source": "82f3be9ea5084d65a4068013142abc94a78b60fa7c9db6b681aa0d73d38079f9",
+    "asset": {
+      "file": "supplement/mnup-single.webp",
+      "px": 288,
+      "sha256": "0c4d79e20b407c4c759fa6afcef117774b0320c20739401917fb3b8fdc307b56",
+      "bounds": [
+        42,
+        31,
+        245,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Roller contact",
+      "fit": [
+        196.66928426197248,
+        -755.2305196182825,
+        1115.7083020733717
+      ]
+    }
+  },
+  "mnic/bilateral": {
+    "source": "735d36cfe244b5f1c1b6f1e89dc7801764ce23b5b70125cdbecd180403eeef05",
+    "asset": {
+      "file": "supplement/mnic-bilateral.webp",
+      "px": 288,
+      "sha256": "a4b05281044134f642c7c4fa96d94eb1ddb32e7f0b2309c7531182327e6ddc20",
+      "bounds": [
+        41,
+        11,
+        246,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Roller contact",
+      "fit": [
+        9.668481944208452,
+        -317.6610105534994,
+        1162.1204758520537
+      ]
+    }
+  },
+  "mnic/single": {
+    "source": "735d36cfe244b5f1c1b6f1e89dc7801764ce23b5b70125cdbecd180403eeef05",
+    "asset": {
+      "file": "supplement/mnic-single.webp",
+      "px": 288,
+      "sha256": "77f7fd41e7f0e966ba7623c5e1987269cccdd52a286aa416e7a427f9fcd6ee07",
+      "bounds": [
+        41,
+        11,
+        246,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Roller contact",
+      "fit": [
+        9.668481944208452,
+        -317.6610105534994,
+        1162.1204758520537
+      ]
+    }
+  },
+  "mg85/standard": {
+    "source": "c8d740524c4e2138887c165b68daa824863f5fe56d8e669c6216fc4f0a3f5f3b",
+    "asset": {
+      "file": "supplement/mg85-standard.webp",
+      "px": 288,
+      "sha256": "fcf7eedb406f7138d01e33653108ad35e439d7dbbefc7e52d5f85af890fe8821",
+      "bounds": [
+        11,
+        29,
+        277,
+        258
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        -43.888954541094904,
+        -569.6110374106503,
+        769.2999679572091
+      ]
+    }
+  },
+  "mg85/narrow": {
+    "source": "c8d740524c4e2138887c165b68daa824863f5fe56d8e669c6216fc4f0a3f5f3b",
+    "asset": {
+      "file": "supplement/mg85-narrow.webp",
+      "px": 288,
+      "sha256": "940578a0ae3ae4dfae69f8ba5615ae00c4038248fc1572d0c58e9d230d708cb2",
+      "bounds": [
+        11,
+        29,
+        276,
+        258
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        -43.888954541094904,
+        -569.6110374106503,
+        769.2999679572091
+      ]
+    }
+  },
+  "mg50/single": {
+    "source": "c32b4244d6e1ada68eb44874fa916545d681d47333ad44f4ea13dc6528eb1443",
+    "asset": {
+      "file": "supplement/mg50-single.webp",
+      "px": 288,
+      "sha256": "5fef93f11eaaf91d8516de71421b44cc7cbd16f3fe42f7ed73f29dbc62a20795",
+      "bounds": [
+        11,
+        35,
+        277,
+        252
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.74,
+      "label": "Working foot",
+      "fit": [
+        346.41201295460036,
+        -78.36704462810407,
+        907.4139356015392
+      ]
+    }
+  },
+  "mnnc/chest": {
+    "source": "d2ec07ff0b1d400a50c1606867b40556cba087e2d3b9d1e0204c13ccb7f7c2a1",
+    "asset": {
+      "file": "supplement/mnnc-chest.webp",
+      "px": 288,
+      "sha256": "01f01cb143fffde21a8527d215cc386a05709fd9d965d1451374c8728a325046",
+      "bounds": [
+        11,
+        42,
+        277,
+        245
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        111.88725744782573,
+        -653.9196978502384,
+        1517.6352344410802
+      ]
+    }
+  },
+  "mb91/dip": {
+    "source": "ed36ffc4cf94b0d17059c1b5f47ec6d35b8acaa8c2474a9555441031a6d2f695",
+    "asset": {
+      "file": "supplement/mb91-dip.webp",
+      "px": 288,
+      "sha256": "1d9ec892869abcdb54c0707c7a3f9c6929a47bd5c5d3e4fef16b15f0d47d1027",
+      "bounds": [
+        11,
+        21,
+        277,
+        267
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        8.121655502191743,
+        -729.1306207989255,
+        929.1407460382495
+      ]
+    }
+  },
+  "mb91/triceps": {
+    "source": "ed36ffc4cf94b0d17059c1b5f47ec6d35b8acaa8c2474a9555441031a6d2f695",
+    "asset": {
+      "file": "supplement/mb91-triceps.webp",
+      "px": 288,
+      "sha256": "806731efa91230d4ada23e685dd2b8e6c1e1209fbe1d66c822891e1609f77072",
+      "bounds": [
+        11,
+        21,
+        276,
+        267
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        8.121655502191743,
+        -729.1306207989255,
+        929.1407460382495
+      ]
+    }
+  },
+  "pendulum/arc": {
+    "source": "0ec197ca8f5846989054be982b575a6e44cf1d2c25fd147286bbf7b3d6f50cae",
+    "asset": {
+      "file": "supplement/pendulum-arc.webp",
+      "px": 288,
+      "sha256": "a75a6778efe9cc787421b3ee0f8b1259a0652876fbd22e3156e3af02e14bf06d",
+      "bounds": [
+        11,
+        28,
+        277,
+        259
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Foot placement",
+      "fit": [
+        394.9824782856149,
+        -586.558633711766,
+        1077.9255267292224
+      ]
+    }
+  },
+  "mn2p/thrust": {
+    "source": "8b0e54e36e8b886ec5e526fd796eebc22f5e2d65cd5ac5561f386254b9f9d7cf",
+    "asset": {
+      "file": "supplement/mn2p-thrust.webp",
+      "px": 288,
+      "sha256": "9e774466750dd2bb3f172e9dc14e7043e6e857830e57c86922ef836736b099db",
+      "bounds": [
+        44,
+        11,
+        243,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Hip pad",
+      "fit": [
+        43.77878431080708,
+        -558.7677922610649,
+        1268.7670305948955
+      ]
+    }
+  },
+  "mg80/thrust": {
+    "source": "b5924e499f5624af3e06154967094f17b2fb6ee9935b0b288929ce9185c25f78",
+    "asset": {
+      "file": "supplement/mg80-thrust.webp",
+      "px": 288,
+      "sha256": "4e5bea0fff7b92fe1b082ef024e209ab86bd4b0acc9d1be5ee2e324a3a41ca2a",
+      "bounds": [
+        31,
+        11,
+        256,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Hip pad",
+      "fit": [
+        -43.77944115651201,
+        -375.24950968434484,
+        1115.2647193630526
+      ]
+    }
+  },
+  "mg86/belt": {
+    "source": "e4e5c603ccb82edb4f351042a32c7e2d7edf8cb4c178abcb73b3b7714345a437",
+    "asset": {
+      "file": "supplement/mg86-belt.webp",
+      "px": 288,
+      "sha256": "b1beb1463adec437a0b60cb184bc814551b5a417fcd1fef76f1b929d29309e9f",
+      "bounds": [
+        43,
+        11,
+        244,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Belt",
+      "fit": [
+        132.9977277642492,
+        -697.5593577269997,
+        1094.5278330562726
+      ]
+    }
+  },
+  "mnoc/abduction": {
+    "source": "54002be99905efeffbfd5aa7170e1a8352100e9caa84b357af8a544f81f38d8d",
+    "asset": {
+      "file": "supplement/mnoc-abduction.webp",
+      "px": 288,
+      "sha256": "5088a134b29a0e42e7e9caa863a6803a60cd3ca7ac4621d13d58e087299cbd6c",
+      "bounds": [
+        11,
+        49,
+        253,
+        238
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Thigh supports",
+      "fit": [
+        266.8198723101065,
+        -491.1707192370492,
+        981.0412580805945
+      ]
+    }
+  },
+  "mnoc/adduction": {
+    "source": "54002be99905efeffbfd5aa7170e1a8352100e9caa84b357af8a544f81f38d8d",
+    "asset": {
+      "file": "supplement/mnoc-adduction.webp",
+      "px": 288,
+      "sha256": "534a43d6357c46777edc5e62244c3610a3814cc98ffd800fae277b1d8f665c1e",
+      "bounds": [
+        11,
+        52,
+        277,
+        238
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Thigh supports",
+      "fit": [
+        266.8198723101065,
+        -491.1707192370492,
+        981.0412580805945
+      ]
+    }
+  },
+  "mg70/single": {
+    "source": "23f08cffd0b65f2a751b0d6b96532ff178db8de1a4c02067d8c462f7bfc5ec19",
+    "asset": {
+      "file": "supplement/mg70-single.webp",
+      "px": 288,
+      "sha256": "fdb8659f4f2dc976133242bf508934e686993f99c7698a05ac16fd32eaf877f0",
+      "bounds": [
+        41,
+        11,
+        246,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Roller contact",
+      "fit": [
+        -54.4958115584527,
+        -287.07837129813475,
+        872.5629009919129
+      ]
+    }
+  },
+  "mg65/bilateral": {
+    "source": "441217e4b7fb039e3c55fea4c6714f5f5f38deab7a702075c8af932632198240",
+    "asset": {
+      "file": "supplement/mg65-bilateral.webp",
+      "px": 288,
+      "sha256": "7d2ce1bfc9e2500b846e4af6884c49123b7d88de9646012054b919e9fa7ff58a",
+      "bounds": [
+        14,
+        11,
+        273,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Roller contact",
+      "fit": [
+        19.91881747344354,
+        -228.0001899239549,
+        977.4170412555922
+      ]
+    }
+  },
+  "mg65/single": {
+    "source": "441217e4b7fb039e3c55fea4c6714f5f5f38deab7a702075c8af932632198240",
+    "asset": {
+      "file": "supplement/mg65-single.webp",
+      "px": 288,
+      "sha256": "44d4a9a0de07f0cc48187613282487c71b91a8faa6fb44978d39ff822f53c054",
+      "bounds": [
+        14,
+        11,
+        273,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Roller contact",
+      "fit": [
+        19.91881747344354,
+        -228.0001899239549,
+        977.4170412555922
+      ]
+    }
+  },
+  "mg45/bilateral": {
+    "source": "b3fcb28e97c078b4f5498a960a60e057c471e3c40d73352cf0623e916850ce97",
+    "asset": {
+      "file": "supplement/mg45-bilateral.webp",
+      "px": 288,
+      "sha256": "fc3e6bb09d1749c29d33626afb646fc53e58ceed00114dd6be631e22862d721e",
+      "bounds": [
+        11,
+        24,
+        277,
+        263
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        -33.180109303815016,
+        -541.2920259796618,
+        757.3890626901805
+      ]
+    }
+  },
+  "mg45/single": {
+    "source": "b3fcb28e97c078b4f5498a960a60e057c471e3c40d73352cf0623e916850ce97",
+    "asset": {
+      "file": "supplement/mg45-single.webp",
+      "px": 288,
+      "sha256": "33aa4a57621386c1fc3c1da15bf2f9b569b4f5ef53d27a97c4afcb795d3bc3fe",
+      "bounds": [
+        11,
+        24,
+        277,
+        263
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        -33.180109303815016,
+        -541.2920259796618,
+        757.3890626901805
+      ]
+    }
+  },
+  "mg46/bilateral": {
+    "source": "43d7e3e112c8816953b028f070d92013d35c53c5818cf20c7b1e4a5ffaace475",
+    "asset": {
+      "file": "supplement/mg46-bilateral.webp",
+      "px": 288,
+      "sha256": "cde13d55c1eb333b6d8514696ae02faa488cab33f82bad83eec4301bc9d65071",
+      "bounds": [
+        37,
+        11,
+        251,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        72.64012924058632,
+        -547.3162410151187,
+        849.7479908323821
+      ]
+    }
+  },
+  "mg46/single": {
+    "source": "43d7e3e112c8816953b028f070d92013d35c53c5818cf20c7b1e4a5ffaace475",
+    "asset": {
+      "file": "supplement/mg46-single.webp",
+      "px": 288,
+      "sha256": "f90bea05a7cb160a8fb3c74e0107882b782cd8fbae92289280c6ef46c3bfa075",
+      "bounds": [
+        37,
+        11,
+        251,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        72.64012924058632,
+        -547.3162410151187,
+        849.7479908323821
+      ]
+    }
+  },
+  "mn5p/bilateral": {
+    "source": "3db2d341b2b0c980f28e3dec05991aefca76da018c6d9c82c5ba019ede6d4a28",
+    "asset": {
+      "file": "supplement/mn5p-bilateral.webp",
+      "px": 288,
+      "sha256": "0fd251bf878dfa6152ccb4d23c2e58db241fef9eae35f64e6b96582a427bf17b",
+      "bounds": [
+        32,
+        11,
+        255,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        56.902364304487094,
+        -711.1514288331293,
+        821.4136804589233
+      ]
+    }
+  },
+  "mn5p/single": {
+    "source": "3db2d341b2b0c980f28e3dec05991aefca76da018c6d9c82c5ba019ede6d4a28",
+    "asset": {
+      "file": "supplement/mn5p-single.webp",
+      "px": 288,
+      "sha256": "30092f76e12cedd55d2e7fbb8d4de9cbb74a186c7e76286da2437a12d94288e2",
+      "bounds": [
+        32,
+        11,
+        255,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        56.902364304487094,
+        -711.1514288331293,
+        821.4136804589233
+      ]
+    }
+  },
+  "mndc/abduction": {
+    "source": "27e3c6705d0de8d536712fa43c94e6b1c4b669748263e569cdbedd3ded6b98d4",
+    "asset": {
+      "file": "supplement/mndc-abduction.webp",
+      "px": 288,
+      "sha256": "163d78ec53a7ddfb8df4037fedf2d14a26aba097b82d2fd6aad428c7c281d325",
+      "bounds": [
+        39,
+        11,
+        223,
+        271
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pad contact",
+      "fit": [
+        167.2244953633666,
+        -387.3708676744516,
+        1021.522324894694
+      ]
+    }
+  },
+  "mndc/adduction": {
+    "source": "27e3c6705d0de8d536712fa43c94e6b1c4b669748263e569cdbedd3ded6b98d4",
+    "asset": {
+      "file": "supplement/mndc-adduction.webp",
+      "px": 288,
+      "sha256": "179e71559f1e9ba7925d8586c2e149e6edf1393d8ece5c607f78d2f6871408ee",
+      "bounds": [
+        39,
+        11,
+        253,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pad contact",
+      "fit": [
+        167.2244953633666,
+        -387.3708676744516,
+        1021.522324894694
+      ]
+    }
+  },
+  "mndc/extension": {
+    "source": "27e3c6705d0de8d536712fa43c94e6b1c4b669748263e569cdbedd3ded6b98d4",
+    "asset": {
+      "file": "supplement/mndc-extension.webp",
+      "px": 288,
+      "sha256": "2d85fc63ce9ca394b8205b96ecadbb9c7cf30edecd2b1c08371f6275e05c6a69",
+      "bounds": [
+        34,
+        35,
+        224,
+        254
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pad contact",
+      "fit": [
+        167.2244953633666,
+        -387.3708676744516,
+        1021.522324894694
+      ]
+    }
+  },
+  "mndc/flexion": {
+    "source": "27e3c6705d0de8d536712fa43c94e6b1c4b669748263e569cdbedd3ded6b98d4",
+    "asset": {
+      "file": "supplement/mndc-flexion.webp",
+      "px": 288,
+      "sha256": "f73d257c0073288d92b978d5565ea86bafae2f15d4fde5ef079b7b3f786d80ec",
+      "bounds": [
+        61,
+        33,
+        215,
+        272
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pad contact",
+      "fit": [
+        167.2244953633666,
+        -387.3708676744516,
+        1021.522324894694
+      ]
+    }
+  },
+  "mg95/standing": {
+    "source": "975d29fe4a7ef2029579c6b9d0a21f419f9051fd8642dafce6e0228d19e37bb9",
+    "asset": {
+      "file": "supplement/mg95-standing.webp",
+      "px": 288,
+      "sha256": "c38000dc600285faba422f69cbae2ddc454b5bf57abd3f1bf29af856e0fda076",
+      "bounds": [
+        22,
+        11,
+        265,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Foot placement",
+      "fit": [
+        213.2890162080522,
+        -474.11746115239833,
+        1003.3384906671148
+      ]
+    }
+  },
+  "pressvariants/calves": {
+    "source": "852ed8543c357eacf631e56dd0ba7d2988fdf23a6f9c7fbe7623f3864d2b7c0b",
+    "asset": {
+      "file": "supplement/pressvariants-calves.webp",
+      "px": 288,
+      "sha256": "76b5e793b1ae97bf72b2a1a3c45423096ac1165989b64c7e1cd94d2e43718191",
+      "bounds": [
+        11,
+        30,
+        276,
+        257
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.74,
+      "label": "Foot placement",
+      "fit": [
+        350.55823391977094,
+        -13.836936978297615,
+        947.1872756718343
+      ]
+    }
+  },
+  "pressvariants/single": {
+    "source": "852ed8543c357eacf631e56dd0ba7d2988fdf23a6f9c7fbe7623f3864d2b7c0b",
+    "asset": {
+      "file": "supplement/pressvariants-single.webp",
+      "px": 288,
+      "sha256": "defea717b2c5f3f5c881b5c1a3a6b1a264b06a1a918c0dcfc90b37d8082c043b",
+      "bounds": [
+        11,
+        30,
+        276,
+        257
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.74,
+      "label": "Working foot",
+      "fit": [
+        350.55823391977094,
+        -13.836936978297615,
+        947.1872756718343
+      ]
+    }
+  },
+  "cycles/upright": {
+    "source": "ae4eea2269cb9464ad183f3660cdf59c3d22628992e9cbbb37dcb62666c01767",
+    "asset": {
+      "file": "supplement/cycles-upright.webp",
+      "px": 288,
+      "sha256": "5dce9ef3d33bcf18dd55c06fb753f2bb4cb255d37a2cd1e3333179dbf908553b",
+      "bounds": [
+        11,
+        29,
+        277,
+        259
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        -13.678249721959702,
+        -279.3806772399774,
+        708.3077898343486
+      ]
+    }
+  },
+  "cycles/recline": {
+    "source": "ae4eea2269cb9464ad183f3660cdf59c3d22628992e9cbbb37dcb62666c01767",
+    "asset": {
+      "file": "supplement/cycles-recline.webp",
+      "px": 288,
+      "sha256": "c275695d7e0a757d465f7e7a03bda31359a4dd270fd63d8b23d3904ef227c14d",
+      "bounds": [
+        32,
+        11,
+        255,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        -172.703117475748,
+        -39.61691879063815,
+        971.5638025322448
+      ]
+    }
+  },
+  "cycles/studio": {
+    "source": "ae4eea2269cb9464ad183f3660cdf59c3d22628992e9cbbb37dcb62666c01767",
+    "asset": {
+      "file": "supplement/cycles-studio.webp",
+      "px": 288,
+      "sha256": "820b980906c8a433a3188bd808bfcfde9a00b017351767d525c6c769340f9693",
+      "bounds": [
+        29,
+        11,
+        258,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        -11.563452098079068,
+        -333.0107946559441,
+        751.7091932367307
+      ]
+    }
+  },
+  "cycles/fan": {
+    "source": "ae4eea2269cb9464ad183f3660cdf59c3d22628992e9cbbb37dcb62666c01767",
+    "asset": {
+      "file": "supplement/cycles-fan.webp",
+      "px": 288,
+      "sha256": "ba7dbde57c046d3458b325652823d8a07d4c3d30ec7c7c840b69c312e3afcc72",
+      "bounds": [
+        45,
+        11,
+        242,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        83.47377771021328,
+        -573.3128993963676,
+        1277.8307538784666
+      ]
+    }
+  },
+  "cycles/arm": {
+    "source": "ae4eea2269cb9464ad183f3660cdf59c3d22628992e9cbbb37dcb62666c01767",
+    "asset": {
+      "file": "supplement/cycles-arm.webp",
+      "px": 288,
+      "sha256": "0439175b460962488866b87ff1c7cbc13c228620dc4e802f52fa5f4413842155",
+      "bounds": [
+        15,
+        11,
+        272,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        -87.92229305010744,
+        -329.8696052164571,
+        944.5565039267359
+      ]
+    }
+  },
+  "skillrow/row": {
+    "source": "e9245098264755231184840777800df6a34a161a6a172b014ddf70e4eea7f922",
+    "asset": {
+      "file": "supplement/skillrow-row.webp",
+      "px": 288,
+      "sha256": "1420f63ce4f133e95beaa9a12a679f2fd6d704a5ec7842b97d9db4efd72e4c47",
+      "bounds": [
+        38,
+        11,
+        249,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        -141.0254895331932,
+        -40.5245641006706,
+        1125.9628584514699
+      ]
+    }
+  },
+  "skillup/double": {
+    "source": "85439310cac7874fc157d51eabd44d6d78cbfaef3f4988b390919d9b71c7917f",
+    "asset": {
+      "file": "supplement/skillup-double.webp",
+      "px": 288,
+      "sha256": "10ea79ff5943d0ca79de43b6597daceb83523c039cd85798491f2c8379141cd2",
+      "bounds": [
+        40,
+        11,
+        257,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        136.3541608452028,
+        -678.9697441328394,
+        1065.4000755986285
+      ]
+    }
+  },
+  "skillup/alternate": {
+    "source": "85439310cac7874fc157d51eabd44d6d78cbfaef3f4988b390919d9b71c7917f",
+    "asset": {
+      "file": "supplement/skillup-alternate.webp",
+      "px": 288,
+      "sha256": "3c8affe11cd3026906a4b279e40db4f7dba3e287ee84787ad84422b4e5ae2974",
+      "bounds": [
+        31,
+        36,
+        256,
+        275
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        136.3541608452028,
+        -678.9697441328394,
+        1065.4000755986285
+      ]
+    }
+  },
+  "stairs/mill": {
+    "source": "4498148940a4f2d4c5e8dd0a79c5fb64d8924d5fa6d2b1e495426c740ce34552",
+    "asset": {
+      "file": "supplement/stairs-mill.webp",
+      "px": 288,
+      "sha256": "321207a74b86b764a575d32e694894655abc09a37a1b693c2235676750e15930",
+      "bounds": [
+        56,
+        11,
+        231,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Foot placement",
+      "fit": [
+        -38.984016346798626,
+        -194.38366117556333,
+        1434.0026962118595
+      ]
+    }
+  },
+  "stairs/stepper": {
+    "source": "4498148940a4f2d4c5e8dd0a79c5fb64d8924d5fa6d2b1e495426c740ce34552",
+    "asset": {
+      "file": "supplement/stairs-stepper.webp",
+      "px": 288,
+      "sha256": "3f2557e611295f5aded4788d56ff7c4ce8ee030d727b12e81efc6ecc3bdd0cbd",
+      "bounds": [
+        11,
+        22,
+        277,
+        265
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Foot placement",
+      "fit": [
+        40.09094129301198,
+        -282.4714216041322,
+        721.1763155591045
+      ]
+    }
+  },
+  "ellipticals/synchro": {
+    "source": "fc807c72a3d442f27987025a21e15ca2dff4098868557b72b8612f7dbceb16e1",
+    "asset": {
+      "file": "supplement/ellipticals-synchro.webp",
+      "px": 288,
+      "sha256": "101bb0251e3305696aaf9c5bed3f7209bf6ba60a6527cabd37a59f17fad09b10",
+      "bounds": [
+        31,
+        11,
+        270,
+        236
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        47.00279923697124,
+        -319.8914368673091,
+        881.7053135470456
+      ]
+    }
+  },
+  "ellipticals/vario": {
+    "source": "fc807c72a3d442f27987025a21e15ca2dff4098868557b72b8612f7dbceb16e1",
+    "asset": {
+      "file": "supplement/ellipticals-vario.webp",
+      "px": 288,
+      "sha256": "09e973ddb75eed9e2e1eb1dc4625fe1efa26832afbc0ea8d663390e6f80d5b02",
+      "bounds": [
+        17,
+        56,
+        235,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        47.00279923697124,
+        -319.8914368673091,
+        881.7053135470456
+      ]
+    }
+  },
+  "cardiofive/arc": {
+    "source": "dc2dcf02741e760aeffe52556dbdbaf0a25b8919cc2ef1f0eb03764b217fddf3",
+    "asset": {
+      "file": "supplement/cardiofive-arc.webp",
+      "px": 288,
+      "sha256": "5cba23e8156b230d3dd61c4a6d6d44689cb3c7f6b38f2e98097b80fa61b3d099",
+      "bounds": [
+        23,
+        11,
+        265,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        -255.06747759067417,
+        189.05050557058107,
+        762.2861852014482
+      ]
+    }
+  },
+  "cardiofive/lateralx": {
+    "source": "dc2dcf02741e760aeffe52556dbdbaf0a25b8919cc2ef1f0eb03764b217fddf3",
+    "asset": {
+      "file": "supplement/cardiofive-lateralx.webp",
+      "px": 288,
+      "sha256": "9ac6de617310525f1abba6f24efd8a74328a494319bf271314f69861cd6622d3",
+      "bounds": [
+        11,
+        34,
+        277,
+        253
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        -30.94531060915196,
+        229.77749782313649,
+        825.3555586428631
+      ]
+    }
+  },
+  "cardiofive/rope": {
+    "source": "dc2dcf02741e760aeffe52556dbdbaf0a25b8919cc2ef1f0eb03764b217fddf3",
+    "asset": {
+      "file": "supplement/cardiofive-rope.webp",
+      "px": 288,
+      "sha256": "fa6b367dd360f72147426faca363ad36bbc9824533b523dfc427f8e53767530c",
+      "bounds": [
+        11,
+        34,
+        277,
+        253
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        -228.47969405727704,
+        63.156674803560236,
+        900.6105646880055
+      ]
+    }
+  },
+  "cardiofive/jlx": {
+    "source": "dc2dcf02741e760aeffe52556dbdbaf0a25b8919cc2ef1f0eb03764b217fddf3",
+    "asset": {
+      "file": "supplement/cardiofive-jlx.webp",
+      "px": 288,
+      "sha256": "463199763ae59dfa0793c14c0491fdbce83059fe3b3eb62cd56ecb4f4ce0728f",
+      "bounds": [
+        11,
+        15,
+        277,
+        272
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        24.03408323332917,
+        -105.41472490704678,
+        1754.9377756239662
+      ]
+    }
+  },
+  "cardiofive/tsa": {
+    "source": "dc2dcf02741e760aeffe52556dbdbaf0a25b8919cc2ef1f0eb03764b217fddf3",
+    "asset": {
+      "file": "supplement/cardiofive-tsa.webp",
+      "px": 288,
+      "sha256": "e8a622330baad8f5b9f5260ba714431bc4ec53ee063ede68afddf69aa04840f9",
+      "bounds": [
+        25,
+        11,
+        263,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        -150.5765890831642,
+        280.4376159287016,
+        630.4736125187076
+      ]
+    }
+  },
+  "seatedcardio/xride": {
+    "source": "ca5bf27f24de4f1df51734741022e4be02f57353351cfee39778c4315ca66b81",
+    "asset": {
+      "file": "supplement/seatedcardio-xride.webp",
+      "px": 288,
+      "sha256": "d210996b6844c43774dda27f19e55d73a8d333d58b975b8df9e4d5d15ae79cdc",
+      "bounds": [
+        13,
+        11,
+        274,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        226.53637695728753,
+        -634.607256507682,
+        908.8392367297433
+      ]
+    }
+  },
+  "seatedcardio/t4r": {
+    "source": "ca5bf27f24de4f1df51734741022e4be02f57353351cfee39778c4315ca66b81",
+    "asset": {
+      "file": "supplement/seatedcardio-t4r.webp",
+      "px": 288,
+      "sha256": "e272326c47e2fafb60d995ee1a57d4e957c5007ea3747b9bdff9ac12886f2d22",
+      "bounds": [
+        14,
+        11,
+        273,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Pedal contact",
+      "fit": [
+        218.78680190371628,
+        -583.0015775651777,
+        897.6276394766761
+      ]
+    }
+  },
+  "treadmill/walk": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-walk.webp",
+      "px": 288,
+      "sha256": "514338fc0e816722a960f1b6bce55fcc490a62b596fea238b3b1fb3934418e7b",
+      "bounds": [
+        34,
+        26,
+        253,
+        269
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/jog": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-jog.webp",
+      "px": 288,
+      "sha256": "a256428b8564359f4dd10bcd95e5b55de0d3605f4f248d1326fb3bd1be5e07f3",
+      "bounds": [
+        34,
+        26,
+        253,
+        269
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/run": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-run.webp",
+      "px": 288,
+      "sha256": "1b31ea7b6f04fd72d5447a46ef61a8710ffff71cfa36271d8f17f546c332c4ad",
+      "bounds": [
+        34,
+        26,
+        253,
+        269
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/sprint": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-sprint.webp",
+      "px": 288,
+      "sha256": "a3548f423e41e44b8c7f780deab03af103cf476095dd094e860076f80a1cb2ad",
+      "bounds": [
+        34,
+        26,
+        253,
+        269
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/intervals": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-intervals.webp",
+      "px": 288,
+      "sha256": "21264278bd5c3bd25791fc617d3de57304474a8a56b56636eba70ba6c6920dd2",
+      "bounds": [
+        34,
+        26,
+        253,
+        269
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/incline-walk": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-incline-walk.webp",
+      "px": 288,
+      "sha256": "efae7f836136ccf2129050a84b0dcb8245e734a3543013da5c20097bc67de222",
+      "bounds": [
+        36,
+        13,
+        253,
+        269
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/incline-jog": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-incline-jog.webp",
+      "px": 288,
+      "sha256": "30aeb84587c715ad0d8149b5d0d3700e7995f139d95bf109d536a80f288c1c2f",
+      "bounds": [
+        36,
+        13,
+        253,
+        269
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/incline-run": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-incline-run.webp",
+      "px": 288,
+      "sha256": "edbc1467a0bfb3eb442c0b8c8671cd01bdb331749addf6fe6e79109c4a1c1414",
+      "bounds": [
+        36,
+        13,
+        253,
+        269
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/decline-walk": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-decline-walk.webp",
+      "px": 288,
+      "sha256": "de3a9942ae8f5e6cccf9c3ba2e77d76bfdc7c44f2afbbcf79264d1e00799db0e",
+      "bounds": [
+        26,
+        13,
+        261,
+        275
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/decline-run": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-decline-run.webp",
+      "px": 288,
+      "sha256": "2e1fbf442dfa87e5093434d61f5aad0a34625797b01cccd8dad7cc7a625d631b",
+      "bounds": [
+        26,
+        13,
+        261,
+        275
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/sled": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-sled.webp",
+      "px": 288,
+      "sha256": "d6beb9783b6f880048474c482ea943290b02aecbe165d431d018cdaa602e3cd2",
+      "bounds": [
+        26,
+        11,
+        262,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/parachute": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-parachute.webp",
+      "px": 288,
+      "sha256": "3a199692fb905c9fdb1bae07e44da0991aec99fbce20378d3ab1d732d10f4c4f",
+      "bounds": [
+        26,
+        11,
+        262,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        -0.6714773601262323,
+        -101.8100202517308,
+        2057.817466034392
+      ]
+    }
+  },
+  "treadmill/curved-walk": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-curved-walk.webp",
+      "px": 288,
+      "sha256": "a3aa80ab80b2ef1a50bd561ca2e466caf2fb7ab7a5f99f754da451176e4b6240",
+      "bounds": [
+        29,
+        11,
+        258,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        0,
+        -168.57586023277338,
+        2047.809840616335
+      ]
+    }
+  },
+  "treadmill/curved-jog": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-curved-jog.webp",
+      "px": 288,
+      "sha256": "12e22046e13e072884f1e5640a3947acc57458f5202c166eb515e6f0ed87cef0",
+      "bounds": [
+        29,
+        11,
+        258,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        0,
+        -168.57586023277338,
+        2047.809840616335
+      ]
+    }
+  },
+  "treadmill/curved-run": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-curved-run.webp",
+      "px": 288,
+      "sha256": "e57d017b52885a1bf9b3526705cb15fbe0339ef4c9019f63f02cde134401270e",
+      "bounds": [
+        29,
+        11,
+        258,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        0,
+        -168.57586023277338,
+        2047.809840616335
+      ]
+    }
+  },
+  "treadmill/curved-sprint": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-curved-sprint.webp",
+      "px": 288,
+      "sha256": "7e2bebdd9fa98d37a89e06aa8df73476e5a8a8e4948d774d1e907860ea12e7f9",
+      "bounds": [
+        29,
+        11,
+        258,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        0,
+        -168.57586023277338,
+        2047.809840616335
+      ]
+    }
+  },
+  "treadmill/curved-sled": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-curved-sled.webp",
+      "px": 288,
+      "sha256": "7d89f3c8b91b9bdb20c60b876f6703d169d95c1b7393c5b28be41e7412a50f97",
+      "bounds": [
+        29,
+        11,
+        258,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        0,
+        -168.57586023277338,
+        2047.809840616335
+      ]
+    }
+  },
+  "treadmill/manual-walk": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-manual-walk.webp",
+      "px": 288,
+      "sha256": "7a1931f977c10fb2a8f74f7d9d204a5905476213f1e7ebc79c7649cff5c8711f",
+      "bounds": [
+        31,
+        11,
+        256,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        2.1592182028593925,
+        -81.7229478617383,
+        1518.7699665544537
+      ]
+    }
+  },
+  "treadmill/manual-run": {
+    "source": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "asset": {
+      "file": "supplement/treadmill-manual-run.webp",
+      "px": 288,
+      "sha256": "e9ca48aea032d066b2a0f2aa34ecee1d31baf2b4847b88ed65950e5f153bfae0",
+      "bounds": [
+        31,
+        11,
+        256,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0,
+      "label": "Stride",
+      "fit": [
+        2.1592182028593925,
+        -81.7229478617383,
+        1518.7699665544537
+      ]
+    }
+  },
+  "sled/sled-push": {
+    "source": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+    "asset": {
+      "file": "supplement/sled-sled-push.webp",
+      "px": 288,
+      "sha256": "1df14701e7ed427842d5012ee52e62e96624e2615f229b078822e220432cd841",
+      "bounds": [
+        39,
+        11,
+        249,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        275.7372530783928,
+        -799.8530963750922,
+        1285.0125067285655
+      ]
+    }
+  },
+  "sled/sled-sprint": {
+    "source": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+    "asset": {
+      "file": "supplement/sled-sled-sprint.webp",
+      "px": 288,
+      "sha256": "e28844309a37824ac1863ee859a2f090f3972a427c03d1fbce3cf6e082f08b25",
+      "bounds": [
+        41,
+        11,
+        246,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        292.3667171865548,
+        -818.5011666471154,
+        1359.9884622466898
+      ]
+    }
+  },
+  "sled/sled-drag": {
+    "source": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+    "asset": {
+      "file": "supplement/sled-sled-drag.webp",
+      "px": 288,
+      "sha256": "0cc5710278ff128778e0cb8f4c1c282e06099779e0f0954be9efb79cbfc12a89",
+      "bounds": [
+        11,
+        17,
+        277,
+        270
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        104.52046842722606,
+        -642.8134326462447,
+        903.104393593362
+      ]
+    }
+  },
+  "sled/sled-drag-harness": {
+    "source": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+    "asset": {
+      "file": "supplement/sled-sled-drag-harness.webp",
+      "px": 288,
+      "sha256": "c9bdf0421d266142fcacd8843f834784a20c84e7c01ad03cfe1743d5bed0f079",
+      "bounds": [
+        58,
+        11,
+        229,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Harness",
+      "fit": [
+        97.84286281136438,
+        -701.4829666201263,
+        960.7479632419173
+      ]
+    }
+  },
+  "sled/bear-crawl-sled-drags": {
+    "source": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+    "asset": {
+      "file": "supplement/sled-bear-crawl-sled-drags.webp",
+      "px": 288,
+      "sha256": "4617e2868c7bd476cb177b7db0b044f72a0ec0f7bd3f48e4f12e5cc75de84810",
+      "bounds": [
+        37,
+        11,
+        250,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Harness",
+      "fit": [
+        174.73165162845993,
+        -515.7198085397459,
+        1050.4030521195248
+      ]
+    }
+  },
+  "sled/sled-overhead-backward-walk": {
+    "source": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+    "asset": {
+      "file": "supplement/sled-sled-overhead-backward-walk.webp",
+      "px": 288,
+      "sha256": "a691b7220403aa70f1fe922b0ed8964a6321f0116aac61b05007c499f883632e",
+      "bounds": [
+        55,
+        11,
+        232,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        23.47078640131511,
+        -719.8074573868462,
+        1001.9426850451529
+      ]
+    }
+  },
+  "sled/sled-row": {
+    "source": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+    "asset": {
+      "file": "supplement/sled-sled-row.webp",
+      "px": 288,
+      "sha256": "9c1a771f777b05ea2137b14a7e6e5bdc9cda0886912b53b843dd7bffa37835d0",
+      "bounds": [
+        16,
+        11,
+        271,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        143.72655177769786,
+        -647.5887027728376,
+        839.2838206584781
+      ]
+    }
+  },
+  "sled/sled-reverse-flye": {
+    "source": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+    "asset": {
+      "file": "supplement/sled-sled-reverse-flye.webp",
+      "px": 288,
+      "sha256": "67b39e2b678e55a911e1e574c59165cb4e3b322d257824d5e1d9b86db1169d69",
+      "bounds": [
+        18,
+        11,
+        270,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        267.0002779468051,
+        -784.6136196180133,
+        1142.6569865536972
+      ]
+    }
+  },
+  "sled/sled-overhead-triceps-extension": {
+    "source": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+    "asset": {
+      "file": "supplement/sled-sled-overhead-triceps-extension.webp",
+      "px": 288,
+      "sha256": "41154dfe1cb0d37bb0d7782d10e5f016dab1b5a9de977ed6de9fae7b7a67f230",
+      "bounds": [
+        47,
+        11,
+        240,
+        277
+      ]
+    },
+    "detail": {
+      "yaw": 28,
+      "elevation": 61,
+      "roll": 0,
+      "time": 0.43,
+      "label": "Grip",
+      "fit": [
+        25.59806758910611,
+        -650.6167405686668,
+        845.9878963384441
+      ]
+    }
+  }
+}

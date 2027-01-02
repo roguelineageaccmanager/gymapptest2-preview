@@ -1,0 +1,289 @@
+{
+  "family": "laterals",
+  "source": "../laterals/scene.mjs",
+  "sha256": "a5d6bbaba1abae649101052fef61fb8c35c2a67a7fcac2f65375d3dcda273e15",
+  "checks": {
+    "both": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxStep": 4.046353053090894,
+      "maxPadCompression": 1.8855103622114484
+    },
+    "single": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxStep": 4.046353053090894,
+      "maxPadCompression": 1.8855103622114484
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "both": {
+      "tuples": [
+        {
+          "id": "machine lateral raise",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -67.5843273320952,
+        -789.8753829837602,
+        1973.8608910772728
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/laterals/both-start.webp",
+          "px": 480,
+          "sha256": "e21fbd772e4cc6389f73d269fc7521492ea2575e2c35ae816d71e2972c094d50",
+          "bounds": [
+            58,
+            16,
+            422,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/laterals/both-finish.webp",
+          "px": 480,
+          "sha256": "4e7107e92835fdff8698b9e0a194b33139dff322030a9cf4679302b6f16d0a38",
+          "bounds": [
+            58,
+            16,
+            422,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/laterals/both-thumb.webp",
+          "px": 160,
+          "sha256": "753203ee8832c3ff88ccf35ba5371ecd18d0e0f1612cccc68ae163c82ec5b431",
+          "bounds": [
+            18,
+            4,
+            142,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/laterals/both-detail.webp",
+          "px": 288,
+          "sha256": "1d2a71fcd4220c2dfae3387b29f4f29b46b69e9b98801f5954ce90efd4dd7d3d",
+          "bounds": [
+            9,
+            55,
+            278,
+            232
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MNKC",
+          "contacts": [
+            [
+              -274.898850383093,
+              297.9652545874383,
+              875.7560916514974
+            ],
+            [
+              274.898850383093,
+              297.9652545874383,
+              875.7560916514974
+            ]
+          ],
+          "pivots": [
+            [
+              -197,
+              -362.45433119242966,
+              1098.4458754929215
+            ],
+            [
+              197,
+              -362.45433119242966,
+              1098.4458754929215
+            ]
+          ],
+          "stationYaw": 0
+        },
+        {
+          "machine": "MNKC",
+          "contacts": [
+            [
+              -518.2156241836634,
+              257.6087240072577,
+              1162.9077274421873
+            ],
+            [
+              518.2156241836634,
+              257.6087240072577,
+              1162.9077274421873
+            ]
+          ],
+          "pivots": [
+            [
+              -197,
+              -362.45433119242966,
+              1098.4458754929215
+            ],
+            [
+              197,
+              -362.45433119242966,
+              1098.4458754929215
+            ]
+          ],
+          "stationYaw": 0
+        }
+      ],
+      "detail": {
+        "time": 0.51,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          31.685459369865498,
+          -528.7934117560249,
+          1306.8509229843564
+        ]
+      },
+      "stationYaw": 0
+    },
+    "single": {
+      "tuples": [
+        {
+          "id": "single arm machine lateral raise",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        -67.5843273320952,
+        -789.8753829837602,
+        1973.8608910772728
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/laterals/single-start.webp",
+          "px": 480,
+          "sha256": "e21fbd772e4cc6389f73d269fc7521492ea2575e2c35ae816d71e2972c094d50",
+          "bounds": [
+            58,
+            16,
+            422,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/laterals/single-finish.webp",
+          "px": 480,
+          "sha256": "3aff6616c53ad7d87f19d798709434dd37e8e4879696bff094003e946716a749",
+          "bounds": [
+            58,
+            16,
+            422,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/laterals/single-thumb.webp",
+          "px": 160,
+          "sha256": "753203ee8832c3ff88ccf35ba5371ecd18d0e0f1612cccc68ae163c82ec5b431",
+          "bounds": [
+            18,
+            4,
+            142,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/laterals/single-detail.webp",
+          "px": 288,
+          "sha256": "5d87261cd7e7b7ab51d1d59acc6846820a760c4adcaa4a97caefce5c751303df",
+          "bounds": [
+            46,
+            78,
+            278,
+            232
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MNKC",
+          "contacts": [
+            [
+              -274.898850383093,
+              297.9652545874383,
+              875.7560916514974
+            ],
+            [
+              274.898850383093,
+              297.9652545874383,
+              875.7560916514974
+            ]
+          ],
+          "pivots": [
+            [
+              -197,
+              -362.45433119242966,
+              1098.4458754929215
+            ],
+            [
+              197,
+              -362.45433119242966,
+              1098.4458754929215
+            ]
+          ],
+          "stationYaw": 0
+        },
+        {
+          "machine": "MNKC",
+          "contacts": [
+            [
+              -274.898850383093,
+              297.9652545874383,
+              875.7560916514974
+            ],
+            [
+              518.2156241836634,
+              257.6087240072577,
+              1162.9077274421873
+            ]
+          ],
+          "pivots": [
+            [
+              -197,
+              -362.45433119242966,
+              1098.4458754929215
+            ],
+            [
+              197,
+              -362.45433119242966,
+              1098.4458754929215
+            ]
+          ],
+          "stationYaw": 0
+        }
+      ],
+      "detail": {
+        "time": 0.51,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          31.685459369865498,
+          -528.7934117560249,
+          1306.8509229843564
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

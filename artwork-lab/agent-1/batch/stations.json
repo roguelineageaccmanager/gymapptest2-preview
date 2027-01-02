@@ -1,0 +1,856 @@
+[
+  {
+    "code": "MNHC",
+    "name": "Low Row",
+    "url": "https://www.technogym.com/en-INT/product/selection-700-low-row_MNHC.html",
+    "exercises": [
+      "Machine Low Row",
+      "Single-Arm Machine Low Row"
+    ]
+  },
+  {
+    "code": "MG25",
+    "name": "Low Row",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-low-row_MG25.html",
+    "exercises": [
+      "Plate-Loaded Low Row",
+      "Single-Arm Plate-Loaded Low Row"
+    ]
+  },
+  {
+    "code": "MG30",
+    "name": "Row",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-row_MG30.html",
+    "exercises": [
+      "Plate-Loaded Row",
+      "Iso-Lateral Row Machine",
+      "Plate-Loaded Wide Row",
+      "Single-Arm Plate-Loaded Row",
+      "Single-Arm Iso-Lateral Row Machine"
+    ]
+  },
+  {
+    "code": "PG12",
+    "name": "T-Bar Row",
+    "url": "https://www.technogym.com/en-INT/product/t-bar-row_PG12.html",
+    "exercises": [
+      "Lying T-Bar Row",
+      "T-Bar Row Kelso Shrug"
+    ]
+  },
+  {
+    "code": "MG20",
+    "name": "Pulldown",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-pulldown_MG20.html",
+    "exercises": [
+      "Plate-Loaded Pulldown",
+      "Single-Arm Plate-Loaded Pulldown"
+    ]
+  },
+  {
+    "code": "MG90",
+    "name": "Pullover",
+    "url": "https://www.technogym.com/en-US/product/pure-strength-pullover_MG90.html",
+    "exercises": [
+      "Plate-Loaded Pullover"
+    ]
+  },
+  {
+    "code": "MNLC",
+    "name": "Lat Machine",
+    "url": "https://www.technogym.com/en-US/product/selection-700-lat-machine_MNLC.html",
+    "exercises": [
+      "Lat Pulldown",
+      "Single-Arm Lat Pulldown",
+      "Wide-Grip Lat Pulldown",
+      "Underhand Lat Pulldown",
+      "V-Bar Pulldown"
+    ]
+  },
+  {
+    "code": "MNGC",
+    "name": "Vertical Traction",
+    "url": "https://www.technogym.com/en-GB/product/selection-700-vertical-traction_MNGC.html",
+    "exercises": [
+      "Vertical Traction Machine",
+      "Single-Arm Vertical Traction Machine"
+    ]
+  },
+  {
+    "code": "MNVP",
+    "name": "Pulldown",
+    "url": "https://www.technogym.com/en-US/product/selection-900-pulldown_MNVP.html",
+    "exercises": [
+      "Machine Lat Pulldown",
+      "Single-Arm Machine Lat Pulldown"
+    ]
+  },
+  {
+    "code": "MN1P",
+    "name": "Upper Back",
+    "url": "https://www.technogym.com/en-GB/product/selection-900-upper-back_MN1P.html",
+    "exercises": [
+      "Rear Delt Row Machine",
+      "Wide Row Machine Kelso Shrug"
+    ]
+  },
+  {
+    "code": "MNWP",
+    "name": "Pulley",
+    "url": "https://www.technogym.com/en-INT/product/selection-900-pulley_MNWP.html",
+    "exercises": [
+      "Seated Cable Row",
+      "Single-Arm Seated Cable Row"
+    ]
+  },
+  {
+    "code": "MG05",
+    "name": "Chest Press",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-chest-press_MG05.html",
+    "exercises": [
+      "Plate-Loaded Chest Press",
+      "Single-Arm Plate-Loaded Chest Press"
+    ]
+  },
+  {
+    "code": "MG10",
+    "name": "Wide Chest Press",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-wide-chest-press_MG10.html",
+    "exercises": [
+      "Plate-Loaded Decline Chest Press",
+      "Single-Arm Plate-Loaded Decline Chest Press"
+    ]
+  },
+  {
+    "code": "MG15",
+    "name": "Incline Chest Press",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-incline-chest-press_MG15.html",
+    "exercises": [
+      "Plate-Loaded Incline Chest Press",
+      "Single-Arm Plate-Loaded Incline Chest Press"
+    ]
+  },
+  {
+    "code": "MNFC",
+    "name": "Chest Press",
+    "url": "https://www.technogym.com/en-INT/product/selection-700-chest-press_MNFC.html",
+    "exercises": [
+      "Chest Press Machine",
+      "Single-Arm Chest Press Machine"
+    ]
+  },
+  {
+    "code": "MNNC",
+    "name": "Dual Pectoral Reverse Fly",
+    "url": "https://www.technogym.com/en-INT/product/selection-700-dual-pectoral-reverse-fly_MNNC.html",
+    "exercises": [
+      "Pec Deck",
+      "Reverse Pec Deck"
+    ]
+  },
+  {
+    "code": "MNTP",
+    "name": "Pectoral",
+    "url": "https://www.technogym.com/en-INT/product/selection-900-pectoral_MNTP.html",
+    "exercises": [
+      "Pec Deck"
+    ]
+  },
+  {
+    "code": "MNXP",
+    "name": "Reverse Fly",
+    "url": "https://www.technogym.com/en-INT/product/selection-900-reverse-fly_MNXP.html",
+    "exercises": [
+      "Reverse Pec Deck"
+    ]
+  },
+  {
+    "code": "MN3P",
+    "name": "Multi Flight",
+    "url": "https://www.technogym.com/en-INT/product/selection-900-multi-flight_MN3P.html",
+    "exercises": [
+      "Cable Rear Delt Fly",
+      "Cable Lateral Raise",
+      "Cable Fly",
+      "Single-Arm Cable Rear Delt Fly"
+    ]
+  },
+  {
+    "code": "MB43",
+    "name": "Dual Adjustable Pulley Performance",
+    "url": "https://www.technogym.com/en-US/product/dual-adjustable-pulley-performance_MB43.html",
+    "exercises": [
+      "Cable Rear Delt Fly",
+      "Cable Fly"
+    ]
+  },
+  {
+    "code": "MQ0C",
+    "name": "Cable Crossover",
+    "url": "https://www.technogym.com/en-US/product/cable-crossover_MQ0C.html",
+    "exercises": [
+      "Cable Rear Delt Fly",
+      "Cable Crossover",
+      "Cable Fly"
+    ]
+  },
+  {
+    "code": "M5800",
+    "name": "Kinesis One",
+    "url": "https://www.technogym.com/en-GB/product/kinesis-one_M5800.html",
+    "exercises": [
+      "Cable Rear Delt Fly",
+      "Single-Arm Cable Rear Delt Fly",
+      "Cable Fly",
+      "High-to-Low Cable Fly",
+      "Standing Cable Chest Press",
+      "Cable Curl",
+      "Single-Arm Cable Curl",
+      "Cable Lateral Raise",
+      "Cable Front Raise"
+    ]
+  },
+  {
+    "code": "MG35",
+    "name": "Shoulder Press",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-shoulder-press_MG35.html",
+    "exercises": [
+      "Plate-Loaded Shoulder Press",
+      "Single-Arm Plate-Loaded Shoulder Press"
+    ]
+  },
+  {
+    "code": "MNEC",
+    "name": "Shoulder Press",
+    "url": "https://www.technogym.com/en-INT/product/selection-700-shoulder-press_MNEC.html",
+    "exercises": [
+      "Machine Shoulder Press"
+    ]
+  },
+  {
+    "code": "MNKC",
+    "name": "Delts Machine",
+    "url": "https://www.technogym.com/en-GB/product/selection-700-delts-machine_MNKC.html",
+    "exercises": [
+      "Machine Lateral Raise",
+      "Single-Arm Machine Lateral Raise"
+    ]
+  },
+  {
+    "code": "MG75",
+    "name": "Linear Leg Press",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-linear-leg-press_MG75.html",
+    "exercises": [
+      "Linear Leg Press"
+    ]
+  },
+  {
+    "code": "MG50",
+    "name": "Leg Press",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-leg-press_MG50.html",
+    "exercises": [
+      "Plate-Loaded Leg Press",
+      "Single-Leg Plate-Loaded Leg Press",
+      "Narrow-Stance Leg Press",
+      "Wide-Stance Leg Press"
+    ]
+  },
+  {
+    "code": "MNAC",
+    "name": "Leg Press",
+    "url": "https://www.technogym.com/en-INT/product/selection-700-leg-press_MNAC.html",
+    "exercises": [
+      "Leg Press",
+      "Single-Leg Press"
+    ]
+  },
+  {
+    "code": "MG85",
+    "name": "Hack Squat",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-hack-squat_MG85.html",
+    "exercises": [
+      "Plate-Loaded Hack Squat"
+    ]
+  },
+  {
+    "code": "MG86",
+    "name": "Belt Squat",
+    "url": "https://www.technogym.com/en-US/product/pure-strength-belt-squat_MG86.html",
+    "exercises": [
+      "Plate-Loaded Belt Squat",
+      "Belt Squat"
+    ]
+  },
+  {
+    "code": "MG80",
+    "name": "Hip Thrust",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-hip-thrust_MG80.html",
+    "exercises": [
+      "Plate-Loaded Hip Thrust"
+    ]
+  },
+  {
+    "code": "MN2P",
+    "name": "Hip Thrust",
+    "url": "https://www.technogym.com/en-INT/product/selection-900-hip-thrust_MN2P.html",
+    "exercises": [
+      "Hip Thrust Machine"
+    ]
+  },
+  {
+    "code": "MN4P",
+    "name": "Glute Press",
+    "url": "https://www.technogym.com/en-INT/product/selection-900-glute-press_MN4P.html",
+    "exercises": [
+      "Glute Press Machine"
+    ]
+  },
+  {
+    "code": "MG40",
+    "name": "Rear Kick",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-rear-kick_MG40.html",
+    "exercises": [
+      "Plate-Loaded Rear Kick"
+    ]
+  },
+  {
+    "code": "MNJC",
+    "name": "Leg Extension",
+    "url": "https://www.technogym.com/en-INT/product/selection-700-leg-extension_MNJC.html",
+    "exercises": [
+      "Leg Extension",
+      "Single-Leg Extension"
+    ]
+  },
+  {
+    "code": "MNIC",
+    "name": "Leg Curl",
+    "url": "https://www.technogym.com/en-INT/product/selection-700-leg-curl_MNIC.html",
+    "exercises": [
+      "Seated Leg Curl",
+      "Single-Leg Seated Leg Curl"
+    ]
+  },
+  {
+    "code": "MNMC",
+    "name": "Dual Leg Curl Extension",
+    "url": "https://www.technogym.com/en-INT/product/selection-700-dual-leg-curl-extension_MNMC.html",
+    "exercises": [
+      "Leg Extension",
+      "Seated Leg Curl"
+    ]
+  },
+  {
+    "code": "MNUP",
+    "name": "Prone Leg Curl",
+    "url": "https://www.technogym.com/en-INT/product/selection-900-prone-leg-curl_MNUP.html",
+    "exercises": [
+      "Lying Leg Curl",
+      "Single-Leg Lying Leg Curl"
+    ]
+  },
+  {
+    "code": "MG65",
+    "name": "Leg Extension",
+    "url": "https://www.technogym.com/en-US/product/pure-strength-leg-extension_MG65.html",
+    "exercises": [
+      "Plate-Loaded Leg Extension",
+      "Single-Leg Plate-Loaded Leg Extension"
+    ]
+  },
+  {
+    "code": "MG70",
+    "name": "Standing Leg Curl",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-standing-leg-curl_MG70.html",
+    "exercises": [
+      "Plate-Loaded Standing Leg Curl",
+      "Standing Leg Curl"
+    ]
+  },
+  {
+    "code": "MNOC",
+    "name": "Dual Abductor Adductor",
+    "url": "https://www.technogym.com/en-US/product/selection-700-dual-abductor-adductor_MNOC.html",
+    "exercises": [
+      "Hip Abduction",
+      "Hip Adduction"
+    ]
+  },
+  {
+    "code": "MNDC",
+    "name": "Multi Hip",
+    "url": "https://www.technogym.com/en-US/product/selection-700-multi-hip_MNDC.html",
+    "exercises": [
+      "Standing Hip Abduction Machine",
+      "Standing Hip Adduction Machine",
+      "Standing Hip Flexion Machine",
+      "Standing Hip Extension Machine"
+    ]
+  },
+  {
+    "code": "MG95",
+    "name": "Standing Abductor",
+    "url": "https://www.technogym.com/en-AU/product/pure-strength-standing-abductor_MG95.html",
+    "exercises": [
+      "Plate-Loaded Standing Abductor"
+    ]
+  },
+  {
+    "code": "MG45",
+    "name": "Calf",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-calf_MG45.html",
+    "exercises": [
+      "Calf Press Machine"
+    ]
+  },
+  {
+    "code": "MG46",
+    "name": "Seated Calf",
+    "url": "https://www.technogym.com/en-GB/product/pure-strength-seated-calf_MG46.html",
+    "exercises": [
+      "Plate-Loaded Seated Calf Raise",
+      "Single-Leg Plate-Loaded Seated Calf Raise",
+      "Seated Calf Raise"
+    ]
+  },
+  {
+    "code": "MN5P",
+    "name": "Standing Calf",
+    "url": "https://www.technogym.com/en-GB/product/selection-900-standing-calf_MN5P.html",
+    "exercises": [
+      "Stack Calf Raise",
+      "Standing Calf Raise"
+    ]
+  },
+  {
+    "code": "MG87",
+    "name": "Deadlift",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-deadlift_MG87.html",
+    "exercises": [
+      "Leverage Deadlift"
+    ]
+  },
+  {
+    "code": "MG60",
+    "name": "Biceps",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-biceps_MG60.html",
+    "exercises": [
+      "Plate-Loaded Preacher Curl"
+    ]
+  },
+  {
+    "code": "MN6P",
+    "name": "Preacher Curls",
+    "url": "https://www.technogym.com/en-GB/product/selection-700-dual-bicepstriceps_MN6P.html",
+    "exercises": [
+      "Machine Preacher Curls"
+    ]
+  },
+  {
+    "code": "MG55",
+    "name": "Seated Dip",
+    "url": "https://www.technogym.com/en-INT/product/pure-strength-seated-dip_MG55.html",
+    "exercises": [
+      "Plate-Loaded Triceps Dip"
+    ]
+  },
+  {
+    "code": "MB91",
+    "name": "Kneeling Easy Chin Dip",
+    "url": "https://www.technogym.com/en-US/product/kneeling-easy-chin-dip_MB91.html",
+    "exercises": [
+      "Assisted Pull-Up",
+      "Assisted Dip",
+      "Assisted Triceps Dip",
+      "Assisted Pull-Ups"
+    ]
+  },
+  {
+    "code": "MNBC",
+    "name": "Abdominal Crunch",
+    "url": "https://www.technogym.com/en-GB/product/selection-700-abdominal-crunch_MNBC.html",
+    "exercises": [
+      "Abdominal Crunch Machine"
+    ]
+  },
+  {
+    "code": "MNCC",
+    "name": "Lower Back",
+    "url": "https://www.technogym.com/en-GB/product/selection-700-lower-back_MNCC.html",
+    "exercises": [
+      "Seated Lumbar Extension Machine"
+    ]
+  },
+  {
+    "code": "MNYP",
+    "name": "Rotary Torso",
+    "url": "https://www.technogym.com/en-INT/product/selection-900-rotary-torso_MNYP.html",
+    "exercises": [
+      "Rotary Torso Machine"
+    ]
+  },
+  {
+    "code": "MNZP",
+    "name": "Total Abdominal",
+    "url": "https://www.technogym.com/en-INT/product/selection-900-total-abdominal_MNZP.html",
+    "exercises": [
+      "Total Abdominal Machine"
+    ]
+  },
+  {
+    "code": "MB82",
+    "name": "Multipower",
+    "url": "https://www.technogym.com/en-INT/product/multipower_MB82.html",
+    "exercises": [
+      "Smith Machine Squat",
+      "Smith Machine Bench Press",
+      "Smith Machine Shoulder Press"
+    ]
+  },
+  {
+    "code": "PG04",
+    "name": "Adjustable Bench",
+    "url": "https://www.technogym.com/en-US/product/adjustable-bench_PG04.html",
+    "exercises": [
+      "Incline Dumbbell Press",
+      "Incline Dumbbell Fly"
+    ]
+  },
+  {
+    "code": "PG10",
+    "name": "Olympic Half Rack",
+    "url": "https://www.technogym.com/en-US/product/olympic-half-rack_PG10.html",
+    "exercises": [
+      "Back Squat",
+      "Barbell Bench Press"
+    ]
+  },
+  {
+    "code": "MK16EH",
+    "name": "Squat",
+    "url": "https://www.technogym.com/en-US/product/artis-squat_MK16EH.html",
+    "exercises": [
+      "Selectorized Squat"
+    ]
+  },
+  {
+    "code": "MQ0B",
+    "name": "Adjustable Pulley",
+    "url": "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+    "exercises": [
+      "Cable Curl",
+      "Cable Lateral Raise",
+      "Cable Rear Delt Fly"
+    ]
+  },
+  {
+    "code": "PG05",
+    "name": "Lower Back Bench",
+    "url": "https://www.technogym.com/en-INT/product/lower-back-bench_PG05.html",
+    "exercises": [
+      "45-Degree Back Extension"
+    ]
+  },
+  {
+    "code": "PG23",
+    "name": "Olympic Decline Bench",
+    "url": "https://www.technogym.com/en-INT/product/olympic-decline-bench_PG23.html",
+    "exercises": [
+      "Decline Barbell Bench Press"
+    ]
+  },
+  {
+    "code": "PG06",
+    "name": "Scott Bench",
+    "url": "https://www.technogym.com/en-US/product/scott-bench_PG06.html",
+    "exercises": [
+      "Preacher Curl"
+    ]
+  },
+  {
+    "code": "PG07",
+    "name": "Olympic Flat Bench",
+    "url": "https://www.technogym.com/en-GB/product/olympic-flat-bench_PG07.html",
+    "exercises": [
+      "Barbell Bench Press"
+    ]
+  },
+  {
+    "code": "PG01",
+    "name": "Olympic Incline Bench",
+    "url": "https://www.technogym.com/en-GB/product/olympic-incline-bench_PG01.html",
+    "exercises": [
+      "Incline Barbell Press"
+    ]
+  },
+  {
+    "code": "PG08",
+    "name": "Olympic Military Bench",
+    "url": "https://www.technogym.com/en-IE/product/olympic-military-bench_PG08.html",
+    "exercises": [
+      "Seated Barbell Press"
+    ]
+  },
+  {
+    "code": "DFK-DGE",
+    "name": "Run",
+    "url": "https://www.technogym.com/en-CH/product/excite-run_DFK-DGE.html",
+    "exercises": [
+      "Walking, Treadmill",
+      "Treadmill Jog",
+      "Treadmill Run",
+      "Treadmill Sprint",
+      "Treadmill Intervals",
+      "Incline Treadmill Walk",
+      "Incline Treadmill Jog",
+      "Incline Treadmill Run"
+    ]
+  },
+  {
+    "code": "DJJ-SKR",
+    "name": "Skillrun",
+    "url": "https://www.technogym.com/en-INT/product/skillrun_DJJ-SKR.html",
+    "exercises": [
+      "Decline Treadmill Walk",
+      "Decline Treadmill Run",
+      "Treadmill Sled Push",
+      "Treadmill Parachute Run"
+    ]
+  },
+  {
+    "code": "DJK0",
+    "name": "Skillmill",
+    "url": "https://www.technogym.com/en-INT/product/skillmill_DJK0.html",
+    "exercises": [
+      "Curved Treadmill Walk",
+      "Curved Treadmill Jog",
+      "Curved Treadmill Run",
+      "Curved Treadmill Sprint",
+      "Curved Treadmill Sled Push"
+    ]
+  },
+  {
+    "code": "DFC-DGE",
+    "name": "Bike",
+    "url": "https://www.technogym.com/en-INT/product/excite-bike_DFC-DGE.html",
+    "exercises": [
+      "Cycling"
+    ]
+  },
+  {
+    "code": "DFD-DGE",
+    "name": "Recline",
+    "url": "https://www.technogym.com/en-INT/product/excite-recline_DFD-DGE.html",
+    "exercises": [
+      "Recumbent Bike"
+    ]
+  },
+  {
+    "code": "D92RNN",
+    "name": "Group Cycle Ride",
+    "url": "https://www.technogym.com/en-INT/product/group-cycle-ride_D92RNN.html",
+    "exercises": [
+      "Indoor Cycling"
+    ]
+  },
+  {
+    "code": "DGC03U",
+    "name": "Technogym Ride",
+    "url": "https://www.technogym.com/en-INT/product/technogym-ride_DGC03U.html",
+    "exercises": [
+      "Indoor Cycling"
+    ]
+  },
+  {
+    "code": "MYCYCLING",
+    "name": "MyCycling",
+    "url": "https://www.technogym.com/en-US/support/product/mycycling/",
+    "exercises": [
+      "Indoor Cycling"
+    ]
+  },
+  {
+    "code": "DFH-DGE",
+    "name": "Synchro",
+    "url": "https://www.technogym.com/en-INT/product/excite-synchro_DFH-DGE.html",
+    "exercises": [
+      "Elliptical"
+    ]
+  },
+  {
+    "code": "DFF-DGE",
+    "name": "Vario",
+    "url": "https://www.technogym.com/en-INT/product/excite-vario_DFF-DGE.html",
+    "exercises": [
+      "Variable-Stride Elliptical"
+    ]
+  },
+  {
+    "code": "DFE-DGE",
+    "name": "Climb",
+    "url": "https://www.technogym.com/en-INT/product/excite-climb_DFE-DGE.html",
+    "exercises": [
+      "Revolving Stair Mill"
+    ]
+  },
+  {
+    "code": "DJR0NDT",
+    "name": "Skillrow",
+    "url": "https://www.technogym.com/en-INT/product/skillrow_DJR0NDT.html",
+    "exercises": [
+      "Rowing Machine"
+    ]
+  },
+  {
+    "code": "DJAA",
+    "name": "Skillup",
+    "url": "https://www.technogym.com/en-INT/product/skillup_DJAA.html",
+    "exercises": [
+      "Ski Erg",
+      "Alternating Ski Erg"
+    ]
+  },
+  {
+    "code": "DF7-DGE",
+    "name": "Top",
+    "url": "https://www.technogym.com/en-INT/product/excite-top_DF7-DGE.html",
+    "exercises": [
+      "Upper Body Ergometer"
+    ]
+  },
+  {
+    "code": "MSAA-SLS",
+    "name": "Technogym Reform",
+    "url": "https://www.technogym.com/en-INT/product/technogym-reform_MSAA-SLS.html",
+    "exercises": [
+      "Pilates"
+    ]
+  },
+  {
+    "code": "ME05",
+    "name": "Flexability Anterior",
+    "url": "https://www.technogym.com/en-INT/product/flexability-anterior_ME05.html",
+    "exercises": [
+      "Stretching"
+    ]
+  },
+  {
+    "code": "ME10",
+    "name": "Flexability Posterior",
+    "url": "https://www.technogym.com/en-INT/product/flexability-posterior_ME10.html",
+    "exercises": [
+      "Stretching"
+    ]
+  },
+  {
+    "code": "M965",
+    "name": "Chest Incline",
+    "url": "https://usedtechnogym.com/products/selection-chest-incline/",
+    "exercises": [
+      "Machine Incline Chest Press"
+    ]
+  },
+  {
+    "code": "M030/M422",
+    "name": "Hamstring Gluteus Machine",
+    "url": "https://www.fitnessrepairparts.com/equipment/Select/7353/Technogym/Hamstring-Gluteus-Machine-M422-M030",
+    "exercises": [
+      "Verify actual movement"
+    ]
+  },
+  {
+    "code": "MH-series",
+    "name": "Kinesis Stations",
+    "url": "https://www.innovativefit.com/pdfs/903/Brochure%20-%20Technogym%20Kinesis.pdf#page=24",
+    "exercises": [
+      "Press",
+      "Overhead Press",
+      "Low Pull",
+      "High Pull",
+      "Core",
+      "Step/Squat"
+    ]
+  },
+  {
+    "code": "OTHER-MANUAL-TREADMILL",
+    "name": "Manual Treadmill",
+    "url": "https://ca.repfitness.com/blogs/guides/what-is-a-manual-treadmill",
+    "exercises": [
+      "Manual Treadmill Walk",
+      "Manual Treadmill Run"
+    ]
+  },
+  {
+    "code": "OTHER-AIR-BIKE",
+    "name": "Air Bike",
+    "url": "https://shop.assaultfitness.com/bikes/assault-bike-pro-x/",
+    "exercises": [
+      "Air Bike",
+      "Assault Bike"
+    ]
+  },
+  {
+    "code": "OTHER-VERTICAL-CLIMBER",
+    "name": "Vertical Climber",
+    "url": "https://versaclimber.com/product/tsa-versaclimber/",
+    "exercises": [
+      "Vertical Climber"
+    ]
+  },
+  {
+    "code": "OTHER-LADDER-CLIMBER",
+    "name": "Ladder Climber",
+    "url": "https://www.balancefitout.com/products/stairmaster-jacobs-ladder-jlx",
+    "exercises": [
+      "Inclined Ladder Climber"
+    ]
+  },
+  {
+    "code": "OTHER-SEATED-STEPPER",
+    "name": "Seated Stepper",
+    "url": "https://www.nustep.com/cross-trainer-comparison/",
+    "exercises": [
+      "Recumbent Stepper"
+    ]
+  },
+  {
+    "code": "OTHER-SEATED-ELLIPTICAL",
+    "name": "Seated Elliptical",
+    "url": "https://shop.octanefitness.com/products/recumbent-ellipticals/xride-xr6x/",
+    "exercises": [
+      "Recumbent Elliptical"
+    ]
+  },
+  {
+    "code": "OTHER-LATERAL-ELLIPTICAL",
+    "name": "Lateral Elliptical",
+    "url": "https://octanefitness.com/products/lateral-ellipticals/lateralx/",
+    "exercises": [
+      "Lateral Elliptical"
+    ]
+  },
+  {
+    "code": "OTHER-ARC-TRAINER",
+    "name": "Arc Trainer",
+    "url": "https://www.lifefitness.com/en-us/catalog/cardio/arc-trainers/total-body-arc-trainer",
+    "exercises": [
+      "Arc Trainer"
+    ]
+  },
+  {
+    "code": "OTHER-ROPE-PULL",
+    "name": "Rope Pull",
+    "url": "https://www.ropeflex.com/shop/category/rope-stations-1",
+    "exercises": [
+      "Continuous Rope Pull"
+    ]
+  },
+  {
+    "code": "OTHER-STAIR-STEPPER",
+    "name": "Stair Stepper",
+    "url": "https://www.spiritfitness.com/commercial/cs800",
+    "exercises": [
+      "Stair Climber"
+    ]
+  }
+]

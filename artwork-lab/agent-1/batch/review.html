@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" class="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise artwork · Gym Tracker Preview</title>
+<style>
+:root{color-scheme:dark;--accent:#d6e1eb;--bg:#0d0e10;--paper:#17191d;--fg:#f0f3f7;--faint:#b5c1ca;--line:#393f45;--wash:#21252b;--key:#91dfca;--button:#cde2ef}
+:root.light{color-scheme:light;--accent:#d2deea;--bg:#edf1f3;--paper:white;--fg:#142332;--faint:#53636e;--line:#dbe2e6;--wash:#f2f5f7;--key:#0b7560;--button:#183d39}
+:root.glass{--accent:#68e0bc;--bg:#06171b;--paper:#133437a6;--fg:#ecfff9;--faint:#b6d2d1;--line:#81ceb44d;--wash:#6ac3b318;--key:#78eac2;--button:#b3f6e1}
+*{box-sizing:border-box}
+body,h1,h2,figure,p{margin:0}
+body{background:var(--bg);color:var(--fg);font:500 15px/1.38 'Segoe UI',sans-serif}
+.glass body{background:radial-gradient(ellipse at 70% 22%,#14464c,transparent 58%),radial-gradient(ellipse at 9% 82%,#143f38,transparent 48%),var(--bg);background-attachment:fixed}
+.glass body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 23px 49px,#fff7 .75px,transparent 1.4px) 0 0/123px 158px,radial-gradient(circle at 87px 17px,#fff8 .75px,transparent 1.2px) 0 0/159px 91px}
+main{width:min(1100px,100%);margin:auto;padding:20px}
+.tools,nav,.modes,header,.prefs,.thumb,footer,.set,.step{display:flex;align-items:center}
+.tools,header,footer,.set,.step{justify-content:space-between;gap:12px}
+.tools{flex-wrap:wrap;margin:0 0 16px}
+.prefs{gap:16px}
+label,button,select,input{cursor:pointer}
+input{accent-color:var(--button);margin:0}
+label{display:flex;align-items:center;gap:6px;min-height:32px;font-size:14px}
+button,input,select{font:inherit;color:inherit}
+button,select{font-weight:650;font-size:14px}
+button{border:0;background:transparent;border-radius:20px;white-space:nowrap;min-height:38px;padding:0 16px}
+:focus-visible{outline:2px solid var(--key);outline-offset:3px}
+nav,.modes{background:var(--wash);padding:3px;border-radius:24px}
+button[aria-pressed=true]{background:var(--button);color:var(--paper)}
+.glass button[aria-pressed=true]{color:#0a2521}
+article{border:1px solid transparent;background:var(--paper);border-radius:26px;padding:26px 30px}
+.glass article{backdrop-filter:blur(8px)}
+.clear article,.clear .thumb{background:none;backdrop-filter:none}
+.outlines article,.outlines .thumb{border-color:var(--line)}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.9px;font-weight:750}
+header p{font-size:16px;margin-top:5px}
+p,footer,small{color:var(--faint)}
+.poses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:17px 0 22px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:825px;margin-inline:auto}
+img,canvas{display:block;width:100%;height:auto;aspect-ratio:1}
+img[data-cutout=ready],[hidden]{display:none!important}
+figcaption{text-align:center;font-size:16px;font-weight:650;letter-spacing:-.2px;margin-top:6px}
+.set{gap:18px;padding-top:16px;margin-top:17px;border-top:1px solid var(--line)}
+.thumb{gap:12px;border:1px solid transparent;padding:8px 14px;border-radius:15px;background:var(--wash)}
+.thumb-art{width:40px;height:40px;flex-shrink:0}
+.thumb b{font-size:16px;display:block;letter-spacing:-.24px}
+.thumb small{font-size:13px}
+footer{font-size:13px;flex-wrap:wrap;margin:14px 8px}
+a{color:var(--key);text-underline-offset:3px}
+.step{font-variant-numeric:tabular-nums;margin:0 0 15px}
+.step select{border:1px solid var(--line);border-radius:12px;padding:10px 8px;flex:1;min-width:0;background:var(--paper);width:100%;height:44px}
+option{background:var(--bg)}
+.step button{background:var(--paper);font-size:24px;min-width:44px;min-height:44px;padding:0;border-radius:50%}
+.step span{font-size:14px;color:var(--faint)}
+#choices{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+#choices button{padding:0 12px}
+#caption{max-width:48ch;font-size:14px}
+#review{color:var(--key);font-weight:650;font-size:13px;letter-spacing:1px}
+.name{max-width:58%}
+.proof main{width:100%;padding:0}
+.proof .step,.proof .tools,.proof .modes,.proof footer,.proof #caption{display:none}
+.proof .name{max-width:75%}
+.proof article{border-radius:0;padding:24px 32px 22px}
+.proof header::after{content:'GYM TRACKER   /   PREVIEW';color:var(--key);font-weight:700;letter-spacing:1.3px;font-size:12px}
+.proof .poses{margin-bottom:0}
+.proof .set{border-top:none;padding:0;margin:6px 0 0;justify-content:center}
+.proof .thumb{background:none;gap:10px;padding:0}
+@media(max-width:740px){
+ main{padding:10px} article{padding:17px 13px;border-radius:20px}
+ .tools{gap:6px;margin-bottom:8px;justify-content:center}
+ #review{display:none}.prefs{gap:17px}
+ .tools nav{width:100%}button{padding:0 10px;font-size:13px;min-height:34px}
+ nav button{flex:1}label{font-size:13px}
+ h1{font-size:23px}
+ header{align-items:flex-start;display:grid;grid-template-columns:minmax(0,1fr)}
+ .name{max-width:100%}header p{font-size:14px}
+ .modes button{flex:1}
+ .poses{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px -6px 12px}
+ .poses figure:nth-child(3){grid-column:span 2;width:53%;max-width:218px;justify-self:center}
+ figcaption{font-size:14px;margin-top:1px}
+ .set{margin-top:12px;gap:10px;display:grid;padding-top:12px}
+ .thumb{padding:7px 12px}.thumb b{font-size:15px}
+ .thumb small,#caption{font-size:13px}
+ footer{gap:7px;margin:9px 5px}
+ .step{gap:6px;margin-bottom:8px}.step select{font-size:13px}.step span{display:none}
+ #choices{border-radius:16px} #choices button{min-height:36px}
+}
+</style></head>
+<body><main>
+<div class="tools"><span id="review">GYM TRACKER &nbsp;/&nbsp; PREVIEW</span>
+<nav aria-label="Theme"><button data-theme="graphite" aria-pressed="false">Graphite</button><button data-theme="light" aria-pressed="true">Light</button><button data-theme="glass" aria-pressed="false">Glass</button></nav>
+<div class="prefs"><label><input id="clear" type="checkbox">Clear backgrounds</label><label><input id="outlines" type="checkbox">Keep outlines</label></div>
+</div>
+<div class="step"><button id="back" aria-label="Previous exercise">‹</button><select aria-label="Choose exercise" id="pick"></select><span id="count"></span><button id="next" aria-label="Next exercise">›</button></div>
+<article>
+<header><div class="name"><h1></h1><p id="subtitle"></p></div><div class="modes" id="choices" role="group" aria-label="Setup"></div></header>
+<div id="pair" class="poses">
+<figure><div data-file="start"></div><figcaption>Start</figcaption></figure>
+<figure><div data-file="finish"></div><figcaption>Finish</figcaption></figure>
+<figure id="detail"><div data-file="detail"></div><figcaption id="detailtitle">Contact</figcaption></figure>
+</div>
+<div class="set"><div class="thumb"><div class="thumb-art" data-file="thumb"></div><div><b id="mini"></b><small>Workout list · 40 px</small></div></div><p id="caption"></p></div>
+</article>
+<footer><span id="note">Local artwork review</span><a id="product" target="_blank" rel="noopener noreferrer">Machine reference ↗</a></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const sourceSelector='img[data-guide-source]';
+let processed=new WeakMap();
+/*CUTOUT*/
+const root=document.documentElement;
+const by=id=>document.getElementById(id);
+const query=s=>[...document.querySelectorAll(s)];
+const groups=Map.groupBy(data.list,r=>r.id)
+const ids=[...groups.keys()].sort((a,b)=>a.localeCompare(b))
+const menu=by('pick')
+for(const id of ids)menu.add(new Option(groups.get(id)[0].name,id))
+let version=0,current;
+async function paint(row){
+ const token=++version;
+ root.dataset.ready='false';
+ current=row;
+ const set=data.files[row.model];
+ const label=row.label==='Base'?'':row.label;
+ document.querySelector('h1').textContent=row.name;
+ by('subtitle').textContent=[row.source,label].filter(Boolean).join(' · ');
+ by('mini').textContent=row.name;
+ by('count').textContent=(ids.indexOf(row.id)+1)+' / '+ids.length;
+ by('product').href=row.url||'#';by('product').hidden=!row.url;
+ by('caption').textContent=row.example?'Grip example only. Saved width and hand orientation remain separate.':row.provisional?'Provisional machine example. The exact station still needs confirmation.':row.approved?'Previously approved Leg Press artwork.':row.model.startsWith('smith/')?'The near post or plate can cover the far hand. Check the grip detail.':row.model.startsWith('highrow/')||row.model.startsWith('panatta/')?'The lever partly covers the head at the finish.':'';
+ const overlap=[
+  [/^glute\//,'The lower contact is provisional. The exact roller or footboard still needs verification.'],
+  [/^viking\//,'The head partly obscures the far handle. Both contacts appear in the detail.'],
+  [/^pullover\//,'Provisional frame. The hand positions and start lever still need photo verification.'],
+  [/^chinbar\/kip/,'The upright crosses the near leg during the swing.'],
+  [/^rear\/MG40/,'The footboard obscures the working sole. The inset shows the tread.'],
+  [/^armcurl\//,'The head partly hides the far wrist at the finish.'],
+  [/^tbar\//,'The chest pad obscures the grips. The inset shows their placement.'],
+  [/^landmine\//,'The plate partly hides the inner handle. See the grip view.'],
+  [/^pure\/MG05/,'The near frame partly covers a hand. See the grip view.'],
+  [/^pure\/MG(10|15)/,'The front arm or plate can cross the hand or face. See the grip view.'],
+  [/^extra\/mngc/,'The lever passes in front of the head at the finish.'],
+  [/^bilateral\//,'The far hand is partly hidden at the finish. The base has no assigned grip.'],
+  [/^lowerextra\/lying-machine-squat/,'The board partly hides the far foot.'],
+  [/^lowerextra\/.*calf/,'The near pad crosses the cheek.']
+ ].find(([re])=>re.test(row.model));
+ if(overlap)by('caption').textContent=overlap[1];
+ by('caption').hidden=!by('caption').textContent;
+ by('note').textContent='Local art lab · '+ids.length+' exercises in this viewer';
+ by('detail').hidden=!set.detail;
+ by('detailtitle').textContent=row.detail||'Grip';
+ by('pair').classList.toggle('two',!set.detail);
+ query('#choices button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.pick===row.model)));
+ processed=new WeakMap();
+ for(const node of query('[data-file]')){
+   node.replaceChildren();
+   const k=node.dataset.file;
+   if(!set[k])continue;
+   const img=new Image();img.dataset.guideSource='';
+   if(k==='thumb')img.className='exercise-guide-thumb';
+   img.alt=row.name+' '+label+' '+k;img.src=set[k];node.appendChild(img);
+ }
+ const images=query('img');
+ await Promise.all(images.map(img=>img.decode()));
+ if(token!==version)return;
+ images.forEach(cutout);
+ if(row.adjust){
+   const [x,y,s]=row.adjust;
+   for(const c of query('[data-file]:not([data-file="detail"]) canvas'))c.style.transform='translate('+x+'%, '+y+'%) scale('+s+')';
+ }
+ root.dataset.ready='true';
+}
+function select(id,model){
+ const group=groups.get(id);
+ menu.value=id;
+ by('choices').replaceChildren();
+ const choices=Map.groupBy(group,r=>r.model);
+ for(const [k,rows] of choices){
+  const el=document.createElement('button');
+  el.dataset.pick=k;
+  el.textContent=rows.find(o=>o.label!=='Base')?.label||'Base';
+  el.onclick=()=>paint(rows[0]);by('choices').appendChild(el);
+ }
+ by('choices').hidden=choices.size<2;
+ return paint(group.find(o=>o.model===model)||group[0]);
+}
+menu.onchange=()=>select(menu.value);
+const step=delta=>select(ids[(ids.indexOf(current.id)+delta+ids.length)%ids.length]);
+by('back').onclick=()=>step(-1);by('next').onclick=()=>step(1);
+for(const el of query('[data-theme]')) el.onclick=()=>{
+ for(const item of query('[data-theme]')){
+  root.classList.toggle(item.dataset.theme,item===el);
+  item.setAttribute('aria-pressed',String(item===el));
+ }
+ return paint(current);
+};
+for(const key of ['clear','outlines'])by(key).onchange=()=>root.classList.toggle(key,by(key).checked);
+const target=decodeURIComponent(location.hash.slice(1));
+select(groups.has(target)?target:'single arm iso lateral row machine');
+</script>
+</body></html>

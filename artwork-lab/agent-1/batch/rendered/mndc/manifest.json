@@ -1,0 +1,698 @@
+{
+  "family": "mndc",
+  "source": "../../studies/mndc/scene.mjs",
+  "sha256": "27e3c6705d0de8d536712fa43c94e6b1c4b669748263e569cdbedd3ded6b98d4",
+  "checks": {
+    "samples": 404,
+    "meshSamples": 20,
+    "variants": {
+      "abduction": {
+        "armLengthMm": 330.464,
+        "padClearanceMm": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "restingThighGapMm": [
+          219.828,
+          257.085,
+          289.673,
+          316.51,
+          337.762
+        ],
+        "shoeLiftMm": [
+          18.683,
+          37.931,
+          76.688,
+          134.394,
+          209.547
+        ]
+      },
+      "adduction": {
+        "armLengthMm": 330.464,
+        "padClearanceMm": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "restingThighGapMm": [
+          155.574,
+          122.199,
+          87.669,
+          52.148,
+          16.298
+        ],
+        "shoeLiftMm": [
+          209.547,
+          152.62,
+          104.982,
+          67.119,
+          39.667
+        ]
+      },
+      "extension": {
+        "armLengthMm": 332.203,
+        "padClearanceMm": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "restingThighGapMm": [
+          29.473,
+          46.443,
+          64.466,
+          86.776,
+          109.26
+        ],
+        "shoeLiftMm": [
+          18.793,
+          30.911,
+          52.07,
+          82.051,
+          120.522
+        ]
+      },
+      "flexion": {
+        "armLengthMm": 332.203,
+        "padClearanceMm": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "restingThighGapMm": [
+          27.829,
+          60.207,
+          109.232,
+          151.956,
+          176.911
+        ],
+        "shoeLiftMm": [
+          31.496,
+          24.672,
+          56.298,
+          123.87,
+          221.086
+        ]
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "abduction": {
+      "tuples": [
+        {
+          "id": "standing hip abduction machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        143.18931172869486,
+        -765.7436863239061,
+        2248.390160007067
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mndc/abduction-start.webp",
+          "px": 480,
+          "sha256": "1656697f34f4b8697a7a7294f91cdd9d39c997ed271efd45cd3adf3843975926",
+          "bounds": [
+            88,
+            16,
+            391,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mndc/abduction-finish.webp",
+          "px": 480,
+          "sha256": "834a6c583c4eecb9bbb452ec8752776a95005237298a3655a76478d53cfc616c",
+          "bounds": [
+            88,
+            16,
+            391,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mndc/abduction-thumb.webp",
+          "px": 160,
+          "sha256": "de12b024e55133f72b6cd91d7026d92378baa3d2750e5cedaf1cc1916b25961f",
+          "bounds": [
+            28,
+            4,
+            131,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "thighDeg": 7,
+          "contact": "outer",
+          "workingSide": "right",
+          "roller": [
+            167.844,
+            150,
+            835.216
+          ],
+          "pivot": [
+            0,
+            150,
+            1119.883
+          ],
+          "hands": [
+            [
+              -530,
+              -15,
+              1377
+            ],
+            [
+              530,
+              -15,
+              1377
+            ]
+          ],
+          "wristBend": [
+            17,
+            8.826
+          ],
+          "feet": [
+            [
+              -188,
+              150,
+              177
+            ],
+            [
+              112.85,
+              22.818,
+              200.793
+            ]
+          ],
+          "kneeFlex": [
+            8,
+            17
+          ]
+        },
+        {
+          "thighDeg": 41,
+          "contact": "outer",
+          "workingSide": "right",
+          "roller": [
+            298.332,
+            150,
+            977.741
+          ],
+          "pivot": [
+            0,
+            150,
+            1119.883
+          ],
+          "hands": [
+            [
+              -530,
+              -15,
+              1377
+            ],
+            [
+              530,
+              -15,
+              1377
+            ]
+          ],
+          "wristBend": [
+            17,
+            8.826
+          ],
+          "feet": [
+            [
+              -188,
+              150,
+              177
+            ],
+            [
+              607.506,
+              22.818,
+              421.028
+            ]
+          ],
+          "kneeFlex": [
+            8,
+            17
+          ]
+        }
+      ]
+    },
+    "adduction": {
+      "tuples": [
+        {
+          "id": "standing hip adduction machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        143.18931172869486,
+        -765.7436863239061,
+        2248.390160007067
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mndc/adduction-start.webp",
+          "px": 480,
+          "sha256": "5d5e4fc2da2f2c8df10167f1dd90c48221193e9850222bb4161cc3638d95a650",
+          "bounds": [
+            88,
+            16,
+            391,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mndc/adduction-finish.webp",
+          "px": 480,
+          "sha256": "0fb84f5768a0de509cb838c22aa4826fbb7333cca356238356d38ba0dc98b12d",
+          "bounds": [
+            88,
+            16,
+            391,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mndc/adduction-thumb.webp",
+          "px": 160,
+          "sha256": "b6bb6cc389cbe9ffe44e9811e58f851d7df85be900563485d86b9533cec3a63e",
+          "bounds": [
+            28,
+            4,
+            131,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "thighDeg": 41,
+          "contact": "inner",
+          "workingSide": "right",
+          "roller": [
+            99.239,
+            150,
+            804.672
+          ],
+          "pivot": [
+            0,
+            150,
+            1119.883
+          ],
+          "hands": [
+            [
+              -530,
+              -15,
+              1377
+            ],
+            [
+              530,
+              -15,
+              1377
+            ]
+          ],
+          "wristBend": [
+            17,
+            8.826
+          ],
+          "feet": [
+            [
+              -188,
+              150,
+              177
+            ],
+            [
+              607.506,
+              22.818,
+              421.028
+            ]
+          ],
+          "kneeFlex": [
+            8,
+            17
+          ]
+        },
+        {
+          "thighDeg": 16,
+          "contact": "inner",
+          "workingSide": "right",
+          "roller": [
+            -43.273,
+            150,
+            792.264
+          ],
+          "pivot": [
+            0,
+            150,
+            1119.883
+          ],
+          "hands": [
+            [
+              -530,
+              -15,
+              1377
+            ],
+            [
+              530,
+              -15,
+              1377
+            ]
+          ],
+          "wristBend": [
+            17,
+            8.826
+          ],
+          "feet": [
+            [
+              -188,
+              150,
+              177
+            ],
+            [
+              255.238,
+              22.818,
+              229.762
+            ]
+          ],
+          "kneeFlex": [
+            8,
+            17
+          ]
+        }
+      ]
+    },
+    "extension": {
+      "tuples": [
+        {
+          "id": "standing hip extension machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        143.18931172869486,
+        -765.7436863239061,
+        2248.390160007067
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mndc/extension-start.webp",
+          "px": 480,
+          "sha256": "8a90e510b891ce76fcd707751ed7de2471b81270e7ee89d1e32b972155d38ed5",
+          "bounds": [
+            88,
+            27,
+            391,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mndc/extension-finish.webp",
+          "px": 480,
+          "sha256": "08d850c4b74bfdd0b6957a1d1792e29838cf3acaa0eddd45c00e364c92be17c5",
+          "bounds": [
+            88,
+            27,
+            391,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mndc/extension-thumb.webp",
+          "px": 160,
+          "sha256": "a1a79e4aff6134c3e0fd205bb8c7f62d879399e3c7826b2097bdfad1eb499630",
+          "bounds": [
+            28,
+            7,
+            131,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "thighDeg": 5,
+          "contact": "posterior",
+          "workingSide": "right",
+          "roller": [
+            109.271,
+            150,
+            806.166
+          ],
+          "pivot": [
+            0,
+            150,
+            1119.883
+          ],
+          "hands": [
+            [
+              -530,
+              -92,
+              1377
+            ],
+            [
+              -530,
+              204,
+              1377
+            ]
+          ],
+          "wristBend": [
+            15.338,
+            15.338
+          ],
+          "feet": [
+            [
+              0,
+              -38,
+              177
+            ],
+            [
+              194.696,
+              150,
+              236.313
+            ]
+          ],
+          "kneeFlex": [
+            8,
+            35
+          ]
+        },
+        {
+          "thighDeg": -23,
+          "contact": "posterior",
+          "workingSide": "right",
+          "roller": [
+            243.762,
+            150,
+            894.187
+          ],
+          "pivot": [
+            0,
+            150,
+            1119.883
+          ],
+          "hands": [
+            [
+              -530,
+              -92,
+              1377
+            ],
+            [
+              -530,
+              204,
+              1377
+            ]
+          ],
+          "wristBend": [
+            15.338,
+            15.338
+          ],
+          "feet": [
+            [
+              0,
+              -38,
+              177
+            ],
+            [
+              522.142,
+              150,
+              362.976
+            ]
+          ],
+          "kneeFlex": [
+            8,
+            26
+          ]
+        }
+      ]
+    },
+    "flexion": {
+      "tuples": [
+        {
+          "id": "standing hip flexion machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        143.18931172869486,
+        -765.7436863239061,
+        2248.390160007067
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mndc/flexion-start.webp",
+          "px": 480,
+          "sha256": "0f4269f288e7e10eca37fa2d8ef92230da52370077b182ba0f7bc5f6774e1f14",
+          "bounds": [
+            88,
+            36,
+            391,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mndc/flexion-finish.webp",
+          "px": 480,
+          "sha256": "af3fdd41f4d7df5304f1cabd100f592ad9d975dbdafd25b8dfbe8f9c7034b4ae",
+          "bounds": [
+            88,
+            36,
+            391,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mndc/flexion-thumb.webp",
+          "px": 160,
+          "sha256": "6798f45b24c1d149c71632eda3c0008eac9288ad98c3baf9fe6e0cc6a485d7b9",
+          "bounds": [
+            28,
+            10,
+            131,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "thighDeg": 1,
+          "contact": "anterior",
+          "workingSide": "left",
+          "roller": [
+            141.465,
+            150,
+            819.306
+          ],
+          "pivot": [
+            0,
+            150,
+            1119.883
+          ],
+          "hands": [
+            [
+              530,
+              204,
+              1377
+            ],
+            [
+              530,
+              -92,
+              1377
+            ]
+          ],
+          "wristBend": [
+            15.338,
+            15.338
+          ],
+          "feet": [
+            [
+              -259.415,
+              150,
+              255.657
+            ],
+            [
+              0,
+              -38,
+              177
+            ]
+          ],
+          "kneeFlex": [
+            36,
+            8
+          ]
+        },
+        {
+          "thighDeg": 61,
+          "contact": "anterior",
+          "workingSide": "left",
+          "roller": [
+            331.04,
+            150,
+            1092.107
+          ],
+          "pivot": [
+            0,
+            150,
+            1119.883
+          ],
+          "hands": [
+            [
+              530,
+              204,
+              1377
+            ],
+            [
+              530,
+              -92,
+              1377
+            ]
+          ],
+          "wristBend": [
+            15.338,
+            15.338
+          ],
+          "feet": [
+            [
+              387.681,
+              150,
+              398.544
+            ],
+            [
+              0,
+              -38,
+              177
+            ]
+          ],
+          "kneeFlex": [
+            60,
+            8
+          ]
+        }
+      ]
+    }
+  }
+}

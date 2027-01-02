@@ -1,0 +1,90 @@
+[
+  {
+    "id": "smith machine bench press",
+    "variant": "smith-machine-bench-press"
+  },
+  {
+    "id": "smith machine close grip bench press",
+    "variant": "smith-machine-close-grip-bench-press"
+  },
+  {
+    "id": "smith machine decline press",
+    "variant": "smith-machine-decline-press"
+  },
+  {
+    "id": "smith machine incline bench press",
+    "variant": "smith-machine-incline-bench-press"
+  },
+  {
+    "id": "smith incline shoulder raise",
+    "variant": "smith-incline-shoulder-raise"
+  },
+  {
+    "id": "jm press",
+    "variant": "jm-press"
+  },
+  {
+    "id": "smith machine shoulder press",
+    "variant": "smith-machine-shoulder-press"
+  },
+  {
+    "id": "smith machine squat",
+    "variant": "smith-machine-squat"
+  },
+  {
+    "id": "chair squat",
+    "variant": "chair-squat"
+  },
+  {
+    "id": "smith machine hack squat",
+    "variant": "smith-machine-hack-squat"
+  },
+  {
+    "id": "smith machine calf raise",
+    "variant": "smith-machine-calf-raise"
+  },
+  {
+    "id": "smith machine reverse calf raises",
+    "variant": "smith-machine-reverse-calf-raises"
+  },
+  {
+    "id": "smith single leg split squat",
+    "variant": "smith-single-leg-split-squat"
+  },
+  {
+    "id": "smith machine pistol squat",
+    "variant": "smith-machine-pistol-squat"
+  },
+  {
+    "id": "lunge sprint",
+    "variant": "lunge-sprint"
+  },
+  {
+    "id": "smith machine behind the back shrug",
+    "variant": "smith-machine-behind-the-back-shrug"
+  },
+  {
+    "id": "smith machine upright row",
+    "variant": "smith-machine-upright-row"
+  },
+  {
+    "id": "smith machine one arm upright row",
+    "variant": "smith-machine-one-arm-upright-row"
+  },
+  {
+    "id": "smith machine bent over row",
+    "variant": "smith-machine-bent-over-row"
+  },
+  {
+    "id": "smith machine stiff legged deadlift",
+    "variant": "smith-machine-stiff-legged-deadlift"
+  },
+  {
+    "id": "smith machine hang power clean",
+    "variant": "smith-machine-hang-power-clean"
+  },
+  {
+    "id": "smith machine hip raise",
+    "variant": "smith-machine-hip-raise"
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "family": "glute",
+  "source": "../glute/scene.mjs",
+  "sha256": "691d85b09f7648def5e1470889e223620e485894e5679643f815fb65f2bc3b1e",
+  "checks": {
+    "samples": 21,
+    "treadMarginMm": 42.5,
+    "chestGapMm": 0,
+    "supportKneeGapMm": 0,
+    "axleToRestingLegMm": 34.161,
+    "maxWristDeg": 1.116,
+    "ankleDeg": [
+      80.536,
+      101.662
+    ]
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "MN4P": {
+      "tuples": [
+        {
+          "id": "glute press machine",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        -99.3183433287191,
+        -672.0705662940853,
+        2379.878378657136
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/glute/MN4P-start.webp",
+          "px": 480,
+          "sha256": "5bc74d26aa8579e3693511b6ddce2cbffaa1ecb50ec7e70aa340827933ce96e2",
+          "bounds": [
+            103,
+            39,
+            463,
+            440
+          ]
+        },
+        "finish": {
+          "file": "rendered/glute/MN4P-finish.webp",
+          "px": 480,
+          "sha256": "645420bc4e5a5dd7820bafaa072ff8048cf0aed9ab04e9ae430a18c9d1f17ac5",
+          "bounds": [
+            16,
+            39,
+            463,
+            440
+          ]
+        },
+        "thumb": {
+          "file": "rendered/glute/MN4P-thumb.webp",
+          "px": 160,
+          "sha256": "064c6a722446eb2243a71b3d0cd8595280d1579c48a513bf79a7b88f82c9a232",
+          "bounds": [
+            33,
+            11,
+            155,
+            148
+          ]
+        },
+        "detail": {
+          "file": "rendered/glute/MN4P-detail.webp",
+          "px": 288,
+          "sha256": "f1a48c816121f85dcccd21e8c4ca7e0330d2236f191c78be79cf2d0747879004",
+          "bounds": [
+            18,
+            9,
+            269,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MN4P",
+          "pivot": [
+            -356,
+            33,
+            1390
+          ],
+          "angle": 0,
+          "support": [
+            0,
+            316.8083655421964,
+            939.9864805687862
+          ],
+          "center": [
+            119,
+            -320.595801415452,
+            306.1872725414439
+          ],
+          "normal": [
+            0,
+            0.9135454576426009,
+            0.4067366430758002
+          ],
+          "rising": [
+            0,
+            -0.4067366430758002,
+            0.9135454576426009
+          ],
+          "knee": 439.4017732998294,
+          "selectorRiseMm": 0
+        },
+        {
+          "machine": "MN4P",
+          "pivot": [
+            -356,
+            33,
+            1390
+          ],
+          "angle": 40,
+          "support": [
+            0,
+            316.8083655421964,
+            939.9864805687862
+          ],
+          "center": [
+            119,
+            -934.5314912154425,
+            787.0382827357844
+          ],
+          "normal": [
+            0,
+            0.9612616959383189,
+            -0.27563735581699916
+          ],
+          "rising": [
+            0,
+            0.27563735581699905,
+            0.9612616959383189
+          ],
+          "knee": 439.4017732998294,
+          "selectorRiseMm": 124
+        }
+      ],
+      "detail": {
+        "time": 0.4,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          12.325014354671225,
+          433.3711907307351
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

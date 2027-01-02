@@ -1,0 +1,484 @@
+{
+  "family": "cycles",
+  "source": "../../studies/cycles/scene.mjs",
+  "sha256": "ae4eea2269cb9464ad183f3660cdf59c3d22628992e9cbbb37dcb62666c01767",
+  "checks": {
+    "samples": 1005,
+    "maxError": 9.057600891537732e-9,
+    "stats": {
+      "upright": {
+        "kneeDegrees": [
+          35.949,
+          115.478
+        ],
+        "ankleDegrees": [
+          70.408,
+          84.191
+        ],
+        "elbowDegrees": [
+          63.122,
+          63.122
+        ],
+        "wristDegrees": [
+          17,
+          17
+        ],
+        "jointTravelPerStepMm": [
+          0,
+          6.574
+        ]
+      },
+      "recline": {
+        "kneeDegrees": [
+          22.35,
+          108.247
+        ],
+        "ankleDegrees": [
+          83.341,
+          105.015
+        ],
+        "elbowDegrees": [
+          54.395,
+          54.395
+        ],
+        "wristDegrees": [
+          17,
+          17
+        ],
+        "jointTravelPerStepMm": [
+          0,
+          6.726
+        ]
+      },
+      "studio": {
+        "kneeDegrees": [
+          34.939,
+          116.684
+        ],
+        "ankleDegrees": [
+          68.708,
+          84.054
+        ],
+        "elbowDegrees": [
+          80.102,
+          80.102
+        ],
+        "wristDegrees": [
+          17,
+          17
+        ],
+        "jointTravelPerStepMm": [
+          0,
+          6.736
+        ]
+      },
+      "fan": {
+        "kneeDegrees": [
+          34.967,
+          115.306
+        ],
+        "ankleDegrees": [
+          71.097,
+          84.565
+        ],
+        "elbowDegrees": [
+          65.462,
+          97.954
+        ],
+        "wristDegrees": [
+          13.735,
+          17
+        ],
+        "jointTravelPerStepMm": [
+          0.015,
+          6.662
+        ]
+      },
+      "arm": {
+        "kneeDegrees": [
+          20.105,
+          20.105
+        ],
+        "ankleDegrees": [
+          81.723,
+          81.723
+        ],
+        "elbowDegrees": [
+          49.015,
+          127.159
+        ],
+        "wristDegrees": [
+          9.017,
+          17
+        ],
+        "jointTravelPerStepMm": [
+          0,
+          5.605
+        ]
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "upright": {
+      "tuples": [
+        {
+          "id": "cycling",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        118.19177622406997,
+        -719.4657103926202,
+        2013.3753591674463
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cycles/upright-start.webp",
+          "px": 480,
+          "sha256": "ab9e8b80891156c6914f3ec8e78c40e8d161fc2665dd1e241402a685a3cbb74e",
+          "bounds": [
+            104,
+            16,
+            375,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/cycles/upright-finish.webp",
+          "px": 480,
+          "sha256": "463a29ef14f4d13a0268e4f6748251ab6bd1dc7c0585bdced23ac03595196b20",
+          "bounds": [
+            104,
+            16,
+            375,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cycles/upright-thumb.webp",
+          "px": 160,
+          "sha256": "a2e78d2ad3b1bcfc9cd3770b681825439b0a323a27f17d400c17d74eb60c337c",
+          "bounds": [
+            33,
+            4,
+            126,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFC-DGE",
+          "radiusMm": 168,
+          "center": [
+            0,
+            0,
+            322
+          ]
+        },
+        {
+          "machine": "DFC-DGE",
+          "radiusMm": 168,
+          "center": [
+            0,
+            0,
+            322
+          ]
+        }
+      ]
+    },
+    "recline": {
+      "tuples": [
+        {
+          "id": "recumbent bike",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -461.7476322968105,
+        -411.5092872422507,
+        1755.5373920766822
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cycles/recline-start.webp",
+          "px": 480,
+          "sha256": "90e966b325edd4ec9d4bef3f7029ff74152f7c8b55481598ce6366c17b80f8fa",
+          "bounds": [
+            34,
+            16,
+            445,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/cycles/recline-finish.webp",
+          "px": 480,
+          "sha256": "2e32691ba941f5a154bc96a4b7772f261d5398529145a2372a034607f5b11003",
+          "bounds": [
+            34,
+            16,
+            445,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cycles/recline-thumb.webp",
+          "px": 160,
+          "sha256": "a3545bf62921d7a4332abea46908540dd3fdf085eafa44c949edf167b97d1f1e",
+          "bounds": [
+            10,
+            4,
+            149,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFD-DGE",
+          "radiusMm": 166,
+          "center": [
+            0,
+            0,
+            421
+          ]
+        },
+        {
+          "machine": "DFD-DGE",
+          "radiusMm": 166,
+          "center": [
+            0,
+            0,
+            421
+          ]
+        }
+      ]
+    },
+    "studio": {
+      "tuples": [
+        {
+          "id": "indoor cycling",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        128.69570575920432,
+        -703.0954764352539,
+        1966.538952079721
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cycles/studio-start.webp",
+          "px": 480,
+          "sha256": "79e563a84a1f34f00bc4e5eb891aa0a2cba6a5b10b711de6e030aec05ffc3fe8",
+          "bounds": [
+            102,
+            16,
+            377,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/cycles/studio-finish.webp",
+          "px": 480,
+          "sha256": "e487396ceef9e0f5ca6ac53e1fc482fdaba2c7308b883c8091b3385d528605d2",
+          "bounds": [
+            102,
+            16,
+            377,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cycles/studio-thumb.webp",
+          "px": 160,
+          "sha256": "a5635484bdfbb978c2cf3806ba4a322828086619aa70ea6b86fa7866f33589ab",
+          "bounds": [
+            32,
+            4,
+            127,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "D92RNN",
+          "radiusMm": 172.5,
+          "center": [
+            0,
+            0,
+            333
+          ]
+        },
+        {
+          "machine": "D92RNN",
+          "radiusMm": 172.5,
+          "center": [
+            0,
+            0,
+            333
+          ]
+        }
+      ]
+    },
+    "fan": {
+      "tuples": [
+        {
+          "id": "air bike",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "assault bike",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        223.0586991384207,
+        -733.1526005803479,
+        2054.055456288063
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cycles/fan-start.webp",
+          "px": 480,
+          "sha256": "b4239d3443b16bbe50a3b9625f78c17ff9b726ea2bb6e579ad830ae346a0fd3e",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/cycles/fan-finish.webp",
+          "px": 480,
+          "sha256": "53b7572d87668f0dfa209a5e03e496d88316a611527c3936be48bfe8551bad9e",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cycles/fan-thumb.webp",
+          "px": 160,
+          "sha256": "0cf9a3131586c66e41f107e6ec6eb20be43747025d50a2ab7c211bb188cd9d4e",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "OTHER-AIR-BIKE",
+          "radiusMm": 170,
+          "center": [
+            0,
+            0,
+            370
+          ]
+        },
+        {
+          "machine": "OTHER-AIR-BIKE",
+          "radiusMm": 170,
+          "center": [
+            0,
+            0,
+            370
+          ]
+        }
+      ]
+    },
+    "arm": {
+      "tuples": [
+        {
+          "id": "upper body ergometer",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -111.30909543533693,
+        -590.7942102967227,
+        1974.5164127810397
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/cycles/arm-start.webp",
+          "px": 480,
+          "sha256": "af7896eaa391157ad94c8f93679d0277467c8d7eede81ace8f9abdf92658cf26",
+          "bounds": [
+            48,
+            16,
+            431,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/cycles/arm-finish.webp",
+          "px": 480,
+          "sha256": "86d21d037a7925c0453c3fa19669840a9067bea00434f1f4491efe4975e27d41",
+          "bounds": [
+            48,
+            16,
+            431,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/cycles/arm-thumb.webp",
+          "px": 160,
+          "sha256": "6065596ffaf17cf89973ba0439ad481e5c3844cc50ed5b4e62b34e91210b654f",
+          "bounds": [
+            14,
+            4,
+            145,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DF7-DGE",
+          "radiusMm": 152,
+          "center": [
+            0,
+            0,
+            1375
+          ]
+        },
+        {
+          "machine": "DF7-DGE",
+          "radiusMm": 152,
+          "center": [
+            0,
+            0,
+            1375
+          ]
+        }
+      ]
+    }
+  }
+}

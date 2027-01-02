@@ -1,0 +1,627 @@
+{
+  "family": "tbar",
+  "source": "../tbar/scene.mjs",
+  "sha256": "1395f095191d0cb033df17ccd9f7e01214a8a7d99e3d41fd66da663320beff87",
+  "checks": {
+    "row": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxStep": 5.306,
+      "maxWrist": 12.645,
+      "elbowStart": 26.639,
+      "elbowFinish": 92.524,
+      "handRise": 236.722,
+      "span": 536
+    },
+    "rowWide": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxStep": 10.35,
+      "maxWrist": 12.392,
+      "elbowStart": 11.019,
+      "elbowFinish": 87.943,
+      "handRise": 236.722,
+      "span": 688
+    },
+    "kelso": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxStep": 0.505,
+      "maxWrist": 1.079,
+      "elbowStart": 26.639,
+      "elbowFinish": 26.67,
+      "handRise": 43.449,
+      "span": 536
+    },
+    "kelsoWide": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxStep": 0.517,
+      "maxWrist": 12.392,
+      "elbowStart": 11.019,
+      "elbowFinish": 11.033,
+      "handRise": 43.449,
+      "span": 688
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "row": {
+      "tuples": [
+        {
+          "id": "lying t bar row",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        622.0167363978562,
+        -630.8357569084685,
+        1982.6532659510992
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/tbar/row-start.webp",
+          "px": 480,
+          "sha256": "19e4005bfa0e76661cc5653725cf600960cc031072b53b3ca07ae234f617fdda",
+          "bounds": [
+            16,
+            30,
+            463,
+            449
+          ]
+        },
+        "finish": {
+          "file": "rendered/tbar/row-finish.webp",
+          "px": 480,
+          "sha256": "835d4ade9500f1710f5d4a450b5e3c77e2a6296ad8860a702fd09855b52777ea",
+          "bounds": [
+            16,
+            30,
+            446,
+            449
+          ]
+        },
+        "thumb": {
+          "file": "rendered/tbar/row-thumb.webp",
+          "px": 160,
+          "sha256": "4514335ba12556c55c6441664ce3cf997897ae12172e78396486e315a5bd9389",
+          "bounds": [
+            4,
+            8,
+            156,
+            151
+          ]
+        },
+        "detail": {
+          "file": "rendered/tbar/row-detail.webp",
+          "px": 288,
+          "sha256": "17b638526678655f75a13e6f2a1a39a251e249a2767f3066a748218e2af64786",
+          "bounds": [
+            21,
+            46,
+            268,
+            250
+          ]
+        }
+      },
+      "audit": [
+        {
+          "degrees": 0,
+          "hand": [
+            [
+              -268,
+              873,
+              563
+            ],
+            [
+              268,
+              873,
+              563
+            ]
+          ],
+          "pivot": [
+            0,
+            55,
+            235
+          ],
+          "centre": [
+            0,
+            1379,
+            235
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            26.638567255921124,
+            26.638567255921124
+          ],
+          "wristBend": [
+            1.0787995543760232,
+            1.0787995543760232
+          ]
+        },
+        {
+          "degrees": 18,
+          "hand": [
+            [
+              -268,
+              731.6066561744528,
+              799.7224387435174
+            ],
+            [
+              268,
+              731.6066561744528,
+              799.7224387435174
+            ]
+          ],
+          "pivot": [
+            0,
+            55,
+            235
+          ],
+          "centre": [
+            0,
+            1314.1988275747833,
+            644.1385005524303
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            92.52409596053599,
+            92.52409596053599
+          ],
+          "wristBend": [
+            12.644940421846867,
+            12.644940421846867
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.31,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -161.6724962666607,
+          -233.7919086129254,
+          1000.0540005589482
+        ]
+      },
+      "stationYaw": 0
+    },
+    "rowWide": {
+      "tuples": [
+        {
+          "id": "lying t bar row",
+          "attachment": "",
+          "position": "wide",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        622.0167363978562,
+        -630.8357569084685,
+        1982.6532659510992
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/tbar/rowWide-start.webp",
+          "px": 480,
+          "sha256": "a29b90303a032059aa5dfb063e8ea0a340c34b51230a1701137e58d6fec223db",
+          "bounds": [
+            16,
+            30,
+            463,
+            449
+          ]
+        },
+        "finish": {
+          "file": "rendered/tbar/rowWide-finish.webp",
+          "px": 480,
+          "sha256": "505314515dfef6dfaa7475df4c1124708b940f22e9b6468a281681e247d30ff2",
+          "bounds": [
+            16,
+            30,
+            446,
+            449
+          ]
+        },
+        "thumb": {
+          "file": "rendered/tbar/rowWide-thumb.webp",
+          "px": 160,
+          "sha256": "7c93638bf8687f73924219f1e06ec363b3f9e9226596bdaa14951094f224e5d1",
+          "bounds": [
+            4,
+            8,
+            156,
+            151
+          ]
+        },
+        "detail": {
+          "file": "rendered/tbar/rowWide-detail.webp",
+          "px": 288,
+          "sha256": "508f3885bd0583fabc95dc360ee9c5dcf287f78ef20d4b3065f07acd46a0a79e",
+          "bounds": [
+            9,
+            46,
+            268,
+            253
+          ]
+        }
+      },
+      "audit": [
+        {
+          "degrees": 0,
+          "hand": [
+            [
+              -344,
+              873,
+              563
+            ],
+            [
+              344,
+              873,
+              563
+            ]
+          ],
+          "pivot": [
+            0,
+            55,
+            235
+          ],
+          "centre": [
+            0,
+            1379,
+            235
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            11.018976130104575,
+            11.018976130104575
+          ],
+          "wristBend": [
+            12.39213930701016,
+            12.39213930701016
+          ]
+        },
+        {
+          "degrees": 18,
+          "hand": [
+            [
+              -344,
+              731.6066561744528,
+              799.7224387435174
+            ],
+            [
+              344,
+              731.6066561744528,
+              799.7224387435174
+            ]
+          ],
+          "pivot": [
+            0,
+            55,
+            235
+          ],
+          "centre": [
+            0,
+            1314.1988275747833,
+            644.1385005524303
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            87.94289029236059,
+            87.94289029236059
+          ],
+          "wristBend": [
+            6.1793623893815095,
+            6.1793623893815095
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.31,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -161.6724962666607,
+          -233.7919086129254,
+          1000.0540005589482
+        ]
+      },
+      "stationYaw": 0
+    },
+    "kelso": {
+      "tuples": [
+        {
+          "id": "t bar row kelso shrug",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        622.0167363978562,
+        -630.8357569084685,
+        1982.6532659510992
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/tbar/kelso-start.webp",
+          "px": 480,
+          "sha256": "19e4005bfa0e76661cc5653725cf600960cc031072b53b3ca07ae234f617fdda",
+          "bounds": [
+            16,
+            30,
+            463,
+            449
+          ]
+        },
+        "finish": {
+          "file": "rendered/tbar/kelso-finish.webp",
+          "px": 480,
+          "sha256": "6eecab117ade4ee41b2cf143bfb84d47132e524a84192c99fef6e7e62ca74cea",
+          "bounds": [
+            16,
+            30,
+            463,
+            449
+          ]
+        },
+        "thumb": {
+          "file": "rendered/tbar/kelso-thumb.webp",
+          "px": 160,
+          "sha256": "4514335ba12556c55c6441664ce3cf997897ae12172e78396486e315a5bd9389",
+          "bounds": [
+            4,
+            8,
+            156,
+            151
+          ]
+        },
+        "detail": {
+          "file": "rendered/tbar/kelso-detail.webp",
+          "px": 288,
+          "sha256": "d6ef5959afdbe59f237aec071206c9841e72ae91ad71a403242b30e59c1dcacc",
+          "bounds": [
+            39,
+            35,
+            278,
+            220
+          ]
+        }
+      },
+      "audit": [
+        {
+          "degrees": 9.094947017729282e-13,
+          "hand": [
+            [
+              -268,
+              872.9999999999948,
+              563.000000000013
+            ],
+            [
+              268,
+              872.9999999999948,
+              563.000000000013
+            ]
+          ],
+          "pivot": [
+            0,
+            55,
+            235
+          ],
+          "centre": [
+            0,
+            1379,
+            235.000000000021
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            26.638567255931026,
+            26.638567255931026
+          ],
+          "wristBend": [
+            1.0787995543736582,
+            1.0787995543736582
+          ]
+        },
+        {
+          "degrees": 3.077934358584571,
+          "hand": [
+            [
+              -268,
+              854.2082565608567,
+              606.4487348813504
+            ],
+            [
+              268,
+              854.2082565608567,
+              606.4487348813504
+            ]
+          ],
+          "pivot": [
+            0,
+            55,
+            235
+          ],
+          "centre": [
+            0,
+            1377.0900280594658,
+            306.0911928843561
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            26.66971390362589,
+            26.66971390362589
+          ],
+          "wristBend": [
+            0.7188545155696916,
+            0.7188545155696916
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.31,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -161.6724962666607,
+          -233.7919086129254,
+          1000.0540005589482
+        ]
+      },
+      "stationYaw": 0
+    },
+    "kelsoWide": {
+      "tuples": [
+        {
+          "id": "t bar row kelso shrug",
+          "attachment": "",
+          "position": "wide",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        622.0167363978562,
+        -630.8357569084685,
+        1982.6532659510992
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/tbar/kelsoWide-start.webp",
+          "px": 480,
+          "sha256": "a29b90303a032059aa5dfb063e8ea0a340c34b51230a1701137e58d6fec223db",
+          "bounds": [
+            16,
+            30,
+            463,
+            449
+          ]
+        },
+        "finish": {
+          "file": "rendered/tbar/kelsoWide-finish.webp",
+          "px": 480,
+          "sha256": "3e10cb87510cdc61dca735ea527d12ce6f9ef12b2f910f4aa3d2352982de6631",
+          "bounds": [
+            16,
+            30,
+            463,
+            449
+          ]
+        },
+        "thumb": {
+          "file": "rendered/tbar/kelsoWide-thumb.webp",
+          "px": 160,
+          "sha256": "7c93638bf8687f73924219f1e06ec363b3f9e9226596bdaa14951094f224e5d1",
+          "bounds": [
+            4,
+            8,
+            156,
+            151
+          ]
+        },
+        "detail": {
+          "file": "rendered/tbar/kelsoWide-detail.webp",
+          "px": 288,
+          "sha256": "a429771f1259302f6965b5fd2457e8fafae354a00ee34a638d36eaba38e5c73f",
+          "bounds": [
+            35,
+            35,
+            278,
+            215
+          ]
+        }
+      },
+      "audit": [
+        {
+          "degrees": 9.094947017729282e-13,
+          "hand": [
+            [
+              -344,
+              872.9999999999948,
+              563.000000000013
+            ],
+            [
+              344,
+              872.9999999999948,
+              563.000000000013
+            ]
+          ],
+          "pivot": [
+            0,
+            55,
+            235
+          ],
+          "centre": [
+            0,
+            1379,
+            235.000000000021
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            11.018976130128305,
+            11.018976130128305
+          ],
+          "wristBend": [
+            12.392139307002838,
+            12.392139307002838
+          ]
+        },
+        {
+          "degrees": 3.077934358584571,
+          "hand": [
+            [
+              -344,
+              854.2082565608567,
+              606.4487348813504
+            ],
+            [
+              344,
+              854.2082565608567,
+              606.4487348813504
+            ]
+          ],
+          "pivot": [
+            0,
+            55,
+            235
+          ],
+          "centre": [
+            0,
+            1377.0900280594658,
+            306.0911928843561
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            11.032701407636784,
+            11.032701407636784
+          ],
+          "wristBend": [
+            12.214563339636475,
+            12.214563339636475
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.31,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -161.6724962666607,
+          -233.7919086129254,
+          1000.0540005589482
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

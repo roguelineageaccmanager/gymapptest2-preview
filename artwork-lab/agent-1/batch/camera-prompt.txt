@@ -1,0 +1,21 @@
+Continue your assigned Gym Tracker Preview exercises only. Stay in your own private artwork-lab folder and keep the shared renderer and rig frozen.
+
+Use the camera selected by the user. Import studyCamera from the frozen lab's studies/build.mjs. Use degrees, orthographic projection and these exact angles.
+
+Full start, finish and thumbnail   { yaw: 65, elevation: 32, roll: 0 }
+Grip or attachment close-up        { yaw: 28, elevation: 61, roll: 0 }
+
+Use one locked fit for both endpoints and all comparable grips on the same station. Fit contacts together separately. Use the same angle and scale as the full drawing for the 160 px thumbnail. Inspect it at 40 CSS px. Check the figure at 480 px and the detail at 288 px on transparent backgrounds. Use the original ink, white unbranded faceless athlete, charcoal shorts, line weights and neutral equipment shading.
+
+Verify the actual equipment against Technogym product photos, dimensions and motion footage. Where appropriate, follow the specific manufacturer's reference in the exercise guide. Model the real supports, grips, cables, pivots, foot placement and load path. Keep limbs attached at both ends. For one-arm movements, brace the other hand where appropriate and keep the unused lever parked. Keep both plates the same size throughout. Orient the whole station towards its open side when the tower hides the body. Never mirror an individual limb. Flag any remaining occlusion instead of changing the camera. Do not equate grip width with palm direction. Flag unresolved setups without assigning them.
+
+For plate-loaded machines, normally show a 20 kg disc with realistic proportions (about 450 mm outside diameter where appropriate). Verify the bore, horn, lever travel, clearance and both endpoints. Keep storage pegs separate. This visual choice never changes weights or equipment settings.
+
+Only work on your exact exercise ID, attachment and position combinations. Preserve reviewed art, unassigned positions, older IDs and other agents' work. Show one exercise and one setup at a time with the start, finish, contact and thumbnail. Do not send multi-angle test sheets. Record the model, checks, filenames, hashes and unresolved cases in your manifest. Do not replace app assets, change bindings, commit, push or deploy.
+
+Camera reference code
+https://github.com/roguelineageaccmanager/gymapptest2-preview/blob/8af0de4587c4c40d8bf7eacecdf596fac1f793db/artwork-lab/studies/build.mjs
+Agent 2 assignment
+https://github.com/roguelineageaccmanager/gymapptest2-preview/blob/codex/art-team-assignments-2027/art-team/agent-2.md
+Agent 3 assignment
+https://github.com/roguelineageaccmanager/gymapptest2-preview/blob/codex/art-team-assignments-2027/art-team/agent-3.md

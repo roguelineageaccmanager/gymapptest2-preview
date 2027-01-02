@@ -1,0 +1,409 @@
+{
+  "family": "mnnc",
+  "source": "../../studies/mnnc/scene.mjs",
+  "sha256": "d2ec07ff0b1d400a50c1606867b40556cba087e2d3b9d1e0204c13ccb7f7c2a1",
+  "checks": [
+    {
+      "id": "chest",
+      "samples": 101,
+      "radius": 615,
+      "maxWrist": 10.595770072118466,
+      "maxStep": 5.166785761657849
+    },
+    {
+      "id": "neutral",
+      "samples": 101,
+      "radius": 615,
+      "maxWrist": 11.936818372803605,
+      "maxStep": 4.4880298002821055
+    },
+    {
+      "id": "overhand",
+      "samples": 101,
+      "radius": 615,
+      "maxWrist": 25.887071886123042,
+      "maxStep": 4.742934560374331
+    }
+  ],
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "chest": {
+      "tuples": [
+        {
+          "id": "pec deck",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -195.03370419046263,
+        -868.6950970116484,
+        2471.757362815959
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnnc/chest-start.webp",
+          "px": 480,
+          "sha256": "22f551ec679a0ed376dd6544fad63df5f8d7e20e1ebf7b8446b84166af43cd3e",
+          "bounds": [
+            72,
+            16,
+            407,
+            445
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnnc/chest-finish.webp",
+          "px": 480,
+          "sha256": "29e5e47e1efc061c0d494348893834b82dec47782ef2a35554b4f0609440c8ef",
+          "bounds": [
+            72,
+            57,
+            407,
+            445
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnnc/chest-thumb.webp",
+          "px": 160,
+          "sha256": "351ea770b8be4b68cc68fd22ccd85403ee967ff5eec67bba6b8bd336bbc63017",
+          "bounds": [
+            22,
+            4,
+            137,
+            149
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MNNC",
+          "configuration": "facing away from pad",
+          "contact": [
+            [
+              -811.415883259413,
+              -15.050353805834291,
+              1097
+            ],
+            [
+              811.415883259413,
+              -15.050353805834291,
+              1097
+            ]
+          ],
+          "pivot": [
+            [
+              -201,
+              -90,
+              1870
+            ],
+            [
+              201,
+              -90,
+              1870
+            ]
+          ]
+        },
+        {
+          "machine": "MNNC",
+          "configuration": "facing away from pad",
+          "contact": [
+            [
+              -104.79280400025802,
+              517.4283294660097,
+              1097
+            ],
+            [
+              104.79280400025802,
+              517.4283294660097,
+              1097
+            ]
+          ],
+          "pivot": [
+            [
+              -201,
+              -90,
+              1870
+            ],
+            [
+              201,
+              -90,
+              1870
+            ]
+          ]
+        }
+      ]
+    },
+    "neutral": {
+      "tuples": [
+        {
+          "id": "reverse pec deck",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "reverse pec deck",
+          "attachment": "",
+          "position": "neutral",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -195.03370419046263,
+        -868.6950970116484,
+        2471.757362815959
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnnc/neutral-start.webp",
+          "px": 480,
+          "sha256": "e1164b9fc650da48751e07208bdd8838336060211c3d1c375b9767245c19eef8",
+          "bounds": [
+            72,
+            60,
+            335,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnnc/neutral-finish.webp",
+          "px": 480,
+          "sha256": "6ebe6918ddf6d6094614d87a8e588f2d1c53182fb8e5fb9a64678139a86f9acc",
+          "bounds": [
+            72,
+            21,
+            335,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnnc/neutral-thumb.webp",
+          "px": 160,
+          "sha256": "c9164e5acee44286f06c10d956b77b97b7a6df400baf0e9f42fbbdf8d4bdc265",
+          "bounds": [
+            22,
+            18,
+            113,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/mnnc/neutral-detail.webp",
+          "px": 288,
+          "sha256": "6da299e94622ebe746e32c06f583a11001288819b7d99e139d43f686817b7676",
+          "bounds": [
+            13,
+            25,
+            278,
+            262
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MNNC",
+          "configuration": "facing pad",
+          "contact": [
+            [
+              222.4631904720381,
+              -704.6253586167439,
+              1097
+            ],
+            [
+              -222.4631904720381,
+              -704.6253586167439,
+              1097
+            ]
+          ],
+          "pivot": [
+            [
+              -201,
+              -90,
+              1870
+            ],
+            [
+              201,
+              -90,
+              1870
+            ]
+          ]
+        },
+        {
+          "machine": "MNNC",
+          "configuration": "facing pad",
+          "contact": [
+            [
+              812.630965651488,
+              -154.28500490960687,
+              1097
+            ],
+            [
+              -812.630965651488,
+              -154.28500490960687,
+              1097
+            ]
+          ],
+          "pivot": [
+            [
+              -201,
+              -90,
+              1870
+            ],
+            [
+              201,
+              -90,
+              1870
+            ]
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.23,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -253.5909848930379,
+          -187.1171442882144,
+          1067.754432290286
+        ]
+      }
+    },
+    "overhand": {
+      "tuples": [
+        {
+          "id": "reverse pec deck",
+          "attachment": "",
+          "position": "overhand",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -195.03370419046263,
+        -868.6950970116484,
+        2471.757362815959
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnnc/overhand-start.webp",
+          "px": 480,
+          "sha256": "88d0d0cda4583e71f511fbb7016943f03d743fc886a0eb6d60d16b5618e4ddbe",
+          "bounds": [
+            72,
+            60,
+            335,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnnc/overhand-finish.webp",
+          "px": 480,
+          "sha256": "d220130bcd408d55cd838265f3e9e3f9c4612d32a8b72f6d3f3c00f6374f47da",
+          "bounds": [
+            72,
+            18,
+            345,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnnc/overhand-thumb.webp",
+          "px": 160,
+          "sha256": "bfecf6fb34cb1814fdab5dc7b8e8a060cc77f3d853e553a299dfdbdc1394aa61",
+          "bounds": [
+            22,
+            18,
+            113,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/mnnc/overhand-detail.webp",
+          "px": 288,
+          "sha256": "afaadcbfc70aa73227fdc715c27061c3e31cedf01ea50c8ba8d826234b81478d",
+          "bounds": [
+            9,
+            25,
+            270,
+            263
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MNNC",
+          "configuration": "facing pad",
+          "contact": [
+            [
+              188.60558484972933,
+              -711.140385479066,
+              1206
+            ],
+            [
+              -188.60558484972933,
+              -711.140385479066,
+              1206
+            ]
+          ],
+          "pivot": [
+            [
+              -201,
+              -90,
+              1870
+            ],
+            [
+              201,
+              -90,
+              1870
+            ]
+          ]
+        },
+        {
+          "machine": "MNNC",
+          "configuration": "facing pad",
+          "contact": [
+            [
+              818.696514326564,
+              -156.48320230564235,
+              1206
+            ],
+            [
+              -818.696514326564,
+              -156.48320230564235,
+              1206
+            ]
+          ],
+          "pivot": [
+            [
+              -201,
+              -90,
+              1870
+            ],
+            [
+              201,
+              -90,
+              1870
+            ]
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.23,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -253.5909848930379,
+          -187.1171442882144,
+          1067.754432290286
+        ]
+      }
+    }
+  }
+}

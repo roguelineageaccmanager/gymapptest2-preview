@@ -1,0 +1,185 @@
+{
+  "family": "mg80",
+  "source": "../../studies/mg80/scene.mjs",
+  "sha256": "b5924e499f5624af3e06154967094f17b2fb6ee9935b0b288929ce9185c25f78",
+  "checks": {
+    "samples": 101,
+    "meshSamples": 5,
+    "leverMm": 480
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "thrust": {
+      "tuples": [
+        {
+          "id": "plate loaded hip thrust",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        59.040126439106814,
+        -412.7700913192078,
+        2016.0642986939108
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg80/thrust-start.webp",
+          "px": 480,
+          "sha256": "dbd3f7d6880f6d113cc3291d77a5a9abfe9948d7c6dd281c3108fecec8e4ec3e",
+          "bounds": [
+            16,
+            104,
+            463,
+            421
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg80/thrust-finish.webp",
+          "px": 480,
+          "sha256": "d80cc1bf2a2da9af5b810d899b78dd113e02122905f9bb6f088c3c494e72c352",
+          "bounds": [
+            16,
+            58,
+            463,
+            421
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg80/thrust-thumb.webp",
+          "px": 160,
+          "sha256": "6c25ed714fa9ae3d0a310d4389097fe35ef3345c333fb9f5656ed8104616f0a5",
+          "bounds": [
+            4,
+            33,
+            156,
+            142
+          ]
+        }
+      },
+      "audit": [
+        {
+          "leverAngleDeg": -6.522,
+          "hip": [
+            0,
+            8.039,
+            610.378
+          ],
+          "pivot": [
+            0,
+            -396,
+            916
+          ],
+          "roller": [
+            0,
+            80.894,
+            861.481
+          ],
+          "padClearanceMm": 0,
+          "backClearanceMm": -0.213,
+          "hands": [
+            [
+              -126,
+              2.892,
+              989.167
+            ],
+            [
+              126,
+              2.892,
+              989.167
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "kneeFlex": [
+            112.557,
+            112.557
+          ],
+          "feet": [
+            [
+              -144,
+              465,
+              388
+            ],
+            [
+              144,
+              465,
+              388
+            ]
+          ],
+          "discCenter": [
+            427,
+            643.231,
+            797.194
+          ],
+          "discDiameterMm": 400
+        },
+        {
+          "leverAngleDeg": 17.588,
+          "hip": [
+            0,
+            -1.209,
+            890.842
+          ],
+          "pivot": [
+            0,
+            -396,
+            916
+          ],
+          "roller": [
+            0,
+            61.561,
+            1061.043
+          ],
+          "padClearanceMm": 0,
+          "backClearanceMm": -0.213,
+          "hands": [
+            [
+              -126,
+              -61.794,
+              1145.727
+            ],
+            [
+              126,
+              -61.794,
+              1145.727
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "kneeFlex": [
+            86.285,
+            86.285
+          ],
+          "feet": [
+            [
+              -144,
+              465,
+              388
+            ],
+            [
+              144,
+              465,
+              388
+            ]
+          ],
+          "discCenter": [
+            427,
+            601.102,
+            1232.074
+          ],
+          "discDiameterMm": 400
+        }
+      ]
+    }
+  }
+}

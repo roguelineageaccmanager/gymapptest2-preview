@@ -1,0 +1,12 @@
+[
+  {"id":"cable deadlifts","variant":"dead-handles"},
+  {"id":"cable deadlifts","attachment":"bar","variant":"dead-bar"},
+  {"id":"single leg cable rdl","variant":"rdl-handle"},
+  {"id":"single leg cable rdl","attachment":"handle","variant":"rdl-handle"},
+  {"id":"cable pull through","variant":"through-rope"},
+  {"id":"cable pull through","attachment":"rope","variant":"through-rope"},
+  {"id":"cable pull through","attachment":"longrope","variant":"through-longrope"},
+  {"id":"upright cable row","variant":"upright-bar"},
+  {"id":"upright cable row","attachment":"bar","variant":"upright-bar"},
+  {"id":"upright cable row","attachment":"rope","variant":"upright-rope"}
+]

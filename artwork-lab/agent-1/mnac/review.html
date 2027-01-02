@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leg Press · Gym Tracker Preview</title>
+<style>
+:root{color-scheme:dark;--accent:#d6e1eb;--bg:#0d0e10;--paper:#17191d;--fg:#f0f3f7;--faint:#b5c1ca;--line:#393f45;--wash:#21252b;--key:#91dfca;--button:#cde2ef}
+:root.light{color-scheme:light;--accent:#d2deea;--bg:#edf1f3;--paper:white;--fg:#142332;--faint:#53636e;--line:#dbe2e6;--wash:#f2f5f7;--key:#0b7560;--button:#183d39}
+:root.glass{--accent:#68e0bc;--bg:#06171b;--paper:#133437a6;--fg:#ecfff9;--faint:#b6d2d1;--line:#81ceb44d;--wash:#6ac3b318;--key:#78eac2;--button:#b3f6e1}
+*{box-sizing:border-box}
+body,h1,h2,figure,p{margin:0}
+body{background:var(--bg);color:var(--fg);font:500 15px/1.38 'Segoe UI',sans-serif}
+.glass body{background:radial-gradient(ellipse at 70% 22%,#14464c,transparent 58%),radial-gradient(ellipse at 9% 82%,#143f38,transparent 48%),var(--bg);background-attachment:fixed}
+.glass body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 23px 49px,#fff7 .75px,transparent 1.4px) 0 0/123px 158px,radial-gradient(circle at 87px 17px,#fff8 .75px,transparent 1.2px) 0 0/159px 91px}
+main{width:min(946px,100%);margin:auto;padding:20px}
+.tools,nav,.modes,header,.transport,.prefs,.thumb,.sequence,footer{display:flex;align-items:center}
+.tools,header,footer{justify-content:space-between;gap:12px}
+.tools{flex-wrap:wrap;margin:0 0 16px}
+.prefs{gap:16px}
+label,button,summary,input{cursor:pointer}
+input{accent-color:var(--button);margin:0}
+label{display:flex;align-items:center;gap:6px;min-height:32px;font-size:14px}
+button,input,summary{font:inherit;color:inherit}
+button,summary{font-weight:650;font-size:14px}
+button{border:0;background:transparent;border-radius:20px;white-space:nowrap;min-height:36px;padding:0 16px}
+:focus-visible{outline:2px solid var(--key);outline-offset:3px}
+nav,.modes{background:var(--wash);padding:3px;border-radius:24px}
+button[aria-pressed=true],#play{background:var(--button);color:var(--paper)}
+.glass button[aria-pressed=true],.glass #play{color:#0a2521}
+article{border:1px solid transparent;background:var(--paper);border-radius:26px;padding:26px 30px}
+.glass article{backdrop-filter:blur(8px)}
+.clear article,.clear .thumb{background:none;backdrop-filter:none}
+.outlines article,.outlines .thumb{border-color:var(--line)}
+h1{font-size:34px;line-height:1.12;letter-spacing:-1.1px;font-weight:750}
+header p{font-size:16px;margin-top:5px}
+p,footer,small{color:var(--faint)}
+.poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:12px 0 24px}
+img,canvas{display:block;width:100%;height:auto;aspect-ratio:1}
+img[data-cutout=ready],[hidden]{display:none!important}
+figcaption{text-align:center;font-size:18px;font-weight:700;letter-spacing:-.3px}
+h2{font-size:16px;letter-spacing:-.3px;font-weight:700}
+.notes{display:grid;grid-template-columns:1.6fr 1fr 1.13fr;gap:18px;border-top:1px solid var(--line);padding-top:18px}
+.notes section{display:flex;align-items:center;flex-direction:column;min-width:0;gap:9px}
+.sequence{width:100%;justify-content:center;gap:4px}
+.sequence>*{flex:1;min-width:0;max-width:151px}
+.plate{width:min(148px,100%)}
+.thumb{gap:11px;width:100%;border:1px solid transparent;padding:14px 15px;border-radius:16px;background:var(--wash);margin:auto 0}
+.thumb-art{width:40px;height:40px;flex-shrink:0}
+.thumb b{font-size:16px;display:block;letter-spacing:-.28px}
+.thumb small{font-size:13px}
+#motion{margin-bottom:20px}
+#stage{width:min(100%,476px);margin:auto;aspect-ratio:1}
+#stage>div{width:100%}
+.transport{gap:15px;margin:auto;width:min(100%,488px)}
+#play{min-width:85px}
+#travel{width:100%;min-width:0;flex:1}
+output{font-variant-numeric:tabular-nums;font-weight:650;min-width:42px}
+#standard{border-top:1px solid var(--line);margin:20px 0 -7px}
+summary{padding:16px 0 8px;color:var(--key)}
+#standard p{font-size:14px}
+#standard .sequence{margin:10px auto}
+footer{font-size:13px;flex-wrap:wrap;margin:14px 8px}
+a{color:var(--key);text-underline-offset:3px}
+.proof body{background:white}
+.proof main{width:100%;padding:0}
+.proof .tools,.proof .modes,.proof #standard,.proof footer{display:none}
+.proof article{border:0;padding:24px 32px}
+.proof header::after{content:'GYM TRACKER   /   PREVIEW';color:var(--key);font-weight:700;letter-spacing:1.3px;font-size:12px}
+@media(max-width:680px){
+ main{padding:12px}
+ article{padding:18px 14px;border-radius:20px}
+ .tools{gap:5px;margin-bottom:8px;justify-content:center}
+ .prefs{gap:17px}
+ .tools nav{width:100%}
+ button{padding:0 11px;font-size:13px;min-height:34px}
+ nav button{flex:1}
+ label{font-size:13px}
+ h1{font-size:26px}
+ header{align-items:flex-start;display:grid;grid-template-columns:minmax(0,1fr)}
+ header p{font-size:14px}
+ .modes button{flex:1}
+ .poses{gap:3px;margin:11px -6px 16px}
+ figcaption{font-size:15px;margin-top:2px}
+ h2{font-size:14px}
+ .notes{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:14px 10px;padding-top:14px}
+ .notes section{gap:6px}
+ .notes .sample{grid-column:span 2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding-top:3px}
+ .sample .thumb{padding:9px;gap:7px}
+ .thumb b{font-size:15px}
+ .thumb small{font-size:12px}
+ .plate{max-width:120px}
+ .sequence{gap:0}
+ .transport{gap:10px}
+ footer{gap:7px;margin:9px 5px}
+ #standard{margin-top:14px}
+}
+@media(max-width:350px){.sample h2{max-width:72px} h2{font-size:13px} .thumb b{font-size:14px}.notes{gap:10px 6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="tools">
+<nav aria-label="Theme"><button data-theme="graphite" aria-pressed="false">Graphite</button><button data-theme="light" aria-pressed="true">Light</button><button data-theme="glass" aria-pressed="false">Glass</button></nav>
+<div class="prefs"><label><input id="clear" type="checkbox">Clear backgrounds</label><label><input id="outlines" type="checkbox">Keep outlines</label></div>
+</div>
+<article>
+<header><div><h1>Leg Press</h1><p>Technogym Selection 700 · MNAC</p></div>
+<div class="modes" role="group" aria-label="View"><button id="still" aria-pressed="true">Poses</button><button id="move" aria-pressed="false">Motion</button></div></header>
+<div id="pair" class="poses">
+<figure><div data-file="start" data-alt="Knees bent, feet against the stationary platform"></div><figcaption>Start</figcaption></figure>
+<figure><div data-file="finish" data-alt="Seat extended along the rails, knees still slightly bent"></div><figcaption>Finish</figcaption></figure>
+</div>
+<div id="motion" hidden><div id="stage"></div>
+<div class="transport"><button id="play">Play</button><input id="travel" type="range" min="0" max="24" value="0" aria-label="Press travel"><output for="travel">0%</output></div></div>
+<div class="notes">
+<section><h2>Current Preview</h2><div class="sequence"><div data-file="oldStart" data-alt="Existing first frame"></div><div data-file="oldFinish" data-alt="Existing second frame"></div></div></section>
+<section><h2>Foot placement</h2><div class="plate" data-file="detail" data-alt="The same shoes on the entire footplate"></div></section>
+<section class="sample"><h2>Workout list · 40 px</h2><div class="thumb"><div class="thumb-art" data-file="thumb" data-alt="New Leg Press thumbnail"></div><div><b>Leg Press</b><small>Quadriceps</small></div></div></section>
+</div>
+<details id="standard"><summary>Compare saved standard stance</summary><p>Preview uses separate artwork when a foot position is saved. These images are unchanged.</p>
+<div class="sequence"><div data-file="stdStart" data-alt="Saved stance start"></div><div data-file="stdFinish" data-alt="Saved stance finish"></div><div data-file="stdDetail" data-alt="Saved stance detail"></div></div></details>
+</article>
+<footer><span>Base exercise · Review only</span><a href="https://www.technogym.com/en-INT/product/selection-700-leg-press_MNAC.html" target="_blank" rel="noopener noreferrer">Technogym reference ↗</a></footer>
+</main>
+<script>
+const files=/*DATA*/;
+const sourceSelector='img[data-guide-source]';
+let processed=new WeakMap();
+/*CUTOUT*/
+const root=document.documentElement;
+const by=id=>document.getElementById(id);
+const query=s=>[...document.querySelectorAll(s)];
+const slider=by('travel'), stage=by('stage'), play=by('play');
+let timer=0,stamp=0,version=0;
+function insert(node,file){
+ const image=new Image();
+ image.dataset.guideSource='';
+ if(file==='thumb') image.className='exercise-guide-thumb';
+ image.alt=node.dataset.alt||'Leg Press';
+ image.src=files[file];
+ node.appendChild(image);
+ return image;
+}
+for(const el of query('[data-file]'))insert(el,el.dataset.file);
+async function paint(){
+ const token=++version;
+ await Promise.all(query('img').map(img=>img.decode()));
+ if(token!==version)return;
+ query('canvas').forEach(el=>el.remove());
+ processed=new WeakMap();
+ query('img').forEach(cutout);
+ root.dataset.ready='true';
+}
+for(const el of query('[data-theme]')) el.onclick=()=>{
+ root.dataset.ready='false';
+ for(const item of query('[data-theme]')){
+  root.classList.toggle(item.dataset.theme,item===el);
+  item.setAttribute('aria-pressed',String(item===el));
+ }
+ paint();
+};
+for(const key of ['clear','outlines'])by(key).onchange=()=>root.classList.toggle(key,by(key).checked);
+function stop(){
+ cancelAnimationFrame(timer);timer=0;play.textContent='Play';
+}
+function display(i){
+ slider.value=i;
+ document.querySelector('output').value=Math.round(i*100/24)+'%';
+ for(const [j,el] of [...stage.children].entries())el.hidden=i!==j;
+}
+slider.oninput=()=>{stop();display(Number(slider.value));};
+async function switchMode(move){
+ stop();
+ by('pair').hidden=move;
+ by('motion').hidden=!move;
+ by('still').setAttribute('aria-pressed',String(!move));
+ by('move').setAttribute('aria-pressed',String(move));
+ if(move&&!stage.children.length){
+  root.dataset.ready='false';
+  for(let i=0;i<=24;i++){
+   const box=document.createElement('div');box.hidden=true;
+   stage.appendChild(box);
+   insert(box,i===0?'start':i===24?'finish':'step'+i);
+  }
+  display(0);
+  await paint();
+ }
+}
+by('move').onclick=()=>switchMode(true);
+by('still').onclick=()=>switchMode(false);
+play.onclick=()=>{
+ if(timer){stop();return}
+ stamp=performance.now()-(Math.acos(1-Number(slider.value)/12)/Math.PI)*1600;
+ play.textContent='Pause';
+ function tick(now){
+  const progress=Math.max(0,Math.min(2,(now-stamp)/1600));
+  display(Math.round(12-12*Math.cos(Math.PI*progress)));
+  if(progress<2)timer=requestAnimationFrame(tick);
+  else stop();
+ }
+ timer=requestAnimationFrame(tick);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+paint();
+</script>
+</body></html>

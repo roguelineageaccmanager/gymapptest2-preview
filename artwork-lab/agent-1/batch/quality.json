@@ -1,0 +1,7675 @@
+{
+  "status": {
+    "catalog": "220614b00aa8c76e107ed3a7a13cd9ff2d46c358001d3c6b5b56faa819101aca",
+    "coverage": "c9f015790b80d3ec2f3800f515e17f280a6db9c2cf0f06868ee33cd8161ce796",
+    "studies": 191,
+    "uniquePaths": 764,
+    "smallestClearMarginPx": 2,
+    "fitGroups": 103,
+    "loadedStudies": 105,
+    "frozen": 118
+  },
+  "lock": {
+    "renderer/build.mjs": "68bc5fdd2fd53e2e3f353830ae9ea664a25dfa108b66b66f16b384a00f264ddb",
+    "renderer/check-phone.mjs": "7f08ddc96e922d0221c130526872f47199074c5096c74495d79c97b8a68d6724",
+    "renderer/check-review.mjs": "f042a9552eb554f939557d3c3e01142721287e41605658564ebfb0e17c215f59",
+    "renderer/geometry.mjs": "85f069017cdbe528018748204b07aab3076d73523d0603a16c249481ea326ae4",
+    "renderer/ink.mjs": "edb428e138ee6714f213b8d328c4d7ce8243d7e66e6ed69d3826ff588b74354e",
+    "renderer/model.mjs": "aa2e5027bd5a4b21cc7c7b9962280eb4ad9803139f16342d6bd2be7a7a19fbda",
+    "renderer/proof.mjs": "b64327ce9fb3190e390798e493b3cff8953d67698bb2da3d4339cc681e37d596",
+    "renderer/qa.mjs": "350de32bd0abdd47fbbbd878966218af3749bde865087131b9d72fa55cbb68bc",
+    "renderer/sheets.mjs": "f62393bfbdd5152ba37ae80db9b851a77c8de20389fe5dab45c152e158bd0061",
+    "cameras/fit.mjs": "a38de70069b6c24f2cf31aad47b3f3ffcea869079077f20846b1511d8fa1baba",
+    "character/articulated.mjs": "465f0578b01997691c3e8c1ed1b9fe61a0f00a98e9a38381e17b4779dd884771",
+    "character/figure.mjs": "2af13faa52dbd302550c38281f128b250727479394f6b3e2742a3d207975d4e6",
+    "studies/build.mjs": "699dafdaaab2732fcb91c9fbb1dc429a72903ae431e6f4f82d7ac3f70dc5a770",
+    "studies/accessories/cable.mjs": "bc2529c8ded6c06d9aa3533d9a0fb3d83c22efd793139d8b42bcbf1525ddc90b",
+    "studies/accessories/catalog.mjs": "0cf1d30d49fb58613bdd1b7a0131688020adf573c7c3247596a9956d96e760a4",
+    "studies/accessories/wearable.mjs": "b23ce534adba8bdb6a9b6895b044d2c6547c1736325a0d9140b862e824b66e06",
+    "studies/anklecable/scene.mjs": "4a36cdf04f2a10a185e164f29bff1e80225bb4ea8c5df67ac734e9f0479673ba",
+    "studies/benchcable/scene.mjs": "b5c85ce35be71bfb93f1d658827bfd9586941fbb5ec58252f41c105c329a2bae",
+    "studies/bracedcable/scene.mjs": "51105490980dd4549450d1cff5c386e0b769f8b5d3b0ace68bb8208e6ea0429d",
+    "studies/cablelift/scene.mjs": "75f9df5f6c3e7775c30ab3018ffde5e5ef9feaa14ea53d904e350b688c1acc55",
+    "studies/cablework/scene.mjs": "db7574f4a31e8145e202c5e9f25fda3eb1e3b23a7bf7519350f0fbb7e9b8c6ae",
+    "studies/cardiofive/hardware.mjs": "c0704224b633f2b90a63d2a7a6629ae31a199ad71d40696dce75e77370a51dbf",
+    "studies/cardiofive/motion.mjs": "bb6f0b42d36f8b5490b7af8ba767328c7913aacd69dad3f8d8cae335d37c4757",
+    "studies/cardiofive/scene.mjs": "dc2dcf02741e760aeffe52556dbdbaf0a25b8919cc2ef1f0eb03764b217fddf3",
+    "studies/crosscable/scene.mjs": "dbd325627a887f2dba72b37296790e35506ba3c94f197e901e1dc95de0f88152",
+    "studies/crosscable/strap.mjs": "3d551a820253b5cd16f6a30a39335a4679c1eeb58ead1e39987c5a6f49adbdb8",
+    "studies/cycles/hardware.mjs": "329c8dcd5626ff76ac5dcf710b9e4a77869ed95ce69f555c5344457f31024ac3",
+    "studies/cycles/motion.mjs": "0294a78f37a526fa6f14fbd57045319a2e3191dfb629f4ecb08b62dffe21c016",
+    "studies/cycles/review.mjs": "7a8adfc0888454d41858d1af34ae3d82c8b115df94a29ba178b407b29470d680",
+    "studies/cycles/scene.mjs": "ae4eea2269cb9464ad183f3660cdf59c3d22628992e9cbbb37dcb62666c01767",
+    "studies/ellipticals/motion.mjs": "8fb5de6ce615f96d63739646ac6ad86854f0da018abd3803c050cc24b28d0f96",
+    "studies/ellipticals/scene.mjs": "fc807c72a3d442f27987025a21e15ca2dff4098868557b72b8612f7dbceb16e1",
+    "studies/flypads/scene.mjs": "71d18437f468e89ff498f6c937cff9ee18e3d3cf0c7a58e7ceb05db10dc5d62d",
+    "studies/kneelingcable/knees.mjs": "0af8a8f3c09b8b56ca2ecd738813669797625e00ff999acc3d3ad716593a90ae",
+    "studies/kneelingcable/scene.mjs": "5ec5128add7f5ded951b2a5596c9401838f504a76dc623aab7beb257e9acaf21",
+    "studies/m5800/clearance.mjs": "9d76e83089918c0936088b6afe754dcac17aa51b7ef6b829cb88d7d728102dd6",
+    "studies/m5800/frame.mjs": "4bd11fdd23f747201ab05002bce481376123b79d8b5455ebc4a017734c80b7d1",
+    "studies/m5800/scene.mjs": "074588f8f2c608602c353e10fc79d333b86458ce4dec45f5335de8ef9996d0bd",
+    "studies/mb43/machine.mjs": "46acad2d7a1782579a125106fbdab0703401e0108a1b9e0cf3510df5ac042ca2",
+    "studies/mb43/scene.mjs": "b520cfefebd2358be4b3d4190da329b0d6cd78fb048d3482487d36fe50757c2a",
+    "studies/mb43bench/scene.mjs": "60d6bdd272cd3a2249034d3ad6c70508d7a3bf0e8c2c3a12fa9d5e97f7db30b7",
+    "studies/mb91/hardware.mjs": "7722fe6bdd4bd15f8d3724296fa3d95c0d818189b5ce2c1cfa82f94fac8034ee",
+    "studies/mb91/motion.mjs": "dedfd1f02de7dabf8091576be5d2b40fab2df8d3aead19f11a4051908d4f5f11",
+    "studies/mb91/review.mjs": "f6d0e057721b31bd05a71c2323ac9ba22f3bf019f540eccd3726f8033e2d6e8f",
+    "studies/mb91/scene.mjs": "ed36ffc4cf94b0d17059c1b5f47ec6d35b8acaa8c2474a9555441031a6d2f695",
+    "studies/mg25/scene.mjs": "4eb8fb6b37f22f4596b1f1190c1af2116c31c3d80310b6aacdfebdd5a6c0dc87",
+    "studies/mg45/calf.mjs": "243fd7c589fde52501e5828511f0ede5fb2ff7ab3ec08be974fd64785c9f13c9",
+    "studies/mg45/scene.mjs": "b3fcb28e97c078b4f5498a960a60e057c471e3c40d73352cf0623e916850ce97",
+    "studies/mg46/scene.mjs": "43d7e3e112c8816953b028f070d92013d35c53c5818cf20c7b1e4a5ffaace475",
+    "studies/mg50/parts.mjs": "45f548b56af3a6dd511544bc2de14e19f8f5a15702aa1d1d9487962df5bb5ff2",
+    "studies/mg50/scene.mjs": "c32b4244d6e1ada68eb44874fa916545d681d47333ad44f4ea13dc6528eb1443",
+    "studies/mg50/shoes.mjs": "9f7567f2ff5e60cb0a937cf7caa468ef9089e52bfd3d0e2eb2b0b9ec48d34c2f",
+    "studies/mg65/extension.mjs": "0aa971415a84183a2094a27ae1928a14112bf6b31f122317b5debac6ff80646f",
+    "studies/mg65/scene.mjs": "441217e4b7fb039e3c55fea4c6714f5f5f38deab7a702075c8af932632198240",
+    "studies/mg70/scene.mjs": "23f08cffd0b65f2a751b0d6b96532ff178db8de1a4c02067d8c462f7bfc5ec19",
+    "studies/mg75/scene.mjs": "8a1d028a404ce2c54b9a4307d7dc30d5dfb36f713fef305b8f782dfd15c03174",
+    "studies/mg80/bridge.mjs": "d88702545bbd42a8abdbc7096f281f7343c37ae6dc40d0a438b689e7b7a30f7b",
+    "studies/mg80/scene.mjs": "b5924e499f5624af3e06154967094f17b2fb6ee9935b0b288929ce9185c25f78",
+    "studies/mg85/scene.mjs": "c8d740524c4e2138887c165b68daa824863f5fe56d8e669c6216fc4f0a3f5f3b",
+    "studies/mg86/scene.mjs": "e4e5c603ccb82edb4f351042a32c7e2d7edf8cb4c178abcb73b3b7714345a437",
+    "studies/mg95/scene.mjs": "975d29fe4a7ef2029579c6b9d0a21f419f9051fd8642dafce6e0228d19e37bb9",
+    "studies/mn2p/scene.mjs": "8b0e54e36e8b886ec5e526fd796eebc22f5e2d65cd5ac5561f386254b9f9d7cf",
+    "studies/mn5p/scene.mjs": "3db2d341b2b0c980f28e3dec05991aefca76da018c6d9c82c5ba019ede6d4a28",
+    "studies/mnac/scene.mjs": "f52b18b0636c62af40de384f15d69457e44c4c988bb41a5d9ebe6cf7300f8c90",
+    "studies/mnac/tower.mjs": "bd9e015a27814e8c8ab97fe89309788e42495391fc957e30cc9167c6a4bacbc8",
+    "studies/mndc/scene.mjs": "27e3c6705d0de8d536712fa43c94e6b1c4b669748263e569cdbedd3ded6b98d4",
+    "studies/mnfc/scene.mjs": "37845cc2b6406cb133c2eba7ea91ff2939df6eca7aa7d80b5798d6ee6353d8d7",
+    "studies/mnhc/scene.mjs": "265b0a356762244ff1b305ee84ab741b37a7bafc9ec0670ad3813d413f54204e",
+    "studies/mnhcboth/scene.mjs": "1ee5fbf7976769fa56b9482fe88aa53572b3b954cd3bce6c088e1c86be524ad3",
+    "studies/mnic/curl.mjs": "f259c9505e21c92e987dba0d70f48f043d1dc9c236bbd6b48a43e8779114eb97",
+    "studies/mnic/scene.mjs": "735d36cfe244b5f1c1b6f1e89dc7801764ce23b5b70125cdbecd180403eeef05",
+    "studies/mnjc/scene.mjs": "83a5d9580178ade1239e6189fd6d79c92691ed28802dd3c28fabcce819f32729",
+    "studies/mnnc/scene.mjs": "d2ec07ff0b1d400a50c1606867b40556cba087e2d3b9d1e0204c13ccb7f7c2a1",
+    "studies/mnoc/scene.mjs": "54002be99905efeffbfd5aa7170e1a8352100e9caa84b357af8a544f81f38d8d",
+    "studies/mnup/scene.mjs": "82f3be9ea5084d65a4068013142abc94a78b60fa7c9db6b681aa0d73d38079f9",
+    "studies/mnwp/machine.mjs": "a30c54a05196087e271ee75ad0039c1307d49a3b93007e81fc8418bb08e677e1",
+    "studies/mnwp/rest.mjs": "8bca97bba7d2faebb989380698dac932831b281c8140e51a096554f0a02e37ca",
+    "studies/mnwp/scene.mjs": "186ef5de1ec03fb3f4c4332e7398bd7819d3db3371b51da472a0fbd2d5a04a41",
+    "studies/mq0b/machine.mjs": "6b3fc7d3c764481da53822389bfca9902652fcd2e678b47211ce4c7848faaee3",
+    "studies/mq0b/scene.mjs": "4596b17c825a33e4a7e0075a7a80be58775ce545ddd2515909a0f8e287d78831",
+    "studies/mq0c/scene.mjs": "1a23e8be3d9eda32f8f374eedd537788ac4d49635d14c3b710eb0d6ad4da926b",
+    "studies/pendulum/scene.mjs": "0ec197ca8f5846989054be982b575a6e44cf1d2c25fd147286bbf7b3d6f50cae",
+    "studies/pressvariants/scene.mjs": "852ed8543c357eacf631e56dd0ba7d2988fdf23a6f9c7fbe7623f3864d2b7c0b",
+    "studies/pulldowns/handles.mjs": "19e49ff3a483cd5d2a718b69b5a3cf47b1c99b707e532c535076dc3bc4d16891",
+    "studies/pulldowns/quality.mjs": "8209c2c612519eb22c1ca999deb8b8d28e9b65b1b9efb9e1f2c2a4d006249b7f",
+    "studies/pulldowns/rest.mjs": "d49119380d4365487672ce2110bbc1d96fe7f500c19d01be657821bafda58c9d",
+    "studies/pulldowns/scene.mjs": "a6bee0ca96e986cfca01967e2144253abf13cefbfac347a06a110b1476dfdf8f",
+    "studies/reversecable/column.mjs": "73921247bc356e4be732eaf0f0402219a4cef6761442de9efb359abfcf392b3b",
+    "studies/reversecable/scene.mjs": "11a927e9c4baf07041b611ba6cf0c8419d2f76e35c67930a4150a4f882bff6e4",
+    "studies/seatedcardio/hardware.mjs": "d87fd16e170e2f8501270213c7dfabb87dcd8c2aadf8d9f9218cef8eb2470c9c",
+    "studies/seatedcardio/motion.mjs": "90c5e50c732f3e8b2fcb6ebc399471301efeb80c70f378598f83f66e07c60b43",
+    "studies/seatedcardio/scene.mjs": "ca5bf27f24de4f1df51734741022e4be02f57353351cfee39778c4315ca66b81",
+    "studies/sidecable/scene.mjs": "01667af8b61aa5de8830347ea94294a3b4c64cc9f042a4c069c1a6e28486bde4",
+    "studies/singlecable/free.mjs": "c415920c56e46c10672da1b6e1a42a1cdcd38ce1a31c24c99c19e6ed866c6e3b",
+    "studies/singlecable/scene.mjs": "5691c6f07171b9224e607604ad7482d093c3912b4a72d1a13f9c6ae2dba419f5",
+    "studies/skillrow/scene.mjs": "e9245098264755231184840777800df6a34a161a6a172b014ddf70e4eea7f922",
+    "studies/skillup/scene.mjs": "85439310cac7874fc157d51eabd44d6d78cbfaef3f4988b390919d9b71c7917f",
+    "studies/stairs/scene.mjs": "4498148940a4f2d4c5e8dd0a79c5fb64d8924d5fa6d2b1e495426c740ce34552",
+    "studies/treadmill/belt.mjs": "fbc3a59d0d04382689c5f09c55716d4d1a6e09f9dccc21088a1b74a7e035ba7c",
+    "studies/treadmill/review.mjs": "fa67c6c7bcd53e445a3d3edf7994f305e091d73b9542b5b03e50232a1b46a0f1",
+    "studies/treadmill/runner.mjs": "a2773c987fd36733b36ce945743d5b0683de59134fb2b6b72dc18124cdea8f0f",
+    "studies/treadmill/scene.mjs": "469cf917878127536e184b12d4db8331f102e54f564d3665e2215ab946458f58",
+    "studies/treadmill/stride.mjs": "7cadf98ffa84b2b30d9db008e8683bb375073eee2b6b0bf823e6134b5ff3415f",
+    "studies/treadmill/validate.mjs": "c2e540199f4bf6cb1552df84067e1f8afa28540f85399234c247dba872f5701a",
+    "library/athlete.mjs": "4985b63d0f3539e5f0970f8c83f0c0c4970d717fb53d9e0a511cba1a83e9b6d4",
+    "library/build.mjs": "a1938f40d02a42912647ef8f98b35dce39e431074c47090c118f60ed651c14e0",
+    "library/curls.mjs": "ead4c01fb2802bcc0b099c641380383332d1abc3f5835bc7a48aaaaaec606695",
+    "library/extensions.mjs": "76d1a81c3e6e0c63fa8920bbb4bef634f945aea6e51f95b3ac388730e8554c0c",
+    "library/hinge.mjs": "0119918231f940a1b217c3f709af0e7704926a06c257316244dce34e54fbb44f",
+    "library/index.mjs": "c99232f90872881203f3e988b56b99a9efca342eb7da80e360380c66842fa38c",
+    "library/iron.mjs": "e4da1ba74e3a8cb9dd039f281473969bff5ac7ecced1e3d6bf789bd2228aae51",
+    "library/mb82.mjs": "f549f572926ec0087457bd37f8d6f419837d36c7130e5ff497fd54641c0db503",
+    "library/press.mjs": "8343f99a08a9d100174dfb8d73d8ab0b59bf521a8a56805ddd9d844a94f826c5",
+    "library/shoulders.mjs": "6e7f5e78cc01508ee85fc0b6748b3cd1a8dd7a8de81a3866c5cc8916f8098d10",
+    "library/sled.mjs": "a712c9d59225c6f345548f193af36e733c0fba600e9dc8c5f46ff110daaa6813",
+    "library/squats.mjs": "3a46541ded8bdb15e71156f7f189ed6548ff64723aac760096522b707b8b7f44",
+    "library/stride.mjs": "d198aeca50480817ee73e7bd799c90f0e3cac8b1414df22fc8e4cac284c845df",
+    "library/verify.mjs": "914a05f7970a0df3b0bec78557b885a7e95446ec77c02b170c4ed94202af7de1"
+  },
+  "stations": {
+    "legstances/legstances": [
+      263.5279309107333,
+      -678.7720172706702,
+      2316.0624012770368
+    ],
+    "mg75/mg75": [
+      519.1617866600558,
+      -752.0311166548605,
+      2909.270923980332
+    ],
+    "mnhcboth/mnhcboth": [
+      259.96053124976396,
+      -828.3736489166517,
+      1915.4714353539125
+    ],
+    "mnjc/mnjc": [
+      141.4123705418707,
+      -820.2758602197136,
+      1834.6502489529976
+    ],
+    "mnup/mnup": [
+      -18.016457672917795,
+      -736.4336756771806,
+      2083.9582370361654
+    ],
+    "mnic/mnic": [
+      132.8959656149081,
+      -840.7676108053666,
+      1790.0601996786168
+    ],
+    "mg85/mg85": [
+      -85.67209298729051,
+      -503.96319348628,
+      2750.0517974747677
+    ],
+    "mg50/mg50": [
+      154.46059654717436,
+      -607.4959480408031,
+      2188.3950047761955
+    ],
+    "mnnc/mnnc": [
+      -195.03370419046263,
+      -868.6950970116484,
+      2471.757362815959
+    ],
+    "mb91/mb91": [
+      53.85578321080203,
+      -944.5780929180285,
+      2672.4569982726616
+    ],
+    "pendulum/pendulum": [
+      467.0173643423862,
+      -867.4562082139423,
+      2813.134259133734
+    ],
+    "mn2p/mn2p": [
+      -60.8778688950847,
+      -637.3396832279947,
+      2172.437796065737
+    ],
+    "mg80/mg80": [
+      59.040126439106814,
+      -412.7700913192078,
+      2016.0642986939108
+    ],
+    "mg86/mg86": [
+      441.21383817610445,
+      -682.0594587967855,
+      2152.159657340632
+    ],
+    "mnoc/mnoc": [
+      282.6007925250902,
+      -704.7946955040954,
+      1833.1039707053785
+    ],
+    "mg70/mg70": [
+      29.519146838673464,
+      -702.3140529106925,
+      2130.912737149689
+    ],
+    "mg65/mg65": [
+      -244.65321476232634,
+      -389.8059498011768,
+      1782.5491437644146
+    ],
+    "mg45/mg45": [
+      75.16012828949079,
+      -576.2090865867406,
+      2053.9577772339417
+    ],
+    "mg46/mg46": [
+      429.7605612350523,
+      -577.3392523915883,
+      1596.9352816595012
+    ],
+    "mn5p/mn5p": [
+      266.6578428983321,
+      -792.8983507239421,
+      2096.923441771771
+    ],
+    "mndc/mndc": [
+      143.18931172869486,
+      -765.7436863239061,
+      2248.390160007067
+    ],
+    "mg95/mg95": [
+      692.3825880501744,
+      -752.2200538361923,
+      2048.3711965218695
+    ],
+    "pressvariants/pressvariants": [
+      519.1617866600558,
+      -777.116931728389,
+      2909.270923980332
+    ],
+    "cycles/upright": [
+      118.19177622406997,
+      -719.4657103926202,
+      2013.3753591674463
+    ],
+    "cycles/recline": [
+      -461.7476322968105,
+      -411.5092872422507,
+      1755.5373920766822
+    ],
+    "cycles/studio": [
+      128.69570575920432,
+      -703.0954764352539,
+      1966.538952079721
+    ],
+    "cycles/fan": [
+      223.0586991384207,
+      -733.1526005803479,
+      2054.055456288063
+    ],
+    "cycles/arm": [
+      -111.30909543533693,
+      -590.7942102967227,
+      1974.5164127810397
+    ],
+    "skillrow/skillrow": [
+      13.569846627694574,
+      -424.4463357363104,
+      2561.2074763644528
+    ],
+    "skillup/skillup": [
+      232.0147934813824,
+      -960.7106841072673,
+      2514.1595893961417
+    ],
+    "stairs/mill": [
+      -3.625231148146554,
+      -834.7202350396103,
+      2335.326939755265
+    ],
+    "stairs/stepper": [
+      176.8265013556757,
+      -730.4894151718543,
+      2100.1233012058956
+    ],
+    "ellipticals/ellipticals": [
+      -50.66307417728319,
+      -700.6471252116318,
+      2426.0015459798756
+    ],
+    "cardiofive/arc": [
+      -79.75432601794813,
+      216.241845993011,
+      2352.1406914027707
+    ],
+    "cardiofive/lateralx": [
+      -9.280919472434732,
+      167.00298755976178,
+      2369.891986778487
+    ],
+    "cardiofive/rope": [
+      33.3331974775611,
+      201.54791404017197,
+      2178.8849109143384
+    ],
+    "cardiofive/jlx": [
+      225.580138206975,
+      -38.09833022036645,
+      1971.8706641298538
+    ],
+    "cardiofive/tsa": [
+      27.367999758356518,
+      264.42522308592623,
+      2000.0437384873958
+    ],
+    "seatedcardio/xride": [
+      444.2918591069349,
+      -607.1701633214863,
+      2074.4888038673157
+    ],
+    "seatedcardio/t4r": [
+      363.61632881683664,
+      -599.9015164794123,
+      1680.4500912030576
+    ],
+    "treadmill/powered": [
+      -1.2962769388840343,
+      -758.084132430175,
+      2366.2803608666486
+    ],
+    "treadmill/curved": [
+      0,
+      -770.7524081969185,
+      2312.3228893396445
+    ],
+    "treadmill/manual": [
+      43.86543691172193,
+      -722.3168531850422,
+      2143.0258041462894
+    ],
+    "sled/sled-push": [
+      612.9079820597399,
+      -584.000507236807,
+      2715.26032792949
+    ],
+    "sled/sled-sprint": [
+      624.3205009149272,
+      -515.7905770556697,
+      2824.5312375328413
+    ],
+    "sled/sled-drag": [
+      1159.311034494494,
+      -667.775761390058,
+      3181.5575484198603
+    ],
+    "sled/sled-drag-harness": [
+      -800.2818538994725,
+      -403.0964131212084,
+      3421.3239416543356
+    ],
+    "sled/bear-crawl-sled-drags": [
+      -723.2644633519451,
+      -56.1126175349504,
+      3408.9865638832234
+    ],
+    "sled/sled-overhead-backward-walk": [
+      939.0092840451332,
+      -907.5412169129003,
+      2702.180939442051
+    ],
+    "sled/sled-row": [
+      1248.6585706264982,
+      -703.9297990633429,
+      3231.929446386005
+    ],
+    "sled/sled-reverse-flye": [
+      1271.8373438485924,
+      -813.5843932501629,
+      3273.418968221604
+    ],
+    "sled/sled-overhead-triceps-extension": [
+      -1192.855794435173,
+      -532.1496947985174,
+      3369.3655447539923
+    ],
+    "smith/smith-machine-bench-press": [
+      128.5278042140468,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-close-grip-bench-press": [
+      128.5278042140468,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-decline-press": [
+      80.73511464265789,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-incline-bench-press": [
+      133.24879715177195,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-incline-shoulder-raise": [
+      133.24879715177195,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/jm-press": [
+      74.60249088536614,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-shoulder-press": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-squat": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/chair-squat": [
+      299.44165883862325,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-hack-squat": [
+      271.3461174404871,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-calf-raise": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-reverse-calf-raises": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-single-leg-split-squat": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-pistol-squat": [
+      238.85479577179166,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/lunge-sprint": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-behind-the-back-shrug": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-upright-row": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-one-arm-upright-row": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-bent-over-row": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-stiff-legged-deadlift": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-hang-power-clean": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "smith/smith-machine-hip-raise": [
+      334.87032053268933,
+      -956.6594907888039,
+      2973.4242821741886
+    ],
+    "ilrow/ilrow": [
+      387.8997328516861,
+      -562.3035592736301,
+      1957.8628400481593
+    ],
+    "highrow/highrow": [
+      -389.5302703955948,
+      -722.7776901088281,
+      2639.014845904608
+    ],
+    "panatta/panatta": [
+      -359.6087085304275,
+      -613.5192867159924,
+      2371.206253169162
+    ],
+    "mnfc/MNFC": [
+      -53.65145053028414,
+      -753.228906404612,
+      1953.3052905602792
+    ],
+    "mnfc/MNEC": [
+      -53.65145053028414,
+      -732.9611093772721,
+      1997.4080168917708
+    ],
+    "pure/MG05": [
+      57.08303092241954,
+      -869.4420676922398,
+      2706.178468399347
+    ],
+    "pure/MG10": [
+      -2.081062563927617,
+      -680.6503720686671,
+      2416.9402304586497
+    ],
+    "pure/MG15": [
+      -4.201779701676685,
+      -723.165822295507,
+      2591.833938786583
+    ],
+    "pure/MG35": [
+      223.6429025637786,
+      -799.378642295766,
+      2463.239932457866
+    ],
+    "extra/extra": [
+      348.81556731181587,
+      -870.4088949470745,
+      2979.2359782863173
+    ],
+    "bilateral/mg25": [
+      345.6283801046799,
+      -801.0179144455211,
+      2459.133976147015
+    ],
+    "bilateral/mg30": [
+      463.2522224763146,
+      -541.4742819895854,
+      1930.8052457097735
+    ],
+    "lowerextra/lowerextra": [
+      168.59868967225964,
+      -776.0991305273855,
+      2490.032797659271
+    ],
+    "hipdrive/MG87": [
+      485.11368551528994,
+      -682.2419788251598,
+      1910.6631372365966
+    ],
+    "laterals/laterals": [
+      -67.5843273320952,
+      -789.8753829837602,
+      1973.8608910772728
+    ],
+    "armcurl/MG60": [
+      388.8849253338219,
+      -571.7340383850056,
+      1787.4047964636654
+    ],
+    "armcurl/MN6P": [
+      163.1139373026987,
+      -818.2661937354871,
+      1902.8460097905563
+    ],
+    "core/MNBC": [
+      143.04698312303137,
+      -782.8490310775692,
+      1843.0742649136728
+    ],
+    "core/MNCC": [
+      143.04698312303137,
+      -782.8490310775692,
+      1843.0742649136728
+    ],
+    "tbar/tbar": [
+      622.0167363978562,
+      -630.8357569084685,
+      1982.6532659510992
+    ],
+    "dips/dips": [
+      583.3081589510048,
+      -546.0442277642333,
+      2024.0619404123509
+    ],
+    "rear/rear": [
+      -100.70090725051818,
+      -739.0126824168076,
+      2288.9726502286903
+    ],
+    "viking/viking": [
+      879.6271794069628,
+      -1030.1936231786947,
+      2560.382037052668
+    ],
+    "landmine/landmine": [
+      -316.8770785093622,
+      -393.77967443596253,
+      2233.213199046982
+    ],
+    "pullover/pullover": [
+      -230.01494865240142,
+      -568.8127125383924,
+      2117.0348673652857
+    ],
+    "chinbar/chinbar": [
+      44.77782625998242,
+      -1106.768950894304,
+      3588.079979663814
+    ],
+    "cycling/cycling": [
+      91.66757177452524,
+      -721.470638717002,
+      1797.3799129480904
+    ],
+    "chair/chair": [
+      109.21008833791632,
+      -719.2805845747606,
+      2141.4676434450394
+    ],
+    "glute/glute": [
+      -99.3183433287191,
+      -672.0705662940853,
+      2379.878378657136
+    ]
+  },
+  "results": [
+    {
+      "model": "legstances/feetStandard",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 98082,
+          "partial": 8961
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 104180,
+          "partial": 9640
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 40029,
+          "partial": 2009
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11734,
+          "partial": 2587
+        }
+      }
+    },
+    {
+      "model": "legstances/feetNarrow",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 98179,
+          "partial": 8973
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 104215,
+          "partial": 9648
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 40029,
+          "partial": 2009
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11725,
+          "partial": 2563
+        }
+      }
+    },
+    {
+      "model": "legstances/feetWide",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 98009,
+          "partial": 8930
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 104124,
+          "partial": 9587
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 40029,
+          "partial": 2009
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11715,
+          "partial": 2595
+        }
+      }
+    },
+    {
+      "model": "legstances/feetHigh",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 96750,
+          "partial": 8911
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 103388,
+          "partial": 9279
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 40029,
+          "partial": 2009
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11573,
+          "partial": 2582
+        }
+      }
+    },
+    {
+      "model": "legstances/feetLow",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 98925,
+          "partial": 9058
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 104670,
+          "partial": 9697
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 40029,
+          "partial": 2009
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11819,
+          "partial": 2586
+        }
+      }
+    },
+    {
+      "model": "legstances/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 98176,
+          "partial": 8997
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 104261,
+          "partial": 9619
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 39221,
+          "partial": 1877
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11726,
+          "partial": 2570
+        }
+      }
+    },
+    {
+      "model": "mg75/feetStandard",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 65094,
+          "partial": 10240
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 65131,
+          "partial": 10263
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 35421,
+          "partial": 1996
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8140,
+          "partial": 2939
+        }
+      }
+    },
+    {
+      "model": "mnhcboth/bilateral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 93143,
+          "partial": 7330
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 88555,
+          "partial": 6986
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 35611,
+          "partial": 4092
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10958,
+          "partial": 2013
+        }
+      }
+    },
+    {
+      "model": "mnjc/bilateral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 94680,
+          "partial": 5056
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 98213,
+          "partial": 5514
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 24903,
+          "partial": 2621
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10989,
+          "partial": 1507
+        }
+      }
+    },
+    {
+      "model": "mnjc/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 95075,
+          "partial": 4917
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 98570,
+          "partial": 5493
+        },
+        "detail": {
+          "margin": 11,
+          "ink": 24087,
+          "partial": 2497
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11027,
+          "partial": 1466
+        }
+      }
+    },
+    {
+      "model": "mnup/bilateral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 83937,
+          "partial": 7088
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 80140,
+          "partial": 6342
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 22731,
+          "partial": 2927
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9990,
+          "partial": 2035
+        }
+      }
+    },
+    {
+      "model": "mnup/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 83917,
+          "partial": 7068
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 81311,
+          "partial": 6905
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 21625,
+          "partial": 2676
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9994,
+          "partial": 2037
+        }
+      }
+    },
+    {
+      "model": "mnic/bilateral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 101641,
+          "partial": 5307
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 101117,
+          "partial": 5367
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 24770,
+          "partial": 2698
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 11829,
+          "partial": 1605
+        }
+      }
+    },
+    {
+      "model": "mnic/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 101930,
+          "partial": 5260
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 101827,
+          "partial": 5769
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 24242,
+          "partial": 2605
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 11856,
+          "partial": 1584
+        }
+      }
+    },
+    {
+      "model": "mg85/standard",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 80481,
+          "partial": 9896
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 80777,
+          "partial": 9696
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 34526,
+          "partial": 2434
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9838,
+          "partial": 2861
+        }
+      }
+    },
+    {
+      "model": "mg85/narrow",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 80379,
+          "partial": 9918
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 80761,
+          "partial": 9657
+        },
+        "detail": {
+          "margin": 11,
+          "ink": 34414,
+          "partial": 2424
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9828,
+          "partial": 2862
+        }
+      }
+    },
+    {
+      "model": "mg50/feetStandard",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 77476,
+          "partial": 6081
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 73972,
+          "partial": 6017
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 34240,
+          "partial": 1929
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9184,
+          "partial": 1801
+        }
+      }
+    },
+    {
+      "model": "mg50/feetNarrow",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 77365,
+          "partial": 5830
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 73854,
+          "partial": 5945
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 34240,
+          "partial": 1929
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9123,
+          "partial": 1699
+        }
+      }
+    },
+    {
+      "model": "mg50/feetWide",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 77385,
+          "partial": 6125
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 74289,
+          "partial": 6020
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 34240,
+          "partial": 1929
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9177,
+          "partial": 1822
+        }
+      }
+    },
+    {
+      "model": "mg50/feetHigh",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 77956,
+          "partial": 6045
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 74494,
+          "partial": 5945
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 34240,
+          "partial": 1929
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9232,
+          "partial": 1788
+        }
+      }
+    },
+    {
+      "model": "mg50/feetLow",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 76739,
+          "partial": 5976
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 74315,
+          "partial": 5989
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 34240,
+          "partial": 1929
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9105,
+          "partial": 1784
+        }
+      }
+    },
+    {
+      "model": "mg50/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 73886,
+          "partial": 5398
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 72107,
+          "partial": 5807
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 33536,
+          "partial": 1797
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8723,
+          "partial": 1613
+        }
+      }
+    },
+    {
+      "model": "mnnc/chest",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 73283,
+          "partial": 8918
+        },
+        "finish": {
+          "margin": 34,
+          "ink": 78027,
+          "partial": 10688
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 12356,
+          "partial": 2262
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 8969,
+          "partial": 2524
+        }
+      }
+    },
+    {
+      "model": "mnnc/neutral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 66325,
+          "partial": 6636
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70720,
+          "partial": 8021
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 20185,
+          "partial": 3104
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7990,
+          "partial": 1902
+        }
+      }
+    },
+    {
+      "model": "mnnc/overhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 66354,
+          "partial": 6641
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 71345,
+          "partial": 8401
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 19777,
+          "partial": 3051
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7992,
+          "partial": 1903
+        }
+      }
+    },
+    {
+      "model": "mb91/overhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 65314,
+          "partial": 9079
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70073,
+          "partial": 9462
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 26098,
+          "partial": 4442
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8079,
+          "partial": 2609
+        }
+      }
+    },
+    {
+      "model": "mb91/dip",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 68209,
+          "partial": 9076
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 66705,
+          "partial": 9196
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 26478,
+          "partial": 3085
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8419,
+          "partial": 2644
+        }
+      }
+    },
+    {
+      "model": "mb91/triceps",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 68805,
+          "partial": 9000
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 65427,
+          "partial": 9661
+        },
+        "detail": {
+          "margin": 11,
+          "ink": 28688,
+          "partial": 3220
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8461,
+          "partial": 2635
+        }
+      }
+    },
+    {
+      "model": "pendulum/arc",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 84154,
+          "partial": 12346
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 84851,
+          "partial": 12327
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 36275,
+          "partial": 1834
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 10527,
+          "partial": 3707
+        }
+      }
+    },
+    {
+      "model": "mn2p/thrust",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 95117,
+          "partial": 7754
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 95844,
+          "partial": 7657
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 24456,
+          "partial": 2456
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 11299,
+          "partial": 2261
+        }
+      }
+    },
+    {
+      "model": "mg80/thrust",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 80897,
+          "partial": 7505
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 90148,
+          "partial": 8623
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 28663,
+          "partial": 2443
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9716,
+          "partial": 2205
+        }
+      }
+    },
+    {
+      "model": "mg86/belt",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 88315,
+          "partial": 9100
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 87852,
+          "partial": 8275
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 26189,
+          "partial": 2881
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10585,
+          "partial": 2551
+        }
+      }
+    },
+    {
+      "model": "mnoc/abduction",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 97418,
+          "partial": 7526
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 97375,
+          "partial": 7958
+        },
+        "detail": {
+          "margin": 11,
+          "ink": 23384,
+          "partial": 2412
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11591,
+          "partial": 2279
+        }
+      }
+    },
+    {
+      "model": "mnoc/adduction",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 98918,
+          "partial": 8257
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 98156,
+          "partial": 7671
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 23955,
+          "partial": 2642
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11820,
+          "partial": 2454
+        }
+      }
+    },
+    {
+      "model": "mg70/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 62355,
+          "partial": 7353
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 63100,
+          "partial": 7719
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 24559,
+          "partial": 2571
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 7600,
+          "partial": 2104
+        }
+      }
+    },
+    {
+      "model": "mg65/bilateral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 80907,
+          "partial": 7512
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 85733,
+          "partial": 8276
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 31583,
+          "partial": 2755
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9770,
+          "partial": 2229
+        }
+      }
+    },
+    {
+      "model": "mg65/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 81020,
+          "partial": 7513
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 83762,
+          "partial": 8303
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 30394,
+          "partial": 2718
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9785,
+          "partial": 2239
+        }
+      }
+    },
+    {
+      "model": "mg45/bilateral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 79371,
+          "partial": 8597
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 79656,
+          "partial": 8622
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 35084,
+          "partial": 2504
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9618,
+          "partial": 2566
+        }
+      }
+    },
+    {
+      "model": "mg45/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 79887,
+          "partial": 8292
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 79567,
+          "partial": 8367
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 35088,
+          "partial": 2507
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9659,
+          "partial": 2491
+        }
+      }
+    },
+    {
+      "model": "mg46/bilateral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 93577,
+          "partial": 7681
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 94072,
+          "partial": 8207
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 34711,
+          "partial": 2141
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 11141,
+          "partial": 2242
+        }
+      }
+    },
+    {
+      "model": "mg46/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 93450,
+          "partial": 7761
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 94269,
+          "partial": 8274
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 34688,
+          "partial": 2158
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 11133,
+          "partial": 2262
+        }
+      }
+    },
+    {
+      "model": "mn5p/bilateral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 77889,
+          "partial": 6320
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 78196,
+          "partial": 6393
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 34177,
+          "partial": 2675
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9313,
+          "partial": 1901
+        }
+      }
+    },
+    {
+      "model": "mn5p/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 78301,
+          "partial": 6878
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 78867,
+          "partial": 6978
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 33814,
+          "partial": 2656
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9433,
+          "partial": 2113
+        }
+      }
+    },
+    {
+      "model": "mndc/abduction",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 76899,
+          "partial": 5993
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 76497,
+          "partial": 6226
+        },
+        "detail": {
+          "margin": 11,
+          "ink": 20736,
+          "partial": 2532
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9139,
+          "partial": 1786
+        }
+      }
+    },
+    {
+      "model": "mndc/adduction",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 76650,
+          "partial": 6192
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 76407,
+          "partial": 6133
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 20421,
+          "partial": 2386
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9123,
+          "partial": 1829
+        }
+      }
+    },
+    {
+      "model": "mndc/extension",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 79846,
+          "partial": 6314
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 79120,
+          "partial": 6273
+        },
+        "detail": {
+          "margin": 33,
+          "ink": 19652,
+          "partial": 2414
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9482,
+          "partial": 1885
+        }
+      }
+    },
+    {
+      "model": "mndc/flexion",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 79109,
+          "partial": 5893
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 77773,
+          "partial": 5958
+        },
+        "detail": {
+          "margin": 15,
+          "ink": 20570,
+          "partial": 2456
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9350,
+          "partial": 1733
+        }
+      }
+    },
+    {
+      "model": "mg95/standing",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 93434,
+          "partial": 10080
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 100050,
+          "partial": 11775
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 32356,
+          "partial": 2913
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 11297,
+          "partial": 2829
+        }
+      }
+    },
+    {
+      "model": "pressvariants/calves",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 64145,
+          "partial": 9834
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 64690,
+          "partial": 9787
+        },
+        "detail": {
+          "margin": 11,
+          "ink": 34819,
+          "partial": 1867
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8055,
+          "partial": 2877
+        }
+      }
+    },
+    {
+      "model": "pressvariants/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 64387,
+          "partial": 9797
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 64634,
+          "partial": 9743
+        },
+        "detail": {
+          "margin": 11,
+          "ink": 34748,
+          "partial": 1869
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8052,
+          "partial": 2839
+        }
+      }
+    },
+    {
+      "model": "cycles/upright",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 60463,
+          "partial": 6371
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 57910,
+          "partial": 5711
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 36481,
+          "partial": 3402
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7377,
+          "partial": 1910
+        }
+      }
+    },
+    {
+      "model": "cycles/recline",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 84778,
+          "partial": 8219
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 82159,
+          "partial": 8067
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 25863,
+          "partial": 3104
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10280,
+          "partial": 2475
+        }
+      }
+    },
+    {
+      "model": "cycles/studio",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 62768,
+          "partial": 6492
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 62136,
+          "partial": 6003
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 30386,
+          "partial": 3009
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 7612,
+          "partial": 1899
+        }
+      }
+    },
+    {
+      "model": "cycles/fan",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 65508,
+          "partial": 6825
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 65651,
+          "partial": 6061
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 16306,
+          "partial": 3226
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7946,
+          "partial": 2023
+        }
+      }
+    },
+    {
+      "model": "cycles/arm",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 80126,
+          "partial": 7332
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 81600,
+          "partial": 7585
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 28995,
+          "partial": 2877
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9699,
+          "partial": 2229
+        }
+      }
+    },
+    {
+      "model": "skillrow/row",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 48068,
+          "partial": 6285
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 46668,
+          "partial": 6470
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 23418,
+          "partial": 2554
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 5950,
+          "partial": 1836
+        }
+      }
+    },
+    {
+      "model": "skillup/double",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 52071,
+          "partial": 6414
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 52707,
+          "partial": 6567
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 25499,
+          "partial": 2746
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 6463,
+          "partial": 1915
+        }
+      }
+    },
+    {
+      "model": "skillup/alternate",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 52496,
+          "partial": 6112
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 50683,
+          "partial": 6366
+        },
+        "detail": {
+          "margin": 12,
+          "ink": 24533,
+          "partial": 2600
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 6468,
+          "partial": 1823
+        }
+      }
+    },
+    {
+      "model": "stairs/mill",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 93046,
+          "partial": 6149
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 93020,
+          "partial": 6155
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 24695,
+          "partial": 1771
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10972,
+          "partial": 1887
+        }
+      }
+    },
+    {
+      "model": "stairs/stepper",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 69463,
+          "partial": 9374
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70451,
+          "partial": 9441
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 39555,
+          "partial": 2932
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 8695,
+          "partial": 2838
+        }
+      }
+    },
+    {
+      "model": "ellipticals/synchro",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 74972,
+          "partial": 10190
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 71575,
+          "partial": 8839
+        },
+        "detail": {
+          "margin": 11,
+          "ink": 27356,
+          "partial": 2499
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9239,
+          "partial": 2863
+        }
+      }
+    },
+    {
+      "model": "ellipticals/vario",
+      "checks": {
+        "start": {
+          "margin": 28,
+          "ink": 79963,
+          "partial": 7457
+        },
+        "finish": {
+          "margin": 28,
+          "ink": 79224,
+          "partial": 6968
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 27372,
+          "partial": 2448
+        },
+        "thumb": {
+          "margin": 8,
+          "ink": 9606,
+          "partial": 2165
+        }
+      }
+    },
+    {
+      "model": "cardiofive/arc",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 72022,
+          "partial": 8579
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 76181,
+          "partial": 9659
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 37358,
+          "partial": 2227
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8812,
+          "partial": 2512
+        }
+      }
+    },
+    {
+      "model": "cardiofive/lateralx",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 68782,
+          "partial": 7871
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 67568,
+          "partial": 7081
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 29655,
+          "partial": 2407
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 8363,
+          "partial": 2292
+        }
+      }
+    },
+    {
+      "model": "cardiofive/rope",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 49913,
+          "partial": 8946
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 50367,
+          "partial": 8982
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 24231,
+          "partial": 4275
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 6462,
+          "partial": 2627
+        }
+      }
+    },
+    {
+      "model": "cardiofive/jlx",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 122786,
+          "partial": 7759
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 123142,
+          "partial": 7717
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 19013,
+          "partial": 5208
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 14376,
+          "partial": 2192
+        }
+      }
+    },
+    {
+      "model": "cardiofive/tsa",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 48925,
+          "partial": 5794
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 48475,
+          "partial": 5659
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 41294,
+          "partial": 2889
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 6031,
+          "partial": 1744
+        }
+      }
+    },
+    {
+      "model": "seatedcardio/xride",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 88431,
+          "partial": 8195
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 88183,
+          "partial": 7893
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 32783,
+          "partial": 3114
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10615,
+          "partial": 2403
+        }
+      }
+    },
+    {
+      "model": "seatedcardio/t4r",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 105235,
+          "partial": 8992
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 102164,
+          "partial": 8683
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 32914,
+          "partial": 2953
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 12578,
+          "partial": 2675
+        }
+      }
+    },
+    {
+      "model": "treadmill/walk",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 79777,
+          "partial": 6560
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 82752,
+          "partial": 7078
+        },
+        "detail": {
+          "margin": 18,
+          "ink": 25907,
+          "partial": 1656
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9524,
+          "partial": 1921
+        }
+      }
+    },
+    {
+      "model": "treadmill/jog",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 81197,
+          "partial": 7033
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 83075,
+          "partial": 6853
+        },
+        "detail": {
+          "margin": 18,
+          "ink": 25917,
+          "partial": 1660
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9740,
+          "partial": 2083
+        }
+      }
+    },
+    {
+      "model": "treadmill/run",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 82396,
+          "partial": 7162
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 84962,
+          "partial": 7238
+        },
+        "detail": {
+          "margin": 18,
+          "ink": 25936,
+          "partial": 1659
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9887,
+          "partial": 2121
+        }
+      }
+    },
+    {
+      "model": "treadmill/sprint",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 83887,
+          "partial": 7197
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 86496,
+          "partial": 7637
+        },
+        "detail": {
+          "margin": 18,
+          "ink": 25958,
+          "partial": 1658
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10073,
+          "partial": 2159
+        }
+      }
+    },
+    {
+      "model": "treadmill/intervals",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 81267,
+          "partial": 7005
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 86327,
+          "partial": 7645
+        },
+        "detail": {
+          "margin": 18,
+          "ink": 25924,
+          "partial": 1662
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9756,
+          "partial": 2090
+        }
+      }
+    },
+    {
+      "model": "treadmill/incline-walk",
+      "checks": {
+        "start": {
+          "margin": 17,
+          "ink": 80788,
+          "partial": 6334
+        },
+        "finish": {
+          "margin": 17,
+          "ink": 83212,
+          "partial": 6327
+        },
+        "detail": {
+          "margin": 13,
+          "ink": 27062,
+          "partial": 1702
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9652,
+          "partial": 1904
+        }
+      }
+    },
+    {
+      "model": "treadmill/incline-jog",
+      "checks": {
+        "start": {
+          "margin": 17,
+          "ink": 81453,
+          "partial": 6316
+        },
+        "finish": {
+          "margin": 17,
+          "ink": 83528,
+          "partial": 6558
+        },
+        "detail": {
+          "margin": 13,
+          "ink": 27060,
+          "partial": 1703
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9722,
+          "partial": 1892
+        }
+      }
+    },
+    {
+      "model": "treadmill/incline-run",
+      "checks": {
+        "start": {
+          "margin": 17,
+          "ink": 82949,
+          "partial": 6783
+        },
+        "finish": {
+          "margin": 17,
+          "ink": 84837,
+          "partial": 6752
+        },
+        "detail": {
+          "margin": 13,
+          "ink": 27075,
+          "partial": 1702
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9914,
+          "partial": 2017
+        }
+      }
+    },
+    {
+      "model": "treadmill/decline-walk",
+      "checks": {
+        "start": {
+          "margin": 22,
+          "ink": 86350,
+          "partial": 7449
+        },
+        "finish": {
+          "margin": 22,
+          "ink": 88205,
+          "partial": 7554
+        },
+        "detail": {
+          "margin": 12,
+          "ink": 29892,
+          "partial": 1782
+        },
+        "thumb": {
+          "margin": 6,
+          "ink": 10311,
+          "partial": 2153
+        }
+      }
+    },
+    {
+      "model": "treadmill/decline-run",
+      "checks": {
+        "start": {
+          "margin": 22,
+          "ink": 88876,
+          "partial": 7865
+        },
+        "finish": {
+          "margin": 22,
+          "ink": 90286,
+          "partial": 7960
+        },
+        "detail": {
+          "margin": 12,
+          "ink": 29913,
+          "partial": 1786
+        },
+        "thumb": {
+          "margin": 6,
+          "ink": 10695,
+          "partial": 2339
+        }
+      }
+    },
+    {
+      "model": "treadmill/sled",
+      "checks": {
+        "start": {
+          "margin": 21,
+          "ink": 89569,
+          "partial": 7322
+        },
+        "finish": {
+          "margin": 21,
+          "ink": 88794,
+          "partial": 6957
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 30190,
+          "partial": 1781
+        },
+        "thumb": {
+          "margin": 5,
+          "ink": 10663,
+          "partial": 2118
+        }
+      }
+    },
+    {
+      "model": "treadmill/parachute",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 91620,
+          "partial": 8128
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 92112,
+          "partial": 7633
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 30274,
+          "partial": 1790
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 10973,
+          "partial": 2356
+        }
+      }
+    },
+    {
+      "model": "treadmill/curved-walk",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 87442,
+          "partial": 7829
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 89549,
+          "partial": 7730
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 29211,
+          "partial": 1779
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10486,
+          "partial": 2317
+        }
+      }
+    },
+    {
+      "model": "treadmill/curved-jog",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 88492,
+          "partial": 7909
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 89160,
+          "partial": 7549
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 29204,
+          "partial": 1774
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10602,
+          "partial": 2349
+        }
+      }
+    },
+    {
+      "model": "treadmill/curved-run",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 90376,
+          "partial": 8479
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 90775,
+          "partial": 7624
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 29215,
+          "partial": 1777
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10856,
+          "partial": 2512
+        }
+      }
+    },
+    {
+      "model": "treadmill/curved-sprint",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 91190,
+          "partial": 8385
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 92199,
+          "partial": 7905
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 29227,
+          "partial": 1775
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10965,
+          "partial": 2506
+        }
+      }
+    },
+    {
+      "model": "treadmill/curved-sled",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 90037,
+          "partial": 7754
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 88972,
+          "partial": 7271
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 29138,
+          "partial": 1769
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10756,
+          "partial": 2280
+        }
+      }
+    },
+    {
+      "model": "treadmill/manual-walk",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 67982,
+          "partial": 8017
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70500,
+          "partial": 7882
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 29096,
+          "partial": 1801
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 8318,
+          "partial": 2379
+        }
+      }
+    },
+    {
+      "model": "treadmill/manual-run",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 69781,
+          "partial": 8239
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 73436,
+          "partial": 8476
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 29285,
+          "partial": 1799
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 8553,
+          "partial": 2443
+        }
+      }
+    },
+    {
+      "model": "sled/sled-push",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 34885,
+          "partial": 6239
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 33476,
+          "partial": 5694
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 22032,
+          "partial": 2905
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 4539,
+          "partial": 1793
+        }
+      }
+    },
+    {
+      "model": "sled/sled-sprint",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 31339,
+          "partial": 5744
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 29696,
+          "partial": 5398
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 20200,
+          "partial": 2761
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 4096,
+          "partial": 1686
+        }
+      }
+    },
+    {
+      "model": "sled/sled-drag",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 24575,
+          "partial": 6317
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 24232,
+          "partial": 6136
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 25910,
+          "partial": 2711
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 3320,
+          "partial": 1617
+        }
+      }
+    },
+    {
+      "model": "sled/sled-drag-harness",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 21874,
+          "partial": 5181
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 22617,
+          "partial": 5256
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 28691,
+          "partial": 1949
+        },
+        "thumb": {
+          "margin": 5,
+          "ink": 2987,
+          "partial": 1427
+        }
+      }
+    },
+    {
+      "model": "sled/bear-crawl-sled-drags",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 21374,
+          "partial": 5104
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 22333,
+          "partial": 5143
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 28347,
+          "partial": 2262
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 2884,
+          "partial": 1393
+        }
+      }
+    },
+    {
+      "model": "sled/sled-overhead-backward-walk",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 31863,
+          "partial": 6439
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 31156,
+          "partial": 6215
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 23288,
+          "partial": 2612
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 4249,
+          "partial": 1832
+        }
+      }
+    },
+    {
+      "model": "sled/sled-row",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 25236,
+          "partial": 6283
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 23630,
+          "partial": 5475
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 32927,
+          "partial": 2804
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 3409,
+          "partial": 1637
+        }
+      }
+    },
+    {
+      "model": "sled/sled-reverse-flye",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 23660,
+          "partial": 5741
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 22661,
+          "partial": 5094
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 21892,
+          "partial": 2885
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 3190,
+          "partial": 1516
+        }
+      }
+    },
+    {
+      "model": "sled/sled-overhead-triceps-extension",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 24495,
+          "partial": 6603
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 24078,
+          "partial": 6308
+        },
+        "detail": {
+          "margin": 10,
+          "ink": 32012,
+          "partial": 2436
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 3364,
+          "partial": 1701
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-bench-press",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 71075,
+          "partial": 12688
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70308,
+          "partial": 12383
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 19381,
+          "partial": 2986
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9084,
+          "partial": 3601
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-close-grip-bench-press",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 71376,
+          "partial": 12608
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70420,
+          "partial": 12462
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 18075,
+          "partial": 2732
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9106,
+          "partial": 3579
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-decline-press",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 74777,
+          "partial": 13432
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 73831,
+          "partial": 13406
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 19358,
+          "partial": 3292
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9530,
+          "partial": 3792
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-incline-bench-press",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 70055,
+          "partial": 12617
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70039,
+          "partial": 12159
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 21547,
+          "partial": 3287
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8969,
+          "partial": 3588
+        }
+      }
+    },
+    {
+      "model": "smith/smith-incline-shoulder-raise",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 70208,
+          "partial": 12603
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70566,
+          "partial": 12524
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 19639,
+          "partial": 3244
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8973,
+          "partial": 3574
+        }
+      }
+    },
+    {
+      "model": "smith/jm-press",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 73083,
+          "partial": 13056
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 72114,
+          "partial": 13179
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 19127,
+          "partial": 3152
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9274,
+          "partial": 3578
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-shoulder-press",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 66958,
+          "partial": 11398
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 66657,
+          "partial": 11456
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 14615,
+          "partial": 2288
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8459,
+          "partial": 3143
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-squat",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 61816,
+          "partial": 11934
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 61672,
+          "partial": 11831
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 12103,
+          "partial": 2372
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7912,
+          "partial": 3254
+        }
+      }
+    },
+    {
+      "model": "smith/chair-squat",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 62180,
+          "partial": 11752
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 62341,
+          "partial": 11769
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 13557,
+          "partial": 2462
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8030,
+          "partial": 3400
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-hack-squat",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 62236,
+          "partial": 11840
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 62503,
+          "partial": 11464
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 14691,
+          "partial": 2546
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8026,
+          "partial": 3328
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-calf-raise",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 62067,
+          "partial": 11909
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 61837,
+          "partial": 11689
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 13833,
+          "partial": 2493
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7940,
+          "partial": 3238
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-reverse-calf-raises",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 61710,
+          "partial": 11699
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 61555,
+          "partial": 11764
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 13833,
+          "partial": 2493
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7902,
+          "partial": 3193
+        }
+      }
+    },
+    {
+      "model": "smith/smith-single-leg-split-squat",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 63901,
+          "partial": 11492
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 63481,
+          "partial": 11416
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 12875,
+          "partial": 2419
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8088,
+          "partial": 3116
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-pistol-squat",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 61342,
+          "partial": 11366
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 62005,
+          "partial": 11665
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 12769,
+          "partial": 2394
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7861,
+          "partial": 3226
+        }
+      }
+    },
+    {
+      "model": "smith/lunge-sprint",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 61450,
+          "partial": 11689
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 62300,
+          "partial": 11905
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 13031,
+          "partial": 2422
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7847,
+          "partial": 3188
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-behind-the-back-shrug",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 62505,
+          "partial": 10956
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 62590,
+          "partial": 11013
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 16519,
+          "partial": 3259
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7882,
+          "partial": 2989
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-upright-row",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 63265,
+          "partial": 11082
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 63188,
+          "partial": 11217
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 15269,
+          "partial": 2577
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7963,
+          "partial": 3007
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-one-arm-upright-row",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 63420,
+          "partial": 10831
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 63286,
+          "partial": 11006
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 16592,
+          "partial": 3298
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7976,
+          "partial": 2943
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-bent-over-row",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 61635,
+          "partial": 11025
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 61459,
+          "partial": 11349
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 17259,
+          "partial": 2987
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7820,
+          "partial": 2991
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-stiff-legged-deadlift",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 63616,
+          "partial": 11231
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 61520,
+          "partial": 11068
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 12923,
+          "partial": 2554
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8004,
+          "partial": 3050
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-hang-power-clean",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 61040,
+          "partial": 11104
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 63591,
+          "partial": 11018
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 15015,
+          "partial": 2599
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7762,
+          "partial": 3039
+        }
+      }
+    },
+    {
+      "model": "smith/smith-machine-hip-raise",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 68325,
+          "partial": 11909
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 68328,
+          "partial": 11850
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 17568,
+          "partial": 3124
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8583,
+          "partial": 3162
+        }
+      }
+    },
+    {
+      "model": "ilrow/closeNeutral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 89166,
+          "partial": 9450
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 86408,
+          "partial": 9396
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 22310,
+          "partial": 3922
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10728,
+          "partial": 2669
+        }
+      }
+    },
+    {
+      "model": "ilrow/wideNeutral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 89514,
+          "partial": 9414
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 86200,
+          "partial": 9307
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 22603,
+          "partial": 3882
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10749,
+          "partial": 2646
+        }
+      }
+    },
+    {
+      "model": "ilrow/closeOverhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 88920,
+          "partial": 9526
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 86354,
+          "partial": 9338
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 21687,
+          "partial": 3788
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10703,
+          "partial": 2683
+        }
+      }
+    },
+    {
+      "model": "ilrow/wideOverhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 89638,
+          "partial": 9469
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 86757,
+          "partial": 9422
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 22475,
+          "partial": 3838
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10774,
+          "partial": 2668
+        }
+      }
+    },
+    {
+      "model": "ilrow/bothCloseNeutral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 90029,
+          "partial": 9559
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 89614,
+          "partial": 9775
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 24138,
+          "partial": 4177
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10830,
+          "partial": 2703
+        }
+      }
+    },
+    {
+      "model": "ilrow/bothWideNeutral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 90911,
+          "partial": 9617
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 91879,
+          "partial": 10318
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 24640,
+          "partial": 4113
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10917,
+          "partial": 2703
+        }
+      }
+    },
+    {
+      "model": "ilrow/bothCloseOverhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 89637,
+          "partial": 9516
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 92466,
+          "partial": 10387
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 22575,
+          "partial": 3688
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10779,
+          "partial": 2679
+        }
+      }
+    },
+    {
+      "model": "ilrow/bothWideOverhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 91039,
+          "partial": 9706
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 89611,
+          "partial": 9659
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 24389,
+          "partial": 3950
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10949,
+          "partial": 2730
+        }
+      }
+    },
+    {
+      "model": "highrow/overhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 75419,
+          "partial": 12856
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 71523,
+          "partial": 11693
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 14946,
+          "partial": 2178
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9486,
+          "partial": 3636
+        }
+      }
+    },
+    {
+      "model": "highrow/bothOverhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 79297,
+          "partial": 13000
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 73703,
+          "partial": 11427
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 18671,
+          "partial": 3174
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9934,
+          "partial": 3681
+        }
+      }
+    },
+    {
+      "model": "panatta/neutral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 81000,
+          "partial": 11635
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 76390,
+          "partial": 9949
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 17541,
+          "partial": 2248
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10130,
+          "partial": 3391
+        }
+      }
+    },
+    {
+      "model": "panatta/semiUnderhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 80922,
+          "partial": 11650
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 76722,
+          "partial": 9914
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 17812,
+          "partial": 2324
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10125,
+          "partial": 3402
+        }
+      }
+    },
+    {
+      "model": "panatta/bothNeutral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 86101,
+          "partial": 11690
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 79263,
+          "partial": 9695
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 20830,
+          "partial": 3116
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10713,
+          "partial": 3424
+        }
+      }
+    },
+    {
+      "model": "panatta/bothSemiUnderhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 86294,
+          "partial": 11763
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 79871,
+          "partial": 9706
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 21292,
+          "partial": 3235
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10741,
+          "partial": 3438
+        }
+      }
+    },
+    {
+      "model": "mnfc/chest",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 92996,
+          "partial": 7989
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 103756,
+          "partial": 10750
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 22127,
+          "partial": 3457
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11109,
+          "partial": 2379
+        }
+      }
+    },
+    {
+      "model": "mnfc/one",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 92996,
+          "partial": 7989
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 98830,
+          "partial": 9329
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 21647,
+          "partial": 3206
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11109,
+          "partial": 2379
+        }
+      }
+    },
+    {
+      "model": "mnfc/shoulder",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 85452,
+          "partial": 7190
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 87287,
+          "partial": 7294
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 25406,
+          "partial": 2997
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10170,
+          "partial": 2072
+        }
+      }
+    },
+    {
+      "model": "pure/MG05",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 61194,
+          "partial": 9115
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 63194,
+          "partial": 9543
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 19598,
+          "partial": 3233
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7684,
+          "partial": 2655
+        }
+      }
+    },
+    {
+      "model": "pure/MG05Single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 57645,
+          "partial": 8827
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 58722,
+          "partial": 9055
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 16267,
+          "partial": 2392
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7269,
+          "partial": 2575
+        }
+      }
+    },
+    {
+      "model": "pure/MG10",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 70357,
+          "partial": 8649
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 75917,
+          "partial": 9166
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 20034,
+          "partial": 2843
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 8684,
+          "partial": 2570
+        }
+      }
+    },
+    {
+      "model": "pure/MG10Single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 67849,
+          "partial": 8511
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70212,
+          "partial": 9106
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 18526,
+          "partial": 2488
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 8402,
+          "partial": 2545
+        }
+      }
+    },
+    {
+      "model": "pure/MG15",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 62230,
+          "partial": 7961
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 67222,
+          "partial": 8196
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 22020,
+          "partial": 3476
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7687,
+          "partial": 2354
+        }
+      }
+    },
+    {
+      "model": "pure/MG15Single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 61972,
+          "partial": 7970
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 64327,
+          "partial": 8611
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 17875,
+          "partial": 2541
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 7662,
+          "partial": 2365
+        }
+      }
+    },
+    {
+      "model": "pure/MG35",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 67639,
+          "partial": 9521
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 71464,
+          "partial": 9958
+        },
+        "detail": {
+          "margin": 15,
+          "ink": 22617,
+          "partial": 3281
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8407,
+          "partial": 2756
+        }
+      }
+    },
+    {
+      "model": "pure/MG35Single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 66159,
+          "partial": 9595
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 67454,
+          "partial": 9841
+        },
+        "detail": {
+          "margin": 15,
+          "ink": 18280,
+          "partial": 2344
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8257,
+          "partial": 2773
+        }
+      }
+    },
+    {
+      "model": "pure/MG35Neutral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 67575,
+          "partial": 9389
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 71289,
+          "partial": 9906
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 22954,
+          "partial": 3525
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8390,
+          "partial": 2738
+        }
+      }
+    },
+    {
+      "model": "extra/mnvp",
+      "checks": {
+        "start": {
+          "margin": 88,
+          "ink": 40053,
+          "partial": 4260
+        },
+        "finish": {
+          "margin": 88,
+          "ink": 40535,
+          "partial": 4411
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 14772,
+          "partial": 3003
+        },
+        "thumb": {
+          "margin": 28,
+          "ink": 4803,
+          "partial": 1220
+        }
+      }
+    },
+    {
+      "model": "extra/mnvpSingle",
+      "checks": {
+        "start": {
+          "margin": 88,
+          "ink": 40046,
+          "partial": 4282
+        },
+        "finish": {
+          "margin": 88,
+          "ink": 40127,
+          "partial": 4213
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 12970,
+          "partial": 2674
+        },
+        "thumb": {
+          "margin": 28,
+          "ink": 4803,
+          "partial": 1226
+        }
+      }
+    },
+    {
+      "model": "extra/mngc",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 43105,
+          "partial": 4703
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 42233,
+          "partial": 4476
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 12799,
+          "partial": 2609
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 5237,
+          "partial": 1347
+        }
+      }
+    },
+    {
+      "model": "extra/mngcSingle",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 42769,
+          "partial": 4846
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 42334,
+          "partial": 4713
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 11088,
+          "partial": 2304
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 5206,
+          "partial": 1370
+        }
+      }
+    },
+    {
+      "model": "extra/mg20",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 51914,
+          "partial": 9092
+        },
+        "finish": {
+          "margin": 17,
+          "ink": 49709,
+          "partial": 8741
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 15741,
+          "partial": 3549
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 6658,
+          "partial": 2685
+        }
+      }
+    },
+    {
+      "model": "extra/mg20Single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 48917,
+          "partial": 8601
+        },
+        "finish": {
+          "margin": 17,
+          "ink": 45918,
+          "partial": 7806
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 13707,
+          "partial": 2908
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 6274,
+          "partial": 2530
+        }
+      }
+    },
+    {
+      "model": "extra/mg20Under",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 51800,
+          "partial": 9050
+        },
+        "finish": {
+          "margin": 17,
+          "ink": 49697,
+          "partial": 8739
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 15464,
+          "partial": 3306
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 6639,
+          "partial": 2664
+        }
+      }
+    },
+    {
+      "model": "bilateral/mg25Base",
+      "checks": {
+        "start": {
+          "margin": 15,
+          "ink": 70069,
+          "partial": 9120
+        },
+        "finish": {
+          "margin": 15,
+          "ink": 72199,
+          "partial": 9857
+        },
+        "detail": {
+          "margin": 8,
+          "ink": 23566,
+          "partial": 4115
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8565,
+          "partial": 2541
+        }
+      }
+    },
+    {
+      "model": "bilateral/mg30Base",
+      "checks": {
+        "start": {
+          "margin": 12,
+          "ink": 96261,
+          "partial": 9888
+        },
+        "finish": {
+          "margin": 15,
+          "ink": 95857,
+          "partial": 9636
+        },
+        "detail": {
+          "margin": 8,
+          "ink": 20418,
+          "partial": 4061
+        },
+        "thumb": {
+          "margin": 2,
+          "ink": 11568,
+          "partial": 2777
+        }
+      }
+    },
+    {
+      "model": "lowerextra/selectorized-squat",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 80529,
+          "partial": 7095
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 77892,
+          "partial": 6595
+        },
+        "detail": {
+          "margin": 31,
+          "ink": 8336,
+          "partial": 1710
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9618,
+          "partial": 2027
+        }
+      }
+    },
+    {
+      "model": "lowerextra/lying-machine-squat",
+      "checks": {
+        "start": {
+          "margin": 19,
+          "ink": 85643,
+          "partial": 9779
+        },
+        "finish": {
+          "margin": 19,
+          "ink": 83689,
+          "partial": 9654
+        },
+        "detail": {
+          "margin": 35,
+          "ink": 10188,
+          "partial": 2175
+        },
+        "thumb": {
+          "margin": 5,
+          "ink": 10200,
+          "partial": 2506
+        }
+      }
+    },
+    {
+      "model": "lowerextra/v-squat-machine",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 68527,
+          "partial": 8772
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 69448,
+          "partial": 8319
+        },
+        "detail": {
+          "margin": 36,
+          "ink": 8578,
+          "partial": 1672
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 8457,
+          "partial": 2604
+        }
+      }
+    },
+    {
+      "model": "lowerextra/plate-loaded-lying-leg-curl",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 44138,
+          "partial": 5900
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 44412,
+          "partial": 5904
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 12774,
+          "partial": 2733
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 5431,
+          "partial": 1654
+        }
+      }
+    },
+    {
+      "model": "lowerextra/single-leg-plate-loaded-lying-leg-curl",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 44244,
+          "partial": 5845
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 46184,
+          "partial": 6391
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 12307,
+          "partial": 2545
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 5438,
+          "partial": 1631
+        }
+      }
+    },
+    {
+      "model": "lowerextra/plate-loaded-seated-leg-curl",
+      "checks": {
+        "start": {
+          "margin": 45,
+          "ink": 43518,
+          "partial": 4833
+        },
+        "finish": {
+          "margin": 45,
+          "ink": 44950,
+          "partial": 4809
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 12208,
+          "partial": 2608
+        },
+        "thumb": {
+          "margin": 13,
+          "ink": 5282,
+          "partial": 1408
+        }
+      }
+    },
+    {
+      "model": "lowerextra/single-leg-plate-loaded-seated-leg-curl",
+      "checks": {
+        "start": {
+          "margin": 45,
+          "ink": 43601,
+          "partial": 4964
+        },
+        "finish": {
+          "margin": 45,
+          "ink": 46220,
+          "partial": 5346
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 12046,
+          "partial": 2592
+        },
+        "thumb": {
+          "margin": 13,
+          "ink": 5298,
+          "partial": 1449
+        }
+      }
+    },
+    {
+      "model": "lowerextra/plate-loaded-standing-calf-raise",
+      "checks": {
+        "start": {
+          "margin": 44,
+          "ink": 55292,
+          "partial": 6843
+        },
+        "finish": {
+          "margin": 44,
+          "ink": 55529,
+          "partial": 6883
+        },
+        "detail": {
+          "margin": 42,
+          "ink": 7305,
+          "partial": 1487
+        },
+        "thumb": {
+          "margin": 13,
+          "ink": 6783,
+          "partial": 1955
+        }
+      }
+    },
+    {
+      "model": "lowerextra/single-leg-plate-loaded-standing-calf-raise",
+      "checks": {
+        "start": {
+          "margin": 44,
+          "ink": 55904,
+          "partial": 7232
+        },
+        "finish": {
+          "margin": 44,
+          "ink": 56379,
+          "partial": 7451
+        },
+        "detail": {
+          "margin": 42,
+          "ink": 7472,
+          "partial": 1599
+        },
+        "thumb": {
+          "margin": 13,
+          "ink": 6892,
+          "partial": 2090
+        }
+      }
+    },
+    {
+      "model": "hipdrive/MG87",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 83128,
+          "partial": 7566
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 92321,
+          "partial": 9092
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 23074,
+          "partial": 3025
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9905,
+          "partial": 2139
+        }
+      }
+    },
+    {
+      "model": "laterals/both",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 87350,
+          "partial": 7575
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 89413,
+          "partial": 7724
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 16529,
+          "partial": 2764
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 10404,
+          "partial": 2186
+        }
+      }
+    },
+    {
+      "model": "laterals/single",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 87350,
+          "partial": 7575
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 89753,
+          "partial": 7798
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 14738,
+          "partial": 2476
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 10404,
+          "partial": 2186
+        }
+      }
+    },
+    {
+      "model": "armcurl/MG60",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 80662,
+          "partial": 7078
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 94923,
+          "partial": 8916
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 24516,
+          "partial": 3065
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9611,
+          "partial": 2079
+        }
+      }
+    },
+    {
+      "model": "armcurl/MN6P",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 90955,
+          "partial": 7106
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 91568,
+          "partial": 6971
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 24516,
+          "partial": 3065
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 10686,
+          "partial": 2037
+        }
+      }
+    },
+    {
+      "model": "core/MNBC",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 87075,
+          "partial": 6383
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 92988,
+          "partial": 6559
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 35077,
+          "partial": 2957
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 10239,
+          "partial": 1890
+        }
+      }
+    },
+    {
+      "model": "core/MNCC",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 92182,
+          "partial": 6394
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 86844,
+          "partial": 6143
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 34478,
+          "partial": 2916
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 10839,
+          "partial": 1921
+        }
+      }
+    },
+    {
+      "model": "tbar/row",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 70336,
+          "partial": 8476
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 73718,
+          "partial": 9842
+        },
+        "detail": {
+          "margin": 19,
+          "ink": 11651,
+          "partial": 3108
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8669,
+          "partial": 2528
+        }
+      }
+    },
+    {
+      "model": "tbar/rowWide",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 70659,
+          "partial": 8425
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 73969,
+          "partial": 9872
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 11893,
+          "partial": 3120
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8699,
+          "partial": 2506
+        }
+      }
+    },
+    {
+      "model": "tbar/kelso",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 70336,
+          "partial": 8476
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70370,
+          "partial": 8655
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 11072,
+          "partial": 2979
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8669,
+          "partial": 2528
+        }
+      }
+    },
+    {
+      "model": "tbar/kelsoWide",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 70659,
+          "partial": 8425
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 70436,
+          "partial": 8606
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 11170,
+          "partial": 3002
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 8699,
+          "partial": 2506
+        }
+      }
+    },
+    {
+      "model": "dips/mg55",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 78510,
+          "partial": 7570
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 85737,
+          "partial": 8387
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 26020,
+          "partial": 4378
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9395,
+          "partial": 2156
+        }
+      }
+    },
+    {
+      "model": "rear/MG40",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 75118,
+          "partial": 10645
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 80254,
+          "partial": 11787
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 37911,
+          "partial": 1986
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9362,
+          "partial": 3133
+        }
+      }
+    },
+    {
+      "model": "viking/neutral",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 82070,
+          "partial": 14327
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 85463,
+          "partial": 15194
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 18849,
+          "partial": 3129
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10513,
+          "partial": 4316
+        }
+      }
+    },
+    {
+      "model": "viking/overhand",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 82169,
+          "partial": 14582
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 85766,
+          "partial": 15418
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 19366,
+          "partial": 3408
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10563,
+          "partial": 4377
+        }
+      }
+    },
+    {
+      "model": "landmine/close",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 35046,
+          "partial": 6212
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 32973,
+          "partial": 5938
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 10395,
+          "partial": 2951
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 4513,
+          "partial": 1756
+        }
+      }
+    },
+    {
+      "model": "landmine/wide",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 35332,
+          "partial": 6459
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 33675,
+          "partial": 6131
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 10154,
+          "partial": 2951
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 4556,
+          "partial": 1817
+        }
+      }
+    },
+    {
+      "model": "pullover/MG90",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 80971,
+          "partial": 9570
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 76870,
+          "partial": 9266
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 28582,
+          "partial": 4714
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 9895,
+          "partial": 2739
+        }
+      }
+    },
+    {
+      "model": "chinbar/strict",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 25808,
+          "partial": 7115
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 24786,
+          "partial": 6232
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 24117,
+          "partial": 3302
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 3623,
+          "partial": 2114
+        }
+      }
+    },
+    {
+      "model": "chinbar/kip",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 25092,
+          "partial": 7056
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 24412,
+          "partial": 6119
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 20185,
+          "partial": 3341
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 3523,
+          "partial": 2089
+        }
+      }
+    },
+    {
+      "model": "cycling/road",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 74510,
+          "partial": 17013
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 75511,
+          "partial": 17709
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 32834,
+          "partial": 3303
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 9628,
+          "partial": 4274
+        }
+      }
+    },
+    {
+      "model": "chair/raise",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 58222,
+          "partial": 7099
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 59563,
+          "partial": 8042
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 37398,
+          "partial": 2769
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 7169,
+          "partial": 2195
+        }
+      }
+    },
+    {
+      "model": "glute/MN4P",
+      "checks": {
+        "start": {
+          "margin": 16,
+          "ink": 74150,
+          "partial": 8616
+        },
+        "finish": {
+          "margin": 16,
+          "ink": 79011,
+          "partial": 9963
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 38153,
+          "partial": 1972
+        },
+        "thumb": {
+          "margin": 4,
+          "ink": 8986,
+          "partial": 2427
+        }
+      }
+    },
+    {
+      "model": "mnac/base",
+      "checks": {
+        "start": {
+          "margin": 13,
+          "ink": 106969,
+          "partial": 9632
+        },
+        "finish": {
+          "margin": 13,
+          "ink": 105304,
+          "partial": 10451
+        },
+        "detail": {
+          "margin": 9,
+          "ink": 67733,
+          "partial": 2656
+        },
+        "thumb": {
+          "margin": 2,
+          "ink": 12850,
+          "partial": 3003
+        }
+      }
+    },
+    {
+      "model": "mg25single/neutral",
+      "checks": {
+        "start": {
+          "margin": 15,
+          "ink": 86694,
+          "partial": 9998
+        },
+        "finish": {
+          "margin": 15,
+          "ink": 87164,
+          "partial": 9980
+        },
+        "detail": {
+          "margin": 8,
+          "ink": 23626,
+          "partial": 4337
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10537,
+          "partial": 2999
+        }
+      }
+    },
+    {
+      "model": "mg25single/overhand",
+      "checks": {
+        "start": {
+          "margin": 15,
+          "ink": 86945,
+          "partial": 10001
+        },
+        "finish": {
+          "margin": 15,
+          "ink": 87001,
+          "partial": 10113
+        },
+        "detail": {
+          "margin": 8,
+          "ink": 24933,
+          "partial": 4547
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 10558,
+          "partial": 2977
+        }
+      }
+    },
+    {
+      "model": "mg30/neutral",
+      "checks": {
+        "start": {
+          "margin": 15,
+          "ink": 93656,
+          "partial": 9783
+        },
+        "finish": {
+          "margin": 15,
+          "ink": 94111,
+          "partial": 9461
+        },
+        "detail": {
+          "margin": 8,
+          "ink": 18799,
+          "partial": 4030
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11289,
+          "partial": 2887
+        }
+      }
+    },
+    {
+      "model": "mg30/overhand",
+      "checks": {
+        "start": {
+          "margin": 15,
+          "ink": 94589,
+          "partial": 9818
+        },
+        "finish": {
+          "margin": 15,
+          "ink": 93820,
+          "partial": 9590
+        },
+        "detail": {
+          "margin": 8,
+          "ink": 19034,
+          "partial": 4074
+        },
+        "thumb": {
+          "margin": 3,
+          "ink": 11375,
+          "partial": 2896
+        }
+      }
+    }
+  ],
+  "plates": [
+    {
+      "model": "mg75/feetStandard",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 602
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 680
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 759
+        }
+      ]
+    },
+    {
+      "model": "mg85/standard",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 1077
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 1014
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 890
+        }
+      ]
+    },
+    {
+      "model": "mg85/narrow",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 1079
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 1017
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 893
+        }
+      ]
+    },
+    {
+      "model": "mg50/feetStandard",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 94
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 171
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 264
+        }
+      ]
+    },
+    {
+      "model": "mg50/feetNarrow",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 96
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 173
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 266
+        }
+      ]
+    },
+    {
+      "model": "mg50/feetWide",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 89
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 166
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 259
+        }
+      ]
+    },
+    {
+      "model": "mg50/feetHigh",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 76
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 148
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 238
+        }
+      ]
+    },
+    {
+      "model": "mg50/feetLow",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 110
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 190
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 285
+        }
+      ]
+    },
+    {
+      "model": "mg50/single",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 96
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 173
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 266
+        }
+      ]
+    },
+    {
+      "model": "pendulum/arc",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 1170
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 970
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 777
+        }
+      ]
+    },
+    {
+      "model": "mg80/thrust",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 597
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 778
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 1032
+        }
+      ]
+    },
+    {
+      "model": "mg86/belt",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 385
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 296
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 211
+        }
+      ]
+    },
+    {
+      "model": "mg70/single",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 381
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 541
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 681
+        }
+      ]
+    },
+    {
+      "model": "mg65/bilateral",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 359
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 513
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 683
+        }
+      ]
+    },
+    {
+      "model": "mg65/single",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 359
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 513
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 683
+        }
+      ]
+    },
+    {
+      "model": "mg45/bilateral",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 410
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 430
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 446
+        }
+      ]
+    },
+    {
+      "model": "mg45/single",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 410
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 430
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 446
+        }
+      ]
+    },
+    {
+      "model": "mg46/bilateral",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 150
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 189
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 218
+        }
+      ]
+    },
+    {
+      "model": "mg46/single",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 150
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 189
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 218
+        }
+      ]
+    },
+    {
+      "model": "mg95/standing",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 235
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 379
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 533
+        }
+      ]
+    },
+    {
+      "model": "pressvariants/calves",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 808
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 826
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 838
+        }
+      ]
+    },
+    {
+      "model": "pressvariants/single",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 809
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 827
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 839
+        }
+      ]
+    },
+    {
+      "model": "sled/sled-push",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 3,
+          "lowZmm": 89
+        },
+        {
+          "time": 0.5,
+          "tagged": 3,
+          "lowZmm": 89
+        },
+        {
+          "time": 1,
+          "tagged": 3,
+          "lowZmm": 89
+        }
+      ]
+    },
+    {
+      "model": "sled/sled-sprint",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 89
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 89
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 89
+        }
+      ]
+    },
+    {
+      "model": "sled/sled-drag",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 89
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 89
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 89
+        }
+      ]
+    },
+    {
+      "model": "sled/sled-drag-harness",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 89
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 89
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 89
+        }
+      ]
+    },
+    {
+      "model": "sled/bear-crawl-sled-drags",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 89
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 89
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 89
+        }
+      ]
+    },
+    {
+      "model": "sled/sled-overhead-backward-walk",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 89
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 89
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 89
+        }
+      ]
+    },
+    {
+      "model": "sled/sled-row",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 3,
+          "lowZmm": 89
+        },
+        {
+          "time": 0.5,
+          "tagged": 3,
+          "lowZmm": 89
+        },
+        {
+          "time": 1,
+          "tagged": 3,
+          "lowZmm": 89
+        }
+      ]
+    },
+    {
+      "model": "sled/sled-reverse-flye",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 89
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 89
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 89
+        }
+      ]
+    },
+    {
+      "model": "sled/sled-overhead-triceps-extension",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 89
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 89
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 89
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-bench-press",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 956
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 727
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 498
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-close-grip-bench-press",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 972
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 735
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 498
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-decline-press",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1076
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 846
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 616
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-incline-bench-press",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1226
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 961
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 697
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-incline-shoulder-raise",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1221
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1253
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 1285
+        }
+      ]
+    },
+    {
+      "model": "smith/jm-press",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 981
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 763
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 546
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-shoulder-press",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1474
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1226
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 978
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-squat",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1285
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1084
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 865
+        }
+      ]
+    },
+    {
+      "model": "smith/chair-squat",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1211
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1041
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 870
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-hack-squat",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1180
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1011
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 838
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-calf-raise",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1396
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1436
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 1480
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-reverse-calf-raises",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1410
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1417
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 1428
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-single-leg-split-squat",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1199
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1064
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 924
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-pistol-squat",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1263
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1047
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 826
+        }
+      ]
+    },
+    {
+      "model": "smith/lunge-sprint",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1158
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1031
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 900
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-behind-the-back-shrug",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 617
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 657
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 698
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-upright-row",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 650
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 913
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 1176
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-one-arm-upright-row",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 669
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 872
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 1074
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-bent-over-row",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 163
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 393
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 624
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-stiff-legged-deadlift",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 637
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 479
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 162
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-hang-power-clean",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 319
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 836
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 1277
+        }
+      ]
+    },
+    {
+      "model": "smith/smith-machine-hip-raise",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1280
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1333
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 1386
+        }
+      ]
+    },
+    {
+      "model": "ilrow/closeNeutral",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 0.5,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 1,
+          "tagged": 12,
+          "lowZmm": 119
+        }
+      ]
+    },
+    {
+      "model": "ilrow/wideNeutral",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 0.5,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 1,
+          "tagged": 12,
+          "lowZmm": 119
+        }
+      ]
+    },
+    {
+      "model": "ilrow/closeOverhand",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 0.5,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 1,
+          "tagged": 12,
+          "lowZmm": 119
+        }
+      ]
+    },
+    {
+      "model": "ilrow/wideOverhand",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 0.5,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 1,
+          "tagged": 12,
+          "lowZmm": 119
+        }
+      ]
+    },
+    {
+      "model": "ilrow/bothCloseNeutral",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 0.5,
+          "tagged": 12,
+          "lowZmm": 274
+        },
+        {
+          "time": 1,
+          "tagged": 12,
+          "lowZmm": 442
+        }
+      ]
+    },
+    {
+      "model": "ilrow/bothWideNeutral",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 0.5,
+          "tagged": 12,
+          "lowZmm": 307
+        },
+        {
+          "time": 1,
+          "tagged": 12,
+          "lowZmm": 506
+        }
+      ]
+    },
+    {
+      "model": "ilrow/bothCloseOverhand",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 0.5,
+          "tagged": 12,
+          "lowZmm": 331
+        },
+        {
+          "time": 1,
+          "tagged": 12,
+          "lowZmm": 552
+        }
+      ]
+    },
+    {
+      "model": "ilrow/bothWideOverhand",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 12,
+          "lowZmm": 119
+        },
+        {
+          "time": 0.5,
+          "tagged": 12,
+          "lowZmm": 266
+        },
+        {
+          "time": 1,
+          "tagged": 12,
+          "lowZmm": 426
+        }
+      ]
+    },
+    {
+      "model": "highrow/overhand",
+      "visualKg": 20,
+      "diameterMm": 444,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 1184
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 1389
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 1620
+        }
+      ]
+    },
+    {
+      "model": "highrow/bothOverhand",
+      "visualKg": 20,
+      "diameterMm": 444,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 1184
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 1389
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 1620
+        }
+      ]
+    },
+    {
+      "model": "panatta/neutral",
+      "visualKg": 20,
+      "diameterMm": 444,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 958
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 1194
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 1470
+        }
+      ]
+    },
+    {
+      "model": "panatta/semiUnderhand",
+      "visualKg": 20,
+      "diameterMm": 444,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 958
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 1181
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 1442
+        }
+      ]
+    },
+    {
+      "model": "panatta/bothNeutral",
+      "visualKg": 20,
+      "diameterMm": 444,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 958
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 1194
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 1470
+        }
+      ]
+    },
+    {
+      "model": "panatta/bothSemiUnderhand",
+      "visualKg": 20,
+      "diameterMm": 444,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 958
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 1181
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 1442
+        }
+      ]
+    },
+    {
+      "model": "pure/MG05",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 18,
+          "lowZmm": 1249
+        },
+        {
+          "time": 0.5,
+          "tagged": 18,
+          "lowZmm": 1427
+        },
+        {
+          "time": 1,
+          "tagged": 18,
+          "lowZmm": 1609
+        }
+      ]
+    },
+    {
+      "model": "pure/MG05Single",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 9,
+          "lowZmm": 1249
+        },
+        {
+          "time": 0.5,
+          "tagged": 9,
+          "lowZmm": 1427
+        },
+        {
+          "time": 1,
+          "tagged": 9,
+          "lowZmm": 1609
+        }
+      ]
+    },
+    {
+      "model": "pure/MG10",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 18,
+          "lowZmm": 1207
+        },
+        {
+          "time": 0.5,
+          "tagged": 18,
+          "lowZmm": 1347
+        },
+        {
+          "time": 1,
+          "tagged": 18,
+          "lowZmm": 1500
+        }
+      ]
+    },
+    {
+      "model": "pure/MG10Single",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 9,
+          "lowZmm": 1207
+        },
+        {
+          "time": 0.5,
+          "tagged": 9,
+          "lowZmm": 1347
+        },
+        {
+          "time": 1,
+          "tagged": 9,
+          "lowZmm": 1500
+        }
+      ]
+    },
+    {
+      "model": "pure/MG15",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 18,
+          "lowZmm": 1071
+        },
+        {
+          "time": 0.5,
+          "tagged": 18,
+          "lowZmm": 1305
+        },
+        {
+          "time": 1,
+          "tagged": 18,
+          "lowZmm": 1554
+        }
+      ]
+    },
+    {
+      "model": "pure/MG15Single",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 9,
+          "lowZmm": 1071
+        },
+        {
+          "time": 0.5,
+          "tagged": 9,
+          "lowZmm": 1305
+        },
+        {
+          "time": 1,
+          "tagged": 9,
+          "lowZmm": 1554
+        }
+      ]
+    },
+    {
+      "model": "pure/MG35",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 18,
+          "lowZmm": 1195
+        },
+        {
+          "time": 0.5,
+          "tagged": 18,
+          "lowZmm": 1348
+        },
+        {
+          "time": 1,
+          "tagged": 18,
+          "lowZmm": 1491
+        }
+      ]
+    },
+    {
+      "model": "pure/MG35Single",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 9,
+          "lowZmm": 1195
+        },
+        {
+          "time": 0.5,
+          "tagged": 9,
+          "lowZmm": 1348
+        },
+        {
+          "time": 1,
+          "tagged": 9,
+          "lowZmm": 1491
+        }
+      ]
+    },
+    {
+      "model": "pure/MG35Neutral",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 18,
+          "lowZmm": 1195
+        },
+        {
+          "time": 0.5,
+          "tagged": 18,
+          "lowZmm": 1348
+        },
+        {
+          "time": 1,
+          "tagged": 18,
+          "lowZmm": 1491
+        }
+      ]
+    },
+    {
+      "model": "extra/mg20",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 835
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 1007
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 1178
+        }
+      ]
+    },
+    {
+      "model": "extra/mg20Single",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 662
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 662
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 662
+        }
+      ]
+    },
+    {
+      "model": "extra/mg20Under",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 835
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 1007
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 1178
+        }
+      ]
+    },
+    {
+      "model": "bilateral/mg25Base",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1296
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1414
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 1531
+        }
+      ]
+    },
+    {
+      "model": "bilateral/mg30Base",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 179
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 325
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 471
+        }
+      ]
+    },
+    {
+      "model": "lowerextra/v-squat-machine",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 855
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 762
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 657
+        }
+      ]
+    },
+    {
+      "model": "lowerextra/plate-loaded-lying-leg-curl",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 424
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 667
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 838
+        }
+      ]
+    },
+    {
+      "model": "lowerextra/single-leg-plate-loaded-lying-leg-curl",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 424
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 667
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 838
+        }
+      ]
+    },
+    {
+      "model": "lowerextra/plate-loaded-seated-leg-curl",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 512
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 712
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 849
+        }
+      ]
+    },
+    {
+      "model": "lowerextra/single-leg-plate-loaded-seated-leg-curl",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 1,
+          "lowZmm": 512
+        },
+        {
+          "time": 0.5,
+          "tagged": 1,
+          "lowZmm": 712
+        },
+        {
+          "time": 1,
+          "tagged": 1,
+          "lowZmm": 849
+        }
+      ]
+    },
+    {
+      "model": "lowerextra/plate-loaded-standing-calf-raise",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 963
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 994
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 1017
+        }
+      ]
+    },
+    {
+      "model": "lowerextra/single-leg-plate-loaded-standing-calf-raise",
+      "visualKg": 20,
+      "diameterMm": 400,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 2,
+          "lowZmm": 963
+        },
+        {
+          "time": 0.5,
+          "tagged": 2,
+          "lowZmm": 994
+        },
+        {
+          "time": 1,
+          "tagged": 2,
+          "lowZmm": 1017
+        }
+      ]
+    },
+    {
+      "model": "hipdrive/MG87",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 63
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 332
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 606
+        }
+      ]
+    },
+    {
+      "model": "armcurl/MG60",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 170
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 424
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 656
+        }
+      ]
+    },
+    {
+      "model": "tbar/row",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 14,
+          "lowZmm": 10
+        },
+        {
+          "time": 0.5,
+          "tagged": 14,
+          "lowZmm": 217
+        },
+        {
+          "time": 1,
+          "tagged": 14,
+          "lowZmm": 425
+        }
+      ]
+    },
+    {
+      "model": "tbar/rowWide",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 14,
+          "lowZmm": 10
+        },
+        {
+          "time": 0.5,
+          "tagged": 14,
+          "lowZmm": 217
+        },
+        {
+          "time": 1,
+          "tagged": 14,
+          "lowZmm": 425
+        }
+      ]
+    },
+    {
+      "model": "tbar/kelso",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 14,
+          "lowZmm": 10
+        },
+        {
+          "time": 0.5,
+          "tagged": 14,
+          "lowZmm": 45
+        },
+        {
+          "time": 1,
+          "tagged": 14,
+          "lowZmm": 81
+        }
+      ]
+    },
+    {
+      "model": "tbar/kelsoWide",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 14,
+          "lowZmm": 10
+        },
+        {
+          "time": 0.5,
+          "tagged": 14,
+          "lowZmm": 45
+        },
+        {
+          "time": 1,
+          "tagged": 14,
+          "lowZmm": 81
+        }
+      ]
+    },
+    {
+      "model": "dips/mg55",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 138
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 227
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 332
+        }
+      ]
+    },
+    {
+      "model": "rear/MG40",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 14,
+          "lowZmm": 938
+        },
+        {
+          "time": 0.5,
+          "tagged": 14,
+          "lowZmm": 1065
+        },
+        {
+          "time": 1,
+          "tagged": 14,
+          "lowZmm": 1211
+        }
+      ]
+    },
+    {
+      "model": "viking/neutral",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1300
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1500
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 1692
+        }
+      ]
+    },
+    {
+      "model": "viking/overhand",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 1300
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 1476
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 1646
+        }
+      ]
+    },
+    {
+      "model": "landmine/close",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 14,
+          "lowZmm": 182
+        },
+        {
+          "time": 0.5,
+          "tagged": 14,
+          "lowZmm": 391
+        },
+        {
+          "time": 1,
+          "tagged": 14,
+          "lowZmm": 597
+        }
+      ]
+    },
+    {
+      "model": "landmine/wide",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 14,
+          "lowZmm": 182
+        },
+        {
+          "time": 0.5,
+          "tagged": 14,
+          "lowZmm": 391
+        },
+        {
+          "time": 1,
+          "tagged": 14,
+          "lowZmm": 597
+        }
+      ]
+    },
+    {
+      "model": "pullover/MG90",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "samples": [
+        {
+          "time": 0,
+          "tagged": 28,
+          "lowZmm": 123
+        },
+        {
+          "time": 0.5,
+          "tagged": 28,
+          "lowZmm": 429
+        },
+        {
+          "time": 1,
+          "tagged": 28,
+          "lowZmm": 764
+        }
+      ]
+    },
+    {
+      "model": "mg25single/neutral",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "reference": "Previously verified independent lever studies"
+    },
+    {
+      "model": "mg25single/overhand",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "reference": "Previously verified independent lever studies"
+    },
+    {
+      "model": "mg30/neutral",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "reference": "Previously verified independent lever studies"
+    },
+    {
+      "model": "mg30/overhand",
+      "visualKg": 20,
+      "diameterMm": 450,
+      "reference": "Previously verified independent lever studies"
+    }
+  ],
+  "note": "Plate sizes are illustrative. Storage and selector stacks are excluded. The low Z values describe tagged mesh parts in their source coordinate systems. Consult the corresponding geometry checks for contacts and clearance."
+}

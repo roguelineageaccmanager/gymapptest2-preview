@@ -1,0 +1,1391 @@
+{
+  "family": "ilrow",
+  "source": "../ilrow/scene.mjs",
+  "sha256": "fafacd78650c0051679fd630102cc8523c4a84fadd5bd14edeeea19c39e00864",
+  "checks": {
+    "closeNeutral": {
+      "samples": 101,
+      "meshChecks": 5,
+      "elbowStep": 8.121618315538548,
+      "minFlex": 27.69838746473223,
+      "maxFlex": 132.6288507419217,
+      "maxWrist": 21.905290221617605,
+      "chestGap": -0.0055731430796228665,
+      "plateRise": 324.0024346204326,
+      "attachment": "",
+      "position": "closeNeutral",
+      "bilateral": false,
+      "review": "study"
+    },
+    "wideNeutral": {
+      "samples": 101,
+      "meshChecks": 5,
+      "elbowStep": 13.485922206192779,
+      "minFlex": 15.808543420181191,
+      "maxFlex": 112.48557138397412,
+      "maxWrist": 21.905290221617605,
+      "chestGap": -0.0055731430796228665,
+      "plateRise": 387.7932202969612,
+      "attachment": "",
+      "position": "wideNeutral",
+      "bilateral": false,
+      "review": "study"
+    },
+    "closeOverhand": {
+      "samples": 101,
+      "meshChecks": 5,
+      "elbowStep": 8.992056320411784,
+      "minFlex": 27.062457436327026,
+      "maxFlex": 121.8744876949938,
+      "maxWrist": 21.905290221617605,
+      "chestGap": -0.0055731430796228665,
+      "plateRise": 433.86569026480856,
+      "attachment": "",
+      "position": "closeOverhand",
+      "bilateral": false,
+      "review": "study"
+    },
+    "wideOverhand": {
+      "samples": 101,
+      "meshChecks": 5,
+      "elbowStep": 11.489897146011973,
+      "minFlex": 16.121395370056703,
+      "maxFlex": 127.36615893504462,
+      "maxWrist": 21.905290221617605,
+      "chestGap": -0.0055731430796228665,
+      "plateRise": 307.76207688083616,
+      "attachment": "",
+      "position": "wideOverhand",
+      "bilateral": false,
+      "review": "study"
+    },
+    "bothCloseNeutral": {
+      "samples": 101,
+      "meshChecks": 5,
+      "elbowStep": 8.121618315538548,
+      "minFlex": 27.69838746473223,
+      "maxFlex": 132.6288507419217,
+      "maxWrist": 20.000000000000068,
+      "chestGap": -0.0055731430796228665,
+      "plateRise": 324.0024346204326,
+      "attachment": "",
+      "position": "closeNeutral",
+      "bilateral": true,
+      "review": "study"
+    },
+    "bothWideNeutral": {
+      "samples": 101,
+      "meshChecks": 5,
+      "elbowStep": 13.485922206192779,
+      "minFlex": 15.808543420181191,
+      "maxFlex": 112.48557138397412,
+      "maxWrist": 20.000000000000068,
+      "chestGap": -0.0055731430796228665,
+      "plateRise": 387.7932202969612,
+      "attachment": "",
+      "position": "wideNeutral",
+      "bilateral": true,
+      "review": "study"
+    },
+    "bothCloseOverhand": {
+      "samples": 101,
+      "meshChecks": 5,
+      "elbowStep": 8.992056320411784,
+      "minFlex": 27.062457436327026,
+      "maxFlex": 121.8744876949938,
+      "maxWrist": 18.892125482806097,
+      "chestGap": -0.0055731430796228665,
+      "plateRise": 433.86569026480856,
+      "attachment": "",
+      "position": "closeOverhand",
+      "bilateral": true,
+      "review": "study"
+    },
+    "bothWideOverhand": {
+      "samples": 101,
+      "meshChecks": 5,
+      "elbowStep": 11.489897146011973,
+      "minFlex": 16.121395370056703,
+      "maxFlex": 127.36615893504462,
+      "maxWrist": 20.000000000000032,
+      "chestGap": -0.0055731430796228665,
+      "plateRise": 307.76207688083616,
+      "attachment": "",
+      "position": "wideOverhand",
+      "bilateral": true,
+      "review": "study"
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "closeNeutral": {
+      "tuples": [
+        {
+          "id": "single arm iso lateral row machine",
+          "attachment": "",
+          "position": "closeNeutral",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        387.8997328516861,
+        -562.3035592736301,
+        1957.8628400481593
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/ilrow/closeNeutral-start.webp",
+          "px": 480,
+          "sha256": "0e7d9a78f9d8406a666a12c94f926a03841cd0b4c26233734dadc19e66b96418",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "finish": {
+          "file": "rendered/ilrow/closeNeutral-finish.webp",
+          "px": 480,
+          "sha256": "93e8fb3bc881421ebd36c29552ce768b82939339116c4cd15b90b60707f909f3",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "thumb": {
+          "file": "rendered/ilrow/closeNeutral-thumb.webp",
+          "px": 160,
+          "sha256": "f84a3ba18113c5236209bb804e016ec1a70c95771b3588a29b4cb0f054f8253a",
+          "bounds": [
+            4,
+            7,
+            156,
+            153
+          ]
+        },
+        "detail": {
+          "file": "rendered/ilrow/closeNeutral-detail.webp",
+          "px": 288,
+          "sha256": "8390fcf249e2234be6eedd99d8df55fbb88db2ef7fa37f1f906e01aee1b4e9f1",
+          "bounds": [
+            41,
+            9,
+            260,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "bilateral": false,
+          "degrees": 0,
+          "load": [
+            453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              0,
+              428,
+              932
+            ],
+            [
+              88,
+              673,
+              1137
+            ]
+          ],
+          "rails": [
+            [
+              0,
+              0.6198986750606202,
+              0.784681867165342
+            ],
+            [
+              -0.09585300518739416,
+              0.2683884145247037,
+              0.9585300518739416
+            ]
+          ],
+          "wristBend": [
+            21.905290221617605,
+            15.324622043079026
+          ]
+        },
+        {
+          "bilateral": false,
+          "degrees": 41,
+          "load": [
+            438.9419465741063,
+            919.7142276530452,
+            668.0024346204326
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              0,
+              428,
+              932
+            ],
+            [
+              193.78124915439784,
+              249.87500338240864,
+              1205.5288454032172
+            ]
+          ],
+          "rails": [
+            [
+              0,
+              0.6198986750606202,
+              0.784681867165342
+            ],
+            [
+              0.07353927051252063,
+              -0.40918068827495546,
+              0.9094850961040098
+            ]
+          ],
+          "wristBend": [
+            21.905290221617605,
+            11.579854327351093
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.27,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          166.01938737236375,
+          -767.4793548370131,
+          1128.25984778423
+        ]
+      }
+    },
+    "wideNeutral": {
+      "tuples": [
+        {
+          "id": "single arm iso lateral row machine",
+          "attachment": "",
+          "position": "wideNeutral",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        387.8997328516861,
+        -562.3035592736301,
+        1957.8628400481593
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/ilrow/wideNeutral-start.webp",
+          "px": 480,
+          "sha256": "050086c77d8431d4ca9ffb70e04c3b2abb4c94a2890bb5a4b4582cab7a03d3f8",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "finish": {
+          "file": "rendered/ilrow/wideNeutral-finish.webp",
+          "px": 480,
+          "sha256": "52a2559f041ebfe81264fb541ce08e7b3a4cf1e0ae7b81598b76070412d21279",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "thumb": {
+          "file": "rendered/ilrow/wideNeutral-thumb.webp",
+          "px": 160,
+          "sha256": "0d6e93a3664b2b46b4a4b3d4d16f1565c44473386ec9890daaa9547f32604a1d",
+          "bounds": [
+            4,
+            7,
+            156,
+            153
+          ]
+        },
+        "detail": {
+          "file": "rendered/ilrow/wideNeutral-detail.webp",
+          "px": 288,
+          "sha256": "285992e7089902ffde01ffce500304102bd28a5ee759314a433fb68db89c15c9",
+          "bounds": [
+            41,
+            9,
+            262,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "bilateral": false,
+          "degrees": 0,
+          "load": [
+            453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              0,
+              428,
+              932
+            ],
+            [
+              325,
+              680,
+              1134
+            ]
+          ],
+          "rails": [
+            [
+              0,
+              0.6198986750606202,
+              0.784681867165342
+            ],
+            [
+              0.07381820431443553,
+              0.37831829711148207,
+              0.9227275539304441
+            ]
+          ],
+          "wristBend": [
+            21.905290221617605,
+            15.609319325944394
+          ]
+        },
+        {
+          "bilateral": false,
+          "degrees": 49,
+          "load": [
+            442.7374633753134,
+            904.5321604482168,
+            731.7932202969612
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              0,
+              428,
+              932
+            ],
+            [
+              446.549587737216,
+              193.80164905113608,
+              1141.6991788527516
+            ]
+          ],
+          "rails": [
+            [
+              0,
+              0.6198986750606202,
+              0.784681867165342
+            ],
+            [
+              0.27184070632848656,
+              -0.41377171094472204,
+              0.8688472832464328
+            ]
+          ],
+          "wristBend": [
+            21.905290221617605,
+            14.010190098864259
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.27,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          166.01938737236375,
+          -767.4793548370131,
+          1128.25984778423
+        ]
+      }
+    },
+    "closeOverhand": {
+      "tuples": [
+        {
+          "id": "single arm iso lateral row machine",
+          "attachment": "",
+          "position": "closeOverhand",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        387.8997328516861,
+        -562.3035592736301,
+        1957.8628400481593
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/ilrow/closeOverhand-start.webp",
+          "px": 480,
+          "sha256": "0e34a6359837d467a951c6888bdbc1409d317c83c5ce43273f2d49d68bb3d6f9",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "finish": {
+          "file": "rendered/ilrow/closeOverhand-finish.webp",
+          "px": 480,
+          "sha256": "5bf902df41192b5b5443db86bc626ed53f95830bd047b793cc39692444664dbb",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "thumb": {
+          "file": "rendered/ilrow/closeOverhand-thumb.webp",
+          "px": 160,
+          "sha256": "274c810a3e195623ed10f94a19ef1a19b4bbd559890e1fd2589a318aa7163ecb",
+          "bounds": [
+            4,
+            7,
+            156,
+            153
+          ]
+        },
+        "detail": {
+          "file": "rendered/ilrow/closeOverhand-detail.webp",
+          "px": 288,
+          "sha256": "5e15cf6df74027613007889f5b6f940c388ae1a5f9d03a31cee05caef161b1f5",
+          "bounds": [
+            41,
+            9,
+            257,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "bilateral": false,
+          "degrees": 0,
+          "load": [
+            453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              0,
+              428,
+              932
+            ],
+            [
+              181,
+              654,
+              1056
+            ]
+          ],
+          "rails": [
+            [
+              0,
+              0.6198986750606202,
+              0.784681867165342
+            ],
+            [
+              0.9819980418978568,
+              -0.029459941256935702,
+              -0.1865796279605928
+            ]
+          ],
+          "wristBend": [
+            21.905290221617605,
+            4.51275983394064
+          ]
+        },
+        {
+          "bilateral": false,
+          "degrees": 55,
+          "load": [
+            446.97851954227053,
+            887.5679357803884,
+            777.8656902648086
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              0,
+              428,
+              932
+            ],
+            [
+              301.7720056870413,
+              170.91197725183463,
+              1076.5640690043435
+            ]
+          ],
+          "rails": [
+            [
+              0,
+              0.6198986750606202,
+              0.784681867165342
+            ],
+            [
+              0.9173415597488088,
+              0.22916598733925636,
+              -0.3255263629945303
+            ]
+          ],
+          "wristBend": [
+            21.905290221617605,
+            18.892125482806097
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.27,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          166.01938737236375,
+          -767.4793548370131,
+          1128.25984778423
+        ]
+      }
+    },
+    "wideOverhand": {
+      "tuples": [
+        {
+          "id": "single arm iso lateral row machine",
+          "attachment": "",
+          "position": "wideOverhand",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        387.8997328516861,
+        -562.3035592736301,
+        1957.8628400481593
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/ilrow/wideOverhand-start.webp",
+          "px": 480,
+          "sha256": "847567feab2e9e02f8d03aed716cb2359c80e4c8239f775e9e6814a802171d4a",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "finish": {
+          "file": "rendered/ilrow/wideOverhand-finish.webp",
+          "px": 480,
+          "sha256": "b86d7caeeb99406c6c066e17e16b2345e8a957a92e0125fd43f31baf88ea29e2",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "thumb": {
+          "file": "rendered/ilrow/wideOverhand-thumb.webp",
+          "px": 160,
+          "sha256": "36a10206489543275a2af7c347158339918746f690f9ced14e27961112353cee",
+          "bounds": [
+            4,
+            7,
+            156,
+            153
+          ]
+        },
+        "detail": {
+          "file": "rendered/ilrow/wideOverhand-detail.webp",
+          "px": 288,
+          "sha256": "2e823ffbb05f60ee7d6471fe68f092bc5f648707b317ccdf8b888c125a397a49",
+          "bounds": [
+            41,
+            9,
+            260,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "bilateral": false,
+          "degrees": 0,
+          "load": [
+            453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              0,
+              428,
+              932
+            ],
+            [
+              235,
+              709,
+              1216
+            ]
+          ],
+          "rails": [
+            [
+              0,
+              0.6198986750606202,
+              0.784681867165342
+            ],
+            [
+              0.9911197057469107,
+              -0.059467182344814636,
+              -0.11893436468962927
+            ]
+          ],
+          "wristBend": [
+            21.905290221617605,
+            5.585526200619447
+          ]
+        },
+        {
+          "bilateral": false,
+          "degrees": 39,
+          "load": [
+            438.33332309693014,
+            922.1487215617499,
+            651.7620768808362
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              0,
+              428,
+              932
+            ],
+            [
+              347.5542256674242,
+              258.7830973303033,
+              1270.501614529598
+            ]
+          ],
+          "rails": [
+            [
+              0,
+              0.6198986750606202,
+              0.784681867165342
+            ],
+            [
+              0.9568555582474402,
+              0.07758940765306749,
+              -0.2800130791070763
+            ]
+          ],
+          "wristBend": [
+            21.905290221617605,
+            19.999999999999975
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.27,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          166.01938737236375,
+          -767.4793548370131,
+          1128.25984778423
+        ]
+      }
+    },
+    "bothCloseNeutral": {
+      "tuples": [
+        {
+          "id": "iso lateral row machine",
+          "attachment": "",
+          "position": "closeNeutral",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        387.8997328516861,
+        -562.3035592736301,
+        1957.8628400481593
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/ilrow/bothCloseNeutral-start.webp",
+          "px": 480,
+          "sha256": "4cb7eaa9ab7050738dba44ad4d9e1d9c50f88a376f6a4d69a9d5667f38aa842f",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "finish": {
+          "file": "rendered/ilrow/bothCloseNeutral-finish.webp",
+          "px": 480,
+          "sha256": "7b38535a546d1ba4667aaa17843847038d3ec3d2546c625ab262cadb9b7e5c0f",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "thumb": {
+          "file": "rendered/ilrow/bothCloseNeutral-thumb.webp",
+          "px": 160,
+          "sha256": "85678d71c88884514f466889d47ead677aa972dd6ebb3ad330460b0e055e97b7",
+          "bounds": [
+            4,
+            7,
+            156,
+            153
+          ]
+        },
+        "detail": {
+          "file": "rendered/ilrow/bothCloseNeutral-detail.webp",
+          "px": 288,
+          "sha256": "427ff73ffe7e4bbddd18faafdc62c783872bcac8474b2aa332370ce6669e02ab",
+          "bounds": [
+            41,
+            25,
+            260,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "bilateral": true,
+          "degrees": 0,
+          "load": [
+            453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              -88,
+              673,
+              1137
+            ],
+            [
+              88,
+              673,
+              1137
+            ]
+          ],
+          "rails": [
+            [
+              0.09585300518739416,
+              0.2683884145247037,
+              0.9585300518739416
+            ],
+            [
+              -0.09585300518739416,
+              0.2683884145247037,
+              0.9585300518739416
+            ]
+          ],
+          "wristBend": [
+            15.324622043079026,
+            15.324622043079026
+          ]
+        },
+        {
+          "bilateral": true,
+          "degrees": 41,
+          "load": [
+            438.9419465741063,
+            919.7142276530452,
+            668.0024346204326
+          ],
+          "leftLoad": [
+            -438.9419465741063,
+            919.7142276530452,
+            668.0024346204326
+          ],
+          "contacts": [
+            [
+              -193.78124915439784,
+              249.87500338240864,
+              1205.5288454032172
+            ],
+            [
+              193.78124915439784,
+              249.87500338240864,
+              1205.5288454032172
+            ]
+          ],
+          "rails": [
+            [
+              -0.07353927051252063,
+              -0.40918068827495546,
+              0.9094850961040098
+            ],
+            [
+              0.07353927051252063,
+              -0.40918068827495546,
+              0.9094850961040098
+            ]
+          ],
+          "wristBend": [
+            11.579854327351093,
+            11.579854327351093
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.27,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          166.01938737236375,
+          -767.4793548370131,
+          1128.25984778423
+        ]
+      }
+    },
+    "bothWideNeutral": {
+      "tuples": [
+        {
+          "id": "iso lateral row machine",
+          "attachment": "",
+          "position": "wideNeutral",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        387.8997328516861,
+        -562.3035592736301,
+        1957.8628400481593
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/ilrow/bothWideNeutral-start.webp",
+          "px": 480,
+          "sha256": "02ef5151e6b4b8e20fc6db583d53fc64ecbca042d9ad6a5e6aa58fb5dc19661d",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "finish": {
+          "file": "rendered/ilrow/bothWideNeutral-finish.webp",
+          "px": 480,
+          "sha256": "ae74eb3e6a9ebf7023b57bbc38f50a1800e8df2b34d2a0c0f98b0c1a731b405f",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "thumb": {
+          "file": "rendered/ilrow/bothWideNeutral-thumb.webp",
+          "px": 160,
+          "sha256": "b793fa566fc75093bf5ab2c517f7c0237a9cc3f8bca0a424e49c76b1783a8fb2",
+          "bounds": [
+            4,
+            7,
+            156,
+            153
+          ]
+        },
+        "detail": {
+          "file": "rendered/ilrow/bothWideNeutral-detail.webp",
+          "px": 288,
+          "sha256": "5c38270dd3a75b7082b3c05d50b55ac416d95a5a016469df7a8b0d7ba8316fb7",
+          "bounds": [
+            25,
+            28,
+            262,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "bilateral": true,
+          "degrees": 0,
+          "load": [
+            453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              -325,
+              680,
+              1134
+            ],
+            [
+              325,
+              680,
+              1134
+            ]
+          ],
+          "rails": [
+            [
+              -0.07381820431443553,
+              0.37831829711148207,
+              0.9227275539304441
+            ],
+            [
+              0.07381820431443553,
+              0.37831829711148207,
+              0.9227275539304441
+            ]
+          ],
+          "wristBend": [
+            15.609319325944394,
+            15.609319325944394
+          ]
+        },
+        {
+          "bilateral": true,
+          "degrees": 49,
+          "load": [
+            442.7374633753134,
+            904.5321604482168,
+            731.7932202969612
+          ],
+          "leftLoad": [
+            -442.7374633753134,
+            904.5321604482168,
+            731.7932202969612
+          ],
+          "contacts": [
+            [
+              -446.549587737216,
+              193.80164905113608,
+              1141.6991788527516
+            ],
+            [
+              446.549587737216,
+              193.80164905113608,
+              1141.6991788527516
+            ]
+          ],
+          "rails": [
+            [
+              -0.27184070632848656,
+              -0.41377171094472204,
+              0.8688472832464328
+            ],
+            [
+              0.27184070632848656,
+              -0.41377171094472204,
+              0.8688472832464328
+            ]
+          ],
+          "wristBend": [
+            14.010190098864259,
+            14.010190098864259
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.27,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          166.01938737236375,
+          -767.4793548370131,
+          1128.25984778423
+        ]
+      }
+    },
+    "bothCloseOverhand": {
+      "tuples": [
+        {
+          "id": "iso lateral row machine",
+          "attachment": "",
+          "position": "closeOverhand",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        387.8997328516861,
+        -562.3035592736301,
+        1957.8628400481593
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/ilrow/bothCloseOverhand-start.webp",
+          "px": 480,
+          "sha256": "84b8687864e46e1c1f569228ff2b14f971373f2d1db319c8968c1e7652397a37",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "finish": {
+          "file": "rendered/ilrow/bothCloseOverhand-finish.webp",
+          "px": 480,
+          "sha256": "4b001bcd71b158713f142c376b6bc14d6118e566b9cf6271fd64f31d5ff3e0e2",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "thumb": {
+          "file": "rendered/ilrow/bothCloseOverhand-thumb.webp",
+          "px": 160,
+          "sha256": "8c0f87404b9a7e2741680b651ea110b9c408c1a44573099a9163d36496aad019",
+          "bounds": [
+            4,
+            7,
+            156,
+            153
+          ]
+        },
+        "detail": {
+          "file": "rendered/ilrow/bothCloseOverhand-detail.webp",
+          "px": 288,
+          "sha256": "ce9b048ef1234bac762aeae6a1ae3a95d1980888acb2de8c692162952d311336",
+          "bounds": [
+            41,
+            31,
+            257,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "bilateral": true,
+          "degrees": 0,
+          "load": [
+            453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              -181,
+              654,
+              1056
+            ],
+            [
+              181,
+              654,
+              1056
+            ]
+          ],
+          "rails": [
+            [
+              0.9819980418978568,
+              0.029459941256935702,
+              0.1865796279605928
+            ],
+            [
+              0.9819980418978568,
+              -0.029459941256935702,
+              -0.1865796279605928
+            ]
+          ],
+          "wristBend": [
+            4.51275983394064,
+            4.51275983394064
+          ]
+        },
+        {
+          "bilateral": true,
+          "degrees": 55,
+          "load": [
+            446.97851954227053,
+            887.5679357803884,
+            777.8656902648086
+          ],
+          "leftLoad": [
+            -446.97851954227053,
+            887.5679357803884,
+            777.8656902648086
+          ],
+          "contacts": [
+            [
+              -301.7720056870413,
+              170.91197725183463,
+              1076.5640690043435
+            ],
+            [
+              301.7720056870413,
+              170.91197725183463,
+              1076.5640690043435
+            ]
+          ],
+          "rails": [
+            [
+              0.9173415597488088,
+              -0.22916598733925636,
+              0.3255263629945303
+            ],
+            [
+              0.9173415597488088,
+              0.22916598733925636,
+              -0.3255263629945303
+            ]
+          ],
+          "wristBend": [
+            18.892125482806097,
+            18.892125482806097
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.27,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          166.01938737236375,
+          -767.4793548370131,
+          1128.25984778423
+        ]
+      }
+    },
+    "bothWideOverhand": {
+      "tuples": [
+        {
+          "id": "iso lateral row machine",
+          "attachment": "",
+          "position": "wideOverhand",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        387.8997328516861,
+        -562.3035592736301,
+        1957.8628400481593
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/ilrow/bothWideOverhand-start.webp",
+          "px": 480,
+          "sha256": "e826c6d62b909ed9ee8664af9330d6ddde4eba9d4c284131e30d74db1c5d0b3b",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "finish": {
+          "file": "rendered/ilrow/bothWideOverhand-finish.webp",
+          "px": 480,
+          "sha256": "c2b2634d0dc236c98980d985f6e293e2d1ee34d569d41bafe3afd9be700af512",
+          "bounds": [
+            16,
+            24,
+            463,
+            455
+          ]
+        },
+        "thumb": {
+          "file": "rendered/ilrow/bothWideOverhand-thumb.webp",
+          "px": 160,
+          "sha256": "cc3c49f5027240551b570c06e60c958dac9d5ae6526e3fa3f0bc147942343e7f",
+          "bounds": [
+            4,
+            7,
+            156,
+            153
+          ]
+        },
+        "detail": {
+          "file": "rendered/ilrow/bothWideOverhand-detail.webp",
+          "px": 288,
+          "sha256": "cfb9c03def5f03694da0f17a4c26ccb0fd4d36e8090211fd1901b32bd39a3c29",
+          "bounds": [
+            41,
+            24,
+            260,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "bilateral": true,
+          "degrees": 0,
+          "load": [
+            453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "leftLoad": [
+            -453.813303928441,
+            860.2287982357064,
+            344
+          ],
+          "contacts": [
+            [
+              -235,
+              709,
+              1216
+            ],
+            [
+              235,
+              709,
+              1216
+            ]
+          ],
+          "rails": [
+            [
+              0.9911197057469107,
+              0.059467182344814636,
+              0.11893436468962927
+            ],
+            [
+              0.9911197057469107,
+              -0.059467182344814636,
+              -0.11893436468962927
+            ]
+          ],
+          "wristBend": [
+            5.585526200619447,
+            5.585526200619447
+          ]
+        },
+        {
+          "bilateral": true,
+          "degrees": 39,
+          "load": [
+            438.33332309693014,
+            922.1487215617499,
+            651.7620768808362
+          ],
+          "leftLoad": [
+            -438.33332309693014,
+            922.1487215617499,
+            651.7620768808362
+          ],
+          "contacts": [
+            [
+              -347.5542256674242,
+              258.7830973303033,
+              1270.501614529598
+            ],
+            [
+              347.5542256674242,
+              258.7830973303033,
+              1270.501614529598
+            ]
+          ],
+          "rails": [
+            [
+              0.9568555582474402,
+              -0.07758940765306749,
+              0.2800130791070763
+            ],
+            [
+              0.9568555582474402,
+              0.07758940765306749,
+              -0.2800130791070763
+            ]
+          ],
+          "wristBend": [
+            19.999999999999975,
+            19.999999999999975
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.27,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          166.01938737236375,
+          -767.4793548370131,
+          1128.25984778423
+        ]
+      }
+    }
+  }
+}

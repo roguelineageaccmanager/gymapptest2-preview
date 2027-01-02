@@ -1,0 +1,318 @@
+{
+  "family": "mn5p",
+  "source": "../../studies/mn5p/scene.mjs",
+  "sha256": "3db2d341b2b0c980f28e3dec05991aefca76da018c6d9c82c5ba019ede6d4a28",
+  "checks": {
+    "samples": 202,
+    "meshSamples": 10,
+    "variants": {
+      "bilateral": {
+        "ankleAngleDeg": [
+          85.145,
+          116.555
+        ],
+        "heelLiftMm": 96.711
+      },
+      "single": {
+        "ankleAngleDeg": [
+          85.145,
+          116.555
+        ],
+        "heelLiftMm": 96.711
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "bilateral": {
+      "tuples": [
+        {
+          "id": "standing calf raise",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "stack calf raise",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        266.6578428983321,
+        -792.8983507239421,
+        2096.923441771771
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mn5p/bilateral-start.webp",
+          "px": 480,
+          "sha256": "db196daf73659a675fe602eb79afc275df5eb0385fc95d45597adf830d5bf4a4",
+          "bounds": [
+            101,
+            26,
+            388,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mn5p/bilateral-finish.webp",
+          "px": 480,
+          "sha256": "a9b95177a746df85a505139412f775da7a88c8d69449d36ea558ab9af1ac87ac",
+          "bounds": [
+            101,
+            16,
+            388,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mn5p/bilateral-thumb.webp",
+          "px": 160,
+          "sha256": "9f57d73ebf982de416be2fa617ef21616f94ff1b20157f3cef7652e5aa3db777",
+          "bounds": [
+            32,
+            7,
+            130,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "hands": [
+            [
+              -212,
+              292,
+              1480.136
+            ],
+            [
+              212,
+              292,
+              1480.136
+            ]
+          ],
+          "wristBend": [
+            0.692,
+            0.692
+          ],
+          "hip": [
+            0,
+            0,
+            1086.136
+          ],
+          "kneeFlex": [
+            10,
+            10
+          ],
+          "ankleCenters": [
+            [
+              -125,
+              2,
+              221
+            ],
+            [
+              125,
+              2,
+              221
+            ]
+          ],
+          "heelLiftMm": [
+            0,
+            0
+          ],
+          "carriageOffsetMm": 55.136
+        },
+        {
+          "hands": [
+            [
+              -212,
+              292,
+              1533.89
+            ],
+            [
+              212,
+              292,
+              1533.89
+            ]
+          ],
+          "wristBend": [
+            0.692,
+            0.692
+          ],
+          "hip": [
+            0,
+            0,
+            1139.89
+          ],
+          "kneeFlex": [
+            10,
+            10
+          ],
+          "ankleCenters": [
+            [
+              -125,
+              53.716,
+              276.422
+            ],
+            [
+              125,
+              53.716,
+              276.422
+            ]
+          ],
+          "heelLiftMm": [
+            96.711,
+            96.711
+          ],
+          "carriageOffsetMm": 108.89
+        }
+      ]
+    },
+    "single": {
+      "tuples": [
+        {
+          "id": "single leg standing calf raise",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        266.6578428983321,
+        -792.8983507239421,
+        2096.923441771771
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mn5p/single-start.webp",
+          "px": 480,
+          "sha256": "6fb121b0e61ef2e14564426224d6a8ddbeb4268c11a2d7437f289f386f852b5e",
+          "bounds": [
+            91,
+            26,
+            388,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mn5p/single-finish.webp",
+          "px": 480,
+          "sha256": "e9402ed3ef2e24279921b7260c3fe183dca035ab181ce692d811089652048f46",
+          "bounds": [
+            91,
+            16,
+            388,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mn5p/single-thumb.webp",
+          "px": 160,
+          "sha256": "15e41e5622f66fffd2c65ce19baeb30e075f83311d0fbb09425b2f890922d398",
+          "bounds": [
+            29,
+            7,
+            130,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "hands": [
+            [
+              -212,
+              292,
+              1480.136
+            ],
+            [
+              212,
+              292,
+              1480.136
+            ]
+          ],
+          "wristBend": [
+            0.692,
+            0.692
+          ],
+          "hip": [
+            0,
+            0,
+            1086.136
+          ],
+          "kneeFlex": [
+            65.087,
+            10
+          ],
+          "ankleCenters": [
+            [
+              -146,
+              -226.408,
+              391.391
+            ],
+            [
+              125,
+              2,
+              221
+            ]
+          ],
+          "heelLiftMm": [
+            null,
+            0
+          ],
+          "carriageOffsetMm": 55.136
+        },
+        {
+          "hands": [
+            [
+              -212,
+              292,
+              1533.89
+            ],
+            [
+              212,
+              292,
+              1533.89
+            ]
+          ],
+          "wristBend": [
+            0.692,
+            0.692
+          ],
+          "hip": [
+            0,
+            0,
+            1139.89
+          ],
+          "kneeFlex": [
+            65.087,
+            10
+          ],
+          "ankleCenters": [
+            [
+              -146,
+              -226.408,
+              445.146
+            ],
+            [
+              125,
+              53.716,
+              276.422
+            ]
+          ],
+          "heelLiftMm": [
+            null,
+            96.711
+          ],
+          "carriageOffsetMm": 108.89
+        }
+      ]
+    }
+  }
+}

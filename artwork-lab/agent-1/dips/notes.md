@@ -1,0 +1,7 @@
+# Plate-Loaded Triceps Dip
+
+[Technogym MG55](https://www.technogym.com/en-US/product/pure-strength-seated-dip_MG55.html) describes a forward-facing seat with thigh rollers, a declining press arc and angled handles. The [manufacturer photograph](https://webapi-prod.technogym.com/dw/image/v2/BFLQ_PRD/on/demandware.static/-/Sites-tg-catalog-master/default/dwa29d391c/product/MG55/pure-strength-seated-dip_MG55_gallery01.jpg) shows an open seat, a pair of angular returns, two moving horns and two storage horns. The two lever arms rise together in this illustration. The loaded and stored discs each measure 450 mm across in the study, illustrating a 20 kg visual standard. Seat height, stroke, pivot locations, peg spacing and tube profiles are estimates.
+
+The source shows one distinct pair of handles. Keep both Close and Wide unassigned until there is evidence of exact width options. The weight-stack Seated Triceps Dip Machine with back support has a different mechanism, as does the kneeling MB91.
+
+The validation checks 101 intermediate poses, with six full mesh samples for finger contact, both grip axes, soles, thigh rollers, saddle height, rigid lever lengths, moving and stationary discs. Internal frame clearance is not exhaustively measured. The +65°/+32° camera partly conceals the far arm at the finish. Inspect the +28°/+61° grip detail for both hands and the handle returns. The paired study and thumbnail use the same full framing.

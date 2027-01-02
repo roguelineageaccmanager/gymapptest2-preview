@@ -1,0 +1,289 @@
+{
+  "family": "armcurl",
+  "source": "../armcurl/scene.mjs",
+  "sha256": "c6e26d28ed3cb4d3e35b55fee34e771b31235492612bb92eef1c9bd96927a030",
+  "checks": {
+    "MG60": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxStep": 6.938623537128991e-13,
+      "plateDiameter": 450
+    },
+    "MN6P": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxStep": 6.938623537128991e-13,
+      "plateDiameter": null
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "MG60": {
+      "tuples": [
+        {
+          "id": "plate loaded preacher curl",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        388.8849253338219,
+        -571.7340383850056,
+        1787.4047964636654
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/armcurl/MG60-start.webp",
+          "px": 480,
+          "sha256": "4bdad2efab9461a8876b52604cc44f49c89073c88f09fb62fd1b53d2cf3d2d1a",
+          "bounds": [
+            36,
+            55,
+            388,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/armcurl/MG60-finish.webp",
+          "px": 480,
+          "sha256": "1a01af3dc7a4c997da8f79f121a03dba93b2904dea5c4026392ced2bce52a7ec",
+          "bounds": [
+            36,
+            16,
+            444,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/armcurl/MG60-thumb.webp",
+          "px": 160,
+          "sha256": "2d31ba6de1d849a228bdcaf94dcc1a659a984cfe743a6c4c16f7be2d37abf81b",
+          "bounds": [
+            10,
+            17,
+            130,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/armcurl/MG60-detail.webp",
+          "px": 288,
+          "sha256": "38ce860fcaaf8fe279ea55830db196161864017b5fefdabad0ac2cb41fe50392",
+          "bounds": [
+            32,
+            9,
+            255,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MG60",
+          "contacts": [
+            [
+              -197,
+              711.1503845321569,
+              700.9114167657116
+            ],
+            [
+              197,
+              711.1503845321569,
+              700.9114167657116
+            ]
+          ],
+          "pivots": [
+            [
+              -197,
+              410.95317306823506,
+              847.3273797932634
+            ],
+            [
+              197,
+              410.95317306823506,
+              847.3273797932634
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "machine": "MG60",
+          "contacts": [
+            [
+              -197,
+              463.2022843916722,
+              1177.2152855520394
+            ],
+            [
+              197,
+              463.2022843916722,
+              1177.2152855520394
+            ]
+          ],
+          "pivots": [
+            [
+              -197,
+              410.95317306823506,
+              847.3273797932634
+            ],
+            [
+              197,
+              410.95317306823506,
+              847.3273797932634
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.46,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          210.7634296342882,
+          -684.3129902530793,
+          1075.2789119895067
+        ]
+      },
+      "stationYaw": 0
+    },
+    "MN6P": {
+      "tuples": [
+        {
+          "id": "machine preacher curls",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        163.1139373026987,
+        -818.2661937354871,
+        1902.8460097905563
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/armcurl/MN6P-start.webp",
+          "px": 480,
+          "sha256": "aa1b0621536a444640105104cab428ab1f70959801a5ff98f2ec4d35ae569134",
+          "bounds": [
+            76,
+            16,
+            403,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/armcurl/MN6P-finish.webp",
+          "px": 480,
+          "sha256": "264c3f5fbbc17643d91603f1b74db0453fd32554f2bc0a75a614098fc707499e",
+          "bounds": [
+            76,
+            16,
+            384,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/armcurl/MN6P-thumb.webp",
+          "px": 160,
+          "sha256": "d80eb88f4f41254c1e914f99a3b6d527e9ed53088fa29f88f997e48d17f5022b",
+          "bounds": [
+            24,
+            4,
+            134,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/armcurl/MN6P-detail.webp",
+          "px": 288,
+          "sha256": "38ce860fcaaf8fe279ea55830db196161864017b5fefdabad0ac2cb41fe50392",
+          "bounds": [
+            32,
+            9,
+            255,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MN6P",
+          "contacts": [
+            [
+              -197,
+              711.1503845321569,
+              700.9114167657116
+            ],
+            [
+              197,
+              711.1503845321569,
+              700.9114167657116
+            ]
+          ],
+          "pivots": [
+            [
+              -197,
+              410.95317306823506,
+              847.3273797932634
+            ],
+            [
+              197,
+              410.95317306823506,
+              847.3273797932634
+            ]
+          ],
+          "plateDiameter": null
+        },
+        {
+          "machine": "MN6P",
+          "contacts": [
+            [
+              -197,
+              463.2022843916722,
+              1177.2152855520394
+            ],
+            [
+              197,
+              463.2022843916722,
+              1177.2152855520394
+            ]
+          ],
+          "pivots": [
+            [
+              -197,
+              410.95317306823506,
+              847.3273797932634
+            ],
+            [
+              197,
+              410.95317306823506,
+              847.3273797932634
+            ]
+          ],
+          "plateDiameter": null
+        }
+      ],
+      "detail": {
+        "time": 0.46,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          210.7634296342882,
+          -684.3129902530793,
+          1075.2789119895067
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

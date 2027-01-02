@@ -1,0 +1,174 @@
+{
+  "family": "rear",
+  "source": "../rear/scene.mjs",
+  "sha256": "61d9bf814c843fbe5ac023c97f2abe5d91a562e582338074b8f315eb665d3c3b",
+  "checks": {
+    "samples": 25,
+    "visualPlateKg": 20,
+    "diameterMm": 450,
+    "treadMarginMm": 57.5,
+    "chestGapMm": 0,
+    "handleToArmMm": 18.289,
+    "loadClearanceMm": 165.307,
+    "maxWristDeg": 19,
+    "ankleDeg": [
+      76.621,
+      101
+    ]
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "MG40": {
+      "tuples": [
+        {
+          "id": "plate loaded rear kick",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -100.70090725051818,
+        -739.0126824168076,
+        2288.9726502286903
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/rear/MG40-start.webp",
+          "px": 480,
+          "sha256": "21c7447d6b25db427208c3eb362b063eff7c9ca7e5e1599a0e27fd0979bf145b",
+          "bounds": [
+            76,
+            49,
+            463,
+            430
+          ]
+        },
+        "finish": {
+          "file": "rendered/rear/MG40-finish.webp",
+          "px": 480,
+          "sha256": "dec1002eca215e2715f3a55fcf608f41a5140a175c36a7ad53b64f28fc662b49",
+          "bounds": [
+            16,
+            49,
+            463,
+            430
+          ]
+        },
+        "thumb": {
+          "file": "rendered/rear/MG40-thumb.webp",
+          "px": 160,
+          "sha256": "a41a24ec0c892fd6111f7bccc64c151279e0c1a61082b1398c9ca78687563e07",
+          "bounds": [
+            24,
+            15,
+            156,
+            144
+          ]
+        },
+        "detail": {
+          "file": "rendered/rear/MG40-detail.webp",
+          "px": 288,
+          "sha256": "f693f0bf26cc440a4438b47bf8f407dc9a70f4ed162246923a4a1096d4e76185",
+          "bounds": [
+            9,
+            25,
+            278,
+            262
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MG40",
+          "pivot": [
+            -356,
+            -17,
+            1597
+          ],
+          "plateDiameter": 450,
+          "plateCenter": [
+            -546,
+            -468,
+            1163
+          ],
+          "visualPlateKg": 20,
+          "angle": 0,
+          "support": [
+            0,
+            375.7182763691686,
+            928.178838961127
+          ],
+          "center": [
+            10,
+            -384.45898033750314,
+            396.9366090222908
+          ],
+          "normal": [
+            0,
+            0.9510565162951535,
+            0.3090169943749474
+          ],
+          "rising": [
+            0,
+            -0.30901699437494745,
+            0.9510565162951535
+          ]
+        },
+        {
+          "machine": "MG40",
+          "pivot": [
+            -356,
+            -17,
+            1597
+          ],
+          "plateDiameter": 450,
+          "plateCenter": [
+            -546,
+            -621.8608631067777,
+            1436.0641858326003
+          ],
+          "visualPlateKg": 20,
+          "angle": 29,
+          "support": [
+            0,
+            375.7182763691686,
+            928.178838961127
+          ],
+          "center": [
+            10,
+            -920.1891426199627,
+            725.548557147897
+          ],
+          "normal": [
+            0,
+            0.981627183447664,
+            -0.1908089953765448
+          ],
+          "rising": [
+            0,
+            0.1908089953765448,
+            0.981627183447664
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.4,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          12.251544720283619,
+          639.0650416297029
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

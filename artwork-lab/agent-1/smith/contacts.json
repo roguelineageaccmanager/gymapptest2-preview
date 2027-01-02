@@ -1,0 +1,222 @@
+{
+  "smith-machine-bench-press": {
+    "samples": 9,
+    "id": "smith machine bench press",
+    "startHeight": 1180.962,
+    "finishHeight": 723,
+    "travelMm": 457.962,
+    "maxWrist": 24,
+    "minStopGapMm": 83,
+    "minShaftBodyGapMm": 20.128
+  },
+  "smith-machine-close-grip-bench-press": {
+    "samples": 9,
+    "id": "smith machine close grip bench press",
+    "startHeight": 1196.911,
+    "finishHeight": 723,
+    "travelMm": 473.911,
+    "maxWrist": 24,
+    "minStopGapMm": 83,
+    "minShaftBodyGapMm": 20.128
+  },
+  "smith-machine-decline-press": {
+    "samples": 9,
+    "id": "smith machine decline press",
+    "startHeight": 1300.587,
+    "finishHeight": 841.318,
+    "travelMm": 459.269,
+    "maxWrist": 24,
+    "minStopGapMm": 89.367,
+    "minShaftBodyGapMm": 11.52
+  },
+  "smith-machine-incline-bench-press": {
+    "samples": 9,
+    "id": "smith machine incline bench press",
+    "startHeight": 1450.637,
+    "finishHeight": 922,
+    "travelMm": 528.637,
+    "maxWrist": 24,
+    "minStopGapMm": 20,
+    "minShaftBodyGapMm": 7.448
+  },
+  "smith-incline-shoulder-raise": {
+    "samples": 9,
+    "id": "smith incline shoulder raise",
+    "startHeight": 1445.713,
+    "finishHeight": 1509.713,
+    "travelMm": 64,
+    "maxWrist": 1.615,
+    "minStopGapMm": 559.713,
+    "minShaftBodyGapMm": 29.201
+  },
+  "jm-press": {
+    "samples": 9,
+    "id": "jm press",
+    "startHeight": 1205.887,
+    "finishHeight": 771,
+    "travelMm": 434.887,
+    "maxWrist": 24,
+    "minStopGapMm": 131,
+    "minShaftBodyGapMm": 27.636
+  },
+  "smith-machine-shoulder-press": {
+    "samples": 9,
+    "id": "smith machine shoulder press",
+    "startHeight": 1698.915,
+    "finishHeight": 1202.915,
+    "travelMm": 496,
+    "maxWrist": 24.961,
+    "minStopGapMm": 266.915,
+    "minShaftBodyGapMm": 27.493
+  },
+  "smith-machine-squat": {
+    "samples": 9,
+    "id": "smith machine squat",
+    "startHeight": 1510.301,
+    "finishHeight": 1089.968,
+    "travelMm": 420.333,
+    "maxWrist": 21.847,
+    "minStopGapMm": 219.968,
+    "minShaftBodyGapMm": 0.29
+  },
+  "chair-squat": {
+    "samples": 9,
+    "id": "chair squat",
+    "startHeight": 1436.114,
+    "finishHeight": 1094.545,
+    "travelMm": 341.569,
+    "maxWrist": 21.847,
+    "minStopGapMm": 224.545,
+    "minShaftBodyGapMm": 0.29
+  },
+  "smith-machine-hack-squat": {
+    "samples": 9,
+    "id": "smith machine hack squat",
+    "startHeight": 1404.85,
+    "finishHeight": 1063.492,
+    "travelMm": 341.358,
+    "maxWrist": 26.383,
+    "minStopGapMm": 193.492,
+    "minShaftBodyGapMm": 0.29
+  },
+  "smith-machine-calf-raise": {
+    "samples": 9,
+    "id": "smith machine calf raise",
+    "startHeight": 1620.831,
+    "finishHeight": 1705.232,
+    "travelMm": 84.401,
+    "maxWrist": 21.847,
+    "minStopGapMm": 212.831,
+    "minShaftBodyGapMm": 0.29
+  },
+  "smith-machine-reverse-calf-raises": {
+    "samples": 9,
+    "id": "smith machine reverse calf raises",
+    "startHeight": 1634.951,
+    "finishHeight": 1652.766,
+    "travelMm": 17.815,
+    "maxWrist": 21.847,
+    "minStopGapMm": 226.951,
+    "minShaftBodyGapMm": 0.29
+  },
+  "smith-single-leg-split-squat": {
+    "samples": 9,
+    "id": "smith single leg split squat",
+    "startHeight": 1424,
+    "finishHeight": 1148.825,
+    "travelMm": 275.175,
+    "maxWrist": 21.847,
+    "minStopGapMm": 278.825,
+    "minShaftBodyGapMm": 0.29
+  },
+  "smith-machine-pistol-squat": {
+    "samples": 9,
+    "id": "smith machine pistol squat",
+    "startHeight": 1487.655,
+    "finishHeight": 1050.554,
+    "travelMm": 437.101,
+    "maxWrist": 21.847,
+    "minStopGapMm": 180.554,
+    "minShaftBodyGapMm": 0.29
+  },
+  "lunge-sprint": {
+    "samples": 9,
+    "id": "lunge sprint",
+    "startHeight": 1383,
+    "finishHeight": 1124.828,
+    "travelMm": 258.172,
+    "maxWrist": 21.847,
+    "minStopGapMm": 254.828,
+    "minShaftBodyGapMm": 0.29
+  },
+  "smith-machine-behind-the-back-shrug": {
+    "samples": 9,
+    "id": "smith machine behind the back shrug",
+    "startHeight": 841.916,
+    "finishHeight": 922.916,
+    "travelMm": 81,
+    "maxWrist": 5.341,
+    "minStopGapMm": 68.916,
+    "minShaftBodyGapMm": 29.031
+  },
+  "smith-machine-upright-row": {
+    "samples": 9,
+    "id": "smith machine upright row",
+    "startHeight": 874.685,
+    "finishHeight": 1401,
+    "travelMm": 526.315,
+    "maxWrist": 32,
+    "minStopGapMm": 164.685,
+    "minShaftBodyGapMm": 26.653
+  },
+  "smith-machine-one-arm-upright-row": {
+    "samples": 9,
+    "id": "smith machine one arm upright row",
+    "startHeight": 894.493,
+    "finishHeight": 1299,
+    "travelMm": 404.507,
+    "maxWrist": 32,
+    "minStopGapMm": 184.493,
+    "minShaftBodyGapMm": 26.653
+  },
+  "smith-machine-bent-over-row": {
+    "samples": 9,
+    "id": "smith machine bent over row",
+    "startHeight": 387.609,
+    "finishHeight": 849.121,
+    "travelMm": 461.512,
+    "maxWrist": 18.746,
+    "minStopGapMm": 13.609,
+    "minShaftBodyGapMm": 2.437
+  },
+  "smith-machine-stiff-legged-deadlift": {
+    "samples": 9,
+    "id": "smith machine stiff legged deadlift",
+    "startHeight": 861.609,
+    "finishHeight": 386.87,
+    "travelMm": 474.739,
+    "maxWrist": 3.858,
+    "minStopGapMm": 12.87,
+    "minShaftBodyGapMm": 29.087
+  },
+  "smith-machine-hang-power-clean": {
+    "samples": 9,
+    "id": "smith machine hang power clean",
+    "startHeight": 543.948,
+    "finishHeight": 1502,
+    "travelMm": 958.052,
+    "maxWrist": 27.961,
+    "minStopGapMm": 169.948,
+    "minShaftBodyGapMm": 2.676
+  },
+  "smith-machine-hip-raise": {
+    "samples": 9,
+    "id": "smith machine hip raise",
+    "startHeight": 1505,
+    "finishHeight": 1611,
+    "travelMm": 106,
+    "maxWrist": 28,
+    "minStopGapMm": 158,
+    "minShaftBodyGapMm": 3.028
+  }
+}

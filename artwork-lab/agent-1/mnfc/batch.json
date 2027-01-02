@@ -1,0 +1,8 @@
+[
+ {"id":"chest press machine","variant":"chest"},
+ {"id":"chest press machine","position":"overhand","variant":"chest"},
+ {"id":"single arm chest press machine","variant":"one"},
+ {"id":"single arm machine chest press","variant":"one"},
+ {"id":"machine shoulder press","variant":"shoulder"},
+ {"id":"machine shoulder press","position":"overhand","variant":"shoulder"}
+]

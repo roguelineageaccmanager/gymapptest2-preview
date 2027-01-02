@@ -1,0 +1,42 @@
+[
+  {
+    "id": "single arm iso lateral row machine",
+    "position": "closeNeutral",
+    "variant": "closeNeutral"
+  },
+  {
+    "id": "single arm iso lateral row machine",
+    "position": "wideNeutral",
+    "variant": "wideNeutral"
+  },
+  {
+    "id": "single arm iso lateral row machine",
+    "position": "closeOverhand",
+    "variant": "closeOverhand"
+  },
+  {
+    "id": "single arm iso lateral row machine",
+    "position": "wideOverhand",
+    "variant": "wideOverhand"
+  },
+  {
+    "id": "iso lateral row machine",
+    "position": "closeNeutral",
+    "variant": "bothCloseNeutral"
+  },
+  {
+    "id": "iso lateral row machine",
+    "position": "wideNeutral",
+    "variant": "bothWideNeutral"
+  },
+  {
+    "id": "iso lateral row machine",
+    "position": "closeOverhand",
+    "variant": "bothCloseOverhand"
+  },
+  {
+    "id": "iso lateral row machine",
+    "position": "wideOverhand",
+    "variant": "bothWideOverhand"
+  }
+]

@@ -1,0 +1,468 @@
+{
+  "family": "mnfc",
+  "source": "../mnfc/scene.mjs",
+  "sha256": "27b30a4453343c73229bfff01a3b66f3ce7feefd5bc425f60b7f9f6c18a15419",
+  "checks": {
+    "chest": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxElbowStep": 8.625
+    },
+    "one": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxElbowStep": 8.625
+    },
+    "shoulder": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxElbowStep": 8.496
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "chest": {
+      "tuples": [
+        {
+          "id": "chest press machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "chest press machine",
+          "attachment": "",
+          "position": "overhand",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -53.65145053028414,
+        -753.228906404612,
+        1953.3052905602792
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnfc/chest-start.webp",
+          "px": 480,
+          "sha256": "9fcb8c19afb7c262946ec368f5ed14cef1b00197c2bdb24b5348a29c36a6425a",
+          "bounds": [
+            43,
+            16,
+            436,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnfc/chest-finish.webp",
+          "px": 480,
+          "sha256": "c9b23cb735a91da3531cc0c017042d356b1b1b63d60d4eeaf6fd886b032818bf",
+          "bounds": [
+            43,
+            16,
+            436,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnfc/chest-thumb.webp",
+          "px": 160,
+          "sha256": "a6e98192bb0845ad613f9aa2f63def6c6ea1d181380497f50fd8c6bf80b14e65",
+          "bounds": [
+            13,
+            4,
+            146,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/mnfc/chest-detail.webp",
+          "px": 288,
+          "sha256": "fec71cecab9a0ffe2cf8d2e24e5af847108d75742525b18315670b69aec01f37",
+          "bounds": [
+            17,
+            16,
+            278,
+            271
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MNFC",
+          "contacts": [
+            [
+              -408.8178354430225,
+              121.65995051357763,
+              956.8629373228299
+            ],
+            [
+              408.8178354430225,
+              121.65995051357763,
+              956.8629373228299
+            ]
+          ],
+          "pivots": [
+            [
+              400,
+              -184,
+              1550
+            ],
+            [
+              -400,
+              -184,
+              1550
+            ]
+          ],
+          "loadRiseMm": 0,
+          "recline": 18.199,
+          "flex": [
+            118.961,
+            118.961
+          ]
+        },
+        {
+          "machine": "MNFC",
+          "contacts": [
+            [
+              -191.28614809302047,
+              535.1290837741368,
+              1067.651657675193
+            ],
+            [
+              191.28614809302047,
+              535.1290837741368,
+              1067.651657675193
+            ]
+          ],
+          "pivots": [
+            [
+              400,
+              -184,
+              1550
+            ],
+            [
+              -400,
+              -184,
+              1550
+            ]
+          ],
+          "loadRiseMm": 232,
+          "recline": 18.199,
+          "flex": [
+            25.712,
+            25.712
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.53,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          57.97531806859047,
+          -527.4502430556354,
+          1163.2062823615952
+        ]
+      }
+    },
+    "one": {
+      "tuples": [
+        {
+          "id": "single arm chest press machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "single arm machine chest press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -53.65145053028414,
+        -753.228906404612,
+        1953.3052905602792
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnfc/one-start.webp",
+          "px": 480,
+          "sha256": "9fcb8c19afb7c262946ec368f5ed14cef1b00197c2bdb24b5348a29c36a6425a",
+          "bounds": [
+            43,
+            16,
+            436,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnfc/one-finish.webp",
+          "px": 480,
+          "sha256": "703c52c2dbea1fa86cd8f21182ddafc8fce384db7fdf5c734cf05ac5b2374fef",
+          "bounds": [
+            43,
+            16,
+            436,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnfc/one-thumb.webp",
+          "px": 160,
+          "sha256": "a6e98192bb0845ad613f9aa2f63def6c6ea1d181380497f50fd8c6bf80b14e65",
+          "bounds": [
+            13,
+            4,
+            146,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/mnfc/one-detail.webp",
+          "px": 288,
+          "sha256": "61224053984381ad2e01a799fadde5619d97c7b10046c1e6cc9e0da6de313b2a",
+          "bounds": [
+            9,
+            67,
+            278,
+            271
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MNFC",
+          "contacts": [
+            [
+              -408.8178354430225,
+              121.65995051357763,
+              956.8629373228299
+            ],
+            [
+              408.8178354430225,
+              121.65995051357763,
+              956.8629373228299
+            ]
+          ],
+          "pivots": [
+            [
+              400,
+              -184,
+              1550
+            ],
+            [
+              -400,
+              -184,
+              1550
+            ]
+          ],
+          "loadRiseMm": 0,
+          "recline": 18.199,
+          "flex": [
+            118.961,
+            118.961
+          ]
+        },
+        {
+          "machine": "MNFC",
+          "contacts": [
+            [
+              -408.8178354430225,
+              121.65995051357763,
+              956.8629373228299
+            ],
+            [
+              191.28614809302047,
+              535.1290837741368,
+              1067.651657675193
+            ]
+          ],
+          "pivots": [
+            [
+              400,
+              -184,
+              1550
+            ],
+            [
+              -400,
+              -184,
+              1550
+            ]
+          ],
+          "loadRiseMm": 116,
+          "recline": 18.199,
+          "flex": [
+            118.961,
+            25.712
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.53,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          57.97531806859047,
+          -527.4502430556354,
+          1163.2062823615952
+        ]
+      }
+    },
+    "shoulder": {
+      "tuples": [
+        {
+          "id": "machine shoulder press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "machine shoulder press",
+          "attachment": "",
+          "position": "overhand",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -53.65145053028414,
+        -732.9611093772721,
+        1997.4080168917708
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnfc/shoulder-start.webp",
+          "px": 480,
+          "sha256": "310416cf040e7be03b63612bcd1c281e444b998edd307434bbc3c34728689204",
+          "bounds": [
+            48,
+            16,
+            432,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnfc/shoulder-finish.webp",
+          "px": 480,
+          "sha256": "5eb31ff3a2b358d97390d21a8a1f39675b4be86a3dcfc99437a59c91a4efd2b3",
+          "bounds": [
+            48,
+            16,
+            432,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnfc/shoulder-thumb.webp",
+          "px": 160,
+          "sha256": "c2afc571e59ee6159892f56c6c2a2b679e5e24510b7a603306680242f24fec2a",
+          "bounds": [
+            14,
+            4,
+            145,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/mnfc/shoulder-detail.webp",
+          "px": 288,
+          "sha256": "6c3b4d89f4ceb087681e21285d13edcebcb50d65d3929870f6ff40cfb4dd1e47",
+          "bounds": [
+            15,
+            9,
+            272,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MNEC",
+          "contacts": [
+            [
+              -344,
+              86.5,
+              1118
+            ],
+            [
+              344,
+              86.5,
+              1118
+            ]
+          ],
+          "pivots": [
+            [
+              -295,
+              -627,
+              1129
+            ],
+            [
+              295,
+              -627,
+              1129
+            ]
+          ],
+          "loadRiseMm": 0,
+          "recline": 18.199,
+          "flex": [
+            122.415,
+            122.415
+          ]
+        },
+        {
+          "machine": "MNEC",
+          "contacts": [
+            [
+              -344,
+              -179.05741906546885,
+              1684.473396469814
+            ],
+            [
+              344,
+              -179.05741906546885,
+              1684.473396469814
+            ]
+          ],
+          "pivots": [
+            [
+              -295,
+              -627,
+              1129
+            ],
+            [
+              295,
+              -627,
+              1129
+            ]
+          ],
+          "loadRiseMm": 232,
+          "recline": 18.199,
+          "flex": [
+            37.776,
+            37.776
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.53,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          21.464644543569847,
+          -462.29053295169825,
+          963.2365557674605
+        ]
+      }
+    }
+  }
+}

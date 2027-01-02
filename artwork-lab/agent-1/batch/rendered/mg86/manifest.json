@@ -1,0 +1,206 @@
+{
+  "family": "mg86",
+  "source": "../../studies/mg86/scene.mjs",
+  "sha256": "e4e5c603ccb82edb4f351042a32c7e2d7edf8cb4c178abcb73b3b7714345a437",
+  "checks": {
+    "samples": 101,
+    "meshSamples": 5,
+    "connectionMm": 416,
+    "armMm": 1154
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "belt": {
+      "tuples": [
+        {
+          "id": "plate loaded belt squat",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "plate loaded belt squat",
+          "attachment": "hipbelt",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "belt squat",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "belt squat",
+          "attachment": "hipbelt",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        441.21383817610445,
+        -682.0594587967855,
+        2152.159657340632
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg86/belt-start.webp",
+          "px": 480,
+          "sha256": "65f209693468a0387765b45a24bacc50e2491e8d91f321291a906daa56c22d72",
+          "bounds": [
+            18,
+            16,
+            461,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg86/belt-finish.webp",
+          "px": 480,
+          "sha256": "58e894505f6a36c6591f6394bc3734c9054ce1b44dccda47277d0f957fe633b2",
+          "bounds": [
+            18,
+            75,
+            461,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg86/belt-thumb.webp",
+          "px": 160,
+          "sha256": "c3ea0f9053f211455a8e8ca9e70ae932cf13771eb149b12579ea9218fe2ca4f3",
+          "bounds": [
+            4,
+            4,
+            155,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "feet": [
+            [
+              -225,
+              0,
+              140
+            ],
+            [
+              225,
+              0,
+              140
+            ]
+          ],
+          "kneeFlex": [
+            18.215,
+            18.215
+          ],
+          "hands": [
+            [
+              -176,
+              537,
+              1340
+            ],
+            [
+              176,
+              537,
+              1340
+            ]
+          ],
+          "wristBend": [
+            9.927,
+            9.927
+          ],
+          "leverAngleDeg": -9.002,
+          "discCenters": [
+            [
+              -330,
+              624.726,
+              610.435
+            ],
+            [
+              330,
+              624.726,
+              610.435
+            ]
+          ],
+          "discDiameterMm": 450,
+          "beltPoint": [
+            0,
+            102.203,
+            1114.195
+          ],
+          "lowerHook": [
+            0,
+            24.215,
+            705.571
+          ],
+          "connectionMm": 416
+        },
+        {
+          "feet": [
+            [
+              -225,
+              0,
+              140
+            ],
+            [
+              225,
+              0,
+              140
+            ]
+          ],
+          "kneeFlex": [
+            101.585,
+            101.585
+          ],
+          "hands": [
+            [
+              -176,
+              537,
+              1340
+            ],
+            [
+              176,
+              537,
+              1340
+            ]
+          ],
+          "wristBend": [
+            13.984,
+            13.984
+          ],
+          "leverAngleDeg": 9.352,
+          "discCenters": [
+            [
+              -330,
+              625.258,
+              436.272
+            ],
+            [
+              330,
+              625.258,
+              436.272
+            ]
+          ],
+          "discDiameterMm": 450,
+          "beltPoint": [
+            0,
+            -42.5,
+            747.899
+          ],
+          "lowerHook": [
+            0,
+            25.339,
+            337.468
+          ],
+          "connectionMm": 416
+        }
+      ]
+    }
+  }
+}

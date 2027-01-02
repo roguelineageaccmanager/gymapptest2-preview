@@ -1,0 +1,161 @@
+{
+  "family": "mnhcboth",
+  "source": "../../studies/mnhcboth/scene.mjs",
+  "sha256": "1ee5fbf7976769fa56b9482fe88aa53572b3b954cd3bce6c088e1c86be524ad3",
+  "checks": {
+    "samples": 101,
+    "meshSamples": 5,
+    "motion": "Both hands draw together, central brace unused",
+    "flexionDegrees": [
+      18.801,
+      123.348
+    ],
+    "maxWristBendDegrees": 22,
+    "padCompressionMm": 1.739,
+    "leverRadiusMm": 839.905,
+    "liftRangeMm": [
+      42.897,
+      357.138
+    ],
+    "maxArmError": 7.1638623921899125e-9,
+    "maxLegError": 5.684341886080802e-14,
+    "maxContactError": 1.1368683772161603e-13,
+    "maxRadiusError": 3.410605131648481e-13,
+    "maxCableError": 5.684341886080802e-14,
+    "maxTangentError": 1.3877787807814457e-15,
+    "maxRouteDifference": 0.015537960483015922,
+    "maxElbowStep": 17.584276673243103,
+    "pegTopMm": 86,
+    "minimumBraceGapMm": 93.547,
+    "minimumGripRadiusMm": 14.237
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "bilateral": {
+      "tuples": [
+        {
+          "id": "machine low row",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        259.96053124976396,
+        -828.3736489166517,
+        1915.4714353539125
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mnhcboth/bilateral-start.webp",
+          "px": 480,
+          "sha256": "b6f7b9ef44c52c3b6a742ed196937b00a4d30e54e1e492d6fc6a3123ab9e4019",
+          "bounds": [
+            80,
+            16,
+            399,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mnhcboth/bilateral-finish.webp",
+          "px": 480,
+          "sha256": "5dcc980b4b7eea82404e7d8b19fc14549345493d38f91e8c3d610297446fb362",
+          "bounds": [
+            80,
+            16,
+            399,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mnhcboth/bilateral-thumb.webp",
+          "px": 160,
+          "sha256": "ac3c08ccdd9e3f7e1a0d93723ba1b94e261248a9a95e41d7b05ec1a665de7221",
+          "bounds": [
+            25,
+            4,
+            134,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/mnhcboth/bilateral-detail.webp",
+          "px": 288,
+          "sha256": "3c0317f85d72c967de2db71232f72ac4516a012611c612c5ad2bb9a4d3c1155f",
+          "bounds": [
+            9,
+            20,
+            278,
+            268
+          ]
+        }
+      },
+      "audit": [
+        {
+          "pivot": [
+            395,
+            595,
+            131
+          ],
+          "angle": 4.65,
+          "right": [
+            141.70779935465,
+            714.5455480822275,
+            922.8282604365392
+          ],
+          "left": [
+            -141.70779935465,
+            714.5455480822275,
+            922.8282604365392
+          ],
+          "brace": [
+            0,
+            609,
+            857
+          ],
+          "loadRise": 42.89688021053186
+        },
+        {
+          "pivot": [
+            395,
+            595,
+            131
+          ],
+          "angle": 40.15,
+          "right": [
+            243.13474351279766,
+            233.84913027110127,
+            873.9313993674895
+          ],
+          "left": [
+            -243.13474351279766,
+            233.84913027110127,
+            873.9313993674895
+          ],
+          "brace": [
+            0,
+            609,
+            857
+          ],
+          "loadRise": 357.13799500446066
+        }
+      ],
+      "detail": {
+        "time": 0.2,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          223.21425019141924,
+          -666.9738735107001,
+          1021.5694374490955
+        ]
+      }
+    }
+  }
+}

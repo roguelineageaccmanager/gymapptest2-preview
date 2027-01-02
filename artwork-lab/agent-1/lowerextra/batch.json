@@ -1,0 +1,38 @@
+[
+  {
+    "id": "selectorized squat",
+    "variant": "selectorized-squat"
+  },
+  {
+    "id": "lying machine squat",
+    "variant": "lying-machine-squat"
+  },
+  {
+    "id": "v squat machine",
+    "variant": "v-squat-machine"
+  },
+  {
+    "id": "plate loaded lying leg curl",
+    "variant": "plate-loaded-lying-leg-curl"
+  },
+  {
+    "id": "single leg plate loaded lying leg curl",
+    "variant": "single-leg-plate-loaded-lying-leg-curl"
+  },
+  {
+    "id": "plate loaded seated leg curl",
+    "variant": "plate-loaded-seated-leg-curl"
+  },
+  {
+    "id": "single leg plate loaded seated leg curl",
+    "variant": "single-leg-plate-loaded-seated-leg-curl"
+  },
+  {
+    "id": "plate loaded standing calf raise",
+    "variant": "plate-loaded-standing-calf-raise"
+  },
+  {
+    "id": "single leg plate loaded standing calf raise",
+    "variant": "single-leg-plate-loaded-standing-calf-raise"
+  }
+]

@@ -1,0 +1,4053 @@
+{
+  "family": "smith",
+  "source": "../smith/scene.mjs",
+  "sha256": "f5924627a9c4dcba496144c0273a4835b489d9aa8e31f63d0316573d6dbce9c2",
+  "checks": {
+    "smith-machine-bench-press": {
+      "samples": 9,
+      "id": "smith machine bench press",
+      "startHeight": 1180.962,
+      "finishHeight": 723,
+      "travelMm": 457.962,
+      "maxWrist": 24,
+      "minStopGapMm": 83,
+      "minShaftBodyGapMm": 20.128
+    },
+    "smith-machine-close-grip-bench-press": {
+      "samples": 9,
+      "id": "smith machine close grip bench press",
+      "startHeight": 1196.911,
+      "finishHeight": 723,
+      "travelMm": 473.911,
+      "maxWrist": 24,
+      "minStopGapMm": 83,
+      "minShaftBodyGapMm": 20.128
+    },
+    "smith-machine-decline-press": {
+      "samples": 9,
+      "id": "smith machine decline press",
+      "startHeight": 1300.587,
+      "finishHeight": 841.318,
+      "travelMm": 459.269,
+      "maxWrist": 24,
+      "minStopGapMm": 89.367,
+      "minShaftBodyGapMm": 11.52
+    },
+    "smith-machine-incline-bench-press": {
+      "samples": 9,
+      "id": "smith machine incline bench press",
+      "startHeight": 1450.637,
+      "finishHeight": 922,
+      "travelMm": 528.637,
+      "maxWrist": 24,
+      "minStopGapMm": 20,
+      "minShaftBodyGapMm": 7.448
+    },
+    "smith-incline-shoulder-raise": {
+      "samples": 9,
+      "id": "smith incline shoulder raise",
+      "startHeight": 1445.713,
+      "finishHeight": 1509.713,
+      "travelMm": 64,
+      "maxWrist": 1.615,
+      "minStopGapMm": 559.713,
+      "minShaftBodyGapMm": 29.201
+    },
+    "jm-press": {
+      "samples": 9,
+      "id": "jm press",
+      "startHeight": 1205.887,
+      "finishHeight": 771,
+      "travelMm": 434.887,
+      "maxWrist": 24,
+      "minStopGapMm": 131,
+      "minShaftBodyGapMm": 27.636
+    },
+    "smith-machine-shoulder-press": {
+      "samples": 9,
+      "id": "smith machine shoulder press",
+      "startHeight": 1698.915,
+      "finishHeight": 1202.915,
+      "travelMm": 496,
+      "maxWrist": 24.961,
+      "minStopGapMm": 266.915,
+      "minShaftBodyGapMm": 27.493
+    },
+    "smith-machine-squat": {
+      "samples": 9,
+      "id": "smith machine squat",
+      "startHeight": 1510.301,
+      "finishHeight": 1089.968,
+      "travelMm": 420.333,
+      "maxWrist": 21.847,
+      "minStopGapMm": 219.968,
+      "minShaftBodyGapMm": 0.29
+    },
+    "chair-squat": {
+      "samples": 9,
+      "id": "chair squat",
+      "startHeight": 1436.114,
+      "finishHeight": 1094.545,
+      "travelMm": 341.569,
+      "maxWrist": 21.847,
+      "minStopGapMm": 224.545,
+      "minShaftBodyGapMm": 0.29
+    },
+    "smith-machine-hack-squat": {
+      "samples": 9,
+      "id": "smith machine hack squat",
+      "startHeight": 1404.85,
+      "finishHeight": 1063.492,
+      "travelMm": 341.358,
+      "maxWrist": 26.383,
+      "minStopGapMm": 193.492,
+      "minShaftBodyGapMm": 0.29
+    },
+    "smith-machine-calf-raise": {
+      "samples": 9,
+      "id": "smith machine calf raise",
+      "startHeight": 1620.831,
+      "finishHeight": 1705.232,
+      "travelMm": 84.401,
+      "maxWrist": 21.847,
+      "minStopGapMm": 212.831,
+      "minShaftBodyGapMm": 0.29
+    },
+    "smith-machine-reverse-calf-raises": {
+      "samples": 9,
+      "id": "smith machine reverse calf raises",
+      "startHeight": 1634.951,
+      "finishHeight": 1652.766,
+      "travelMm": 17.815,
+      "maxWrist": 21.847,
+      "minStopGapMm": 226.951,
+      "minShaftBodyGapMm": 0.29
+    },
+    "smith-single-leg-split-squat": {
+      "samples": 9,
+      "id": "smith single leg split squat",
+      "startHeight": 1424,
+      "finishHeight": 1148.825,
+      "travelMm": 275.175,
+      "maxWrist": 21.847,
+      "minStopGapMm": 278.825,
+      "minShaftBodyGapMm": 0.29
+    },
+    "smith-machine-pistol-squat": {
+      "samples": 9,
+      "id": "smith machine pistol squat",
+      "startHeight": 1487.655,
+      "finishHeight": 1050.554,
+      "travelMm": 437.101,
+      "maxWrist": 21.847,
+      "minStopGapMm": 180.554,
+      "minShaftBodyGapMm": 0.29
+    },
+    "lunge-sprint": {
+      "samples": 9,
+      "id": "lunge sprint",
+      "startHeight": 1383,
+      "finishHeight": 1124.828,
+      "travelMm": 258.172,
+      "maxWrist": 21.847,
+      "minStopGapMm": 254.828,
+      "minShaftBodyGapMm": 0.29
+    },
+    "smith-machine-behind-the-back-shrug": {
+      "samples": 9,
+      "id": "smith machine behind the back shrug",
+      "startHeight": 841.916,
+      "finishHeight": 922.916,
+      "travelMm": 81,
+      "maxWrist": 5.341,
+      "minStopGapMm": 68.916,
+      "minShaftBodyGapMm": 29.031
+    },
+    "smith-machine-upright-row": {
+      "samples": 9,
+      "id": "smith machine upright row",
+      "startHeight": 874.685,
+      "finishHeight": 1401,
+      "travelMm": 526.315,
+      "maxWrist": 32,
+      "minStopGapMm": 164.685,
+      "minShaftBodyGapMm": 26.653
+    },
+    "smith-machine-one-arm-upright-row": {
+      "samples": 9,
+      "id": "smith machine one arm upright row",
+      "startHeight": 894.493,
+      "finishHeight": 1299,
+      "travelMm": 404.507,
+      "maxWrist": 32,
+      "minStopGapMm": 184.493,
+      "minShaftBodyGapMm": 26.653
+    },
+    "smith-machine-bent-over-row": {
+      "samples": 9,
+      "id": "smith machine bent over row",
+      "startHeight": 387.609,
+      "finishHeight": 849.121,
+      "travelMm": 461.512,
+      "maxWrist": 18.746,
+      "minStopGapMm": 13.609,
+      "minShaftBodyGapMm": 2.437
+    },
+    "smith-machine-stiff-legged-deadlift": {
+      "samples": 9,
+      "id": "smith machine stiff legged deadlift",
+      "startHeight": 861.609,
+      "finishHeight": 386.87,
+      "travelMm": 474.739,
+      "maxWrist": 3.858,
+      "minStopGapMm": 12.87,
+      "minShaftBodyGapMm": 29.087
+    },
+    "smith-machine-hang-power-clean": {
+      "samples": 9,
+      "id": "smith machine hang power clean",
+      "startHeight": 543.948,
+      "finishHeight": 1502,
+      "travelMm": 958.052,
+      "maxWrist": 27.961,
+      "minStopGapMm": 169.948,
+      "minShaftBodyGapMm": 2.676
+    },
+    "smith-machine-hip-raise": {
+      "samples": 9,
+      "id": "smith machine hip raise",
+      "startHeight": 1505,
+      "finishHeight": 1611,
+      "travelMm": 106,
+      "maxWrist": 28,
+      "minStopGapMm": 158,
+      "minShaftBodyGapMm": 3.028
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "smith-machine-bench-press": {
+      "tuples": [
+        {
+          "id": "smith machine bench press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        128.5278042140468,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-bench-press-start.webp",
+          "px": 480,
+          "sha256": "a58766360acb5df9ab27c011ad5d62b888d4045c631bc3653c4b6af53eb225c2",
+          "bounds": [
+            51,
+            16,
+            429,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "dba442852e5384b19df82cb887de972ce9e48b6fb4146b3f6287d491b482a986",
+          "bounds": [
+            51,
+            16,
+            429,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "0a9b76cb76bd661aa862b5ef494e61d656c112b738cb3cbc0a7fde5ddcf4d05d",
+          "bounds": [
+            15,
+            4,
+            144,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-bench-press-detail.webp",
+          "px": 288,
+          "sha256": "adaef458298649456e5ecc1756399d45e3ef14dbc6a8f5b2b6d354a11c109260",
+          "bounds": [
+            9,
+            46,
+            278,
+            241
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine bench press",
+          "t": 0,
+          "shaftHeight": 1180.962,
+          "stopHeight": 458,
+          "stopClearance": 540.962,
+          "shaftClearance": 29.156,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              338.5,
+              0,
+              1180.962
+            ],
+            [
+              -338.5,
+              0,
+              1180.962
+            ]
+          ],
+          "wristBend": [
+            2.432,
+            2.432
+          ],
+          "soles": [
+            [
+              248,
+              -796,
+              0
+            ],
+            [
+              -248,
+              -796,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1180.962
+            ],
+            [
+              781,
+              0,
+              1180.962
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine bench press",
+          "t": 1,
+          "shaftHeight": 723,
+          "stopHeight": 458,
+          "stopClearance": 83,
+          "shaftClearance": 20.128,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              338.5,
+              0,
+              723
+            ],
+            [
+              -338.5,
+              0,
+              723
+            ]
+          ],
+          "wristBend": [
+            24,
+            24
+          ],
+          "soles": [
+            [
+              248,
+              -796,
+              0
+            ],
+            [
+              -248,
+              -796,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              723
+            ],
+            [
+              781,
+              0,
+              723
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -294.4876753221994,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-close-grip-bench-press": {
+      "tuples": [
+        {
+          "id": "smith machine close grip bench press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        128.5278042140468,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-close-grip-bench-press-start.webp",
+          "px": 480,
+          "sha256": "5016ad697f678371cb3285c2406716f854de4d5c0949a669624e0a9070011d0c",
+          "bounds": [
+            51,
+            16,
+            429,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-close-grip-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "5832e6f7695a154ae2a8f91ba6e2d34c4107fc7ac40c01c501bf2bc068c4d79d",
+          "bounds": [
+            51,
+            16,
+            429,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-close-grip-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "e73715b61645eb587424ce2153f69284ae82d4739dda705db8a10a4423c80cdf",
+          "bounds": [
+            15,
+            4,
+            144,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-close-grip-bench-press-detail.webp",
+          "px": 288,
+          "sha256": "7e2c08715b399429610f16ca95b67bff06921cce34d6efaba96c1fa1d280c995",
+          "bounds": [
+            9,
+            45,
+            278,
+            242
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine close grip bench press",
+          "t": 0,
+          "shaftHeight": 1196.911,
+          "stopHeight": 458,
+          "stopClearance": 556.911,
+          "shaftClearance": 28.972,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              186,
+              0,
+              1196.911
+            ],
+            [
+              -186,
+              0,
+              1196.911
+            ]
+          ],
+          "wristBend": [
+            7.799,
+            7.799
+          ],
+          "soles": [
+            [
+              248,
+              -796,
+              0
+            ],
+            [
+              -248,
+              -796,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1196.911
+            ],
+            [
+              781,
+              0,
+              1196.911
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine close grip bench press",
+          "t": 1,
+          "shaftHeight": 723,
+          "stopHeight": 458,
+          "stopClearance": 83,
+          "shaftClearance": 20.128,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              186,
+              0,
+              723
+            ],
+            [
+              -186,
+              0,
+              723
+            ]
+          ],
+          "wristBend": [
+            24,
+            24
+          ],
+          "soles": [
+            [
+              248,
+              -796,
+              0
+            ],
+            [
+              -248,
+              -796,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              723
+            ],
+            [
+              781,
+              0,
+              723
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -295.9373897127297,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-decline-press": {
+      "tuples": [
+        {
+          "id": "smith machine decline press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        80.73511464265789,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-decline-press-start.webp",
+          "px": 480,
+          "sha256": "7d62968a286059736b4e9416d8a4dd2461fe42484282bb689bca2e77ea0cd5de",
+          "bounds": [
+            43,
+            16,
+            436,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-decline-press-finish.webp",
+          "px": 480,
+          "sha256": "75989485b6faec64fb49994f726fe1a59470cf7931426e9e74e06feacc8fd677",
+          "bounds": [
+            43,
+            16,
+            436,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-decline-press-thumb.webp",
+          "px": 160,
+          "sha256": "c1729f3d35f007154e4446f8977a5b079061a11b7cdfc46534007a9bdc6d801a",
+          "bounds": [
+            13,
+            4,
+            147,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-decline-press-detail.webp",
+          "px": 288,
+          "sha256": "6a58d519642264e38ceebd5d02e0d986d55f72c3b9e894b233193bb771f3c6c8",
+          "bounds": [
+            9,
+            48,
+            278,
+            239
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine decline press",
+          "t": 0,
+          "shaftHeight": 1300.587,
+          "stopHeight": 569.951,
+          "stopClearance": 548.637,
+          "shaftClearance": 29.162,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              338.5,
+              0,
+              1300.587
+            ],
+            [
+              -338.5,
+              0,
+              1300.587
+            ]
+          ],
+          "wristBend": [
+            2.317,
+            2.317
+          ],
+          "soles": [
+            [
+              168,
+              -938.771,
+              559
+            ],
+            [
+              -168,
+              -938.771,
+              559
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1300.587
+            ],
+            [
+              781,
+              0,
+              1300.587
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine decline press",
+          "t": 1,
+          "shaftHeight": 841.318,
+          "stopHeight": 569.951,
+          "stopClearance": 89.367,
+          "shaftClearance": 11.52,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              338.5,
+              0,
+              841.318
+            ],
+            [
+              -338.5,
+              0,
+              841.318
+            ]
+          ],
+          "wristBend": [
+            24,
+            24
+          ],
+          "soles": [
+            [
+              168,
+              -938.771,
+              559
+            ],
+            [
+              -168,
+              -938.771,
+              559
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              841.318
+            ],
+            [
+              781,
+              0,
+              841.318
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -363.5349348125635,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-incline-bench-press": {
+      "tuples": [
+        {
+          "id": "smith machine incline bench press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        133.24879715177195,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-incline-bench-press-start.webp",
+          "px": 480,
+          "sha256": "e87cbe6d567bf222dd36674183f35373d085b7fd9079ea508eedb74f94c6635e",
+          "bounds": [
+            51,
+            16,
+            428,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-incline-bench-press-finish.webp",
+          "px": 480,
+          "sha256": "234f97bb94e024cdb266ee88017e4464fc2d3ca673c8cf6d8924fb90f5d59baf",
+          "bounds": [
+            51,
+            16,
+            428,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-incline-bench-press-thumb.webp",
+          "px": 160,
+          "sha256": "4856a812b1c6eb9464b0de74fd0720e45f11fc07f4e53a33a342390dbffc9195",
+          "bounds": [
+            15,
+            4,
+            144,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-incline-bench-press-detail.webp",
+          "px": 288,
+          "sha256": "002f1e685a4960b49ad7ef63baa9c5e5e3891850cfd52855fbb9bb148ba5cb5c",
+          "bounds": [
+            9,
+            35,
+            278,
+            252
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine incline bench press",
+          "t": 0,
+          "shaftHeight": 1450.637,
+          "stopHeight": 720,
+          "stopClearance": 548.637,
+          "shaftClearance": 29.162,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              338.5,
+              0,
+              1450.637
+            ],
+            [
+              -338.5,
+              0,
+              1450.637
+            ]
+          ],
+          "wristBend": [
+            2.317,
+            2.317
+          ],
+          "soles": [
+            [
+              248,
+              -785.582,
+              0
+            ],
+            [
+              -248,
+              -785.582,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1450.637
+            ],
+            [
+              781,
+              0,
+              1450.637
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine incline bench press",
+          "t": 1,
+          "shaftHeight": 922,
+          "stopHeight": 720,
+          "stopClearance": 20,
+          "shaftClearance": 7.448,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              338.5,
+              0,
+              922
+            ],
+            [
+              -338.5,
+              0,
+              922
+            ]
+          ],
+          "wristBend": [
+            11.747,
+            11.747
+          ],
+          "soles": [
+            [
+              248,
+              -785.582,
+              0
+            ],
+            [
+              -248,
+              -785.582,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              922
+            ],
+            [
+              781,
+              0,
+              922
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -355.6166128954395,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-incline-shoulder-raise": {
+      "tuples": [
+        {
+          "id": "smith incline shoulder raise",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        133.24879715177195,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-incline-shoulder-raise-start.webp",
+          "px": 480,
+          "sha256": "b8bbefd9cf53f08de61537f36d7d59d4182a1833029fbef7f315718a44e48b94",
+          "bounds": [
+            51,
+            16,
+            428,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-incline-shoulder-raise-finish.webp",
+          "px": 480,
+          "sha256": "c76a99da785ef83f734c617b46e5bc9830045686c6df19e93b26123782163298",
+          "bounds": [
+            51,
+            16,
+            428,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-incline-shoulder-raise-thumb.webp",
+          "px": 160,
+          "sha256": "1abc527dd9e3ee391944ae589e5195a39f299486780cc93462463c07bc96d6b5",
+          "bounds": [
+            15,
+            4,
+            144,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-incline-shoulder-raise-detail.webp",
+          "px": 288,
+          "sha256": "79b94a560af2c5610eeac7b271f3cc7e55f2abfdb222fa08072a5a2e5aa6bb45",
+          "bounds": [
+            9,
+            15,
+            278,
+            272
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith incline shoulder raise",
+          "t": 0,
+          "shaftHeight": 1445.713,
+          "stopHeight": 704,
+          "stopClearance": 559.713,
+          "shaftClearance": 29.201,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              275,
+              0,
+              1445.713
+            ],
+            [
+              -275,
+              0,
+              1445.713
+            ]
+          ],
+          "wristBend": [
+            1.615,
+            1.615
+          ],
+          "soles": [
+            [
+              248,
+              -785.582,
+              0
+            ],
+            [
+              -248,
+              -785.582,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1445.713
+            ],
+            [
+              781,
+              0,
+              1445.713
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith incline shoulder raise",
+          "t": 1,
+          "shaftHeight": 1509.713,
+          "stopHeight": 704,
+          "stopClearance": 623.713,
+          "shaftClearance": 29.201,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              275,
+              0,
+              1509.713
+            ],
+            [
+              -275,
+              0,
+              1509.713
+            ]
+          ],
+          "wristBend": [
+            1.615,
+            1.615
+          ],
+          "soles": [
+            [
+              248,
+              -785.582,
+              0
+            ],
+            [
+              -248,
+              -785.582,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1509.713
+            ],
+            [
+              781,
+              0,
+              1509.713
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -444.209402685004,
+          1273.4599552897994
+        ]
+      }
+    },
+    "jm-press": {
+      "tuples": [
+        {
+          "id": "jm press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        74.60249088536614,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/jm-press-start.webp",
+          "px": 480,
+          "sha256": "73c969b6ee7cd723a6cf8722dafb0b520cab33e720959404db128e822995313d",
+          "bounds": [
+            42,
+            16,
+            437,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/jm-press-finish.webp",
+          "px": 480,
+          "sha256": "876553d4fbb88de1c7aec14a22eb5309534699515ffcb505a702ceeecea385fe",
+          "bounds": [
+            42,
+            16,
+            437,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/jm-press-thumb.webp",
+          "px": 160,
+          "sha256": "e152ba94d9360a46e46e514398a076ad2b88ca5ac6f8efb56156362edf64f4d7",
+          "bounds": [
+            12,
+            4,
+            147,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/jm-press-detail.webp",
+          "px": 288,
+          "sha256": "ea26ecfb51c134e272c999e33b921af2a384708bfe1c943f35f4281c756a93ef",
+          "bounds": [
+            9,
+            33,
+            278,
+            254
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "jm press",
+          "t": 0,
+          "shaftHeight": 1205.887,
+          "stopHeight": 458,
+          "stopClearance": 565.887,
+          "shaftClearance": 28.989,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              196,
+              0,
+              1205.887
+            ],
+            [
+              -196,
+              0,
+              1205.887
+            ]
+          ],
+          "wristBend": [
+            6.915,
+            6.915
+          ],
+          "soles": [
+            [
+              248,
+              -915,
+              0
+            ],
+            [
+              -248,
+              -915,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1205.887
+            ],
+            [
+              781,
+              0,
+              1205.887
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "jm press",
+          "t": 1,
+          "shaftHeight": 771,
+          "stopHeight": 458,
+          "stopClearance": 131,
+          "shaftClearance": 27.636,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              196,
+              0,
+              771
+            ],
+            [
+              -196,
+              0,
+              771
+            ]
+          ],
+          "wristBend": [
+            24,
+            24
+          ],
+          "soles": [
+            [
+              248,
+              -915,
+              0
+            ],
+            [
+              -248,
+              -915,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              771
+            ],
+            [
+              781,
+              0,
+              771
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -258.07701479652485,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-shoulder-press": {
+      "tuples": [
+        {
+          "id": "smith machine shoulder press",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-shoulder-press-start.webp",
+          "px": 480,
+          "sha256": "c090258aa96e2ff47bfadc552ecca883be6efc729866fc70d5fc8bb12c018227",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-shoulder-press-finish.webp",
+          "px": 480,
+          "sha256": "144ed2041a6f4b91ff686ea1606de59ab6215004cd5c456938ceb35df4ffa469",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-shoulder-press-thumb.webp",
+          "px": 160,
+          "sha256": "0365f993a369b852efdfe9011869587acecddfafd102f1957ab90d83f7e2f36f",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-shoulder-press-detail.webp",
+          "px": 288,
+          "sha256": "5d89e240c9202c3a44fc4a9382f9198c1907b838d6285ab16be1fd0245ad2a21",
+          "bounds": [
+            9,
+            66,
+            278,
+            222
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine shoulder press",
+          "t": 0,
+          "shaftHeight": 1698.915,
+          "stopHeight": 754,
+          "stopClearance": 762.915,
+          "shaftClearance": 29.281,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              353,
+              0,
+              1698.915
+            ],
+            [
+              -353,
+              0,
+              1698.915
+            ]
+          ],
+          "wristBend": [
+            0.349,
+            0.349
+          ],
+          "soles": [
+            [
+              151,
+              -292,
+              0
+            ],
+            [
+              -151,
+              -292,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1698.915
+            ],
+            [
+              781,
+              0,
+              1698.915
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine shoulder press",
+          "t": 1,
+          "shaftHeight": 1202.915,
+          "stopHeight": 754,
+          "stopClearance": 266.915,
+          "shaftClearance": 29.001,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              353,
+              0,
+              1202.915
+            ],
+            [
+              -353,
+              0,
+              1202.915
+            ]
+          ],
+          "wristBend": [
+            13.595,
+            13.595
+          ],
+          "soles": [
+            [
+              151,
+              -292,
+              0
+            ],
+            [
+              -151,
+              -292,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1202.915
+            ],
+            [
+              781,
+              0,
+              1202.915
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -622.1739573740615,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-squat": {
+      "tuples": [
+        {
+          "id": "smith machine squat",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-squat-start.webp",
+          "px": 480,
+          "sha256": "0743683e45aced813249394dd30f24b01958e93d1650bd9f2715ffbdcf71be95",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-squat-finish.webp",
+          "px": 480,
+          "sha256": "87c91dc3dbb6af1d2a1183f6775c617dec0addbee6f4bee463c68902c93deff4",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-squat-thumb.webp",
+          "px": 160,
+          "sha256": "4f3f44f236ea179241434c2c757f321a80a192a6e4929b000314ebd7ad271755",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-squat-detail.webp",
+          "px": 288,
+          "sha256": "f2783af41ac68821c4ca34e0621893e38626782cd75ca2bd179c753ad80ab1be",
+          "bounds": [
+            9,
+            68,
+            278,
+            219
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine squat",
+          "t": 0,
+          "shaftHeight": 1510.301,
+          "stopHeight": 688,
+          "stopClearance": 640.301,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1510.301
+            ],
+            [
+              -403,
+              0,
+              1510.301
+            ]
+          ],
+          "wristBend": [
+            21.847,
+            21.847
+          ],
+          "soles": [
+            [
+              157,
+              -170,
+              0
+            ],
+            [
+              -157,
+              -170,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1510.301
+            ],
+            [
+              781,
+              0,
+              1510.301
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine squat",
+          "t": 1,
+          "shaftHeight": 1089.968,
+          "stopHeight": 688,
+          "stopClearance": 219.968,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1089.968
+            ],
+            [
+              -403,
+              0,
+              1089.968
+            ]
+          ],
+          "wristBend": [
+            13.582,
+            13.582
+          ],
+          "soles": [
+            [
+              157,
+              -170,
+              0
+            ],
+            [
+              -157,
+              -170,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1089.968
+            ],
+            [
+              781,
+              0,
+              1089.968
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -566.9756436254875,
+          1273.4599552897994
+        ]
+      }
+    },
+    "chair-squat": {
+      "tuples": [
+        {
+          "id": "chair squat",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        299.44165883862325,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/chair-squat-start.webp",
+          "px": 480,
+          "sha256": "f0932b7ff7c9570dea5f5f01b6c8c7501c3212383198b5fcd523db6244003fd3",
+          "bounds": [
+            78,
+            16,
+            401,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/chair-squat-finish.webp",
+          "px": 480,
+          "sha256": "627d9cb95205b35a85e68a0b0fa5450204a4e12469054627d375b00690860fc7",
+          "bounds": [
+            78,
+            16,
+            401,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/chair-squat-thumb.webp",
+          "px": 160,
+          "sha256": "b956cb5bb0293787a584e98e1ddca86d7957ab50693f1f87c2c6e72417f14d01",
+          "bounds": [
+            24,
+            4,
+            135,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/chair-squat-detail.webp",
+          "px": 288,
+          "sha256": "536dd4b44022ba3ff31445a4c26d9fdf00c0efeabc2bf89e1b770f5a690319a9",
+          "bounds": [
+            9,
+            59,
+            278,
+            228
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "chair squat",
+          "t": 0,
+          "shaftHeight": 1436.114,
+          "stopHeight": 688,
+          "stopClearance": 566.114,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1436.114
+            ],
+            [
+              -403,
+              0,
+              1436.114
+            ]
+          ],
+          "wristBend": [
+            21.847,
+            21.847
+          ],
+          "soles": [
+            [
+              157,
+              -457,
+              0
+            ],
+            [
+              -157,
+              -457,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1436.114
+            ],
+            [
+              781,
+              0,
+              1436.114
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "chair squat",
+          "t": 1,
+          "shaftHeight": 1094.545,
+          "stopHeight": 688,
+          "stopClearance": 224.545,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1094.545
+            ],
+            [
+              -403,
+              0,
+              1094.545
+            ]
+          ],
+          "wristBend": [
+            20.54,
+            20.54
+          ],
+          "soles": [
+            [
+              157,
+              -457,
+              0
+            ],
+            [
+              -157,
+              -457,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1094.545
+            ],
+            [
+              781,
+              0,
+              1094.545
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -512.6536126008496,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-hack-squat": {
+      "tuples": [
+        {
+          "id": "smith machine hack squat",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        271.3461174404871,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-hack-squat-start.webp",
+          "px": 480,
+          "sha256": "869ebab918df6e9237fec97783b763ecb41016801af7631032eb84e635104ce7",
+          "bounds": [
+            74,
+            16,
+            405,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-hack-squat-finish.webp",
+          "px": 480,
+          "sha256": "db425a6f5fcaa5637833d6a5c7b3533acb528221f59ec07c273c0b8fe10fac08",
+          "bounds": [
+            74,
+            16,
+            405,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-hack-squat-thumb.webp",
+          "px": 160,
+          "sha256": "6ab8a863ea505dff815a67e1654ad9a1fab833a179d15247f0730306ec62126e",
+          "bounds": [
+            23,
+            4,
+            136,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-hack-squat-detail.webp",
+          "px": 288,
+          "sha256": "df918a0f92e3f90ba8798bf973eaa6b18d1089b77ce67decbc6981fa02f4814a",
+          "bounds": [
+            9,
+            54,
+            278,
+            234
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine hack squat",
+          "t": 0,
+          "shaftHeight": 1404.85,
+          "stopHeight": 688,
+          "stopClearance": 534.85,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1404.85
+            ],
+            [
+              -403,
+              0,
+              1404.85
+            ]
+          ],
+          "wristBend": [
+            21.847,
+            21.847
+          ],
+          "soles": [
+            [
+              157,
+              -519,
+              0
+            ],
+            [
+              -157,
+              -519,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1404.85
+            ],
+            [
+              781,
+              0,
+              1404.85
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine hack squat",
+          "t": 1,
+          "shaftHeight": 1063.492,
+          "stopHeight": 688,
+          "stopClearance": 193.492,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1063.492
+            ],
+            [
+              -403,
+              0,
+              1063.492
+            ]
+          ],
+          "wristBend": [
+            26.383,
+            26.383
+          ],
+          "soles": [
+            [
+              157,
+              -519,
+              0
+            ],
+            [
+              -157,
+              -519,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1063.492
+            ],
+            [
+              781,
+              0,
+              1063.492
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -473.849298492852,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-calf-raise": {
+      "tuples": [
+        {
+          "id": "smith machine calf raise",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-calf-raise-start.webp",
+          "px": 480,
+          "sha256": "621c441625e404cd71cc081374c52f3ae7b38a887f8c5c20f774240098049a7e",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-calf-raise-finish.webp",
+          "px": 480,
+          "sha256": "0f4d86d38169ffc5d6cf100ab31a4957fe79bd1228c51331881ccce195bc05e5",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-calf-raise-thumb.webp",
+          "px": 160,
+          "sha256": "58bffde67b56816fccf384205e6fd017ad1be03f9f75a33e0d8d087cf02febf0",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-calf-raise-detail.webp",
+          "px": 288,
+          "sha256": "82c9ed84e50cfe02bf6e4ddf5d518fae85585fd530f21ae61aa17b9c4ccf85bf",
+          "bounds": [
+            9,
+            58,
+            278,
+            229
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine calf raise",
+          "t": 0,
+          "shaftHeight": 1620.831,
+          "stopHeight": 1226,
+          "stopClearance": 212.831,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1620.831
+            ],
+            [
+              -403,
+              0,
+              1620.831
+            ]
+          ],
+          "wristBend": [
+            21.847,
+            21.847
+          ],
+          "soles": [
+            [
+              157,
+              -106,
+              108.406
+            ],
+            [
+              -157,
+              -106,
+              108.406
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1620.831
+            ],
+            [
+              781,
+              0,
+              1620.831
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine calf raise",
+          "t": 1,
+          "shaftHeight": 1705.232,
+          "stopHeight": 1226,
+          "stopClearance": 297.232,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1705.232
+            ],
+            [
+              -403,
+              0,
+              1705.232
+            ]
+          ],
+          "wristBend": [
+            21.847,
+            21.847
+          ],
+          "soles": [
+            [
+              157,
+              -106,
+              198.283
+            ],
+            [
+              -157,
+              -106,
+              198.283
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1705.232
+            ],
+            [
+              781,
+              0,
+              1705.232
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -724.263100323839,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-reverse-calf-raises": {
+      "tuples": [
+        {
+          "id": "smith machine reverse calf raises",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-reverse-calf-raises-start.webp",
+          "px": 480,
+          "sha256": "eef8028a442f1e543f913b85357e83044fb3d50bc911962cc1a540cbf556f39c",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-reverse-calf-raises-finish.webp",
+          "px": 480,
+          "sha256": "27af3bb1409dabd1309f49259bd3d83a113b03f8326a24eb0a82a82ec63989a8",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-reverse-calf-raises-thumb.webp",
+          "px": 160,
+          "sha256": "464765717b24eb334a2901efc170a45a3a45ae82e632eaaa8ca6f8bab91c3cba",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-reverse-calf-raises-detail.webp",
+          "px": 288,
+          "sha256": "82c9ed84e50cfe02bf6e4ddf5d518fae85585fd530f21ae61aa17b9c4ccf85bf",
+          "bounds": [
+            9,
+            58,
+            278,
+            229
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine reverse calf raises",
+          "t": 0,
+          "shaftHeight": 1634.951,
+          "stopHeight": 1226,
+          "stopClearance": 226.951,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1634.951
+            ],
+            [
+              -403,
+              0,
+              1634.951
+            ]
+          ],
+          "wristBend": [
+            21.847,
+            21.847
+          ],
+          "soles": [
+            [
+              157,
+              -106,
+              122.527
+            ],
+            [
+              -157,
+              -106,
+              122.527
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1634.951
+            ],
+            [
+              781,
+              0,
+              1634.951
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine reverse calf raises",
+          "t": 1,
+          "shaftHeight": 1652.766,
+          "stopHeight": 1226,
+          "stopClearance": 244.766,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1652.766
+            ],
+            [
+              -403,
+              0,
+              1652.766
+            ]
+          ],
+          "wristBend": [
+            21.847,
+            21.847
+          ],
+          "soles": [
+            [
+              157,
+              -106,
+              143.495
+            ],
+            [
+              -157,
+              -106,
+              143.495
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1652.766
+            ],
+            [
+              781,
+              0,
+              1652.766
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -711.3836179562772,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-single-leg-split-squat": {
+      "tuples": [
+        {
+          "id": "smith single leg split squat",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-single-leg-split-squat-start.webp",
+          "px": 480,
+          "sha256": "64fbafe0c9e45a644efdb8d95da0e6841f8a67995297f43ef55d55b632a1a891",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-single-leg-split-squat-finish.webp",
+          "px": 480,
+          "sha256": "2860c06918137a689c17114348c6b253263a68d93f7888dc4c863184ab7dd5c9",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-single-leg-split-squat-thumb.webp",
+          "px": 160,
+          "sha256": "bff5872e467414d9cdde662fccca907f1557c33fff8200851af0713f51475724",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-single-leg-split-squat-detail.webp",
+          "px": 288,
+          "sha256": "82038782fce757dc166afb0230d251d974f9216369489f1bc032821dcbdb698a",
+          "bounds": [
+            9,
+            63,
+            278,
+            224
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith single leg split squat",
+          "t": 0,
+          "shaftHeight": 1424,
+          "stopHeight": 688,
+          "stopClearance": 554,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1424
+            ],
+            [
+              -403,
+              0,
+              1424
+            ]
+          ],
+          "wristBend": [
+            21.847,
+            21.847
+          ],
+          "soles": [
+            [
+              128,
+              562.417,
+              588.926
+            ],
+            [
+              -157,
+              -328,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1424
+            ],
+            [
+              781,
+              0,
+              1424
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith single leg split squat",
+          "t": 1,
+          "shaftHeight": 1148.825,
+          "stopHeight": 688,
+          "stopClearance": 278.825,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1148.825
+            ],
+            [
+              -403,
+              0,
+              1148.825
+            ]
+          ],
+          "wristBend": [
+            17.172,
+            17.172
+          ],
+          "soles": [
+            [
+              128,
+              562.417,
+              588.926
+            ],
+            [
+              -157,
+              -328,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1148.825
+            ],
+            [
+              781,
+              0,
+              1148.825
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -545.2413097082745,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-pistol-squat": {
+      "tuples": [
+        {
+          "id": "smith machine pistol squat",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        238.85479577179166,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-pistol-squat-start.webp",
+          "px": 480,
+          "sha256": "9edf7904f3a33b168a8856772688d9910806b849af57362bd3f589cd78ad9604",
+          "bounds": [
+            74,
+            16,
+            411,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-pistol-squat-finish.webp",
+          "px": 480,
+          "sha256": "3520435ba57d2e3c3e12119146d3be4c47ea856ff3a5e46e9846296e75ae1232",
+          "bounds": [
+            69,
+            16,
+            411,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-pistol-squat-thumb.webp",
+          "px": 160,
+          "sha256": "23f1a8d90c87bcb1bfce811a692327b44017f08ca874550ae56b7552ac49dff1",
+          "bounds": [
+            23,
+            4,
+            138,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-pistol-squat-detail.webp",
+          "px": 288,
+          "sha256": "74d887e519f59c45ef9869558112698a79229571c416a1014cd1feb3e5a8f2e2",
+          "bounds": [
+            9,
+            64,
+            278,
+            224
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine pistol squat",
+          "t": 0,
+          "shaftHeight": 1487.655,
+          "stopHeight": 688,
+          "stopClearance": 617.655,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1487.655
+            ],
+            [
+              -403,
+              0,
+              1487.655
+            ]
+          ],
+          "wristBend": [
+            21.847,
+            21.847
+          ],
+          "soles": [
+            [
+              166,
+              -771.386,
+              266
+            ],
+            [
+              -157,
+              -309,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1487.655
+            ],
+            [
+              781,
+              0,
+              1487.655
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine pistol squat",
+          "t": 1,
+          "shaftHeight": 1050.554,
+          "stopHeight": 688,
+          "stopClearance": 180.554,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1050.554
+            ],
+            [
+              -403,
+              0,
+              1050.554
+            ]
+          ],
+          "wristBend": [
+            16.763,
+            16.763
+          ],
+          "soles": [
+            [
+              166,
+              -900.214,
+              352
+            ],
+            [
+              -157,
+              -309,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1050.554
+            ],
+            [
+              781,
+              0,
+              1050.554
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -529.5249650014239,
+          1273.4599552897994
+        ]
+      }
+    },
+    "lunge-sprint": {
+      "tuples": [
+        {
+          "id": "lunge sprint",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/lunge-sprint-start.webp",
+          "px": 480,
+          "sha256": "57b29f96e43755a67efaa7a0a900a88ca51dc46e737d48e0e5349cc001b8f523",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/lunge-sprint-finish.webp",
+          "px": 480,
+          "sha256": "a4f585a8659c86efbf51ff46b75267f64e23d6e9643c695b33ccb79553cf361c",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/lunge-sprint-thumb.webp",
+          "px": 160,
+          "sha256": "76981cd906bdbfd3a2e21ed04336f8cde37ace4d7636c706186c20a76d22a2ba",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/lunge-sprint-detail.webp",
+          "px": 288,
+          "sha256": "09c9192bcfc438bc81881e9b22ae2d480c7699e121dd822a4bcb1997acf3f2bb",
+          "bounds": [
+            9,
+            62,
+            278,
+            225
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "lunge sprint",
+          "t": 0,
+          "shaftHeight": 1383,
+          "stopHeight": 688,
+          "stopClearance": 513,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1383
+            ],
+            [
+              -403,
+              0,
+              1383
+            ]
+          ],
+          "wristBend": [
+            21.847,
+            21.847
+          ],
+          "soles": [
+            [
+              128,
+              500.81,
+              149.928
+            ],
+            [
+              -157,
+              -343,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1383
+            ],
+            [
+              781,
+              0,
+              1383
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "lunge sprint",
+          "t": 1,
+          "shaftHeight": 1124.828,
+          "stopHeight": 688,
+          "stopClearance": 254.828,
+          "shaftClearance": 0.29,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              403,
+              0,
+              1124.828
+            ],
+            [
+              -403,
+              0,
+              1124.828
+            ]
+          ],
+          "wristBend": [
+            17.998,
+            17.998
+          ],
+          "soles": [
+            [
+              128,
+              437.794,
+              190.073
+            ],
+            [
+              -157,
+              -343,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1124.828
+            ],
+            [
+              781,
+              0,
+              1124.828
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -525.6695451700775,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-behind-the-back-shrug": {
+      "tuples": [
+        {
+          "id": "smith machine behind the back shrug",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-behind-the-back-shrug-start.webp",
+          "px": 480,
+          "sha256": "3346555f80b05337969720e1aa827b78cddab2fa6b1c710ee056072a36df285c",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-behind-the-back-shrug-finish.webp",
+          "px": 480,
+          "sha256": "25d9b65143fcfbecf7c7c5b9e106b3374eb6548df223df627056e77710329f78",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-behind-the-back-shrug-thumb.webp",
+          "px": 160,
+          "sha256": "556bf5c28e9324edcd2b83fcf50a0aa3571c5db323a64235fcc7de32f58ef6e3",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-behind-the-back-shrug-detail.webp",
+          "px": 288,
+          "sha256": "afa97a7595956e16d6be4cf9a61904c2646cdaa08014a2629b4c730adbad07c9",
+          "bounds": [
+            9,
+            34,
+            278,
+            254
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine behind the back shrug",
+          "t": 0,
+          "shaftHeight": 841.916,
+          "stopHeight": 591,
+          "stopClearance": 68.916,
+          "shaftClearance": 29.031,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              -292,
+              0,
+              841.916
+            ],
+            [
+              292,
+              0,
+              841.916
+            ]
+          ],
+          "wristBend": [
+            5.341,
+            5.341
+          ],
+          "soles": [
+            [
+              -151,
+              166,
+              0
+            ],
+            [
+              151,
+              166,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              841.916
+            ],
+            [
+              781,
+              0,
+              841.916
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine behind the back shrug",
+          "t": 1,
+          "shaftHeight": 922.916,
+          "stopHeight": 591,
+          "stopClearance": 149.916,
+          "shaftClearance": 29.031,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              -292,
+              0,
+              922.916
+            ],
+            [
+              292,
+              0,
+              922.916
+            ]
+          ],
+          "wristBend": [
+            5.341,
+            5.341
+          ],
+          "soles": [
+            [
+              -151,
+              166,
+              0
+            ],
+            [
+              151,
+              166,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              922.916
+            ],
+            [
+              781,
+              0,
+              922.916
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -625.8359295853826,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-upright-row": {
+      "tuples": [
+        {
+          "id": "smith machine upright row",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-upright-row-start.webp",
+          "px": 480,
+          "sha256": "6afef1b190c874beaf01e7c0a07f1f0baf6902f065bde0345548a9c2813fd06b",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-upright-row-finish.webp",
+          "px": 480,
+          "sha256": "d090fc6b4dece0e98907f1fa25827872086c00658f87a37e633ffe104434a671",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-upright-row-thumb.webp",
+          "px": 160,
+          "sha256": "e22ea9fb03443622d902b2149d3befc56d745013e0f8cd04c0176ae21c9ad800",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-upright-row-detail.webp",
+          "px": 288,
+          "sha256": "4273cec54a3a0f3783c051238f04233d08049cfc28cd0ce03f6c78e6c0c89d82",
+          "bounds": [
+            9,
+            55,
+            278,
+            232
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine upright row",
+          "t": 0,
+          "shaftHeight": 874.685,
+          "stopHeight": 528,
+          "stopClearance": 164.685,
+          "shaftClearance": 28.965,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              190,
+              0,
+              874.685
+            ],
+            [
+              -190,
+              0,
+              874.685
+            ]
+          ],
+          "wristBend": [
+            11.633,
+            11.633
+          ],
+          "soles": [
+            [
+              151,
+              223,
+              0
+            ],
+            [
+              -151,
+              223,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              874.685
+            ],
+            [
+              781,
+              0,
+              874.685
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine upright row",
+          "t": 1,
+          "shaftHeight": 1401,
+          "stopHeight": 528,
+          "stopClearance": 691,
+          "shaftClearance": 26.653,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              190,
+              0,
+              1401
+            ],
+            [
+              -190,
+              0,
+              1401
+            ]
+          ],
+          "wristBend": [
+            32,
+            32
+          ],
+          "soles": [
+            [
+              151,
+              223,
+              0
+            ],
+            [
+              -151,
+              223,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1401
+            ],
+            [
+              781,
+              0,
+              1401
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -682.1763842304488,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-one-arm-upright-row": {
+      "tuples": [
+        {
+          "id": "smith machine one arm upright row",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-one-arm-upright-row-start.webp",
+          "px": 480,
+          "sha256": "ea09c570c02bf6f8eaf6d3a31509f81bfb4e751f573afa5eeb8160c6575754f8",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-one-arm-upright-row-finish.webp",
+          "px": 480,
+          "sha256": "3043900ea9b486b4444382c47b6abb6de3c8a72df3eaa71eb0945d405d95817d",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-one-arm-upright-row-thumb.webp",
+          "px": 160,
+          "sha256": "56463742f0a7d3928e969651ee7c8e59b5c8ee1b8e34227f1d98ace8379b22af",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-one-arm-upright-row-detail.webp",
+          "px": 288,
+          "sha256": "078b7d44a7d168a43d65246cba443d62d5f5118970326ee46f565dafd5650a5f",
+          "bounds": [
+            9,
+            52,
+            278,
+            235
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine one arm upright row",
+          "t": 0,
+          "shaftHeight": 894.493,
+          "stopHeight": 528,
+          "stopClearance": 184.493,
+          "shaftClearance": 29.016,
+          "support": "one working hand",
+          "contacts": [
+            [
+              -351,
+              0,
+              894.493
+            ]
+          ],
+          "wristBend": [
+            0,
+            5.828
+          ],
+          "soles": [
+            [
+              151,
+              223,
+              0
+            ],
+            [
+              -151,
+              223,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              894.493
+            ],
+            [
+              781,
+              0,
+              894.493
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine one arm upright row",
+          "t": 1,
+          "shaftHeight": 1299,
+          "stopHeight": 528,
+          "stopClearance": 589,
+          "shaftClearance": 26.653,
+          "support": "one working hand",
+          "contacts": [
+            [
+              -351,
+              0,
+              1299
+            ]
+          ],
+          "wristBend": [
+            0,
+            32
+          ],
+          "soles": [
+            [
+              151,
+              223,
+              0
+            ],
+            [
+              -151,
+              223,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1299
+            ],
+            [
+              781,
+              0,
+              1299
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -668.5236591556462,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-bent-over-row": {
+      "tuples": [
+        {
+          "id": "smith machine bent over row",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-bent-over-row-start.webp",
+          "px": 480,
+          "sha256": "29787922aadc1f1d42720923fac90294b6c398106aa42ae05dbf607edcee9272",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-bent-over-row-finish.webp",
+          "px": 480,
+          "sha256": "b48b41fa7a7d1bc2c0d3cbe44b2f95515df04fef400964d87f9b641de886a5bd",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-bent-over-row-thumb.webp",
+          "px": 160,
+          "sha256": "934d17dfd9db68bc1e513ae08d1dd4964e5943a4994563a125a9ed4efa0273d8",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-bent-over-row-detail.webp",
+          "px": 288,
+          "sha256": "e72fe51fefbf8646de4a925a3a74f5f1843459a8f025e0ca37f3333c11a2e8e2",
+          "bounds": [
+            9,
+            53,
+            278,
+            234
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine bent over row",
+          "t": 0,
+          "shaftHeight": 387.609,
+          "stopHeight": 192,
+          "stopClearance": 13.609,
+          "shaftClearance": 29.108,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              278,
+              0,
+              387.609
+            ],
+            [
+              -278,
+              0,
+              387.609
+            ]
+          ],
+          "wristBend": [
+            3.397,
+            3.397
+          ],
+          "soles": [
+            [
+              151,
+              139,
+              0
+            ],
+            [
+              -151,
+              139,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              387.609
+            ],
+            [
+              781,
+              0,
+              387.609
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine bent over row",
+          "t": 1,
+          "shaftHeight": 849.121,
+          "stopHeight": 192,
+          "stopClearance": 475.121,
+          "shaftClearance": 2.437,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              278,
+              0,
+              849.121
+            ],
+            [
+              -278,
+              0,
+              849.121
+            ]
+          ],
+          "wristBend": [
+            16.089,
+            16.089
+          ],
+          "soles": [
+            [
+              151,
+              139,
+              0
+            ],
+            [
+              -151,
+              139,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              849.121
+            ],
+            [
+              781,
+              0,
+              849.121
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -434.0877221738637,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-stiff-legged-deadlift": {
+      "tuples": [
+        {
+          "id": "smith machine stiff legged deadlift",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-stiff-legged-deadlift-start.webp",
+          "px": 480,
+          "sha256": "191dc71dc8f4b9766af7cee904da9af8d19a049f75eeda01d46c023caca78ca9",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-stiff-legged-deadlift-finish.webp",
+          "px": 480,
+          "sha256": "c2f7429ba275d8d177bb488b7803dd850263fbbbbafe5e5a4db0bad34a4b33f4",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-stiff-legged-deadlift-thumb.webp",
+          "px": 160,
+          "sha256": "c1a23a203a73a969f066ed0f0bd0f8ad155e700bd16827305f0c27fbf5124bf9",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-stiff-legged-deadlift-detail.webp",
+          "px": 288,
+          "sha256": "048eb5b61d214ea3c2c9422ab264e670ce2d9b81eb0107bce9e1fb96bdeb75b6",
+          "bounds": [
+            9,
+            59,
+            278,
+            228
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine stiff legged deadlift",
+          "t": 0,
+          "shaftHeight": 861.609,
+          "stopHeight": 192,
+          "stopClearance": 487.609,
+          "shaftClearance": 29.091,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              278,
+              0,
+              861.609
+            ],
+            [
+              -278,
+              0,
+              861.609
+            ]
+          ],
+          "wristBend": [
+            3.764,
+            3.764
+          ],
+          "soles": [
+            [
+              151,
+              161,
+              0
+            ],
+            [
+              -151,
+              161,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              861.609
+            ],
+            [
+              781,
+              0,
+              861.609
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine stiff legged deadlift",
+          "t": 1,
+          "shaftHeight": 386.87,
+          "stopHeight": 192,
+          "stopClearance": 12.87,
+          "shaftClearance": 29.099,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              278,
+              0,
+              386.87
+            ],
+            [
+              -278,
+              0,
+              386.87
+            ]
+          ],
+          "wristBend": [
+            3.581,
+            3.581
+          ],
+          "soles": [
+            [
+              151,
+              161,
+              0
+            ],
+            [
+              -151,
+              161,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              386.87
+            ],
+            [
+              781,
+              0,
+              386.87
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -391.60791172584436,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-hang-power-clean": {
+      "tuples": [
+        {
+          "id": "smith machine hang power clean",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-hang-power-clean-start.webp",
+          "px": 480,
+          "sha256": "72e8ffa2108ec5100be057b10f40c388b69f8030577d7813c850cbdcb046104f",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-hang-power-clean-finish.webp",
+          "px": 480,
+          "sha256": "e6895fd933bebd3e31a6866126a0fb927e55e6b1ac30ce247c3e6b7fdbb4c337",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-hang-power-clean-thumb.webp",
+          "px": 160,
+          "sha256": "92405fee1e25106ae792d47bd91b1fd57da012ca77e3eb46d06a626e7f7b1ea7",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-hang-power-clean-detail.webp",
+          "px": 288,
+          "sha256": "ec6110a5b01143ece2dea933c2650ea7bdd7051656b93803fbabcabc95816a28",
+          "bounds": [
+            9,
+            59,
+            278,
+            228
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine hang power clean",
+          "t": 0,
+          "shaftHeight": 543.948,
+          "stopHeight": 192,
+          "stopClearance": 169.948,
+          "shaftClearance": 28.96,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              359,
+              0,
+              543.948
+            ],
+            [
+              -359,
+              0,
+              543.948
+            ]
+          ],
+          "wristBend": [
+            11.199,
+            11.199
+          ],
+          "soles": [
+            [
+              151,
+              214,
+              0
+            ],
+            [
+              -151,
+              214,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              543.948
+            ],
+            [
+              781,
+              0,
+              543.948
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine hang power clean",
+          "t": 1,
+          "shaftHeight": 1502,
+          "stopHeight": 192,
+          "stopClearance": 1128,
+          "shaftClearance": 2.676,
+          "support": "both hands on moving bar",
+          "contacts": [
+            [
+              359,
+              0,
+              1502
+            ],
+            [
+              -359,
+              0,
+              1502
+            ]
+          ],
+          "wristBend": [
+            21.872,
+            21.872
+          ],
+          "soles": [
+            [
+              151,
+              214,
+              0
+            ],
+            [
+              -151,
+              214,
+              0
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1502
+            ],
+            [
+              781,
+              0,
+              1502
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 1,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          0,
+          -670.9498700202716,
+          1273.4599552897994
+        ]
+      }
+    },
+    "smith-machine-hip-raise": {
+      "tuples": [
+        {
+          "id": "smith machine hip raise",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        334.87032053268933,
+        -956.6594907888039,
+        2973.4242821741886
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/smith/smith-machine-hip-raise-start.webp",
+          "px": 480,
+          "sha256": "096941b10df71de09993b93d71460f01c0001f05f79e85bd715554d99d0e9f07",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/smith/smith-machine-hip-raise-finish.webp",
+          "px": 480,
+          "sha256": "c3e068ab0e59ba6d29fe817d11091aac580ca6c5eeaaec363c021e1fe75e795f",
+          "bounds": [
+            84,
+            16,
+            395,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/smith/smith-machine-hip-raise-thumb.webp",
+          "px": 160,
+          "sha256": "d079910bcd27d91ad019a93eafb4a47905efe7e68cfa741a9b30f7f94be9f2fb",
+          "bounds": [
+            26,
+            4,
+            133,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/smith/smith-machine-hip-raise-detail.webp",
+          "px": 288,
+          "sha256": "2a969acf13962b65365358ed137c99a13692478ee9cea9f537ea7b5e8a0c0bdc",
+          "bounds": [
+            9,
+            40,
+            278,
+            247
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "smith machine hip raise",
+          "t": 0,
+          "shaftHeight": 1505,
+          "stopHeight": 1165,
+          "stopClearance": 158,
+          "shaftClearance": 3.028,
+          "support": "hands on fixed returns, feet on moving bar",
+          "contacts": [
+            [
+              578,
+              158,
+              575
+            ],
+            [
+              -578,
+              158,
+              575
+            ]
+          ],
+          "wristBend": [
+            28,
+            28
+          ],
+          "soles": [
+            [
+              131,
+              0,
+              1490
+            ],
+            [
+              -131,
+              0,
+              1490
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1505
+            ],
+            [
+              781,
+              0,
+              1505
+            ]
+          ],
+          "plateDiameter": 450
+        },
+        {
+          "exercise_id": "smith machine hip raise",
+          "t": 1,
+          "shaftHeight": 1611,
+          "stopHeight": 1165,
+          "stopClearance": 264,
+          "shaftClearance": 3.028,
+          "support": "hands on fixed returns, feet on moving bar",
+          "contacts": [
+            [
+              578,
+              158,
+              575
+            ],
+            [
+              -578,
+              158,
+              575
+            ]
+          ],
+          "wristBend": [
+            28,
+            28
+          ],
+          "soles": [
+            [
+              131,
+              0,
+              1596
+            ],
+            [
+              -131,
+              0,
+              1596
+            ]
+          ],
+          "plateCentres": [
+            [
+              -781,
+              0,
+              1611
+            ],
+            [
+              781,
+              0,
+              1611
+            ]
+          ],
+          "plateDiameter": 450
+        }
+      ],
+      "detail": {
+        "time": 0.625,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          41.33972295926202,
+          -566.560703017738,
+          1364.0766280165017
+        ]
+      }
+    }
+  }
+}

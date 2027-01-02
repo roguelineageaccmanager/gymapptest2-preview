@@ -1,0 +1,6 @@
+[
+  {"id":"single arm machine high row","position":"neutral","variant":"neutral"},
+  {"id":"single arm machine high row","position":"semiUnderhand","variant":"semiUnderhand"},
+  {"id":"machine high row","position":"neutral","variant":"bothNeutral"},
+  {"id":"machine high row","position":"semiUnderhand","variant":"bothSemiUnderhand"}
+]

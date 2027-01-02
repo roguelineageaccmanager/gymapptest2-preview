@@ -1,0 +1,182 @@
+{
+  "family": "stairs",
+  "source": "../../studies/stairs/scene.mjs",
+  "sha256": "4498148940a4f2d4c5e8dd0a79c5fb64d8924d5fa6d2b1e495426c740ce34552",
+  "checks": {
+    "samples": 402,
+    "maxError": 2.086778749799123e-9,
+    "stats": {
+      "mill": {
+        "kneeDegrees": [
+          37.213,
+          110.625
+        ],
+        "ankleDegrees": [
+          64.992,
+          80.679
+        ],
+        "elbowDegrees": [
+          86.525,
+          96.251
+        ],
+        "wristDegrees": [
+          13.587,
+          17
+        ],
+        "ankleStepMm": [
+          1.403,
+          6.094
+        ]
+      },
+      "stepper": {
+        "kneeDegrees": [
+          26.778,
+          86.453
+        ],
+        "ankleDegrees": [
+          68.467,
+          92.482
+        ],
+        "elbowDegrees": [
+          83.11,
+          89.06
+        ],
+        "wristDegrees": [
+          17,
+          17
+        ],
+        "ankleStepMm": [
+          0.008,
+          2.04
+        ]
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "mill": {
+      "tuples": [
+        {
+          "id": "revolving stair mill",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        -3.625231148146554,
+        -834.7202350396103,
+        2335.326939755265
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/stairs/mill-start.webp",
+          "px": 480,
+          "sha256": "b44c7116a8772a59f720528398ee5fc959c4e6a2fc9e5446e5405211da1e0d97",
+          "bounds": [
+            89,
+            16,
+            391,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/stairs/mill-finish.webp",
+          "px": 480,
+          "sha256": "eb10f3a6b54271247471592999340ecdc4d3f74a20e2ef1f9f4f684416aef36b",
+          "bounds": [
+            89,
+            16,
+            391,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/stairs/mill-thumb.webp",
+          "px": 160,
+          "sha256": "e03f15b35a26b190debace43940f41a59a743fb310f626ea6b4b9d3aa42f1af3",
+          "bounds": [
+            28,
+            4,
+            131,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "DFE-DGE",
+          "configuration": "consecutive treads"
+        },
+        {
+          "machine": "DFE-DGE",
+          "configuration": "consecutive treads"
+        }
+      ]
+    },
+    "stepper": {
+      "tuples": [
+        {
+          "id": "stair climber",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        176.8265013556757,
+        -730.4894151718543,
+        2100.1233012058956
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/stairs/stepper-start.webp",
+          "px": 480,
+          "sha256": "efabb532e81c9d1857d17805ac76cbb7a2decb8a904f5e1c0d2af1b400a0dba2",
+          "bounds": [
+            93,
+            16,
+            386,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/stairs/stepper-finish.webp",
+          "px": 480,
+          "sha256": "7a7337398307f2580b1326c20756b143f3e609ed4e22ee5ed779a332a3a22416",
+          "bounds": [
+            93,
+            16,
+            386,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/stairs/stepper-thumb.webp",
+          "px": 160,
+          "sha256": "f5ba66cf4a39a99d33892010a6c50792a8df2180cc3caade48cba0718326a99f",
+          "bounds": [
+            29,
+            4,
+            130,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "OTHER-STAIR-STEPPER",
+          "configuration": "two independently level pedals"
+        },
+        {
+          "machine": "OTHER-STAIR-STEPPER",
+          "configuration": "two independently level pedals"
+        }
+      ]
+    }
+  }
+}

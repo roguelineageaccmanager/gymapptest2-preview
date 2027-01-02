@@ -1,0 +1,411 @@
+{
+  "family": "mb91",
+  "source": "../../studies/mb91/scene.mjs",
+  "sha256": "ed36ffc4cf94b0d17059c1b5f47ec6d35b8acaa8c2474a9555441031a6d2f695",
+  "checks": {
+    "samples": 404,
+    "maxError": 1.7053025658242404e-13,
+    "stats": {
+      "overhand": {
+        "elbowDegrees": [
+          21.247,
+          123.088
+        ],
+        "wristDegrees": [
+          0.39,
+          22
+        ],
+        "jointTravelMm": [
+          0,
+          13.561
+        ],
+        "cushionOffsetMm": [
+          0,
+          0
+        ],
+        "padTravelMm": [
+          598,
+          1127
+        ]
+      },
+      "neutral": {
+        "elbowDegrees": [
+          23.454,
+          136.847
+        ],
+        "wristDegrees": [
+          0.353,
+          17.7
+        ],
+        "jointTravelMm": [
+          0,
+          7.619
+        ],
+        "cushionOffsetMm": [
+          0,
+          0
+        ],
+        "padTravelMm": [
+          738,
+          1285
+        ]
+      },
+      "dip": {
+        "elbowDegrees": [
+          18.428,
+          99.096
+        ],
+        "wristDegrees": [
+          0.039,
+          13.483
+        ],
+        "jointTravelMm": [
+          0,
+          6.651
+        ],
+        "cushionOffsetMm": [
+          0,
+          0
+        ],
+        "padTravelMm": [
+          714,
+          962
+        ]
+      },
+      "triceps": {
+        "elbowDegrees": [
+          17.469,
+          83.69
+        ],
+        "wristDegrees": [
+          0.133,
+          13.285
+        ],
+        "jointTravelMm": [
+          0,
+          5.712
+        ],
+        "cushionOffsetMm": [
+          0,
+          0
+        ],
+        "padTravelMm": [
+          712,
+          975
+        ]
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 180
+  },
+  "variants": {
+    "overhand": {
+      "tuples": [
+        {
+          "id": "assisted pull up",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        },
+        {
+          "id": "assisted pull ups",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        53.85578321080203,
+        -944.5780929180285,
+        2672.4569982726616
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mb91/overhand-start.webp",
+          "px": 480,
+          "sha256": "7b955b47cc0e02e6efec65ce6852db9509f7b2a317a7591997a2320ac4c03b2a",
+          "bounds": [
+            82,
+            16,
+            397,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mb91/overhand-finish.webp",
+          "px": 480,
+          "sha256": "430548e6fbcadf8584f2e55a1299f79f3a78738cb1844fd41ad558a06af5b5d8",
+          "bounds": [
+            82,
+            16,
+            397,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mb91/overhand-thumb.webp",
+          "px": 160,
+          "sha256": "4ae3e79e7df34e59ea6e6818353b3b1aae6b94fde7664d3bdaf4c5b96ecf551a",
+          "bounds": [
+            26,
+            4,
+            134,
+            156
+          ]
+        },
+        "detail": {
+          "file": "rendered/mb91/overhand-detail.webp",
+          "px": 288,
+          "sha256": "7beae37b8c5e5ad2ee5122e6128c68c8918654c453bd27fe8bbdbafe6acebf3f",
+          "bounds": [
+            9,
+            11,
+            278,
+            276
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MB91",
+          "pad": [
+            0,
+            85.57626508962323,
+            598
+          ],
+          "contacts": [
+            [
+              -443.4936525587809,
+              68,
+              2240.305421826833
+            ],
+            [
+              443.4936525587809,
+              68,
+              2240.305421826833
+            ]
+          ]
+        },
+        {
+          "machine": "MB91",
+          "pad": [
+            0,
+            -1.712034514455695,
+            1127
+          ],
+          "contacts": [
+            [
+              -443.4936525587809,
+              68,
+              2240.305421826833
+            ],
+            [
+              443.4936525587809,
+              68,
+              2240.305421826833
+            ]
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.33,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          13.2714799363265,
+          -924.644986378355,
+          1130.62200102222
+        ]
+      }
+    },
+    "dip": {
+      "tuples": [
+        {
+          "id": "assisted dip",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        53.85578321080203,
+        -944.5780929180285,
+        2672.4569982726616
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mb91/dip-start.webp",
+          "px": 480,
+          "sha256": "749b3beb71165cc7902975a6b1e97b55fbf5725ff6e51bd5913af5e7829c3d38",
+          "bounds": [
+            82,
+            16,
+            397,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mb91/dip-finish.webp",
+          "px": 480,
+          "sha256": "590139aa9d73ec039bdef36698bd5230e9018a469516175f805aaeebffc6d5b9",
+          "bounds": [
+            82,
+            16,
+            397,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mb91/dip-thumb.webp",
+          "px": 160,
+          "sha256": "06411836a208439fb0f06d5b0b77c74c4f9dfdc5e6c63e6da657412bc04478da",
+          "bounds": [
+            26,
+            4,
+            134,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MB91",
+          "pad": [
+            0,
+            -21.999257057539353,
+            962
+          ],
+          "contacts": [
+            [
+              -321,
+              -118,
+              1375
+            ],
+            [
+              321,
+              -118,
+              1375
+            ]
+          ]
+        },
+        {
+          "machine": "MB91",
+          "pad": [
+            0,
+            25.757646987985936,
+            714
+          ],
+          "contacts": [
+            [
+              -321,
+              -118,
+              1375
+            ],
+            [
+              321,
+              -118,
+              1375
+            ]
+          ]
+        }
+      ]
+    },
+    "triceps": {
+      "tuples": [
+        {
+          "id": "assisted triceps dip",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        53.85578321080203,
+        -944.5780929180285,
+        2672.4569982726616
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mb91/triceps-start.webp",
+          "px": 480,
+          "sha256": "3519780a893cf8ee5217cb99bca1aca64a974cefbd143aea83f4ea1f7b7ede48",
+          "bounds": [
+            82,
+            16,
+            397,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mb91/triceps-finish.webp",
+          "px": 480,
+          "sha256": "fbab001e97a8b4c058210bdac72c663731c234c20115e3ee84c94a56d8b290e6",
+          "bounds": [
+            82,
+            16,
+            397,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mb91/triceps-thumb.webp",
+          "px": 160,
+          "sha256": "a143e08dfa245b015253006d9597c83ea77d72ad76ccb1c342224c67c89c0714",
+          "bounds": [
+            26,
+            4,
+            134,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MB91",
+          "pad": [
+            0,
+            -21.893007840027963,
+            975
+          ],
+          "contacts": [
+            [
+              -321,
+              -118,
+              1375
+            ],
+            [
+              321,
+              -118,
+              1375
+            ]
+          ]
+        },
+        {
+          "machine": "MB91",
+          "pad": [
+            0,
+            26.557848956366456,
+            712
+          ],
+          "contacts": [
+            [
+              -321,
+              -118,
+              1375
+            ],
+            [
+              321,
+              -118,
+              1375
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

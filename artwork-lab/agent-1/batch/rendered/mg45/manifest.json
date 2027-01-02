@@ -1,0 +1,316 @@
+{
+  "family": "mg45",
+  "source": "../../studies/mg45/scene.mjs",
+  "sha256": "b3fcb28e97c078b4f5498a960a60e057c471e3c40d73352cf0623e916850ce97",
+  "checks": {
+    "samples": 202,
+    "meshSamples": 10,
+    "variants": {
+      "bilateral": {
+        "ankleAngleDeg": [
+          85.242,
+          114.372
+        ],
+        "heelLiftMm": 90.304
+      },
+      "single": {
+        "ankleAngleDeg": [
+          85.242,
+          114.372
+        ],
+        "heelLiftMm": 90.304
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "bilateral": {
+      "tuples": [
+        {
+          "id": "calf press machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        75.16012828949079,
+        -576.2090865867406,
+        2053.9577772339417
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg45/bilateral-start.webp",
+          "px": 480,
+          "sha256": "709701b00715c17a9a03c0641df83d6fc9707a627a3a52a970c2054dbed4c3f8",
+          "bounds": [
+            22,
+            21,
+            457,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg45/bilateral-finish.webp",
+          "px": 480,
+          "sha256": "e58dda3d2c9a48b928e804ec44ce212e96e6729978e68fb3e6e10487091bb95d",
+          "bounds": [
+            22,
+            16,
+            457,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg45/bilateral-thumb.webp",
+          "px": 160,
+          "sha256": "ce40486417113aeb83f415e37518477e90ef2e1dbe3114de5f11dd8029854166",
+          "bounds": [
+            6,
+            5,
+            154,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "hands": [
+            [
+              -268,
+              39.986,
+              838.127
+            ],
+            [
+              268,
+              39.986,
+              838.127
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "hip": [
+            0,
+            -43.014,
+            888.127
+          ],
+          "kneeFlex": [
+            15,
+            15
+          ],
+          "ankleCenters": [
+            [
+              -135,
+              572.973,
+              287.149
+            ],
+            [
+              135,
+              572.973,
+              287.149
+            ]
+          ],
+          "heelLiftMm": [
+            0,
+            0
+          ],
+          "guideOffsetMm": 63.071,
+          "discDiameterMm": 400
+        },
+        {
+          "hands": [
+            [
+              -268,
+              6.682,
+              873.841
+            ],
+            [
+              268,
+              6.682,
+              873.841
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "hip": [
+            0,
+            -76.318,
+            923.841
+          ],
+          "kneeFlex": [
+            15,
+            15
+          ],
+          "ankleCenters": [
+            [
+              -135,
+              571.766,
+              357.624
+            ],
+            [
+              135,
+              571.766,
+              357.624
+            ]
+          ],
+          "heelLiftMm": [
+            90.304,
+            90.304
+          ],
+          "guideOffsetMm": 111.903,
+          "discDiameterMm": 400
+        }
+      ]
+    },
+    "single": {
+      "tuples": [
+        {
+          "id": "single leg calf press machine",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        75.16012828949079,
+        -576.2090865867406,
+        2053.9577772339417
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg45/single-start.webp",
+          "px": 480,
+          "sha256": "276fdef7d8dd2ea57e3c5d426be7f21afbc79e8a1c22d5a3710a7ca52d84951c",
+          "bounds": [
+            22,
+            21,
+            457,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg45/single-finish.webp",
+          "px": 480,
+          "sha256": "43129ec39dd6a3a1caa39d36059bfd048bcfb1cbc1fcae3ab9d48d23cbfe728c",
+          "bounds": [
+            22,
+            16,
+            457,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg45/single-thumb.webp",
+          "px": 160,
+          "sha256": "136233a817a3eb71fb5ef04d71ca08bf94d122cf92eb7ec3145f5222898fc71d",
+          "bounds": [
+            6,
+            5,
+            154,
+            156
+          ]
+        }
+      },
+      "audit": [
+        {
+          "hands": [
+            [
+              -268,
+              39.986,
+              838.127
+            ],
+            [
+              268,
+              39.986,
+              838.127
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "hip": [
+            0,
+            -43.014,
+            888.127
+          ],
+          "kneeFlex": [
+            53.618,
+            15
+          ],
+          "ankleCenters": [
+            [
+              -152,
+              350,
+              222
+            ],
+            [
+              135,
+              572.973,
+              287.149
+            ]
+          ],
+          "heelLiftMm": [
+            null,
+            0
+          ],
+          "guideOffsetMm": 63.071,
+          "discDiameterMm": 400
+        },
+        {
+          "hands": [
+            [
+              -268,
+              6.682,
+              873.841
+            ],
+            [
+              268,
+              6.682,
+              873.841
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "hip": [
+            0,
+            -76.318,
+            923.841
+          ],
+          "kneeFlex": [
+            37.361,
+            15
+          ],
+          "ankleCenters": [
+            [
+              -152,
+              350,
+              222
+            ],
+            [
+              135,
+              571.766,
+              357.624
+            ]
+          ],
+          "heelLiftMm": [
+            null,
+            90.304
+          ],
+          "guideOffsetMm": 111.903,
+          "discDiameterMm": 400
+        }
+      ]
+    }
+  }
+}

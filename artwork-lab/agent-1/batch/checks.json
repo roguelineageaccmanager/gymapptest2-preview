@@ -1,0 +1,638 @@
+{
+  "browser": "Offline Chrome, local study viewer using Preview cutout",
+  "catalog": "220614b00aa8c76e107ed3a7a13cd9ff2d46c358001d3c6b5b56faa819101aca",
+  "tested": [
+    "mnac/base",
+    "ilrow/closeNeutral",
+    "ilrow/closeOverhand",
+    "ilrow/wideOverhand",
+    "panatta/neutral",
+    "highrow/overhand",
+    "panatta/semiUnderhand",
+    "mg75/feetStandard",
+    "bilateral/mg25Base",
+    "legstances/feetStandard",
+    "mnfc/chest",
+    "mnhcboth/bilateral",
+    "legstances/feetNarrow",
+    "legstances/feetWide",
+    "legstances/feetHigh",
+    "legstances/feetLow",
+    "mnjc/bilateral",
+    "mnup/bilateral",
+    "mnic/bilateral",
+    "mnnc/chest",
+    "mnfc/shoulder",
+    "panatta/bothNeutral",
+    "highrow/bothOverhand",
+    "panatta/bothSemiUnderhand",
+    "mnnc/neutral",
+    "mnnc/overhand",
+    "mn2p/thrust",
+    "pure/MG05",
+    "mn5p/bilateral",
+    "laterals/both",
+    "mb91/overhand",
+    "smith/smith-machine-squat",
+    "mnoc/abduction",
+    "mnoc/adduction",
+    "mb91/dip",
+    "ilrow/wideNeutral",
+    "cycles/studio",
+    "treadmill/curved-jog",
+    "treadmill/curved-sled",
+    "treadmill/curved-sprint",
+    "treadmill/curved-walk",
+    "treadmill/decline-run",
+    "treadmill/decline-walk",
+    "treadmill/incline-jog",
+    "treadmill/incline-run",
+    "treadmill/manual-run",
+    "treadmill/manual-walk",
+    "treadmill/intervals",
+    "treadmill/parachute",
+    "treadmill/sled",
+    "treadmill/sprint",
+    "cycles/fan",
+    "skillup/alternate",
+    "cardiofive/arc",
+    "cycles/arm",
+    "tbar/kelso",
+    "tbar/kelsoWide",
+    "mg46/bilateral",
+    "smith/jm-press",
+    "stairs/mill",
+    "tbar/row",
+    "tbar/rowWide",
+    "smith/smith-machine-bench-press",
+    "viking/neutral",
+    "viking/overhand",
+    "mg50/feetStandard",
+    "mg50/feetNarrow",
+    "mg50/feetWide",
+    "mg50/feetHigh",
+    "mg50/feetLow",
+    "ilrow/bothCloseNeutral",
+    "ilrow/bothWideNeutral",
+    "ilrow/bothCloseOverhand",
+    "ilrow/bothWideOverhand",
+    "bilateral/mg30Base",
+    "pure/MG15",
+    "extra/mg20",
+    "extra/mg20Under",
+    "pure/MG35",
+    "pure/MG35Neutral",
+    "mb91/triceps",
+    "extra/mnvp",
+    "dips/mg55",
+    "extra/mngc",
+    "pure/MG10",
+    "mg86/belt",
+    "mg85/standard",
+    "mg80/thrust",
+    "treadmill/run",
+    "pressvariants/calves",
+    "pendulum/arc",
+    "sled/bear-crawl-sled-drags",
+    "chair/raise",
+    "smith/chair-squat",
+    "cardiofive/rope",
+    "cycles/upright",
+    "ellipticals/synchro",
+    "chinbar/kip",
+    "cardiofive/jlx",
+    "cardiofive/lateralx",
+    "smith/lunge-sprint",
+    "lowerextra/lying-machine-squat",
+    "chinbar/strict",
+    "cycling/road",
+    "cycles/recline",
+    "seatedcardio/xride",
+    "seatedcardio/t4r",
+    "skillrow/row",
+    "skillup/double",
+    "sled/sled-drag",
+    "sled/sled-drag-harness",
+    "sled/sled-overhead-backward-walk",
+    "sled/sled-overhead-triceps-extension",
+    "sled/sled-push",
+    "sled/sled-reverse-flye",
+    "sled/sled-row",
+    "sled/sled-sprint",
+    "smith/smith-incline-shoulder-raise",
+    "smith/smith-machine-close-grip-bench-press",
+    "smith/smith-machine-hang-power-clean",
+    "smith/smith-machine-hip-raise",
+    "smith/smith-machine-pistol-squat",
+    "smith/smith-machine-reverse-calf-raises",
+    "stairs/stepper",
+    "mndc/flexion",
+    "lowerextra/v-squat-machine",
+    "ellipticals/vario",
+    "cardiofive/tsa",
+    "core/MNBC",
+    "core/MNCC",
+    "mg45/bilateral",
+    "treadmill/curved-run",
+    "hipdrive/MG87",
+    "glute/MN4P",
+    "treadmill/incline-walk",
+    "mg85/narrow",
+    "mg65/bilateral",
+    "lowerextra/plate-loaded-lying-leg-curl",
+    "pullover/MG90",
+    "rear/MG40",
+    "lowerextra/plate-loaded-seated-leg-curl",
+    "mg95/standing",
+    "lowerextra/plate-loaded-standing-calf-raise",
+    "mg70/single",
+    "armcurl/MG60",
+    "armcurl/MN6P",
+    "mnfc/one",
+    "extra/mnvpSingle",
+    "laterals/single",
+    "pure/MG05Single",
+    "pure/MG15Single",
+    "extra/mg20Single",
+    "pure/MG35Single",
+    "extra/mngcSingle",
+    "pure/MG10Single",
+    "mg45/single",
+    "mnjc/single",
+    "pressvariants/single",
+    "mnup/single",
+    "mg65/single",
+    "mg50/single",
+    "lowerextra/single-leg-plate-loaded-lying-leg-curl",
+    "mg46/single",
+    "lowerextra/single-leg-plate-loaded-seated-leg-curl",
+    "lowerextra/single-leg-plate-loaded-standing-calf-raise",
+    "legstances/single",
+    "mnic/single",
+    "mn5p/single",
+    "smith/smith-machine-behind-the-back-shrug",
+    "smith/smith-machine-bent-over-row",
+    "smith/smith-machine-calf-raise",
+    "smith/smith-machine-decline-press",
+    "smith/smith-machine-hack-squat",
+    "smith/smith-machine-incline-bench-press",
+    "smith/smith-machine-one-arm-upright-row",
+    "smith/smith-machine-shoulder-press",
+    "smith/smith-machine-stiff-legged-deadlift",
+    "smith/smith-machine-upright-row",
+    "smith/smith-single-leg-split-squat",
+    "lowerextra/selectorized-squat",
+    "mndc/abduction",
+    "mndc/adduction",
+    "mndc/extension",
+    "treadmill/jog",
+    "treadmill/walk",
+    "landmine/close",
+    "landmine/wide",
+    "mg25single/neutral",
+    "mg25single/overhand",
+    "mg30/neutral",
+    "mg30/overhand"
+  ],
+  "checks": [
+    {
+      "width": 320,
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "name": "mnac/base",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 320,
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "name": "panatta/bothSemiUnderhand",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 320,
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "name": "treadmill/manual-walk",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 320,
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "name": "mg50/feetLow",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 320,
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "name": "chair/raise",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 320,
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "name": "sled/sled-row",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "name": "legstances/feetWide",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 375,
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "name": "cycles/studio",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 375,
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "name": "stairs/mill",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 375,
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "name": "dips/mg55",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 375,
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "name": "seatedcardio/xride",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 375,
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "name": "core/MNBC",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "name": "mn2p/thrust",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "name": "treadmill/sled",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "name": "ilrow/bothCloseOverhand",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "name": "cycles/upright",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "name": "smith/smith-machine-close-grip-bench-press",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "name": "mg95/standing",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 430,
+      "theme": "light",
+      "clear": false,
+      "outlines": false,
+      "name": "treadmill/curved-sprint",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 430,
+      "theme": "graphite",
+      "clear": false,
+      "outlines": false,
+      "name": "smith/smith-machine-bench-press",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 430,
+      "theme": "glass",
+      "clear": false,
+      "outlines": false,
+      "name": "mg86/belt",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 430,
+      "theme": "glass",
+      "clear": true,
+      "outlines": false,
+      "name": "skillup/double",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 430,
+      "theme": "glass",
+      "clear": true,
+      "outlines": true,
+      "name": "treadmill/curved-run",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    },
+    {
+      "width": 430,
+      "theme": "glass",
+      "clear": false,
+      "outlines": true,
+      "name": "pure/MG10Single",
+      "result": {
+        "width": 40,
+        "images": 4,
+        "overflow": false
+      }
+    }
+  ],
+  "proof": [
+    {
+      "path": "proof/ilrow-closeNeutral.png",
+      "sha256": "254219d49473aa3ab1d56b8b0d1ccdedc2d3e30a0c179dff7d297c19163545fe"
+    },
+    {
+      "path": "proof/mnfc-chest.png",
+      "sha256": "141051a8cd8f6f2f12f1859eb808f9eb784abd8c342b3f69f0377b3f8c2f4524"
+    },
+    {
+      "path": "proof/panatta-neutral.png",
+      "sha256": "8f529568eedbd1fa8b965827f81fc69433212ad91773a3097ae6bcd807afef3f"
+    },
+    {
+      "path": "proof/legstances-feetStandard.png",
+      "sha256": "153efbc05802cc198ff9944f9e939daf59def50f2bfe82dbf147020b886555bc"
+    },
+    {
+      "path": "proof/mg85-standard.png",
+      "sha256": "34c0c90f4eee2ff32d92448f9aaf699d8f99988b969f18957dd95540181e0e7c"
+    },
+    {
+      "path": "proof/mg75-feetStandard.png",
+      "sha256": "0619f0293f253c196adc3bc914fa218a73f71bc61d321765c2dc5cea7d220dd8"
+    },
+    {
+      "path": "proof/smith-smith-machine-squat.png",
+      "sha256": "4bc1cb2bcac7da5717d67ff9306b78891f0526675c4553cbc5bcff32b9d2d869"
+    },
+    {
+      "path": "proof/mg65-bilateral.png",
+      "sha256": "d701b149d6d05b34444a74efcfdba9dfa97742d7fb69dea1f25688edc4ac4841"
+    },
+    {
+      "path": "proof/mnhcboth-bilateral.png",
+      "sha256": "c3ecd8b2a6363185690d9c9b949cc760aca91f99e598d6a63e49df18f554ee91"
+    },
+    {
+      "path": "proof/mnnc-neutral.png",
+      "sha256": "a27bc68ee3c85081dd47f0eec476f5ee583ebcccbc27bd06033ab9a8987ca504"
+    },
+    {
+      "path": "proof/treadmill-jog.png",
+      "sha256": "38b8c111907e5cc2422c41c94cb47bd5a3a54dfc609967f0861958f24522415d"
+    },
+    {
+      "path": "proof/skillrow-row.png",
+      "sha256": "9f019499e98d1f823cc68f841050aa95dbc9c2a30485f02af023ca1bca786720"
+    },
+    {
+      "path": "proof/bilateral-mg25Base.png",
+      "sha256": "e1f9cb86aca7e81a648544ac11975a4f8ca81429f7317d250bb46c9065212db2"
+    },
+    {
+      "path": "proof/bilateral-mg30Base.png",
+      "sha256": "71aecd61021eadec56c994c7d6681b8b00b993c2a77ceb20f37ae116f11a0f90"
+    },
+    {
+      "path": "proof/pure-MG35Neutral.png",
+      "sha256": "3e07889743af9b8edd6479d93ce151561dd2fa3b655cffff3f0f54c66469105b"
+    },
+    {
+      "path": "proof/pure-MG05.png",
+      "sha256": "bb8e5e488391301f8b7edc01553714d49a504fe9c17f19187b66e835402f5987"
+    },
+    {
+      "path": "proof/hipdrive-MG87.png",
+      "sha256": "47cc49f4f0b991ee58ee39f17d92fce561ec4e075822b5af9bb64b55b39576f1"
+    },
+    {
+      "path": "proof/extra-mg20.png",
+      "sha256": "260279ef3b7fb10ea83b61cdfffee7abc65af9946a5089921b39b01f70d1a6dc"
+    },
+    {
+      "path": "proof/legstances-single.png",
+      "sha256": "784eaf8587f52022371ab53f72137d9aaa394c838b31336dec8ee49271e0fdd4"
+    },
+    {
+      "path": "proof/tbar-kelso.png",
+      "sha256": "5ac5d605a80bf73c2c7fd11ef55e205293036f9a1834fed6606a3e8d1e33c8c2"
+    },
+    {
+      "path": "proof/rear-MG40.png",
+      "sha256": "733e2d95d102a3f72c7bc1c4ae85b4614dbb7a03e140b19d0a663e3e22e7d78c"
+    },
+    {
+      "path": "proof/laterals-both.png",
+      "sha256": "a59aceb28ec7cfb036a090d17b717ba43416b6daeb31abc62c4b72784e87603c"
+    },
+    {
+      "path": "proof/armcurl-MG60.png",
+      "sha256": "721b583a7c61c6ad7a8954c4e553cefce0f9b249969401a73d7fbe353346bc95"
+    },
+    {
+      "path": "proof/core-MNBC.png",
+      "sha256": "d245fca76c1f8ff007eba270241f04c74844268dce7f77f364156d1811630cfe"
+    },
+    {
+      "path": "proof/dips-mg55.png",
+      "sha256": "1e487ff6c997ff121db163abd9f066d2b391caaebb3f3bb23b6f443e4b0cc418"
+    },
+    {
+      "path": "proof/pullover-MG90.png",
+      "sha256": "d27a42332a1eea15f74cd40e47d3bf9b06f00354f5ee3002495a213d6125aab4"
+    },
+    {
+      "path": "proof/viking-neutral.png",
+      "sha256": "891a25ed4e6f739de889e19600fbfbe655b21409dd11e3ec668e4533d9c54696"
+    },
+    {
+      "path": "proof/landmine-close.png",
+      "sha256": "66b04d346629792f4ba02aac0f688e9fde02a0af511ef26805922fbcebb1f6ee"
+    },
+    {
+      "path": "proof/chinbar-kip.png",
+      "sha256": "c1378f0a87be1c6b1d5eaa3b0601c695a2abb6985132aadaba7c90b9c984264d"
+    },
+    {
+      "path": "proof/cycling-road.png",
+      "sha256": "0beb0631c820aabb829ee6cab1812148d0903392068c903a90ab6b35d6514c88"
+    },
+    {
+      "path": "proof/chair-raise.png",
+      "sha256": "07d619f2c44aaa5ffeda4ec81ab6c8d8ed703f0a3996deb2467e51af5b1cc2fa"
+    },
+    {
+      "path": "proof/glute-MN4P.png",
+      "sha256": "a534ff9b2738b195e5072f9c9e52c76e0f80cb31d90f942b24638822970fbf4e"
+    },
+    {
+      "path": "proof/phone-320-light.png",
+      "sha256": "ceee2db749e4c83f225260d4ceff156918a91d5966dc31ba34323923563bdc42"
+    },
+    {
+      "path": "proof/phone-375-graphite.png",
+      "sha256": "50231bda729101e791b5d2af3d02e69c96d0ff66d96b0136385e167f3da2a597"
+    },
+    {
+      "path": "proof/phone-390-glass.png",
+      "sha256": "f2958e8d9398565456e3799708c6d3f9a4ac2c2ee88cc6c0c5611292da62f63c"
+    },
+    {
+      "path": "proof/phone-430-glass.png",
+      "sha256": "ee1fb56a6fb18136550934fbf440ccde343e261b7e257cef22f59c3df696e68f"
+    },
+    {
+      "path": "proof/phone-430-glass-outline.png",
+      "sha256": "f8391d8b72e3373ca8c555884eabfe0a88ef5bdd689088dcde5d202c9fa3a5e8"
+    }
+  ],
+  "errors": []
+}

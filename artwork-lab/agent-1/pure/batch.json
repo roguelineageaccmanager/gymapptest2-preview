@@ -1,0 +1,12 @@
+[
+  {"id":"plate loaded chest press","variant":"MG05"},
+  {"id":"single arm plate loaded chest press","variant":"MG05Single"},
+  {"id":"plate loaded decline chest press","variant":"MG10"},
+  {"id":"single arm plate loaded decline chest press","variant":"MG10Single"},
+  {"id":"plate loaded incline chest press","variant":"MG15"},
+  {"id":"single arm plate loaded incline chest press","variant":"MG15Single"},
+  {"id":"plate loaded shoulder press","variant":"MG35"},
+  {"id":"single arm plate loaded shoulder press","variant":"MG35Single"},
+  {"id":"plate loaded shoulder press","position":"overhand","variant":"MG35"},
+  {"id":"plate loaded shoulder press","position":"neutral","variant":"MG35Neutral"}
+]

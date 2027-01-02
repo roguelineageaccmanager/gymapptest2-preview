@@ -1,0 +1,1739 @@
+{
+  "family": "lowerextra",
+  "source": "../lowerextra/scene.mjs",
+  "sha256": "e13e16f2b73ba2fddf3dbac7b1a8b2b0454757f8a3147fca592fe19fbcc1b9f0",
+  "checks": {
+    "stack": {
+      "samples": 101,
+      "meshSamples": 9,
+      "loadRise": 233.935,
+      "finishFlex": 104.2
+    },
+    "sleds": {
+      "horizontal": {
+        "samples": 101,
+        "meshSamples": 9,
+        "endFlex": 93
+      },
+      "v": {
+        "samples": 101,
+        "meshSamples": 9,
+        "endFlex": 113.484
+      }
+    },
+    "seated": {
+      "samples": 202,
+      "meshSamples": 10,
+      "minShinGapMm": 0.01,
+      "maxShinGapMm": 0.01,
+      "minShoeGapMm": 41.484,
+      "variants": {
+        "bilateral": {
+          "kneeFlexionDeg": [
+            18,
+            91
+          ],
+          "rollerArmLengthMm": 355.923
+        },
+        "single": {
+          "kneeFlexionDeg": [
+            18,
+            91
+          ],
+          "rollerArmLengthMm": 355.923
+        }
+      }
+    },
+    "prone": {
+      "samples": 202,
+      "meshSamples": 10,
+      "minShinGapMm": 0.01,
+      "maxShinGapMm": 0.01,
+      "minShoeGapMm": 37.895,
+      "variants": {
+        "bilateral": {
+          "kneeFlexionDeg": [
+            13,
+            103
+          ],
+          "rollerArmLengthMm": 356.4
+        },
+        "single": {
+          "kneeFlexionDeg": [
+            13,
+            103
+          ],
+          "rollerArmLengthMm": 356.4
+        }
+      }
+    },
+    "calves": {
+      "samples": 202,
+      "meshSamples": 10,
+      "variants": {
+        "bilateral": {
+          "ankleAngleDeg": [
+            85.145,
+            116.555
+          ],
+          "heelLiftMm": 96.711
+        },
+        "single": {
+          "ankleAngleDeg": [
+            85.145,
+            116.555
+          ],
+          "heelLiftMm": 96.711
+        }
+      }
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "selectorized-squat": {
+      "tuples": [
+        {
+          "id": "selectorized squat",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        168.59868967225964,
+        -776.0991305273855,
+        2490.032797659271
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/lowerextra/selectorized-squat-start.webp",
+          "px": 480,
+          "sha256": "7fb182a47dd5faa6d0eb89cb5ee17a9f23181ff39971d1d094776533b336d7c6",
+          "bounds": [
+            44,
+            16,
+            386,
+            453
+          ]
+        },
+        "finish": {
+          "file": "rendered/lowerextra/selectorized-squat-finish.webp",
+          "px": 480,
+          "sha256": "f59946b4e6de10d4e8be0e92be98a24529631124bb412feb7b34857f3ba698e9",
+          "bounds": [
+            44,
+            16,
+            386,
+            453
+          ]
+        },
+        "thumb": {
+          "file": "rendered/lowerextra/selectorized-squat-thumb.webp",
+          "px": 160,
+          "sha256": "1ade5c9b7a22018b72a83ce46e0a3ad397a1d0c2238a102408a47e15de6615b7",
+          "bounds": [
+            13,
+            4,
+            130,
+            152
+          ]
+        },
+        "detail": {
+          "file": "rendered/lowerextra/selectorized-squat-detail.webp",
+          "px": 288,
+          "sha256": "ea2986f4158ba884c89472cf22ba3b0ebb8cbd40848245e33195c384a892bb04",
+          "bounds": [
+            85,
+            89,
+            180,
+            256
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "selectorized squat",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "hip": [
+            0,
+            0,
+            1019.645
+          ],
+          "kneeFlex": [
+            16,
+            16
+          ],
+          "hands": [
+            [
+              -179,
+              285,
+              1730.645
+            ],
+            [
+              179,
+              285,
+              1730.645
+            ]
+          ],
+          "loadRise": 0,
+          "padTravel": 0
+        },
+        {
+          "exercise_id": "selectorized squat",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "hip": [
+            0,
+            189.118,
+            749.556
+          ],
+          "kneeFlex": [
+            104.2,
+            104.2
+          ],
+          "hands": [
+            [
+              -179,
+              474.118,
+              1460.556
+            ],
+            [
+              179,
+              474.118,
+              1460.556
+            ]
+          ],
+          "loadRise": 233.935,
+          "padTravel": 270.089
+        }
+      ],
+      "detail": {
+        "time": 0.68,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -78.39262167229873,
+          -347.18985501519603,
+          2156.3775390066357
+        ]
+      }
+    },
+    "lying-machine-squat": {
+      "tuples": [
+        {
+          "id": "lying machine squat",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        168.59868967225964,
+        -776.0991305273855,
+        2490.032797659271
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/lowerextra/lying-machine-squat-start.webp",
+          "px": 480,
+          "sha256": "4b3ab217da58302a11e276ce8bdb1248ba7e133f9f3901e46f06446115b0fd2e",
+          "bounds": [
+            23,
+            78,
+            444,
+            460
+          ]
+        },
+        "finish": {
+          "file": "rendered/lowerextra/lying-machine-squat-finish.webp",
+          "px": 480,
+          "sha256": "bff1ad87a46038f06489992d8e6a8c8e7d9e3accd8a3e4387c504b11a0276f70",
+          "bounds": [
+            23,
+            78,
+            444,
+            460
+          ]
+        },
+        "thumb": {
+          "file": "rendered/lowerextra/lying-machine-squat-thumb.webp",
+          "px": 160,
+          "sha256": "f661926aa703a8f38351f3c4af7a7284021cdb0686dca5785f601589f26cb555",
+          "bounds": [
+            6,
+            24,
+            149,
+            154
+          ]
+        },
+        "detail": {
+          "file": "rendered/lowerextra/lying-machine-squat-detail.webp",
+          "px": 288,
+          "sha256": "5df9473890c50480e53ca6fff2e96c13b588de666638ec1d247ce3a3f2778f0d",
+          "bounds": [
+            75,
+            50,
+            226,
+            252
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "lying machine squat",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "hip": [
+            0,
+            -158.977,
+            510
+          ],
+          "hands": [
+            [
+              -203,
+              -779.977,
+              785
+            ],
+            [
+              203,
+              -779.977,
+              785
+            ]
+          ],
+          "kneeFlex": [
+            16,
+            16
+          ],
+          "loadRise": 201.488,
+          "carriagePosition": -158.977
+        },
+        {
+          "exercise_id": "lying machine squat",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "hip": [
+            0,
+            104.517,
+            510
+          ],
+          "hands": [
+            [
+              -203,
+              -516.483,
+              785
+            ],
+            [
+              203,
+              -516.483,
+              785
+            ]
+          ],
+          "kneeFlex": [
+            93,
+            93
+          ],
+          "loadRise": 69.741,
+          "carriagePosition": 104.517
+        }
+      ],
+      "detail": {
+        "time": 0.68,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -78.39262167229873,
+          -347.18985501519603,
+          2156.3775390066357
+        ]
+      }
+    },
+    "v-squat-machine": {
+      "tuples": [
+        {
+          "id": "v squat machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        168.59868967225964,
+        -776.0991305273855,
+        2490.032797659271
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/lowerextra/v-squat-machine-start.webp",
+          "px": 480,
+          "sha256": "91ed9eb1ef95a3579d94b5a46e8c0e46b74343d0161fcb3dbeeec3597a58ba5e",
+          "bounds": [
+            26,
+            63,
+            463,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/lowerextra/v-squat-machine-finish.webp",
+          "px": 480,
+          "sha256": "6d3e023abfa9fc709cf75b1c88d6627e9ba42340459a7c1cf8c469e36e50c0e7",
+          "bounds": [
+            26,
+            133,
+            463,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/lowerextra/v-squat-machine-thumb.webp",
+          "px": 160,
+          "sha256": "e313e3715dcfb3a07379650aee968eeae811a981b1333b85b29367122a1cbc82",
+          "bounds": [
+            7,
+            19,
+            155,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/lowerextra/v-squat-machine-detail.webp",
+          "px": 288,
+          "sha256": "6ea37e6c59973eb746583a04849d1169547182d8cb27bfea67087372e8c75bae",
+          "bounds": [
+            86,
+            80,
+            188,
+            251
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "v squat machine",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "hip": [
+            0,
+            0,
+            1051.391
+          ],
+          "hands": [
+            [
+              -203,
+              81.421,
+              1725.658
+            ],
+            [
+              203,
+              81.421,
+              1725.658
+            ]
+          ],
+          "kneeFlex": [
+            16,
+            16
+          ],
+          "plateCenters": [
+            [
+              -496.5,
+              -652.516,
+              1079.974
+            ],
+            [
+              496.5,
+              -652.516,
+              1079.974
+            ]
+          ],
+          "plateDiameter": 450,
+          "horns": 2,
+          "angle": 0
+        },
+        {
+          "exercise_id": "v squat machine",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "hip": [
+            0,
+            88.694,
+            642.624
+          ],
+          "hands": [
+            [
+              -203,
+              385.199,
+              1253.648
+            ],
+            [
+              203,
+              385.199,
+              1253.648
+            ]
+          ],
+          "kneeFlex": [
+            113.484,
+            113.484
+          ],
+          "plateCenters": [
+            [
+              -496.5,
+              -518.966,
+              882.088
+            ],
+            [
+              496.5,
+              -518.966,
+              882.088
+            ]
+          ],
+          "plateDiameter": 450,
+          "horns": 2,
+          "angle": 19
+        }
+      ],
+      "detail": {
+        "time": 0.68,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -78.39262167229873,
+          -347.18985501519603,
+          2156.3775390066357
+        ]
+      }
+    },
+    "plate-loaded-lying-leg-curl": {
+      "tuples": [
+        {
+          "id": "plate loaded lying leg curl",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        168.59868967225964,
+        -776.0991305273855,
+        2490.032797659271
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/lowerextra/plate-loaded-lying-leg-curl-start.webp",
+          "px": 480,
+          "sha256": "b10c5c1efedca12800b0535e3c6e2604c073ea4149acc9ac0e0703615f26c3f4",
+          "bounds": [
+            16,
+            174,
+            391,
+            455
+          ]
+        },
+        "finish": {
+          "file": "rendered/lowerextra/plate-loaded-lying-leg-curl-finish.webp",
+          "px": 480,
+          "sha256": "1e28eb8841d38d3b82db6bfa84e003e312d2a38f8b8724ea2a71f06bc5e8938a",
+          "bounds": [
+            16,
+            115,
+            336,
+            455
+          ]
+        },
+        "thumb": {
+          "file": "rendered/lowerextra/plate-loaded-lying-leg-curl-thumb.webp",
+          "px": 160,
+          "sha256": "43b8b3385f2a6a08fa8013ecb333f0cd8f7c5770cab6938336225aef5e056748",
+          "bounds": [
+            4,
+            57,
+            132,
+            153
+          ]
+        },
+        "detail": {
+          "file": "rendered/lowerextra/plate-loaded-lying-leg-curl-detail.webp",
+          "px": 288,
+          "sha256": "6c96ee2c02790663c68bed1058709980ae67493cf3113159905f81d2d88da7cf",
+          "bounds": [
+            58,
+            18,
+            227,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "plate loaded lying leg curl",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "pivotMm": [
+            0,
+            -419.212,
+            742.673
+          ],
+          "rollerMm": [
+            0,
+            -759.155,
+            849.722
+          ],
+          "rollerRadiusMm": 76,
+          "knees": [
+            [
+              -94,
+              -419.212,
+              742.673
+            ],
+            [
+              94,
+              -419.212,
+              742.673
+            ]
+          ],
+          "kneeFlex": [
+            13,
+            13
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              -853.947,
+              727.491
+            ],
+            [
+              94,
+              -853.947,
+              727.491
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              887,
+              414
+            ],
+            [
+              272,
+              887,
+              414
+            ]
+          ],
+          "wristBend": [
+            13.327,
+            13.327
+          ],
+          "plateCenter": [
+            451,
+            -714.056,
+            623.548
+          ],
+          "plateDiameter": 400,
+          "horns": 1
+        },
+        {
+          "exercise_id": "plate loaded lying leg curl",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "pivotMm": [
+            0,
+            -419.212,
+            742.673
+          ],
+          "rollerMm": [
+            0,
+            -312.162,
+            1082.616
+          ],
+          "rollerRadiusMm": 76,
+          "knees": [
+            [
+              -94,
+              -419.212,
+              742.673
+            ],
+            [
+              94,
+              -419.212,
+              742.673
+            ]
+          ],
+          "kneeFlex": [
+            103,
+            103
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              -434.393,
+              1177.408
+            ],
+            [
+              94,
+              -434.393,
+              1177.408
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              887,
+              414
+            ],
+            [
+              272,
+              887,
+              414
+            ]
+          ],
+          "wristBend": [
+            13.327,
+            13.327
+          ],
+          "plateCenter": [
+            451,
+            -538.337,
+            1037.517
+          ],
+          "plateDiameter": 400,
+          "horns": 1
+        }
+      ],
+      "detail": {
+        "time": 0.68,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -78.39262167229873,
+          -347.18985501519603,
+          2156.3775390066357
+        ]
+      }
+    },
+    "single-leg-plate-loaded-lying-leg-curl": {
+      "tuples": [
+        {
+          "id": "single leg plate loaded lying leg curl",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        168.59868967225964,
+        -776.0991305273855,
+        2490.032797659271
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-lying-leg-curl-start.webp",
+          "px": 480,
+          "sha256": "9e193b4c56ae70bf89278edf2dc4f32fb0af48cd3142fc1fb623c87399125739",
+          "bounds": [
+            16,
+            174,
+            391,
+            455
+          ]
+        },
+        "finish": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-lying-leg-curl-finish.webp",
+          "px": 480,
+          "sha256": "1ceb3b8466b7ddaa3b68fbd82ba8c20c196c423a23e2ef153d7adecfbc69e65d",
+          "bounds": [
+            16,
+            115,
+            372,
+            455
+          ]
+        },
+        "thumb": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-lying-leg-curl-thumb.webp",
+          "px": 160,
+          "sha256": "fbf06050d389c757f62f8bad827c7df48d7e45a46d6898dde7b1a736825ce894",
+          "bounds": [
+            4,
+            57,
+            132,
+            153
+          ]
+        },
+        "detail": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-lying-leg-curl-detail.webp",
+          "px": 288,
+          "sha256": "76208dce4e488b076ff57096aea431ad0542abb0a16d9bd9a789f6118861a588",
+          "bounds": [
+            58,
+            29,
+            227,
+            278
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "single leg plate loaded lying leg curl",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "pivotMm": [
+            0,
+            -419.212,
+            742.673
+          ],
+          "rollerMm": [
+            0,
+            -759.155,
+            849.722
+          ],
+          "rollerRadiusMm": 76,
+          "knees": [
+            [
+              -94,
+              -419.212,
+              742.673
+            ],
+            [
+              94,
+              -419.212,
+              742.673
+            ]
+          ],
+          "kneeFlex": [
+            13,
+            6
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              -853.947,
+              727.491
+            ],
+            [
+              94,
+              -848.856,
+              674.624
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              887,
+              414
+            ],
+            [
+              272,
+              887,
+              414
+            ]
+          ],
+          "wristBend": [
+            13.327,
+            13.327
+          ],
+          "plateCenter": [
+            451,
+            -714.056,
+            623.548
+          ],
+          "plateDiameter": 400,
+          "horns": 1
+        },
+        {
+          "exercise_id": "single leg plate loaded lying leg curl",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "pivotMm": [
+            0,
+            -419.212,
+            742.673
+          ],
+          "rollerMm": [
+            0,
+            -312.162,
+            1082.616
+          ],
+          "rollerRadiusMm": 76,
+          "knees": [
+            [
+              -94,
+              -419.212,
+              742.673
+            ],
+            [
+              94,
+              -419.212,
+              742.673
+            ]
+          ],
+          "kneeFlex": [
+            103,
+            6
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              -434.393,
+              1177.408
+            ],
+            [
+              94,
+              -848.856,
+              674.624
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              887,
+              414
+            ],
+            [
+              272,
+              887,
+              414
+            ]
+          ],
+          "wristBend": [
+            13.327,
+            13.327
+          ],
+          "plateCenter": [
+            451,
+            -538.337,
+            1037.517
+          ],
+          "plateDiameter": 400,
+          "horns": 1
+        }
+      ],
+      "detail": {
+        "time": 0.68,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -78.39262167229873,
+          -347.18985501519603,
+          2156.3775390066357
+        ]
+      }
+    },
+    "plate-loaded-seated-leg-curl": {
+      "tuples": [
+        {
+          "id": "plate loaded seated leg curl",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        168.59868967225964,
+        -776.0991305273855,
+        2490.032797659271
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/lowerextra/plate-loaded-seated-leg-curl-start.webp",
+          "px": 480,
+          "sha256": "f4011c504bdf3fe72d3d4441da27b5db8d7b83c7c03d03684c42fd8ad8676440",
+          "bounds": [
+            94,
+            103,
+            383,
+            434
+          ]
+        },
+        "finish": {
+          "file": "rendered/lowerextra/plate-loaded-seated-leg-curl-finish.webp",
+          "px": 480,
+          "sha256": "f0a93a72bfa6e0d262e2d03cf00d8d2bacd7a652d040f4498220301c4f569308",
+          "bounds": [
+            147,
+            103,
+            383,
+            434
+          ]
+        },
+        "thumb": {
+          "file": "rendered/lowerextra/plate-loaded-seated-leg-curl-thumb.webp",
+          "px": 160,
+          "sha256": "7e701a890379490c68c11e2932e1cf91188818150744e3727956572291531c62",
+          "bounds": [
+            30,
+            33,
+            129,
+            146
+          ]
+        },
+        "detail": {
+          "file": "rendered/lowerextra/plate-loaded-seated-leg-curl-detail.webp",
+          "px": 288,
+          "sha256": "634d4bcba407adba90db88d0359e887445e994a1a75e2eb4a49b0412135b70b4",
+          "bounds": [
+            106,
+            9,
+            229,
+            220
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "plate loaded seated leg curl",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "pivotMm": [
+            0,
+            0,
+            752
+          ],
+          "rollerMm": [
+            0,
+            305.904,
+            570.056
+          ],
+          "rollerRadiusMm": 77,
+          "knees": [
+            [
+              -94,
+              0,
+              752
+            ],
+            [
+              94,
+              0,
+              752
+            ]
+          ],
+          "kneeFlex": [
+            18,
+            18
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              427.008,
+              668.998
+            ],
+            [
+              94,
+              427.008,
+              668.998
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              623.109
+            ],
+            [
+              272,
+              -372.765,
+              623.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "plateCenter": [
+            451,
+            -322.577,
+            712.392
+          ],
+          "plateDiameter": 400,
+          "horns": 1
+        },
+        {
+          "exercise_id": "plate loaded seated leg curl",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "pivotMm": [
+            0,
+            0,
+            752
+          ],
+          "rollerMm": [
+            0,
+            -84.557,
+            406.267
+          ],
+          "rollerRadiusMm": 77,
+          "knees": [
+            [
+              -94,
+              0,
+              752
+            ],
+            [
+              94,
+              0,
+              752
+            ]
+          ],
+          "kneeFlex": [
+            91,
+            91
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              45.47,
+              319.383
+            ],
+            [
+              94,
+              45.47,
+              319.383
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              623.109
+            ],
+            [
+              272,
+              -372.765,
+              623.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "plateCenter": [
+            451,
+            -132.189,
+            1048.902
+          ],
+          "plateDiameter": 400,
+          "horns": 1
+        }
+      ],
+      "detail": {
+        "time": 0.68,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -78.39262167229873,
+          -347.18985501519603,
+          2156.3775390066357
+        ]
+      }
+    },
+    "single-leg-plate-loaded-seated-leg-curl": {
+      "tuples": [
+        {
+          "id": "single leg plate loaded seated leg curl",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        168.59868967225964,
+        -776.0991305273855,
+        2490.032797659271
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-seated-leg-curl-start.webp",
+          "px": 480,
+          "sha256": "2dcd74a9bfa404ca2cf31d256c55a53f3798d96b3a8f594e1d25cfead79a22fc",
+          "bounds": [
+            98,
+            103,
+            383,
+            434
+          ]
+        },
+        "finish": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-seated-leg-curl-finish.webp",
+          "px": 480,
+          "sha256": "cbd268dea3e97b01b2b6991098a00f08f53f04e0489d8d5b3cb46bc410a9cd79",
+          "bounds": [
+            98,
+            103,
+            383,
+            434
+          ]
+        },
+        "thumb": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-seated-leg-curl-thumb.webp",
+          "px": 160,
+          "sha256": "6320fe38c6f7b5c8bfb49a7b871a1d46791cf10674fb50de13d77f7193ee3a65",
+          "bounds": [
+            31,
+            33,
+            129,
+            146
+          ]
+        },
+        "detail": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-seated-leg-curl-detail.webp",
+          "px": 288,
+          "sha256": "232349c9bd2171188135ba146ebdf13e9748f9592bd8c3d90079a3acaabf94be",
+          "bounds": [
+            100,
+            9,
+            229,
+            220
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "single leg plate loaded seated leg curl",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "pivotMm": [
+            0,
+            0,
+            752
+          ],
+          "rollerMm": [
+            0,
+            305.904,
+            570.056
+          ],
+          "rollerRadiusMm": 77,
+          "knees": [
+            [
+              -94,
+              0,
+              752
+            ],
+            [
+              94,
+              0,
+              752
+            ]
+          ],
+          "kneeFlex": [
+            18,
+            7
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              427.008,
+              668.998
+            ],
+            [
+              94,
+              435,
+              752
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              623.109
+            ],
+            [
+              272,
+              -372.765,
+              623.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "plateCenter": [
+            451,
+            -322.577,
+            712.392
+          ],
+          "plateDiameter": 400,
+          "horns": 1
+        },
+        {
+          "exercise_id": "single leg plate loaded seated leg curl",
+          "stationSpace": true,
+          "turnDeg": 180,
+          "pivotMm": [
+            0,
+            0,
+            752
+          ],
+          "rollerMm": [
+            0,
+            -84.557,
+            406.267
+          ],
+          "rollerRadiusMm": 77,
+          "knees": [
+            [
+              -94,
+              0,
+              752
+            ],
+            [
+              94,
+              0,
+              752
+            ]
+          ],
+          "kneeFlex": [
+            91,
+            7
+          ],
+          "ankleCenters": [
+            [
+              -94,
+              45.47,
+              319.383
+            ],
+            [
+              94,
+              435,
+              752
+            ]
+          ],
+          "hands": [
+            [
+              -272,
+              -372.765,
+              623.109
+            ],
+            [
+              272,
+              -372.765,
+              623.109
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "plateCenter": [
+            451,
+            -132.189,
+            1048.902
+          ],
+          "plateDiameter": 400,
+          "horns": 1
+        }
+      ],
+      "detail": {
+        "time": 0.68,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -78.39262167229873,
+          -347.18985501519603,
+          2156.3775390066357
+        ]
+      }
+    },
+    "plate-loaded-standing-calf-raise": {
+      "tuples": [
+        {
+          "id": "plate loaded standing calf raise",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        168.59868967225964,
+        -776.0991305273855,
+        2490.032797659271
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/lowerextra/plate-loaded-standing-calf-raise-start.webp",
+          "px": 480,
+          "sha256": "6e7fd5fb49e8143037b84c83fa01679a039ea0b602651eefd102a9ac2c17f948",
+          "bounds": [
+            126,
+            56,
+            381,
+            435
+          ]
+        },
+        "finish": {
+          "file": "rendered/lowerextra/plate-loaded-standing-calf-raise-finish.webp",
+          "px": 480,
+          "sha256": "6aca335f0236502825715e3223615336bcd8b27bf4c349660825f4ff414a2984",
+          "bounds": [
+            126,
+            48,
+            381,
+            435
+          ]
+        },
+        "thumb": {
+          "file": "rendered/lowerextra/plate-loaded-standing-calf-raise-thumb.webp",
+          "px": 160,
+          "sha256": "459da94b113234d1d4cc645f60467c93c8cc847fd1a6e54e2124bd9d2daf9e43",
+          "bounds": [
+            40,
+            17,
+            128,
+            146
+          ]
+        },
+        "detail": {
+          "file": "rendered/lowerextra/plate-loaded-standing-calf-raise-detail.webp",
+          "px": 288,
+          "sha256": "79b58438b3a8423783b6b5040e88c5ec8b671006c8c99254e73c9e9e6e7975b0",
+          "bounds": [
+            117,
+            42,
+            206,
+            193
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "plate loaded standing calf raise",
+          "stationSpace": true,
+          "turnDeg": 0,
+          "hands": [
+            [
+              -212,
+              292,
+              1480.136
+            ],
+            [
+              212,
+              292,
+              1480.136
+            ]
+          ],
+          "wristBend": [
+            0.692,
+            0.692
+          ],
+          "hip": [
+            0,
+            0,
+            1086.136
+          ],
+          "kneeFlex": [
+            10,
+            10
+          ],
+          "ankleCenters": [
+            [
+              -125,
+              2,
+              221
+            ],
+            [
+              125,
+              2,
+              221
+            ]
+          ],
+          "heelLiftMm": [
+            0,
+            0
+          ],
+          "carriageOffsetMm": 55.136,
+          "horns": 2,
+          "plateCenters": [
+            [
+              -417.5,
+              492,
+              1163.136
+            ],
+            [
+              417.5,
+              492,
+              1163.136
+            ]
+          ],
+          "plateDiameter": 400
+        },
+        {
+          "exercise_id": "plate loaded standing calf raise",
+          "stationSpace": true,
+          "turnDeg": 0,
+          "hands": [
+            [
+              -212,
+              292,
+              1533.89
+            ],
+            [
+              212,
+              292,
+              1533.89
+            ]
+          ],
+          "wristBend": [
+            0.692,
+            0.692
+          ],
+          "hip": [
+            0,
+            0,
+            1139.89
+          ],
+          "kneeFlex": [
+            10,
+            10
+          ],
+          "ankleCenters": [
+            [
+              -125,
+              53.716,
+              276.422
+            ],
+            [
+              125,
+              53.716,
+              276.422
+            ]
+          ],
+          "heelLiftMm": [
+            96.711,
+            96.711
+          ],
+          "carriageOffsetMm": 108.89,
+          "horns": 2,
+          "plateCenters": [
+            [
+              -417.5,
+              492,
+              1216.89
+            ],
+            [
+              417.5,
+              492,
+              1216.89
+            ]
+          ],
+          "plateDiameter": 400
+        }
+      ],
+      "detail": {
+        "time": 0.68,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -78.39262167229873,
+          -347.18985501519603,
+          2156.3775390066357
+        ]
+      }
+    },
+    "single-leg-plate-loaded-standing-calf-raise": {
+      "tuples": [
+        {
+          "id": "single leg plate loaded standing calf raise",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        168.59868967225964,
+        -776.0991305273855,
+        2490.032797659271
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-standing-calf-raise-start.webp",
+          "px": 480,
+          "sha256": "a8c069a13ac638f682c6668949d62ef9beba43fe42cf8823a6d163a156547eee",
+          "bounds": [
+            126,
+            56,
+            381,
+            435
+          ]
+        },
+        "finish": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-standing-calf-raise-finish.webp",
+          "px": 480,
+          "sha256": "4ccf562fe86ba73d7b7a38f89c6abf90b7ee939aabc706f6e1b9d008bc809e60",
+          "bounds": [
+            126,
+            48,
+            381,
+            435
+          ]
+        },
+        "thumb": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-standing-calf-raise-thumb.webp",
+          "px": 160,
+          "sha256": "3c20bdace27e6f1b24edc9ea14d7d076e7bb3eff98bd7704c9babf8c5cb907b0",
+          "bounds": [
+            40,
+            17,
+            128,
+            146
+          ]
+        },
+        "detail": {
+          "file": "rendered/lowerextra/single-leg-plate-loaded-standing-calf-raise-detail.webp",
+          "px": 288,
+          "sha256": "63da65fc49c701bd8d92328c68ffb163cfae886891ad5abd1c3fa697f15eed17",
+          "bounds": [
+            110,
+            42,
+            206,
+            193
+          ]
+        }
+      },
+      "audit": [
+        {
+          "exercise_id": "single leg plate loaded standing calf raise",
+          "stationSpace": true,
+          "turnDeg": 0,
+          "hands": [
+            [
+              -212,
+              292,
+              1480.136
+            ],
+            [
+              212,
+              292,
+              1480.136
+            ]
+          ],
+          "wristBend": [
+            0.692,
+            0.692
+          ],
+          "hip": [
+            0,
+            0,
+            1086.136
+          ],
+          "kneeFlex": [
+            65.087,
+            10
+          ],
+          "ankleCenters": [
+            [
+              -146,
+              -226.408,
+              391.391
+            ],
+            [
+              125,
+              2,
+              221
+            ]
+          ],
+          "heelLiftMm": [
+            null,
+            0
+          ],
+          "carriageOffsetMm": 55.136,
+          "horns": 2,
+          "plateCenters": [
+            [
+              -417.5,
+              492,
+              1163.136
+            ],
+            [
+              417.5,
+              492,
+              1163.136
+            ]
+          ],
+          "plateDiameter": 400
+        },
+        {
+          "exercise_id": "single leg plate loaded standing calf raise",
+          "stationSpace": true,
+          "turnDeg": 0,
+          "hands": [
+            [
+              -212,
+              292,
+              1533.89
+            ],
+            [
+              212,
+              292,
+              1533.89
+            ]
+          ],
+          "wristBend": [
+            0.692,
+            0.692
+          ],
+          "hip": [
+            0,
+            0,
+            1139.89
+          ],
+          "kneeFlex": [
+            65.087,
+            10
+          ],
+          "ankleCenters": [
+            [
+              -146,
+              -226.408,
+              445.146
+            ],
+            [
+              125,
+              53.716,
+              276.422
+            ]
+          ],
+          "heelLiftMm": [
+            null,
+            96.711
+          ],
+          "carriageOffsetMm": 108.89,
+          "horns": 2,
+          "plateCenters": [
+            [
+              -417.5,
+              492,
+              1216.89
+            ],
+            [
+              417.5,
+              492,
+              1216.89
+            ]
+          ],
+          "plateDiameter": 400
+        }
+      ],
+      "detail": {
+        "time": 0.68,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -78.39262167229873,
+          -347.18985501519603,
+          2156.3775390066357
+        ]
+      }
+    }
+  }
+}

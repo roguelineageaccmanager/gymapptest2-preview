@@ -1,0 +1,21 @@
+[
+  {"id":"walking, treadmill","variant":"walk"},
+  {"id":"treadmill jog","variant":"jog"},
+  {"id":"treadmill run","variant":"run"},
+  {"id":"treadmill sprint","variant":"sprint"},
+  {"id":"treadmill intervals","variant":"intervals"},
+  {"id":"incline treadmill walk","variant":"incline-walk"},
+  {"id":"incline treadmill jog","variant":"incline-jog"},
+  {"id":"incline treadmill run","variant":"incline-run"},
+  {"id":"decline treadmill walk","variant":"decline-walk"},
+  {"id":"decline treadmill run","variant":"decline-run"},
+  {"id":"treadmill sled push","variant":"sled"},
+  {"id":"treadmill parachute run","variant":"parachute"},
+  {"id":"curved treadmill walk","variant":"curved-walk"},
+  {"id":"curved treadmill jog","variant":"curved-jog"},
+  {"id":"curved treadmill run","variant":"curved-run"},
+  {"id":"curved treadmill sprint","variant":"curved-sprint"},
+  {"id":"curved treadmill sled push","variant":"curved-sled"},
+  {"id":"manual treadmill walk","variant":"manual-walk"},
+  {"id":"manual treadmill run","variant":"manual-run"}
+]

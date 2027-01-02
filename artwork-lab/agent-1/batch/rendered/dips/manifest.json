@@ -1,0 +1,196 @@
+{
+  "family": "dips",
+  "source": "../dips/scene.mjs",
+  "sha256": "d72f9e66cfe20e335c91a27715c8673373c82524b048511322033855701bfdfe",
+  "checks": {
+    "mg55": {
+      "samples": 101,
+      "meshChecks": 6,
+      "maxWrist": 26.443,
+      "maxStep": 17.243,
+      "elbowStart": 101.678,
+      "elbowEnd": 14.031,
+      "handDrop": 308.845,
+      "loadRise": 194.497
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "mg55": {
+      "tuples": [
+        {
+          "id": "plate loaded triceps dip",
+          "attachment": "",
+          "position": "",
+          "status": "provisional"
+        }
+      ],
+      "fit": [
+        583.3081589510048,
+        -546.0442277642333,
+        2024.0619404123509
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/dips/mg55-start.webp",
+          "px": 480,
+          "sha256": "29c3f30e42c59765e733567fd2ff794c2b6e880a18bd64604c444be71944a800",
+          "bounds": [
+            16,
+            70,
+            435,
+            409
+          ]
+        },
+        "finish": {
+          "file": "rendered/dips/mg55-finish.webp",
+          "px": 480,
+          "sha256": "65b9a14c99b2df2995551f2b9984ab5bdee23250157951de590b17d056644034",
+          "bounds": [
+            38,
+            70,
+            463,
+            409
+          ]
+        },
+        "thumb": {
+          "file": "rendered/dips/mg55-thumb.webp",
+          "px": 160,
+          "sha256": "ee34b4e8308a7954ac97718ebc72568c0cc944c88e85db0fce58855f6a61d216",
+          "bounds": [
+            4,
+            22,
+            146,
+            137
+          ]
+        },
+        "detail": {
+          "file": "rendered/dips/mg55-detail.webp",
+          "px": 288,
+          "sha256": "82bfcf333eef67de0f58071ecb67ba7373e41f996eff492b2b01be0dc11f125f",
+          "bounds": [
+            9,
+            15,
+            278,
+            272
+          ]
+        }
+      },
+      "audit": [
+        {
+          "degrees": 0,
+          "contacts": [
+            [
+              -306,
+              -56,
+              745
+            ],
+            [
+              306,
+              -56,
+              745
+            ]
+          ],
+          "pivots": [
+            [
+              -317,
+              715,
+              827
+            ],
+            [
+              317,
+              715,
+              827
+            ]
+          ],
+          "movingHorns": [
+            [
+              -407,
+              1090,
+              363
+            ],
+            [
+              407,
+              1090,
+              363
+            ]
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            101.6780791418549,
+            101.6780791418549
+          ],
+          "wristBend": [
+            23.00000000000001,
+            23.00000000000001
+          ]
+        },
+        {
+          "degrees": 24.2,
+          "contacts": [
+            [
+              -306,
+              45.3690792061866,
+              436.155491382021
+            ],
+            [
+              306,
+              45.3690792061866,
+              436.155491382021
+            ]
+          ],
+          "pivots": [
+            [
+              -317,
+              715,
+              827
+            ],
+            [
+              317,
+              715,
+              827
+            ]
+          ],
+          "movingHorns": [
+            [
+              -407,
+              1247.2493312670922,
+              557.4974037866551
+            ],
+            [
+              407,
+              1247.2493312670922,
+              557.4974037866551
+            ]
+          ],
+          "plateDiameter": 450,
+          "flexion": [
+            14.030646997015541,
+            14.030646997015541
+          ],
+          "wristBend": [
+            26.442735093743146,
+            26.442735093743146
+          ]
+        }
+      ],
+      "detail": {
+        "time": 0.52,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          35.23791349702893,
+          -468.9115940033761,
+          1106.5543815791973
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

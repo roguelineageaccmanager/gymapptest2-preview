@@ -1,0 +1,245 @@
+{
+  "family": "core",
+  "source": "../core/scene.mjs",
+  "sha256": "e5d06c1c66c8bd0ed934e7691514cca43412d8c2221ed496c52cf490cffecf28",
+  "checks": {
+    "MNBC": {
+      "samples": 17,
+      "maxWristDeg": 18,
+      "maxShoulderVertexGapMm": 4.253,
+      "seatGapMm": 0,
+      "footrestGapMm": 0,
+      "selectorRiseMm": 119
+    },
+    "MNCC": {
+      "samples": 17,
+      "maxWristDeg": 13.308,
+      "rollerGapMm": 0,
+      "seatGapMm": 0,
+      "footrestGapMm": 0,
+      "selectorRiseMm": 119
+    }
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "MNBC": {
+      "tuples": [
+        {
+          "id": "abdominal crunch machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        143.04698312303137,
+        -782.8490310775692,
+        1843.0742649136728
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/core/MNBC-start.webp",
+          "px": 480,
+          "sha256": "78cd85f7bea20c4a16fb7a1e9620fbbcfde2b910b69e20521e7b5023a8100140",
+          "bounds": [
+            68,
+            16,
+            412,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/core/MNBC-finish.webp",
+          "px": 480,
+          "sha256": "5c464ccfc4378cff7a27b8506f32e773cda07cbdc89809a392a5c54c1b04c9cc",
+          "bounds": [
+            68,
+            16,
+            412,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/core/MNBC-thumb.webp",
+          "px": 160,
+          "sha256": "e38d13f0cf463e4e1902016172efb43f91d705bd273d3b7acaa9357e2ff62c8c",
+          "bounds": [
+            21,
+            4,
+            138,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/core/MNBC-detail.webp",
+          "px": 288,
+          "sha256": "1c72dced3b2d3d869eaab59b78673b58a1be16ba3f1dd16f9a2e903f86e9e089",
+          "bounds": [
+            9,
+            23,
+            278,
+            264
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MNBC",
+          "selectorRiseMm": 0,
+          "roller": [
+            0,
+            -284.51888591308165,
+            1084.7753273012497
+          ],
+          "rollerRadius": 52,
+          "back": [
+            0,
+            -166.77202157562942,
+            668.0186190402306
+          ],
+          "lean": -7
+        },
+        {
+          "machine": "MNBC",
+          "selectorRiseMm": 119,
+          "roller": [
+            0,
+            60.708999046889375,
+            1161.8392514765158
+          ],
+          "rollerRadius": 52,
+          "back": [
+            0,
+            -166.77202157562942,
+            668.0186190402306
+          ],
+          "lean": 31
+        }
+      ],
+      "detail": {
+        "time": 0.45,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -41.15482582258181,
+          -579.1844521772414,
+          859.4244846251997
+        ]
+      },
+      "stationYaw": 0
+    },
+    "MNCC": {
+      "tuples": [
+        {
+          "id": "seated lumbar extension machine",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        143.04698312303137,
+        -782.8490310775692,
+        1843.0742649136728
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/core/MNCC-start.webp",
+          "px": 480,
+          "sha256": "e70c8fd9215486ea6f3f27a3bee485ca21f8ae9e25ffc976647b185087c32082",
+          "bounds": [
+            68,
+            16,
+            412,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/core/MNCC-finish.webp",
+          "px": 480,
+          "sha256": "9ada00956ef17ef21094ce4c97bc56e77181d17a78e2729f2283f4d0bc16f785",
+          "bounds": [
+            68,
+            16,
+            412,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/core/MNCC-thumb.webp",
+          "px": 160,
+          "sha256": "5afee5bcf9527d17851d8f5accc583a3219d64300ba8454e574d16ac36dcbcfd",
+          "bounds": [
+            21,
+            4,
+            138,
+            155
+          ]
+        },
+        "detail": {
+          "file": "rendered/core/MNCC-detail.webp",
+          "px": 288,
+          "sha256": "b3a8de26d691d3f5b814f1f1d4c6e61013e65d9ff81d1f2018bd9e4318716f81",
+          "bounds": [
+            9,
+            24,
+            278,
+            264
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MNCC",
+          "selectorRiseMm": 0,
+          "roller": [
+            0,
+            32.653121223954,
+            1113.4204935173723
+          ],
+          "rollerRadius": 72,
+          "back": [
+            0,
+            -166.77202157562942,
+            668.0186190402306
+          ],
+          "lean": 26
+        },
+        {
+          "machine": "MNCC",
+          "selectorRiseMm": 119,
+          "roller": [
+            0,
+            -240.26157165382565,
+            1051.9240688318782
+          ],
+          "rollerRadius": 72,
+          "back": [
+            0,
+            -166.77202157562942,
+            668.0186190402306
+          ],
+          "lean": -7
+        }
+      ],
+      "detail": {
+        "time": 0.45,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          -24.064814848226177,
+          -576.6588553001463,
+          854.1961715995812
+        ]
+      },
+      "stationYaw": 0
+    }
+  }
+}

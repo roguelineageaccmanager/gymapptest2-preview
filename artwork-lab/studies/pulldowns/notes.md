@@ -1,0 +1,16 @@
+# MNLC · cable pulldown attachments
+
+[Illustrations](../../comparisons/pulldowns/sheet.png) · [Contacts and checks](../../comparisons/pulldowns/views.json) · [Setup map](bindings.json)
+
+The four bilateral exercise names share the same Selection 700 MNLC. Every configured choice takes precedence over its shortcut. The twelve existing long-bar rows reuse the approved mother scene with its three grips. Five fixed two-hand attachments and two one-hand choices make the other 22 rows. Base previews use the named shortcut or the standard overhand bar and moulded D-handle. These are review defaults only. The D and soft versions remain separate assets for the existing combined button. No selector has changed.
+
+## References and decisions
+
+- The [MNLC station study](../../documentation/machine.md) and [approved figure](../../character/figure.mjs) supply the two fixed sheaves, seat, thigh pads, feet and all four limbs. The full view keeps the approved rear 35° orientation elevated 23°. The centred 60° detail observes the same rig 6.2% through travel.
+- Compare [Mirafit parallel handles](https://mirafit.co.uk/mirafit-ultimate-neutral-grip-lat-pulldown-attachment.html), [Rival wide palm supports](https://www.rivalstrength.co.uk/products/lat-pulldown-wide) and [the sleeved V-bar with end flanges](https://gymplus.com.au/products/attivo-tricep-v-bar-attachment-with-rubber-grips). The exercise briefs distinguish a compact parallel handle from an angled V-bar. The V-bar is shown turned forward with the palms oblique on its two branches. The parallel sleeves remain 120 mm long at centre spacings 178, 374 and 808 mm. The wide overhand bar adds a curved heel support. Attachment dimensions approximate the pictured types, not individual gym measurements.
+- The [one-arm movement reference](https://www.prgrip.com/blogs/news/single-arm-lat-pulldown-form-seated-kneeling) supports an idle hand on the restraint. The left arm pulls from a pronated reach with gentle rotation. The stationary right palm and five relaxed digits drape over the existing right roller. The rigid plastic frame and the taller flexible webbing use different geometry. The free span to the moving hand is diagonal. Its extra length raises the selected plates, while its vertical-plane projection retains the existing tangent. The real pulley’s permissible sideways excursion is unverified.
+- The rear view can hide the far hand at a close finish and the far foot behind the base. The 60° detail exposes the grip and resting hand. At 48 px, use the larger detail to inspect finger orientation, the cable eye or the two one-arm handle materials.
+
+## Reproduce
+
+Run `node artwork-lab/studies/build.mjs pulldowns` from the repository root. The seven rigs each check 101 points for contact, joint angles, fixed segment lengths, continuous elbow travel, cable length, tangency, load direction and link clearance. Three meshes per rig also check shoe soles, restraint contact, ten fingers, grip rails, cable seams and resting hand contact. This is a geometric audit of the drawing. It cannot certify every skin intersection or the physical machine’s stops. Checked alpha and dimensions for 28 exports and 21 masters, inspected the sheet, full-resolution crops and reductions at 480, 192, 96, 64 and 48 px.

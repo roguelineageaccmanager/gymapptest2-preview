@@ -1,0 +1,91 @@
+﻿Exercise ID,Attachment,Position,Reason,Assignment action
+single arm plate loaded row,,closeNeutral,MG30 has two physical rails. The combination of width and palm angle is unresolved.,COLLISION
+single arm plate loaded row,,closeOverhand,MG30 has two physical rails. The combination of width and palm angle is unresolved.,COLLISION
+single arm plate loaded row,,wideOverhand,MG30 has two physical rails. The combination of width and palm angle is unresolved.,COLLISION
+single arm plate loaded low row,,close,No verified width pair. Preserve the stored width without assigning palm direction.,COLLISION
+single arm plate loaded low row,,wide,No verified width pair. Preserve the stored width without assigning palm direction.,COLLISION
+plate loaded low row,,close,No verified width pair. Preserve the stored width without assigning palm direction.,HOLD WIDTH
+plate loaded low row,,wide,No verified width pair. Preserve the stored width without assigning palm direction.,HOLD WIDTH
+chest press machine,,neutral,A neutral handle on the exact reference is unverified.,START SETUP
+machine low row,,close,No verified width pair. Preserve the stored width without assigning palm direction.,START SETUP
+machine low row,,wide,No verified width pair. Preserve the stored width without assigning palm direction.,REVIEW
+machine shoulder press,,neutral,A neutral handle on the exact reference is unverified.,REVIEW
+hack squat,,,The loading mechanism is unconfirmed for this ID.,REVIEW
+machine high row,,,Two physical rails on the referenced Panatta. No confirmed base grip.,REVIEW
+machine incline chest press,,,M965 is a legacy reference pending confirmation of the model and handles.,REVIEW
+machine incline chest press,,neutral,M965 is a legacy reference pending confirmation of the model and handles.,REVIEW
+machine incline chest press,,overhand,M965 is a legacy reference pending confirmation of the model and handles.,REVIEW
+machine incline chest press,,angled,M965 is a legacy reference pending confirmation of the model and handles.,REVIEW
+plate loaded chest press,,neutral,No distinct verified rail for this exact position on the reference press.,REVIEW
+plate loaded chest press,,overhand,No distinct verified rail for this exact position on the reference press.,REVIEW
+plate loaded chest press,,angled,No distinct verified rail for this exact position on the reference press.,REVIEW
+assisted dip,,wide,No verified spacing adjustment on this dip rail.,REVIEW
+assisted dip,,close,No verified spacing adjustment on this dip rail.,REVIEW
+single arm iso lateral row machine,,,No default rail confirmed for the blank setup.,REVIEW
+single arm plate loaded row,,,Two physical examples in viewer. The saved blank setup has no designated grip.,REVIEW
+single arm plate loaded row,,wideNeutral,MG30 has two physical rails. The combination of width and palm angle is unresolved.,REVIEW
+single arm plate loaded low row,,,Two physical examples in viewer. The saved blank setup has no designated grip.,REVIEW
+atlas stone trainer,,,No verified new study yet.,REVIEW
+t bar row kelso shrug,,close,Parallel grips in the older Close detail are unconfirmed on PG12.,REVIEW
+lying t bar row,,close,Parallel grips in the older Close detail are unconfirmed on PG12.,REVIEW
+viking press,,angled,A separate angled grip is unconfirmed on the Watson PL press.,REVIEW
+rear delt row machine,,,No verified new study yet.,REVIEW
+rear delt row machine,,neutral,Exact setup needs a verified grip or position.,REVIEW
+rear delt row machine,,overhand,Exact setup needs a verified grip or position.,REVIEW
+wide row machine kelso shrug,,,Requires two loaded horns. Do not reuse the selectorized MN1P.,REVIEW
+wide row machine kelso shrug,,wideNeutral,Requires two loaded horns. Do not reuse the selectorized MN1P.,REVIEW
+wide row machine kelso shrug,,wideOverhand,Requires two loaded horns. Do not reuse the selectorized MN1P.,REVIEW
+seated head harness neck resistance,,,No verified new study yet.,REVIEW
+seated head harness neck resistance,headharness,,No verified new study yet.,REVIEW
+leg curl,,,Seated and prone reference conflict.,REVIEW
+iso lateral row machine,,,No default rail confirmed for the blank setup.,REVIEW
+plate loaded row,,closeNeutral,MG30 has two physical rails. The combination of width and palm angle is unresolved.,REVIEW
+plate loaded row,,wideNeutral,MG30 has two physical rails. The combination of width and palm angle is unresolved.,REVIEW
+plate loaded row,,closeOverhand,MG30 has two physical rails. The combination of width and palm angle is unresolved.,REVIEW
+plate loaded row,,wideOverhand,MG30 has two physical rails. The combination of width and palm angle is unresolved.,REVIEW
+plate loaded incline chest press,,neutral,No distinct verified rail for this exact position on the reference press.,REVIEW
+plate loaded incline chest press,,overhand,No distinct verified rail for this exact position on the reference press.,REVIEW
+plate loaded incline chest press,,angled,No distinct verified rail for this exact position on the reference press.,REVIEW
+plate loaded pulldown,,neutral,A neutral handle on the exact reference is unverified.,REVIEW
+plate loaded shoulder press,,angled,No distinct verified rail for this exact position on the reference press.,REVIEW
+assisted triceps dip,,close,No verified spacing adjustment on this dip rail.,REVIEW
+assisted triceps dip,,wide,No verified spacing adjustment on this dip rail.,REVIEW
+machine decline chest press,,,No verified new study yet.,REVIEW
+machine decline chest press,,neutral,Exact setup needs a verified grip or position.,REVIEW
+machine decline chest press,,overhand,Exact setup needs a verified grip or position.,REVIEW
+machine lat pulldown,,neutral,A neutral handle on the exact reference is unverified.,REVIEW
+plate loaded triceps dip,,close,The MG55 reference does not confirm this width selection.,REVIEW
+plate loaded triceps dip,,wide,The MG55 reference does not confirm this width selection.,REVIEW
+seated triceps dip machine,,,Needs a seated stack and backrest. The plate and assisted frames do not match.,REVIEW
+seated triceps dip machine,,close,Needs a seated stack and backrest. The plate and assisted frames do not match.,REVIEW
+seated triceps dip machine,,wide,Needs a seated stack and backrest. The plate and assisted frames do not match.,REVIEW
+vertical traction machine,,neutral,A neutral handle on the exact reference is unverified.,REVIEW
+plate loaded decline chest press,,neutral,No distinct verified rail for this exact position on the reference press.,REVIEW
+plate loaded decline chest press,,overhand,No distinct verified rail for this exact position on the reference press.,REVIEW
+conan's wheel,,,No verified new study yet.,REVIEW
+donkey calf raise,,,No verified new study yet.,REVIEW
+floor glute ham raise,,,No verified new study yet.,REVIEW
+four way neck machine,,,No verified new study yet.,REVIEW
+ghd sit up,,,No verified new study yet.,REVIEW
+glute ham raise,,,No verified new study yet.,REVIEW
+heavy bag thrust,,,No verified new study yet.,REVIEW
+kneeling machine leg curl,,,The loading mechanism is unconfirmed for this ID.,REVIEW
+machine triceps extension,,,No verified new study yet.,REVIEW
+power stairs,,,No verified new study yet.,REVIEW
+reverse hyperextension,,,No verified new study yet.,REVIEW
+rope climb,,,No verified new study yet.,REVIEW
+rotary torso machine,,,No verified new study yet.,REVIEW
+sissy squat,,,No verified new study yet.,REVIEW
+skating,,,No verified new study yet.,REVIEW
+bodyweight mid row,,,No verified new study yet.,REVIEW
+chest press jm press,,,No verified new study yet.,REVIEW
+leverage shrug,,,The reviewed deadlift model does not confirm this shrug setup.,REVIEW
+machine biceps curl,,,No confirmed model. Keep the two preacher stations distinct.,REVIEW
+machine crunch,,,The old files are shared. The base ID has no confirmed station.,REVIEW
+plate loaded abdominal crunch,,,No verified new study yet.,REVIEW
+plate loaded lateral raise,,,No verified new study yet.,REVIEW
+plate loaded rear delt fly,,,No verified new study yet.,REVIEW
+single arm machine row,,,No verified new study yet.,REVIEW
+total abdominal machine,,,MNZP needs an independent leg-drive study.,REVIEW
+single arm machine low row,,close,No verified width pair. Preserve the stored width without assigning palm direction.,COLLISION
+single arm machine low row,,wide,No verified width pair. Preserve the stored width without assigning palm direction.,COLLISION

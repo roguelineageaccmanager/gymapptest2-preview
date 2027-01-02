@@ -1,0 +1,147 @@
+{
+  "family": "hipdrive",
+  "source": "../hipdrive/scene.mjs",
+  "sha256": "d2dc596456a02f885ae99d8cb2ccbbb871eed39e87645732c8e3a7dc700cbebd",
+  "checks": {
+    "samples": 31,
+    "visualPlateKg": 20,
+    "diameterMm": 450,
+    "unusedHandleMinMm": 3.572,
+    "cushionMinMm": 75.579,
+    "plateMinMm": 25.031,
+    "maxWristDeg": 8.986
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0,
+    "stationYaw": 0
+  },
+  "variants": {
+    "MG87": {
+      "tuples": [
+        {
+          "id": "leverage deadlift",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        485.11368551528994,
+        -682.2419788251598,
+        1910.6631372365966
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/hipdrive/MG87-start.webp",
+          "px": 480,
+          "sha256": "3c094047487beec759828cdfbc438600400cea156466856c6697e99604bf840f",
+          "bounds": [
+            16,
+            158,
+            463,
+            460
+          ]
+        },
+        "finish": {
+          "file": "rendered/hipdrive/MG87-finish.webp",
+          "px": 480,
+          "sha256": "54a77255a7fad60da9ad6430c16d01f6b75da0b79f17439c6c3f26c7786f35a7",
+          "bounds": [
+            47,
+            20,
+            463,
+            460
+          ]
+        },
+        "thumb": {
+          "file": "rendered/hipdrive/MG87-thumb.webp",
+          "px": 160,
+          "sha256": "7831483e0dc403a1d3df021e14c23e1e9c2bfcd56c4175dc95f797249265f78d",
+          "bounds": [
+            4,
+            51,
+            156,
+            154
+          ]
+        },
+        "detail": {
+          "file": "rendered/hipdrive/MG87-detail.webp",
+          "px": 288,
+          "sha256": "c2554a7c89280e0c62a149e848f50889acefaaab4781c1d685763033949fd427",
+          "bounds": [
+            9,
+            20,
+            278,
+            267
+          ]
+        }
+      },
+      "audit": [
+        {
+          "machine": "MG87",
+          "pivot": [
+            0,
+            1185,
+            649
+          ],
+          "leverAngleDeg": 0,
+          "plateCenters": [
+            [
+              456,
+              202,
+              288
+            ],
+            [
+              -456,
+              202,
+              288
+            ]
+          ],
+          "plateDiameter": 450,
+          "visualPlateKg": 20,
+          "handle": "lower",
+          "stationYaw": 180
+        },
+        {
+          "machine": "MG87",
+          "pivot": [
+            0,
+            1185,
+            649
+          ],
+          "leverAngleDeg": 30.19665748157786,
+          "plateCenters": [
+            [
+              456,
+              153.81702604276143,
+              831.4052472400533
+            ],
+            [
+              -456,
+              153.81702604276143,
+              831.4052472400533
+            ]
+          ],
+          "plateDiameter": 450,
+          "visualPlateKg": 20,
+          "handle": "lower",
+          "stationYaw": 180
+        }
+      ],
+      "detail": {
+        "time": 0.6,
+        "yaw": 28,
+        "elevation": 61,
+        "roll": 0,
+        "fit": [
+          9.396045597302646,
+          -378.9609477026411,
+          840.2591905732677
+        ]
+      },
+      "stationYaw": 180
+    }
+  }
+}

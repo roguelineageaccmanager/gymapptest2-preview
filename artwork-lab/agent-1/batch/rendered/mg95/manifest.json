@@ -1,0 +1,201 @@
+{
+  "family": "mg95",
+  "source": "../../studies/mg95/scene.mjs",
+  "sha256": "975d29fe4a7ef2029579c6b9d0a21f419f9051fd8642dafce6e0228d19e37bb9",
+  "checks": {
+    "samples": 101,
+    "meshSamples": 5,
+    "leverMm": 467,
+    "padClearanceMm": [
+      0.055,
+      0.055,
+      0.264,
+      0.264,
+      0.016,
+      0.016,
+      -0.149,
+      -0.149,
+      -0.126,
+      -0.126
+    ]
+  },
+  "camera": {
+    "yaw": 65,
+    "elevation": 32,
+    "roll": 0
+  },
+  "variants": {
+    "standing": {
+      "tuples": [
+        {
+          "id": "plate loaded standing abductor",
+          "attachment": "",
+          "position": "",
+          "status": "study"
+        }
+      ],
+      "fit": [
+        692.3825880501744,
+        -752.2200538361923,
+        2048.3711965218695
+      ],
+      "files": {
+        "start": {
+          "file": "rendered/mg95/standing-start.webp",
+          "px": 480,
+          "sha256": "5023302cd70f45bca0688386f4f30303b56923010a7a1eea34ea20bc81c17f5e",
+          "bounds": [
+            23,
+            16,
+            456,
+            463
+          ]
+        },
+        "finish": {
+          "file": "rendered/mg95/standing-finish.webp",
+          "px": 480,
+          "sha256": "9a089a0e45e23d3cd5d55bd159de4fb65b4d0f915640cd3e8c6160f6e84a9df3",
+          "bounds": [
+            23,
+            16,
+            456,
+            463
+          ]
+        },
+        "thumb": {
+          "file": "rendered/mg95/standing-thumb.webp",
+          "px": 160,
+          "sha256": "4c6eea8d28681fdbb9df4b333e3ef2c31ddf9f80f8f9dff015b6a05b3d2a1c67",
+          "bounds": [
+            6,
+            4,
+            153,
+            155
+          ]
+        }
+      },
+      "audit": [
+        {
+          "openingDeg": 8,
+          "loadAngleDeg": -31,
+          "hands": [
+            [
+              -194,
+              817,
+              1330
+            ],
+            [
+              194,
+              817,
+              1330
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "feet": [
+            [
+              -117.438,
+              335.182,
+              238
+            ],
+            [
+              117.438,
+              335.182,
+              238
+            ]
+          ],
+          "kneeFlex": [
+            80.119,
+            80.119
+          ],
+          "padCenters": [
+            [
+              -232.385,
+              356.214,
+              780.831
+            ],
+            [
+              232.385,
+              356.214,
+              780.831
+            ]
+          ],
+          "discCenters": [
+            [
+              -216,
+              1307.297,
+              435.477
+            ],
+            [
+              216,
+              1307.297,
+              435.477
+            ]
+          ]
+        },
+        {
+          "openingDeg": 84,
+          "loadAngleDeg": 7,
+          "hands": [
+            [
+              -194,
+              817,
+              1330
+            ],
+            [
+              194,
+              817,
+              1330
+            ]
+          ],
+          "wristBend": [
+            17,
+            17
+          ],
+          "feet": [
+            [
+              -318.828,
+              249.697,
+              238
+            ],
+            [
+              318.828,
+              249.697,
+              238
+            ]
+          ],
+          "kneeFlex": [
+            80.119,
+            80.119
+          ],
+          "padCenters": [
+            [
+              -422.357,
+              195.502,
+              780.831
+            ],
+            [
+              422.357,
+              195.502,
+              780.831
+            ]
+          ],
+          "discCenters": [
+            [
+              -216,
+              1370.519,
+              732.913
+            ],
+            [
+              216,
+              1370.519,
+              732.913
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
